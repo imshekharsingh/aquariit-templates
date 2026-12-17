@@ -23,6 +23,7 @@ Answer each in one line; ANY yes caps LOOK at 5 and CLARITY at 6 (so the draft c
 4. CLASH: two large panels in hues that fight (e.g. a warm brown code window on a navy card), or more than one hot colour.
 5. NOISE: grain, texture or tiles that read as dirt or noise at phone size.
 6. FIRST FEEL: would a stranger call this frame clean and premium in one second? If not, name the one thing that spoils it.
+7. TEMPLATE TELLS (frontend-design skill audit, design/tool-pocs.json): identical rounded cards with one radius and the same grey shadow, gradient washes as decoration, ALL-CAPS eyebrow labels, generic icon tiles, a near-black ground with one acid accent used everywhere (allowed only inside its area budget when the set comes from a rated reference).
 Write `FIRST LOOK: clean | n issues (<item, time, what>)` above the GRADE line. The fix for clutter or noise is better execution of the living world
 (fewer competing at once, well drawn, quiet, one family, lit by the hero), NEVER removing the world: the client's standing direction is a world working
 around the hero (design/ground-rules.md 12b). Rule checks passing never override a first-look yes.

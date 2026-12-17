@@ -4186,9 +4186,29 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 17 Dec 2026 ~13:30 IST: full-size gate works from cloud sessions
 - Cloud sessions cannot download artifacts (blob host 403), so `fullsize.mjs fetch` failed for drafts. The Draft workflow now shoots the draft's full-size frames (record bound to its sha256) and prints them as B64 chunks; `node scripts/qa/fullsize.mjs from-log <run id>` rebuilds frames, sheet and record in the session. Test extended (fullsize-test).
 
+## 17 Dec 2026 ~14:00 IST: web 79-aspect: full-size pass fixes before draft #8
+- Full-size look at draft #7 (scene shot at 1080x1920, all frames opened) found 8-bit rings in the dark radial ground and floor glow, and a still end hold.
+- Ground: a normal-blend grain layer (#dz, opacity .11, noise centred on the ground value) sits over bg/glow/pool/floor and under every card: rings gone at 10x contrast, no visible grain at normal view. Overlay-blend grain does not dither near-black.
+- End act: the four row cards brighten and their buttons are pressed one by one and turn mint (cards never move).
+- Window floor reflection (#wrefl: soft sand fade + two lit lip lines under whichever of #win/#take shows) fills the empty band above the caption pill (SPREAD 9.9 -> 7.9 %). A smooth gradient alone does not count for SPREAD; it needs edges.
+- PREFLIGHT-ALL PASS 55a2b2b8. Next: draft #8, `fullsize.mjs from-log`, note, critic, look-board cmd=draft.
 ## 17 Dec 2026 ~13:45 IST: web finish grade lift held at .5 in new scenes
 - Anchor-flip thread found the grey streaks / rings / muddy smudges come from finish.js GRADES.web lift 2.1. colour.js (K3, every new scene and anchor-flip's drop-in) sets PF.grades.web.lift to .5 at install; finish.js itself is untouched so 24 already-built scenes keep their inline copy and draft fingerprints. colour-kit-test checks it.
 
 ## 17 Dec 2026 ~14:45 IST: anchor-flip colour board 3 (K3 sets)
 - 80-anchor-flip carries the K3 colour kit (PC.use from ?pc= or body data-pc, default r41-teal-gold) + K1 light, finish lift .5. Fixes from the full-size pass: one outline at a time (ghost fades as the grid cell lights; the mirrored cell's dashed stroke steps aside when the menu lands), code card 8 px higher and lifts up (not down) on its active beats so it clears the caption pill, menu = pale tint of the set's hero hue (S .27-.31: BULK; a tint of the accent added a 4th hue and failed FOCUS), saved row in the hero hue (gold over the tint went olive), brighter photo sky (H4 .57 -> .61: in OKLab near-black floors at L ~.14, so the spread must come from the lights). PREFLIGHT-ALL PASS 4bedcb68 (teal-gold). colour-ledger 80 line = r41-teal-gold until the client picks.
 - Board 3 = review/web/looks/showreel-80-anchor-flip/spec3.json: A teal-gold (studio pick), B onyx-amber, C graphite-cobalt. D indigo-ember was filmed and dropped: the K3 set paints the window ember orange, so it is not his indigo look and the fault orange vanishes into it; his old indigo own-colours fail the colour-ledger repeat rule vs 78. No safe option on this board. Each sample is the whole 24 s, 1080x1920, full-size record noted (verdict send).
+## 17 Dec 2026 ~15:15 IST: web 79-aspect: critic round 6 fixes (draft #8 was 34/50)
+- Field: ONE row of four whole cards that moves into each act's free band (above the caption pill while the hero is short, below it while the hero is tall; the jump shoves it down), never behind the hero, never cut by the frame; slate tile buttons (mint at the end act); the 6 extra lane cards are gone.
+- No rust: the dimmed card desaturates its button (saturate) under a lighter navy dim; the hook sits above the scrim. Act-1 glow is a cool mauve, orbit ring line off, grain lighter (.gr .035, #dz .09).
+- 13-14 s: the code window slides down and fades at full height (no squash); the 4 / 3 token arcs outside the card's right edge and lands right of the title; smaller landing burst; reload fold 26 deg (was 62).
+- Arrow ends at the button's top edge in the gap between price and stars; no orphan guess bracket; 4 / 3 badge and "Moved 0 px" sit 16 px inside the photo. Floor reflection also under the hero card.
+- PREFLIGHT-ALL PASS 94ebe52e. Lesson: SPREAD at 59-82 % needs something with edges in the band right above the caption pill in every act; a clean field must still visit that band.
+## 17 Dec 2026 ~14:25 IST: outside-tool POC file
+- design/tool-pocs.json (HyperFrames, frontend-design tells audit, Design plugin, Codesign, posts.design, HeyGen connector: tried / before / after / cost / decision). Critic First look item 7 TEMPLATE TELLS. App thread asked to show it.
+
+## 17 Dec 2026 ~14:40 IST: app "Tools we tried" panel
+- Today > Studio > Tools we tried: one card per entry of design/tool-pocs.json (kit thread), served by GET /api/pocs (bundled at deploy). Card: name, plain status pill (Adopted / In part / Not adopted / Blocked), date + decision, before / after; tap for status, what we tried, cost, evidence. New entries show after the next merge.
+
+## 17 Dec 2026 ~15:00 IST: app stale views (client: "feels like something was cached")
+- API answers were already no-store and the service worker never caches /api; the stale feel came from the page's own copies. Now: a tap kept on the phone only bridges 15 min (the server's Feedback list is the truth), the saved journey is shown only if under 30 min old, Feedback re-reads on resume, an open reel page re-reads drafts and the look board on resume and every minute. Service worker v45 drops old shells.

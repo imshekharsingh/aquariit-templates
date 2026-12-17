@@ -114,4 +114,4 @@ FIX (2 items):
 2. Market strip: save 2+ frames each of M1-M4 (hero moment and an arrival) under review/market/ so a critic session can build the strip; then re-run the cap on this draft -> owner chat / 09:41 audit
 CRITIC: NOT READY (draft #6): 38/50 under 40 and no market strip; round-4 note 2 landed, note 1 partly; LOCKED 3 of 4.
 HAND-OFF (critic, 17 Dec): draft #6 graded 38/50 NOT READY (round 5), 2 fixes (Motion designer 1, owner chat 1); sound not heard; market cap could not be run (no outside frames here); nothing committed.
-PREFLIGHT-ALL: PASS c5b26565 (showreel-79-aspect, 130 s)
+PREFLIGHT-ALL: PASS 94ebe52e (showreel-79-aspect, 117 s)

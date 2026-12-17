@@ -1,0 +1,82 @@
+{
+ "_doc": "Outside tools and skills the studio tried (client 17 Dec: 'put it in app saying what we tried about it and how does it help, basically a detailed POC'). One entry per tool: what was tried, before/after, cost, adopted or not and why. The app reads this file (thread 'Grow the app into a studio view'). Rule: one outside trial at a time, inside the 09:41 audit's ~$5 cap, never inside a nightly build (design/kit-upgrades.md section 4).",
+ "pocs": [
+  {
+   "id": "hyperframes",
+   "name": "HyperFrames (HTML-to-video toolkit, CLI + ~450-piece motion registry)",
+   "date": "2026-12-16",
+   "status": "adopted in part",
+   "tried": "Installed the CLI in the cloud container, rendered two 15 s test reels (aspect-ratio topic) with registry motion pieces, GSAP timelines and a numpy sound recipe.",
+   "before": "Our 78 draft: ~33-38/50, camera panning between static cards.",
+   "after": "HyperFrames test draft #1 ~37/50, #2 ~39/50: motion, light and sound closer to Ref 42; hero still had to be drawn by us.",
+   "cost": "~$18 of a $30 research cap (render itself free, ~1 min per 15 s).",
+   "decision": "Kept its craft guide (skill 'hyperframes'), the sound recipe (hyperframes-kit/test-reel/snd.py) and registry copies (morph-swap, parallax-zoom, money-count, micro-transitions, match-cut, sheet-spring-up) as references; NOT used as the render pipeline, because it gives motion grammar and fast render but not richness, and our gates and draft pipeline run on our own kit.",
+   "evidence": [
+    "/mnt/project-files/hyperframes-kit/test-reel/hf-test-draft1.mp4",
+    "/mnt/project-files/hyperframes-kit/test-reel/hf-test-draft2.mp4"
+   ]
+  },
+  {
+   "id": "frontend-design-tells",
+   "name": "frontend-design skill (Anthropic open skill): its list of 'AI-generated design tells' run as an audit on our kit",
+   "date": "2026-12-17",
+   "status": "adopted",
+   "tried": "Ran the skill's five generic-design tells against today's colour sets (K3) and the last reels' frames.",
+   "before": "Nothing in our critic named template tells; the 79 cart draft's grey robot-face tiles and identical rounded cards (tell 4, the SaaS-card kit) scored 38/50.",
+   "after": "Found: r40-graphite-cobalt and m1-onyx-amber sit close to tell 2 (near-black ground + one bright accent); r42's accent #da7657 is next to tell 1's clay accent. They stay because they come from references the client rated (the brief wins), but only with their area budget (accent 10 % or less, on the action). The critic's First look gets a TEMPLATE TELLS item (identical cards with one radius and grey shadow, decoration gradients, ALL-CAPS eyebrows, generic icon tiles): any yes caps LOOK like the other first-look faults.",
+   "cost": "~$0.5 (reading only, no render).",
+   "decision": "Adopted: design/critic.md First look item 7. Shows up from the next review of every channel.",
+   "evidence": [
+    "design/critic.md"
+   ]
+  },
+  {
+   "id": "anthropic-design-plugin",
+   "name": "Design plugin (Anthropic, free)",
+   "date": "2026-12-17",
+   "status": "blocked: needs an install only the account owner can do",
+   "tried": "Searched the plugin directory and showed the install card (17 Dec). A session cannot install a plugin into the account; ListPlugins shows none enabled.",
+   "before": "-",
+   "after": "Not tried: no install.",
+   "cost": "$0",
+   "decision": "Not adopted for now. The studio does not ask again (client 17 Dec: the call is ours, in moderation). What it would add if installed: design critique and visual-design skills alongside our critic. Revisit only if a gap appears that our own skills cannot cover.",
+   "evidence": []
+  },
+  {
+   "id": "codesign-imgly",
+   "name": "Codesign (IMG.LY, free)",
+   "date": "2026-12-17",
+   "status": "blocked: needs an install only the account owner can do",
+   "tried": "Same as the Design plugin: found in the plugin directory, install card shown once; not installable from a session.",
+   "before": "-",
+   "after": "Not tried.",
+   "cost": "$0",
+   "decision": "Not adopted. It targets image and template editing; our images must be code-drawn (CLAUDE.md), so its value for reels is low.",
+   "evidence": []
+  },
+  {
+   "id": "posts-design",
+   "name": "posts.design (paid motion breakdowns)",
+   "date": "2026-12-17",
+   "status": "not pursued (paid)",
+   "tried": "Read its listing only.",
+   "before": "-",
+   "after": "-",
+   "cost": "paid subscription",
+   "decision": "Not pursued: Dribbble shot pages already play in the cloud browser for our study, at no cost.",
+   "evidence": []
+  },
+  {
+   "id": "hyperframes-heygen-connector",
+   "name": "HyperFrames by HeyGen connector (effects on a person's own video clip)",
+   "date": "2026-12-17",
+   "status": "not adopted",
+   "tried": "Read its tool guide in this session.",
+   "before": "-",
+   "after": "-",
+   "cost": "$0",
+   "decision": "Not adopted: it works only on a clip the person uploads through its own panel (a banner or title over someone talking). Our reels are code-drawn with no footage, so it has no place in the pipeline.",
+   "evidence": []
+  }
+ ]
+}
