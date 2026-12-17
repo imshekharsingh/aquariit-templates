@@ -550,6 +550,11 @@
   .dci textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
   .ask .row .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ask .row .btn{min-height:48px}.ask textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}.ask .dcsend{width:100%;min-height:52px;margin-top:10px}
   .dcsend{width:100%;min-height:52px;margin-top:14px}.dcmsg{margin-top:6px;text-align:center}
+  .poc{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.poc summary{cursor:pointer;list-style:none}.poc summary::-webkit-details-marker{display:none}
+  .poc .ph{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.poc .pn{font-weight:700;overflow-wrap:anywhere}.poc .pd{margin:4px 0 0;font-size:.86rem;color:var(--mute)}
+  .ppill{flex:none;padding:2px 8px;border-radius:999px;font:650 .72rem/1.5 system-ui,sans-serif}.ppill.yes{background:var(--okbg);color:var(--ok)}.ppill.part{background:var(--actbg);color:var(--act)}.ppill.no,.ppill.blocked{background:var(--soft);color:var(--mute)}.ppill.blocked{color:var(--bad)}
+  .poc .pba{display:grid;gap:6px;margin-top:8px;font-size:.86rem}.poc .pba b{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.poc dl{margin:8px 0 0;font-size:.86rem}.poc dt{font-weight:650;margin-top:6px}.poc dd{margin:2px 0 0;overflow-wrap:anywhere}
+  @media (min-width:760px){.poc .pba{grid-template-columns:1fr 1fr}}
   /* look board (16 Dec 2026): one card per look, picture full width, 48 px pick buttons; two or three across on a wide screen */
   .lkgrid{display:grid;gap:12px;margin:8px 0}@media (min-width:760px){.lkgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
   .lkopt{padding:10px;border:1.5px solid var(--line);border-radius:14px}.lkopt.on{border-color:var(--act);box-shadow:0 0 0 2px var(--actbg)}.lkopt.picked{border-color:var(--ok)}
@@ -734,6 +739,8 @@
         <div id="b-cards"></div>
         <div class="pbox" id="p-box" hidden><h2 class="lbl">Projects</h2><div id="p-cards"></div></div>
       </section>
+      <!-- 17 Dec 2026 (client): every outside tool or skill we tried, as a short proof of concept; data design/tool-pocs.json (kit thread) via /api/pocs -->
+      <section class="tsec" id="pocs" hidden><h2 class="lbl">Tools we tried <span id="pocs-n"></span></h2><div id="pocs-list"></div></section>
       <button type="button" class="astat" id="astat" aria-label="Today's audit, open the daily report"><b>Daily report:</b> <span id="astat-t">checking…</span></button>
     </details>
     <p class="foot" id="j-note"></p>
@@ -1507,6 +1514,9 @@
   // Posted, dropped or past its post day = closed; a reel with no date counts for 48 h. A draft older than the reel's newest look board is superseded by that board.
   function waitOpen(info){ if (!info || info.posted) return false; if (info.day) return info.day >= info.today; return info.ageH < 48; }
   function shortName(name){ var t = String(name || '').replace(/^showreel-(tech-|c3-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' '); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; }
+  // TOOLS WE TRIED (client 17 Dec 2026): status in three plain kinds for the pill
+  function pocKind(st){ var t = String(st || '').toLowerCase(); return /block/.test(t) ? 'blocked' : /not|rejected|dropped|skip/.test(t) ? 'no' : /part|trial|testing|pending/.test(t) ? 'part' : /adopt|kept|yes/.test(t) ? 'yes' : 'part'; }
+  var POCL = { yes: 'Adopted', part: 'In part', no: 'Not adopted', blocked: 'Blocked' };
   // TODAY-END
   // REQ-START (scripts/qa/app-requests-test.mjs runs this block without a browser)
   // Create reel (client, 11 Dec 2026): the default day is the channel's next free slot by its cadence: Web daily, Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat.
@@ -1879,6 +1889,15 @@
     var box = b.querySelector('.rreact'); if (!box) return; box.textContent = '';
     box.appendChild(el('p', 'rsaid', 'The builder\u2019s plan. You react on the look board and the draft above, not here.')); return;   // 16 Dec 2026: no stills buttons (look boards replaced them)
   }
+  // ---- Tools we tried (client 17 Dec 2026): one card per trial, status + decision + before/after at a glance, the rest one tap away
+  function pocsLoad(){ fetch('/api/pocs', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+    var list = ((j && j.pocs) || []).slice().sort(function(a, b){ return String(a.date || '') < String(b.date || '') ? 1 : -1; }), box = document.getElementById('pocs-list'), sec = document.getElementById('pocs'); if (!box) return;
+    box.textContent = ''; sec.hidden = !list.length; document.getElementById('pocs-n').textContent = list.length ? '(' + list.length + ')' : '';
+    list.forEach(function(x){ var d = el('details', 'poc'), sm = el('summary'), hd = el('div', 'ph'); hd.appendChild(el('span', 'pn', x.name || x.id)); var pk = pocKind(x.status); hd.appendChild(el('span', 'ppill ' + pk, POCL[pk])); sm.appendChild(hd);
+      sm.appendChild(el('p', 'pd', (x.date ? nice(x.date) + ' \u00b7 ' : '') + (x.decision || '')));
+      var has = function(v){ return v && String(v).trim() !== '-'; }, ba = el('div', 'pba'), bf = el('div'), af = el('div'); bf.appendChild(el('b', null, 'Before')); bf.appendChild(document.createTextNode(x.before || '\u2014')); af.appendChild(el('b', null, 'After')); af.appendChild(document.createTextNode(x.after || '\u2014')); ba.appendChild(bf); ba.appendChild(af); if (has(x.before) || has(x.after)) sm.appendChild(ba);
+      d.appendChild(sm); var dl = el('dl'); [['Status', x.status], ['What we tried', x.tried], ['Cost', x.cost], ['Evidence', (x.evidence || []).join(' \u00b7 ')]].forEach(function(r){ if (!r[1]) return; dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1])); }); d.appendChild(dl); box.appendChild(d); }); }).catch(function(){}); }
+  pocsLoad();
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
   // reads them back into the board, so the builder and every device see the same answer. Once a draft is made after the board, the board folds away.
