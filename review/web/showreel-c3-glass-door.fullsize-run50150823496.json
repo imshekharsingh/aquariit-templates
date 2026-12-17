@@ -1,0 +1,150 @@
+{
+ "reel": "showreel-c3-glass-door",
+ "ch": "web",
+ "tag": "run50150823496",
+ "kind": "video",
+ "src": "showreel-c3-glass-door.mp4",
+ "src_sha": "7411fb47fb653b0a40b9e8eb31d333af25ff1f0c853528cd441cb5707720d832",
+ "dur": 20.6,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-glass-door/run50150823496",
+ "sheet": "review/web/showreel-c3-glass-door.fullsize-run50150823496.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T21:03:05.545Z",
+ "notes": {
+  "feel": "cleaner: vanish reads, tape sized to the door, tags fly from the tape, single caption at the end",
+  "clutter": "13-16 s calmer; pencil crosses OPEN 12.0-12.3 s",
+  "colour": "Daylight stone holds; grey ghost of the frame top/right during the vanish 6.5-7 s",
+  "side": "tape case alone above the door ~16.8-17 s; sign and handle stay flat while the door swings 18-20 s"
+ },
+ "verdict": "fix",
+ "from_run": 50150823496,
+ "spend": "~$27-30 of $20 (client ok for one fix round)",
+ "noted": "2026-12-17T21:05:53.164Z"
+}
