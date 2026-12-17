@@ -4224,3 +4224,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~16:00 IST: "+ New reel" removed from the app (client: not used)
 - The "+ New reel" button and its sheet are gone from every channel block (templates/index.html; .wfnew CSS dropped). Open or older reel requests still show as "Requested" rows, and the Post date control is unchanged. app-requests-test checks the button is absent; runbook-studio.md notes it. Service worker v46.
+
+## 17 Dec 2026 ~16:30 IST: Ref 45 studied (directed-phoenix explainer)
+- Owner upload 17 Dec 15:19 (no note). refs-study runs 50025338858 (lab, our 78-hyphens beside it) and 50026059213 (strips/seqs). review/refs/ref-45/motion-read.md; RS-45-1..8 in references.md; storyboard-first rule 10 `Direction:` line per beat (movement / light / camera / sound); critic question 59; todo MISSING SC.split, PA.follow, PB.spine for the kit thread.
+- Client findings doc: Claude Doc "Reference 45 study: the directed phoenix reel" (https://claude.ai/artifact/HSudZRMb5jRnJQ8S9TLKc1). Limits: audio not heard, 19-22 s strip dropped by the log, views not shown.

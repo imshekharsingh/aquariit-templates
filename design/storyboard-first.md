@@ -61,3 +61,7 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    what it does in THIS story, line `Kit pieces:` (e.g. "K1 scene light: the menu is the light, the code card and chips catch it; waves on the cut and
    the flip"). The critic fails a board without it. The scene starts from the starter head, so every required piece is ON; npm run check fails a new
    scene that lacks one. A piece that looks wrong is fixed in the kit (ground rules 8), never switched off.
+10. DIRECTION PER BEAT (Ref 45 study, 17 Dec 2026; design/references.md RS-45-2; review/refs/ref-45/motion-read.md). Each beat of the board carries
+   one line `Direction:` with four parts, decided before any code: movement (the ease, and the anticipation or follow-through where a thing starts or
+   stops), light (the ONE brightest spot, on what the voice names), camera (still unless the beat needs a move), sound (the one cue that gives the
+   beat weight). The critic checks it on the board and again in the draft (critic.md question 59).

@@ -151,6 +151,11 @@ Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Resu
 
 - 12 Dec 2026 (builder web 68-enterkey): kit bug in scripts/kit/look.js line 187: `PL.travel` ignores a `{ x, y }` `from` because `else if (src && src.x != null) { ... }` sits at the end of a `//` comment on the same line, so it never runs and the part reports "no source on screen". Workaround in 68-enterkey: `from` an invisible element. Fix needs the kit and its inlined copies (kit-inline.mjs); not a tooling job today (owner chat).
 
+- 2026-12-17 (dated, Ref 45 study, review/refs/ref-45/motion-read.md), MISSING kit pieces for the kit thread (ask the client first if over ~$5):
+  #1 `SC.split(heroA, heroB, at, o)`: one hero shown as two states side by side, divided by a bright 2-3 px vertical light line (glow), tags per half; the line can sweep to reveal the fixed state; usable at frame 0 (RS-45-1).
+  #2 `PA.follow(parts, at, o)`: after the parent stops at `at`, each attached part keeps its motion and settles on a damped spring over 1.5-2 s, 1-2 f stagger, amplitude ~3-6 % of the part size (RS-45-3).
+  #3 `PB.spine(steps, o)`: a small persistent step tracker (3-4 labelled tracks or dots) in a free band, the current step brightens on its beat, can grow to full frame as the summary (RS-45-6).
+
 - 2026-12-16 (dated, Ref 44 study, review/refs/ref-44/motion-read.md), MISSING kit pieces for the next kit session (ask the client first if over ~$5):
   #1 PA.react option `tilt`: a rotate kick (~4 deg) that settles in 0.5 s on a spring, for a part that just became solid (RS-44-1).
   #2 PB.plan kind `undeal`: parts leave in REVERSE reading order, 2 f apart, each sinking ~12 px and fading in 6 f (RS-44-2; Ref 44 5.17-5.40 s).
