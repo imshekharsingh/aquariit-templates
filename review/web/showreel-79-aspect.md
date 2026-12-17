@@ -92,4 +92,15 @@ FIX (3 items):
 3. 10.83-10.90 s the "height: ?" pill and dashed box squash to ~0.25 height: fade them out at full height like the code rows (never scale text under .6) -> Motion designer
 CRITIC: NOT READY (draft #4): 37/50 under 40; all four round-2 fixes in or partly in; LOCKED 3 of 4.
 HAND-OFF (critic, 17 Dec): draft #4 graded 37/50 NOT READY (round 3), 3 fixes (Motion designer 3, Art director 1 shared); sound not heard; nothing committed.
-PREFLIGHT-ALL: PASS 39bea974 (showreel-79-aspect, 103 s)
+
+## DRAFT REVIEW (critic, round 4, 17 Dec, draft #5: run 49985498894 on claude/web-79-round3b; judged on the local silent film 540x960 at 4 fps + 10 fps motion diff + 15 fps full-size strip 14.0-14.6, and full-size 2x seeks of the scene at 2.5-3.85 (every 0.05), 7.0, 7.8, 8.5, 9.5, 10.2-10.97 (every frame), 12.0, 12.5, 14.0-15.4 s; CI MP4 not downloadable here; no builder hand-off line for draft #5 in this file, only PREFLIGHT-ALL 39bea974; first voice line now "You tap Add to cart, and the whole page jumps.")
+CLIENT NOTES: 0 of 0 hold (draft #5; no client reaction in CLIENT yet)
+ROUND-3 FIXES: 2 (grain on the stepped-back card) LANDED: #cdim overlay .42, card filter none, clean navy glass and text 7.8-12.5 s, no hatch; 3 ("height: ?" squash) LANDED: pill and dashed box fade 1 -> 0 at full height 10.22-10.37 s (pill 154x50-52 css every frame); 1 ("jumps" drop) PARTLY: the whole card now drops 25 css (top 183 -> 208) at 3.05-3.10 s with a bounce to 174 and the rewind, word "jumps." coral on it; reads as a jolt, still short of the ~40-45 css asked
+DRAFT REVIEW (critic, 17 Dec): GRADE: STORY 8, LOOK 8, MOTION 7, SOUND 7 (NOT HEARD: provisional, silent film), CLARITY 8 = 38/50 (wrong tap 0.45, zoom sheet 1.2-2.4, jolt 3.1, ruler 0 -> 252 px 4.5-7.4, clean dimmed card + fitted code window 7.8-13.3, 4 / 3 arc 13.6-14.3, reload into the 4:3 box, Moved 0 px + Added 18.7-19.3, take-away 19.5; calmest run 10.8-12.3 s (~1.3 s, under 1.5); vs its card); PREMIUM 7/8/7 /10; REF PATTERNS: none named on the card; KIT PL ground, grade, word captions on screen; PB open @0, deal (take-away) on screen; LOCKED: 3 of 4 hold ("text 36 px+" fails 14.33-14.47 s on the reload fold)
+What keeps it from 40: MOTION at 7 (the reload fold squashes text, the jolt is 25 css) and sound not yet heard.
+FIX (2 items):
+1. 14.33-14.47 s (film time) the reload fold tips the card flat: "Add to cart" and "Kestrel" squash to ~0.15 height for 2 frames (also in draft #4, missed by me in round 3): reload at full height (rows flip or crossfade into the dashed 4:3 box, never scale text under .6) -> Motion designer
+2. 3.05-3.15 s the jolt drops the card 25 css: deepen to ~40 css (top 183 -> ~223) keeping the bounce and rewind -> Motion designer
+CRITIC: NOT READY (draft #5): 38/50 under 40; round-3 notes 2 and 3 landed, 1 partly; LOCKED 3 of 4.
+HAND-OFF (critic, 17 Dec): draft #5 graded 38/50 NOT READY (round 4), 2 fixes (Motion designer 2); sound not heard; nothing committed.
+PREFLIGHT-ALL: PASS 1a24fc20 (showreel-79-aspect, 103 s)
