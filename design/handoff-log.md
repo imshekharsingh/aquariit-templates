@@ -4134,3 +4134,4 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - Numbers (Instagram collect run 49950183356): ALARM + ESCALATE web (median 555, 78-hyphens 239 at 11 h, skip 59 %) and tech (median 130; no tech post since 12 Dec, so the escalation is already answered by the news-topic layers format: outage reel posts today). Turns Out: no alarm; winners 1,100-1,300 at skip 30-40 %, losers ~130 at skip 54-63 %.
 - grade-ledger "Reach after posting": 75 72 h, 76 24 h, new 78 row.
 - storyboard-first.md rule 7 (open-items 63: Roles line + Code acts line, critic fails the board without them) and rule 8 (hook words: you + action + wrong result, no jargon before 3 s). todo P1: PB.codeAct kit piece (ask first, ~$4-6).
+- 17 Dec 09:42 IST: client posted the outage reel on @techin20sec (Post now, early instead of 14:00); open-items 62 closed. 24 h / 72 h reach go to the grade ledger via the daily audit (grade 38/50, draft #3).
