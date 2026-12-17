@@ -21,7 +21,7 @@ TIMING (Voice check run 49882845405, speed 0.9, every word heard): line | words 
 3 | 9 | 3.24
 4 | 9 | 2.80
 5 | 7 | 2.22
-SCRIPT: TIMED 17 Dec 2026 45 words, 18.0 s, 2.5 w/s overall (3.1 w/s while speaking), speed 0.9, voice.at 0.2 / 4.3 / 8.3 / 12.3 / 15.8, dur 19.4 s (Voice check 49882845405).
+SCRIPT: TIMED 17 Dec 2026 45 words, 17.4 s, 2.6 w/s overall, speed 0.8 (draft 22fbf5f8 at 0.9 had real pauses 1.76/1.44/1.30/1.34 s; slowed so lines fill them: projected pauses 1.13/1.12/1.05/0.98 s), voice.at 0.2 / 4.3 / 8.3 / 12.3 / 15.8, dur 19.4 s (Voice check 49882845405, draft run 49978078882).
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -54,4 +54,4 @@ CURRENT DRAFT: none yet
 19. Journey: PASS: engine design, one live artboard changed in place (no scene journey)
 20. Depth: PASS: engine design: doors back layer, plate, symbol disc and pencil front layer
 PREMIUM: animation 8/10 (t 6.9 the triangles turn), cleanliness 8/10 (t 1.5 OPEN pencilled), premium 8/10 (t 16.3 doors bounce open) (builder)
-PREFLIGHT-ALL: PASS 97dd4cf6 (showreel-c3-lift-buttons, 64 s)
+PREFLIGHT-ALL: PASS 51d32f28 (showreel-c3-lift-buttons, 64 s)
