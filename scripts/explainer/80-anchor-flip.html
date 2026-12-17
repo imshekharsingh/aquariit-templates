@@ -74,7 +74,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 /* 17 Dec (client: "not much happening", "code is a flat thing lying there", "side elements do the same job"): actors with jobs */
 #feed{left:0;top:0;width:540px;height:960px;pointer-events:none}
-.fd{position:absolute;width:380px;height:250px;border-radius:30px;filter:blur(3px);opacity:.5;background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.fd{position:absolute;width:380px;height:250px;border-radius:30px;filter:blur(3px) saturate(.7);opacity:.5;background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .fd i{position:absolute;left:18px;top:56px;right:18px;bottom:22px;border-radius:18px;background:linear-gradient(180deg,#3a2a62,#a8507c 60%,#e8a676)}
 .fd b{position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:13px;background:#a993e0}
 .tag{z-index:24;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:18px;line-height:30px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35),0 8px 16px rgba(0,0,0,.45)}
@@ -2477,7 +2477,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     C: { fx: '242,180,59', fx2: '247,204,110', bad: '232,96,122', fix: '#f2b43b', alert: '#e8607a' } }[LKG] || {};   // C: spruce and saffron (last approved Turns Out look)
   var FX = LOOKS.fx, FX2 = LOOKS.fx2, BAD = LOOKS.bad;
   var ALERT = LOOKS.alert, MINT = LOOKS.fix, INK = '#f6ece0';
-  var st = $('st'), V, A = {}, DUR = 25.0, T;
+  var st = $('st'), V, A = {}, DUR = 24.0, T;
   // menu geometry (screen css px): the dots' right edge x 302 / left edge 250; menu 180 x 172 from y 328; window right edge 390
   var MX = 302, MXL = 250, MY = 328, MW = 180, MH = 172, EDGE = 390;
   var TL0 = [[412, 248, '#f4d27a,#d29c48', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#ffffff"/>'],
