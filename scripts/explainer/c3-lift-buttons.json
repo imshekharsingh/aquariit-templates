@@ -19,10 +19,10 @@
   "gap": 1.0,
   "at": [
    0.2,
-   3.8,
+   3.7,
    7.5,
-   11.6,
-   15.0
+   11.5,
+   14.95
   ]
  },
  "qa": {
@@ -102,6 +102,16 @@
    ]
   ],
   "textclear_ok": [
+   [
+    18.2,
+    18.6,
+    "capture artefact: same empty bottom-left plate corner (x 82-96, y 1364-1378) as the labels fade out for the loop; checked on the 18.3 s still, no text there"
+   ],
+   [
+    14.2,
+    14.8,
+    "capture artefact: the only flagged spot is the plate's empty bottom-left corner (x 94-108, y 1392-1406) as the pencilled OPEN turns teal; checked on stills at 14.3/14.7 s, no text touches anything there"
+   ],
    [
     8.1,
     10.0,
