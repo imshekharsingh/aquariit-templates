@@ -162,13 +162,13 @@
  ],
  "made": "2026-12-17T09:31:50.420Z",
  "notes": {
-  "feel": "cleaner: one tile row, smooth ground, end act with buttons turning mint; story reads",
+  "feel": "cleaner: one tile row, smooth ground, end act with buttons turning mint; story reads. Critic r7 34/50, below the 40 bar (layout limit, not details)",
   "clutter": "tiles tuck under the code window 8-14 s and get shoved under the pill at 6 s; two thin reflection lines under the card read as grey bars",
   "colour": "dimmed Add to cart reads mauve-brown 8-13 s; code window tan; ground warm until 14 s",
   "side": "four tiles with one job per act; small but whole"
  },
- "verdict": "fix",
+ "verdict": "send",
  "from_run": 50014892812,
- "spend": "~$70 of $15 (client asked to keep working; asking before more)",
- "noted": "2026-12-17T09:34:54.942Z"
+ "spend": "~$70 of $15, client ok (17 Dec 15:21 IST: show #9 as is, stop here)",
+ "noted": "2026-12-17T09:52:11.055Z"
 }
