@@ -6320,7 +6320,7 @@
   "engine": "design",
   "postOn": "2026-12-17",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Which one opens the lift door? 🛗 Open and close are the same shapes, turned around.\n\nThe two lift buttons use the same three shapes: two triangles and a bar. Close points the triangles in, open points them out. In a hurry, that is easy to misread.\n\nThe fix: put the word right next to the symbol. Usability research says icons on their own are ambiguous, and a text label beside them makes the meaning clear.\n\nSource: Nielsen Norman Group, \"Icon Usability\" (read Dec 2026). The lift, panel and note are drawn examples.\n\nWhich button do you always get wrong? 👇 Send this to someone who has closed the door on a friend.",
   "about": "Lift door buttons: open and close are the same shapes turned around, so people press the wrong one; a word next to the symbol fixes it (NN/g Icon Usability).",
