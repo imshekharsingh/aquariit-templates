@@ -14,9 +14,9 @@ DO NOT SAY: that it is the law everywhere; anything about children or wheelchair
 SCOUT: DONE 17 Dec
 
 ## SCRIPT
-SCRIPT: You walked straight into a glass door. / It's not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
+SCRIPT: You walked straight into a glass door. / No, it's not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
 TIMING (Voice check sample run 50106034905, speed 0.85, every word heard; "wear" heard as "were", so "carry"): spans 2.28 / 3.80 (lines 2+3) / 3.12 / 5.06 / 2.42 s.
-SCRIPT: TIMED 17 Dec 2026 48 words, 19.2 s, 2.5 w/s overall, speed 0.85 (spans from Voice check 50106034905: 2.28 / 3.80 lines 2+3 / 3.12 / 5.06 / 2.42 s), voice.at 0.2 / 3.0 / 4.75 / 7.55 / 11.3 / 17.0, dur 20.6 s (16 Dec rules: 20-25 s allowed).
+SCRIPT: TIMED 17 Dec 2026 49 words, 19.5 s, 2.5 w/s overall (draft 50121163736: "It's not your fault." 4.26 w/s, a short line must stay under 4.0: now "No, it's not your fault.", later lines +0.3 s), speed 0.85 (spans from Voice check 50106034905: 2.28 / 3.80 lines 2+3 / 3.12 / 5.06 / 2.42 s), voice.at 0.2 / 3.0 / 5.05 / 7.85 / 11.6 / 17.3, dur 20.6 s (16 Dec rules: 20-25 s allowed).
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -51,4 +51,4 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: engine design: bakery back layer (blurred), the door, the cup and pencil front layer
 PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
 
-PREFLIGHT-ALL: PASS cb1a0bea (showreel-c3-glass-door, 85 s)
+PREFLIGHT-ALL: PASS fc07e391 (showreel-c3-glass-door, 83 s)
