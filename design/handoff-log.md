@@ -4162,3 +4162,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~12:30 IST: Waiting on you shows only active reels
 - Client screenshot: 9 stale rows (posted, dropped, old reels, a draft superseded by a new look board). Cause: since 16 Dec ungraded drafts count as waiting, and the list never checked whether a reel was still active. Now a row needs an active reel (not posted, post day today or later, or no date and under 48 h), the newest open step only, and a draft older than the reel's newest look board drops out. Short readable names plus the post day.
+
+## 17 Dec 2026 ~12:35 IST: clip answers said in chat; draft numbers
+- POST /api/looks/clip-answer (STAGE_KEY) + `look-board.mjs clip-answer` + workflow cmd=clip-answer: a Good / Not yet on a 5 s clip said in chat is recorded in the app.
+- "Cart reel draft #6 not in the app" was a numbering mismatch, not a missing upload: the app numbers only PASS runs (79-aspect PASS runs 49897928753, 49985498894, 49987822607 = app #2-#4; the 05:02 UTC run failed PACE). studio-draft-check skill: always use the app's number from the run line.
