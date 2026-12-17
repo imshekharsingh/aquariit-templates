@@ -229,7 +229,25 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
   for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
     for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!sc.includes('/*kitsound:begin*/')) continue;
       for (const k of KU.required) { if ((KU.before[k.id] || []).includes(f)) continue;
-        if (!sc.includes(k.block) || !sc.includes(k.install)) err(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/kit-upgrades.md)`); } } } }
+        if (!sc.includes(k.block) || !sc.includes(k.install) || (k.call && !sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, '').includes(k.call))) err(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install}${k.call ? ' and a ' + k.call + '...) call' : ''} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/kit-upgrades.md)`); } } } }
+
+// 5d. colour design per reel (client 17 Dec 2026 on 80-anchor-flip: "Hero object colour grading should be done better, it gives same feel across all
+// our reels"; scripts/kit/colour.js, design/kit-upgrades.md K3): a scene that calls PC.use has its line in design/colour-ledger.json, and its hero and
+// ground are not both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground is its own family)
+{ const L = JSON.parse(readFileSync(join(root, 'design/colour-ledger.json'), 'utf8'));
+  const hsb = (h) => { if (!h) return null; const n = parseInt(String(h).replace('#', ''), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => v / 255), mx = Math.max(...c), mn = Math.min(...c), d = mx - mn;
+    let H = 0; if (d) H = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; return [(H * 60 + 360) % 360, mx ? d / mx : 0, mx]; };
+  const fam = (h) => { const x = hsb(h); return !x ? null : x[2] > .6 && x[1] < .25 ? 'light' : x[1] < .18 ? 'grey' : x[0]; };
+  const near = (a, b) => a == null || b == null ? a === b : typeof a === 'string' || typeof b === 'string' ? a === b : Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) <= 30;
+  const heroNear = (a, b) => { const x = hsb(a), y = hsb(b); if (!x || !y) return true; return near(x[1] < .18 ? 'grey' : x[0], y[1] < .18 ? 'grey' : y[0]); };
+  const KUc = JSON.parse(readFileSync(join(root, 'design/kit-upgrades.json'), 'utf8'));
+  for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
+    for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!/\bPC\.use\(/.test(sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, ''))) continue;
+      let ch = null, i = -1; for (const c of ['web', 'tech', 'c3']) { const k = (L[c] || []).findIndex((e) => e.scene === f); if (k >= 0) { ch = c; i = k; } }
+      if (!ch) { err(`${d}/${f}: calls PC.use but has no line in design/colour-ledger.json (scene, set, hero, ground): add it (design/kit-upgrades.md K3)`); continue; }
+      const me = L[ch][i];
+      for (const prev of L[ch].slice(Math.max(0, i - 3), i)) if (heroNear(me.hero, prev.hero) && near(fam(me.ground), fam(prev.ground)))
+        err(`${d}/${f}: colour design "${me.set}" (hero ${me.hero}, ground ${me.ground}) repeats ${prev.scene} (hero ${prev.hero}, ground ${prev.ground}) from the channel's last 3 reels: pick another set or PC.golden main (client 17 Dec: "same feel across all our reels")`); } } }
 
 // 6. every ffmpeg command that writes a delivered MP4 puts the moov atom first (owner, 6 Nov 2026: reels were slow to start in the app because
 // the sound remux dropped +faststart). A command writes an MP4 when a *.mp4 argument is not an input (-i), or when it encodes AAC (the final mux).

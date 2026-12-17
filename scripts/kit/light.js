@@ -23,10 +23,16 @@
 //   PX.pulse(at, from)     an extra wave at time at, from an element (default the hero)
 //   PX.cast(els)           add objects to the cast (auto-discovery misses SVG shapes and images: wrap them, or add their box here)
 //   PX.report()            { hero, cast, waves, skipped } (also window.PX_REPORT); PX.problems() merges into window.PK_PROBLEMS
+//   PX.sizes({ dur, step }) SIZE ORDER (client 17 Dec on 80-anchor-flip: "background objects are almost same size as hero object which pulls away
+//                            better visual experience"): seeks the reel every step (.25 s) and returns every cast object that, while visible, reaches
+//                            more than OPT.size (.45) of the hero's on-screen area: [{ id, ratio, t }]. Top reels hold side objects at roughly a
+//                            quarter to a third of the hero (Ref 42 tiles under 3 % of the frame against a hero near 20 %). scripts/qa/kit-gate.mjs
+//                            runs it in every draft (also window.PX_SIZES).
+// 17 Dec 12:40 IST: rest light .42 -> .55, wave .9 -> .95, ring 4 -> 5 px (client: edge polish "doesn't feel like it" at phone size).
 // Off for one object: data-px="off". Off for the reel: PX.on({ off: true }) (ground rules 8: fix the piece instead, and say why on the direction card).
 var PX = (function(){
   var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
-  var OPT = { off: false, color: null, alpha: .42, flash: .9, speed: 1500, width: 4, reach: 720, gap: .7, ring: true };
+  var OPT = { off: false, color: null, alpha: .55, flash: .95, speed: 1500, width: 5, reach: 720, gap: .7, ring: true, size: .45 };
   var installed = false, HERO = null, ACCENT = null, FOLLOW = [], EXTRA = [], MANUAL = [], CAST = [], WAVES = [], NODES = [], RINGS = [], WARN = [], REPORT = null, KEYS = [], live = false;
   function frameW(){ return document.documentElement.clientWidth || 540; }
   function frameH(){ return document.documentElement.clientHeight || 960; }
@@ -53,7 +59,7 @@ var PX = (function(){
   function okEl(e){ if (!e || !e.parentElement || !(e instanceof HTMLElement) || SKIP[e.tagName.toUpperCase()]) return false;
     if (e.getAttribute('data-px') === 'off' || e.closest('[data-px=off]') || e.closest('[data-pl=world]') || e.closest('.pl-pill')) return false;
     // the kits' own drawing (rings, halos, sweeps, pills, rays, dither) is never cast: only the scene's objects catch the light
-    if (e.hasAttribute('data-pl') || e.hasAttribute('data-pk') || /(^|\s)(px|pl|pk|pb|ps|pa|pf|pt|sc)-/.test(e.getAttribute('class') || '')) return false;
+    if (e.hasAttribute('data-pl') || e.hasAttribute('data-pk') || /(^|\s)(px|pl|pk|pb|ps|pa|pf|pt|pc|sc)-/.test(e.getAttribute('class') || '')) return false;
     return true; }
   // sizes from layout (offsetWidth / offsetHeight), not the screen box: at publish most objects are still hidden or scaled to their entrance pose
   function boxOf(e){ return { w: e.offsetWidth || 0, h: e.offsetHeight || 0 }; }
@@ -131,6 +137,16 @@ var PX = (function(){
   function pulse(at, from){ EXTRA.push({ at: at, from: from || null }); }
   function cast(els){ (els && els.length != null ? [].slice.call(els) : [els]).forEach(function(e){ if (e && MANUAL.indexOf(e) < 0) MANUAL.push(e); }); }
   function problems(){ return WARN.slice(); }
+  function vis(e){ var a = 1; for (var x = e; x && x.nodeType === 1; x = x.parentElement) { var st = getComputedStyle(x); if (st.display === 'none' || st.visibility === 'hidden') return 0; a *= parseFloat(st.opacity); if (!(a > 0)) return 0; } return a; }
+  function idOf(e){ return e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''); }
+  function sizes(o){ o = o || {}; var sk = window.seek || window.render; if (!sk || !live || !HERO) return [];
+    var dur = o.dur || window.DUR || window.DURATION || 15, step = o.step || .25, back = window.PK_T == null ? 0 : window.PK_T, FW = frameW(), FH = frameH(), worst = new Map();
+    var inF = function(r){ return Math.max(0, Math.min(r.right, FW) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, FH) - Math.max(r.top, 0)); };
+    try { for (var t = 0; t <= dur + 1e-6; t += step) { sk(+t.toFixed(3)); if (vis(HERO) < .3) continue; var ha = inF(HERO.getBoundingClientRect()); if (ha < 1) continue;
+      CAST.forEach(function(c){ if (vis(c.e) < .15) return; var a = inF(c.e.getBoundingClientRect()), q = a / ha, k = idOf(c.e), w = worst.get(k); if (!w || q > w.ratio) worst.set(k, { id: k, ratio: +q.toFixed(2), t: +t.toFixed(2) }); }); } }
+    finally { sk(back); }
+    return Array.from(worst.values()).filter(function(w){ return w.ratio > OPT.size; }).sort(function(a, b){ return b.ratio - a.ratio; }); }
+  window.PX_SIZES = sizes;
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PX_ON = true;
     var r0 = PK.reset; PK.reset = function(){ clear(); FOLLOW = []; EXTRA = []; MANUAL = []; KEYS = []; HERO = null; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ var r = p0.apply(this, arguments); try { build(); } catch (x) { WARN.push('PX build failed: ' + x.message); } return r; };
@@ -153,5 +169,5 @@ var PX = (function(){
         if (Array.isArray(K)) K.forEach(function(k){ if (k && k.at != null) KEYS.push(+k.at); }); else if (K) for (var w in K) if (K[w] != null && typeof K[w] !== 'object') KEYS.push(+K[w]);
         return c0.apply(this, arguments); }; PL.captions.__px = 1; } }
     window.PX_REPORT_FN = function(){ return REPORT; }; }
-  return { on: on, install: install, hero: hero, follow: follow, pulse: pulse, cast: cast, report: function(){ return REPORT; }, problems: problems, frame: frame, build: build };
+  return { on: on, install: install, hero: hero, follow: follow, pulse: pulse, cast: cast, report: function(){ return REPORT; }, problems: problems, frame: frame, build: build, sizes: sizes };
 })();
