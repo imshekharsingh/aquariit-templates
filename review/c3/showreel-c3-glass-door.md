@@ -51,4 +51,4 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: engine design: bakery back layer (blurred), the door, the cup and pencil front layer
 PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
 
-PREFLIGHT-ALL: PASS fc07e391 (showreel-c3-glass-door, 83 s)
+PREFLIGHT-ALL: PASS 668df416 (showreel-c3-glass-door, 74 s)

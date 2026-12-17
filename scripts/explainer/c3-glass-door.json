@@ -77,7 +77,7 @@
     "#f1e6d2",
     "#a8823c"
    ],
-   "alert": "#cf3b25",
+   "alert": "#c4452f",
    "ink": [
     "#17150F",
     "#ffffff",
@@ -95,9 +95,10 @@
     "sides": [
      "left",
      "right",
-     "top"
+     "top",
+     "bottom"
     ],
-    "why": "the camera leans in on the smudge: the door frame and the bakery behind the glass run past the frame"
+    "why": "the camera leans in on the smudge: the door frame, the bakery behind the glass and the counter with the cup run past the frame"
    },
    {
     "from": 10.8,
