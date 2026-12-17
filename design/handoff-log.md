@@ -4257,3 +4257,6 @@ Draft #3 critic 35/50. Fixed in the scene: two menu "tries" at the edge fill 12-
 
 ## 17 Dec 2026 ~22:20 IST: reel cap $20 on every channel
 - Client (Turns Out thread, 22:17 IST): "Keep $20 for all the reels". CLAUDE.md and runbook-studio.md now say $20 per reel on web, Tech and Turns Out; it overrides the $15 / $10 written in the nightly task prompts (which sessions can't edit).
+
+## 17 Dec ~23:55 IST: web 80-anchor-flip rendered and unhidden for Fri 18 Dec 14:00
+Client tapped Good on draft #4 (33/50) in the app. draft.md transcribed from Draft run 50063233598 (PASS 900e70d5), review gate PASS (#3873). Render run 50110473575 (parts 2): OQA LOUD -14.0 LUFS / -2.9 dBTP, OUTPUT QA PASS, issue #3879. Item 13 written, captions hidden false, comment question added ("Has a menu ever opened half off your screen?"). Spend ~$40-44 against the cap (client approved each round). Lessons: poll look-board status after every draft card (I missed his Good for ~2 h); never paste a `//` comment mid-line (it hit this scene twice).

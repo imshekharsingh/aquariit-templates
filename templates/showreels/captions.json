@@ -6295,8 +6295,8 @@
   "channel": "web",
   "postOn": "2026-12-18",
   "postAt": "14:00",
-  "hidden": true,
-  "caption": "Menu cut off at the edge of your screen? CSS anchor positioning flips it to the side with room. 📱\n\nA menu that always opens to the right gets sliced when its button sits near the edge.\n\nTie the menu to its button and give it one fallback:\n\n.dots { anchor-name: --dots; }\n.menu {\n  position: fixed;\n  position-anchor: --dots;\n  position-area: bottom right;\n  position-try-fallbacks: flip-inline;\n}\n\nNo room on the right? It opens on the left.\n\nMDN: position-try-fallbacks gives an anchor-positioned element fallback positions; flip-inline mirrors it to the other side of its anchor. Baseline 2026.\n\nSend this to a front-end friend.",
+  "hidden": false,
+  "caption": "Menu cut off at the edge of your screen? CSS anchor positioning flips it to the side with room. 📱\n\nA menu that always opens to the right gets sliced when its button sits near the edge.\n\nTie the menu to its button and give it one fallback:\n\n.dots { anchor-name: --dots; }\n.menu {\n  position: fixed;\n  position-anchor: --dots;\n  position-area: bottom right;\n  position-try-fallbacks: flip-inline;\n}\n\nNo room on the right? It opens on the left.\n\nMDN: position-try-fallbacks gives an anchor-positioned element fallback positions; flip-inline mirrors it to the other side of its anchor. Baseline 2026.\n\nHas a menu ever opened half off your screen?\n\nSend this to a front-end friend.",
   "aiLabel": false,
   "about": "CSS anchor positioning ties a menu to its button and position-try-fallbacks: flip-inline opens it on the side with room, so it is never cut off at the screen edge",
   "concept": "Ref 42 grammar: one glossy app window; the three-dots menu opens right and the window edge slices it, twice; code card rises, a mint tether ties menu to button, flip-inline rides in and the menu flips left, whole",
@@ -6325,7 +6325,17 @@
    "anchor-name position-anchor"
   ],
   "palette": "black",
-  "style": "bouncy"
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glossy app window whose three-dots menu is sliced by the window edge, then flips to the side with room",
+   "hookType": "claim",
+   "lengthS": 24.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  },
  "showreel-c3-lift-buttons": {
   "channel": "c3",
