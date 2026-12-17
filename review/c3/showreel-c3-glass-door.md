@@ -54,3 +54,5 @@ PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the 
 PREFLIGHT-ALL: PASS 61adebde (showreel-c3-glass-door, 70 s)
 
 DRAFT REVIEW 17 Dec 2026 (draft run 50130365579, PASS 668df416): critic 29/50 NOT READY (end ghosting + cream doorway, vanish not real 5.5-7.2 s, tags do not fly from the tape, tape taller than the door, hits +8.3 dB, half-dot leaves, pill touches handle, caption ", where your eyes are" not in ADK s7). Held from the client; asked: one fix round over the cap or skip Fri 18 Dec.
+
+DRAFT REVIEW 2, 18 Dec 2026 (draft run 50150823496, PASS 61adebde, after the fix round): critic 33/50 NOT READY (caption pill clipped by a hard edge ~17.4-18.3 s, hits still +8 dB, sign/handle flat on the door swing, grey frame ghost in the vanish, pill touches handle 5.8-6.4 s, one-frame flickers, pencil over OPEN 12 s, tape case alone ~17 s, hook says 'the glass' / lower band is dashes while the voice says dots). Held from the client.
