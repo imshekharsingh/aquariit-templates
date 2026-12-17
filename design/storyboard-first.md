@@ -28,7 +28,7 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    checks pass, and BEFORE the first draft run, the builder puts THREE SILENT SAMPLE VIDEOS in the app (client 16 Dec 22:48 IST: "samples are much
    more helpful, not the stills"): the same scene in 3 genuinely different directions (world and colour, not three shades of one idea), labelled
    A/B/C with one line each and the studio's pick. One of the three is always the client's last approved look (the safe option).
-   Each sample: the whole reel or at least 0-12 s, 30 fps, 540x960, no sound (frames stepped with seek(t), ffmpeg), ~10 min, ~$1-3 for all three.
+   Each sample: the whole reel or at least 0-12 s, 30 fps, 1080x1920 (FULL size since 17 Dec: half-size samples hid the faults the client saw; crf 23 keeps it under 15 MB), no sound (frames stepped with seek(t), ffmpeg), ~10 min, ~$1-3 for all three.
    The client picks (he judges visuals; sound stays the studio's call). Then the draft. Nightly builds stop at the samples and wait for the pick;
    no draft is run on an unpicked look. Vary the WORLD across reels (dark stage, real scene, daylight studio, full-bleed UI, macro), not only hue.
    Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
@@ -37,6 +37,8 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    /mnt/project-files/aspect-reel/world-*.mp4. App step: node scripts/look-board.mjs (thread "Add look-board step to the app").
    In the app: `node scripts/look-board.mjs board <spec.json>`: per look a "video" (the silent sample MP4, at most 15 MB) and an "img" (a still, the poster),
    exactly one "safe": true and the studio's "pick" (spec format in the script head). The client taps a look (optional note) or "None of these" (with a note).
+   FULL-SIZE LOOK FIRST (ground rules 12): `node scripts/qa/fullsize.mjs shoot <sample.mp4> <reel> b<n>-<A|B|C>` per sample, open every frame, `note ... --verdict send`,
+   commit the records; `look-board.mjs board` and `clip` refuse any sample without one.
    `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)
    Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run the command through the "Look board" workflow
    (.github/workflows/look-board.yml, dispatch with gh api; cmd board|clip|status, arg as above, files_ref for an unmerged branch). The result is in the run log.

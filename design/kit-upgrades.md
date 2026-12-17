@@ -72,4 +72,6 @@ After K10 the audit re-studies the market (section 1 sources + new ones) and re-
 A kit piece that misbehaves in a reel is fixed in the kit and put back (ground rules 8), never switched off to pass.
 
 ## 6. Log
+- 17 Dec 2026 ~12:15 IST: critic "First look" (full-size and phone-size whole-frame pass before any score: clutter, ghosting, ground rings, colour clash, noise, first feel; any yes keeps a draft under 40), from cart-button #6 (38/50 by the critic, visually bad to the client). Starter head: PB.world only with a job on the board, at most 8 quiet pieces; side objects = the 2-4 named cast pieces. K3 cast roles builds on this.
 - 17 Dec 2026: study (section 1-2), list (section 3), tools (section 4); K1 scene light and K2 code that acts shipped and required for new scenes; ground rules 9 and 11, critic "Market cap".
+- 17 Dec ~12:45 IST: full-size look gate (ground rules 12, scripts/qa/fullsize.mjs) and design/studio-gaps.md; the earlier same-day starter note that cut the world down was wrong (it reversed the client's direction) and now reads: keep the living world, fix its execution.

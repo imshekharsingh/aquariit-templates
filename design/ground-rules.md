@@ -96,3 +96,16 @@ brief or review note that conflicts with them is changed, not followed.
 - So every layer of the grade is capped by a side-by-side with two outside top pieces (design/critic.md "Market cap"). Our own checks can lower a
   score, never raise it past what the market comparison allows. This adds to the 13 Dec layered grade (the card score stays); it replaces only its
   sentence that a reference is never the yardstick of a number.
+
+## 12. Full-size look before the client, and lessons never reverse his direction (client, 17 Dec 2026)
+- Client, 17 Dec: "Do you not look at the full-size frames before giving it for my review? If you're not doing that, it's already a biggest gap." and
+  "the idea is to have a world working around it, but now you're saying that you will take it out."
+- a) Nothing reaches the client (look-board sample, 5 s clip, draft) until its builder has opened full-size frames of THAT exact file, one per second plus
+  every key moment, at 1080 x 1920, and written in plain words what it saw: overall feel, clutter, colour harmony, side-element quality, spend so far.
+  Tool and gate: `scripts/qa/fullsize.mjs` (shoot -> look -> note --verdict send). `scripts/draft-upload.mjs` and `scripts/look-board.mjs` (board, clip)
+  refuse a file without that record, a re-rendered file needs a new one, and a spend over the cap needs the client's yes first. The critic opens the
+  same sheet before any score (design/critic.md "First look"). A critic number never replaces the builder's own look. Test: scripts/qa/fullsize-test.mjs.
+- b) A lesson fixes execution; it never reverses a standing direction. Before writing any new rule, starter note or fix list item, check it against
+  design/client-direction.md. If it would take out something he asked for (the living world around the hero, video samples, references he rated high),
+  it is the wrong lesson: fix how that thing is done instead. His reaction is a reaction to the result, not a new rule to freeze (CLAUDE.md Brief).
+- c) A rule that is not a gate, a test or a runbook step with an owner is a wish. Every new rule says which of those three carries it.
