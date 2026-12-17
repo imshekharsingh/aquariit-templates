@@ -1,0 +1,155 @@
+{
+ "reel": "showreel-c3-glass-door",
+ "ch": "c3",
+ "tag": "b1-C",
+ "kind": "video",
+ "src": "gd-C.mp4",
+ "src_sha": "7087d56e0f998b0a641d52b7c7488873935919452d1de0725bc91f55cb3b6e29",
+ "dur": 19.2,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-glass-door/b1-C",
+ "sheet": "review/c3/showreel-c3-glass-door.fullsize-b1-C.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.4,
+   "file": "t004.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T15:59:15.274Z",
+ "notes": {
+  "feel": "Painted teal shopfront with a gold-lit bakery inside; most 'real street' of the three; bands in deep teal read strongly on the cream",
+  "clutter": "Clean; gold name and gold tags, dark frame; the sweep spills a little outside the door at 4-5 s (soft, reads as light)",
+  "colour": "Teal + gold + cream with vermilion only for the fault; gold tags and teal dots clearly apart",
+  "side": "Same roles as A; lid and steam read on the dark ground"
+ },
+ "verdict": "send",
+ "spend": "~$6 of $10",
+ "noted": "2026-12-17T15:59:41.959Z"
+}
