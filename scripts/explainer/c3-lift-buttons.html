@@ -15,12 +15,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#d9d4ca;font-famil
 #st{position:absolute;inset:0;overflow:hidden;background:#d9d4ca}
 #cam{position:absolute;inset:0;transform-origin:50% 52%}
 .a{position:absolute;will-change:transform}
-#lobby{position:absolute;left:0;top:0;width:540px;height:960px;background:radial-gradient(60% 45% at 50% 46%,#ffffff 0%,#f4f1ea 40%,#d9d4ca 100%)}
+#lobby{position:absolute;left:0;top:0;width:540px;height:960px;background:linear-gradient(90deg,#3e362e 0%,#5a5045 40%,#6f6456 50%,#5a5045 60%,#3e362e 100%)}
 #doors{position:absolute;left:0;top:0;width:540px;height:960px}
 .door{position:absolute;top:0;height:872px;width:300px;filter:blur(3px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.03) 1px 3px),linear-gradient(90deg,#c9c3b8 0%,#dcd7cd 38%,#e6e2d9 52%,#d6d0c5 70%,#c2bcb0 100%)}
-#dl{left:-30px;box-shadow:inset -2px 0 0 rgba(60,50,40,.25)}#dr{left:270px;box-shadow:inset 2px 0 0 rgba(60,50,40,.25)}
-#seam{position:absolute;left:258px;top:0;width:24px;height:872px;overflow:hidden;opacity:0}
-#seam i{position:absolute;left:0;top:0;width:24px;height:90px;background:linear-gradient(180deg,rgba(40,32,24,0),rgba(40,32,24,.55),rgba(40,32,24,0));filter:blur(1.5px)}
+#dl{left:-30px;box-shadow:inset -2px 0 0 rgba(60,50,40,.35),6px 0 8px rgba(30,22,15,.45)}#dr{left:270px;box-shadow:inset 2px 0 0 rgba(60,50,40,.35),-6px 0 8px rgba(30,22,15,.45)}
+#seam{position:absolute;left:267px;top:0;width:6px;height:872px;overflow:hidden;opacity:0}
+#seam i{position:absolute;left:0;top:0;width:6px;height:80px;background:linear-gradient(180deg,rgba(255,250,240,0),rgba(255,250,240,.9),rgba(255,250,240,0))}
 .jamb{position:absolute;top:0;width:26px;height:872px;background:linear-gradient(90deg,#a9a397,#b9b3a7);filter:blur(1.5px)}
 #jambL{left:0}#jambR{right:0;transform:scaleX(-1)}
 #pool{position:absolute;left:70px;top:820px;width:400px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,240,.7),rgba(255,250,240,0));filter:blur(6px)}
@@ -48,15 +48,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#d9d4ca;font-famil
 .lab{position:absolute;top:258px;width:170px;text-align:center;font:700 54px/56px 'Caveat'}
 #lO{left:20px;color:#1f8a74}#lC{left:210px;color:#e9e2d4;font-size:44px}
 #ring,#ul{position:absolute;left:0;top:0;overflow:visible}
-#hook{left:0;top:134px;width:540px;text-align:center;font-family:'Instrument Serif';color:#17150F;z-index:40;transform-origin:50% 0}
+#hook{left:46px;top:128px;width:448px;text-align:center;background:#ffffff;border-radius:28px;padding:8px 0 2px;box-shadow:0 12px 28px rgba(40,30,20,.22);font-family:'Instrument Serif';color:#17150F;z-index:40;transform-origin:50% 0}
 #h1{font-size:50px;line-height:54px}
-#h2{font-size:50px;line-height:118px;white-space:nowrap}
-#pill{display:inline-block;background:#ffffff;border-radius:24px;padding:0 20px 0 14px;margin-right:12px;line-height:112px;height:112px;vertical-align:middle;box-shadow:0 8px 22px rgba(60,40,20,.22)}
+#h2{font-size:50px;line-height:104px;white-space:nowrap}
+#pill{display:inline-block;background:transparent;padding:0 14px 0 6px;margin-right:4px;line-height:104px;height:104px;vertical-align:middle}
 #pill em{font-size:92px;color:#c44b36;font-style:italic;position:relative;top:-10px}
-#pencil{left:0;top:0;width:34px;height:300px;transform-origin:17px 0;z-index:30}
+#pencil{left:0;top:0;width:34px;height:300px;transform-origin:17px 0;z-index:30;filter:drop-shadow(5px 7px 4px rgba(30,22,15,.38))}
 #bigDisc{left:120px;top:349px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0 60%,#0e0e0e 66%,#8d9196 67%,#f1f2f4 71%,#a3a7ac 76%,#5d6166 79%,#c8cbcf 80%,rgba(0,0,0,0) 81%);box-shadow:0 30px 60px rgba(40,30,20,.4)}
 #bigC{left:150px;top:427px;width:240px;height:144px;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,244,226,.6))}
-#note{left:336px;top:302px;width:132px;height:118px;transform-origin:50% 0;background:linear-gradient(170deg,#f6e7a6,#ecd88a);box-shadow:0 10px 18px rgba(40,30,20,.3),inset 0 -8px 12px rgba(150,120,40,.15);padding:20px 10px 0 14px;font:700 29px/30px 'Caveat';color:#2b2418;z-index:20}
+#note{left:336px;top:302px;width:132px;height:108px;transform-origin:50% 0;background:linear-gradient(170deg,#f6e7a6,#ecd88a);box-shadow:0 10px 18px rgba(40,30,20,.3),inset 0 -8px 12px rgba(150,120,40,.15);padding:16px 10px 0 14px;font:700 29px/29px 'Caveat';color:#2b2418;z-index:20}
 #note:before{content:'';position:absolute;left:34px;top:-12px;width:56px;height:22px;background:rgba(240,236,226,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 #subj{left:0;top:0;width:100px;height:100px;pointer-events:none}
 #ind{left:60px;top:196px;width:420px;height:66px;border-radius:16px;background:linear-gradient(180deg,#1d1a17,#0e0c0b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 24px rgba(40,30,20,.3)}
@@ -73,12 +73,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#d9d4ca;font-famil
 <div id="doors"><div class="door" id="dl"></div><div class="door" id="dr"></div></div>
 <div id="seam"><i></i><i></i><i></i></div>
 <div class="jamb" id="jambL"></div><div class="jamb" id="jambR"></div>
-<div id="sill"></div><div id="floor"></div><div id="vig"></div>
+<div id="lintel" style="position:absolute;left:0;top:0;width:540px;height:30px;background:linear-gradient(180deg,#b3ada1,#c9c3b8)"></div><div id="sill"></div><div id="floor"></div><div id="vig"></div>
 <div id="plateW" class="a">
  <div id="shadow"></div><div id="plate"></div><div id="psheen"><i id="ps1"></i></div>
  <div id="disp"><span id="dG">G</span><span id="dArr">▼</span></div>
  <div class="btn" id="bO"><div class="glow" id="gO"></div><div class="glow" id="gO2"></div><div id="rO"></div><div class="rip" id="rip2"></div><svg class="sym" viewBox="0 0 100 60"><path d="M8 30 L42 4 L42 56 Z"/><rect x="46" y="2" width="8" height="56" rx="2"/><path d="M92 30 L58 4 L58 56 Z"/></svg><div class="gloss"></div></div>
- <div class="btn" id="bC"><div class="glow" id="gC"></div><div class="rip" id="rip"></div><svg id="print" viewBox="0 0 52 62"><g fill="none" stroke="rgba(255,244,226,.18)" stroke-width="1.3"><ellipse cx="26" cy="31" rx="6" ry="8"/><ellipse cx="26" cy="31" rx="11" ry="14"/><ellipse cx="26" cy="32" rx="16" ry="20"/><ellipse cx="26" cy="33" rx="21" ry="26"/><path d="M8 20 Q26 4 44 20"/></g></svg><svg class="sym" id="sCh" viewBox="0 0 100 60"><path d="M42 30 L8 4 L8 56 Z"/><rect x="46" y="2" width="8" height="56" rx="2"/><path d="M58 30 L92 4 L92 56 Z"/></svg><div class="gloss"></div></div>
+ <div class="btn" id="bC"><div class="glow" id="gC"></div><div class="rip" id="rip"></div><svg id="print" viewBox="0 0 52 62"><g fill="none" stroke="rgba(255,244,226,.32)" stroke-width="1.4"><ellipse cx="26" cy="31" rx="6" ry="8"/><ellipse cx="26" cy="31" rx="11" ry="14"/><ellipse cx="26" cy="32" rx="16" ry="20"/><ellipse cx="26" cy="33" rx="21" ry="26"/><path d="M8 20 Q26 4 44 20"/></g></svg><svg class="sym" id="sCh" viewBox="0 0 100 60"><path d="M42 30 L8 4 L8 56 Z"/><rect x="46" y="2" width="8" height="56" rx="2"/><path d="M58 30 L92 4 L92 56 Z"/></svg><div class="gloss"></div></div>
  <div class="lab" id="lO">OPEN</div><div class="lab" id="lC">close</div>
  <svg id="ring" width="400" height="330" viewBox="0 0 400 330"><path id="ringP" filter="url(#graph)" d="M288 80 C350 74 396 116 392 174 C389 232 342 268 290 264 C236 261 196 224 199 168 C202 116 246 84 304 86 C356 90 384 128 383 160" fill="none" stroke="#c44b36" stroke-width="6" stroke-linecap="round"/></svg>
  <svg id="ul" width="400" height="330" viewBox="0 0 400 330"><path id="ulP" filter="url(#graph)" d="M52 318 C90 322 130 314 172 320" fill="none" stroke="#1f8a74" stroke-width="4" stroke-linecap="round"/></svg>
@@ -92,7 +92,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#d9d4ca;font-famil
 </svg>
 <svg id="pencil" class="a" viewBox="0 0 34 300" style="overflow:visible">
  <path d="M17 0 L4 40 H30 Z" fill="#e9c79c"/><path d="M17 0 L12 15 H22 Z" fill="#3a332c"/>
- <rect x="4" y="40" width="26" height="230" fill="#17150F"/><rect x="4" y="40" width="9" height="230" fill="#3a352e"/>
+ <rect x="4" y="40" width="26" height="230" fill="#17150F"/><rect x="4" y="40" width="9" height="230" fill="#3a352e"/><rect x="15" y="40" width="3" height="230" fill="#5b544a"/>
  <rect x="4" y="262" width="26" height="22" fill="#bfc3c8"/><rect x="4" y="282" width="26" height="18" rx="5" fill="#e8a39a"/>
 </svg>
 <div id="ind" class="a"><b style="left:16px">G</b><b style="left:92px">1</b><b style="left:168px">2</b><b style="left:244px">3</b><i id="indA">▲</i></div>
@@ -2435,8 +2435,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (t < T.retry2) return 240 - 150 * io(P(t, T.retry, T.retry2));         // they start closing again while you hesitate
     if (t < T.lbl) return 90 - 20 * P(t, T.retry2, T.lbl);
     if (t < T.press) return 70 - 50 * io(P(t, T.lbl, T.press));               // closing on the last line
-    if (t < DUR - .7) return 20 + 260 * bk(P(t, T.press + .08, T.press + .6)) ;// OPEN pressed: the doors bounce wide
-    return 280 - 160 * io(P(t, DUR - .7, DUR));                               // loop: back to frame 0
+    if (t < DUR - 1.6) return 20 + 260 * bk(P(t, T.press + .08, T.press + .6)) ;// OPEN pressed: the doors bounce wide
+    return 280 - 160 * io(P(t, DUR - 1.6, DUR));                               // loop: back to frame 0
   }
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -2486,7 +2486,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('lobby').style.opacity = (.25 + .5 * Math.min(1, gk)).toFixed(3);
     $('pool').style.opacity = Math.min(1, gk * .9).toFixed(3); $('pool').style.transform = 'scaleX(' + (.3 + .7 * Math.min(1.3, gk)).toFixed(3) + ')';
     MO.forEach(function(d, k){ var sp = 16 + k % 5 * 6, y = 900 - ((t * sp + k * 61) % 860), x = 270 + Math.sin(t * 1.3 + k) * Math.max(4, g / 2 - 8) * ((k % 2) ? .8 : -.8);
-      d.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; d.style.opacity = ((.3 + .4 * ((k * 7) % 3) / 2) * Math.min(1, g / 50) * (y > 680 ? 0 : 1 - P(y, 600, 680))).toFixed(3); });
+      d.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; d.style.opacity = ((.3 + .4 * ((k * 7) % 3) / 2) * Math.min(1, g / 50) * (y > 640 ? 0 : 1 - P(y, 560, 640))).toFixed(3); });
     // the lift leaves without you: a dark band slides down the shut seam, floors tick up; it comes back on line 3
     var mv = t > T.shut + .1 && t < T.back + .2 ? P(t, T.shut + .1, T.shut + .45) * (1 - P(t, T.back - .2, T.back + .1)) : 0; $('seam').style.opacity = mv.toFixed(3);
     [].forEach.call($('seam').children, function(d, k){ d.style.transform = 'translateY(' + ((((t - T.shut) * 520 + k * 320) % 960) - 70).toFixed(1) + 'px)'; });
@@ -2512,30 +2512,30 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fixRing = P(t, T.open, T.open + .3) * (t > T.press + .6 ? .75 + .25 * Math.sin((t - T.press) * 4) : 1); $('rO').style.opacity = fixRing.toFixed(3); $('rO').style.transform = 'scale(' + (1 + (t > T.press + .6 ? .03 * Math.sin((t - T.press) * 4) : 0)).toFixed(4) + ')'; lit($('gO2'), pressO, '31,138,116', true);
     $('rip').style.opacity = ((1 - P(t, -.15, .55)) * .8).toFixed(3); $('rip').style.transform = 'scale(' + (.55 + .6 * o3(P(t, -.15, .55))).toFixed(3) + ')';
     var rk = P(t, T.press, T.press + .6); $('rip2').style.opacity = (rk > 0 ? (1 - rk) * .8 : 0).toFixed(3); $('rip2').style.transform = 'scale(' + (.55 + .6 * o3(rk)).toFixed(3) + ')';
-    $('print').style.opacity = (.9 * P(t, 1.8, 2.1)).toFixed(3);
+    $('print').style.opacity = (.9 * P(t, 1.8, 2.1) * (1 - P(t, DUR - 1.6, DUR - 1.0))).toFixed(3);
     // ---- the red ring on the wrong button (drawn at frame 0, already 30 % done) ----
     var rp = .3 + .7 * o3(P(t, 0, .4)), rOut = P(t, T.back, T.back + .3); $('ringP').style.strokeDasharray = ringLen; $('ringP').style.strokeDashoffset = (ringLen * (1 - rp)).toFixed(1); $('ring').style.opacity = (1 - rOut).toFixed(3);
     // ---- the labels: OPEN pencilled at 0.6 s (the answer in the first second), erased on "alone", written for real on "word" ----
     var w1 = P(t, .6, 1.0), er = P(t, T.erase, T.erase + .45), w2 = P(t, T.word, T.word + .6), wc = P(t, T.close, T.close + .4);
-    var lw = t < T.word ? w1 * (1 - er) : w2; $('lO').style.clipPath = 'inset(0 ' + (100 - lw * 100).toFixed(1) + '% 0 0)';
-    $('lO').style.color = t < T.word ? '#5a544b' : FIX; $('lO').style.transform = 'rotate(' + (-4 + Math.sin(t * 2.3) * .8).toFixed(2) + 'deg)';
+    var lw = t < T.word ? w1 * (1 - er) : w2; $('lO').style.clipPath = 'inset(0 ' + (100 - lw * 100).toFixed(1) + '% 0 0)'; $('lO').style.visibility = lift > .3 ? 'hidden' : 'visible';
+    $('lO').style.color = t < T.word ? '#a39b90' : FIX; $('lO').style.transform = 'rotate(' + (-4 + Math.sin(t * 2.3) * .8).toFixed(2) + 'deg)';
     $('lC').style.clipPath = 'inset(0 ' + (100 - wc * 100).toFixed(1) + '% 0 0)'; $('lC').style.transform = 'rotate(' + (3 + Math.sin(t * 2.1 + 1) * .7).toFixed(2) + 'deg)';
-    var uk = t < T.word ? o3(P(t, 1.0, 1.14)) * (1 - er) : o3(P(t, T.open, T.open + .2)); $('ulP').style.strokeDasharray = ulLen; $('ulP').style.strokeDashoffset = (ulLen * (1 - uk)).toFixed(1);
-    $('ulP').setAttribute('stroke', t < T.word ? '#5a544b' : FIX);
+    var uk = t < T.word ? o3(P(t, 1.0, 1.14)) * (1 - er) : o3(P(t, T.open, T.open + .2)); $('ul').style.visibility = lift > .3 ? 'hidden' : 'visible'; $('ulP').style.strokeDasharray = ulLen; $('ulP').style.strokeDashoffset = (ulLen * (1 - uk)).toFixed(1);
+    $('ulP').setAttribute('stroke', t < T.word ? '#a39b90' : FIX);
     // ---- the pencil: rings, writes, taps, leaves; comes back with the eraser end on "alone"; writes OPEN and CLOSE on "word" ----
-    var pt, px = -200, py = -200, rot = -28, po = 1, sc = 1.15 * (1 - .1 * lift), PX = function(x){ return 270 + (P2.x + x - 270) * sc; }, PY = function(y){ return 507 + (P2.y + 8 + y - 507) * sc; };
+    var pt, px = -200, py = -200, rot = 152, po = 1, sc = 1.15 * (1 - .1 * lift), PX = function(x){ return 270 + (P2.x + x - 270) * sc; }, PY = function(y){ return 507 + (P2.y + 8 + y - 507) * sc; };
     if (t < .45){ pt = $('ringP').getPointAtLength(ringLen * rp); px = PX(pt.x); py = PY(pt.y); }
-    else if (t < .6){ pt = $('ringP').getPointAtLength(ringLen); var q = io(P(t, .45, .6)); px = PX(mix(pt.x, 48, q)); py = PY(mix(pt.y, 300, q)); }
+    else if (t < .6){ pt = $('ringP').getPointAtLength(ringLen); var q = io(P(t, .45, .6)); px = PX(mix(pt.x, 48, q)); py = PY(mix(pt.y, 300, q) + 60 * Math.sin(Math.PI * q)); }
     else if (t < 1.0){ px = PX(48 + 114 * w1); py = PY(300 + Math.sin(w1 * 28) * 6); }
     else if (t < 1.4){ var q2 = io(P(t, 1.0, 1.06)); px = PX(mix(162, 105, q2)); py = PY(mix(300, 170, q2) - 18 * tap); }
-    else if (t < 1.95){ var q3 = io(P(t, 1.4, 1.9)); px = PX(105) + q3 * 420; py = PY(170) - q3 * 380; rot = -28 + q3 * 20; po = 1 - P(t, 1.8, 1.95); }
-    else if (t > T.erase - .45 && t < T.erase + .9){ var qi = io(P(t, T.erase - .45, T.erase)), qo = io(P(t, T.erase + .5, T.erase + .9)); px = PX(48 + 114 * er + 8 * Math.sin(t * 40) * (er > 0 && er < 1 ? 1 : 0)) + (1 - qi) * 300 + qo * 320; py = PY(300) - (1 - qi) * 300 - qo * 300; rot = 152; px -= 140.8; py -= 264.9; po = Math.min(P(t, T.erase - .45, T.erase - .3), 1 - P(t, T.erase + .75, T.erase + .9)); }
+    else if (t < 1.95){ var q3 = io(P(t, 1.4, 1.9)); px = PX(105) + q3 * 420; py = PY(170) + q3 * 80; rot = 152 - q3 * 20; po = 1 - P(t, 1.8, 1.95); }
+    else if (t > T.erase - .45 && t < T.erase + .9){ var qi = io(P(t, T.erase - .45, T.erase)), qo = io(P(t, T.erase + .5, T.erase + .9)); px = PX(48 + 114 * er + 8 * Math.sin(t * 40) * (er > 0 && er < 1 ? 1 : 0)) + (1 - qi) * 320 + qo * 320; py = PY(300) + (1 - qi) * 60 + qo * 60; rot = 152; px -= 98.6; py -= 185.4; po = Math.min(P(t, T.erase - .45, T.erase - .3), 1 - P(t, T.erase + .75, T.erase + .9)); }
     else if (t > T.word - .45 && t < T.close + 1.0){ var qa = io(P(t, T.word - .45, T.word)), qb = io(P(t, T.close + .5, T.close + 1.0));
-      if (t < T.close){ var hop = P(t, T.word + .6, T.word + .7) * (1 - P(t, T.close - .1, T.close)); px = PX(48 + 114 * w2 + 76 * P(t, T.word + .6, T.close)) + (1 - qa) * 300; py = PY(300 + Math.sin(w2 * 28) * 6) - (1 - qa) * 320 - 60 * hop; }
-      else { px = PX(238 + 114 * wc) + qb * 300; py = PY(300 + Math.sin(wc * 24) * 5) - qb * 320; }
+      if (t < T.close){ var hop = P(t, T.word + .6, T.word + .7) * (1 - P(t, T.close - .1, T.close)); px = PX(48 + 114 * w2 + 76 * P(t, T.word + .6, T.close)) + (1 - qa) * 320; py = PY(300 + Math.sin(w2 * 28) * 6) + (1 - qa) * 60 - 60 * hop; }
+      else { px = PX(238 + 114 * wc) + qb * 320; py = PY(300 + Math.sin(wc * 24) * 5) + qb * 60; }
       po = Math.min(P(t, T.word - .45, T.word - .3), 1 - P(t, T.close + .85, T.close + 1.0)); }
     else po = 0;
-    show($('pencil'), po, px - 17, py, 1, rot + 180);
+    show($('pencil'), po, px - 17, py, .7, rot + 180);
     // ---- the symbol lifts into a big disc and turns: open and close are the same shapes ----
     var bo = lift > .001 ? 1 : 0, fx = 379 - 120, fy = 514 - 72, s = .417 + (1 - .417) * lift;
     $('sCh').style.opacity = (1 - lift).toFixed(3);
@@ -2545,12 +2545,22 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('cL').style.transform = 'rotate(' + (180 * sp1).toFixed(1) + 'deg)'; $('cR').style.transform = 'rotate(' + (180 * sp2).toFixed(1) + 'deg)';
     // ---- the sticky note someone taped up: lands, flutters in the shaft air, peels away once the button says it ----
     var nk = P(t, 2.4, 2.75), nOut = io(P(t, T.note, T.note + .8)), sw = t > 2.75 ? Math.sin((t - 2.75) * 5) * Math.exp(-Math.max(0, t - 2.75) * 2) * 4 : 0;
-    show($('note'), nk > 0 ? Math.min(P(t, 2.4, 2.5), 1 - P(t, T.note + .15, T.note + .45)) : 0, (1 - o3(nk)) * 10 + nOut * 40, -(1 - o3(nk)) * 70 - nOut * 50, 1 - .1 * lift, 6 + (1 - o3(nk)) * 18 + sw + nOut * 40);
-    $('note').style.transform += ' skewX(' + (Math.sin(t * 7.3) * 1.6 * (t > 2.75 ? 1 : 0)).toFixed(2) + 'deg)';
-    $('note').style.filter = lift > .001 ? 'brightness(' + (1 - .4 * lift).toFixed(3) + ') blur(' + (2 * lift).toFixed(2) + 'px)' : 'none';
+    show($('note'), nk > 0 ? Math.min(P(t, 2.4, 2.5), 1 - P(t, T.note + .55, T.note + .8)) : 0, (1 - o3(nk)) * 10 + nOut * 8, -(1 - o3(nk)) * 70 - nOut * 46, 1 - .06 * lift, 6 + (1 - o3(nk)) * 18 + sw + nOut * 16);
+    $('note').style.transform += ' skewX(' + (Math.sin(t * 7.3) * 1.6 * (t > 2.75 && t < T.note ? 1 : 0)).toFixed(2) + 'deg) skewY(' + (-14 * nOut).toFixed(2) + 'deg) scaleY(' + (1 - .32 * nOut).toFixed(3) + ')';
+    $('note').style.filter = 'drop-shadow(0 ' + (6 + 10 * nOut).toFixed(1) + 'px ' + (6 + 8 * nOut).toFixed(1) + 'px rgba(40,30,20,.3))';
     // ---- the camera: almost still; it breathes, and leans in a little on the answer ----
     var cs = 1.006 + .006 * Math.sin(t * 1.1) + .025 * io(P(t, T.lbl, T.open + .4)) - .025 * io(P(t, T.press, T.press + .8));
     $('cam').style.transform = 'translateY(' + (Math.sin(t * .9) * 2).toFixed(2) + 'px) scale(' + cs.toFixed(4) + ')';
+    // ---- the loop: from DUR-1.6 the doors close again, labels fade, the hook, ring and pencil re-arm so the last frame meets frame 0 ----
+    var L0 = DUR - 1.6, lp = P(t, L0, DUR), lq = io(lp);
+    if (t > L0){ var lab = 1 - P(t, L0, L0 + .6); $('lO').style.opacity = lab.toFixed(3); $('lC').style.opacity = lab.toFixed(3); $('ul').style.opacity = lab.toFixed(3); $('rO').style.opacity = (fixRing * lab).toFixed(3);
+      show($('hook'), P(t, DUR - .7, DUR - .1), 0, -30 * (1 - io(P(t, DUR - .7, DUR - .1))), .9 + .1 * io(P(t, DUR - .7, DUR - .1)), 0);
+      show($('ind'), 1 - P(t, L0, L0 + .5), 0, -90 * io(P(t, L0, L0 + .5)), 1, 0);
+      var rr = .3 * P(t, DUR - .5, DUR); $('ring').style.opacity = P(t, DUR - .5, DUR - .4).toFixed(3); $('ringP').style.strokeDashoffset = (ringLen * (1 - rr)).toFixed(1);
+      var pc = P(t, DUR - .35, DUR); lit($('gC'), pc, WARM, true); $('bC').style.transform = 'scale(' + (1 - .045 * pc).toFixed(4) + ')';
+      pt = $('ringP').getPointAtLength(ringLen * .3); var pe = io(P(t, DUR - .6, DUR)); show($('pencil'), P(t, DUR - .6, DUR - .45), PX(pt.x) - 17 + (1 - pe) * 220, PY(pt.y) + (1 - pe) * 160, .7, 332);
+    } else { $('lO').style.opacity = 1; $('lC').style.opacity = 1; $('ul').style.opacity = 1; $('ring').style.opacity = (1 - rOut).toFixed(3); }
+    $('disp').style.opacity = (1 - P(t, T.lift + .3, T.lift + .6) + P(t, DUR - 1.0, DUR - .5)).toFixed(3);
     var bx = lift > .5 ? [120, 349, 420, 649] : [40, 317, 500, 697];
     var sj = $('subj').style; sj.transform = 'translate(' + bx[0] + 'px,' + bx[1] + 'px) scale(' + ((bx[2] - bx[0]) / 100) + ',' + ((bx[3] - bx[1]) / 100) + ')'; sj.transformOrigin = '0 0'; }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); draw(t); PK.apply(t); }
