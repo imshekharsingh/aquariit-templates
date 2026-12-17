@@ -51,8 +51,7 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 
 ## SCRIPT
 SCRIPT: You tap the three dots, and half the menu is cut off. / It always opens to the right, even with no room. / Now CSS can tie a menu to its button: anchor positioning. / Add one fallback, flip inline, and it opens where there's room. / Every big browser has it. No menu falls off the screen again.
-SCRIPT: TIMED 17 Dec 56 words, 25.0 s, 2.24 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.6 / 8.8 / 14.45 / 19.5 / 21.4)
-PREFLIGHT-ALL: PASS 955a6903 (showreel-80-anchor-flip, 106 s)
+SCRIPT: TIMED 17 Dec 56 words, 24.0 s, 2.33 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.4 / 8.3 / 13.5 / 18.3 / 20.25 after draft PACE: pauses 1.0-1.5 s)
 
 ## DRAFT REVIEW (critic, round 1, 17 Dec, draft #1: PREFLIGHT-ALL PASS 955a6903; judged on the local silent film 540x960 at 4 fps + full-size 2x stills at 0-24.6 s and extra seeks at 7.6-8.4, 12.3-14.2, 16.3-16.7, 24.7-25.0; CI MP4 not downloadable here)
 CLIENT NOTES: 0 of 0 hold (draft #1; no client reaction yet)
@@ -66,3 +65,4 @@ FIX (6 items):
 6. NICE (motion clean-up): 8.0-8.4 the hook and the "always right" chip only fade out (card line 6: no fades) and the chip text clips to "always righ" at 8.0: fold the chip into the code card as line 4's value; 16.2 the cut-ghost area turns grainy streaked grey (x 780-915, y 570-900 px at 2x): flat dark; 16.4-16.6 the menu labels squash to ~0.46 width mid-turn (never under .6); 24.5-24.7 the "Hide" row falls out below the menu -> Motion designer
 CRITIC: NOT READY (draft #1): 34/50 under 40; LOOK and MOTION under 7; LOCKED 4 of 6.
 HAND-OFF (critic, 17 Dec): draft #1 graded 34/50 NOT READY (round 1 of 2), 6 fixes (Motion designer 4, Art director 3, shared items counted once each); sound not heard; nothing committed.
+PREFLIGHT-ALL: PASS 2a7c6a43 (showreel-80-anchor-flip, 95 s)
