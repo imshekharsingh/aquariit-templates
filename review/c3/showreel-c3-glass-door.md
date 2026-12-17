@@ -16,7 +16,7 @@ SCOUT: DONE 17 Dec
 ## SCRIPT
 SCRIPT: You walked straight into a glass door. / It's not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
 TIMING (Voice check sample run 50106034905, speed 0.85, every word heard; "wear" heard as "were", so "carry"): spans 2.28 / 3.80 (lines 2+3) / 3.12 / 5.06 / 2.42 s.
-SCRIPT: TIMED 17 Dec 2026 48 words, speed 0.85, voice.at 0.2 / 3.0 / 4.75 / 7.55 / 11.3 / 17.0, dur 20.6 s (16 Dec rules: 20-25 s allowed).
+SCRIPT: TIMED 17 Dec 2026 48 words, 19.2 s, 2.5 w/s overall, speed 0.85 (spans from Voice check 50106034905: 2.28 / 3.80 lines 2+3 / 3.12 / 5.06 / 2.42 s), voice.at 0.2 / 3.0 / 4.75 / 7.55 / 11.3 / 17.0, dur 20.6 s (16 Dec rules: 20-25 s allowed).
 
 ## CLIENT
 CURRENT DRAFT: none yet
