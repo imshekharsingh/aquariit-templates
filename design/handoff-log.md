@@ -4135,3 +4135,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - grade-ledger "Reach after posting": 75 72 h, 76 24 h, new 78 row.
 - storyboard-first.md rule 7 (open-items 63: Roles line + Code acts line, critic fails the board without them) and rule 8 (hook words: you + action + wrong result, no jargon before 3 s). todo P1: PB.codeAct kit piece (ask first, ~$4-6).
 - 17 Dec 09:42 IST: client posted the outage reel on @techin20sec (Post now, early instead of 14:00); open-items 62 closed. 24 h / 72 h reach go to the grade ledger via the daily audit (grade 38/50, draft #3).
+
+## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
+- Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).
