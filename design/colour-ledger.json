@@ -3,7 +3,7 @@
   "web": [
     { "scene": "78-hyphens.html", "set": "own (seed)", "hero": "#e0784a", "ground": "#0c1022", "date": "2026-12-16" },
     { "scene": "79-aspect.html", "set": "own (seed)", "hero": "#2b3a6b", "ground": "#110e1d", "date": "2026-12-17" },
-    { "scene": "80-anchor-flip.html", "set": "r41-teal-gold", "hero": "#2a8f86", "ground": "#111b1a", "date": "2026-12-18", "note": "board 3 default (studio pick); update to the client pick" }
+    { "scene": "80-anchor-flip.html", "set": "m1-onyx-amber", "hero": "#2b2824", "ground": "#100e0b", "date": "2026-12-18", "note": "client pick, look board 3 (17 Dec)" }
   ],
   "tech": [
     { "scene": "tech-azure-outage.html", "set": "own (seed)", "hero": "#4682cc", "ground": "#151a36", "date": "2026-12-17" }
