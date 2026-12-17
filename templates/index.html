@@ -570,7 +570,6 @@
   .wfrow .dstat.waiting{background:#e8a317;color:#1a1a1a;font-size:.84rem;font-weight:800;padding:8px 12px}
   /* Create reel + Post date (client, 11 Dec 2026): 44+ px taps, tokens only, light and dark */
   .wfhd{display:flex;align-items:center;justify-content:space-between;gap:10px}.wfhd .lbl{margin:0;min-width:0}
-  .wfnew{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 .85rem system-ui,sans-serif;cursor:pointer}
   .wfitem{border-top:1px solid var(--line)}.wfitem:first-child{border-top:0}.wfitem .wfrow{border-top:0;padding-bottom:4px}
   .wfreq{padding:11px 0;border-top:1px solid var(--line)}.wfreq:first-child{border-top:0}
   .wfreq .wn{display:block;font:600 .92rem/1.3 system-ui,sans-serif;overflow-wrap:anywhere}.wfreq .ws{margin-top:3px;color:var(--mute);font-size:.8rem}.wfreq .ws b{color:var(--act);font-weight:800}.wfreq .ws b.go{color:var(--ok)}
@@ -1562,22 +1561,7 @@
           SCHED[name] = { postOn: d.value, postAt: t.value }; try { localStorage.setItem('studio-sched', JSON.stringify(SCHED)); } catch (x) {}
           schedApply(); f.remove(); tRender(); if (sec === 'reel' && reelName === name) rPage(name); }).catch(function(r){ sv.disabled = false; msg.className = 'pdmsg bad'; msg.textContent = r && r.status === 400 ? 'That date or time is not allowed. Pick today or later.' : 'Could not save. Try again.'; }); }); });
     return w; }
-  // the "+ New reel" sheet of a channel block
-  function rqOpen(ch){ var today = rqToday(), taken = rqTaken(ch, DATA ? DATA.c : {}, REQS, jLast && jLast.reels, chOfName), scrim = el('div', 'pscrim'), sh = el('div', 'psheet'), fl = el('div', 'rqfields'), prev = document.activeElement;
-    var close = function(){ scrim.remove(); if (prev && prev.focus) prev.focus(); };
-    sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'New reel'); sh.appendChild(el('h2', null, 'New reel · ' + (RQ_NAMES[ch] || ch))); sh.appendChild(el('p', 'pwho', 'Pick the day it should post. The studio starts building it for that day.'));
-    var l1 = el('label', null, 'Post date'), l2 = el('label', null, 'Time (IST)'), l3 = el('label', 'wide', 'Topic or idea (optional)'), d = el('input'), t = el('input'), n = el('textarea'), msg = el('p', 'pdmsg wide');
-    d.type = 'date'; d.min = today; d.value = rqNextFree(ch, today, taken); t.type = 'time'; t.value = '14:00'; n.maxLength = 300; n.rows = 3; n.placeholder = 'e.g. why a phone gets hot while charging';
-    l1.appendChild(d); l2.appendChild(t); l3.appendChild(n); fl.appendChild(l1); fl.appendChild(l2); fl.appendChild(l3); fl.appendChild(msg); sh.appendChild(fl);
-    var row = el('div', 'prow2'), send = el('button', 'btn', 'Send'), cn = el('button', 'btn g', 'Cancel'); send.type = cn.type = 'button'; row.appendChild(send); row.appendChild(cn); sh.appendChild(row); scrim.appendChild(sh); document.body.appendChild(scrim); d.focus();
-    scrim.addEventListener('click', function(e){ if (e.target === scrim) close(); }); cn.addEventListener('click', close);
-    scrim.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-    send.addEventListener('click', function(){ var bad = rqCheck(d.value, t.value, today, taken); if (bad) { msg.className = 'pdmsg wide bad'; msg.textContent = bad; return; }
-      send.disabled = true; msg.className = 'pdmsg wide'; msg.textContent = 'Sending…';
-      rqPost('/api/reel-requests', { channel: ch, postOn: d.value, postAt: t.value, note: n.value.trim() }).then(function(r){
-        if (r.status === 409) { send.disabled = false; msg.className = 'pdmsg wide bad'; msg.textContent = 'There is already a request for that day.'; return; }
-        if (!r.ok) throw r; REQS.unshift({ id: r.j.id, channel: ch, postOn: d.value, postAt: t.value, note: n.value.trim(), state: 'open', reel: null }); close(); tRender(); })
-        .catch(function(){ send.disabled = false; msg.className = 'pdmsg wide bad'; msg.textContent = 'Could not send. Try again.'; }); }); }
+  // open reel requests (the "+ New reel" button was removed 17 Dec 2026, client: not used; old requests still show)
   function rqRow(q){ var d = el('div', 'wfreq'), s = el('div', 'ws'), b = el('b', rqStatus(q) === 'started' ? 'go' : '', rqStatus(q)); d.setAttribute('data-req', q.id);
     d.appendChild(el('span', 'wn', q.note || 'New reel')); s.appendChild(document.createTextNode('Requested · ' + wfDay(q.postOn) + ' · ' + q.postAt + ' · ')); s.appendChild(b); d.appendChild(s); return d; }
   var QORDER = [], REACT = {};
@@ -1646,9 +1630,9 @@
       m.appendChild(el('span', 'n', TITLES[d.reel] || label({ name: d.reel }))); m.appendChild(el('span', 's', 'Draft #' + d.n + (gut ? ' · owner chat gut ' + gut : '') + ' · tap to watch and answer')); b.appendChild(m);
       b.appendChild(el('span', 'pill2 act', 'Draft')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(d.reel); }); l.appendChild(b); }); }
   function wfRender(){ waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
-    [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), hd = el('div', 'wfhd'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'), nb = el('button', 'wfnew', '+ New reel'), items = [];
-      h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]); nb.type = 'button'; nb.setAttribute('data-new', c[0]); nb.setAttribute('aria-label', 'New reel for ' + c[1]); nb.addEventListener('click', function(){ rqOpen(c[0]); });
-      hd.appendChild(h); hd.appendChild(nb); sec.appendChild(hd);
+    [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), hd = el('div', 'wfhd'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'), items = [];
+      h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]);
+      hd.appendChild(h); sec.appendChild(hd);
       var names = {}; g[c[0]].forEach(function(it){ names[it.r.name] = 1; });
       (REQS || []).filter(function(q){ return q && q.channel === c[0] && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= (j ? j.today : istToday()); }).forEach(function(q){ items.push({ day: q.postOn, q: q }); });
       g[c[0]].forEach(function(it){ items.push({ day: it.r.day, it: it }); });

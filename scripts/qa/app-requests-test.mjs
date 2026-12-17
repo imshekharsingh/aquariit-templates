@@ -148,27 +148,17 @@ if (chromium) {
   const q = (s) => page.evaluate((x) => document.querySelectorAll(x).length, s);
   ok('realistic data: the page ran with no page errors', errors.length === 0);
   if (errors.length) console.log('  errors:', errors.slice(0, 5).join(' | '));
-  ok('each channel block has a "+ New reel" button', await q('#wf-blocks [data-new]') === 3);
+  ok('no "+ New reel" button (client, 17 Dec: not used)', await q('#wf-blocks [data-new], .wfnew') === 0);
   ok('each reel row has a Post date control', await q('#wf-blocks .wfitem [data-pd]') === 5);
   ok('the override shows (tap-pay at 16:30, not 14:00)', (await page.textContent('[data-pd="showreel-tech-tap-pay"]')).includes('16:30'));
   ok('requested reels show as "Requested · date · starting|started"', /Requested · .* · starting/.test(await page.textContent('[data-req="7"]')) && /started/.test(await page.textContent('[data-req="8"]')));
   ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('.wfnew, .pdb')].every((b) => b.getBoundingClientRect().height >= 43.5)));
+  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('.pdb')].every((b) => b.getBoundingClientRect().height >= 43.5)));
   if (process.env.REQ_SHOT) { await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
-  // create a reel: the default date is the channel's next free slot, then Send
-  await page.click('[data-new="tech"]'); await page.waitForSelector('.psheet');
-  const defTech = await page.inputValue('.psheet input[type=date]'), dw = new Date(defTech + 'T00:00:00Z').getUTCDay();
-  ok('the sheet opens on the next free Tech day (Mon/Wed/Fri, not a taken one)', [1, 3, 5].includes(dw) && defTech > today && defTech !== d(2) && defTech !== d(4));
-  ok('the sheet defaults to 14:00', await page.inputValue('.psheet input[type=time]') === '14:00');
-  if (process.env.REQ_SHOT) await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-sheet.png') });
-  await page.fill('.psheet textarea', 'why a charger hums');
-  await page.click('.psheet .btn:not(.g)'); await page.waitForTimeout(600);
-  ok('Send posts the request with the header, channel, day, time and topic', sent.length === 1 && sent[0].p === '/api/reel-requests' && sent[0].h === 'reel' && sent[0].b.channel === 'tech' && sent[0].b.postOn === defTech && sent[0].b.postAt === '14:00' && sent[0].b.note === 'why a charger hums');
-  ok('the sheet closed and the block shows the new request as starting', await q('.psheet') === 0 && /why a charger hums/.test(await page.textContent('#wf-blocks [data-ch="tech"]')));
   // change a post date
   await page.click('[data-pd="showreel-68-next"] .pdb'); await page.waitForSelector('.pdform');
   await page.fill('.pdform input[type=date]', d(6)); await page.fill('.pdform input[type=time]', '18:45'); await page.click('.pdform .btn:not(.g)'); await page.waitForTimeout(600);
-  ok('Save posts the new Post date for that reel', sent.length === 2 && sent[1].p === '/api/reel-schedule' && sent[1].b.reel === 'showreel-68-next' && sent[1].b.postOn === d(6) && sent[1].b.postAt === '18:45' && sent[1].h === 'reel');
+  ok('Save posts the new Post date for that reel', sent.length === 1 && sent[0].p === '/api/reel-schedule' && sent[0].b.reel === 'showreel-68-next' && sent[0].b.postOn === d(6) && sent[0].b.postAt === '18:45' && sent[0].h === 'reel');
   ok('the row shows the new date and time at once', (await page.textContent('[data-pd="showreel-68-next"]')).includes('18:45'));
   await page.click('[data-reel="showreel-67-faq-plan3"]'); await page.waitForTimeout(800);
   ok('the reel page has the Post date control', await q('#reel-page [data-pd]') === 1);
