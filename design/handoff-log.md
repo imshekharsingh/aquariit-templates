@@ -4221,3 +4221,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~15:40 IST: two old queue reels parked
 - showreel-51-fieldsize (29 Nov backup, old kit, never posted) and showreel-52-threefixes (superseded 29 Nov, never rendered) had placeholder dates 20 / 21 Dec that made the app show them as scheduled ("Ready, Sun 20 Dec 19:00"). Parked at 2099-01-01 with a hold note, like the other parked reels.
+
+## 17 Dec 2026 ~16:00 IST: "+ New reel" removed from the app (client: not used)
+- The "+ New reel" button and its sheet are gone from every channel block (templates/index.html; .wfnew CSS dropped). Open or older reel requests still show as "Requested" rows, and the Post date control is unchanged. app-requests-test checks the button is absent; runbook-studio.md notes it. Service worker v46.
