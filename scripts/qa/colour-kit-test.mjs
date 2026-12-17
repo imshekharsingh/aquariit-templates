@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { console.log('colour-kit-test: SKIP (no playwright)'); process.exit(0); }
-const kit = ['premium.js', 'look.js', 'shotcraft.js', 'beats.js', 'kitsound.js', 'light.js', 'codeact.js', 'colour.js'].map((f) => readFileSync(new URL('../kit/' + f, import.meta.url), 'utf8')).join('\n').replace(/<\/script/gi, '<\\/script');
+const kit = ['premium.js', 'finish.js', 'look.js', 'shotcraft.js', 'beats.js', 'kitsound.js', 'light.js', 'codeact.js', 'colour.js'].map((f) => readFileSync(new URL('../kit/' + f, import.meta.url), 'utf8')).join('\n').replace(/<\/script/gi, '<\\/script');
 const dir = mkdtempSync(join(tmpdir(), 'pccol-')), fails = [];
 const ok = (c, m, x) => { if (!c) fails.push(m + (x === undefined ? '' : ' ' + JSON.stringify(x))); };
 const body = `<div id=st data-pc=ground style="position:absolute;left:0;top:0;width:540px;height:960px;background:#222">
@@ -36,6 +36,7 @@ try {
   ok(/linear-gradient/.test(r.gbg) && /18, 20, 22/.test(r.gbg), 'the ground takes the set\'s ground gradient', r.gbg.slice(0, 60));
   ok(/inset/.test(r.sh) && (r.sh.match(/rgba?\(/g) || []).length >= 5 && r.spec, 'the hero has edge polish: specular line, inner shade, rim, contact shadow, glow and the top sweep', r.sh.slice(0, 120));
   ok(r.pool, 'the hero throws a light pool on the ground');
+  ok(await p.evaluate(() => PF.grades.web.lift === .5), 'the web finish grade lift is held at .5 (no grey streaks or rings)');
   ok(r.px && r.px !== '#e0784a', 'the scene light takes its colour from the set', r.px);
   const x0 = await p.evaluate(() => { window.seek(0); return document.querySelector('.pc-pool').style.transform; });
   const x1 = await p.evaluate(() => { window.seek(3); return document.querySelector('.pc-pool').style.transform; });

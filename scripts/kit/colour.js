@@ -25,6 +25,7 @@
 //                                ground tinted with the main hue; o.light: true = a light ground (refs' light studio)
 //   PC.sets                      the named sets;  PC.set()  the set in use (also window.PC_SET for the draft gate)
 //   PC.polish(el, level)         edge polish on any element: 'hero' (full) or 'surface' (quiet)
+// Also: the web finish grade's lift is held at .5 in scenes with this kit (grey streaks and rings at 2.1, see LIFT below).
 var PC = (function(){
   // ---------- the sets (each names where it comes from) ----------
   var SETS = {
@@ -118,7 +119,12 @@ var PC = (function(){
   function use(id, o){ for (var k in (o || {})) OPT[k] = o[k]; var s = typeof id === 'string' ? SETS[id] : id;
     if (!s) { WARN.push('PC: no colour set "' + id + '" (sets: ' + Object.keys(SETS).join(', ') + ', or PC.golden(hex))'); return null; }
     CUR = Object.assign({ id: typeof id === 'string' ? id : (s.id || 'golden-' + s.hue) }, s); return CUR; }
+  // the web finish grade's mid lift (finish.js GRADES.web lift 2.1) lifts low-chroma darks into grey streaks, rings and smudges (found by the
+  // anchor-flip build, 17 Dec: the ground rings, the grey blocks over faint translucent fills the client called noisy and muddy). Scenes with
+  // this kit grade at lift .5 (no visible loss); finish.js itself stays as it is so reels already built and drafted keep their fingerprint.
+  var LIFT = .5;
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PC_ON = true;
+    if (typeof PF !== 'undefined' && PF.grades && PF.grades.web && PF.grades.web.lift > LIFT) PF.grades.web.lift = LIFT;
     var r0 = PK.reset; PK.reset = function(){ clear(); CUR = null; OPT = { polish: true, pool: true, spec: .5 }; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ var r = p0.apply(this, arguments); try { clear(); paint(); if (!CUR) { var h = document.querySelector('[data-pc=hero]'); if (h) polish(h, 'hero'); } } catch (x) { WARN.push('PC paint failed: ' + x.message); } return r; };
     // the look kit's ground and colour story take the set (call PC.use right after PK.reset, before PL.use / PL.ground / PL.grade)
