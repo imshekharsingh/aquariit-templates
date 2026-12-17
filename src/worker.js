@@ -1433,6 +1433,15 @@ async function looksApi(request, env, p, url) {
     await Promise.all(heads.map(async ([o, m]) => { try { const x = await env.REELS.get(o.key); if (x) metas[`${m[1]}#${+m[2]}`] = await x.json(); } catch { /* a broken board is left out */ } }));
     const keep = new Set(heads.map(([, m]) => `${m[1]}#${+m[2]}`));
     const list = lookBoards(objs, metas, await lookFeedback(env, reel)).filter((b) => keep.has(`${b.reel}#${b.n}`)).sort((a, b) => (reel ? b.n - a.n : a.at < b.at ? 1 : -1));
+    if (reel) {   // 17 Dec 2026: a waiting build reads the client's newest draft answer here too (one status call covers samples, clip and draft)
+      let draft = null;
+      try { const ds = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel).sort((a, b) => b.n - a.n)[0];
+        if (ds) { draft = { n: ds.n, at: ds.at, react: null }; const db = await fbDb(env);
+          if (db) { const rows = ((await db.prepare('SELECT body, created FROM owner_feedback WHERE body LIKE ?1 ORDER BY created').bind(`DRAFT ${reel} #${ds.n}:%`).all()).results || []);
+            const last = rows[rows.length - 1]; if (last) { const m = /^DRAFT \S+ #\d+: (Good|Not yet)(?:: ([^\n]*))?/.exec(last.body); if (m) draft.react = { v: m[1] === 'Good' ? 'good' : 'notyet', note: (m[2] || '').trim() || null, at: last.created }; } } }
+      } catch { /* no draft info */ }
+      return jres({ boards: list, draft });
+    }
     return jres({ boards: list });
   }
   if (request.method === 'POST' && p === '/api/looks/board') {   // STAGE_KEY only (checked by the caller)

@@ -98,5 +98,10 @@ ok('a pick said in chat: STAGE_KEY only, recorded as the same Feedback text and 
   && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'B' })).s === 200 && (await (await get('/api/looks?reel=showreel-t-vid')).json()).boards[0].react.v === 'B');
 ok('a clip answer said in chat: STAGE_KEY only, checked against the clip, read back', (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 1, v: 'good' }, {})).s === 401 && (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 9, v: 'good' })).s === 404
   && (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 1, v: 'good' })).s === 200 && (await (await get('/api/looks?reel=showreel-t-one')).json()).boards[0].clips[1].react.v === 'good');
+{ await post('/api/drafts/upload?reel=showreel-t-vid', mp4(), K, 'video/mp4'); let lv = await (await get('/api/looks?reel=showreel-t-vid', { Authorization: 'Bearer test-key' })).json();
+  const { draftLine } = await import('../look-board.mjs');
+  ok('status with a reel carries the newest draft and the client answer on it', lv.draft && lv.draft.n === 1 && lv.draft.react === null && /WAITING/.test(draftLine('showreel-t-vid', lv.draft)));
+  await fb('DRAFT showreel-t-vid #1: Not yet: slower start'); lv = await (await get('/api/looks?reel=showreel-t-vid')).json();
+  ok('a Not yet with its note reaches the status', lv.draft.react.v === 'notyet' && lv.draft.react.note === 'slower start' && /NOT YET: slower start/.test(draftLine('showreel-t-vid', lv.draft))); }
 ok('drafts still work beside looks (old prefix untouched)', (await post('/api/drafts/upload?reel=showreel-t-one', mp4(), K, 'video/mp4')).j.n === 1);
 console.log(bad ? `APP LOOK TEST: ${bad} FAILED` : 'APP LOOK TEST: all passed'); process.exit(bad ? 1 : 0);

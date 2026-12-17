@@ -12,6 +12,10 @@ the strongest check we have (design/draft-check.md). The gate that enforces it b
 No draft runs on an unpicked look. `node scripts/look-board.mjs board <spec.json>` -> stop; `status <reel>` reads the pick; then `clip <reel> <n> <clip.mp4>` -> stop;
 draft only after `CLIP #m GOOD`. Rules: design/storyboard-first.md rule 6.
 
+Hearing the client fast (17 Dec 2026): while waiting on a pick, a clip answer or Good / Not yet, run the Look board workflow with cmd=status
+(arg=<reel>) every ~10 minutes (send_later), never only when the client asks. Its log has the STATUS line (samples, clip) and the DRAFT line
+(newest draft in the app and the client's answer). Act on the first change; stop checking once it is answered.
+
 Draft numbers (17 Dec 2026): the APP numbers only drafts that reached it (a Draft workflow PASS uploads; a FAIL does not), so its "#4" can be the
 thread's sixth run. Always call a draft by the number in the run's line "draft #<n> of <reel> is in the app", never by a count of runs.
 
