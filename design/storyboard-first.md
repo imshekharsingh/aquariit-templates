@@ -48,8 +48,12 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    b. `Code acts:` (web, and any reel showing code or a setting) per code line, the token that leaves the line and what it does to the object
       (e.g. a `--name` tag flies onto the element it names; a property draws its effect on the object; the line lights while it acts and dims
       after). A line that types and sits is a FAIL. Model: scripts/explainer/80-anchor-flip.html (tags, tether knot, position-area 3x3 grid).
-   A reusable kit piece for (b) (code line -> action) is a to-do (design/todo.md), not build work: until it exists, each scene wires it itself.
+   Kit piece for (b) since 17 Dec: scripts/kit/codeact.js (PT.lines + PT.act per line, design/kit-upgrades.md K2); hand wiring only for an effect it cannot make.
 8. HOOK WORDS (daily study 17 Dec, from our own 30-day numbers): the hook line and the frame-0 caption name what YOU did and what went wrong,
    in plain words: "You pulled. The sign said push." / "Why does your search key still say return?" (skip 32-40 %, 1,100-1,300 reach). No code
    word, property name or design term before 3 s (hyphens: auto, Reduce Motion, all caps: skip 56-63 %, ~130-425 reach); the term arrives after
    the turn. Board line `Hook:` with the exact words; the critic checks: second person, a physical action, the wrong result, zero jargon.
+9. KIT PIECES (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md). The board names every required kit piece (design/kit-upgrades.json) and
+   what it does in THIS story, line `Kit pieces:` (e.g. "K1 scene light: the menu is the light, the code card and chips catch it; waves on the cut and
+   the flip"). The critic fails a board without it. The scene starts from the starter head, so every required piece is ON; npm run check fails a new
+   scene that lacks one. A piece that looks wrong is fixed in the kit (ground rules 8), never switched off.
