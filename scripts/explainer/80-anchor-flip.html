@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #rul{z-index:16;left:0;top:0;height:14px;border:3px solid #f08a6e;border-top:0;border-radius:0 0 6px 6px}
 #rul2{z-index:16;left:0;top:0;height:14px;border:3px solid #5fd6ad;border-top:0;border-radius:0 0 6px 6px}
 /* the code card: rises out of the window's bottom edge */
-#code{z-index:12;left:30px;top:562px;width:480px;height:160px;border-radius:24px;background:linear-gradient(180deg,#24264a,#181a33);overflow:hidden;transform-origin:50% 0;
+#code{z-index:12;left:30px;top:548px;width:480px;height:160px;border-radius:24px;background:linear-gradient(180deg,#24264a,#181a33);overflow:hidden;transform-origin:50% 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(170,180,255,.14),0 24px 48px rgba(0,0,0,.55)}
 #lines{left:0;top:0;width:480px}
 .cl{left:20px;font-family:'DM Mono',monospace;font-size:20px;line-height:24px;color:#e6e2f6;white-space:pre}
@@ -74,9 +74,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 /* 17 Dec (client: "not much happening", "code is a flat thing lying there", "side elements do the same job"): actors with jobs */
 #feed{left:0;top:0;width:540px;height:960px;pointer-events:none}
-.fd{position:absolute;width:380px;height:250px;border-radius:30px;filter:blur(3px) saturate(.7);opacity:.5;background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.fd i{position:absolute;left:18px;top:56px;right:18px;bottom:22px;border-radius:18px;background:linear-gradient(180deg,#3a2a62,#a8507c 60%,#e8a676)}
-.fd b{position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:13px;background:#a993e0}
+.fd{position:absolute;width:120px;height:84px;border-radius:14px;background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:0 10px 18px rgba(0,0,0,.35)}
+.fd i{position:absolute;left:8px;top:24px;right:8px;bottom:8px;border-radius:8px;background:linear-gradient(180deg,#8a6cc0,#e7909e 60%,#f8cf96)}
+.fd b{position:absolute;left:8px;top:7px;width:12px;height:12px;border-radius:6px;background:#a993e0}
 .tag{z-index:24;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:18px;line-height:30px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35),0 8px 16px rgba(0,0,0,.45)}
 .ic{z-index:23;width:34px;height:34px;border-radius:11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.42),0 6px 12px rgba(0,0,0,.35)}
 .ic svg{position:absolute;left:8px;top:8px;width:18px;height:18px}
@@ -103,7 +103,7 @@ body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"><div id="hero" class="a"></div></div>
   <div id="glow"></div><div id="pool"></div><div id="gts"></div>
-  <div id="feed" class="a"><div class="fd" id="fd0" style="left:120px;top:-150px"><b></b><i></i></div><div class="fd" id="fd1" style="left:150px;top:660px"><b></b><i></i></div></div>
+  <div id="feed" class="a"><div class="fd" id="fd0" style="left:36px;top:14px;transform-origin:50% 50%"><b></b><i></i></div><div class="fd" id="fd1" style="left:404px;top:30px;transform-origin:50% 50%"><b></b><i></i></div><div class="fd" id="fd2" style="left:420px;top:640px;transform-origin:50% 50%"><b></b><i></i></div><div class="fd" id="fd3" style="left:20px;top:700px;transform-origin:50% 50%"><b></b><i></i></div><div class="fd" id="fd4" style="left:250px;top:820px;transform-origin:50% 50%"><b></b><i></i></div></div>
   <div id="hook" class="a" data-hook>Your menu got <b>cut off.</b></div>
   <div id="lbl" class="a">anchor positioning</div>
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
@@ -2508,18 +2508,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.re = Math.max(A.fold1 + .7, at('always', 1, 5.0)); A.cut2 = A.re + .35; A.arrow = A.re + .45; A.rul = at('room', 1, 6.8) - .25; A.pile = A.rul + .8;
     A.hookOut = S[2] - .6; A.code = at('css', 1, S[2] + .4) - .15; A.tie = at('tie', 1, S[2] + 1.2) - .05;
     A.lbl = at('anchor', 1, S[2] + 3.4) - .05; A.lblOut = A.lbl + 2.0;
-    A.ty = [A.code + .25, A.code + .6]; A.ty.push(Math.max(A.code + .95, A.tie - .45)); A.ty.push(A.ty[2] + .75); A.ty.push(at('fallback', 1, S[3] + .6) - .2); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
-    A.tag1 = A.ty[0] + .3; A.tag2 = A.ty[2] + .3; A.tieT = Math.max(A.tie, A.tag2 + .4); A.grid = A.ty[3] + .15; A.park = A.fold1 + .05;
+    A.ty = [A.code + .25, A.code + .6]; A.ty.push(Math.max(A.code + .95, A.tie - .45)); A.ty.push(A.ty[2] + .75); A.ty.push(Math.min(at('fallback', 1, S[3] + .6) - .2, A.ty[3] + 1.35)); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
+    A.tag1 = A.ty[0] + .3; A.tag2 = A.ty[2] + .3; A.tieT = Math.max(A.tie, A.tag2 + .4); A.grid = A.ty[3] + .15; A.bump = A.ty[3] + .8; A.park = A.fold1 + .05;
     A.lift = at('flip', 1, S[3] + 1.4) + .05; A.land = A.lift + .45; A.flip0 = A.land; A.flipM = A.flip0 + .3; A.flip1 = A.flipM + .5;
     A.rul2 = at('room', 2, S[3] + 3.6) - .25;
-    A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.35; A.end0 = DUR - 1.6; A.loop = DUR - .55;
+    A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.35; A.end0 = DUR - 1.6; A.loop = DUR - .95; A.re2 = A.loop + .45;   // loop: the menu folds, then reopens to the right, cut, as in frame 0
     window.COVER = 1.2;
     // ---- colour story: coral light while the menu is cut, mint once it flips, warm gold at the end ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     var LK = document.body.dataset.look || 'A', GR = { A: [['#120f1c', '#e8845c'], ['#0b1216', '#5fd6ad'], ['#130f0b', '#d8c09a']],   // A: warm plum night (last approved set)
       B: [['#0e0b17', '#683e48'], ['#0a0f1c', '#3f7f74'], ['#120d1c', '#683e48']],   // B: Ref 42 indigo night, lift warmed to #683e48
       C: [['#0d2723', '#7a4a3c'], ['#0e2a24', '#c9922e'], ['#0d2622', '#d8b26a']] }[LK] || [];   // C: spruce night, saffron light
-    if (PL.grade) PL.grade([[0, { ground: GR[0][0], glow: GR[0][1] }], [A.flip0 - .1, { ground: GR[1][0], glow: GR[1][1] }, .35], [A.end0, { ground: GR[2][0], glow: GR[2][1] }]]);
+    if (PL.grade) PL.grade([[0, { ground: GR[0][0], glow: GR[0][1] }], [A.flip0 - .1, { ground: GR[1][0], glow: GR[1][1] }, .35], [A.loop, { ground: GR[0][0], glow: GR[0][1] }, .5]]);
     PB.style('bouncy'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.flip0 - .1, 'lift'], [A.br, 'resolve']] });
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -2532,7 +2532,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     C(A.re - .05, 'tap', .07, 2); C(A.cut2, 'snap', .09, -1); C(A.arrow, 'pop', .07, 1); [0, 1, 2].forEach(function(i){ C(A.rul + i * .18, 'tick', .05, 2 + i); }); C(A.pile, 'thud', .06, -3);
     C(A.code, 'swell', .07, 0); C(A.ty[1], 'tick', .04, 3); C(A.tieT, 'spark', .07, 3); C(A.tag1 + .4, 'tick', .05, 4); C(A.tag2 + .35, 'tick', .05, 4); C(A.grid, 'shimmer', .05, 2); C(A.lbl, 'chime', .07, 4); C(A.ty[3], 'tick', .04, 3);
     C(A.lift - .05, 'shimmer', .06, 3); C(A.lift + .1, 'swish', .07, 2); C(A.flip0, 'whoosh', .08, 1); C(A.flip1, 'chime', .09, 5); C(A.rul2, 'blip', .06, 4);
-    C(A.bm + .1, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .3 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0);
+    C(A.bm + .1, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .3 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0); C(A.re2, 'snap', .06, -1); C(A.bump, 'thud', .06, -2);
     ['stack', 'world', 'hook', 'lbl', 'win', 'menu', 'clip', 'ghost', 'cutl', 'arrow', 'rul', 'rn', 'rul2', 'rn2', 'code', 'tok', 'bks', 'brs', 'base', 'glow', 'pool', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move in the hero spot has its own cue'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     KM.declare(A.cut - .05, A.cut + .3, 'the window edge slices the menu: the fault itself'); KM.declare(A.fold1, A.fold1 + .45, 'the menu folds back into the dots');
@@ -2552,35 +2552,37 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // how far each menu row is unfolded (0 -> 1); rows unfold top to bottom 0.08 s apart and fold back bottom to top
   function rowK(t, i){ var o1 = out(P(t, A.open + i * .1, A.open + i * .1 + .3)), f1 = io(P(t, A.fold1 + (2 - i) * .07, A.fold1 + (2 - i) * .07 + .25)),
       o2 = out(P(t, A.re + i * .06, A.re + i * .06 + .22)), f3 = io(P(t, A.loop + (2 - i) * .07, A.loop + (2 - i) * .07 + .25));
-    return t < A.re ? o1 * (1 - f1) : o2 * (1 - f3); }
+    var o3 = out(P(t, A.re2 + i * .06, A.re2 + i * .06 + .22));
+    return t < A.re ? o1 * (1 - f1) : t < A.re2 ? o2 * (1 - f3) : o3; }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.flip0 == null) return;
-    var mood = t < A.flip0 ? 0 : t < A.end0 ? 1 : 2, gl = [LKG === 'C' ? [232, 96, 122] : LKG === 'B' ? [104, 62, 72] : [232, 132, 92], FX.split(',').map(Number), [240, 170, 120]][mood], warm = .08 + .02 * Math.sin(t * 2.2);
+    var g0 = LKG === 'C' ? [232, 96, 122] : LKG === 'B' ? [104, 62, 72] : [232, 132, 92], g1 = FX.split(',').map(Number), gm = P(t, A.flip0 - .1, A.flip0 + .4) * (1 - P(t, A.loop, A.re2 + .3)),   // mint after the flip, blends back to the frame-0 light for the loop
+      gl = g0.map(function(v, j){ return Math.round(v + (g1[j] - v) * gm); }), warm = .08 + .02 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 40% 42%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.07) 30%,rgba(24,16,10,0) 60%)';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.11 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
     // 1. the window: idle drift, tiny tilt; sheen and photo life
-    var up = -42 * io(P(t, A.code - .35, A.code + .25)) * (1 - io(P(t, A.save - .2, A.save + .4))), wn = $('win'), dx = 3 * Math.sin(t * .7), dy = 3 * Math.sin(t * 1.1) + up;
+    var wk = io(P(t, A.code - .35, A.code + .25)) * (1 - io(P(t, A.save - .2, A.save + .4))), up = -42 * wk, wn = $('win'); wn.style.height = (390 - 56 * wk).toFixed(1) + 'px'; $('chips').style.opacity = (1 - Math.min(1, wk * 1.6)).toFixed(3); var dx = 3 * Math.sin(t * .7), dy = 3 * Math.sin(t * 1.1) + up;
     wn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (1.2 * Math.sin(t * .9)).toFixed(2) + 'deg) rotateY(' + (1.5 * Math.sin(t * .6)).toFixed(2) + 'deg)';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     $('sunh').setAttribute('r', (54 + 5 * Math.sin(t * 2)).toFixed(1)); $('stk').setAttribute('x', (150 + 30 * Math.sin(t * .8)).toFixed(1));
     var dpu = pop(t, .0) + pop(t, A.re - .05) + .6 * pop(t, A.tie); $('dots').style.transform = 'scale(' + (1 + .08 * dpu).toFixed(3) + ')';
-    $('dots').style.boxShadow = t > A.tie ? '0 0 0 3px rgba(' + FX + ',' + (.55 + .25 * Math.sin(t * 4)).toFixed(3) + '),0 6px 12px rgba(0,0,0,.3)' : '';
+    $('dots').style.boxShadow = t > A.tie && t < A.loop ? '0 0 0 3px rgba(' + FX + ',' + (.55 + .25 * Math.sin(t * 4)).toFixed(3) + '),0 6px 12px rgba(0,0,0,.3)' : '';
     // 2. the menu: unfolds right (clipped at the window edge), folds, reopens, then FLIPS left about the dots (never shows mirrored text)
-    var mn = $('menu'), cp = $('clip'), fA = P(t, A.flip0, A.flipM), fB = P(t, A.flipM, A.flip1), left = t >= A.flipM;
-    var ang = !left ? 90 * fA * fA : -90 * (1 - io(fB));
+    var mn = $('menu'), cp = $('clip'), fA = P(t, A.flip0, A.flipM), fB = P(t, A.flipM, A.flip1), left = t >= A.flipM && t < A.re2;
+    var ang = t >= A.re2 ? 0 : !left ? 90 * fA * fA : -90 * (1 - io(fB));
     cp.style.overflow = left ? 'visible' : 'hidden'; cp.style.width = left ? '540px' : EDGE + 'px';
-    mn.style.left = (left ? MXL - MW : MX) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
+    mn.style.left = (left ? MXL - MW : MX + 9 * pop(t, A.bump)) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
     mn.style.transformOrigin = left ? '100% 0' : '0 0';
     var rk = [0, 1, 2].map(function(i){ return rowK(t, i); }), anyOpen = Math.max(rk[0], rk[1], rk[2]);
     var mh = 16 + 52 * (rk[0] + rk[1] + rk[2]);
     mn.style.height = mh.toFixed(1) + 'px'; mn.style.visibility = anyOpen > .02 ? 'visible' : 'hidden';
     mn.style.transform = 'perspective(800px) rotateY(' + ang.toFixed(2) + 'deg) scale(' + mix(.6, 1, out(anyOpen)).toFixed(3) + ')';
-    mn.style.boxShadow = t > A.flip1 - .1 ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(' + FX + ',' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(' + FX + ',.35),0 22px 40px rgba(0,0,0,.5)' : '';
+    mn.style.boxShadow = t > A.flip1 - .1 && t < A.loop ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(' + FX + ',' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(' + FX + ',.35),0 22px 40px rgba(0,0,0,.5)' : '';
     [0, 1, 2].forEach(function(i){ var r = $('r' + i); r.style.opacity = appear(rk[i]).toFixed(3); r.style.transform = 'scaleX(' + Math.max(.001, out(rk[i])).toFixed(3) + ') translateY(' + (Math.sin(t * 2 + i) * .8).toFixed(2) + 'px)';
       r.style.transformOrigin = left ? '100% 50%' : '0 50%'; });
     var sv = P(t, A.save, A.save + .25) * (1 - P(t, A.loop - .3, A.loop)); $('r1').style.background = 'rgba(244,210,122,' + (.22 * sv).toFixed(3) + ')';
     // 3. the cut: coral edge light where the menu crosses x 390, and the dashed ghost of the missing half (from "half" until the flip)
-    var cutOn = !left && anyOpen > .6 && t < A.flip0 + .1 ? 1 : 0, flare = 1 + 1.2 * (pop(t, A.cut) + pop(t, A.cut2));
-    var cu = $('cutl'); cu.style.opacity = (cutOn * Math.min(1, .7 * flare) * (1 - P(t, A.flip0, A.flip0 + .15))).toFixed(3); cu.style.visibility = cutOn ? 'visible' : 'hidden';
+    var cutOn = !left && anyOpen > .6 && (t < A.flip0 + .1 || t >= A.re2) ? 1 : 0, flare = 1 + 1.2 * (pop(t, A.cut) + pop(t, A.cut2) + pop(t, A.bump));
+    var cu = $('cutl'); cu.style.opacity = (cutOn * Math.min(1, .7 * flare) * (t >= A.re2 ? 1 : 1 - P(t, A.flip0, A.flip0 + .15))).toFixed(3); cu.style.visibility = cutOn ? 'visible' : 'hidden';
     cu.style.top = (MY + dy).toFixed(1) + 'px'; cu.style.height = mh.toFixed(1) + 'px'; cu.style.left = (EDGE - 4 + dx).toFixed(1) + 'px';
     var gk = P(t, A.ghost, A.ghost + .35) * (t < A.fold1 ? 1 : t < A.cut2 ? 0 : 1) * (1 - P(t, A.flip0 + .15, A.flip0 + .5)), gh = $('ghost');
     gh.style.visibility = gk > 0 && !(t > A.fold1 && t < A.cut2) ? 'visible' : 'hidden'; gh.style.opacity = gk.toFixed(3);
@@ -2598,12 +2600,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var rnk2 = P(t, A.rul2 + .3, A.rul2 + .55); rn2.style.visibility = rnk2 > 0 && ro2 < 1 ? 'visible' : 'hidden'; rn2.style.opacity = (appear(rnk2) * (1 - ro2)).toFixed(3);
     rn2.style.transform = 'translate(' + (62 + dx).toFixed(1) + 'px,' + (534 + dy).toFixed(1) + 'px) scale(' + mix(.6, 1, back(rnk2)).toFixed(3) + ')';
     // 5. hook and the topic label
-    var hk = P(t, A.hookOut, A.hookOut + .3); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
+    var hk = P(t, A.hookOut, A.hookOut + .3) * (1 - P(t, A.re2 - .1, DUR - .05)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
     var lk = P(t, A.lbl, A.lbl + .35), lo = P(t, A.lblOut, A.lblOut + .3), lb = $('lbl'); lb.style.visibility = lk > 0 && lo < 1 ? 'visible' : 'hidden';
     lb.style.opacity = (appear(lk) * (1 - lo)).toFixed(3); lb.style.transform = 'translateY(' + (mix(24, 0, out(lk)) - 12 * lo).toFixed(1) + 'px) scale(' + mix(.8, 1, back(lk)).toFixed(3) + ')';
     // 6. the code card rises out of the window's bottom edge; lines type in on their words; scrolls one line when line 6 arrives
     var ck = P(t, A.code, A.code + .5), co = io(P(t, A.save - .2, A.save + .3)), cd = $('code');
-    cd.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden';
+    cd.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden'; var nl = 1; A.ty.forEach(function(v, i){ if (i > 0) nl += out(P(t, v - .12, v + .1)); }); cd.style.height = (16 + 24 * nl).toFixed(1) + 'px';   // grows with each typed line, never an empty slab
     var act = P(t, A.grid, A.grid + .3) * (1 - P(t, A.grid + 1.1, A.grid + 1.5)) + P(t, A.lift, A.lift + .2) * (1 - P(t, A.flip1, A.flip1 + .4));
     cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co + 6 * act).toFixed(1) + 'px) perspective(900px) rotateX(' + (5 + 2 * Math.sin(t * 1.1)).toFixed(2) + 'deg) rotateY(' + (2.5 * Math.sin(t * .7)).toFixed(2) + 'deg) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ') scale(' + (1 - .03 * act).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
     cd.style.filter = act > .01 ? 'brightness(' + (1 - .28 * act).toFixed(3) + ')' : '';
@@ -2611,8 +2613,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     hl.style.visibility = li >= 0 ? 'visible' : 'hidden'; hl.style.top = (8 + 24 * li).toFixed(1) + 'px'; hl.style.background = 'rgba(' + FX + ',' + (.08 + .1 * (1 - hk2)).toFixed(3) + ')';
     // the --dots name tags: one leaves line 1 and clips onto the dots, one leaves line 3 and clips onto the menu
     var cdy = mix(-60, 0, out(ck)) + 40 * co + 6 * act, left2 = t >= A.flipM;
-    [[ 'tag1', A.tag1, { x: 30 + 20 + 21 * 12 + 36, y: 562 + 8 + 12 + cdy }, function(){ return { x: 276 + dx, y: 262 + dy }; }],
-     [ 'tag2', A.tag2, { x: 30 + 20 + 19 * 12 + 36, y: 562 + 56 + 12 + cdy }, function(){ return { x: (left2 ? MXL - 44 : MX + 44) + dx, y: MY - 14 + dy }; }]].forEach(function(g){
+    [[ 'tag1', A.tag1, { x: 30 + 20 + 21 * 12 + 36, y: 548 + 8 + 12 + cdy }, function(){ return { x: 276 + dx, y: 262 + dy }; }],
+     [ 'tag2', A.tag2, { x: 30 + 20 + 19 * 12 + 36, y: 548 + 56 + 12 + cdy }, function(){ return { x: (left2 ? MXL - 44 : MX + 44) + dx, y: MY - 14 + dy }; }]].forEach(function(g){
       var el = $(g[0]), k = P(t, g[1], g[1] + .42), ko = P(t, A.loop - .3, A.loop), d = g[3](), e2 = io(k), arcY = -70 * Math.sin(Math.PI * k);
       var x = mix(g[2].x, d.x, e2), y = mix(g[2].y, d.y, e2) + arcY; A[g[0] + 'P'] = { x: x, y: y };
       el.style.visibility = k > 0 && ko < 1 ? 'visible' : 'hidden'; el.style.opacity = (appear(k) * (1 - ko)).toFixed(3);
@@ -2628,13 +2630,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tq = P(t, A.bm, A.bm + .35), to = P(t, A.loop - .3, A.loop), ts = $('toast'); ts.style.visibility = tq > 0 && to < 1 ? 'visible' : 'hidden'; ts.style.opacity = (appear(tq) * (1 - to)).toFixed(3);
     ts.style.transform = 'translateY(' + (mix(40, 0, back(tq)) + 2 * Math.sin(t * 1.6)).toFixed(1) + 'px)';
     // the feed behind keeps scrolling (depth from the real context)
-    $('fd0').style.transform = 'translateY(' + (-6 * t).toFixed(1) + 'px)'; $('fd1').style.transform = 'translateY(' + (-6 * t).toFixed(1) + 'px)';
+    [[.55,3.4,.2,-5],[.7,2.6,.28,-8],[.62,3,.32,-7],[.8,2.2,.4,-10],[.5,3.8,.18,-4]].forEach(function(q, i){ var e = $('fd' + i), w = Math.sin(2 * Math.PI * 2 * t / DUR + i * 1.7) * 3;   // small far-back posts: each its own depth (scale, blur, speed), never near hero size
+      e.style.transform = 'translate(' + w.toFixed(1) + 'px,' + (3 * q[3] * Math.sin(2 * Math.PI * t / DUR + i)).toFixed(1) + 'px) scale(' + q[0] + ')'; e.style.filter = 'blur(' + q[1] + 'px) saturate(.75)'; e.style.opacity = q[2]; });
     var ty = A.ty;
     [0, 1, 2, 3, 4, 5].forEach(function(i){ var k = P(t, ty[i], ty[i] + .3), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.opacity = appear(k).toFixed(3);
       el.style.clipPath = 'inset(0 ' + (100 - 100 * out(k)).toFixed(1) + '% 0 0)'; });
     $('c5v').style.opacity = t >= A.lift && t < A.land + .3 ? .25 : 1;
     // 7. the flip-inline token lifts out of line 6 and rides a dashed arc into the menu's corner, landing as the flip starts
-    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 562 + 8 + 5 * 24 + 12 }, dst = { x: MX + 10, y: MY + 4 };
+    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 548 + 8 + 5 * 24 + 12 }, dst = { x: MX + 10, y: MY + 4 };
     var ax = 470, ay = 420; A.arcP = [src.x, src.y, ax, ay, dst.x, dst.y]; var e = io(kt); A.tokE = e;
     var bx = (1 - e) * (1 - e) * src.x + 2 * (1 - e) * e * ax + e * e * dst.x, by = (1 - e) * (1 - e) * src.y + 2 * (1 - e) * e * ay + e * e * dst.y;
     tk.style.visibility = kt > 0 && kt < 1 ? 'visible' : 'hidden'; tk.style.transform = 'translate(' + (bx - 70).toFixed(1) + 'px,' + (by - 20).toFixed(1) + 'px) scale(' + mix(1, .7, e).toFixed(3) + ')';

@@ -4172,3 +4172,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 17 Dec 2026 ~12:35 IST: clip answers said in chat; draft numbers
 - POST /api/looks/clip-answer (STAGE_KEY) + `look-board.mjs clip-answer` + workflow cmd=clip-answer: a Good / Not yet on a 5 s clip said in chat is recorded in the app.
 - "Cart reel draft #6 not in the app" was a numbering mismatch, not a missing upload: the app numbers only PASS runs (79-aspect PASS runs 49897928753, 49985498894, 49987822607 = app #2-#4; the 05:02 UTC run failed PACE). studio-draft-check skill: always use the app's number from the run line.
+
+## 17 Dec ~13:30 IST: web 80-anchor-flip fix round part 1 (client notes on draft #1)
+- Background posts now 5 small soft far-back cards (scale .5-.8 of a 120 px card, blur 2-4 px, periodic drift so the loop joins); 12-14 s gap filled (menu bumps the edge again, fallback line typed sooner); window folds its action row while the code card shows and the card grows line by line (24 px clear above and below); loop: menu folds and reopens cut to the right with the hook back, light blends back to frame-0 mood. PREFLIGHT-ALL PASS f0f0eb4b. HELD for the kit thread's colour (PC) + edge pieces, then full-size gate, draft #2.
