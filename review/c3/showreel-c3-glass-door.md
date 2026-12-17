@@ -1,0 +1,51 @@
+# showreel-c3-glass-door (c3; Turns Out nightly build thread, 17 Dec 2026; posts Fri 18 Dec 14:00 IST after the client's Good)
+
+The reel card (studio-handover skill):
+IDEA: you walk straight into a shop's clean glass door; it's not your fault, clear glass is almost invisible; that's why the rules ask for marks on glass doors at two heights.
+CLIENT'S WORDS: 17 Dec 22:10 IST picked look B "Daylight stone" (look board #1); 22:17 chose "Yes, about $8-10 more" for the draft; "Keep $20 for all the reels".
+STEP: draft build (scene from the look samples, look B, starter kit head K1-K3).
+NEXT: draft -> critic (40+ to the client) -> full-size look -> app -> Good -> review-gate -> render on main -> item 13 + keywords -> unhide 14:00 Fri.
+TRIED AND REJECTED: a drawn figure or hand (client 16 Dec); shop-name lettering on the glass (TEXT CLEAR, clutter); tape numbers (under 36 px).
+
+## SCOUT
+FACTS: CONFIRMED UK Approved Document K (gov.uk PDF, read 17 Dec 2026 via WebFetch), Section 7: 7.3 "People moving in or around a building might not see glazing in critical locations and can collide with it."; 7.4(a) "Manifestation at two levels", Diagram 7.2: 850-1000 mm and 1400-1600 mm above floor level.
+DO NOT SAY: that it is the law everywhere; anything about children or wheelchair users (not in section 7); statistics.
+SCOUT: DONE 17 Dec
+
+## SCRIPT
+SCRIPT: You walked straight into a glass door. / It's not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
+TIMING (Voice check sample run 50106034905, speed 0.85, every word heard; "wear" heard as "were", so "carry"): spans 2.28 / 3.80 (lines 2+3) / 3.12 / 5.06 / 2.42 s.
+SCRIPT: TIMED 17 Dec 2026 48 words, speed 0.85, voice.at 0.2 / 3.0 / 4.75 / 7.55 / 11.3 / 17.0, dur 20.6 s (16 Dec rules: 20-25 s allowed).
+
+## CLIENT
+CURRENT DRAFT: none yet
+CLIENT NOTES: 0 of 0 hold
+
+## LOCKED
+- look B Daylight stone (client 17 Dec 22:10 IST): pale stone front, bronze frame, teal stickers, vermilion fault.
+- no hand or figure drawn (client 16 Dec 21:47 IST).
+- frame 0 finished and mid-bump; hook by 0.0 s; the answer sketched (four pencil dots) by 1.0 s.
+- text measured as drawn stays 36 px+ at 1080; one outline per object.
+
+## REVIEW
+1. Topic: PASS: a real shop object (a bakery's glass door), the bump visible in frame 0
+2. Frame 0: PASS: AUTO SUBJECT FILL: 99% at frame 0; mid-bump, ring, smudge, lid in the air, hook from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok
+4. No overlap: PASS: AUTO OVERLAP: none
+5. Motion: PASS: one hero door; pencil rings, dots, writes; sign swings in; lean-in; vanish sweep; bands unroll; tape and tags; door swings
+6. Subtitles: PASS: kit word captions with key words from line 2
+7. Voice: PASS: 6 timed lines, 48 words, about 2.9 words/s while speaking: fits (Voice check 50106034905, speed 0.85)
+8. Sound: PASS: one cue per event, score tense -> lift -> resolve
+9. Payoff: PASS: two bands at two heights, door opens on the walk-again
+10. Facts: PASS: Approved Document K s7 (read 17 Dec 2026)
+11. Post data: PASS: captions.json showreel-c3-glass-door, channel c3, postOn 2026-12-18 14:00, hidden until the client's Good
+12. Review file: PASS: this file, reel card at the top
+13. After the render: PENDING
+14. Cuts: PASS: AUTO FLOW: cuts 0
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.8, 0 declared transitions)
+17. Strobes: PASS: AUTO FLOW: strobes 0
+18. Element sound: PASS: AUTO ELEMENT SOUND: 172 of 172 animated elements have a cue (100%): ok
+19. Journey: PASS: engine design, one live artboard changed in place (no scene journey)
+20. Depth: PASS: engine design: bakery back layer (blurred), the door, the cup and pencil front layer
+PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
