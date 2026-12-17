@@ -11,7 +11,9 @@
 - Next: draft in the picked look -> independent critic 40+/50 at full size -> client Good -> one render -> Output QA -> unhide for Fri 18 Dec 14:00.
 
 ## CLIENT
-(no draft reactions yet)
+CURRENT DRAFT: #4 (17 Dec 2026, draft run 50063233598, DRAFT: PASS 900e70d5, in the app ~19:45 IST as app draft #4; studio grade 33/50 posted)
+DRAFT #4 (17 Dec 2026): Good (client tapped Good in the app on draft #4, 33/50, after choosing one last fix round on draft #3 at 18:44 IST; confirmed in chat 22:18 IST)
+CLIENT NOTES: 0 of 0 hold (draft #4) (no Not yet notes in the app on this reel)
 
 ## SCOUT
 SCOUT (17 Dec): topic = a three-dots menu cut off by the window edge (CSS anchor positioning + position-try-fallbacks: flip-inline); client's pick for Fri 18 Dec (17 Dec 00:27 IST); a fault felt on your own phone, visible in frame 0 (weekly-audit topic test).
@@ -54,7 +56,7 @@ SCRIPT: You tap the three dots, and half the menu is cut off. / It always opens 
 SCRIPT: TIMED 17 Dec 56 words, 24.0 s, 2.33 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.2 / 8.0 / 13.4 / 18.15 / 20.2 after two draft PACE rounds: pauses <= 1.2 s)
 
 ## DRAFT REVIEW (critic, round 1, 17 Dec, draft #1: PREFLIGHT-ALL PASS 955a6903; judged on the local silent film 540x960 at 4 fps + full-size 2x stills at 0-24.6 s and extra seeks at 7.6-8.4, 12.3-14.2, 16.3-16.7, 24.7-25.0; CI MP4 not downloadable here)
-CLIENT NOTES: 0 of 0 hold (draft #1; no client reaction yet)
+CLIENT NOTES: 0 of 0 hold (draft #4) (critic, 17 Dec: no Not yet notes from the client on this reel)
 DRAFT REVIEW (critic, 17 Dec): GRADE: STORY 8, LOOK 6, MOTION 6, SOUND 7 (NOT HEARD: provisional, from the kit cue plan; silent film), CLARITY 7 = 34/50 (cold open finished and mid-fault at 0.0 with the tap ring at 0.0-0.25, re-slice 3.75-4.75, code lines act: tag 10.5, tether 10.6, grid 10.75, flip 15.6-17.6, room 220 px 18.0, Saved + Baseline tiles 19.0-21.3; faults below; vs its card); PREMIUM 6/6/7 /10; REF PATTERNS: none named on the card (Ref 42 grammar: still camera and one hero spot hold); KIT PL ground, grade, word captions on screen; LOCKED: 4 of 6 hold ("several elements in every hold" fails 12.0-14.4; "text 36 px+ / one outline per card" fails 11.0-18.2 and 16.4-16.6)
 FIX (6 items):
 1. 12.0-14.4 s dead hold: 2.4 s where only a static grid sits (caption off, nothing moves; ALIVE still gap over 1.5 s, one hold with no actor): use it for the fault again, e.g. the lit #cell tries bottom right and the #menu bumps the window edge with a coral snap at ~12.6, and type line 5 "position-try-fallbacks:" from ~13.2 so "flip-inline" lands on "flip" at 15.6 -> Motion designer
