@@ -4185,3 +4185,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~13:30 IST: full-size gate works from cloud sessions
 - Cloud sessions cannot download artifacts (blob host 403), so `fullsize.mjs fetch` failed for drafts. The Draft workflow now shoots the draft's full-size frames (record bound to its sha256) and prints them as B64 chunks; `node scripts/qa/fullsize.mjs from-log <run id>` rebuilds frames, sheet and record in the session. Test extended (fullsize-test).
+
+## 17 Dec 2026 ~13:45 IST: web finish grade lift held at .5 in new scenes
+- Anchor-flip thread found the grey streaks / rings / muddy smudges come from finish.js GRADES.web lift 2.1. colour.js (K3, every new scene and anchor-flip's drop-in) sets PF.grades.web.lift to .5 at install; finish.js itself is untouched so 24 already-built scenes keep their inline copy and draft fingerprints. colour-kit-test checks it.
