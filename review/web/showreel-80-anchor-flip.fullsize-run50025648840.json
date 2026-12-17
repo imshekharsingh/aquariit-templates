@@ -1,0 +1,168 @@
+{
+ "reel": "showreel-80-anchor-flip",
+ "ch": "web",
+ "tag": "run50025648840",
+ "kind": "video",
+ "src": "showreel-80-anchor-flip.mp4",
+ "src_sha": "6151c48bcdb9ed7d7ed775aef63bf13db94fac0d744f6eda55785320a438b1f4",
+ "dur": 24,
+ "dir": "/mnt/project-files/fullsize/showreel-80-anchor-flip/run50025648840",
+ "sheet": "review/web/showreel-80-anchor-flip.fullsize-run50025648840.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T10:14:39.517Z",
+ "notes": {
+  "feel": "matches the onyx-amber sample he picked: dark onyx window, sand menu, amber dots, warm pool; calm, reads premium; flows from cut menu to code to flip to save",
+  "clutter": "one outline at a time through 11-17 s; code card clear of the caption pill; nothing crowds the hook",
+  "colour": "onyx + amber + sand, orange for the fault, mint for the fix; ground clean to the loop (23 s), no streaks or rings; the saved row (18-22 s) reads khaki-brown, the one weak colour spot",
+  "side": "five small soft feed posts, far smaller than the hero; the four browser tiles are not caught at whole-second frames 18-21 s (only the Baseline label)"
+ },
+ "verdict": "send",
+ "from_run": 50025648840,
+ "spend": "~$25-27 of $15 cap (client ok on a ~$5-7 fix round; over it)",
+ "noted": "2026-12-17T10:15:02.556Z"
+}
