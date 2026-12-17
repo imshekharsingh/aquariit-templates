@@ -15,3 +15,4 @@ Ref patterns: Ref 42 grammar (client's 9/10): still camera, one hero (the door) 
 10. Lab: (a) claim only what Approved Document K s7 says (people might not see glazing; marks at two levels, 850-1000 / 1400-1600 mm); (b) no hand or figure drawn; (c) text 36 px+ as drawn; (d) one outline per object; (e) no brands (invented bakery).
 
 STILLS CHECK: APPROVED (builder, 17 Dec): local stills at 0, 1.6, 2.8, 4.5, 6, 11.5, 18.5 s match lines 1-9.
+Kit PL: ground (daylight stone ground under the door), grade (look B), word captions (key words invisible / stickers / heights / dots), arrival ring (impact ring at 0 s), travel (tags fly from the tape to their bands), idle (lamps sway, steam, cup wobble), into-next (the door swings open into the loop). not card: the door is the hero, no card. Kit SC: deal: the 13 stickers of each band land on an accelerating rhythm (upper at ~9.9 s, lower at ~13.7 s).

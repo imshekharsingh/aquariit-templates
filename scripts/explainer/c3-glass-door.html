@@ -33,6 +33,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #inBlur{left:0;top:0;width:432px;height:636px;filter:blur(2.6px)}
 #inDim{left:0;top:0;width:432px;height:636px}
 /* the door */
+#jamb{left:40px;top:236px;width:460px;height:664px;border-radius:4px;box-sizing:border-box;border:14px solid #2b2621;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),inset 0 18px 30px rgba(0,0,0,.18)}
 #door{left:40px;top:236px;width:460px;height:664px;transform-origin:0 50%}
 #frame{left:0;top:0;width:460px;height:664px;border-radius:4px;padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 #glass{left:14px;top:14px;width:432px;height:636px;overflow:hidden}
@@ -41,10 +42,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #rim{inset:0;border-radius:1px}
 #spec{left:0;top:0;width:432px;height:2px}
 #name{left:0;top:42px;width:432px;text-align:center;font:400 36px/40px 'Instrument Serif';letter-spacing:.06em}
-#sign{left:110px;top:0;width:120px;height:300px;transform-origin:60px 0}#sign .str{position:absolute;top:0;width:2px;height:266px;background:rgba(43,38,33,.55)}#signB{left:4px;top:262px;width:112px;height:48px;border-radius:8px;text-align:center;font:800 26px/48px 'Inter Tight';letter-spacing:.12em}
+#sign{left:110px;top:196px;width:120px;height:116px;transform-origin:60px 0}#sign .str{position:absolute;top:4px;width:2px;height:64px;background:rgba(43,38,33,.55)}#sign .cup{position:absolute;top:0;width:10px;height:8px;border-radius:5px 5px 3px 3px;background:rgba(255,255,255,.75);box-shadow:inset 0 -1px 0 rgba(43,38,33,.35)}#signB{left:4px;top:66px;width:112px;height:48px;border-radius:8px;text-align:center;font:800 26px/48px 'Inter Tight';letter-spacing:.12em}
 #ouch{left:318px;top:206px;font:700 40px/44px 'Caveat';transform-origin:0 50%}
-#handle{left:384px;top:296px;width:16px;height:180px;border-radius:8px}
-#handleSh{left:396px;top:300px;width:10px;height:180px;border-radius:6px;filter:blur(5px)}
+#handle{left:384px;top:300px;width:16px;height:146px;border-radius:8px}
+#handleSh{left:396px;top:304px;width:10px;height:146px;border-radius:6px;filter:blur(5px)}
 #smudge{left:196px;top:166px;width:96px;height:72px;border-radius:50%}
 #ring{left:0;top:0;width:432px;height:636px;overflow:visible}
 .drop{border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
@@ -60,9 +61,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #lid{left:0;top:0;width:96px;height:22px}
 #steam{left:0;top:0;width:120px;height:140px;overflow:visible}
 /* tape */
-#tape{left:14px;top:150px;width:44px;height:760px;overflow:hidden}
-#tapeBody{left:0;top:0;width:44px;height:760px}
-#tapeCase{left:12px;top:118px;width:66px;height:58px;border-radius:12px}
+#tape{left:10px;top:236px;width:28px;height:664px;overflow:hidden}
+#tapeBody{left:0;top:0;width:28px;height:664px}
+#tapeCase{left:2px;top:186px;width:44px;height:50px;border-radius:10px}
 .tag{left:0;top:0;padding:0 16px;height:48px;border-radius:24px;font:800 30px/48px 'Inter Tight';white-space:nowrap}
 #pencil{left:0;top:0;width:30px;height:250px;transform-origin:15px 0}
 /* hook + captions */
@@ -91,12 +92,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
   <div id="loaves" class="a" style="left:0;top:0;width:432px;height:470px"></div>
   <div id="counterTop" class="a"></div><div id="counter" class="a"></div>
  </div><div id="inDim" class="a"></div></div>
+ <div id="jamb" class="a"></div>
  <div id="door" class="a" data-hero="1">
   <div id="frame" class="a"></div>
   <div id="glass" class="a">
    <div id="tint" class="a"></div>
    <div id="r1" class="a refl" style="left:40px;width:90px"></div><div id="r2" class="a refl" style="left:200px;width:36px"></div><div id="r3" class="a refl" style="left:300px;width:140px"></div>
-   <div id="sign" class="a"><i class="str" style="left:22px"></i><i class="str" style="left:94px"></i><div id="signB" class="a">OPEN</div></div><div id="ouch" class="a">ouch.</div>
+   <div id="sign" class="a"><i class="cup" style="left:18px"></i><i class="cup" style="left:90px"></i><i class="str" style="left:22px"></i><i class="str" style="left:94px"></i><div id="signB" class="a">OPEN</div></div><div id="ouch" class="a">ouch.</div>
    <div id="smudge" class="a"></div>
    <div id="drops" class="a" style="inset:0"></div>
    <div id="bandU" class="a"></div><div id="bandL" class="a"></div>
@@ -2901,10 +2903,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     rows.forEach(function(r){ r[1].forEach(function(x){ var e = document.createElement('div'); e.className = 'a loaf'; var w = 48 + (k * 13 % 18);
       e.style.cssText += 'left:'+x+'px;top:'+r[0]+'px;width:'+w+'px;background:linear-gradient(180deg,'+th.loaf[0]+','+th.loaf[k%3]+' 60%,'+th.loaf[2]+');box-shadow:inset 0 2px 0 rgba(255,255,255,.35)'; L.appendChild(e); k++; }); });
     var TB = $('tapeBody');
-    for (var mm = 0; mm <= 2100; mm += 50){ var big = mm % 100 === 0; d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:'+(750-mm*.316)+'px;width:'+(big?18:9)+'px;height:2px;background:'+th.tapeInk; TB.appendChild(d);
+    for (var mm = 0; mm <= 2100; mm += 50){ var big = mm % 100 === 0; d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:'+(664-mm*.316)+'px;width:'+(big?14:7)+'px;height:2px;background:'+th.tapeInk; TB.appendChild(d);
  }
     function band(id, kind){ var B = $(id), x0 = (432 - 406) / 2, out = []; for (var i = 0; i < 13; i++){ var e = document.createElement('div');
-        if (kind === 'dot' && i % 6 === 0){ e.className = 'leaf'; e.innerHTML = '<svg viewBox="0 0 22 22" width="22" height="22"><path d="M11 1 C 20 6 20 16 11 21 C 2 16 2 6 11 1 Z" fill="'+th.fix+'" opacity=".95" transform="rotate(-35 11 11)"/></svg>'; }
+        if (false){ e.className = 'leaf'; e.innerHTML = '<svg viewBox="0 0 22 22" width="22" height="22"><path d="M11 1 C 20 6 20 16 11 21 C 2 16 2 6 11 1 Z" fill="'+th.fix+'" opacity=".95" transform="rotate(-35 11 11)"/></svg>'; }
         else { e.className = kind === 'dot' ? 'dot' : 'dash'; e.style.background = th.fix; e.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px rgba('+th.fixGlow+',.35)'; }
         e.style.left = (x0 + i * 32) + 'px'; e.style.top = (kind === 'dash' ? 7 : 0) + 'px'; B.appendChild(e); out.push(e); }
       var g = document.createElement('div'); g.className = 'glint'; B.appendChild(g); return { els: out, g: g }; }
@@ -2927,16 +2929,16 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.stk = at('stickers', 1, s3 + 2.2); T.wipeU = T.stk - .55; T.smudgeOff = T.wipeU + .25; T.lid = T.stk + .3;
     T.tape = s4 + .1; T.tagU = s4 + .7; T.wipeL = Math.max(T.tagU + .7, at('heights', 1, s4 + 2.6) - .35); T.tagL = T.wipeL + .55; T.pulse = at('hide', 1, T.tagL + 1.2); T.retract = Math.max(T.pulse + .5, s5 - .55);
     T.push = s5 + .05; T.swing = s5 + .95; T.steam = s5 + 1.25; T.endl = Math.max(T.swing + .7, V.end + .1); T.loop = DUR - .6;
-    T.pen1 = T.cap + 2.4; T.sign = Math.max(T.cap + .6, s2 - .3); T.ul = at('invisible', 1, s2 + 1.2) - .1;
+    T.pen1 = T.cap + 2.4; T.sign = T.cap + .5; T.ul = at('invisible', 1, s2 + 1.2) - .1;
     window.COVER = 0.5;
     if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [T.wipeU, 'lift'], [T.swing, 'resolve']] });
-    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g, p: p || 0 }); };
+    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g * .74, p: p || 0 }); };
     C(0, 'thud', .12, -5); C(.05, 'tick', .05, 3); C(.3, 'rustle', .04, 0); [.6, .7, .8, .9].forEach(function(x, i){ C(x, 'tap', .035, i); }); C(1.38, 'tick', .05, -1); C(2.7, 'tick', .03, 1);
     C(1.1, 'rustle', .04, 2); C(T.sign, 'whoosh', .04, 1); C(T.sign + .45, 'tap', .04, 3); C(T.vanish, 'swish', .05, 1); C(T.ul, 'rustle', .04, 0); C(T.back - .1, 'swish', .04, -1);
     C(T.wipeU, 'rustle', .06, 1); for (var c = 0; c < 6; c++) C(T.wipeU + .05 + c * .08, 'tick', .03, c); C(T.smudgeOff, 'swish', .03, 2); C(T.lid, 'snap', .05, 1); C(T.stk + .15, 'chime', .04, 2);
-    C(T.tape, 'whoosh', .05, -1); C(T.tape + .35, 'snap', .05, -2); C(T.tagU, 'swish', .04, 1); C(T.tagU + .37, 'pop', .05, 2); C(T.wipeL, 'rustle', .05, 0);
-    for (c = 0; c < 6; c++) C(T.wipeL + .05 + c * .08, 'tick', .03, c + 1); C(T.tagL, 'swish', .04, 0); C(T.tagL + .37, 'pop', .05, 3); C(T.pulse, 'chime', .04, 4); C(T.retract, 'snap', .05, -1);
-    C(T.push, 'whoosh', .04, 0); C(T.swing, 'whoosh', .06, 1); C(T.swing + .2, 'chime', .05, 3); C(T.swing + .35, 'resolve', .05, 0); C(T.loop, 'swish', .04, -1);
+    C(T.tape, 'whoosh', .05, -1); C(T.tape + .35, 'snap', .05, -2); C(T.tagU, 'swish', .04, 1); C(T.tagU + .45, 'pop', .05, 2); C(T.wipeL, 'rustle', .05, 0);
+    for (c = 0; c < 6; c++) C(T.wipeL + .05 + c * .08, 'tick', .03, c + 1); C(T.tagL, 'swish', .04, 0); C(T.tagL + .45, 'pop', .05, 3); C(T.pulse, 'chime', .04, 4); C(T.retract, 'snap', .05, -1);
+    C(T.push, 'whoosh', .04, 0); C(T.cap, 'swish', .03, 2); C(T.vanish + .8, 'tick', .03, 4); C(T.back + 1.2, 'tap', .03, 1); C(T.tape + .45, 'tap', .04, -1); C(T.retract + .45, 'swish', .03, 2); C(DUR - .12, 'tap', .04, 0); C(T.swing, 'whoosh', .06, 1); C(T.swing + .2, 'chime', .05, 3); C(T.swing + .35, 'resolve', .05, 0); C(T.loop, 'swish', .04, -1);
     ['st', 'cam', 'door', 'inside', 'pencil', 'hook', 'cup', 'lid', 'tape', 'tapeCase', 'tagU', 'tagL', 'bandU', 'bandL', 'marks', 'endl', 'sweep', 'drops', 'ring', 'smudge', 'steam', 'sign', 'ouch'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.cap - .05; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -2954,19 +2956,19 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var z2 = eio(seg(t, T.cap, T.cap + .8)) * (1 - eio(seg(t, T.wipeU - .7, T.wipeU + .1))), z4 = 0;
     $('cam').style.transformOrigin = (270 + 30 * z2 - 120 * z4).toFixed(1) + 'px ' + (460 + 60 * z2 + 140 * z4).toFixed(1) + 'px';
     $('cam').style.transform = 'scale(' + (1 + Math.sin(t * 1.3) * .004 - rec + push + .2 * z2 + .28 * z4).toFixed(4) + ') translateY(' + (Math.sin(t * 1.9) * 1.5).toFixed(2) + 'px)';
-    var sh = t < .18 ? Math.sin(t * 90) * 3 * (1 - t / .18) : 0, sw = eio(seg(t, T.swing, T.swing + .5)) * (1 - eio(seg(t, T.loop - .3, DUR - .05)));
+    var sh = t < .18 ? Math.sin(t * 90) * 3 * (1 - t / .18) : 0, sw = eio(seg(t, T.swing, T.swing + .5)) * (1 - eio(seg(t, T.loop - .3, DUR - .15)));
     $('door').style.transform = 'perspective(1400px) translateX(' + sh.toFixed(2) + 'px) rotateY(' + (-46 * sw).toFixed(2) + 'deg)';
     var rk = seg(t, 0, .7), E2 = $('ringE'); E2.setAttribute('cx', 246); E2.setAttribute('cy', 196); E2.setAttribute('rx', (30 + 150 * eo(rk)).toFixed(1)); E2.setAttribute('ry', (24 + 110 * eo(rk)).toFixed(1)); E2.setAttribute('opacity', ((1 - rk) * .9).toFixed(3));
-    var lp = seg(t, T.loop, DUR);
+    var lp = t >= DUR - .12 ? 1 : 0;
     $('smudge').style.opacity = ((1 - seg(t, T.smudgeOff - .2, T.smudgeOff + .2)) + lp).toFixed(3);
     var gone = eio(seg(t, T.vanish, T.vanish + .8)) * (1 - eio(seg(t, T.back, T.back + 1.2))), vis = 1 - .9 * gone;
     ['r1', 'r2', 'r3'].forEach(function(i, k){ $(i).style.opacity = vis.toFixed(3); $(i).style.transform = 'rotate(24deg) translateX(' + (((t * 6 + k * 30) % 40) - 20 + gone * 260).toFixed(1) + 'px)'; });
-    $('tint').style.opacity = vis.toFixed(3); $('rim').style.opacity = (.25 + .75 * vis).toFixed(3); $('spec').style.opacity = (.3 + .7 * vis).toFixed(3);
+    $('tint').style.opacity = vis.toFixed(3); $('rim').style.opacity = (.08 + .92 * vis).toFixed(3); $('spec').style.opacity = (.1 + .9 * vis).toFixed(3); $('frame').style.opacity = (1 - .88 * gone).toFixed(3); $('jamb').style.opacity = (1 - .88 * gone).toFixed(3);
     var sg = seg(t, T.sign, T.sign + .45), sgs = t > T.sign + .45 ? Math.sin((t - T.sign - .45) * 6) * Math.exp(-(t - T.sign - .45) * 1.6) * 7 : 0;
-    $('sign').style.opacity = sg > 0 ? 1 : 0; $('sign').style.transform = 'translateY(' + ((1 - back(sg)) * -300).toFixed(1) + 'px) rotate(' + (sgs + Math.sin(t * 1.4) * .6).toFixed(2) + 'deg)';
-    var ok = seg(t, 1.1, 1.5); $('ouch').style.clipPath = 'inset(0 ' + (100 - 100 * ok).toFixed(1) + '% 0 0)'; $('ouch').style.opacity = (1 - seg(t, T.marksOut, T.marksOut + .4) + seg(t, T.loop, DUR)).toFixed(3); $('ouch').style.transform = 'rotate(-6deg)';
+    var sgo = eio(seg(t, T.vanish, T.vanish + .8)) * (1 - eio(seg(t, T.back, T.back + .3))); $('sign').style.opacity = (seg(t, T.sign, T.sign + .1) * (1 - .88 * sgo)).toFixed(3); $('sign').style.transform = 'translateY(' + ((1 - back(sg)) * -160).toFixed(1) + 'px) rotate(' + (sgs + Math.sin(t * 1.4) * .6).toFixed(2) + 'deg)';
+    var ok = seg(t, 1.1, 1.5); $('ouch').style.clipPath = 'inset(0 ' + (100 - 100 * ok).toFixed(1) + '% 0 0)'; $('ouch').style.opacity = (1 - seg(t, T.marksOut, T.marksOut + .4) + lp).toFixed(3); $('ouch').style.transform = 'rotate(-6deg)';
     var sk = seg(t, T.vanish - .2, T.vanish + 1.2); S('sweep', { opacity: (Math.sin(sk * Math.PI) * .85).toFixed(3), transform: 'rotate(16deg) translateX(' + (sk * 1100).toFixed(1) + 'px)' });
-    $('inBlur').style.filter = 'blur(' + Math.max(.8, 2.6 - 1.6 * gone - 1.2 * z2).toFixed(2) + 'px) brightness(' + (1 + .2 * sw).toFixed(3) + ')';
+    $('inBlur').style.filter = 'blur(' + Math.max(.5, 2.6 - 1.6 * gone - 1.2 * z2 - 2 * sw).toFixed(2) + 'px) brightness(' + (1 - .06 * sw).toFixed(3) + ') saturate(' + (1 + .12 * sw).toFixed(3) + ')';
     var sway = (t > 2.7 ? Math.sin((t - 2.7) * 5) * Math.exp(-(t - 2.7) * 1.4) * 6 : 0) + Math.sin(t * 1.1) * 1.2;
     ['sh1', 'sh2', 'b1', 'b2'].forEach(function(i){ $(i).style.transform = 'translateX(' + sway.toFixed(2) + 'px)'; }); ['l1', 'l2'].forEach(function(i){ $(i).style.transform = 'skewX(' + (-sway * .6).toFixed(2) + 'deg)'; });
     DR.forEach(function(d, i){ var k = eo(seg(t, 0, 2.2 + i * .2)); d.style.transform = 'translateY(' + (k * (60 + i * 14)).toFixed(1) + 'px) scaleY(' + (1 + k * .6).toFixed(3) + ')'; d.style.opacity = (.75 * (1 - seg(t, T.smudgeOff - .2, T.smudgeOff + .4)) + .75 * lp).toFixed(3); });
@@ -2980,7 +2982,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     ['st1', 'st2'].forEach(function(i, k){ var L = $(i); L.style.strokeDasharray = '160'; L.style.strokeDashoffset = (160 * (1 - stm)).toFixed(1); L.style.opacity = (stm * (.7 + .3 * Math.sin(t * 3 + k))).toFixed(3); L.style.transform = 'translateX(' + (Math.sin(t * 2 + k) * 4).toFixed(2) + 'px)'; });
     MK.forEach(function(m, i){ var k = seg(t, .6 + i * .1, .7 + i * .1); m.style.transform = 'scale(' + back(k).toFixed(3) + ')'; m.style.opacity = (k * (1 - seg(t, T.marksOut, T.marksOut + .4))).toFixed(3); });
     var rp = .3 + .7 * eo(seg(t, 0, .4)); $('ringP').style.strokeDasharray = RL; $('ringP').style.strokeDashoffset = (RL * (1 - rp)).toFixed(1); $('ringP').style.opacity = (1 - seg(t, T.smudgeOff - .1, T.smudgeOff + .2) + lp).toFixed(3);
-    var wU = seg(t, T.wipeU, T.wipeU + .5), wL = seg(t, T.wipeL, T.wipeL + .45), fade = 1 - seg(t, T.loop, DUR - .05);
+    var wU = seg(t, T.wipeU, T.wipeU + .5), wL = seg(t, T.wipeL, T.wipeL + .45), fade = t >= DUR - .12 ? 0 : 1;
     BU.els.forEach(function(d, i){ var k = seg(t, T.wipeU + i * .035, T.wipeU + .2 + i * .035), pl = Math.max(0, 1 - Math.abs(t - T.pulse - i * .02) / .2);
       d.style.transform = 'scale(' + (k > 0 ? back(k) : 0).toFixed(3) + ')'; d.style.opacity = k > 0 ? fade.toFixed(3) : 0; d.style.filter = 'brightness(' + (1 + .6 * pl).toFixed(3) + ')'; });
     BL.els.forEach(function(d, i){ var k = seg(t, T.wipeL + i * .035, T.wipeL + .2 + i * .035), pl = Math.max(0, 1 - Math.abs(t - T.pulse - i * .02) / .2);
@@ -2990,11 +2992,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     if (t < T.push) gl(BL, t < T.pulse - .2 ? T.tagL : T.pulse + .1); else gl(BL, T.push + .55);
     var td = back(seg(t, T.tape, T.tape + .45)) * (1 - ei(seg(t, T.retract, T.retract + .3)));
     $('tape').style.clipPath = 'inset(0 0 ' + (100 - 100 * cl(td, 0, 1.06)).toFixed(2) + '% 0)'; $('tape').style.opacity = td > 0 ? 1 : 0;
-    $('tapeCase').style.opacity = (seg(t, T.tape - .2, T.tape) * (1 - seg(t, T.retract + .3, T.retract + .5))).toFixed(3);
-    $('tapeCase').style.transform = 'translateY(' + ((1 - eo(seg(t, T.tape - .2, T.tape))) * -80).toFixed(1) + 'px) rotate(' + (t > T.retract && t < T.retract + .4 ? Math.sin((t - T.retract) * 30) * 4 : 0).toFixed(2) + 'deg)';
-    var tg = function(id, a, ty, yb){ var k = eo(seg(t, a, a + .37)), el = $(id), tx = GX + 426 - el.offsetWidth, x = 20 + (tx - 20) * k, y = ty + (yb - ty) * k - Math.sin(k * Math.PI) * 60;
-      el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (.7 + .3 * k).toFixed(3) + ')'; el.style.opacity = (seg(t, a - .05, a) * (1 - seg(t, T.push, T.push + .3))).toFixed(3); };
-    tg('tagU', T.tagU, GY + 156, GY + 107); tg('tagL', T.tagL, GY + 336, GY + 287);
+    var cu = eo(seg(t, T.tape - .25, T.tape + .05)), cd = ei(seg(t, T.retract + .2, T.retract + .5)); $('tapeCase').style.opacity = (seg(t, T.tape - .25, T.tape - .15) * (1 - seg(t, T.retract + .4, T.retract + .5))).toFixed(3);
+    $('tapeCase').style.transform = 'translateY(' + ((1 - cu) * -240 - cd * 260).toFixed(1) + 'px) rotate(' + (t > T.retract && t < T.retract + .4 ? Math.sin((t - T.retract) * 30) * 4 : 0).toFixed(2) + 'deg)';
+    var tg = function(id, a, ty, yb, rx){ var k = eo(seg(t, a, a + .45)), el = $(id), tx = GX + rx - el.offsetWidth, x = 14 + (tx - 14) * k, y = ty + (yb - ty) * k - Math.sin(k * Math.PI) * 60;
+      el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (.7 + .3 * k).toFixed(3) + ')'; el.style.opacity = (seg(t, a - .03, a) * (1 - seg(t, T.push, T.push + .3))).toFixed(3); };
+    tg('tagU', T.tagU, GY + 156, GY + 107, 426); tg('tagL', T.tagL, GY + 336, GY + 378, 360);
     // the pencil: rings the smudge, dots the four marks (A2), underlines "invisible", draws both bands, leaves
     var px, py, rot = -24, pv = 1, RP = $('ringP');
     if (t < .45){ var pt = RP.getPointAtLength(RL * rp); px = GX + pt.x; py = GY + pt.y; }
@@ -3013,10 +3015,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     else { var k7 = eio(seg(t, T.wipeL + .55, T.wipeL + 1.1)); px = GX + 422 + k7 * 200; py = GY + 356 - k7 * 400; if (k7 >= 1) pv = 0; }
     if (t > DUR - .5){ var k8 = eio(seg(t, DUR - .5, DUR)), p0 = RP.getPointAtLength(RL * .3); px = GX + p0.x + (1 - k8) * 220; py = GY + p0.y - (1 - k8) * 300; pv = 1; rot = -24; }
     $('pencil').style.transform = 'translate(' + (px - 15).toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (180 - rot).toFixed(1) + 'deg) scale(.78)'; $('pencil').style.opacity = pv;
-    var hk = eio(seg(t, T.cap - .25, T.cap + .25)) * (1 - eio(seg(t, DUR - .7, DUR - .15)));
+    var hk = eio(seg(t, T.cap - .25, T.cap + .25)) * (t >= DUR - .12 ? 0 : 1);
     $('hook').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * -4 - 40 * hk).toFixed(2) + 'px)'; $('hook').style.opacity = (1 - hk).toFixed(3);
-    $('endl').style.opacity = (seg(t, T.endl, T.endl + .3) * (1 - seg(t, DUR - .3, DUR))).toFixed(3); $('endl').style.transform = 'translateY(' + ((1 - eo(seg(t, T.endl, T.endl + .4))) * 20).toFixed(1) + 'px)';
-    $('spill').style.opacity = (sw * .9).toFixed(3);
+    $('endl').style.opacity = 0; $('endl').style.transform = 'translateY(' + ((1 - eo(seg(t, T.endl, T.endl + .4))) * 20).toFixed(1) + 'px)';
+    $('spill').style.opacity = (sw * .55).toFixed(3);
   }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); draw(t); PK.apply(t); }
   window.DUR = DUR; window.PL_END_CARD = END_HOLD; window.seek = seek; window.render = seek; window.DURATION = DUR;
