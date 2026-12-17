@@ -22,6 +22,7 @@ ok('Today: Looks for you sits above Drafts for you; the wait bar and the Look st
 { const { pocKind } = new Function(html.slice(a, b) + '; return { pocKind };')();
   ok('Tools we tried: status words map to Adopted / In part / Not adopted / Blocked', pocKind('adopted') === 'yes' && pocKind('adopted in part') === 'part' && pocKind('not pursued (paid)') === 'no' && pocKind('blocked: needs an install') === 'blocked');
   ok('Tools we tried: the panel reads /api/pocs from design/tool-pocs.json', /id="pocs"/.test(html) && /fetch\('\/api\/pocs'/.test(html) && /design\/tool-pocs\.json/.test(readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8'))); }
+ok('one track: a reel row shows its samples state above the draft line; Looks for you keeps only reels without a row', /'Samples: ' \+ lst\.t/.test(html) && /'Draft: being built in look '/.test(html) && /return !inRows\[bd\.reel\]/.test(html));
 ok('phone: pick buttons are 48 px tall', /\.lkopt \.btn,\.lknone\{[^}]*min-height:48px/.test(html));
 ok('the notification switch is listed', /\['look', 'A look board or 5 s clip/.test(html));
 
