@@ -1,0 +1,18 @@
+# Direction card: showreel-80-anchor-flip (web; designed first in review/web/showreel-80-anchor-flip.storyboard.md v2; post Fri 18 Dec 14:00 IST)
+GO: owner, 2026-12-17 (client 17 Dec 00:27 IST "pick this up as Friday web reel"; look B picked on board 2; 09:44 IST "Let's make the draft")
+Pack: ref-42
+Ref patterns: none: the Ref 42 grammar itself (still camera, one hero spot, a change every ~0.4-0.6 s growing out of the last owner) is the reference; no RS row fits an app-window menu better.
+
+1. Hook: frame 0 is finished and mid-fault: the Trips window (x 30-390, y 230) with the menu already open to the right and sliced by the window edge (coral cut line), hook "Your menu got cut off." (46 css) on at 0.0. | Why: the broken result must be on screen by 0.5 s (16 Dec cold-open rule) and the hook names the feeling
+2. Pacing curve: fault + second slice 0-4.6 s, "always right" chip + ghost 4.6-8.8 s, code card types and its lines act (tags, tether, placement grid) 8.8-14.4 s, fallback + flip 14.4-17 s, saved toast + browser tiles 19.5-23.4 s, loop hold to 25 s. | Why: one leader per 0.5 s in the fault, the code itself drives the middle, a calm payoff
+3. Camera: still; the window shifts up 42 css while the code card rises under it and settles back after the flip. | Why: Ref 42 grammar: one hero spot, things grow out of each other, never a slideshow of panels
+4. Light and mood: violet-indigo night (#151120 ground, #3b2a62 window), cream menu as the one light object, orange dots; coral glow while the menu is cut, mint after the flip, warm at the end. | Why: few clearly separated colours with clean light/dark contrast (client 16 Dec premium note); coral only on the problem, mint only on the fix
+5. Type motion: hook static from frame 0; caption pill word by word at y 78.5 %, key words coral (cut off, right) and mint (anchor, flip, room); code 20 css mono typed with an active-line highlight. | Why: the feeling reads first, the key words land on their visual hits
+6. Transitions: the menu folds back and reopens (second slice), the code card rises out of the window, --dots tags fly from the code lines onto the button and menu, the placement grid draws from line 4 and its lit cell mirrors on the flip, the menu turns like a page to the left. | Why: every change grows out of the last owner of the spot, no cuts or fades (client 17 Dec: code must act, not lie flat)
+7. Sound moments: snap on the slice, fold and re-open, chip blip, typing ticks, tag zips, tether click, grid shimmer, flip whoosh + resolve on "room", toast pop, tile ticks. | Why: one sound per story beat, at most 4 a second, key words clear
+8. Rewatch moment: the lit grid cell jumping from bottom right to bottom left as the menu flips. | Why: the fallback is seen happening, so the fix is shown, not told
+9. Payoff: the whole menu opens to the left (Share / Save / Hide), the tap lands as "Saved to Trips", four invented browser tiles get mint checks with "Baseline 2026". | Why: the same menu that was cut now works, which proves the fix
+10. Lab: (a) hook on at 0.0; (b) slice, fold, re-slice, code, tags, grid, flip, toast; (c) side pieces each have one job (feed behind, icons hop out and dive back, toast).
+
+Kit PL: ground (hero marker), grade (colour story), word captions (key words). Kit SC: none: the code card types its lines and each line acts on the scene; no deal/rowEmbed/downgrade beat fits. Kit cast: style glide.
+STILLS CHECK: APPROVED (builder, 17 Dec, new scene): local stills at 0.4 / 3 / 7 / 11.5 / 13 / 15.6 / 20 / 23 s match lines 1-9; client saw the silent B sample and said make the draft.

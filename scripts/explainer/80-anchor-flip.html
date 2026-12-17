@@ -85,10 +85,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #toast b{position:absolute;left:8px;top:7px;width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,#f4d27a,#d29c48);box-shadow:inset 0 2px 0 rgba(255,255,255,.42)}
 #toast b svg{position:absolute;left:8px;top:8px;width:18px;height:18px}
 /* LOOK B: Ref 42 indigo night (design/ref-42-study/moments.md: ground #111320 -> #0c0c14, lift warmed to #683e48, glossy navy window, one orange at a time) */
-body[data-look=B] #st{background:linear-gradient(180deg,#111320 0%,#16172c 50%,#0c0c14 100%)}
-body[data-look=B] #win{background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(170,180,255,.14),0 34px 64px rgba(0,0,0,.6)}
+body[data-look=B] #st{background:linear-gradient(180deg,#0e0b17 0%,#161124 50%,#0a080f 100%)}
+body[data-look=B] #win{background:linear-gradient(180deg,#3b2a62,#2c1e48);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(170,180,255,.14),0 34px 64px rgba(0,0,0,.6)}
 body[data-look=B] #wtt,body[data-look=B] #nm{color:#ecede9} body[data-look=B] #wbar{border-bottom-color:rgba(255,255,255,.08)} body[data-look=B] .ch{background:rgba(255,255,255,.08)}
-body[data-look=B] #menu,body[data-look=B] #code{background:linear-gradient(180deg,#3b3f7a,#2a2d5e)} body[data-look=B] #dots{background:linear-gradient(180deg,#e58c6c,#c24c32)}
+body[data-look=B] #toast{background:linear-gradient(180deg,#503b7a,#3c2a5e)} body[data-look=B] #code{background:linear-gradient(180deg,#503b7a,#3c2a5e)} body[data-look=B] #menu{background:linear-gradient(180deg,#f0d6b2,#e0bf94);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 40px rgba(0,0,0,.5)} body[data-look=B] .row span{color:#221d3a} body[data-look=B] #dots{background:linear-gradient(180deg,#e58c6c,#c24c32)}
 body[data-look=B] #hook b,body[data-look=B] .bad{color:#f0a487} body[data-look=B] #cutl{background:#da7657} body[data-look=B] #ghost{border-color:rgba(218,118,87,.95)} body[data-look=B] #rul{border-color:#da7657}
 /* LOOK C: spruce and saffron (the client's last approved Turns Out look, 16 Dec): deep spruce ground, cream window, spruce menu, saffron fix, rose fault */
 body[data-look=C] #st{background:linear-gradient(180deg,#123630 0%,#0d2723 50%,#06130f 100%)}
@@ -112,13 +112,13 @@ body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg
     <div id="av" class="a"></div><div id="nm" class="a">Lake trip</div>
     <div id="dots" class="a"><i style="left:10px"></i><i style="left:22px"></i><i style="left:34px"></i></div>
     <div id="photo" class="a"><svg width="328" height="200" viewBox="0 0 328 200"><defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a62"/><stop offset=".58" stop-color="#a8507c"/><stop offset="1" stop-color="#e8a676"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6cc0"/><stop offset=".55" stop-color="#e7909e"/><stop offset="1" stop-color="#f8cf96"/></linearGradient>
 <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8"/><stop offset=".42" stop-color="#f6d08a" stop-opacity=".5"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></radialGradient>
-<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6296"/><stop offset="1" stop-color="#1e2d4e"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a92c8"/><stop offset="1" stop-color="#34467a"/></linearGradient>
 <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d08a" stop-opacity="0"/><stop offset=".5" stop-color="#f6d08a" stop-opacity=".8"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></linearGradient></defs>
 <rect width="328" height="200" fill="url(#sky)"/><circle id="sunh" cx="210" cy="104" r="54" fill="url(#sun)"/><circle cx="210" cy="104" r="20" fill="#f8dca0"/>
-<path d="M0 118 L46 86 L88 106 L138 70 L190 104 L240 80 L290 100 L328 86 L328 200 L0 200Z" fill="#6e3c68"/>
-<path d="M0 132 L70 112 L140 126 L210 108 L270 124 L328 114 L328 200 L0 200Z" fill="#46264e"/>
+<path d="M0 118 L46 86 L88 106 L138 70 L190 104 L240 80 L290 100 L328 86 L328 200 L0 200Z" fill="#8a4a78"/>
+<path d="M0 132 L70 112 L140 126 L210 108 L270 124 L328 114 L328 200 L0 200Z" fill="#5a2e5e"/>
 <rect y="136" width="328" height="64" fill="url(#lake)"/>
 <rect id="stk" x="160" y="146" width="100" height="4" rx="2" fill="url(#streak)"/><rect x="186" y="158" width="48" height="3" rx="1.5" fill="#f6d08a" opacity=".45"/><rect x="198" y="168" width="24" height="3" rx="1.5" fill="#f6d08a" opacity=".3"/>
 <path d="M40 150 C60 146 80 146 100 150" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>
@@ -2510,14 +2510,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.lbl = at('anchor', 1, S[2] + 3.4) - .05; A.lblOut = A.lbl + 2.0;
     A.ty = [A.code + .25, A.code + .6]; A.ty.push(Math.max(A.code + .95, A.tie - .45)); A.ty.push(A.ty[2] + .75); A.ty.push(at('fallback', 1, S[3] + .6) - .2); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
     A.tag1 = A.ty[0] + .3; A.tag2 = A.ty[2] + .3; A.tieT = Math.max(A.tie, A.tag2 + .4); A.grid = A.ty[3] + .15; A.park = A.fold1 + .05;
-    A.lift = at('flip', 1, S[3] + 1.4) + .05; A.land = A.lift + .45; A.flip0 = A.land; A.flipM = A.flip0 + .25; A.flip1 = A.flipM + .3;
+    A.lift = at('flip', 1, S[3] + 1.4) + .05; A.land = A.lift + .45; A.flip0 = A.land; A.flipM = A.flip0 + .3; A.flip1 = A.flipM + .5;
     A.rul2 = at('room', 2, S[3] + 3.6) - .25;
     A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.35; A.end0 = DUR - 1.6; A.loop = DUR - .55;
     window.COVER = 1.2;
     // ---- colour story: coral light while the menu is cut, mint once it flips, warm gold at the end ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     var LK = document.body.dataset.look || 'A', GR = { A: [['#120f1c', '#e8845c'], ['#0b1216', '#5fd6ad'], ['#130f0b', '#d8c09a']],   // A: warm plum night (last approved set)
-      B: [['#111320', '#683e48'], ['#0e1424', '#3f7f74'], ['#121326', '#683e48']],   // B: Ref 42 indigo night, lift warmed to #683e48
+      B: [['#0e0b17', '#683e48'], ['#0a0f1c', '#3f7f74'], ['#120d1c', '#683e48']],   // B: Ref 42 indigo night, lift warmed to #683e48
       C: [['#0d2723', '#7a4a3c'], ['#0e2a24', '#c9922e'], ['#0d2622', '#d8b26a']] }[LK] || [];   // C: spruce night, saffron light
     if (PL.grade) PL.grade([[0, { ground: GR[0][0], glow: GR[0][1] }], [A.flip0 - .1, { ground: GR[1][0], glow: GR[1][1] }, .35], [A.end0, { ground: GR[2][0], glow: GR[2][1] }]]);
     PB.style('bouncy'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.flip0 - .1, 'lift'], [A.br, 'resolve']] });
@@ -2566,7 +2566,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('dots').style.boxShadow = t > A.tie ? '0 0 0 3px rgba(' + FX + ',' + (.55 + .25 * Math.sin(t * 4)).toFixed(3) + '),0 6px 12px rgba(0,0,0,.3)' : '';
     // 2. the menu: unfolds right (clipped at the window edge), folds, reopens, then FLIPS left about the dots (never shows mirrored text)
     var mn = $('menu'), cp = $('clip'), fA = P(t, A.flip0, A.flipM), fB = P(t, A.flipM, A.flip1), left = t >= A.flipM;
-    var ang = !left ? 90 * fA * fA : -90 * (1 - back(fB));
+    var ang = !left ? 90 * fA * fA : -90 * (1 - io(fB));
     cp.style.overflow = left ? 'visible' : 'hidden'; cp.style.width = left ? '540px' : EDGE + 'px';
     mn.style.left = (left ? MXL - MW : MX) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
     mn.style.transformOrigin = left ? '100% 0' : '0 0';
@@ -2676,7 +2676,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       x.setLineDash([]); x.fillStyle = 'rgba(' + col + ',' + (.16 * ga * ck2).toFixed(3) + ')'; x.fillRect(cx0, cy0, cw, ch);
       x.setLineDash([8, 6]); x.lineDashOffset = -t * 20; x.lineWidth = 3; x.strokeStyle = 'rgba(' + col + ',' + (.9 * ga * ck2).toFixed(3) + ')'; x.strokeRect(cx0, cy0, cw, ch);
       x.setLineDash([]); x.font = "500 18px 'DM Mono', monospace"; x.fillStyle = 'rgba(' + col + ',' + (.95 * ga * ck2).toFixed(3) + ')'; x.textAlign = 'center';
-      if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 8); x.restore(); }
+      if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 11); x.restore(); }
     // the dashed arc draws first, then flip-inline rides it
     if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(' + FX2 + ',' + (.85 * fadeA).toFixed(3) + ')';
       for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
