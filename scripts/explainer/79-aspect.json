@@ -11,7 +11,7 @@
  "cover": 0.6,
  "palette": "black",
  "voice": {
-  "text": "You go to tap Add to cart, and the whole page jumps. A photo loaded late, and it shoved your button down. The browser never knew how tall that photo was. So tell it up front: aspect ratio, four by three. Now the space is saved before it loads, and nothing moves. Send this to whoever built your shop.",
+  "text": "You tap Add to cart, and the whole page jumps. A photo loaded late, and it shoved your button down. The browser never knew how tall that photo was. So tell it up front: aspect ratio, four by three. Now the space is saved before it loads, and nothing moves. Send this to whoever built your shop.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1,
