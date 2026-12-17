@@ -4228,3 +4228,5 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 17 Dec 2026 ~16:30 IST: Ref 45 studied (directed-phoenix explainer)
 - Owner upload 17 Dec 15:19 (no note). refs-study runs 50025338858 (lab, our 78-hyphens beside it) and 50026059213 (strips/seqs). review/refs/ref-45/motion-read.md; RS-45-1..8 in references.md; storyboard-first rule 10 `Direction:` line per beat (movement / light / camera / sound); critic question 59; todo MISSING SC.split, PA.follow, PB.spine for the kit thread.
 - Client findings doc: Claude Doc "Reference 45 study: the directed phoenix reel" (https://claude.ai/artifact/HSudZRMb5jRnJQ8S9TLKc1). Limits: audio not heard, 19-22 s strip dropped by the log, views not shown.
+## 17 Dec ~15:25 IST web 79-aspect draft #9 sent as is
+- Client chose "Show #9 in the app, stop here" (critic r7 34/50, below bar). Full-size record run50014892812 re-noted verdict send with client ok; sent via look-board cmd=draft. Waiting Good / Not yet; no more fix rounds without his yes.
