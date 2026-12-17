@@ -83,6 +83,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #end small{display:block;margin-top:14px;font:500 19px/1.3 var(--m);color:var(--soft);letter-spacing:.02em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.07;mix-blend-mode:normal}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
+/* detail pass (client 17 Dec 22:13 IST on look C: livelier, playful, more detailed objects) */
+#lid{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.12)}
+#notch::after{content:'';position:absolute;left:12px;top:1.5px;width:5px;height:5px;border-radius:50%;background:#1d2a3a;box-shadow:0 0 0 1px #000}
+#menu i{position:absolute;top:5px;height:6px;border-radius:3px;background:rgba(28,26,34,.18)}
+#hinge{position:absolute;left:150px;top:276px;width:116px;height:6px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.04))}
+#base::before,#base::after{content:'';position:absolute;bottom:-3px;width:34px;height:4px;border-radius:2px;background:rgba(0,0,0,.25)}
+#base::before{left:40px}#base::after{right:40px}
+.u em{position:absolute;left:150px;top:13px;width:128px;height:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.u em i{border-radius:3px;background:rgba(28,26,34,.07);box-shadow:inset 0 -2px 0 rgba(28,26,34,.08)}
+.u::before{content:'';position:absolute;left:4px;top:18px;width:5px;height:22px;border-radius:3px;background:rgba(28,26,34,.2)}
+.mini{position:absolute;left:0;top:0;height:38px;padding:0 14px 0 12px;border-radius:19px;background:#fff;color:#1c1a22;font:600 17px/38px var(--f);white-space:nowrap;box-shadow:0 0 0 1px rgba(28,26,34,.12),0 8px 18px -8px rgba(42,36,64,.45);opacity:0;z-index:5}
+.mini i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px}
+.spk{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:var(--fix);opacity:0;z-index:9}
 </style>
 </head>
 <body>
@@ -97,6 +110,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    <path id="fibglow" d="M270 1736 L270 560" stroke="var(--rim)" stroke-width="9" stroke-opacity=".08" fill="none"/>
    <g id="pulses"></g>
   </svg>
+  <div id="minis" class="a" style="left:0;top:0"></div>
   <div id="rlab" class="a">PRIVATE CLOUD COMPUTE</div>
   <div id="rack" class="a" data-subject></div>
   <div id="clock" class="a"><span id="ck">23:59</span></div>
@@ -106,9 +120,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="board" class="a"><i class="tr" style="left:20px;top:40px;width:130px"></i><i class="tr" style="left:310px;top:70px;width:130px"></i><i class="tr" style="left:20px;top:200px;width:130px"></i><i class="tr" style="left:310px;top:180px;width:130px"></i>
    <div id="die"><i class="c" style="left:14px;top:14px"></i><i class="c" style="left:14px;top:92px"></i><i class="c" style="left:116px;top:14px"></i><i class="c" style="left:116px;top:52px"></i><i class="c" style="left:116px;top:92px"></i><div id="slot"></div></div></div>
   <div id="mac" class="a">
-   <div id="lid" data-pc="hero"><div id="scr"><div id="wall"></div><div id="menu"></div><div id="notch"></div>
+   <div id="lid" data-pc="hero"><div id="scr"><div id="wall"></div><div id="menu"><i style="left:12px;width:10px"></i><i style="left:30px;width:26px"></i><i style="left:62px;width:22px"></i><i style="right:14px;width:30px"></i><i style="right:52px;width:12px"></i></div><div id="notch"></div>
      <div id="pan"><div id="ask">“plan Saturday around the rain”</div><div id="ans"></div><div id="pill"><i></i>Paused until your limit resets</div><div id="done">Done ✓</div></div></div></div>
-   <div id="base"></div><div id="lip"></div>
+   <div id="hinge"></div><div id="base"></div><div id="lip"></div>
   </div>
   <div id="askc" class="cap"><i></i>plan Saturday</div>
   <div id="timc" class="cap"><i></i>set a timer<span id="tick">✓</span></div>
@@ -117,6 +131,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="near" class="a"></div>
 <div id="hook" class="a" data-hook><span class="l1"><span>You</span> <span>asked.</span></span><span class="l2"><span>Siri</span> <span><b>paused.</b></span></span></div>
 <div id="end" class="a"><b>Each device has its own daily allowance.</b><small>27.3: iCloud+ 2 TB gives up to 5×</small></div>
+<div id="spks" class="a" style="left:0;top:0"></div>
 <div id="cap2" class="a" data-subs></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
@@ -2849,7 +2864,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
-  var Q = new URLSearchParams(location.search), LOOK = (Q.get('look') || 'B').toUpperCase();
+  var Q = new URLSearchParams(location.search), LOOK = (Q.get('look') || 'C').toUpperCase();
   // the three look options (look board, storyboard-first rule 6): A = the last approved Tech look (Monday outages: navy ground, cobalt, coral),
   // B = Market M1 onyx-amber (dark metal, warm light from inside; studio pick), C = the light studio set (daylight world, magenta accent)
   var LOOKS = {
@@ -2870,13 +2885,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // CHANGE: TEXT = the config's voice.text, word for word.
   var TEXT = "You asked Siri on your Mac, and it just paused. It's not broken. Big asks leave your Mac for Apple's servers. Now each device gets a daily allowance there. Use it up, and big asks wait. A timer still works. It refills around midnight. And your iPhone has its own.";
   var DUR = 25, AT = [0.2, 4.2, 8.6, 12.9, 17.6], LINES = [10, 11, 8, 11, 10];
-  var V, PH, A = {}, U = [], GM = [], GI = [], PU = [], MOTES = [];
+  var V, PH, A = {}, U = [], GM = [], GI = [], PU = [], MOTES = [], MINI = [], SPK = [], MT = [];
   var ANS = 'Saturday looks wet until 2 pm. Indoor ideas: the climbing wall at 10, then lunch at Th';
   // the world: build the rack units, the gauge cells, the fibre pulses and the dust motes once
-  (function(){ var r = $('rack'), i, e; for (i = 0; i < 7; i++) { e = document.createElement('div'); e.className = 'u'; e.style.top = (14 + i * 64) + 'px'; e.innerHTML = '<s></s><b></b>'; r.appendChild(e); U.push(e.querySelector('b')); }
+  (function(){ var r = $('rack'), i, e; for (i = 0; i < 7; i++) { e = document.createElement('div'); e.className = 'u'; e.style.top = (14 + i * 64) + 'px'; e.innerHTML = '<s></s><em><i></i><i></i><i></i><i></i></em><b></b>'; r.appendChild(e); U.push(e.querySelector('b')); }
     [['gm', GM], ['gi', GI]].forEach(function(q){ for (var k = 0; k < 10; k++) { var c = document.createElement('i'); c.style.top = (232 - 19 - k * 23.6).toFixed(1) + 'px'; $(q[0]).appendChild(c); q[1].push(c); } });
     var g = $('pulses'); for (i = 0; i < 9; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', 267); e.setAttribute('width', 6); e.setAttribute('height', 26); e.setAttribute('rx', 3); e.setAttribute('fill', 'var(--rim)'); g.appendChild(e); PU.push(e); }
     for (i = 0; i < 22; i++) { e = document.createElement('i'); var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000; e.dataset.x = (s * 540).toFixed(1); e.dataset.y = (s2 * 2400 - 300).toFixed(1); e.dataset.s = (1.5 + (i % 3)).toString(); $('near').appendChild(e); MOTES.push(e); }
+    ['summarize email', 'rewrite note', 'make an image', 'translate', 'find a photo', 'plan route', 'reply'].forEach(function(l, j){ var m = document.createElement('div'); m.className = 'mini'; m.innerHTML = '<i></i>' + l; $('minis').appendChild(m); MINI.push(m); });
+    for (i = 0; i < 12; i++) { e = document.createElement('i'); e.className = 'spk'; $('spks').appendChild(e); SPK.push(e); }
     // grain (static, drawn once, normal blend)
     var gc = $('grain').getContext('2d'), im = gc.createImageData(270, 480); for (i = 0; i < im.data.length; i += 4) { var v = (Math.random() * 255) | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } gc.putImageData(im, 0, 0);
   })();
@@ -2894,16 +2911,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.drain = at('Use', 1, S[3]) - .05; A.gate = A.drain + .95; A.wideIn = A.gate + .55; A.timT = at('timer', 1, A.wideIn + 1.1) + .1; A.wideOut = Math.max(A.timT + .9, S[4] - 1.2);
     A.clock = A.wideOut - .2; A.flip = at('refills', 1, S[4] + .2) - .1; A.refill = A.flip + .25; A.open = A.refill + 1.0; A.own = at('own', 1, S[4] + 3) - .05;
     A.fall = Math.max(A.own + .3, A.open + .6); A.back = A.fall + .15; A.home = A.back + 1.4; A.done = A.home + .2; A.end = Math.min(DUR - 1.6, A.done + .5);
+    MT = [A.unfold + .75, A.unfold + 1.45, A.unfold + 2.15, A.drain - .15, A.drain + .05, A.drain + .25, A.drain + .45];
     KEYS = [[0, [270, 1380, 1.2]], [A.dive, VM], [A.dive + .95, VC], [A.track, VC], [A.track + 1.5, VR], [A.unfold + .6, VR], [A.drain - .2, VG], [A.wideIn, VG], [A.wideIn + 1, VW], [A.wideOut, VW], [A.wideOut + 1, VR], [A.back, VR], [A.home, VM], [DUR, [270, 1440, 1.2]]];
     // sound plan (kit sound cues; sound is the studio's call, judged by the ear later)
     KM.cue({ t: 0, k: 'hit', g: .35, p: -.4 }); KM.cue({ t: 1.3, k: 'tick', g: .16, p: -2 }); KM.cue({ t: 2.6, k: 'tick', g: .16, p: -3 }); KM.cue({ t: .25, k: 'pop', g: .22, p: -2 });
     KM.cue({ t: A.dive, k: 'whoosh', d: .9, g: .32 }); KM.cue({ t: A.timOut, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.bump, k: 'hit', g: .22, p: -.8 });
     KM.cue({ t: A.track, k: 'whoosh', d: 1.4, g: .3, p: .4 }); KM.cue({ t: A.unfold, k: 'swish', d: .4, g: .3 });
-    for (var c = 0; c < 4; c++) KM.cue({ t: A.drain + c * .2, k: 'tick', g: .14, p: -c });
+    MT.forEach(function(x, c){ KM.cue({ t: x + .62, k: 'tick', g: .14, p: 2 - c }); });
     KM.cue({ t: A.gate, k: 'hit', g: .3, p: -1.2 }); KM.cue({ t: A.timT, k: 'pop', g: .24, p: 5 }); KM.cue({ t: A.flip, k: 'tick', g: .2, p: 3 });
     KM.cue({ t: A.refill + .2, k: 'resolve', g: .4, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.back, k: 'whoosh', d: 1.3, g: .3, p: -.3 }); KM.cue({ t: A.done, k: 'pop', g: .3, p: 6 });
     KM.mark($('mac'), 'tree', 'the camera moves and the panel cues cover it'); KM.mark($('rack'), 'tree', 'led life under the bed'); KM.mark($('gpan'), 'tree', 'drain ticks, refill resolve');
-    KM.mark($('askc'), 'self', 'bump, track and fall cues'); KM.mark($('timc'), 'self', 'timer pops'); KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('end'), 'self', 'the done pop');
+    KM.mark($('askc'), 'self', 'bump, track and fall cues'); KM.mark($('minis'), 'tree', 'each mini ask ticks as it eats a cell'); KM.mark($('spks'), 'tree', 'the done pop'); KM.mark($('timc'), 'self', 'timer pops'); KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('end'), 'self', 'the done pop');
     window.COVER = .4; KM.publish();
   }
   function camAt(t){ var i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++; var a = KEYS[i], b = KEYS[i + 1], k = E.inOut3(P(t, a[0], b[0]));
@@ -2944,15 +2962,24 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var land = P(t, A.fall + 1.1, A.fall + 1.35); if (land > 0) ao = 1 - land;
     if (t < A.lift) ao = 0;
     as = 1 - .08 * Math.sin(P(t, A.bump - .05, A.bump + .15) * Math.PI);
+    var st = 1 + .16 * Math.sin(up * Math.PI) + .2 * Math.sin(fl * Math.PI) + .1 * Math.sin(dv * Math.PI), rot = 0;
+    if (wait) { var hop = Math.max(0, Math.sin(((t - A.gate) % 1.1) / 1.1 * Math.PI * 2)); ay -= hop * hop * 10; rot = Math.sin(t * 7) * 3.5; st *= 1 - .06 * hop; }
     $('askc').style.opacity = ao.toFixed(3); $('askc').style.transformOrigin = '0 0';
-    var aw = 172; place($('askc'), [0, 0, 1], 0, 0); $('askc').style.transform = 'translate(' + (ax - aw / 2).toFixed(2) + 'px,' + (ay - 22).toFixed(2) + 'px) scale(' + as.toFixed(3) + ')';
+    var aw = 172; place($('askc'), [0, 0, 1], 0, 0); $('askc').style.transform = 'translate(' + (ax - aw / 2).toFixed(2) + 'px,' + (ay - 22).toFixed(2) + 'px) scale(' + (as / Math.sqrt(st)).toFixed(3) + ',' + (as * st).toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
     $('askc').style.boxShadow = wait ? '0 0 0 1.5px var(--acc),0 0 30px -4px var(--acc)' : '';
     // the timer: a small ask goes into the slot and comes back ticked (twice: beat 2 and the wide view in beat 4)
     function timer(t0, t1){ var i1 = E.inOut3(P(t, t0 - .5, t0)), o1 = E.inOut3(P(t, t1, t1 + .45)), on = t > t0 - .55 && t < t1 + .5; return { on: on, y: mix(mix(1760, 1700, i1), 1760, o1), o: on ? cl(P(t, t0 - .55, t0 - .35)) * (1 - P(t, t1 + .3, t1 + .5)) : 0, tk: P(t, t1 - .15, t1) * (1 - P(t, t1 + .3, t1 + .5)) }; }
     var T1 = timer(A.timIn, A.timOut), T2 = timer(A.timT - .6, A.timT), TT = T1.on ? T1 : T2;
     var ty = T1.on ? TT.y + 120 : mix(1470, 1236, E.out3(P(t, A.timT - 1.05, A.timT - .6))), tx = T1.on ? 270 : 372; $('timc').style.transform = 'translate(' + (tx - 82).toFixed(1) + 'px,' + (ty - 22).toFixed(1) + 'px)'; $('timc').style.opacity = TT.o.toFixed(3);
-    $('tick').style.opacity = TT.tk.toFixed(3); $('tick').style.transform = 'scale(' + mix(.4, 1, E.back(TT.tk, 2.4)).toFixed(3) + ')';
+    $('tick').style.opacity = TT.tk.toFixed(3); $('timc').style.transform += ' rotate(' + (Math.sin(P(t, (T1.on ? A.timOut : A.timT) - .15, (T1.on ? A.timOut : A.timT) + .35) * Math.PI * 3) * 4).toFixed(2) + 'deg)'; $('tick').style.transform = 'scale(' + mix(.4, 1, E.back(TT.tk, 2.4)).toFixed(3) + ')';
     $('slot').style.boxShadow = 'inset 0 0 0 1.5px ' + (t > A.bump - .1 && t < A.bump + .4 ? 'var(--acc)' : 'rgba(255,255,255,.22)');
+    MINI.forEach(function(m, j){ var x0 = MT[j], k2 = P(t, x0 - .55, x0 + .6), up2 = E.inOut3(k2), on = t > x0 - .55 && t < x0 + .75;
+      var my = mix(660, 500, up2), mx = 340 - 60 * up2 + Math.sin(k2 * Math.PI * 2 + j) * 10, sq = 1 + .14 * Math.sin(k2 * Math.PI), sc = 1 - .7 * P(t, x0 + .35, x0 + .65);
+      m.style.opacity = on ? (cl(P(t, x0 - .55, x0 - .4)) * (1 - P(t, x0 + .5, x0 + .7))).toFixed(3) : 0;
+      m.style.transform = 'translate(' + (mx - 80).toFixed(1) + 'px,' + (my - 19).toFixed(1) + 'px) scale(' + (sc / Math.sqrt(sq)).toFixed(3) + ',' + (sc * sq).toFixed(3) + ') rotate(' + (Math.sin(k2 * 9 + j) * 3).toFixed(2) + 'deg)'; });
+    SPK.forEach(function(p, j){ var a = j / SPK.length * Math.PI * 2, k3 = P(t, A.done, A.done + .7), d = E.out3(k3) * (60 + (j % 3) * 22), sp = w2s(c, 62 + 9 + 30 + 16 + 50, 1292 + 9 + 30 + 152 + 19);
+      p.style.opacity = (k3 > 0 && k3 < 1 ? 1 - k3 : 0).toFixed(3); p.style.transform = 'translate(' + (sp[0] + Math.cos(a) * d).toFixed(1) + 'px,' + (sp[1] + Math.sin(a) * d * .8).toFixed(1) + 'px) scale(' + (1.2 - k3 * .8).toFixed(2) + ')'; });
+    [].forEach.call(document.querySelectorAll('#die .c'), function(e, j){ var hot = Math.max(Math.sin(P(t, A.timIn - .1 + j * .07, A.timIn + .3 + j * .07) * Math.PI), Math.sin(P(t, A.bump - .2 + j * .05, A.bump + .2 + j * .05) * Math.PI)); e.style.background = hot > .05 ? 'rgba(' + (LIGHT ? '18,168,107' : '127,224,176') + ',' + (.15 + .55 * hot).toFixed(3) + ')' : (LIGHT ? 'rgba(28,26,34,.07)' : 'rgba(255,255,255,.07)'); });
     // ---- fibre pulses climb while asks travel; stop while the gate is shut ----
     var flow = (t > A.up - .2 && t < A.gate) || (t > A.open && t < A.home) ? 1 : .25;
     PU.forEach(function(p, j){ var y = 1736 - ((t * 420 * (flow > .5 ? 1 : .35) + j * 131) % 1176); p.setAttribute('y', y.toFixed(1)); p.setAttribute('opacity', (flow * .55 * (1 - Math.abs(j % 3 - 1) * .3)).toFixed(3)); });
@@ -2962,12 +2989,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('gtag').style.opacity = tgo.toFixed(3); $('gtag').style.transform = 'translate(' + mix(140, 0, tg).toFixed(1) + 'px,' + (mix(-140, 160, tg) + Math.sin(tg * Math.PI) * -40).toFixed(1) + 'px) rotate(' + mix(-8, 0, tg).toFixed(2) + 'deg)';
     var uf = E.back(P(t, A.unfold, A.unfold + .55), 1.3); $('gpan').style.opacity = cl(P(t, A.unfold, A.unfold + .2)).toFixed(3); $('gpan').style.transform = 'scaleY(' + mix(.12, 1, uf).toFixed(3) + ')';
     // Mac: already used most of today (6 of 10 gone when it appears), the last 4 go out on "Use it up"; refills bottom-up at midnight. iPhone: full all day.
-    var mLeft = t < A.drain ? 4 : Math.max(0, 4 - Math.floor(P(t, A.drain, A.drain + .8) * 4.999)), rf = P(t, A.refill, A.refill + .8), mFill = t >= A.refill ? Math.floor(rf * 10.999) : mLeft;
-    GM.forEach(function(e, j){ var lit = j < mFill, lastOut = t >= A.drain && t < A.refill && j === 0 ? 1 - P(t, A.drain + .55, A.drain + .8) : 0;
-      e.style.background = lit ? (t >= A.refill ? 'var(--fix)' : (LIGHT ? 'var(--soft)' : 'var(--rim)')) : lastOut > 0 ? 'var(--acc)' : (LIGHT ? 'rgba(28,26,34,.08)' : 'rgba(255,255,255,.07)');
-      e.style.opacity = lit ? 1 : lastOut > 0 ? (.4 + .6 * lastOut) : 1; e.style.boxShadow = lit && t >= A.refill && j === mFill - 1 ? '0 0 16px 0 var(--fix)' : ''; });
+    var mLeft = 7 - MT.filter(function(x){ return t >= x + .6; }).length, rf = P(t, A.refill, A.refill + .8), mFill = t >= A.refill ? Math.floor(rf * 10.999) : mLeft;
+    GM.forEach(function(e, j){ var lit = j < mFill, lastOut = 0; MT.forEach(function(x, c){ if (j === 6 - c) lastOut = Math.max(lastOut, Math.sin(P(t, x + .6, x + .95) * Math.PI)); }); if (lastOut < .02) lastOut = 0;
+      e.style.background = lit ? (t >= A.refill ? 'var(--fix)' : (LIGHT ? '#2a2733' : 'var(--rim)')) : lastOut > 0 ? 'var(--acc)' : (LIGHT ? 'rgba(28,26,34,.08)' : 'rgba(255,255,255,.07)');
+      e.style.opacity = lit ? 1 : lastOut > 0 ? (.4 + .6 * lastOut) : 1; var cp = E.back(P(t, A.unfold + .25 + j * .035, A.unfold + .5 + j * .035), 2.2), rb = t >= A.refill ? Math.sin(P(t, A.refill + j * .08, A.refill + j * .08 + .3) * Math.PI) : 0; e.style.transform = 'scale(' + (cp * (1 + .22 * rb + .18 * lastOut)).toFixed(3) + ')'; e.style.boxShadow = lit && t >= A.refill && j === mFill - 1 ? '0 0 16px 0 var(--fix)' : ''; });
     var own = P(t, A.own - .1, A.own + .25) * (1 - P(t, A.own + 1.4, A.own + 2));
-    GI.forEach(function(e){ e.style.background = LIGHT ? 'var(--soft)' : 'var(--rim)'; e.style.boxShadow = own > 0 ? '0 0 ' + (16 * own).toFixed(1) + 'px 0 ' + (LIGHT ? 'var(--acc)' : 'var(--rim)') : ''; });
+    GI.forEach(function(e, j){ e.style.transform = 'scale(' + (E.back(P(t, A.unfold + .3 + j * .035, A.unfold + .55 + j * .035), 2.2) * (1 + .12 * own * Math.sin(j * .9 + t * 9) * .5 + .06 * own)).toFixed(3) + ')'; e.style.background = LIGHT ? '#2a2733' : 'var(--rim)'; e.style.boxShadow = own > 0 ? '0 0 ' + (16 * own).toFixed(1) + 'px 0 ' + (LIGHT ? 'var(--fix)' : 'var(--rim)') : ''; });
     // ---- the gate: shuts on the last cell, opens after the refill ----
     var gs = E.back(P(t, A.gate, A.gate + .3), 1.6) * (1 - E.inOut3(P(t, A.open, A.open + .35)));
     $('g1').style.transform = 'translateX(' + mix(-44, 0, gs).toFixed(1) + 'px)'; $('g2').style.transform = 'translateX(' + mix(44, 0, gs).toFixed(1) + 'px)';
