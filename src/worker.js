@@ -7,6 +7,7 @@ import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
+import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
 import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
@@ -1329,19 +1330,27 @@ async function draftsApi(request, env, p, url) {
     const all = (await listAll(env.REELS, 'drafts/' + (reel ? reel + '-d' : ''))).map(draftRow).filter(Boolean);
     if (reel) { const mine = all.filter((d) => d.reel === reel).sort((a, b) => b.n - a.n);
       await Promise.all(mine.map(async (d) => { try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ }
+        try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.meta.json`); if (o) { const mt = await o.json(); if (mt && mt.made) d.made = mt.made; if (mt && mt.run) d.run = mt.run; } } catch { /* an older draft: no meta */ }
         try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.checks.json`); if (o) { const c = await o.json(); if (c && Array.isArray(c.items) && c.items.length) d.checks = c.items; } } catch { /* no checklist */ } }));   // the owner chat's checklist for this draft (11 Dec 2026)
       return jres({ drafts: mine }); }
     const newest = new Map(); for (const d of all) if (Date.now() - Date.parse(d.at) < 5 * 864e5 && (!newest.has(d.reel) || newest.get(d.reel).n < d.n)) newest.set(d.reel, d);
     const list = [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1));
-    await Promise.all(list.map(async (d) => { try { const o = await env.REELS.get(`drafts/${d.reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ } }));   // the owner chat's grade, for the channel blocks on Today
+    await Promise.all(list.map(async (d) => { try { const o = await env.REELS.get(`drafts/${d.reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ }
+      try { const o = await env.REELS.get(`drafts/${d.reel}-d${d.n}.meta.json`); if (o) { const mt = await o.json(); if (mt && mt.made) d.made = mt.made; } } catch { /* no meta */ } }));   // the owner chat's grade, for the channel blocks on Today
     return jres({ drafts: list });
   }
   if (request.method === 'POST' && p === '/api/drafts/upload') {   // STAGE_KEY only (checked by the caller)
     if (!DRAFT_REEL.test(reel)) return jres({ error: 'bad-request', need: 'reel' }, 400);
     const buf = new Uint8Array(await request.arrayBuffer());
     if (buf.length < 1024 || buf.length > DRAFT_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 90 MB' }, 400);
-    const have = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel), n = Math.max(0, ...have.map((d) => d.n)) + 1;
+    const have = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel);
+    // 18 Dec 2026 (client: "when it's draft 3 it must say draft 3, not draft 1; give me the time it was generated"): the builder sends ITS draft
+    // number (?n=) and when the draft was made (?made=, the Draft run's start) and run id (?run=); without ?n= the next free number as before
+    const want = /^\d{1,3}$/.test(url.searchParams.get('n') || '') ? +url.searchParams.get('n') : 0;
+    if (want && have.some((d) => d.n === want)) return jres({ error: 'taken', need: `draft #${want} of ${reel} is already in the app` }, 409);
+    const n = want || Math.max(0, ...have.map((d) => d.n)) + 1, made = url.searchParams.get('made') || '', run = url.searchParams.get('run') || '';
     await env.REELS.put(`drafts/${reel}-d${n}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
+    await env.REELS.put(`drafts/${reel}-d${n}.meta.json`, JSON.stringify({ made: !isNaN(Date.parse(made)) ? new Date(made).toISOString() : null, run: /^\d{1,15}$/.test(run) ? run : null }), { httpMetadata: { contentType: 'application/json' } });
     const push = { skipped: 'waits-for-grade' };   // the push goes out with the grade, and only for "Waiting for you" (12 Dec 2026)
     return jres({ ok: true, reel, n, mb: Math.round(buf.length / 104857.6) / 10, push });
   }
@@ -1675,6 +1684,7 @@ export default {
     if ((p === '/api/drafts/upload' || p === '/api/drafts/grade' || p === '/api/drafts/checks') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/reel-requests' || p === '/api/reel-schedule' || p.startsWith('/api/reel-requests/')) return reelRequestApi(request, env, p);   // signed-in primary (the client) or STAGE_KEY, decided inside
+    if (p === '/api/app-status' && request.method === 'GET') return signedIn ? jres({ issues: (APP_STATUS && APP_STATUS.issues) || [], plan: (APP_STATUS && APP_STATUS.plan) || [], updated: (APP_STATUS && APP_STATUS.updated) || null }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
