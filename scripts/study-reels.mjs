@@ -17,8 +17,31 @@ async function media(token){ const u = new URL(IG + '/me/media'); u.searchParams
   const r = await fetch(u); const j = await r.json().catch(() => ({})); return r.ok && !j.error ? j.data || [] : null; }
 let list = null; for (const t of [stored, ENV_TOKEN].filter(Boolean)) { list = await media(t); if (list) break; }
 if (!list) { console.error('could not list media (token or permission)'); process.exit(1); }
-const reels = list.filter((m) => m.media_type === 'VIDEO' && m.media_url).slice(0, LIMIT);
 mkdirSync(OUT, { recursive: true });
+// restore (client, 18 Dec 2026: repost the 31 Oct number-wiggle reel as a trial, our MP4 had expired): --find DATE --match TEXT --save FILE
+// pages back through the account's media to the reel posted on DATE (UTC day) whose caption starts with TEXT and saves Instagram's copy.
+const FIND = opt('--find', ''), MATCH = String(opt('--match', '')).toLowerCase().replace(/\s+/g, ' ').trim(), SAVE = opt('--save', '');
+if (FIND) {
+  const tok = [stored, ENV_TOKEN].filter(Boolean)[0];
+  let u = new URL(IG + '/me/media'); u.searchParams.set('fields', 'id,caption,media_type,media_url,permalink,timestamp'); u.searchParams.set('limit', '50'); u.searchParams.set('access_token', tok);
+  let hit = null, pages = 0; const day = [];
+  while (u && !hit && pages++ < 40) {
+    const r = await fetch(u), j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) { console.error('could not list media (page ' + pages + ')'); process.exit(1); }
+    const data = j.data || [];
+    day.push(...data.filter((m) => String(m.timestamp).slice(0, 10) === FIND && m.media_type === 'VIDEO'));
+    hit = data.find((m) => String(m.timestamp).slice(0, 10) === FIND && m.media_type === 'VIDEO' && String(m.caption || '').toLowerCase().replace(/\s+/g, ' ').startsWith(MATCH)) || null;
+    if (data.length && String(data[data.length - 1].timestamp).slice(0, 10) < FIND) break;
+    u = j.paging && j.paging.next ? new URL(j.paging.next) : null;
+  }
+  if (!hit && day.length === 1) { hit = day[0]; console.log('RESTORE caption did not match; the only reel that day: ' + String(hit.caption || '').split('\n')[0].slice(0, 80)); }
+  if (!hit || !hit.media_url) { console.error(`RESTORE not found: no reel on ${FIND} starting "${MATCH}"`); process.exit(1); }
+  const r = await fetch(hit.media_url); if (!r.ok) { console.error('RESTORE download failed (HTTP ' + r.status + ')'); process.exit(1); }
+  writeFileSync(SAVE, Buffer.from(await r.arrayBuffer()));
+  console.log(`RESTORE found ${hit.timestamp} ${hit.permalink} -> ${SAVE}`);
+  process.exit(0);
+}
+const reels = list.filter((m) => m.media_type === 'VIDEO' && m.media_url).slice(0, LIMIT);
 const meta = [];
 for (const [i, m] of reels.entries()) {
   const name = `slot${SLOT}-${i + 1}`, r = await fetch(m.media_url); if (!r.ok) { console.error('download failed', name); continue; }

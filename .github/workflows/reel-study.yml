@@ -9,6 +9,9 @@ on:
       limit:
         description: Reels per account
         default: '3'
+      restore:
+        description: 'Put a posted web reel back in the store from Instagram (client, 18 Dec 2026): "<reel name> <post date YYYY-MM-DD>", e.g. "showreel-19-numbers 2026-10-31". Skips the study.'
+        default: ''
 
 permissions:
   contents: read
@@ -29,7 +32,26 @@ jobs:
           node-version: 22
       - name: Tools
         run: sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Restore
+        if: inputs.restore != ''
+        env:
+          T1: ${{ secrets.INSTAGRAM_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RESTORE: ${{ inputs.restore }}
+        run: |
+          set -e
+          read -r REEL DAY <<<"$RESTORE"
+          [[ "$REEL" =~ ^showreel-[a-z0-9-]{1,60}$ && "$DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::restore is '<reel> <YYYY-MM-DD>'"; exit 1; }
+          MATCH=$(node -e 'const c=require("./templates/showreels/captions.json")[process.argv[1]]||{};process.stdout.write(String(c.caption||"").split("\n")[0].slice(0,40))' "$REEL")
+          [ -n "$MATCH" ] || { echo "::error::no caption for $REEL in captions.json"; exit 1; }
+          mkdir -p out/restore
+          INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --find "$DAY" --match "$MATCH" --save "out/restore/$REEL.mp4"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,bit_rate -show_entries format=duration,size -of compact "out/restore/$REEL.mp4"
+          npm ci --silent
+          bash scripts/r2.sh put "out/restore/$REEL.mp4" "v/$REEL.mp4"
       - name: Download
+        if: inputs.restore == ''
         env:
           T1: ${{ secrets.INSTAGRAM_TOKEN }}
           T2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
@@ -37,6 +59,7 @@ jobs:
           INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --limit "${{ inputs.limit }}" --out out/study
           INSTAGRAM_TOKEN="$T2" node scripts/study-reels.mjs --slot 2 --limit "${{ inputs.limit }}" --out out/study
       - name: Measure
+        if: inputs.restore == ''
         run: |
           cd out/study
           for f in *.mp4; do n="${f%.mp4}"
@@ -51,13 +74,16 @@ jobs:
           done
           cat report.txt
       - run: npm ci
+        if: inputs.restore == ''
       - name: Keep it in R2
+        if: inputs.restore == ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           for f in out/study/report.txt out/study/*.json out/study/*.png; do [ -f "$f" ] || continue; n=$(basename "$f"); bash scripts/r2.sh put "$f" "$(case $n in *.png) echo v;; *) echo c;; esac)/study/$n" || exit 1; done
       - uses: actions/upload-artifact@v4
+        if: inputs.restore == ''
         with:
           name: study
           path: |
