@@ -2883,8 +2883,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var SET = Object.assign({}, PC.sets ? PC.sets['light-studio-magenta'] : {}, { ground: ['#2b2740', '#16141f', '#08070c'], hero: ['#d6d5db', '#a9a8b0'], surface: ['#cbcacf', '#c2c1c7'],
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.";
-  var DUR = 24, AT = [0.2, 3.1, 5.4, 9.7, 15.0, 17.2, 19.5], LINES = [7, 5, 11, 14, 7, 6, 11];
+  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor moves. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.";
+  var DUR = 24, AT = [0.2, 3.1, 5.5, 9.9, 15.3, 17.6, 20.0], LINES = [7, 4, 11, 14, 7, 6, 11];
   var V, PH, A = {}, KEYS = [], CH = [], THA = [], TKB = [], BK = [], BX = [];
   var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [372, 150];
   (function(){ var i, e;
@@ -3016,7 +3016,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       sw.style.background = 'rgb(' + Math.round(mix(74, 76, tgc)) + ',' + Math.round(mix(70, 196, tgc)) + ',' + Math.round(mix(88, 143, tgc)) + ')'; });
     var so = P(t, A.e2 + .6, A.e2 + .9); $('esrc').style.opacity = so.toFixed(3);
     // ---- live captions ----
-    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(cursor|moving)/i.test(w) ? 'var(--acc)' : /^(stop|ends)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(cursor|moves)/i.test(w) ? 'var(--acc)' : /^(stop|ends)/i.test(w) ? 'var(--fix)' : null; });
   }
   window.__A = A;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };

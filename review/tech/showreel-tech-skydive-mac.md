@@ -13,7 +13,7 @@ DO NOT SAY: that it is unsafe; speed claims; prices; "live video" (secondary wor
 SCOUT: DONE 18 Dec
 
 ## SCRIPT
-SCRIPT: You ask ChatGPT to tidy your Downloads. A second cursor starts moving. / Skydive sees what's on your screen, and moves its own cursor. / It needs two keys: Screen Recording to see, / and Accessibility to click and type. / Move your mouse and it can pause. Press Stop, and the task ends. / One key lets it see, and the other lets it act.
+SCRIPT: You ask ChatGPT to tidy your Downloads. A second cursor moves. / Skydive sees what's on your screen, and moves its own cursor. / It needs two keys: Screen Recording to see, / and Accessibility to click and type. / Move your mouse and it can pause. Press Stop, and the task ends. / One key lets it see, and the other lets it act.
 
 SCRIPT: TIMED 19 Dec 2026 57 words, 22.3 s, 2.6 w/s (real voice, voice-only run 50356636332, words 0.22-22.5 s; pauses 0.7-1.1 s), speed 0.9, voice.at 0.2 / 3.1 / 5.4 / 9.7 / 15.0 / 17.3 / 19.3 / 21.3, dur 24 s.
 
@@ -49,18 +49,17 @@ PREMIUM: animation 7/10 (t 6.8 s boxes drawn round the notification in the AI's 
 - one tall world, one camera; frame 0 finished mid-drag; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080.
 
-LOCAL DRAFT: FAIL d9883f60 PREFLIGHT RENDER-SIZE-BULK 6.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s, 8.5-9.5 s, 14.5-20.0 s, 21.5-24.0 s (largest 873 px at 6.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink t (+3 more)
-PREFLIGHT-ALL: FAIL RENDER-SIZE-BULK 6.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s, 8.5-9.5 s, 14.5-20.0 s, 21.5-24.0 s (largest 873 px at 6.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink t (+3 more)
+LOCAL DRAFT: FAIL fe0fff49 PACE 22.1s script too dense: 2.76 words/s overall (at most 2.7; cut words, never slow the voice) | 61 words in 22.1 s = 2.76 words/s overall; sentences: 0.0s 7w 2.65/s ok;
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 134 px at 1080 wide, 2.3x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.09
-- LAB ticks: 0.12 high-band ticks a second against 2.96 picture actions a second; 5 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +24 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +2.6 dB over the median level - inside the rule (at most about 6 dB)
+- LAB keyword jump: largest word 98 px at 1080 wide, 2.1x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 3.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.04
+- LAB ticks: 0.12 high-band ticks a second against 3.25 picture actions a second; 6 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +81 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +2.1 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 244 deg, saturation 48 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +24 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 5 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 244 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset +81 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 6 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
