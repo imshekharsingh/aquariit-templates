@@ -1,5 +1,5 @@
 {
- "_doc": "Which colour design each reel used, per channel, oldest first (scripts/kit/colour.js, design/kit-upgrades.md K3; client 17 Dec: 'hero colour grading gives same feel across all our reels'). A new scene that calls PC.use adds its line here: scene file, set id (or golden-<hex>), hero = the hero's main colour, ground = the ground's middle colour. npm run check (scripts/check.mjs 5d) fails a scene whose hero AND ground are both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground counts as its own family). Lines marked seed were read from the scenes built before PC existed.",
+ "_doc": "Which colour design each reel used, per channel, oldest first (scripts/kit/colour.js, design/kit-upgrades.md K3; client 17 Dec: 'hero colour grading gives same feel across all our reels'). A new scene that calls PC.use adds its line here: scene file, set id (or golden-<hex>), hero = the hero's main colour, ground = the ground's middle colour. npm run check (scripts/check.mjs 5d) fails a scene whose hero AND ground are both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground counts as its own family). Lines marked seed were read from the scenes built before PC existed. 18 Dec 2026: \"house\": \"<id>\" names the line's house look (design/house-looks.json); a house-look line skips the repeat test.",
  "web": [
   {
    "scene": "78-hyphens.html",
@@ -13,7 +13,8 @@
    "set": "own (seed)",
    "hero": "#2b3a6b",
    "ground": "#110e1d",
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "house": "web-night-indigo"
   },
   {
    "scene": "80-anchor-flip.html",
@@ -21,7 +22,8 @@
    "hero": "#2b2824",
    "ground": "#100e0b",
    "date": "2026-12-18",
-   "note": "client pick, look board 3 (17 Dec)"
+   "note": "client pick, look board 3 (17 Dec)",
+   "house": "web-onyx-amber"
   }
  ],
  "tech": [
@@ -30,7 +32,8 @@
    "set": "own (seed)",
    "hero": "#4682cc",
    "ground": "#151a36",
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "house": "tech-navy-layers"
   },
   {
    "scene": "tech-siri-limit.html",
@@ -38,7 +41,8 @@
    "hero": "#c9c8ce",
    "ground": "#c5c3ca",
    "date": "2026-12-18",
-   "note": "client pick C on look board 1 (17 Dec 22:13 IST)"
+   "note": "client pick C on look board 1 (17 Dec 22:13 IST)",
+   "house": "tech-light-studio"
   }
  ],
  "c3": [
@@ -47,7 +51,8 @@
    "set": "own (seed)",
    "hero": null,
    "ground": "#d9d4ca",
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "house": "c3-daylight-stone"
   },
   {
    "scene": "c3-glass-door.html",
@@ -56,7 +61,8 @@
    "ground": "#e0dbd1",
    "date": "2026-12-18",
    "note": "client pick, look board 1 (17 Dec)",
-   "waived": "client 17 Dec 2026 23:18 IST, decision card: let look B (same Daylight stone look as c3-lift-buttons) through the colour-repeat check"
+   "waived": "client 17 Dec 2026 23:18 IST, decision card: let look B (same Daylight stone look as c3-lift-buttons) through the colour-repeat check",
+   "house": "c3-daylight-stone"
   }
  ]
 }

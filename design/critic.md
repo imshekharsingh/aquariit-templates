@@ -5,6 +5,13 @@ Judge the REAL video (owner chat, 23 Nov 2026): `node scripts/reel-fetch.mjs <re
 Answer each with the frame times you looked at. First of all, question 43: the side-by-side sheet against the gold reel (design/gold.md). Any "no" = not ready. Add a question here the same day the critic or the owner finds a new kind of miss.
 **NOT READY means fix, then re-judge (4 Dec 2026: a reel not clear by 21:00 IST is held and reported, never posted as is).** The reviewer judges against the MEASURABLE targets in the direction card and design/premium-standard.md, watching motion frame by frame. After a NOT READY the critic writes "EXACT FIX:" in the review file (the numbered changes, the frames or lines they touch). The builder applies it and the reel posts the same day; render 3 needs the owner's yes via the owner chat, with a cost estimate.
 
+## SCORING FROM 18 DEC 2026: design/grade-sheet.md (client: "go with all 5 plans"; design/core.md)
+Score every board, proof, draft and final with design/grade-sheet.md only: 50 yes/no checks, watched at full speed and phone size first, a fault
+counts only if a viewer notices it (core principle 10). The "Layered grade" format line below stays (scripts read GRADE / CRITIC: READY), but the
+numbers come from the sheet. "First look" items are now grade-sheet checks (L3, L5, L6, L7), not caps. "Market cap" is now one check (L10) against
+the house look's rated reference, not a cap on every layer. The numbered questions below are a LIBRARY for finding and fixing faults; they are not
+scored one by one, and a fault seen only frame by frame is logged under `SEEN ONLY FRAME BY FRAME:` without costing points.
+
 ## Layered grade (client, 13 Dec 2026 evening): the studio grade, every draft and final
 Client: "I hope we are not grading our reels compared to a particular ref but the overall premise of layered approach." So the grade is FIVE LAYERS, each /10, judged against the reel's OWN direction card (its 9 lines, Kit PL / Kit SC / Kit PB / Kit cast, Pack and Ref patterns lines, measurable targets) and the layered plan (design/workflow.md "Three layers": core, style pack, client label). A reference reel or a gold reel is NEVER the yardstick of a score: "as good as Ref 42" or "below gold" is not a reason for a number. References still serve two jobs: patterns we chose to use (the card's `Ref patterns:` line, question 52) and fault finding (side by side, question 43's LOOK floor); a fault found that way goes in the fix list with its own measured number.
 - STORY /10: the hook names what the viewer sees in the first second, one idea per line, the payoff lands on its word, the rewatch moment of the card happens (question 44, F1-F7).

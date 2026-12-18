@@ -241,13 +241,18 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
   const fam = (h) => { const x = hsb(h); return !x ? null : x[2] > .6 && x[1] < .25 ? 'light' : x[1] < .18 ? 'grey' : x[0]; };
   const near = (a, b) => a == null || b == null ? a === b : typeof a === 'string' || typeof b === 'string' ? a === b : Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) <= 30;
   const heroNear = (a, b) => { const x = hsb(a), y = hsb(b); if (!x || !y) return true; return near(x[1] < .18 ? 'grey' : x[0], y[1] < .18 ? 'grey' : y[0]); };
+  // 18 Dec 2026 (client "go with all 5 plans"; design/core.md principle 9): a line whose "house" names one of its channel's looks in
+  // design/house-looks.json is a house look, refined reel to reel, so the 3-reel repeat test does not apply to it
+  const HL = JSON.parse(readFileSync(join(root, 'design/house-looks.json'), 'utf8'));
+  const isHouse = (ch, e) => !!e.house && (HL[ch] || []).some((h) => h.id === e.house);
   const KUc = JSON.parse(readFileSync(join(root, 'design/kit-upgrades.json'), 'utf8'));
   for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
     for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!/\bPC\.use\(/.test(sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, ''))) continue;
       let ch = null, i = -1; for (const c of ['web', 'tech', 'c3']) { const k = (L[c] || []).findIndex((e) => e.scene === f); if (k >= 0) { ch = c; i = k; } }
       if (!ch) { err(`${d}/${f}: calls PC.use but has no line in design/colour-ledger.json (scene, set, hero, ground): add it (design/kit-upgrades.md K3)`); continue; }
       const me = L[ch][i];
-      for (const prev of L[ch].slice(Math.max(0, i - 3), i)) if (!/^client /.test(me.waived || '') && heroNear(me.hero, prev.hero) && near(fam(me.ground), fam(prev.ground)))
+      if (me.house && !isHouse(ch, me)) err(`design/colour-ledger.json: ${f} names house look "${me.house}", which is not one of the ${ch} looks in design/house-looks.json`);
+      for (const prev of L[ch].slice(Math.max(0, i - 3), i)) if (!/^client /.test(me.waived || '') && !isHouse(ch, me) && heroNear(me.hero, prev.hero) && near(fam(me.ground), fam(prev.ground)))
         err(`${d}/${f}: colour design "${me.set}" (hero ${me.hero}, ground ${me.ground}) repeats ${prev.scene} (hero ${prev.hero}, ground ${prev.ground}) from the channel's last 3 reels: pick another set or PC.golden main (client 17 Dec: "same feel across all our reels")`); } } }
 
 // 6. every ffmpeg command that writes a delivered MP4 puts the moov atom first (owner, 6 Nov 2026: reels were slow to start in the app because
