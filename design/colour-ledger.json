@@ -43,6 +43,15 @@
    "date": "2026-12-18",
    "note": "client pick C on look board 1 (17 Dec 22:13 IST)",
    "house": "tech-light-studio"
+  },
+  {
+   "scene": "tech-airplane-lock.html",
+   "set": "light-studio-magenta (deep ground, as on siri-limit draft 4)",
+   "hero": "#d6d5db",
+   "ground": "#16141f",
+   "date": "2026-12-19",
+   "note": "house look, no board wait (core 9, storyboard-first 6)",
+   "house": "tech-light-studio"
   }
  ],
  "c3": [
