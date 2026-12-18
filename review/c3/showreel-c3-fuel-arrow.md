@@ -41,7 +41,7 @@ CLIENT NOTES: 0 of 0 hold
 10. Facts: PASS: Mazda and Ford owner's manuals (read 18 Dec 2026)
 11. Post data: PASS: captions.json showreel-c3-fuel-arrow, channel c3, postOn 2026-12-19 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 50369403334, 18.6 s, 1080x1920, draft #2 PASS 9a1c5b78, client Good 19 Dec 00:36 IST): SOUND GATE: ok -14.1 LUFS, true peak -2.7 dBTP; SOUND DETAIL 14 element sounds, density max 2 in 1 s; OUTPUT QA: PASS; keywords fuel gauge arrow / which side is the gas tank / wrong side of the pump in captions.json
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 98% (median step 0.9, 0 declared transitions); the car leaves and re-enters the frame once (going round the island)
