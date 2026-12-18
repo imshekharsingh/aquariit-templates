@@ -6590,11 +6590,11 @@
   "engine": "design",
   "postOn": "2026-12-19",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Parked on the wrong side of the pump again? ⛽ Many cars already tell you which side the fuel door is on.\n\nLook at the fuel gauge: the small arrow next to the fuel-pump icon points to the side of your car with the fuel door. (Not every car has it, so check yours.)\n\nSources: Mazda owner's manual, \"Fuel Gauge\"; Ford 2015 Mustang owner's manual, instrument cluster (read Dec 2026). The cars and the forecourt are a drawn example.\n\nDid you know about the arrow? One word: yes or no 👇 Send this to the friend who always guesses.",
   "about": "You parked on the wrong side of the fuel pump; many cars tell you which side the fuel door is on: the small arrow next to the fuel-pump icon on the fuel gauge (Mazda and Ford owner's manuals).",
-  "concept": "Top-down forecourt: the hose stops short of the far-side fuel flap; a light pen draws the fuel gauge, its tiny arrow's light flies to the flap, which pops open; the car goes round to the other side and the nozzle clicks in",
+  "concept": "Street-level forecourt (canopy, price board, pump 4, shop window): the hose drapes over the boot from the far side and hangs short of the near-side fuel door; a light pen draws the fuel gauge, its tiny arrow's light flies to the door, which pops open; the car re-parks behind the pump and the nozzle goes in",
   "cover": {
    "t": 0.5,
    "lines": [
@@ -6628,7 +6628,7 @@
    "wordsPerS": 2.3,
    "shotChanges": 0,
    "look": "light",
-   "hero": "your car at the pump from above, then the fuel gauge whose tiny arrow points to the fuel door",
+   "hero": "your car side-on at pump 4, then the fuel gauge whose tiny arrow points to the fuel door",
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
