@@ -23,7 +23,8 @@ TIMING (Voice check run 50085831022, speed 1.0): line | words | alone s
 SCRIPT: TIMED 17 Dec 2026 50 words, 22.7 s, 2.2 w/s overall (2.7 w/s while speaking), speed 0.88, voice.at 0.2 / 3.4 / 5.05 / 8.15 / 11.7 / 14.2 / 16.6 / 18.85, dur 24 s, last line speed 0.85 (Voice check 50085831022; pauses re-planned 18 Dec from draft run 50215454813 sentence times).
 
 ## CLIENT
-CURRENT DRAFT: none yet
+Draft runs 50215454813 (PACE pauses, POP, FLICKER) and 50218948953 (FLICKER on cell pops) failed; 50221356135 PASS 92af66fb = draft #1 in the app. Critic (independent, 18 Dec): 33/50 (STORY 7, LOOK 6, MOTION 6, SOUND 7 unheard, CLARITY 7), NOT READY: thin chip view 3-7 s, caption under the Mac on the wide pull ~13.8 s, empty climb back ~16 s, ghost die on the pull home ~21 s, small rack label / iCloud+ line. Client chose "Send draft as is (33/50)" on the card (18 Dec 2026 09:33 IST).
+CURRENT DRAFT: #1 (18 Dec 2026, run 50221356135, PASS 92af66fb, in the app)
 WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
 
 ## GATE (design/mandatory.md; builder, 18 Dec 2026)
