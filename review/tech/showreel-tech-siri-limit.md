@@ -27,7 +27,10 @@ Draft runs 50215454813 (PACE pauses, POP, FLICKER) and 50218948953 (FLICKER on c
 DRAFT #1: #1 (18 Dec 2026, run 50221356135, PASS 92af66fb, in the app)
 DRAFT #1 (18 Dec 2026 09:54 IST): Not yet (client: "a bit cleaner finish on the animations, and the background should be a little more captivating; it looks a bit dull"); fix round chosen on the card (~$5-7).
 Draft #2: dark detailed logic board, soft server-hall background with blinking lights, story light magenta to green, cleaner hand-overs; run 50225751767 FAIL FLICKER (die cores), 50228560003 PASS e959fdf1. Critic (grade sheet 18 Dec, local film): 34/50 (STORY 9, LOOK 6, MOTION 6, SOUND 7 unheard, CLARITY 6), NOT READY: climb 6.2-8 s haze, Mac-to-rack fade 15.6 s, capsule ghost + Done over pill text 21.5-21.9 s, end line up 1.7 s, small 27.3 line / rack label.
-CURRENT DRAFT: #2 (18 Dec 2026, run 50228560003, PASS e959fdf1, in the app)
+DRAFT #2: #2 (18 Dec 2026, run 50228560003, PASS e959fdf1, in the app)
+DRAFT #2 (18 Dec 2026 ~11:10 IST, app): Not yet ("Why don't we take cleanliness from Ref 46, can we?"); Ref 46 clean pass chosen on the card (~$6-8), post moved to 20:30 IST.
+Draft #3: one mover at a time (dust off, calm hall lights, side data only on the climb), ask drops into the Mac, pill clears before Done, end line ~3 s + Source: Apple Support pill, bigger small text; run 50238679689 PASS b1a41068. Critic (grade sheet, local film of the clean pass): 38/50 NOT READY (climb haze 6.6-7.6 s, end line 2.5 s and small text, both fixed in this run).
+CURRENT DRAFT: #3 (18 Dec 2026, run 50238679689, PASS b1a41068, in the app)
 WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
 
 ## GATE (design/mandatory.md; builder, 18 Dec 2026)
