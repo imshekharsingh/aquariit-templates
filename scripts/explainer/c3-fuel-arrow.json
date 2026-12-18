@@ -37,16 +37,16 @@
  "qa": {
   "focus": {
    "demo": [
-    40,
-    240,
-    320,
-    680
+    20,
+    548,
+    460,
+    698
    ],
    "subject": [
-    40,
-    240,
-    320,
-    680
+    20,
+    548,
+    460,
+    698
    ],
    "from": 0.0,
    "to": 1.5
@@ -93,29 +93,20 @@
     "from": 0.0,
     "to": 18.6,
     "sides": [
-     "bottom"
-    ],
-    "why": "the car waiting behind you: only its bonnet and headlights are in the frame, the rest runs off the bottom edge"
-   },
-   {
-    "from": 12.5,
-    "to": 18.0,
-    "sides": [
-     "top"
-    ],
-    "why": "your car goes round the pump island: it drives forward past the top of the frame (its nose leaves for about 0.6 s), across, and backs down into the right bay"
-   },
-   {
-    "from": 6.5,
-    "to": 15.0,
-    "sides": [
+     "top",
      "left",
      "right"
     ],
-    "why": "the stone stage behind the gauge is a soft disc wider than the frame"
+    "why": "street-level forecourt: canopy soffit across the top, canopy pillar on the left, the waiting car and the island run off the right edge; the car drives off left and back in from the right at 15.1-16.6 s (re-park)"
    }
   ],
-  "textclear_ok": []
+  "textclear_ok": [
+   [
+    9.0,
+    14.0,
+    "declared: the SHOP · 24H sign on the shop wall sits behind the gauge's soft light disc while the world is dimmed (set dressing, not read then)"
+   ]
+  ]
  },
  "caption": "Parked on the wrong side of the pump again? ⛽ Many cars already tell you which side the fuel door is on.\n\nLook at the fuel gauge: the small arrow next to the fuel-pump icon points to the side of your car with the fuel door. (Not every car has it, so check yours.)\n\nSources: Mazda owner's manual, \"Fuel Gauge\"; Ford 2015 Mustang owner's manual, instrument cluster (read Dec 2026). The cars and the forecourt are a drawn example.\n\nDid you know about the arrow? One word: yes or no 👇 Send this to the friend who always guesses.",
  "keywords": [

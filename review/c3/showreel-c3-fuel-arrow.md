@@ -54,19 +54,22 @@ DRAFT REVIEW (critic, 18 Dec, local draft bf388477, real voice): GRADE: STORY 10
 Draft critic round 1 (18 Dec): NOT READY 40/50, MOTION 6; fix round 1 applied (pen leaves the dashboard on "Turns out" and travels to the rim, sector-only face fill, halo fades in after the rim closes, re-park round the shortened island in frame, aha ring 1.4x and the world 16 px right, end line at y 744, cues +60 ms, draw hits softer); LOCKED: 4 of 4 hold
 DRAFT REVIEW 2 (critic, 18 Dec, local draft 087cec5a, real voice): GRADE: STORY 9, LOOK 8, MOTION 8, SOUND 8, CLARITY 9 = 42/50 (sheet 18 Dec; no layer under 7). Finish fixes applied after it (local 288a8ac0): gauge face opens as an iris from the hub while the pen draws the rim (no band or "F" ahead of the sweep); the halo grows out of the gauge as a solid disc and shrinks back (no see-through car, no bleached car copy); a forecourt canopy edge across the top, the car drives under it on the way round (no roof cut by the frame edge); end line on "Check" (sentence 6), dur 18.6 (voice ends 17.2); kit signature gain .4, no tap at the drawn gauge, softer rustle, pop and icon chime (gap effects +6.8 dB or less on the effects stem).
 Critic round 2 (local 087cec5a): READY 42/50 (STORY 9, LOOK 8, MOTION 8, SOUND 8, CLARITY 9); 4 fixes applied for the cloud draft; LOCKED: 4 of 4 hold
-CRITIC: READY
+CLIENT (18 Dec 23:45 IST, on app draft #1 run 50352672873): "add bit more realism to Turns Out videos, this one doesn't give idea where is it parked unless we start talking about hose. Let's make the better relevant world around it." Card: he chose "Rebuild at eye level" (~$12-15 over the cap OK).
+REBUILD (19 Dec ~00:30 IST): street-level forecourt, same voice and script: canopy soffit with lights, shop window, FUEL price board, pump 4 with display, island kerb with bollards; side-on car in the near lane, the hose drapes over the boot from the far side and hangs short of the near-side fuel door (vermilion gap + ring); gauge beat unchanged; re-park forward-left into the far lane and back behind the pump, nozzle in, display counts up in teal.
+Critic round 3 (local c84450e4): NOT READY 41/50 (STORY 9, LOOK 7, MOTION 8, SOUND 8, CLARITY 9); LOCKED 3 of 4 hold (set-dressing text under 36 px); 7 fixes; the station reads at once, "wrong side" reads mainly from the caption. Applied (local 9a1c5b78): world text 18 px+, nozzle hangs higher (gap ~100 px), face iris after half the rim, re-park stays in view, end car clear of the pump, waiting car noses in on "waiting", pen 22 px. Not done: N14 (9 hits still over where the bed beats; WARN).
+CRITIC: NOT READY (round 3 fixes applied, confirm pending)
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 66 px at 1080 wide, 1.4x the median word (49 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.44
-- LAB ticks: 0.27 high-band ticks a second against 2.26 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -21 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 92 px at 1080 wide, 2.0x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.3 s - inside the rule (1.5 s); references about 2.3 s; still share 0.18
+- LAB ticks: 0.27 high-band ticks a second against 4.52 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -13 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +8.9 dB over the median level - OVER the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 39 deg, saturation 12 %))
+- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hits +8.9 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 288a8ac0 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T17:33Z, 117 s)
+LOCAL DRAFT: PASS 9a1c5b78 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T18:41Z, 108 s)
