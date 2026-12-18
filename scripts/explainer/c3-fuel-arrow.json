@@ -18,7 +18,7 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 19.3,
+ "dur": 19.0,
  "max_len": 21,
  "voice": {
   "text": "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? That arrow points to your fuel door. Check the arrow first.",
@@ -27,11 +27,11 @@
   "gap": 0.6,
   "at": [
    0.2,
-   2.9,
-   7.3,
-   9.9,
-   13.1,
-   16.3
+   2.7,
+   6.8,
+   9.6,
+   12.8,
+   16.0
   ]
  },
  "qa": {
@@ -91,7 +91,7 @@
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 19.3,
+    "to": 19.0,
     "sides": [
      "bottom"
     ],
