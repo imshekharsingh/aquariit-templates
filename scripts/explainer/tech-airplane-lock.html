@@ -106,7 +106,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    <g id="dk"><line id="dka" x1="262" x2="262" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/><line id="dkb" x1="278" x2="278" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/></g>
    <g id="brk"><rect x="259" y="642" width="22" height="22" fill="#1a1824"/><rect x="259" y="902" width="22" height="22" fill="#1a1824"/>
     <circle cx="262" cy="640" r="3" fill="var(--acc)"/><circle cx="278" cy="640" r="3" fill="var(--acc)"/><circle cx="262" cy="666" r="3" fill="var(--acc)"/><circle cx="278" cy="666" r="3" fill="var(--acc)"/>
-    <text x="108" y="694" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="var(--acc)">signal cut</text><circle cx="262" cy="900" r="3" fill="var(--acc)"/><circle cx="278" cy="900" r="3" fill="var(--acc)"/><circle cx="262" cy="926" r="3" fill="var(--acc)"/><circle cx="278" cy="926" r="3" fill="var(--acc)"/></g>
+    <text x="300" y="815" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="#aaa6b6">wi-fi: off</text><text x="112" y="1060" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="#aaa6b6">data: off</text><text x="108" y="694" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="var(--acc)">signal cut</text><circle cx="262" cy="900" r="3" fill="var(--acc)"/><circle cx="278" cy="900" r="3" fill="var(--acc)"/><circle cx="262" cy="926" r="3" fill="var(--acc)"/><circle cx="278" cy="926" r="3" fill="var(--acc)"/></g>
    <g id="pul"></g>
   </svg>
   <div id="own" class="a"><h4>Find Hub</h4><small>your laptop</small>
@@ -2872,8 +2872,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var SET = Object.assign({}, PC.sets ? PC.sets['light-studio-magenta'] : {}, { ground: ['#2b2740', '#16141f', '#08070c'], hero: ['#d6d5db', '#a9a8b0'], surface: ['#cbcacf', '#c2c1c7'],
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off like that, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your lock screen settings. Turn it on tonight, before you need it.";
-  var DUR = 25, AT = [0.2, 4.75, 7.0, 9.3, 12.9, 18.9, 21.3], LINES = [11, 7, 6, 6, 13, 6, 8];
+  var TEXT = "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off like that, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your phone's lock screen settings. Turn it on tonight, before you need it.";
+  var DUR = 25, AT = [0.2, 4.75, 7.0, 9.3, 12.75, 18.6, 21.5], LINES = [11, 7, 6, 6, 13, 7, 8];
   var V, PH, A = {}, KEYS = [], TL = [], PU = [], BK = [];
   var NAMES = ['Wi-Fi', 'Bluetooth', 'Data', 'Airplane'];
   var ICON = {
