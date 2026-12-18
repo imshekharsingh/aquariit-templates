@@ -17,9 +17,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #hero{left:250px;top:400px;width:40px;height:40px}
 #glow{position:absolute;filter:blur(30px);left:-230px;top:-80px;width:1000px;height:1000px;border-radius:50%;pointer-events:none}
 #pool{position:absolute;filter:blur(30px);left:-110px;top:650px;width:760px;height:300px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:92px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:46px;letter-spacing:-.02em;white-space:nowrap}
+#hook{left:0;top:78px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:46px;letter-spacing:-.02em;white-space:nowrap}
 #hook b{color:#f08a6e;font-weight:800}
 /* the hero: a web chat page in a glossy indigo card */
+.bk{border-radius:30px;background:linear-gradient(180deg,#26315e,#171e3c);box-shadow:inset 0 1px 0 rgba(220,228,255,.16),0 18px 36px rgba(0,0,0,.5)}
+.bk i{position:absolute;left:24px;height:9px;border-radius:5px;background:rgba(190,204,255,.16)}
+#bk2{background:linear-gradient(180deg,#1e2750,#131932)}
 #card{left:70px;top:190px;width:400px;height:450px;border-radius:34px;background:linear-gradient(180deg,#33447a,#1f2a52);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(220,228,255,.28),0 0 0 1px rgba(190,205,255,.14),0 34px 64px rgba(0,0,0,.6),0 10px 20px rgba(0,0,0,.32),0 60px 40px -30px rgba(0,0,0,.45)}
 #bar{left:0;top:0;width:400px;height:58px;background:linear-gradient(180deg,#3d5089,#33447a);border-bottom:1px solid rgba(220,228,255,.10)}
@@ -70,8 +73,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"><div id="hero" class="a"></div></div>
   <div id="glow"></div><div id="pool"></div>
   <div id="hook" class="a" data-hook>You scrolled up.<br><b>It reloaded.</b></div>
+  <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="cshad" class="a" style="left:80px;top:692px;width:380px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(10px);pointer-events:none"></div>
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(40px) scale(1.12);transform-origin:270px 380px">
+  <div id="bk2" class="a bk" style="left:110px;top:168px;width:320px;height:430px"><i style="top:14px;width:120px"></i><i style="top:52px;width:200px"></i><i style="top:84px;width:150px"></i></div>
+  <div id="bk1" class="a bk" style="left:90px;top:179px;width:360px;height:440px"><i style="top:14px;width:140px"></i><i style="top:52px;width:230px"></i><i style="top:84px;width:170px"></i></div>
   <div id="card" class="a" data-hero="1">
     <div id="bodyT" class="a" style="left:190px;top:58px;width:110px;height:34px"></div><div id="bar" class="a"><div id="addr" class="a"><i></i>trip.chat</div></div>
     <div id="inner" class="a">
@@ -99,6 +105,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
     <div id="c2" class="a cl" style="top:60px">}</div>
   </div><i id="cfoot" class="a" style="left:18px;width:412px;top:89px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(196,208,255,0),rgba(196,208,255,.7) 18%,rgba(196,208,255,.7) 82%,rgba(196,208,255,0))"></i></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
+  </div>
 </div>
 <script>
 (function(){
@@ -2961,10 +2968,20 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('glow').style.background = 'radial-gradient(circle at 50% 42%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.03) 30%,rgba(14,12,24,0) 60%)';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(232,190,130,' + (.3 + .03 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(232,190,130,.14) 55%,rgba(' + gl + ',0))';   // the house look's warm light on the ground under the page
     // 1. the card: idle drift; lifts 18 px while the code card is up
-    var lk = io(P(t, A.code - .75, A.code - .15)), lift = -95 * lk, dx = 1.2 * Math.sin(t * .7), dy = 1.5 * Math.sin(t * .9) + lift, cd = $('card');
-    $('cshad').style.opacity = (1 - lk).toFixed(3);   // the contact shadow under the page's base (the code card carries its own once the page lifts)
+    var lk = io(P(t, A.code - .75, A.code - .15)), lift = -95 * lk, dx = 1.2 * Math.sin(t * .7), dy = 1.0 * Math.sin(t * .9) + lift, cd = $('card');
+    $('cshad').style.opacity = (1 - lk).toFixed(3);
+    // the camera (client 18 Dec 23:43 IST: "staring at one object"): into the message field on the loss, up to the top edge on the grab, back for the lift, a little wider for the fix
+    var V0 = [1, 270, 480, 270, 480], VF = [1.18, 270, 640, 270, 580], VT = [1.08, 270, 208, 270, 158], VW = [.96, 270, 440, 270, 452];
+    var CK = [[0, V0], [A.half - .4, V0], [A.half + .8, VF], [A.ulOut + .2, VF], [A.ulOut + .85, V0], [A.dot2 + .05, V0], [A.dot2 + .75, VT], [A.code - 1.2, VT], [A.code + .15, V0], [A.rw - .05, V0], [A.rw + 1.3, VW], [DUR, VW]];
+    var cv = V0; for (var ci = 0; ci < CK.length - 1; ci++) { if (t >= CK[ci][0] && t <= CK[ci + 1][0]) { var ck2 = io(P(t, CK[ci][0], CK[ci + 1][0])); cv = CK[ci][1].map(function(v, j){ return mix(v, CK[ci + 1][1][j], ck2); }); break; } }
+    if (t > CK[CK.length - 1][0]) cv = VW;
+    $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
+    // the other chats behind the page: they jolt with the reload, rise with the page, and catch the mint edge once contain holds
+    var jl = P(t, A.blank0 - .1, A.reb1 + .5), jolt1 = Math.sin(jl * Math.PI * 3) * 7 * (1 - jl) * (jl > 0 ? 1 : 0), mk = io(P(t, A.lip1, A.lip1 + .6));
+    [['bk1', 1, .8], ['bk2', 1.7, .6]].forEach(function(b){ var e = $(b[0]); e.style.transform = 'translate(' + (dx * b[2]).toFixed(1) + 'px,' + (dy * .9 + jolt1 * b[1]).toFixed(1) + 'px)';
+      e.style.boxShadow = 'inset 0 ' + (1 + 1.5 * mk).toFixed(1) + 'px 0 rgba(' + (mk > .01 ? MINTR + ',' + (.16 + .5 * mk / b[1]).toFixed(3) : '220,228,255,.16') + '),0 18px 36px rgba(0,0,0,.5)'; });   // the contact shadow under the page's base (the code card carries its own once the page lifts)
     var pull = pullAt(t), stretch = 1 + Math.max(0, pull) / 1400;
-    cd.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (.8 * Math.sin(t * .8)).toFixed(2) + 'deg) scaleY(' + stretch.toFixed(4) + ')';
+    cd.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (.4 * Math.sin(t * .8)).toFixed(2) + 'deg) scaleY(' + stretch.toFixed(4) + ')';
     cd.style.transformOrigin = '50% 0';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     $('inner').style.transform = 'translateY(' + pull.toFixed(1) + 'px)';

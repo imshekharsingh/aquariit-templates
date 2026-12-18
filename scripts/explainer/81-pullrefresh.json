@@ -141,30 +141,23 @@
     ],
     "calm_moves": [
       [
-        0,
-        1.75
+        3.72,
+        4.92
       ],
       [
-        5.62,
-        6.52
+        9.9,
+        11.3
       ],
       [
-        13.45,
+        13.0,
         14.35
       ],
       [
-        17.55,
-        18.55
-      ],
-      [
-        18.87,
-        20.57
-      ],
-      [
-        22.27,
-        22.87
+        18.82,
+        20.17
       ]
-    ]
+    ],
+    "calm_open": 1.8
   },
   "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
   "keywords": [
@@ -228,14 +221,18 @@
       ],
       [
         3.6,
-        9.0
+        8.1
       ],
       [
-        9.0,
-        12.9
+        8.1,
+        9.85
       ],
       [
-        12.9,
+        9.85,
+        12.85
+      ],
+      [
+        12.85,
         16.0
       ],
       [
@@ -259,14 +256,19 @@
         "the pull, the reload and the spring back"
       ],
       [
-        5.62,
+        3.72,
         6.52,
-        "the lost words stream away"
+        "the camera pushes into the message field; the lost words stream away"
       ],
       [
-        13.45,
+        9.9,
+        11.3,
+        "the camera eases back, then rises to the top edge for the grab"
+      ],
+      [
+        13.0,
         14.35,
-        "the page lifts and the code card rises"
+        "the camera comes back as the page lifts and the code card rises"
       ],
       [
         17.55,
@@ -274,9 +276,9 @@
         "contain rides to the edge and draws the lip"
       ],
       [
-        18.87,
+        18.82,
         20.57,
-        "the rewind, then the swipe only stretches"
+        "the camera widens; the rewind, then the swipe only stretches"
       ],
       [
         22.27,
