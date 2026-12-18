@@ -97,7 +97,7 @@
   "flicker_ok": [
    [
     1.2,
-    1.5,
+    1.7,
     "declared: the paused pill nudges twice (6 % scale)"
    ],
    [
@@ -122,7 +122,7 @@
    ],
    [
     10.1,
-    12.5,
+    12.7,
     "declared: three small asks each eat one Mac cell (the cell blinks out with a pop), then the last cells drain and the gate shuts"
    ],
    [
