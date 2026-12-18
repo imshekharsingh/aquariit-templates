@@ -119,7 +119,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   </svg>
   <div id="pnl" class="a"><h4>ChatGPT · Skydive</h4><small>Tidy my Downloads</small><div id="eye"></div>
    <div id="view"><div class="vw"></div><i class="vc" style="left:30px;top:56px"></i><i class="vc" style="left:72px;top:56px"></i><i class="vc" style="left:114px;top:56px"></i><i class="vc" style="left:30px;top:108px"></i>
-    <div class="vf"></div><div class="vn"><b>Mum</b><p>call me when you're free</p></div><svg id="boxes" viewBox="0 0 360 192"></svg></div></div>
+    <div class="vf"></div><div class="vn"><b>Mum</b><p>call me later</p></div><svg id="boxes" viewBox="0 0 360 192"></svg></div></div>
   <div id="mac" class="a">
    <div id="lid" data-pc="hero"></div><div id="bez"></div>
    <div id="scr">
@@ -128,7 +128,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     <div id="fold"><b></b><p>Receipts</p></div>
     <div id="chips"></div>
     <div id="sky"><i class="dt"></i><p>Skydive</p><div id="stop">Stop</div></div>
-    <div id="note"><b>Mum</b><p>call me when you're free</p></div>
+    <div id="note"><b>Mum</b><p>call me later</p></div>
     <div id="dim"></div>
     <div id="me"><svg viewBox="0 0 22 30"><path d="M2 2v23l6-6 4.5 9 3.6-1.8-4.4-8.9H20z" fill="#4cc48f" stroke="#08130d" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
     <div id="ai"><i class="rg"></i><svg viewBox="0 0 30 42"><path d="M2 2v33l8.5-8.5 6.4 12.8 5.2-2.6-6.3-12.6H28z" fill="#111016" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="tg">ChatGPT</span></div>
@@ -2882,7 +2882,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
   var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Stop ends it. One key lets it see. One key lets it act.";
-  var DUR = 25, AT = [0.2, 4.9, 9.4, 12.3, 15.4, 19.6], LINES = [12, 11, 8, 6, 10, 10];
+  var DUR = 25, AT = [0.2, 3.1, 5.4, 9.7, 15.0, 17.3, 19.3, 21.3], LINES = [7, 5, 11, 14, 7, 3, 5, 5];
   var V, PH, A = {}, KEYS = [], CH = [], THA = [], TKB = [], BK = [], BX = [];
   var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [372, 150];
   (function(){ var i, e;
@@ -2915,7 +2915,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.kin = S[3] - .5; A.ka = at('screen', 2, S[3] + 1.2) - .18; A.ta = at('see', 1, S[3] + 2.2); A.kb = at('accessibility', 1, S[3] + 3) - .18; A.tb = at('click', 1, S[3] + 4);
     A.kout = Math.max(A.tb + .9, S[4] - .7); A.d3 = A.kout + .3;
     A.mv = Math.max(A.d3 + .5, at('mouse', 1, S[4] + .6) - .05); A.fz = A.mv + .25; A.stop = Math.max(A.fz + .9, at('stop', 1, S[5]));
-    A.ein = Math.max(A.stop + .9, S[6] - .5); A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[7] + 1.2));
+    A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[7] + 1.2)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
     KEYS = [[0, [270, 1345, 1.03]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
       [A.ein, VPH], [A.ein + 1.0, VEND], [DUR, [270, 1217, .93]]];
     CUR = [[-1.2, 242, 110, 3], [.4, FOLD[0], FOLD[1], 3], [1.0, FOLD[0] - 6, FOLD[1] + 8, -1], [1.9, 122, 110, -1], [2.2, 122, 110, 1], [3.3, FOLD[0], FOLD[1], 1], [3.8, 330, 196, -1],
