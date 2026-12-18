@@ -72,6 +72,14 @@
    "note": "client pick, look board 1 (17 Dec)",
    "waived": "client 17 Dec 2026 23:18 IST, decision card: let look B (same Daylight stone look as c3-lift-buttons) through the colour-repeat check",
    "house": "c3-daylight-stone"
+  },
+  {
+   "scene": "c3-fuel-arrow.html",
+   "set": "own: house look c3-daylight-stone (PC.use set object)",
+   "hero": "#3a332d",
+   "ground": "#e0dbd1",
+   "date": "2026-12-19",
+   "house": "c3-daylight-stone"
   }
  ]
 }
