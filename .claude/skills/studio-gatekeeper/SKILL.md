@@ -17,6 +17,7 @@ check could have caught. Draft cap: 1 draft + 1 retry per reel (CLAUDE.md), 3 at
 3. **Local checks**: `window.PK_PROBLEMS` is `[]`; the kit copy is fresh (`node scripts/channel3/kit-inline.mjs <scene>`); `npm run check`.
 4. **Preflight BEFORE the draft**: `node scripts/preflight-all.mjs <name> --write`. Its TEXT-CLEAR finds what stills checks miss (a card edge
    over a label, a ring on text, text near a screen corner); fixing them after the draft makes its fingerprint stale (10 Dec, twice).
+4b. **Local draft BEFORE every Draft dispatch** (client 18 Dec): `node scripts/draft-local.mjs <name> --write`, commit its `LOCAL DRAFT: PASS` line; the Draft workflow refuses reels posting from 20 Dec without it. Fix every local FAIL first (same stage booking as below).
 5. **Draft** (scripts/draft.mjs / Actions Draft). On FAIL, book the fault to its stage (PACE, pause, ENDING -> Scriptwriter; FLICKER, POP,
    DEAD, ELEMENTS -> Motion designer; N5, N14, SOUND, masked word -> Sound designer; HARMONY, LOOK, GRADE, HUE -> Art director) and send the
    fix to that stage's skill, not to a guess. If the artifact host is blocked, read the job log via `gh api .../actions/jobs/<id>/logs`.

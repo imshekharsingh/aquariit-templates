@@ -25,7 +25,9 @@ const PREVIEW = process.argv.includes('--preview'), DRAFT = process.argv.include
 const FPS = PREVIEW ? 10 : DRAFT ? 30 : R.fps || 60, W = R.width || 540, H = R.height || 960, K = LITE ? 1 : Math.max(1, R.blur | 0), SH = R.shutter ?? .5;
 const sec = process.argv.indexOf('--seconds'), DUR = sec > 0 ? +process.argv[sec + 1] : (R.dur || 30), N = Math.round(DUR * FPS);   // --seconds: quick local test
 const pa = process.argv.indexOf('--part'), [PI, PN] = pa > 0 ? process.argv[pa + 1].split('/').map(Number) : [0, 1];
-const F0 = Math.floor(N * PI / PN), F1 = Math.floor(N * (PI + 1) / PN), base = out.replace(/(\.part\d+)?\.mp4$/, '');
+// --from S (18 Dec 2026, local draft FLICKER confirm): start at S seconds (with --seconds: a window of the reel)
+const fr = process.argv.indexOf('--from'), FA = fr > 0 ? Math.round(+process.argv[fr + 1] * FPS) : 0;
+const F0 = FA + Math.floor(N * PI / PN), F1 = FA + Math.floor(N * (PI + 1) / PN), base = out.replace(/(\.part\d+)?\.mp4$/, '');
 const vf = [];
 if (K > 1) vf.push(`tmix=frames=${K}`, `select='eq(mod(n\\,${K})\\,${K - 1})'`, `setpts=N/(${FPS}*TB)`);
 if (R.grain && !LITE) vf.push(`noise=alls=${R.grain}:allf=t`);
@@ -54,7 +56,7 @@ const done = new Promise((ok, no) => ff.on('close', (c) => c === 0 ? ok() : no(n
 const SUBJ = [], PANES = [];
 for (let i = F0; i < F1; i++) {
   for (let j = 0; j < K; j++) {   // K sub-frames spread over the open shutter, centred on the frame's time
-    const t = Math.min(DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
+    const t = Math.min(FA ? (R.dur || 30) : DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
     await p.evaluate((t) => window.seek(t), t);
     await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));   // 13 Dec 2026 (owner chat): two frames so Chrome has painted every 256 px tile of this seek (a black tile at 17.20 s of showreel-70-anchor-flip draft #3)
     const jpg = await p.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95 });

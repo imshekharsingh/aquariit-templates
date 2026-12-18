@@ -11,6 +11,12 @@ N14_FROM = '2026-12-12'   # reels whose direction card GO line is dated on or af
 SLOW = {'swell', 'whoosh', 'resolve', 'swish', 'riser', 'voice', 'rewind'}   # the lab leaves slow attacks out of N14 (ref-lab.py SLOW_CUES); the ceiling does too
 GROUP_S = .2   # effects starting within this of an over-cap hit come down with it
 FLOOR_DB = -12.0   # never lower one cue by more than this: a hit the voice sits on top of is left alone rather than silenced
+# STEMS (18 Dec 2026, kit K0 "repeat faults first"; client yes on fixing the loud hits once in the kit). The old measure read the FULL mix at each cue: on
+# glass-door draft #7 it said +8.3 dB, and the same mix with every effect removed still read +8.7 dB: it measured the voice's syllables under the cues, not the
+# hits. So the ceiling pulled 20 of 24 effects down to its -12 dB floor and the effects sat 27 dB under the voice, while N14 never moved. From STEMS_FROM the
+# level of a hit is what the EFFECTS add: the effects-only part of the mix (the mix minus the same mix with every effect silent), at the hit, over the median
+# audible level of the full mix. The mixer prints it as "N14 STEMS: ..." and scripts/qa/lab-lines.py reads that line for N14 (sound.log next to the MP4).
+STEMS_FROM = '2026-12-20'   # reels posting from the day-ahead builds of Sat 19 Dec; reels in progress keep the old measure
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 
@@ -34,6 +40,18 @@ def enabled(C, cfg_path):
     e = os.environ.get('SOUND_CEILING')
     if e in ('on', 'off'): return e == 'on'
     return True if not cfg_path else new_reel(cfg_path)
+
+
+def stems_on(cfg_path):
+    """SOUND_STEMS=on|off wins; else on for a reel whose captions.json postOn is STEMS_FROM or later (a bare cue file with no config: off, as before)."""
+    e = os.environ.get('SOUND_STEMS')
+    if e in ('on', 'off'): return e == 'on'
+    if not cfg_path: return False
+    try:
+        name = json.load(open(cfg_path)).get('name') or ''
+        post = (json.load(open(os.path.join(ROOT, 'templates/showreels/captions.json'))).get(name) or {}).get('postOn') or ''
+    except (OSError, ValueError): return False
+    return bool(post) and STEMS_FROM <= post < '2099'
 
 
 def frame_db(mix, sr=48000):
@@ -61,14 +79,27 @@ def caps_for(cues):
     return [ACCENT_CAP_DB if i in acc else CAP_DB for i in range(len(cues))]
 
 
-def fit(assemble, stems, sr=48000, passes=6):
-    """Lower each over-cap effect stem until its level is under its cap. assemble(scales) renders the mix. Returns (scales, one CEILING line)."""
+def stem_levels(assemble, scale, times, sr=48000):
+    """What the effects add at each hit: dB of (mix - the mix with every effect silent) over the median audible level of the full mix."""
+    full = assemble(scale); dry = assemble([0.0] * len(scale))
+    db, step = frame_db(full, sr); aud = db[db > -50]; ref = float(np.median(aud)) if len(aud) else -30.0
+    fx, _ = frame_db(full - dry, sr); out = []
+    for t in times:
+        i = int(max(t - .07, 0) / step); w = fx[i:i + 6]
+        out.append(float(w.max()) - ref if len(w) else -99.0)
+    return out
+
+
+def fit(assemble, stems, sr=48000, passes=6, stems_mode=False):
+    """Lower each over-cap effect stem until its level is under its cap. assemble(scales) renders the mix. Returns (scales, one CEILING line).
+    stems_mode: the level is what the effects add (stem_levels), not the full mix at the cue (levels), and an extra "N14 STEMS:" line follows."""
     cues = [st['c'] for st in stems]; caps = caps_for(cues)
     track = [i for i, c in enumerate(cues) if c.get('k') not in SLOW]
     times = [float(cues[i]['t']) for i in track]
     scale = [1.0] * len(stems); first = None; lv = []
+    measure = (lambda sc: stem_levels(assemble, sc, times, sr)) if stems_mode else (lambda sc: levels(assemble(sc), times, sr))
     for _ in range(passes):
-        lv = levels(assemble(scale), times, sr)
+        lv = measure(scale)
         if first is None: first = list(lv)
         over = [(i, l - caps[i]) for i, l in zip(track, lv) if l - caps[i] > .05]
         if not over: break
@@ -79,9 +110,13 @@ def fit(assemble, stems, sr=48000, passes=6):
                     scale[j] = max(scale[j] * 10 ** (-(o + .15) / 20), 10 ** (FLOOR_DB / 20))
         if scale == before: break   # every stem at the floor: what is left over comes from the bed or the voice itself
     else:
-        lv = levels(assemble(scale), times, sr)
+        lv = measure(scale)
     held = sum(1 for i, l in zip(track, lv) if l - caps[i] > .5)   # still over after the effects were lowered: the bed or the voice is that loud there
     acc = sum(1 for c in cues if c.get('accent')); lowered = sum(1 for s in scale if s < .999)
     line = (f'CEILING: {len(track)} effect hits, loudest {max(first):+.1f} dB over the bed before, {max(lv):+.1f} dB after (cap {CAP_DB:+.1f}, accent {ACCENT_CAP_DB:+.1f}); '
             f'{lowered} lowered' + (f', {held} still over (bed beats over: lower the bed or pick a softer bed; the effects are already at the floor there)' if held else '') + f'; accents {min(acc, MAX_ACCENTS)} of {MAX_ACCENTS} allowed' + (f' ({acc - MAX_ACCENTS} extra held to the normal cap)' if acc > MAX_ACCENTS else '')) if track else 'CEILING: no effect hits'
+    if stems_mode and track:
+        mixed = levels(assemble(scale), times, sr)
+        line += (f'\nN14 STEMS: median effect hit {float(np.median(lv)):+.1f} dB over the bed, loudest {max(lv):+.1f} dB ({len(track)} hits, what the effects add); '
+                 f'the full mix at those moments {float(np.median(mixed)):+.1f} dB (mostly the voice; the old measure)')
     return scale, line
