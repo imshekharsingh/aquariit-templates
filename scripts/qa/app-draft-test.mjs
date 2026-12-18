@@ -98,6 +98,21 @@ let l = await (await get('/api/drafts?reel=showreel-t-one')).json();
 ok('the list is that reel only, newest draft first', l.drafts.length === 2 && l.drafts[0].n === 2 && /^\/reels\/drafts\/showreel-t-one-d2\.mp4\?v=\d+$/.test(l.drafts[0].video));
 l = await (await get('/api/drafts')).json();
 ok('no reel: the newest draft of each reel', l.drafts.length === 3 && l.drafts.filter((d) => d.reel === 'showreel-t-one')[0].n === 2);
+// 18 Dec 2026 (client: "when it's draft 3 it must say draft 3, not draft 1; give me the time it was generated")
+r = await up('showreel-t-num&n=3&made=2026-12-18T03:40:00Z&run=4999', mp4(), { 'X-Stage-Key': 'test-key' });
+ok("the builder's own number is kept: ?n=3 is draft #3 even when it is the first in the app", r.s === 200 && r.j.n === 3 && store.has('drafts/showreel-t-num-d3.mp4'));
+r = await up('showreel-t-num&n=3', mp4(), { 'X-Stage-Key': 'test-key' });
+ok('the same number twice is refused with a plain reason (never overwritten)', r.s === 409 && /already in the app/.test(r.j.need));
+l = await (await get('/api/drafts?reel=showreel-t-num')).json();
+ok('the list carries when the draft was made and its run', l.drafts[0].n === 3 && l.drafts[0].made === '2026-12-18T03:40:00.000Z' && l.drafts[0].run === '4999');
+ok('the page shows the number, "newest of", and the made time in IST', /'Draft #' \+ d\.n \+ \(list\.length > 1 \? ' \(newest of '/.test(html) && /'Made ' \+ whenIst\(d\.made \|\| d\.at\)/.test(html) && /function whenIst\(/.test(html));
+ok('the workflow passes the number and the run start time', (() => { const w = readFileSync('.github/workflows/look-board.yml', 'utf8'); return /n="\$\{3:-\}"/.test(w) && /run_started_at/.test(w) && /--n=\$n/.test(w); })());
+// 18 Dec 2026 (client: "I'm watching a reel in full screen and it stops midway and shrinks back"): no redraw or reload while a video plays
+ok('no redraw while any video plays or is full screen', /function mediaBusy\(\)/.test(html) && /function jShow\(\)\{ if \(mediaBusy\(\)\) \{ jLater = true; return; \}/.test(html) && /function rBusy\(\)\{[^\n]*\n\s*return !!\(mediaBusy\(\)/.test(html));
+{ const st = JSON.parse(readFileSync('design/app-status.json', 'utf8')), S = ['fixed', 'fixing', 'needs-you', 'limit'];
+  ok('app-status.json: every issue has a title, note and a known state; the plan has weeks', st.issues.every((x) => x.title && x.note && S.includes(x.state)) && st.plan.length >= 1 && st.plan.every((w) => w.week && w.title));
+  ok('Today has the Studio app card (bugs, go-aheads, plan); a go-ahead opens it', /id="appst"/.test(html) && /function appStLoad\(/.test(html) && /'needs-you': 'Needs your go-ahead'/.test(html) && /if \(need\) sec\.open = true/.test(html)); }
+ok('no new-version reload and no 15-minute refresh while a video plays', /=== 'reload' && !vidBusy\(\)/.test(html) && /15 \* 60 \* 1000 && !vidBusy\(\)/.test(html));
 const v = await get(l.drafts[0].video);
 ok('the draft MP4 is served to the signed-in client', v.status === 200 && v.headers.get('Content-Type') === 'video/mp4');
 ok('and not to a visitor', (await worker.fetch(new Request('https://t/api/drafts?reel=showreel-t-one'), env, ctx)).status === 401);

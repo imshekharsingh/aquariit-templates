@@ -18,9 +18,12 @@ if (!existsSync(file) || statSync(file).size < 1024) { console.error(`draft not 
 const why = process.env.FULLSIZE_SKIP_FOR_TEST ? '' : gate(reel, file);
 if (why) { console.error(`draft NOT sent to the client: ${why}`); process.exit(1); }
 const host = process.env.STAGE_HOST || 'templates.aquariit.com';
+// --n=<draft number the builder uses> --made=<ISO time the draft was made> --run=<Draft run id> (18 Dec 2026: the app shows the builder's number and time)
+const opt = (k) => { const x = a.find((v) => v.startsWith(`--${k}=`)); return x ? x.slice(k.length + 3) : ''; };
+const qs = ['n', 'made', 'run'].filter(opt).map((k) => `&${k}=${encodeURIComponent(opt(k))}`).join('');
 const r = spawnSync('curl', ['-sS', '--connect-timeout', '15', '--max-time', '600', '--retry', '2', '-w', '\n%{http_code}', '-X', 'POST', '-H', 'Content-Type: video/mp4',
-  ...(process.env.STAGE_KEY ? ['-H', 'X-Stage-Key: ' + process.env.STAGE_KEY] : []), '--data-binary', '@' + file, `https://${host}/api/drafts/upload?reel=${encodeURIComponent(reel)}`], { encoding: 'utf8', maxBuffer: 1 << 20 });
+  ...(process.env.STAGE_KEY ? ['-H', 'X-Stage-Key: ' + process.env.STAGE_KEY] : []), '--data-binary', '@' + file, `https://${host}/api/drafts/upload?reel=${encodeURIComponent(reel)}${qs}`], { encoding: 'utf8', maxBuffer: 1 << 20 });
 const out = (r.stdout || '').trim().split('\n'), code = +out.pop() || 0;
 let j = {}; try { j = JSON.parse(out.join('\n')); } catch { /* not JSON */ }
 if (code === 200 && j.n) { console.log(`draft #${j.n} of ${reel} is in the app (${j.mb} MB; push: ${j.push && j.push.sent != null ? j.push.sent + ' sent' : (j.push && j.push.skipped) || 'none'})`); }
-else { console.error(`draft not sent (${code ? 'HTTP ' + code : 'no connection'}${code === 401 ? ': STAGE_KEY is not set up' : ''})`); if (strict) process.exit(1); }
+else { console.error(`draft not sent (${code ? 'HTTP ' + code : 'no connection'}${code === 401 ? ': STAGE_KEY is not set up' : ''}${j.need ? ': ' + j.need : ''})`); if (strict) process.exit(1); }
