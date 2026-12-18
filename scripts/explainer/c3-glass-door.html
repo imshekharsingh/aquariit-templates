@@ -44,8 +44,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #name{left:0;top:42px;width:432px;text-align:center;font:400 36px/40px 'Instrument Serif';letter-spacing:.06em}
 #sign{left:110px;top:196px;width:120px;height:116px;transform-origin:60px 0}#sign .str{position:absolute;top:4px;width:2px;height:64px;background:rgba(43,38,33,.55)}#sign .cup{position:absolute;top:0;width:10px;height:8px;border-radius:5px 5px 3px 3px;background:rgba(255,255,255,.75);box-shadow:inset 0 -1px 0 rgba(43,38,33,.35)}#signB{left:4px;top:66px;width:112px;height:48px;border-radius:8px;text-align:center;font:800 26px/48px 'Inter Tight';letter-spacing:.12em}
 #ouch{left:318px;top:206px;font:700 40px/44px 'Caveat';transform-origin:0 50%}
-#handle{left:384px;top:300px;width:16px;height:146px;border-radius:8px}
-#handleSh{left:396px;top:304px;width:10px;height:146px;border-radius:6px;filter:blur(5px)}
+#handle{left:384px;top:300px;width:16px;height:122px;border-radius:8px}
+#handleSh{left:396px;top:304px;width:10px;height:122px;border-radius:6px;filter:blur(5px)}
 #smudge{left:196px;top:166px;width:96px;height:72px;border-radius:50%}
 #ring{left:0;top:0;width:432px;height:636px;overflow:visible}
 .drop{border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
@@ -122,7 +122,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
  <svg id="pencil" class="a" viewBox="0 0 30 250"><polygon id="pTip" points="15,0 7,26 23,26"/><polygon points="15,0 12,9 18,9" fill="#2a2620"/><rect id="pBody" x="7" y="26" width="16" height="190" rx="2"/><rect id="pHi" x="9" y="26" width="5" height="190"/><rect x="7" y="216" width="16" height="10" fill="#b7b2a6"/><rect x="7" y="226" width="16" height="22" rx="4" fill="#e7a2a0"/></svg>
  <div id="vig" class="a"></div>
 </div>
-<div id="hook" class="a" data-hook><div id="h1">You walked into</div><div id="h2">the <em id="hg">glass.</em></div></div>
+<div id="hook" class="a" data-hook><div id="h1">You walked into</div><div id="h2">a <em id="hg">glass door.</em></div></div>
 <div id="endl" class="a"><span id="endS">Now you know.</span></div>
 <div id="subj" class="a" data-subject style="left:54px;top:250px;width:432px;height:636px;pointer-events:none"></div>
 </div>
@@ -2910,7 +2910,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
         else { e.className = kind === 'dot' ? 'dot' : 'dash'; e.style.background = th.fix; e.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px rgba('+th.fixGlow+',.35)'; }
         e.style.left = (x0 + i * 32) + 'px'; e.style.top = (kind === 'dash' ? 7 : 0) + 'px'; B.appendChild(e); out.push(e); }
       var g = document.createElement('div'); g.className = 'glint'; B.appendChild(g); return { els: out, g: g }; }
-    BU = band('bandU', 'dot'); BL = band('bandL', 'dash');
+    BU = band('bandU', 'dot'); BL = band('bandL', 'dot');
     for (i = 0; i < 4; i++){ var m = document.createElement('div'); m.className = 'mark'; m.style.cssText += 'left:'+(318+i*26)+'px;top:180px;background:'+th.fix+';box-shadow:0 0 8px rgba('+th.fixGlow+',.6)'; $('marks').appendChild(m); MK.push(m); }
     [[110,520,10],[134,548,7],[160,506,8],[96,572,6],[188,540,5]].forEach(function(q){ var e = document.createElement('div'); e.className = 'a drop'; e.style.cssText += 'left:'+q[0]+'px;top:'+q[1]+'px;width:'+q[2]+'px;height:'+(q[2]*1.25)+'px;background:'+th.coffee+';opacity:.75'; $('drops').appendChild(e); DR.push(e); });
     RL = $('ringP').getTotalLength();
@@ -2932,7 +2932,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.pen1 = T.cap + 2.4; T.sign = T.cap + .5; T.ul = at('invisible', 1, s2 + 1.2) - .1;
     window.COVER = 0.5;
     if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [T.wipeU, 'lift'], [T.swing, 'resolve']] });
-    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g * .74, p: p || 0 }); };
+    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g * .55, p: p || 0 }); };
     C(0, 'thud', .12, -5); C(.05, 'tick', .05, 3); C(.3, 'rustle', .04, 0); [.6, .7, .8, .9].forEach(function(x, i){ C(x, 'tap', .035, i); }); C(1.38, 'tick', .05, -1); C(2.7, 'tick', .03, 1);
     C(1.1, 'rustle', .04, 2); C(T.sign, 'whoosh', .04, 1); C(T.sign + .45, 'tap', .04, 3); C(T.vanish, 'swish', .05, 1); C(T.ul, 'rustle', .04, 0); C(T.back - .1, 'swish', .04, -1);
     C(T.wipeU, 'rustle', .06, 1); for (var c = 0; c < 6; c++) C(T.wipeU + .05 + c * .08, 'tick', .03, c); C(T.smudgeOff, 'swish', .03, 2); C(T.lid, 'snap', .05, 1); C(T.stk + .15, 'chime', .04, 2);
@@ -2963,7 +2963,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('smudge').style.opacity = ((1 - seg(t, T.smudgeOff - .2, T.smudgeOff + .2)) + lp).toFixed(3);
     var gone = eio(seg(t, T.vanish, T.vanish + .8)) * (1 - eio(seg(t, T.back, T.back + 1.2))), vis = 1 - .9 * gone;
     ['r1', 'r2', 'r3'].forEach(function(i, k){ $(i).style.opacity = vis.toFixed(3); $(i).style.transform = 'rotate(24deg) translateX(' + (((t * 6 + k * 30) % 40) - 20 + gone * 260).toFixed(1) + 'px)'; });
-    $('tint').style.opacity = vis.toFixed(3); $('rim').style.opacity = (.08 + .92 * vis).toFixed(3); $('spec').style.opacity = (.1 + .9 * vis).toFixed(3); $('frame').style.opacity = (1 - .88 * gone).toFixed(3); $('jamb').style.opacity = (1 - .88 * gone).toFixed(3);
+    $('tint').style.opacity = vis.toFixed(3); $('rim').style.opacity = (.02 + .98 * vis).toFixed(3); $('spec').style.opacity = (.1 + .9 * vis).toFixed(3); $('frame').style.opacity = (1 - .97 * gone).toFixed(3); $('jamb').style.opacity = (1 - .97 * gone).toFixed(3);
     var sg = seg(t, T.sign, T.sign + .45), sgs = t > T.sign + .45 ? Math.sin((t - T.sign - .45) * 6) * Math.exp(-(t - T.sign - .45) * 1.6) * 7 : 0;
     var sgo = eio(seg(t, T.vanish, T.vanish + .8)) * (1 - eio(seg(t, T.back, T.back + .3))); $('sign').style.opacity = (seg(t, T.sign, T.sign + .1) * (1 - .88 * sgo)).toFixed(3); $('sign').style.transform = 'translateY(' + ((1 - back(sg)) * -160).toFixed(1) + 'px) rotate(' + (sgs + Math.sin(t * 1.4) * .6).toFixed(2) + 'deg)';
     var ok = seg(t, 1.1, 1.5); $('ouch').style.clipPath = 'inset(0 ' + (100 - 100 * ok).toFixed(1) + '% 0 0)'; $('ouch').style.opacity = (1 - seg(t, T.marksOut, T.marksOut + .4) + lp).toFixed(3); $('ouch').style.transform = 'rotate(-6deg)';
@@ -2992,11 +2992,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     if (t < T.push) gl(BL, t < T.pulse - .2 ? T.tagL : T.pulse + .1); else gl(BL, T.push + .55);
     var td = back(seg(t, T.tape, T.tape + .45)) * (1 - ei(seg(t, T.retract, T.retract + .3)));
     $('tape').style.clipPath = 'inset(0 0 ' + (100 - 100 * cl(td, 0, 1.06)).toFixed(2) + '% 0)'; $('tape').style.opacity = td > 0 ? 1 : 0;
-    var cu = eo(seg(t, T.tape - .25, T.tape + .05)), cd = ei(seg(t, T.retract + .2, T.retract + .5)); $('tapeCase').style.opacity = (seg(t, T.tape - .25, T.tape - .15) * (1 - seg(t, T.retract + .4, T.retract + .5))).toFixed(3);
+    var cu = eo(seg(t, T.tape - .25, T.tape + .05)), cd = ei(seg(t, T.retract + .18, T.retract + .36)); $('tapeCase').style.opacity = (seg(t, T.tape - .25, T.tape - .15) * (1 - seg(t, T.retract + .28, T.retract + .36))).toFixed(3);
     $('tapeCase').style.transform = 'translateY(' + ((1 - cu) * -240 - cd * 260).toFixed(1) + 'px) rotate(' + (t > T.retract && t < T.retract + .4 ? Math.sin((t - T.retract) * 30) * 4 : 0).toFixed(2) + 'deg)';
     var tg = function(id, a, ty, yb, rx){ var k = eo(seg(t, a, a + .45)), el = $(id), tx = GX + rx - el.offsetWidth, x = 14 + (tx - 14) * k, y = ty + (yb - ty) * k - Math.sin(k * Math.PI) * 60;
       el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (.7 + .3 * k).toFixed(3) + ')'; el.style.opacity = (seg(t, a - .03, a) * (1 - seg(t, T.push, T.push + .3))).toFixed(3); };
-    tg('tagU', T.tagU, GY + 156, GY + 107, 426); tg('tagL', T.tagL, GY + 336, GY + 378, 360);
+    tg('tagU', T.tagU, GY + 156, GY + 107, 426); tg('tagL', T.tagL, GY + 336, GY + 378, 338);
     // the pencil: rings the smudge, dots the four marks (A2), underlines "invisible", draws both bands, leaves
     var px, py, rot = -24, pv = 1, RP = $('ringP');
     if (t < .45){ var pt = RP.getPointAtLength(RL * rp); px = GX + pt.x; py = GY + pt.y; }
@@ -3007,10 +3007,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     else if (t < 2.0){ var k3c = eio(seg(t, 1.5, 2.0)); px = GX + 388 + k3c * 200; py = GY + 238 - k3c * 360; rot = -24 + k3c * 20; }
     else if (t < T.ul - .6){ pv = 0; px = 640; py = -300; }
     else if (t < T.ul){ var k4 = eio(seg(t, T.ul - .6, T.ul)); px = 640 - 330 * k4; py = 790; }
-    else if (t < T.ul + .35){ px = 310 + seg(t, T.ul, T.ul + .35) * 120; py = 790; }
-    else if (t < T.wipeU){ var k5 = eio(seg(t, T.ul + .5, T.wipeU)); px = 430 + (GX + 10 - 430) * k5; py = 790 + (GY + 176 - 790) * k5; }
+    else if (t < T.ul + .35){ px = 300 + seg(t, T.ul, T.ul + .35) * 100; py = 790; }
+    else if (t < T.wipeU){ var k5 = eio(seg(t, T.ul + .4, T.wipeU)); px = 400 + (GX + 10 - 400) * k5; py = 790 + (GY + 176 - 790) * k5; pv = Math.max(0, 1 - Math.sin(k5 * Math.PI) * 2.2); }
     else if (t < T.wipeU + .5){ px = GX + 10 + wU * 412; py = GY + 176 + Math.sin(wU * 20) * 3; }
-    else if (t < T.wipeL){ var k6 = eio(seg(t, T.wipeU + .6, T.wipeL)); px = GX + 422 + (10 - 422) * k6; py = GY + 176 + 180 * k6; rot = -24 + Math.sin(k6 * Math.PI) * 10; }
+    else if (t < T.wipeL){ var k6 = eio(seg(t, T.wipeU + .6, T.wipeL)); px = GX + 422 + (10 - 422) * k6; py = GY + 176 + 180 * k6; rot = -24 + Math.sin(k6 * Math.PI) * 10; pv = Math.max(0, 1 - Math.sin(k6 * Math.PI) * 2.2); }
     else if (t < T.wipeL + .45){ px = GX + 10 + wL * 412; py = GY + 356 + Math.sin(wL * 20) * 3; }
     else { var k7 = eio(seg(t, T.wipeL + .55, T.wipeL + 1.1)); px = GX + 422 + k7 * 200; py = GY + 356 - k7 * 400; if (k7 >= 1) pv = 0; }
     if (t > DUR - .5){ var k8 = eio(seg(t, DUR - .5, DUR)), p0 = RP.getPointAtLength(RL * .3); px = GX + p0.x + (1 - k8) * 220; py = GY + p0.y - (1 - k8) * 300; pv = 1; rot = -24; }
