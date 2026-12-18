@@ -11,7 +11,7 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off like that, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your lock screen settings. Turn it on tonight, before you need it.",
+  "text": "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off like that, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your phone's lock screen settings. Turn it on tonight, before you need it.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1.0,
@@ -20,9 +20,9 @@
    4.75,
    7.0,
    9.3,
-   12.9,
-   18.9,
-   21.3
+   12.75,
+   18.6,
+   21.5
   ],
   "speeds": [
    null,
