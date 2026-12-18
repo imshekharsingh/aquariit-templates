@@ -60,4 +60,4 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 - look C (client pick): light studio, dark screens, one pause colour (magenta) and one refill colour (green).
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
-PREFLIGHT-ALL: PASS 932125c7 (showreel-tech-siri-limit, 153 s)
+PREFLIGHT-ALL: PASS 1f93684e (showreel-tech-siri-limit, 145 s)
