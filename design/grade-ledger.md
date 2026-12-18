@@ -33,5 +33,10 @@ Grade vs what Instagram did with the reel. Source: the "Instagram collect" run l
 |---|---|---|---|---|---|---|---|
 | showreel-74-download | 20/30 | 13 Dec 16:50 | 401 (33 h) | 404 (65 h) | 62 % | 29 % | 7.4 / 2.5 |
 | showreel-75-reducemotion | 22/30 | 14 Dec 12:49 | 424 (37 h) | 425 (66 h) | 63 % | 30 % | 9.4 / 0 |
-| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | 551 (31 h) | pending (18 Dec 14:12; 555 at 41 h) | 50 % | 32 % | 24 / 0 |
-| showreel-78-hyphens | 38/50 (#5, critic; not in the rows above) | 16 Dec 20:09 | pending (17 Dec 20:09; 239 at 11 h, slow start) | pending | 59 % | 32 % | 13 / 4.2 |
+| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | 551 (31 h) | pending (18 Dec 14:12; 563 at 63 h) | 50 % | 32 % | 28 / 1.8 |
+| showreel-78-hyphens | 38/50 (#5, critic; not in the rows above) | 16 Dec 20:09 | 453 (33 h; late climber, 2.2x) | pending (19 Dec 20:09) | 53 % | 37 % | 15 / 4.4 |
+| showreel-79-aspect | 38/50 (#6, critic) | 17 Dec 17:37 | pending (18 Dec 17:37; 327 at 11 h) | pending | 69 % | 23 % (24.5 s) | 3.1 / 3.1 |
+| showreel-tech-azure-outage (tech) | 38/50 (critic) | 17 Dec 09:41 | pending (18 Dec 09:41; 53 at 19 h) | pending | 69 % | 21 % (25 s) | 0 / 0 |
+| showreel-c3-lift-buttons (Turns Out) | 38/50 (critic r3) | 17 Dec 13:28 | pending (18 Dec 13:28; 1,058 at 16 h) | pending | 37 % | 54 % (18.6 s) | 0 / 0 |
+
+18 Dec read: three reels at the same grade (38/50) landed 53, 327 and 1,058. The two 24-25 s reels kept only 21-23 % and lost 69 % in 3 s; the 18.6 s Turns Out reel kept 54 %. Grade still does not predict reach; the opening and length do.
