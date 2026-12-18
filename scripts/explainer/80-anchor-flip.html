@@ -48,14 +48,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 .row span{position:absolute;left:52px;top:0;font-weight:800;font-size:22px;line-height:52px;color:#f6ece0;white-space:nowrap}
 #r0{top:8px}#r1{top:60px}#r2{top:112px}
 #cutl{left:386px;top:328px;width:8px;height:172px;border-radius:4px;background:#f08a6e;filter:blur(1px);box-shadow:0 0 18px 4px rgba(240,138,110,.7)}
-#ghost{left:390px;top:328px;width:92px;height:172px;border:3px dashed rgba(240,138,110,.95);border-left:0;border-radius:0 22px 22px 0;background:rgba(10,12,14,.18)}
+#ghost{left:390px;top:328px;width:92px;height:172px;border:1.5px solid rgba(240,138,110,.6);border-left:0;border-radius:0 22px 22px 0;background:linear-gradient(90deg,rgba(240,138,110,.26),rgba(240,138,110,.05))}
 /* readouts */
 .chip{z-index:22;height:42px;padding:0 14px;border-radius:21px;font-weight:800;font-size:20px;line-height:42px;white-space:nowrap}
 .bad{background:#2e130b;color:#f6a08a;box-shadow:inset 0 0 0 1px rgba(240,138,110,.45),0 10px 22px rgba(0,0,0,.4)}
 .good{background:#103229;color:#7ff0cf;box-shadow:inset 0 0 0 1px rgba(127,240,207,.4),0 10px 22px rgba(0,0,0,.4)}
 .mono{font-family:'DM Mono',monospace;font-weight:500}
-#rul{z-index:16;left:0;top:0;height:14px;border:3px solid #f08a6e;border-top:0;border-radius:0 0 6px 6px}
-#rul2{z-index:16;left:0;top:0;height:14px;border:3px solid #5fd6ad;border-top:0;border-radius:0 0 6px 6px}
+#rul{z-index:16;left:0;top:0;height:12px;border:0 solid #f08a6e;border-width:0 2px;background:linear-gradient(#f08a6e,#f08a6e) 0 50%/100% 2px no-repeat}
+#rul2{z-index:16;left:0;top:0;height:12px;border:0 solid #5fd6ad;border-width:0 2px;background:linear-gradient(#5fd6ad,#5fd6ad) 0 50%/100% 2px no-repeat}
 /* the code card: rises out of the window's bottom edge */
 #code{z-index:12;left:30px;top:542px;width:480px;height:160px;border-radius:24px;background:linear-gradient(180deg,#24264a,#181a33);overflow:hidden;transform-origin:50% 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(170,180,255,.14),0 24px 48px rgba(0,0,0,.55)}
@@ -89,7 +89,7 @@ body[data-look=B] #st{background:linear-gradient(180deg,#0e0b17 0%,#161124 50%,#
 body[data-look=B] #win{background:linear-gradient(180deg,#3b2a62,#2c1e48);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(170,180,255,.14),0 34px 64px rgba(0,0,0,.6)}
 body[data-look=B] #wtt,body[data-look=B] #nm{color:#ecede9} body[data-look=B] #wbar{border-bottom-color:rgba(255,255,255,.08)} body[data-look=B] .ch{background:rgba(255,255,255,.08)}
 body[data-look=B] #toast{background:linear-gradient(180deg,#503b7a,#3c2a5e)} body[data-look=B] #code{background:linear-gradient(180deg,#503b7a,#3c2a5e)} body[data-look=B] #menu{background:linear-gradient(180deg,#f0d6b2,#e0bf94);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 40px rgba(0,0,0,.5)} body[data-look=B] .row span{color:#221d3a} body[data-look=B] #dots{background:linear-gradient(180deg,#e58c6c,#c24c32)}
-body[data-look=B] #hook b,body[data-look=B] .bad{color:#f0a487} body[data-look=B] #cutl{background:#da7657} body[data-look=B] #ghost{border-color:rgba(218,118,87,.95)} body[data-look=B] #rul{border-color:#da7657}
+body[data-look=B] #hook b,body[data-look=B] .bad{color:#f0a487} body[data-look=B] #cutl{background:#da7657} body[data-look=B] #ghost{border-color:rgba(218,118,87,.6);background:linear-gradient(90deg,rgba(218,118,87,.26),rgba(218,118,87,.05))} body[data-look=B] #rul{border-color:#da7657;background:linear-gradient(#da7657,#da7657) 0 50%/100% 2px no-repeat}
 /* LOOK C: spruce and saffron (the client's last approved Turns Out look, 16 Dec): deep spruce ground, cream window, spruce menu, saffron fix, rose fault */
 body[data-look=C] #st{background:linear-gradient(180deg,#123630 0%,#0d2723 50%,#06130f 100%)}
 body[data-look=C] #win{background:linear-gradient(180deg,#f6eedc,#e6d6b4);box-shadow:inset 0 1px 0 rgba(255,252,240,.6),0 0 0 1px rgba(255,245,220,.16),0 34px 64px rgba(0,0,0,.55)}
@@ -3007,18 +3007,23 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       x.fillStyle = x.strokeStyle; [[x0, y0], [mix(x0, x1, out(tk)), mix(y0, y1, out(tk))]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); }); }
     // position-area: the 3x3 grid around the anchor draws in with line 4; the bottom-right cell lights (it runs past the window edge);
     // on flip-inline the lit cell mirrors to bottom-left with the menu
-    var gk = P(t, A.grid, A.grid + .45), go = P(t, A.save - .3, A.save + .1); if (gk > 0 && go < 1){ var ga = (1 - go), L0 = 250 + dx, L1 = 302 + dx, T0 = 286 + dy, T1 = 322 + dy;
-      x.save(); x.setLineDash([6, 7]); x.lineWidth = 2; x.strokeStyle = 'rgba(236,237,233,' + (.38 * ga * out(gk)).toFixed(3) + ')'; var ext = out(gk);
-      [[L0, T0 - 40, L0, T0 - 40 + 260 * ext], [L1, T0 - 40, L1, T0 - 40 + 260 * ext], [44 + dx, T0, 44 + dx + 440 * ext, T0], [44 + dx, T1, 44 + dx + 440 * ext, T1]].forEach(function(l){ x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
-      var fk = io(P(t, A.flip0, A.flip1)), cx0 = mix(L1, 70 + dx, fk), cw = 180, cy0 = T1, ch = 178, col = t >= A.flipM ? FX : BAD, ck2 = P(t, A.grid + .3, A.grid + .6);
-      x.setLineDash([]); x.fillStyle = 'rgba(' + col + ',' + (.07 * ga * ck2).toFixed(3) + ')'; x.fillRect(cx0, cy0, cw, ch);
-      var sk = 1 - P(t, A.flip1 - .15, A.flip1 + .2);   // once the menu lands in the mirrored cell its own ring is the one outline: the dashed cell stroke steps aside, the tint stays
-      x.setLineDash([8, 6]); x.lineDashOffset = -t * 20; x.lineWidth = 3; x.strokeStyle = 'rgba(' + col + ',' + (.9 * ga * ck2 * sk).toFixed(3) + ')'; if (sk > .01) x.strokeRect(cx0, cy0, cw, ch);
-      x.setLineDash([]); x.font = "500 18px 'DM Mono', monospace"; x.fillStyle = 'rgba(' + col + ',' + (.95 * ga * ck2).toFixed(3) + ')'; x.textAlign = 'center';
-      if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 11); x.restore(); }
-    // the dashed arc draws first, then flip-inline rides it
+    var gk = P(t, A.grid, A.grid + .45), go = P(t, A.save - .3, A.save + .1); if (gk > 0 && go < 1){ var ga = (1 - go), L0 = 250 + dx, L1 = 302 + dx, T0 = 286 + dy, T1 = 322 + dy, ext = out(gk);
+      // clean guides (client 18 Dec: dashed rulers read as scratchpad work): solid hairlines that fade out at both ends, only around the anchor
+      x.save(); x.lineWidth = 1.5; x.lineCap = 'round';
+      var hair = function(x0, y0, x1, y1){ var g = x.createLinearGradient(x0, y0, x1, y1), a = (.34 * ga * ext).toFixed(3); g.addColorStop(0, 'rgba(236,237,233,0)'); g.addColorStop(.25, 'rgba(236,237,233,' + a + ')'); g.addColorStop(.75, 'rgba(236,237,233,' + a + ')'); g.addColorStop(1, 'rgba(236,237,233,0)'); x.strokeStyle = g; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x0 + (x1 - x0) * ext, y0 + (y1 - y0) * ext); x.stroke(); };
+      [[L0, T0 - 30, L0, T1 + 120], [L1, T0 - 30, L1, T1 + 120], [L0 - 150, T0, L1 + 50, T0], [L0 - 150, T1, L1 + 50, T1]].forEach(function(l){ hair(l[0], l[1], l[2], l[3]); });
+      var fk = io(P(t, A.flip0, A.flip1)), cx0 = mix(L1, 70 + dx, fk), cw = 180, cy0 = T1 + 6, ch = 172, col = t >= A.flipM ? FX : BAD, ck2 = P(t, A.grid + .3, A.grid + .6);
+      // the lit cell: a soft tinted plate with one thin solid rim and a little glow (no dashes)
+      var sk = 1 - P(t, A.flip1 - .15, A.flip1 + .2);   // once the menu lands in the mirrored cell its own ring is the one outline
+      x.fillStyle = 'rgba(' + col + ',' + (.09 * ga * ck2).toFixed(3) + ')'; x.beginPath(); x.roundRect(cx0, cy0, cw, ch, 16); x.fill();
+      if (sk > .01){ x.shadowColor = 'rgba(' + col + ',' + (.5 * ga * ck2 * sk).toFixed(3) + ')'; x.shadowBlur = 8; x.lineWidth = 2; x.strokeStyle = 'rgba(' + col + ',' + (.75 * ga * ck2 * sk).toFixed(3) + ')'; x.beginPath(); x.roundRect(cx0, cy0, cw, ch, 16); x.stroke(); x.shadowBlur = 0; }
+      if (t < A.flip0){ x.font = "500 18px 'DM Mono', monospace"; var tw = x.measureText('bottom right').width + 34, px = 436 + dx - tw / 2, py = T1 - 42;   // the area name sits in a small quiet pill
+        x.fillStyle = 'rgba(14,12,10,' + (.72 * ga * ck2).toFixed(3) + ')'; x.beginPath(); x.roundRect(px, py, tw, 28, 14); x.fill();
+        x.fillStyle = 'rgba(' + col + ',' + (.95 * ga * ck2).toFixed(3) + ')'; x.textAlign = 'center'; x.fillText('bottom right', 436 + dx, py + 20); }
+      x.restore(); }
+    // flip-inline rides in with a short soft light trail
     if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(' + FX2 + ',' + (.85 * fadeA).toFixed(3) + ')';
-      for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; if (by > 528) continue; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
+      x.save(); x.lineWidth = 3; x.lineCap = 'round'; var u1 = Math.min(k, (A.tokE || 0) - .04), pv = null; for (var u = Math.max(0, u1 - .45); u <= u1; u += .02){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; if (pv && by <= 528 && pv[1] <= 528){ x.strokeStyle = 'rgba(' + FX2 + ',' + (.8 * fadeA * (1 - (u1 - u) / .45)).toFixed(3) + ')'; x.beginPath(); x.moveTo(pv[0], pv[1]); x.lineTo(bx, by); x.stroke(); } pv = [bx, by]; } x.restore(); }   // a short soft light trail behind the token, never over the code text
   }
   function burst(x, t, t0, cx, cy, rgb, n, R){ var k = P(t, t0, t0 + .45); if (k <= 0 || k >= 1) return; for (var i = 0; i < n; i++){ var a = i / n * 6.283 + .3, r0 = R * .6 + R * .55 * out(k), r1 = r0 - 12 * (1 - k);
     x.strokeStyle = 'rgba(' + rgb + ',' + (.9 * (1 - k)).toFixed(3) + ')'; x.lineWidth = 3 * (1 - k) + 1; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.stroke(); } }

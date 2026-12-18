@@ -68,7 +68,7 @@ FIX (6 items):
 CRITIC: NOT READY (draft #1): 34/50 under 40; LOOK and MOTION under 7; LOCKED 4 of 6.
 HAND-OFF (critic, 17 Dec): draft #1 graded 34/50 NOT READY (round 1 of 2), 6 fixes (Motion designer 4, Art director 3, shared items counted once each); sound not heard; nothing committed.
 WAIVED: HUE (owner chat 17 Dec 15:20 IST: client picked colour set B onyx-amber on look board 3; HUE is only 5 deg from 79-aspect, which is held and not posted, so nothing on the feed repeats; if 79 posts next to 80, 79 changes colour)
-PREFLIGHT-ALL: PASS 900e70d5 (showreel-80-anchor-flip, 117 s)
 DRAFT REVIEW (critic, 17 Dec, draft #3, run 50048373122): STORY 8, LOOK 7, MOTION 6, SOUND 7 (provisional), CLARITY 7 = 35/50; CRITIC: NOT READY (draft #3). Holds 12.0-14.4 / 19.9-22.6 s, tether through dots, room pill crowding, particles on menu text, amber key words, idle feed.
 DRAFT REVIEW (critic, 17 Dec, draft #4, run 50063233598): STORY 8, LOOK 5, MOTION 7, SOUND 7 (provisional, not heard), CLARITY 6 = 33/50; LOCKED 4 of 6; CRITIC: NOT READY (draft #4). Holds and tether fixed; doubled coral/grey dashed outlines + grid lines through the --dots tag and Lake trip row 11-15 s, flip-inline tag (~30 px at 1080) over Share at 15 s, always-right chip and room 88 pill past the window edge 5-8 s, particles on menu labels 19-22 s, menu blink at 21 s, amber "again." and code "bottom right", idle feed.
 HAND-OFF (builder, 17 Dec): draft #4 in the app with 33/50; client asked: small polish (~$2-3) / Good as is / stop.
+PREFLIGHT-ALL: PASS e3ecd963 (showreel-80-anchor-flip, 78 s)
