@@ -13,6 +13,7 @@
 // Scene light (scripts/kit/light.js, 17 Dec 2026; design/kit-upgrades.md K1) sits right after kit sound, /*light:begin*/ ... /*light:end*/.
 // Code that acts (scripts/kit/codeact.js, 17 Dec 2026; K2) sits right after the scene light, /*codeact:begin*/ ... /*codeact:end*/.
 // Colour design + edge polish (scripts/kit/colour.js, 17 Dec 2026; K3) sits after code that acts, /*colour:begin*/ ... /*colour:end*/.
+// Direct manipulation (scripts/kit/handle.js, 18 Dec 2026; Ref 47 RS-47-2) sits after colour, /*handle:begin*/ ... /*handle:end*/.
 // Usage: node scripts/channel3/kit-inline.mjs <scene.html> [more scenes]
 import { readFileSync, writeFileSync } from 'node:fs';
 export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/*kit:end*/</script>', skip: 8, name: '3D' }, { file: 'kit25d.js', begin: '/*kit25:begin*/', end: '/*kit25:end*/', skip: 0, name: '2.5D' },
@@ -31,7 +32,8 @@ export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/
   { file: '../kit/kitsound.js', begin: '/*kitsound:begin*/', end: '/*kitsound:end*/', skip: 0, name: 'kit sound (scripts/kit/kitsound.js: a sound and an edge light on every beat and act, room tone, key-word duck; 13 Dec 2026)' },
   { file: '../kit/light.js', begin: '/*light:begin*/', end: '/*light:end*/', skip: 0, name: 'scene light (scripts/kit/light.js: the world catches the hero\'s light, waves on every landing; design/kit-upgrades.md K1, 17 Dec 2026)' },
   { file: '../kit/codeact.js', begin: '/*codeact:begin*/', end: '/*codeact:end*/', skip: 0, name: 'code that acts (scripts/kit/codeact.js: a code line\'s token leaves the line and acts on its object; design/kit-upgrades.md K2, 17 Dec 2026)' },
-  { file: '../kit/colour.js', begin: '/*colour:begin*/', end: '/*colour:end*/', skip: 0, name: 'colour design + edge polish (scripts/kit/colour.js: reference-backed colour sets, hero edge polish, light on the ground; design/kit-upgrades.md K3, 17 Dec 2026)' }];   // 11 Dec 2026: its own file and markers, so scenes built before it never change   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
+  { file: '../kit/colour.js', begin: '/*colour:begin*/', end: '/*colour:end*/', skip: 0, name: 'colour design + edge polish (scripts/kit/colour.js: reference-backed colour sets, hero edge polish, light on the ground; design/kit-upgrades.md K3, 17 Dec 2026)' },
+  { file: '../kit/handle.js', begin: '/*handle:begin*/', end: '/*handle:end*/', skip: 0, name: 'direct manipulation (scripts/kit/handle.js: PH.scrub, the hand drags the hero and the readout follows each leg; Ref 47 RS-47-2, 18 Dec 2026)' }];   // 11 Dec 2026: its own file and markers, so scenes built before it never change   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
 export function kitText(k){ return readFileSync(new URL('./' + k.file, import.meta.url), 'utf8').trim().replace(/<\/script/gi, '<\\/script'); }
 // the kit's copy in a scene (null when the scene has none)
 export function kitCopy(html, k){ const a = html.indexOf(k.begin), b = html.indexOf(k.end); return a < 0 || b < a ? null : html.slice(a + k.begin.length, b).trim(); }

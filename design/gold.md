@@ -298,6 +298,10 @@ Exact changes:
 None of this is built or rendered yet: the 2 Dec builds are the first to use it. If a 2 Dec reel passes its reviewer and holds half its
 viewers past 3 s, it replaces its channel's gold (gold.json, this file and the starter sources in one push).
 
+## Direct manipulation (18 Dec 2026; scripts/kit/handle.js, global `PH`; Ref 47 RS-47-2)
+`PH.scrub(handle, readout, at, { stops: [{ x, y, value, status }], leg: .24, dwell: .08, grab: 1.06 })`: the hand drags the hero stop to stop and the number and its
+status line change WITH each leg (Ref 47: a moon dragged 8h -> 7h 30m -> 7h -> 9h, legs 0.2-0.3 s). Own markers in scripts/starter.mjs; test scripts/qa/handle-kit-test.mjs.
+
 ## ShotCraft recipes (11 Dec 2026, tooling job; scripts/kit/shotcraft.js, global `SC`; credit: scripts/kit/NOTICE-shotcraft.md)
 13 motion recipes learned (numbers and method, not code) from Video ShotCraft (Apache-2.0) on top of PK and PL: `SC.spring`, `SC.cues` (accelerating gaps 4 f -> 0.2 f), `SC.anticipate`,
 `SC.press`, `SC.deal`, `SC.rowEmbed` (+ accent seam), `SC.fill`, `SC.pop`, `SC.downgrade` (strike, then the new value springs), `SC.fan`, `SC.floatDrop`, `SC.lockup`, `SC.plunge`, `SC.spot`.
