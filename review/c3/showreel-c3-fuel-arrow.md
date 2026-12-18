@@ -16,7 +16,7 @@ SCOUT: DONE 18 Dec
 ## SCRIPT
 SCRIPT: You parked on the wrong side. / The hose won't reach, and someone's waiting behind you. / Turns out, many cars tell you. / See the tiny arrow by the fuel icon? / That arrow points to your fuel door. / Check the arrow first.
 TIMING: Voice check sample run 50329478924 (speed 0.9, v1 lines 2.6-3.6 w/s); v2 at speed 0.85, 39 words, voice.at 0.2 / 3.3 / 7.3 / 9.9 / 13.1 / 16.3, dur 19.3 s; re-timed on the real voice by the local draft.
-SCRIPT: TIMED 18 Dec 2026 40 words, 17.9 s, 2.2 w/s overall (real voice, voice-only run 50340010606 on v2, speed 0.85; local draft PACE: line 5 4.29 w/s and pauses 1.70 / 1.88 s, so line 5 is now "That arrow points to your fuel door." and voice.at 2.9 for line 2; local draft 2: pauses 1.36 / 1.48 / 0.84 / 1.12 / 1.46 s, so voice.at 0.2 / 2.7 / 6.8 / 9.6 / 12.8 / 16.0 and dur 19.0, the one long pause is the payoff after "door"): lines 3.5 / 2.8 / 3.0 / 3.2 / 3.6 / 2.7 w/s, starts 0.26 / 3.33 / 7.32 / 9.99 / 13.12 / 16.39 s, last word 17.89 s (dur 19.3: 1.4 s before the end)
+SCRIPT: TIMED 18 Dec 2026 40 words, 17.9 s, 2.2 w/s overall (real voice, voice-only run 50340010606 on v2, speed 0.85; local draft PACE: line 5 4.29 w/s and pauses 1.70 / 1.88 s, so line 5 is now "That arrow points to your fuel door." and voice.at 2.9 for line 2; local draft 2: pauses 1.36 / 1.48 / 0.84 / 1.12 / 1.46 s, so voice.at 0.2 / 2.7 / 6.8 / 9.6 / 12.8 / 16.05 and dur 19.0 (16.05, not 16.0: a whole number hashes differently in the cloud), the one long pause is the payoff after "door"): lines 3.5 / 2.8 / 3.0 / 3.2 / 3.6 / 2.7 w/s, starts 0.26 / 3.33 / 7.32 / 9.99 / 13.12 / 16.39 s, last word 17.89 s (dur 19.3: 1.4 s before the end)
 
 ## CLIENT
 CURRENT DRAFT: none yet
