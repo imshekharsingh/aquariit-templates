@@ -3,7 +3,7 @@
 The reel card (studio-handover skill):
 IDEA: Siri on your Mac pauses mid-answer. It isn't broken: big asks go to Apple's servers and each device now has a daily allowance there; small asks (a timer) still work, it refills around midnight, and every device has its own.
 CLIENT'S WORDS: 17 Dec 22:13 IST (on look board 1) "C with little more liveliness in animation, flow, make it bit more playful and objects can be bit more detailed"; 23:19 IST "Yes, make the draft"; 18 Dec 01:24 IST chose "Keep C, finish tomorrow" (the light look's dark-look check waived); 08:10 IST "shouldn't it be finished while I'm away".
-STEP: draft build in look C.
+STEP: draft #4 Good (18 Dec 14:43 IST); render on main.
 NEXT: draft -> full-size look -> critic (40+ to the client) -> grade -> client Good -> review-gate -> render on main -> item 13 + keywords -> unhide 18 Dec 14:00.
 TRIED AND REJECTED: looks A (navy-coral, repeats the outages reel) and B (onyx-amber); the white C as filmed on the board (fails BULK: toned to a soft light studio with dark screens).
 
@@ -31,7 +31,11 @@ DRAFT #2: #2 (18 Dec 2026, run 50228560003, PASS e959fdf1, in the app)
 DRAFT #2 (18 Dec 2026 ~11:10 IST, app): Not yet ("Why don't we take cleanliness from Ref 46, can we?"); Ref 46 clean pass chosen on the card (~$6-8), post moved to 20:30 IST.
 Draft #3: one mover at a time (dust off, calm hall lights, side data only on the climb), ask drops into the Mac, pill clears before Done, end line ~3 s + Source: Apple Support pill, bigger small text; run 50238679689 PASS b1a41068. Critic (grade sheet, local film of the clean pass): 38/50 NOT READY (climb haze 6.6-7.6 s, end line 2.5 s and small text, both fixed in this run).
 DRAFT #3 (18 Dec 2026): Not yet. CLIENT NOTES: "why does background still look so dull? ... if we work better with the contrast of the background, that will look more visually captivating". Draft #4 = background contrast pass: look C keeps its light titanium Mac, steel rack and story colours; the ground goes deep graphite-indigo with a violet-to-green light pool, the server hall becomes dark soft-focus cabinets with lit top edges and LEDs, side vignette, the Mac gets a soft desk reflection while no caption sits there; gauge panel lifted to #423f4e so the rack separates from the ground.
-CURRENT DRAFT: #3 (18 Dec 2026, run 50238679689, PASS b1a41068, in the app)
+DRAFT #4: #4 (18 Dec 2026, run 50255301474, PASS 1f93684e, in the app)
+CLIENT NOTES: background contrast fixed the dull look; post 18 Dec 20:30 IST (client's card choice, 18 Dec ~11:36 IST)
+CURRENT DRAFT: #4 (18 Dec 2026, run 50255301474, PASS 1f93684e, in the app)
+DRAFT #4 (18 Dec 2026 14:43 IST): Good (client in the project thread: "I gave Good on this"; the app tap showed "Try again", bug sent to the app thread)
+CLIENT NOTES: 3 of 3 hold (draft #4): D1 cleaner finish + captivating background PASS (one mover at a time, deep lit hall); D2 Ref 46 cleanliness PASS (quiet ground, crisp contrast, Source pill); D3 background contrast PASS (deep graphite-indigo ground, light pool, lit cabinet edges, hero separates)
 WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
 
 ## GATE (design/mandatory.md; builder, 18 Dec 2026)
@@ -57,7 +61,10 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 
 ## LOCKED
 - every fact from Apple Support 127901; no leaked numbers on screen.
-- look C (client pick): light studio, dark screens, one pause colour (magenta) and one refill colour (green).
+- look C (client pick): light titanium Mac and steel rack, dark screens, one pause colour (magenta) and one refill colour (green); from draft #4 on a deep ground (client D3).
+- CLIENT D1: animations finish cleanly and the background is captivating, never dull.
+- CLIENT D2: Ref 46 cleanliness: one thing moves at a time, crisp high contrast, quiet background.
+- CLIENT D3: the world behind the hero has real contrast (deep ground, light pool, lit edges), never grey on grey.
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
 PREFLIGHT-ALL: PASS 1f93684e (showreel-tech-siri-limit, 145 s)
