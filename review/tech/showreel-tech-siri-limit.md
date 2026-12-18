@@ -3,7 +3,7 @@
 The reel card (studio-handover skill):
 IDEA: Siri on your Mac pauses mid-answer. It isn't broken: big asks go to Apple's servers and each device now has a daily allowance there; small asks (a timer) still work, it refills around midnight, and every device has its own.
 CLIENT'S WORDS: 17 Dec 22:13 IST (on look board 1) "C with little more liveliness in animation, flow, make it bit more playful and objects can be bit more detailed"; 23:19 IST "Yes, make the draft"; 18 Dec 01:24 IST chose "Keep C, finish tomorrow" (the light look's dark-look check waived); 08:10 IST "shouldn't it be finished while I'm away".
-STEP: draft #4 Good (18 Dec 14:43 IST); render on main.
+STEP: rendered (run 50280935011), unhidden for Fri 18 Dec 20:30 IST.
 NEXT: draft -> full-size look -> critic (40+ to the client) -> grade -> client Good -> review-gate -> render on main -> item 13 + keywords -> unhide 18 Dec 14:00.
 TRIED AND REJECTED: looks A (navy-coral, repeats the outages reel) and B (onyx-amber); the white C as filmed on the board (fails BULK: toned to a soft light studio with dark screens).
 
@@ -51,7 +51,7 @@ WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorr
 10. Facts: PASS: Apple Support 127901 (read 17 Dec 2026): server-side features have daily limits per device, resets, iCloud+ 2 TB up to 5x; no leaked numbers; npm run check passes
 11. Post data: PASS: captions.json showreel-tech-siri-limit, channel tech, postOn 2026-12-18 14:00, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING (render #1 run 50264629977, 18 Dec: SOUND GATE ok -14.0 LUFS, -2.8 dBTP; Output QA FAIL FLICKER only, one 60 fps frame at 5.62 s in the 0.2 s gap between the declared die-core and climb windows; window closed to 5.8, render #2)
+13. After the render: PASS: render #2 (run 50280935011, 18 Dec 2026, issue #3933, 24.0 s, 1080x1920, draft #4): SOUND GATE ok -14.0 LUFS, true peak -2.6 dBTP; SOUND DETAIL 11 element sounds, density ok; OUTPUT QA: PASS (render #1 run 50264629977 failed FLICKER on one 60 fps frame at 5.62 s, window gap closed)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 2.0, 0 declared transitions)
@@ -68,3 +68,4 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
 PREFLIGHT-ALL: PASS 4fc175ce (showreel-tech-siri-limit, 163 s)
+RENDER: v2 run 50280935011 (18 Dec 2026), checks passed; unhidden 18 Dec 2026 on the client's Good (draft #4) for his chosen slot Fri 18 Dec 20:30 IST.
