@@ -27,12 +27,12 @@
   },
   {
    "scene": "81-pullrefresh.html",
-   "set": "web-night-indigo (PC.use set object, house look)",
-   "hero": "#33447a",
-   "ground": "#110e1d",
+   "set": "web-onyx-amber (PC.use set object, house look)",
+   "hero": "#48423a",
+   "ground": "#0e0d13",
    "date": "2026-12-19",
-   "note": "house look web-night-indigo (79-aspect, client Good 17 Dec); core 9",
-   "house": "web-night-indigo"
+   "note": "house look web-onyx-amber (80-anchor-flip, client Good 17 Dec); client 19 Dec: the blue hero did not look premium; core 9",
+   "house": "web-onyx-amber"
   }
  ],
  "tech": [
