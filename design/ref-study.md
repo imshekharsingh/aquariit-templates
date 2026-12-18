@@ -5,7 +5,7 @@ are thorough like how you did today and followed it in reels." Today's model is 
 "Ref 42", /mnt/project-files/download-reel/motion-read-ref42.md): strips at 30 fps around each moment, a table "the reference does / ours does /
 the rule now in the kit", and the kit changed the same day (PB deal, become, travel, into; MOTION M1-M5).
 
-Run by the project scheduled task "Reference study" (daily, 18:47 IST, before the 20:10 web auto-build so a new pattern can reach the next card).
+Run inside the 09:00 IST "Morning audit and study" task (from 19 Dec 2026; before that the 18:47 "Reference study" task), so a new pattern is live by 10:30 for the 11:00 builds.
 Patterns only (layout, motion, pacing, type, sound timing). Never the reference's footage, copy, art, characters, palette pairing or a near-identical
 look (design/safety.md rule 1). A reference is never a grading anchor: the grade is the layered grade against the reel's own card (design/critic.md).
 

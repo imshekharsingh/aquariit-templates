@@ -162,7 +162,7 @@ research are all Claude's to improve every day without waiting to be asked. The 
   (format in scripts/asks.mjs).
 - The "Instagram collect" workflow reads all three accounts nightly and at about 10:53 IST.
 
-## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 09:41 audit, every day
+## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 09:00 morning audit (09:41 until 18 Dec), every day, merged by 10:30 for the 11:00 builds
 1. Take the next open piece in design/kit-upgrades.md section 3 (re-rank first if the day's numbers or the critic's market caps point elsewhere).
 2. Build it as its own kit file or block, ON by default: add it to scripts/channel3/kit-inline.mjs, the starter head (scripts/starter.mjs) and
    design/kit-upgrades.json "required" (list the scenes already in flight under "before"), with a qa test in npm run check.

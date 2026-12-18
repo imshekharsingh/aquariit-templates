@@ -5,6 +5,19 @@ Moved from CLAUDE.md on 14 Nov 2026.
 ## The studio: stage agents (client, 10 Dec 2026)
 Builders work as the stage agents in turn (Scout, Scriptwriter, Art director, Motion designer, Sound designer, Gatekeeper; .claude/agents/, each loads its own skill in .claude/skills/studio-<stage>) and write each stage's hand-off line; reviewers start as the Critic (.claude/agents/critic.md). The owner chat is the Producer: it scores every stage each evening and upgrades the weakest one (design/studio/README.md, scorecard.md, daily.md).
 
+## Day-ahead timeline (client, 18 Dec 2026 11:09 IST; from Sat 19 Dec; wins over any older time in this file)
+Client: "the reels for the next day are available a day before with all the improvements ... improvements are not to be compromised at any cost".
+| IST | what | scheduled task |
+|---|---|---|
+| 09:00 | morning audit: numbers, reference study (design/ref-study.md), design + market study, kit piece of the day, usage watch | "Morning audit and study (09:00)" |
+| by 10:30 | execution fixes (kit piece, recipe, storyboard check, repeat-fault fix) merged; a "TODAY'S BUILD INPUTS <date>" line in project memory weekly-audit.md. Core / grade sheet / house-look changes are only proposed (design/core-proposals.md) and decided at the Monday audit | same |
+| 11:00 | web, Tech and Turns Out builds of TOMORROW's reels, reading CLAUDE.md and design/core.md first; one thread per reel from topic to post | "<channel> reel build, a day ahead (11:00)" |
+| ~15:00 | look samples in the app, only if a reel is not on a house look | build thread |
+| ~19:00 | every draft graded and in the app (look-board.yml cmd=draft with the true draft number); one "Needs you" round-up | "19:00 drafts round-up" |
+| by 22:00 | the client's Good / Not yet; fix rounds overnight, next draft before 09:00 | build thread |
+| 14:00 next day | post | pipeline |
+Cap $20 per reel. The Fri 18 Dec 20:10-21:10 evening builds were the last ones (they made Sat 19's reels); the 09:41 audit and 18:47 reference study are switched off.
+
 ## Weekly rhythm and token budget (client, 8 Dec 2026; replaces anything below that says otherwise)
 Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the weekly limit ran out by Tuesday. Ear-seal-b alone took 6 drafts, 2 renders and 2 reviews, mostly because our own gates contradicted each other and the problems were found only after the render.
 1. **The week starts at the limit reset (about Wed 04:00 IST).**

@@ -34,7 +34,7 @@ read from Dribbble's own players and our lab-measured references. Closing it: se
 | G8 | Section changes by light (a sweep or reveal across the hero), not by a slide | M4, Ref 42 | dissolves and slides |
 | G9 | Layout differs reel to reel (hero zone, grid, framing), the grammar stays | M4 vs M2 vs M1 | the same frame plan in most reels ("each reel looks almost the same") |
 
-## 3. The ranked kit pieces (the 09:41 audit builds the next one each day)
+## 3. The ranked kit pieces (the 09:00 morning audit builds the next one each day)
 Ranked by how much of the client's 17 Dec list each one fixes on screen ("colour combination, edge polishing, glow on the edges, defining the world,
 moving the world, non-hero elements"), then by cost. Each lands ON by default (starter head + kit-upgrades.json), with a test and a before/after clip.
 | Rank | Piece | Fixes | Status |
@@ -68,8 +68,8 @@ After K10 the audit re-studies the market (section 1 sources + new ones) and re-
 ## 5. Who answers for what (ground rules 9)
 | Owner | Must do, every time | Checked by | If missed |
 |---|---|---|---|
-| Nightly builds (web 20:10, Tech 20:40, Turns Out 21:10) | start from the starter head (every required piece ON), write `Kit pieces:` on the storyboard with each piece and what it does in THIS reel | npm run check (missing piece = fail); critic reads the line | the board fails; the miss goes in the handoff log under the build's name |
-| Daily audit 09:41 | ships ONE piece from section 3 (code, test, starter line, kit-upgrades.json, a before/after clip in /mnt/project-files/kit-upgrades/), adds 2 market pieces to the library | the owner chat reads the clip before telling the client | a day without a shipped piece is reported to the client as a miss, with the reason |
+| Day-ahead builds (11:00 IST; evening builds until 18 Dec) | start from the starter head (every required piece ON), write `Kit pieces:` on the storyboard with each piece and what it does in THIS reel | npm run check (missing piece = fail); critic reads the line | the board fails; the miss goes in the handoff log under the build's name |
+| Morning audit 09:00 | ships ONE piece (merged by 10:30) from section 3 (code, test, starter line, kit-upgrades.json, a before/after clip in /mnt/project-files/kit-upgrades/), adds 2 market pieces to the library | the owner chat reads the clip before telling the client | a day without a shipped piece is reported to the client as a miss, with the reason |
 | Critic | grades every layer against the card AND two market pieces (design/critic.md "Market cap"); names the kit piece a gap needs | the owner chat checks the strip exists | a grade without its market strip counts for nothing |
 | Owner chat | tells the client each day which piece shipped and shows the clip | the client | the client is never the one who finds a missing upgrade |
 A kit piece that misbehaves in a reel is fixed in the kit and put back (ground rules 8), never switched off to pass.
