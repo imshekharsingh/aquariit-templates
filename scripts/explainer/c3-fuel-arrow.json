@@ -18,7 +18,7 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 19.0,
+ "dur": 18.6,
  "max_len": 21,
  "voice": {
   "text": "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? That arrow points to your fuel door. Check the arrow first.",
@@ -91,7 +91,7 @@
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 19.0,
+    "to": 18.6,
     "sides": [
      "bottom"
     ],
@@ -101,10 +101,9 @@
     "from": 12.5,
     "to": 18.0,
     "sides": [
-     "top",
-     "bottom"
+     "top"
     ],
-    "why": "your car drives out of the top of the frame and comes back in from the bottom into the right bay (going round the pump island)"
+    "why": "your car goes round the pump island: it drives forward past the top of the frame (its nose leaves for about 0.6 s), across, and backs down into the right bay"
    },
    {
     "from": 6.5,
