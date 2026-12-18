@@ -661,6 +661,7 @@
   .stl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0;font-size:.82rem;color:var(--mute)}
   .stl .pill2{white-space:normal;line-height:1.25;padding:4px 10px}
   .rver{margin:0 0 8px;font-size:.85rem;color:var(--mute)}
+  .taptoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font:600 .9rem system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80}.taptoast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.taptoast.bad{background:var(--bad);color:#fff}.taptoast a{color:inherit;text-decoration:underline;font-weight:800}
   .rfinal{margin:10px 0 8px;padding:12px 14px;border-radius:14px;background:var(--okbg);color:var(--ok);font-size:1rem}.rfinal b{font-weight:800}.rfinal small{display:block;margin-top:4px;color:var(--mute);font-size:.82rem}
   .vlist{list-style:none;margin:0 0 14px;padding:0}
   .vlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:.88rem}
@@ -1915,10 +1916,30 @@
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
   // reads them back into the board, so the builder and every device see the same answer. Once a draft is made after the board, the board folds away.
+  // TAPS THAT ALWAYS LAND (client 18 Dec 2026: "many times when I tap something it says Try again"; his Good on a draft was lost). A tap is sent
+  // with up to 3 tries (a phone that just woke often fails the first request); if all fail it waits in an outbox on the phone and is sent on the
+  // next resume, when back online and every minute, so it is never lost. The server ignores a repeat of the same text within 15 min (no doubles).
+  // Signed out (401/403) is the one case that needs the client: it says so with a Sign in link. Every tap ends with a short "Saved" note.
+  var OUTBOX = []; try { OUTBOX = JSON.parse(localStorage.getItem('studio-outbox') || '[]') || []; } catch (e) { OUTBOX = []; }
+  function obSave(){ try { localStorage.setItem('studio-outbox', JSON.stringify(OUTBOX.slice(-30))); } catch (e) {} }
+  function tapOnce(body){ return fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
+    .then(function(r){ if (r.ok) return true; if (r.status === 401 || r.status === 403) { var e = new Error('signed-out'); e.signin = true; throw e; } throw new Error('http ' + r.status); }); }
+  function tapSend(body){ var tries = 0;
+    var go = function(){ return tapOnce(body).catch(function(e){ if (e && e.signin) throw e; if (++tries < 3) return new Promise(function(res){ setTimeout(res, tries === 1 ? 1200 : 3500); }).then(go);
+      OUTBOX.push({ b: body, at: new Date().toISOString() }); obSave(); return 'queued'; }); };
+    return go().then(function(x){ tapToast(x === 'queued' ? 'Saved on this phone. It sends by itself when the connection is back.' : 'Saved \u2713'); return x; }, function(e){ if (e && e.signin) tapToast('You are signed out, so this was not saved. Sign in again, then tap once more.', true); throw e; }); }
+  var obBusy = false;
+  function obFlush(){ if (obBusy || !OUTBOX.length || document.hidden) return; obBusy = true; var x = OUTBOX[0];
+    tapOnce(x.b).then(function(){ OUTBOX.shift(); obSave(); obBusy = false; if (OUTBOX.length) obFlush(); else { tapToast('Your saved answers were sent \u2713'); if (typeof fbLoad === 'function') fbLoad(); } }, function(){ obBusy = false; }); }
+  window.addEventListener('online', obFlush); document.addEventListener('visibilitychange', function(){ if (!document.hidden) setTimeout(obFlush, 1500); }); setInterval(obFlush, 60000); setTimeout(obFlush, 3000);
+  function tapToast(t, bad){ var x = document.getElementById('tap-toast'); if (!x) { x = el('div', 'taptoast'); x.id = 'tap-toast'; x.setAttribute('role', 'status'); document.body.appendChild(x); }
+    x.textContent = ''; x.className = 'taptoast on' + (bad ? ' bad' : ''); x.appendChild(document.createTextNode(t));
+    if (bad) { var a = el('a', null, 'Sign in'); a.href = '/login?next=' + encodeURIComponent(location.pathname + location.hash); x.appendChild(document.createTextNode(' ')); x.appendChild(a); }
+    clearTimeout(x._t); x._t = setTimeout(function(){ x.className = 'taptoast'; }, bad ? 12000 : 3000); }
+  function tapFail(btn, e){ btn.disabled = false; btn.textContent = e && e.signin ? 'Sign in, then tap again' : 'Try again'; }
   function lookPost(k, text, btn, name){ btn.disabled = true;
-    return fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: text }) })
-      .then(function(r){ if (!r.ok) throw 0; Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); return rLookLoad(name, true).then(lLoadAll); })
-      .catch(function(){ btn.disabled = false; btn.textContent = 'Try again'; }); }
+    return tapSend({ channel: k, text: text })
+      .then(function(){ Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); btn.textContent = 'Saved \u2713'; return rLookLoad(name, true).then(lLoadAll).catch(function(){}); }, function(e){ tapFail(btn, e); }); }
   function rLook(name){ var b = document.getElementById('r-look'); if (!b || b.getAttribute('data-reel') !== name) return;
     var list = LOOKS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
     var bd = list[0], k = bd.ch || b.getAttribute('data-ch'), st = lookStatus(bd), done = lookDone(bd), host = b, rx = bd.react, key = name + '#' + bd.n; b.hidden = false; b.textContent = '';
@@ -1999,8 +2020,7 @@
     else { var row = el('div', 'row'), ok2 = el('button', 'btn', 'Good'), no = el('button', 'btn g', 'Not yet'), ta = document.createElement('textarea'), send = el('button', 'btn', 'Send');
       ok2.type = no.type = send.type = 'button'; ta.hidden = send.hidden = true; ta.placeholder = 'What is wrong? One or two lines is enough.'; ta.setAttribute('aria-label', 'What is wrong with the draft');
       var post = function(v2, text, btn){ btn.disabled = true;
-        fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: text }) })
-          .then(function(r){ if (!r.ok) throw 0; (DREACT[name] = DREACT[name] || {})[d.n] = { v: v2, at: new Date().toISOString() }; dSave(); rDraft(name); stRender(); }).catch(function(){ btn.disabled = false; btn.textContent = 'Try again'; }); };
+        tapSend({ channel: k, text: text }).then(function(){ (DREACT[name] = DREACT[name] || {})[d.n] = { v: v2, at: new Date().toISOString() }; dSave(); try { rDraft(name); stRender(); } catch (e) {} }, function(e){ tapFail(btn, e); }); };
       ok2.addEventListener('click', function(){ post('good', 'DRAFT ' + name + ' #' + d.n + ': Good', ok2); });
       no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
       send.addEventListener('click', function(){ var t = ta.value.trim(); if (!t) { ta.focus(); return; } post('notyet', 'DRAFT ' + name + ' #' + d.n + ': Not yet: ' + t, send); });
@@ -2024,8 +2044,7 @@
       list.appendChild(card); });
     box.appendChild(send); box.appendChild(msg); upd();
     send.addEventListener('click', function(){ if (!verdict) return; var first = 'DRAFT ' + name + ' #' + d.n + ': ' + (verdict === 'good' ? 'Good' : 'Not yet: ' + (note.trim() || 'see the answers below')); send.disabled = true;
-      fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: draftCheckText(first, d.checks, ans) }) })
-        .then(function(r){ if (!r.ok) throw 0; (DREACT[name] = DREACT[name] || {})[d.n] = { v: verdict, at: new Date().toISOString() }; dSave(); rDraft(name); stRender(); }).catch(function(){ send.disabled = false; send.textContent = 'Try again'; }); }); }
+      tapSend({ channel: k, text: draftCheckText(first, d.checks, ans) }).then(function(){ (DREACT[name] = DREACT[name] || {})[d.n] = { v: verdict, at: new Date().toISOString() }; dSave(); try { rDraft(name); stRender(); } catch (e) {} }, function(e){ tapFail(send, e); }); }); }
   function rDraftLoad(name){ return fetch('/api/drafts?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
     .then(function(j){ DRAFTS[name] = (j && j.drafts) || []; if (sec === 'reel' && reelName === name && !rBusy()) { rLook(name); rDraft(name); rStills(name); } }, function(){}); }
   // ---- a reel's own page: the video, its status in plain words, post text and buttons, sources, and how it was made
@@ -2163,8 +2182,7 @@
       REPLIES = a.filter(function(f){ return f.state === 'done' && f.note && !f.read_at; }); replies();
       var sr = stillsReacts(a); Object.keys(sr).forEach(function(n){ if (!REACT[n] || REACT[n].at < sr[n].at) REACT[n] = sr[n]; }); var dr = draftReacts(a); Object.keys(dr).forEach(function(n){ Object.keys(dr[n]).forEach(function(i){ DREACT[n] = DREACT[n] || {}; if (!DREACT[n][i] || DREACT[n][i].at < dr[n][i].at) DREACT[n][i] = dr[n][i]; }); }); dSave(); stRender(); if (sec === 'reel' && reelName) { rStills(reelName); if (!rBusy()) rDraft(reelName); } }).catch(function(){ replyBox.textContent = ''; replyBox.appendChild(el('p', 'mute', 'Replies could not load.')); }); }
   fbSend.addEventListener('click', function(){ var v = fbText.value.trim(); if (!v) { fbText.focus(); return; } fbSend.disabled = true;
-    fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ text: v, channel: fbCh || null }) })
-      .then(function(r){ if (!r.ok) throw 0; fbText.value = ''; fbSend.disabled = false; fbSend.textContent = 'Send'; fbLoad(); }).catch(function(){ fbSend.disabled = false; fbSend.textContent = 'Try again'; }); });
+    tapSend({ text: v, channel: fbCh || null }).then(function(){ fbText.value = ''; fbSend.disabled = false; fbSend.textContent = 'Send'; fbLoad(); }, function(e){ tapFail(fbSend, e); }); });
   fbLoad();
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) fbLoad(); });   // 17 Dec 2026: answers given on another device (or recorded from chat) show on resume
   // References: a link or a file (screenshot, short clip) with an optional note; Claude runs study the new ones and reply with a state and a note

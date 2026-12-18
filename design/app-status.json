@@ -3,6 +3,14 @@
  "updated": "2026-12-18",
  "issues": [
   {
+   "id": "tap-try-again",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-18",
+   "title": "Taps said \"Try again\" and some were lost",
+   "note": "Your Good on the Siri draft 4 never reached the studio. A tap made one try only, and a phone that has just woken often fails its first request. Now each tap tries 3 times; if the network is still down it is saved on the phone and sent by itself when the app is back online, so nothing is lost. The same tap is never stored twice, and every tap ends with a short \"Saved\" note. If you are signed out the app says so with a Sign in link. The app's server logs are now on, so any further failure can be traced."
+  },
+  {
    "id": "fullscreen-stop",
    "sev": "critical",
    "state": "fixed",
@@ -49,7 +57,8 @@
     "New reel button removed",
     "Full-screen video no longer stops",
     "True draft numbers and times",
-    "Final video clearly marked, drafts folded"
+    "Final video clearly marked, drafts folded",
+    "Taps always land, with a Saved note"
    ],
    "next": [
     "One plain line per stage saying what it is doing or waiting for"
