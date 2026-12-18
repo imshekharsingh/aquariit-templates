@@ -4271,3 +4271,7 @@ Look C (client pick, LOOK waived 18 Dec 01:24 IST). Fixed: captions up to y 736 
 
 ## 18 Dec 2026 ~09:45 IST: Turns Out glass-door HELD (Fri slot skipped)
 - Draft #7 (run 50211873512, PASS 66b9be9a) critic 35/50 after two fix rounds (29 -> 33 -> 35). Under 40, never sent to the client; captions stay hidden. Open-items line added (review Mon 21 Dec). Lesson: N14 (+8 dB hits) did not move when the scene's cue gains dropped to x0.55, so the loud hits come from the kit's automatic sound (PS), not the scene's cues: next build checks PS levels before the first draft.
+
+## 18 Dec 2026 ~09:15 IST: Ref 46 study -> Tech rules L5 (client "Let's do it")
+- Owner upload 18 Dec 08:28 (AI-news launch explainer, 36 s). refs-study run 50214030223 beside 79-aspect. review/refs/ref-46/motion-read.md + sheets; RS-46-1..7 in references.md; design/rules-tech.md L5 "News explainer grammar" (number-question hook, one thing moving at a time with a live detail per hold, source pill, who/where chips, contrast swap, two colour worlds, follow-card ending with client yes). Applies from the 18 Dec 20:40 Tech build. No kit code changed.
+

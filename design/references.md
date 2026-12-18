@@ -33,6 +33,14 @@ Ref 45 (17 Dec 2026, owner upload: directed-phoenix explainer, 73.7 s; review/re
 - RS-45-6 chapter spine: a small persistent tracker under the hero (y 62-70 %) brightens the current step all reel long, with "Then X." lines; at the end it fills the frame as the summary -> MISSING: `PB.spine` (todo 17 Dec Ref 45 #3)
 - RS-45-7 crowd becomes the hero: labelled "?" tiles multiply 2x3 -> dense in ~0.6 s, go uniform grey, collapse into the flat hero (12.7-21 s) -> PB.plan `deal` then `become` (recipe, no code)
 - RS-45-8 headline swap: old line blurs and lifts out in ~4 f as the new rises; line 2 (accent keyword) lands 0.3-0.5 s after line 1 -> caption timing in the direction card (no code)
+Ref 46 (18 Dec 2026, owner upload: AI-news "1 billion free tokens?" launch explainer, 36 s; review/refs/ref-46/motion-read.md; client yes for Tech 18 Dec):
+- RS-46-1 big number-question hook, keyword/body 3.4, on screen from 0.5 s -> rules-tech L5.1 (direction card caption timing; no code)
+- RS-46-2 one element moving at a time (1.03 at once, 14 moves/10 s, still share 38 %) with a live detail in each hold (cursor, typing line, toggle) -> rules-tech L5.2; PB.plan with fewer simultaneous acts (no code)
+- RS-46-3 "Source: <publisher>" pill under every claim card -> rules-tech L5.3 (caption/card recipe, no code)
+- RS-46-4 who/where chips arriving one by one (platform, region, age) -> rules-tech L5.4; PB.plan `deal`
+- RS-46-5 one-line contrast swap on the same card (chatbot answers -> agent does the work) -> rules-tech L5.5; RS-45-8 headline swap timing
+- RS-46-6 two clean colour worlds (white cards, navy #13162e + one blue accent), contrast 92 % -> rules-tech L5.6; K3 colour set
+- RS-46-7 follow-card ending: channel card, series promise, Follow presses into Following -> rules-tech L5.7; SC.press
 
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
