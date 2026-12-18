@@ -89,8 +89,8 @@
   "flicker_ok": [
    [
     0.0,
-    1.2,
-    "declared: the AI cursor drops a file into Receipts, the folder bounces"
+    2.0,
+    "declared: the AI cursor drops a file into Receipts, the folder bounces, the cursor travels back and its tag slides to the other side"
    ],
    [
     2.0,
