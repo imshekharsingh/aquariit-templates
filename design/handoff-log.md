@@ -4275,3 +4275,7 @@ Look C (client pick, LOOK waived 18 Dec 01:24 IST). Fixed: captions up to y 736 
 ## 18 Dec 2026 ~09:15 IST: Ref 46 study -> Tech rules L5 (client "Let's do it")
 - Owner upload 18 Dec 08:28 (AI-news launch explainer, 36 s). refs-study run 50214030223 beside 79-aspect. review/refs/ref-46/motion-read.md + sheets; RS-46-1..7 in references.md; design/rules-tech.md L5 "News explainer grammar" (number-question hook, one thing moving at a time with a live detail per hold, source pill, who/where chips, contrast swap, two colour worlds, follow-card ending with client yes). Applies from the 18 Dec 20:40 Tech build. No kit code changed.
 
+
+## 18 Dec 2026 ~10:30 IST: daily audit (reach rows) + design study "one subject, one question"
+- Instagram collect run 50184382298 (05:04 IST): ALARM + ESCALATE web (median 453) and tech (median 130). Three reels graded 38/50 landed 53 (tech azure-outage, 25 s, skip 69 %), 327 (web 79-aspect, 24.5 s, skip 69 %) and 1,058 (Turns Out lift-buttons, 18.6 s, skip 37 %). Ledger reach rows added for 78, 79, azure-outage, lift-buttons; 76 updated.
+- Design study rule (project memory design-study.md, 18 Dec): first 3 s carry one subject and one question; nothing else enters before 3 s. Length (24-25 s holds 21-23 % vs 18.6 s 54 %) flagged for the Wed 23 Dec rules review, not changed today.
