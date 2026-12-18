@@ -6632,5 +6632,57 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-tech-skydive-mac": {
+  "channel": "tech",
+  "postOn": "2026-12-19",
+  "postAt": "20:30",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Skydive puts a second cursor on your Mac. Here's how it sees and clicks. 🖱️\n\nOpenAI's new Skydive mode lets ChatGPT use your Mac. With Screen Recording on, it can see what's on your screen and find the controls. With Accessibility on, it moves its own cursor to click and type. Move your mouse or type and it can pause; Stop (or Escape twice) ends the task.\n\nOne key lets it see. One key lets it act. Know which you're giving.\n\nWould you give an AI both keys? Yes or no.\n\nSource: OpenAI Help Center, \"Using Skydive on your Mac\" (December 2026).",
+  "about": "OpenAI's Skydive (ChatGPT Mac app, Dec 2026) uses two macOS permissions: Screen Recording to see what's on your screen and Accessibility to move its own cursor, click and type; moving the mouse can pause it and Stop ends it.",
+  "concept": "a Mac where a second cursor tidies Downloads; up the link screen frames climb into the AI's panel and boxes are drawn round every control; cursor moves fall back; two keys rise (Screen Recording = seeing lane, Accessibility = acting lane); your mouse moves, it pauses, Stop ends it",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "That cursor",
+    "isn't yours."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#chatgpt",
+   "#openai",
+   "#mac",
+   "#aiagents",
+   "#technews"
+  ],
+  "keywords": [
+   "chatgpt skydive mac",
+   "openai skydive",
+   "chatgpt control my mac",
+   "skydive screen recording accessibility",
+   "ai agent computer use mac",
+   "chatgpt mac app permissions",
+   "what is openai skydive"
+  ],
+  "palette": "black",
+  "format": "xray",
+  "device": "laptop",
+  "refs": [
+   "showreel-tech-siri-limit (house look tech-light-studio, client Good 18 Dec)",
+   "showreel-tech-airplane-lock (layers grammar, held)"
+  ],
+  "style": {
+   "lengthS": 23.5,
+   "wordsPerS": 2.4,
+   "shotChanges": 0,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "a Mac screen with ChatGPT's own cursor and the link to its panel",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
  }
 }

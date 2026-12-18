@@ -17,7 +17,7 @@ SCRIPT: Your Pixel's locked, but a thief can still tap Airplane mode. / Cut off 
 SCRIPT: TIMED 18 Dec 2026 58 words, 23.0 s, 2.5 w/s (real voice, voice-only run 50330676651; Voice check 50326017530 on the first script, lines alone 3.92 / 3.62 / 2.96 / 5.30 / 3.22 s; local draft PACE then asked for longer short lines), speed 0.9, voice.at 0.2 / 4.75 / 7.0 / 9.3 / 12.75 / 18.6 / 21.5, dur 25 s.
 
 ## CLIENT
-CURRENT DRAFT: #1 = Draft run 50342276046 (20d47788), critic 35/50, sent as is (client card 18 Dec 23:00 IST); waiting Good / Not yet
+CURRENT DRAFT: #1 = Draft run 50342276046 (20d47788), critic 35/50, sent as is. HELD 18 Dec 23:07 IST: client "people should be enlightened, not tricksters"; Saturday goes to showreel-tech-skydive-mac (card 23:13 IST). Stays hidden.
 
 ## GATE (design/mandatory.md; builder, 18 Dec 2026)
 1. Topic: PASS: this month's tech news (Google's December 2026 Pixel update, covered again 18 Dec), one real product people own (a Pixel), a theft risk felt in 1 s (Airplane mode turned on from a locked phone); not done before on any channel
