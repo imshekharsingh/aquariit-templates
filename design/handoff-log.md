@@ -4266,3 +4266,6 @@ Client tapped Good on draft #4 (33/50) in the app. draft.md transcribed from Dra
 
 ## 18 Dec 2026 ~08:45 IST: Turns Out glass-door round 2 (client yes 08:09 IST, ~$5-7)
 - After critic r2 33/50: hook now "You walked into / a glass door." (matches the voice; cover lines too), both bands round dots, frame + jamb + rim fade to ~3 % in the vanish, handle 122 px, lower tag clear of the handle, pencil hides mid-travel (no crossing OPEN or the handle), tape case leaves with the tape, cue gains x0.55. The caption hard-cut the critic saw at 17.6/18.2 s did not reproduce in two re-shoots (shoot-tool capture). PREFLIGHT-ALL PASS 66b9be9a. Next: draft #7, critic (40+ or Friday is skipped).
+
+## 18 Dec 2026 ~09:45 IST: Turns Out glass-door HELD (Fri slot skipped)
+- Draft #7 (run 50211873512, PASS 66b9be9a) critic 35/50 after two fix rounds (29 -> 33 -> 35). Under 40, never sent to the client; captions stay hidden. Open-items line added (review Mon 21 Dec). Lesson: N14 (+8 dB hits) did not move when the scene's cue gains dropped to x0.55, so the loud hits come from the kit's automatic sound (PS), not the scene's cues: next build checks PS levels before the first draft.
