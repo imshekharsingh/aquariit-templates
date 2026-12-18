@@ -24,7 +24,10 @@ SCRIPT: TIMED 17 Dec 2026 50 words, 22.7 s, 2.2 w/s overall (2.7 w/s while speak
 
 ## CLIENT
 Draft runs 50215454813 (PACE pauses, POP, FLICKER) and 50218948953 (FLICKER on cell pops) failed; 50221356135 PASS 92af66fb = draft #1 in the app. Critic (independent, 18 Dec): 33/50 (STORY 7, LOOK 6, MOTION 6, SOUND 7 unheard, CLARITY 7), NOT READY: thin chip view 3-7 s, caption under the Mac on the wide pull ~13.8 s, empty climb back ~16 s, ghost die on the pull home ~21 s, small rack label / iCloud+ line. Client chose "Send draft as is (33/50)" on the card (18 Dec 2026 09:33 IST).
-CURRENT DRAFT: #1 (18 Dec 2026, run 50221356135, PASS 92af66fb, in the app)
+DRAFT #1: #1 (18 Dec 2026, run 50221356135, PASS 92af66fb, in the app)
+DRAFT #1 (18 Dec 2026 09:54 IST): Not yet (client: "a bit cleaner finish on the animations, and the background should be a little more captivating; it looks a bit dull"); fix round chosen on the card (~$5-7).
+Draft #2: dark detailed logic board, soft server-hall background with blinking lights, story light magenta to green, cleaner hand-overs; run 50225751767 FAIL FLICKER (die cores), 50228560003 PASS e959fdf1. Critic (grade sheet 18 Dec, local film): 34/50 (STORY 9, LOOK 6, MOTION 6, SOUND 7 unheard, CLARITY 6), NOT READY: climb 6.2-8 s haze, Mac-to-rack fade 15.6 s, capsule ghost + Done over pill text 21.5-21.9 s, end line up 1.7 s, small 27.3 line / rack label.
+CURRENT DRAFT: #2 (18 Dec 2026, run 50228560003, PASS e959fdf1, in the app)
 WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
 
 ## GATE (design/mandatory.md; builder, 18 Dec 2026)

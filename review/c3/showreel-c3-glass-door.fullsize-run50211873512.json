@@ -138,13 +138,13 @@
  ],
  "made": "2026-12-18T02:59:58.091Z",
  "notes": {
-  "feel": "clear story, clean vanish, calmer middle",
-  "clutter": "low; lower band's last dot behind the handle",
-  "colour": "Daylight stone; grey frame band 6-7 s",
-  "side": "door swing reads as two doors; tape flush to the left edge 13-16.5 s"
+  "feel": "clear story at full speed: bump, glass vanishes, two dot bands, door opens; calm daylight bakery",
+  "clutter": "low; tape close to the left edge 13-16.5 s, last lower dot under the handle",
+  "colour": "Daylight stone (client pick), teal stickers, vermilion fault; clean",
+  "side": "door swing shows the fixed frame behind (reads as two doors) 18-20 s; tape and tags leave quickly at 16.5 s"
  },
- "verdict": "fix",
+ "verdict": "send",
  "from_run": 50211873512,
- "spend": "~$33-37 of $20 (client ok for two fix rounds)",
- "noted": "2026-12-18T03:03:11.269Z"
+ "spend": "~$35 of $20 (client ok for both fix rounds; sent as the fallback best draft, grade 37/50 stated)",
+ "noted": "2026-12-18T05:11:09.977Z"
 }
