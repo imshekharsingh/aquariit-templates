@@ -14,8 +14,9 @@ DO NOT SAY: that every car has it; who invented it; brand names on screen.
 SCOUT: DONE 18 Dec
 
 ## SCRIPT
-SCRIPT: You parked on the wrong side. / The hose won't reach, and someone's waiting behind you. / Turns out, many cars tell you. / See the tiny arrow by the fuel icon? / It points to your fuel door. / Check the arrow first.
+SCRIPT: You parked on the wrong side. / The hose won't reach, and someone's waiting behind you. / Turns out, many cars tell you. / See the tiny arrow by the fuel icon? / That arrow points to your fuel door. / Check the arrow first.
 TIMING: Voice check sample run 50329478924 (speed 0.9, v1 lines 2.6-3.6 w/s); v2 at speed 0.85, 39 words, voice.at 0.2 / 3.3 / 7.3 / 9.9 / 13.1 / 16.3, dur 19.3 s; re-timed on the real voice by the local draft.
+SCRIPT: TIMED 18 Dec 2026 40 words, 17.9 s, 2.2 w/s overall (real voice, voice-only run 50340010606 on v2, speed 0.85; local draft PACE: line 5 4.29 w/s and pauses 1.70 / 1.88 s, so line 5 is now "That arrow points to your fuel door." and voice.at 2.9 for line 2): lines 3.5 / 2.8 / 3.0 / 3.2 / 3.6 / 2.7 w/s, starts 0.26 / 3.33 / 7.32 / 9.99 / 13.12 / 16.39 s, last word 17.89 s (dur 19.3: 1.4 s before the end)
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -50,3 +51,19 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: ground, island and cars, the gauge on its stage in front
 PREMIUM: animation 7/10 (t 8.6 the pen draws the gauge), cleanliness 7/10 (t 10.5 the arrow loupe), premium 7/10 (t 13.4 the fuel door opens) (builder)
 CRITIC: NOT READY (board v2 25/30 STORY 9 CLARITY 9 SOUND 7; proof 3 LOOK 6 MOTION 7 = 38/50 build score, 18 Dec; last 4 proof fixes applied after it; draft critic pending)
+
+LOCAL DRAFT: FAIL 825b8b9f PACE 13.0s 2 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "It points to your fuel door." 4.29 words/s at 13.0 s; paus
+PREFLIGHT-ALL: PASS 825b8b9f (showreel-c3-fuel-arrow, 47 s)
+
+## LAB lines (2026-12-18, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 92 px at 1080 wide, 1.6x the median word (57 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.36
+- LAB ticks: 0.26 high-band ticks a second against 1.71 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -80 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +8.5 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB effects against voice: -8.2 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 40 deg, saturation 8 %))
+- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -80 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +8.5 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
