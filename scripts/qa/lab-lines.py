@@ -10,7 +10,7 @@ design/direction.md "10. Lab line", next to the reference medians (design/refere
 A measure that is missing prints "LAB <name>: not measured (<why>)". The full lab output goes to --full (default lab-full.txt) for the critic.
 --summary appends the lines to a file (the job summary); --review appends them under a "## LAB lines" heading to the reel's review file (once per run).
 """
-import contextlib, importlib.util, io, math, os, sys, tempfile, datetime
+import contextlib, importlib.util, io, math, os, re, sys, tempfile, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # reference medians: keyword ratio and largest word = Lab v3 table refs 15,16,18,19,20,22 (median 4.8x, largest 165 px); gap = ref longest gaps 1.9-2.6 s;
@@ -68,7 +68,7 @@ def lines_for(m, prev_cw, cw, label):
         L.append(nm('sound timing', 'no audio hits or no actions to compare'))
     if m.get('loud_db') is not None:
         ok = 'inside' if m['loud_db'] <= 6.5 else 'OVER'
-        L.append(f'LAB hits over bed: median hit {m["loud_db"]:+.1f} dB over the median level - {ok} the rule (at most about 6 dB)')
+        L.append(f'LAB hits over bed: median hit {m["loud_db"]:+.1f} dB over the median level - {ok} the rule (at most about 6 dB)' + (f' (the mixer\'s stems; the full mix at the cues reads {m["loud_mix_db"]:+.1f} dB, mostly the voice)' if m.get('loud_mix_db') is not None else ''))
     else:
         L.append(nm('hits over bed', 'no audio hits'))
     if m.get('fx_voice') is not None:
@@ -158,6 +158,14 @@ def main():
             m['accents'] = sum(1 for c in json.load(open(cf)).get('cues', []) if c.get('accent')) if os.path.exists(cf) else None
         except Exception:
             m['accents'] = None
+        # N14 level from the mixer's stems (18 Dec 2026, scripts/showreel/ceiling.py STEMS): the mix alone cannot tell a hit from the voice under it (glass-door: +8.7 dB
+        # with every effect removed). When the sound log next to the video has the "N14 STEMS:" line, that is the level; the mix-based number stays in the full log.
+        try:
+            sl = opt('--sound-log') or os.path.join(os.path.dirname(os.path.abspath(video)), 'sound.log')
+            ms = re.search(r'^N14 STEMS: median effect hit ([+-]?[\d.]+) dB', open(sl).read(), re.M) if os.path.exists(sl) else None
+            if ms and m.get('loud_db') is not None: m['loud_mix_db'] = m['loud_db']; m['loud_db'] = float(ms.group(1))
+        except (OSError, ValueError):
+            pass
         out = lines_for(m, prev_cw, m.get('_colour'), label) + owner_checks(m, label, opt('--mode', 'WARN'))
     except Exception as e:
         out = [f'LAB all: not measured (lab failed: {type(e).__name__}: {e})'] + [f'LAB {n}: not measured (lab failed)' for n in ('keyword jump', 'still gap', 'ticks', 'sound timing', 'hits over bed', 'effects against voice', 'bed under voice', 'ground hue')]

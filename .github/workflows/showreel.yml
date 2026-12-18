@@ -5,7 +5,7 @@ name: Showreel
 # owner, 3 Nov 2026: never in the public releases) as version N of the reel, and opens an issue "Showreel rendered: <name> vN (checks pending)"
 # whose title changes to checks passed / failed when the checks finish (owner, 4 Dec 2026). The older template-capture reels were retired with the template archive (owner, 31 Oct 2026). Run by hand: Actions -> Showreel -> config.
 # the app's reel journey (src/journey.js) reads which reel a run is for from this name
-run-name: "Showreel · ${{ inputs.config }}${{ inputs.seconds != '' && ' (preview)' || '' }}"
+run-name: "Showreel · ${{ inputs.config }}${{ inputs.seconds != '' && ' (preview)' || '' }}${{ inputs.finish == 'yes' && ' (finish draft)' || '' }}"
 on:
   workflow_dispatch:
     inputs:
@@ -21,6 +21,11 @@ on:
         type: choice
         options: ['1', '2', '3']
         default: '1'
+      finish:
+        description: "FINISH DRAFT (18 Dec 2026): render the likely-last draft before the client's Good (CRITIC: READY, client notes hold); his Good on it posts this exact file"
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
 
 permissions:
   contents: write
@@ -38,7 +43,7 @@ jobs:
       - name: Mandatory Gate
         # no render without review/<channel>/<name>.md, items 1-12 and the FLOW items 14-17 PASS (design/mandatory.md; owner, 7 Nov 2026); a short preview (seconds) is exempt
         if: inputs.seconds == ''
-        run: node scripts/review-gate.mjs --config "$CFG"
+        run: node scripts/review-gate.mjs --config "$CFG" ${{ inputs.finish == 'yes' && '--finish' || '' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -301,6 +306,19 @@ jobs:
           name: review
           path: out/${{ env.NAME }}-review.png
           retention-days: 2
+      - name: Finish draft for the app (finish=yes; look-board.yml cmd=draft fetches the "draft" artifact)
+        if: inputs.finish == 'yes' && inputs.seconds == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: draft
+          path: out/${{ env.NAME }}.mp4
+          retention-days: 3
+      - name: Finish draft full-size frames in the log (ground rules 12; node scripts/qa/fullsize.mjs from-log <this run id>)
+        if: inputs.finish == 'yes' && inputs.seconds == ''
+        continue-on-error: true
+        run: |
+          ch=$(node -e "const c=require('./templates/showreels/captions.json')[process.argv[1]]||{};console.log(c.channel||'web')" "$NAME")
+          FULLSIZE_ROOT=out/fullsize node scripts/qa/fullsize.mjs shoot "out/$NAME.mp4" "$NAME" "run${{ github.run_id }}" --ch "$ch" --q 5 && node scripts/qa/fullsize.mjs log "review/$ch/$NAME.fullsize-run${{ github.run_id }}.json"
       - name: Output QA
         id: oqa
         # the final MP4 checked as the viewer gets it (scripts/qa/output-qa.py; owner, 12 Nov 2026: every owner complaint is a check run on

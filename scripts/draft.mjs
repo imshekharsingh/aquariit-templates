@@ -113,6 +113,21 @@ writeFileSync(join(work, 'oqa.txt'), qa.out);
 const rows = qa.out.split('\n').map((l) => l.match(/^OQA (\S+): (PASS|FAIL|WARN|SKIP) (.*?)(?: \[guards:.*)?$/)).filter(Boolean).map((m) => ({ check: m[1], st: m[2], msg: m[3] }));
 if (!rows.length) stop('OUTPUT QA', qa.out);
 rows.push(scriptRow);
+// LOCAL FLICKER CONFIRM (18 Dec 2026, proof on 5 drafts): the 540 px native draw can read a one-frame jump a little higher than the cloud's 1080 -> 540 copy
+// (tech-siri draft 3: 5.9 here, under 5.0 in the cloud). A local FLICKER FAIL is re-shot the cloud's way (1080x1920, the same 540 copy) over 2 s around each
+// flagged time and judged again; it stays FAIL only if the 1080 window fails too.
+if (LOCAL) { const fl = rows.find((x) => x.check === 'FLICKER' && x.st === 'FAIL');
+  if (fl) { const ts = [...new Set([...fl.msg.matchAll(/(\d+\.\d+)(?:-\d+\.\d+)? s \(\d/g)].map((m) => +m[1]))].slice(0, 3), dur = +cfg.dur || total, conf = [];
+    for (const t of ts) { const a = Math.max(0, Math.min(t - 1, dur - 2)), wd = join(work, `confirm-${t}`); mkdirSync(wd, { recursive: true });
+      const parts = [0, 1, 2].map((i) => join(wd, `${name}.part${i}.mp4`));
+      const rs = await Promise.all(parts.map((f, i) => run('node', ['scripts/showreel/seek.mjs', cfgPath, f, '--draft', '--from', String(a), '--seconds', '2', '--part', `${i}/3`], { env: hasVoice ? { VOICE_WORDS: words } : {} })));
+      if (rs.some((x) => x.code)) { conf.push(`${t} s: 1080 re-shoot failed`); continue; }
+      writeFileSync(join(wd, 'parts.txt'), parts.map((f) => `file '${f}'`).join('\n') + '\n');
+      const w = join(wd, `${name}.mp4`); await ff(['-f', 'concat', '-safe', '0', '-i', join(wd, 'parts.txt'), '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '20', '-pix_fmt', 'yuv420p', w]);
+      const q = await run('python3', ['scripts/qa/output-qa.py', w, cfgPath, '--only', 'flicker']);
+      conf.push(`${t} s: ${/OUTPUT QA: PASS/.test(q.out) ? 'pass' : 'FAIL'} at 1080`); }
+    if (conf.length && conf.every((c) => / pass at 1080$/.test(c))) { fl.st = 'WARN'; fl.msg = `local 540 read only, the cloud's 1080 -> 540 copy passes (${conf.join('; ')}): ${fl.msg}`; }
+    else fl.msg = `confirmed at 1080 (${conf.join('; ')}): ${fl.msg}`; } }
 const OCR = new Set(['NUMBERS', 'SYNC', 'EDGES']);   // read text off the frames: the draft's 540 px frames are upscaled to the same 1080 px grab as the render's, small type can read worse
 const valid = (x) => /^\(final only/.test(x.msg) ? 'final only' : /^\(preview:/.test(x.msg) ? 'needs the real voice' : x.st === 'SKIP' && /recogniser|tesseract/.test(x.msg) ? 'runs on GitHub (needs the recogniser)' : x.st === 'SKIP' ? 'n/a for this reel' : OCR.has(x.check) ? 'draft size (OCR on 540 px frames)' : 'draft size';
 

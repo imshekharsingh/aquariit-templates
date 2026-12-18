@@ -53,10 +53,13 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
     0.3 s glitch at the edge of the frame does not. Stepping frame by frame is only for locating and timing a fault that was seen, and for the
     scripted gates. A fault seen only frame by frame is logged, not fixed.
 11. SOUND CARRIES, NEVER COVERS. Key words and the last word are always clear. Hits land on their picture events; the score follows the story
-    (tense, lift, resolve); one short sound signature per channel; no hit more than about 6.5 dB over the bed (the kit's automatic sound included).
+    (tense, lift, resolve); one short sound signature per channel; no hit more than about 6.5 dB over the bed (the kit's automatic sound included), measured as what the effects add
+    (the mixer's stems, 18 Dec: the full mix at a cue reads the voice, +8.7 dB on glass-door with every effect removed).
 12. PROVE THEN BUILD, AND STOP AT THE CAP. The board is scored on STORY and CLARITY. LOOK and MOTION are scored on a 3-5 s MOTION PROOF of the
     hardest moment in the chosen look. The full scene is built only when the board plus the proof reach 40. One draft, one fix round, then post
-    the better draft or hold it. Every channel stops at the cap ($20 per reel, client 17 Dec).
+    the better draft or hold it. Every channel stops at the cap ($20 per reel, client 17 Dec). Every draft gate runs here first
+    (scripts/draft-local.mjs, client 18 Dec): a cloud Draft is never spent on a known failure, and the likely-last draft is made on the render path
+    (finish draft) so the client's Good posts it.
 
 ## Rulings on the conflicts found on 18 Dec (the core's answer; the older line is read this way from now on)
 | topic | older lines | ruling |

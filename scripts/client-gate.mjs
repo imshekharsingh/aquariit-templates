@@ -45,11 +45,15 @@ export const parseClient = (text) => {
   return o;
 };
 // problems that stop the render of a covered reel
-export const clientProblems = (name, text, p = `review/<ch>/${name}.md`) => {
+// finish (18 Dec 2026, client yes: "make the likely-last draft at full finish"; scripts/review-gate.mjs --finish, the Showreel workflow's finish=yes): the render is
+// made BEFORE the client's Good and shown as the next draft, so his Good posts that exact file. The wait for his Good on the current draft is dropped; every
+// Not yet note must still be locked and scored "CLIENT NOTES: n of n hold" by the reviewer (on the fixed quick draft), and review-gate adds CRITIC: READY.
+export const clientProblems = (name, text, p = `review/<ch>/${name}.md`, { finish = false } = {}) => {
   const c = parseClient(text), out = c.bad.map((b) => `${p}: ${b}`);
   if (c.cur === null) return [...out, `${p}: no "CURRENT DRAFT: #<n>" line: the builder writes it once the draft is in the app (node scripts/draft-upload.mjs prints the number) and waits for the client (.claude/skills/studio-draft-check/SKILL.md)`];
   const after = c.events.filter((x) => x.at > c.curAt && (x.kind === 'call' || x.n === c.cur)), last = after[after.length - 1];
-  if (!last) out.push(`${p}: waiting for the client on draft #${c.cur}: no "DRAFT #${c.cur} (<date>): Good" line after "CURRENT DRAFT: #${c.cur}" (and no "OWNER CHAT CALL <date>: <reason>"). Do not render.`);
+  if (finish) { /* the client's Good comes on the finish draft itself */ }
+  else if (!last) out.push(`${p}: waiting for the client on draft #${c.cur}: no "DRAFT #${c.cur} (<date>): Good" line after "CURRENT DRAFT: #${c.cur}" (and no "OWNER CHAT CALL <date>: <reason>"). Do not render.`);
   else if (last.kind === 'notyet') out.push(`${p}: the client said Not yet on draft #${c.cur} ("${last.note.slice(0, 80)}"): apply the note with the reviewer's fix list, make the next draft. A CRITIC: READY does not clear a client Not yet.`);
   // every Not yet note is a locked line (CLIENT D<n>: ...), as many as the notes of that draft
   for (const d of new Set(c.notes.map((x) => x.n))) { const need = c.notes.filter((x) => x.n === d).length, got = c.locked.filter((x) => x === d).length;
@@ -58,7 +62,7 @@ export const clientProblems = (name, text, p = `review/<ch>/${name}.md`) => {
   if (!nl) out.push(`${p}: the reviewer has not written "CLIENT NOTES: n of n hold (draft #${c.cur})" on the current draft (every client note scored PASS; 0 of 0 when there are none)`);
   else if (nl.a !== nl.b) out.push(`${p}: CLIENT NOTES: ${nl.a} of ${nl.b} hold: a client note is not met yet; fix it and ask the reviewer again`);
   else if (nl.b !== c.notes.length) out.push(`${p}: CLIENT NOTES says ${nl.b} but the CLIENT section holds ${c.notes.length} Not yet note${c.notes.length === 1 ? '' : 's'}: the reviewer scores every one`);
-  else if (nl.n !== null && nl.n !== c.cur) out.push(`${p}: CLIENT NOTES is for draft #${nl.n}, the current draft is #${c.cur}: the reviewer scores the current draft`);
+  else if (!finish && nl.n !== null && nl.n !== c.cur) out.push(`${p}: CLIENT NOTES is for draft #${nl.n}, the current draft is #${c.cur}: the reviewer scores the current draft`);
   return out;
 };
 // the reel card (design: .claude/skills/studio-handover/SKILL.md): the top of the review file carries the five things a new session needs
@@ -70,10 +74,10 @@ export const cardProblems = (name, text, p = `review/<ch>/${name}.md`) => {
 };
 // a reel with a draft in progress: covered, and its draft file or a CURRENT DRAFT line exists
 export const inProgress = (name, e, text, rt = root) => covered(name, e) && (/^\s*[-*]?\s*CURRENT DRAFT:/m.test(text || '') || existsSync(join(rt, 'review', e.channel, `${name}.draft.md`)));
-export const clientGateRender = (name, e, rt = root) => {
+export const clientGateRender = (name, e, rt = root, { finish = false } = {}) => {
   if (!covered(name, e)) return [];
   const f = join(rt, `review/${e.channel}/${name}.md`);
-  return existsSync(f) ? clientProblems(name, readFileSync(f, 'utf8'), `review/${e.channel}/${name}.md`) : [];
+  return existsSync(f) ? clientProblems(name, readFileSync(f, 'utf8'), `review/${e.channel}/${name}.md`, { finish }) : [];
 };
 export const cardGate = (caps, rt = root) => {
   const out = [];

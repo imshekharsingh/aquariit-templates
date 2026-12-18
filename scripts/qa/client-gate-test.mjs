@@ -63,5 +63,11 @@ ok('card gate: with the card it passes', cardGate({ [N]: e }, rt).length === 0);
 ok('card gate: the three exempt reels and an uncovered reel are never asked', cardGate({ 'showreel-tech-hdmi-price': { channel: 'tech', postOn: '2026-12-20' }, 'showreel-old': { channel: 'web', postOn: '2026-12-01' } }, rt).length === 0);
 rmSync(join(rt, 'review/web/showreel-x-test.draft.md')); writeFileSync(join(rt, 'review/web/showreel-x-test.md'), '# no draft yet, no card needed\n');
 ok('card gate: no draft yet, no card asked', cardGate({ [N]: e }, rt).length === 0);
+// FINISH render (18 Dec 2026): no wait for the Good on the current draft; a Not yet note still has to be locked and scored on the fixed quick draft
+{ const t = 'CURRENT DRAFT: #3\n- DRAFT #3 (18 Dec 21:00): Not yet: softer hits\nCLIENT D3: hits softer\nCLIENT NOTES: 1 of 1 hold (draft #4)\n';
+  ok('finish: a Not yet on the current draft, its note locked and scored on the fixed draft: allowed', clientProblems(N, t, P, { finish: true }).length === 0, JSON.stringify(clientProblems(N, t, P, { finish: true })));
+  ok('finish: the same file without finish still waits for the Good', clientProblems(N, t, P).length > 0);
+  ok('finish: a note not scored yet blocks', clientProblems(N, t.replace('1 of 1 hold', '0 of 1 hold'), P, { finish: true }).length === 1);
+  ok('finish: a note not locked blocks', clientProblems(N, t.replace(/^CLIENT D3:.*\n/m, ''), P, { finish: true }).length === 1); }
 rmSync(rt, { recursive: true, force: true });
 console.log(bad ? `CLIENT GATE TEST: ${bad} FAILED` : 'CLIENT GATE TEST: all passed'); process.exit(bad ? 1 : 0);

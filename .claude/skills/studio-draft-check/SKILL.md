@@ -8,6 +8,9 @@ description: 'Builder step after every Draft: put the draft video in the app, te
 Why: the client cannot judge motion from stills, and no model here can watch video in real time or hear sound. The client's 10 seconds on the DRAFT VIDEO on a phone is
 the strongest check we have (design/draft-check.md). The gate that enforces it before the render: design/client-gate.md (scripts/client-gate.mjs). Hand-overs: studio-handover.
 
+## Finish draft (client, 18 Dec 2026; design/runbook-reels.md "Turnaround")
+The likely-last draft (every client note locked, CLIENT NOTES n of n hold and CRITIC: READY on the fixed quick draft) is made with the Showreel workflow `finish=yes` and sent as the next draft (`look-board.yml cmd=draft arg="<reel> <render run id> <n>"` after its full-size look). The client's Good on it posts that file: no second render.
+
 ## Before any draft: the look board and 5 s clip (client, 16 Dec 2026, every channel)
 No draft runs on an unpicked look. `node scripts/look-board.mjs board <spec.json>` -> stop; `status <reel>` reads the pick; then `clip <reel> <n> <clip.mp4>` -> stop;
 draft only after `CLIP #m GOOD`. Rules: design/storyboard-first.md rule 6.

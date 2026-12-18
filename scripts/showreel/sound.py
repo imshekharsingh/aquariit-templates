@@ -510,7 +510,7 @@ def main(cues_path, out_path, narration=None):
         return np.tanh(1.3 * mix) * .8
     scale = [1.0] * len(stems)
     if ceiling.enabled(C, os.environ.get('SAY_CONFIG')) and not LEGACY:
-        scale, cline = ceiling.fit(assemble, stems, SR)
+        scale, cline = ceiling.fit(assemble, stems, SR, stems_mode=ceiling.stems_on(os.environ.get('SAY_CONFIG')))
         print(cline)
     hits = [(st['t'], st['peak'] * sc) for st, sc in zip(stems, scale) if st['peak'] is not None]
     line, ok = detail.gate(hits, vox, raw)
