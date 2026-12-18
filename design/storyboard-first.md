@@ -83,6 +83,9 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
      The slowest beat is the "aha" (usually the fix landing), held at least 0.8 s after its word.
    - FLOW moments between them: quicker moves, side pieces lead the eye toward the next grasp spot, the camera may make its one move here.
    - Read time: each on-screen text stays at least (words / 3) + 0.5 s. A caption on screen during a fast flow beat counts its words too.
+   - VFX hero draw (client 18 Dec, design/core.md principle 4): the `Pace:` row of each hero arrival or change says `draw` with its length; the draw
+     sits in a FLOW beat and finishes on the frame its GRASP beat starts; the critic checks it on the proof (grade sheet L4, M2, C1: the eye goes
+     to the light pen and the context stays readable).
    - Rhythm: fast, slow, fast; no two GRASP beats back to back, and no FLOW stretch longer than about 4 s without a landing.
    The critic checks the table on the board (grade sheet M1, C3) and again on the proof and the draft at full speed.
 12. MOTION PROOF BEFORE THE BUILD (client, 18 Dec 2026; design/core.md principle 12). After the board scores 16+ on STORY and CLARITY together (and
