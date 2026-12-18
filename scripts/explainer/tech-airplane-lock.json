@@ -2,7 +2,7 @@
  "name": "showreel-tech-airplane-lock",
  "seek": "scripts/explainer/tech-airplane-lock.html",
  "style": "Tech news in the layers format (L4): a locked Pixel's Quick Settings shade, a stranger's press turns on Airplane mode and the bars drop; up the phone's link to the owner's Find Hub card, whose 'Lock phone' stops at the break; back down: December's update adds one switch (drawn on), the 4 tiles lock and ask to unlock, the link stays live and the lock gets through. One tall world, one camera; house look tech-light-studio (deep ground).",
- "dur": 24.8,
+ "dur": 25,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -18,11 +18,11 @@
   "at": [
    0.2,
    4.75,
-   6.9,
+   7.0,
    9.3,
    12.9,
-   19.1,
-   20.9
+   18.9,
+   21.3
   ],
   "speeds": [
    null,
@@ -150,5 +150,5 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "max_len": 24.8
+ "max_len": 25
 }
