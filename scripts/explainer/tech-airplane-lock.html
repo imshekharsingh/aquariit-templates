@@ -101,6 +101,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="world" class="a" data-fit="free" data-ui>
   <div id="table" class="a"></div>
   <svg id="lk" class="a" viewBox="0 0 540 1900" aria-hidden="true">
+   <defs><linearGradient id="tubeg" x1="0" x2="1"><stop offset="0" stop-color="#2c2940"/><stop offset=".5" stop-color="#3a3652"/><stop offset="1" stop-color="#2c2940"/></linearGradient></defs>
+   <rect id="tube" x="248" y="412" width="44" height="768" rx="22" fill="url(#tubeg)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
    <line id="la" x1="262" y1="1180" x2="262" y2="412" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
    <line id="lb" x1="278" y1="1180" x2="278" y2="412" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
    <g id="dk"><line id="dka" x1="262" x2="262" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/><line id="dkb" x1="278" x2="278" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/></g>
@@ -2933,7 +2935,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i;
     var c = camAt(t); c = [c[0], c[1] + Math.sin(t * .5) * 2, c[2] * (1 + .01 * Math.sin(t * .35))];
-    var mk = 'linear-gradient(180deg,#000 0,#000 ' + mix(684, 700, cl((1300 - c[1]) / 600)).toFixed(0) + 'px,transparent ' + mix(734, 752, cl((1300 - c[1]) / 600)).toFixed(0) + 'px)'; $('vp').style.webkitMaskImage = mk; $('vp').style.maskImage = mk;
+    var mk = 'linear-gradient(180deg,#000 0,#000 ' + mix(684, 690, cl((1300 - c[1]) / 600)).toFixed(0) + 'px,transparent ' + mix(734, 735, cl((1300 - c[1]) / 600)).toFixed(0) + 'px)'; $('vp').style.webkitMaskImage = mk; $('vp').style.maskImage = mk;
     $('world').style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 24 - 300).toFixed(1) + 'px,' + (-(c[1] - 900) * .35).toFixed(1) + 'px)';
     // ---- the phone: lying askew on the table in beat 1, straightens on the rise, settles askew again at the end (loop) ----
