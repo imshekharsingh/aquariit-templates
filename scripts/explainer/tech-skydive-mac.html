@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .ch b::before{content:'';position:absolute;right:0;top:0;width:13px;height:13px;border-radius:0 7px 0 4px;background:#bdbcc5}
 .ch s{position:absolute;left:8px;height:4px;border-radius:2px;background:#a9a8b0;text-decoration:none}
 /* the Receipts folder on the desktop */
-#fold{position:absolute;left:330px;top:120px;width:84px;height:100px}
+#fold{position:absolute;left:316px;top:120px;width:84px;height:100px}
 #fold b{position:absolute;left:6px;top:8px;width:72px;height:54px;border-radius:8px;background:linear-gradient(180deg,#a9c3ee,#7d9fdb);box-shadow:0 4px 10px -4px rgba(0,0,0,.6)}
 #fold b::before{content:'';position:absolute;left:0;top:-7px;width:30px;height:10px;border-radius:5px 5px 0 0;background:#92b0e4}
 #fold p{position:absolute;left:-10px;top:68px;width:104px;text-align:center;font:600 20px/1 var(--f);color:var(--txt);text-shadow:0 1px 4px rgba(0,0,0,.6)}
@@ -55,16 +55,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #sky .dt{position:absolute;left:15px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
 #stop{position:absolute;right:5px;top:4px;width:74px;height:30px;border-radius:15px;background:#bdbcc4;color:var(--ink);font:700 21px/30px var(--f);text-align:center}
 /* the notification (beat 1 pause) */
-#note{position:absolute;left:150px;top:28px;width:276px;height:64px;border-radius:14px;background:rgba(30,27,42,.94);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 22px -8px #000;z-index:5}
+#note{position:absolute;left:124px;top:28px;width:276px;height:64px;border-radius:14px;background:rgba(30,27,42,.94);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 22px -8px #000;z-index:5}
 #note b{position:absolute;left:14px;top:8px;font:700 21px/23px var(--f);color:var(--txt)}
 #note p{position:absolute;left:14px;top:33px;font:500 21px/23px var(--f);color:#d8d5e0;white-space:nowrap}
 /* the cursors: the AI's own (big, magenta ring + tag) and yours (green) */
 #ai{position:absolute;left:0;top:0;width:30px;height:42px;z-index:8;transform-origin:2px 2px}
 #ai svg{position:absolute;left:0;top:0;width:30px;height:42px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 #ai .rg{position:absolute;left:-22px;top:-22px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 4px var(--acc),0 0 10px 1px var(--acc)}
-#ai .tg{position:absolute;left:-46px;top:44px;height:26px;padding:0 10px;border-radius:13px;background:#bb7a9d;color:#1a0f16;font:700 21px/26px var(--f);white-space:nowrap}
-#me{position:absolute;left:0;top:0;width:22px;height:30px;z-index:9}
-#me svg{width:22px;height:30px}
+#ai .tg{position:absolute;left:30px;top:-34px;height:26px;padding:0 10px;border-radius:13px;background:#bb7a9d;color:#1a0f16;font:700 21px/26px var(--f);white-space:nowrap}
+#me{position:absolute;left:0;top:0;width:30px;height:42px;z-index:9;transform-origin:2px 2px}
+#me svg{position:absolute;left:0;top:0;width:30px;height:42px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+#me .rg{position:absolute;left:-22px;top:-22px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 4px var(--fix),0 0 10px 1px var(--fix);opacity:0}
+#me .tg{position:absolute;left:30px;top:-34px;height:26px;padding:0 12px;border-radius:13px;background:#4cc48f;color:#05140d;font:700 21px/26px var(--f);white-space:nowrap;opacity:0}
+.gh{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#4cc48f;z-index:8;opacity:0}
 #dim{position:absolute;inset:0;background:#08070c;opacity:0;z-index:7;pointer-events:none}
 /* the link: two lanes from the Mac up to the AI (A = what it sees climbs, B = what it does falls) */
 #lk{left:0;top:0;width:540px;height:1900px;overflow:visible;pointer-events:none}
@@ -85,7 +88,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .ky{position:absolute;top:50px;width:150px;height:78px}
 .ky b{position:absolute;left:0;top:0;width:150px;height:78px;border-radius:18px;background:linear-gradient(180deg,#c3c2ca,#acabb4 70%,#9a99a3);box-shadow:inset 0 1.5px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.16),0 10px 18px -8px #000}
 .ky svg{position:absolute;left:55px;top:17px;width:40px;height:40px}
-.kl{position:absolute;top:1522px;width:240px;text-align:center;font:700 23px/1 var(--f);letter-spacing:-.02em;color:var(--txt);opacity:0;z-index:3}
+.kl{position:absolute;text-align:center;font:800 31px/1.04 var(--f);padding:6px 8px;border-radius:14px;background:rgba(20,18,28,.88);letter-spacing:-.02em;color:var(--txt);opacity:0;z-index:3}
 /* screen space */
 #hook{left:34px;top:136px;font-weight:800;letter-spacing:-.035em;line-height:1.02;z-index:8}
 #hook span{display:block;transform-origin:0 80%;font-size:56px}
@@ -132,15 +135,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     <div id="sky"><i class="dt"></i><p>Skydive</p><div id="stop">Stop</div></div>
     <div id="note"><b>Mum</b><p>call me later</p></div>
     <div id="dim"></div>
-    <div id="me"><svg viewBox="0 0 22 30"><path d="M2 2v23l6-6 4.5 9 3.6-1.8-4.4-8.9H20z" fill="#4cc48f" stroke="#08130d" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <i class="gh"></i><i class="gh"></i><i class="gh"></i><i class="gh"></i><i class="gh"></i><div id="me"><i class="rg"></i><svg viewBox="0 0 30 42"><path d="M2 2v33l8.5-8.5 6.4 12.8 5.2-2.6-6.3-12.6H28z" fill="#4cc48f" stroke="#08130d" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="tg">You</span></div>
     <div id="ai"><i class="rg"></i><svg viewBox="0 0 30 42"><path d="M2 2v33l8.5-8.5 6.4 12.8 5.2-2.6-6.3-12.6H28z" fill="#111016" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="tg">ChatGPT</span></div>
    </div>
    <div id="deck"></div>
   </div>
-  <div id="keys" class="a"><div id="kA" class="ky" style="left:95px"><b></b><svg viewBox="0 0 40 40"><path d="M3 20s6.5-11 17-11 17 11 17 11-6.5 11-17 11S3 20 3 20z" fill="none" stroke="#1c1a22" stroke-width="3"/><circle cx="20" cy="20" r="5.5" fill="#1c1a22"/></svg></div>
-   <div id="kB" class="ky" style="left:295px"><b></b><svg viewBox="0 0 40 40"><path d="M11 4v27l6.5-6.5 4.8 9.6 4-2-4.8-9.5H31z" fill="#1c1a22"/></svg></div></div>
-  <div id="lA" class="kl a" style="left:50px">Screen Recording</div><div id="lB" class="kl a" style="left:250px">Accessibility</div>
-  <svg id="th" class="a" viewBox="0 0 540 1900" style="left:0;top:0;width:540px;height:1900px;overflow:visible;pointer-events:none;z-index:4"><path id="thA" d="M170 1560 C150 1420 120 1300 140 1200 C160 1120 252 1170 252 1150" fill="none" stroke="#f4f3f6" stroke-width="4" stroke-linecap="round"/><path id="thB" d="M370 1560 C390 1420 420 1300 400 1200 C380 1120 288 1170 288 1150" fill="none" stroke="#cf6aa3" stroke-width="4" stroke-linecap="round"/>
+  <div class="a" style="left:60px;top:1640px;width:420px;height:90px;border-radius:50%;background:radial-gradient(50% 50% at 50% 30%,rgba(200,199,214,.22),rgba(0,0,0,0) 70%);filter:blur(4px)"></div><div id="keys" class="a"><div id="kA" class="ky" style="left:100px"><b></b><svg viewBox="0 0 40 40"><path d="M3 20s6.5-11 17-11 17 11 17 11-6.5 11-17 11S3 20 3 20z" fill="none" stroke="#1c1a22" stroke-width="3"/><circle cx="20" cy="20" r="5.5" fill="#1c1a22"/></svg></div>
+   <div id="kB" class="ky" style="left:290px"><b></b><svg viewBox="0 0 40 40"><path d="M11 4v27l6.5-6.5 4.8 9.6 4-2-4.8-9.5H31z" fill="#1c1a22"/></svg></div></div>
+  <div id="lA" class="kl a" style="left:82px;top:1448px;width:186px">Screen<br>Recording</div><div id="lB" class="kl a" style="left:267px;top:1482px;width:196px">Accessibility</div>
+  <svg id="th" class="a" viewBox="0 0 540 1900" style="left:0;top:0;width:540px;height:1900px;overflow:visible;pointer-events:none;z-index:4"><path id="thA" d="M175 1562 C120 1560 46 1548 46 1470 L46 1150 C46 1130 60 1126 90 1126 L236 1126 C248 1126 252 1132 252 1146" fill="none" stroke="#f4f3f6" stroke-width="4" stroke-linecap="round"/><path id="thB" d="M365 1562 C420 1560 494 1548 494 1470 L494 1150 C494 1130 480 1126 450 1126 L304 1126 C292 1126 288 1132 288 1146" fill="none" stroke="#cf6aa3" stroke-width="4" stroke-linecap="round"/>
    <g id="th0"><rect x="-36" y="-24" width="72" height="48" rx="6" fill="#2a2140" stroke="#f4f3f6" stroke-width="2"/><rect x="-30" y="-17" width="38" height="30" rx="3" fill="#c8c7ce"/><rect x="2" y="-20" width="30" height="10" rx="3" fill="#1e1b2a" stroke="#fff" stroke-opacity=".4"/></g>
    <g id="tk0"><path d="M-8 -12v24l6-6 4 8 3.5-1.8-4-8H10z" fill="#111016" stroke="#cf6aa3" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
  </div>
@@ -2886,7 +2889,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor moves. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.";
   var DUR = 24, AT = [0.2, 3.1, 5.5, 9.9, 15.3, 17.6, 20.0], LINES = [7, 4, 11, 14, 7, 6, 11];
   var V, PH, A = {}, KEYS = [], CH = [], THA = [], TKB = [], BK = [], BX = [];
-  var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [372, 150];
+  var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [358, 150];
   (function(){ var i, e;
     HOME.forEach(function(h, j){ e = document.createElement('div'); e.className = 'ch'; e.innerHTML = '<b></b><s style="top:24px;width:24px"></s><s style="top:32px;width:18px"></s><s style="top:40px;width:22px"></s>';
       $('chips').appendChild(e); CH.push(e); });
@@ -2904,7 +2907,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   })();
   function plan(){ var T = TEXT.split(/\s+/), W = [], k = 0; LINES.forEach(function(n, li){ var t = AT[li]; for (var j = 0; j < n; j++, k++) { var w = T[k], d = .2 + w.length * .025; W.push({ w: w.replace(/[^\w']/g, ''), s: t + .15, e: t + .15 + d }); t += d + (/[.,:]$/.test(w) ? .22 : .07); } }); return W; }
   // camera keys (world centre cx, cy, zoom z): the Mac close -> up the link to the panel -> back to the Mac -> the keys -> the Mac -> pulled back under the end card
-  var VPH = [270, 1310, 1.0], VL = [270, 560, 1.0], VKEY = [270, 1440, 1.0], VEND = [270, 1217, .9];
+  var VPH = [270, 1295, 1.08], VL = [270, 560, 1.0], VKEY = [270, 1488, 1.1], VEND = [270, 1217, .9];
   var CUR = [];   // the AI cursor's keyframes: [t, x, y, carried chip or -1]
   function anchors(words){
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(4); KM.reset(DUR);
@@ -2918,7 +2921,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.kout = Math.max(A.tb + .9, S[4] - .7); A.d3 = A.kout + .3;
     A.mv = Math.max(A.d3 + .5, at('mouse', 1, S[4] + .6) - .05); A.fz = A.mv + .25; A.stop = Math.max(A.fz + .9, at('stop', 1, S[5]));
     A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[6] + 2.4)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
-    KEYS = [[0, [270, 1306, 1.03]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
+    KEYS = [[0, [270, 1292, 1.1]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
       [A.ein, VPH], [A.ein + 1.0, VEND], [DUR, [270, 1217, .92]]];
     CUR = [[-1.2, 242, 110, 3], [.4, FOLD[0], FOLD[1], 3], [1.0, FOLD[0] - 6, FOLD[1] + 8, -1], [1.9, 122, 110, -1], [2.2, 122, 110, 1], [3.3, FOLD[0], FOLD[1], 1], [3.8, 330, 196, -1],
       [A.d2 - .7, 300, 190, -1], [A.d2, 122, 187, 5], [A.d2 + 1.0, FOLD[0], FOLD[1], 5], [A.d3 - .6, 300, 200, -1], [A.d3, 182, 187, 6], [A.d3 + 2.2, FOLD[0], FOLD[1], 6]];
@@ -2929,7 +2932,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.kin, k: 'swish', d: .6, g: .22 }); KM.cue({ t: A.ka, k: 'hit', g: .22, p: -1 }); KM.cue({ t: A.ta, k: 'swish', d: .5, g: .16, p: 4 });
     KM.cue({ t: A.kb, k: 'hit', g: .22, p: -.6 }); KM.cue({ t: A.tb, k: 'swish', d: .5, g: .16, p: 5 }); KM.cue({ t: A.kout, k: 'whoosh', d: .8, g: .22, p: -.6 });
     KM.cue({ t: A.fz, k: 'tick', g: .16, p: -2 }); KM.cue({ t: A.stop, k: 'resolve', g: .36, x: 270, r: .3, notes: [57, 64, 69, 76] });
-    KM.cue({ t: A.ein, k: 'whoosh', d: 1.0, g: .2, p: .4 }); KM.cue({ t: A.e1 + .45, k: 'pop', g: .2, p: 5 }); KM.cue({ t: A.e2 + .45, k: 'pop', g: .22, p: 7 });
+    KM.cue({ t: A.kin + .4, k: 'resolve', g: .16, x: 270, r: .4, notes: [50, 57, 62] }); KM.cue({ t: DUR - .9, k: 'pop', g: .16, p: 7 }); KM.cue({ t: DUR - .72, k: 'pop', g: .16, p: 12 }); KM.cue({ t: A.ein, k: 'whoosh', d: 1.0, g: .2, p: .4 }); KM.cue({ t: A.e1 + .75, k: 'pop', g: .2, p: 5 }); KM.cue({ t: A.e2 + .75, k: 'pop', g: .22, p: 7 });
     KM.mark($('mac'), 'tree', 'drops, swish of the notification, the freeze tick and the stop resolve'); KM.mark($('world'), 'self', 'every camera move carries a whoosh or swish cue');
     KM.mark($('lk'), 'tree', 'the rise and fall whooshes'); KM.mark($('pnl'), 'tree', 'a tick per box drawn'); KM.mark($('keys'), 'tree', 'a clack as each key settles'); KM.mark($('th'), 'tree', 'the thread swishes');
     KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('end'), 'tree', 'a pop per end row');
@@ -2953,7 +2956,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tc = Math.min(t, A.fz), cu = curAt(tc), ai = $('ai'), gone = P(t, A.stop + .05, A.stop + .55);
     var ringG = P(t, A.fz, A.fz + .3); ai.querySelector('.rg').style.boxShadow = '0 0 0 4px rgb(' + Math.round(mix(207, 140, ringG)) + ',' + Math.round(mix(106, 136, ringG)) + ',' + Math.round(mix(163, 150, ringG)) + '),0 0 ' + (10 * (1 - ringG)).toFixed(1) + 'px 1px rgba(207,106,163,' + (1 - ringG).toFixed(2) + ')';
     ai.querySelector('.rg').style.transform = 'scale(' + (1 + .06 * Math.sin(t * 5) * (1 - ringG)).toFixed(3) + ')';
-    ai.querySelector('.tg').style.background = ringG > .5 ? '#8c8896' : '#bb7a9d';
+    ai.querySelector('.tg').style.background = ringG > .5 ? '#8c8896' : '#bb7a9d'; ai.querySelector('.tg').style.left = mix(30, -122, E.inOut3(P(cu[0], 170, 350))).toFixed(1) + 'px';
     ai.style.transform = 'translate(' + cu[0].toFixed(1) + 'px,' + cu[1].toFixed(1) + 'px) scale(' + (1 - .3 * gone).toFixed(3) + ')'; ai.style.opacity = (1 - gone).toFixed(3);
     // ---- chips: carried by the cursor, dropped into Receipts (shrink in, folder bounces); the frozen one slides home after Stop ----
     var fb = 0;
@@ -2968,11 +2971,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       e.style.zIndex = carry > 0 ? 6 : 3; e.style.filter = carry > 0 ? 'drop-shadow(0 8px 8px rgba(0,0,0,.35))' : 'none'; });
     $('fold').style.transform = 'scale(' + (1 + .08 * fb).toFixed(3) + ')';
     // ---- the notification lands in the pause after line 1 ----
-    var nk = E.back(P(t, A.note, A.note + .35), 1.6); $('note').style.transform = 'translateX(' + ((1 - nk) * 300).toFixed(1) + 'px)'; $('note').style.opacity = cl(nk * 3).toFixed(3);
+    var nk = E.back(P(t, A.note, A.note + .35), 1.6); var nout = E.inOut3(P(t, A.d2 + 1.1, A.d2 + 1.5)); $('note').style.transform = 'translateX(' + ((1 - nk) * 300 + nout * 340).toFixed(1) + 'px)'; $('note').style.opacity = cl(nk * 3).toFixed(3);
     // ---- your cursor: still and faint, then it moves (the AI pauses) and presses Stop ----
-    var mk = E.inOut3(P(t, A.mv, A.stop - .12)), mx = mix(404, 300, mk) + Math.sin(mk * Math.PI * 2) * 18 * (1 - mk), my = mix(204, 262, mk) - Math.sin(mk * Math.PI) * 30;
+    function mePos(tt){ var k = E.inOut3(P(tt, A.mv, A.stop - .12)); return [mix(404, 300, k) - Math.sin(k * Math.PI * 2) * 60 * (1 - k), mix(204, 262, k) - Math.sin(k * Math.PI) * 70]; }
+    var mp = mePos(t), mx = mp[0], my = mp[1], mgo = P(t, A.mv - .25, A.mv + .1);
+    [].forEach.call(document.querySelectorAll('.gh'), function(g, j){ var q = mePos(t - .06 * (j + 1)), on = t > A.mv && t < A.stop + .1 ? 1 : 0; g.style.transform = 'translate(' + (q[0] - 5).toFixed(1) + 'px,' + (q[1] - 5).toFixed(1) + 'px) scale(' + (1 - j * .14).toFixed(2) + ')'; g.style.opacity = (on * (.5 - j * .09)).toFixed(3); });
+    $('me').querySelector('.rg').style.opacity = mgo.toFixed(3); $('me').querySelector('.tg').style.opacity = mgo.toFixed(3);
     var press = Math.sin(P(t, A.stop - .1, A.stop + .2) * Math.PI);
-    $('me').style.transform = 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px) scale(' + (1 - .12 * press).toFixed(3) + ')'; $('me').style.opacity = mix(.4, 1, P(t, A.mv - .2, A.mv + .1)).toFixed(3);
+    $('me').style.transform = 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px) scale(' + (mix(.6, 1, mgo) * (1 - .12 * press)).toFixed(3) + ')'; $('me').style.opacity = mix(.45, 1, mgo).toFixed(3);
     var sb = $('stop'), sg = P(t, A.stop, A.stop + .25); sb.style.transform = 'scale(' + (1 - .1 * press).toFixed(3) + ')';
     sb.style.background = 'rgb(' + Math.round(mix(228, 76, sg)) + ',' + Math.round(mix(227, 196, sg)) + ',' + Math.round(mix(233, 143, sg)) + ')';
     var bar = $('sky').querySelector('p'); bar.textContent = t >= A.stop + .15 ? 'Stopped' : 'Skydive'; bar.style.opacity = (t >= A.stop ? P(t, A.stop + .15, A.stop + .4) : 1).toFixed(3);
@@ -2983,7 +2989,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('hook').querySelector('.l2').style.transform = 'scale(' + mix(1.12, 1, E.back(P(t, 0, .3), 2.2)).toFixed(3) + ')';
     // ---- the special thumbnail: a frame of the screen (with the notification) lifts off and climbs into the panel ----
     var tk = E.inOut3(P(t, A.rise - .15, A.rise + 1.05)), tho = P(t, A.rise - .25, A.rise - .05) * (1 - P(t, A.rise + 1.05, A.rise + 1.3));
-    $('th0').setAttribute('transform', 'translate(' + mix(270, 270, tk).toFixed(1) + ',' + mix(1290, 300, tk).toFixed(1) + ') scale(' + mix(.8, 2.4, tk).toFixed(3) + ')'); $('th0').setAttribute('opacity', tho.toFixed(3));
+    var ths = tk < .45 ? mix(6, 1.3, E.inOut3(tk / .45)) : mix(1.3, 2.4, E.inOut3((tk - .45) / .55)); $('th0').setAttribute('transform', 'translate(270,' + mix(1297, 300, tk).toFixed(1) + ') scale(' + ths.toFixed(3) + ')'); $('th0').setAttribute('opacity', tho.toFixed(3));
     var tko = P(t, A.fall - .2, A.fall) * (1 - P(t, A.fall + .95, A.fall + 1.15)), tkk = E.inOut3(P(t, A.fall, A.fall + 1.0));
     $('tk0').setAttribute('transform', 'translate(288,' + mix(430, 1160, tkk).toFixed(1) + ') scale(' + mix(1.6, 1.2, tkk).toFixed(3) + ')'); $('tk0').setAttribute('opacity', tko.toFixed(3));
     // ---- the lanes: A (what it sees) climbs, B (what it does) falls; each lights when its key is named; B goes dark on Stop ----
@@ -2999,20 +3005,20 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     BX.forEach(function(r, j){ var k = E.inOut3(P(t, A.bx[j], A.bx[j] + .35)), L = +r.dataset.len; r.setAttribute('stroke-dasharray', L); r.setAttribute('stroke-dashoffset', (L * (1 - k)).toFixed(1));
       r.setAttribute('opacity', k > 0 ? 1 : 0); r.setAttribute('stroke-width', j === 3 ? (2.5 + 1.5 * Math.sin(P(t, A.bx[3] + .3, A.bx[3] + 1.0) * Math.PI)).toFixed(2) : 2.5); });
     // ---- the two keys rise from behind the deck, settle on their clacks, light on their names; threads run into their lanes ----
-    var dimK = P(t, A.kin + .2, A.kin + .7) * (1 - P(t, A.kout, A.kout + .5)); $('dim').style.opacity = (.3 * dimK).toFixed(3);
+    var dimK = P(t, A.kin + .2, A.kin + .7) * (1 - P(t, A.kout, A.kout + .5)); $('dim').style.opacity = (.5 * dimK).toFixed(3);
     [['kA', 'lA', 'thA', A.ka, A.ta], ['kB', 'lB', 'thB', A.kb, A.tb]].forEach(function(q){ var up = E.back(P(t, q[3] - .45, q[3]), 1.3), dn = E.inOut3(P(t, A.kout, A.kout + .5)), clk = Math.sin(P(t, q[3], q[3] + .16) * Math.PI);
       $(q[0]).style.transform = 'translateY(' + ((1 - up) * 110 + dn * 110 + clk * 4).toFixed(1) + 'px)';
       var lit = P(t, q[3] + .1, q[3] + .35) * (1 - dn); $(q[1]).style.opacity = lit.toFixed(3); $(q[1]).style.transform = 'translateY(' + ((1 - lit) * 10).toFixed(1) + 'px)';
       $(q[0]).querySelector('b').style.boxShadow = 'inset 0 1.5px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.16),0 10px 18px -8px #000' + (lit > 0 ? ',0 0 ' + (26 * lit).toFixed(1) + 'px 2px ' + (q[0] === 'kA' ? 'rgba(244,243,246,.5)' : 'rgba(207,106,163,.6)') : '');
-      var th = $(q[2]), L = 560, d = E.inOut3(P(t, q[4] - .1, q[4] + .45)); th.setAttribute('stroke-dasharray', L); th.setAttribute('stroke-dashoffset', (L * (1 - d)).toFixed(1)); th.setAttribute('opacity', (d > 0 ? 1 - dn : 0).toFixed(3)); });
+      var th = $(q[2]), L = th.getTotalLength ? th.getTotalLength() : 900, d = E.inOut3(P(t, q[4] - .1, q[4] + .45)); th.setAttribute('stroke-dasharray', L); th.setAttribute('stroke-dashoffset', (L * (1 - d)).toFixed(1)); th.setAttribute('opacity', (d > 0 ? 1 - dn : 0).toFixed(3)); });
     // ---- light: one pool on what the voice names ----
     var tw = t < A.rise + .5 ? [270, 1290] : t < A.fall + .5 ? [270, 300] : t < A.kin + .4 ? [270, 1290] : t < A.kout + .4 ? [270, 1380] : [270, 1290], sp = w2s(c, tw[0], tw[1]), gk2 = P(t, A.stop, A.stop + 1.0);
     var pc = $('pool').getContext('2d'); pc.clearRect(0, 0, 270, 480); var gr = pc.createRadialGradient(sp[0] / 2, sp[1] / 2, 0, sp[0] / 2, sp[1] / 2, 210);
     gr.addColorStop(0, 'rgba(' + Math.round(mix(114, 47, gk2)) + ',' + Math.round(mix(80, 154, gk2)) + ',' + Math.round(mix(192, 110, gk2)) + ',.32)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = gr; pc.fillRect(0, 0, 270, 480);
     // ---- end: each line on its words, its row and toggle follow ----
     [['e1', 'r1', A.e1], ['e2', 'r2', A.e2]].forEach(function(q){ var o = P(t, q[2] - .1, q[2] + .25); $(q[0]).style.opacity = o.toFixed(3); $(q[0]).style.transform = 'translateY(' + ((1 - E.out3(o)) * 14).toFixed(1) + 'px)';
-      var ro = P(t, q[2] + .3, q[2] + .6); $(q[1]).style.opacity = ro.toFixed(3); $(q[1]).style.transform = 'translateY(' + ((1 - E.out3(ro)) * 12).toFixed(1) + 'px)';
-      var tg = E.back(P(t, q[2] + .45, q[2] + .7), 2), tgc = P(t, q[2] + .45, q[2] + .75), sw = $(q[1]).querySelector('i'); sw.querySelector('u').style.transform = 'translateX(' + (22 * tg).toFixed(1) + 'px)';
+      var ro = P(t, q[2] + .5, q[2] + .8); $(q[1]).style.opacity = ro.toFixed(3); $(q[1]).style.transform = 'translateY(' + ((1 - E.out3(ro)) * 12).toFixed(1) + 'px)';
+      var tg = E.back(P(t, q[2] + .75, q[2] + 1.0), 2), tgc = P(t, q[2] + .75, q[2] + 1.05), sw = $(q[1]).querySelector('i'); sw.querySelector('u').style.transform = 'translateX(' + (22 * tg).toFixed(1) + 'px)';
       sw.style.background = 'rgb(' + Math.round(mix(74, 76, tgc)) + ',' + Math.round(mix(70, 196, tgc)) + ',' + Math.round(mix(88, 143, tgc)) + ')'; });
     var so = P(t, A.e2 + .6, A.e2 + .9); $('esrc').style.opacity = so.toFixed(3);
     // ---- live captions ----
