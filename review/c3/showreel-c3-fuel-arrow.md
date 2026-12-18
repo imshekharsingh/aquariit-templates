@@ -52,17 +52,17 @@ CLIENT NOTES: 0 of 0 hold
 PREMIUM: animation 7/10 (t 8.6 the pen draws the gauge), cleanliness 7/10 (t 10.5 the arrow loupe), premium 7/10 (t 13.4 the fuel door opens) (builder)
 CRITIC: NOT READY (board v2 25/30 STORY 9 CLARITY 9 SOUND 7; proof 3 LOOK 6 MOTION 7 = 38/50 build score, 18 Dec; last 4 proof fixes applied after it; draft critic pending)
 
-LOCAL DRAFT: FAIL db494328 PACE 1.48s 1 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: pause too long: 1.48 s (at most 1.2 s, one payoff pause up
+LOCAL DRAFT: PASS bf388477 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T17:13Z, 249 s)
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 92 px at 1080 wide, 1.6x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.21 high-band ticks a second against 1.81 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -47 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +5.8 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB still gap: longest stretch with no new action in the picture 3.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
+- LAB ticks: 0.26 high-band ticks a second against 1.58 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -84 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +9.1 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB effects against voice: -7.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 40 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -47 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 8 %))
+- OWNERCHECK N7 PASS: median move 0.52 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -84 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +9.1 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
