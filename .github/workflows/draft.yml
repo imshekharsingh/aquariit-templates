@@ -52,7 +52,12 @@ jobs:
           node-version: 22
       - name: Voice model and recogniser
         run: |
-          timeout 180 sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng || echo 'apt: using what is there'
+          if ! timeout 180 sudo apt-get install -y --no-install-recommends ffmpeg; then
+            python3 -m pip install --quiet --target "$RUNNER_TEMP/iff" imageio-ffmpeg==0.6.0
+            f=$(find "$RUNNER_TEMP/iff" -type f -name "ffmpeg-*" | head -1); [ -n "$f" ] || { echo "::error::no ffmpeg in imageio-ffmpeg"; exit 1; }; chmod +x "$f"; sudo ln -sf "$f" /usr/local/bin/ffmpeg
+          fi
+          ffmpeg -hide_banner -version | head -1
+          timeout 120 sudo apt-get install -y --no-install-recommends espeak-ng || echo 'espeak-ng from apt unavailable; using the bundled one'
           pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install kokoro==0.9.4 soundfile==0.12.1 preshed==3.0.13 cymem==2.0.13 murmurhash==1.0.15 srsly==2.5.4 spacy==3.8.16 thinc==8.3.13 blis==1.3.3 faster-whisper==1.1.1 requests numpy scipy Pillow
       - name: Voice pack
