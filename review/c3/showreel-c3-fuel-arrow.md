@@ -16,7 +16,7 @@ SCOUT: DONE 18 Dec
 ## SCRIPT
 SCRIPT: You parked on the wrong side. / The hose won't reach, and someone's waiting behind you. / Turns out, many cars tell you. / See the tiny arrow by the fuel icon? / That arrow points to your fuel door. / Check the arrow first.
 TIMING: Voice check sample run 50329478924 (speed 0.9, v1 lines 2.6-3.6 w/s); v2 at speed 0.85, 39 words, voice.at 0.2 / 3.3 / 7.3 / 9.9 / 13.1 / 16.3, dur 19.3 s; re-timed on the real voice by the local draft.
-SCRIPT: TIMED 18 Dec 2026 40 words, 17.9 s, 2.2 w/s overall (real voice, voice-only run 50340010606 on v2, speed 0.85; local draft PACE: line 5 4.29 w/s and pauses 1.70 / 1.88 s, so line 5 is now "That arrow points to your fuel door." and voice.at 2.9 for line 2; local draft 2: pauses 1.36 / 1.48 / 0.84 / 1.12 / 1.46 s, so voice.at 0.2 / 2.7 / 6.8 / 9.6 / 12.8 / 16.0 and dur 19.0, the one long pause is the payoff after "door"): lines 3.5 / 2.8 / 3.0 / 3.2 / 3.6 / 2.7 w/s, starts 0.26 / 3.33 / 7.32 / 9.99 / 13.12 / 16.39 s, last word 17.89 s (dur 19.3: 1.4 s before the end)
+SCRIPT: TIMED 18 Dec 2026 40 words, 17.9 s, 2.2 w/s overall (real voice, voice-only run 50340010606 on v2, speed 0.85; local draft PACE: line 5 4.29 w/s and pauses 1.70 / 1.88 s, so line 5 is now "That arrow points to your fuel door." and voice.at 2.9 for line 2; local draft 2: pauses 1.36 / 1.48 / 0.84 / 1.12 / 1.46 s, so voice.at 0.2 / 2.7 / 6.8 / 9.6 / 12.8 / 16.05 and dur 19.0 (16.05, not 16.0: a whole number hashes differently in the cloud), the one long pause is the payoff after "door"): lines 3.5 / 2.8 / 3.0 / 3.2 / 3.6 / 2.7 w/s, starts 0.26 / 3.33 / 7.32 / 9.99 / 13.12 / 16.39 s, last word 17.89 s (dur 19.3: 1.4 s before the end)
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -52,17 +52,17 @@ CLIENT NOTES: 0 of 0 hold
 PREMIUM: animation 7/10 (t 8.6 the pen draws the gauge), cleanliness 7/10 (t 10.5 the arrow loupe), premium 7/10 (t 13.4 the fuel door opens) (builder)
 CRITIC: NOT READY (board v2 25/30 STORY 9 CLARITY 9 SOUND 7; proof 3 LOOK 6 MOTION 7 = 38/50 build score, 18 Dec; last 4 proof fixes applied after it; draft critic pending)
 
-LOCAL DRAFT: FAIL db494328 PACE 1.48s 1 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: pause too long: 1.48 s (at most 1.2 s, one payoff pause up
+LOCAL DRAFT: PASS bf388477 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T17:13Z, 249 s)
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 92 px at 1080 wide, 1.6x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.21 high-band ticks a second against 1.81 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -47 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +5.8 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB still gap: longest stretch with no new action in the picture 3.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
+- LAB ticks: 0.26 high-band ticks a second against 1.58 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -84 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +9.1 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB effects against voice: -7.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 40 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -47 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 8 %))
+- OWNERCHECK N7 PASS: median move 0.52 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -84 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +9.1 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

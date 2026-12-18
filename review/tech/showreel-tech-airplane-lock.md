@@ -62,3 +62,15 @@ PREMIUM: animation 7/10 (t 12.4 s the orb carries the locks from the toggle to t
 - OWNERCHECK N5 WARN: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 20d47788 voice f00e3ed8f674 (showreel-tech-airplane-lock; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T16:46Z, 205 s)
+
+## DRAFT REVIEW (critic, 18 Dec 2026, draft 20d47788 = cloud run 50342276046)
+GRADE: STORY 8, LOOK 6, MOTION 6, SOUND 7, CLARITY 8 = 35/50. CRITIC: NOT READY (bar 40; LOOK and MOTION under 7).
+FIX (biggest gain first):
+1. Can't-reach beat 5.6-9.7 s: capsule lifts on "quiet" (6.1 s), bumps the break twice (7.4 / 7.9 s, 12% squash), hangs with magenta rim to 9.1 s; camera fall 9.1-9.7 s under "December's".
+2. Unlock panel 16.55-17.9 s: slides up from the screen's bottom edge (lands on "unlock" 16.77 s), full opacity, slides back down 17.5-17.9 s; never fades in place.
+3. Landing 18.6-19.8 s: capsule enters from inside the frame, crosses the phone's top edge and becomes the "Lock sent" chip (one object), chip 24 px+ above the slider, gone by 19.8 s.
+4. End frame + labels: toggle into the title block (x 6%, y 27%, 40 px+ from phone); path on balanced lines; "data: off"/"wi-fi: off"/"signal cut" gone by 9.0 s; press ring up 8% off the Airplane label at 0-0.3 s.
+5. Hero ground: whole phone with contact shadow ending ~70% height (no fade at 72%), phone ~48% of frame width.
+6. Key words: push to 1.5x on the settings row at "switch" 10.8-12.4 s; "Unlock to change" 72 px+.
+Smaller: hook with the tap ("Thief taps Airplane. Your phone goes dark."); dur 24.8 s; 2-note end signature at 21.47 s.
+FULL-SIZE: noted run 50342276046, verdict fix (~$18 of $20).
