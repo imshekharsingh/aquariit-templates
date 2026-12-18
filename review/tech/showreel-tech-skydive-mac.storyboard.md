@@ -61,7 +61,7 @@ Script, 58 words (~23 s, voice speed ~.9, dur 25):
 6. (~20.0) "One key lets it see. One key lets it act."
 Hook (0.3 s): "That cursor" / "isn't yours." ("isn't yours." magenta). 4 words, matches the picture.
 Beat 1 framing 0-4.6 s: the Mac's SCREEN fills >=70 % of frame width (camera close on the screen, the laptop body below the frame); the AI cursor ~3x normal size with an 8 px magenta ring and tag "ChatGPT"; your cursor a small green arrow at 40 % in the lower-right corner. Folder "Receipts" is where chips land; panel task line "Tidy my Downloads". Full Mac appears on the beat 2 rise.
-Beat 2 stakes: at ~6.5 s a message notification ("Mum: call me when you're free", our own) slides onto the Mac screen; the newest climbing thumbnail carries it, and the panel draws a box round it with the other boxes (it sees everything, shown, not judged). No "live video" wording.
+Beat 2 stakes: at ~6.5 s a message notification ("Mum: call me later", our own) slides onto the Mac screen; the newest climbing thumbnail carries it, and the panel draws a box round it with the other boxes (it sees everything, shown, not judged). No "live video" wording.
 Beat 3: keycap clacks land 0.15-0.2 s BEFORE each permission name; bed and hits duck 3 dB under both names. Key labels sit ABOVE their caps (36 px+ at 1080), glyph on the cap.
 Beat 4 (source-true): your green cursor moves -> the AI cursor freezes, ring dims to grey (paused); a "Stop" pill on the panel lights (green press) on "Stop" -> the AI cursor's ring goes out and it fades away; lane B goes dark. Chip: "Stopped". No "you're in control" claim.
 End (19.6-25): top-left "One key sees." / "One key acts." with two rows below: "Screen Recording: sees", "Accessibility: acts" (each with a toggle) + "Source: OpenAI Help Center" pill. Last word ~23.6 s (1.4 s before the end).
@@ -74,7 +74,7 @@ BOARD: STORY 7, CLARITY 7, SOUND plan 7 = 14, REVISE (5 text/timing changes: "wh
 
 ## Board v1.2 (the 5 changes applied; the draft critic is the next judge, cap)
 Script, 57 words: 1 "You ask ChatGPT to tidy your Downloads. A second cursor starts moving." / 2 "Skydive sees what's on your screen, and moves its own cursor." / 3 "It needs two keys: Screen Recording to see," / 4 "and Accessibility to click and type." / 5 "Move your mouse and it can pause. Stop ends it." / 6 "One key lets it see. One key lets it act."
-Window title "Downloads"; notification "Mum: call me when you're free" lands 3.6-4.4 s on the close screen (36 px+), then rides the climbing thumbnail, shown boxed in the panel; at most 3 movers at once, no shutter ticks under it.
+Window title "Downloads"; notification "Mum: call me later" lands 3.6-4.4 s on the close screen (36 px+), then rides the climbing thumbnail, shown boxed in the panel; at most 3 movers at once, no shutter ticks under it.
 Beat 4: your green cursor moves (AI cursor freezes, ring grey) and travels to an on-screen "Stop" pill in the Downloads window, presses it on "Stop": the AI cursor fades out, lane B dark.
 End: "One key sees." up on "see", "One key acts." up on "act"; rows "Screen Recording" / "Accessibility" with toggles; small source pill. Last word 23.5-23.8 s.
 Sound: key caps settle on their clacks, labels light on their names; room tone stays when the pulse drops at ~4.6 s.
