@@ -6487,6 +6487,58 @@
    "payoff": "fact"
   }
  },
+ "showreel-tech-airplane-lock": {
+  "channel": "tech",
+  "postOn": "2026-12-19",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Locked phone, but Airplane mode still works? Pixel's December update adds a fix. ✈️\n\nOn a locked phone, anyone can pull down Quick Settings and turn on Airplane mode. Cut off like that, a stolen phone goes quiet, and your remote lock can't reach it. Google's December Pixel update adds a switch that makes Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first.\n\nWhere: Settings › Display & touch › Lock screen › Lock Quick Settings connectivity. Switch it on tonight.\n\nIs it on, on your phone? Yes or no.\n\nSource: Google, Pixel update December 2026 (changelog).",
+  "about": "A thief can turn on Airplane mode from a locked Pixel's Quick Settings so your remote lock can't reach it; Google's December 2026 Pixel update adds 'Lock Quick Settings connectivity', which makes Wi-Fi, Bluetooth, mobile data and Airplane mode require unlock.",
+  "concept": "a locked Pixel's shade: a stranger's press turns on Airplane mode and the bars drop; up the dead link the owner's 'Lock phone' stops at the break; December's update adds one switch, drawn on; the 4 tiles lock and ask to unlock; the lock gets through",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Thief kills your",
+    "locked phone's signal."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#pixel",
+   "#android",
+   "#phonesecurity",
+   "#technews",
+   "#googlepixel"
+  ],
+  "keywords": [
+   "pixel airplane mode lock screen",
+   "lock quick settings connectivity",
+   "pixel december update",
+   "stolen phone airplane mode",
+   "android theft protection",
+   "quick settings lock screen pixel",
+   "pixel security setting"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "phone",
+  "refs": [
+   "showreel-tech-siri-limit (house look tech-light-studio, client Good 18 Dec)",
+   "Ref 42 (one hero spot, objects arrive into it)"
+  ],
+  "style": {
+   "lengthS": 22.5,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "a locked Pixel's Quick Settings tiles and the phone's link to the owner's Find Hub",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
+ },
  "showreel-81-pullrefresh": {
   "channel": "web",
   "postOn": "2026-12-19",
