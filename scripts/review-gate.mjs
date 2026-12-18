@@ -59,7 +59,7 @@ const TEMPLATE = (() => { try { return new Set(readFileSync(join(root, 'review/T
 export const todayIST = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
 // problems with one reel's review file; render = true: only what must hold before the render (items 1-12)
-export const reviewProblems = (name, e, { render = false, today = todayIST(), preflight = render } = {}) => {
+export const reviewProblems = (name, e, { render = false, today = todayIST(), preflight = render, finish = false } = {}) => {
   const p = reviewPath(e.channel, name), f = join(root, p);
   if (!existsSync(f)) return [`${p} is missing (the Mandatory Gate review: design/mandatory.md)`];
   const got = new Map(), out = [];
@@ -88,7 +88,11 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
   if (render && preflight && DRAFT_CHANNELS.includes(e.channel) && e.postOn >= DRAFT_FROM) out.push(...draftProblems(name, e));
   // CLIENT gate (owner chat, 11 Dec 2026; scripts/client-gate.mjs, design/client-gate.md): reels whose first draft is made after the merge (postOn from design/client-gate.json, or "clientGate": true)
   // need the client's Good on the current draft (or an OWNER CHAT CALL line) and the reviewer's "CLIENT NOTES: n of n hold" before the one render
-  if (render && preflight) out.push(...clientGateRender(name, e));
+  if (render && preflight) out.push(...clientGateRender(name, e, root, { finish }));
+  // FINISH render (18 Dec 2026, client yes; design/runbook-reels.md "Finish draft"): the likely-last draft made on the render path before the client's Good.
+  // Allowed only when the reviewer's latest verdict is CRITIC: READY (the quick draft of this fingerprint passed, checked by draftProblems above).
+  if (render && finish) { const crit = existsSync(join(root, reviewPath(e.channel, name))) ? readFileSync(join(root, reviewPath(e.channel, name)), 'utf8').split('\n').filter((l) => /^\s*[-*]?\s*CRITIC: (READY|NOT READY)\b/.test(l)).pop() : null;
+    if (!crit || /NOT READY/.test(crit)) out.push(`${reviewPath(e.channel, name)}: a finish render needs the reviewer's "CRITIC: READY" on the fixed quick draft (latest: ${crit ? crit.trim().slice(0, 80) : 'none'})`); }
   // N1, N2, N10, N11 (owner, 2 Dec 2026; scripts/story-gate.mjs): WARN for the first 3 web reels, then FAIL
   if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
   // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
@@ -115,7 +119,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!e) { console.log(`::error::REVIEW GATE: ${name} has no entry in templates/showreels/captions.json; nothing is rendered without its schedule and review (design/mandatory.md)`); process.exit(1); }
   if (e.sample) { console.log(`REVIEW GATE: ${name} is a sample (review only, never posted): allowed`); process.exit(0); }
   if (e.postOn && e.postOn < GATE_FROM) { console.log(`REVIEW GATE: ${name} posts ${e.postOn}, before the gate (${GATE_FROM}): grandfathered`); process.exit(0); }
-  const bad = reviewProblems(name, e, { render: true });
+  const finish = a.includes('--finish'), bad = reviewProblems(name, e, { render: true, finish });
   if (bad.length) { for (const b of bad) console.log(`::error::REVIEW GATE: ${b}`); console.log('REVIEW GATE: refused. The Mandatory Gate (design/mandatory.md) must pass, items 1-12 (and the FLOW items 14-17), before the one render.'); process.exit(1); }
+  if (finish) console.log('REVIEW GATE: FINISH render: the client\'s Good comes on this render, shown as the next draft (CRITIC: READY, client notes hold)');
   console.log(`REVIEW GATE: ${reviewPath(e.channel, name)}: items 1-12${e.postOn >= FLOW_FROM ? ' and 14-17' : ''} PASS`);
 }
