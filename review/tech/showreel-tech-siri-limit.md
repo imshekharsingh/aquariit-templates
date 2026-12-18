@@ -1,0 +1,55 @@
+# showreel-tech-siri-limit (tech; nightly Tech build 17 Dec 2026, thread "Tech reel nightly build"; posts Fri 18 Dec 14:00 IST after the client's Good)
+
+The reel card (studio-handover skill):
+IDEA: Siri on your Mac pauses mid-answer. It isn't broken: big asks go to Apple's servers and each device now has a daily allowance there; small asks (a timer) still work, it refills around midnight, and every device has its own.
+CLIENT'S WORDS: 17 Dec 22:13 IST (on look board 1) "C with little more liveliness in animation, flow, make it bit more playful and objects can be bit more detailed"; 23:19 IST "Yes, make the draft"; 18 Dec 01:24 IST chose "Keep C, finish tomorrow" (the light look's dark-look check waived); 08:10 IST "shouldn't it be finished while I'm away".
+STEP: draft build in look C.
+NEXT: draft -> full-size look -> critic (40+ to the client) -> grade -> client Good -> review-gate -> render on main -> item 13 + keywords -> unhide 18 Dec 14:00.
+TRIED AND REJECTED: looks A (navy-coral, repeats the outages reel) and B (onyx-amber); the white C as filmed on the board (fails BULK: toned to a soft light studio with dark screens).
+
+## SCOUT
+FACTS: Apple Support 127901 "Learn about iCloud+ with Apple Intelligence and Siri AI", published 14 Dec 2026, read 17 Dec 2026: some Apple Intelligence and Siri AI features rely on server-side models and have daily usage limits; each device has its own daily usage limit per feature category; at the limit advanced requests pause until it resets or an eligible iCloud+ plan; simple requests like a timer still work; resets around midnight local; iCloud+ 2 TB up to 5x.
+DO NOT SAY: leaked token counts (not Apple's); that 27.3 created the limit; that simple asks run "on the chip".
+SCOUT: DONE 17 Dec
+
+## SCRIPT
+SCRIPT: You asked Siri on your Mac, and it just paused. / It's not broken. Big asks leave your Mac for Apple's servers. / Now each device gets a daily allowance there. / Use it up, and big asks wait. A timer still works. / It refills around midnight. And your iPhone has its own.
+TIMING (Voice check run 50085831022, speed 1.0): line | words | alone s
+1 | 10 | 2.72
+2 | 11 | 3.66
+3 | 8 | 2.86
+4 | 11 | 3.48
+5 | 10 | 3.66
+SCRIPT: TIMED 17 Dec 2026 50 words, 22.7 s, 2.2 w/s overall (2.7 w/s while speaking), speed 0.88, voice.at 0.2 / 4.1 / 5.6 / 9.3 / 13.4 / 16.3 / 18.3 / 20.6, dur 25 s (Voice check 50085831022).
+
+## CLIENT
+CURRENT DRAFT: none yet
+WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
+
+## GATE (design/mandatory.md; builder, 18 Dec 2026)
+1. Topic: PASS: this week's tech news (Apple Support 127901, published 14 Dec 2026), an AI story a non-specialist feels in 1 s (Siri stopped mid-answer); not done before on any channel
+2. Frame 0: PASS: SUBJECT FILL 88% at frame 0; the Siri panel already stopped on a half word with the pause pill up, hook from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok
+4. No overlap: PASS: AUTO OVERLAP: none
+5. Motion: PASS: AUTO STATIC STRETCH: none (least change 0.7 at 6 s, median 8.2); one camera: panel -> die -> fibre -> rack -> wide -> rack -> Mac
+6. Subtitles: PASS: AUTO SUBTITLES: at least 52 px, at most 6 words a line; kit word captions with key words in the two accents
+7. Voice: PASS: AUTO PREFLIGHT voice: 8 timed sentences, 50 words, voice ends about 22.5 s (reel 25 s, must end by 24.4 s), 3.0 words/s while speaking, 2.2 overall: fits (Voice check 50085831022, speed 0.88); PRONUNCIATION: no unchecked words
+8. Sound: PASS: one cue per event (click, tick, thud, whoosh, swish, mini ticks, drain ticks, gate clunk, clock flip, refill run, Done pop); bed ducked under the voice; loudness read on the draft
+9. Payoff: PASS: 00:00 flip, the Mac gauge refills green, the gate opens, the ask falls home and the same panel finishes with Done
+10. Facts: PASS: Apple Support 127901 (read 17 Dec 2026): server-side features have daily limits per device, resets, iCloud+ 2 TB up to 5x; no leaked numbers; npm run check passes
+11. Post data: PASS: captions.json showreel-tech-siri-limit, channel tech, postOn 2026-12-18 14:00, hidden true until the client's Good and the render
+12. Review file: PASS: this file, reel card at the top
+13. After the render: PENDING
+14. Cuts: PASS: AUTO FLOW: cuts 0
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 2.0, 0 declared transitions)
+17. Strobes: PASS: AUTO FLOW: strobes 0
+18. Element sound: PASS: AUTO ELEMENT SOUND: 140 of 153 animated elements have a cue (92%): ok
+PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (t 19.9 s refill on the dark gauge panel), premium 7/10 (t 22.6 s Done on the same panel) (builder, local stills; the critic grades the draft)
+
+## LOCKED
+- every fact from Apple Support 127901; no leaked numbers on screen.
+- look C (client pick): light studio, dark screens, one pause colour (magenta) and one refill colour (green).
+- one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
+- text measured as drawn stays 36 px+ at 1080; one outline per card.
+PREFLIGHT-ALL: PASS c9217ea4 (showreel-tech-siri-limit, 90 s)

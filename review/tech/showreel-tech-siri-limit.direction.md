@@ -1,27 +1,23 @@
-# Direction card: showreel-NN-tech-siri-limit
-Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
-"N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
+# Direction card: showreel-tech-siri-limit (tech; nightly Tech build 17 Dec 2026, posts Fri 18 Dec 14:00 IST after the client's Good)
+GO: client 17 Dec 2026 23:19 IST "Yes, make the draft" (look C picked 22:13 IST on look board 1); 18 Dec 01:24 IST "Keep C" (LOOK check waived for this reel). Cap $20 per reel.
 
-1. Hook: TODO | Why: TODO
-2. Pacing curve: TODO | Why: TODO
-3. Camera: TODO | Why: TODO
-4. Light and mood: TODO | Why: TODO
-5. Type motion: TODO | Why: TODO
-6. Transitions: TODO | Why: TODO
-7. Sound moments: TODO | Why: TODO
-8. Rewatch moment: TODO | Why: TODO
-9. Payoff: TODO | Why: TODO
+1. Hook: frame 0 finished and mid-fault: the Mac's Siri panel stopped on a half word with the magenta "Paused until your limit resets" pill already up; hook "You asked. / Siri paused." on screen from 0.0 s, "paused." in magenta. | Why: a stranger names the fault from the 0.5 s still: the thing they did and the wrong result.
+2. Pacing curve: eight sentence beats; one act every ~0.5 s (pill, capsule lift, dive, timer tick, bump, fibre track, tag unfold, three mini asks, drain, gate, wide, clock flip, refill, fall, Done); the turn is the gate shutting at ~14 s; the refill at ~18.5 s moves most. | Why: L3 life layer pace with one clear turn and one payoff.
+3. Camera: one tall world, one camera: Mac panel (0-3 s) -> dive into the logic board die (3.5 s) -> track up the fibre to the rack (6.7-8.6 s) -> rack (9-13 s) -> wide on the Mac for the timer (15-17 s) -> back to the rack for the refill -> home to the Mac (22 s). | Why: client asked for flow; every section change is a camera move, never a cut.
+4. Light and mood: look C light studio (ground #c5c3ca, steel rack #8e8c95, dark screens #121116), one pause accent magenta #a8457a, one refill accent green #2f9a6e, slate-blue gauge cells; a soft light pool follows the camera. | Why: the client's pick; two clearly separated premium accents, no colour patches.
+5. Type motion: hook 46/60 css, words step back at the dive; kit word captions 30 css at y 736 css, key words coloured (paused, allowance, wait magenta; works, refills, own green); capsules 20 css; end line 40 css. | Why: text 36 px+ as drawn at 1080; key words carry the story with sound off.
+6. Transitions: dive (panel -> die), track (die -> fibre -> rack), tag unfolds into the gauges, wide pull (rack -> Mac), climb back, pull home; no cuts, no fades between sections. | Why: one continuous journey through one world (rules-tech L4).
+7. Sound moments: dead click on the pause, tick on the timer, low thud on the bump, whoosh on the track, swish on the unfold, a tick per mini ask and per drained cell, gate clunk, clock flip, bright rising run on the refill, Done pop; bed ducked under the voice. | Why: sound follows the events; the gate and the refill are the two big hits.
+8. Rewatch moment: three small asks (summarize email, rewrite note, make an image) each eat a Mac cell before yours arrives | Why: shows WHY the allowance runs out, the detail people share.
+9. Payoff: 00:00 flip, the Mac gauge refills bottom-up in green, the gate opens, the ask drops down the fibre and the Mac answer finishes with a green Done; end line "Each device has its own daily allowance." | Why: the fix lands on the same panel that paused at frame 0.
+10. Lab: (a) facts only from Apple Support 127901; (b) no leaked token numbers; (c) 27.3 only on the iCloud+ line; (d) text 36 px+ as drawn; (e) one outline per card.
 
-Kit (12 Dec 2026, design/direction.md "Kit block"; required for every NEW reel): which look-kit pieces and which ShotCraft recipe this reel uses.
-Kit PL: TODO (name each PL piece this reel uses: card, ground, type scale, word captions, arrival ring, travel, idle, into-next; for a piece left out write "not <piece>: <reason>")
-Kit SC: TODO (at least ONE recipe that fits the story, with its time: deal, rowEmbed, downgrade; or "none: <one-line reason>")
-Kit PB: TODO (beats "kind @ time (word)", e.g. "deal @0.3 (Download), become @3.4 (opens), into @15.2 (Save)"; world: <kinds>, <cols x rows>, quiet <bands>; design/gold.md "Beat planner")
-Kit cast: TODO (motion style from the starter's rotation, design/kit-styles.json; then per hold who acts, e.g. "style bouncy; hold 3.1-4.7: scan bar + nudge chip; hold 13-16: pop badge, emit, tap" (PB.act / PB.relay, at least 2 objects acting, MOTION M7); text fit plan: which labels sit in chips or code lines)
+Kit PL: card (Siri panel, gauge panel), ground (light studio grain + pool), type scale, word captions, travel (ask capsule along the fibre), idle (rack LEDs, side fibre pulses, capsule bob), into-next (dive and track); not arrival ring: the tag unfold is the arrival.
+Kit SC: none: the story is a camera journey through one world (dive, track, pull), not a card recipe.
+Kit PB: beats dive @3.2 (broken), track @6.7 (servers), unfold @10.0 (allowance), drain @13.4 (Use), gate @14.3 (wait), wide @14.9 (timer), flip @18.3 (refills), fall @21.5 (own), done @22.6; world: rack, fibre, Mac, 1 x 5 vertical; quiet bands: caption y 690-850 css.
+Kit cast: style bouncy; hold 9-13 s: mini asks hop in and eat cells, rack LEDs blink, side pulses run; hold 15-17 s: timer capsule pops and ticks; hold 19-21 s: refill run, capsule squash and fall.
+Ref patterns: none: no studied RS pattern fits a vertical one-world camera journey; the layers format (rules-tech L4) is the reference.
+Pack: none: look C is the client's own pick from look board 1 (light studio), not a reference pack.
 
-Ref patterns (13 Dec 2026, design/references.md "Daily reference study"): the studied reference patterns this reel uses, each by id with where it lands; the critic finds each one in the draft. Patterns, never the reference's look; the grade is not measured against any reference.
-Ref patterns: TODO (e.g. "RS-44-2 travel arc into a visible slot @3.1 (download chip); RS-44-4 burst on landing @3.5"; or "none: <reason>")
-
-Pack (12 Dec 2026, design/packs/README.md; REPORT-ONLY until Mon 21 Dec 2026): ONE style pack per layer, taken completely, its targets copied into the lines above.
-Pack: TODO (e.g. "ref-42", or per layer "transitions=ref-42 sound=ref-42 light=ref-42 captions=ref-42 look=ref-42", or "none: <reason>"; check: node scripts/qa/pack-check.mjs web showreel-NN-tech-siri-limit)
-
-STILLS CHECK: PENDING
+DETAIL: Mac = lid with menu bar, camera notch, hinge, base, feet; rack = 7 bays with vents, handles and LEDs; gauges = 10 cells each, Mac + iPhone; gate = two bars; capsules with a status dot; die with lit cores.
+STILLS CHECK: APPROVED (builder, 18 Dec 2026): local sheet (/tmp stills, 12 frames 0-24.7 s) matches lines 1-9; captions clear of the world; hook and end line inside the safe zone.

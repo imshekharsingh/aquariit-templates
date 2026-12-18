@@ -34,11 +34,11 @@
   },
   {
    "scene": "tech-siri-limit.html",
-   "set": "m1-onyx-amber",
-   "hero": "#2b2824",
-   "ground": "#100e0b",
+   "set": "light-studio-magenta (toned)",
+   "hero": "#c9c8ce",
+   "ground": "#c5c3ca",
    "date": "2026-12-18",
-   "note": "studio pick on look board 1 (A navy-coral = last approved look, B onyx-amber, C light studio); update to the client pick"
+   "note": "client pick C on look board 1 (17 Dec 22:13 IST)"
   }
  ],
  "c3": [
