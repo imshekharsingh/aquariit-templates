@@ -12,7 +12,7 @@
    lane) -> your mouse moves, it pauses, Stop ends it -> One key sees. One key acts. House look tech-light-studio (deep ground, light titanium hero,
    magenta = the AI acting, green = you). Every frame a pure function of t. Our own drawn Mac and UI: no logos, no copied system UI. */
 :root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--g0:#2b2740;--g1:#16141f;--g2:#08070c;--ph0:#d6d5db;--ph1:#a9a8b0;
-  --acc:#cf6aa3;--fix:#4cc48f;--txt:#f4f3f6;--soft:#aaa6b6;--ink:#1c1a22;--win:#e4e3e9;--cell:#8fb0e6}
+  --acc:#cf6aa3;--fix:#4cc48f;--txt:#f4f3f6;--soft:#aaa6b6;--ink:#1c1a22;--win:#c8c7ce;--cell:#8fb0e6}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:var(--txt);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
@@ -21,8 +21,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #farw{left:0;top:0;width:540px;height:960px;overflow:hidden;filter:blur(3px)}
 #far{left:-300px;top:-400px;width:1140px;height:2900px}
 #far i{position:absolute;border-radius:50%}
-#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 690px,transparent 734px);mask-image:linear-gradient(180deg,#000 0,#000 690px,transparent 734px)}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 770px,transparent 800px);mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 770px,transparent 800px)}
 #world{left:0;top:0;width:540px;height:1900px;transform-origin:0 0}
+#refl{left:40px;top:1504px;width:460px;height:150px;border-radius:10px;background:linear-gradient(180deg,rgba(120,100,170,.55),rgba(60,50,95,.25) 45%,rgba(0,0,0,0));filter:blur(5px);opacity:.75}
+#refl i{position:absolute;left:30px;top:8px;width:290px;height:70px;border-radius:10px;background:linear-gradient(180deg,rgba(200,199,206,.32),rgba(200,199,206,0))}
 #table{left:-140px;top:1380px;width:820px;height:360px;border-radius:50%;background:radial-gradient(55% 45% at 50% 30%,rgba(150,130,210,.18),rgba(0,0,0,0) 70%)}
 /* the Mac: lid (titanium edge, black bezel, display) and the deck */
 #mac{left:40px;top:1140px;width:460px;height:360px}
@@ -31,7 +33,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #scr{position:absolute;left:12px;top:12px;width:436px;height:290px;border-radius:9px;overflow:hidden;background:radial-gradient(120% 90% at 20% 100%,#4a3a78,#221b3c 55%,#120f1e)}
 #mb{position:absolute;left:0;top:0;width:436px;height:20px;background:rgba(10,9,16,.45)}
 #mb i{position:absolute;top:7px;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
-#deck{position:absolute;left:-20px;top:314px;width:500px;height:22px;border-radius:2px 2px 14px 14px;background:linear-gradient(180deg,#e2e1e7,#b4b3bb 60%,#8f8e97);box-shadow:0 14px 26px -10px #000}
+#deck{position:absolute;left:-20px;top:314px;width:500px;height:22px;border-radius:2px 2px 14px 14px;background:linear-gradient(180deg,#cdccd3,#aeadb5 60%,#8f8e97);box-shadow:0 14px 26px -10px #000}
 #deck::after{content:'';position:absolute;left:200px;top:0;width:100px;height:7px;border-radius:0 0 8px 8px;background:#a4a3ac}
 /* Downloads window (our own, light) */
 #win{position:absolute;left:18px;top:32px;width:292px;height:206px;border-radius:12px;background:var(--win);box-shadow:0 12px 26px -8px rgba(0,0,0,.6)}
@@ -39,7 +41,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #win .tb i{position:absolute;top:13px;width:10px;height:10px;border-radius:50%;background:#b9b7c3}
 #win h5{position:absolute;left:66px;top:7px;font:700 20px/22px var(--f);letter-spacing:-.02em;color:var(--ink)}
 .ch{position:absolute;width:44px;height:54px;z-index:3}
-.ch b{position:absolute;inset:0;border-radius:7px;background:linear-gradient(180deg,#ffffff,#d9d8de);box-shadow:0 0 0 1px rgba(0,0,0,.14),0 3px 6px -2px rgba(0,0,0,.3)}
+.ch b{position:absolute;inset:0;border-radius:7px;background:linear-gradient(180deg,#cfced5,#bab9c1);box-shadow:0 0 0 1px rgba(0,0,0,.14),0 3px 6px -2px rgba(0,0,0,.3)}
 .ch b::before{content:'';position:absolute;right:0;top:0;width:13px;height:13px;border-radius:0 7px 0 4px;background:#bdbcc5}
 .ch s{position:absolute;left:8px;height:4px;border-radius:2px;background:#a9a8b0;text-decoration:none}
 /* the Receipts folder on the desktop */
@@ -49,18 +51,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #fold p{position:absolute;left:-10px;top:68px;width:104px;text-align:center;font:600 20px/1 var(--f);color:var(--txt);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 /* the Skydive bar with its Stop button (bottom of the display) */
 #sky{position:absolute;left:96px;top:246px;width:244px;height:38px;border-radius:19px;background:rgba(14,12,22,.86);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
-#sky p{position:absolute;left:34px;top:9px;font:600 18px/20px var(--f);color:var(--txt);white-space:nowrap}
+#sky p{position:absolute;left:32px;top:8px;font:600 21px/22px var(--f);color:var(--txt);white-space:nowrap}
 #sky .dt{position:absolute;left:15px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
-#stop{position:absolute;right:5px;top:5px;width:72px;height:28px;border-radius:14px;background:#e4e3e9;color:var(--ink);font:700 18px/28px var(--f);text-align:center}
+#stop{position:absolute;right:5px;top:4px;width:74px;height:30px;border-radius:15px;background:#bdbcc4;color:var(--ink);font:700 21px/30px var(--f);text-align:center}
 /* the notification (beat 1 pause) */
 #note{position:absolute;left:150px;top:28px;width:276px;height:64px;border-radius:14px;background:rgba(30,27,42,.94);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 22px -8px #000;z-index:5}
-#note b{position:absolute;left:14px;top:9px;font:700 19px/22px var(--f);color:var(--txt)}
-#note p{position:absolute;left:14px;top:33px;font:500 18px/22px var(--f);color:#d8d5e0;white-space:nowrap}
+#note b{position:absolute;left:14px;top:8px;font:700 21px/23px var(--f);color:var(--txt)}
+#note p{position:absolute;left:14px;top:33px;font:500 21px/23px var(--f);color:#d8d5e0;white-space:nowrap}
 /* the cursors: the AI's own (big, magenta ring + tag) and yours (green) */
 #ai{position:absolute;left:0;top:0;width:30px;height:42px;z-index:8;transform-origin:2px 2px}
 #ai svg{position:absolute;left:0;top:0;width:30px;height:42px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
-#ai .rg{position:absolute;left:-22px;top:-22px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 4px var(--acc),0 0 18px 2px var(--acc)}
-#ai .tg{position:absolute;left:-46px;top:44px;height:26px;padding:0 10px;border-radius:13px;background:var(--acc);color:#1a0f16;font:700 18px/26px var(--f);white-space:nowrap}
+#ai .rg{position:absolute;left:-22px;top:-22px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 4px var(--acc),0 0 10px 1px var(--acc)}
+#ai .tg{position:absolute;left:-46px;top:44px;height:26px;padding:0 10px;border-radius:13px;background:#bb7a9d;color:#1a0f16;font:700 21px/26px var(--f);white-space:nowrap}
 #me{position:absolute;left:0;top:0;width:22px;height:30px;z-index:9}
 #me svg{width:22px;height:30px}
 #dim{position:absolute;inset:0;background:#08070c;opacity:0;z-index:7;pointer-events:none}
@@ -76,20 +78,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #view .vn b{position:absolute;left:10px;top:6px;font:700 18px/20px var(--f);color:var(--txt)}
 #view .vn p{position:absolute;left:10px;top:27px;font:500 18px/20px var(--f);color:#d8d5e0;white-space:nowrap}
 #view .vf{position:absolute;left:262px;top:96px;width:60px;height:46px;border-radius:7px;background:linear-gradient(180deg,#a9c3ee,#7d9fdb)}
-#view .vc{position:absolute;width:30px;height:38px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+#view .vc{position:absolute;width:30px;height:38px;border-radius:5px;background:#c4c3cb;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
 #boxes{position:absolute;left:0;top:0;width:360px;height:192px;overflow:visible}
 /* the two keys (beat 3): caps rise from behind the deck, labels above */
 #keys{left:0;top:1510px;width:540px;height:150px;overflow:hidden;z-index:2}
 .ky{position:absolute;top:50px;width:150px;height:78px}
-.ky b{position:absolute;left:0;top:0;width:150px;height:78px;border-radius:18px;background:linear-gradient(180deg,#eeedf2,#c4c3cb 70%,#a9a8b0);box-shadow:inset 0 1.5px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.16),0 10px 18px -8px #000}
+.ky b{position:absolute;left:0;top:0;width:150px;height:78px;border-radius:18px;background:linear-gradient(180deg,#c3c2ca,#acabb4 70%,#9a99a3);box-shadow:inset 0 1.5px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.16),0 10px 18px -8px #000}
 .ky svg{position:absolute;left:55px;top:17px;width:40px;height:40px}
 .kl{position:absolute;top:1522px;width:240px;text-align:center;font:700 23px/1 var(--f);letter-spacing:-.02em;color:var(--txt);opacity:0;z-index:3}
 /* screen space */
-#hook{left:34px;top:124px;font-weight:800;letter-spacing:-.035em;line-height:1.02;z-index:8}
+#hook{left:34px;top:136px;font-weight:800;letter-spacing:-.035em;line-height:1.02;z-index:8}
 #hook span{display:block;transform-origin:0 80%;font-size:56px}
 #hook .l1{color:var(--txt)}
 #hook .l2{color:var(--acc)}
-#end{left:34px;top:120px;width:470px;z-index:8}
+#end{left:34px;top:134px;width:470px;z-index:8}
 #end b{display:block;font:800 46px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt);opacity:0}
 #end .rw{position:relative;margin-top:12px;width:330px;height:46px;border-radius:14px;background:rgba(29,27,38,.9);box-shadow:0 0 0 1px rgba(255,255,255,.12);opacity:0}
 #end .rw:first-of-type{margin-top:18px}
@@ -97,7 +99,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #end .rw i{position:absolute;right:12px;top:9px;width:50px;height:28px;border-radius:14px;background:#4a4658}
 #end .rw i u{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#f4f3f6}
 #end .src{display:inline-block;margin-top:14px;padding:0 12px;height:30px;border-radius:15px;background:rgba(255,255,255,.08);font:500 18px/30px var(--m);color:#c9c5d3;opacity:0}
-#cap2{left:34px;top:746px;width:440px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#cap2{left:34px;top:736px;width:440px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
@@ -109,7 +111,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <canvas id="pool" class="a" width="270" height="480"></canvas>
 <div id="vp" class="a" data-fit="free">
  <div id="world" class="a" data-fit="free" data-ui>
-  <div id="table" class="a"></div>
+  <div id="table" class="a"></div><div id="refl" class="a"><i></i></div>
   <svg id="lk" class="a" viewBox="0 0 540 1900" aria-hidden="true">
    <defs><linearGradient id="tubeg" x1="0" x2="1"><stop offset="0" stop-color="#2c2940"/><stop offset=".5" stop-color="#3a3652"/><stop offset="1" stop-color="#2c2940"/></linearGradient></defs>
    <rect id="tube" x="232" y="420" width="76" height="730" rx="26" fill="url(#tubeg)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
@@ -139,7 +141,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    <div id="kB" class="ky" style="left:295px"><b></b><svg viewBox="0 0 40 40"><path d="M11 4v27l6.5-6.5 4.8 9.6 4-2-4.8-9.5H31z" fill="#1c1a22"/></svg></div></div>
   <div id="lA" class="kl a" style="left:50px">Screen Recording</div><div id="lB" class="kl a" style="left:250px">Accessibility</div>
   <svg id="th" class="a" viewBox="0 0 540 1900" style="left:0;top:0;width:540px;height:1900px;overflow:visible;pointer-events:none;z-index:4"><path id="thA" d="M170 1560 C150 1420 120 1300 140 1200 C160 1120 252 1170 252 1150" fill="none" stroke="#f4f3f6" stroke-width="4" stroke-linecap="round"/><path id="thB" d="M370 1560 C390 1420 420 1300 400 1200 C380 1120 288 1170 288 1150" fill="none" stroke="#cf6aa3" stroke-width="4" stroke-linecap="round"/>
-   <g id="th0"><rect x="-36" y="-24" width="72" height="48" rx="6" fill="#2a2140" stroke="#f4f3f6" stroke-width="2"/><rect x="-30" y="-17" width="38" height="30" rx="3" fill="#e4e3e9"/><rect x="2" y="-20" width="30" height="10" rx="3" fill="#1e1b2a" stroke="#fff" stroke-opacity=".4"/></g>
+   <g id="th0"><rect x="-36" y="-24" width="72" height="48" rx="6" fill="#2a2140" stroke="#f4f3f6" stroke-width="2"/><rect x="-30" y="-17" width="38" height="30" rx="3" fill="#c8c7ce"/><rect x="2" y="-20" width="30" height="10" rx="3" fill="#1e1b2a" stroke="#fff" stroke-opacity=".4"/></g>
    <g id="tk0"><path d="M-8 -12v24l6-6 4 8 3.5-1.8-4-8H10z" fill="#111016" stroke="#cf6aa3" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
  </div>
 </div>
@@ -2881,14 +2883,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var SET = Object.assign({}, PC.sets ? PC.sets['light-studio-magenta'] : {}, { ground: ['#2b2740', '#16141f', '#08070c'], hero: ['#d6d5db', '#a9a8b0'], surface: ['#cbcacf', '#c2c1c7'],
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Stop ends it. One key lets it see. One key lets it act.";
-  var DUR = 25, AT = [0.2, 3.1, 5.4, 9.7, 15.0, 17.3, 19.3, 21.3], LINES = [7, 5, 11, 14, 7, 3, 5, 5];
+  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor moves. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.";
+  var DUR = 24, AT = [0.2, 3.1, 5.5, 9.9, 15.3, 17.6, 20.0], LINES = [7, 4, 11, 14, 7, 6, 11];
   var V, PH, A = {}, KEYS = [], CH = [], THA = [], TKB = [], BK = [], BX = [];
   var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [372, 150];
   (function(){ var i, e;
     HOME.forEach(function(h, j){ e = document.createElement('div'); e.className = 'ch'; e.innerHTML = '<b></b><s style="top:24px;width:24px"></s><s style="top:32px;width:18px"></s><s style="top:40px;width:22px"></s>';
       $('chips').appendChild(e); CH.push(e); });
-    var g = $('tha'); for (i = 0; i < 8; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', 240); e.setAttribute('width', 24); e.setAttribute('height', 16); e.setAttribute('rx', 3); e.setAttribute('fill', '#e4e3e9'); g.appendChild(e); THA.push(e); }
+    var g = $('tha'); for (i = 0; i < 8; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', 240); e.setAttribute('width', 24); e.setAttribute('height', 16); e.setAttribute('rx', 3); e.setAttribute('fill', '#c8c7ce'); g.appendChild(e); THA.push(e); }
     g = $('tkb'); for (i = 0; i < 5; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', 'M-5 -8v16l4-4 2.8 5.6 2.4-1.2-2.8-5.4H7z'); e.setAttribute('fill', '#cf6aa3'); g.appendChild(e); TKB.push(e); }
     var bx = [[14, 18, 200, 150], [22, 48, 130, 102], [254, 88, 76, 62], [144, 10, 208, 60]];
     bx.forEach(function(r){ e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', r[0]); e.setAttribute('y', r[1]); e.setAttribute('width', r[2]); e.setAttribute('height', r[3]); e.setAttribute('rx', 8);
@@ -2902,7 +2904,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   })();
   function plan(){ var T = TEXT.split(/\s+/), W = [], k = 0; LINES.forEach(function(n, li){ var t = AT[li]; for (var j = 0; j < n; j++, k++) { var w = T[k], d = .2 + w.length * .025; W.push({ w: w.replace(/[^\w']/g, ''), s: t + .15, e: t + .15 + d }); t += d + (/[.,:]$/.test(w) ? .22 : .07); } }); return W; }
   // camera keys (world centre cx, cy, zoom z): the Mac close -> up the link to the panel -> back to the Mac -> the keys -> the Mac -> pulled back under the end card
-  var VPH = [270, 1350, 1.0], VL = [270, 560, 1.0], VKEY = [270, 1440, 1.0], VEND = [270, 1217, .9];
+  var VPH = [270, 1310, 1.0], VL = [270, 560, 1.0], VKEY = [270, 1440, 1.0], VEND = [270, 1217, .9];
   var CUR = [];   // the AI cursor's keyframes: [t, x, y, carried chip or -1]
   function anchors(words){
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(4); KM.reset(DUR);
@@ -2915,9 +2917,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.kin = S[3] - .5; A.ka = at('screen', 2, S[3] + 1.2) - .18; A.ta = at('see', 1, S[3] + 2.2); A.kb = at('accessibility', 1, S[3] + 3) - .18; A.tb = at('click', 1, S[3] + 4);
     A.kout = Math.max(A.tb + .9, S[4] - .7); A.d3 = A.kout + .3;
     A.mv = Math.max(A.d3 + .5, at('mouse', 1, S[4] + .6) - .05); A.fz = A.mv + .25; A.stop = Math.max(A.fz + .9, at('stop', 1, S[5]));
-    A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[7] + 1.2)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
-    KEYS = [[0, [270, 1345, 1.03]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
-      [A.ein, VPH], [A.ein + 1.0, VEND], [DUR, [270, 1217, .93]]];
+    A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[6] + 2.4)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
+    KEYS = [[0, [270, 1306, 1.03]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
+      [A.ein, VPH], [A.ein + 1.0, VEND], [DUR, [270, 1217, .92]]];
     CUR = [[-1.2, 242, 110, 3], [.4, FOLD[0], FOLD[1], 3], [1.0, FOLD[0] - 6, FOLD[1] + 8, -1], [1.9, 122, 110, -1], [2.2, 122, 110, 1], [3.3, FOLD[0], FOLD[1], 1], [3.8, 330, 196, -1],
       [A.d2 - .7, 300, 190, -1], [A.d2, 122, 187, 5], [A.d2 + 1.0, FOLD[0], FOLD[1], 5], [A.d3 - .6, 300, 200, -1], [A.d3, 182, 187, 6], [A.d3 + 2.2, FOLD[0], FOLD[1], 6]];
     // sound plan (kit cues; the studio's call): at most 3 element sounds a second, clacks 0.18 s before the permission names, nothing on the key words
@@ -2944,13 +2946,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i;
     var c = camAt(t); c = [c[0], c[1] + Math.sin(t * .5) * 2, c[2] * (1 + .01 * Math.sin(t * .35))];
+    var me2 = mix(720, 800, cl((c[1] - 600) / 600)).toFixed(0), mk2 = 'linear-gradient(180deg,transparent 0,#000 26px,#000 ' + (me2 - 30) + 'px,transparent ' + me2 + 'px)'; $('vp').style.webkitMaskImage = mk2; $('vp').style.maskImage = mk2;
     $('world').style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 24 - 300).toFixed(1) + 'px,' + (-(c[1] - 900) * .35).toFixed(1) + 'px)';
     // ---- the AI cursor: freezes when your mouse moves, its ring goes grey; fades on Stop ----
     var tc = Math.min(t, A.fz), cu = curAt(tc), ai = $('ai'), gone = P(t, A.stop + .05, A.stop + .55);
-    var ringG = P(t, A.fz, A.fz + .3); ai.querySelector('.rg').style.boxShadow = '0 0 0 4px rgb(' + Math.round(mix(207, 140, ringG)) + ',' + Math.round(mix(106, 136, ringG)) + ',' + Math.round(mix(163, 150, ringG)) + '),0 0 ' + (18 * (1 - ringG)).toFixed(1) + 'px 2px rgba(207,106,163,' + (1 - ringG).toFixed(2) + ')';
+    var ringG = P(t, A.fz, A.fz + .3); ai.querySelector('.rg').style.boxShadow = '0 0 0 4px rgb(' + Math.round(mix(207, 140, ringG)) + ',' + Math.round(mix(106, 136, ringG)) + ',' + Math.round(mix(163, 150, ringG)) + '),0 0 ' + (10 * (1 - ringG)).toFixed(1) + 'px 1px rgba(207,106,163,' + (1 - ringG).toFixed(2) + ')';
     ai.querySelector('.rg').style.transform = 'scale(' + (1 + .06 * Math.sin(t * 5) * (1 - ringG)).toFixed(3) + ')';
-    ai.querySelector('.tg').style.background = ringG > .5 ? '#8c8896' : 'var(--acc)';
+    ai.querySelector('.tg').style.background = ringG > .5 ? '#8c8896' : '#bb7a9d';
     ai.style.transform = 'translate(' + cu[0].toFixed(1) + 'px,' + cu[1].toFixed(1) + 'px) scale(' + (1 - .3 * gone).toFixed(3) + ')'; ai.style.opacity = (1 - gone).toFixed(3);
     // ---- chips: carried by the cursor, dropped into Receipts (shrink in, folder bounces); the frozen one slides home after Stop ----
     var fb = 0;
@@ -3013,7 +3016,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       sw.style.background = 'rgb(' + Math.round(mix(74, 76, tgc)) + ',' + Math.round(mix(70, 196, tgc)) + ',' + Math.round(mix(88, 143, tgc)) + ')'; });
     var so = P(t, A.e2 + .6, A.e2 + .9); $('esrc').style.opacity = so.toFixed(3);
     // ---- live captions ----
-    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(cursor|moving)/i.test(w) ? 'var(--acc)' : /^(stop|ends)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(cursor|moves)/i.test(w) ? 'var(--acc)' : /^(stop|ends)/i.test(w) ? 'var(--fix)' : null; });
   }
   window.__A = A;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
