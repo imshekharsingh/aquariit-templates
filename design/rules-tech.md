@@ -6,6 +6,17 @@
 - AI every 2nd or 3rd day: look at the last 2 Tech reels in captions.json; if neither was an AI story, tonight's is. An AI story shows one concrete thing people use or decide (a new feature, a price, a limit, an outage, what a model can or can't do) with a primary source; no hype, no "AI will change everything", no real people's faces.
 - Every topic still passes the layers format (L4) and the decision test: it helps a buying or usage decision, or explains news people are already talking about.
 
+## L5. News explainer grammar (client "Let's do it", 18 Dec 2026 09:04 IST, on Ref 46; study review/refs/ref-46/motion-read.md, RS-46-1..7)
+Applies to every Tech news reel from the 18 Dec 20:40 IST build. Adds to L4 (layers) and A1-A8; where they differ, the shorter length and larger text win.
+1. **Number-question hook.** For a news topic, frame 0 carries ONE big number or claim with a question ("1 billion free tokens?" form), keyword-to-body size ratio about 3:1, on screen by 0.5 s. The "you did X" hook (design/storyboard-first.md 8) stays the rule when the story is a fault the viewer felt.
+2. **One thing moves at a time.** About 1 element moving at once (Ref 46: 1.0; our 79-aspect: 2.2) and about 15 moves per 10 s (ours 65). Every hold over 1 s keeps ONE live detail acting (a cursor, a line typing, a toggle, a progress fill); never a dead still. The critic counts both with the lab.
+3. **Source pill on every claim card.** A small pill under each card that carries a fact: "Source: <publisher>" (the primary source from the scout). Readable at phone size (>= 30 px at 1080).
+4. **Who / where chips.** When the news is a launch or a limit, one row of chips says who gets it and where (platform, region, age, price), arriving one by one.
+5. **One-line contrast swap.** The core idea is carried by one label that changes state on the same card ("Chatbot: answers" -> "Agent: does the work"), not by a list.
+6. **Two clean colour worlds at most.** A light card world and one deep ground with ONE accent, contrast about 90 % (Ref 46: 92 %, ours 79 %); separated premium colour, no patches (client 16 Dec).
+7. **Follow-card ending (client yes, 18 Dec).** The last 2-3 s may show our channel card with a one-line series promise ("the next AI launch lands here") and a Follow button that presses into Following. No "DM us"; the caption still ends on a one-word-answer question (client 17 Dec).
+Not taken from Ref 46: its 26 px body text (our minimum stays), its 36 s length (A1 holds), hard cuts between scenes (L4: one continuous move), an Instagram-library song, real product screen recordings (rebuild UI in code; a real logo only as design/safety.md allows).
+
 ## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
 Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
 reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
