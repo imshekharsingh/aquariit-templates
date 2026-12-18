@@ -60,4 +60,12 @@ r = await call('PUT', { type: 'bogus', on: true });
 ok('an unknown type is refused', r.s === 400);
 r = await call('GET', null, '/api/push/plan');
 ok("today's plan in words is served", r.s === 200 && Array.isArray(r.j.lines) && r.j.lines.some((l) => l.startsWith('Last call')));
+// 18 Dec 2026 (client): every push is one short line, channel and reel first, then the state; no caption, no instructions
+{ const W = await import('../../src/worker.js'), P = JSON.parse((await import('node:fs')).readFileSync(new URL('../../design/notify-policy.json', import.meta.url), 'utf8'));
+  ok('who: "Web · Anchor flip", "Tech · Azure outage", "Turns Out · Lift buttons"', W.pushWho('showreel-80-anchor-flip', {}) === 'Web · Anchor flip' && W.pushWho('showreel-tech-azure-outage', {}) === 'Tech · Azure outage' && W.pushWho('showreel-c3-lift-buttons', {}) === 'Turns Out · Lift buttons');
+  const pp = W.postPayload('showreel-80-anchor-flip', {}, 'Menu cut off at the edge?');
+  ok('ready: "Web · Anchor flip: ready to post", no body text', pp.title === 'Web · Anchor flip: ready to post' && pp.body === '');
+  ok('every policy title starts with {who}; bodies are empty (logged keeps on time / late)', ['regular', 'test'].every((k) => Object.entries(P[k]).every(([t, l]) => typeof l !== 'object' || !('title' in l) || (/^\{who\}: /.test(l.title) && (l.body === '' || t === 'logged')))));
+  const src = (await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8');
+  ok('draft, look, clip and posted pushes lead with pushWho and carry no body', /pushWho\(r, caps\[r\]\)\}: draft #\$\{n\} waiting`, body: ''/.test(src) && /: looks to pick`, body: ''/.test(src) && /: 5 s clip waiting`, body: ''/.test(src) && /: posted ✓`, body: ''/.test(src)); }
 console.log(bad ? `NOTIFY TEST: ${bad} FAILED` : 'NOTIFY TEST: all passed'); process.exit(bad ? 1 : 0);

@@ -4299,3 +4299,5 @@ Client yes 11:09 IST. From Sat 19 Dec: 09:00 morning audit + reference/design/ma
 
 ## 18 Dec 2026 ~12:15 IST: VFX hero draw (client standing direction, all channels)
 - Client 12:06 IST: "draw the hero objects so that it looks like VFX result without losing the context and viewer focus". Added to design/core.md principle 4 (light-pen trace, fill behind it, specular sweep, settle with contact shadow + bloom; in a FLOW beat landing on a GRASP beat; frame 0 stays finished; context dimmed, never hidden), storyboard-first 11 (`draw` in the Pace row) and kit-upgrades K11 PB.vfxDraw (next after K0; hand-wired until it ships). Client-approved, so not via core-proposals.
+## 18 Dec 2026 ~12:15 IST: push notifications are one short line (client: "always misleading", then "reduce the clutter")
+- Every push title is "<Channel> · <Reel>: <state>" (pushWho/reelShort in src/worker.js): "Web · Anchor flip: draft #5 waiting", ": looks to pick", ": 5 s clip waiting", ": ready to post", ": posted ✓", ": did not post" (body = the reason only). No caption, no instructions, no deadline. design/notify-policy.json uses {who}. notify-test checks it.
