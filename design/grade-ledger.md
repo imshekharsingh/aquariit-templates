@@ -40,5 +40,6 @@ Grade vs what Instagram did with the reel. Source: the "Instagram collect" run l
 | showreel-c3-lift-buttons (Turns Out) | 38/50 (critic r3) | 17 Dec 13:28 | pending (18 Dec 13:28; 1,058 at 16 h) | pending | 37 % | 54 % (18.6 s) | 0 / 0 |
 | showreel-tech-airplane-lock (tech) | 35/50 (critic, draft #1 sent as is by client) | pending | pending | pending | pending | pending (25 s) | pending |
 | showreel-c3-glass-door (Turns Out) | 37/50 (grade sheet 18 Dec, draft #7; SOUND 5 under the floor) | pending | pending | pending | pending | pending | pending |
+| showreel-c3-fuel-arrow (Turns Out) | 42/50 (grade sheet 18 Dec, critic r2 on local 087cec5a, STORY 9 LOOK 8 MOTION 8 SOUND 8 CLARITY 9; 4 finish fixes in draft #1, cloud run 50352672873) | pending | pending | pending | pending | pending (18.6 s) | pending |
 
 18 Dec read: three reels at the same grade (38/50) landed 53, 327 and 1,058. The two 24-25 s reels kept only 21-23 % and lost 69 % in 3 s; the 18.6 s Turns Out reel kept 54 %. Grade still does not predict reach; the opening and length do.
