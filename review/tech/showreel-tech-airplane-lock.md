@@ -49,16 +49,16 @@ PREMIUM: animation 7/10 (t 12.4 s the orb carries the locks from the toggle to t
 - text measured as drawn stays 36 px+ at 1080.
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 118 px at 1080 wide, 2.1x the median word (54 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.22
-- LAB ticks: 0.16 high-band ticks a second against 2.80 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -48 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +10.2 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB keyword jump: largest word 146 px at 1080 wide, 2.3x the median word (62 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.18
+- LAB ticks: 0.20 high-band ticks a second against 2.36 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -7 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +3.4 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 43 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hits +10.2 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 34 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -7 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL c2e59e74 PREFLIGHT RENDER-SIZE-SPREAD 8.5s lower third (y 59%-82%) 11.2% empty on average at render size (at most 9.0% here; Output QA 10 %, CI reads ~1 % higher), worst 75% at 8.5 s; fix: fill y 59-82 % with text or parts, not a bigger plain card
+LOCAL DRAFT: PASS 644e8c42 voice f00e3ed8f674 (showreel-tech-airplane-lock; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T16:25Z, 247 s)
