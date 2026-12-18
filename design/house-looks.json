@@ -1,0 +1,14 @@
+{
+ "_doc": "House looks per channel (client, 18 Dec 2026; design/core.md principle 9). Each channel is refined in these approved looks instead of a new world per reel. A look board offers house looks first plus at most one new candidate that starts from a reference the client rated high; a new look joins this list only on the client's approval. A design/colour-ledger.json line with \"house\": \"<id>\" naming one of its channel's looks skips the 3-reel colour-repeat test (scripts/check.mjs 5d). Fix finish faults in the look and the kit, so they stay fixed for the next reel.",
+ "web": [
+  { "id": "web-onyx-amber", "set": "m1-onyx-amber", "from": "80-anchor-flip (client pick on look board 3 and Good, 17 Dec)", "rated_ref": "Market M1 (dark metal object, one warm glow from inside)" },
+  { "id": "web-night-indigo", "set": "own (79-aspect: hero #2b3a6b on ground #110e1d)", "from": "79-aspect cart-button reel (client Good, 17 Dec)", "rated_ref": "Ref 42 (client 9/10: still camera, one hero zone, glossy hero, warm light on the ground)" }
+ ],
+ "tech": [
+  { "id": "tech-light-studio", "set": "light-studio-magenta (toned)", "from": "tech-siri-limit (client pick C, look board 1, 17 Dec)", "rated_ref": "reference set of 5 Dec (light-ground refs, one magenta accent)" },
+  { "id": "tech-navy-layers", "set": "own (tech-azure-outage: hero #4682cc on ground #151a36)", "from": "tech-azure-outage (client approved, posted 17 Dec)", "rated_ref": "layers format (16 Dec)" }
+ ],
+ "c3": [
+  { "id": "c3-daylight-stone", "set": "own: look B Daylight stone", "from": "c3-lift-buttons and c3-glass-door (client pick, 17 Dec); lift-buttons reached 1,058 at skip 37 %", "rated_ref": "Turns Out look v2 (design/rules-c3.md L2)" }
+ ]
+}

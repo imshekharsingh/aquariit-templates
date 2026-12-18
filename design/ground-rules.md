@@ -1,5 +1,11 @@
 # Ground rules (client, 10 Dec 2026)
 
+**18 Dec 2026 (client: "go with all 5 plans"): design/core.md (12 principles), design/grade-sheet.md (the one score) and design/house-looks.json
+are the stable core, right under these ground rules. Where a rule here or in any rulebook conflicts with the core, read it as the core rules it
+(core.md "Rulings"): frame 0 is finished (not built part by part from 0 s), grading is the grade sheet watched at full speed (not 9/10 side by side
+on every line), colour follows the house looks. Older lists are kept as a library of fault types (rule 0 still holds: nothing is deleted); they
+are not scored point by point. The core changes only at the Monday audit, with our own numbers and the client's yes.**
+
 Why: improvements kept overriding each other (a fix in one round undid an approved point from an earlier round), stills were approved while motion
 and finish were never judged, and the client had to find what we missed. These rules sit above every rulebook, brief and review. A rulebook,
 brief or review note that conflicts with them is changed, not followed.
