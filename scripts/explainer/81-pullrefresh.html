@@ -2870,7 +2870,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
   var back = function(k){ var c = 1.70158 * 1.1; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
   var appear = function(k){ return cl(k / .25, 0, 1); };
-  var TEXT = "You scroll up too far, and the whole page reloads. And the message you were halfway through? Gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.";
+  var TEXT = "You scroll up too far, and the whole page reloads. And the message you were halfway through, gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.";
   var MSG = 'Late! Save me a se', GW = ['Late!', 'Save', 'me', 'a', 'se'], RETYPE = 'Late! S';
   var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#f08a6e', INK = '#f2efe6', BASEL = '120,136,220';
   // the house look web-night-indigo as a K3 colour set (hero #2b3a6b family on ground #110e1d; 79-aspect, client Good 17 Dec)
