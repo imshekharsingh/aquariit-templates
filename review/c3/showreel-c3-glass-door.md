@@ -41,7 +41,7 @@ CLIENT NOTES: 0 of 0 hold
 10. Facts: PASS: Approved Document K s7 (read 17 Dec 2026)
 11. Post data: PASS: captions.json showreel-c3-glass-door, channel c3, postOn 2026-12-18 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 50235577237, 20.6 s, 1080x1920, draft #7 PASS 66b9be9a, client Good 18 Dec 11:18 IST): SOUND GATE: ok -14.0 LUFS, true peak -2.8 dBTP; SOUND DETAIL 18 element sounds, density max 3 in 1 s; OUTPUT QA: PASS (LOOK waived by the client 17 Dec 23:18 IST); keywords glass door stickers / why glass doors have dots / walked into glass door in captions.json
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.8, 0 declared transitions)
