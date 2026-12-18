@@ -16,6 +16,16 @@ on:
         description: web, tech or c3
         required: true
         type: string
+      trial:
+        description: "Trial reel (client, 18 Dec 2026): empty = normal post; MANUAL or SS_PERFORMANCE = shown to non-followers first, off the grid, nothing reported to the app"
+        required: false
+        default: ''
+        type: string
+      first_line:
+        description: "Trial only: replaces the caption's first line (a trial of an old reel needs fresh words)"
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -39,6 +49,8 @@ jobs:
         env:
           REEL: ${{ inputs.reel }}
           CHANNEL: ${{ inputs.channel }}
+          TRIAL: ${{ inputs.trial }}
+          FIRST_LINE: ${{ inputs.first_line }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
