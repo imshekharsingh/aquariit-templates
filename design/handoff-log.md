@@ -4293,3 +4293,6 @@ All dashed guides redrawn: grid = short solid hairlines fading at both ends arou
 
 ## 18 Dec ~11:15 IST: day-ahead timeline (project thread "Move reel builds a day ahead")
 Client yes 11:09 IST. From Sat 19 Dec: 09:00 morning audit + reference/design/market study (fixes live by 10:30; core changes only via core-proposals and the Monday audit), 11:00 builds of tomorrow's web/Tech/Turns Out reels, ~15:00 look samples only for a new look, ~19:00 drafts graded + one round-up, Good / Not yet by 22:00, overnight fix rounds, post 14:00 next day. New project tasks: morning audit 08:53, builds 10:51/10:55/10:59, 19:00 round-up 18:57. The 09:41 audit is off; the 18:47 reference study and 20:10/20:40/21:10 builds go off after their Fri 18 runs. CLAUDE.md, runbook-studio "Day-ahead timeline", ref-study, runbook-daily, kit-upgrades updated.
+
+## 18 Dec ~12:20 IST: look-board draft upload picked the 540x960 check copy
+`find out/fetched -name "<reel>.mp4" | head -1` returned out/draft/<reel>/check/<reel>.mp4 (file order), so the full-size record (bound to the full draft's sha) did not match and the upload refused draft #5 of 80-anchor-flip. Now skips */check/*.

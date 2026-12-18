@@ -57,7 +57,7 @@ jobs:
             set -- $ARG; reel="$1"; run="$2"; n="${3:-}"
             made=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .run_started_at 2>/dev/null || true)
             node scripts/qa/fullsize.mjs fetch "$run" out/fetched
-            f=$(find out/fetched -name "$reel.mp4" | head -1); [ -n "$f" ] || { echo "no $reel.mp4 in run $run" | tee out.txt; exit 1; }
+            f=$(find out/fetched -name "$reel.mp4" -not -path "*/check/*" | head -1); [ -n "$f" ] || { echo "no $reel.mp4 in run $run" | tee out.txt; exit 1; }
             node scripts/draft-upload.mjs --strict ${n:+--n=$n} ${made:+--made=$made} --run="$run" "$reel" "$f" 2>&1 | tee out.txt
           else
             # shellcheck disable=SC2086
