@@ -30,6 +30,7 @@ Draft #2: dark detailed logic board, soft server-hall background with blinking l
 DRAFT #2: #2 (18 Dec 2026, run 50228560003, PASS e959fdf1, in the app)
 DRAFT #2 (18 Dec 2026 ~11:10 IST, app): Not yet ("Why don't we take cleanliness from Ref 46, can we?"); Ref 46 clean pass chosen on the card (~$6-8), post moved to 20:30 IST.
 Draft #3: one mover at a time (dust off, calm hall lights, side data only on the climb), ask drops into the Mac, pill clears before Done, end line ~3 s + Source: Apple Support pill, bigger small text; run 50238679689 PASS b1a41068. Critic (grade sheet, local film of the clean pass): 38/50 NOT READY (climb haze 6.6-7.6 s, end line 2.5 s and small text, both fixed in this run).
+DRAFT #3 (18 Dec 2026): Not yet. CLIENT NOTES: "why does background still look so dull? ... if we work better with the contrast of the background, that will look more visually captivating". Draft #4 = background contrast pass: look C keeps its light titanium Mac, steel rack and story colours; the ground goes deep graphite-indigo with a violet-to-green light pool, the server hall becomes dark soft-focus cabinets with lit top edges and LEDs, side vignette, the Mac gets a soft desk reflection while no caption sits there; gauge panel lifted to #423f4e so the rack separates from the ground.
 CURRENT DRAFT: #3 (18 Dec 2026, run 50238679689, PASS b1a41068, in the app)
 WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorrow 9-11 IST": the picked daylight look is lit by design; the dark-gold LOOK comparison does not apply to it)
 
@@ -59,4 +60,4 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 - look C (client pick): light studio, dark screens, one pause colour (magenta) and one refill colour (green).
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
-PREFLIGHT-ALL: PASS b1a41068 (showreel-tech-siri-limit, 118 s)
+PREFLIGHT-ALL: PASS 932125c7 (showreel-tech-siri-limit, 153 s)

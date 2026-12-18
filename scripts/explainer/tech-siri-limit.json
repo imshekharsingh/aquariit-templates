@@ -64,9 +64,9 @@
   },
   "palette": {
    "ground": [
-    "#cdcbd2",
-    "#c5c3ca",
-    "#b5b3bb"
+    "#2b2740",
+    "#16141f",
+    "#08070c"
    ],
    "product": [
     "#c9c8ce",
@@ -76,13 +76,15 @@
     "#16151b",
     "#121116"
    ],
-   "lead": "#2f9a6e",
+   "lead": "#4cc48f",
    "support": [
-    "#7d9fd0",
+    "#8fb0e6",
+    "#3a2d5c",
+    "#423f4e",
     "#1c1a22",
     "#f1eff4"
    ],
-   "alert": "#a8457a",
+   "alert": "#cf6aa3",
    "ink": "#1c1a22"
   },
   "textclear_ok": [
