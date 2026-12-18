@@ -63,3 +63,11 @@ LOCAL DRAFT: PASS c3211a1b voice 9c5caab2e2ce (showreel-tech-skydive-mac; prefli
 - OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -19 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 10 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## DRAFT REVIEW (critic round 1, 19 Dec 2026, local f080a5c3)
+GRADE: STORY 9, LOOK 7, MOTION 6, SOUND 6, CLARITY 7 = 35/50. CRITIC: NOT READY. Fixed in one round: your cursor 3x with ring + "You" tag and trail; keys and names larger; threads routed round the bezel; tag/notification overlaps; end pops after "act."; lift on the turn; thumbnail lifts from the full screen.
+
+## DRAFT REVIEW (critic confirm round, 19 Dec 2026, local c3211a1b)
+GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 7 = 36/50 (t 12.0/14.6 Mac cropped; t 16.2/23.5 labels covered; t 0-3.2 hook vs voice; sound by meters, not heard); LOCKED: 4 of 4 hold
+FIX (4 items): 1 (11-15 s Mac in frame, names below the base); 2 (15.6-24 s ring and "You" tag clear of Receipts and Stop); 3 (0-3.2 s hook = voice); 4 (hits on 0.4/5.6-6.8/16.3/17.8 s, bed 8-14 dB under, listen by ear)
+CRITIC: NOT READY: 36/50, items 1-4. Stopped at the ~$20 cap; client asked.

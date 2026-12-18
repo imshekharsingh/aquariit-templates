@@ -57,7 +57,9 @@ Critic round 2 (local 087cec5a): READY 42/50 (STORY 9, LOOK 8, MOTION 8, SOUND 8
 CLIENT (18 Dec 23:45 IST, on app draft #1 run 50352672873): "add bit more realism to Turns Out videos, this one doesn't give idea where is it parked unless we start talking about hose. Let's make the better relevant world around it." Card: he chose "Rebuild at eye level" (~$12-15 over the cap OK).
 REBUILD (19 Dec ~00:30 IST): street-level forecourt, same voice and script: canopy soffit with lights, shop window, FUEL price board, pump 4 with display, island kerb with bollards; side-on car in the near lane, the hose drapes over the boot from the far side and hangs short of the near-side fuel door (vermilion gap + ring); gauge beat unchanged; re-park forward-left into the far lane and back behind the pump, nozzle in, display counts up in teal.
 Critic round 3 (local c84450e4): NOT READY 41/50 (STORY 9, LOOK 7, MOTION 8, SOUND 8, CLARITY 9); LOCKED 3 of 4 hold (set-dressing text under 36 px); 7 fixes; the station reads at once, "wrong side" reads mainly from the caption. Applied (local 9a1c5b78): world text 18 px+, nozzle hangs higher (gap ~100 px), face iris after half the rim, re-park stays in view, end car clear of the pump, waiting car noses in on "waiting", pen 22 px. Not done: N14 (9 hits still over where the bed beats; WARN).
-CRITIC: NOT READY (round 3 fixes applied, confirm pending)
+DRAFT REVIEW 4 (critic, 19 Dec, local 9a1c5b78, real voice): GRADE: STORY 9, LOOK 8, MOTION 8, SOUND 8, CLARITY 9 = 42/50; CLIENT NOTES 1 of 1 hold (the forecourt reads at 0.0 s); round-3 fixes 1-6 hold; optional polish: gauge still 1.8 s at 11.3-13.1, waiting car only a sliver at 4.5 s, iris 3 frames at 9.2 s; N14 WARN.
+Critic round 4 (local 9a1c5b78): READY 42/50; LOCKED: 4 of 4 hold
+CRITIC: READY
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 92 px at 1080 wide, 2.0x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -73,3 +75,7 @@ CRITIC: NOT READY (round 3 fixes applied, confirm pending)
 - OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 9a1c5b78 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T18:41Z, 108 s)
+PREFLIGHT-ALL: PASS 9a1c5b78 (showreel-c3-fuel-arrow, 34 s)
+CURRENT DRAFT: #2 (19 Dec 2026, draft run 50364676236, DRAFT: PASS 9a1c5b78, in the app ~00:30 IST; client Good 00:36 IST via the app, read with asks feedback 45)
+DRAFT #2 (19 Dec 2026): Good
+CLIENT NOTES: 0 of 0 hold (draft #2; the realism note came in chat, not as a Not yet, and the street-level rebuild answers it)
