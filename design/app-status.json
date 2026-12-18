@@ -2,14 +2,86 @@
  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
  "updated": "2026-12-18",
  "issues": [
-  { "id": "fullscreen-stop", "sev": "critical", "state": "fixed", "date": "2026-12-18", "title": "A video stopped and left full screen while you watched it", "note": "The app refreshed its lists in the background (every minute, on resume, and after each new app version) and redrew the page under the playing video. Now nothing is redrawn or reloaded while any video plays or is full screen; the refresh waits until you pause." },
-  { "id": "draft-number", "sev": "critical", "state": "fixed", "date": "2026-12-18", "title": "Draft numbers in the app did not match the studio's", "note": "The app numbered drafts itself (1, 2, ...) while the studio counted every attempt, so its draft 3 showed as draft 1. From now on the app shows the studio's own number, when the draft was made (IST) and which one is newest. Drafts already in the app keep their old number but now show the time they were made." },
-  { "id": "no-direct-reach", "sev": "normal", "state": "limit", "date": "2026-12-18", "title": "Studio sessions cannot reach the app directly", "note": "Samples, clips, drafts and answers said in chat go to the app through a GitHub job, so they land a few minutes after a thread says 'sent'. No go-ahead needed." }
+  {
+   "id": "fullscreen-stop",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-18",
+   "title": "A video stopped and left full screen while you watched it",
+   "note": "The app refreshed its lists in the background (every minute, on resume, and after each new app version) and redrew the page under the playing video. Now nothing is redrawn or reloaded while any video plays or is full screen; the refresh waits until you pause."
+  },
+  {
+   "id": "draft-number",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-18",
+   "title": "Draft numbers in the app did not match the studio's",
+   "note": "The app numbered drafts itself (1, 2, ...) while the studio counted every attempt, so its draft 3 showed as draft 1. From now on the app shows the studio's own number, when the draft was made (IST) and which one is newest. Drafts already in the app keep their old number but now show the time they were made."
+  },
+  {
+   "id": "final-vs-draft",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-18",
+   "title": "After the final render the reel still said \"Draft #5\"",
+   "note": "The reel page put the newest draft on top even when the final video was already made. Now, once the final is newer than the last draft, the page leads with \"Final video · posts <day>, <time> IST\" and the final player; the drafts fold below as \"Drafts before the final\", and the reel row and Waiting on you stop asking about them."
+  },
+  {
+   "id": "no-direct-reach",
+   "sev": "normal",
+   "state": "limit",
+   "date": "2026-12-18",
+   "title": "Studio sessions cannot reach the app directly",
+   "note": "Samples, clips, drafts and answers said in chat go to the app through a GitHub job, so they land a few minutes after a thread says 'sent'. No go-ahead needed."
+  }
  ],
  "plan": [
-  { "week": "Week 1 · 17-23 Dec", "state": "doing", "title": "One track per reel", "done": ["Look boards and 5 s clips in the app", "Samples line on every reel row", "Good / Not yet on every draft", "Fresh data on every open (no stale views)", "Tools we tried", "New reel button removed", "Full-screen video no longer stops", "True draft numbers and times"], "next": ["One plain line per stage saying what it is doing or waiting for"] },
-  { "week": "Week 2 · 24-30 Dec", "state": "next", "title": "What improved", "next": ["A 'What improved' panel: each kit upgrade, where it shows up, before and after", "Tools tried shown beside it"] },
-  { "week": "Week 3 · 31 Dec-6 Jan", "state": "next", "title": "Stage cards", "next": ["A card per stage saying what it is expected to do", "Reference vs ours side by side"] },
-  { "week": "Week 4 · 7-16 Jan", "state": "next", "title": "Channel view and to-do list", "next": ["A view per channel", "The prioritised to-do list", "Regular actions, audit view and GitHub numbers"] }
+  {
+   "week": "Week 1 · 17-23 Dec",
+   "state": "doing",
+   "title": "One track per reel",
+   "done": [
+    "Look boards and 5 s clips in the app",
+    "Samples line on every reel row",
+    "Good / Not yet on every draft",
+    "Fresh data on every open (no stale views)",
+    "Tools we tried",
+    "New reel button removed",
+    "Full-screen video no longer stops",
+    "True draft numbers and times",
+    "Final video clearly marked, drafts folded"
+   ],
+   "next": [
+    "One plain line per stage saying what it is doing or waiting for"
+   ]
+  },
+  {
+   "week": "Week 2 · 24-30 Dec",
+   "state": "next",
+   "title": "What improved",
+   "next": [
+    "A 'What improved' panel: each kit upgrade, where it shows up, before and after",
+    "Tools tried shown beside it"
+   ]
+  },
+  {
+   "week": "Week 3 · 31 Dec-6 Jan",
+   "state": "next",
+   "title": "Stage cards",
+   "next": [
+    "A card per stage saying what it is expected to do",
+    "Reference vs ours side by side"
+   ]
+  },
+  {
+   "week": "Week 4 · 7-16 Jan",
+   "state": "next",
+   "title": "Channel view and to-do list",
+   "next": [
+    "A view per channel",
+    "The prioritised to-do list",
+    "Regular actions, audit view and GitHub numbers"
+   ]
+  }
  ]
 }

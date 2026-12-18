@@ -4315,3 +4315,6 @@ Client yes 11:09 IST. From Sat 19 Dec: 09:00 morning audit + reference/design/ma
 
 ## 18 Dec ~13:35 IST: web 80-anchor-flip render #2 (clean guides) PASS, posts 16:00
 Client Good on draft #5 (draft #4 + guides without dashes). Render run 50243368520: OQA LOUD -14.0 LUFS / -3.0 dBTP, OUTPUT QA PASS, issue #3921. Unhidden, postAt 16:00 (14:00 slot held for the re-render, client's card). Look-board draft upload fixed to skip the */check/* copy.
+
+## 18 Dec 2026 ~14:35 IST: app shows FINAL vs draft (client: "Is it still draft or final render now?")
+- finalOf(name): the reel's rendered video (showreels list, uploaded time) is newer than its newest draft. Then the reel page leads with "Final video · posts <day>, <time> IST" (or Posted) above the final player, the drafts fold below as "Drafts before the final (n)" with Play links and times, the reel row says Final, and Waiting on you / Drafts for you drop that draft. A draft newer than the render still leads. Logged in design/app-status.json. Service worker v48.
