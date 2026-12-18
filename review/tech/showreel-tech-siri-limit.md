@@ -20,7 +20,7 @@ TIMING (Voice check run 50085831022, speed 1.0): line | words | alone s
 3 | 8 | 2.86
 4 | 11 | 3.48
 5 | 10 | 3.66
-SCRIPT: TIMED 17 Dec 2026 50 words, 22.7 s, 2.2 w/s overall (2.7 w/s while speaking), speed 0.88, voice.at 0.2 / 4.1 / 5.6 / 9.3 / 13.4 / 16.3 / 18.3 / 20.6, dur 25 s (Voice check 50085831022).
+SCRIPT: TIMED 17 Dec 2026 50 words, 22.7 s, 2.2 w/s overall (2.7 w/s while speaking), speed 0.88, voice.at 0.2 / 3.4 / 5.05 / 8.15 / 11.7 / 14.2 / 16.6 / 18.85, dur 24 s, last line speed 0.85 (Voice check 50085831022; pauses re-planned 18 Dec from draft run 50215454813 sentence times).
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -52,4 +52,4 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 - look C (client pick): light studio, dark screens, one pause colour (magenta) and one refill colour (green).
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
-PREFLIGHT-ALL: PASS c9217ea4 (showreel-tech-siri-limit, 90 s)
+PREFLIGHT-ALL: PASS 92af66fb (showreel-tech-siri-limit, 89 s)

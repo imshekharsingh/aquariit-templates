@@ -2,7 +2,7 @@
  "name": "showreel-tech-siri-limit",
  "seek": "scripts/explainer/tech-siri-limit.html",
  "style": "Tech news in the layers format (L4): the Mac's answer panel paused mid-word, the ask drops into the Mac and climbs one fibre to Apple's servers, a 'daily · per device' tag unfolds into two allowance gauges (Mac, iPhone), the Mac's runs out and a gate shuts, a timer still works on the Mac, midnight refills it, the Mac finishes the answer. One tall world, one camera; look picked on the A/B/C board.",
- "dur": 25,
+ "dur": 24,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -17,13 +17,23 @@
   "gap": 1.0,
   "at": [
    0.2,
-   4.1,
-   5.6,
-   9.3,
-   13.4,
-   16.3,
-   18.3,
-   20.6
+   3.4,
+   5.05,
+   8.15,
+   11.7,
+   14.2,
+   16.6,
+   18.85
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.85
   ]
  },
  "qa": {
@@ -77,9 +87,51 @@
   },
   "textclear_ok": [
    [
-    2.4,
-    4.1,
+    1.6,
+    3.6,
     "the ask capsule lifts out of the paused answer panel and drops into the Mac: a moving capsule crossing the panel on the dive, never resting on the text (storyboard frame 1)"
+   ]
+  ],
+  "flicker_ok": [
+   [
+    1.2,
+    1.5,
+    "declared: the paused pill nudges twice (6 % scale)"
+   ],
+   [
+    2.2,
+    3.6,
+    "declared camera move: the dive from the Siri panel into the logic board die"
+   ],
+   [
+    5.8,
+    8.3,
+    "declared camera move: the climb up the fibre to the rack (sine ease, rack a pale ghost while it sweeps)"
+   ],
+   [
+    8.4,
+    10.1,
+    "declared: the daily per device tag flies onto the rack and unfolds into the two gauges"
+   ],
+   [
+    10.1,
+    12.5,
+    "declared: three small asks each eat one Mac cell (the cell blinks out with a pop), then the last cells drain and the gate shuts"
+   ],
+   [
+    12.8,
+    14.6,
+    "declared camera move: the pull from the rack down the spine to the Mac"
+   ],
+   [
+    15.1,
+    18.3,
+    "declared camera move back up to the rack, the clock flips 00:00, the Mac gauge refills bottom-up and the gate springs open"
+   ],
+   [
+    20.0,
+    23.0,
+    "declared: the ask falls down the fibre, the camera pulls home to the Mac, Done pops with sparks"
    ]
   ]
  },
@@ -115,5 +167,5 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "max_len": 25
+ "max_len": 24
 }
