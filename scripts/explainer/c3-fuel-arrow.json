@@ -21,13 +21,13 @@
  "dur": 19.3,
  "max_len": 21,
  "voice": {
-  "text": "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? It points to your fuel door. Check the arrow first.",
+  "text": "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? That arrow points to your fuel door. Check the arrow first.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
-   3.3,
+   2.9,
    7.3,
    9.9,
    13.1,
