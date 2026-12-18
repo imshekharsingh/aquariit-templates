@@ -3011,7 +3011,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     tip.setAttribute('opacity', (dr > 0 && dr < 1 ? 1 : 0) * sv); tip.style.filter = 'drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #cf9cff)';
     var rowo = P(t, A.draw + .2, A.draw + .5); $('row').style.opacity = rowo.toFixed(3);
     var sw = P(t, A.draw + .45, A.draw + .95); $('row').style.backgroundImage = sw > 0 && sw < 1 ? 'linear-gradient(105deg,transparent ' + (sw * 140 - 30).toFixed(1) + '%,rgba(255,255,255,.16) ' + (sw * 140 - 18).toFixed(1) + '%,transparent ' + (sw * 140 - 6).toFixed(1) + '%)' : 'none';
-    var tg = E.back(P(t, A.tog, A.tog + .25), 2); $('tog').querySelector('i').style.transform = 'translateX(' + (24 * tg).toFixed(1) + 'px)'; $('tog').style.background = t >= A.tog ? 'var(--fix)' : '#4a4658';
+    var tg = E.back(P(t, A.tog, A.tog + .25), 2); $('tog').querySelector('i').style.transform = 'translateX(' + (24 * tg).toFixed(1) + 'px)'; var tk2 = P(t, A.tog, A.tog + .3); $('tog').style.background = 'rgb(' + Math.round(mix(74, 76, tk2)) + ',' + Math.round(mix(70, 196, tk2)) + ',' + Math.round(mix(88, 143, tk2)) + ')';
     $('tog').style.boxShadow = t >= A.tog ? '0 0 ' + (24 * (1 - P(t, A.tog, A.tog + .9)) + 6).toFixed(1) + 'px rgba(76,196,143,.6)' : 'none';
     // ---- beat 4: the unlock panel rises on "unlock", leaves before the lock gets through ----
     var pi = E.back(P(t, A.pin, A.pin + .35), 1.4), po = E.inOut3(P(t, A.go - .1, A.go + .25)), pn = $('pin'); pn.style.opacity = (cl(pi * 2) * (1 - po)).toFixed(3); pn.style.transform = 'translateY(' + ((1 - pi) * 70 + po * 60).toFixed(1) + 'px)';
@@ -3026,7 +3026,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     gr.addColorStop(0, 'rgba(' + Math.round(mix(114, 47, gk2)) + ',' + Math.round(mix(80, 154, gk2)) + ',' + Math.round(mix(192, 110, gk2)) + ',.32)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = gr; pc.fillRect(0, 0, 270, 480);
     // ---- end line: the setting's name and where it is; its toggle flips on "Switch" ----
     var eo = P(t, A.endl, A.endl + .4); $('end').style.opacity = eo.toFixed(3); $('end').style.transform = 'translateY(' + ((1 - E.out3(eo)) * 14).toFixed(1) + 'px)';
-    var et = E.back(P(t, A.etog, A.etog + .25), 2), eb = $('etog'); eb.querySelector('i').style.transform = 'translateX(' + (28 * et).toFixed(1) + 'px)'; eb.style.background = t >= A.etog ? 'var(--fix)' : '#4a4658';
+    var et = E.back(P(t, A.etog, A.etog + .25), 2), eb = $('etog'); eb.querySelector('i').style.transform = 'translateX(' + (28 * et).toFixed(1) + 'px)'; var ek = P(t, A.etog, A.etog + .3); eb.style.background = 'rgb(' + Math.round(mix(74, 76, ek)) + ',' + Math.round(mix(70, 196, ek)) + ',' + Math.round(mix(88, 143, ek)) + ')';
     // ---- live captions ----
     KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(thief|quiet|reach|can't)/i.test(w) ? 'var(--acc)' : /^(switch|turn|unlock|tonight)/i.test(w) ? 'var(--fix)' : null; });
   }
