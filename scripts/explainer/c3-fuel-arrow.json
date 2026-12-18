@@ -1,0 +1,147 @@
+{
+ "name": "showreel-c3-fuel-arrow",
+ "seek": "scripts/explainer/c3-fuel-arrow.html",
+ "engine": "design",
+ "style": "Turns Out fuel arrow, house look c3-daylight-stone. Top-down forecourt, still camera: frame 0 is mid-fault (your car in the left bay, the pump on its right, the hose stretched across the boot stops short of the fuel flap on the far side, a vermilion dashed gap and pencil ring); the waiting car's headlights flash; on the turn a light pen draws the fuel gauge on a stone stage, the tiny arrow by the fuel icon grows teal in a loupe, its light flies to the flap, which pops open on 'door'; the car goes round into the right bay and the nozzle clicks in. No hand or figure drawn. Kit sound score tense -> lift -> resolve.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 19.3,
+ "max_len": 21,
+ "voice": {
+  "text": "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? It points to your fuel door. Check the arrow first.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   3.3,
+   7.3,
+   9.9,
+   13.1,
+   16.3
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    40,
+    240,
+    320,
+    680
+   ],
+   "subject": [
+    40,
+    240,
+    320,
+    680
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "parked"
+   },
+   "after": {
+    "say": "first"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#e9e5dc",
+    "#e0dbd1",
+    "#d2ccc1"
+   ],
+   "product": [
+    "#3a332d",
+    "#2b2621",
+    "#1e1a17"
+   ],
+   "lead": "#1f8a74",
+   "support": [
+    "#fbf7ef",
+    "#f1e6d2",
+    "#a8823c"
+   ],
+   "alert": "#c4452f",
+   "ink": [
+    "#17150F",
+    "#ffffff",
+    "#fbf7ef"
+   ]
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 19.3,
+    "sides": [
+     "bottom"
+    ],
+    "why": "the car waiting behind you: only its bonnet and headlights are in the frame, the rest runs off the bottom edge"
+   },
+   {
+    "from": 12.5,
+    "to": 18.0,
+    "sides": [
+     "top",
+     "bottom"
+    ],
+    "why": "your car drives out of the top of the frame and comes back in from the bottom into the right bay (going round the pump island)"
+   },
+   {
+    "from": 6.5,
+    "to": 15.0,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the stone stage behind the gauge is a soft disc wider than the frame"
+   }
+  ],
+  "textclear_ok": []
+ },
+ "caption": "Parked on the wrong side of the pump again? ⛽ Many cars already tell you which side the fuel door is on.\n\nLook at the fuel gauge: the small arrow next to the fuel-pump icon points to the side of your car with the fuel door. (Not every car has it, so check yours.)\n\nSources: Mazda owner's manual, \"Fuel Gauge\"; Ford 2015 Mustang owner's manual, instrument cluster (read Dec 2026). The cars and the forecourt are a drawn example.\n\nDid you know about the arrow? One word: yes or no 👇 Send this to the friend who always guesses.",
+ "keywords": [
+  "fuel gauge arrow",
+  "which side is the gas tank",
+  "fuel door side arrow",
+  "wrong side of the pump",
+  "gas cap side indicator",
+  "everyday design hidden detail"
+ ],
+ "hashtags": [
+  "#everydaydesign",
+  "#cartips",
+  "#fuelgauge",
+  "#hiddendetails",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://www.mazdausa.com/static/manuals/2025/cx-5/contents/05020806.html",
+   "note": "\"The direction of the arrow indicates that the fuel-filler lid is on the left side of the vehicle.\""
+  },
+  {
+   "url": "https://www.manualowl.com/am/Ford/2015-Mustang/Manual/8177?page=81",
+   "note": "\"The arrow adjacent to the fuel pump symbol indicates on which side of your vehicle the fuel filler door is located.\""
+  }
+ ]
+}
