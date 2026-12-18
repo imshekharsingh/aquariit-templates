@@ -2878,7 +2878,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var NIGHT = { id: 'web-night-indigo', from: 'house look web-night-indigo (79-aspect, client Good 17 Dec; Ref 42 still camera, glossy hero, warm light on the ground)', hue: 226,
     ground: ['#0e0d13', '#0b0a10', '#060509'], lift: '#232848', hero: ['#33447a', '#1f2a52'], rim: '#c9d4ff', spec: '#f0f3ff', ink: '#22180f',
     paper: '#f3e8d2', surface: ['#1b2140', '#131830'], accent: '#5fd6ad', text: '#ecede9', soft: '#8a8fb0', shadow: '#05040a' };
-  var WS = 1.12, st = $('st'), V, A = {}, DUR = 23.8, CW = 0, GX = [];
+  var WS = 1.12, st = $('st'), V, A = {}, DUR = 24.4, CW = 0, GX = [];
   var CX = 70, CY = 190, CWD = 400, CHT = 450;   // the card at rest (css px)
   function rnd(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function measure(){ var c = document.createElement('canvas').getContext('2d'); c.font = "600 24px 'Sora', sans-serif"; var x = 0; GX = [];
@@ -2899,7 +2899,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     A.code = S[3] - .1; A.ty = [A.code - .15]; A.ty.push(Math.max(A.ty[0] + .9, at('overscroll', 1, S[3] + 1.6) - .15)); A.ty.push(A.ty[0] + .3);   // body { and } land with the card; the fix line is typed into the gap on the word
     A.bodyAt = A.ty[0] + .3; A.cont = Math.max(A.ty[1] + .7, at('contain', 1, S[3] + 3.4) - .2); A.land = A.cont + .5; A.lip1 = A.land + .5;
     A.rw = Math.max(A.lip1 + .3, S[4] - .25); A.sw = Math.max(A.rw + .5, at('swipe', 2, S[4] + 1.0) - .3); A.bump = A.sw + .45; A.rel3 = Math.max(A.bump + .25, at('stretches', 1, A.sw + .9) + .1);
-    A.stay = at('stays', 1, A.rel3 + 1.0); A.send = Math.min(DUR - 1.05, A.stay + 1.0); A.dim = S[4] - .3;
+    A.stay = at('stays', 1, A.rel3 + 1.0); A.send = Math.min(DUR - 1.05, A.stay + .9); A.dim = S[4] - .3;
     window.COVER = .45;
     // ---- colour story: coral light while the page breaks, the indigo base light, mint once the lip is on ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });

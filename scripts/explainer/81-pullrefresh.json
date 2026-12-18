@@ -2,7 +2,7 @@
   "name": "showreel-81-pullrefresh",
   "seek": "scripts/explainer/81-pullrefresh.html",
   "style": "Ref 42 grammar, house look web-night-indigo: still camera, one hero spot. A web chat page (trip.chat) is pulled down by a thumb dot; the refresh puck drops in, spins and the page reloads, eating a half-typed message (coral); the lost words stream to the top edge; the puck grabs the next swipe; a code card rises from the page, body traces the page and contain rides to the top edge where it draws a mint lip; the swipe only stretches and the message is sent.",
-  "dur": 23.8,
+  "dur": 24.4,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -161,8 +161,8 @@
         20.57
       ],
       [
-        22.37,
-        22.97
+        22.27,
+        22.87
       ]
     ]
   },
@@ -203,7 +203,7 @@
   },
   "max_len": 25,
   "calm": {
-    "dur": 23.8,
+    "dur": 24.4,
     "beats": [
       [
         0,
@@ -217,7 +217,7 @@
       ],
       [
         14.2,
-        23.8,
+        24.4,
         "one line seals the top edge; the swipe only stretches; sent"
       ]
     ],
@@ -244,11 +244,11 @@
       ],
       [
         18.7,
-        22.3
+        22.2
       ],
       [
-        22.3,
-        23.8,
+        22.2,
+        24.4,
         "rest"
       ]
     ],
@@ -279,8 +279,8 @@
         "the rewind, then the swipe only stretches"
       ],
       [
-        22.37,
-        22.97,
+        22.27,
+        22.87,
         "the message is sent"
       ]
     ]
