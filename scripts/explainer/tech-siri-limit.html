@@ -38,10 +38,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
 #done{position:absolute;left:16px;top:154px;height:40px;padding:0 16px;border-radius:20px;background:var(--fix);font:700 18px/40px var(--f);color:#05140d;white-space:nowrap;opacity:0}
 /* inside the Mac: the logic board and the chip (x-ray layer) */
-#board{left:40px;top:1610px;width:460px;height:250px;border-radius:14px;background:linear-gradient(180deg,var(--surf0),var(--surf1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);opacity:0}
+#board{left:40px;top:1460px;width:460px;height:378px;border-radius:14px;background:linear-gradient(180deg,var(--surf0),var(--surf1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);opacity:0}
 #board .tr{position:absolute;height:2px;background:rgba(255,255,255,.16)}
+#board .cp{position:absolute;border-radius:4px;background:linear-gradient(160deg,#3a3842,#23222a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(0,0,0,.25),0 4px 8px -3px rgba(0,0,0,.5)}
+#btr{position:absolute;left:228px;top:0;width:4px;height:212px;border-radius:2px;background:linear-gradient(0deg,rgba(255,255,255,.55),rgba(255,255,255,.12))}
 #board{background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.035) 23px 24px),linear-gradient(180deg,var(--surf0),var(--surf1)) !important}
-#die{position:absolute;left:150px;top:62px;width:160px;height:130px;border-radius:10px;background:linear-gradient(160deg,var(--steel0),var(--steel1));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.1),0 0 60px -10px var(--rim),0 10px 24px -8px #000}
+#die{position:absolute;left:150px;top:212px;width:160px;height:130px;border-radius:10px;background:linear-gradient(160deg,var(--steel0),var(--steel1));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.1),0 0 60px -10px var(--rim),0 10px 24px -8px #000}
 #die .c{position:absolute;width:30px;height:24px;border-radius:4px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 #slot{position:absolute;left:44px;top:40px;width:72px;height:50px;border-radius:8px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);background:rgba(0,0,0,.25)}
 /* the fibre and the gate */
@@ -53,7 +55,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .u{position:absolute;left:14px;width:292px;height:58px;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .u b{position:absolute;right:14px;top:24px;width:7px;height:7px;border-radius:50%;background:var(--fix);opacity:.3}
 .u s{position:absolute;left:14px;top:20px;width:120px;height:18px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,transparent 3px 7px);text-decoration:none}
-#rlab{left:110px;top:30px;width:320px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.08em;color:var(--soft);white-space:nowrap}
+#rlab{left:110px;top:30px;width:320px;text-align:center;font:500 20px/1 var(--m);letter-spacing:.08em;color:var(--soft);white-space:nowrap}
 #clock{left:178px;top:96px;width:184px;height:46px;border-radius:10px;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:500 30px/46px var(--m);text-align:center;color:var(--acc);letter-spacing:.06em;opacity:0;overflow:hidden}
 #clock span{display:block}
 /* the allowance gauges (one per device) */
@@ -67,6 +69,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .cap i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#191714;margin-right:8px;vertical-align:1px;opacity:.55}
 #tick{position:absolute;right:-12px;top:-12px;width:28px;height:28px;border-radius:50%;background:var(--fix);color:#05140d;font:800 18px/28px var(--f);text-align:center;opacity:0}
 /* near layer: dust motes (parallax 1.4) */
+#far .cab{position:absolute;display:block;width:96px;height:168px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(60,56,72,.07));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 30px -18px rgba(40,34,60,.25)}
+#far .cab em{position:absolute;left:14px;width:6px;height:6px;border-radius:3px;background:#7d9fd0;opacity:.25}
+#far .cab em:nth-child(1){top:22px}#far .cab em:nth-child(2){top:44px}#far .cab em:nth-child(3){top:66px}
 #near{left:0;top:0;width:540px;height:960px;pointer-events:none}
 #near i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--rim);opacity:.18}
 /* screen space */
@@ -80,7 +85,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #cap2 span{display:inline-block;margin-right:.24em}
 #end{left:34px;top:140px;width:430px;opacity:0;z-index:8}
 #end b{display:block;font:800 40px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
-#end small{display:block;margin-top:14px;font:500 19px/1.3 var(--m);color:var(--soft);letter-spacing:.02em}
+#end small{display:block;margin-top:14px;font:500 20px/1.3 var(--m);color:var(--soft);letter-spacing:.02em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.07;mix-blend-mode:normal}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
 /* detail pass (client 17 Dec 22:13 IST on look C: livelier, playful, more detailed objects) */
@@ -103,7 +108,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <canvas id="pool" class="a" width="270" height="480"></canvas>
 <div id="near" class="a"></div>
 <div id="vp" class="a" data-fit="free">
- <div id="far" class="a"></div>
+ <div id="farw" class="a" style="left:0;top:0;width:540px;height:960px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 690px,transparent 722px,transparent 800px,#000 840px);mask-image:linear-gradient(180deg,#000 0,#000 690px,transparent 722px,transparent 800px,#000 840px)"><div id="far" class="a"></div></div>
  <div id="world" class="a" data-fit="free" data-ui>
   <svg id="fib" class="a" viewBox="0 0 540 2000" aria-hidden="true">
    <defs><linearGradient id="fg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
@@ -118,7 +123,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="gate" class="a"><i id="g1" style="left:0"></i><i id="g2" style="left:48px"></i></div>
   <div id="gpan" class="a"><div class="gz" id="gm" style="left:36px"><em>Mac</em></div><div class="gz" id="gi" style="left:142px"><em>iPhone</em></div></div>
   <div id="gtag" class="a">daily · per device</div>
-  <div id="board" class="a"><i class="tr" style="left:20px;top:40px;width:130px"></i><i class="tr" style="left:310px;top:70px;width:130px"></i><i class="tr" style="left:20px;top:200px;width:130px"></i><i class="tr" style="left:310px;top:180px;width:130px"></i>
+  <div id="board" class="a"><i class="tr" style="left:20px;top:190px;width:130px"></i><i class="tr" style="left:310px;top:220px;width:130px"></i><i class="tr" style="left:20px;top:350px;width:130px"></i><i class="tr" style="left:310px;top:330px;width:130px"></i><i class="tr" style="left:150px;top:130px;width:2px;height:82px"></i><i class="tr" style="left:308px;top:130px;width:2px;height:82px"></i><i class="tr" style="left:150px;top:130px;width:80px"></i><i class="tr" style="left:232px;top:150px;width:76px"></i><b class="cp" style="left:28px;top:236px;width:54px;height:40px"></b><b class="cp" style="left:28px;top:292px;width:26px;height:26px"></b><b class="cp" style="left:62px;top:292px;width:26px;height:26px"></b><b class="cp" style="left:374px;top:224px;width:70px;height:48px"></b><b class="cp" style="left:392px;top:286px;width:34px;height:34px"></b><b class="cp" style="left:330px;top:330px;width:22px;height:14px"></b><b class="cp" style="left:360px;top:330px;width:22px;height:14px"></b><b class="cp" style="left:118px;top:330px;width:60px;height:22px"></b><b class="cp" style="left:196px;top:340px;width:148px;height:16px"></b><b class="cp" style="left:28px;top:40px;width:120px;height:70px"></b><b class="cp" style="left:392px;top:40px;width:52px;height:52px"></b><b class="cp" style="left:330px;top:110px;width:22px;height:14px"></b><b class="cp" style="left:360px;top:110px;width:22px;height:14px"></b><i id="btr"></i>
    <div id="die"><i class="c" style="left:14px;top:14px"></i><i class="c" style="left:14px;top:92px"></i><i class="c" style="left:116px;top:14px"></i><i class="c" style="left:116px;top:52px"></i><i class="c" style="left:116px;top:92px"></i><div id="slot"></div></div></div>
   <div id="mac" class="a">
    <div id="lid" data-pc="hero"><div id="scr"><div id="wall"></div><div id="menu"><i style="left:12px;width:10px"></i><i style="left:30px;width:26px"></i><i style="left:62px;width:22px"></i><i style="right:14px;width:30px"></i><i style="right:52px;width:12px"></i></div><div id="notch"></div>
@@ -2880,7 +2885,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
      ['--surf0', s.surface[0]], ['--surf1', s.surface[1]], ['--acc', s.accent], ['--fix', s.fix], ['--txt', s.text], ['--soft', s.soft], ['--steel0', s.steel[0]], ['--steel1', s.steel[1]], ['--cap', s.cap]].forEach(function(q){ r.setProperty(q[0], q[1]); });
     if (LIGHT) { $('cap2').style.textShadow = 'none'; $('askc').style.color = '#fff'; $('timc').style.color = '#fff'; [].forEach.call(document.querySelectorAll('.cap i'), function(i){ i.style.background = '#fff'; });
       $('scr').style.background = '#121116'; $('wall').style.background = 'linear-gradient(150deg,#1f1d26,#121116)'; $('pan').style.background = 'rgba(32,30,40,.96)'; $('pan').style.boxShadow = '0 0 0 1px rgba(255,255,255,.08),0 16px 34px -12px #000'; $('pan').style.boxShadow = '0 0 0 1px rgba(28,26,34,.1),0 16px 34px -12px rgba(42,36,64,.35)';
-      $('ans').style.color = '#f1eff4'; $('rlab').style.color = '#4c4a54'; $('gpan').style.background = '#16151b'; $('gpan').style.boxShadow = '0 0 0 1px rgba(28,26,34,.1),0 22px 40px -14px rgba(42,36,64,.35)'; $('clock').style.background = '#1c1a22';
+      $('ans').style.color = '#f1eff4'; $('board').style.setProperty('background-image','repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.03) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.02) 23px 24px),linear-gradient(170deg,#2b2a32,#1d1c22)','important'); $('board').style.boxShadow = '0 0 0 1px rgba(255,255,255,.06),0 30px 60px -20px rgba(30,26,44,.55)'; $('rlab').style.color = '#4c4a54'; $('gpan').style.background = '#16151b'; $('gpan').style.boxShadow = '0 0 0 1px rgba(28,26,34,.1),0 22px 40px -14px rgba(42,36,64,.35)'; $('clock').style.background = '#1c1a22';
       $('gtag').style.background = '#1c1a22'; $('gtag').style.color = '#fff'; $('far').style.background = 'repeating-linear-gradient(90deg,transparent 0 118px,rgba(28,26,34,.04) 118px 120px)'; $('pill').style.background = 'rgba(178,58,121,.14)'; $('pill').style.color = '#d98bb0'; $('pill').style.boxShadow = 'inset 0 0 0 1.5px #c27399'; [].forEach.call(document.querySelectorAll('.gz em'), function(e){ e.style.color = '#f1eff4'; }); } })();
   // CHANGE: TEXT = the config's voice.text, word for word.
   var TEXT = "You asked Siri on your Mac, and it just paused. It's not broken. Big asks leave your Mac for Apple's servers. Now each device gets a daily allowance there. Use it up, and big asks wait. A timer still works. It refills around midnight. And your iPhone has its own.";
@@ -2891,6 +2896,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var r = $('rack'), i, e; for (i = 0; i < 7; i++) { e = document.createElement('div'); e.className = 'u'; e.style.top = (14 + i * 64) + 'px'; e.innerHTML = '<s></s><em><i></i><i></i><i></i><i></i></em><b></b>'; r.appendChild(e); U.push(e.querySelector('b')); }
     [['gm', GM], ['gi', GI]].forEach(function(q){ for (var k = 0; k < 10; k++) { var c = document.createElement('i'); c.style.top = (232 - 19 - k * 23.6).toFixed(1) + 'px'; $(q[0]).appendChild(c); q[1].push(c); } });
     var g = $('pulses'); for (i = 0; i < 9; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', 267); e.setAttribute('width', 6); e.setAttribute('height', 26); e.setAttribute('rx', 3); e.setAttribute('fill', 'var(--rim)'); g.appendChild(e); PU.push(e); }
+    // the server hall far behind the world: soft cabinets in depth with blinking LEDs (parallax .6), so no frame is bare ground
+    var fr = $('far'), HL = []; for (i = 0; i < 9 * 12; i++) { var cx = (i % 9) * 150 + 20 + ((i / 9 | 0) % 2) * 75, cy = (i / 9 | 0) * 205 + 10; e = document.createElement('u'); e.className = 'cab'; e.style.left = cx + 'px'; e.style.top = cy + 'px';
+      e.innerHTML = '<em></em><em></em><em></em>'; fr.appendChild(e); HL.push(e); }
+    window.__HL = HL;
     var sg = $('side'); for (i = 0; i < 10; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', i % 2 ? 441.5 : 93.5); e.setAttribute('width', 5); e.setAttribute('height', 20); e.setAttribute('rx', 2.5); e.setAttribute('fill', i % 2 ? 'var(--fix)' : 'var(--rim)'); sg.appendChild(e); SIDE.push(e); }
     for (i = 0; i < 22; i++) { e = document.createElement('i'); var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000; e.dataset.x = (s * 540).toFixed(1); e.dataset.y = (s2 * 2400 - 300).toFixed(1); e.dataset.s = (1.5 + (i % 3)).toString(); $('near').appendChild(e); MOTES.push(e); }
     ['summarize email', 'rewrite note', 'make an image'].forEach(function(l, j){ var m = document.createElement('div'); m.className = 'mini'; m.innerHTML = '<i></i>' + l; $('minis').appendChild(m); MINI.push(m); });
@@ -2901,7 +2910,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // planned voice timing until the real voice arrives (setVoice): words spread inside each line at ~2.6 w/s
   function plan(){ var T = TEXT.split(/\s+/), W = [], k = 0; LINES.forEach(function(n, li){ var t = AT[li]; for (var j = 0; j < n; j++, k++) { var w = T[k], d = .2 + w.length * .025; W.push({ w: w.replace(/[^\w']/g, ''), s: t + .15, e: t + .15 + d }); t += d + (/[.,]$/.test(w) ? .22 : .07); } }); return W; }
   // camera keys (world centre cx, cy, zoom z): Mac panel -> chip -> up the fibre -> rack -> wide spine -> rack -> Mac
-  var VM = [270, 1390, 1.16], VC = [270, 1690, 1.32], VR = [270, 425, 1.1], VW = [270, 1370, 1.0], VG = [270, 420, 1.18];
+  var VM = [270, 1390, 1.16], VC = [270, 1705, 1.36], VR = [270, 425, 1.1], VW = [270, 1395, 1.0], VG = [270, 420, 1.18];
   var KEYS = [];
   function anchors(words){
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(6); KM.reset(DUR);
@@ -2911,9 +2920,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.track = A.up + .15; A.rack = Math.max(A.track + 1.9, S[3] - .2); A.tag = S[3] + .35; A.unfold = A.tag + .7;
     A.drain = at('Use', 1, S[4]) - .05; A.gate = A.drain + .95; A.wideIn = A.gate + .55; A.timT = at('timer', 1, A.wideIn + 1.1) + .1; A.wideOut = Math.max(A.timT + .9, S[6] - 1.2);
     A.clock = A.wideOut - .2; A.flip = at('refills', 1, S[6] + .2) - .1; A.refill = A.flip + .25; A.open = A.refill + 1.0; A.own = at('own', 1, S[6] + 3) - .05;
-    A.fall = Math.max(A.own + .3, A.open + .6); A.back = A.fall + .15; A.home = A.back + 1.4; A.done = A.home + .2; A.end = Math.min(DUR - 1.6, A.done + .5);
+    A.fall = Math.max(A.own + .3, A.open + .6); A.back = A.fall + .15; A.home = A.back + 1.4; A.done = A.home + .2; A.end = Math.min(DUR - 1.6, A.home - .1);
     MT = [A.unfold + .75, A.unfold + 1.45, A.unfold + 2.15];
-    KEYS = [[0, [270, 1390, 1.2]], [A.dive, VM], [A.dive + .95, VC], [A.track, VC], [A.track + 1.9, VR], [A.unfold + .6, VR], [A.drain - .2, VG], [A.wideIn, VG], [A.wideIn + 1.4, VW], [A.wideOut, VW], [A.wideOut + 1.4, VR], [A.back, VR], [A.home, VM], [DUR, [270, 1440, 1.2]]];
+    KEYS = [[0, [270, 1390, 1.2]], [A.dive, VM], [A.dive + .95, VC], [A.track, VC], [A.track + 1.9, VR], [A.unfold + .6, VR], [A.drain - .2, VG], [A.wideIn, VG], [A.wideIn + 1.1, VW], [A.wideOut, VW], [A.wideOut + 1.0, VR], [A.back, VR], [A.home, VM], [DUR, [270, 1440, 1.2]]];
     // sound plan (kit sound cues; sound is the studio's call, judged by the ear later)
     KM.cue({ t: 0, k: 'hit', g: .35, p: -.4 }); KM.cue({ t: 1.3, k: 'tick', g: .16, p: -2 }); KM.cue({ t: 2.6, k: 'tick', g: .16, p: -3 }); KM.cue({ t: .25, k: 'pop', g: .22, p: -2 });
     KM.cue({ t: A.dive, k: 'whoosh', d: .9, g: .32 }); KM.cue({ t: A.timOut, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.bump, k: 'hit', g: .22, p: -.8 });
@@ -2938,6 +2947,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var c = camAt(t), drift = 1 + .012 * Math.sin(t * .35); c = [c[0], c[1] + Math.sin(t * .5) * 2, c[2] * drift];
     $('world').style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (-(c[0] - 270) * .6).toFixed(1) + 'px,' + (-(c[1] - 900) * .6 * c[2] * .5).toFixed(1) + 'px)';
+    var ok = P(t, A.flip, A.flip + 1.2); (window.__HL || []).forEach(function(h, j){ var ems = h.children; for (var q = 0; q < 3; q++) { var ph = Math.sin(t * (1.3 + (j * 7 + q * 3) % 5 * .37) + j * 2.1 + q); var em = ems[q]; em.style.opacity = (ph > .35 ? .75 : .18).toFixed(2); em.style.background = (j + q) % 7 === 0 ? (ok > .5 ? '#2f9a6e' : '#a8457a') : (q === 1 && ok > .5 && j % 3 === 0 ? '#2f9a6e' : '#7d9fd0'); } });
     MOTES.forEach(function(m, j){ var s = +m.dataset.s, y = ((+m.dataset.y - c[1] * 1.4 * .5 + t * 6 * (1 + j % 3)) % 1100 + 1100) % 1100 - 70, x = +m.dataset.x + Math.sin(t * .6 + j) * 8; m.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s + ')'; });
     // ---- beat 1: the panel has stopped mid-word; the pill is already half up at 0.0 and lands at .25 s ----
     var typed = ANS.length, back = t >= A.home - .3, fin = P(t, A.home - .2, A.done - .1);
@@ -2954,8 +2964,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (i = 0; i < hs.length; i++) { var hp = i < 3 ? 1 : E.back(P(t, .0, .3), 2.2); hs[i].style.transform = 'translateY(' + ((1 - hk) * -18).toFixed(1) + 'px) scale(' + (i === 3 ? mix(1.12, 1, hp) : 1).toFixed(3) + ')'; }
     $('hook').style.opacity = hk.toFixed(3);
     // ---- the Mac goes x-ray on the dive (layers), and solid again on the way home ----
-    var xr = P(t, A.dive + .1, A.dive + .6) * (1 - P(t, A.back + .3, A.home - .1));
-    var wv = P(t, A.wideIn - .25, A.wideIn + .05) * (1 - P(t, A.wideOut + .05, A.wideOut + .4)); var mo = 1 - xr * (1 - wv); $('mac').style.opacity = mo.toFixed(3); $('board').style.opacity = (cl(xr * 1.25) * (1 - wv)).toFixed(3);
+    var xr = P(t, A.dive + .05, A.dive + .4) * (1 - P(t, A.back + .05, A.back + .5));   // quick hand-overs: the panel is gone before the die is up, the die is gone before the Mac is back
+    var wv = P(t, A.wideIn - .25, A.wideIn + .05) * (1 - P(t, A.wideOut + .05, A.wideOut + .4)); var mo = 1 - xr * (1 - wv); $('mac').style.opacity = mo.toFixed(3); $('board').style.opacity = (P(t, A.dive + .3, A.dive + .65) * (1 - P(t, A.up + .1, A.up + .6)) * (1 - wv)).toFixed(3);   // the board leaves as the ask climbs (never under the caption)
     // ---- the travellers: "plan Saturday" lifts off the panel, drops in, bumps the chip slot, climbs the fibre, waits at the gate, falls home ----
     var ax = 270, ay = 1440, as = 1, ao = 0;
     var lf = E.inOut3(P(t, A.lift, A.dive)), dv = E.inOut3(P(t, A.dive, A.dive + .9)), bp = P(t, A.bump - .35, A.bump), rc = P(t, A.bump, A.bump + .45), up = E.inOut3(P(t, A.up, A.track + 1.85));
@@ -2993,7 +3003,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cy0 = c[1] + (690 - 480) / c[2], cy1 = c[1] + (850 - 480) / c[2]; $('capr').setAttribute('y', cy0.toFixed(1)); $('capr').setAttribute('height', (cy1 - cy0).toFixed(1));
     // the rack fades up as the camera climbs to it (no flat block arriving at the top edge)
     // the rack fades up by how far its foot has come into the frame (no flat block sweeping in at the top edge)
-    var rkB = 480 + (540 - c[1]) * c[2]; var rkO = t < A.track ? 0 : .35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.track + 1.7, A.track + 2.4)); if (t > A.wideIn && t < A.wideOut + 2) rkO = Math.max(.35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.wideOut + 1.2, A.wideOut + 1.9)), 1 - P(t, A.wideIn, A.wideIn + .8)); $('rack').style.opacity = rkO.toFixed(3);   // a pale ghost while the camera sweeps, solid once it settles   // a pale ghost while the camera climbs, solid once it settles
+    var rkB = 480 + (540 - c[1]) * c[2]; var rkO = t < A.track ? 0 : .35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.track + 1.7, A.track + 2.4)); if (t > A.wideIn && t < A.wideOut + 2) rkO = Math.max(.35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.wideOut + .8, A.wideOut + 1.4)), 1 - P(t, A.wideIn, A.wideIn + .8)); $('rack').style.opacity = rkO.toFixed(3);   // a pale ghost while the camera sweeps, solid once it settles   // a pale ghost while the camera climbs, solid once it settles
     $('sideg').setAttribute('opacity', (1 - P(t, A.end - .7, A.end - .1)).toFixed(3));   // side lines leave before the end line lands
     SIDE.forEach(function(p, j){ var y = 2000 - ((t * 300 * (1 + (j % 3) * .2) + j * 197) % 1540); p.setAttribute('y', y.toFixed(1)); p.setAttribute('opacity', (LIGHT ? .7 : .45).toFixed(2)); });
     // ---- the rack: LED life; the release tag flies in and unfolds into the gauges ----
@@ -3022,7 +3032,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- the light: one pool under what the voice names (K1 / K3 roles), drawn at quarter size ----
     var tgt = [c[0], c[1] - 60], sp = w2s(c, tgt[0], tgt[1]);   // the light pool rides with the camera (no jump between beats)
     var pc = $('pool').getContext('2d'); pc.clearRect(0, 0, 270, 480); var gr = pc.createRadialGradient(sp[0] / 2, sp[1] / 2, 0, sp[0] / 2, sp[1] / 2, 170);
-    gr.addColorStop(0, LIGHT ? 'rgba(194,24,122,.07)' : 'rgba(' + parseInt(SET.lift.slice(1, 3), 16) + ',' + parseInt(SET.lift.slice(3, 5), 16) + ',' + parseInt(SET.lift.slice(5, 7), 16) + ',.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = gr; pc.fillRect(0, 0, 270, 480);
+    gr.addColorStop(0, LIGHT ? (t > A.flip ? 'rgba(' + Math.round(mix(194, 47, P(t, A.flip, A.flip + 1.2))) + ',' + Math.round(mix(24, 154, P(t, A.flip, A.flip + 1.2))) + ',' + Math.round(mix(122, 110, P(t, A.flip, A.flip + 1.2))) + ',.13)' : 'rgba(194,24,122,.11)') : 'rgba(' + parseInt(SET.lift.slice(1, 3), 16) + ',' + parseInt(SET.lift.slice(3, 5), 16) + ',' + parseInt(SET.lift.slice(5, 7), 16) + ',.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = gr; pc.fillRect(0, 0, 270, 480);
     $('pool').style.width = '540px'; $('pool').style.height = '960px';
     $('grain').style.width = '540px'; $('grain').style.height = '960px'; $('grain').style.opacity = LIGHT ? .035 : .06;
     // ---- end card: the send-worthy line while the Mac finishes ----
@@ -3030,7 +3040,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- subtitles ----
     KM.subs($('cap2'), t, V, PH, 4, Math.min(DUR - .2, V.end + .9, A.fall + .05), function(w){ return /^(paused|allowance|wait|midnight)/i.test(w) ? 'var(--acc)' : /^(refills|works|own)/i.test(w) ? 'var(--fix)' : null; });
     // the caption steps out while the camera pulls down to the Mac (the Mac rises through the caption band), back for the next line
-    var capOff = Math.min(P(t, A.wideIn - .05, A.wideIn + .2), 1 - P(t, A.s[5] - .25, A.s[5] - .05)); if (capOff > 0) $('cap2').style.opacity = ((parseFloat($('cap2').style.opacity) || 1) * (1 - capOff)).toFixed(3);
+    var capOff = Math.min(P(t, A.wideIn - .05, A.wideIn + .2), 1 - P(t, Math.max(A.s[5] - .25, A.wideIn + 1.0), Math.max(A.s[5] - .05, A.wideIn + 1.2))); if (capOff > 0) $('cap2').style.opacity = ((parseFloat($('cap2').style.opacity) || 1) * (1 - capOff)).toFixed(3);
   }
   window.__A = A;   // anchor times, read by local checks
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
