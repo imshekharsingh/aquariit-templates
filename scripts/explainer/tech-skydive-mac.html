@@ -2979,7 +2979,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('sky').querySelector('.dt').style.background = t >= A.stop + .15 ? 'var(--fix)' : t >= A.fz ? '#8c8896' : 'var(--acc)';
     $('sky').querySelector('.dt').style.opacity = (t < A.fz ? .6 + .4 * Math.sin(t * 6) : 1).toFixed(3);
     // ---- the hook: up from 0.0, last line slams in, leaves on the rise ----
-    var hk = 1 - E.inOut3(P(t, A.rise - .2, A.rise + .25)); $('hook').style.opacity = hk.toFixed(3); $('hook').style.transform = 'translateY(' + ((1 - hk) * -18).toFixed(1) + 'px)';
+    var hk = 1 - E.inOut3(P(t, A.rise - .5, A.rise - .1)); $('hook').style.opacity = hk.toFixed(3); $('hook').style.transform = 'translateY(' + ((1 - hk) * -18).toFixed(1) + 'px)';
     $('hook').querySelector('.l2').style.transform = 'scale(' + mix(1.12, 1, E.back(P(t, 0, .3), 2.2)).toFixed(3) + ')';
     // ---- the special thumbnail: a frame of the screen (with the notification) lifts off and climbs into the panel ----
     var tk = E.inOut3(P(t, A.rise - .15, A.rise + 1.05)), tho = P(t, A.rise - .25, A.rise - .05) * (1 - P(t, A.rise + 1.05, A.rise + 1.3));
