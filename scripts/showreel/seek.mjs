@@ -33,7 +33,9 @@ if (R.vignette && !LITE) vf.push('vignette=angle=PI/12');
 // capture.noGpu (opt-in per config, 11 Dec 2026; web 65-lazy-v3): CI's Chromium on SwiftShader showed uncleared GPU memory (old frames) in parts of the
 // frame; with no GPU the page is composited in software. Off by default: other reels launch as before (WebGL scenes need the GPU path).
 const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });   // software WebGL for shader scenes
-const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : 1080) / W })).newPage();
+// --check (local draft step, 18 Dec 2026; scripts/draft.mjs --local): the draft at 540x960, the size every draft check reads, drawn natively (a 1080 frame costs ~4x)
+const CHECK = DRAFT && process.argv.includes('--check');
+const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : CHECK ? 540 : 1080) / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
 if (process.env.VOICE_WORDS) {   // narrated reels: the scene times its beats and captions to the real voice (scripts/showreel/voice.py)

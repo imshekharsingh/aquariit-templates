@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// LOCAL DRAFT (18 Dec 2026; client yes on "run the automatic checks locally first, so cloud runs never fail on them", on condition that results stay the same
+// or better). Mandatory before every Draft workflow dispatch for reels posting from LOCAL_FROM (scripts/local-gate.mjs refuses the cloud run otherwise).
+// From 14 to 18 Dec, 28 of 60 cloud Drafts (about 16 min each) failed a gate a session can run: PACE 9, FLICKER 7, BLACKBG 3, POP 2, N4/N5, N14, ENDING,
+// FILL, HARMONY. This runs the same gates here, in about 4-6 min, with the REAL voice:
+//   node scripts/draft-local.mjs <reel name | config> [--run <Draft run id>] [--write] [--no-dispatch]
+// 1. VOICE PACK (scripts/voice-pack.mjs): the narration, Kokoro's word times and the recogniser's words for the config's current voice-hash: from the cache,
+//    the last Draft run of this reel (every cloud Draft ships its pack), else a voice-only cloud run (about 4-6 min, no frames). A script change costs one
+//    voice-only run instead of a failed 16-min Draft.
+// 2. PREFLIGHT-ALL with that voice (scripts/preflight-all.mjs: preview + Output QA, TEXT CLEAR, REVIEW LINT, RENDER SIZE, TEXT SIZE, EDGE STACK).
+// 3. DRAFT CHECKS (scripts/draft.mjs --local): the reel at 540x960 (the size the checks read) and 30 fps in 3 parallel parts, the real voice, the kit sound
+//    and the mixer, Output QA (PACE, ENDING, FLICKER, POP, BLACKBG, FILL, HARMONY, ...), LAB N5/N14, N4, LOOKKIT, MOTION, TEXT FIT, SOUND lines.
+// 4. One line "LOCAL DRAFT: PASS|FAIL <fingerprint> ..." (--write puts it in review/<channel>/<name>.md, replacing the last one). The cloud Draft stays the gate
+//    of record (full size, its own voice and recogniser on the final mix); this step only makes sure it is not spent on a known failure.
+import { spawn, spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
+import { getPack } from './voice-pack.mjs';
+
+const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
+if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: node scripts/draft-local.mjs <reel name | config> [--run <Draft run id>] [--write] [--no-dispatch]'); process.exit(2); }
+process.chdir(root);
+const T0 = Date.now(), r = resolveReel(argv[0]), { name, cfgPath, kind } = r, log = (s) => console.log(s);
+if (kind !== 'web' && kind !== 'c3') { log(`LOCAL DRAFT: ${name} is a ${kind} reel: the Draft workflow covers seek scenes only, nothing to run`); process.exit(0); }
+const run = (cmd, args, env = {}) => new Promise((ok) => { const p = spawn(cmd, args, { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '';
+  p.stdout.on('data', (d) => { out += d; process.stdout.write(d); }); p.stderr.on('data', (d) => { out += d; process.stderr.write(d); }); p.on('close', (c) => ok({ code: c, out })); });
+const last = (out, re) => (out.split('\n').filter((l) => re.test(l)).pop() || '').trim();
+
+// the tools the cloud Draft installs (scripts/qa/tools.sh, the Draft workflow's sound samples), once per container
+const sh = (c) => spawnSync('bash', ['-c', c], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+if (sh('python3 -c "import numpy, scipy, PIL"').status) { log('setup: pip install scipy numpy Pillow'); sh('python3 -m pip install --quiet scipy==1.14.1 numpy Pillow'); }
+if (sh('command -v tesseract').status) { log('setup: apt-get install tesseract-ocr (NUMBERS, SYNC, EDGES)'); sh('(sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-eng) >/dev/null 2>&1'); }
+const SFX = join(homedir(), '.cache/cc0-sounds'); if (!existsSync(join(SFX, 'SOURCE.txt'))) { log('setup: recorded sound samples (scripts/sound/fetch-samples.sh)'); sh(`bash scripts/sound/fetch-samples.sh '${SFX}'`); }
+if (existsSync(join(SFX, 'SOURCE.txt'))) process.env.SFX_SAMPLES = SFX;
+
+let pack;
+try { pack = await getPack(argv[0], { run: at('--run'), dispatch: !argv.includes('--no-dispatch'), log }); }
+catch (e) { log(`LOCAL DRAFT: FAIL ${reelHash(r)} VOICE PACK - ${e.message}`); process.exit(1); }
+log(pack.dir ? `VOICE PACK: ${pack.hash} (${pack.note})` : `VOICE PACK: ${pack.note}`);
+const voiceArgs = pack.dir ? ['--voice', join(pack.dir, 'narration.wav'), '--words', join(pack.dir, 'words.json'), '--heard', join(pack.dir, 'heard.json')] : [];
+
+const pf = await run('node', ['scripts/preflight-all.mjs', cfgPath, ...(pack.dir ? ['--voice', join(pack.dir, 'narration.wav')] : []), ...(argv.includes('--write') ? ['--write'] : [])]);
+const pfLine = last(pf.out, /^PREFLIGHT-ALL: /);
+const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
+const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), drOk = /^LOCAL DRAFT: PASS/.test(drLine);
+const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
+  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
+log(''); log(verdict);
+if (argv.includes('--write')) {
+  let ch = kind; try { ch = (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || {}).channel || kind; } catch { /* no entry yet */ }
+  const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });
+  const txt = existsSync(rf) ? readFileSync(rf, 'utf8') : '';
+  writeFileSync(rf, /^LOCAL DRAFT: .*$/m.test(txt) ? txt.replace(/^LOCAL DRAFT: .*$/m, verdict) : txt.replace(/\n*$/, '\n\n') + verdict + '\n');
+  log(`written to review/${ch}/${name}.md`);
+}
+process.exit(pfOk && drOk ? 0 : 1);

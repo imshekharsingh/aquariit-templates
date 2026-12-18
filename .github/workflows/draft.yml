@@ -7,7 +7,10 @@ name: Draft
 # again (about 6-8 minutes of which the voice install is most). When it is green, download the artifact into the reel's branch:
 #   gh run download <run id> -n draft     (puts review/<channel>/<name>.draft.md in the checkout; commit it with the reel)
 # reel_ref (optional): test an older version of the reel (its config and scene are taken from that commit, everything else from this branch).
-run-name: "Draft · ${{ inputs.config }}"
+# LOCAL DRAFT (18 Dec 2026, client yes): reels posting from 20 Dec 2026 are refused in seconds without "LOCAL DRAFT: PASS <fingerprint>" in their review file
+# (node scripts/draft-local.mjs <reel> --write; scripts/local-gate.mjs). Every run prints its VOICE PACK (narration, word times, the recogniser's words) in the
+# log for the next local draft. voice_only=yes: only the voice pack for voice_cfg (scripts/voice-pack.mjs get dispatches it), about 4-6 min, no frames.
+run-name: "${{ inputs.voice_only == 'yes' && format('Voice · {0} · {1}', inputs.config, inputs.voice_key) || format('Draft · {0}', inputs.config) }}"
 on:
   workflow_dispatch:
     inputs:
@@ -18,12 +21,58 @@ on:
         description: Optional commit, to draft an OLDER version of the reel's config and scene (a test of the gate); empty = this branch
         required: false
         default: ''
+      voice_only:
+        description: "yes = only make the voice pack (scripts/voice-pack.mjs get dispatches this)"
+        required: false
+        default: ''
+      voice_cfg:
+        description: 'With voice_only: {"name", "voice", "say"} of the config (JSON)'
+        required: false
+        default: ''
+      voice_key:
+        description: With voice_only, the voice-hash the session expects (shown in the run name)
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
+  voice:
+    if: inputs.voice_only == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Voice model and recogniser
+        run: |
+          timeout 180 sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng || echo 'apt: using what is there'
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile==0.12.1 preshed==3.0.13 cymem==2.0.13 murmurhash==1.0.15 srsly==2.5.4 spacy==3.8.16 thinc==8.3.13 blis==1.3.3 faster-whisper==1.1.1 requests numpy scipy Pillow
+      - name: Voice pack
+        env:
+          VCFG: ${{ inputs.voice_cfg }}
+          VKEY: ${{ inputs.voice_key }}
+        run: |
+          mkdir -p out/vpack && printf '%s' "$VCFG" > out/vpack/cfg.json
+          NAME=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['name'])" out/vpack/cfg.json)
+          H=$(python3 scripts/showreel/voice.py --hash out/vpack/cfg.json)
+          [ -z "$VKEY" ] || [ "$VKEY" = "$H" ] || echo "::warning::voice-hash here is $H, the session asked for $VKEY: its branch changes scripts/voice/say.json or voice.py (push that first)"
+          python3 scripts/showreel/voice.py out/vpack/cfg.json out/vpack/narration.wav out/vpack/words.json
+          python3 scripts/voice/heard.py out/vpack/narration.wav out/vpack/heard.json
+          ffmpeg -y -loglevel error -i out/vpack/narration.wav -c:a flac out/vpack/narration.flac
+          echo "narration alone (voice-only run ${{ github.run_id }})" > out/vpack/source.txt
+          node scripts/voice-pack.mjs log out/vpack "$NAME" "$H"
+          echo "Voice pack $NAME $H: node scripts/voice-pack.mjs from-log ${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
+
   draft:
+    if: inputs.voice_only != 'yes'
     runs-on: ubuntu-24.04   # Playwright 1.56 has no Chromium build for ubuntu-latest yet
     timeout-minutes: 40
     env:
@@ -33,6 +82,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Local draft gate (scripts/local-gate.mjs)
+        if: inputs.reel_ref == ''
+        run: node scripts/local-gate.mjs "$CFG" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - name: Older version of the reel (test only)
         if: inputs.reel_ref != ''
         run: |
@@ -81,6 +133,15 @@ jobs:
           { echo '### Draft'; echo; echo '```'; grep -E '^(PASS|FAIL|WARN|SKIP|DRAFT|LAB|[0-9]+ pass|VOICE|FRAMES|SOUND|OUTPUT)' draft.log | cut -c1-260; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -E '^FAIL ' draft.log | head -8 | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Draft::$l"; done
           exit $rc
+      - name: Voice pack in the log (for the next local draft; scripts/voice-pack.mjs)
+        if: always()
+        continue-on-error: true
+        run: |
+          for d in out/draft/*/; do n=$(basename "$d"); [ -f "$d/narration.wav" ] && [ -f "$d/words.json" ] && [ -f "$d/heard.json" ] || continue
+            H=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1])).get('hash',''))" "$d/words.json"); [ -n "$H" ] || continue
+            ffmpeg -y -loglevel error -i "$d/narration.wav" -c:a flac "$d/narration.flac" && echo "the final mix (Draft run ${{ github.run_id }})" > "$d/source.txt"
+            node scripts/voice-pack.mjs log "$d" "$n" "$H"
+          done
       - name: Ear and pack report (report only, never fails the draft)
         # three-layer plan (design/workflow.md "Three layers", open-items 47): the studio-ear meters and the Pack check run on every draft
         # by themselves, so no builder has to remember the ear step. Report-only until the Mon 21 Dec 2026 decision.
