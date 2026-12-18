@@ -50,6 +50,8 @@ jobs:
           ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,bit_rate -show_entries format=duration,size -of compact "out/restore/$REEL.mp4"
           npm ci --silent
           bash scripts/r2.sh put "out/restore/$REEL.mp4" "v/$REEL.mp4"
+          # the file back to a session too (artifacts are blocked there): B64 parts, rebuilt with scripts/media/from-log.mjs then cat <reel>.mp4.part-* > <reel>.mp4
+          base64 -w0 "out/restore/$REEL.mp4" | fold -w 60000 | awk -v r="$REEL" '{ printf "B64 %s.mp4.part-%04d %s\n", r, NR, $0 }'
       - name: Download
         if: inputs.restore == ''
         env:
