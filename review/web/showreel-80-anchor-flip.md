@@ -7,8 +7,8 @@ CLIENT'S WORDS: 17 Dec 00:27 IST "pick this up as Friday web reel" (anchor-flip,
 - Built as a NEW scene from scratch (storyboard-first rule 2): scripts/explainer/80-anchor-flip.html; storyboard v2 (critic projected 33 -> 40/50).
 - Locked: see LOCKED (look B picked on board 2; code must act; side elements get different jobs).
 TRIED AND REJECTED: showreel-70's tooltip/card world (small hero, stalled ending; draft #2 grade 7/10, 12 Dec).
-STEP: client Good on draft #5 (clean guides) 18 Dec; one more render on main for 16:00.
-NEXT: render -> Output QA -> item 13 update -> unhide for 18 Dec 16:00 IST.
+STEP: render #2 (clean guides) OUTPUT QA PASS, unhidden for 18 Dec 16:00 IST.
+NEXT: posts 18 Dec 16:00 IST; reach check in the daily audit.
 
 ## CLIENT
 CURRENT DRAFT: #5 (18 Dec 2026, draft run 50235281118, DRAFT: PASS e3ecd963, in the app ~12:00 IST as app draft #5: draft #4 with clean guides, client 18 Dec)
@@ -45,7 +45,7 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 10. Facts: PASS: MDN CSS anchor positioning (read 17 Dec 2026)
 11. Post data: PASS: captions.json showreel-80-anchor-flip, channel web, postOn 2026-12-18 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: render #1 (run 50110473575, 24.0 s, 1080x1920, draft #4 PASS 900e70d5, client Good 17 Dec): OQA LOUD -14.0 LUFS, true peak -2.9 dBTP; OQA ENDING PASS; OUTPUT QA: PASS; issue #3879 checks passed; keywords 7 in captions.json; caption comment question added; unhidden for Fri 18 Dec 14:00 IST
+13. After the render: PASS: render #2 (run 50243368520, 24.0 s, 1080x1920, draft #5 PASS e3ecd963 = draft #4 with clean guides, client Good 18 Dec ~12:15 IST): OQA LOUD -14.0 LUFS; OUTPUT QA: PASS; issue #3921 checks passed; render #1 (run 50110473575, dashed guides) superseded; keywords 7; caption comment question; unhidden for 18 Dec 16:00 IST
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change grows out of the window
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the end hold only
 16. Continuity: PASS: AUTO FLOW: continuity 83% (median step 0.7, 6 declared transitions); one window, one camera
