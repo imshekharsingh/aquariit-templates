@@ -661,6 +661,7 @@
   .stl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0;font-size:.82rem;color:var(--mute)}
   .stl .pill2{white-space:normal;line-height:1.25;padding:4px 10px}
   .rver{margin:0 0 8px;font-size:.85rem;color:var(--mute)}
+  .rfinal{margin:10px 0 8px;padding:12px 14px;border-radius:14px;background:var(--okbg);color:var(--ok);font-size:1rem}.rfinal b{font-weight:800}.rfinal small{display:block;margin-top:4px;color:var(--mute);font-size:.82rem}
   .vlist{list-style:none;margin:0 0 14px;padding:0}
   .vlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:.88rem}
   .vlist em{color:var(--mute);font-style:normal}
@@ -1595,9 +1596,9 @@
   // Feedback list confirms it. Older local answers are dropped on open, so the phone never hides buttons on the strength of an old local copy.
   (function(){ var cut = new Date(Date.now() - 15 * 60e3).toISOString(); Object.keys(DREACT).forEach(function(r){ Object.keys(DREACT[r] || {}).forEach(function(n){ if (!DREACT[r][n] || String(DREACT[r][n].at || '') < cut) delete DREACT[r][n]; }); if (!Object.keys(DREACT[r] || {}).length) delete DREACT[r]; }); })();
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
-  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading') && waitOpen(reelInfo(d.reel, d.at))
+  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading') && !finalOf(d.reel) && waitOpen(reelInfo(d.reel, d.at))
     && !LLATEST.some(function(bd){ return bd.reel === d.reel && String(bd.at || '') > String(d.at || ''); }); }); }   // closed reels and drafts superseded by a newer look board drop out (17 Dec 2026)   // graded 8/10 or better and not yet answered
-  function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st.k === 'waiting' || st.k === 'grading'; }); }   // a sent-back draft needs no tap
+  function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return (st.k === 'waiting' || st.k === 'grading') && !finalOf(d.reel); }); }   // a sent-back draft needs no tap; a reel whose final is rendered needs none either (18 Dec 2026)
   function hasDraft(name){ return (DRAFTS[name] || []).length > 0 || DLATEST.some(function(d){ return d.reel === name; }); }
   function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
   function coverOf(name){ var s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; return s && s.cover || null; }
@@ -1646,13 +1647,14 @@
       if (!items.length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
       items.forEach(function(x){ if (x.q) { l.appendChild(rqRow(x.q)); return; } var it = x.it, wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
         t.appendChild(el('span', 'wd', it.day)); t.appendChild(el('span', 'wn', it.r.title || label(it.r))); b.appendChild(t);
-        var lyou = lookYou(it.r.name);   // a look board or 5 s clip waiting on the client lights the Look step (16 Dec 2026)
-        it.wf.steps.forEach(function(x){ var you = (x.k === 'draft' && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting') || (x.k === 'look' && lyou), i = el('i', (you && x.s === 'wait' ? 'now' : x.s) + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
+        var lyou = lookYou(it.r.name), fin = finalOf(it.r.name);   // fin: the final video is newer than the newest draft (18 Dec 2026)   // a look board or 5 s clip waiting on the client lights the Look step (16 Dec 2026)
+        it.wf.steps.forEach(function(x){ var you = (x.k === 'draft' && !fin && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting') || (x.k === 'look' && lyou), i = el('i', (you && x.s === 'wait' ? 'now' : x.s) + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
         var d = it.wf.draft; if (d && d.score) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · grade ' + d.score));
         // ONE TRACK (client 17 Dec 2026: samples belong in the reel's workflow, not in a separate section): the newest look board's state sits on the reel's own row, above the draft line
         var lb = LLATEST.filter(function(x){ return x.reel === it.r.name; })[0] || null, lst = lb && !lookDone(lb) ? lookStatus(lb) : null;
         if (lst) b.appendChild(el('div', 'dstat ' + (lst.wait ? 'waiting' : lst.c === 'bad' ? 'sent-back' : 'grading'), 'Samples: ' + lst.t));
-        if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); }
+        if (fin) b.appendChild(el('div', 'dstat good', fin.posted ? 'Posted' : 'Final video' + (fin.day && fin.day < '2099' ? ' · posts ' + nice(fin.day) + ', ' + fin.at + ' IST' : ' · ready to post')));
+        else if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); }
         else b.appendChild(el('div', 'dstat none', lst && lst.k === 'picked' ? 'Draft: being built in look ' + lb.react.v : lst && lst.wait ? 'Draft: after your pick' : 'Draft: not yet'));
         b.addEventListener('click', function(){ openReel(it.r.name); }); wrap.appendChild(b); wrap.appendChild(pdControl(it.r.name, c[0])); l.appendChild(wrap); });
       sec.appendChild(l); box.appendChild(sec); }); }
@@ -1961,7 +1963,18 @@
     .then(function(j){ LOOKS[name] = (j && j.boards) || []; if (sec === 'reel' && reelName === name && (force || !rBusy())) rLook(name); }, function(){}); }
   // ---- the draft video on a reel's page (owner chat, 11 Dec 2026): the full-size 1080x1920 draft with the real voice and sound, 10 seconds on the phone, then Good or Not yet + a short note.
   // Each tap is a Feedback item "DRAFT <name> #<n>: Good" / "DRAFT <name> #<n>: Not yet: <note>"; the builder waits for it, the reviewer scores every note (design/draft-check.md, studio-draft-check skill).
+  function finalOf(name){ var sr = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; if (!sr || !(sr.video || sr.play)) return null;
+    var d = (DRAFTS[name] || [])[0] || DLATEST.filter(function(x){ return x.reel === name; })[0], t = Date.parse(sr.uploaded || sr.at || ''); if (d && !(t >= Date.parse(d.at || ''))) return null;   // a draft newer than the render: the draft leads
+    var m = (DATA && DATA.c[name]) || {}; return { s: sr, posted: !!ticks[name], day: m.postOn || '', at: slotOf(sr, m), made: sr.uploaded || sr.at }; }
+  function rFinalSync(name){ var w = document.getElementById('r-final-wrap'), b = document.getElementById('r-draft'); if (!w || w.getAttribute('data-reel') !== name) return;
+    var f = finalOf(name), fb = document.getElementById('r-final');
+    if (fb) { fb.hidden = !f; fb.textContent = ''; if (f) { fb.appendChild(el('b', null, f.posted ? 'Posted' : 'Final video')); fb.appendChild(el('span', null, f.posted ? ' · the video that went out' : (f.day && f.day < '2099' ? ' · posts ' + nice(f.day) + ', ' + f.at + ' IST' : ' · ready to post'))); if (f.made) fb.appendChild(el('small', null, 'Rendered ' + whenIst(f.made) + '. No answer needed on the drafts any more.')); } }
+    if (b && b.parentNode) { if (f && b.previousElementSibling !== w) w.parentNode.insertBefore(b, w.nextSibling); else if (!f && w.previousElementSibling !== b) w.parentNode.insertBefore(b, w); } }
   function rDraft(name){ var b = document.getElementById('r-draft'); if (!b || b.getAttribute('data-reel') !== name) return;
+    var fin = finalOf(name); rFinalSync(name);
+    if (fin && (DRAFTS[name] || []).length) { var dl = DRAFTS[name]; b.hidden = false; b.textContent = ''; var fd = el('details', 'lkdone'); fd.appendChild(el('summary', 'lbl', 'Drafts before the final (' + dl.length + ')'));
+      var fu = el('ul', 'vlist'); dl.forEach(function(o){ var li = el('li'); li.appendChild(el('span', null, 'Draft #' + o.n + ' · made ' + whenIst(o.made || o.at))); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); fu.appendChild(li); });
+      fd.appendChild(fu); b.appendChild(fd); return; }
     var list = DRAFTS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
     var d = list[0], k = b.getAttribute('data-ch'); b.hidden = false; b.textContent = '';
     // 18 Dec 2026 (client): the builder's own draft number, when it was made, and that this is the newest one
@@ -2032,8 +2045,13 @@
       box.appendChild(sl); }
     var lkb = el('section', 'rst'); lkb.id = 'r-look'; lkb.hidden = true; lkb.setAttribute('data-reel', name); lkb.setAttribute('data-ch', k); box.appendChild(lkb); rLook(name); rLookLoad(name);   // the look board and 5 s clip come before the draft (16 Dec 2026)
     var drb = el('section', 'rst'); drb.id = 'r-draft'; drb.hidden = true; drb.setAttribute('data-reel', name); drb.setAttribute('data-ch', k); box.appendChild(drb); rDraft(name); rDraftLoad(name);   // the draft video comes first: it is what the owner reacts to
-    if (s && (s.ver || (r && r.ver))) box.appendChild(el('p', 'rver', 'Playing ' + (s.ver || r.ver) + ' (newest)'));
-    if (s && (s.video || s.play)) box.appendChild(ticks[name] ? postedDetail(s, m) : reelCard(s, m, false));
+    // 18 Dec 2026 (client: "Is it still draft or final render now?"): once the final video is newer than the newest draft, the page leads with
+    // "Final video · posts <day>, <time> IST" and the final player; the drafts fold below it (rFinalSync moves them)
+    var fw = el('div', 'rfinalw'); fw.id = 'r-final-wrap'; fw.setAttribute('data-reel', name); box.appendChild(fw);
+    if (s && (s.video || s.play)) { var fb = el('div', 'rfinal'); fb.id = 'r-final'; fb.hidden = true; fw.appendChild(fb); }
+    if (s && (s.ver || (r && r.ver))) fw.appendChild(el('p', 'rver', 'Playing ' + (s.ver || r.ver) + ' (newest)'));
+    if (s && (s.video || s.play)) fw.appendChild(ticks[name] ? postedDetail(s, m) : reelCard(s, m, false));
+    rFinalSync(name);
     var olds = s && s.versions ? s.versions.filter(function(v){ return !v.latest; }) : [];   // older renders of this name, marked replaced (4 Dec 2026)
     if (olds.length) { box.appendChild(el('h2', 'lbl', 'Older versions')); var ul = el('ul', 'vlist');
       olds.forEach(function(v){ var li = el('li'); li.appendChild(el('span', null, v.label + ' · replaced' + (v.checks === 'failed' ? ' · checks failed' : '')));

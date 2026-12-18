@@ -39,7 +39,7 @@ ok('an ungraded draft reads "Being graded by owner chat", never blank', draftSta
 ok('a draft graded 8+ and not tapped is "Waiting on you"; Good / Not yet come from the client tap', draftStatus(gd(4, { gut: '8/10', status: 'waiting' }), 4, null).t === 'Waiting on you' && draftStatus(gd(4, { status: 'waiting' }), 4, { v: 'good' }).t === 'Good');
 ok('the Today top has the Waiting on you bar with its empty line, above the lede', /id="wait-bar"/.test(html) && html.indexOf('id="wait-bar"') < html.indexOf('id="t-sub"') && /Nothing waiting on you/.test(html) && /function waitBar\(/.test(html) && /wfRender\(\)\{ waitBar\(\)/.test(html.replace(/function wfRender\(\)\{/, 'wfRender(){')));
 ok('the bar lists waiting and ungraded drafts (16 Dec 2026), one tap opens the reel', /st && \(st\.k === 'waiting' \|\| st\.k === 'grading'\)/.test(html) && /b\.addEventListener\('click', function\(\)\{ openReel\(d\.reel\)/.test(html));
-ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
+ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && !fin && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
 ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
 // WAITING ON YOU, stale rows (client 17 Dec 2026): only active reels, newest open step, readable names
@@ -112,6 +112,9 @@ ok('no redraw while any video plays or is full screen', /function mediaBusy\(\)/
 { const st = JSON.parse(readFileSync('design/app-status.json', 'utf8')), S = ['fixed', 'fixing', 'needs-you', 'limit'];
   ok('app-status.json: every issue has a title, note and a known state; the plan has weeks', st.issues.every((x) => x.title && x.note && S.includes(x.state)) && st.plan.length >= 1 && st.plan.every((w) => w.week && w.title));
   ok('Today has the Studio app card (bugs, go-aheads, plan); a go-ahead opens it', /id="appst"/.test(html) && /function appStLoad\(/.test(html) && /'needs-you': 'Needs your go-ahead'/.test(html) && /if \(need\) sec\.open = true/.test(html)); }
+// 18 Dec 2026 (client: "Is it still draft or final render now?"): a render newer than the newest draft is the FINAL: the page leads with it, drafts fold below, no draft asks
+ok('final: finalOf compares the render time with the newest draft; the page shows "Final video · posts <day>, <time> IST" and folds the drafts', /function finalOf\(name\)/.test(html) && /t >= Date\.parse\(d\.at/.test(html) && /'Final video'/.test(html) && /'Drafts before the final \('/.test(html) && /function rFinalSync\(/.test(html));
+ok('final: the reel row says Final and the waiting lists drop that draft', /if \(fin\) b\.appendChild\(el\('div', 'dstat good'/.test(html) && /&& !finalOf\(d\.reel\) && waitOpen/.test(html));
 ok('no new-version reload and no 15-minute refresh while a video plays', /=== 'reload' && !vidBusy\(\)/.test(html) && /15 \* 60 \* 1000 && !vidBusy\(\)/.test(html));
 const v = await get(l.drafts[0].video);
 ok('the draft MP4 is served to the signed-in client', v.status === 200 && v.headers.get('Content-Type') === 'video/mp4');
