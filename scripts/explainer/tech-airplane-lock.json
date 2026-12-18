@@ -1,0 +1,154 @@
+{
+ "name": "showreel-tech-airplane-lock",
+ "seek": "scripts/explainer/tech-airplane-lock.html",
+ "style": "Tech news in the layers format (L4): a locked Pixel's Quick Settings shade, a stranger's press turns on Airplane mode and the bars drop; up the phone's link to the owner's Find Hub card, whose 'Lock phone' stops at the break; back down: December's update adds one switch (drawn on), the 4 tiles lock and ask to unlock, the link stays live and the lock gets through. One tall world, one camera; house look tech-light-studio (deep ground).",
+ "dur": 24.2,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your lock screen settings. Switch it on tonight.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   4.75,
+   6.6,
+   9.2,
+   12.8,
+   19.4,
+   21.3
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    40,
+    320,
+    500,
+    720
+   ],
+   "subject": [
+    90,
+    320,
+    450,
+    720
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "thief"
+   },
+   "after": {
+    "say": "unlock"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#2b2740",
+    "#16141f",
+    "#08070c"
+   ],
+   "product": [
+    "#d6d5db",
+    "#a9a8b0",
+    "#8d8c95",
+    "#1d1b26",
+    "#2f2c3a",
+    "#0c0b11"
+   ],
+   "lead": "#4cc48f",
+   "support": [
+    "#8fb0e6",
+    "#2a2140",
+    "#26232f",
+    "#1a1824",
+    "#f4f3f6"
+   ],
+   "alert": "#cf6aa3",
+   "ink": "#1c1a22"
+  },
+  "textclear_ok": [],
+  "flicker_ok": [
+   [
+    0.0,
+    1.2,
+    "declared: the stranger's press ring shrinks on the Airplane tile, the tile flips, the bars drop out one by one"
+   ],
+   [
+    3.0,
+    4.8,
+    "declared camera move: the rise up the phone's link to the owner's card"
+   ],
+   [
+    5.4,
+    8.2,
+    "declared: the Lock phone capsule lifts, falls, bumps twice at the break and hangs"
+   ],
+   [
+    7.8,
+    10.0,
+    "declared camera move: the fall back down to the phone; the shade slides up into the settings page"
+   ],
+   [
+    10.0,
+    12.8,
+    "declared: the settings row is drawn on by a light pen, a specular sweep, the toggle flips; the page leaves and the shade comes back"
+   ],
+   [
+    12.2,
+    17.0,
+    "declared: the 4 lock badges snap on the named words, the press ring on Airplane, the tile shakes, the unlock panel rises"
+   ],
+   [
+    16.6,
+    21.0,
+    "declared: the unlock panel leaves, the capsule rides the live link down into the phone, Lock sent pops, the camera pulls back, the end line arrives"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Pixel December 2026 update: 'Require unlock to change Wi-Fi, Bluetooth, Airplane mode, or mobile data tiles'; setting Settings > Display & touch > Lock screen > Lock Quick Settings connectivity",
+   "url": "https://9to5google.com/2026/12/02/android-17-december-pixel-update/",
+   "primary": "https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026 (Google's changelog; blocked from the build container, read through 9to5Google's copy)",
+   "read": "2026-12-18"
+  },
+  {
+   "fact": "setting name and path, off after the update",
+   "url": "https://android.gadgethacks.com/news/pixel-lock-quick-settings-connectivity-how-it-works/",
+   "read": "2026-12-18"
+  },
+  {
+   "fact": "a thief may keep a stolen phone disconnected; Remote Lock / Find My Device actions",
+   "url": "https://blog.google/products-and-platforms/platforms/android/android-theft-protection/",
+   "read": "2026-12-18"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 24.2
+}
