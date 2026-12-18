@@ -101,10 +101,9 @@
     "from": 12.5,
     "to": 18.0,
     "sides": [
-     "top",
-     "bottom"
+     "top"
     ],
-    "why": "your car drives out of the top of the frame and comes back in from the bottom into the right bay (going round the pump island)"
+    "why": "your car goes round the pump island: it drives forward past the top of the frame (its nose leaves for about 0.6 s), across, and backs down into the right bay"
    },
    {
     "from": 6.5,

@@ -50,19 +50,21 @@ CLIENT NOTES: 0 of 0 hold
 19. Journey: PASS: engine design, one live forecourt changed in place
 20. Depth: PASS: ground, island and cars, the gauge on its stage in front
 PREMIUM: animation 7/10 (t 8.6 the pen draws the gauge), cleanliness 7/10 (t 10.5 the arrow loupe), premium 7/10 (t 13.4 the fuel door opens) (builder)
+DRAFT REVIEW (critic, 18 Dec, local draft bf388477, real voice): GRADE: STORY 10, LOOK 7, MOTION 6, SOUND 8, CLARITY 9 = 40/50 (sheet 18 Dec; weakest: MOTION, 6.8-9.3 s, line 3 had no travel and the draw flashed a white disc and a black slab; 15.4-16.1 the car left the frame)
+CRITIC (draft, 18 Dec): NOT READY 40/50, MOTION 6; fix round 1 applied (pen leaves the dashboard on "Turns out" and travels to the rim, sector-only face fill, halo fades in after the rim closes, re-park round the shortened island in frame, aha ring 1.4x and the world 16 px right, end line at y 744, cues +60 ms, draw hits softer); LOCKED: 4 of 4 hold
 CRITIC: NOT READY (board v2 25/30 STORY 9 CLARITY 9 SOUND 7; proof 3 LOOK 6 MOTION 7 = 38/50 build score, 18 Dec; last 4 proof fixes applied after it; draft critic pending)
 
-LOCAL DRAFT: PASS bf388477 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T17:13Z, 249 s)
+LOCAL DRAFT: PASS 087cec5a voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T17:20Z, 127 s)
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 92 px at 1080 wide, 1.6x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
-- LAB ticks: 0.26 high-band ticks a second against 1.58 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -84 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +9.1 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB keyword jump: largest word 66 px at 1080 wide, 1.4x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.45
+- LAB ticks: 0.26 high-band ticks a second against 2.26 picture actions a second; 27 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -52 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +8.9 dB over the median level - OVER the rule (at most about 6 dB)
 - LAB effects against voice: -7.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.52 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset -84 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +9.1 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 41 deg, saturation 8 %))
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hits +8.9 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 27 % of actions have a hit, 0.26 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

@@ -20,8 +20,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #pool2{left:220px;top:500px;width:380px;height:300px;border-radius:50%;filter:blur(20px)}
 .bay{position:absolute;width:5px;border-radius:3px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.03)}
 #stain{left:96px;top:722px;width:110px;height:46px;border-radius:50%;filter:blur(6px)}
-#island{left:250px;top:300px;width:40px;height:396px;border-radius:20px}
-#islandTop{left:256px;top:306px;width:28px;height:384px;border-radius:14px}
+#island{left:250px;top:384px;width:40px;height:312px;border-radius:20px}
+#islandTop{left:256px;top:390px;width:28px;height:294px;border-radius:14px}
 #pump{left:236px;top:392px;width:68px;height:112px;border-radius:12px}
 #screen{left:250px;top:404px;width:40px;height:26px;border-radius:5px}
 #fill{left:254px;top:420px;width:0;height:5px;border-radius:3px}
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #h1{font-size:40px;line-height:44px}
 #h2{font-size:58px;line-height:60px}
 #h2 em{font-style:italic}
-#endl{left:0;top:700px;width:540px;text-align:center;opacity:0}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 40px/60px 'Inter Tight';white-space:nowrap}
+#endl{left:0;top:744px;width:540px;text-align:center;opacity:0}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 40px/60px 'Inter Tight';white-space:nowrap}
 #vig{inset:0;pointer-events:none}
 </style>
 </head>
@@ -86,7 +86,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
   <ellipse id="hd1" cx="36" cy="16" rx="22" ry="7"/><ellipse id="hd2" cx="132" cy="16" rx="22" ry="7"/></svg>
  <div id="beam" class="a" style="left:20px;top:520px;width:260px;height:380px;border-radius:50% 50% 40% 40%;filter:blur(26px);opacity:0"></div>
  <div id="dim" class="a"></div>
- <div id="gHalo" class="a" style="left:30px;top:260px;width:480px;height:460px;border-radius:50%;opacity:0" data-px="off"></div>
+ <div id="gHalo" class="a" style="left:-30px;top:230px;width:600px;height:520px;border-radius:50%;opacity:0" data-px="off"></div>
  <svg id="gauge" class="a" viewBox="0 0 360 280" style="overflow:visible">
   <defs><radialGradient id="gFace" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#2b2621"/><stop offset="1" stop-color="#1e1a17"/></radialGradient></defs>
   <clipPath id="gClip"><path id="gClipP" d="M0 0 Z"/></clipPath>
@@ -2891,7 +2891,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('gHalo', { background: 'radial-gradient(closest-side,#e3ddd2 0,#e3ddd2 72%,rgba(227,221,210,0) 100%)' });
     S('flapGlow', { background: 'radial-gradient(closest-side,rgba(31,138,116,.7),rgba(31,138,116,0))' });
     S('dart', { background: 'radial-gradient(closest-side,#ffffff,' + FIX + ' 55%,rgba(31,138,116,0))', boxShadow: '0 0 22px 6px rgba(31,138,116,.6)' });
-    S('pen', { background: 'radial-gradient(closest-side,#ffffff,#fff3d6 45%,rgba(255,236,190,0))', boxShadow: '0 0 26px 10px rgba(255,236,190,.75)' });
+    S('pen', { background: 'radial-gradient(closest-side,#ffffff,#fff3d6 55%,rgba(255,236,190,0))', boxShadow: '0 0 10px 3px rgba(255,236,190,.7)', width: '14px', height: '14px' });
     S('hook', { color: INK }); S('hg', { color: ALERT }); S('endS', { color: INK, background: th.capBg, boxShadow: '0 10px 26px rgba(43,38,33,.22)' }); S('vig', { background: th.vig });
     RIML = $('gRim').getTotalLength();
   }
@@ -2913,13 +2913,13 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.arc = T.door + 1.0; T.plug = T.arc + 1.6; T.endl = T.arc; T.fillEnd = DUR - .3;
     window.COVER = 0.5; window.__T = T;
     if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.door, 'resolve']] });
-    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g * .55, p: p || 0 }); };
+    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t + .04), k: k, g: g * .55, p: p || 0 }); };
     C(.02, 'tick', .04, 2); C(T.tug1, 'snap', .04, -2); C(T.tug1 + .35, 'snap', .035, -1); C(2.2, 'tap', .04, -3);
     C(T.wait + .05, 'tick', .035, 4); C(T.wait + .4, 'tick', .035, 4); C(T.retry, 'snap', .04, -2); C(T.back, 'swish', .035, 0); C(T.back + .55, 'tap', .045, -3);
-    C(T.dim, 'swish', .03, 1); C(T.pen, 'whoosh', .04, 2); C(T.pen + .5, 'rustle', .03, 3); C(T.drawn + .05, 'tap', .035, 1);
+    C(T.dim, 'swish', .03, 1); C(T.turn + .15, 'whoosh', .025, 2); C(T.pen + .5, 'rustle', .018, 3); C(T.drawn + .05, 'tap', .02, 1);
     C(T.tiny + .45, 'pop', .04, 3); C(T.icon + .55, 'chime', .035, 4);
     C(T.dart, 'whoosh', .045, 2); C(T.door + .04, 'snap', .045, 1); C(T.doorEnd + .08, 'tick', .03, 5); C(T.doorEnd + .12, 'chime', .04, 3); C(T.doorEnd + .32, 'chime', .04, 7);
-    C(T.arc, 'whoosh', .04, -1); C(T.arc + .75, 'swish', .04, 1); C(T.arc + 1.5, 'tap', .035, -2); C(T.plug + .6, 'snap', .045, 0); C(T.plug + .75, 'resolve', .04, 0);
+    C(T.arc, 'whoosh', .035, -1); C(T.arc + .7, 'swish', .03, 1); C(T.arc + 1.4, 'tap', .03, -2); C(T.plug + .6, 'snap', .045, 0); C(T.plug + .75, 'resolve', .04, 0);
     ['st', 'cam', 'car', 'hose', 'nozzle', 'gap', 'tail', 'beam', 'dim', 'gauge', 'loupe', 'pen', 'dart', 'hook', 'endl', 'flap', 'fill', 'screen', 'dash'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.cap - .05 && w.s < s5 - .1; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -2928,7 +2928,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.HOLDS = [[DUR - END_HOLD, DUR], [T.door, T.arc], [.4, T.cap - .2]];
     window.CALM = { dur: DUR, beats: [[0, s1, 'the hose stops short'], [s1, s2, 'someone is waiting'], [s2, s3, 'the gauge is drawn'], [s3, s4, 'the tiny arrow'], [s4, s5, 'the flap is on that side'], [s5, DUR, 'fuelling, the line']],
       steps: [[0, s1], [s1, s2], [s2, s3], [s3, s4], [s4, s5], [s5, DUR]],
-      moves: [[T.tug1, T.tug1 + .5, 'the nozzle tugs'], [T.back, T.back + .6, 'the nozzle swings back'], [T.pen, T.drawn, 'the gauge is drawn on'], [T.dart, T.door, 'the arrow light flies to the flap'], [T.arc, T.arc + 1.5, 'the car goes round and re-parks'], [T.plug, T.plug + .6, 'the nozzle clicks in']] };
+      moves: [[T.tug1, T.tug1 + .5, 'the nozzle tugs'], [T.back, T.back + .6, 'the nozzle swings back'], [T.turn + .15, T.drawn, 'the pen leaves the dashboard and draws the gauge'], [T.dart, T.door, 'the arrow light flies to the flap'], [T.arc, T.arc + 1.4, 'the car goes round the island and re-parks'], [T.plug, T.plug + .6, 'the nozzle clicks in']] };
     PK.publish();
   }
   // nozzle pose: handle point (hx, hy), angle a (deg; 0 = tip to the right), and the hose from the pump base to the handle
@@ -2941,11 +2941,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   function draw(t){
     ['pool1', 'pool2'].forEach(function(i, k){ $(i).style.transform = 'translate(' + (Math.sin(t * 1.4 + k * 2) * 40).toFixed(1) + 'px,' + (Math.cos(t * 1.4 + k * 2) * 26).toFixed(1) + 'px) scale(' + (1 + .06 * Math.sin(t * 1.3 + k)).toFixed(3) + ')'; $(i).style.opacity = (.8 + .2 * Math.sin(t * 1.7 + k * 3)).toFixed(3); });
     var shx = ((t * 150) % 1100) - 200; $('sheen').style.transform = 'translateX(' + shx.toFixed(1) + 'px) rotate(18deg)';
-    $('cam').style.transform = 'scale(' + (1.06 + Math.sin(t * 1.1) * .008).toFixed(4) + ') translate(' + (Math.sin(t * 1.6) * 3).toFixed(2) + 'px,' + (Math.cos(t * 1.6) * 3).toFixed(2) + 'px)';
+    $('cam').style.transform = 'scale(' + (1.06 + Math.sin(t * 1.1) * .008).toFixed(4) + ') translate(' + (16 + Math.sin(t * 1.6) * 3).toFixed(2) + 'px,' + (Math.cos(t * 1.6) * 3).toFixed(2) + 'px)';
     // car: left bay, then one arc (back, swing, forward) into the right bay
-    var o1 = ei(seg(t, T.arc, T.arc + .55)), o2 = eo(seg(t, T.arc + .75, T.arc + 1.5)), inR = t >= T.arc + .65;
-    var cx = inR ? CAR.x1 : CAR.x0, cy = inR ? CAR.y + (1 - o2) * 720 : CAR.y - o1 * 720, rot = inR ? (1 - o2) * -4 : o1 * 3;
-    var settle = t > T.arc + 1.5 ? Math.sin((t - T.arc - 1.5) * 14) * Math.exp(-(t - T.arc - 1.5) * 6) * 1.2 : 0;
+    var up1 = eio(seg(t, T.arc, T.arc + .6)), acr = eio(seg(t, T.arc + .35, T.arc + 1.05)), dn = eio(seg(t, T.arc + .8, T.arc + 1.4));
+    var cx = lerp(CAR.x0, CAR.x1, acr), cy = CAR.y - 330 * up1 + 330 * dn, rot = Math.sin(acr * Math.PI) * 7;
+    var settle = t > T.arc + 1.4 ? Math.sin((t - T.arc - 1.4) * 14) * Math.exp(-(t - T.arc - 1.4) * 6) * 1.2 : 0;
     $('car').style.transform = 'translate(' + (cx - CAR.x0).toFixed(1) + 'px,' + (cy - CAR.y + settle * 3).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
     // flap: closed, pops open on "door" (hinge at its front edge, swings out to the left)
     var fp = back(seg(t, T.door, T.door + .3)); $('flap').style.transformOrigin = '2px 0'; $('flap').style.transform = 'rotate(' + (fp * 62).toFixed(1) + 'deg)';
@@ -2967,7 +2967,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var go = (1 - seg(t, T.back - .1, T.back + .2)); var fx = CAR.x0 + 8, fy = CAR.y + 307;
     A('gapL', 'x1', tip[0].toFixed(1)); A('gapL', 'y1', tip[1].toFixed(1)); A('gapL', 'x2', fx); A('gapL', 'y2', fy);
     var gp = 1 + .5 * Math.max(0, 1 - Math.abs(t - .4) / .25) + .5 * Math.max(0, 1 - Math.abs(t - T.retry - .25) / .25);
-    $('gap').style.opacity = (go * (.85 + .15 * Math.sin(t * 6))).toFixed(3); $('ringF').style.opacity = go.toFixed(3); var rfk = .35 + .65 * eo(seg(t, .25, .75)); $('ringF').style.strokeDasharray = 240; $('ringF').style.translate = '0 20px'; $('ringF').style.strokeDashoffset = (240 * (1 - rfk)).toFixed(1); $('flapGlow').style.opacity = (eo(seg(t, T.door, T.door + .25)) * (1 - seg(t, T.arc - .1, T.arc + .2)) * (.85 + .15 * Math.sin(t * 6))).toFixed(3); var rtk = eo(seg(t, T.door + .05, T.door + .4)), RTL = 230; $('ringT').style.strokeDasharray = RTL; $('ringT').style.strokeDashoffset = (RTL * (1 - rtk)).toFixed(1); $('ringT').style.opacity = (rtk > 0 ? 1 - seg(t, T.arc - .1, T.arc + .15) : 0).toFixed(3); $('ringT').style.transformOrigin = '66px 560px'; $('ringT').style.translate = '0 20px'; $('ringT').style.transform = 'scale(' + (2.2 + .06 * Math.sin(Math.max(0, t - T.door) * 5)).toFixed(3) + ')'; $('ringT').style.filter = 'drop-shadow(0 0 ' + (10 * rtk).toFixed(1) + 'px rgba(31,138,116,.9))'; A('gapL', 'stroke-width', (5 * gp).toFixed(2));
+    $('gap').style.opacity = (go * (.85 + .15 * Math.sin(t * 6))).toFixed(3); $('ringF').style.opacity = go.toFixed(3); var rfk = .35 + .65 * eo(seg(t, .25, .75)); $('ringF').style.strokeDasharray = 240; $('ringF').style.translate = '0 20px'; $('ringF').style.strokeDashoffset = (240 * (1 - rfk)).toFixed(1); $('flapGlow').style.opacity = (eo(seg(t, T.door, T.door + .25)) * (1 - seg(t, T.arc - .1, T.arc + .2)) * (.85 + .15 * Math.sin(t * 6))).toFixed(3); var rtk = eo(seg(t, T.door + .05, T.door + .4)), RTL = 230; $('ringT').style.strokeDasharray = RTL; $('ringT').style.strokeDashoffset = (RTL * (1 - rtk)).toFixed(1); $('ringT').style.opacity = (rtk > 0 ? 1 - seg(t, T.arc - .1, T.arc + .15) : 0).toFixed(3); $('ringT').style.transformOrigin = '66px 560px'; $('ringT').style.translate = '0 20px'; $('ringT').style.transform = 'scale(' + (1.4 + .06 * Math.sin(Math.max(0, t - T.door) * 5)).toFixed(3) + ')'; $('ringT').style.filter = 'drop-shadow(0 0 ' + (10 * rtk).toFixed(1) + 'px rgba(31,138,116,.9))'; A('gapL', 'stroke-width', (5 * gp).toFixed(2));
     // the car behind: headlights flash twice on "waiting", calm at the end
     var fl = Math.max(0, 1 - Math.abs(t - T.wait - .1) / .12) + Math.max(0, 1 - Math.abs(t - T.wait - .45) / .12);
     ['hd1', 'hd2'].forEach(function(i){ $(i).style.opacity = (.55 + .45 * cl(fl)).toFixed(3); }); $('beam').style.opacity = (cl(fl) * .95).toFixed(3);
@@ -2979,7 +2979,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var dk = eio(seg(t, T.pen, T.drawn)), up = t >= T.pen ? 1 : 0;
     $('gRim').style.strokeDasharray = RIML; $('gRim').style.strokeDashoffset = (RIML * (1 - dk)).toFixed(1);
     TICKS.forEach(function(L, i){ L.style.opacity = cl((dk - i / 9) * 6).toFixed(3); });
-    var fillK = seg(t, T.pen + .25, T.drawn + .1), faceK = seg(t, T.pen, T.pen + .1); ['gE', 'gF', 'gIcon', 'gArrow'].forEach(function(i){ $(i).style.opacity = fillK.toFixed(3); }); ['gFaceP', 'gShadow'].forEach(function(i){ $(i).style.opacity = 1; }); var hk = eio(seg(t, T.pen - .4, T.drawn)), hs = ei(seg(t, T.dart, T.dart + .45)); $('gHalo').style.opacity = (t >= T.pen - .4 && hs < 1 ? 1 : 0); $('gHalo').style.transformOrigin = '114px 139px'; $('gHalo').style.transform = 'scale(' + Math.max(.02, hk * (1 - hs)).toFixed(3) + ')'; var cp, ang = Math.PI * cl(dk); if (dk >= .999) cp = 'M-40 -40 L400 -40 L400 320 L-40 320 Z'; else { cp = 'M180 200 L180 320 L-40 320 L-80 200'; for (var ci = 0; ci <= 16; ci++){ var aa = Math.PI + ang * ci / 16; cp += ' L' + (180 + Math.cos(aa) * 260).toFixed(1) + ' ' + (200 + Math.sin(aa) * 260).toFixed(1); } cp += ' Z'; } A('gClipP', 'd', cp);
+    var fillK = seg(t, T.pen + .25, T.drawn + .1), faceK = seg(t, T.pen, T.pen + .1); ['gE', 'gF', 'gIcon', 'gArrow'].forEach(function(i){ $(i).style.opacity = fillK.toFixed(3); }); ['gFaceP', 'gShadow'].forEach(function(i){ $(i).style.opacity = 1; }); var hk = eo(seg(t, T.drawn, T.drawn + .4)), hs = ei(seg(t, T.dart, T.dart + .45)); $('gHalo').style.opacity = (hk * (1 - hs)).toFixed(3); $('gHalo').style.transform = 'scale(' + (.92 + .08 * hk).toFixed(3) + ')'; var cp, ang = Math.PI * cl(dk); if (dk >= .999) cp = 'M-40 -40 L400 -40 L400 320 L-40 320 Z'; else { cp = 'M180 200'; for (var ci = 0; ci <= 16; ci++){ var aa = Math.PI + ang * ci / 16; cp += ' L' + (180 + Math.cos(aa) * 260).toFixed(1) + ' ' + (200 + Math.sin(aa) * 260).toFixed(1); } cp += ' Z M-40 200 L' + (-40 + 440 * cl(dk)).toFixed(1) + ' 200 L' + (-40 + 440 * cl(dk)).toFixed(1) + ' 320 L-40 320 Z'; } A('gClipP', 'd', cp);
     $('gNeedle').style.opacity = $('gHub').style.opacity = seg(t, T.pen + .35, T.drawn).toFixed(3);
     var nd = 20 - 68 * eo(seg(t, T.pen + .35, T.drawn + .2)) + (t > T.drawn + .2 ? Math.sin((t - T.drawn - .2) * 10) * Math.exp(-(t - T.drawn - .2) * 3) * 4 : 0) + Math.sin(t * 3) * .6;
     A('gNeedle', 'transform', 'rotate(' + nd.toFixed(2) + ' 180 200)');
@@ -2989,9 +2989,9 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('gauge').style.transform = 'translate(' + (sink * -126).toFixed(1) + 'px,' + (sink * -91).toFixed(1) + 'px) scale(' + (gs * (1 - .85 * sink)).toFixed(3) + ')';
     // the pen: leaves the dashboard spot, flies to the rim's start, traces the rim (the tip is the brightest spot)
     var pv = 0, ppx = 0, ppy = 0;
-    if (t >= T.pen - .4 && t < T.pen){ var fk = eio(seg(t, T.pen - .4, T.pen)); ppx = lerp(144, 110, fk); ppy = lerp(399, 530, fk) - Math.sin(fk * Math.PI) * 40; pv = fk; }
+    if (t >= T.turn + .15 && t < T.pen){ var fk = eio(seg(t, T.turn + .15, T.pen)); ppx = lerp(144, 90 + 180 - 160 * gs, fk) + Math.sin(fk * Math.PI) * 120; ppy = lerp(399, 330 + 160 + 40 * gs, fk) - Math.sin(fk * Math.PI) * 150; pv = seg(t, T.turn + .15, T.turn + .35); }
     else if (t >= T.pen && t < T.drawn + .05){ var p = $('gRim').getPointAtLength(RIML * dk); ppx = 90 + 180 + (p.x - 180) * gs; ppy = 330 + 160 + (p.y - 160) * gs; pv = 1 - seg(t, T.drawn - .05, T.drawn + .05); }
-    $('pen').style.opacity = pv.toFixed(3); $('pen').style.transform = 'translate(' + (ppx - 9).toFixed(1) + 'px,' + (ppy - 9).toFixed(1) + 'px)';
+    $('pen').style.opacity = pv.toFixed(3); $('pen').style.transform = 'translate(' + (ppx - 7).toFixed(1) + 'px,' + (ppy - 7).toFixed(1) + 'px)';
     // the arrow: loupe forms on "tiny", the arrow grows 3x and turns teal; the icon lights on "icon"
     var ar = back(seg(t, T.tiny, T.tiny + .45)) * (1 - eio(seg(t, T.dart + .1, T.dart + .5)) * .45), arc = seg(t, T.tiny + .1, T.tiny + .35);
     A('gArrow', 'transform', 'translate(132 222) scale(' + (1 + 1.7 * ar).toFixed(3) + ')'); A('gArrowP', 'fill', mix(th.cream, FIX, arc));
