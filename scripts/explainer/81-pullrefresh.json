@@ -11,23 +11,21 @@
   "cover": 0.45,
   "palette": "black",
   "voice": {
-    "text": "You scroll up too far, and the whole page reloads. And the message you were halfway through? Gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.",
+    "text": "You scroll up too far, and the whole page reloads. And the message you were halfway through, gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.",
     "voice": "af_heart",
     "speed": 0.88,
     "gap": 1,
     "at": [
       0.3,
-      3.6,
-      5.5,
-      6.6,
-      10.4,
+      4.12,
+      7.02,
+      10.6,
       14.4,
-      19.7
+      19.2
     ],
     "speeds": [
       0.88,
       0.88,
-      1.15,
       0.88,
       0.88,
       0.88,
@@ -147,8 +145,8 @@
         1.75
       ],
       [
-        5.57,
-        6.47
+        5.62,
+        6.52
       ],
       [
         13.45,
@@ -159,12 +157,12 @@
         18.55
       ],
       [
-        19.37,
-        21.07
+        18.87,
+        20.57
       ],
       [
-        22.87,
-        23.47
+        22.37,
+        22.97
       ]
     ]
   },
@@ -242,14 +240,14 @@
       ],
       [
         16.0,
-        19.3
+        18.7
       ],
       [
-        19.3,
-        22.8
+        18.7,
+        22.3
       ],
       [
-        22.8,
+        22.3,
         25.0,
         "rest"
       ]
@@ -261,8 +259,8 @@
         "the pull, the reload and the spring back"
       ],
       [
-        5.57,
-        6.47,
+        5.62,
+        6.52,
         "the lost words stream away"
       ],
       [
@@ -276,13 +274,13 @@
         "contain rides to the edge and draws the lip"
       ],
       [
-        19.37,
-        21.07,
+        18.87,
+        20.57,
         "the rewind, then the swipe only stretches"
       ],
       [
-        22.87,
-        23.47,
+        22.37,
+        22.97,
         "the message is sent"
       ]
     ]

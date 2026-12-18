@@ -48,18 +48,18 @@ SCOUT: DONE 18 Dec
 18. Element sound (web): PENDING
 
 ## SCRIPT
-SCRIPT: You scroll up too far, and the whole page reloads. / And the message you were halfway through? Gone. Now you get to type it all over again. / That's Chrome's pull to refresh, grabbing your swipe. / One line on the body stops it: overscroll behavior Y, contain. / Now the swipe just stretches, and your message stays put.
-SCRIPT: TIMED 18 Dec 56 words, 25.0 s, 2.5 w/s (voice pack 42386f73929d, voice-only run 50329197357, af_heart speed .88, "Gone." 1.15: voice.at 0.3 / 3.6 / 5.5 / 6.6 / 10.4 / 14.4 / 19.7; heard 0.0-22.7 s; PACE PASS locally)
+SCRIPT: You scroll up too far, and the whole page reloads. / And the message you were halfway through, gone. Now you're retyping every single word, all over again. / That's Chrome's pull to refresh, grabbing your swipe. / One line on the body stops it: overscroll behavior Y, contain. / Now the swipe just stretches, and your message stays put.
+SCRIPT: TIMED 18 Dec 56 words, 25.0 s, 2.5 w/s (voice pack 2eb40b4206e1, voice-only run 50347957250, af_heart speed .88: voice.at 0.3 / 4.12 / 7.02 / 10.6 / 14.4 / 19.2; heard 0.0-22.2 s; PACE PASS locally; cloud draft #1 run 50336194450 failed PACE on 2 pauses, re-timed with margin)
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 106 px at 1080 wide, 2.2x the median word (53 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.31
-- LAB ticks: 0.00 high-band ticks a second against 3.60 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +12 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +4.6 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: -0.5 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 110 px at 1080 wide, 1.9x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.30
+- LAB ticks: 0.00 high-band ticks a second against 3.76 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +36 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +5.3 dB over the median level - inside the rule (at most about 6 dB)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 70 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +12 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +36 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.00 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
