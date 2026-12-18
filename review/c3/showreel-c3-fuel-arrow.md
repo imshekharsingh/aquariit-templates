@@ -75,3 +75,7 @@ CRITIC: READY
 - OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 9a1c5b78 voice 22aebbc4e8c4 (showreel-c3-fuel-arrow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-18T18:41Z, 108 s)
+PREFLIGHT-ALL: PASS 9a1c5b78 (showreel-c3-fuel-arrow, 34 s)
+CURRENT DRAFT: #2 (19 Dec 2026, draft run 50364676236, DRAFT: PASS 9a1c5b78, in the app ~00:30 IST; client Good 00:36 IST via the app, read with asks feedback 45)
+DRAFT #2 (19 Dec 2026): Good
+CLIENT NOTES: 0 of 0 hold (draft #2; the realism note came in chat, not as a Not yet, and the street-level rebuild answers it)
