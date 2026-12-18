@@ -48,6 +48,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 
 | 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits; 10 Dec: the three v2 rebuilds are exempt too (alive targets), so retire or re-tune from the alive study |
 
+| 81 | OQA HUE (repeat test vs the last 3 web reels) does not read the house-look tag, so a reel on a house look (core principle 9, e.g. web-night-indigo) needs a WAIVED: HUE line. Make HUE skip reels whose colour-ledger line names a house look. Found on showreel-81-pullrefresh. | morning audit (kit/gates owner) | Sat 19 Dec 09:00 |
 
 ## Time-limited tests and rules (review on the date)
 | # | item | started | review date | what to decide |

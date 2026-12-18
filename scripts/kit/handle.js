@@ -2,7 +2,7 @@
 // The hand moves the hero and the result changes in the same place, leg by leg: Ref 47 drags a moon along a sleep arc in legs of ~0.2-0.3 s and
 // the readout (8h -> 7h 30m -> 7h -> 8h 30m -> 9h) and its status line ("Well rested" / "1h short of 8h") change WITH each leg. Our own code on
 // the premium kit (PK.fx), a pure function of t (text is set from t, so the picture is the same whatever the seek order). Nothing happens until a
-// scene calls PH. Own file and markers (/*handle:begin*/ ... /*handle:end*/), so scenes built before it never change. Needs PK (premium.js) first.
+// scene calls PH. Own file and markers (handle begin / handle end), so scenes built before it never change. Needs PK (premium.js) first.
 //   PH.scrub(handle, readout, at, o)  the handle is grabbed (scale o.grab 1.06 over 4 f), dragged stop to stop (o.stops [{ x, y, value, status }]
 //                                     in 1080-wide px from its rest place; each leg o.leg 0.24 s ease-in-out, o.dwell 0.08 s), the readout and
 //                                     o.status switch to the stop's value at 60 % of each leg; released 4 f after the last stop.
