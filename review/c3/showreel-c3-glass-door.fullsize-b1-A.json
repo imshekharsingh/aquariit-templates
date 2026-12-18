@@ -1,0 +1,155 @@
+{
+ "reel": "showreel-c3-glass-door",
+ "ch": "c3",
+ "tag": "b1-A",
+ "kind": "video",
+ "src": "gd-A.mp4",
+ "src_sha": "db35a109967af078585cc3c897bbabe9d5e5ba9b1e29269ef8d2994655529032",
+ "dur": 19.2,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-glass-door/b1-A",
+ "sheet": "review/c3/showreel-c3-glass-door.fullsize-b1-A.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.4,
+   "file": "t004.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T15:58:54.583Z",
+ "notes": {
+  "feel": "Warm evening bakery seen through the glass; frame 0 is mid-bump (ring, smudge, popped lid, drops) and the hook reads at once; the 4.4 s beat brightens the inside so the glass seems to vanish; bands land cleanly on 9 s and 13 s",
+  "clutter": "Fine: one hero door; pencil crosses the shop lettering at 0-1 s (brief); tags now sit inside the glass right edge (fixed after the first look at 16 s / 18 s where they hung off the door)",
+  "colour": "Indigo street + ember interior + pale cyan fix dots: three separated families, vermilion only on the pencil ring and the word glass",
+  "side": "Cup = second victim (lid pops 0 s, back 9.6 s, steam 17 s); tape measure only 10.8-14.7 s; no tiles"
+ },
+ "verdict": "send",
+ "spend": "~$6 of $10",
+ "noted": "2026-12-17T15:59:41.866Z"
+}

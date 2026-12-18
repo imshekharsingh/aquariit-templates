@@ -1,0 +1,157 @@
+{
+ "name": "showreel-c3-glass-door",
+ "seek": "scripts/explainer/c3-glass-door.html",
+ "engine": "design",
+ "style": "Turns Out glass door, look B Daylight stone (client pick 17 Dec 22:10 IST, look board #1). POV, still camera: frame 0 is mid-bump into a bakery's clean glass door (impact ring, smudge ringed in red pencil, coffee lid popped, drops on the glass); a daylight sweep makes the glass vanish (only the handle and smudge float); the pencil unrolls a band of dot stickers on 'stickers', a tape measure drops and two height tags land on two bands; the walk again stops short and the door swings open. No hand or figure drawn. Kit sound score tense -> lift -> resolve.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 20.6,
+ "max_len": 21,
+ "voice": {
+  "text": "You walked straight into a glass door. No, it's really not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   2.9,
+   5.05,
+   7.85,
+   11.6,
+   17.2
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    54,
+    250,
+    486,
+    886
+   ],
+   "subject": [
+    54,
+    250,
+    486,
+    886
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "walked"
+   },
+   "after": {
+    "say": "dots"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#e9e5dc",
+    "#e0dbd1",
+    "#d2ccc1"
+   ],
+   "product": [
+    "#3a332d",
+    "#2b2621",
+    "#1e1a17"
+   ],
+   "lead": "#1f8a74",
+   "support": [
+    "#fbf7ef",
+    "#f1e6d2",
+    "#a8823c"
+   ],
+   "alert": "#c4452f",
+   "ink": [
+    "#17150F",
+    "#ffffff",
+    "#fbf7ef"
+   ]
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 3.0,
+    "to": 9.6,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the camera leans in on the smudge: the door frame, the bakery behind the glass and the counter with the cup run past the frame"
+   },
+   {
+    "from": 10.8,
+    "to": 17.2,
+    "sides": [
+     "left"
+    ],
+    "why": "the tape measure hangs down the door's left edge, full door height"
+   },
+   {
+    "from": 17.6,
+    "to": 20.6,
+    "sides": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "why": "the door swings open towards you on the walk-again, its edge runs past the frame"
+   }
+  ],
+  "textclear_ok": [
+   [
+    1.05,
+    4.0,
+    "declared: 'ouch.' is pencilled on the glass, so the bakery seen through the glass sits behind it (and the pencil tip touches it while writing)"
+   ],
+   [
+    19.8,
+    20.6,
+    "declared: 'ouch.' comes back for the loop as the door shuts and the ring re-arms"
+   ]
+  ]
+ },
+ "caption": "Walked into a glass door? 🚪 No, it's not your fault: clean glass is almost invisible.\n\nThat's why shop doors carry those dots and stripes. In England, the building rules ask for marks on glass doors at two heights: one band around 1.4 to 1.6 m and one around 0.85 to 1.0 m.\n\nSource: UK Approved Document K, Section 7 \"Manifestation of glazing\" (read Dec 2026). The bakery and its door are a drawn example.\n\nEver walked into one? One word: yes or no 👇 Send this to the friend who has.",
+ "keywords": [
+  "glass door stickers",
+  "why glass doors have dots",
+  "walked into glass door",
+  "glass door safety marks",
+  "manifestation on glazing",
+  "everyday design hidden reason"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#everydaydesign",
+  "#glassdoor",
+  "#hiddendetails",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf",
+   "note": "Section 7: people might not see glazing and can collide with it (7.3); manifestation at two levels (7.4a, Diagram 7.2: 850-1000 mm and 1400-1600 mm above floor)"
+  }
+ ]
+}
