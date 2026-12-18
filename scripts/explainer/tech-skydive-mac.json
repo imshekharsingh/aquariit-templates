@@ -11,7 +11,7 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Stop ends it. One key lets it see. One key lets it act.",
+  "text": "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1.0,
@@ -21,9 +21,8 @@
    5.4,
    9.7,
    15.0,
-   17.3,
-   19.3,
-   21.3
+   17.2,
+   19.5
   ],
   "speeds": [
    null,
@@ -31,9 +30,8 @@
    null,
    null,
    null,
-   0.74,
-   0.82,
-   0.82
+   0.88,
+   0.88
   ]
  },
  "qa": {

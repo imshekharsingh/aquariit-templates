@@ -13,7 +13,7 @@ DO NOT SAY: that it is unsafe; speed claims; prices; "live video" (secondary wor
 SCOUT: DONE 18 Dec
 
 ## SCRIPT
-SCRIPT: You ask ChatGPT to tidy your Downloads. A second cursor starts moving. / Skydive sees what's on your screen, and moves its own cursor. / It needs two keys: Screen Recording to see, / and Accessibility to click and type. / Move your mouse and it can pause. Stop ends it. / One key lets it see. One key lets it act.
+SCRIPT: You ask ChatGPT to tidy your Downloads. A second cursor starts moving. / Skydive sees what's on your screen, and moves its own cursor. / It needs two keys: Screen Recording to see, / and Accessibility to click and type. / Move your mouse and it can pause. Press Stop, and the task ends. / One key lets it see, and the other lets it act.
 
 SCRIPT: TIMED 19 Dec 2026 57 words, 22.3 s, 2.6 w/s (real voice, voice-only run 50356636332, words 0.22-22.5 s; pauses 0.7-1.1 s), speed 0.9, voice.at 0.2 / 3.1 / 5.4 / 9.7 / 15.0 / 17.3 / 19.3 / 21.3, dur 24 s.
 

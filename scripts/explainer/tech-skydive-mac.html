@@ -2883,8 +2883,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var SET = Object.assign({}, PC.sets ? PC.sets['light-studio-magenta'] : {}, { ground: ['#2b2740', '#16141f', '#08070c'], hero: ['#d6d5db', '#a9a8b0'], surface: ['#cbcacf', '#c2c1c7'],
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Stop ends it. One key lets it see. One key lets it act.";
-  var DUR = 24, AT = [0.2, 3.1, 5.4, 9.7, 15.0, 17.3, 19.3, 21.3], LINES = [7, 5, 11, 14, 7, 3, 5, 5];
+  var TEXT = "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Press Stop, and the task ends. One key lets it see, and the other lets it act.";
+  var DUR = 24, AT = [0.2, 3.1, 5.4, 9.7, 15.0, 17.2, 19.5], LINES = [7, 5, 11, 14, 7, 6, 11];
   var V, PH, A = {}, KEYS = [], CH = [], THA = [], TKB = [], BK = [], BX = [];
   var HOME = [[40, 84], [100, 84], [160, 84], [220, 84], [40, 160], [100, 160], [160, 160]], FOLD = [372, 150];
   (function(){ var i, e;
@@ -2917,7 +2917,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.kin = S[3] - .5; A.ka = at('screen', 2, S[3] + 1.2) - .18; A.ta = at('see', 1, S[3] + 2.2); A.kb = at('accessibility', 1, S[3] + 3) - .18; A.tb = at('click', 1, S[3] + 4);
     A.kout = Math.max(A.tb + .9, S[4] - .7); A.d3 = A.kout + .3;
     A.mv = Math.max(A.d3 + .5, at('mouse', 1, S[4] + .6) - .05); A.fz = A.mv + .25; A.stop = Math.max(A.fz + .9, at('stop', 1, S[5]));
-    A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[7] + 1.2)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
+    A.e1 = at('see', 2, S[6] + 1.2); A.e2 = Math.max(A.e1 + .6, at('act', 1, S[6] + 2.4)); A.ein = Math.max(A.stop + .9, A.e1 - 1.1);
     KEYS = [[0, [270, 1306, 1.03]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.0, VPH], [A.kin, VPH], [A.kin + .9, VKEY], [A.kout, VKEY], [A.kout + .8, VPH],
       [A.ein, VPH], [A.ein + 1.0, VEND], [DUR, [270, 1217, .92]]];
     CUR = [[-1.2, 242, 110, 3], [.4, FOLD[0], FOLD[1], 3], [1.0, FOLD[0] - 6, FOLD[1] + 8, -1], [1.9, 122, 110, -1], [2.2, 122, 110, 1], [3.3, FOLD[0], FOLD[1], 1], [3.8, 330, 196, -1],
