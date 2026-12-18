@@ -28,6 +28,13 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
    1.2-1.5 s before the end.
 4. ONE HERO, ONE WORLD. One hero object, designed as a premium object (material, light, contact shadow), in one world. Side pieces (4 at most
    at once) each have a job in THIS story; none are there for decoration.
+   VFX HERO DRAW (client, 18 Dec 12:06 IST, standing, all channels: "draw the hero objects so that it looks like VFX result without losing the
+   context and viewer focus"). Where the story has a hero ARRIVING or BECOMING (the fix object, the turn's reveal, the transformed state), it is
+   drawn on like a VFX shot, not dropped in: a bright light pen traces its silhouette and key edges (0.4-0.7 s, eased, the tip the brightest spot),
+   the material fills in behind the trace (gradient and depth from the key-light side), one specular sweep crosses it, then it settles with its
+   contact shadow and a short bloom that the world catches (K1 scene light). Keep context and focus: the world and the fault stay visible, only
+   dimmed a little; one draw at a time; the draw lands in a FLOW beat and ends exactly where the next GRASP moment holds it still; no draw at 0.0 s
+   (frame 0 stays finished, principle 2). Skip it where a draw-on would distract from the fault (the broken thing in the hook is already there).
 5. PACE MAP (client, 18 Dec: "where to slow down ... where the hero object should be staying"). Every board marks 2-3 GRASP moments (the fault,
    the turn, the fix). In a grasp moment the hero holds still and large in its spot, the side pieces go quiet, and the voice pauses. Between grasp
    moments, FLOW moments move quicker and side pieces lead the eye to what comes next. The rhythm is fast, slow, fast, with the slowest beat on the
