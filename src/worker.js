@@ -364,9 +364,10 @@ async function fbDb(env) {
   if (!env.DB) return null;
   fbReady = fbReady || env.DB.exec('CREATE TABLE IF NOT EXISTS owner_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, channel TEXT, body TEXT NOT NULL, state TEXT NOT NULL DEFAULT \'new\', note TEXT, done_at TEXT)')
     // read_at (owner, 14 Nov 2026: the side menu shows one reply at a time with "Mark read"): when the owner has read Claude's note
-    .then(() => env.DB.prepare('ALTER TABLE owner_feedback ADD COLUMN read_at TEXT').run().catch(() => {}))
     // flow (owner, 24 Nov 2026): flag = received | reviewed | in_progress | done | closed; reviewed_by = Fable / Opus; report + proof (a check name, or an image in R2 fb/<id>.jpg)
-    .then(() => Promise.all(['flag', 'reviewed_by', 'report', 'proof', 'proof_img', 'closed_at'].concat(['priority']).map((c) => env.DB.prepare(`ALTER TABLE owner_feedback ADD COLUMN ${c} TEXT`).run().catch(() => {}))))
+    // 18 Dec 2026: read the columns first and add only the missing ones (8 failing ALTERs on every cold start were needless writes)
+    .then(() => env.DB.prepare('PRAGMA table_info(owner_feedback)').all().then((x) => (x.results || []).map((c) => c.name)).catch(() => []))
+    .then((have) => Promise.all(['read_at', 'flag', 'reviewed_by', 'report', 'proof', 'proof_img', 'closed_at', 'priority'].filter((c) => !have.includes(c)).map((c) => env.DB.prepare(`ALTER TABLE owner_feedback ADD COLUMN ${c} TEXT`).run().catch(() => {}))))
     .catch((e) => { fbReady = null; throw e; });
   await fbReady;
   return env.DB;
@@ -399,7 +400,11 @@ async function feedbackApi(request, env, p, url) {
     if (!text || !text.trim()) return jres({ error: 'bad-request' }, 400);
     const ch = b && FB_CH.includes(b.channel) ? b.channel : null;
     // priority (owner, 26 Nov 2026): the app's Fix button on a red board row sends the failure line as a top-priority item; every reader lists these first
-    const r = await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), ch, text.trim(), b.priority ? '1' : null).run();
+    // 18 Dec 2026: the app retries a tap that failed and sends a queued one later; the same text within 15 min is the same tap, never a second item
+    const same = await db.prepare('SELECT id FROM owner_feedback WHERE body = ?1 AND created >= ?2 ORDER BY id DESC LIMIT 1').bind(text.trim(), new Date(Date.now() - 15 * 60e3).toISOString()).first().catch(() => null);
+    if (same) return jres({ ok: true, id: same.id, repeat: true });
+    let r; try { r = await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), ch, text.trim(), b.priority ? '1' : null).run(); }
+    catch { await new Promise((res) => setTimeout(res, 400)); r = await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), ch, text.trim(), b.priority ? '1' : null).run(); }   // one quiet retry on a busy database
     return jres({ ok: true, id: r.meta && r.meta.last_row_id });
   }
   const rd = FB_READ.exec(p);
