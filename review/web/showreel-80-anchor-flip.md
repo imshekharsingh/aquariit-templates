@@ -7,13 +7,14 @@ CLIENT'S WORDS: 17 Dec 00:27 IST "pick this up as Friday web reel" (anchor-flip,
 - Built as a NEW scene from scratch (storyboard-first rule 2): scripts/explainer/80-anchor-flip.html; storyboard v2 (critic projected 33 -> 40/50).
 - Locked: see LOCKED (look B picked on board 2; code must act; side elements get different jobs).
 TRIED AND REJECTED: showreel-70's tooltip/card world (small hero, stalled ending; draft #2 grade 7/10, 12 Dec).
-STEP: rendered (run 50110473575, OUTPUT QA PASS), unhidden for Fri 18 Dec 14:00 IST.
-NEXT: posts Fri 18 Dec 14:00 IST; reach check in the daily audit.
+STEP: client Good on draft #5 (clean guides) 18 Dec; one more render on main for 16:00.
+NEXT: render -> Output QA -> item 13 update -> unhide for 18 Dec 16:00 IST.
 
 ## CLIENT
-CURRENT DRAFT: #4 (17 Dec 2026, draft run 50063233598, DRAFT: PASS 900e70d5, in the app ~19:45 IST as app draft #4; studio grade 33/50 posted)
+CURRENT DRAFT: #5 (18 Dec 2026, draft run 50235281118, DRAFT: PASS e3ecd963, in the app ~12:00 IST as app draft #5: draft #4 with clean guides, client 18 Dec)
 DRAFT #4 (17 Dec 2026): Good (client tapped Good in the app on draft #4, 33/50, after choosing one last fix round on draft #3 at 18:44 IST; confirmed in chat 22:18 IST)
-CLIENT NOTES: 0 of 0 hold (draft #4) (no Not yet notes in the app on this reel)
+DRAFT #5 (18 Dec 2026): Good (client tapped Good in the app ~12:15 IST; his 18 Dec note: rulers read as scratchpad work -> all guides redrawn without dashes)
+CLIENT NOTES: 0 of 0 hold (draft #5) (no Not yet notes in the app; the 18 Dec chat note on scratchpad rulers is applied in draft #5)
 
 ## SCOUT
 SCOUT (17 Dec): topic = a three-dots menu cut off by the window edge (CSS anchor positioning + position-try-fallbacks: flip-inline); client's pick for Fri 18 Dec (17 Dec 00:27 IST); a fault felt on your own phone, visible in frame 0 (weekly-audit topic test).
@@ -56,7 +57,7 @@ SCRIPT: You tap the three dots, and half the menu is cut off. / It always opens 
 SCRIPT: TIMED 17 Dec 56 words, 24.0 s, 2.33 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.2 / 8.0 / 13.4 / 18.15 / 20.2 after two draft PACE rounds: pauses <= 1.2 s)
 
 ## DRAFT REVIEW (critic, round 1, 17 Dec, draft #1: PREFLIGHT-ALL PASS 955a6903; judged on the local silent film 540x960 at 4 fps + full-size 2x stills at 0-24.6 s and extra seeks at 7.6-8.4, 12.3-14.2, 16.3-16.7, 24.7-25.0; CI MP4 not downloadable here)
-CLIENT NOTES: 0 of 0 hold (draft #4) (critic, 17 Dec: no Not yet notes from the client on this reel)
+CLIENT NOTES: 0 of 0 hold (draft #5) (critic line superseded by the CLIENT section)
 DRAFT REVIEW (critic, 17 Dec): GRADE: STORY 8, LOOK 6, MOTION 6, SOUND 7 (NOT HEARD: provisional, from the kit cue plan; silent film), CLARITY 7 = 34/50 (cold open finished and mid-fault at 0.0 with the tap ring at 0.0-0.25, re-slice 3.75-4.75, code lines act: tag 10.5, tether 10.6, grid 10.75, flip 15.6-17.6, room 220 px 18.0, Saved + Baseline tiles 19.0-21.3; faults below; vs its card); PREMIUM 6/6/7 /10; REF PATTERNS: none named on the card (Ref 42 grammar: still camera and one hero spot hold); KIT PL ground, grade, word captions on screen; LOCKED: 4 of 6 hold ("several elements in every hold" fails 12.0-14.4; "text 36 px+ / one outline per card" fails 11.0-18.2 and 16.4-16.6)
 FIX (6 items):
 1. 12.0-14.4 s dead hold: 2.4 s where only a static grid sits (caption off, nothing moves; ALIVE still gap over 1.5 s, one hold with no actor): use it for the fault again, e.g. the lit #cell tries bottom right and the #menu bumps the window edge with a coral snap at ~12.6, and type line 5 "position-try-fallbacks:" from ~13.2 so "flip-inline" lands on "flip" at 15.6 -> Motion designer
