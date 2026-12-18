@@ -955,8 +955,12 @@ async function reelTitle(env, name, m) {
   return t || name.replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' ');
 }
 const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out' };
+// every push is one short line: channel and reel, then the state, "Web · Anchor flip: draft #5 waiting" (client, 18 Dec 2026: "Draft 5 is waiting"
+// did not say which reel; no caption, no instructions, less clutter)
+export const reelShort = (name) => { const t = String(name || '').replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; };
+export const pushWho = (name, m) => `${CH_SHORT[chOfReel(name, m || {})]} · ${reelShort(name)}`;
 export function postPayload(name, m, title) {
-  return { title: `${CH_SHORT[chOfReel(name, m)]} reel is ready to post`, body: `${title} · ${postSlot(name, m)} IST. Tap to open it.`, url: '/#reel=' + name, tag: 'ready-' + name };
+  return { title: `${pushWho(name, m)}: ready to post`, body: '', url: '/#reel=' + name, tag: 'ready-' + name };
 }
 async function captionsOf(env) {
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
@@ -1043,7 +1047,7 @@ async function notifyTick(env, now = Date.now()) {
     else { const r = reels.find((q) => q.name === x.reel), title = await reelTitle(env, r.name, r.m), ch = CH_SHORT[chOfReel(r.name, r.m)], url = '/#reel=' + r.name;
       // words from design/notify-policy.json (the regular plan, or the slot-test plan on a test day)
       const P = x.test ? NOTIFY_POLICY.test : NOTIFY_POLICY.regular, line = P[x.type] || NOTIFY_POLICY.regular[x.type] || {};
-      const v = { ch, title, slot: postSlot(r.name, r.m), n: x.test && x.test.n, days: x.test && x.test.days,
+      const v = { ch, who: pushWho(r.name, r.m), title, slot: postSlot(r.name, r.m), n: x.test && x.test.n, days: x.test && x.test.days,
         time: r.postedAt ? new Date(r.postedAt + IST_MS).toISOString().slice(11, 16) : '', ontime: x.onTime ? 'on time, it counts' : 'late, the test day is weakened' };
       payload = x.type === 'ready' && !x.test ? postPayload(r.name, r.m, title) : { title: fill(line.title, v), body: fill(line.body, v), url, tag: x.type + '-' + r.name }; }
     out.push({ type: x.type, reel: x.reel, ...(await sendType(env, db, x.type, x.key, payload)) });
@@ -1062,8 +1066,8 @@ async function notifyPostResult(env, db, reel, state, row) {
   try {
     await notifyDb(env);
     const caps = await captionsOf(env).catch(() => ({})), m = caps[reel] || {}, ch = CH_SHORT[chOfReel(reel, m)], title = await reelTitle(env, reel, m);
-    if (state === 'posted') return await sendType(env, db, 'posted', 'posted:' + reel, { title: 'Posted ✓', body: `${ch}: ${title}`, url: row.permalink || '/#reel=' + reel, tag: 'posted-' + reel });
-    if (state === 'failed') return await sendType(env, db, 'failed', 'failed:' + reel + ':' + row.started, { title: `${ch} reel did not post`, body: String(row.error || 'Something went wrong.').slice(0, 160) + ' Tap to try again.', url: '/#reel=' + reel, tag: 'failed-' + reel });
+    if (state === 'posted') return await sendType(env, db, 'posted', 'posted:' + reel, { title: `${pushWho(reel, m)}: posted ✓`, body: '', url: row.permalink || '/#reel=' + reel, tag: 'posted-' + reel });
+    if (state === 'failed') return await sendType(env, db, 'failed', 'failed:' + reel + ':' + row.started, { title: `${pushWho(reel, m)}: did not post`, body: String(row.error || 'Something went wrong.').slice(0, 160), url: '/#reel=' + reel, tag: 'failed-' + reel });
   } catch { /* a missing notification never breaks posting */ }
 }
 // Every cron run is logged (owner, 6 Nov 2026: a 12:50 reminder never came and nothing showed why), kept 14 days
@@ -1385,7 +1389,7 @@ async function draftsApi(request, env, p, url) {
     if (status === 'waiting') {   // the client's one push per draft, only now that the owner chat says it is worth their 10 seconds
       try {
         const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
-        push = db ? await sendType(env, db, 'draft', `draft:${r}:${n}`, { title: `Draft ${n} is waiting`, body: `${title}. Watch 10 seconds and tap Good or Not yet.`, url: '/#reel=' + r, tag: 'draft-' + r }) : { skipped: 'no-db' };
+        push = db ? await sendType(env, db, 'draft', `draft:${r}:${n}`, { title: `${pushWho(r, caps[r])}: draft #${n} waiting`, body: '', url: '/#reel=' + r, tag: 'draft-' + r }) : { skipped: 'no-db' };
       } catch { push = { skipped: 'error' }; }
     }
     return jres({ ok: true, reel: r, n, status, push });
@@ -1480,7 +1484,7 @@ async function looksApi(request, env, p, url) {
     await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
     let push;
     try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
-      push = db ? await sendType(env, db, 'look', `look:${r}:${n}`, { title: 'Pick a look', body: `${title}. ${clean.length} ${clean.some((o) => o.vid) ? 'short silent samples' : 'looks side by side'}: tap the one you want.`, url: '/#reel=' + r, tag: 'look-' + r }) : { skipped: 'no-db' };
+      push = db ? await sendType(env, db, 'look', `look:${r}:${n}`, { title: `${pushWho(r, caps[r])}: looks to pick`, body: '', url: '/#reel=' + r, tag: 'look-' + r }) : { skipped: 'no-db' };
     } catch { push = { skipped: 'error' }; }
     return jres({ ok: true, reel: r, n, options: clean.length, push });
   }
@@ -1514,7 +1518,7 @@ async function looksApi(request, env, p, url) {
     await env.REELS.put(`looks/${reel}-b${n}-c${m}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
     let push;
     try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, reel, caps[reel] || {});
-      push = db ? await sendType(env, db, 'look', `clip:${reel}:${n}:${m}`, { title: 'A 5 second clip is waiting', body: `${title}. The opening in the look you picked: Good or Not yet.`, url: '/#reel=' + reel, tag: 'look-' + reel }) : { skipped: 'no-db' };
+      push = db ? await sendType(env, db, 'look', `clip:${reel}:${n}:${m}`, { title: `${pushWho(reel, caps[reel])}: 5 s clip waiting`, body: '', url: '/#reel=' + reel, tag: 'look-' + reel }) : { skipped: 'no-db' };
     } catch { push = { skipped: 'error' }; }
     return jres({ ok: true, reel, n, m, mb: Math.round(buf.length / 104857.6) / 10, push });
   }

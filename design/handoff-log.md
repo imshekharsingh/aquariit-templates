@@ -4296,3 +4296,6 @@ Client yes 11:09 IST. From Sat 19 Dec: 09:00 morning audit + reference/design/ma
 
 ## 18 Dec ~12:20 IST: look-board draft upload picked the 540x960 check copy
 `find out/fetched -name "<reel>.mp4" | head -1` returned out/draft/<reel>/check/<reel>.mp4 (file order), so the full-size record (bound to the full draft's sha) did not match and the upload refused draft #5 of 80-anchor-flip. Now skips */check/*.
+
+## 18 Dec 2026 ~12:15 IST: push notifications are one short line (client: "always misleading", then "reduce the clutter")
+- Every push title is "<Channel> · <Reel>: <state>" (pushWho/reelShort in src/worker.js): "Web · Anchor flip: draft #5 waiting", ": looks to pick", ": 5 s clip waiting", ": ready to post", ": posted ✓", ": did not post" (body = the reason only). No caption, no instructions, no deadline. design/notify-policy.json uses {who}. notify-test checks it.
