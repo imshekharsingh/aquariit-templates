@@ -109,7 +109,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    <defs><linearGradient id="fg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
    <path id="fibcore" d="M270 1736 L270 560" stroke="url(#fg0)" stroke-width="3" fill="none"/>
    <path id="fibglow" d="M270 1736 L270 560" stroke="var(--rim)" stroke-width="9" stroke-opacity=".08" fill="none"/>
-   <defs><linearGradient id="capg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#000"/><stop offset=".78" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="capm" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="2000"><rect x="0" y="0" width="540" height="2000" fill="#fff"/><rect id="capr" x="0" y="0" width="540" height="200" fill="url(#capg)"/></mask></defs><g mask="url(#capm)"><path d="M96 2000 L96 470 Q96 440 126 440 L150 440" stroke="url(#fg0)" stroke-width="2.5" fill="none" opacity=".75"/><path d="M444 2000 L444 470 Q444 440 414 440 L390 440" stroke="url(#fg0)" stroke-width="2.5" fill="none" opacity=".75"/><g id="side"></g></g><g id="pulses"></g>
+   <defs><linearGradient id="capg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#000"/><stop offset=".78" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="capm" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="2000"><rect x="0" y="0" width="540" height="2000" fill="#fff"/><rect id="capr" x="0" y="0" width="540" height="200" fill="url(#capg)"/></mask></defs><g id="sideg" mask="url(#capm)"><path d="M96 2000 L96 470 Q96 440 126 440 L150 440" stroke="url(#fg0)" stroke-width="2.5" fill="none" opacity=".75"/><path d="M444 2000 L444 470 Q444 440 414 440 L390 440" stroke="url(#fg0)" stroke-width="2.5" fill="none" opacity=".75"/><g id="side"></g></g><g id="pulses"></g>
   </svg>
   <div id="minis" class="a" style="left:0;top:0"></div>
   <div id="rlab" class="a">PRIVATE CLOUD COMPUTE</div>
@@ -2884,7 +2884,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       $('gtag').style.background = '#1c1a22'; $('gtag').style.color = '#fff'; $('far').style.background = 'repeating-linear-gradient(90deg,transparent 0 118px,rgba(28,26,34,.04) 118px 120px)'; $('pill').style.background = 'rgba(178,58,121,.14)'; $('pill').style.color = '#d98bb0'; $('pill').style.boxShadow = 'inset 0 0 0 1.5px #c27399'; [].forEach.call(document.querySelectorAll('.gz em'), function(e){ e.style.color = '#f1eff4'; }); } })();
   // CHANGE: TEXT = the config's voice.text, word for word.
   var TEXT = "You asked Siri on your Mac, and it just paused. It's not broken. Big asks leave your Mac for Apple's servers. Now each device gets a daily allowance there. Use it up, and big asks wait. A timer still works. It refills around midnight. And your iPhone has its own.";
-  var DUR = 25, AT = [0.2, 4.1, 5.6, 9.3, 13.4, 16.3, 18.3, 20.6], LINES = [10, 3, 8, 8, 7, 4, 4, 6];
+  var DUR = 24, AT = [0.2, 3.4, 5.05, 8.15, 11.7, 14.2, 16.6, 18.85], LINES = [10, 3, 8, 8, 7, 4, 4, 6];
   var V, PH, A = {}, U = [], GM = [], GI = [], PU = [], MOTES = [], MINI = [], SPK = [], MT = [], SIDE = [];
   var ANS = 'Wet until 2 pm. Indoor ideas: the climbing wall at 10, then lunch at Th';
   // the world: build the rack units, the gauge cells, the fibre pulses and the dust motes once
@@ -2980,7 +2980,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('tick').style.opacity = TT.tk.toFixed(3); $('timc').style.transform += ' rotate(' + (Math.sin(P(t, (T1.on ? A.timOut : A.timT) - .15, (T1.on ? A.timOut : A.timT) + .35) * Math.PI * 3) * 4).toFixed(2) + 'deg)'; $('tick').style.transform = 'scale(' + mix(.4, 1, E.back(TT.tk, 2.4)).toFixed(3) + ')';
     $('slot').style.boxShadow = 'inset 0 0 0 1.5px ' + (t > A.bump - .1 && t < A.bump + .4 ? 'var(--acc)' : 'rgba(255,255,255,.22)');
     MINI.forEach(function(m, j){ var x0 = MT[j], k2 = P(t, x0 - .55, x0 + .6), up2 = E.inOut3(k2), on = t > x0 - .55 && t < x0 + .75;
-      var my = mix(628, 560, up2), mx = 335 + Math.sin(k2 * Math.PI * 2 + j) * 10, sq = 1 + .14 * Math.sin(k2 * Math.PI), sc = 1 - .7 * P(t, x0 + .45, x0 + .65);
+      var my = mix(606, 556, up2), mx = 335 + Math.sin(k2 * Math.PI * 2 + j) * 10, sq = 1 + .14 * Math.sin(k2 * Math.PI), sc = 1 - .7 * P(t, x0 + .45, x0 + .65);
       m.style.opacity = on ? (cl(P(t, x0 - .55, x0 - .4)) * (1 - P(t, x0 + .3, x0 + .42))).toFixed(3) : 0;
       m.style.transform = 'translate(' + (mx - 80).toFixed(1) + 'px,' + (my - 19).toFixed(1) + 'px) scale(' + (sc / Math.sqrt(sq)).toFixed(3) + ',' + (sc * sq).toFixed(3) + ') rotate(' + (Math.sin(k2 * 9 + j) * 3).toFixed(2) + 'deg)'; });
     SPK.forEach(function(p, j){ var a = j / SPK.length * Math.PI * 2, k3 = P(t, A.done, A.done + .7), d = E.out3(k3) * (60 + (j % 3) * 22), sp = w2s(c, 62 + 9 + 30 + 16 + 50, 1292 + 9 + 30 + 152 + 19);
@@ -2993,7 +2993,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cy0 = c[1] + (690 - 480) / c[2], cy1 = c[1] + (850 - 480) / c[2]; $('capr').setAttribute('y', cy0.toFixed(1)); $('capr').setAttribute('height', (cy1 - cy0).toFixed(1));
     // the rack fades up as the camera climbs to it (no flat block arriving at the top edge)
     // the rack fades up by how far its foot has come into the frame (no flat block sweeping in at the top edge)
-    var rkB = 480 + (540 - c[1]) * c[2]; $('rack').style.opacity = (t < A.track ? 0 : .35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.track + 1.7, A.track + 2.4))).toFixed(3);   // a pale ghost while the camera climbs, solid once it settles
+    var rkB = 480 + (540 - c[1]) * c[2]; var rkO = t < A.track ? 0 : .35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.track + 1.7, A.track + 2.4)); if (t > A.wideIn && t < A.wideOut + 2) rkO = Math.max(.35 * cl(rkB / 300) + .65 * E.inOut3(P(t, A.wideOut + 1.2, A.wideOut + 1.9)), 1 - P(t, A.wideIn, A.wideIn + .8)); $('rack').style.opacity = rkO.toFixed(3);   // a pale ghost while the camera sweeps, solid once it settles   // a pale ghost while the camera climbs, solid once it settles
+    $('sideg').setAttribute('opacity', (1 - P(t, A.end - .7, A.end - .1)).toFixed(3));   // side lines leave before the end line lands
     SIDE.forEach(function(p, j){ var y = 2000 - ((t * 300 * (1 + (j % 3) * .2) + j * 197) % 1540); p.setAttribute('y', y.toFixed(1)); p.setAttribute('opacity', (LIGHT ? .7 : .45).toFixed(2)); });
     // ---- the rack: LED life; the release tag flies in and unfolds into the gauges ----
     U.forEach(function(b, j){ var on = (Math.sin(t * (2.1 + j * .37) + j * 1.7) > .55) || (t > A.track + 1.2 && t < A.gate && Math.floor(t * 4 + j) % 3 === 0); b.style.opacity = on ? .95 : .25; });
@@ -3031,6 +3032,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the caption steps out while the camera pulls down to the Mac (the Mac rises through the caption band), back for the next line
     var capOff = Math.min(P(t, A.wideIn - .05, A.wideIn + .2), 1 - P(t, A.s[5] - .25, A.s[5] - .05)); if (capOff > 0) $('cap2').style.opacity = ((parseFloat($('cap2').style.opacity) || 1) * (1 - capOff)).toFixed(3);
   }
+  window.__A = A;   // anchor times, read by local checks
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
