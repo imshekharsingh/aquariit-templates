@@ -151,6 +151,9 @@ Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Resu
 
 - 12 Dec 2026 (builder web 68-enterkey): kit bug in scripts/kit/look.js line 187: `PL.travel` ignores a `{ x, y }` `from` because `else if (src && src.x != null) { ... }` sits at the end of a `//` comment on the same line, so it never runs and the part reports "no source on screen". Workaround in 68-enterkey: `from` an invisible element. Fix needs the kit and its inlined copies (kit-inline.mjs); not a tooling job today (owner chat).
 
+- 2026-12-18 (dated, Ref 47 study, review/refs/ref-47/motion-read.md), MISSING for the kit thread (ask the client first if over ~$5):
+  #1 draft loop check: compare the last frame with frame 0 (mean difference on a 1/4-size grey frame, report LOOP n %) when the storyboard has a `Loop:` line (RS-47-6).
+
 - 2026-12-17 (dated, Ref 45 study, review/refs/ref-45/motion-read.md), MISSING kit pieces for the kit thread (ask the client first if over ~$5):
   #1 `SC.split(heroA, heroB, at, o)`: one hero shown as two states side by side, divided by a bright 2-3 px vertical light line (glow), tags per half; the line can sweep to reveal the fixed state; usable at frame 0 (RS-45-1).
   #2 `PA.follow(parts, at, o)`: after the parent stops at `at`, each attached part keeps its motion and settles on a damped spring over 1.5-2 s, 1-2 f stagger, amplitude ~3-6 % of the part size (RS-45-3).
