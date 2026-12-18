@@ -58,16 +58,17 @@ FIX (4 items, not blocking): 1. end at 23.6-23.7 s (last word +1.4-1.5 s) -> Mot
 CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the house look before the cloud draft)
 - Critic round d5 (independent, 19 Dec): 39/50 (S 9 L 7 M 7 So 8 C 8) NOT READY: page shot repeats at 10.5-15.5 s, code shot not a close-up, stretch ~10 % of the card, field close-up holds 6 s, bottom 30 % empty, end fan reads as doubled outlines.
 - Critic round d6 (independent, 19 Dec, local draft 6, f7184b6): 38/50 (S 8 L 7 M 7 So 8 C 8) NOT READY: pull-to-refresh close-up, bigger stretch and clean end landed; open: code shot still shares the frame with the dimmed page (55 %), field shot 6 s, end holds 3 s, bottom third dark, code strip under the page ~22 px at 1080 after the lip.
+- Critic round d7 (independent, 19 Dec, number-wiggle mould + onyx/amber, local draft 7): 37/50 (S 8 L 7 M 7 So 8 C 7) NOT READY: code beat an empty body { } for 2 s, hook twice (title + caption), mint slab at 16-17 s, page body muddy grey-brown, bottom 18 % empty. Fixed in draft 8: fix line typed at 11.4 s, mint band capped.
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 108 px at 1080 wide, 1.8x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.25
-- LAB ticks: 0.05 high-band ticks a second against 2.69 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +0 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 108 px at 1080 wide, 2.2x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.24
+- LAB ticks: 0.05 high-band ticks a second against 2.74 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +20 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +4.1 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: +0.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -11 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 17 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +0 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 15 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +20 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
