@@ -51,7 +51,7 @@ WAIVED: LOOK (client 18 Dec 2026 01:24 IST, decision card "Keep C, finish tomorr
 10. Facts: PASS: Apple Support 127901 (read 17 Dec 2026): server-side features have daily limits per device, resets, iCloud+ 2 TB up to 5x; no leaked numbers; npm run check passes
 11. Post data: PASS: captions.json showreel-tech-siri-limit, channel tech, postOn 2026-12-18 14:00, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PENDING (render #1 run 50264629977, 18 Dec: SOUND GATE ok -14.0 LUFS, -2.8 dBTP; Output QA FAIL FLICKER only, one 60 fps frame at 5.62 s in the 0.2 s gap between the declared die-core and climb windows; window closed to 5.8, render #2)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 2.0, 0 declared transitions)
@@ -67,4 +67,4 @@ PREMIUM: animation 7/10 (t 11 s mini asks eat the Mac cells), cleanliness 7/10 (
 - CLIENT D3: the world behind the hero has real contrast (deep ground, light pool, lit edges), never grey on grey.
 - one tall world, one camera; frame 0 finished mid-fault; hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080; one outline per card.
-PREFLIGHT-ALL: PASS 1f93684e (showreel-tech-siri-limit, 145 s)
+PREFLIGHT-ALL: PASS 4fc175ce (showreel-tech-siri-limit, 163 s)
