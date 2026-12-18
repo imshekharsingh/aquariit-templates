@@ -14,6 +14,9 @@
 // 5. A plain PASS / FAIL list, and with --write review/<channel>/<name>.draft.md whose first line is "DRAFT: PASS <fingerprint>" or "DRAFT: FAIL <fingerprint> ...";
 //    scripts/review-gate.mjs makes the Showreel workflow refuse a web reel posting from 2026-12-03 whose draft.md is missing, FAIL or stale (the fingerprint is
 //    the config + scene, as for PREFLIGHT-ALL).
+// --local (18 Dec 2026, client yes on "run the automatic checks locally first"; scripts/draft-local.mjs runs it): the same checks in a session, before any
+//    Draft workflow dispatch. Frames drawn natively at 540x960 (the size every check reads) in 3 parallel parts, the REAL voice from a cloud voice pack
+//    (--voice/--words, and --heard: the recogniser's words, OQA_HEARD), no draft.md (the cloud Draft stays the gate of record), verdict "LOCAL DRAFT: ...".
 // Exit 1 on any FAIL. Web and Turns Out scenes (seek.mjs); the tech kit has its own path (techkit/make.py with KIT_Q=0.25 --fake-vo --stills).
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, copyFileSync, renameSync, readdirSync, statSync } from 'node:fs';
@@ -30,7 +33,8 @@ process.chdir(root);
 const r = resolveReel(argv[0]), { name, cfgPath, cfg, kind } = r;
 if (kind !== 'web' && kind !== 'c3') { console.error(`DRAFT: ${name} is a ${kind} reel; the draft gate covers web and Turns Out scenes (seek.mjs). Tech kit: python3 techkit/make.py <slug> --fake-vo --stills with KIT_Q=0.25.`); process.exit(2); }
 const env = { ...process.env, PW_FROM: process.env.PW_FROM || (existsSync(join(root, 'node_modules/playwright')) ? join(root, 'node_modules/') : '/opt/node-tools/node_modules/') };
-const work = resolve(at('--out') || join('out/draft', name)); rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
+const LOCAL = argv.includes('--local'), heardIn = at('--heard');
+const work = resolve(at('--out') || join(LOCAL ? 'out/draft-local' : 'out/draft', name)); rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
 const log = (s) => console.log(s), T0 = Date.now(), secs = (t) => Math.round((Date.now() - t) / 1000), timing = [];
 const run = (cmd, args, o = {}) => new Promise((ok) => { const p = spawn(cmd, args, { env: { ...env, ...(o.env || {}) }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; }); p.on('close', (c) => ok({ code: c, out })); });
 const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' | ').slice(0, 300);
@@ -42,7 +46,7 @@ const scriptRow = (() => { let e = null; try { e = JSON.parse(readFileSync(join(
   const p = scriptProblems(name, e || { channel: kind }, { root, hasVoice: !!cfg.voice }); if (!p.length) return { check: 'SCRIPT', st: 'PASS', msg: 'timed on the real voice (SCRIPT: TIMED line)' };
   if (scriptMode(e) === 'FAIL') { log(`DRAFT: FAIL SCRIPT: ${p[0]}`); process.exit(1); } return { check: 'SCRIPT', st: 'WARN', msg: p[0] }; })();
 const mp4 = join(work, `${name}.mp4`), silent = join(work, `${name}.silent.mp4`), cues = join(work, `${name}.cues.json`), sound = join(work, 'sound.wav');
-let voiceWav = at('--voice'), words = at('--words'), real = !!(voiceWav && words), why = real ? 'real voice (the Draft workflow\'s narration)' : '';
+let voiceWav = at('--voice'), words = at('--words'), real = !!(voiceWav && words), why = real ? (argv.includes('--local') ? 'real voice (cloud voice pack)' : 'real voice (the Draft workflow\'s narration)') : '';
 const hasVoice = !!cfg.voice;
 if (!hasVoice) { real = true; why = 'no narration in this reel'; }
 else if (!real && spawnSync('python3', ['-c', 'import kokoro'], { stdio: 'ignore' }).status === 0) {
@@ -56,7 +60,18 @@ if (!real) {   // fake voice: simulated word times, no audio from the voice
 else if (hasVoice) { const w = join(work, 'words.json'); if (resolve(words) !== w) copyFileSync(words, w); words = w; if (voiceWav && resolve(voiceWav) !== join(work, 'narration.wav')) { copyFileSync(voiceWav, join(work, 'narration.wav')); voiceWav = join(work, 'narration.wav'); } }
 
 // ---- 2: the frames ----
-const cap = await step('FRAMES (1080x1920, 30 fps, crf 18)', () => run('node', ['scripts/showreel/seek.mjs', cfgPath, mp4, '--draft'], { env: hasVoice ? { VOICE_WORDS: words } : {} }));
+const PARTS = Math.max(1, +(process.env.DRAFT_PARTS || 3));
+const capture = async () => {
+  if (!LOCAL) return run('node', ['scripts/showreel/seek.mjs', cfgPath, mp4, '--draft'], { env: hasVoice ? { VOICE_WORDS: words } : {} });
+  const parts = [...Array(PARTS).keys()].map((i) => join(work, `${name}.part${i}.mp4`));
+  const rs = await Promise.all(parts.map((f, i) => run('node', ['scripts/showreel/seek.mjs', cfgPath, f, '--draft', '--check', '--part', `${i}/${PARTS}`], { env: hasVoice ? { VOICE_WORDS: words } : {} })));
+  const bad = rs.find((x) => x.code); if (bad) return bad;
+  const list = join(work, 'parts.txt'); writeFileSync(list, parts.map((f) => `file '${f}'`).join('\n') + '\n');
+  const c = await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', mp4]);
+  for (const f of parts) rmSync(f, { force: true });
+  return { code: c.code, out: rs.map((x) => x.out).join('\n') + c.out };
+};
+const cap = await step(LOCAL ? `FRAMES (540x960, 30 fps, ${PARTS} parts)` : 'FRAMES (1080x1920, 30 fps, crf 18)', capture);
 if (cap.code || !existsSync(mp4)) stop('FRAMES', cap.out);
 const pageErr = cap.out.split('\n').find((l) => /page errors?:/i.test(l)); if (pageErr) stop('FRAMES', pageErr);
 renameSync(mp4, silent);
@@ -93,7 +108,7 @@ const checkDir = join(work, 'check'), checkMp4 = join(checkDir, `${name}.mp4`); 
 for (const f of readdirSync(work)) if (f.startsWith(`${name}.`) && /\.(json|txt)$/.test(f)) copyFileSync(join(work, f), join(checkDir, f));
 const sm = await step('CHECK COPY (540x960)', () => ff(['-i', mp4, '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', checkMp4]));
 if (sm.code || !existsSync(checkMp4)) stop('CHECK COPY', sm.out);
-const qa = await step('OUTPUT QA', () => run('python3', ['scripts/qa/output-qa.py', checkMp4, cfgPath, '--log', soundLog, '--fails', join(work, 'oqa-fails.txt')], { env: { OQA_DRAFT: '1', ...(real ? {} : { OQA_PREVIEW: '1' }) } }));
+const qa = await step('OUTPUT QA', () => run('python3', ['scripts/qa/output-qa.py', checkMp4, cfgPath, '--log', soundLog, '--fails', join(work, 'oqa-fails.txt')], { env: { OQA_DRAFT: '1', OQA_HEARD_OUT: join(work, 'heard.json'), ...(heardIn ? { OQA_HEARD: resolve(heardIn) } : {}), ...(real ? {} : { OQA_PREVIEW: '1' }) } }));
 writeFileSync(join(work, 'oqa.txt'), qa.out);
 const rows = qa.out.split('\n').map((l) => l.match(/^OQA (\S+): (PASS|FAIL|WARN|SKIP) (.*?)(?: \[guards:.*)?$/)).filter(Boolean).map((m) => ({ check: m[1], st: m[2], msg: m[3] }));
 if (!rows.length) stop('OUTPUT QA', qa.out);
@@ -146,7 +161,9 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
   if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY')); for (const x of rows) if (x.st === 'FAIL' && ws.has(x.check)) { x.st = 'WARN'; x.msg = `waived (${wl[2]}): ${x.msg}`; } } }
 const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = secs(T0);
 const first = fails[0], tm = (first && (first.msg.match(/(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)? ?s\b/) || [])[1]) || '-';
-const verdict = !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 1080x1920 30 fps crf 18 (checked at 540x960), ${why}, ${total.toFixed(1)} s, built in ${build} s)`;
+const verdict = LOCAL ? (!real ? `LOCAL DRAFT: PARTIAL ${hash} (${name}: FAKE voice; get the voice pack: node scripts/draft-local.mjs ${name})` : fails.length
+  ? `LOCAL DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `LOCAL DRAFT: PASS ${hash} (${name}, 540x960 30 fps, ${why}, ${total.toFixed(1)} s, built in ${build} s)`)
+  : !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 1080x1920 30 fps crf 18 (checked at 540x960), ${why}, ${total.toFixed(1)} s, built in ${build} s)`;
 log(''); log(`DRAFT CHECKS for ${name} (${total.toFixed(1)} s, ${why})`);
 for (const x of rows) log(`${x.st.padEnd(4)} ${x.check.padEnd(9)} [${valid(x)}] ${x.msg.slice(0, x.st === "FAIL" ? 1500 : 150)}`);   // 10 Dec 2026: a FAIL prints in full (the second PACE problem was cut off and could not be fixed)
 for (const l of lab) log(l);
@@ -159,7 +176,7 @@ const md = [verdict, '', `# Draft gate: ${name}`, '',
   ...rows.map((x) => `| ${x.check} | ${x.st} | ${valid(x)} | ${x.msg.replace(/\|/g, '/').slice(0, 260)} |`), '',
   ...(lab.length ? ['## LAB lines (report only)', '', ...lab.map((l) => '- ' + l), ''] : []), `Timing: ${timing.join(', ')}; total ${build} s.`, ''].join('\n');
 writeFileSync(join(work, `${name}.draft.md`), md);
-if (argv.includes('--write')) {
+if (argv.includes('--write') && !LOCAL) {
   if (!real) log('DRAFT: not written to review/: the gate needs the real voice (run the Draft workflow)');
   else { const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')), e = caps[name], ch = e ? e.channel : kind;
     mkdirSync(join(root, 'review', ch), { recursive: true }); writeFileSync(join(root, 'review', ch, `${name}.draft.md`), md); log(`written to review/${ch}/${name}.draft.md`); }

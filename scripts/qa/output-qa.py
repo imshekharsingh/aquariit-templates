@@ -1279,8 +1279,14 @@ def main():
     load_waivers(ch, name)
     dur = probe(mp4); fps = 10
     print(f'Output QA: {name} ({ch}), {dur:.2f} s, {mp4}', flush=True)
-    try: heard = transcribe(mp4) if text else []
-    except ImportError as e: heard = None; print(f'::warning::no recogniser: {e}')
+    # local draft step (18 Dec 2026, scripts/voice-pack.mjs): OQA_HEARD = the recogniser's words from a cloud voice pack (the recogniser's model cannot be
+    # fetched in a session); OQA_HEARD_OUT = save the words heard here so the Draft workflow can ship them in the voice pack
+    if os.environ.get('OQA_HEARD') and text:
+        heard = [tuple(h) for h in json.load(open(os.environ['OQA_HEARD']))]; print(f'voice: {len(heard)} words heard, from the voice pack {os.environ["OQA_HEARD"]}')
+    else:
+        try: heard = transcribe(mp4) if text else []
+        except ImportError as e: heard = None; print(f'::warning::no recogniser: {e}')
+    if os.environ.get('OQA_HEARD_OUT') and heard: json.dump([list(h) for h in heard], open(os.environ['OQA_HEARD_OUT'], 'w'))
     licence_check(c, ch)
     voice_checks(text, speeds, heard) if text else line('PACE', 'SKIP', 'no narration in the config')
     ending_check(text, heard, dur)

@@ -63,15 +63,10 @@ def voice_hash(cfg, parts, rev):
     return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
-def main(cfg_path, wav_path, words_path):
-    cfg = json.load(open(cfg_path)); V = cfg['voice']
-    rev = revision(); pin_weights(rev)
-    from kokoro import KPipeline
-    # lang (15 Nov 2026, the Echoes engine's British narrator bm_george): Kokoro's 'b' pipeline (British English), 'a' (American) by default
-    pipe = KPipeline(lang_code=V.get('lang', 'a'), repo_id='hexgrad/Kokoro-82M')
-    audio, words, off = [], [], 0.0
-    gaps = V.get('gap', 0)   # one number for every breath, or a list: one breath per sentence (owner, 26 Oct: pauses that follow the thought)
-    gap = (max(gaps) if gaps else 0) if isinstance(gaps, list) else float(gaps)
+def spoken(cfg):
+    """The sentences as Kokoro will speak them (after the lexicon) and the overrides used; exits on a config error. Shared by main and --hash."""
+    V = cfg['voice']
+    gaps = V.get('gap', 0); gap = (max(gaps) if gaps else 0) if isinstance(gaps, list) else float(gaps)
     at = V.get('at')
     parts = [x.strip() for x in re.findall(r'(?:[^.?!]|\.(?=\d))+[.?!]?', V['text']) if x.strip()] if gap or at else [V['text']]
     if at and len(at) != len(parts): sys.exit(f'voice.at has {len(at)} times for {len(parts)} sentences')
@@ -82,6 +77,21 @@ def main(cfg_path, wav_path, words_path):
         parts[n], u = say.apply(part, cfg.get('say')); used += [x for x in u if x not in used]
     bad = say.unused(cfg.get('say'), used)
     if bad: sys.exit(f'"say" entries match no spoken word: {", ".join(bad)} (check the spelling as written in voice.text)')
+    return parts, used
+
+
+def main(cfg_path, wav_path, words_path):
+    cfg = json.load(open(cfg_path)); V = cfg['voice']
+    rev = revision(); pin_weights(rev)
+    from kokoro import KPipeline
+    # lang (15 Nov 2026, the Echoes engine's British narrator bm_george): Kokoro's 'b' pipeline (British English), 'a' (American) by default
+    pipe = KPipeline(lang_code=V.get('lang', 'a'), repo_id='hexgrad/Kokoro-82M')
+    audio, words, off = [], [], 0.0
+    gaps = V.get('gap', 0)   # one number for every breath, or a list: one breath per sentence (owner, 26 Oct: pauses that follow the thought)
+    gap = (max(gaps) if gaps else 0) if isinstance(gaps, list) else float(gaps)
+    at = V.get('at')
+    speeds = V.get('speeds') or []
+    parts, used = spoken(cfg)
     vh = voice_hash(cfg, parts, rev)
     print(f'voice-hash: {vh} (weights revision {rev or "UNPINNED"})')
     print(f'voice: {len(used)} pronunciation overrides: {say.label(used) or "none"}')
@@ -128,4 +138,7 @@ def main(cfg_path, wav_path, words_path):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    if sys.argv[1:2] == ['--hash']:   # 18 Dec 2026 (local draft step, scripts/voice-pack.mjs): the voice-hash of a config without Kokoro, to find its cached voice pack
+        c = json.load(open(sys.argv[2])); print(voice_hash(c, spoken(c)[0], revision()))
+    else:
+        main(*sys.argv[1:4])
