@@ -6539,6 +6539,52 @@
    "source": "plan"
   }
  },
+ "showreel-81-pullrefresh": {
+  "channel": "web",
+  "postOn": "2026-12-19",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
+  "aiLabel": false,
+  "about": "Chrome on Android's pull to refresh reloads a page when you swipe down at the top; body { overscroll-behavior-y: contain; } stops it so a half-typed message is not lost",
+  "concept": "Ref 42 grammar, house look web-night-indigo: a web chat page pulled down reloads and eats a half-typed message; contain rides to the top edge and draws a mint lip; the swipe only stretches; the message is sent",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You scrolled up.",
+    "It reloaded."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#androiddev"
+  ],
+  "keywords": [
+   "pull to refresh",
+   "page reloads when scrolling up",
+   "overscroll-behavior-y contain",
+   "disable pull to refresh CSS",
+   "Chrome Android pull to refresh",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a web chat page that reloads under a pull-down and loses the typed message, then only stretches",
+   "hookType": "claim",
+   "lengthS": 25.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
  "showreel-c3-fuel-arrow": {
   "channel": "c3",
   "engine": "design",

@@ -40,11 +40,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 /* the Quick Settings shade (half down on the lock screen) */
 #shade{position:absolute;left:10px;top:44px;width:280px;height:284px;border-radius:28px;background:var(--shade);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 20px 30px -12px #000;z-index:3}
 #shade .hd{position:absolute;left:118px;top:10px;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
-.tl{position:absolute;width:122px;height:86px;border-radius:22px;background:var(--tile);overflow:visible}
+.tl{position:absolute;width:122px;height:86px;border-radius:22px;background:#26242f;overflow:visible}
+.tl s{position:absolute;inset:0;border-radius:22px;text-decoration:none}
 .tl svg{position:absolute;left:46px;top:13px;width:30px;height:30px}
 .tl b{position:absolute;left:0;top:52px;width:122px;text-align:center;font:600 18px/22px var(--f);letter-spacing:-.01em;color:var(--txt);white-space:nowrap}
-.tl u{position:absolute;right:-7px;top:-7px;width:26px;height:26px;border-radius:50%;background:var(--fix);opacity:0;box-shadow:0 0 0 3px var(--shade)}
-.tl u svg{left:6px;top:5px;width:14px;height:15px}
+.tl u{position:absolute;right:-9px;top:-9px;width:34px;height:34px;border-radius:50%;background:var(--fix);opacity:0;box-shadow:0 0 0 3px var(--shade)}
+.tl u svg{left:8px;top:7px;width:18px;height:19px}
 .ring{position:absolute;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 3px var(--acc),0 0 22px 2px var(--acc);opacity:0;z-index:6}
 #slider{position:absolute;left:14px;top:220px;width:252px;height:40px;border-radius:20px;background:#2a2735;overflow:hidden}
 #slider i{position:absolute;left:0;top:0;bottom:0;width:150px;border-radius:20px;background:#55516a}
@@ -75,7 +76,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #dot{position:absolute;left:172px;top:52px;width:16px;height:16px;border-radius:50%;background:var(--soft);box-shadow:0 0 0 4px rgba(170,166,182,.25)}
 #btn{position:absolute;left:96px;top:196px;width:148px;height:46px;border-radius:23px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
 /* the capsule: the owner's "Lock phone" command */
-#cap{left:0;top:0;width:148px;height:46px;border-radius:23px;background:#f4f3f6;color:#1c1a22;font:700 20px/46px var(--f);text-align:center;letter-spacing:-.01em;white-space:nowrap;z-index:6;transform-origin:74px 23px}
+#cap{left:0;top:0;width:148px;height:46px;border-radius:23px;background:linear-gradient(180deg,#cfcdd7,#b9b7c3);color:#1c1a22;font:700 20px/46px var(--f);text-align:center;letter-spacing:-.01em;white-space:nowrap;z-index:6;transform-origin:74px 23px}
 #cap i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#1c1a22;margin-right:8px;vertical-align:1px;opacity:.55}
 /* screen space */
 #hook{left:34px;top:132px;font-weight:800;letter-spacing:-.035em;line-height:1;z-index:8}
@@ -83,10 +84,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #hook .l1{font-size:44px;color:var(--txt)}
 #hook .l2{font-size:54px;color:var(--txt)}
 #hook .l3{font-size:54px;color:var(--acc)}
-#end{left:34px;top:128px;width:470px;opacity:0;z-index:8}
+#end{left:34px;top:134px;width:430px;opacity:0;z-index:8}
 #end b{display:block;font:800 42px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
 #end small{display:block;margin-top:14px;font:500 19px/1.3 var(--m);color:#c9c5d3;letter-spacing:.005em}
-#cap2{left:34px;top:736px;width:472px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#cap2{left:34px;top:736px;width:420px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
@@ -100,32 +101,34 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="world" class="a" data-fit="free" data-ui>
   <div id="table" class="a"></div>
   <svg id="lk" class="a" viewBox="0 0 540 1900" aria-hidden="true">
+   <defs><linearGradient id="tubeg" x1="0" x2="1"><stop offset="0" stop-color="#2c2940"/><stop offset=".5" stop-color="#3a3652"/><stop offset="1" stop-color="#2c2940"/></linearGradient></defs>
+   <rect id="tube" x="248" y="412" width="44" height="768" rx="22" fill="url(#tubeg)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
    <line id="la" x1="262" y1="1180" x2="262" y2="412" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
    <line id="lb" x1="278" y1="1180" x2="278" y2="412" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
    <g id="dk"><line id="dka" x1="262" x2="262" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/><line id="dkb" x1="278" x2="278" y1="412" y2="412" stroke="#2c2838" stroke-width="3.4"/></g>
    <g id="brk"><rect x="259" y="642" width="22" height="22" fill="#1a1824"/><rect x="259" y="902" width="22" height="22" fill="#1a1824"/>
     <circle cx="262" cy="640" r="3" fill="var(--acc)"/><circle cx="278" cy="640" r="3" fill="var(--acc)"/><circle cx="262" cy="666" r="3" fill="var(--acc)"/><circle cx="278" cy="666" r="3" fill="var(--acc)"/>
-    <circle cx="262" cy="900" r="3" fill="var(--acc)"/><circle cx="278" cy="900" r="3" fill="var(--acc)"/><circle cx="262" cy="926" r="3" fill="var(--acc)"/><circle cx="278" cy="926" r="3" fill="var(--acc)"/></g>
+    <text x="300" y="815" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="#aaa6b6">wi-fi: off</text><text x="112" y="1060" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="#aaa6b6">data: off</text><text x="108" y="694" font-family="DM Mono,monospace" font-weight="500" font-size="22" fill="var(--acc)">signal cut</text><circle cx="262" cy="900" r="3" fill="var(--acc)"/><circle cx="278" cy="900" r="3" fill="var(--acc)"/><circle cx="262" cy="926" r="3" fill="var(--acc)"/><circle cx="278" cy="926" r="3" fill="var(--acc)"/></g>
    <g id="pul"></g>
   </svg>
   <div id="own" class="a"><h4>Find Hub</h4><small>your laptop</small>
    <div id="map"><i class="rd" style="left:0;top:30px;width:304px"></i><i class="rd" style="left:120px;top:0;width:8px;height:118px"></i><i class="rd" style="left:0;top:86px;width:200px"></i><i class="rd" style="left:230px;top:40px;width:8px;height:78px"></i><div id="dot"></div></div>
    <div id="btn"></div></div>
-  <div id="ph" class="a" data-subject>
+  <div id="ph" class="a">
    <div id="frame" data-pc="hero"></div>
    <div id="scr">
     <div id="sbar"><svg id="lockg" viewBox="0 0 16 18"><rect x="1.5" y="7.5" width="13" height="9.5" rx="2.5" fill="#f4f3f6"/><path d="M4.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5" stroke="#f4f3f6" stroke-width="2" fill="none"/></svg>
      <svg id="plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.2a1.5 1.5 0 0 0-3 0v5.3l-8 5v2l8-2.5v5.3l-2 1.5V22l3.5-1 3.5 1v-1.7l-2-1.5V13z" fill="var(--acc)"/></svg>
      <div id="bars"><i style="left:0;height:4px"></i><i style="left:7px;height:7px"></i><i style="left:14px;height:10px"></i><i style="left:21px;height:14px"></i></div>
      <svg id="wifi" viewBox="0 0 22 18"><path id="w3" d="M1 6.5a14.5 14.5 0 0 1 20 0" stroke="#f4f3f6" stroke-width="2.4" fill="none" stroke-linecap="round"/><path id="w2" d="M4.5 10a9.5 9.5 0 0 1 13 0" stroke="#f4f3f6" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle id="w1" cx="11" cy="14.5" r="2.3" fill="#f4f3f6"/></svg></div>
-    <div id="shade"><i class="hd"></i><div id="tiles"></div><div id="slider"><i></i></div></div>
+    <div id="shade" data-subject><i class="hd"></i><div id="tiles"></div><div id="slider"><i></i></div></div>
     <div id="set"><h3>Lock screen</h3><i class="fr" style="top:78px;width:190px"></i><i class="fr" style="top:108px;width:140px"></i><i class="fr" style="top:280px;width:200px"></i><i class="fr" style="top:310px;width:120px"></i>
      <div id="row"><p>Lock Quick Settings connectivity</p><div id="tog"><i></i></div></div></div>
     <svg id="pen" viewBox="0 0 300 620"><rect id="penr" x="12" y="190" width="276" height="96" rx="20" fill="none" stroke="#fff" stroke-width="2.5"/><circle id="pent" r="5" fill="#fff"/></svg>
     <div id="pin"><p>Unlock to change</p><div class="dots"><i style="left:0"></i><i style="left:34px"></i><i style="left:68px"></i><i style="left:102px"></i></div>
      <div class="keys"><i style="left:0;top:0"></i><i style="left:77px;top:0"></i><i style="left:154px;top:0"></i><i style="left:0;top:34px"></i><i style="left:77px;top:34px"></i><i style="left:154px;top:34px"></i></div></div>
     <div id="sent">Lock sent ✓</div>
-    <div id="rg" class="ring"></div><div id="orb" style="position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#bff5d9;box-shadow:0 0 0 3px rgba(76,196,143,.7),0 0 18px 4px rgba(76,196,143,.8);opacity:0;z-index:7"></div>
+    <div id="rg" class="ring"></div><div id="orb2" style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:rgba(76,196,143,.55);opacity:0;z-index:7"></div><div id="orb" style="position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#bff5d9;box-shadow:0 0 0 3px rgba(76,196,143,.5),0 0 16px 3px rgba(76,196,143,.55);opacity:0;z-index:7"></div>
    </div>
    <div id="cam"></div>
   </div>
@@ -134,7 +137,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 </div>
 <div id="hook" class="a" data-hook><span class="l1">Thief kills your</span><span class="l2">locked phone's</span><span class="l3">signal.</span></div>
 <div id="end" class="a"><b>Lock Quick Settings connectivity</b><small>Settings › Display &amp; touch › Lock screen</small></div>
-<div id="cap2" class="a" data-subs></div>
+<div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
 <script>
@@ -2871,8 +2874,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var SET = Object.assign({}, PC.sets ? PC.sets['light-studio-magenta'] : {}, { ground: ['#2b2740', '#16141f', '#08070c'], hero: ['#d6d5db', '#a9a8b0'], surface: ['#cbcacf', '#c2c1c7'],
     accent: '#cf6aa3', fix: '#4cc48f', steel: ['#8e8c95', '#75737c'], cap: '#1c1a22', cell: '#8fb0e6', text: '#f4f3f6', soft: '#aaa6b6', deep: true });
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your lock screen settings. Switch it on tonight.";
-  var DUR = 24.2, AT = [0.2, 4.75, 6.6, 9.2, 12.8, 19.4, 21.3], LINES = [11, 5, 6, 6, 13, 6, 4];
+  var TEXT = "Your Pixel's locked, but a thief can still tap Airplane mode. Cut off like that, it goes quiet. Your remote lock can't reach it. December's Pixel update adds one switch. Now Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first. It's in your phone's lock screen settings. Turn it on tonight, before you need it.";
+  var DUR = 25, AT = [0.2, 4.75, 7.0, 9.3, 12.75, 18.6, 21.5], LINES = [11, 7, 6, 6, 13, 7, 8];
   var V, PH, A = {}, KEYS = [], TL = [], PU = [], BK = [];
   var NAMES = ['Wi-Fi', 'Bluetooth', 'Data', 'Airplane'];
   var ICON = {
@@ -2883,11 +2886,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // the world: tiles, link pulses, far bokeh and grain, built once
   (function(){ var i, e;
     NAMES.forEach(function(n, j){ e = document.createElement('div'); e.className = 'tl'; e.style.left = (16 + (j % 2) * 126) + 'px'; e.style.top = (28 + (j >> 1) * 92) + 'px';
-      e.innerHTML = '<svg viewBox="0 0 30 30">' + ICON[n] + '</svg><b>' + n + '</b><u><svg viewBox="0 0 14 15"><rect x="1" y="6" width="12" height="8.5" rx="2" fill="#05140d"/><path d="M3.8 6.5V4.6a3.2 3.2 0 0 1 6.4 0v1.9" stroke="#05140d" stroke-width="1.8" fill="none"/></svg></u>';
+      e.innerHTML = '<s></s><svg viewBox="0 0 30 30">' + ICON[n] + '</svg><b>' + n + '</b><u><svg viewBox="0 0 14 15"><rect x="1" y="6" width="12" height="8.5" rx="2" fill="#05140d"/><path d="M3.8 6.5V4.6a3.2 3.2 0 0 1 6.4 0v1.9" stroke="#05140d" stroke-width="1.8" fill="none"/></svg></u>';
       $('tiles').appendChild(e); TL.push(e); });
     var g = $('pul'); for (i = 0; i < 10; i++) { e = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); e.setAttribute('x', i % 2 ? 275.5 : 259.5); e.setAttribute('width', 5); e.setAttribute('height', 22); e.setAttribute('rx', 2.5); e.setAttribute('fill', '#fff'); g.appendChild(e); PU.push(e); }
     // far: soft night-café bokeh (blurred, parallax), so the deep ground has depth and never reads as a flat fill
-    var cols = ['#7a5ed6', '#5d7fd8', '#8a6fd0', '#4f6fc8', '#6fc2a0'];
+    var cols = ['#6a5c9a', '#5a6a9c', '#76689c', '#55628f', '#5f8f80'];
     for (i = 0; i < 46; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 2900).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,' + cols[i % 5] + '00 70%);opacity:' + (.14 + s3 * .16).toFixed(2);
       $('far').appendChild(e); BK.push(e); }
@@ -2901,7 +2904,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // camera keys (world centre cx, cy, zoom z): phone close -> up the link to the owner's card -> back to the phone -> a small pull-back for the end line
   var VPH = [270, 1325, 1.1], VL = [270, 520, 1.0], VEND = [270, 1352, 1.02];
   function anchors(words){
-    V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(6); KM.reset(DUR);
+    V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(4); KM.reset(DUR);
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-light-studio)
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 7) S.push(S[S.length - 1] + 2.5);
@@ -2910,7 +2913,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.back = Math.max(S[4] - .4, A.tog + .8); A.unl = at('unlock', 1, S[4] + 3.6); A.press = A.unl - .4; A.pin = A.unl - .05;
     A.lk = [at('wifi', 1, S[4] + .5), at('bluetooth', 1, S[4] + .9), at('data', 1, S[4] + 1.6), at('airplane', 2, S[4] + 2.1)].map(function(x){ return x + .2; });
     for (var q = 1; q < 4; q++) A.lk[q] = Math.max(A.lk[q], A.lk[q - 1] + .36);
-    A.go = Math.max(at('first', 1, A.unl + .3) + 1.0, A.pin + 1.3); A.land = A.go + .9; A.endl = Math.max(A.land + .15, S[5] + .3); A.etog = at('switch', 2, S[6]) + .1;
+    A.go = Math.max(at('first', 1, A.unl + .3) + 1.0, A.pin + 1.3); A.land = A.go + .9; A.endl = Math.max(A.land + .15, S[5] + .3); A.etog = at('turn', 1, S[6]) + .1;
     A.pull = A.land + .1;
     KEYS = [[0, [270, 1322, 1.13]], [A.rise, VPH], [A.rise + 1.1, VL], [A.fall, VL], [A.fall + 1.05, VPH], [A.pull, VPH], [A.pull + 1.3, VEND], [DUR, [270, 1356, 1.04]]];
     // sound plan (kit cues; the studio's call, the ear checks it): at most 3 element sounds in any second, snaps between the named words
@@ -2923,27 +2926,32 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.mark($('lk'), 'tree', 'the bars sweep and the land resolve'); KM.mark($('own'), 'tree', 'the lift pop'); KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('end'), 'tree', 'the end toggle pop');
     window.COVER = .4; KM.publish();
   }
+  // a slow push-in through every hold (the frame never sits dead), handed back smoothly by the next move
+  function push(i, t){ var a = KEYS[i], b = KEYS[i + 1]; return a[1] === b[1] || (a[1][0] === b[1][0] && a[1][1] === b[1][1] && a[1][2] === b[1][2]) ? 1 + .08 * P(t, a[0], b[0]) : 0; }
   function camAt(t){ var i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++; var a = KEYS[i], b = KEYS[i + 1], k = E.inOut3(P(t, a[0], b[0]));
-    var z = Math.exp(mix(Math.log(a[1][2]), Math.log(b[1][2]), k)); if (a[1] !== b[1] && Math.abs(a[1][1] - b[1][1]) > 300) z *= 1 - .12 * Math.sin(Math.PI * k);   // a small breath out on the long moves
+    var z = Math.exp(mix(Math.log(a[1][2]), Math.log(b[1][2]), k)), ph = push(i, t); if (ph) z *= ph; else if (i > 0 && push(i - 1, a[0])) z *= mix(1.08, 1, k); if (a[1] !== b[1] && Math.abs(a[1][1] - b[1][1]) > 300) z *= 1 - .12 * Math.sin(Math.PI * k);   // a small breath out on the long moves
     return [mix(a[1][0], b[1][0], k), mix(a[1][1], b[1][1], k), z]; }
   function w2s(c, x, y){ return [270 + (x - c[0]) * c[2], 480 + (y - c[1]) * c[2]]; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i;
     var c = camAt(t); c = [c[0], c[1] + Math.sin(t * .5) * 2, c[2] * (1 + .01 * Math.sin(t * .35))];
+    var mk = 'linear-gradient(180deg,#000 0,#000 ' + mix(684, 690, cl((1300 - c[1]) / 600)).toFixed(0) + 'px,transparent ' + mix(734, 735, cl((1300 - c[1]) / 600)).toFixed(0) + 'px)'; $('vp').style.webkitMaskImage = mk; $('vp').style.maskImage = mk;
     $('world').style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
-    $('far').style.transform = 'translate(' + (Math.sin(t * .2) * 10).toFixed(1) + 'px,' + (-(c[1] - 900) * .35).toFixed(1) + 'px)';
+    $('far').style.transform = 'translate(' + (t * 24 - 300).toFixed(1) + 'px,' + (-(c[1] - 900) * .35).toFixed(1) + 'px)';
     // ---- the phone: lying askew on the table in beat 1, straightens on the rise, settles askew again at the end (loop) ----
     var rot = mix(-4, 0, E.inOut3(P(t, A.rise, A.rise + 1.1))) + mix(0, -4, E.inOut3(P(t, DUR - 2.2, DUR - .2)));
     $('ph').style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
     // ---- tiles: state per beat ----
     var flipped = t >= A.flip && t < A.set + .45, fk = E.back(P(t, A.flip - .08, A.flip + .22), 2);
     TL.forEach(function(e, j){ var air = j === 3, on = air ? flipped : !flipped, bg, fg;
-      if (air && on) { bg = 'var(--acc)'; fg = '#1a0f16'; } else if (on) { bg = 'linear-gradient(180deg,#5b5776,#46435c)'; fg = '#f4f3f6'; } else { bg = '#26242f'; fg = '#8f8b9c'; }
-      e.style.background = bg; e.style.color = fg; e.querySelector('b').style.color = fg;
+      // ON fill eases in and out over .3 s (no flat block in two frames); the owner's normal state is back while the settings page covers the shade
+      var onK = air ? P(t, A.flip - .08, A.flip + .22) * (1 - P(t, A.set + .45, A.set + .75)) : 1 - P(t, A.flip, A.flip + .3) * (1 - P(t, A.set + .45, A.set + .75));
+      var sf = e.querySelector('s'); sf.style.background = air ? 'linear-gradient(180deg,#c86c9f,#b45d8d)' : 'linear-gradient(180deg,#c6c4ce,#aeacb8)'; sf.style.opacity = onK.toFixed(3);
+      fg = onK > .5 ? (air ? '#1a0f16' : '#1c1a22') : '#8f8b9c'; e.style.color = fg; e.querySelector('b').style.color = fg;
       var sc = air ? 1 + .06 * Math.sin(fk * Math.PI) - .05 * Math.sin(P(t, -.2, .3) * Math.PI) : 1;
       var sh = j === 3 ? Math.sin(P(t, A.press + .05, A.press + .45) * Math.PI * 4) * 4 * (1 - P(t, A.press + .05, A.press + .45)) : 0;
       var lk = A.lk ? P(t, A.lk[j], A.lk[j] + .3) : 0, u = e.querySelector('u'); u.style.opacity = cl(lk * 3).toFixed(3); u.style.transform = 'scale(' + (lk > 0 ? mix(.5, 1, E.back(lk, 2.6)) : .5).toFixed(3) + ')';
-      e.style.boxShadow = lk > 0 && lk < 1 ? '0 0 0 2px var(--fix),0 0 ' + (18 * (1 - lk)).toFixed(1) + 'px var(--fix)' : t > A.back && lk >= 1 ? 'inset 0 0 0 1.5px rgba(76,196,143,.55)' : 'none';
+      e.style.boxShadow = lk > 0 && lk < 1 ? '0 0 0 2.5px var(--fix),0 0 ' + (34 * (1 - lk)).toFixed(1) + 'px var(--fix),inset 0 0 ' + (30 * (1 - lk)).toFixed(1) + 'px rgba(76,196,143,.55)' : t > A.back && lk >= 1 ? 'inset 0 0 0 1.5px rgba(76,196,143,.55)' : 'none';
       e.style.transform = 'translateX(' + sh.toFixed(2) + 'px) scale(' + sc.toFixed(3) + ')'; });
     // ---- the press rings: the stranger's press at frame 0, and again on Airplane in beat 4 ----
     var r1 = P(t, -.35, .45), r2 = P(t, A.press, A.press + .55), rr = t < 1 ? r1 : r2; var rg = $('rg');
@@ -2985,15 +2993,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('cap').style.transform = 'translate(' + cx + 'px,' + cy.toFixed(2) + 'px) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')'; $('cap').style.opacity = co.toFixed(3); $('cap').style.boxShadow = rim;
     $('btn').style.opacity = t >= A.cap ? 1 : 0;
     // ---- beat 3: the shade goes up, the settings page; the row is drawn on like a VFX shot, the toggle flips ----
-    var setIn = E.inOut3(P(t, A.set, A.set + .4)), setOut = E.inOut3(P(t, A.back, A.back + .45)), sv = setIn * (1 - setOut);
+    var setIn = E.inOut3(P(t, A.set, A.set + .4)), setOut = E.inOut3(P(t, A.back + .1, A.back + .75)), sv = setIn * (1 - setOut);
     $('shade').style.transform = 'translateY(' + (-330 * sv).toFixed(1) + 'px)';
     $('set').style.opacity = (setIn * (setOut < 1 ? 1 : 0)).toFixed(3); $('set').style.transform = 'translateY(' + ((1 - setIn) * 40 - setOut * 600).toFixed(1) + 'px)';
     // the toggle's green light leaves the row as a small orb and carries the lock to each tile in turn (K2: the setting acts on the object)
-    var ob = $('orb'), OX = [142, 268, 142, 268], OY = [78, 78, 170, 170], ox = 244, oy = 238 - 600 * setOut, oo = 0;
-    if (t >= A.back && A.lk) { oo = 1 - P(t, A.lk[3] + .05, A.lk[3] + .3); var px = 244, py = 238, t0 = A.back;
-      for (var j2 = 0; j2 < 4; j2++) { var t1 = A.lk[j2], k2 = E.inOut3(P(t, Math.max(t0, t1 - .5), t1)); if (t >= t0) { ox = mix(px, OX[j2], k2); oy = mix(py, OY[j2], k2) - Math.sin(k2 * Math.PI) * 26; } px = OX[j2]; py = OY[j2]; t0 = t1; } }
-    if (t >= A.tog && t < A.back) { oo = 0; }
-    ob.style.opacity = oo.toFixed(3); ob.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px)';
+    // badge centres: tile left/top + (117, -9+17)
+    var ob = $('orb'), OX = [143, 269, 143, 269], OY = [80, 80, 172, 172];
+    function opos(t){ var x = 256, y = 238 - 600 * E.inOut3(P(t, A.back + .1, A.back + .75)) * 0, px = 256, py = 238, t0 = A.back - .05;
+      for (var j2 = 0; j2 < 4; j2++) { var t1 = A.lk[j2], k2 = E.inOut3(P(t, j2 === 0 ? t0 : Math.max(t0, t1 - .5), t1)); if (t >= t0) { x = mix(px, OX[j2], k2); y = mix(py, OY[j2], k2) - Math.sin(k2 * Math.PI) * (j2 === 0 ? 60 : 26); } px = OX[j2]; py = OY[j2]; t0 = t1; } return [x, y]; }
+    var oo = A.lk ? P(t, A.tog + .25, A.tog + .45) * (1 - P(t, A.lk[3] + .05, A.lk[3] + .3)) : 0, op = A.lk ? opos(t) : [256, 238], op2 = A.lk ? opos(t - .06) : op;
+    var opl = 1 + .25 * Math.sin(Math.max(0, t - A.tog) * 9) * (t < A.back ? 1 : 0);
+    ob.style.opacity = oo.toFixed(3); ob.style.transform = 'translate(' + op[0].toFixed(1) + 'px,' + op[1].toFixed(1) + 'px) scale(' + opl.toFixed(3) + ')';
+    var o2 = $('orb2'), mv = Math.hypot(op[0] - op2[0], op[1] - op2[1]); o2.style.opacity = (oo * Math.min(1, mv / 12) * .8).toFixed(3); o2.style.transform = 'translate(' + op2[0].toFixed(1) + 'px,' + op2[1].toFixed(1) + 'px)';
     var dr = P(t, A.draw, A.draw + .5), pr = $('penr'), len = 720; pr.setAttribute('stroke-dasharray', len); pr.setAttribute('stroke-dashoffset', (len * (1 - E.inOut3(dr))).toFixed(1));
     var pv = t >= A.draw && t < A.back ? (1 - P(t, A.draw + .5, A.draw + .8)) : 0; pr.setAttribute('opacity', (pv * sv).toFixed(3));
     var tip = $('pent'), pt; try { pt = pr.getPointAtLength(len * E.inOut3(dr) % 720); } catch (er) { pt = { x: 12, y: 190 }; } tip.setAttribute('cx', pt.x.toFixed(1)); tip.setAttribute('cy', pt.y.toFixed(1));
@@ -3017,7 +3028,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var eo = P(t, A.endl, A.endl + .4); $('end').style.opacity = eo.toFixed(3); $('end').style.transform = 'translateY(' + ((1 - E.out3(eo)) * 14).toFixed(1) + 'px)';
     var et = E.back(P(t, A.etog, A.etog + .25), 2), eb = $('etog'); eb.querySelector('i').style.transform = 'translateX(' + (28 * et).toFixed(1) + 'px)'; eb.style.background = t >= A.etog ? 'var(--fix)' : '#4a4658';
     // ---- live captions ----
-    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(thief|quiet|reach|can't)/i.test(w) ? 'var(--acc)' : /^(switch|unlock|tonight)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(thief|quiet|reach|can't)/i.test(w) ? 'var(--acc)' : /^(switch|turn|unlock|tonight)/i.test(w) ? 'var(--fix)' : null; });
   }
   window.__A = A;   // anchor times, read by local checks
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
