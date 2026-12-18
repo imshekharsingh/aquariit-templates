@@ -6443,7 +6443,7 @@
   "engine": "design",
   "postOn": "2026-12-18",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Walked into a glass door? 🚪 No, it's not your fault: clean glass is almost invisible.\n\nThat's why shop doors carry those dots. In England, the building rules ask for marks on glass doors at two heights: one band around 1.4 to 1.6 m and one around 0.85 to 1.0 m.\n\nSource: UK Approved Document K, Section 7 \"Manifestation of glazing\" (read Dec 2026). The bakery and its door are a drawn example.\n\nEver walked into one? One word: yes or no 👇 Send this to the friend who has.",
   "about": "You walk into a shop's clean glass door; it's not your fault, clear glass is almost invisible, which is why the rules ask for marks on glass doors at two heights (UK Approved Document K, Section 7).",
@@ -6477,10 +6477,10 @@
    "look board #1 B Daylight stone (client 17 Dec)"
   ],
   "style": {
+   "hookType": "claim",
    "lengthS": 20.6,
    "wordsPerS": 2.6,
    "shotChanges": 0,
-   "hookType": "statement",
    "look": "light",
    "hero": "a bakery's clean glass door you just walked into, which gets a band of dot stickers at two heights",
    "firstSecondTension": "yes",
