@@ -2,7 +2,7 @@
   "name": "showreel-81-pullrefresh",
   "seek": "scripts/explainer/81-pullrefresh.html",
   "style": "Ref 42 grammar, house look web-night-indigo: still camera, one hero spot. A web chat page (trip.chat) is pulled down by a thumb dot; the refresh puck drops in, spins and the page reloads, eating a half-typed message (coral); the lost words stream to the top edge; the puck grabs the next swipe; a code card rises from the page, body traces the page and contain rides to the top edge where it draws a mint lip; the swipe only stretches and the message is sent.",
-  "dur": 24.4,
+  "dur": 24.5,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -141,23 +141,30 @@
     ],
     "calm_moves": [
       [
-        3.72,
-        4.92
+        3.77,
+        4.47
       ],
       [
-        9.9,
-        11.3
+        9.85,
+        10.45
       ],
       [
-        13.0,
-        14.35
+        15.4,
+        16.0
       ],
       [
         18.82,
-        20.17
+        20.12
       ]
     ],
-    "calm_open": 1.8
+    "calm_open": 1.8,
+    "textclear_ok": [
+      [
+        5.3,
+        7.5,
+        "the lost words peel off the big field and fly away over the dimmed page (a move, not layout)"
+      ]
+    ]
   },
   "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
   "keywords": [
@@ -196,21 +203,21 @@
   },
   "max_len": 25,
   "calm": {
-    "dur": 24.4,
+    "dur": 24.5,
     "beats": [
       [
         0,
-        3.15,
+        3.2,
         "the pull reloads the page and empties the message"
       ],
       [
-        3.15,
+        3.2,
         14.2,
         "the lost words, then the browser grabs the swipe"
       ],
       [
         14.2,
-        24.4,
+        24.5,
         "one line seals the top edge; the swipe only stretches; sent"
       ]
     ],
@@ -225,27 +232,23 @@
       ],
       [
         8.1,
-        9.85
+        11.9
       ],
       [
-        9.85,
-        12.85
+        11.9,
+        15.0
       ],
       [
-        12.85,
-        16.0
+        15.0,
+        17.5
       ],
       [
-        16.0,
-        18.7
+        17.5,
+        22.0
       ],
       [
-        18.7,
-        22.2
-      ],
-      [
-        22.2,
-        24.4,
+        22.0,
+        24.5,
         "rest"
       ]
     ],
@@ -256,34 +259,34 @@
         "the pull, the reload and the spring back"
       ],
       [
-        3.72,
+        3.77,
         6.52,
-        "the camera pushes into the message field; the lost words stream away"
+        "the message field lifts out of the page and becomes the hero; the lost words peel off it"
       ],
       [
-        9.9,
-        11.3,
-        "the camera eases back, then rises to the top edge for the grab"
+        9.85,
+        10.45,
+        "the field hands back into the page"
       ],
       [
-        13.0,
+        13.45,
         14.35,
-        "the camera comes back as the page lifts and the code card rises"
+        "the page lifts and the code card rises"
+      ],
+      [
+        15.4,
+        16.0,
+        "the code card becomes the hero, the page dims"
       ],
       [
         17.55,
-        18.55,
-        "contain rides to the edge and draws the lip"
+        20.4,
+        "contain flies up and draws the lip, the code hands back, the camera widens, the swipe only stretches"
       ],
       [
-        18.82,
-        20.57,
-        "the camera widens; the rewind, then the swipe only stretches"
-      ],
-      [
-        22.27,
-        22.87,
-        "the message is sent"
+        22.0,
+        22.97,
+        "the message is sent and the chats fan out"
       ]
     ]
   }
