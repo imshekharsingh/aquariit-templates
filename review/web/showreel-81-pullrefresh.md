@@ -56,16 +56,18 @@ DRAFT REVIEW (critic d2, 18 Dec, local draft 25.0 s): GRADE: STORY 9, LOOK 6, MO
 DRAFT REVIEW (critic d3, 18 Dec, local draft 24.4 s): GRADE: STORY 9, LOOK 8, MOTION 9, SOUND 8, CLARITY 9 = 43/50 (sheet 18 Dec; weakest: SOUND/LOOK - bed -9.6 dB under voice, 4 cues in 0.9-1.75 s, pool cool at 0-12 s; end rest 2.2 s after the last word); fixes 1, 2, 4, 5 landed, 3 not landed (still 2.2 s), 6 unchanged; REF PATTERNS: none named; LOCKED: 5 of 5 hold
 FIX (4 items, not blocking): 1. end at 23.6-23.7 s (last word +1.4-1.5 s) -> Motion designer; 2. drop tick 1.42 s, pop 11.075 s to <=10.95 s or -4 dB, clear of "pull" -> Sound designer; 3. bed gain .7 -> ~.5 (-3 dB) -> Sound designer; 4. pool warm (coral, R>B by 8-12) at 0-14 s, contact shadow 10-15% darker -> Art director
 CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the house look before the cloud draft)
+- Critic round d5 (independent, 19 Dec): 39/50 (S 9 L 7 M 7 So 8 C 8) NOT READY: page shot repeats at 10.5-15.5 s, code shot not a close-up, stretch ~10 % of the card, field close-up holds 6 s, bottom 30 % empty, end fan reads as doubled outlines.
+- Critic round d6 (independent, 19 Dec, local draft 6, f7184b6): 38/50 (S 8 L 7 M 7 So 8 C 8) NOT READY: pull-to-refresh close-up, bigger stretch and clean end landed; open: code shot still shares the frame with the dimmed page (55 %), field shot 6 s, end holds 3 s, bottom third dark, code strip under the page ~22 px at 1080 after the lip.
 
 ## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 106 px at 1080 wide, 2.0x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.28
-- LAB ticks: 0.00 high-band ticks a second against 2.90 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 78 px at 1080 wide, 1.6x the median word (54 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.32
+- LAB ticks: 0.00 high-band ticks a second against 2.78 picture actions a second; 28 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +4 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +5.4 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -11 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 66 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 232 deg, saturation 68 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +4 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.00 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 WARN: 0.00 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
