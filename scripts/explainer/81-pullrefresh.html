@@ -2955,7 +2955,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   function pullAt(t){   // how far the page content is pulled down (css px)
     var p = 0;
     if (t < A.blank0) p = t < A.rel ? mix(70, 82, out(P(t, 0, A.rel))) : 82 * spring(t, A.rel, 1) * (1 - P(t, A.rel, A.rel + .45));
-    var d3 = io(P(t, A.sw, A.sw + .6)) * 105; if (t >= A.sw && t < A.rel3) p = d3 - 6 * jolt(t, A.bump); else if (t >= A.rel3) { var rq = P(t, A.rel3, A.rel3 + .55); p = 105 * (1 - io(rq)) - 5 * Math.sin(Math.PI * P(t, A.rel3 + .4, A.rel3 + .85)); }
+    var d3 = io(P(t, A.sw, A.sw + .6)) * 190; if (t >= A.sw && t < A.rel3) p = d3 - 6 * jolt(t, A.bump); else if (t >= A.rel3) { var rq = P(t, A.rel3, A.rel3 + .55); p = 190 * (1 - io(rq)) - 7 * Math.sin(Math.PI * P(t, A.rel3 + .4, A.rel3 + .85)); }
     return p; }
   function msgAt(t){   // the composer text and the caret position
     if (t < A.blank0 + .05) return MSG;
@@ -2972,7 +2972,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('pool').style.background = 'radial-gradient(closest-side,rgba(232,190,130,' + (.3 + .03 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(232,190,130,.14) 55%,rgba(' + gl + ',0))';   // the house look's warm light on the ground under the page
     // 1. the card: idle drift; lifts 18 px while the code card is up
     A.kf = io(P(t, A.half - .35, A.half + .35)) * (1 - io(P(t, A.ulOut + .15, A.ulOut + .75)));   // shot 2 weight (the message field is the hero)
-    A.k2 = io(P(t, A.ty[1] - .7, A.ty[1] - .1)) * (1 - io(P(t, A.cont + .1, A.cont + .65)));   // shot 3 weight (the code card is the hero)
+    A.k2 = io(P(t, A.code - .35, A.code + .35)) * (1 - io(P(t, A.cont + .1, A.cont + .65)));   // shot 3 weight (the code card is the hero)
     var lk = io(P(t, A.code - .75, A.code - .15)), lift = -95 * lk - 70 * (A.k2 || 0), dx = 1.2 * Math.sin(t * .7), dy = 1.0 * Math.sin(t * .9) + lift, cd = $('card');
     $('cshad').style.opacity = (1 - lk).toFixed(3);
     // the camera (client 18 Dec 23:43 IST: "staring at one object"): into the message field on the loss, up to the top edge on the grab, back for the lift, a little wider for the fix
@@ -2981,13 +2981,18 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var cv = V0; for (var ci = 0; ci < CK.length - 1; ci++) { if (t >= CK[ci][0] && t <= CK[ci + 1][0]) { var ck2 = io(P(t, CK[ci][0], CK[ci + 1][0])); cv = CK[ci][1].map(function(v, j){ return mix(v, CK[ci + 1][1][j], ck2); }); break; } }
     if (t > CK[CK.length - 1][0]) cv = VW;
     cv = [cv[0] * (1 - .06 * A.kf), cv[1], mix(cv[2], 300, A.kf), cv[3], mix(cv[4], 250, A.kf)];   // the page steps back and up while the field is the hero
+    var kp = io(P(t, A.dot2 - .75, A.dot2 + .05)) * (1 - io(P(t, A.code - .85, A.code + .05))), VP = [1.4, 270, 300, 270, 380];   // shot: close on the top of the page, where Chrome grabs the swipe
+    if (kp > .001) cv = cv.map(function(v, j){ return mix(v, VP[j], kp); });
+    var mX = function(f){ return ((cv[1] + (f * 540 - cv[3]) / cv[0]) / 5.4).toFixed(1) + '%'; }, mY = function(f){ return ((cv[2] + (f * 960 - cv[4]) / cv[0]) / 9.6).toFixed(1) + '%'; };   // the mask sits in the camera's own space: map screen fractions into it
+    var cmk = kp > .001 ? 'linear-gradient(90deg,transparent ' + mX(.04 * kp) + ',#000 ' + mX(.15 * kp) + ',#000 ' + mX(1 - .15 * kp) + ',transparent ' + mX(1 - .04 * kp) + '),linear-gradient(180deg,#000 ' + mY(1 - .34 * kp) + ',transparent ' + mY(1 - .24 * kp) + ')' : '';
+    $('cam').style.webkitMaskImage = cmk; $('cam').style.maskImage = cmk; $('cam').style.webkitMaskComposite = kp > .001 ? 'source-in' : ''; $('cam').style.maskComposite = kp > .001 ? 'intersect' : '';
     $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     // the other chats behind the page: they jolt with the reload, rise with the page, and catch the mint edge once contain holds
     var jl = P(t, A.blank0 - .1, A.reb1 + .5), jolt1 = Math.sin(jl * Math.PI * 3) * 7 * (1 - jl) * (jl > 0 ? 1 : 0), mk = io(P(t, A.lip1, A.lip1 + .6));
-    var fan = io(P(t, A.send + .2, A.send + 1.0));
+    var fan = 0;   // (19 Dec critic d5: the fanned stack read as doubled outlines)
     [['bk1', 1, .8, -1], ['bk2', 1.7, .6, 1]].forEach(function(b){ var e = $(b[0]); e.style.transform = 'translate(' + (dx * b[2] + b[3] * 50 * fan).toFixed(1) + 'px,' + (dy * .9 + jolt1 * b[1] - 12 * fan).toFixed(1) + 'px) rotate(' + (b[3] * 5 * fan).toFixed(2) + 'deg)';
       e.style.boxShadow = 'inset 0 ' + (1 + 1.5 * mk).toFixed(1) + 'px 0 rgba(' + (mk > .01 ? MINTR + ',' + (.16 + .5 * mk / b[1]).toFixed(3) : '220,228,255,.16') + '),0 18px 36px rgba(0,0,0,.5)'; });   // the contact shadow under the page's base (the code card carries its own once the page lifts)
-    var pull = pullAt(t), stretch = 1 + Math.max(0, pull) / 1100;
+    var pull = pullAt(t), stretch = 1 + Math.max(0, pull) / 620;
     cd.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (.4 * Math.sin(t * .8)).toFixed(2) + 'deg) scaleY(' + stretch.toFixed(4) + ')';
     cd.style.transformOrigin = '50% 0';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
@@ -3063,10 +3068,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var kk = P(t, A.code - .55, A.code + .15), cdd = io(P(t, A.dim, A.dim + .4)), cc = $('code');
     cc.style.visibility = kk > 0 ? 'visible' : 'hidden';
     var k2 = A.k2;   // shot 3: the code card becomes the hero (page dimmed behind), then hands back before contain flies
-    cc.style.transform = 'translateY(' + (-76 * k2).toFixed(1) + 'px) scale(' + mix(1, 1.12, k2).toFixed(4) + ') translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
-    $('dimv').style.opacity = Math.max(.5 * kf, .6 * k2).toFixed(3);
+    cc.style.transform = 'translateY(' + (-30 * k2).toFixed(1) + 'px) scale(' + mix(1, 1.15, k2).toFixed(4) + ') translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
+    $('dimv').style.opacity = Math.max(.5 * kf, .86 * k2).toFixed(3);
     cc.style.filter = k2 > .005 ? 'brightness(' + (1 + .45 * k2).toFixed(3) + ')' : (cdd > .01 ? 'brightness(' + (1 - .15 * cdd).toFixed(3) + ')' : '');
-    cc.style.opacity = (io(cl(kk / .7, 0, 1)) * (1 - .12 * cdd)).toFixed(3);
+    cc.style.opacity = (io(cl(kk / .7, 0, 1)) * (1 - .12 * cdd) * (1 - .85 * cl(pullAt(t) / 120, 0, 1))).toFixed(3);   // the stretched page slides over the card: let it fade under
     A.ty.forEach(function(v, i){ var k = P(t, v, v + (i === 1 ? .6 : .25)), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.clipPath = 'inset(-4px ' + (100 - 100 * out(k)).toFixed(1) + '% -4px 0)'; });
     $('ctc').style.opacity = t >= A.cont && t < A.land + .3 ? .3 : 1;
     // 9. the mint lip on the page's top edge: drawn on from the middle like a VFX light pen, then it holds the edge

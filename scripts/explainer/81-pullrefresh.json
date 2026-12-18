@@ -146,11 +146,11 @@
       ],
       [
         9.85,
-        10.45
+        10.75
       ],
       [
-        15.4,
-        16.0
+        13.4,
+        14.75
       ],
       [
         18.82,
@@ -265,18 +265,13 @@
       ],
       [
         9.85,
-        10.45,
-        "the field hands back into the page"
+        10.75,
+        "the field hands back into the page and the camera closes on the top of the page, where Chrome grabs the swipe"
       ],
       [
-        13.45,
-        14.35,
-        "the page lifts and the code card rises"
-      ],
-      [
-        15.4,
-        16.0,
-        "the code card becomes the hero, the page dims"
+        13.4,
+        14.75,
+        "the camera steps back, the page lifts and dims, the code card becomes the hero"
       ],
       [
         17.55,
@@ -286,7 +281,7 @@
       [
         22.0,
         22.97,
-        "the message is sent and the chats fan out"
+        "the message is sent"
       ]
     ]
   }
