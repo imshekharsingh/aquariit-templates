@@ -162,13 +162,13 @@
  ],
  "made": "2026-12-18T17:12:27.067Z",
  "notes": {
-  "feel": "clean house look, hero readable, but phone fades out at ~72% height and lower band empty",
-  "clutter": "stray data:off / wi-fi:off labels over settings beat 9-12 s; Lock sent chip on slider",
-  "colour": "deep violet ground, light tiles, one magenta then green: on palette",
-  "side": "link tube carries the story; Find Hub card holds still 4.6-6.6 s"
+  "feel": "clean house look, hero readable; phone fades out at ~72% height, lower band empty",
+  "clutter": "stray data/wi-fi labels 9-12 s; Lock sent chip on slider",
+  "colour": "deep violet ground, light tiles, magenta then green: on palette",
+  "side": "link tube carries the story; Find Hub card still 4.6-6.6 s"
  },
- "verdict": "fix",
+ "verdict": "send",
  "from_run": 50342276046,
- "spend": "~$18 of $20",
- "noted": "2026-12-18T17:16:43.644Z"
+ "spend": "~$18 of $20, client ok send as is 35/50 (card 18 Dec 23:00 IST)",
+ "noted": "2026-12-18T17:30:02.065Z"
 }
