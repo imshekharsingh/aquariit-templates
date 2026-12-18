@@ -1,0 +1,151 @@
+{
+ "name": "showreel-tech-skydive-mac",
+ "seek": "scripts/explainer/tech-skydive-mac.html",
+ "style": "Tech news in the layers format (L4): a Mac where ChatGPT's Skydive moves its own cursor to tidy Downloads; up the link, what it sees climbs as screen frames into its panel and boxes are drawn round every control (a notification too); what it does falls back as cursor moves; two keys rise under the Mac (Screen Recording = seeing lane, Accessibility = acting lane); your mouse moves, it pauses, Stop ends it; One key sees, one key acts. One tall world, one camera; house look tech-light-studio (deep ground).",
+ "dur": 25,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "You ask ChatGPT to tidy your Downloads. A second cursor starts moving. Skydive sees what's on your screen, and moves its own cursor. It needs two keys: Screen Recording to see, and Accessibility to click and type. Move your mouse and it can pause. Stop ends it. One key lets it see. One key lets it act.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   3.1,
+   5.4,
+   9.7,
+   15.0,
+   17.3,
+   19.3,
+   21.3
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    20,
+    240,
+    520,
+    700
+   ],
+   "subject": [
+    40,
+    250,
+    500,
+    600
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "cursor"
+   },
+   "after": {
+    "say": "stop"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#2b2740",
+    "#16141f",
+    "#08070c"
+   ],
+   "product": [
+    "#d6d5db",
+    "#a9a8b0",
+    "#8d8c95",
+    "#1d1b26",
+    "#2f2c3a",
+    "#0c0b11"
+   ],
+   "lead": "#4cc48f",
+   "support": [
+    "#8fb0e6",
+    "#2a2140",
+    "#26232f",
+    "#1a1824",
+    "#f4f3f6"
+   ],
+   "alert": "#cf6aa3",
+   "ink": "#1c1a22"
+  },
+  "textclear_ok": [],
+  "flicker_ok": [
+   [
+    0.0,
+    1.2,
+    "declared: the AI cursor drops a file into Receipts, the folder bounces"
+   ],
+   [
+    2.0,
+    3.6,
+    "declared: the second file drag and drop"
+   ],
+   [
+    3.4,
+    6.4,
+    "declared: the notification slides in, the camera rises up the link with a screen frame, boxes are drawn in the panel"
+   ],
+   [
+    6.4,
+    9.8,
+    "declared: the notification box pulses, the camera falls with a cursor move, the next file drag"
+   ],
+   [
+    9.0,
+    15.4,
+    "declared: camera to the keys, the two keys rise and clack, threads run into the lanes, the screen dims, keys sink"
+   ],
+   [
+    15.0,
+    19.2,
+    "declared: camera back to the Mac, the drag, your cursor moves, the AI cursor freezes, Stop is pressed, the chip slides home"
+   ],
+   [
+    19.0,
+    25.0,
+    "declared: camera pulls back, the end lines and rows arrive, toggles flip on"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Skydive can see what's on your screen with permission (Screen Recording); uses its own cursor; Accessibility to click and type; moving the mouse or typing can pause it; Stop or Esc twice ends it",
+   "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac",
+   "primary": "OpenAI Help Center",
+   "read": "2026-12-18"
+  },
+  {
+   "fact": "OpenAI launched Skydive, a mode in the ChatGPT Mac app, 14 Dec 2026; moving the mouse overrides it",
+   "url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+   "read": "2026-12-18"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25
+}

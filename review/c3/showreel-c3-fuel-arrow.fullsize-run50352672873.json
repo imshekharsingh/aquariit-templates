@@ -1,0 +1,138 @@
+{
+ "reel": "showreel-c3-fuel-arrow",
+ "ch": "web",
+ "tag": "run50352672873",
+ "kind": "video",
+ "src": "showreel-c3-fuel-arrow.mp4",
+ "src_sha": "6b026fa57a76a9ea76fbab72087796f54b7ee4365d79258e7dfc229d821368de",
+ "dur": 18.6,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-fuel-arrow/run50352672873",
+ "sheet": "review/c3/showreel-c3-fuel-arrow.fullsize-run50352672873.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-18T17:58:43.288Z",
+ "notes": {
+  "feel": "calm daylight forecourt, one car and one pump read at once (0-6 s); the gauge holds the middle alone 9-14 s; door ring lands on 'door' (15 s); clean re-park ending 17-18 s",
+  "clutter": "low: car, pump, waiting car, hook or caption; canopy edge sits in the top UI zone",
+  "colour": "stone ground, bronze car, vermilion fault ring (0-5 s), teal fix ring and arrow (10-15 s); no muddy patches",
+  "side": "waiting car at the bottom edge whole reel (declared); a faint pale box shows behind the parked car (0, 15, 17 s): fix in the finish render"
+ },
+ "verdict": "send",
+ "from_run": 50352672873,
+ "spend": "~$19-21 of $20 (client ok: $20 per reel, 17 Dec)",
+ "noted": "2026-12-18T17:59:03.533Z"
+}
