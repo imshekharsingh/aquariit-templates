@@ -2,7 +2,7 @@
  "name": "showreel-tech-skydive-mac",
  "seek": "scripts/explainer/tech-skydive-mac.html",
  "style": "Tech news in the layers format (L4): a Mac where ChatGPT's Skydive moves its own cursor to tidy Downloads; up the link, what it sees climbs as screen frames into its panel and boxes are drawn round every control (a notification too); what it does falls back as cursor moves; two keys rise under the Mac (Screen Recording = seeing lane, Accessibility = acting lane); your mouse moves, it pauses, Stop ends it; One key sees, one key acts. One tall world, one camera; house look tech-light-studio (deep ground).",
- "dur": 25,
+ "dur": 24,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -31,9 +31,9 @@
    null,
    null,
    null,
-   null,
-   null,
-   null
+   0.74,
+   0.82,
+   0.82
   ]
  },
  "qa": {
@@ -121,7 +121,7 @@
    ],
    [
     19.0,
-    25.0,
+    24.0,
     "declared: camera pulls back, the end lines and rows arrive, toggles flip on"
    ]
   ]
@@ -147,5 +147,5 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "max_len": 25
+ "max_len": 24
 }
