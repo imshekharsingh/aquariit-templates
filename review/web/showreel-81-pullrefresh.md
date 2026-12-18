@@ -51,21 +51,24 @@ SCOUT: DONE 18 Dec
 SCRIPT: You scroll up too far, and the whole page reloads. / And the message you were halfway through, gone. Now you're retyping every single word, all over again. / That's Chrome's pull to refresh, grabbing your swipe. / One line on the body stops it: overscroll behavior Y, contain. / Now the swipe just stretches, and your message stays put.
 SCRIPT: TIMED 18 Dec 56 words, 25.0 s, 2.5 w/s (voice pack 2eb40b4206e1, voice-only run 50347957250, af_heart speed .88: voice.at 0.3 / 4.12 / 7.02 / 10.6 / 14.4 / 19.2; heard 0.0-22.2 s; PACE PASS locally; cloud draft #1 run 50336194450 failed PACE on 2 pauses, re-timed with margin)
 
-## LAB lines (2026-12-18, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 80 px at 1080 wide, 1.6x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.32
-- LAB ticks: 0.04 high-band ticks a second against 3.93 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +33 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +5.3 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: +0.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 226 deg, saturation 70 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +33 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
 ## CRITIC (independent sessions)
 DRAFT REVIEW (critic d2, 18 Dec, local draft 25.0 s): GRADE: STORY 9, LOOK 6, MOTION 8, SOUND 8, CLARITY 8 = 39/50 (weakest LOOK: no warm light on the ground, hook edge to edge, empty end, frozen retype); CRITIC: NOT READY (LOOK 6; 39/50)
 DRAFT REVIEW (critic d3, 18 Dec, local draft 24.4 s): GRADE: STORY 9, LOOK 8, MOTION 9, SOUND 8, CLARITY 9 = 43/50 (sheet 18 Dec; weakest: SOUND/LOOK - bed -9.6 dB under voice, 4 cues in 0.9-1.75 s, pool cool at 0-12 s; end rest 2.2 s after the last word); fixes 1, 2, 4, 5 landed, 3 not landed (still 2.2 s), 6 unchanged; REF PATTERNS: none named; LOCKED: 5 of 5 hold
 FIX (4 items, not blocking): 1. end at 23.6-23.7 s (last word +1.4-1.5 s) -> Motion designer; 2. drop tick 1.42 s, pop 11.075 s to <=10.95 s or -4 dB, clear of "pull" -> Sound designer; 3. bed gain .7 -> ~.5 (-3 dB) -> Sound designer; 4. pool warm (coral, R>B by 8-12) at 0-14 s, contact shadow 10-15% darker -> Art director
 CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the house look before the cloud draft)
+
+## LAB lines (2026-12-18, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 112 px at 1080 wide, 2.3x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.30
+- LAB ticks: 0.04 high-band ticks a second against 3.61 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +5.3 dB over the median level - inside the rule (at most about 6 dB)
+- LAB effects against voice: +0.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 68 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+CLIENT 18 Dec 23:43 IST (on the d3 cut in chat): "it feels like I'm staring at one object through the video" -> camera journey + back pages added (commit 8b0e1bf)
+DRAFT REVIEW (critic d4, 18 Dec, local draft 24.4 s, camera journey + stack): GRADE: STORY 9, LOOK 7, MOTION 6, SOUND 8, CLARITY 9 = 39/50 (weakest MOTION: one set for 23.0 s, the camera moves are uniform zooms of the same page, samey holds 5.5-10.0 / 14.6-18.4 / 20.9-24.4 s, side pages under 1% of frame); d3's READY withdrawn
+CRITIC: NOT READY (39/50: still one page held for the whole reel; needs designed close-up shots per section)
