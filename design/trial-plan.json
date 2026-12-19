@@ -9,8 +9,65 @@
     "winner": "A past reel that did well, reposted to strangers with a fresh first line",
     "hook": "A recent reel with a different opening line, to learn which first words pull strangers in"
   },
-  "queue": [],
+  "queue": [
+    {
+      "day": "2026-12-19",
+      "reel": "showreel-14-stagger",
+      "kind": "winner",
+      "first_line": "Your list lands as one flat block. One CSS line makes it flow. 🧱",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #2 web reel ever, 10,844 views; #1 (number wiggle) was trialled on 18 Dec"
+    },
+    {
+      "day": "2026-12-20",
+      "reel": "showreel-18-overscroll",
+      "kind": "winner",
+      "first_line": "You scroll inside a popup and the page behind it moves. Seen it? 📜",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #3, 6,307 views"
+    },
+    {
+      "day": "2026-12-21",
+      "reel": "showreel-29-flash",
+      "kind": "winner",
+      "first_line": "Dark mode on, tap a link, and the screen flashes white. Why? 🌙",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #4, 5,600 views"
+    },
+    {
+      "day": "2026-12-22",
+      "reel": "showreel-35-list",
+      "kind": "winner",
+      "first_line": "Delete one message and every row below snaps up. There's a fix. 🗑️",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #5, 3,869 views"
+    },
+    {
+      "day": "2026-12-23",
+      "reel": "showreel-26-longname",
+      "kind": "winner",
+      "first_line": "One long name pushes the button right out of the card. 💳",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #6, 3,802 views"
+    },
+    {
+      "day": "2026-12-24",
+      "reel": "showreel-46-tabwiggle",
+      "kind": "winner",
+      "first_line": "Tap a tab, it turns bold, and every tab beside it jumps sideways. 👆",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #7, 3,687 views"
+    },
+    {
+      "day": "2026-12-25",
+      "reel": "showreel-23-sideways",
+      "kind": "winner",
+      "first_line": "One long link, and your whole page drags sideways on a phone. 📱",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #8, 3,545 views"
+    }
+  ],
   "history": [
-    { "day": "2026-12-18", "reel": "showreel-19-numbers", "kind": "winner", "by": "hand", "first_line": "", "why": "The 31 Oct number-wiggle reel, the client's first trial: 2,888 at ~9 h, skip 41 %" }
+    {
+      "day": "2026-12-18",
+      "reel": "showreel-19-numbers",
+      "kind": "winner",
+      "by": "hand",
+      "first_line": "",
+      "why": "The 31 Oct number-wiggle reel, the client's first trial: 2,888 at ~9 h, skip 41 %"
+    }
   ]
 }
