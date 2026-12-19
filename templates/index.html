@@ -556,7 +556,7 @@
   .ppill{flex:none;padding:2px 8px;border-radius:999px;font:650 .72rem/1.5 system-ui,sans-serif}.ppill.yes{background:var(--okbg);color:var(--ok)}.ppill.part{background:var(--actbg);color:var(--act)}.ppill.no,.ppill.blocked{background:var(--soft);color:var(--mute)}.ppill.blocked{color:var(--bad)}
   .poc .pba{display:grid;gap:6px;margin-top:8px;font-size:.86rem}.poc .pba b{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.poc dl{margin:8px 0 0;font-size:.86rem}.poc dt{font-weight:650;margin-top:6px}.poc dd{margin:2px 0 0;overflow-wrap:anywhere}
   @media (min-width:760px){.poc .pba{grid-template-columns:1fr 1fr}}
-  .wfrow .wn.twrap{white-space:normal;overflow:visible}.tvid p{font-size:.86rem;color:var(--mute)}.tvid{margin:8px 0 10px}.tvid video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;background:#000}
+  .wfrow .wn.twrap{white-space:normal;overflow:visible}.tvid p{font-size:.86rem;color:var(--mute)}.tpack{padding:4px 0 12px}.tpack .tnote{margin:4px 0 8px;font-size:.84rem;color:var(--mute)}.tpack b{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}.tcov img{display:block;width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--soft)}.tcap pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 .88rem/1.45 system-ui,sans-serif;margin:0 0 8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--well)}.tvid{margin:8px 0 10px}.tvid video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;background:#000}
   .trial h2.lbl span{color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}.trial .tsub{margin:0 0 6px;font-size:.86rem;color:var(--mute)}.trial .poc.now{border-color:var(--act)}.trial .poc.crit{border-color:var(--bad)}.trial .trow2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.trial h3.lbl{margin:12px 0 4px}.trial .tnum{font-variant-numeric:tabular-nums}
   .appst summary.lbl{cursor:pointer}.appst summary.lbl span{color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}.appst h3.lbl{margin:12px 0 4px}.poc.crit{border-color:var(--bad)}.poc .pnote{margin:8px 0 0;font-size:.88rem}.vlist li.okd{color:var(--ok)}
   /* look board (16 Dec 2026): one card per look, picture full width, 48 px pick buttons; two or three across on a wide screen */
@@ -1939,8 +1939,16 @@
     t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
     var st = r.state === 'posted' ? ['good', 'Trial posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Goes to non-followers at ' + clock + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
     b.appendChild(el('div', 'dstat ' + st[0], st[1]));
-    if (r.reel) b.appendChild(el('div', 'wx', 'Tap to watch the reel'));
-    var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialVideo(r.reel); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+    if (r.reel) b.appendChild(el('div', 'wx', 'Tap to see the video, cover and post text'));
+    var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+  // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
+  function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
+    box.appendChild(trialVideo(r.reel));
+    var cv = document.createElement('img'), cw = el('div', 'tcov'); cv.src = '/reels/' + r.reel + '-cover.jpg'; cv.alt = 'Cover'; cv.loading = 'lazy'; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(cv);
+    cv.addEventListener('error', function(){ cw.textContent = ''; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(el('p', 'tnote', 'No separate cover saved for this reel: Instagram uses its first frame.')); }); box.appendChild(cw);
+    var txt = trialText(r.reel, r.first_line), pt = el('div', 'tcap'); pt.appendChild(el('b', null, 'Post text, exactly as it goes out')); pt.appendChild(el('pre', null, txt || 'No post text found.'));
+    if (txt) { var cp = el('button', 'btn', 'Copy post text'); cp.type = 'button'; cp.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ cp.textContent = 'Copied'; setTimeout(function(){ cp.textContent = 'Copy post text'; }, 1800); }, function(){}); }); pt.appendChild(cp); }
+    box.appendChild(pt); return box; }
   function trialText(reel, first){ var m = (trialCaps && trialCaps[reel]) || {}, c = String(m.caption || '').trim(); if (!c) return '';
     if (first) c = [first].concat(c.split('\n').slice(1)).join('\n');
     if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
@@ -1960,7 +1968,7 @@
       hd.appendChild(el('span', 'pn', (isToday ? 'Today \u00b7 ' : nice(r.day) + ' \u00b7 ') + trialName(r.reel))); hd.appendChild(el('span', 'ppill ' + s2[0], s2[1])); sm.appendChild(hd);
       var bits = [r.first_line ? 'New first line: \u201c' + r.first_line + '\u201d' : 'Its own caption']; if (r.views != null) bits.push((+r.views).toLocaleString('en-GB') + ' views'); if (r.reach != null) bits.push((+r.reach).toLocaleString('en-GB') + ' reached');
       sm.appendChild(el('p', 'pd tnum', bits.join(' \u00b7 '))); d.appendChild(sm);
-      if (r.reel) { var vb = null; d.addEventListener('toggle', function(){ if (d.open && !vb) { vb = trialVideo(r.reel); d.insertBefore(vb, d.children[1] || null); } }); if (d.open) { vb = trialVideo(r.reel); d.appendChild(vb); } }
+      if (r.reel) { var vb = null; d.addEventListener('toggle', function(){ if (d.open && !vb) { vb = trialPack(r); d.insertBefore(vb, d.children[1] || null); } }); if (d.open) { vb = trialPack(r); d.appendChild(vb); } }
       if (r.why) d.appendChild(el('p', 'pnote', r.why));
       if (r.state === 'failed') { d.appendChild(el('p', 'pnote', (r.error ? r.error + ' ' : '') + 'To post it yourself: save the video, copy the words, and in Instagram turn on \u201cTrial\u201d before you share. Then tap I posted it.'));
         var row = el('div', 'trow2'), v = el('a', 'btn', 'Save the video'), cp = el('button', 'btn', 'Copy the words'), done = el('button', 'btn', 'I posted it'), txt = trialText(r.reel, r.first_line);
@@ -1972,7 +1980,7 @@
       if (r.permalink) { var a2 = el('a', 'btn', 'Open on Instagram'); a2.href = r.permalink; a2.target = '_blank'; a2.rel = 'noopener'; var rw = el('div', 'trow2'); rw.appendChild(a2); d.appendChild(rw); }
       return d; };
     if (today) box.appendChild(card(today, true));
-    else { var pl = (j.queue || []).filter(function(q){ return q.day === j.today; })[0]; var d0 = el('div', 'poc now'), h0 = el('div', 'ph'); if (pl && pl.reel) setTimeout(function(){ d0.appendChild(trialVideo(pl.reel)); if (pl.why) d0.appendChild(el('p', 'pnote', pl.why)); }, 0);
+    else { var pl = (j.queue || []).filter(function(q){ return q.day === j.today; })[0]; var d0 = el('div', 'poc now'), h0 = el('div', 'ph'); if (pl && pl.reel) setTimeout(function(){ d0.appendChild(trialPack(pl)); if (pl.why) d0.appendChild(el('p', 'pnote', pl.why)); }, 0);
       h0.appendChild(el('span', 'pn', 'Today \u00b7 ' + (pl ? trialName(pl.reel) : 'best free web reel'))); h0.appendChild(el('span', 'ppill no', 'At ' + (j.clock || '19:00'))); d0.appendChild(h0);
       d0.appendChild(el('p', 'pd', pl ? (pl.first_line ? '\u201c' + pl.first_line + '\u201d' : 'Its own caption') : 'Picked at ' + (j.clock || '19:00') + ' from our best web reels by views')); box.appendChild(d0); }
     if (queue.length) { box.appendChild(el('h3', 'lbl', 'Lined up'));
