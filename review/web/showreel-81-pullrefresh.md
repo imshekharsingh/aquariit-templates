@@ -29,23 +29,26 @@ SCOUT: DONE 18 Dec
 
 ## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
 1. Topic: PASS: fault you did with your own thumb on your own phone; one fix; real CSS (Chrome docs, MDN)
-2. Frame 0: PENDING
-3. Safe zone: PENDING
-4. No overlap: PENDING
-5. Motion: PENDING
-6. Subtitles: PENDING
-7. Voice: PENDING
-8. Sound: PENDING
-9. Payoff: PENDING
+2. Frame 0: PASS: AUTO SUBJECT FILL: 59% at frame 0; the page already reloading at 0.0 s, hook on from 0.0 s, voice at 0.3 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; hook and readout moved to top 126/146 css, pull close-up and code card kept clear of the right-side buttons
+4. No overlap: PASS: AUTO OVERLAP: none (stills run 19 Dec, after the readout and lost-words fixes); TEXT CLEAR windows declared in qa.textclear_ok
+5. Motion: PASS: POP, CALM, DEAD, VARIETY, MUTE pass on local draft 11; one camera journey (pull close-up, code push, page drop back)
+6. Subtitles: PASS: live captions from 2.75 s (the hook line has no caption), chunks <=4 words, TEXT SIZE PASS
+7. Voice: PASS: AUTO voice fits on the real voice: draft-local PACE PASS 2.56 w/s, ENDING last word 18.4 s of 20.3 s (voice pack 4c4d26450482); the simulated preflight estimate reads sentence 2 0.0 s past its slot
+8. Sound: PASS: LOUD -13.9 LUFS / -2.8 dBTP, SOUND PASS (9 element sounds), N14 PASS; N5 and BED LEVEL are warnings only
+9. Payoff: PASS: the swipe only stretches against the mint lip, readout counts 5 words lost -> 0, the message is sent (PV draw)
 10. Facts: PASS: Chrome for Developers + MDN overscroll-behavior-y (read 18 Dec 2026)
 11. Post data: PASS: captions.json showreel-81-pullrefresh, channel web, postOn 2026-12-19 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
 13. After the render: PENDING
-14. Cuts: PENDING
-15. Dead runs: PENDING
-16. Continuity: PENDING
-17. Strobes: PENDING
-18. Element sound (web): PENDING
+14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a camera move (pull close-up, code push-in, page drop back)
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 70% (median step 0.9, 5 declared transitions); one chat page carried through all 20.3 s
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 90 of 94 animated elements have a cue (96%): ok; kit sound on every beat, N14 offset -3 ms
+
+PREMIUM: animation 7/10 (critic d9 MOTION 7), cleanliness 7/10 (critic d9 LOOK 7), premium 7/10 (grade 36/50; client said yes on 19 Dec to send at this grade)
+HARMONY NOTE (19 Dec): H4/H6 for the client-picked look web-ink-vermilion are calibrated in harmony.LOOKS on the picked sample B (H4 0.24, H6 0.06), client yes on the 19 Dec card; goes to the Monday audit.
 
 ## SCRIPT
 SCRIPT: Why did your page just reload? / You scrolled up, and the message you were typing, gone. / That's Chrome on Android, turning your swipe into pull to refresh. / One line on the body stops it: overscroll behavior Y, contain. / Now the swipe just stretches, and your message stays. (19 Dec rewrite on the number-wiggle mould, client: question hook, ~21 s calm voice, lost-words readout 5 -> 0)
@@ -63,14 +66,16 @@ CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the ho
 - Critic round d9 (independent, 19 Dec, faithful B): 36/50 (S 8 L 7 M 7 So 7 C 7) NOT READY: ground crushed to black, mint bar loud, code shot dims the page, push-in crops bubbles. Fixed in local draft 11 (ground #10111d, page at 55 % in the code shot, 7 px lip with a small glow, push-in 1.28x).
 
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 134 px at 1080 wide, 2.5x the median word (54 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.21
-- LAB ticks: 0.05 high-band ticks a second against 3.60 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 122 px at 1080 wide, 2.2x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.20
+- LAB ticks: 0.05 high-band ticks a second against 3.40 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -11 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +3.9 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: +1.1 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 236 deg, saturation 60 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 232 deg, saturation 55 %))
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset -11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS fe09b73d voice 4c4d26450482 (showreel-81-pullrefresh; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T05:30Z, 172 s)
