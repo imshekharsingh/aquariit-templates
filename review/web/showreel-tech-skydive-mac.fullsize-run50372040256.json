@@ -155,7 +155,14 @@
   }
  ],
  "made": "2026-12-18T19:45:50.372Z",
- "notes": {},
- "verdict": null,
- "from_run": 50372040256
+ "notes": {
+  "feel": "clean house look, Mac and both cursors read; Mac cropped at the keys beat 11-15 s",
+  "clutter": "your ring covers Receipts/Stop 15.6-24 s; otherwise clear",
+  "colour": "deep violet ground, light Mac, magenta AI / green you: on palette",
+  "side": "link lanes, panel and keys each have one job"
+ },
+ "verdict": "send",
+ "from_run": 50372040256,
+ "spend": "~$20 of $20, client asked to see it 19 Dec 11:33 IST (36/50)",
+ "noted": "2026-12-19T06:03:28.131Z"
 }
