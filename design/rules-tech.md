@@ -101,6 +101,7 @@ not the default.
   wearables, laptop, home, car, phone, charging; a battery or charging topic is `charging` whatever the device).
 - No two consecutive posting days with the same format or the same device class; at most one `charging` reel in any 7 days.
 - design/topics.md plans the week across all eight device classes.
+- Exception (19 Dec): an entry may carry `"rotationWaived": "client <date> ..."` or `"studio <date> ..."` (a logged studio call on this house rule, e.g. a client-approved topic whose story differs) to skip the day-after test; note it in the reel's review file. First use: showreel-tech-skydive-mac (laptop after siri-limit).
 
 ## M. Motion and material bar for the 3D direction (owner, 23 Nov 2026: "Put the fixes in kit first ... we go premium and all in on improvements"; two independent reviews scored ai-memory render 1 at animation 6, cleanliness 6-8, premium 5-6.5)
 Every tech reel from 24 Nov is built on techkit/kit3d.js and must reach 7+ on all three Premium check scores before its render. Score each line on the stills sheet.
