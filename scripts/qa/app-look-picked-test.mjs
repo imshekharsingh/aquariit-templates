@@ -4,6 +4,7 @@
 //   2. reload (the answer still only on the phone): still decided; the waiting bar asks for nothing
 //   3. the server catches up (its list carries the pick): the phone copy is dropped and the board stays decided
 //   5. a mixed pick (client 19 Dec 2026): Colour from C + Variation from A sends "C+A"; same variation = plain letter; the heading names both; stays after reload
+//   6. a decided board closes its old "looks to pick" notification (client 19 Dec 19:14 IST: "why am I still being asked about colour pick?")
 //   4. a colour pick never promises a draft ("house colour set"), a reel board's pick still says "the draft is next"
 // Run: node scripts/qa/app-look-picked-test.mjs   (LOOK_SHOT=dir saves screenshots)
 import { readFileSync } from 'node:fs';
@@ -70,6 +71,15 @@ ok('the heading says "you picked colour C + variation A", no Pick buttons', /you
 await page.waitForTimeout(5500); await page.goto(`https://app.test/#reel=${MIX}`); await page.waitForTimeout(2500); v = await view(); await shot('4-mix-reloaded');
 ok('after a reload (server still without it): the mixed pick stays decided, Your colour on C, Your variation on A', /colour C \+ variation A/.test(v.head) && v.pick === 0
   && /Your colour/.test(await page.textContent('#r-look .lkopt[data-id="C"]')) && /Your variation/.test(await page.textContent('#r-look .lkopt[data-id="A"]')));
+// 6. the old board notification is closed once the board is decided (a fake phone notification list)
+await page.addInitScript(() => { window.__gone = []; const ns = ['look-showreel-colour-study', 'look-showreel-90-mixtest', 'draft-x'].map((tag) => ({ tag, close() { window.__gone.push(tag); } }));
+  const reg = { getNotifications: async () => ns, update: async () => {}, pushManager: { getSubscription: async () => null } };
+  try { delete Navigator.prototype.serviceWorker; } catch (e) {}
+  Object.defineProperty(Navigator.prototype, 'serviceWorker', { configurable: true, get: () => window.__sw }); window.__sw = ( { getRegistration: async () => reg, register: async () => reg, ready: Promise.resolve(reg), addEventListener() {}, controller: null }); });
+await page.goto('about:blank'); await page.goto(`https://app.test/#reel=${REEL}`); await page.waitForTimeout(2500);
+const gone = (await page.evaluate(() => window.__gone)) || [];
+ok('a decided board closes its old "looks to pick" notification; a waiting board and other notifications stay', gone.includes('look-showreel-colour-study') && !gone.includes('draft-x'));
+ok('a decided colour pick is folded as done: no "Change my answer" showing', await page.evaluate(() => { const b = document.getElementById('r-look'); return !!b && !!b.querySelector('details.lkdone') && ![...b.querySelectorAll('.jmore')].some((x) => x.offsetParent); }));
 ok('no page errors', errors.length === 0); if (errors.length) console.log('  ', errors.slice(0, 3).join(' | '));
 await browser.close();
 console.log(bad ? `LOOK PICKED TEST: ${bad} FAILED` : 'LOOK PICKED TEST: all passed'); process.exit(bad ? 1 : 0);
