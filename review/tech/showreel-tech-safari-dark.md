@@ -89,3 +89,8 @@ LOCKED: 4 of 4 hold
 - OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 8cc7f197 voice 35d5ceff9cc8 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T17:51Z, 303 s)
+
+DRAFT 2 LAB (cloud Draft run 50520317291, DRAFT: PASS 8cc7f197):
+LAB still gap: longest stretch with no new action in the picture 0.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
+LAB ticks: 0.29 high-band ticks a second against 12.75 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
