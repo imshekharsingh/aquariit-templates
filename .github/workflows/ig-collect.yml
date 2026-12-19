@@ -15,10 +15,9 @@ on:
     # Each run prints POSTED / NOT POSTED lines per channel for today.
     - cron: '13 8 * * *'
     - cron: '13 18 * * *'
-    # Posted watch (client, 19 Dec 2026: a reel sat posted 3.5 h unnoticed). The main driver is the app's 2-minute timer (src/worker.js postWatch): while a reel
-    # or the trial due today is not marked posted it dispatches this workflow with post_check=true, every 30 min around a slot and hourly otherwise, because
-    # GitHub starts these crons hours late (19 Dec: the 08:13 UTC run started at 14:11 UTC). Two more backup checks in case the timer cannot dispatch:
-    # 16:17 IST and 21:17 IST. Read-only, under a minute each; nothing is ever posted.
+    # Posted watch (client, 19 Dec 2026: a reel sat posted 3.5 h unnoticed). The marking is done by the app's 2-minute timer (src/worker.js postWatch, every
+    # 15-30 min while a reel or the trial due today is unmarked), because GitHub starts these crons hours late (19 Dec: the 08:13 UTC run started at 14:11 UTC).
+    # Two more post checks for the first numbers and the POSTED lines: 16:17 IST and 21:17 IST. Read-only, under a minute each; nothing is ever posted.
     - cron: '47 10 * * *'
     - cron: '47 15 * * *'
   workflow_dispatch:
