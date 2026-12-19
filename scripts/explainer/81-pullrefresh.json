@@ -2,7 +2,7 @@
   "name": "showreel-81-pullrefresh",
   "seek": "scripts/explainer/81-pullrefresh.html",
   "style": "Ref 42 grammar, house look web-night-indigo: still camera, one hero spot. A web chat page (trip.chat) is pulled down by a thumb dot; the refresh puck drops in, spins and the page reloads, eating a half-typed message (coral); the lost words stream to the top edge; the puck grabs the next swipe; a code card rises from the page, body traces the page and contain rides to the top edge where it draws a mint lip; the swipe only stretches and the message is sent.",
-  "dur": 25.0,
+  "dur": 20.3,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,20 +11,18 @@
   "cover": 0.45,
   "palette": "black",
   "voice": {
-    "text": "You scroll up too far, and the whole page reloads. And the message you were halfway through, gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.",
+    "text": "Why did your page just reload? You scrolled up, and the message you were typing, gone. That's Chrome on Android, turning your swipe into pull to refresh. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays.",
     "voice": "af_heart",
     "speed": 0.88,
     "gap": 1,
     "at": [
       0.3,
-      4.12,
-      7.02,
-      10.6,
-      14.4,
-      19.2
+      2.75,
+      6.42,
+      10.8,
+      15.7
     ],
     "speeds": [
-      0.88,
       0.88,
       0.88,
       0.88,
@@ -59,78 +57,26 @@
       "span": 1.5
     },
     "palette": {
+      "look": "web-ink-vermilion",
       "ground": [
-        "#121019",
-        "#0e0c15",
-        "#08070c",
-        "#120e14",
-        "#0c0f12"
+        "#191a2e",
+        "#10111d",
+        "#08080f"
       ],
-      "lead": "#5fd6ad",
-      "support": [
-        "#05040a",
-        "#0b3a2c",
-        "#131830",
-        "#1b2140",
-        "#1f2a52",
-        "#2b3a6b",
-        "#2e130b",
-        "#2e3a78",
-        "#2f6f63",
-        "#33447a",
-        "#3d5089",
-        "#46589a",
-        "#4a5c98",
-        "#4fc79f",
-        "#5a6eb0",
-        "#7a4a52",
-        "#7ff0cf",
-        "#8a8fb0",
-        "#8fe0bd",
-        "#a8f5dc",
-        "#aab6e6",
-        "#b97a3a",
-        "#b9c2ec",
-        "#c9d4ff",
-        "#d6fff0",
-        "#d8674c",
-        "#dfe5ff",
-        "#e4cfa6",
-        "#e6d5b4",
-        "#e8b874",
-        "#e9d6b4",
-        "#e9e3d8",
-        "#efe5d3",
-        "#f0f3ff",
-        "#f1e2c4",
-        "#f2c98a",
-        "#f3e8d2",
-        "#f6a08a",
-        "#f6efe3",
-        "#fbf8f2",
-        "#fff6e6",
-        "#d9c9a8",
-        "#c9b58e",
-        "#dcc79f",
-        "#cbb385",
-        "#d8d2c8",
-        "#c3bcb0",
-        "#b9b2a6",
-        "#a9a194",
-        "#e6dccb",
-        "#cdb998",
-        "#5a3a3e",
-        "#262a48",
-        "#24483f",
-        "#e2a876"
+      "hero": [
+        "#d87d61",
+        "#c96f53",
+        "#e07655"
       ],
-      "alert": "#f08a6e",
-      "ink": [
-        "#f2efe6",
-        "#22180f",
-        "#e6e4f6",
-        "#ecede9",
-        "#3b2a18"
+      "page": [
+        "#2a2c3e",
+        "#2b2c3c"
+      ],
+      "paper": "#f4f2ee",
+      "accent": "#5fd3a0",
+      "text": [
+        "#ecebf2",
+        "#f4f2ee"
       ]
     },
     "subject": [
@@ -141,32 +87,37 @@
     ],
     "calm_moves": [
       [
-        0,
-        1.75
+        3.51,
+        4.21
       ],
       [
-        5.62,
-        6.52
+        6.12,
+        7.22
       ],
       [
-        13.45,
-        14.35
+        9.75,
+        10.95
       ],
       [
-        17.55,
-        18.55
+        17.05,
+        18.1
+      ]
+    ],
+    "calm_open": 1.8,
+    "textclear_ok": [
+      [
+        4.7,
+        6.7,
+        "the lost words peel off the big field and fly away over the dimmed page (a move, not layout)"
       ],
       [
-        18.87,
-        20.57
-      ],
-      [
-        22.37,
-        22.97
+        10.9,
+        12.2,
+        "the kit lights a key box under the word \"body\" itself as its token leaves for the page (PT act, a highlight, not layout)"
       ]
     ]
   },
-  "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
+  "caption": "Page reloads when you scroll up on your phone? \ud83d\udd04 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never \ud83d\udc47",
   "keywords": [
     "pull to refresh",
     "page reloads when scrolling up",
@@ -203,52 +154,40 @@
   },
   "max_len": 25,
   "calm": {
-    "dur": 25,
     "beats": [
       [
         0,
-        3.15,
-        "the pull reloads the page and empties the message"
+        2.33
       ],
       [
-        3.15,
-        14.2,
-        "the lost words, then the browser grabs the swipe"
+        2.33,
+        10.6
       ],
       [
-        14.2,
-        25,
-        "one line seals the top edge; the swipe only stretches; sent"
+        10.6,
+        20.3
       ]
     ],
     "steps": [
       [
         0,
-        3.6
+        3.4
       ],
       [
-        3.6,
-        9.0
+        3.4,
+        8.75
       ],
       [
-        9.0,
-        12.9
+        8.75,
+        12.45
       ],
       [
-        12.9,
-        16.0
+        12.45,
+        15.3
       ],
       [
-        16.0,
-        18.7
-      ],
-      [
-        18.7,
-        22.3
-      ],
-      [
-        22.3,
-        25.0,
+        15.3,
+        20.3,
         "rest"
       ]
     ],
@@ -259,29 +198,24 @@
         "the pull, the reload and the spring back"
       ],
       [
-        5.62,
-        6.52,
-        "the lost words stream away"
+        3.51,
+        7.22,
+        "the message field lifts out as the hero, the lost words peel off, the retype, the field hands back and the camera closes on the top of the page"
       ],
       [
-        13.45,
-        14.35,
-        "the page lifts and the code card rises"
+        9.75,
+        10.95,
+        "the camera steps back, the page lifts and dims, the code card becomes the hero"
       ],
       [
-        17.55,
-        18.55,
-        "contain rides to the edge and draws the lip"
+        13.95,
+        14.95,
+        "contain flies up and draws the lip"
       ],
       [
-        18.87,
-        20.57,
-        "the rewind, then the swipe only stretches"
-      ],
-      [
-        22.37,
-        22.97,
-        "the message is sent"
+        15.35,
+        18.75,
+        "the rewind, the swipe only stretches and springs back, the message is sent"
       ]
     ]
   }

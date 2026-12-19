@@ -1,0 +1,20 @@
+# Direction card: showreel-82-signpad (web; designed first in review/web/showreel-82-signpad.storyboard.md v2; post Sun 20 Dec 14:00 IST)
+GO: day-ahead build 19 Dec 11:00 IST (routine "Web reel build, a day ahead (11:00)"; Sun 20 Dec web slot was empty); house look web-ink-vermilion (core 9: no look wait)
+Pack: ref-42
+Ref patterns: RS-48-5 (a source releases the item: the code card takes the delivery strip's place under the page), RS-48-4 (a tick lands: "Signed" with a mint tick on Confirm); RS-47-2 scrub does not fit (the stroke is the readout).
+
+1. Hook: frame 0 finished and mid-fault: the parcel page already sliding up with the finger, one vermilion tick of ink at the "x", the finger dot past it with no ink, the scroll rail lit; hook "You signed. The page scrolled." (40 css, "scrolled." on a vermilion key box) on at 0.0. | Why: the broken result in frame 0, named in the viewer's own words (core 2)
+2. Pacing curve: pan + fling 0-1.5 s, GRASP 1 the lone tick 1.6-4 s, drag back + spark on "tick" + Clear + retry lurch 4-8.2 s, breath + push-in 8.2-9 s, GRASP 2 the rail grabs the finger "scroll, not a pen" 9-11.8 s, camera back + code card 11.8-15.3 s, none -> seal draw 15.3-16.3 s, landing hold, the one-stroke signature 17-18.6 s, GRASP 3 aha + "Signed" to the end. | Why: fast, slow, fast; slowest beat on the aha (core 5)
+3. Camera: still at 1.1; one push-in to 1.25 on the pad's right half and the rail for the turn (8.2-9 s), back at 11.8 s. | Why: one hero spot, one move that carries the eye to the cause (core 6)
+4. Light and mood: house look web-ink-vermilion: ink ground with its own lifted pool under the pad, tinted neutral page, light paper pad (the hero), vermilion only on the ink and Confirm, mint only on the seal, underline and tick. | Why: one hero hue, signal only for the fix (colour study C1-C7)
+5. Type motion: hook static from frame 0, gone by 3.4 s; caption pill word by word at y 81.5 %, keys vermilion (scrolls, tick, scroll) and mint (none, stays); code on one line in the card; chips "scroll" (drops out of the rail) and "pen" struck out. | Why: key words land on their hits
+6. Transitions: the page pans with the finger and is dragged back; Clear wipes the ink; push-in and back; the delivery strip folds as the code card drops into its place; none flies to the pad's corner and the light pen draws the seal from there; the old tick wipes inside the sweep. | Why: every change grows out of the last owner, no cuts or fades
+7. Sound moments: snap as the ink dies, whoosh on "scrolls away", snap on the spark after "tick", snap + whoosh on the retry lurch, swell on the push-in, rewind as the rail grabs, thud on "pen", kit swish + spark on the seal draw, shimmer under the signature, pop on Confirm, resolve in the end hold; bed .7; score tense -> lift (seal) -> resolve (Confirm). | Why: hits on picture events (core 11)
+8. Rewatch moment: the whole signature written in one smooth stroke while nothing else moves (~17-18.6 s). | Why: satisfying, the fix seen working
+9. Payoff: "Now your finger draws, and the page stays put." the signature, a mint underline, Confirm turns to "Signed". | Why: the broken tick from the hook becomes a finished signature
+
+Kit PL: card (no: the page is its own hero card), ground (PL.ground under the pad), type scale (hook 40 css), word captions (PL.captions y .815); not arrival ring: the code card and chip drop with PV.drop
+Kit SC: none: one page, a finger and a rail; no recipe fits a drawing gesture better than the hand-timed finger
+Kit PB: open @0 (signed); no planner beats: every move is hand-timed on the voice
+Kit cast: style glide; hold 9-11.8: rail grabs the finger + chips; hold 18.6-21.3: signature + underline + Signed; text fit: code on one line, chips on their own
+STILLS CHECK: APPROVED (day-ahead web build thread, 19 Dec): stills sheet on the real voice opened 0-21.2 s; hook clear, tick readable, chips in the safe zone, code on one line, signature reads "Asha", Signed lands; house look web-ink-vermilion

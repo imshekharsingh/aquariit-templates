@@ -27,12 +27,20 @@
   },
   {
    "scene": "81-pullrefresh.html",
-   "set": "web-night-indigo (PC.use set object, house look)",
-   "hero": "#33447a",
-   "ground": "#110e1d",
+   "set": "web-ink-vermilion (PC.use set object, house look; colour study 19 Dec B)",
+   "hero": "#d87d61",
+   "ground": "#0c0d17",
    "date": "2026-12-19",
-   "note": "house look web-night-indigo (79-aspect, client Good 17 Dec); core 9",
-   "house": "web-night-indigo"
+   "note": "client picked colour study B ink + vermilion (19 Dec 09:06 IST) for web; replaces onyx",
+   "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "82-signpad.html",
+   "set": "web-ink-vermilion (PC.use set object, house look)",
+   "hero": "#f0603a",
+   "ground": "#10111d",
+   "date": "2026-12-20",
+   "house": "web-ink-vermilion"
   }
  ],
  "tech": [
@@ -70,6 +78,15 @@
    "date": "2026-12-19",
    "note": "house look, no board wait (core 9, storyboard-first 6)",
    "house": "tech-light-studio"
+  },
+  {
+   "scene": "tech-safari-dark.html",
+   "set": "light-studio-magenta (deep ground, as on siri-limit draft 4)",
+   "hero": "#d6d5db",
+   "ground": "#16141f",
+   "date": "2026-12-20",
+   "note": "house look, no board wait (core 9, storyboard-first 6)",
+   "house": "tech-light-studio"
   }
  ],
  "c3": [
@@ -97,6 +114,14 @@
    "hero": "#3a332d",
    "ground": "#e0dbd1",
    "date": "2026-12-19",
+   "house": "c3-daylight-stone"
+  },
+  {
+   "scene": "c3-parking-signs.html",
+   "set": "own: house look c3-daylight-stone (PC.use set object)",
+   "hero": "#3a332d",
+   "ground": "#e0dbd1",
+   "date": "2026-12-20",
    "house": "c3-daylight-stone"
   }
  ]

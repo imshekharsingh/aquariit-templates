@@ -52,6 +52,7 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    the channel's last 3 reels (design/colour-ledger.json, npm run check 5d); the picked set's line goes in the ledger.
    FULL-SIZE LOOK FIRST (ground rules 12): `node scripts/qa/fullsize.mjs shoot <sample.mp4> <reel> b<n>-<A|B|C>` per sample, open every frame, `note ... --verdict send`,
    commit the records; `look-board.mjs board` and `clip` refuse any sample without one.
+   PALETTE CARD (client, 19 Dec 2026: "this approach works for me to pick colours, show it in the app"): every option also carries `"palette": [{"role": "ground", "hex": "#10111d"}, ...]` (up to 6 roles), `"why"` (the reason in plain words, up to 400 characters) and `"from"` (the reference or look it comes from). The app shows that card BESIDE the 5 s video of the same moment; A is the current look ("Current look"), the studio pick is named. Without a palette the option's "img" is shown as the card instead.
    `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)
    Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run the command through the "Look board" workflow
    (.github/workflows/look-board.yml, dispatch with gh api; cmd board|clip|status, arg as above, files_ref for an unmerged branch). The result is in the run log.

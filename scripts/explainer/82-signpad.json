@@ -1,0 +1,233 @@
+{
+ "name": "showreel-82-signpad",
+ "seek": "scripts/explainer/82-signpad.html",
+ "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot, still camera with one push-in for the turn. A parcel delivery web page with a paper signature pad: the finger's drag becomes a scroll, the vermilion ink dies as a tiny tick and the page slides away; the browser's scroll rail grabs the finger; a one-line code card drops in, none flies to the pad and draws a mint seal; the finger signs Asha in one stroke, the page stays still, Confirm turns to Signed.",
+ "dur": 21.3,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You sign for your parcel, and the page scrolls away. You get just one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   4.2,
+   6.6,
+   9.1,
+   12.7,
+   16.9
+  ],
+  "speeds": [
+   0.88,
+   0.85,
+   0.88,
+   0.88,
+   0.88,
+   0.88
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    39,
+    191,
+    501,
+    675
+   ],
+   "subject": [
+    39,
+    191,
+    501,
+    675
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "scrolls"
+   },
+   "after": {
+    "say": "stays"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#d9573a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ]
+  },
+  "subject": [
+   39,
+   191,
+   501,
+   675
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Signature pad scrolls the page on your phone? ✍️ You start to sign, the page takes your finger as a scroll, and all you get is one tiny tick of ink.\n\nOne CSS line on the pad fixes it: .pad { touch-action: none; } The browser stops treating a drag there as a scroll or zoom, so your finger draws and the page stays put. Put it on the pad only, never the whole page, so people can still pinch to zoom.\n\nSource: MDN, touch-action.\n\nEver had to sign three times? Yes or no 👇",
+ "keywords": [
+  "signature pad scrolls page",
+  "page scrolls when drawing on phone",
+  "touch-action none",
+  "canvas drawing scroll mobile",
+  "CSS touch-action",
+  "CSS tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/touch-action",
+   "note": "MDN touch-action (read 19 Dec 2026 from the mdn/content source): by default panning (scrolling) and pinching are handled by the browser, and an app using pointer events gets pointercancel when the browser starts handling a touch gesture; none disables browser handling of all panning and zooming gestures; the most common use is an element with its own dragging, such as a map or game surface"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/API/Element/pointercancel_event",
+   "note": "MDN pointercancel (read 19 Dec 2026): fired if, after pointerdown, the pointer is used to manipulate the viewport by panning, zooming or scrolling; touch-action prevents the input from continuing"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 21.3,
+  "beats": [
+   [
+    0,
+    3.4,
+    "the finger signs, the page scrolls away, the ink dies as a tick"
+   ],
+   [
+    3.4,
+    12.45,
+    "the retry snaps the same, the browser grabs the finger"
+   ],
+   [
+    12.45,
+    21.3,
+    "one line seals the pad; the finger draws and the page stays"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.4
+   ],
+   [
+    3.4,
+    6.471693181818181
+   ],
+   [
+    6.471693181818181,
+    11.350829545454543
+   ],
+   [
+    11.350829545454543,
+    14.458625
+   ],
+   [
+    14.458625,
+    21.3,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    1.5,
+    "the pan carries the page and the finger up"
+   ],
+   [
+    3.9499999999999997,
+    4.6499999999999995,
+    "the finger drags the page back"
+   ],
+   [
+    6.821693181818181,
+    9,
+    "the retry: the page lurches, is dragged back, and the camera pushes in on the pad and the rail"
+   ],
+   [
+    12.150829545454544,
+    12.850829545454543,
+    "the camera eases back, the code card drops in"
+   ],
+   [
+    15.108625,
+    16.058625,
+    "none flies to the pad and draws the seal"
+   ],
+   [
+    17.180670454545456,
+    18.780670454545458,
+    "the signature is drawn in one stroke"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "name": "showreel-c3-parking-signs",
+ "seek": "scripts/explainer/c3-parking-signs.html",
+ "engine": "design",
+ "style": "Turns Out parking signs, house look c3-daylight-stone. Street level, still camera: frame 0 is mid-fault (your car at the kerb with a vermilion ticket under the wiper and a pencil ring round it, a pole of four stacked parking signs beside it, a street clock reads TUE 9:10); a reading light runs down the signs; on the turn the signs slide down and stack, and a light pen draws one grid sign in their place (K11); days light across, hours down, teal cells for park, vermilion for don't; NOW flies from the clock and lands in red on 'don't'; a Los Angeles 2015 pilot pill drops in; the car rolls away. No hand or figure drawn. Kit sound score tense -> lift -> resolve.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 22.4,
+ "max_len": 23,
+ "voice": {
+  "text": "You parked, and still got a ticket. Four signs. Which one counts right now? Turns out, one sign can say it all. Days across, hours down. Green, park. Red, don't. In 2015, Los Angeles tested it. Parking shouldn't need a law degree.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   3.15,
+   4.6,
+   6.95,
+   10.1,
+   12.35,
+   13.8,
+   15.6,
+   18.95
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    175,
+    238,
+    475,
+    562
+   ],
+   "subject": [
+    175,
+    238,
+    475,
+    562
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "parked"
+   },
+   "after": {
+    "say": "degree"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#e9e5dc",
+    "#e0dbd1",
+    "#d2ccc1"
+   ],
+   "product": [
+    "#3a332d",
+    "#2b2621",
+    "#1e1a17"
+   ],
+   "lead": "#1f8a74",
+   "support": [
+    "#fbf7ef",
+    "#f1e6d2",
+    "#a8823c"
+   ],
+   "alert": "#b9533f",
+   "ink": [
+    "#17150F",
+    "#ffffff",
+    "#fbf7ef"
+   ]
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 22.0,
+    "sides": [
+     "top",
+     "left",
+     "right"
+    ],
+    "why": "street level: the awning soffit runs across the top, your car runs off the left edge (and drives out left at the end), the pilaster stands on the right edge"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0.0,
+    7.2,
+    "declared: each stacked sign's three lines sit inside that sign's own 3 px frame (a real street sign layout, 6+ px inside the frame at rest; the frame is the sign, not another element); they fade before the signs stack"
+   ]
+  ]
+ },
+ "caption": "Parked, read every sign, still got a ticket? 🅿️ Turns out one sign can say it all.\n\nStacked parking signs make you solve a puzzle on the kerb. A week grid does it at a glance: days across, hours down, green means park, red means don't. Los Angeles put up 100 grid signs like this in a 2015 pilot.\n\nSources: NPR, \"How Do You Like Los Angeles' New Parking Signs?\" (6 Apr 2015); LAist, \"Simple parking signs going up\" (Apr 2015). The street and the signs are a drawn example.\n\nWould a grid sign have saved you a ticket? One word: yes or no 👇 Send this to the friend who always parks under five signs.",
+ "keywords": [
+  "parking sign design",
+  "confusing parking signs",
+  "parking ticket",
+  "parking sign grid",
+  "street sign design",
+  "everyday design hidden detail"
+ ],
+ "hashtags": [
+  "#everydaydesign",
+  "#parking",
+  "#signdesign",
+  "#urbandesign",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://www.npr.org/sections/thetwo-way/2015/04/06/397858800/how-do-you-like-los-angeles-new-parking-signs",
+   "note": "each sign is a grid with a column for each day, colour-coded hour by hour; green means you can park, red means you can't; 100 signs in downtown LA for a six-month trial"
+  },
+  {
+   "url": "https://laist.com/news/simple-parking-signs-going-up",
+   "note": "\"color-coded grids that mark out when it is OK and not OK to park in green and red\"; 100 signs on Main and Spring Streets, April 2015 pilot"
+  }
+ ]
+}

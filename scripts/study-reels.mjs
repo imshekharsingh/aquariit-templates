@@ -21,6 +21,16 @@ mkdirSync(OUT, { recursive: true });
 // restore (client, 18 Dec 2026: repost the 31 Oct number-wiggle reel as a trial, our MP4 had expired): --find DATE --match TEXT --save FILE
 // pages back through the account's media to the reel posted on DATE (UTC day) whose caption starts with TEXT and saves Instagram's copy.
 const FIND = opt('--find', ''), MATCH = String(opt('--match', '')).toLowerCase().replace(/\s+/g, ' ').trim(), SAVE = opt('--save', '');
+// --id IG_ID --save FILE (19 Dec 2026, daily trial reel): the exact post by its Instagram id (the app's numbers know it), no date or caption match
+const BYID = opt('--id', '');
+if (BYID) {
+  if (!/^\d{5,30}$/.test(BYID)) { console.error('RESTORE --id needs an Instagram media id'); process.exit(1); }
+  const tok = [stored, ENV_TOKEN].filter(Boolean)[0], u = new URL(IG + '/' + BYID); u.searchParams.set('fields', 'id,media_url,permalink,timestamp,media_type'); u.searchParams.set('access_token', tok);
+  const r0 = await fetch(u), m = await r0.json().catch(() => ({}));
+  if (!r0.ok || m.error || !m.media_url) { console.error(`RESTORE not found: Instagram gave no video for id ${BYID}`); process.exit(1); }
+  const r = await fetch(m.media_url); if (!r.ok) { console.error('RESTORE download failed (HTTP ' + r.status + ')'); process.exit(1); }
+  writeFileSync(SAVE, Buffer.from(await r.arrayBuffer())); console.log(`RESTORE found ${m.timestamp} ${m.permalink} -> ${SAVE}`); process.exit(0);
+}
 if (FIND) {
   const tok = [stored, ENV_TOKEN].filter(Boolean)[0];
   let u = new URL(IG + '/me/media'); u.searchParams.set('fields', 'id,caption,media_type,media_url,permalink,timestamp'); u.searchParams.set('limit', '50'); u.searchParams.set('access_token', tok);
