@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .sh .gl{position:absolute;inset:0;border-radius:38px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.0);pointer-events:none}
 .sh .pass{position:absolute;left:-6px;width:262px;height:4px;border-radius:2px;background:var(--spec);box-shadow:0 0 14px 4px color-mix(in srgb,var(--rim) 90%,transparent),0 0 34px 10px color-mix(in srgb,var(--rim) 45%,transparent);opacity:0}
 .lab{position:absolute;left:0;top:0;white-space:nowrap;z-index:8;font:700 19px/1 var(--f);letter-spacing:-.015em;color:var(--txt);opacity:0}
-#s0 .w{position:absolute;inset:0;border-radius:38px;background:color-mix(in srgb,var(--rim) 76%,var(--hero))}
+#s0 .w{position:absolute;inset:0;border-radius:38px;background:color-mix(in srgb,var(--spec) 78%,var(--g0))}
 #s0 .d{position:absolute;inset:0;border-radius:38px;background:linear-gradient(180deg,var(--surf),var(--surf2))}
 #s0 .ab{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--g1) 12%,var(--rim));font:500 20px/32px var(--f);color:var(--g1);text-align:center}
 #s0 .abd{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:var(--g1);font:500 20px/32px var(--f);color:var(--ink);text-align:center}
@@ -76,10 +76,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #hook span{display:block;transform-origin:0 80%}
 #hook .l1{font-size:36px;color:var(--txt)}
 #hook .l2{font-size:44px;color:var(--acc);margin-top:4px}
-#end{left:34px;top:136px;width:470px;opacity:0;z-index:10}
+#end{left:34px;top:126px;width:470px;opacity:0;z-index:10}
 #end b{display:block;font:800 40px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
 #end b + b{color:var(--fix)}
-#src{left:212px;top:188px;height:34px;padding:0 14px;border-radius:17px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.14);font:500 18px/34px var(--m);color:#c9c5d3;white-space:nowrap;opacity:0;z-index:10}
+#src{left:212px;top:175px;height:30px;padding:0 14px;border-radius:17px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.14);font:500 18px/30px var(--m);color:var(--rim);white-space:nowrap;opacity:0;z-index:10}
 #cap2{left:34px;top:742px;width:440px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
@@ -120,8 +120,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="prmw" class="a"><div id="prm"><p>Darken this page?</p><small>Safari · iOS 27.3</small><div class="nt">Not now</div><div id="try">Try</div></div></div>
   <div id="rg" class="ring"></div>
   <div id="tagw" class="a"><div id="tag">No dark version</div></div>
-  <div id="c1w" class="chw" style="left:236px;top:494px"><div id="c1" class="chip"><i style="background:var(--red)"></i>same hue</div></div>
-  <div id="c2w" class="chw" style="left:356px;top:452px"><div id="c2" class="chip">4.5:1 aim</div></div>
+  <div id="c1w" class="chw" style="left:236px;top:494px"><div id="c1" class="chip"><i style="background:var(--hero)"></i>same hue</div></div>
+  <div id="c2w" class="chw" style="left:300px;top:575px"><div id="c2" class="chip">4.5:1 aim</div></div>
   <div id="c3w" class="chw" style="left:340px;top:214px"><div id="c3" class="chip"><i style="background:var(--fix)"></i>as is</div></div>
  </div>
 </div>
@@ -3014,8 +3014,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "You open a link in dark mode. The page blasts white. That site never made a dark version. Safari in iOS 27.3 can darken it when you tap Try. White goes dark, but colours keep their hue. Text gets lighter, and most photos stay as they are. Next white page at night? Tap Try.";
-  var DUR = 23.4, AT = [0.2, 4.6, 7.2, 11.6, 15.2, 19.1], LINES = [11, 7, 11, 8, 10, 7];
+  var TEXT = "You open a link in dark mode. The page blasts white. That site never made a dark version. Safari in iOS 27.3 can darken it when you tap Try. White goes dark, but colours keep their hue. Text gets lighter, and most photos stay as they are. Next white page you open at night? Tap Try.";
+  var DUR = 24.0, AT = [0.2, 4.6, 7.15, 12.4, 16.0, 19.6], LINES = [11, 7, 11, 8, 10, 9];
   var V, PH, A = {}, BK = [], SH = [], LB = [];
   // fanned stack (in #pgw's own px, the screen at rest): back (background) top-left -> front (images) bottom-right
   var FAN = [[6, -300], [6, -152], [6, -4], [6, 144]], FS = .7, FRZ = -38, FRX = 58;
@@ -3025,7 +3025,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     SH = ['s0', 's1', 's2', 's3'].map($); LB = ['l0', 'l1', 'l2', 'l3'].map($);
     // page text lines (light page: dark grey; dark page: light grey, revealed under the pass)
     var W = [198, 184, 204, 150, 176], h = '';
-    W.forEach(function(w, j){ h += '<i class="ln lw" style="top:' + (330 + j * 19) + 'px;width:' + w + 'px;background:' + SET.soft + '"></i>'; });
+    W.forEach(function(w, j){ h += '<i class="ln lw" style="top:' + (330 + j * 19) + 'px;width:' + w + 'px;background:color-mix(in srgb,' + SET.hero[0] + ' ' + (j ? 38 : 70) + '%,' + SET.soft + ')"></i>'; });
     W.forEach(function(w, j){ h += '<i class="ln ld" style="top:' + (330 + j * 19) + 'px;width:' + w + 'px;background:' + SET.rim + ';clip-path:inset(0 0 100% 0)"></i>'; });
     $('lns').innerHTML = h;
     var cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
@@ -3042,26 +3042,26 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-light-studio)
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 9) S.push(S[S.length - 1] + 2.5);
-    var L = [S[0], S[2], S[3], S[5], S[6], S[7]]; A.s = S; A.L = L; A.photo = 2.6;
+    var L = [S[0], S[2], S[3], S[4], S[5], S[6]]; A.s = S; A.L = L; A.photo = 2.6;
     A.ping = at('never', 1, L[1] + .4); A.tag = at('version', 1, L[1] + 1.4);
     A.prm = Math.max(A.tag + .9, L[2] - .55); A.try = at('try', 1, L[2] + 2.6); A.lift = A.try + .3; A.fan = A.lift + 1.0;
     A.bg = at('dark', 3, L[3] + .55); A.hue = at('hue', 1, L[3] + 2.2); A.txt = at('lighter', 1, L[4] + .6);
     A.pho = at('photos', 1, L[4] + 1.7); A.img = at('are', 1, L[4] + 2.6); A.logo = A.img + .45;
-    A.fold = Math.max(A.logo + .55, L[5] - .4); A.home = A.fold + .75; A.endl = A.fold + .45; A.try2 = at('try', 2, L[5] + 2.0); A.prm2 = A.try2 - .9;
+    A.fold = Math.max(A.logo + .55, L[5] - .4); A.home = A.fold + .75; A.endl = A.fold + .8; A.try2 = at('try', 2, L[5] + 2.0); A.prm2 = A.try2 - .9;
     // K11: the Try prompt is the fix arriving: drawn on like a VFX shot (pen round its box, fill from the top, sweep, settle) in the FLOW beat before the turn
-    var dr = PV.draw($('prm'), A.prm, { from: 'top', context: [$('pgw')] });
+    var dr = PV.draw($('c3'), A.img - .35, { from: 'right', context: [$('pgw')] });
     PV.drop($('tag'), A.tag - .3, { from: 'top', dist: 40 });
-    PV.drop($('c1'), A.hue - .2, { from: 'right', dist: 40 }); PV.drop($('c2'), A.txt - .6, { from: 'right', dist: 40 }); PV.drop($('c3'), A.img - .35, { from: 'right', dist: 40 });
+    PV.drop($('c1'), A.hue - .2, { from: 'right', dist: 40 }); PV.drop($('c2'), A.txt - .6, { from: 'right', dist: 40 });
     // sound plan (levels relative to the kit's bed; at most 3 element sounds a second)
-    KM.cue({ t: 0, k: 'hit', g: .26, p: -.6 }); KM.cue({ t: A.photo, k: 'pop', g: .16, p: 2 });
-    KM.cue({ t: A.ping, k: 'tick', g: .16, p: 5 }); KM.cue({ t: A.ping + .35, k: 'tick', g: .12, p: 1 });
-    KM.cue({ t: A.try - .02, k: 'tick', g: .26, p: 4 }); KM.cue({ t: A.lift, k: 'whoosh', d: .9, g: .22, p: .4 });
-    KM.cue({ t: A.bg - .3, k: 'swish', d: .4, g: .16 }); KM.cue({ t: A.bg + .05, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
-    KM.cue({ t: A.hue - .4, k: 'swish', d: .4, g: .14, p: 2 }); KM.cue({ t: A.txt - .4, k: 'swish', d: .4, g: .14, p: 3 });
-    KM.cue({ t: A.pho - .1, k: 'swish', d: .5, g: .12, p: 1 }); KM.cue({ t: A.logo, k: 'pop', g: .18, p: 9 });
-    KM.cue({ t: A.fold + .55, k: 'tick', g: .16, p: 1 }); KM.cue({ t: A.home, k: 'tick', g: .16, p: -1 });
-    KM.cue({ t: A.try2 - .02, k: 'tick', g: .22, p: 4 }); KM.cue({ t: A.try2 + .3, k: 'resolve', g: .3, x: 270, r: .3, notes: [60, 67, 72, 79] });
-    if (PV.cues) PV.cues(.8).forEach(function(c){ KM.cue(c); });
+    KM.cue({ t: 0, k: 'hit', g: .156, p: -.6 }); KM.cue({ t: A.photo, k: 'pop', g: .096, p: 2 });
+    KM.cue({ t: A.ping, k: 'tick', g: .096, p: 5 }); KM.cue({ t: A.ping + .35, k: 'tick', g: .072, p: 1 });
+    KM.cue({ t: A.try - .02, k: 'tick', g: .156, p: 4 }); KM.cue({ t: A.lift, k: 'whoosh', d: .9, g: .132, p: .4 });
+    KM.cue({ t: A.bg - .3, k: 'swish', d: .4, g: .096 }); KM.cue({ t: A.bg + .05, k: 'resolve', g: .180, x: 270, r: .3, notes: [57, 64, 69, 76] });
+    KM.cue({ t: A.hue - .4, k: 'swish', d: .4, g: .084, p: 2 }); KM.cue({ t: A.txt - .4, k: 'swish', d: .4, g: .084, p: 3 });
+    KM.cue({ t: A.pho - .1, k: 'swish', d: .5, g: .072, p: 1 }); KM.cue({ t: A.logo, k: 'pop', g: .108, p: 9 });
+    KM.cue({ t: A.fold + .55, k: 'tick', g: .096, p: 1 }); KM.cue({ t: A.home, k: 'tick', g: .096, p: -1 });
+    KM.cue({ t: A.try2 - .02, k: 'tick', g: .132, p: 4 }); KM.cue({ t: A.try2 + .3, k: 'resolve', g: .180, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    if (PV.cues) PV.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('pgw'), 'tree', 'lift, sheet swishes, fold ticks'); KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('prmw'), 'tree', 'the draw swish and Try tick');
     KM.mark($('hook'), 'tree', 'the opening hit'); ['far', 'gsh', 'table', 'ph', 'frame', 'scr', 'phtop'].forEach(function(id){ KM.mark($(id), 'tree', 'the room and the phone move with the lift whoosh, the fold ticks and the bed'); }); KM.mark($('rg'), 'self', 'the Try ticks'); ['l0', 'l1', 'l2', 'l3', 'glare', 'src'].forEach(function(id){ KM.mark($(id), 'self', 'arrives with its sheet swish, the resolve or the end resolve'); }); KM.mark($('end'), 'tree', 'the end resolve'); KM.mark($('tagw'), 'tree', 'the drop snap');
     ['c1w', 'c2w', 'c3w'].forEach(function(id){ KM.mark($(id), 'tree', 'the drop snap'); });
@@ -3073,7 +3073,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i;
     // the hero the eye is on carries data-subject (one at a time): the page's own button, then the Try pill while the prompt asks
-    var sj = (t >= A.prm - .1 && t < A.lift) || t >= A.prm2 ? $('try') : BW; if (sj !== SJ) { SJ.removeAttribute('data-subject'); sj.setAttribute('data-subject', ''); SJ = sj; }
+    var sj = t >= A.prm - .1 && t < A.lift ? $('try') : BW; if (sj !== SJ) { SJ.removeAttribute('data-subject'); sj.setAttribute('data-subject', ''); SJ = sj; }
     // camera: still; a slow push while the glare holds, back out for the fan, a small rest push at the end
     var z = 1 + .008 * E.inOut3(P(t, 0, A.lift)) - .008 * E.inOut3(P(t, A.lift - .2, A.lift + .8)) + .008 * E.inOut3(P(t, A.home, DUR));
     $('world').style.transform = 'scale(' + (.9 * z * (1 + .004 * Math.sin(t * .6))).toFixed(4) + ')';
@@ -3095,7 +3095,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     function focK(j){ if (t < A.lift + .5) return 0; var LEAD = [.7, .95, .8, .8], a = E.inOut3(P(t, KF[j] - LEAD[j], KF[j] - LEAD[j] + .4)), b = j < 3 ? E.inOut3(P(t, KF[j + 1] - LEAD[j + 1] - .05, KF[j + 1] - LEAD[j + 1] + .35)) : E.inOut3(P(t, A.fold - .35, A.fold + .05)); return a * (1 - b); }
     var FK = [0, 1, 2, 3].map(focK), anyF = Math.max.apply(null, FK);
     SH.forEach(function(e, j){ var k = fanK(t, j), f = FK[j], dx = mix(FAN[j][0] * k, 0, f), dy = mix(FAN[j][1] * k, -40, f), s = mix(mix(1, FS, k), 1, f), kr = k * k, rz = mix(FRZ * kr, -8, f), rx = mix(FRX * kr, 22, f);
-      e.style.zIndex = f > .02 ? 10 : j; e.style.opacity = (1 - .62 * cl(anyF - f) * k).toFixed(3);
+      e.style.zIndex = f > .02 ? 10 : j; var bk = cl(anyF - f) * k; e.style.opacity = (1 - .75 * bk).toFixed(3); e.style.filter = bk > .02 ? 'blur(' + (2 * bk).toFixed(2) + 'px)' : 'none';
       var lifted = P(t, A.lift + j * .1, A.lift + .25 + j * .1) * (1 - P(t, A.fold + .3 + (3 - j) * .08, A.fold + .55 + (3 - j) * .08)), bob = Math.sin(t * 1.3 + j) * 3 * k;
       e.style.transform = 'translate(' + (dx + shr).toFixed(2) + 'px,' + (dy + bob - 18 * Math.sin(k * Math.PI) * (j + 1) * .5).toFixed(2) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
       // text on a sheet that is stepped back in the stack is hidden (too small to read as drawn); it shows at rest and when its sheet is in front
@@ -3117,10 +3117,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the dark lines are clipped relative to themselves: reveal them line by line as the bar passes their row
     [].forEach.call(document.querySelectorAll('#lns .ld'), function(x, j){ var yy = (330 + j * 19) / 526; x.style.clipPath = pk(2) > yy ? 'none' : 'inset(0 0 100% 0)'; });
     $('s2').querySelector('.td').style.clipPath = 'inset(0 0 ' + ((1 - cl((pk(2) * 526 - 256) / 54)) * 100).toFixed(2) + '% 0)';
-    $('s1').querySelector('.bd').style.clipPath = 'inset(0 0 ' + ((1 - cl((pk(1) * 526 - 430) / 42)) * 100).toFixed(2) + '% 0)';
+    var bdk = cl((pk(1) * 526 - 430) / 42); $('s1').querySelector('.bd').style.clipPath = bdk >= 1 ? 'none' : 'inset(0 0 ' + ((1 - bdk) * 100).toFixed(2) + '% 0 round 22px)';
     // images: the photo stays as it is (a green outline says so), the simple black logo flips to white
     // the red button is the brightest spot while the voice says its hue: a soft red glow, the hue held
-    var bh = Math.sin(P(t, A.hue - .5, A.hue + 1.1) * Math.PI); [].forEach.call(document.querySelectorAll('#s1 .btn'), function(x){ x.style.boxShadow = bh > .01 ? '0 0 ' + (30 * bh).toFixed(1) + 'px ' + (6 * bh).toFixed(1) + 'px rgba(43,85,255,' + (.5 * bh).toFixed(3) + ')' : 'none'; });
+    var bh = Math.sin(P(t, A.hue - .5, A.hue + 1.1) * Math.PI); var bdv = cl((pk(1) * 526 - 430) / 42); $('s1').querySelector('.bw').style.boxShadow = 'none'; $('s1').querySelector('.bd').style.boxShadow = bh > .01 && bdv >= 1 ? '0 0 ' + (26 * bh).toFixed(1) + 'px ' + (4 * bh).toFixed(1) + 'px color-mix(in srgb,' + SET.hero[0] + ' ' + (55 * bh).toFixed(1) + '%,transparent)' : 'none';
     var okk = Math.sin(P(t, A.img - .35, A.img + 1.2) * Math.PI); $('s3').querySelector('.ok').style.opacity = (okk * (1 - P(t, A.fold, A.fold + .2))).toFixed(3);
     var lf = P(t, A.logo, A.logo + .25), lgc = lf < .5 ? SET.ground[1] : SET.ink; $('lgk').setAttribute('fill', lgc); $('lgw').setAttribute('stroke', lgc); $('lgk').style.opacity = (1 - .6 * Math.sin(lf * Math.PI)).toFixed(3);
     $('s3').querySelector('.lg').style.filter = lf > 0 && lf < 1 ? 'drop-shadow(0 0 8px ' + SET.spec + ')' : 'none';
@@ -3132,13 +3132,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var to = (t >= A.tag - .3 ? 1 : 0) * (1 - P(t, A.lift - .1, A.lift + .2)); $('tagw').style.opacity = to.toFixed(3);
     // ---- the prompt: drawn on (PV) before the turn, Try pressed, sinks; rises again small for the end "Tap Try" ----
     var sink = E.inOut3(P(t, A.try + .2, A.try + .55)), rise2 = E.out3(P(t, A.prm2, A.prm2 + .45));
-    var pw = $('prmw'); if (t < A.prm2) { pw.style.opacity = ((t >= A.prm ? 1 : 0) * (1 - sink)).toFixed(3); pw.style.transform = 'translateY(' + (sink * 60).toFixed(1) + 'px)'; }
-    else { pw.style.opacity = cl(rise2 * 1.5).toFixed(3); pw.style.transform = 'translateY(' + ((1 - rise2) * 60).toFixed(1) + 'px)'; }
-    var r1 = P(t, A.try - .3, A.try + .35), r2 = P(t, A.try2 - .3, A.try2 + .35), rr = t < A.prm2 ? r1 : r2, rg = $('rg');
+    var up1 = E.out3(P(t, A.prm, A.prm + .45)), pw = $('prmw'); pw.style.opacity = (cl(P(t, A.prm, A.prm + .08)) * (1 - sink)).toFixed(3); pw.style.transform = 'translateY(' + ((1 - up1) * 90 + sink * 60).toFixed(1) + 'px)';
+    pw.style.clipPath = 'inset(-40px -40px ' + ((1 - up1) * 90).toFixed(1) + 'px -40px)';
+    var sl = Math.sin(P(t, at2('safari') - .1, at2('safari') + .9) * Math.PI), il = Math.sin(P(t, at2('27.3') - .1, at2('27.3') + .9) * Math.PI); $('prm').querySelector('small').style.color = 'color-mix(in srgb,' + SET.rim + ' ' + (100 * Math.max(sl, il)).toFixed(0) + '%,' + SET.soft + ')';
+    var rr = P(t, A.try - .3, A.try + .35), rg = $('rg');
     rg.style.left = '297px'; rg.style.top = '654px'; rg.style.opacity = (rr > 0 && rr < 1 ? Math.min(1, (1 - rr) * 2.2) : 0).toFixed(3); rg.style.transform = 'scale(' + mix(1.5, .8, E.out3(rr)).toFixed(3) + ')';
-    $('try').style.transform = 'scale(' + (1 - .08 * Math.sin(P(t, A.try - .05, A.try + .2) * Math.PI) - .08 * Math.sin(P(t, A.try2 - .05, A.try2 + .2) * Math.PI)).toFixed(3) + ')';
+    $('try').style.transform = 'scale(' + (1 - .08 * Math.sin(P(t, A.try - .05, A.try + .2) * Math.PI) + (t > A.prm + .5 && t < A.try - .1 ? .035 * Math.sin((t - A.prm) * 5.2) : 0)).toFixed(3) + ')';
     // ---- chips: one at a time ----
-    $('c1w').style.opacity = ((t >= A.hue - .2 ? 1 : 0) * (1 - P(t, A.txt - .35, A.txt - .15))).toFixed(3); $('c2w').style.opacity = ((t >= A.txt - .6 ? 1 : 0) * (1 - P(t, A.pho - .45, A.pho - .25))).toFixed(3); $('c3w').style.opacity = ((t >= A.img - .35 ? 1 : 0) * (1 - P(t, A.fold, A.fold + .25))).toFixed(3);
+    $('c1w').style.opacity = ((t >= A.hue - .2 ? 1 : 0) * (1 - P(t, A.txt - .95, A.txt - .75))).toFixed(3); $('c2w').style.opacity = ((t >= A.txt - .6 ? 1 : 0) * (1 - P(t, A.pho - .45, A.pho - .25))).toFixed(3); $('c3w').style.opacity = ((t >= A.img - .35 ? 1 : 0) * (1 - P(t, A.fold - .4, A.fold - .2))).toFixed(3);
     // the phone dims behind the lifted sheets (context stays)
     var pd = fanK(t, 0); $('ph').style.filter = pd > .01 ? 'brightness(' + (1 - .5 * pd).toFixed(3) + ')' : 'none'; $('ph').style.opacity = (1 - .85 * pd).toFixed(3); $('phtop').style.opacity = (1 - pd).toFixed(3); $('ph').style.transform = $('phtop').style.transform = 'translateY(' + (70 * pd).toFixed(1) + 'px) scale(' + (1 - .08 * pd).toFixed(4) + ')';
     // ---- light: the house pool, held down by the glare, on what the voice names ----
@@ -3151,6 +3152,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- live captions ----
     KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(blasts|white|never)/i.test(w) ? 'var(--acc)' : /^(try|hue|lighter|darken)/i.test(w) ? 'var(--fix)' : null; });
     function S0(n){ return A.L[n]; }
+    function at2(w){ var x = V.at(w, 1); return x < 90 ? x : -9; }
   }
   window.__A = A;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
