@@ -57,20 +57,7 @@ PREMIUM: animation 8/10 (proof critic MOTION 9), cleanliness 7/10 (proof critic 
 ## CRITIC (independent sessions)
 BOARD + PROOF (19 Dec): board v1 16/20 BUILD; board v2 + motion proof v1 = STORY 9, LOOK 7, MOTION 9, SOUND plan 10, CLARITY 9 = 44/50 BUILD (storyboard file); finish fixes 1-6 applied in the scene.
 
-LOCAL DRAFT: PASS 1d6d65d8 voice a768795b8962 (showreel-82-signpad; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T07:48Z, 166 s)
-
-## LAB lines (2026-12-19, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 64 px at 1080 wide, 1.5x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.27
-- LAB ticks: 0.14 high-band ticks a second against 3.57 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +2.8 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -11 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 55 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+LOCAL DRAFT: PASS e1d31f1d voice a768795b8962 (showreel-82-signpad; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T08:24Z, 160 s)
 
 ## Critic on draft #1 (19 Dec)
 Independent critic session (built none of this reel). Draft #1 = cloud Draft run 50461867940 (LOCAL DRAFT: PASS 1d6d65d8, voice a768795b8962).
@@ -79,7 +66,7 @@ Evidence: the 22 full-size frames (t000-t021) of this run, opened; the scene see
 Side-by-side: review/web/showreel-82-signpad.side-d1.jpg (19.0 s vs Ref 42 at 8.2 s).
 
 CLIENT NOTES: 0 of 0 hold (draft #1; no client reaction yet)
-CRITIC D1: 41/50 (S 9 L 6 M 8 So 9 C 9), gut 7/10
+GRADE D1 (critic): 41/50 (S 9 L 6 M 8 So 9 C 9), gut 7/10
 DRAFT REVIEW (critic, 19 Dec): GRADE: STORY 9, LOOK 6, MOTION 8, SOUND 9, CLARITY 9 = 41/50 (sheet 18 Dec; weakest: LOOK, 0-21 s the pad is grey #a9a8b2-#9a99a5, not the look's paper #f4f2ee, and Confirm is the loudest thing in the hook; fixes 1-2); PREMIUM 8/6/7 /10; REF PATTERNS: 2 of 2 on screen (RS-48-5 strip folds 9.0 s, code card drops into its place 12.4-12.6; RS-48-4 "Signed" + mint tick 19.05-19.2); Kit block: PL.ground, hook 40 css, PL.captions at ~80 %, PV.drop (code card 12.4, chips) all on screen; LOCKED: 4 of 5 hold (paper-white pad fails, fix 1)
 
 Hook check: 0.0 finished (page mid-scroll, tick, finger dot, rail lit, hook on); 0.5 the same + "You sign" caption; 1.5 page further up, pad top clipped by the header: the fault is clear from the caption. The tick itself is ~7x17 px at 360 wide and is the third-loudest vermilion after "scrolled." and Confirm.
@@ -103,3 +90,16 @@ FIX (6 items, by gain):
 What keeps it from 8 after the fixes: the middle (12.6-15.2) is still a code card under a still page; fix 3 is the one that decides it.
 
 CRITIC: NOT READY (LOOK 6 under 7; LOCKED 4 of 5: paper-white pad; fixes 1-6 for draft #2)
+
+## LAB lines (2026-12-19, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 72 px at 1080 wide, 1.6x the median word (45 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.27
+- LAB ticks: 0.14 high-band ticks a second against 3.38 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +4.5 dB over the median level - inside the rule (at most about 6 dB)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 52 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

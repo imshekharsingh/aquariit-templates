@@ -40,6 +40,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .btn{position:absolute;top:290px;height:48px;border-radius:24px;font-size:22px;font-weight:700;line-height:48px;text-align:center}
 #clr{left:30px;width:120px;color:#c9c8d6;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.35)}
 #cfm{left:210px;width:180px;color:#ffffff;background:linear-gradient(180deg,#f0603a,#c8401f);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
+#cfmOff{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(180deg,#5a2a20,#47211a);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.38);pointer-events:none}
+#cfmT{position:relative}
 #cfm b{display:inline-block;width:22px;height:22px;border-radius:11px;background:#5fd3a0;margin-left:10px;vertical-align:-3px;position:relative}
 #cfm b:after{content:'';position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
 .ln{position:absolute;left:30px;height:9px;border-radius:5px;background:rgba(244,242,238,.08)}
@@ -55,6 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 /* the code card: one line */
 #code{z-index:12;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
+#csw{position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(100deg,rgba(255,201,181,0),rgba(255,201,181,.16),rgba(255,201,181,0));opacity:0;pointer-events:none}
 #c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:21px;line-height:56px;color:#d9d8e3;white-space:pre}
 .se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 #ship{z-index:11;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1.5px 0 rgba(244,242,238,.16),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55);color:#f4f2ee;font-size:21px;font-weight:700;line-height:60px;white-space:nowrap}
@@ -88,7 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       </div>
       <div id="seal" class="a"></div><div id="sealK" class="a" style="left:22px;top:62px;width:16px;height:16px"></div>
       <div id="clr" class="btn">Clear</div>
-      <div id="cfm" class="btn"><span id="cfmT">Confirm</span><b id="cfmK" style="display:none"></b></div>
+      <div id="cfm" class="btn"><i id="cfmOff"></i><span id="cfmT">Confirm</span><b id="cfmK" style="display:none"></b></div>
       <div class="ln" style="top:364px;width:240px"></div><div class="ln" style="top:384px;width:180px"></div>
       <div class="ln" style="top:420px;width:260px"></div><div class="ln" style="top:440px;width:200px"></div>
       <div class="ln" style="top:480px;width:300px;height:44px;border-radius:14px;background:rgba(244,242,238,.06)"></div><div class="ln" style="top:540px;width:220px"></div><div class="ln" style="top:560px;width:280px"></div><div class="ln" style="top:600px;width:300px;height:44px;border-radius:14px;background:rgba(244,242,238,.06)"></div>
@@ -103,7 +106,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   </div>
   </div>
   <div id="ship" class="a"><i></i><span>Out for delivery</span><b>A27 · 2 items</b><u></u><em></em></div>
-  <div id="code" class="a"><div id="c0" class="a"><em class="se" id="ctp">.pad</em> { <em class="pr">touch-action</em>: <em class="mt" id="ctn">none</em>; }</div></div>
+  <div id="code" class="a"><i id="csw"></i><div id="c0" class="a"><em class="se" id="ctp">.pad</em> { <em class="pr">touch-action</em>: <em class="mt" id="ctn">none</em>; }</div></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
 <script>
@@ -3038,7 +3041,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.push = Math.max(A.back2 + .6, S[2] - .75);                                  // the one push-in, in the breath
     A.snag = Math.max(A.push + .8, S[2] + .1); A.scroll = at('scroll', 1, S[2] + 1.4) - .05; A.pen = Math.max(A.scroll + .5, at('pen', 1, S[2] + 2.2) - .25);
     A.pull = Math.max(A.pen + 1.0, S[3] - .8);                                   // camera back
-    A.code = Math.max(A.pull + .3, S[3] - .15); A.none = at('none', 1, S[3] + 2.6); A.land = A.none + .35; A.draw1 = A.land + .6;
+    A.code = Math.max(A.pull + .3, S[3] - .15); A.none = at('none', 1, S[3] + 2.6); A.land = A.none + .35; A.padW = at('pad', 1, A.code + .5); A.touchW = at('touch', 1, A.code + 1.4); A.draw1 = A.land + .6;
     A.drawS = Math.max(A.draw1 + .75, at('draws', 1, S[4] + 1.0) - .45); A.drawE = A.drawS + 1.6;
     A.wipe2 = A.land + .3; A.put = at('put', 1, A.drawE + .9); A.stays = at('stays', 1, A.put - .4); A.cfm = A.put + .35;
     window.COVER = 2.2;
@@ -3076,7 +3079,7 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('pad'));
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
-    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
   }
 
   // ===================== DRAWING: every element is a pure function of t =====================
@@ -3114,7 +3117,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.land, A.land + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn (in the breath), back for the fix
-    var V0 = [1.03, 270, 440, 270, 461], VP = [1.25, 300, 420, 270, 470], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
+    var V0 = [1.03, 270, 440, 270, 461], VP = [1.2, 296, 420, 270, 466], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     // the page: idle drift; its content scrolls under the fixed address bar
@@ -3141,7 +3144,8 @@ if (typeof PL !== 'undefined') PL.install();
     $('clr').style.transform = 'translateY(' + (2 * pop(t, A.again - .05, .25)).toFixed(1) + 'px)';
     var sd = P(t, A.draw1 + .3, A.draw1 + .8); $('seal').style.boxShadow = 'inset 0 0 0 3px rgba(' + MINTR + ',' + (1 - .6 * sd).toFixed(3) + '),0 0 18px rgba(' + MINTR + ',' + (.45 * (1 - .7 * sd)).toFixed(3) + ')';
     var ck = P(t, A.cfm - .3, A.cfm), cp = pop(t, A.cfm, .3);
-    $('cfm').style.filter = 'saturate(' + mix(.84, .9, ck).toFixed(3) + ') brightness(' + mix(.82, .93, ck).toFixed(3) + ')';   // the set's hero colour (palette match), a touch dimmer until pressed
+    var wk = P(t, A.land + .1, A.land + .6); $('cfm').style.filter = 'saturate(.9) brightness(' + mix(.9, .94, ck).toFixed(3) + ')';   // disabled (dark, grey text) until the pad is sealed, then the set's hero colour
+    $('cfmOff').style.opacity = (1 - io(wk)).toFixed(3); $('cfmT').style.color = wk >= 1 ? '' : 'rgba(' + Math.round(mix(217, 255, wk)) + ',' + Math.round(mix(154, 255, wk)) + ',' + Math.round(mix(134, 255, wk)) + ',1)';
     $('cfm').style.transform = 'scale(' + (1 - .06 * cp).toFixed(3) + ')';
     var rp = P(t, A.cfm, A.cfm + .7), rq = 1 - Math.pow(1 - rp, 3); $('cfm').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 46 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');   // a mint ripple from the press: the signature went through
     $('cfmK').style.display = t >= A.cfm + .1 ? 'inline-block' : 'none'; $('cfmT').textContent = t >= A.cfm + .1 ? 'Signed' : 'Confirm';
@@ -3156,15 +3160,19 @@ if (typeof PL !== 'undefined') PL.install();
     if (sg > .01 && f) { var rx = CX + 408 + dx, ry = CY + 58 + s * 1.4 + 55 + dy; sn.setAttribute('d', 'M' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' Q ' + ((rx + f.x) / 2 + 10).toFixed(1) + ' ' + (Math.min(ry, f.y) - 40).toFixed(1) + ' ' + f.x.toFixed(1) + ' ' + (f.y - 10).toFixed(1));
       sn.style.opacity = (.85 * sg).toFixed(3); sn.setAttribute('stroke-dashoffset', (-t * 30).toFixed(1)); } else sn.style.opacity = 0;
     // the chips: "scroll" out of the rail (kit drop), "pen" struck out beside the finger
-    var co = P(t, A.pull - .1, A.pull + .25), cs = $('chS');
-    cs.style.left = Math.min(CX + 300 + dx, 360) + 'px'; cs.style.top = (CY + 150) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
+    var co = P(t, A.pull - .3, A.pull - .12), cs = $('chS');   // the chips leave by moving (0.18 s), gone before the pull-back
+    cs.style.left = Math.min(CX + 300 + dx, 326) + 'px'; cs.style.top = (CY + 150) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.translate = co > 0 ? '0 ' + (-26 * io(co)).toFixed(1) + 'px' : ''; cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
     var pk = P(t, A.pen, A.pen + .3), cpn = $('chP');
     cpn.style.left = (CX + 140 + dx) + 'px'; cpn.style.top = (CY + 220) + 'px'; cpn.style.visibility = pk > 0 && co < 1 ? 'visible' : 'hidden';
-    cpn.style.opacity = (pk * (1 - co)).toFixed(3); cpn.style.transform = 'translateY(' + (10 * (1 - out(pk))).toFixed(1) + 'px) scale(' + mix(.9, 1, out(pk)).toFixed(3) + ')';
+    cpn.style.opacity = (pk * (1 - co)).toFixed(3); cpn.style.transform = 'translateY(' + (10 * (1 - out(pk)) + 26 * io(co)).toFixed(1) + 'px) scale(' + mix(.9, 1, out(pk)).toFixed(3) + ')';
     // the hook
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
     var sk = Math.max(P(t, A.code - .35, A.code - .05), P(t, A.push, A.push + .4)); $('ship').style.opacity = (1 - sk).toFixed(3); $('ship').style.transform = 'translateY(' + (14 * io(sk)).toFixed(1) + 'px) scale(' + (1 - .04 * sk).toFixed(3) + ')'; $('ship').style.visibility = sk >= 1 ? 'hidden' : '';
     // the code card dims after the seal lands
+    // the code line acts while it is read: ".pad" glows on "pad" and the pad answers with a warm ring; a light sweep reads "touch-action"
+    var pw2 = Math.sin(Math.PI * P(t, A.padW - .05, A.padW + .7)); $('ctp').style.textShadow = pw2 > .01 ? '0 0 ' + (10 * pw2).toFixed(1) + 'px rgba(255,201,181,' + (.8 * pw2).toFixed(3) + ')' : '';
+    $('pad').style.outline = pw2 > .01 ? (2.5 * pw2).toFixed(2) + 'px solid rgba(255,201,181,' + (.75 * pw2).toFixed(3) + ')' : ''; $('pad').style.outlineOffset = '3px';
+    var swp = P(t, A.touchW - .05, A.touchW + .75); $('csw').style.opacity = swp > 0 && swp < 1 ? Math.sin(Math.PI * swp).toFixed(3) : '0'; $('csw').style.transform = 'translateX(' + mix(60, 330, io(swp)).toFixed(1) + 'px)';
     var cdim = P(t, A.draw1 + .2, A.draw1 + .6); $('c0').style.opacity = (1 - .35 * cdim).toFixed(3);
     draw(t, s, dx, dy);
   }
