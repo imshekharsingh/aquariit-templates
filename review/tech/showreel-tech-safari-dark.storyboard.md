@@ -59,7 +59,7 @@ Script, 52 words (~22 s at ~2.35 w/s, speed ~.9; voice.at planned 0.2 / 4.9 / 8.
 3. (~8.1) "Safari in iOS 27.3 can darken it when you tap Try."
 4. (~11.6) "White goes dark, but colours keep their hue."   [GRASP aha: 0.8 s hold after "hue" on the red button]
 5. (~15.6) "Text gets lighter, and most photos stay as they are."
-6. (~19.6) "Next white page at night? Tap Try."   [last word ~21.9-22.4 s; dur 23.6]
+6. (~19.6) "Next white page you open at night? Tap Try."   [last word ~21.9-22.4 s; dur 23.6]
 Hook (0.3 s): "You opened a link." / "Blinding white." ("Blinding white." magenta). 6 words, the viewer's action + the wrong result; no brand or term before 3 s.
 Beat 4 (11.2-19.2): ONE aha: the pass bar crosses the BACKGROUND sheet (white -> graphite on "dark", the room's cold wash drops out), then the red "Save recipe" button on the front sheet: the bar passes, the button stays red (hue kept, a touch deeper), chip "same hue" drops beside it, everything holds still 0.8 s after "hue". Then quick passes with 0.4 s between: TEXT sheet black -> soft white on "lighter" (small chip "4.5:1 aim"); PHOTO sheet: the bar passes, nothing changes, thin green outline "left as is" on "as they are"; the LOGO (an image logo: a black pan glyph + "PANFRY" as one drawn bitmap-style mark) flips to white silently right after the photo (no voice, a light chime).
 End (19.2-23.6): sheets fold home (3 overlapping folds, 0.6 s), phone at rest with the dark page; end line top-left "White page at night?" / "Tap Try." ("Tap Try." green) with pill "Source: WebKit, Apple Newsroom". On "Tap Try." a small green press ring on the address-bar menu (where the setting lives, drawn as our own page-menu dot).

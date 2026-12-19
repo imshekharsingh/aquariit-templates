@@ -13,7 +13,7 @@ DO NOT SAY: that it works on every page; "always readable" (it aims for contrast
 SCOUT: DONE 19 Dec
 
 ## SCRIPT
-SCRIPT: You open a link in dark mode. The page blasts white. / That site never made a dark version. / Safari in iOS 27.3 can darken it when you tap Try. / White goes dark, but colours keep their hue. / Text gets lighter, and most photos stay as they are. / Next white page at night? Tap Try.
+SCRIPT: You open a link in dark mode. The page blasts white. / That site never made a dark version. / Safari in iOS 27.3 can darken it when you tap Try. / White goes dark, but colours keep their hue. / Text gets lighter, and most photos stay as they are. / Next white page you open at night? Tap Try.
 
 SCRIPT: TIMED 19 Dec 2026 55 words (sample run 50449336663 at speed .9: line spans 3.72 / 2.32 / 4.54 / 2.80 / 3.40 / 2.70 s, 2.6-3.0 w/s per line; PACE fix: "Tap Try." folded into the Safari line ("...can darken it when you tap Try."), "Next white page at night?" at speed .85), voice.at per sentence 0.2 / 2.65 / 4.6 / 7.2 / 11.6 / 15.2 / 19.1 / 21.2, dur 23.4 s.
 
@@ -49,18 +49,43 @@ PREMIUM: animation 7/10 (t 13.4 s the background sheet steps forward and the pas
 - one still camera, one hero spot; frame 0 finished (the white page already glaring); hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080.
 
+## DRAFT REVIEW 1 (run 50461902897)
+Critic, independent session (built nothing in this reel), 19 Dec 2026. Evidence: full-size frames t000-t023 (1 per second, 1080x1920), contact sheet review/web/showreel-tech-safari-dark.fullsize-run50461902897.jpg, draft log (17 pass, 0 fail, 8 warn) and its ear report. I cannot hear: SOUND is scored from the plan, the gate lines and the ear meters. Motion judged from 1 fps frames plus the POP / FLICKER / MOTION gate lines (no 4 fps strip in this round).
+Note: no Gatekeeper hand-off line in this file (only LOCAL DRAFT: PASS 7d26d35e); the run id came from the owner chat's brief.
+CLIENT NOTES: 0 of 0 hold (no draft in the app yet)
+DRAFT REVIEW (critic, 19 Dec 2026): GRADE: STORY 7, LOOK 6, MOTION 6, SOUND 4, CLARITY 7 = 30/50 (sheet 18 Dec; weakest: SOUND, hits +9.5 dB over the bed and no breath anywhere; worst picture moment 13-15 s and 21 s, the sheet stack reads as crossing see-through outlines); PREMIUM animation 6, cleanliness 5, premium 6 /10; REF PATTERNS: 2 of 2 on screen (RS-48-1 consequence first then Try at 0.0 s / 11.0 s / 23.0 s; "Uses, not news" Safari named only at 7.6 s); KIT PL: ground, type scale, word captions, travel (pass line 17.0 s), into-next (lift 12 s, fold 21 s) on screen; idle not confirmable at 1 fps; LOCKED: 4 of 4 hold
+
+STORY 7: S1 Y (news through your own phone, 0.0 s); S2 Y (finished at 0.0 s); S3 Y ("You opened a link. Blinding white." 6 words, from 0.0 s); S4 N (the page is RGB 159,182,250 at 0.0 s: at 360 px it reads "a blue phone", not "blinding white"); S5 Y; S6 N (ear: no voice gap of 250 ms or more anywhere; the planned 0.8 s breath after "version." is gone); S7 Y (button lit on "hue", 14.0 s); S8 Y ("Next white page you open at night? Tap Try."); S9 Y (WebKit post + Apple Newsroom 14 Dec); S10 N (PACE 2.61 w/s overall, sentences 3.6-3.85 w/s; last word 21.8 s, 1.6 s before the end).
+LOOK 6: L1 N (13 s, 15 s, 21 s: two or three tilted outline sheets cross in the hero spot, no single poster); L2 Y (PALETTE MATCH PASS); L3 Y; L4 Y (phone 0-11 s and 22-23 s has rim, spec and shadow); L5 Y; L6 Y; L7 N (7.0 s prompt fades in over "Save trip" and "tidewalk.example": doubled text in the centre; MOTION gate see-through 11.30-21.37 s, text lines showing through the Images sheet at 17-20 s); L8 Y; L9 N (16.0 s "4.5:1 aim" chip covers the ends of the first two lines; 14.0 s "same hue" text off-centre in its chip, about 67 px left vs 30 px right; 22-23 s source pill bottom ~7 px above the phone top); L10 N (no side-by-side still saved; at 13-15 s the stack is weaker than a rated reference: flat slabs with hairline edges).
+MOTION 6: M1 N (grasp at 14 s holds the button but the voice never pauses); M2 Y (POP and FLICKER pass); M3 Y (no cuts, lift and fold); M4 N (0.0-2.6 s and the "version" line: nothing acts, LAB still gap 2.6 s); M5 Y; M6 N (8.0-10.6 s the prompt sits still while only caption words change); M7 Y (gates); M8 Y (Try lifts the page, 11-12 s); M9 Y; M10 N (22-23 s the already-dark page still asks "Darken this page?" and that prompt hides the cobalt button the story promised).
+SOUND 4: So1 N (masking NOT checked: no --words file); So2 Y (bed -18 dB under voice); So3 N (sync NOT checked; earlier LAB +69 ms late); So4 N (N14 WARN +9.5 dB over the bed; ear loudest +8 dB against the voice at 0.57 s); So5 Y (plan: tension to resolve on dark and at the end); So6 N (no signature named in the cue list); So7 Y (no true silence); So8 Y (-14.0 LUFS, -2.7 dBTP, mono keeps the voice); So9 N (ear finds 7 onsets in 0.57-1.12 s; confirm by ear); So10 N (not heard; nobody has listened yet). So1, So3, So9 and So10 can turn Y once measured or heard.
+CLARITY 7: C1 N (13 s, 15 s, 21 s: the eye has no single place to land); C2 Y; C3 Y; C4 Y; C5 Y (the page goes dark at 22 s); C6 Y (Safari at 7.6 s, after the fault); C7 Y; C8 N (7.0 s doubled text; 16.0 s chip on the lines); C9 N (end line up from about 21.5 s to 23.4 s, about 2 s for 6 words; the card asked for 5.2 s); C10 Y ("Safari in iOS 27.3 can darken white pages that never had a dark mode; tap Try").
+SEEN ONLY FRAME BY FRAME: 18.0 s TIDEWALK logo dark-on-dark before its flip (intended); 7.8 s guide/path slot (LOOKKIT WARN) not visible on the 1 fps frames.
+
+FIX (6 items):
+1. 0.0-12.0 s: the "white" page is pale blue (RGB 159,182,250) under a hook that says "Blinding white." Make the page background near-white (about #eef1fb, L 0.93 or more) with the cobalt only on the button and sail, and let the glare spill brighter on the ground; re-run palette-match. -> Art director
+2. 12.0-16.0 s and 20.4-21.5 s: the stack reads as crossing see-through outlines (13 s two sheets at different angles in the hero spot; 15 s "same hue" floats over another sheet's text lines after the button has left; 21 s three tilted sheets plus the prompt). Give every sheet the 90 % glass fill, drop back sheets to 25 % or less and blur them, take each chip out with its own sheet (gone by 14.9 s), fold home in 0.6 s with nothing showing through (clears the MOTION see-through WARN 11.30-21.37 s). -> Motion designer
+3. 14.0 s and 16.0 s: the Save trip glow is a hard rectangle (about 385-655 x 1165-1290 px); make it a soft glow that follows the pill's round shape. Centre "same hue" in its chip (now about 67 px left vs 30 px right), and move "4.5:1 aim" off the text lines (x 76 % or more, or below the last line). -> Motion designer
+4. 0.0-2.6 s, 7.0 s and 8.0-10.6 s: the opening and the prompt are still or doubled. Show the planned glare pulse and photo pop by 1.2 s and 2.6 s. Slide the prompt up from the phone's foot with a solid fill from its first frame, so "Save trip" and "tidewalk.example" never show through it. During the hold, light "Safari" and "iOS 27.3" on their spoken words and let the Try button breathe. -> Motion designer
+5. 21.5-23.4 s: the ending contradicts itself. The page is already dark but still asks "Darken this page?", and the prompt hides the cobalt Save trip button that proves "same hue". After the fold, end on the dark page with Save trip visible and no prompt (or a pressed, checked Try). Bring the end line in by 20.4 s so it holds 3 s or more; move the source pill 24 px or more clear of the phone (now about 7 px). Trim the tail so the last word lands 1.2-1.5 s before the end. -> Motion designer (Art director for the end layout)
+6. Voice and sound: the ear finds no voice gap of 250 ms or more, and sentences run 3.6-3.85 w/s. Re-pin voice.at so there is a 0.6-0.8 s breath after "version." (about 4.5 s) and after "hue." (about 14.5 s). Bring every hit to 6 dB or less over the bed (N14 +9.5 dB; loudest +8 dB at 0.57 s). Name the end signature cue. Run ear.py with --words and --cues so masking and sync are measured before the next grade. -> Scriptwriter (timing), Sound designer (levels, signature)
+
+What keeps it from 8 even after the fixes: the aha (13-15 s) is abstract slabs; a viewer never sees the same page white and dark side by side.
+Most likely client reaction: "the page isn't white" at 0 s, and the messy stack at 13-15 s.
+CRITIC: NOT READY (30/50; LOOK 6, MOTION 6, SOUND 4 under 7; fixes 1-6)
+LOCKED: 4 of 4 hold
+
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 120 px at 1080 wide, 2.0x the median word (66 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.30 high-band ticks a second against 2.56 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +69 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +7.7 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB keyword jump: largest word 84 px at 1080 wide, 1.4x the median word (66 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.38
+- LAB ticks: 0.29 high-band ticks a second against 3.08 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +52 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +8.7 dB over the median level - OVER the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 222 deg, saturation 37 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 222 deg, saturation 34 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset +69 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +7.7 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 WARN: hit offset +52 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +8.7 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 7d26d35e voice 8a0420294246 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T07:45Z, 246 s)
-PALETTE MATCH: PASS (scripts/qa/palette-match.py on the local draft MP4, --look tech-graphite-cobalt: families 2, mud 3.9 %, top L 0.79; 19 Dec ~13:20 IST)
+LOCAL DRAFT: PASS 467bff4f voice 35d5ceff9cc8 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T17:11Z, 276 s)
