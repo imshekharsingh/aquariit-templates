@@ -107,3 +107,10 @@ The rules (C1-C7) are for every channel; each channel picks its own house looks.
 today's look as A, palettes from rated references. Tech (Skydive moment): A violet night (today), B graphite + cobalt (studio pick), C silver + cobalt
 light. Turns Out (fuel-arrow moment): A daylight stone (today: red, teal and gold compete on the dial), B mist + vermilion (studio pick), C linen + cobalt.
 Sets in design/house-looks.json "candidates"; a pick moves the set into the channel's house looks.
+
+## 8. HARMONY H2 aligned with the house looks (19 Dec, web Sun 20 build found the clash)
+The draft gate's HARMONY H2 capped frame chroma at p99 0.15, below the picked heroes (vermilion C .19, cobalt C .25): with the full set colour a reel
+passed palette-match (0.89x) but failed H2 (p99 0.171), and reel 81 had been dulled to pass it. scripts/qa/harmony.py now reads design/house-looks.json:
+a house look with a set object is a client-chosen look, and its H2 cap is its own hero chroma x 1.05 (web-ink-vermilion 0.195, mist-vermilion 0.201,
+graphite-cobalt 0.267). Reels name the look in qa.palette.look as before. No look named = the 0.15 cap, unchanged.
+
