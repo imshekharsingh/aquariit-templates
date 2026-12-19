@@ -91,6 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="farw" class="a"><div id="far" class="a"></div></div>
 <canvas id="pool" class="a" width="270" height="480"></canvas>
 <div id="glare" class="a"></div>
+<div id="motes" class="a" style="left:0;top:0;width:540px;height:960px;pointer-events:none"></div>
 <div id="gshw" class="a" style="left:0;top:0;width:540px;height:960px;overflow:hidden;pointer-events:none" data-px="off"><div id="gsh" class="a" style="left:0;top:-300px;width:260px;height:1600px;background:linear-gradient(90deg,rgba(200,215,255,0),rgba(200,215,255,.14),rgba(200,215,255,0));mix-blend-mode:screen"></div></div>
 <div id="vp" class="a" data-fit="free">
  <div id="world" class="a" data-fit="free" data-ui>
@@ -3021,6 +3022,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var FAN = [[6, -300], [6, -152], [6, -4], [6, 144]], FS = .7, FRZ = -38, FRX = 58;
   // label spots in world px (beside each sheet's left edge when fanned)
   var LBP = [[34, 96], [34, 96], [34, 96], [34, 96]];
+  var MT = [];
   (function(){ var i, e;
     SH = ['s0', 's1', 's2', 's3'].map($); LB = ['l0', 'l1', 'l2', 'l3'].map($);
     // page text lines (light page: dark grey; dark page: light grey, revealed under the pass)
@@ -3032,6 +3034,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (i = 0; i < 34; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 1400).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,transparent 70%);opacity:' + (.06 + s3 * .1).toFixed(2);
       $('far').appendChild(e); BK.push(e); }
+    // dust in the dark room, lit by the page: small motes drift up the side gutters the whole reel (the room is never still; core 5 motion floor)
+    for (i = 0; i < 16; i++) { e = document.createElement('i'); var sz = 16 + (i * 7) % 8; e.style.cssText = 'position:absolute;left:0;top:0;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,' + SET.rim + ' 80%,transparent) 0 40%,rgba(0,0,0,0) 72%)';
+      $('motes').appendChild(e); MT.push({ e: e, x: i % 2 ? 448 + (i * 23) % 70 : 16 + (i * 29) % 92, v: 55 + (i * 17) % 40, ph: (i * 97) % 420, sw: 6 + i % 5 }); }
     var gc = $('grain').getContext('2d'), im = gc.createImageData(270, 480); for (i = 0; i < im.data.length; i += 4) { var q = i >> 2, v = (((q * 2654435761) ^ (q >>> 7) * 40503) >>> 0) % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } gc.putImageData(im, 0, 0);
     $('grain').style.width = '540px'; $('grain').style.height = '960px'; $('pool').style.width = '540px'; $('pool').style.height = '960px';
   })();
@@ -3063,7 +3068,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.try2 - .02, k: 'tick', g: .132, p: 4 }); KM.cue({ t: A.try2 + .3, k: 'resolve', g: .180, x: 270, r: .3, notes: [60, 67, 72, 79] });
     if (PV.cues) PV.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('pgw'), 'tree', 'lift, sheet swishes, fold ticks'); KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('prmw'), 'tree', 'the draw swish and Try tick');
-    KM.mark($('hook'), 'tree', 'the opening hit'); ['far', 'gsh', 'table', 'ph', 'frame', 'scr', 'phtop'].forEach(function(id){ KM.mark($(id), 'tree', 'the room and the phone move with the lift whoosh, the fold ticks and the bed'); }); KM.mark($('rg'), 'self', 'the Try ticks'); ['l0', 'l1', 'l2', 'l3', 'glare', 'src'].forEach(function(id){ KM.mark($(id), 'self', 'arrives with its sheet swish, the resolve or the end resolve'); }); KM.mark($('end'), 'tree', 'the end resolve'); KM.mark($('tagw'), 'tree', 'the drop snap');
+    KM.mark($('hook'), 'tree', 'the opening hit'); ['far', 'motes', 'gsh', 'table', 'ph', 'frame', 'scr', 'phtop'].forEach(function(id){ KM.mark($(id), 'tree', 'the room and the phone move with the lift whoosh, the fold ticks and the bed'); }); KM.mark($('rg'), 'self', 'the Try ticks'); ['l0', 'l1', 'l2', 'l3', 'glare', 'src'].forEach(function(id){ KM.mark($(id), 'self', 'arrives with its sheet swish, the resolve or the end resolve'); }); KM.mark($('end'), 'tree', 'the end resolve'); KM.mark($('tagw'), 'tree', 'the drop snap');
     ['c1w', 'c2w', 'c3w'].forEach(function(id){ KM.mark($(id), 'tree', 'the drop snap'); });
     window.COVER = .4; KM.publish();
   }
@@ -3080,6 +3085,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // a slow, constant light sweep across the room (the ground never sits dead)
     $('gsh').style.transform = 'translateX(' + (((t * 160) % 1100) - 380).toFixed(1) + 'px) rotate(18deg)';
     $('far').style.transform = 'translate(' + (t * 14 - 300).toFixed(1) + 'px,0)';
+    MT.forEach(function(m, j){ var kk = t / .6 + j * .37, nn = Math.floor(kk), ff = E.inOut3(Math.min(1, (kk - nn) / .55)), y = 700 - (((nn + ff) * .6 * m.v + m.ph) % 420), fo = cl((700 - y) / 50) * cl((y - 280) / 50); m.e.style.transform = 'translate(' + (m.x + m.sw * Math.sin(t * 1.1 + j)).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; m.e.style.opacity = (fo * (.55 + .45 * Math.sin(t * 2 + j * 1.7) * .5 + .225)).toFixed(3); });
     // ---- the white page's glare: the brightest thing in the room until white goes dark ----
     var dk0 = P(t, A.bg - .3, A.bg + .2), glare = (1 - E.inOut3(dk0)) * (1 + .18 * Math.sin(P(t, A.photo, A.photo + .5) * Math.PI));
     $('glare').style.opacity = (glare * .7).toFixed(3);
