@@ -2478,8 +2478,13 @@ var PV = (function(){
     var t0 = at, tr1 = at + tr, f0 = at + .35 * tr, f1 = tr1 + .1, s0 = f1 - .15, s1 = s0 + sw, st = Math.max(f1, s1) + (o.settle == null ? .4 : o.settle), col = accent(o);
     if (at < 1.5) WARN.push('vfx draw at ' + at + ' s: before 1.5 s the hook\'s frame must stay finished (core 2); draw only what enters after it');
     if (tr < .4 || tr > .7) WARN.push('vfx draw at ' + at + ' s: trace of ' + tr + ' s (core 4 asks 0.4-0.7 s)');
-    REG.forEach(function(r){ if (at < r.t1 && st > r.t0) WARN.push('vfx draw at ' + at + ' s overlaps the draw at ' + r.t0 + ' s: one draw at a time (core 4)'); });
-    var L = lines(el, o, col), pen = L[0];
+    REG.forEach(function(r){ if (r.el !== el && at < r.t1 && st > r.t0) WARN.push('vfx draw at ' + at + ' s overlaps the draw at ' + r.t0 + ' s: one draw at a time (core 4)'); });
+    // idempotent per hero (web 82-signpad draft #2, 19 Dec): a scene's anchors() / build() often runs twice (fake voice, then the real word
+    // times) and PK.reset drops the first run's fx, so the first run's overlay and sweep band froze at their last written style (a white band
+    // over the hero to the end). A new PV.draw on the same element removes what the last one added before it adds its own.
+    (el.__pv || []).forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); el.__pv = [];
+    REG = REG.filter(function(r){ return r.el !== el; });
+    var L = lines(el, o, col), pen = L[0]; el.__pv.push(L[0].host);
     // 1. trace: every line draws together (stroke-dashoffset), the brightest line carries the tip; the trace glows, then fades as the fill lands
     L.forEach(function(x){ x.p.setAttribute('stroke-dasharray', x.L.toFixed(1) + ' ' + (x.L * 1.1 + 4).toFixed(1));   // the gap a little longer than the line, so no second dash shows at the start
       var g = x.p.cloneNode(false); g.setAttribute('stroke-width', String(Math.max(5, 12 * U()))); g.setAttribute('stroke-opacity', '.22'); x.p.parentNode.insertBefore(g, x.p); x.glow = g; });
@@ -2506,7 +2511,7 @@ var PV = (function(){
       box.setAttribute('data-pv', 'sweep'); box.setAttribute('data-pl', 'path'); box.setAttribute('data-px', 'off');
       box.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:6;opacity:0';
       band.style.cssText = 'position:absolute;top:-20%;bottom:-20%;left:0;width:60%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 25%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 75%,rgba(255,255,255,0) 100%);mix-blend-mode:screen';
-      box.appendChild(band); el.appendChild(box);
+      box.appendChild(band); el.appendChild(box); el.__pv.push(box);
       PK.fx(box, function(t){ var k = P(t, s0, s1); return { o: k > 0 && k < 1 ? Math.sin(Math.PI * k) : 0 }; });
       PK.fx(band, function(t){ var k = EZ(P(t, s0, s1)); return { tx: mix(-.7, 1.2, k) * (el.getBoundingClientRect().width || 0) }; }); }
     // context stays visible, a little dimmer, while the hero draws
@@ -2515,7 +2520,7 @@ var PV = (function(){
     // the edge belongs to the draw while it runs (scene light and kit sound's act light stand aside), then the world catches the new light
     window.PEDGE = window.PEDGE || []; window.PEDGE.push({ el: el, t0: t0, t1: st });
     if (typeof PX !== 'undefined' && PX.pulse) PX.pulse(+f1.toFixed(3), el);
-    var r = { kind: 'vfxdraw', id: idOf(el), t0: +t0.toFixed(3), trace1: +tr1.toFixed(3), fill1: +f1.toFixed(3), t1: +st.toFixed(3), lines: L.length }; REG.push(r);
+    var r = { el: el, kind: 'vfxdraw', id: idOf(el), t0: +t0.toFixed(3), trace1: +tr1.toFixed(3), fill1: +f1.toFixed(3), t1: +st.toFixed(3), lines: L.length }; REG.push(r);
     return { t0: r.t0, trace1: r.trace1, fill1: r.fill1, t1: r.t1 }; }
   // PV.drop(el, at, o) (client 19 Dec 09:23 IST: "drop in and draw both can be used with a bit more liveliness and better flow"): the lively drop-in
   // for side pieces and quick arrivals, where a full draw would be too slow. It falls in from o.from ('top' default | 'bottom' | 'left' | 'right',
@@ -2537,11 +2542,12 @@ var PV = (function(){
     nb.forEach(function(e){ PK.fx(e, function(t){ if (t < hit || t > hit + .5) return null; var x = (t - hit) / .5; return { ty: 3 * U() * Math.exp(-5 * x) * Math.sin(Math.PI * Math.min(1, x * 3)) }; }); });
     window.PEDGE = window.PEDGE || []; window.PEDGE.push({ el: el, t0: at, t1: t1 });
     if (typeof PX !== 'undefined' && PX.pulse) PX.pulse(+hit.toFixed(3), el);
-    var r = { kind: 'drop', id: idOf(el), t0: +at.toFixed(3), hit: +hit.toFixed(3), t1: +t1.toFixed(3) }; DROPS.push(r); return { t0: r.t0, hit: r.hit, t1: r.t1 }; }
+    DROPS = DROPS.filter(function(x){ return x.el !== el; });   // a second build() of the scene replaces, never doubles (cues)
+    var r = { el: el, kind: 'drop', id: idOf(el), t0: +at.toFixed(3), hit: +hit.toFixed(3), t1: +t1.toFixed(3) }; DROPS.push(r); return { t0: r.t0, hit: r.hit, t1: r.t1 }; }
   var DROPS = [];
   function problems(){ return WARN.slice(); }
   function reset(){ WARN = []; REG = []; DROPS = []; }
-  function timeline(){ return REG.concat(DROPS).sort(function(a, b){ return a.t0 - b.t0; }); }
+  function timeline(){ return REG.concat(DROPS).map(function(r){ var c = {}; for (var k in r) if (k !== 'el') c[k] = r[k]; return c; }).sort(function(a, b){ return a.t0 - b.t0; }); }
   function cues(g){ g = g == null ? 1 : g; var out = []; REG.forEach(function(r){ out.push({ t: +(r.t0 + .02).toFixed(3), k: 'swish', d: +Math.max(.3, r.trace1 - r.t0).toFixed(3), g: +(.3 * g).toFixed(3) }, { t: r.fill1, k: 'spark', g: +(.5 * g).toFixed(3) }); });
     DROPS.forEach(function(r){ out.push({ t: r.t0, k: 'move', d: +Math.max(.25, r.hit - r.t0).toFixed(3), g: +(.12 * g).toFixed(3) }, { t: +(r.hit - .02).toFixed(3), k: 'snap', g: +(.8 * g).toFixed(3) }); });
     return out.sort(function(a, b){ return a.t - b.t; }); }
