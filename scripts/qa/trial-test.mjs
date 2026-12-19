@@ -23,7 +23,7 @@ const lg = await worker.fetch(new Request('https://t/login', { method: 'POST', b
 const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
 const call = async (path, { method = 'GET', body, hdr = {} } = {}) => { const r = await worker.fetch(new Request('https://t' + path, { method, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...hdr }, body: body ? JSON.stringify(body) : undefined }), env, { waitUntil() {} });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch { /* not json */ } return { s: r.status, j }; };
-const D = '2026-12-19';
+const D = '2026-12-19', D2 = '2030-01-01';
 let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '19:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
 r = await worker.fetch(new Request('https://t/api/trial'), env, { waitUntil() {} }); ok('signed out is refused', r.status === 401);
 r = await call('/api/trial/status', { method: 'POST', body: { day: D, state: 'queued', reel: 'showreel-19-numbers' }, hdr: { 'X-Requested-With': '' } }); ok('a cross-site style call is refused', r.s === 403);
@@ -53,7 +53,7 @@ const log = { status: [], created: null, trialRows: [] };
 const media = [
   { ig_id: '1', template_id: A, posted_at: '2026-10-01T10:00:00+0000', views: 9000, reach: 7000 },
   { ig_id: '2', template_id: B, posted_at: '2026-10-05T10:00:00+0000', views: 20000, reach: 15000 },
-  { ig_id: '3', template_id: C, posted_at: '2026-12-15T10:00:00+0000', views: 50000, reach: 40000 },   // too new
+  { ig_id: '3', template_id: C, posted_at: '2029-12-28T10:00:00+0000', views: 50000, reach: 40000 },   // too new
   { ig_id: '4', template_id: 'showreel-tech-x', posted_at: '2026-10-01T10:00:00+0000', views: 99999 } ];
 const siteSrv = await serve(async (q, s) => {
   const u = new URL(q.url, 'http://x'), body = await read(q), send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
@@ -79,15 +79,15 @@ const igSrv = await serve(async (q, s) => {
   if (u.pathname === '/M1') return send({ permalink: 'https://www.instagram.com/reel/M1/' });
   send({ error: { message: 'nope' } }, 404); });
 const SITE_BASE = `http://127.0.0.1:${siteSrv.address().port}`, IG_API_BASE = `http://127.0.0.1:${igSrv.address().port}`;
-const base = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', SITE_BASE, TRIAL_DAY: D };
+const base = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', SITE_BASE, TRIAL_DAY: D2 };   // a day with no queue entry in the real plan
 const outFile = () => join(mkdtempSync(join(tmpdir(), 'trial-')), 'out');
 const outs = (f) => { const o = {}; const t = (() => { try { return readFileSync(f, 'utf8'); } catch { return ''; } })(); for (const m of t.matchAll(/^(\w+)<<__EOF__\n([\s\S]*?)\n__EOF__$/gm)) o[m[1]] = m[2]; return o; };
 
 let f = outFile(), res = await run('scripts/trial-pick.mjs', { ...base, GITHUB_OUTPUT: f });
 let o = outs(f);
 ok('picker: no queue entry -> the most-viewed web reel old enough (not a newer or tech one)', res.code === 0 && o.reel === B && o.skip === '0' && o.posted_day === '2026-10-05' && o.first_line === '');
-ok('picker: claims the day in the app', log.status.at(-1).state === 'queued' && log.status.at(-1).reel === B && log.status.at(-1).day === D);
-log.trialRows = [{ day: '2026-12-01', reel: B, state: 'posted' }];
+ok('picker: claims the day in the app', log.status.at(-1).state === 'queued' && log.status.at(-1).reel === B && log.status.at(-1).day === D2);
+log.trialRows = [{ day: '2029-12-01', reel: B, state: 'posted' }];
 f = outFile(); res = await run('scripts/trial-pick.mjs', { ...base, GITHUB_OUTPUT: f }); o = outs(f);
 ok('picker: a reel trialled lately is skipped for the next best', o.reel === A);
 log.trialRows = []; log.busy = true;
@@ -104,8 +104,8 @@ ok('picker --fail: marks the day failed with the reason', log.status.length === 
 log.status = [];
 res = await run('scripts/ig-publish.mjs', { ...base, IG_API_BASE, POLL_MS: '20', REEL: B, CHANNEL: 'web', TRIAL: 'MANUAL', FIRST_LINE: 'Fresh words', INSTAGRAM_TOKEN: 'TOK-WEB' });
 ok('publisher: trial posts with trial_params MANUAL, no share_to_feed, the fresh first line', res.code === 0 && log.created && JSON.parse(log.created.trial_params).graduation_strategy === 'MANUAL' && !('share_to_feed' in log.created) && log.created.caption.startsWith('Fresh words\nBody line.'));
-ok('publisher: trial links come from /api/trial/sign for the day, never /api/post/sign', log.signed && log.signed.day === D && !log.postSign);
-ok('publisher: each stage is reported to the day\'s trial row', log.status.map((x) => x.state).join() === 'uploading,processing,publishing,posted' && log.status.every((x) => x.day === D) && log.status.at(-1).media_id === 'M1');
+ok('publisher: trial links come from /api/trial/sign for the day, never /api/post/sign', log.signed && log.signed.day === D2 && !log.postSign);
+ok('publisher: each stage is reported to the day\'s trial row', log.status.map((x) => x.state).join() === 'uploading,processing,publishing,posted' && log.status.every((x) => x.day === D2) && log.status.at(-1).media_id === 'M1');
 ok('publisher: the token is never printed', !/TOK-/.test(res.t));
 log.created = null; log.status = [];
 res = await run('scripts/ig-publish.mjs', { ...base, IG_API_BASE, REEL: 'showreel-check', CHANNEL: 'web', CHECK: '1', INSTAGRAM_TOKEN: 'TOK-WEB' });
