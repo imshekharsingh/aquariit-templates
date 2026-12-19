@@ -1022,11 +1022,10 @@
     if (s.video) { var dv = el('button', 'btn g', 'Save video'); dv.type = 'button'; dv.lab = 'Save video'; dv.addEventListener('click', function(){ save(s, dv); }); row.appendChild(dv); }
     if (s.cover) { var cv = el('button', 'btn g', 'Save cover'); cv.type = 'button'; cv.lab = 'Save cover'; cv.addEventListener('click', function(){ save(s, cv, true); }); row.appendChild(cv); }
     // a posted reel lined up as a trial: the post text is the trial's (fresh first line), and once the trial day has a row, "I posted the trial" records a hand post
-    var tr = trialFor(s.name) || trialHand(s.name);
-    if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day); d.insertBefore(el('div', 'ai on' + (tr.state === 'failed' ? ' bad' : ''), tr.state === 'failed' ? 'Trial reel ' + tday + ': did not post. Save the video, copy the post text below, post it in Instagram as a Trial, then tap I posted the trial.' : 'Trial reel \u00b7 goes to non-followers ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below'), d.firstChild);
-      if (tr.state && tr.state !== 'posted') { var th = el('button', 'btn tick post', 'I posted the trial'); th.type = 'button'; th.addEventListener('click', function(){ th.disabled = true;
-        fetch('/api/trial/hand', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ day: tr.day }) })
-          .then(function(x){ if (!x.ok) throw 0; tapToast('Saved \u2713'); th.textContent = 'Trial posted \u2713'; if (typeof trialLoad === 'function') trialLoad(); }, function(){ th.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); }); row.appendChild(th); } }
+    var tr = trialFor(s.name);
+    if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day);
+      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'));
+      row.appendChild(trialPostedBtn(tr)); }
     d.appendChild(cap); d.appendChild(row); d.appendChild(src);
     fetch(s.info || '/reels/' + s.name + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }).then(function(j){
       var m = Object.assign({}, j, meta); if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
@@ -1323,7 +1322,8 @@
       var m = Object.assign({}, j, meta);
       var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
       if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
-      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 goes to non-followers ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below'), cap);
+      if (tr && !compact) row.appendChild(trialPostedBtn(tr));
+      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 post it ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'), cap);
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; if (pn) pn.disabled = false;
         TITLES[s.name] = firstLine(orig || m.caption); nm.textContent = TITLES[s.name]; }
       else { cap.textContent = 'No post text for this reel yet.'; }
@@ -1955,16 +1955,22 @@
     return out; }
   function trialRow(x){ var r = x.trial, clock = (TRIALJ && TRIALJ.clock) || '19:00', wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
     t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
-    var st = r.state === 'posted' ? ['good', 'Trial posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Goes to non-followers at ' + clock + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
+    var st = r.state === 'posted' ? ['good', (r.line === 'Posted by hand' ? 'Trial posted by you' : 'Trial posted') + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Ready for you to post at ' + clock + ' as a Trial' + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
     b.appendChild(el('div', 'dstat ' + st[0], st[1]));
     if (r.reel) b.appendChild(el('div', 'wx', 'Tap to open the reel: video, cover, post text'));
     // the same reel page as every finished reel (client 19 Dec 2026: "don't treat trial reel as any different"): video, Save video, Save cover, Copy post text
     var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; var has = DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === r.reel && x.video; });
       if (has) { openReel(r.reel); return; } if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+  // "I posted the trial" (client 19 Dec 2026: "I don't see a way to tell you that it's posted"): marks the day posted, which also cancels that day's 19:00 post
+  function trialPostedBtn(tr){ if (!tr || tr.state === 'posted') return el('div', 'ai on', tr && tr.state === 'posted' ? 'Trial posted \u2713' + (tr.line === 'Posted by hand' ? ' (by you)' : '') : '');
+    var bt = el('button', 'btn tick post', 'I posted the trial'); bt.type = 'button';
+    bt.addEventListener('click', function(){ bt.disabled = true; fetch('/api/trial/hand', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ day: tr.day, reel: tr.reel, first_line: tr.first_line || '', kind: tr.kind || 'winner', why: tr.why || '' }) })
+      .then(function(x){ if (!x.ok) throw 0; tapToast('Saved \u2713'); bt.replaceWith(el('div', 'ai on', 'Trial posted \u2713 (by you)')); trialLoad(); }, function(){ bt.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); });
+    return bt; }
   // the trial that a reel page is showing for (today or lined up): its post text gets the trial's first line
   // a trial day of this reel that did not go out (failed, today or later): the client posts it by hand from the reel page (19 Dec 2026)
   function trialHand(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(); return (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state === 'failed'; })[0] || null; }
-  function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state !== 'failed'; })[0]; if (r) return r;
+  function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t; })[0]; if (r) return r;
     return (j.queue || []).filter(function(x){ return x.reel === name && x.day >= t; })[0] || null; }
   // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
   function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
@@ -1986,7 +1992,7 @@
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
     var j = a[0]; trialCaps = a[1] || {}; var was = TRIALJ ? JSON.stringify(TRIALJ) : ''; TRIALJ = j; if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
     var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
-    document.getElementById('trial-sub').textContent = 'Every day at ' + (j.clock || '19:00') + ' one web reel goes to people who don\u2019t follow us yet. It doesn\u2019t show on the grid, so the main post is untouched.';
+    document.getElementById('trial-sub').textContent = 'Every day one past web reel is ready for you to post at ' + (j.clock || '19:00') + ' as an Instagram Trial: it goes to people who don\u2019t follow us yet and doesn\u2019t show on the grid. Nothing posts by itself.';
     var st = today ? (TRS[today.state] || ['part', today.state]) : null;
     document.getElementById('trial-s').textContent = today ? '\u00b7 ' + st[1] : '\u00b7 today ' + (j.clock || '19:00');
     var card = function(r, isToday){ var d = el('details', 'poc' + (isToday ? (r.state === 'failed' ? ' crit' : ' now') : '')), sm = el('summary'), hd = el('div', 'ph'), s2 = TRS[r.state] || ['no', 'Planned'];
