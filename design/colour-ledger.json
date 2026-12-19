@@ -81,12 +81,12 @@
   },
   {
    "scene": "tech-safari-dark.html",
-   "set": "light-studio-magenta (deep ground, as on siri-limit draft 4)",
-   "hero": "#d6d5db",
-   "ground": "#16141f",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
    "date": "2026-12-20",
-   "note": "house look, no board wait (core 9, storyboard-first 6)",
-   "house": "tech-light-studio"
+   "note": "house look, client pick B on the Tech colour board 19 Dec ~12:30 IST",
+   "house": "tech-graphite-cobalt"
   }
  ],
  "c3": [

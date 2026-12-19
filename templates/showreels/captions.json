@@ -6695,7 +6695,7 @@
   "aiLabel": false,
   "caption": "Dark mode on, but websites still blinding white? Safari in iOS 27.3 can darken them. 🌙\n\nWhen a site never made a dark version, Safari's new Adaptive Dark Mode can adapt it for you: light backgrounds turn dark, colours keep their hue, text gets lighter so it stays readable, and most photos are left as they are. Simple black-and-white logos flip too.\n\nTo try it, set your iPhone to Dark, open a bright page, and tap Try when Safari offers it. Sites with their own dark theme are left alone.\n\nDark mode or light mode? One word.\n\nSources: WebKit, \"Introducing Adaptive Dark Mode\"; Apple Newsroom, iOS 27.3 (14 Dec 2026).",
   "about": "Safari's Adaptive Dark Mode (iOS 27.3, Dec 2026) darkens bright web pages that have no dark theme: it inverts luminosity while keeping hue, aims for readable text contrast, leaves most photos unchanged and flips simple black-and-white logos; you turn it on with Try.",
-  "concept": "an iPhone in dark mode opens a white recipe page that glares in a dark room; the page has no dark version; Safari offers Try; the page lifts into 4 sheets (background, colours, text, images) and a pass crosses each: white goes dark, the red button keeps its hue, text gets lighter, the photo stays, the logo flips; the sheets fold home",
+  "concept": "an iPhone in dark mode opens a bright travel page (Tidewalk, invented) that glares in a dark room; the page has no dark version; Safari offers Try; the page lifts into 4 sheets (background, colours, text, images) and a pass crosses each: white goes dark, the cobalt button keeps its hue, text gets lighter, the photo stays, the logo flips; the sheets fold home",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -6724,7 +6724,7 @@
   "format": "showdown",
   "device": "phone",
   "refs": [
-   "showreel-tech-siri-limit (house look tech-light-studio, client Good 18 Dec)",
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
    "showreel-tech-airplane-lock (phone + layers grammar)"
   ],
   "style": {
