@@ -19,6 +19,9 @@ SCRIPT: TIMED 19 Dec 2026 57 words, 22.3 s, 2.6 w/s (real voice, voice-only run 
 
 ## CLIENT
 CURRENT DRAFT: #1 = Draft run 50372040256 (c3211a1b), critic 36/50, in the app 19 Dec ~11:40 IST (client asked to see it); waiting Good / Not yet
+DRAFT #1: #1 (19 Dec 2026, run 50372040256, PASS c3211a1b, in the app)
+DRAFT #1 (19 Dec 2026): Good (client tapped Good in the app; confirmed in the thread 19 Dec 16:56 IST "I have already sent good few hours back")
+CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## GATE (design/mandatory.md; builder, 19 Dec 2026)
 1. Topic: PASS: this week's AI news (OpenAI Skydive, 14 Dec 2026), a real product (ChatGPT Mac app on a Mac), explains how an AI agent uses a computer and what each permission hands over (client 18 Dec: enlighten)
@@ -71,3 +74,4 @@ GRADE: STORY 9, LOOK 7, MOTION 6, SOUND 6, CLARITY 7 = 35/50. CRITIC: NOT READY.
 GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 7 = 36/50 (t 12.0/14.6 Mac cropped; t 16.2/23.5 labels covered; t 0-3.2 hook vs voice; sound by meters, not heard); LOCKED: 4 of 4 hold
 FIX (4 items): 1 (11-15 s Mac in frame, names below the base); 2 (15.6-24 s ring and "You" tag clear of Receipts and Stop); 3 (0-3.2 s hook = voice); 4 (hits on 0.4/5.6-6.8/16.3/17.8 s, bed 8-14 dB under, listen by ear)
 CRITIC: NOT READY: 36/50, items 1-4. Stopped at the ~$20 cap; client asked.
+PREFLIGHT-ALL: PASS c3211a1b (showreel-tech-skydive-mac, 86 s)
