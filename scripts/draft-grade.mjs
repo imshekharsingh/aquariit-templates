@@ -14,6 +14,16 @@ const a = process.argv.slice(2), opt = (k) => { const i = a.indexOf('--' + k); r
 const [reel, n] = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
 if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '') || !/^\d{1,3}$/.test(n || '') || !/^\d{1,2}\/(30|50|78|81)$/.test(opt('score') || '') || !opt('verdict') || (opt('status') !== undefined && !/^(waiting|sent-back)$/.test(opt('status')))) { console.error('Usage: node scripts/draft-grade.mjs <reel> <n> --score 36/50 --verdict "one line" --weak "a|b|c" [--gut 7/10] [--status waiting|sent-back] [--sections "Core 8/10|Layout 20/27"]'); process.exit(2); }
 { const [num, tot] = opt('score').split('/').map(Number); if (num > tot) { console.error(`--score ${opt('score')}: the score is over its total`); process.exit(2); } }
+// Motion floor (client, 19 Dec 2026; scripts/qa/motion-floor.mjs, design/grade-sheet.md "Motion floor"): a too-still draft cannot be graded 40/50 or more.
+// The draft's LAB lines are read from review/<ch>/<reel>.draft.md then review/<ch>/<reel>.md (the last reading wins). Only the client's own words lift it:
+// --motion-waiver "client <date time> <words>".
+{ const [num, tot] = opt('score').split('/').map(Number);
+  if (tot === 50 && num >= 40) {
+    const { motionFloor } = await import('./qa/motion-floor.mjs'), { readFileSync, existsSync } = await import('node:fs'), root = new URL('..', import.meta.url).pathname;
+    let text = ''; for (const ch of ['web', 'tech', 'c3']) for (const f of [`review/${ch}/${reel}.draft.md`, `review/${ch}/${reel}.md`]) if (existsSync(root + f)) text += readFileSync(root + f, 'utf8') + '\n';
+    const r = motionFloor(text), w = opt('motion-waiver');
+    if (!r.ok && !/^client \S/.test(w || '')) { console.error(`--score ${opt('score')}: MOTION FLOOR not met (${r.bad.join('; ')}): a draft this still is graded under 40 (MOTION 6 at most) and goes back to the builder (design/grade-sheet.md "Motion floor")`); process.exit(2); }
+  } }
 const gut = opt('gut'), g = gut && /^(\d{1,2})\/10$/.exec(gut);
 if (gut && (!g || +g[1] > 10)) { console.error('--gut takes n/10, e.g. 7/10'); process.exit(2); }
 const lead = g ? `Gut ${gut} (against its direction card${+g[1] < 8 ? '; below 8: back to the builder' : ''}): ` : '';
