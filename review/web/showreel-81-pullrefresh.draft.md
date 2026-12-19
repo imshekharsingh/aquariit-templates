@@ -1,4 +1,4 @@
-DRAFT: PASS f8c63b88 (showreel-81-pullrefresh, 1080x1920 30 fps crf 18 (checked at 540x960), real voice (Kokoro here), 20.3 s, built in 1036 s)
+DRAFT: PASS 62281846 (showreel-81-pullrefresh, 1080x1920 30 fps crf 18, real voice, 20.3 s; run 50472491169, rebuilt from colour pick B)
 
 # Draft gate: showreel-81-pullrefresh
 
