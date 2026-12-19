@@ -18,4 +18,4 @@ Kit SC: none: one chat page, no recipe fits a pull gesture better than the hand-
 Kit PB: open @0 (scroll); no planner beats: every move is hand-timed on the voice (the planner would move the hero)
 Kit cast: style bouncy; hold 9.6-12.8: puck peeks + thumb drags + chip deals; hold 17.4-21: puck bumps the lip + page stretches + field glows; text fit: code lines in the code card, chip on its own
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (web nightly build thread, 19 Dec): stills sheet of the final scene opened (cover, 0-20 s): hook clear of the page, readout inside the safe zone, captions lifted off the composer in the stretch, ink + vermilion house look web-ink-vermilion (client pick B 19 Dec); critic d9 fixes landed

@@ -6685,6 +6685,104 @@
    "source": "plan"
   }
  },
+ "showreel-tech-safari-dark": {
+  "channel": "tech",
+  "postOn": "2026-12-20",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Dark mode on, but websites still blinding white? Safari in iOS 27.3 can darken them. 🌙\n\nWhen a site never made a dark version, Safari's new Adaptive Dark Mode can adapt it for you: light backgrounds turn dark, colours keep their hue, text gets lighter so it stays readable, and most photos are left as they are. Simple black-and-white logos flip too.\n\nTo try it, set your iPhone to Dark, open a bright page, and tap Try when Safari offers it. Sites with their own dark theme are left alone.\n\nDark mode or light mode? One word.\n\nSources: WebKit, \"Introducing Adaptive Dark Mode\"; Apple Newsroom, iOS 27.3 (14 Dec 2026).",
+  "about": "Safari's Adaptive Dark Mode (iOS 27.3, Dec 2026) darkens bright web pages that have no dark theme: it inverts luminosity while keeping hue, aims for readable text contrast, leaves most photos unchanged and flips simple black-and-white logos; you turn it on with Try.",
+  "concept": "an iPhone in dark mode opens a white recipe page that glares in a dark room; the page has no dark version; Safari offers Try; the page lifts into 4 sheets (background, colours, text, images) and a pass crosses each: white goes dark, the red button keeps its hue, text gets lighter, the photo stays, the logo flips; the sheets fold home",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "You opened a link.",
+    "Blinding white."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#safari",
+   "#ios27",
+   "#darkmode",
+   "#iphone",
+   "#technews"
+  ],
+  "keywords": [
+   "safari adaptive dark mode",
+   "ios 27.3 dark mode safari",
+   "dark mode websites iphone",
+   "safari dark mode every website",
+   "how to make websites dark on iphone",
+   "ios 27.3 new features",
+   "safari try dark mode"
+  ],
+  "palette": "black",
+  "format": "showdown",
+  "device": "phone",
+  "refs": [
+   "showreel-tech-siri-limit (house look tech-light-studio, client Good 18 Dec)",
+   "showreel-tech-airplane-lock (phone + layers grammar)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "an iPhone whose white page lifts into 4 layers",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
+ "showreel-82-signpad": {
+  "channel": "web",
+  "postOn": "2026-12-20",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Signature pad scrolls the page on your phone? ✍️ You start to sign, the page takes your finger as a scroll, and all you get is one tiny tick of ink.\n\nOne CSS line on the pad fixes it: .pad { touch-action: none; } The browser stops treating a drag there as a scroll or zoom, so your finger draws and the page stays put. Put it on the pad only, never the whole page, so people can still pinch to zoom.\n\nSource: MDN, touch-action.\n\nEver had to sign three times? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone a web signature pad without touch-action loses the finger to the page scroll (pointercancel): one tick of ink and the page slides away; .pad { touch-action: none; } lets the finger draw (MDN touch-action, pointercancel). Day-ahead build 19 Dec for Sun 20 Dec.",
+  "concept": "Number-wiggle mould, house look web-ink-vermilion: a parcel page's signature pad; the drag becomes a scroll and the ink dies as a tick; one line seals the pad and the finger signs in one stroke while the page stays still.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You signed.",
+    "The page scrolled."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign"
+  ],
+  "keywords": [
+   "signature pad scrolls page",
+   "page scrolls when drawing on phone",
+   "touch-action none",
+   "canvas drawing scroll mobile",
+   "CSS touch-action",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper signature pad on a parcel delivery page: the ink dies as a tick when the page scrolls, then a full signature in one stroke",
+   "hookType": "you-did",
+   "lengthS": 22.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
  "showreel-c3-parking-signs": {
   "channel": "c3",
   "engine": "design",
