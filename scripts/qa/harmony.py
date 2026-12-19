@@ -5,7 +5,8 @@ Frames are read at 270 x 480 (Output QA's size), one sample every 0.5 s. The pal
 (or a top-level "palette" object; the top-level string is the kit's palette name and is ignored here); without it, the channel palette of
 design/colour-system.md section 4 (CHANNEL below). Lines (numbers from the study's calibration):
   H1 hues        90 %+ of the chroma weight (pixels C 0.06+) within 20 deg of a palette hue, in 80 %+ of the samples
-  H2 chroma cap  frame p99 C 0.15 or less and C over 0.15 on 2 % or less of the frame (the 90th percentile over the samples)
+  H2 chroma cap  frame p99 C 0.15 or less and C over 0.15 on 2 % or less of the frame (the 90th percentile over the samples); a house look with a
+                 set (design/house-looks.json) caps at its own hero chroma x 1.05 instead (19 Dec 2026 colour study)
   H3 colour      pixels C 0.06+ at least 1 % of the frame (median): no drained frames (the old VIBRANCY floor)
   H4 value       L p95 - p5 at least 0.60 (median)
   H5 ground      the 8 % border band has median C 0.006-0.035 (median); a client-chosen look in LOOKS (named in qa.palette.look) has its own band
@@ -68,15 +69,15 @@ def palette_hues(pal):
 def hdist(a, b): d = np.abs(a - b) % 360; return np.minimum(d, 360 - d)
 
 
-def measure(f, hues, box=None, css_w=540):
-    """one frame (h, w, 3) -> the H numbers of that sample"""
+def measure(f, hues, box=None, css_w=540, cap=None):
+    """one frame (h, w, 3) -> the H numbers of that sample (cap: the look's H2 chroma cap, default H['h2_p99'])"""
     lab = oklab(f); L = lab[..., 0]; C = np.hypot(lab[..., 1], lab[..., 2]); hh = np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) % 360
     h, w = L.shape; on = C >= H['c_on']; r = {}
     if on.sum() >= 20 and hues:
         near = np.min(np.stack([hdist(hh[on], p) for p in hues]), 0) <= H['h1_deg']; wt = C[on]
         r['h1'] = float(wt[near].sum() / wt.sum())
     else: r['h1'] = None   # too little colour to judge its hues (H3 judges that)
-    r['p99'] = float(np.percentile(C, 99)); r['over'] = float((C > H['h2_p99']).mean()); r['on'] = float(on.mean())
+    r['p99'] = float(np.percentile(C, 99)); r['over'] = float((C > (cap or H['h2_p99'])).mean()); r['on'] = float(on.mean())
     r['range'] = float(np.percentile(L, 95) - np.percentile(L, 5))
     bh, bw = int(h * H['band']), int(w * H['band']); band = np.zeros((h, w), bool); band[:bh] = band[-bh:] = True; band[:, :bw] = band[:, -bw:] = True
     r['ground'] = float(np.median(C[band]))
@@ -107,6 +108,31 @@ LOOKS = {
 }
 
 
+# HOUSE LOOKS WITH A SET (19 Dec 2026, colour study design/colour-study-2026-12-19.md; client picks B on all three boards): a house look whose
+# design/house-looks.json line carries a set object is a client-chosen look too. Its H2 chroma cap is its own hero colour (OKLCH C of set.hero[0]
+# x 1.05): the default 0.15 cap was below the picked vermilion (C 0.19) and cobalt (C 0.25), so a reel could not pass HARMONY and palette-match
+# (scripts/qa/palette-match.py, hero >= 0.92x of the set) at once, and reel 81 was dulled to pass it. H5 keeps the default band unless LOOKS says otherwise.
+def _hex_c(h):
+    h = h.lstrip('#'); c = np.array([[[int(h[i:i + 2], 16) for i in (0, 2, 4)]]], np.uint8); lab = oklab(c)[0, 0]; return float(np.hypot(lab[1], lab[2]))
+
+def _house_looks():
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'design', 'house-looks.json')
+    try: j = json.load(open(p))
+    except (OSError, ValueError): return
+    for ch in ('web', 'tech', 'c3'):
+        for l in j.get(ch, []):
+            st = l.get('set')
+            if isinstance(st, dict) and st.get('hero'):
+                e = LOOKS.setdefault(l['id'], {'h5': (H['h5_lo'], H['h5_hi']), 'why': f'house look {l["id"]} (design/house-looks.json, client pick)'})
+                e.setdefault('h2', round(max(H['h2_p99'], _hex_c(st['hero'][0]) * 1.05), 3))
+_house_looks()
+
+
+def h2_cap(look=None):
+    return (LOOKS.get(look) or {}).get('h2', H['h2_p99'])
+
+
 def h5_range(look=None):
     """(lo, hi) for H5: the named look's band, or the default; an unknown look name is an error, never a silent default"""
     if not look: return H['h5_lo'], H['h5_hi']
@@ -117,7 +143,7 @@ def h5_range(look=None):
 def judge(samples, look=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
     n = len(samples); h5lo, h5hi = h5_range(look)
-    lk = LOOKS.get(look) or {}; H = dict(globals()['H'], **({'h4_min': lk['h4']} if 'h4' in lk else {}), **({'h6_dl': lk['h6'][0], 'h6_de': lk['h6'][1]} if 'h6' in lk else {}))
+    lk = LOOKS.get(look) or {}; H = dict(globals()['H'], **({'h2_p99': lk['h2']} if 'h2' in lk else {}), **({'h4_min': lk['h4']} if 'h4' in lk else {}), **({'h6_dl': lk['h6'][0], 'h6_de': lk['h6'][1]} if 'h6' in lk else {}))
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))
@@ -154,7 +180,8 @@ def boxes_at(rows, k, fps):
 
 def check_frames(F, fps, pal, rows=None, css_w=540):
     hues = palette_hues(pal); step = max(1, int(round(fps * .5)))
-    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)], pal.get('look'))
+    cap = h2_cap(pal.get('look'))
+    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w, cap) for k in range(0, len(F), step)], pal.get('look'))
 
 
 def check_stills(imgs, pal, box=None):
@@ -163,7 +190,8 @@ def check_stills(imgs, pal, box=None):
         from PIL import Image
         imgs = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs]
     F = imgs
-    return judge([measure(f, hues, box) for f in F], pal.get('look'))
+    cap = h2_cap(pal.get('look'))
+    return judge([measure(f, hues, box, 540, cap) for f in F], pal.get('look'))
 
 
 if __name__ == '__main__':
