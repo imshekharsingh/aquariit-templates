@@ -3,6 +3,14 @@
  "updated": "2026-12-18",
  "issues": [
   {
+   "id": "today-clutter",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "Today was cluttered: hard to see what is being worked on",
+   "note": "Today now lists the days (Today, Tomorrow, then each day) with one compact card per reel: Web, Tech, Turns Out, then the trial. Each card has the title in plain words, one status (Planned, Building, Pick a look, Draft waiting for you, Fixing draft, Making the final video, Ready to post at 14:00, Posted) and one button only when you are needed. The step dots, draft lines, sample lines, the post date and the separate Looks / Drafts / Coming up lists moved behind a tap, onto the reel's own page."
+  },
+  {
    "id": "ready-rows",
    "sev": "critical",
    "state": "fixed",
@@ -76,7 +84,8 @@
     "Final video clearly marked, drafts folded",
     "Taps always land, with a Saved note",
     "Look boards: palette card beside each 5 s sample",
-    "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)"
+    "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)",
+    "Today: one clear card per reel per day"
    ],
    "next": [
     "One plain line per stage saying what it is doing or waiting for"
