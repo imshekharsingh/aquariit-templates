@@ -3141,7 +3141,7 @@ if (typeof PL !== 'undefined') PL.install();
     $('clr').style.transform = 'translateY(' + (2 * pop(t, A.again - .05, .25)).toFixed(1) + 'px)';
     var sd = P(t, A.draw1 + .3, A.draw1 + .8); $('seal').style.boxShadow = 'inset 0 0 0 3px rgba(' + MINTR + ',' + (1 - .6 * sd).toFixed(3) + '),0 0 18px rgba(' + MINTR + ',' + (.45 * (1 - .7 * sd)).toFixed(3) + ')';
     var ck = P(t, A.cfm - .3, A.cfm), cp = pop(t, A.cfm, .3);
-    $('cfm').style.filter = 'saturate(' + mix(.45, .74, ck).toFixed(3) + ') brightness(' + mix(.66, .9, ck).toFixed(3) + ')';
+    $('cfm').style.filter = 'saturate(' + mix(.84, .9, ck).toFixed(3) + ') brightness(' + mix(.82, .93, ck).toFixed(3) + ')';   // the set's hero colour (palette match), a touch dimmer until pressed
     $('cfm').style.transform = 'scale(' + (1 - .06 * cp).toFixed(3) + ')';
     var rp = P(t, A.cfm, A.cfm + .7), rq = 1 - Math.pow(1 - rp, 3); $('cfm').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 46 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');   // a mint ripple from the press: the signature went through
     $('cfmK').style.display = t >= A.cfm + .1 ? 'inline-block' : 'none'; $('cfmT').textContent = t >= A.cfm + .1 ? 'Signed' : 'Confirm';
