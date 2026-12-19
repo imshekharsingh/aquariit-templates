@@ -88,5 +88,4 @@ LOCKED: 4 of 4 hold
 - OWNERCHECK N14 WARN: hit offset +52 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +8.7 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 244dab4f voice 35d5ceff9cc8 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T17:06Z, 274 s)
-PALETTE MATCH: PASS (scripts/qa/palette-match.py on the local draft MP4, --look tech-graphite-cobalt: families 0, mud 3.3 %, top L 0.82; 19 Dec ~22:40 IST, draft 2 fix round)
+LOCAL DRAFT: PASS 467bff4f voice 35d5ceff9cc8 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T17:11Z, 276 s)

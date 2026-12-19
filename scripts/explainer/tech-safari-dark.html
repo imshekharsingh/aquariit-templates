@@ -2654,7 +2654,7 @@ var PT = (function(){
     ACTS.push(A); ACTS.sort(function(a, b){ return a.at - b.at; });
     if (typeof PX !== 'undefined' && PX.pulse) PX.pulse(land, o.target);
     if (typeof KM !== 'undefined' && KM && KM.cue) { var hand = ((window.CUES && window.CUES.cues) || []).map(function(c){ return +c.t; }), near = function(t){ return hand.some(function(u){ return Math.abs(u - t) < .12; }); };
-      if (!near(at)) KM.cue({ t: +at.toFixed(3), k: 'tick', g: .030, p: 3 }); if (!near(land)) KM.cue({ t: +land.toFixed(3), k: 'pop', g: .036, p: 2 }); }
+      if (!near(at)) KM.cue({ t: +at.toFixed(3), k: 'tick', g: .05, p: 3 }); if (!near(land)) KM.cue({ t: +land.toFixed(3), k: 'pop', g: .06, p: 2 }); }
     return { lift: at, land: land }; }
   function lines(els){ [].slice.call(els && els.length != null ? els : [els]).forEach(function(e){ if (e && LINES.indexOf(e) < 0) LINES.push(e); }); }
   // ---------- every frame, after the scene has drawn it ----------
