@@ -1,6 +1,6 @@
 // Posted watch test (client, 19 Dec 2026: a reel sat posted 3.5 h unnoticed). Nothing is posted and nothing real is called.
-// Part 1: postWatchDue (src/worker.js), the when-to-check plan. Part 2: the Worker's 2-minute cron dispatches the read-only post check (mock GitHub, in-memory
-// SQLite) only while something due today is not marked posted. Part 3: scripts/ig-collect.mjs --post-check against a mock Instagram and a mock site finds
+// Part 1: postWatchDue (src/worker.js), the when-to-check plan. Part 2: the Worker's 2-minute cron reads the latest posts itself (mock Instagram, in-memory
+// SQLite) only while something due today is not marked posted, and marks the reel and the trial at Instagram's time. Part 3: scripts/ig-collect.mjs --post-check against a mock Instagram and a mock site finds
 // today's trial reel by its first line, keeps it off the reel match and marks the trial row. Run: node scripts/qa/posted-watch-test.mjs
 import http from 'node:http';
 import { spawn } from 'node:child_process';
@@ -17,10 +17,10 @@ const IST = 5.5 * 3600e3, at = (day, hm) => Date.parse(`${day}T${hm}:00+05:30`),
 const slot = at(D, '14:00'), R = (posted, due = slot) => ({ due, posted });
 ok('nothing runs when everything due today is posted', !postWatchDue(at(D, '14:30'), [R(true)], 0, 0).due);
 ok('nothing runs more than 2 h before the first slot', !postWatchDue(at(D, '11:30'), [R(false)], 0, 0).due);
-ok('hourly before the slot window (2 h before)', postWatchDue(at(D, '12:05'), [R(false)], 0, 0).why === 'hourly');
-ok('every 30 min around the slot', postWatchDue(at(D, '14:20'), [R(false)], at(D, '13:50'), 3).due);
-ok('not twice inside 30 min', !postWatchDue(at(D, '14:20'), [R(false)], at(D, '14:00'), 3).due);
-ok('hourly after slot + 2 h (Skydive case: 18:53 post seen by 19:00-ish)', postWatchDue(at(D, '18:55'), [R(false)], at(D, '17:54'), 6).due && !postWatchDue(at(D, '18:30'), [R(false)], at(D, '17:54'), 6).due);
+ok('every 30 min from 2 h before the slot', postWatchDue(at(D, '12:05'), [R(false)], 0, 0).why === 'window' && !postWatchDue(at(D, '12:25'), [R(false)], at(D, '12:05'), 1).due);
+ok('every 15 min around the slot', postWatchDue(at(D, '14:20'), [R(false)], at(D, '14:05'), 3).due);
+ok('not twice inside 15 min', !postWatchDue(at(D, '14:20'), [R(false)], at(D, '14:10'), 3).due);
+ok('every 30 min after slot + 2 h (Skydive case: an 18:53 post is seen by about 19:20)', postWatchDue(at(D, '19:20'), [R(false)], at(D, '18:50'), 6).due && !postWatchDue(at(D, '19:05'), [R(false)], at(D, '18:50'), 6).due);
 ok('stops after 23:45 IST', !postWatchDue(at(D, '23:50'), [R(false)], 0, 2).due);
 ok('daily cap', !postWatchDue(at(D, '15:00'), [R(false)], 0, POST_WATCH_MAX).due);
 ok('the trial (19:00) keeps it going after the main reel is posted', postWatchDue(at(D, '19:20'), [R(true), R(false, at(D, '19:00'))], at(D, '18:40'), 5).due);
@@ -31,29 +31,49 @@ const stmt = (q) => { let a = []; const o = { bind(...x) { a = x; return o; }, a
   async first() { return sql.prepare(q).get(...a) || null; }, async all() { return { results: sql.prepare(q).all(...a) }; } }; return o; };
 const DB = { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l) => { for (const x of l) await x.run(); } };
 const now = Date.now(), today = new Date(now + IST).toISOString().slice(0, 10), hm = new Date(now + IST - 20 * 60e3).toISOString().slice(11, 16);
-const CAPS = { 'showreel-tech-9-demo': { channel: 'tech', postOn: today, postAt: hm }, 'showreel-hid': { hidden: true, postOn: today, postAt: hm } };
+const CAPS = { 'showreel-tech-9-demo': { channel: 'tech', postOn: today, postAt: hm, caption: "Skydive puts a second cursor on your Mac. Here's how it sees and clicks. 🖱️\n\nmore" },
+  'showreel-hid': { hidden: true, channel: 'tech', postOn: today, postAt: hm, caption: 'A hidden reel that must never be marked by anything' } };
 const ASSETS = { fetch: async (r) => (/captions\.json$/.test(new URL(r.url).pathname) ? new Response(JSON.stringify(CAPS)) : new Response('APP')) };
-const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB, ASSETS, GH_DISPATCH_TOKEN: 'dummy-dispatch-token' };
-const gh = []; const realFetch = globalThis.fetch;
-globalThis.fetch = async (u, init) => { if (String(u).startsWith('https://api.github.com/')) { gh.push({ u: String(u), body: JSON.parse(init.body || '{}') }); return new Response(null, { status: 204 }); } return realFetch(u, init); };
+const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB, ASSETS };
+const igCalls = []; let igPosts = []; const realFetch = globalThis.fetch;
+globalThis.fetch = async (u, init) => { const s = String(u);
+  if (s.startsWith('https://graph.instagram.com/')) { const url = new URL(s); igCalls.push({ path: url.pathname, token: url.searchParams.get('access_token'), method: (init && init.method) || 'GET' }); return new Response(JSON.stringify({ data: igPosts }), { headers: { 'Content-Type': 'application/json' } }); }
+  if (s.startsWith('https://api.github.com/')) throw new Error('no GitHub call expected');
+  return realFetch(u, init); };
 const tick = async (t) => { const w = []; await worker.scheduled({ cron: '*/2 * * * *', scheduledTime: t }, env, { waitUntil: (p) => w.push(p) }); await Promise.all(w); };
+const last = () => { const r = sql.prepare('SELECT result FROM cron_log ORDER BY rowid DESC LIMIT 1').get(); return r ? JSON.parse(r.result).watch : null; };
 const mins = (new Date(now + IST).getUTCHours() * 60 + new Date(now + IST).getUTCMinutes());
 if (mins < 30 || mins > 23 * 60 + 40) console.log('SKIP part 2: the test clock is too close to IST midnight');
 else {
   await tick(now);
-  ok('an unposted reel 20 min past its slot starts the post check', gh.length === 1 && /ig-collect\.yml\/dispatches$/.test(gh[0].u) && gh[0].body.inputs.post_check === true && gh[0].body.ref === 'main');
+  ok('no stored token: the check says so and calls nothing', igCalls.length === 0 && last() && last().checked === true && last().errors.includes('tech: no stored token'));
+  sql.exec("DELETE FROM post_watch; INSERT INTO ig_tokens (slot, token, saved_at) VALUES (2, 'dummy-tech-token-0123456789', '2026-12-19T00:00:00Z')");
+  igPosts = [{ id: '17900000000000900', caption: 'An older post from yesterday', permalink: 'https://www.instagram.com/reel/OLD/', timestamp: new Date(now - 30 * 3600e3).toISOString() }];
+  await tick(now);
+  ok('an unposted reel 20 min past its slot: the latest posts of ITS account are read (read-only GET, stored token)', igCalls.length === 1 && igCalls[0].path === '/me/media' && igCalls[0].method === 'GET' && igCalls[0].token === 'dummy-tech-token-0123456789');
+  ok('not posted yet: nothing marked, the reel is still waited for', !sql.prepare('SELECT 1 FROM reel_uploaded').get() && last().waiting.includes('showreel-tech-9-demo'));
   await tick(now + 4 * 60e3);
-  ok('the next tick 4 min later does not start another', gh.length === 1);
-  sql.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?, ?)').run('showreel-tech-9-demo', new Date().toISOString());
-  await tick(now + 61 * 60e3);
-  const last = () => JSON.parse(sql.prepare('SELECT result FROM cron_log ORDER BY rowid DESC LIMIT 1').get().result).watch;
-  const w1 = last();
-  ok('once the reel is marked posted it is no longer watched', w1 && (w1.why === 'all posted' || !(w1.waiting || []).includes('showreel-tech-9-demo')) && !(w1.waiting || []).includes('showreel-hid'));
-  const log = sql.prepare('SELECT result FROM cron_log ORDER BY at').all().map((r) => r.result).join('\n');
-  ok('the cron log says what the watch did', /"watch":\{"dispatched":true/.test(log));
-  gh.length = 0; sql.prepare('DELETE FROM post_watch').run(); sql.prepare('DELETE FROM reel_uploaded').run();
-  const e2 = { ...env, GH_DISPATCH_TOKEN: '' }; const w = []; await worker.scheduled({ cron: '*/2 * * * *', scheduledTime: now }, e2, { waitUntil: (p) => w.push(p) }); await Promise.all(w);
-  ok('without the dispatch key nothing is called and the log says why', gh.length === 0 && last().why === 'no dispatch key');
+  ok('the next tick 4 min later does not read again', igCalls.length === 1);
+  const postedAt = new Date(now - 3 * 60e3).toISOString().replace(/\.\d+Z$/, '+0000');
+  igPosts = [{ id: '17900000000000901', caption: 'Skydive puts a second cursor on your Mac. Here\u2019s how it sees and clicks. 🖱️\n\nOpenAI...', permalink: 'https://www.instagram.com/reel/SKY/', timestamp: postedAt }, ...igPosts];
+  await tick(now + 16 * 60e3);
+  const up = sql.prepare("SELECT at FROM reel_uploaded WHERE id = 'showreel-tech-9-demo'").get();
+  ok('the post is found 16 min later (curly apostrophe too) and the reel is marked at its Instagram time', igCalls.length === 2 && up && up.at === new Date(postedAt.replace('+0000', 'Z')).toISOString());
+  ok('a hidden reel is never marked', !sql.prepare("SELECT 1 FROM reel_uploaded WHERE id = 'showreel-hid'").get());
+  ok('the post is stored with its link for the app', (sql.prepare("SELECT permalink, template_id FROM ig_media WHERE ig_id = '17900000000000901'").get() || {}).template_id === 'showreel-tech-9-demo');
+  await tick(now + 40 * 60e3);
+  ok('once everything is marked nothing more is read', igCalls.filter((c) => c.token === 'dummy-tech-token-0123456789').length === 2);
+  ok('the cron log says what the watch did', /"watch":\{"checked":true[^}]*"marked":\["showreel-tech-9-demo \d\d:\d\d"\]/.test(sql.prepare('SELECT group_concat(result, char(10)) AS r FROM cron_log').get().r));
+  const tq = ((await import('../../design/trial-plan.json', { with: { type: 'json' } })).default.queue || []).find((q) => q.day === today);
+  if (!tq) console.log('SKIP trial in the Worker: design/trial-plan.json has no trial for today');
+  else {
+    sql.exec("DELETE FROM post_watch; INSERT INTO ig_token (id, token, saved_at) VALUES (1, 'dummy-web-token-0123456789', '2026-12-19T00:00:00Z')");
+    igPosts = [{ id: '17900000000000950', caption: tq.first_line + '\nmore', permalink: 'https://www.instagram.com/reel/TRI/', timestamp: new Date(now - 60e3).toISOString() }];
+    await tick(now + 60 * 60e3);
+    const tr = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(today);
+    ok("today's trial is found by its first line on the web account and its row marked posted with id and link", tr && tr.state === 'posted' && tr.reel === tq.reel && tr.media_id === '17900000000000950' && tr.permalink === 'https://www.instagram.com/reel/TRI/');
+    ok('the trial post marks no main reel', !sql.prepare("SELECT 1 FROM reel_uploaded WHERE id <> 'showreel-tech-9-demo'").get());
+  }
 }
 globalThis.fetch = realFetch;
 
