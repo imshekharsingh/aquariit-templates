@@ -11,23 +11,23 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "You sign for your parcel, and the page scrolls away. You get just one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.",
+  "text": "You sign for your parcel, and the page scrolls away. You get one tiny tick of ink, that's it. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, the page stays put.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
-   4.2,
-   6.6,
-   9.1,
-   12.7,
-   16.9
+   4.05,
+   7.05,
+   9.15,
+   12.6,
+   16.7
   ],
   "speeds": [
    0.88,
    0.85,
    0.88,
-   0.88,
+   0.85,
    0.88,
    0.88
   ]
@@ -104,7 +104,7 @@
     "#afaeb8",
     "#a4a3ae"
    ],
-   "alert": "#d9573a",
+   "alert": "#f0603a",
    "ink": [
     "#f4f2ee",
     "#ffffff",
