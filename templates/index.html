@@ -538,6 +538,14 @@
   .wfrow .wt{display:flex;gap:8px;align-items:baseline;min-height:24px}
   .wfrow .wd{flex:none;color:var(--mute);font-size:.78rem;font-weight:600}
   .wfrow .wn{font:600 .92rem/1.3 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  [data-dup]{display:none!important}
+  .tday{margin:14px 0 4px}.tday>h2.lbl{margin:0 0 8px}.tday>h2.lbl span{color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}
+  .rc{margin:0 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}.rc.rc-you{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}
+  .rcb{display:flex;flex-direction:column;gap:3px;width:100%;min-height:0;margin:0;padding:11px 14px;border:0;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+  .rch{display:flex;align-items:center;gap:6px;font:600 .76rem system-ui,sans-serif;color:var(--mute)}.rct{font:700 1rem/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+  .rcs{align-self:flex-start;margin-top:2px;padding:3px 10px;border-radius:999px;font:650 .8rem/1.4 system-ui,sans-serif;background:var(--soft);color:var(--mute)}
+  .rcs.you{background:var(--actbg);color:var(--act)}.rcs.ready,.rcs.done{background:var(--okbg);color:var(--ok)}.rcs.work{background:var(--well,var(--soft));color:var(--ink)}
+  .rc .rca{display:block;width:calc(100% - 28px);min-height:46px;margin:0 14px 12px}.rc .tpack{padding:0 14px 12px}
   .wfs{display:flex;margin-top:7px;gap:2px}
   .wfs i{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-style:normal;font-size:.62rem;line-height:1.1;color:var(--mute)}
   .wfs i b{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700}
@@ -736,12 +744,12 @@
     <div id="wf-blocks" class="wfb"></div>
     <!-- 11 Dec 2026: the drafts waiting on the client, directly under the channel blocks (they used to sit deep under Studio > Stills to check) -->
     <!-- 16 Dec 2026: look boards (A/B/C) and 5 s clips waiting on the client come before drafts (design/storyboard-first.md rule 6) -->
-    <section class="tsec needs" id="l-for" hidden><h2 class="lbl" id="l-for-h">Looks for you</h2><div class="tlist" id="l-for-list"></div></section>
-    <section class="tsec needs" id="d-for" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
+    <section class="tsec needs" id="l-for" data-dup="1" hidden><h2 class="lbl" id="l-for-h">Looks for you</h2><div class="tlist" id="l-for-list"></div></section>
+    <section class="tsec needs" id="d-for" data-dup="1" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
     <!-- 18 Dec 2026 (client: "flag any limitation or critical bug that needs my go-ahead in the app"; "the app looks the same"): bugs, limits, go-aheads and the 30-day plan; data design/app-status.json via /api/app-status -->
     <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
     <section class="tsec" id="t-post"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
-    <section class="tsec" id="t-next" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
+    <section class="tsec" id="t-next" data-dup="1" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
     <!-- 19 Dec 2026 (client: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and put a section in the app"):
          today's trial (19:00 IST, .github/workflows/trial-daily.yml), what is lined up, and how the last trials did with strangers; data /api/trial -->
     <section class="tsec trial" id="trial" hidden><h2 class="lbl">Trial reel <span id="trial-s"></span></h2><p class="tsub" id="trial-sub"></p><div id="trial-list"></div></section>
@@ -1552,6 +1560,27 @@
   // TOOLS WE TRIED (client 17 Dec 2026): status in three plain kinds for the pill
   function pocKind(st){ var t = String(st || '').toLowerCase(); return /block/.test(t) ? 'blocked' : /not|rejected|dropped|skip/.test(t) ? 'no' : /part|trial|testing|pending/.test(t) ? 'part' : /adopt|kept|yes/.test(t) ? 'yes' : 'part'; }
   var POCL = { yes: 'Adopted', part: 'In part', no: 'Not adopted', blocked: 'Blocked' };
+  // ONE CARD PER REEL (client 19 Dec 2026: "the sections for each reel are not clear enough, all I see is clutter, I don't know what we have been working on").
+  // One plain status per reel and one action only when the client is needed. o = { wf, posted, fin, look (lookStatus of the newest open board), slot, day, today, due }
+  // k: you (needs the client), work (the studio is on it), ready, done, plan. act: the button text, only when k is you (or ready on its post day).
+  function cardState(o){ var wf = o.wf || {}, st = wf.steps || [], dr = wf.draft, ds = dr && dr.status, lk = o.look, sl = o.slot || '14:00', g = function(k){ return (st.filter(function(x){ return x.k === k; })[0] || {}).s; };
+    if (o.posted) return { k: 'done', t: 'Posted' };
+    if (o.fin) return o.day === o.today ? { k: 'ready', t: o.due ? 'Due now: post it' : 'Ready to post at ' + sl, act: 'Post it' } : { k: 'ready', t: 'Ready \u00b7 posts ' + (o.dayName || '') + ' ' + sl };
+    if (lk && lk.wait) return lk.k === 'clip' ? { k: 'you', t: '5 s clip waiting for you', act: 'Watch the clip' } : { k: 'you', t: 'Pick a look', act: 'Pick a look' };
+    if (ds && (ds.k === 'waiting' || ds.k === 'grading')) return { k: 'you', t: 'Draft #' + dr.n + ' waiting for you', act: 'Watch the draft' };
+    if (g('render') === 'fail') return { k: 'work', t: 'Final video failed, being fixed' };
+    if (g('render') === 'now') return { k: 'work', t: 'Making the final video' };
+    if (g('review') === 'now') return { k: 'work', t: 'Final video in review' };
+    if (ds && (ds.k === 'notyet' || ds.k === 'sent-back')) return { k: 'work', t: 'Fixing draft #' + dr.n };
+    if (ds && ds.k === 'good') return { k: 'work', t: 'Draft #' + dr.n + ' approved, making the final video' };
+    if (lk && (lk.k === 'picked' || lk.k === 'clip-good')) return { k: 'work', t: 'Building the draft' };
+    if (lk && (lk.k === 'none' || lk.k === 'clip-notyet')) return { k: 'work', t: 'New looks in progress' };
+    if (g('build') === 'done' || g('build') === 'now' || g('look') === 'now' || g('script') === 'now') return { k: 'work', t: 'Building' };
+    return { k: 'plan', t: 'Planned' }; }
+  function trialState(r, clock){ if (r.state === 'posted') return { k: 'done', t: 'Posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '') };
+    if (r.state === 'failed') return { k: 'you', t: 'Did not post: post it by hand', act: 'Post it by hand' };
+    if (r.state && r.state !== 'planned' && r.state !== 'wait') return { k: 'work', t: 'Posting now' };
+    return { k: 'plan', t: 'Goes out at ' + clock + ' to non-followers' }; }
   // TODAY-END
   // REQ-START (scripts/qa/app-requests-test.mjs runs this block without a browser)
   // Create reel (client, 11 Dec 2026): the default day is the channel's next free slot by its cadence: Web daily, Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat.
@@ -1665,30 +1694,34 @@
       if (cv) th.style.backgroundImage = 'url("' + cv + '")'; else th.appendChild(chDot(chOfName(d.reel))); b.appendChild(th);
       m.appendChild(el('span', 'n', TITLES[d.reel] || label({ name: d.reel }))); m.appendChild(el('span', 's', 'Draft #' + d.n + ' · made ' + whenIst(d.made || d.at) + (gut ? ' · owner chat gut ' + gut : '') + ' · tap to watch and answer')); b.appendChild(m);
       b.appendChild(el('span', 'pill2 act', 'Draft')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(d.reel); }); l.appendChild(b); }); }
-  function wfRender(){ waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
-    [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), hd = el('div', 'wfhd'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'), items = [];
-      h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]);
-      hd.appendChild(h); sec.appendChild(hd);
-      var names = {}; g[c[0]].forEach(function(it){ names[it.r.name] = 1; });
-      (REQS || []).filter(function(q){ return q && q.channel === c[0] && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= (j ? j.today : istToday()); }).forEach(function(q){ items.push({ day: q.postOn, q: q }); });
-      g[c[0]].forEach(function(it){ items.push({ day: it.r.day, it: it }); });
-      if (c[0] === (TRIALJ && TRIALJ.channel || 'web')) trialItems(j ? j.today : istToday()).forEach(function(x){ items.push(x); });   // the day's trial reel sits in the same day as the main reel (client 19 Dec 2026)
-      var rk = function(x){ return x.q ? 0 : x.it ? 1 : 2; };
-      items.sort(function(a, b){ return a.day < b.day ? -1 : a.day > b.day ? 1 : rk(a) - rk(b); });
-      if (!items.length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
-      items.forEach(function(x){ if (x.q) { l.appendChild(rqRow(x.q)); return; } if (x.trial) { l.appendChild(trialRow(x)); return; } var it = x.it, wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
-        t.appendChild(el('span', 'wd', it.day)); t.appendChild(el('span', 'wn', it.r.title || label(it.r))); b.appendChild(t);
-        var lyou = lookYou(it.r.name), fin = finalOf(it.r.name);   // fin: the final video is newer than the newest draft (18 Dec 2026)   // a look board or 5 s clip waiting on the client lights the Look step (16 Dec 2026)
-        it.wf.steps.forEach(function(x){ var you = (x.k === 'draft' && !fin && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting') || (x.k === 'look' && lyou), i = el('i', (you && x.s === 'wait' ? 'now' : x.s) + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
-        var d = it.wf.draft; if (d && d.score) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · grade ' + d.score));
-        // ONE TRACK (client 17 Dec 2026: samples belong in the reel's workflow, not in a separate section): the newest look board's state sits on the reel's own row, above the draft line
-        var lb = LLATEST.filter(function(x){ return x.reel === it.r.name; })[0] || null, lst = lb && !lookDone(lb) ? lookStatus(lb) : null;
-        if (lst) b.appendChild(el('div', 'dstat ' + (lst.wait ? 'waiting' : lst.c === 'bad' ? 'sent-back' : 'grading'), 'Samples: ' + lst.t));
-        if (fin) b.appendChild(el('div', 'dstat good', fin.posted ? 'Posted' : 'Final video' + (fin.day && fin.day < '2099' ? ' · posts ' + nice(fin.day) + ', ' + fin.at + ' IST' : ' · ready to post')));
-        else if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); }
-        else b.appendChild(el('div', 'dstat none', lst && lst.k === 'picked' ? 'Draft: being built in look ' + lb.react.v : lst && lst.wait ? 'Draft: after your pick' : 'Draft: not yet'));
-        b.addEventListener('click', function(){ openReel(it.r.name); }); wrap.appendChild(b); wrap.appendChild(pdControl(it.r.name, c[0])); l.appendChild(wrap); });
-      sec.appendChild(l); box.appendChild(sec); }); }
+  // TODAY BY DAY (client 19 Dec 2026): Today, Tomorrow, then each day; per day one compact card per reel (Web, Tech, Turns Out, then the trial),
+  // a plain title, one status, one action only when the client is needed. Steps, drafts, palettes and the post date live on the reel page.
+  var CHN = { web: 'Web', tech: 'Tech', c3: 'Turns Out' };
+  function wfRender(){ waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, today = j ? j.today : istToday(), g = wfBlocks(j && j.reels, today, DLATEST, DREACT); box.textContent = '';
+    var days = {}, add = function(day, x){ (days[day] = days[day] || []).push(x); };
+    ['web', 'tech', 'c3'].forEach(function(c, ci){ g[c].forEach(function(it){ add(it.r.day, { o: ci, it: it, ch: c }); });
+      var names = {}; g[c].forEach(function(it){ names[it.r.name] = 1; });
+      (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ add(q.postOn, { o: ci, q: q, ch: c }); }); });
+    trialItems(today).forEach(function(x){ add(x.day, { o: 3, trial: x.trial, ch: (TRIALJ && TRIALJ.channel) || 'web' }); });
+    var keys = Object.keys(days).filter(function(d){ return d >= today; }).sort();
+    if (!keys.length) { box.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading\u2026')); return; }
+    keys.forEach(function(day, di){ var sec = el('section', 'tday'), nm = day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(day + 'T12:00:00Z').getUTCDay()];
+      var h = el('h2', 'lbl', nm + ' '); h.appendChild(el('span', null, wfDay(day))); sec.appendChild(h); sec.setAttribute('data-day', day);
+      days[day].sort(function(a, b){ return a.o - b.o; }).forEach(function(x){ sec.appendChild(x.q ? rqRow(x.q) : x.trial ? trialCard(x.trial, x.ch) : reelCardToday(x.it, x.ch, today)); });
+      box.appendChild(sec); }); }
+  function reelCardToday(it, ch, today){ var r = it.r, lb = LLATEST.filter(function(x){ return x.reel === r.name; })[0] || null, fin = finalOf(r.name);
+    var posted = !!(ticks[r.name] || (r.state && r.state.k === 'posted') || (r.stages && r.stages.posted && r.stages.posted.s === 'done'));
+    var cs = cardState({ wf: it.wf, posted: posted, fin: fin, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
+    return rcard({ ch: ch, time: r.slot, title: r.title || label(r), st: cs, reel: r.name, onOpen: function(){ openReel(r.name); } }); }
+  function trialCard(t, ch){ var clock = (TRIALJ && TRIALJ.clock) || '19:00', cs = trialState(t, clock), has = t.reel && DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === t.reel && x.video; });
+    var c = rcard({ ch: ch, time: clock, tag: 'Trial', title: t.reel ? trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', onOpen: function(){ if (!t.reel) return; if (has) { openReel(t.reel); return; } var pk = c.querySelector('.tpack'); if (pk) { pk.remove(); return; } c.appendChild(trialPack(t)); } });
+    c.classList.add('rc-trial'); return c; }
+  function rcard(o){ var c = el('div', 'rc rc-' + o.st.k), b = el('button', 'rcb'), top = el('span', 'rch'); b.type = 'button'; if (o.reel) { c.setAttribute('data-reel', o.reel); b.setAttribute('data-reel', o.reel); }
+    top.appendChild(chDot(o.ch)); top.appendChild(document.createTextNode((CHN[o.ch] || '') + (o.tag ? ' \u00b7 ' + o.tag : '') + (o.time ? ' \u00b7 ' + o.time : ''))); b.appendChild(top);
+    b.appendChild(el('span', 'rct', o.title)); var sp = el('span', 'rcs ' + o.st.k, o.st.t); b.appendChild(sp);
+    b.addEventListener('click', o.onOpen); c.appendChild(b);
+    if (o.st.act) { var a = el('button', 'btn rca', o.st.act); a.type = 'button'; a.addEventListener('click', o.onOpen); c.appendChild(a); }
+    return c; }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
   function onGoCount(k){ if (!DATA) return 0; var c = DATA.c; return ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; return chOf(x, c) === k && !ticks[x.name] && x.video && !m.hidden && !m.sample && !m.postOn && m.onGo; }).length; }
   var tSubN = 0, tSubQ = 0, tSubR = 0, tSubS = 0, tSubD = 0;

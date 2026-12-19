@@ -149,18 +149,18 @@ if (chromium) {
   ok('realistic data: the page ran with no page errors', errors.length === 0);
   if (errors.length) console.log('  errors:', errors.slice(0, 5).join(' | '));
   ok('no "+ New reel" button (client, 17 Dec: not used)', await q('#wf-blocks [data-new], .wfnew') === 0);
-  ok('each reel row has a Post date control', await q('#wf-blocks .wfitem [data-pd]') === 5);
-  ok('the override shows (tap-pay at 16:30, not 14:00)', (await page.textContent('[data-pd="showreel-tech-tap-pay"]')).includes('16:30'));
+  ok('Today: one compact card per reel (19 Dec 2026), the Post date lives on the reel page', await q('#wf-blocks .rc[data-reel]') === 5 && await q('#wf-blocks [data-pd]') === 0);
+  ok('the override shows on the card (tap-pay at 16:30, not 14:00)', (await page.textContent('#wf-blocks .rc[data-reel="showreel-tech-tap-pay"]')).includes('16:30'));
   ok('requested reels show as "Requested · date · starting|started"', /Requested · .* · starting/.test(await page.textContent('[data-req="7"]')) && /started/.test(await page.textContent('[data-req="8"]')));
   ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('.pdb')].every((b) => b.getBoundingClientRect().height >= 43.5)));
-  if (process.env.REQ_SHOT) { await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
-  // change a post date
-  await page.click('[data-pd="showreel-68-next"] .pdb'); await page.waitForSelector('.pdform');
+  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .rcb, #wf-blocks .rca')].every((b) => b.getBoundingClientRect().height >= 43.5)));
+  if (process.env.REQ_SHOT) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-top.png') }); await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
+  // change a post date (on the reel page since 19 Dec 2026)
+  await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] .rcb'); await page.waitForTimeout(800);
+  await page.click('#reel-page [data-pd="showreel-68-next"] .pdb'); await page.waitForSelector('.pdform');
   await page.fill('.pdform input[type=date]', d(6)); await page.fill('.pdform input[type=time]', '18:45'); await page.click('.pdform .btn:not(.g)'); await page.waitForTimeout(600);
   ok('Save posts the new Post date for that reel', sent.length === 1 && sent[0].p === '/api/reel-schedule' && sent[0].b.reel === 'showreel-68-next' && sent[0].b.postOn === d(6) && sent[0].b.postAt === '18:45' && sent[0].h === 'reel');
-  ok('the row shows the new date and time at once', (await page.textContent('[data-pd="showreel-68-next"]')).includes('18:45'));
-  await page.click('[data-reel="showreel-67-faq-plan3"]'); await page.waitForTimeout(800);
+  ok('the reel page shows the new date and time at once', (await page.textContent('#reel-page [data-pd="showreel-68-next"]')).includes('18:45'));
   ok('the reel page has the Post date control', await q('#reel-page [data-pd]') === 1);
   ok('still no page errors after the taps', errors.length === 0);
   await browser.close();
