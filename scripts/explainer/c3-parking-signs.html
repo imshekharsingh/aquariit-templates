@@ -8,7 +8,7 @@
 <style>
 /* Turns Out @itturns.out (Sun 20 Dec 2026): "You parked. Still got a ticket." Street level: your car at the kerb with a ticket under the wiper,
    a pole of four stacked parking signs. Turns out one sign can say it all: a week grid (days across, hours down, green park, red don't);
-   Los Angeles tested grid signs in a 2015 pilot (NPR, LAist). House look c3-daylight-stone. Storyboard review/c3/showreel-c3-parking-signs.storyboard.md.
+   Los Angeles tested grid signs in a 2015 pilot (NPR, LAist). House look c3-mist-vermilion (client pick 19 Dec). Storyboard review/c3/showreel-c3-parking-signs.storyboard.md.
    Pure function of t. No people, no hands, no brands; sign wording invented. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#000}
@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #ticket{left:0;top:0;width:28px;height:42px;z-index:7;transform-origin:14px 2px;border-radius:2px}
 #ring{left:0;top:0;width:540px;height:960px;overflow:visible;z-index:7}
 #clock{left:30px;top:396px;width:130px;height:140px;z-index:3;overflow:visible}
-.mk{left:166px;width:36px;height:36px;border-radius:50%;text-align:center;font:800 24px/36px 'Inter Tight';color:#fff;opacity:0;z-index:4}
+.mk{left:166px;width:36px;height:36px;border-radius:50%;text-align:center;font:800 24px/36px 'Inter Tight';color:#ffffff;opacity:0;z-index:4}
 #read{left:0;top:0;width:300px;height:120px;border-radius:50%;filter:blur(16px);opacity:0;z-index:3}
 #now{left:0;top:0;width:46px;height:12px;border-radius:6px;opacity:0;z-index:8}.ntr{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;opacity:0;z-index:8}
 #nowTag{left:0;top:0;padding:0 8px;height:26px;border-radius:13px;font:800 18px/26px 'Inter Tight';opacity:0;z-index:8;white-space:nowrap}
@@ -47,45 +47,45 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 <div id="cam">
 <svg id="world" class="a" viewBox="0 0 540 960" data-px="off">
   <defs>
-   <linearGradient id="wWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece8df"/><stop offset="1" stop-color="#ddd7cb"/></linearGradient>
-   <linearGradient id="wWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeccb"/><stop offset=".6" stop-color="#f1d9a8"/><stop offset="1" stop-color="#e2c48e"/></linearGradient>
-   <linearGradient id="wPave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8bb"/><stop offset="1" stop-color="#e2ddd2"/></linearGradient>
-   <linearGradient id="wRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8a82"/><stop offset="1" stop-color="#a7a298"/></linearGradient>
-   <linearGradient id="wSoffit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1a17"/><stop offset="1" stop-color="#3a332d"/></linearGradient>
-   <linearGradient id="wPil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc7b8"/><stop offset=".55" stop-color="#f3efe6"/><stop offset="1" stop-color="#bdb4a4"/></linearGradient>
-   <radialGradient id="wLed" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+   <linearGradient id="wWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f6"/><stop offset="1" stop-color="#dce4e4"/></linearGradient>
+   <linearGradient id="wWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".6" stop-color="#dce8e5"/><stop offset="1" stop-color="#b9cfca"/></linearGradient>
+   <linearGradient id="wPave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dcdc"/><stop offset="1" stop-color="#e6eded"/></linearGradient>
+   <linearGradient id="wRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f898b"/><stop offset="1" stop-color="#a9b6b6"/></linearGradient>
+   <linearGradient id="wSoffit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15191c"/><stop offset="1" stop-color="#2b3134"/></linearGradient>
+   <linearGradient id="wPil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4cfcf"/><stop offset=".55" stop-color="#f4f6f7"/><stop offset="1" stop-color="#a9b6b6"/></linearGradient>
+   <radialGradient id="wLed" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
   </defs>
   <rect x="0" y="0" width="540" height="612" fill="url(#wWall)"/>
-  <g stroke="rgba(120,108,92,.16)" stroke-width="1.5"><line x1="0" y1="232" x2="540" y2="232"/><line x1="0" y1="392" x2="540" y2="392"/><line x1="0" y1="552" x2="540" y2="552"/></g>
+  <g stroke="rgba(90,99,102,.16)" stroke-width="1.5"><line x1="0" y1="232" x2="540" y2="232"/><line x1="0" y1="392" x2="540" y2="392"/><line x1="0" y1="552" x2="540" y2="552"/></g>
   <rect x="0" y="388" width="150" height="196" fill="url(#wWin)"/>
-  <g opacity=".5"><rect x="22" y="420" width="22" height="30" rx="3" fill="#8d7a62"/><rect x="52" y="426" width="18" height="24" rx="3" fill="#6f8f8a"/><rect x="104" y="416" width="26" height="34" rx="3" fill="#c9a24a"/></g>
-  <g stroke="#b79a6a" stroke-width="3" opacity=".5"><line x1="0" y1="452" x2="150" y2="452"/></g>
-  <linearGradient id="wPan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6bdae"/><stop offset="1" stop-color="#b3a998"/></linearGradient><rect x="150" y="196" width="350" height="412" fill="url(#wPan)"/><rect x="150" y="196" width="350" height="4" fill="#dcd5c8"/><rect x="150" y="196" width="4" height="412" fill="#d4ccbe"/>
-  <g fill="#3a332d"><rect x="0" y="384" width="156" height="7"/><rect x="149" y="384" width="7" height="200"/><rect x="72" y="388" width="5" height="196"/></g>
+  <g opacity=".5"><rect x="22" y="420" width="22" height="30" rx="3" fill="#5a6366"/><rect x="52" y="426" width="18" height="24" rx="3" fill="#82a8a0"/><rect x="104" y="416" width="26" height="34" rx="3" fill="#82a8a0"/></g>
+  <g stroke="#82a8a0" stroke-width="3" opacity=".5"><line x1="0" y1="452" x2="150" y2="452"/></g>
+  <linearGradient id="wPan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6c2bb"/><stop offset="1" stop-color="#8fb2aa"/></linearGradient><rect x="150" y="196" width="350" height="412" fill="url(#wPan)"/><rect x="150" y="196" width="350" height="4" fill="#d3dcdc"/><rect x="150" y="196" width="4" height="412" fill="#d3dcdc"/>
+  <g fill="#2b3134"><rect x="0" y="384" width="156" height="7"/><rect x="149" y="384" width="7" height="200"/><rect x="72" y="388" width="5" height="196"/></g>
   <rect x="500" y="100" width="44" height="512" fill="url(#wPil)"/>
-  <rect x="0" y="606" width="540" height="8" fill="#bdb4a4"/>
+  <rect x="0" y="606" width="540" height="8" fill="#a9b6b6"/>
   <rect x="0" y="614" width="540" height="88" fill="url(#wPave)"/>
-  <g stroke="rgba(120,108,92,.25)" stroke-width="1.5"><line x1="0" y1="650" x2="540" y2="650"/><line x1="90" y1="614" x2="60" y2="702"/><line x1="250" y1="614" x2="240" y2="702"/><line x1="420" y1="614" x2="430" y2="702"/></g>
-  <rect x="0" y="700" width="540" height="14" fill="#cfc7b8"/><rect x="0" y="712" width="540" height="4" fill="#8d8a82"/>
+  <g stroke="rgba(90,99,102,.25)" stroke-width="1.5"><line x1="0" y1="650" x2="540" y2="650"/><line x1="90" y1="614" x2="60" y2="702"/><line x1="250" y1="614" x2="240" y2="702"/><line x1="420" y1="614" x2="430" y2="702"/></g>
+  <rect x="0" y="700" width="540" height="14" fill="#c4cfcf"/><rect x="0" y="712" width="540" height="4" fill="#5a6366"/>
   <rect x="0" y="716" width="540" height="244" fill="url(#wRoad)"/>
   <g fill="rgba(255,255,255,.55)"><rect x="40" y="872" width="90" height="8" rx="3"/><rect x="230" y="872" width="90" height="8" rx="3"/><rect x="420" y="872" width="90" height="8" rx="3"/></g>
   <rect x="0" y="0" width="540" height="100" fill="url(#wSoffit)"/>
   <g><ellipse cx="96" cy="28" rx="44" ry="7" fill="url(#wLed)"/><ellipse cx="270" cy="28" rx="44" ry="7" fill="url(#wLed)"/><ellipse cx="444" cy="28" rx="44" ry="7" fill="url(#wLed)"/>
-   <rect x="40" y="58" width="110" height="14" rx="5" fill="#fffaf0"/><rect x="215" y="58" width="110" height="14" rx="5" fill="#fffaf0"/><rect x="390" y="58" width="110" height="14" rx="5" fill="#fffaf0"/></g>
-  <rect x="0" y="96" width="540" height="10" fill="#f3efe6"/><rect x="0" y="106" width="540" height="3" fill="#a8823c"/>
+   <rect x="40" y="58" width="110" height="14" rx="5" fill="#ffffff"/><rect x="215" y="58" width="110" height="14" rx="5" fill="#ffffff"/><rect x="390" y="58" width="110" height="14" rx="5" fill="#ffffff"/></g>
+  <rect x="0" y="96" width="540" height="10" fill="#f4f6f7"/><rect x="0" y="106" width="540" height="3" fill="#2b3134"/>
  </svg>
  <div id="pool1" class="a" data-px="off"></div><div id="pool2" class="a" data-px="off"></div><div id="pool3" class="a" data-px="off"></div>
  <svg id="clock" class="a" viewBox="0 0 130 140" data-px="off">
-  <rect x="0" y="50" width="16" height="10" fill="#3a332d"/><rect x="14" y="46" width="12" height="18" rx="3" fill="#2b2621"/>
-  <circle cx="68" cy="56" r="48" fill="#3a332d"/><circle id="ckFace" cx="68" cy="56" r="42" fill="#fbf7ef"/>
-  <g id="ckTicks" stroke="#17150F" stroke-width="3" stroke-linecap="round"></g>
-  <line id="ckH" x1="68" y1="56" x2="68" y2="32" stroke="#17150F" stroke-width="5" stroke-linecap="round"/>
-  <line id="ckM" x1="68" y1="56" x2="68" y2="22" stroke="#17150F" stroke-width="3.5" stroke-linecap="round"/><circle cx="68" cy="56" r="4" fill="#c4452f"/>
-  <rect x="14" y="108" width="108" height="30" rx="7" fill="#1e1a17"/><text id="ckT" x="68" y="130" text-anchor="middle" font-family="DM Mono" font-size="20" fill="#f2b84b">TUE 9:10</text>
+  <rect x="0" y="50" width="16" height="10" fill="#2b3134"/><rect x="14" y="46" width="12" height="18" rx="3" fill="#2b3134"/>
+  <circle cx="68" cy="56" r="48" fill="#2b3134"/><circle id="ckFace" cx="68" cy="56" r="42" fill="#ffffff"/>
+  <g id="ckTicks" stroke="#15191c" stroke-width="3" stroke-linecap="round"></g>
+  <line id="ckH" x1="68" y1="56" x2="68" y2="32" stroke="#15191c" stroke-width="5" stroke-linecap="round"/>
+  <line id="ckM" x1="68" y1="56" x2="68" y2="22" stroke="#15191c" stroke-width="3.5" stroke-linecap="round"/><circle cx="68" cy="56" r="4" fill="#ef5a32"/>
+  <rect x="14" y="108" width="108" height="30" rx="7" fill="#15191c"/><text id="ckT" x="68" y="130" text-anchor="middle" font-family="DM Mono" font-size="20" fill="#16806f">TUE 9:10</text>
  </svg>
  <div id="read" class="a" data-px="off"></div>
  <div id="mk1" class="mk a" data-px="off">✕</div><div id="mk2" class="mk a" data-px="off">✓</div><div id="mk3" class="mk a" data-px="off">✕</div><div id="mk4" class="mk a" data-px="off">?</div>
- <svg id="pole" class="a" viewBox="0 0 12 480" preserveAspectRatio="none" data-px="off"><defs><linearGradient id="pG" x1="0" x2="1"><stop offset="0" stop-color="#1e1a17"/><stop offset=".45" stop-color="#6b5d4e"/><stop offset="1" stop-color="#1e1a17"/></linearGradient></defs><rect x="0" y="0" width="12" height="480" rx="3" fill="url(#pG)"/><rect x="-4" y="468" width="20" height="12" fill="#2b2621"/></svg>
+ <svg id="pole" class="a" viewBox="0 0 12 480" preserveAspectRatio="none" data-px="off"><defs><linearGradient id="pG" x1="0" x2="1"><stop offset="0" stop-color="#15191c"/><stop offset=".45" stop-color="#5a6366"/><stop offset="1" stop-color="#15191c"/></linearGradient></defs><rect x="0" y="0" width="12" height="480" rx="3" fill="url(#pG)"/><rect x="-4" y="468" width="20" height="12" fill="#2b3134"/></svg>
  <div id="tower" class="a" data-hero="1">
   <div id="sg1" class="sg" style="top:0"><b id="sb1">NO PARKING</b><i>8AM–10AM</i><i>TUESDAY</i></div>
   <div id="sg2" class="sg" style="top:82px"><b id="sb2">2 HOUR PARKING</b><i>8AM–6PM</i><i>MON–SAT</i></div>
@@ -94,7 +94,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
  </div>
  <div id="grid" class="a" data-px="off"><div id="gsw" style="position:absolute;inset:0;overflow:hidden;border-radius:14px;pointer-events:none;z-index:3"><div id="gswB" style="position:absolute;top:-20%;bottom:-20%;left:0;width:45%;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))"></div></div><svg id="gridSvg" width="300" height="324" viewBox="0 0 300 324" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
  <div id="car" class="a"><svg id="carSvg" class="a" width="440" height="180" viewBox="0 0 440 180" style="left:0;top:0;overflow:visible"></svg></div>
- <div id="ticket" class="a" data-px="off"><div id="tkTail" style="position:absolute;left:3px;top:40px;width:22px;height:46px;transform-origin:50% 0;transform:scaleY(0);background:repeating-linear-gradient(180deg,#fbf7ef 0 7px,#e9e2d4 7px 8px);box-shadow:0 3px 4px rgba(30,26,23,.35);border-radius:0 0 2px 2px"></div><svg width="28" height="42" viewBox="0 0 28 42" style="position:relative"><rect x="0" y="0" width="28" height="42" rx="2" fill="#b9533f"/><rect x="0" y="0" width="28" height="9" fill="#9a4232"/><g fill="rgba(255,255,255,.75)"><rect x="4" y="15" width="20" height="3" rx="1"/><rect x="4" y="22" width="14" height="3" rx="1"/><rect x="4" y="29" width="18" height="3" rx="1"/></g></svg></div>
+ <div id="ticket" class="a" data-px="off"><div id="tkTail" style="position:absolute;left:3px;top:40px;width:22px;height:46px;transform-origin:50% 0;transform:scaleY(0);background:repeating-linear-gradient(180deg,#ffffff 0 7px,#e6eded 7px 8px);box-shadow:0 3px 4px rgba(40,70,70,.35);border-radius:0 0 2px 2px"></div><svg width="28" height="42" viewBox="0 0 28 42" style="position:relative"><rect x="0" y="0" width="28" height="42" rx="2" fill="#ef5a32"/><rect x="0" y="0" width="28" height="9" fill="#d0401c"/><g fill="rgba(255,255,255,.75)"><rect x="4" y="15" width="20" height="3" rx="1"/><rect x="4" y="22" width="14" height="3" rx="1"/><rect x="4" y="29" width="18" height="3" rx="1"/></g></svg></div>
  <svg id="ring" class="a" viewBox="0 0 540 960" data-px="off"><path id="ringP" fill="none" stroke-width="4.5" stroke-linecap="round"/></svg>
  <div id="nowRing" class="a" data-px="off"></div>
  <div id="ntr1" class="ntr" data-px="off"></div><div id="ntr2" class="ntr" data-px="off"></div><div id="ntr3" class="ntr" data-px="off"></div><div id="now" class="a" data-px="off"></div>
@@ -3021,7 +3021,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var lerp = function(a, b, k){ return a + (b - a) * k; };
   var mix = function(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, A0 = p(a), B0 = p(b); return 'rgb(' + A0.map(function(v, i){ return Math.round(lerp(v, B0[i], cl(k))); }).join(',') + ')'; };
   var TEXT = "You parked, and still got a ticket. Four signs, but which one counts right now? Turns out, one sign can say it all. Days across, hours down. Green, park. Red, don\'t. In 2015, Los Angeles tested it. Parking shouldn\'t need a law degree.";
-  var DUR = 21.85, END_HOLD = 1.4, ALERT = '#b9533f', FIX = '#1f8a74', INK = '#17150F', CREAM = '#fbf7ef';
+  var DUR = 21.85, END_HOLD = 1.4, ALERT = '#ef5a32', RED2 = '#f38365', FIX = '#16806f', INK = '#15191c', CREAM = '#ffffff';
   var V, T = {}, built = false, CELLS = [], DAYS = [], HOURS = [], DRAWN = null;
   // the grid: 7 day columns (Mon..Sun) x 12 hour rows (8 AM .. 8 PM); red = Tue 8-10 AM, Mon-Fri 4-7 PM; the rest green (teal)
   var GX = 62, GW = 32.6, GY = 86, GH = 19, NOWC = { d: 1, h: 9 + 10 / 60 };
@@ -3030,57 +3030,57 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   function A(id, k, v){ var e = $(id); if (e) e.setAttribute(k, v); }
   // the car in profile, facing left (440 x 180 box): body, glass, wheels (spokes turn), lamps
   function carMarkup(body, hi){
-    var wheel = function(cx, n){ return '<circle cx="' + cx + '" cy="150" r="35" fill="#141210"/><circle cx="' + cx + '" cy="150" r="28" fill="#1e1a17"/><circle cx="' + cx + '" cy="150" r="18" fill="#8d8a82"/>' +
-      '<g id="wh' + n + '">' + [0, 72, 144, 216, 288].map(function(a){ return '<rect x="' + (cx - 2.5) + '" y="133" width="5" height="16" rx="2" fill="#5e5852" transform="rotate(' + a + ' ' + cx + ' 150)"/>'; }).join('') + '</g><circle cx="' + cx + '" cy="150" r="5" fill="#cfc7b8"/>'; };
-    return '<ellipse cx="222" cy="176" rx="214" ry="9" fill="rgba(30,26,23,.35)"/>' +
-      '<path d="M18 128 C12 112 14 98 30 94 L112 84 C130 70 150 46 182 36 L300 34 C326 36 346 56 360 78 L414 86 C430 88 434 100 432 116 L430 140 C430 148 424 152 416 152 L26 152 C18 152 14 146 16 138 Z" fill="' + body + '" stroke="#e2c9a0" stroke-opacity=".55" stroke-width="1.5"/>' +
+    var wheel = function(cx, n){ return '<circle cx="' + cx + '" cy="150" r="35" fill="#15191c"/><circle cx="' + cx + '" cy="150" r="28" fill="#15191c"/><circle cx="' + cx + '" cy="150" r="18" fill="#5a6366"/>' +
+      '<g id="wh' + n + '">' + [0, 72, 144, 216, 288].map(function(a){ return '<rect x="' + (cx - 2.5) + '" y="133" width="5" height="16" rx="2" fill="#5a6366" transform="rotate(' + a + ' ' + cx + ' 150)"/>'; }).join('') + '</g><circle cx="' + cx + '" cy="150" r="5" fill="#c4cfcf"/>'; };
+    return '<ellipse cx="222" cy="176" rx="214" ry="9" fill="rgba(40,70,70,.35)"/>' +
+      '<path d="M18 128 C12 112 14 98 30 94 L112 84 C130 70 150 46 182 36 L300 34 C326 36 346 56 360 78 L414 86 C430 88 434 100 432 116 L430 140 C430 148 424 152 416 152 L26 152 C18 152 14 146 16 138 Z" fill="' + body + '" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"/>' +
       '<path d="M30 95 L112 85 C130 71 150 47 182 37 L300 35 C326 37 346 57 360 79 L414 87" fill="none" stroke="' + hi + '" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
-      '<path d="M140 82 C156 60 170 48 190 44 L234 42 L234 82 Z" fill="#1e1a17"/><path d="M242 42 L296 42 C316 44 330 58 342 80 L242 82 Z" fill="#1e1a17"/>' +
+      '<path d="M140 82 C156 60 170 48 190 44 L234 42 L234 82 Z" fill="#15191c"/><path d="M242 42 L296 42 C316 44 330 58 342 80 L242 82 Z" fill="#15191c"/>' +
       '<path d="M176 80 L204 44 L216 44 L188 80 Z" fill="rgba(255,255,255,.16)"/><path d="M262 80 L284 44 L292 44 L270 80 Z" fill="rgba(255,255,255,.12)"/>' +
       '<path d="M24 104 L410 104" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><path d="M238 46 L238 146 M136 88 L132 146 M330 90 L326 146" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>' +
-      '<rect x="202" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><rect x="296" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><path d="M140 72 L156 70 L158 82 L142 82 Z" fill="#1e1a17"/>' +
-      '<path d="M22 100 L54 96 L52 107 L24 110 Z" fill="#fff6dc"/><path d="M418 92 L432 97 L432 113 L420 111 Z" fill="#c4452f"/>' +
-      '<path d="M128 84 L176 78" stroke="#141210" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="202" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><rect x="296" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><path d="M140 72 L156 70 L158 82 L142 82 Z" fill="#15191c"/>' +
+      '<path d="M22 100 L54 96 L52 107 L24 110 Z" fill="#ffffff"/><path d="M418 92 L432 97 L432 113 L420 111 Z" fill="#ef5a32"/>' +
+      '<path d="M128 84 L176 78" stroke="#15191c" stroke-width="3" stroke-linecap="round"/>' +
       wheel(96, 1) + wheel(350, 2); }
   function gridMarkup(){ var h = '', ns = '';
-    h += '<defs><linearGradient id="gPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f2ea"/><stop offset="1" stop-color="#e6dfd2"/></linearGradient></defs>';
-    h += '<rect x="2" y="2" width="296" height="320" rx="14" fill="url(#gPl)" stroke="#3a332d" stroke-width="4"/>';
+    h += '<defs><linearGradient id="gPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4f6f7"/><stop offset="1" stop-color="#e6eded"/></linearGradient></defs>';
+    h += '<rect x="2" y="2" width="296" height="320" rx="14" fill="url(#gPl)" stroke="#2b3134" stroke-width="4"/>';
     h += '<path d="M8 318 L8 50 M8 50 L292 50" stroke="rgba(255,255,255,.9)" stroke-width="2" fill="none"/>';
-    h += '<path d="M2 16 Q2 2 16 2 L284 2 Q298 2 298 16 L298 44 L2 44 Z" fill="#3a332d"/>';
-    h += '<text x="150" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="22" letter-spacing="3" fill="#fbf7ef">PARKING</text>';
-    'MTWTFSS'.split('').forEach(function(c, d){ h += '<text id="gd' + d + '" x="' + (GX + GW * d + GW / 2).toFixed(1) + '" y="72" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="20" fill="#17150F" opacity="0">' + c + '</text>'; });
-    ['8AM', '10', '12PM', '2PM', '4PM', '6PM'].forEach(function(s, i){ h += '<text id="gh' + i + '" x="54" y="' + (GY + GH * 2 * i + 6).toFixed(1) + '" text-anchor="end" font-family="Inter Tight" font-weight="800" font-size="18" fill="#17150F" opacity="0">' + s + '</text>'; });
-    for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) h += '<rect id="gc' + d + '_' + r + '" x="' + (GX + GW * d + 1.5).toFixed(1) + '" y="' + (GY + GH * r + 1).toFixed(1) + '" width="' + (GW - 3).toFixed(1) + '" height="' + (GH - 2) + '" rx="3" fill="#ebe6dc"/>';
-    h += '<g stroke="rgba(23,21,15,.18)" stroke-width="1">'; for (var k = 0; k <= 12; k += 2) h += '<line x1="58" y1="' + (GY + GH * k) + '" x2="292" y2="' + (GY + GH * k) + '"/>'; h += '</g>';
+    h += '<path d="M2 16 Q2 2 16 2 L284 2 Q298 2 298 16 L298 44 L2 44 Z" fill="#2b3134"/>';
+    h += '<text x="150" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="22" letter-spacing="3" fill="#ffffff">PARKING</text>';
+    'MTWTFSS'.split('').forEach(function(c, d){ h += '<text id="gd' + d + '" x="' + (GX + GW * d + GW / 2).toFixed(1) + '" y="72" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="20" fill="#15191c" opacity="0">' + c + '</text>'; });
+    ['8AM', '10', '12PM', '2PM', '4PM', '6PM'].forEach(function(s, i){ h += '<text id="gh' + i + '" x="54" y="' + (GY + GH * 2 * i + 6).toFixed(1) + '" text-anchor="end" font-family="Inter Tight" font-weight="800" font-size="18" fill="#15191c" opacity="0">' + s + '</text>'; });
+    for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) h += '<rect id="gc' + d + '_' + r + '" x="' + (GX + GW * d + 1.5).toFixed(1) + '" y="' + (GY + GH * r + 1).toFixed(1) + '" width="' + (GW - 3).toFixed(1) + '" height="' + (GH - 2) + '" rx="3" fill="#e6eded"/>';
+    h += '<g stroke="rgba(21,25,28,.18)" stroke-width="1">'; for (var k = 0; k <= 12; k += 2) h += '<line x1="58" y1="' + (GY + GH * k) + '" x2="292" y2="' + (GY + GH * k) + '"/>'; h += '</g>';
     return h; }
   function paint(){ if (built) return; built = true;
-    $('carSvg').innerHTML = carMarkup('#3a332d', '#6b5d4e'); S('carSvg', { filter: 'drop-shadow(0 8px 8px rgba(30,26,23,.35))' });
-    $('gridSvg').innerHTML = gridMarkup(); S('grid', { boxShadow: '12px 22px 26px rgba(43,38,33,.30), 0 2px 4px rgba(43,38,33,.25), inset 0 0 0 1px rgba(226,201,160,.6)' });
+    $('carSvg').innerHTML = carMarkup('#2b3134', '#5a6366'); S('carSvg', { filter: 'drop-shadow(0 8px 8px rgba(40,70,70,.35))' });
+    $('gridSvg').innerHTML = gridMarkup(); S('grid', { boxShadow: '12px 22px 26px rgba(40,70,70,.30), 0 2px 4px rgba(40,70,70,.25), inset 0 0 0 1px rgba(130,168,160,.6)' });
     for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) CELLS.push({ d: d, r: r, el: $('gc' + d + '_' + r), red: red(d, 8 + r) });
     for (var i = 0; i < 7; i++) DAYS.push($('gd' + i)); for (var j = 0; j < 6; j++) HOURS.push($('gh' + j));
     var G = $('ckTicks'); for (var q = 0; q < 12; q++){ var a = q * Math.PI / 6, L = document.createElementNS('http://www.w3.org/2000/svg', 'line'); L.setAttribute('x1', (68 + Math.sin(a) * 34).toFixed(1)); L.setAttribute('y1', (56 - Math.cos(a) * 34).toFixed(1)); L.setAttribute('x2', (68 + Math.sin(a) * 39).toFixed(1)); L.setAttribute('y2', (56 - Math.cos(a) * 39).toFixed(1)); G.appendChild(L); }
-    ['pool1', 'pool2', 'pool3'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(255,248,226,.55),rgba(255,248,226,0))' }); });
-    [1, 2, 3, 4].forEach(function(n){ S('sg' + n, { background: '#ffffff', color: INK, boxShadow: '0 6px 14px rgba(43,38,33,.22), inset 0 0 0 3px #3a332d' }); });
+    ['pool1', 'pool2', 'pool3'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))' }); });
+    [1, 2, 3, 4].forEach(function(n){ S('sg' + n, { background: '#ffffff', color: INK, boxShadow: '0 6px 14px rgba(40,70,70,.22), inset 0 0 0 3px #2b3134' }); });
     S('sb1', { color: ALERT }); S('sb2', { color: FIX }); S('sb3', { color: ALERT }); S('sb4', { color: INK });
-    S('read', { background: 'radial-gradient(closest-side,rgba(255,243,214,.95),rgba(255,243,214,0))' });
+    S('read', { background: 'radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))' });
     A('ringP', 'stroke', ALERT);
     S('now', { background: '#ffffff', boxShadow: '0 0 0 2.5px ' + INK + ', 0 0 16px 4px rgba(255,255,255,.8)' }); S('nowTag', { background: INK, color: '#ffffff' });
-    [['mk1', ALERT], ['mk2', FIX], ['mk3', ALERT], ['mk4', INK]].forEach(function(m){ S(m[0], { background: m[1], boxShadow: '0 4px 10px rgba(43,38,33,.3)' }); });
-    ['ntr1', 'ntr2', 'ntr3'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(255,243,214,.95),rgba(255,243,214,0))' }); });
-    S('nowRing', { boxShadow: '0 0 0 4px ' + ALERT + ', 0 0 22px rgba(185,83,63,.6)' });
-    S('hook', { color: INK }); S('hg', { color: ALERT }); S('pillS', { color: INK, background: '#f1e6d2', boxShadow: '0 8px 20px rgba(43,38,33,.2)' });
-    S('endS', { color: INK, background: 'rgba(255,255,255,.95)', boxShadow: '0 10px 26px rgba(43,38,33,.22)' });
-    S('vig', { background: 'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 62%,rgba(43,33,24,.26) 100%)' });
+    [['mk1', ALERT], ['mk2', FIX], ['mk3', ALERT], ['mk4', INK]].forEach(function(m){ S(m[0], { background: m[1], boxShadow: '0 4px 10px rgba(40,70,70,.3)' }); });
+    ['ntr1', 'ntr2', 'ntr3'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))' }); });
+    S('nowRing', { boxShadow: '0 0 0 4px ' + ALERT + ', 0 0 22px rgba(239,90,50,.6)' });
+    S('hook', { color: INK }); S('hg', { color: ALERT }); S('pillS', { color: INK, background: '#ffffff', boxShadow: '0 8px 20px rgba(40,70,70,.2)' });
+    S('endS', { color: INK, background: 'rgba(255,255,255,.95)', boxShadow: '0 10px 26px rgba(40,70,70,.22)' });
+    S('vig', { background: 'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 62%,rgba(40,70,70,.26) 100%)' });
   }
   function build(wd){
     paint();
     V = KM.voice(TEXT, .15, wd || undefined); var Sx = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); if (typeof PV !== 'undefined') PV.reset(); PB.install(); PL.install();
     [].forEach.call(document.querySelectorAll('[data-pv]'), function(n){ n.remove(); });   // a rebuild (setVoice) replaces the last draw's overlays
-    PC.use({ from: 'House look c3-daylight-stone (client pick 17 Dec; lift buttons C, glass door B, fuel arrow)', hue: 30, light: true,
-      ground: ['#e9e5dc', '#e0dbd1', '#d2ccc1'], lift: '#f1e6d2', hero: ['#3a332d', '#1e1a17'], rim: '#e2c9a0', spec: '#ffffff', ink: INK,
-      paper: CREAM, surface: ['#ffffff', '#f3efe6'], accent: FIX, text: INK, soft: '#8d8a82', shadow: '#2b2621' }, { polish: false, pool: false });
-    PL.use('c3', { ground: '#e0dbd1', accent: ALERT, text: INK, font: "'Inter Tight',system-ui,sans-serif", mono: "'DM Mono',monospace", pill: '#ffffff' });
+    PC.use({ from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
+      ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
+      paper: '#ffffff', surface: ['#ffffff', '#f4f6f7'], accent: '#16806f', text: '#15191c', soft: '#5a6366', shadow: '#284646' }, { polish: false, pool: false });
+    PL.use('c3', { ground: '#e6eded', accent: ALERT, text: INK, font: "'Inter Tight',system-ui,sans-serif", mono: "'DM Mono',monospace", pill: '#ffffff' });
     var s1 = Sx[1] || 2.85, s2 = Sx[2] || 6.5, s3 = Sx[3] || 9.65, s4 = Sx[6] || 15.15, s5 = Sx[7] || 18.5;   // 8 spoken sentences: 0 line 1, 1 line 2, 2 line 3, 3-5 line 4, 6 line 5, 7 line 6
     // lines: s1 four signs / s2 turns out / s3 days across / s4 los angeles / s5 parking shouldn't
     var wd2 = function(re, after){ return V.words.filter(function(w){ return re.test(w.w) && w.s - V.lead >= (after || 0); })[0]; };
@@ -3091,7 +3091,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.land = T.dont + .05; T.fly = T.land - .6; T.pill = s4 + .05; T.roll = s4 + 1.5; T.endl = s5;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';   // PV.draw measures the hero on screen: no camera scale while it does
-    DRAWN = PV.draw($('grid'), T.draw, { from: 'left', trace: .55, color: '#f2b84b', max: 2, dim: .75, context: [$('world'), $('car'), $('clock'), $('tower'), $('pole')] });
+    DRAWN = PV.draw($('grid'), T.draw, { from: 'left', trace: .55, color: '#16806f', max: 2, dim: .75, context: [$('world'), $('car'), $('clock'), $('tower'), $('pole')] });
     var PD = PV.drop($('pill'), T.pill, { from: 'top', nudge: [] });
     if (typeof PS !== 'undefined') PS.on({ g: .4, lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.land, 'resolve']] });
     var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t + .04), k: k, g: g * .55, p: p || 0 }); };
@@ -3129,7 +3129,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var tp = 1 + .22 * spring(seg(t, T.land + .1, T.land + .9));
     var flap = -38 * Math.sin(Math.PI * seg(t, 1.1, 1.75)) * (1 - .4 * seg(t, 1.4, 1.75));
     $('ticket').style.transform = 'translate(' + (tx - 14).toFixed(1) + 'px,' + (ty - 4).toFixed(1) + 'px) rotate(' + (-14 + flut + flap).toFixed(2) + 'deg) scale(' + tp.toFixed(3) + ')';
-    $('ticket').style.filter = 'drop-shadow(0 3px 3px rgba(30,26,23,.35))' + (tp > 1.01 ? ' drop-shadow(0 0 ' + ((tp - 1) * 60).toFixed(1) + 'px rgba(185,83,63,.8))' : '');
+    $('ticket').style.filter = 'drop-shadow(0 3px 3px rgba(40,70,70,.35))' + (tp > 1.01 ? ' drop-shadow(0 0 ' + ((tp - 1) * 60).toFixed(1) + 'px rgba(239,90,50,.8))' : '');
     // the pencil ring round the ticket: there at frame 0, a small live wobble, fades as line 2 starts
     var rk = 1 - seg(t, T.cap - .1, T.cap + .3), cx = tx, cy = ty + 18, pts = []; for (var a = 0; a <= 1.08; a += .04){ var an = -1.9 + a * Math.PI * 2, rr = 40 + 3 * Math.sin(an * 3 + .7) + Math.sin(t * 3) * .8; pts.push((cx + Math.cos(an) * rr * 1.05).toFixed(1) + ' ' + (cy + Math.sin(an) * rr * 1.2).toFixed(1)); }
     A('ringP', 'd', 'M' + pts.join(' L')); $('ring').style.opacity = rk.toFixed(3);
@@ -3142,22 +3142,22 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var y0 = i * 82, y1 = 124 + (i - 1.5) * 5, y = lerp(y0, y1, st) + (st >= 1 ? stB * (i + 1) / 4 : 0) * (1 - shr);
       [].forEach.call($('sg' + n).children, function(e){ e.style.opacity = (1 - seg(t, T.stack, T.stack + .35)).toFixed(3); });
       S('sg' + n, { top: y.toFixed(1) + 'px', transformOrigin: shr > 0 ? '0 0' : '50% 0', transform: (rdk > .01 && shr <= 0 ? 'scale(' + (1 + .12 * rdk).toFixed(3) + ') ' : '') + (shr > 0 ? 'translate(' + (-35 * shr).toFixed(1) + 'px,' + ((-4 - y) * shr).toFixed(1) + 'px) scale(' + (1 - .94 * shr).toFixed(3) + ') ' : '') + 'rotate(' + (tip + q).toFixed(2) + 'deg)', opacity: (1 - gone).toFixed(3),
-        boxShadow: '0 6px 14px rgba(43,38,33,.22), inset 0 0 0 3px #3a332d' + (fl > 0 && n <= 2 ? ', 0 0 ' + (24 * fl).toFixed(1) + 'px ' + (6 * fl).toFixed(1) + 'px ' + (n === 1 ? 'rgba(185,83,63,.75)' : 'rgba(31,138,116,.75)') : '') }); });
+        boxShadow: '0 6px 14px rgba(40,70,70,.22), inset 0 0 0 3px #2b3134' + (fl > 0 && n <= 2 ? ', 0 0 ' + (24 * fl).toFixed(1) + 'px ' + (6 * fl).toFixed(1) + 'px ' + (n === 1 ? 'rgba(239,90,50,.75)' : 'rgba(22,128,111,.75)') : '') }); });
     $('pole').style.opacity = 1;
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, k = back(seg(t, T.four + .05 + .3 * i, T.four + .3 + .3 * i)), out = seg(t, T.stack - .1, T.stack + .2), pf = n <= 2 ? fl : 0;   // a mark per sign as it is read: they disagree
       S('mk' + n, { top: (240 + i * 82 + 18).toFixed(1) + 'px', opacity: (cl(k) * (1 - out)).toFixed(3), transform: 'scale(' + (cl(k, 0, 1.3) * (1 + .15 * pf)).toFixed(3) + ')' }); });
     // the clock: lights on "now", its minute hand ticks into 9:10, then shares the NOW light
     var ck = seg(t, T.now - .1, T.now + .2) * (1 - .6 * seg(t, T.stack, T.stack + .4)) + Math.sin(Math.PI * seg(t, T.fly - .1, T.land)) * .8, mt = 9 + back(seg(t, T.now, T.now + .35));
     A('ckM', 'transform', 'rotate(' + (mt * 6).toFixed(1) + ' 68 56)'); A('ckH', 'transform', 'rotate(' + (270 + mt * .5).toFixed(1) + ' 68 56)');
-    $('clock').style.filter = ck > .01 ? 'drop-shadow(0 0 ' + (16 * ck).toFixed(1) + 'px rgba(255,236,190,.95))' : 'none';
+    $('clock').style.filter = ck > .01 ? 'drop-shadow(0 0 ' + (16 * ck).toFixed(1) + 'px rgba(22,128,111,.55))' : 'none';
     $('gridSvg').style.opacity = eio(seg(t, DRAWN.t0 + .15, DRAWN.t0 + .55)).toFixed(3);   // the plate eases in under the kit's fill (POP: the fill alone lands a third of the plate in 2 frames)
     // the grid: days light on "across", hours on "down", teal wave on "green", red on "red"
     DAYS.forEach(function(e, d){ e.setAttribute('opacity', eo(seg(t, T.across + d * .07, T.across + d * .07 + .2)).toFixed(3)); });
     HOURS.forEach(function(e, i){ e.setAttribute('opacity', (eo(seg(t, T.down + i * .06, T.down + i * .06 + .2))).toFixed(3)); });   // the NOW tag takes the 10 AM label's place
     CELLS.forEach(function(c){ var k = c.red ? eo(seg(t, T.red + c.r * .03, T.red + c.r * .03 + .25)) : eo(seg(t, T.green + c.d * .05, T.green + c.d * .05 + .25));
-      var fls = c.d === NOWC.d && c.red && c.r < 2 ? Math.max(0, 1 - Math.abs(t - T.land - .08) / .22) : 0, nowCell = c.d === NOWC.d && c.red && c.r < 2, dimO = nowCell ? 1 : 1 - .45 * Math.sin(Math.PI * seg(t, T.land, T.land + 1.5));
+      var fls = c.d === NOWC.d && c.red && c.r < 2 ? Math.max(0, 1 - Math.abs(t - T.land - .08) / .22) : 0, nowCell = c.d === NOWC.d && c.red && c.r < 2, dimO = nowCell ? 1 : 1 - .25 * eio(seg(t, T.land, T.land + .8));   // after NOW lands, Tue 8-10 stays full and the rest settles at 75 %
       c.el.setAttribute('opacity', dimO.toFixed(3));
-      var col = fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#c85f49', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#ebe6dc', c.red ? ALERT : FIX, k); c.el.setAttribute('fill', col); });
+      var col = fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#e6eded', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
     // NOW: flies from the clock to Tue 9:10 (an arc), lands on "don't" in red; a ring and the tag
     var tg = cellXY(NOWC.d, NOWC.h), fk = eio(seg(t, T.fly, T.land)), src = [98, 452];
     var nx = lerp(src[0], tg[0], fk), ny = lerp(src[1], tg[1], fk) - Math.sin(fk * Math.PI) * 70, on = t >= T.fly ? 1 : 0, sq = spring(seg(t, T.land, T.land + .5));

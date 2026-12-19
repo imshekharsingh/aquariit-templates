@@ -53,13 +53,13 @@ const row = await page.textContent(`.wfrow[data-reel="${MAIN}"]`).catch(() => ''
 ok('Today: the ready reel row says "Posts 14:00", never "Posted"', /Posts 14:00/.test(row) && !/Posted/.test(row));
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, MAIN); await page.waitForTimeout(2000); await shot('1-main');
 let b = await btns('#reel-page .btn');
-ok('main reel page: the video is there', await page.locator('#reel-page video').count() >= 1);
+ok('main reel page: ONE clean player, the video shown once (client 19 Dec: "2 instances of same video")', await page.locator('#reel-page video').count() === 1);
 ok('main reel page: Save video, Save cover, Copy post text (words loaded) and I posted it, all enabled', has(b, 'Save video') && has(b, 'Save cover') && has(b, 'Copy post text') && has(b, 'I posted it'));
 
 // 2. the posted reel lined up as today's trial
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(2000); await page.evaluate(() => { const x = document.querySelector('#reel-page .pdet'); if (x) x.scrollIntoView(); }); await shot('2-trial-page');
 b = await btns('#reel-page .btn'); if (process.env.READY_DEBUG) console.log(JSON.stringify(b), await page.evaluate(() => typeof TRIALJ));
-ok('trial reel page: the video is there', await page.locator('#reel-page video').count() >= 1);
+ok('trial reel page: ONE player, and the card with its buttons shown once', await page.locator('#reel-page video').count() === 1 && await page.locator('#reel-page .pdet').count() === 1);
 ok('trial reel page: Save video, Save cover, Copy post text and I posted the trial, all enabled', has(b, 'Save video') && has(b, 'Save cover') && has(b, 'Copy post text') && has(b, 'I posted the trial'));
 ok('trial reel page: the post text starts with the trial\u2019s fresh first line', /^Fresh words for strangers/.test((await page.textContent('#reel-page .pdet .cap').catch(() => '')).trim()));
 await page.locator('#reel-page .btn', { hasText: 'I posted the trial' }).click(); await page.waitForTimeout(600);

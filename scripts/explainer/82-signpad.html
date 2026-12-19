@@ -18,7 +18,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #hero{left:250px;top:370px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:20px;top:330px;width:500px;height:300px;border-radius:50%;pointer-events:none}
 #hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
-#hook b{color:#ef6c4a;font-weight:800}
+#hook b{color:#f0603a;font-weight:800}
 /* the page: a phone viewport card; the address bar stays, the content scrolls under it */
 #card{left:60px;top:200px;width:420px;height:440px;border-radius:32px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #seal{left:24px;top:64px;width:372px;height:212px;border-radius:22px;box-shadow:inset 0 0 0 3px #5fd3a0,0 0 18px rgba(95,211,160,.45);pointer-events:none}
 .btn{position:absolute;top:290px;height:48px;border-radius:24px;font-size:22px;font-weight:700;line-height:48px;text-align:center}
 #clr{left:30px;width:120px;color:#c9c8d6;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.35)}
-#cfm{left:210px;width:180px;color:#ffffff;background:linear-gradient(180deg,#d8684a,#b9553a);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
+#cfm{left:210px;width:180px;color:#ffffff;background:linear-gradient(180deg,#f0603a,#c8401f);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
 #cfm b{display:inline-block;width:22px;height:22px;border-radius:11px;background:#5fd3a0;margin-left:10px;vertical-align:-3px;position:relative}
 #cfm b:after{content:'';position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
 .ln{position:absolute;left:30px;height:9px;border-radius:5px;background:rgba(244,242,238,.08)}
@@ -50,13 +50,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
 .chip{z-index:22;height:46px;padding:0 18px;border-radius:23px;font-weight:800;font-size:28px;line-height:46px;white-space:nowrap}
 #chS{background:#262839;color:#f4f2ee;box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.6),0 10px 22px rgba(2,2,10,.5)}
-#chP{background:#b4553b;color:#ffffff;box-shadow:0 10px 22px rgba(2,2,10,.5)}
+#chP{background:#c8401f;color:#ffffff;box-shadow:0 10px 22px rgba(2,2,10,.5)}
 #chP s{text-decoration-thickness:3px}
 /* the code card: one line */
 #code{z-index:12;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:21px;line-height:56px;color:#d9d8e3;white-space:pre}
-.se{color:#ffb39e}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
+.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 #ship{z-index:11;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1.5px 0 rgba(244,242,238,.16),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55);color:#f4f2ee;font-size:21px;font-weight:700;line-height:60px;white-space:nowrap}
 #ship i{position:absolute;left:20px;top:21px;width:18px;height:18px;border-radius:5px;background:#8a8aa0;box-shadow:inset 0 -6px 0 rgba(16,17,29,.35)}
 #ship span{position:absolute;left:52px}
@@ -81,7 +81,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       <div id="title" class="a">Sign for parcel A27</div><div id="sub" class="a"></div>
       <div id="pad" class="a" data-hero="1">
         <div id="plab" class="a">Sign here</div><div id="xm" class="a">×</div><div id="base" class="a"></div>
-        <svg viewBox="0 0 360 200"><path id="ink" d="M62 150 C74 118 88 70 100 56 C108 82 116 120 124 150 C110 136 92 124 80 122 C100 116 118 114 134 116 C140 110 150 98 156 94 C158 108 172 124 164 140 C158 150 144 148 142 140 C156 148 176 136 186 108 C192 80 200 52 196 50 C188 50 182 110 180 150 C188 128 204 116 214 122 C222 128 218 146 226 150 C236 146 240 126 258 120 C246 116 232 136 240 148 C250 156 262 136 268 122 C266 136 270 150 286 146 C302 142 318 132 336 126" fill="none" stroke="#d9573a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 360 200"><path id="ink" d="M62 150 C74 118 88 70 100 56 C108 82 116 120 124 150 C110 136 92 124 80 122 C100 116 118 114 134 116 C140 110 150 98 156 94 C158 108 172 124 164 140 C158 150 144 148 142 140 C156 148 176 136 186 108 C192 80 200 52 196 50 C188 50 182 110 180 150 C188 128 204 116 214 122 C222 128 218 146 226 150 C236 146 240 126 258 120 C246 116 232 136 240 148 C250 156 262 136 268 122 C266 136 270 150 286 146 C302 142 318 132 336 126" fill="none" stroke="#f0603a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <path id="ulin" d="M60 172 L330 172" fill="none" stroke="#5fd3a0" stroke-width="4" stroke-linecap="round"/>
           <circle id="rag" r="3.2" fill="#b84a30"/></svg>
         <div id="spec" class="a"></div>
@@ -3010,12 +3010,12 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 82 (storyboard v2): the signature pad owns the spot; the finger, the scroll rail, the code and the seal act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, cl = KM.cl, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
-  var TEXT = "You sign for your parcel, and the page scrolls away. You get just one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.";
+  var TEXT = "You sign for your parcel, and the page scrolls away. You get one tiny tick of ink, that's it. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, the page stays put.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
-  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '217,87,58', PAPER = '#f4f2ee';
+  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
   var st = $('st'), V, A = {}, DUR = 21.3, L = 0, TICK = 18;
   var CX = 60, CY = 200, IY = 50, PX0 = 30, PY0 = 70;   // card, inner offset, pad offset (css px)
   var ink = $('ink');
@@ -3048,7 +3048,7 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .795, keys: [key('scrolls', 1, A.scrolls, '#ff8a66'), key('tick', 1, A.tick, '#ff8a66'), key('scroll', 1, A.scroll, '#ff8a66'), key('none', 1, A.none, MINT), key('stays', 1, A.stays, MINT)] });
+    PL.captions(st, cw, { y: .795, keys: [key('scrolls', 1, A.scrolls, '#f0603a'), key('tick', 1, A.tick, '#f0603a'), key('scroll', 1, A.scroll, '#f0603a'), key('none', 1, A.none, MINT), key('stays', 1, A.stays, MINT)] });
     // ---- code that acts (K2): .pad lights the pad; none flies into the seal ----
     PT.lines([$('c0')]);
     PT.act($('c0'), { at: A.none - .05, target: $('sealK'), token: $('ctn'), effect: 'into', d: .35, stay: .6 });
@@ -3141,8 +3141,9 @@ if (typeof PL !== 'undefined') PL.install();
     $('clr').style.transform = 'translateY(' + (2 * pop(t, A.again - .05, .25)).toFixed(1) + 'px)';
     var sd = P(t, A.draw1 + .3, A.draw1 + .8); $('seal').style.boxShadow = 'inset 0 0 0 3px rgba(' + MINTR + ',' + (1 - .6 * sd).toFixed(3) + '),0 0 18px rgba(' + MINTR + ',' + (.45 * (1 - .7 * sd)).toFixed(3) + ')';
     var ck = P(t, A.cfm - .3, A.cfm), cp = pop(t, A.cfm, .3);
-    $('cfm').style.filter = 'saturate(' + mix(.45, 1, ck).toFixed(3) + ') brightness(' + mix(.66, 1, ck).toFixed(3) + ')';
+    $('cfm').style.filter = 'saturate(' + mix(.45, .74, ck).toFixed(3) + ') brightness(' + mix(.66, .9, ck).toFixed(3) + ')';
     $('cfm').style.transform = 'scale(' + (1 - .06 * cp).toFixed(3) + ')';
+    var rp = P(t, A.cfm, A.cfm + .7), rq = 1 - Math.pow(1 - rp, 3); $('cfm').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 46 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');   // a mint ripple from the press: the signature went through
     $('cfmK').style.display = t >= A.cfm + .1 ? 'inline-block' : 'none'; $('cfmT').textContent = t >= A.cfm + .1 ? 'Signed' : 'Confirm';
     // the finger and its trail
     var f = fingerAt(t, s), dt = $('dot');

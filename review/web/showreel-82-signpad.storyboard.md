@@ -153,7 +153,7 @@ Motion proof: the word "none" through the end of the clean signature, ~4.5 s (bo
 mint seal is drawn around the pad, the rail dims, then the finger draws "Asha" in one stroke with the page dead still, held on GRASP 3.
 FIX (6 items, most important first):
 1. Voice: cut to ~46 words and retime voice.at on the real voice (speeds 0.85-0.95, ~2.3 w/s): e.g. L1 "You sign for your parcel, and the page
-   scrolls away." (10), L3 "Your phone reads that as a scroll, not a pen." (10), L5 "Now your finger draws, and the page stays put." (9); L2 per
+   scrolls away." (10), L3 "Your phone reads that as a scroll, not a pen." (10), L5 "Now your finger draws, the page stays put." (9); L2 per
    fix 2. The GRASP 3 pause goes AFTER "put" (hold >= 0.8 s), never mid-line; DUR ~24.5-25 s, last word 1.2-1.5 s before the end -> Scriptwriter
 2. Fact: show the break where the source puts it. Either the Scout records a real phone test (a plain canvas pad, default touch-action) that shows
    a mid-stroke break and notes it here, or: frame 0 = two or three dead ticks (each <= 15 css) at the "x" and the page sliding; the 7.6 s retry =
@@ -175,10 +175,10 @@ CRITIC: board BUILD (proof pending; not a READY).
 ## Board v2 (builder, 19 Dec ~11:40 IST): critic fixes 1-6 taken
 1. Script, 50 words (time on the real voice; speeds .85-.95; GRASP 3 pause after "put"):
    L1 "You sign for your parcel, and the page scrolls away." (10)
-   L2 "You get one tiny tick of ink. Try again, same thing." (11)
+   L2 "You get one tiny tick of ink, that's it. Try again, same thing." (11)
    L3 "Your phone reads that as a scroll, not a pen." (10)   [breath before]
    L4 "One line on the pad fixes it: touch action, none." (10)
-   L5 "Now your finger draws, and the page stays put." (9)
+   L5 "Now your finger draws, the page stays put." (9)
    Planned at 0.3 / 4.2 / 8.6 / 12.2 / 16.4; DUR about 22.5 s; last word ~20.2 s, then the aha hold and end hold.
 2. Fact-true picture (MDN: the browser takes the touch as soon as it starts panning, pointercancel): the ink dies in its first few pixels.
    Frame 0 = ONE tiny vermilion tick (about 12 css) at the "x" with a ragged end, the dot already 70 css past it on the pad and moving, the page
