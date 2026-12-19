@@ -1569,6 +1569,7 @@
   function lookStatus(bd){ if (!bd) return null; var rx = bd.react, c = (bd.clips || [])[0] || null;
     if (!rx) return { k: 'pick', t: 'Pick a look: ' + (bd.options || []).map(function(o){ return o.id; }).join(', '), c: 'act', wait: true };
     if (rx.v === 'None') return { k: 'none', t: 'None of these: a new board is in progress', c: 'bad' };
+    if (/colou?r-study/.test(bd.reel || '')) return { k: 'picked', t: 'You picked ' + rx.v + '. It is now the house colour set for this channel', c: 'ok' };   // a colour pick has no draft of its own (19 Dec 2026)
     if (!c || String(rx.at || '') > String(c.at || '')) return { k: 'picked', t: 'You picked ' + rx.v + ((bd.options || []).some(function(o){ return o.video; }) ? '. The draft is next' : '. The 5 s clip is in progress'), c: 'ok' };   // sample videos (16 Dec 22:48 IST): the pick leads straight to the draft   // a pick made after the clip waits for a new clip
     if (!c.react) return { k: 'clip', t: '5 s clip in look ' + rx.v + ' is waiting on you', c: 'act', wait: true, clip: c.m };
     if (c.react.v === 'good') return { k: 'clip-good', t: 'Look ' + rx.v + ', clip Good. The draft is next', c: 'ok' };
@@ -1660,12 +1661,25 @@
   var ASKS = [];   // the open asks; declared HERE, before any code that draws Today (11 Dec 2026: a late declaration made waitBar throw on load and stopped the whole page script)
   var DREACT = {}, DRAFTS = {}, DLATEST = [];
   var LOOKS = {}, LLATEST = [], LCHANGE = {};   // look boards (16 Dec 2026): each reel's boards (newest first), the newest board of each reel, boards whose answer is being changed
+  // 19 Dec 2026 (client: "I picked the colour and it still asked me to pick it"): a pick or clip answer tapped on this phone counts at once,
+  // even while it waits in the phone outbox or before the server list catches up. It is kept here until the server returns the same answer (2 days at most).
+  var LSAID = (function(){ try { return JSON.parse(localStorage.getItem('studio-lsaid') || '{}') || {}; } catch (e) { return {}; } })();
+  function lsaidSave(){ try { localStorage.setItem('studio-lsaid', JSON.stringify(LSAID)); } catch (e) {} }
+  function lsaidPut(text){ var m = /^LOOK (\S+) #(\d+): (A|B|C|D|None)(?:(?::| \u2014) (.*))?$/.exec(text), c = m ? null : /^CLIP (\S+) #(\d+)\.(\d+): (Good|Not yet)(?:: (.*))?$/.exec(text), at = new Date().toISOString();
+    if (m) LSAID[m[1] + '#' + m[2]] = { v: m[3], note: (m[4] || '').trim() || null, at: at, local: 1 };
+    else if (c) LSAID[c[1] + '#' + c[2] + '.' + c[3]] = { v: c[4] === 'Good' ? 'good' : 'notyet', note: (c[5] || '').trim() || null, at: at, local: 1 };
+    lsaidSave(); return m ? m[1] + '#' + m[2] : c ? c[1] + '#' + c[2] + '.' + c[3] : null; }
+  function lookOverlay(list){ var cut = new Date(Date.now() - 2 * 864e5).toISOString(), dirty = false;
+    (list || []).forEach(function(bd){ var k = bd.reel + '#' + bd.n, mine = LSAID[k];
+      if (mine) { if (bd.react && (bd.react.v === mine.v || String(bd.react.at || '').replace(' ', 'T') > mine.at)) { delete LSAID[k]; dirty = true; } else bd.react = mine; }   // the server has it (or a newer answer): drop ours
+      (bd.clips || []).forEach(function(c){ var ck = k + '.' + c.m, mc = LSAID[ck]; if (!mc) return; if (c.react) { delete LSAID[ck]; dirty = true; } else c.react = mc; }); });
+    Object.keys(LSAID).forEach(function(k){ if (String(LSAID[k].at || '') < cut) { delete LSAID[k]; dirty = true; } }); if (dirty) lsaidSave(); return list; }
   function lookDone(bd){ return DLATEST.concat(DRAFTS[bd.reel] || []).some(function(d){ return d.reel === bd.reel && String(d.at || '') > String(bd.at || ''); }); }   // a draft after the board: the look step is over
   function reelInfo(name, at){ var r = jLast ? (jLast.reels || []).filter(function(x){ return x.name === name; })[0] : null, c = DATA && DATA.c ? DATA.c[name] || {} : {};
     return { posted: !!(ticks[name] || (r && r.state && r.state.k === 'posted')), day: (r && r.day) || c.postOn || '', today: jLast && jLast.today || istToday(), ageH: (Date.now() - Date.parse(at || 0)) / 36e5 }; }
   function lWaiting(){ return LLATEST.filter(function(bd){ var st = lookStatus(bd); return st && st.wait && !lookDone(bd) && waitOpen(reelInfo(bd.reel, bd.at)); }); }
   function lookYou(name){ return lWaiting().some(function(bd){ return bd.reel === name; }); }
-  function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = (j && j.boards) || []; if (typeof wfRender === 'function') wfRender(); }, function(){}); }
+  function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = lookOverlay((j && j.boards) || []); if (typeof wfRender === 'function') wfRender(); }, function(){}); }
   function lForRender(){ var sec = document.getElementById('l-for'); if (!sec) return; var l = document.getElementById('l-for-list'), inRows = {}; ((jLast && jLast.reels) || []).forEach(function(r){ inRows[r.name] = 1; });
     var w = lWaiting().filter(function(bd){ return !inRows[bd.reel]; });   // a reel with a row in the channel blocks shows its samples there (17 Dec 2026); this list keeps only reels not scheduled yet l.textContent = ''; sec.hidden = !w.length; document.getElementById('l-for-h').textContent = w.length > 1 ? 'Looks for you · ' + w.length : 'Looks for you';
     w.forEach(function(bd){ var st = lookStatus(bd), b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), o = (bd.options || []).filter(function(x){ return x.img; })[0]; b.type = 'button'; b.setAttribute('data-look', bd.reel);
@@ -2124,14 +2138,14 @@
     if (bad) { var a = el('a', null, 'Sign in'); a.href = '/login?next=' + encodeURIComponent(location.pathname + location.hash); x.appendChild(document.createTextNode(' ')); x.appendChild(a); }
     clearTimeout(x._t); x._t = setTimeout(function(){ x.className = 'taptoast'; }, bad ? 12000 : 3000); }
   function tapFail(btn, e){ btn.disabled = false; btn.textContent = e && e.signin ? 'Sign in, then tap again' : 'Try again'; }
-  function lookPost(k, text, btn, name){ btn.disabled = true;
+  function lookPost(k, text, btn, name){ btn.disabled = true; var lk = lsaidPut(text); lookOverlay(LOOKS[name]); lookOverlay(LLATEST); Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); if (lk) { rLook(name); if (typeof wfRender === 'function') wfRender(); }   // decided on screen at once
     return tapSend({ channel: k, text: text })
-      .then(function(){ Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); btn.textContent = 'Saved \u2713'; return rLookLoad(name, true).then(lLoadAll).catch(function(){}); }, function(e){ tapFail(btn, e); }); }
+      .then(function(){ Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); btn.textContent = 'Saved \u2713'; return rLookLoad(name, true).then(lLoadAll).catch(function(){}); }, function(e){ if (lk && LSAID[lk] && LSAID[lk].local) { delete LSAID[lk]; lsaidSave(); } tapFail(btn, e); }); }
   function rLook(name){ var b = document.getElementById('r-look'); if (!b || b.getAttribute('data-reel') !== name) return;
     var list = LOOKS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
     var bd = list[0], k = bd.ch || b.getAttribute('data-ch'), st = lookStatus(bd), done = lookDone(bd), host = b, rx = bd.react, key = name + '#' + bd.n; b.hidden = false; b.textContent = '';
     if (done) { var fold = el('details', 'lkdone'); fold.appendChild(el('summary', 'lbl', 'Look board #' + bd.n + (rx && rx.v !== 'None' ? ' · you picked ' + rx.v : ''))); b.appendChild(fold); host = fold; }
-    else { host.appendChild(el('h2', 'lbl', 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
+    else { host.appendChild(el('h2', 'lbl', rx && !LCHANGE[key] ? (rx.v === 'None' ? 'Look board #' + bd.n + ' · none of these' : 'Look board #' + bd.n + ' · you picked ' + rx.v) : 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
     host.appendChild(el('p', 'mute', ((bd.moments || []).length ? 'The same moments in each look: ' + bd.moments.join(' · ') + '. ' : 'The same moments in each look. ') + 'Judge the colour and the look only; sound is the studio’s job. ' + ((bd.options || []).some(function(o){ return o.video; }) ? 'Each sample plays silent.' : 'Tap a picture to see it full size.')));
     var canPick = !done && (!rx || LCHANGE[key]), sel = '', grid = el('div', 'lkgrid' + ((bd.options || []).some(function(o){ return o.video && ((o.palette || []).length || o.img || o.why); }) ? ' pairs' : '')), ta = document.createElement('textarea'), send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'), btns = [];
     send.type = 'button'; ta.hidden = send.hidden = true; ta.rows = 2; ta.maxLength = 600;
@@ -2177,7 +2191,7 @@
         row.appendChild(gb); row.appendChild(nyb); cs.appendChild(row); cs.appendChild(nt); cs.appendChild(ns); } }
     if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ ul.appendChild(el('li', null, 'Board #' + o.n + (o.react ? (o.react.v === 'None' ? ' · none of these' : ' · you picked ' + o.react.v) : ' · replaced'))); }); host.appendChild(ul); } }
   function rLookLoad(name, force){ return fetch('/api/looks?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
-    .then(function(j){ LOOKS[name] = (j && j.boards) || []; if (sec === 'reel' && reelName === name && (force || !rBusy())) rLook(name); }, function(){}); }
+    .then(function(j){ LOOKS[name] = lookOverlay((j && j.boards) || []); if (sec === 'reel' && reelName === name && (force || !rBusy())) rLook(name); }, function(){}); }
   // ---- the draft video on a reel's page (owner chat, 11 Dec 2026): the full-size 1080x1920 draft with the real voice and sound, 10 seconds on the phone, then Good or Not yet + a short note.
   // Each tap is a Feedback item "DRAFT <name> #<n>: Good" / "DRAFT <name> #<n>: Not yet: <note>"; the builder waits for it, the reviewer scores every note (design/draft-check.md, studio-draft-check skill).
   function finalOf(name){ var sr = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; if (!sr || !(sr.video || sr.play)) return null;
