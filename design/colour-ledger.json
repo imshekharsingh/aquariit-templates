@@ -98,6 +98,14 @@
    "ground": "#e0dbd1",
    "date": "2026-12-19",
    "house": "c3-daylight-stone"
+  },
+  {
+   "scene": "c3-parking-signs.html",
+   "set": "own: house look c3-daylight-stone (PC.use set object)",
+   "hero": "#3a332d",
+   "ground": "#e0dbd1",
+   "date": "2026-12-20",
+   "house": "c3-daylight-stone"
   }
  ]
 }

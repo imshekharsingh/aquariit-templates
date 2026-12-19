@@ -6684,5 +6684,53 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-c3-parking-signs": {
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-20",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Parked, read every sign, still got a ticket? 🅿️ Turns out one sign can say it all.\n\nStacked parking signs make you solve a puzzle on the kerb. A week grid does it at a glance: days across, hours down, green means park, red means don't. Los Angeles put up 100 grid signs like this in a 2015 pilot.\n\nSources: NPR, \"How Do You Like Los Angeles' New Parking Signs?\" (6 Apr 2015); LAist, \"Simple parking signs going up\" (Apr 2015). The street and the signs are a drawn example.\n\nWould a grid sign have saved you a ticket? One word: yes or no 👇 Send this to the friend who always parks under five signs.",
+  "about": "You parked under a pole of four stacked parking signs and still got a ticket; one week-grid sign (days across, hours down, green park, red don't) says it all at a glance. Los Angeles tested 100 grid signs in a 2015 pilot (NPR, LAist).",
+  "concept": "Street level: your car at the kerb with a ticket under the wiper beside a pole of four stacked signs and a street clock (TUE 9:10); the signs stack and a light pen draws one grid sign in their place; days and hours light, teal and vermilion cells fill, NOW flies from the clock and lands in red; a Los Angeles 2015 pilot pill drops in; the car rolls away",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "You parked. Still got a",
+    "ticket."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#everydaydesign",
+   "#parking",
+   "#signdesign",
+   "#urbandesign",
+   "#turnsout"
+  ],
+  "keywords": [
+   "parking sign design",
+   "confusing parking signs",
+   "parking ticket",
+   "parking sign grid",
+   "street sign design",
+   "everyday design hidden detail"
+  ],
+  "palette": "black",
+  "refs": [
+   "house look c3-daylight-stone (lift buttons, glass door, fuel arrow)"
+  ],
+  "style": {
+   "hookType": "claim",
+   "lengthS": 22.0,
+   "wordsPerS": 2.0,
+   "shotChanges": 0,
+   "look": "light",
+   "hero": "a pole of four stacked parking signs, then one week-grid parking sign in the same spot",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
