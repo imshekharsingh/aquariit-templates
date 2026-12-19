@@ -10,11 +10,12 @@ name: Trial reel (daily)
 run-name: "Trial reel · ${{ inputs.mode || 'post' }} ${{ inputs.reel }}"
 on:
   schedule:
-    - cron: '30 13 * * *'   # 19:00 IST
+    - cron: '30 13 * * *'   # 19:00 IST: post today's trial
+    - cron: '0 4 * * *'     # 09:30 IST: prepare (videos of today's and the next 2 days' trials back in the store, so they play in the app)
   workflow_dispatch:
     inputs:
       mode:
-        description: "post (today's trial), list (candidates only) or check (token can publish; posts nothing)"
+        description: "post (today's trial), list (candidates only), prepare (videos of the next 3 days back in the store) or check (token can publish; posts nothing)"
         default: list
         type: string
       reel:
@@ -38,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode || 'post' }}
+      MODE: ${{ inputs.mode || (github.event.schedule == '0 4 * * *' && 'prepare') || 'post' }}
       BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
       BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
     steps:
@@ -51,6 +52,20 @@ jobs:
       - name: Candidates
         if: env.MODE == 'list'
         run: node scripts/trial-pick.mjs --list
+      - name: Prepare the next trials' videos
+        if: env.MODE == 'prepare'
+        env:
+          T1: ${{ secrets.INSTAGRAM_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci --silent; mkdir -p out/trial
+          node scripts/trial-pick.mjs --ahead 2 | grep '^AHEAD ' | while read -r _ REEL IGID DAY; do
+            if bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/have.mp4" >/dev/null 2>&1 && [ -s out/trial/have.mp4 ]; then echo "VIDEO: $REEL already in the store"; continue; fi
+            if bash scripts/keep-winners.sh restore "$REEL"; then continue; fi
+            if [ "$IGID" != "-" ] && INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --id "$IGID" --save "out/trial/$REEL.mp4" && [ -s "out/trial/$REEL.mp4" ]; then
+              bash scripts/r2.sh put "out/trial/$REEL.mp4" "v/$REEL.mp4" >/dev/null && echo "VIDEO: restored $REEL (id $IGID)"; else echo "::warning::could not fetch $REEL back"; fi
+          done
       - name: Token check
         if: env.MODE == 'check'
         env:
@@ -69,6 +84,7 @@ jobs:
         env:
           REEL: ${{ steps.pick.outputs.reel }}
           DAY: ${{ steps.pick.outputs.posted_day }}
+          IGID: ${{ steps.pick.outputs.ig_id }}
           T1: ${{ secrets.INSTAGRAM_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -79,6 +95,8 @@ jobs:
           fail(){ node scripts/trial-pick.mjs --fail "$1"; exit 1; }
           if bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/have.mp4" >/dev/null 2>&1 && [ -s out/trial/have.mp4 ]; then echo "VIDEO: v/$REEL.mp4 is in the store"; exit 0; fi
           if bash scripts/keep-winners.sh restore "$REEL"; then exit 0; fi
+          if [ -n "$IGID" ] && INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --id "$IGID" --save "out/trial/$REEL.mp4" && [ -s "out/trial/$REEL.mp4" ]; then
+            bash scripts/r2.sh put "out/trial/$REEL.mp4" "v/$REEL.mp4" >/dev/null || fail "The video could not be put back in the store."; echo "VIDEO: restored v/$REEL.mp4 from Instagram's copy (id $IGID)"; exit 0; fi
           [ -n "$DAY" ] || fail "The video of this reel has expired and its first post day is unknown, so it could not be fetched back."
           MATCH=$(node -e 'const c=require("./templates/showreels/captions.json")[process.argv[1]]||{};process.stdout.write(String(c.caption||"").split("\n")[0].slice(0,40))' "$REEL")
           INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --find "$DAY" --match "$MATCH" --save "out/trial/$REEL.mp4" || fail "The video of this reel has expired and Instagram's copy could not be fetched back."
