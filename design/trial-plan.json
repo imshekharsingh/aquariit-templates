@@ -1,0 +1,16 @@
+{
+  "note": "Daily trial reel (client, 19 Dec 2026: 'we start today, schedule it and put a section in the app'). One web reel a day goes out as an Instagram TRIAL reel: shown to non-followers first, not on the grid, so it tests new reach without touching the main 14:00 post. Run by .github/workflows/trial-daily.yml at 19:00 IST (scripts/trial-pick.mjs picks, scripts/ig-publish.mjs posts with TRIAL). The morning audit keeps 'queue' at least 3 days ahead with a FRESH first line per entry (Instagram limits reach of content already shared, so a trial of an old reel needs new opening words). A day with no queue entry still posts: the best web reel by views that is old enough and not trialled lately, with its own caption. 'history' lists trials posted by hand before the slot existed. Shown in the app on Today > Trial reel (/api/trial).",
+  "channel": "web",
+  "clock": "19:00",
+  "graduation": "MANUAL",
+  "minAgeDays": 14,
+  "repeatAfterDays": 45,
+  "kinds": {
+    "winner": "A past reel that did well, reposted to strangers with a fresh first line",
+    "hook": "A recent reel with a different opening line, to learn which first words pull strangers in"
+  },
+  "queue": [],
+  "history": [
+    { "day": "2026-12-18", "reel": "showreel-19-numbers", "kind": "winner", "by": "hand", "first_line": "", "why": "The 31 Oct number-wiggle reel, the client's first trial: 2,888 at ~9 h, skip 41 %" }
+  ]
+}
