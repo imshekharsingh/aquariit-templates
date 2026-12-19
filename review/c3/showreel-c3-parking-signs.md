@@ -55,17 +55,22 @@ FIX (5 items): 1. turn 7.30-7.90 readable sign flight behind an opaque plate -> 
 CRITIC: NOT READY: client motion note fails (only 9.7-14.6 s reads as new motion), see-through signs on the hero 7.48-7.75 (L7), hook touches sign 1 at 0.0-1.5 (L9)
 HAND-OFF (critic -> producer, 19 Dec 2026): e5006c27 NOT READY at 41/50; the client will most likely react to the turn (7.3-7.9 s) and the near-still end (18.6-21.85 s); the motion is better only in the grid build and NOW landing.
 
-LOCAL DRAFT: PASS 58313782 voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T17:58Z, 154 s)
+LOCAL DRAFT: PASS cc56d4ff voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T18:11Z, 197 s)
+CLIENT NOTES: 1 of 1 hold (draft #1 motion note, scored on 58313782: PASS, weak spots 7.45-7.85 and 8.0-9.7)
+DRAFT REVIEW (critic, 19 Dec 2026, local 58313782, sheet review/c3/showreel-c3-parking-signs.grade-4.md): GRADE: STORY 9, LOOK 7, MOTION 7, SOUND 9, CLARITY 8 = 40/50 (t 7.45-7.85, 8.0-9.7, 1.3-2.8, 17.0-21.85; vs its card); PREMIUM animation 7 / cleanliness 6 / premium 7 /10; REF PATTERNS: 3 of 3 on screen; LOCKED: 4 of 4 hold
+FIX (5 items): 1. turn 7.40-7.90 opaque signs fly up into their rows, no ghost in the plate -> Motion designer; 2. empty cells in ink 3:1+ so the plate never reads blank 8.0-9.7 -> Motion designer; 3. "ticket." clear of sign 1 1.3-2.8, pilot sign 2 off the plate corner, NOW ring inside one cell -> Motion designer; 4. road shadows soft car-length with a swish, not a blotch -> Motion designer, Sound designer; 5. tail to last word +1.2-1.5 s with one small act, effects at most 3 a second at 0.83-1.37 and 15.05-15.81 -> Scriptwriter, Sound designer
+CRITIC: NOT READY: see-through signs on the hero at the turn 7.50-7.80 (L7), blank plate 8.0-9.7 (M6); 40/50 with no layer under 7, so by the sheet it may go to the app as draft #2 with this grade
+HAND-OFF (critic -> producer, 19 Dec 2026): 58313782 at 40/50 NOT READY for the finish render; motion is clearly more than draft #1 at phone speed, but the client will most likely react to the turn (7.45-7.85 s) and the blank plate (8.0-9.7 s).
 
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 82 px at 1080 wide, 2.6x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.07
-- LAB ticks: 0.27 high-band ticks a second against 4.63 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +32 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -10.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.7 dB, mostly the voice)
+- LAB still gap: longest stretch with no new action in the picture 1.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.08
+- LAB ticks: 0.27 high-band ticks a second against 4.54 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +38 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -10.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.7 dB, mostly the voice)
 - LAB effects against voice: -11.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 180 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +32 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +38 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
