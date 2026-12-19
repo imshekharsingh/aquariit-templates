@@ -1311,8 +1311,11 @@
     var get = function(){ return fetch(info, { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); };
     get().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 1500); }).then(get); }).catch(function(){ return {}; }).then(function(j){
       var m = Object.assign({}, j, meta);
+      var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
+      if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
+      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 goes to non-followers ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below'), cap);
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; if (pn) pn.disabled = false;
-        TITLES[s.name] = firstLine(m.caption); nm.textContent = TITLES[s.name]; }
+        TITLES[s.name] = firstLine(orig || m.caption); nm.textContent = TITLES[s.name]; }
       else { cap.textContent = 'No post text for this reel yet.'; }
       if (!compact && Array.isArray(m.sources) && m.sources.length) sources(src, m.sources); });
     var jr = jLast ? (jLast.reels || []).filter(function(y){ return y.name === s.name; })[0] : null, pn = null;
@@ -1939,8 +1942,13 @@
     t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
     var st = r.state === 'posted' ? ['good', 'Trial posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Goes to non-followers at ' + clock + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
     b.appendChild(el('div', 'dstat ' + st[0], st[1]));
-    if (r.reel) b.appendChild(el('div', 'wx', 'Tap to see the video, cover and post text'));
-    var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+    if (r.reel) b.appendChild(el('div', 'wx', 'Tap to open the reel: video, cover, post text'));
+    // the same reel page as every finished reel (client 19 Dec 2026: "don't treat trial reel as any different"): video, Save video, Save cover, Copy post text
+    var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; var has = DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === r.reel && x.video; });
+      if (has) { openReel(r.reel); return; } if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+  // the trial that a reel page is showing for (today or lined up): its post text gets the trial's first line
+  function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state !== 'failed'; })[0]; if (r) return r;
+    return (j.queue || []).filter(function(x){ return x.reel === name && x.day >= t; })[0] || null; }
   // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
   function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
     box.appendChild(trialVideo(r.reel));
