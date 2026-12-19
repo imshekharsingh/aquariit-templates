@@ -1,0 +1,71 @@
+{
+ "reel": "showreel-colour-study-c3",
+ "ch": "c3",
+ "tag": "sample-B",
+ "kind": "video",
+ "src": "sample-B.mp4",
+ "src_sha": "fdc6a87c818d772688686958470268bdead128547dfd863f20c1d5e00bb7f723",
+ "dur": 5,
+ "dir": "/mnt/project-files/fullsize/showreel-colour-study-c3/sample-B",
+ "sheet": "review/c3/showreel-colour-study-c3.fullsize-sample-B.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.8,
+   "file": "t000.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.6,
+   "file": "t002.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.6,
+   "file": "t004.60.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T07:01:03.804Z",
+ "notes": {
+  "feel": "same 5 s moment in palette B; calm, one hero spot (0.8, 2.6, 4.6 s)",
+  "clutter": "hero object + one panel + caption only (all frames)",
+  "colour": "palette B as on its card; checked hero separation and caption key contrast (2.6, 4.6 s)",
+  "side": "Receipts label overlaps the folder at 2.6 s and the needle crosses the arrow in every option (proof layout, same in all; colour is what is compared)"
+ },
+ "verdict": "send",
+ "spend": "~$3 of $8",
+ "noted": "2026-12-19T07:01:30.509Z"
+}
