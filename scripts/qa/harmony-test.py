@@ -65,6 +65,10 @@ except Exception: brd = None
 if brd is not None: st, msg, d = h.check_stills([brd], BUR); ok("the client's board C passes H5 with look c3-burgundy", 'H5' not in failed(d), msg[:120])
 try: h.h5_range('my-reel'); ok('an unlisted look is refused', False)
 except ValueError: ok('an unlisted look is refused', True)
+# 19 Dec 2026 colour study: a house look with a set caps H2 at its own hero chroma (vermilion C .186 -> .195), no look keeps 0.15
+ok('a house look caps H2 at its hero colour', abs(h.h2_cap('web-ink-vermilion') - .195) < .003 and h.h2_cap(None) == .15 and h.h2_cap('c3-burgundy') == .15)
+vm = np.zeros((480, 270, 3), np.uint8); vm[:] = (16, 17, 29); vm[200:260, 60:210] = (240, 96, 58)   # 7 % full vermilion on ink
+ok('full vermilion passes H2 in its house look and fails without it', h.judge([h.measure(vm, [], None, 540, h.h2_cap('web-ink-vermilion'))], 'web-ink-vermilion')[2]['ok']['H2'] and not h.judge([h.measure(vm, [])])[2]['ok']['H2'])
 ok('a look name is not read as a palette hue', h.palette_hues({'look': 'c3-burgundy', 'lead': '#f7c873'}) == h.palette_hues({'lead': '#f7c873'}))
 
 print(f'HARMONY TEST: {bad} failed' if bad else 'HARMONY TEST: all passed'); sys.exit(1 if bad else 0)
