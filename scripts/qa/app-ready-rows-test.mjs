@@ -49,8 +49,8 @@ const btns = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].fil
 const has = (list, t) => list.some((b) => b.t === t && !b.off);
 
 // 1. the main reel, ready to post
-const row = await page.textContent(`.wfrow[data-reel="${MAIN}"]`).catch(() => '');
-ok('Today: the ready reel row says "Posts 14:00", never "Posted"', /Posts 14:00/.test(row) && !/Posted/.test(row));
+const row = await page.textContent(`#wf-blocks .rc[data-reel="${MAIN}"]`).catch(() => '');
+ok('Today: the ready reel card says "Ready \u00b7 posts <day> 14:00", never "Posted"', /Ready/.test(row) && /14:00/.test(row) && !/Posted/.test(row));
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, MAIN); await page.waitForTimeout(2000); await shot('1-main');
 let b = await btns('#reel-page .btn');
 ok('main reel page: ONE clean player, the video shown once (client 19 Dec: "2 instances of same video")', await page.locator('#reel-page video').count() === 1);
@@ -67,7 +67,7 @@ ok('I posted the trial records the hand post', posts.includes('/api/trial/hand')
 
 // 3. tomorrow's trial whose reel is not in the list: the pack under the row
 await page.goto('https://app.test/'); await page.waitForTimeout(2500);
-const later = page.locator('.wfrow', { hasText: 'Trial reel' }).filter({ hasText: 'Older first line' });
+const later = page.locator('#wf-blocks .rc-trial .rcb').filter({ hasText: 'Older first line' });
 if (await later.count()) { await later.first().scrollIntoViewIfNeeded(); await later.first().click(); await page.waitForTimeout(800); }
 b = await btns('.tpack .btn'); await shot('3-trial-pack');
 ok('trial pack (reel not in the list): the video is there', await page.locator('.tpack video').count() >= 1);

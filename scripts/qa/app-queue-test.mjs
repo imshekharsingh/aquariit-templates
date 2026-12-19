@@ -41,7 +41,7 @@ ok('a plain message is not a reaction', !sr['showreel-tech-z']);
 const today = html.slice(html.indexOf('<section class="pg" id="s-today"'), html.indexOf('<section class="pg" id="s-reel"'));
 const at = (id) => today.indexOf(`id="${id}"`);
 ok('Today: questions, Post now, Coming up, Done, then Studio', at('needs') > 0 && at('needs') < at('t-post') && at('t-post') < at('t-next') && at('t-next') < at('t-done') && at('t-done') < at('studio'));
-ok('Done and Studio are collapsed by default; Coming up hidden until it has reels', /<details class="tsec tfold" id="t-done" hidden>/.test(today) && /<details class="tfold studio" id="studio">/.test(today) && /id="t-next" hidden/.test(today));
+ok('Done and Studio are collapsed by default; Coming up hidden until it has reels', /<details class="tsec tfold" id="t-done" hidden>/.test(today) && /<details class="tfold studio" id="studio">/.test(today) && /id="t-next" data-dup="1" hidden/.test(today));
 ok('Stills to check lives inside Studio', at('stills') > at('studio'));
 ok('a reel page has Previous / Next and the stills block', /function rNav\(/.test(html) && /function rStills\(/.test(html) && /box\.appendChild\(rNav\(name\)\)/.test(html));
 ok('stills carry no buttons any more (16 Dec 2026: the client reacts on the look board and the draft); no stills gate', !/'STILLS ' \+ name \+ ': Looks good/.test(html) && /You react on the look board and the draft above/.test(html) && /function stPending\(\)\{ return \[\]; \}/.test(html) && !/\/api\/stills\/approve/.test(html));

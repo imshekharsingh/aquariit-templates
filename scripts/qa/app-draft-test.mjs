@@ -31,7 +31,7 @@ ok('graded below 8: Sent back, draft #n+1 in progress, with the reason and "draf
 ok('an old grade with no status is Waiting for you; an ungraded draft is not', draftStatus(gd(1, { score: '60/78', verdict: 'v' }), 1, null).k === 'waiting' && draftStatus(gd(1, null), 1, null).k === 'grading');
 ok('an older draft is Replaced by draft #n, whatever its grade or tap', draftStatus(gd(1, { gut: '9/10', status: 'waiting' }), 3, { v: 'good' }).t === 'Replaced by draft #3');
 ok('the client tap shows as Good / Not yet on the newest draft', draftStatus(gd(2, { status: 'sent-back' }), 2, { v: 'good' }).t === 'Good' && draftStatus(gd(2, { status: 'waiting' }), 2, { v: 'notyet' }).t === 'Not yet');
-ok('the page shows the status under the video, and on the Today Draft step', /var ds = draftStatus\(d, d\.n/.test(html) && /el\('div', 'dstat ' \+ d\.status\.k/.test(html));
+ok('the page shows the status under the video; the Today card says "Draft #n waiting for you" (19 Dec 2026 cards)', /var ds = draftStatus\(d, d\.n/.test(html) && /'Draft #' \+ dr\.n \+ ' waiting for you'/.test(html));
 ok('a sent-back draft is not in the "needs you" list', /st\.k === 'waiting' \|\| st\.k === 'grading'/.test(html));
 
 // "WAITING ON YOU" (12 Dec 2026, client: "I should know from the workflow itself, without tapping in"): the bar at the top of Today, the highlighted Draft step, plain words on every row
@@ -39,7 +39,7 @@ ok('an ungraded draft reads "Being graded by owner chat", never blank', draftSta
 ok('a draft graded 8+ and not tapped is "Waiting on you"; Good / Not yet come from the client tap', draftStatus(gd(4, { gut: '8/10', status: 'waiting' }), 4, null).t === 'Waiting on you' && draftStatus(gd(4, { status: 'waiting' }), 4, { v: 'good' }).t === 'Good');
 ok('the Today top has the Waiting on you bar with its empty line, above the lede', /id="wait-bar"/.test(html) && html.indexOf('id="wait-bar"') < html.indexOf('id="t-sub"') && /Nothing waiting on you/.test(html) && /function waitBar\(/.test(html) && /wfRender\(\)\{ waitBar\(\)/.test(html.replace(/function wfRender\(\)\{/, 'wfRender(){')));
 ok('the bar lists waiting and ungraded drafts (16 Dec 2026), one tap opens the reel', /st && \(st\.k === 'waiting' \|\| st\.k === 'grading'\)/.test(html) && /b\.addEventListener\('click', function\(\)\{ openReel\(d\.reel\)/.test(html));
-ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && !fin && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
+ok('a reel waiting on the client gets ONE action button and a highlighted card; others get none (19 Dec 2026 cards)', /act: 'Watch the draft'/.test(html) && /if \(o\.st\.act\)/.test(html) && /\.rc\.rc-you\{/.test(html));
 ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
 // WAITING ON YOU, stale rows (client 17 Dec 2026): only active reels, newest open step, readable names
@@ -114,7 +114,7 @@ ok('no redraw while any video plays or is full screen', /function mediaBusy\(\)/
   ok('Today has the Studio app card (bugs, go-aheads, plan); a go-ahead opens it', /id="appst"/.test(html) && /function appStLoad\(/.test(html) && /'needs-you': 'Needs your go-ahead'/.test(html) && /if \(need\) sec\.open = true/.test(html)); }
 // 18 Dec 2026 (client: "Is it still draft or final render now?"): a render newer than the newest draft is the FINAL: the page leads with it, drafts fold below, no draft asks
 ok('final: finalOf compares the render time with the newest draft; the page shows "Final video · posts <day>, <time> IST" and folds the drafts', /function finalOf\(name\)/.test(html) && /t >= Date\.parse\(d\.at/.test(html) && /'Final video'/.test(html) && /'Drafts before the final \('/.test(html) && /function rFinalSync\(/.test(html));
-ok('final: the reel row says Final and the waiting lists drop that draft', /if \(fin\) b\.appendChild\(el\('div', 'dstat good'/.test(html) && /&& !finalOf\(d\.reel\) && waitOpen/.test(html));
+ok('final: the card says "Ready to post at <time>" and the waiting lists drop that draft', /if \(o\.fin\) return/.test(html) && /'Ready to post at ' \+ sl/.test(html) && /&& !finalOf\(d\.reel\) && waitOpen/.test(html));
 // 18 Dec 2026 (client: "many times when I tap something it says Try again"): taps retry, queue on the phone, never double, and say Saved
 ok('taps: 3 tries, then the phone outbox (sent on resume / online / every minute), signed-out says so with Sign in, every tap ends with a Saved note', /function tapSend\(body\)/.test(html) && /\+\+tries < 3/.test(html) && /OUTBOX\.push/.test(html) && /window\.addEventListener\('online', obFlush\)/.test(html) && /'Saved \\u2713'/.test(html) && /e\.signin = true/.test(html));
 ok('taps: draft Good / Not yet, the checklist, look picks and Message Claude all go through tapSend; a render error after saving never shows Try again', (html.match(/tapSend\(\{/g) || []).length >= 4 && !/fetch\('\/api\/feedback', \{ method: 'POST'[^\n]*body: JSON\.stringify\(\{ channel: k, text: text \}\)/.test(html));

@@ -18,11 +18,11 @@ ok('Feedback texts: a pick, a pick with a note (one line), none with a note, cli
   && lookText('showreel-x-y', 2, 'None', 'all too dark') === 'LOOK showreel-x-y #2: None: all too dark' && clipText('showreel-x-y', 2, 1, 'good') === 'CLIP showreel-x-y #2.1: Good' && clipText('showreel-x-y', 2, 3, 'notyet', 'slower') === 'CLIP showreel-x-y #2.3: Not yet: slower');
 ok('page: the look block sits above the draft block, with pick buttons, None of these, and the silent clip', html.indexOf("lkb.id = 'r-look'") > 0 && html.indexOf("lkb.id = 'r-look'") < html.indexOf("drb.id = 'r-draft'") && /function rLook\(/.test(html) && /'Pick ' \+ o\.id/.test(html) && /'None of these'/.test(html) && /v\.muted = true/.test(html));
 ok('page: the safe look and the studio pick are labelled; a picture opens full size', /'Current look'/.test(html) && /'Studio(\\u2019|\u2019)s pick'/.test(html) && /a\.target = '_blank'/.test(html));
-ok('Today: Looks for you sits above Drafts for you; the wait bar and the Look step count waiting boards', html.indexOf('id="l-for"') > html.indexOf('id="wf-blocks"') && html.indexOf('id="l-for"') < html.indexOf('id="d-for"') && /lw = lWaiting\(\)/.test(html) && /x\.k === 'look' && lyou/.test(html));
+ok('Today: the wait bar counts waiting boards; a reel card with a waiting board says "Pick a look" with one button (19 Dec 2026 cards)', /lw = lWaiting\(\)/.test(html) && /act: 'Pick a look'/.test(html) && /act: 'Watch the clip'/.test(html));
 { const { pocKind } = new Function(html.slice(a, b) + '; return { pocKind };')();
   ok('Tools we tried: status words map to Adopted / In part / Not adopted / Blocked', pocKind('adopted') === 'yes' && pocKind('adopted in part') === 'part' && pocKind('not pursued (paid)') === 'no' && pocKind('blocked: needs an install') === 'blocked');
   ok('Tools we tried: the panel reads /api/pocs from design/tool-pocs.json', /id="pocs"/.test(html) && /fetch\('\/api\/pocs'/.test(html) && /design\/tool-pocs\.json/.test(readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8'))); }
-ok('one track: a reel row shows its samples state above the draft line; Looks for you keeps only reels without a row', /'Samples: ' \+ lst\.t/.test(html) && /'Draft: being built in look '/.test(html) && /return !inRows\[bd\.reel\]/.test(html));
+ok('one track: the card status follows the look board (pick, clip, then building the draft)', /look: lb && !lookDone\(lb\) \? lookStatus\(lb\) : null/.test(html) && /'Building the draft'/.test(html));
 ok('phone: pick buttons are 48 px tall', /\.lkopt \.btn,\.lknone\{[^}]*min-height:48px/.test(html));
 ok('the notification switch is listed', /\['look', 'A look board or 5 s clip/.test(html));
 
