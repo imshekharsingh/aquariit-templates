@@ -17,8 +17,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:370px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:20px;top:330px;width:500px;height:300px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:92px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:40px;line-height:46px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
-#hook b{color:#ffffff;font-weight:800;background:#c8401f;border-radius:10px;padding:0 10px}
+#hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook b{color:#ef6c4a;font-weight:800}
 /* the page: a phone viewport card; the address bar stays, the content scrolls under it */
 #card{left:60px;top:200px;width:420px;height:440px;border-radius:32px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
@@ -29,8 +29,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #inner{left:0;top:50px;width:420px;height:700px}
 #title{left:30px;top:14px;font-size:22px;font-weight:700;color:#f4f2ee;white-space:nowrap}
 #sub{left:30px;top:44px;width:150px;height:8px;border-radius:4px;background:rgba(244,242,238,.10)}
-#pad{left:30px;top:70px;width:360px;height:200px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#f4f2ee 60%,#e9e7e2);
-  box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 4px rgba(16,17,29,.08),0 14px 26px rgba(2,2,10,.5),0 3px 6px rgba(2,2,10,.35)}
+#pad{left:30px;top:70px;width:360px;height:200px;border-radius:18px;background:linear-gradient(180deg,#a9a8b2,#a2a1ac 60%,#9a99a5);
+  box-shadow:inset 0 1.5px 0 #dedde4,inset 0 -2px 4px rgba(16,17,29,.10),0 14px 26px rgba(2,2,10,.5),0 3px 6px rgba(2,2,10,.35)}
 #plab{left:18px;top:12px;font-size:18px;font-weight:600;color:#8a8aa0}
 #base{left:40px;top:156px;width:290px;height:2px;background:rgba(26,27,40,.22)}
 #xm{left:22px;top:136px;font-size:22px;font-weight:700;color:#8a8aa0}
@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #seal{left:24px;top:64px;width:372px;height:212px;border-radius:22px;box-shadow:inset 0 0 0 3px #5fd3a0,0 0 18px rgba(95,211,160,.45);pointer-events:none}
 .btn{position:absolute;top:290px;height:48px;border-radius:24px;font-size:22px;font-weight:700;line-height:48px;text-align:center}
 #clr{left:30px;width:120px;color:#c9c8d6;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.35)}
-#cfm{left:210px;width:180px;color:#ffffff;background:linear-gradient(180deg,#f0603a,#c8401f);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
+#cfm{left:210px;width:180px;color:#ffffff;background:linear-gradient(180deg,#d8684a,#b9553a);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
 #cfm b{display:inline-block;width:22px;height:22px;border-radius:11px;background:#5fd3a0;margin-left:10px;vertical-align:-3px;position:relative}
 #cfm b:after{content:'';position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
 .ln{position:absolute;left:30px;height:9px;border-radius:5px;background:rgba(244,242,238,.08)}
@@ -50,13 +50,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
 .chip{z-index:22;height:46px;padding:0 18px;border-radius:23px;font-weight:800;font-size:28px;line-height:46px;white-space:nowrap}
 #chS{background:#262839;color:#f4f2ee;box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.6),0 10px 22px rgba(2,2,10,.5)}
-#chP{background:#c8401f;color:#ffffff;box-shadow:0 10px 22px rgba(2,2,10,.5)}
+#chP{background:#b4553b;color:#ffffff;box-shadow:0 10px 22px rgba(2,2,10,.5)}
 #chP s{text-decoration-thickness:3px}
 /* the code card: one line */
-#code{z-index:12;left:42px;top:684px;width:456px;height:60px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
+#code{z-index:12;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
-#c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:21px;line-height:60px;color:#d9d8e3;white-space:pre}
+#c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:21px;line-height:56px;color:#d9d8e3;white-space:pre}
 .se{color:#ffb39e}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
+#ship{z-index:11;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1.5px 0 rgba(244,242,238,.16),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55);color:#f4f2ee;font-size:21px;font-weight:700;line-height:60px;white-space:nowrap}
+#ship i{position:absolute;left:20px;top:21px;width:18px;height:18px;border-radius:5px;background:#8a8aa0;box-shadow:inset 0 -6px 0 rgba(16,17,29,.35)}
+#ship span{position:absolute;left:52px}
+#ship b{position:absolute;right:20px;font-weight:600;color:#c9c8d6}
+#ship span,#ship b{top:-9px}
+#ship u{position:absolute;left:20px;right:20px;top:44px;height:4px;border-radius:2px;background:rgba(138,138,160,.35)}
+#ship em{position:absolute;left:20px;width:300px;top:44px;height:4px;border-radius:2px;background:#c9c8d6}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
@@ -74,9 +81,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       <div id="title" class="a">Sign for parcel A27</div><div id="sub" class="a"></div>
       <div id="pad" class="a" data-hero="1">
         <div id="plab" class="a">Sign here</div><div id="xm" class="a">×</div><div id="base" class="a"></div>
-        <svg viewBox="0 0 360 200"><path id="ink" d="M62 150 C74 118 88 70 100 56 C108 82 116 120 124 150 C110 136 92 124 80 122 C100 116 118 114 134 116 C140 110 150 98 156 94 C158 108 172 124 164 140 C158 150 144 148 142 140 C156 148 176 136 186 108 C192 80 200 52 196 50 C188 50 182 110 180 150 C188 128 204 116 214 122 C222 128 218 146 226 150 C236 146 240 126 258 120 C246 116 232 136 240 148 C250 156 262 136 268 122 C266 136 270 150 286 146 C302 142 318 132 336 126" fill="none" stroke="#f0603a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 360 200"><path id="ink" d="M62 150 C74 118 88 70 100 56 C108 82 116 120 124 150 C110 136 92 124 80 122 C100 116 118 114 134 116 C140 110 150 98 156 94 C158 108 172 124 164 140 C158 150 144 148 142 140 C156 148 176 136 186 108 C192 80 200 52 196 50 C188 50 182 110 180 150 C188 128 204 116 214 122 C222 128 218 146 226 150 C236 146 240 126 258 120 C246 116 232 136 240 148 C250 156 262 136 268 122 C266 136 270 150 286 146 C302 142 318 132 336 126" fill="none" stroke="#d9573a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <path id="ulin" d="M60 172 L330 172" fill="none" stroke="#5fd3a0" stroke-width="4" stroke-linecap="round"/>
-          <circle id="rag" r="3.2" fill="#c8401f"/></svg>
+          <circle id="rag" r="3.2" fill="#b84a30"/></svg>
         <div id="spec" class="a"></div>
       </div>
       <div id="seal" class="a"></div><div id="sealK" class="a" style="left:22px;top:62px;width:16px;height:16px"></div>
@@ -84,6 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       <div id="cfm" class="btn"><span id="cfmT">Confirm</span><b id="cfmK" style="display:none"></b></div>
       <div class="ln" style="top:364px;width:240px"></div><div class="ln" style="top:384px;width:180px"></div>
       <div class="ln" style="top:420px;width:260px"></div><div class="ln" style="top:440px;width:200px"></div>
+      <div class="ln" style="top:480px;width:300px;height:44px;border-radius:14px;background:rgba(244,242,238,.06)"></div><div class="ln" style="top:540px;width:220px"></div><div class="ln" style="top:560px;width:280px"></div><div class="ln" style="top:600px;width:300px;height:44px;border-radius:14px;background:rgba(244,242,238,.06)"></div>
     </div>
     <div id="bar" class="a"><div id="addr" class="a"><i></i>track.parcel</div></div><div id="barf" class="a" style="left:0;top:50px;width:420px;height:16px;z-index:4;background:linear-gradient(180deg,#232535,rgba(35,37,53,0))"></div>
     <div id="rail" class="a"><div id="thumb" class="a"></div></div>
@@ -94,6 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="chP" class="a chip"><s>pen</s></div>
   </div>
   </div>
+  <div id="ship" class="a"><i></i><span>Out for delivery</span><b>A27 · 2 items</b><u></u><em></em></div>
   <div id="code" class="a"><div id="c0" class="a"><em class="se" id="ctp">.pad</em> { <em class="pr">touch-action</em>: <em class="mt" id="ctn">none</em>; }</div></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
@@ -3001,13 +3010,13 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 82 (storyboard v2): the signature pad owns the spot; the finger, the scroll rail, the code and the seal act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, cl = KM.cl, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
-  var TEXT = "You sign for your parcel, and the page scrolls away. You get one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.";
+  var TEXT = "You sign for your parcel, and the page scrolls away. You get just one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
-  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
-  var st = $('st'), V, A = {}, DUR = 22.5, L = 0, TICK = 18;
+  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '217,87,58', PAPER = '#f4f2ee';
+  var st = $('st'), V, A = {}, DUR = 21.3, L = 0, TICK = 18;
   var CX = 60, CY = 200, IY = 50, PX0 = 30, PY0 = 70;   // card, inner offset, pad offset (css px)
   var ink = $('ink');
   // the pad point (pad px) -> world px, given the page scroll s
@@ -3039,14 +3048,14 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .815, keys: [key('scrolls', 1, A.scrolls, '#ff8a66'), key('tick', 1, A.tick, '#ff8a66'), key('scroll', 1, A.scroll, '#ff8a66'), key('none', 1, A.none, MINT), key('stays', 1, A.stays, MINT)] });
+    PL.captions(st, cw, { y: .795, keys: [key('scrolls', 1, A.scrolls, '#ff8a66'), key('tick', 1, A.tick, '#ff8a66'), key('scroll', 1, A.scroll, '#ff8a66'), key('none', 1, A.none, MINT), key('stays', 1, A.stays, MINT)] });
     // ---- code that acts (K2): .pad lights the pad; none flies into the seal ----
     PT.lines([$('c0')]);
     PT.act($('c0'), { at: A.none - .05, target: $('sealK'), token: $('ctn'), effect: 'into', d: .35, stay: .6 });
     // ---- kit pieces: VFX draw of the seal (K11), lively drops (K11b) ----
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
       PV.drop($('code'), A.code, { from: 'top' });
-      PV.drop($('chS'), A.scroll, { from: 'right' });
+      PV.drop($('chS'), A.scroll, { from: 'top' });
       PV.draw($('seal'), A.land, { trace: .55, from: 'left', color: MINT, dim: .9 }); }
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
     KM.bugs([0, A.retry + .1], { g: .3 });
@@ -3055,7 +3064,7 @@ if (typeof PL !== 'undefined') PL.install();
     C(at('tick', 1, A.tick) + .3, 'snap', .07, -2); C(A.again, 'tick', .04, -3); C(A.retry + .12, 'snap', .06, -1); C(A.retry + .2, 'whoosh', .05, 2);
     C(A.push + .05, 'swell', .05, 0); C(A.snag + .2, 'rewind', .05, 2); C(A.pen + .05, 'thud', .05, 1);
     C(A.drawS, 'shimmer', .05, -1); C(A.drawE - .1, 'tick', .04, 2); C(A.cfm, 'pop', .07, 2); C(A.cfm + 1.0, 'resolve', .08, 3);
-    ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'pad', 'dot', 'tr0', 'tr1', 'tr2', 'chS', 'chP', 'code', 'seal', 'pool', 'fx', 'ov', 'thumb', 'cfm', 'clr'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll and the fix act on the pad'); });
+    ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'pad', 'dot', 'tr0', 'tr1', 'tr2', 'chS', 'chP', 'code', 'seal', 'pool', 'fx', 'ov', 'thumb', 'cfm', 'clr', 'ship'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll and the fix act on the pad'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     KM.declare(A.again, A.again + .3, 'Clear wipes the tick off the paper');
     PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'signed' }], { dur: DUR, endCard: 1.4, draw: false });
@@ -3105,7 +3114,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.land, A.land + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn (in the breath), back for the fix
-    var V0 = [1.1, 270, 440, 270, 455], VP = [1.25, 300, 420, 270, 470], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
+    var V0 = [1.03, 270, 440, 270, 461], VP = [1.25, 300, 420, 270, 470], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     // the page: idle drift; its content scrolls under the fixed address bar
@@ -3130,9 +3139,9 @@ if (typeof PL !== 'undefined') PL.install();
     // the seal stays once drawn (the kit draws it on at A.land)
     // the buttons: Clear presses for the retry; Confirm wakes on "stays put"
     $('clr').style.transform = 'translateY(' + (2 * pop(t, A.again - .05, .25)).toFixed(1) + 'px)';
-    $('seal').style.opacity = t > A.draw1 + .25 ? (1 - .6 * P(t, A.draw1 + .3, A.draw1 + .8)).toFixed(3) : '';
+    var sd = P(t, A.draw1 + .3, A.draw1 + .8); $('seal').style.boxShadow = 'inset 0 0 0 3px rgba(' + MINTR + ',' + (1 - .6 * sd).toFixed(3) + '),0 0 18px rgba(' + MINTR + ',' + (.45 * (1 - .7 * sd)).toFixed(3) + ')';
     var ck = P(t, A.cfm - .3, A.cfm), cp = pop(t, A.cfm, .3);
-    $('cfm').style.filter = 'saturate(' + mix(.15, 1, ck).toFixed(3) + ') brightness(' + mix(.55, 1, ck).toFixed(3) + ')';
+    $('cfm').style.filter = 'saturate(' + mix(.45, 1, ck).toFixed(3) + ') brightness(' + mix(.66, 1, ck).toFixed(3) + ')';
     $('cfm').style.transform = 'scale(' + (1 - .06 * cp).toFixed(3) + ')';
     $('cfmK').style.display = t >= A.cfm + .1 ? 'inline-block' : 'none'; $('cfmT').textContent = t >= A.cfm + .1 ? 'Signed' : 'Confirm';
     // the finger and its trail
@@ -3147,12 +3156,13 @@ if (typeof PL !== 'undefined') PL.install();
       sn.style.opacity = (.85 * sg).toFixed(3); sn.setAttribute('stroke-dashoffset', (-t * 30).toFixed(1)); } else sn.style.opacity = 0;
     // the chips: "scroll" out of the rail (kit drop), "pen" struck out beside the finger
     var co = P(t, A.pull - .1, A.pull + .25), cs = $('chS');
-    cs.style.left = (CX + 300 + dx) + 'px'; cs.style.top = (CY + 150) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
+    cs.style.left = Math.min(CX + 300 + dx, 360) + 'px'; cs.style.top = (CY + 150) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
     var pk = P(t, A.pen, A.pen + .3), cpn = $('chP');
     cpn.style.left = (CX + 140 + dx) + 'px'; cpn.style.top = (CY + 220) + 'px'; cpn.style.visibility = pk > 0 && co < 1 ? 'visible' : 'hidden';
     cpn.style.opacity = (pk * (1 - co)).toFixed(3); cpn.style.transform = 'translateY(' + (10 * (1 - out(pk))).toFixed(1) + 'px) scale(' + mix(.9, 1, out(pk)).toFixed(3) + ')';
     // the hook
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
+    var sk = Math.max(P(t, A.code - .35, A.code - .05), P(t, A.push, A.push + .4)); $('ship').style.opacity = (1 - sk).toFixed(3); $('ship').style.transform = 'translateY(' + (14 * io(sk)).toFixed(1) + 'px) scale(' + (1 - .04 * sk).toFixed(3) + ')'; $('ship').style.visibility = sk >= 1 ? 'hidden' : '';
     // the code card dims after the seal lands
     var cdim = P(t, A.draw1 + .2, A.draw1 + .6); $('c0').style.opacity = (1 - .35 * cdim).toFixed(3);
     draw(t, s, dx, dy);

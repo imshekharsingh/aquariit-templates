@@ -2,7 +2,7 @@
   "name": "showreel-82-signpad",
   "seek": "scripts/explainer/82-signpad.html",
   "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot, still camera with one push-in for the turn. A parcel delivery web page with a paper signature pad: the finger's drag becomes a scroll, the vermilion ink dies as a tiny tick and the page slides away; the browser's scroll rail grabs the finger; a one-line code card drops in, none flies to the pad and draws a mint seal; the finger signs Asha in one stroke, the page stays still, Confirm turns to Signed.",
-  "dur": 22.5,
+  "dur": 21.3,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,19 +11,21 @@
   "cover": 0.45,
   "palette": "black",
   "voice": {
-    "text": "You sign for your parcel, and the page scrolls away. You get one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.",
+    "text": "You sign for your parcel, and the page scrolls away. You get just one tiny tick of ink. Try again, same thing. Your phone reads that as a scroll, not a pen. One line on the pad fixes it: touch action, none. Now your finger draws, and the page stays put.",
     "voice": "af_heart",
     "speed": 0.88,
     "gap": 1,
     "at": [
       0.3,
       4.2,
-      8.6,
-      12.2,
-      16.4
+      6.6,
+      9.1,
+      12.7,
+      16.9
     ],
     "speeds": [
       0.88,
+      0.85,
       0.88,
       0.88,
       0.88,
@@ -85,9 +87,24 @@
         "#c8401f",
         "#ffc9b5",
         "#0b3a2c",
-        "#02020a"
+        "#02020a",
+        "#d9d8dc",
+        "#cfcdd0",
+        "#c3c1c5",
+        "#d9573a",
+        "#b84a30",
+        "#d8684a",
+        "#b9553a",
+        "#b4553b",
+        "#c4c3cc",
+        "#b9b8c2",
+        "#adacb7",
+        "#dedde4",
+        "#b9b8c1",
+        "#afaeb8",
+        "#a4a3ae"
       ],
-      "alert": "#f0603a",
+      "alert": "#d9573a",
       "ink": [
         "#f4f2ee",
         "#ffffff",
@@ -146,33 +163,41 @@
       ],
       [
         3.4,
-        12.0
+        12.4
       ],
       [
-        12.0,
-        22.5
+        12.4,
+        21.3
       ]
     ],
     "steps": [
       [
         0,
-        3.4
+        1.6
       ],
       [
-        3.4,
-        8.0
+        1.6,
+        6.88
       ],
       [
-        8.0,
-        12.0
+        6.88,
+        8.23
       ],
       [
-        12.0,
-        16.4
+        8.23,
+        12.46
       ],
       [
-        16.4,
-        22.5,
+        12.46,
+        16.29
+      ],
+      [
+        16.29,
+        18.64
+      ],
+      [
+        18.64,
+        21.3,
         "rest"
       ]
     ],
@@ -183,18 +208,38 @@
         "the pan carries the page and the finger up"
       ],
       [
-        8.0,
-        8.8,
+        3.98,
+        4.68,
+        "the finger drags the page back"
+      ],
+      [
+        6.88,
+        7.58,
+        "the retry, the page lurches"
+      ],
+      [
+        7.63,
+        8.18,
+        "the page dragged back"
+      ],
+      [
+        8.23,
+        9.03,
         "the camera pushes in on the pad and the rail"
       ],
       [
-        15.0,
-        16.2,
+        11.81,
+        12.51,
+        "the camera eases back, the code card drops in"
+      ],
+      [
+        15.34,
+        16.29,
         "none flies to the pad and draws the seal"
       ],
       [
-        16.6,
-        18.4,
+        17.04,
+        18.64,
         "the signature is drawn in one stroke"
       ]
     ]
