@@ -634,6 +634,7 @@
   .psheet{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
   .psheet h2{margin:0 0 4px;font:800 1.15rem system-ui,sans-serif}
   .reel .ai{margin:6px 0 0;font:600 .8rem system-ui,sans-serif;color:var(--mute)}.reel .ai.on{color:var(--ink)}
+  .pdet .ai{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--actbg);color:var(--ink);font:600 .88rem/1.4 system-ui,sans-serif}.pdet .ai.bad{background:var(--soft);color:var(--bad)}
   .psheet .pwho{color:var(--mute);font-size:.85rem;margin:0 0 10px}
   .psheet .cap{max-height:34vh;overflow-y:auto;margin-top:6px}
   .psheet .prow2{display:flex;gap:10px;margin-top:14px}.psheet .prow2 .btn{flex:1;min-height:50px}
@@ -1017,13 +1018,17 @@
     var cap = el('div', 'cap wait', 'Loading post text…'), row = el('div', 'row'), copy = el('button', 'btn', 'Copy post text'), src = el('div', 'src'); copy.type = 'button'; copy.disabled = true; src.hidden = true;
     copy.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(cap.textContent) : Promise.reject()).then(function(){ copy.textContent = 'Copied'; copy.classList.add('done'); setTimeout(function(){ copy.textContent = 'Copy post text'; copy.classList.remove('done'); }, 1800); }, function(){}); });
     row.appendChild(copy);
-    // Save video on a posted reel too, while its MP4 exists (client 19 Dec 2026: a trial reel reposts an old one, "where is save video option?")
-    if (s.video) { var dv = el('button', 'btn g', 'Save video'); dv.type = 'button'; dv.addEventListener('click', function(){ save(s, dv); }); row.appendChild(dv); }
+    // 19 Dec 2026 (client: "Where is the save video option?"): a posted reel that still has its video (a trial re-post, or a repost) gets Save video too
+    if (s.video) { var dv = el('button', 'btn g', 'Save video'); dv.type = 'button'; dv.lab = 'Save video'; dv.addEventListener('click', function(){ save(s, dv); }); row.appendChild(dv); }
     if (s.cover) { var cv = el('button', 'btn g', 'Save cover'); cv.type = 'button'; cv.lab = 'Save cover'; cv.addEventListener('click', function(){ save(s, cv, true); }); row.appendChild(cv); }
+    // a posted reel lined up as a trial: the post text is the trial's (fresh first line), and once the trial day has a row, "I posted the trial" records a hand post
+    var tr = trialFor(s.name);
+    if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day);
+      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'));
+      row.appendChild(trialPostedBtn(tr)); }
     d.appendChild(cap); d.appendChild(row); d.appendChild(src);
     fetch(s.info || '/reels/' + s.name + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }).then(function(j){
-      var m = Object.assign({}, j, meta), tr = typeof trialFor === 'function' ? trialFor(s.name) : null;
-      if (m.caption && tr && tr.first_line) { m.caption = [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n'); d.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 goes to non-followers ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with this post text'), cap); }
+      var m = Object.assign({}, j, meta); if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; } else cap.textContent = 'No post text for this reel.';
       if (Array.isArray(m.sources) && m.sources.length) sources(src, m.sources); });
     return d; }
@@ -1317,7 +1322,8 @@
       var m = Object.assign({}, j, meta);
       var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
       if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
-      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 goes to non-followers ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below'), cap);
+      if (tr && !compact) row.appendChild(trialPostedBtn(tr));
+      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 post it ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'), cap);
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; if (pn) pn.disabled = false;
         TITLES[s.name] = firstLine(orig || m.caption); nm.textContent = TITLES[s.name]; }
       else { cap.textContent = 'No post text for this reel yet.'; }
@@ -1949,18 +1955,27 @@
     return out; }
   function trialRow(x){ var r = x.trial, clock = (TRIALJ && TRIALJ.clock) || '19:00', wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
     t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
-    var st = r.state === 'posted' ? ['good', 'Trial posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Goes to non-followers at ' + clock + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
+    var st = r.state === 'posted' ? ['good', (r.line === 'Posted by hand' ? 'Trial posted by you' : 'Trial posted') + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Ready for you to post at ' + clock + ' as a Trial' + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
     b.appendChild(el('div', 'dstat ' + st[0], st[1]));
     if (r.reel) b.appendChild(el('div', 'wx', 'Tap to open the reel: video, cover, post text'));
     // the same reel page as every finished reel (client 19 Dec 2026: "don't treat trial reel as any different"): video, Save video, Save cover, Copy post text
     var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; var has = DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === r.reel && x.video; });
       if (has) { openReel(r.reel); return; } if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+  // "I posted the trial" (client 19 Dec 2026: "I don't see a way to tell you that it's posted"): marks the day posted, which also cancels that day's 19:00 post
+  function trialPostedBtn(tr){ if (!tr || tr.state === 'posted') return el('div', 'ai on', tr && tr.state === 'posted' ? 'Trial posted \u2713' + (tr.line === 'Posted by hand' ? ' (by you)' : '') : '');
+    var bt = el('button', 'btn tick post', 'I posted the trial'); bt.type = 'button';
+    bt.addEventListener('click', function(){ bt.disabled = true; fetch('/api/trial/hand', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ day: tr.day, reel: tr.reel, first_line: tr.first_line || '', kind: tr.kind || 'winner', why: tr.why || '' }) })
+      .then(function(x){ if (!x.ok) throw 0; tapToast('Saved \u2713'); bt.replaceWith(el('div', 'ai on', 'Trial posted \u2713 (by you)')); trialLoad(); }, function(){ bt.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); });
+    return bt; }
   // the trial that a reel page is showing for (today or lined up): its post text gets the trial's first line
-  function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state !== 'failed'; })[0]; if (r) return r;
+  // a trial day of this reel that did not go out (failed, today or later): the client posts it by hand from the reel page (19 Dec 2026)
+  function trialHand(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(); return (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state === 'failed'; })[0] || null; }
+  function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t; })[0]; if (r) return r;
     return (j.queue || []).filter(function(x){ return x.reel === name && x.day >= t; })[0] || null; }
   // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
   function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
     box.appendChild(trialVideo(r.reel));
+    var sr = el('div', 'row'), sv = el('a', 'btn g', 'Save video'), sc = el('a', 'btn g', 'Save cover'); sv.href = '/reels/' + r.reel + '.mp4'; sv.setAttribute('download', r.reel + '.mp4'); sc.href = '/reels/' + r.reel + '-cover.jpg'; sc.setAttribute('download', r.reel + '-cover.jpg'); sr.appendChild(sv); sr.appendChild(sc); box.appendChild(sr);   // 19 Dec 2026: every ready row can save its video and cover
     var cv = document.createElement('img'), cw = el('div', 'tcov'); cv.src = '/reels/' + r.reel + '-cover.jpg'; cv.alt = 'Cover'; cv.loading = 'lazy'; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(cv);
     cv.addEventListener('error', function(){ cw.textContent = ''; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(el('p', 'tnote', 'No separate cover saved for this reel: Instagram uses its first frame.')); }); box.appendChild(cw);
     var txt = trialText(r.reel, r.first_line), pt = el('div', 'tcap'); pt.appendChild(el('b', null, 'Post text, exactly as it goes out')); pt.appendChild(el('pre', null, txt || 'No post text found.'));
@@ -1977,7 +1992,7 @@
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
     var j = a[0]; trialCaps = a[1] || {}; var was = TRIALJ ? JSON.stringify(TRIALJ) : ''; TRIALJ = j; if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
     var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
-    document.getElementById('trial-sub').textContent = 'Every day at ' + (j.clock || '19:00') + ' one web reel goes to people who don\u2019t follow us yet. It doesn\u2019t show on the grid, so the main post is untouched.';
+    document.getElementById('trial-sub').textContent = 'Every day one past web reel is ready for you to post at ' + (j.clock || '19:00') + ' as an Instagram Trial: it goes to people who don\u2019t follow us yet and doesn\u2019t show on the grid. Nothing posts by itself.';
     var st = today ? (TRS[today.state] || ['part', today.state]) : null;
     document.getElementById('trial-s').textContent = today ? '\u00b7 ' + st[1] : '\u00b7 today ' + (j.clock || '19:00');
     var card = function(r, isToday){ var d = el('details', 'poc' + (isToday ? (r.state === 'failed' ? ' crit' : ' now') : '')), sm = el('summary'), hd = el('div', 'ph'), s2 = TRS[r.state] || ['no', 'Planned'];
@@ -2093,7 +2108,7 @@
     var m = (DATA && DATA.c[name]) || {}; return { s: sr, posted: !!ticks[name], day: m.postOn || '', at: slotOf(sr, m), made: sr.uploaded || sr.at }; }
   function rFinalSync(name){ var w = document.getElementById('r-final-wrap'), b = document.getElementById('r-draft'); if (!w || w.getAttribute('data-reel') !== name) return;
     var f = finalOf(name), fb = document.getElementById('r-final');
-    if (fb) { fb.hidden = !f; fb.textContent = ''; if (f) { fb.appendChild(el('b', null, f.posted ? 'Posted' : 'Final video')); fb.appendChild(el('span', null, f.posted ? ' · the video that went out' : (f.day && f.day < '2099' ? ' · posts ' + nice(f.day) + ', ' + f.at + ' IST' : ' · ready to post'))); if (f.made) fb.appendChild(el('small', null, 'Rendered ' + whenIst(f.made) + '. No answer needed on the drafts any more.')); } }
+    if (fb) { fb.hidden = !f; fb.textContent = ''; if (f) { fb.appendChild(el('b', null, f.posted ? 'Posted' : 'Final video')); fb.appendChild(el('span', null, f.posted ? ' · the video that went out' : (f.day && f.day < '2099' ? ' · posts ' + nice(f.day) + ', ' + f.at + ' IST' : ' · ready to post'))); if (f.made && !f.posted) fb.appendChild(el('small', null, 'Rendered ' + whenIst(f.made) + ((DRAFTS[name] || []).length ? '. No answer needed on the drafts any more.' : '.'))); } }
     if (b && b.parentNode) { if (f && b.previousElementSibling !== w) w.parentNode.insertBefore(b, w.nextSibling); else if (!f && w.previousElementSibling !== b) w.parentNode.insertBefore(b, w); } }
   function rDraft(name){ var b = document.getElementById('r-draft'); if (!b || b.getAttribute('data-reel') !== name) return;
     var fin = finalOf(name); rFinalSync(name);
@@ -2173,15 +2188,17 @@
     var fw = el('div', 'rfinalw'); fw.id = 'r-final-wrap'; fw.setAttribute('data-reel', name); box.appendChild(fw);
     if (s && (s.video || s.play)) { var fb = el('div', 'rfinal'); fb.id = 'r-final'; fb.hidden = true; fw.appendChild(fb); }
     if (s && (s.ver || (r && r.ver))) fw.appendChild(el('p', 'rver', 'Playing ' + (s.ver || r.ver) + ' (newest)'));
-    if (s && (s.video || s.play)) fw.appendChild(ticks[name] ? postedDetail(s, m) : reelCard(s, m, false));
+    var hasVid = !!(s && (s.video || s.play));
+    if (hasVid) fw.appendChild(ticks[name] ? postedDetail(s, m) : reelCard(s, m, false));
     rFinalSync(name);
     var olds = s && s.versions ? s.versions.filter(function(v){ return !v.latest; }) : [];   // older renders of this name, marked replaced (4 Dec 2026)
     if (olds.length) { box.appendChild(el('h2', 'lbl', 'Older versions')); var ul = el('ul', 'vlist');
       olds.forEach(function(v){ var li = el('li'); li.appendChild(el('span', null, v.label + ' · replaced' + (v.checks === 'failed' ? ' · checks failed' : '')));
         if (v.video) { var a = el('a', null, 'Play'); a.href = v.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); } else li.appendChild(el('em', null, 'video removed'));
         ul.appendChild(li); }); box.appendChild(ul); }
-    else if (s && s.cover) box.appendChild(postedDetail(s, m));
-    else box.appendChild(el('p', 'empty', stt && stt.k === 'planned' ? 'The video is made on the day it posts.' : 'No video yet.'));
+    // 19 Dec 2026: these two belong to "no video" only (the older-versions list above had split them from the video line, so a reel WITH a video
+    // showed its whole card twice, or "No video yet." under its own video)
+    if (!hasVid) { if (s && s.cover) box.appendChild(postedDetail(s, m)); else box.appendChild(el('p', 'empty', stt && stt.k === 'planned' ? 'The video is made on the day it posts.' : 'No video yet.')); }
     if (ticks[name] && Date.now() - Date.parse(ticks[name]) < DAY) { var u = el('button', 'btn g', 'Not posted yet? Undo'); u.type = 'button';
       u.addEventListener('click', function(){ u.disabled = true; mark(name, false).then(rerender, function(){ u.disabled = false; u.textContent = 'Try again'; }); }); box.appendChild(u); }
     var stb = el('section', 'rst'); stb.id = 'r-stills'; stb.hidden = true; stb.setAttribute('data-reel', name); stb.setAttribute('data-ch', k); box.appendChild(stb); rStills(name);
