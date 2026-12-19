@@ -34,6 +34,38 @@
    "default": true
   },
   {
+   "id": "web-mist-vermilion",
+   "set": {
+    "from": "Colour study 19 Dec, C (Ref 43 / 39 light, Turns Out daylight winner)",
+    "hue": 36,
+    "light": true,
+    "ground": [
+     "#f3f6f6",
+     "#e6eded",
+     "#d3dcdc"
+    ],
+    "lift": "#82a8a0",
+    "hero": [
+     "#ef5a32",
+     "#d0401c"
+    ],
+    "rim": "#ffffff",
+    "spec": "#ffffff",
+    "ink": "#ffffff",
+    "paper": "#ffffff",
+    "surface": [
+     "#ffffff",
+     "#f4f6f7"
+    ],
+    "accent": "#16806f",
+    "text": "#15191c",
+    "soft": "#5a6366",
+    "shadow": "#284646"
+   },
+   "from": "colour study look board 1, option C (client 19 Dec 12:25 IST: picked B, \"also liked C\"; second web look to alternate with B)",
+   "rated_ref": "Ref 43 / 39 light frames (9/10) + Turns Out daylight winner; rules design/colour-study-2026-12-19.md"
+  },
+  {
    "id": "web-onyx-amber",
    "set": "m1-onyx-amber",
    "from": "80-anchor-flip (client pick on look board 3 and Good, 17 Dec)",
@@ -135,7 +167,8 @@
     "text": "#15191c",
     "soft": "#5a6366",
     "shadow": "#284646"
-   }
+   },
+   "picked": "19 Dec 12:25 IST: client liked C too; added as second web house look web-mist-vermilion"
   },
   "cs-graphite-cobalt": {
    "option": "D",
