@@ -1132,7 +1132,22 @@ def hue_refs(name):
     return [(k, hues[k]['hue']) for _, k in past[:T['hue_last']]]
 
 
+def house_look(name):
+    """the house look named on this reel's design/colour-ledger.json line (core 9), else None (open-items 81, 19 Dec 2026)"""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    try: led = json.load(open(os.path.join(root, 'design', 'colour-ledger.json')))
+    except (OSError, ValueError): return None
+    scene = name.replace('showreel-', '') + '.html'
+    for ch in ('web', 'tech', 'c3'):
+        for row in led.get(ch) or []:
+            if isinstance(row, dict) and row.get('scene') == scene and row.get('house'): return row['house']
+    return None
+
+
 def hue_check(F, fps, mp4, qa, name):
+    house = house_look(name)
+    if house:   # core 9 (18 Dec): a house look is refined reel after reel, so its hue repeats on purpose (like check 5d's ledger skip)
+        line('HUE', 'SKIP', f'house look {house} (design/colour-ledger.json, core 9): the repeat test does not apply'); return
     rows, src = demo_boxes(mp4, qa); hue, share, n = demo_hue(F, fps, rows)
     if hue is None: line('HUE', 'WARN', f'no coloured pixels in the demo to measure ({src})'); return
     refs = hue_refs(name)

@@ -6,45 +6,39 @@
 <title>You parked on the wrong side.</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;800&family=Caveat:wght@700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Turns Out @itturns.out (Sat 19 Dec 2026): "You parked on the wrong side." Top-down forecourt: your car at the pump, the hose stops short of
+/* Turns Out @itturns.out (Sat 19 Dec 2026): "You parked on the wrong side." Street-level forecourt (pump 4, canopy, shop, price board): the hose drapes over the boot from the far side, short of
    the fuel flap on the far side. Turns out many cars tell you: the tiny arrow next to the fuel-pump icon on the gauge points to the fuel door's
    side (Mazda and Ford owner's manuals). House look c3-daylight-stone. Storyboard review/c3/showreel-c3-fuel-arrow.storyboard.md (board v2 25/30).
    Pure function of t. No people, no hands, no brands. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#000}
 .a{position:absolute}
-#cam{position:absolute;inset:0;overflow:hidden;transform-origin:270px 430px}
-#ground{left:0;top:0;width:540px;height:960px}
-#joints{left:0;top:0;width:540px;height:960px;opacity:.55}
-#pool1{left:-40px;top:200px;width:380px;height:300px;border-radius:50%;filter:blur(20px)}
-#pool2{left:220px;top:500px;width:380px;height:300px;border-radius:50%;filter:blur(20px)}
-.bay{position:absolute;width:5px;border-radius:3px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.03)}
-#stain{left:96px;top:722px;width:110px;height:46px;border-radius:50%;filter:blur(6px)}
-#island{left:250px;top:300px;width:40px;height:396px;border-radius:20px}
-#islandTop{left:256px;top:306px;width:28px;height:384px;border-radius:14px}
-#pump{left:236px;top:392px;width:68px;height:112px;border-radius:12px}
-#screen{left:250px;top:404px;width:40px;height:26px;border-radius:5px}
-#fill{left:254px;top:420px;width:0;height:5px;border-radius:3px}
-.hol{position:absolute;width:14px;height:34px;border-radius:5px;top:452px}
-#car{left:60px;top:270px;width:168px;height:410px;transform-origin:84px 205px}
-#carSh{left:0;top:0;width:168px;height:410px;border-radius:60px;filter:blur(14px)}
-#flap{left:-4px;top:286px;width:20px;height:42px;border-radius:6px;transform-origin:2px 0}
-#flapIn{left:-2px;top:287px;width:18px;height:40px;border-radius:6px}
-#dash{left:30px;top:118px;width:108px;height:22px;border-radius:11px}
-#hose{left:0;top:0;width:540px;height:960px;overflow:visible}
-#nozzle{left:0;top:0;width:44px;height:22px;transform-origin:4px 11px}
-#gap{left:0;top:0;width:540px;height:960px;overflow:visible}
-#tail{left:60px;top:800px;width:168px;height:150px}
+#cam{position:absolute;inset:0;overflow:hidden;transform-origin:330px 600px}
+#world{left:0;top:0;width:540px;height:960px}
+#pool1{left:-60px;top:690px;width:360px;height:220px;border-radius:50%;filter:blur(24px)}
+#pool2{left:240px;top:700px;width:360px;height:220px;border-radius:50%;filter:blur(24px)}
+#winC{left:170px;top:262px;width:370px;height:208px;overflow:hidden}
+#island{left:190px;top:548px;width:320px;height:112px;z-index:3}
+#pump{left:270px;top:296px;width:130px;height:340px;z-index:3}
+#car{left:20px;top:520px;width:440px;height:180px;transform-origin:0 0;z-index:4}
+#tail{left:470px;top:520px;width:440px;height:180px;transform-origin:0 0;z-index:4}
+#beam{left:380px;top:560px;width:200px;height:120px;border-radius:50%;filter:blur(18px);opacity:0;z-index:4}
+#dash{left:150px;top:60px;width:60px;height:16px;border-radius:8px}
+#hose{left:0;top:0;width:540px;height:960px;overflow:visible;z-index:5}
+#nozzle{left:0;top:0;width:44px;height:22px;transform-origin:4px 11px;z-index:5}
+#gap{left:0;top:0;width:540px;height:960px;overflow:visible;z-index:6}
+#ringS{z-index:6}
+#flapGlow{z-index:7}#dim{z-index:8}#gHalo{z-index:9}#gauge{z-index:10}#loupe{z-index:11}#pen,.trl,#dart{z-index:12}#vig{z-index:13}
 #dim{inset:0;opacity:0}
 #gauge{left:90px;top:330px;width:360px;height:280px;transform-origin:180px 160px}
 #dart{left:0;top:0;width:28px;height:28px;border-radius:50%;opacity:0}
 .trl{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;opacity:0}
 #loupe{left:0;top:0;width:80px;height:80px;border-radius:50%;opacity:0}
-#hook{left:0;top:134px;width:540px;text-align:center;font-family:'Instrument Serif'}
+#hook{left:0;top:128px;width:540px;text-align:center;font-family:'Instrument Serif'}
 #h1{font-size:40px;line-height:44px}
 #h2{font-size:58px;line-height:60px}
 #h2 em{font-style:italic}
-#endl{left:0;top:700px;width:540px;text-align:center;opacity:0}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 40px/60px 'Inter Tight';white-space:nowrap}
+#endl{left:0;top:744px;width:540px;text-align:center;opacity:0}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 40px/60px 'Inter Tight';white-space:nowrap}
 #vig{inset:0;pointer-events:none}
 </style>
 </head>
@@ -52,41 +46,71 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 
 <div id="st" class="a" style="left:0;top:0;width:540px;height:960px;overflow:hidden">
 <div id="cam">
- <div id="ground" class="a"></div><div id="joints" class="a"></div>
- <div id="pool1" class="a"></div><div id="pool2" class="a"></div>
- <div class="bay" data-px="off" style="left:36px;top:200px;height:540px"></div><div class="bay" data-px="off" style="left:502px;top:200px;height:540px"></div>
- <div id="sheen" class="a" data-px="off" style="left:-300px;top:-200px;width:240px;height:1400px;transform-origin:120px 700px;opacity:.9"></div>
- <div id="stain" class="a" data-px="off"></div>
- <div class="bayBox" data-px="off" style="position:absolute;left:44px;top:262px;width:200px;height:448px"></div><div class="bayBox" data-px="off" style="position:absolute;left:298px;top:262px;width:200px;height:448px"></div>
- <div id="island" class="a" data-px="off"></div><div id="islandTop" class="a" data-px="off"></div>
- <div id="car" class="a" data-hero="1">
+<svg id="world" class="a" viewBox="0 0 540 960" data-px="off">
+  <defs>
+   <linearGradient id="wWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece8df"/><stop offset="1" stop-color="#ddd7cb"/></linearGradient>
+   <linearGradient id="wWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeccb"/><stop offset=".6" stop-color="#f1d9a8"/><stop offset="1" stop-color="#e2c48e"/></linearGradient>
+   <linearGradient id="wGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8bb"/><stop offset=".35" stop-color="#ddd7cb"/><stop offset="1" stop-color="#e9e5dc"/></linearGradient>
+   <linearGradient id="wSoffit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1a17"/><stop offset="1" stop-color="#3a332d"/></linearGradient>
+   <linearGradient id="wPillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc7b8"/><stop offset=".55" stop-color="#f3efe6"/><stop offset="1" stop-color="#bdb4a4"/></linearGradient>
+   <radialGradient id="wLed" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="0" y="0" width="540" height="480" fill="url(#wWall)"/>
+  <rect x="170" y="262" width="370" height="208" fill="url(#wWin)"/>
+  <g opacity=".5" stroke="#b79a6a" stroke-width="3"><line x1="170" y1="330" x2="540" y2="330"/><line x1="170" y1="404" x2="540" y2="404"/></g>
+  <g opacity=".55"><rect x="196" y="300" width="22" height="30" rx="3" fill="#8d7a62"/><rect x="224" y="306" width="18" height="24" rx="3" fill="#6f8f8a"/><rect x="248" y="296" width="26" height="34" rx="3" fill="#c9a24a"/><rect x="430" y="300" width="20" height="30" rx="3" fill="#8d7a62"/><rect x="456" y="304" width="24" height="26" rx="3" fill="#b3624f"/><rect x="486" y="298" width="18" height="32" rx="3" fill="#6f8f8a"/>
+   <rect x="204" y="372" width="26" height="32" rx="3" fill="#b3624f"/><rect x="236" y="378" width="20" height="26" rx="3" fill="#c9a24a"/><rect x="440" y="374" width="22" height="30" rx="3" fill="#6f8f8a"/><rect x="468" y="370" width="26" height="34" rx="3" fill="#8d7a62"/></g>
+  <g fill="#3a332d"><rect x="166" y="258" width="374" height="7"/><rect x="166" y="258" width="7" height="214"/><rect x="352" y="262" width="6" height="208"/></g>
+  <g><rect x="410" y="192" width="126" height="36" rx="6" fill="#1e1a17"/><text x="473" y="217" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="18" letter-spacing="1" fill="#f2b84b">SHOP · 24H</text></g>
+  <rect x="0" y="466" width="540" height="10" fill="#bdb4a4"/>
+  <rect x="0" y="476" width="540" height="484" fill="url(#wGround)"/>
+  <g stroke="rgba(120,108,92,.28)" stroke-width="1.5" fill="none">
+   <line x1="0" y1="540" x2="540" y2="540"/><line x1="0" y1="626" x2="540" y2="626"/><line x1="0" y1="746" x2="540" y2="746"/><line x1="0" y1="906" x2="540" y2="906"/>
+   <line x1="270" y1="476" x2="-200" y2="960"/><line x1="270" y1="476" x2="120" y2="960"/><line x1="270" y1="476" x2="420" y2="960"/><line x1="270" y1="476" x2="740" y2="960"/></g>
+  <path d="M0 724 L540 724 L540 736 L0 736 Z" fill="rgba(255,255,255,.7)"/>
+  <path d="M96 852 q20 -8 44 -2 q16 6 6 12 q-22 6 -46 0 q-12 -5 -4 -10 Z" fill="rgba(60,52,44,.08)"/>
+  <rect x="0" y="0" width="540" height="112" fill="url(#wSoffit)"/>
+  <g><ellipse cx="96" cy="30" rx="44" ry="7" fill="url(#wLed)"/><ellipse cx="270" cy="30" rx="44" ry="7" fill="url(#wLed)"/><ellipse cx="444" cy="30" rx="44" ry="7" fill="url(#wLed)"/>
+   <rect x="40" y="64" width="110" height="16" rx="5" fill="#fffaf0"/><rect x="215" y="64" width="110" height="16" rx="5" fill="#fffaf0"/><rect x="390" y="64" width="110" height="16" rx="5" fill="#fffaf0"/></g>
+  <rect x="0" y="104" width="540" height="12" fill="#f3efe6"/><rect x="0" y="116" width="540" height="3" fill="#a8823c"/>
+  <rect x="-6" y="116" width="50" height="844" fill="url(#wPillar)"/><rect x="-6" y="690" width="50" height="18" fill="#a8823c"/>
+  <g transform="translate(50 256)"><rect x="0" y="0" width="124" height="150" rx="8" fill="#1e1a17"/><rect x="0" y="0" width="124" height="32" rx="8" fill="#3a332d"/>
+   <text x="62" y="23" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="18" letter-spacing="2" fill="#f3efe6">FUEL</text>
+   <g font-family="DM Mono" font-size="18" fill="#cfc7b8"><text x="10" y="64">UNL</text><text x="10" y="100">PRM</text><text x="10" y="136">DSL</text></g>
+   <g font-family="DM Mono" font-size="24" fill="#f2b84b"><text x="52" y="66">1.79</text><text x="52" y="102">1.94</text><text x="52" y="138">1.86</text></g></g>
+ </svg>
+ <div id="pool1" class="a" data-px="off"></div><div id="pool2" class="a" data-px="off"></div>
+ <div id="winC" class="a" data-px="off"><div id="sheen" class="a" style="left:-300px;top:-200px;width:120px;height:700px;opacity:.9"></div></div>
+ <svg id="island" class="a" viewBox="0 0 320 112" data-px="off" style="overflow:visible">
+  <rect x="0" y="80" width="320" height="12" rx="3" fill="#d8d0c2"/><rect x="0" y="92" width="320" height="18" fill="#2b2621"/>
+  <g fill="#e9b62c"><rect x="12" y="92" width="22" height="18"/><rect x="56" y="92" width="22" height="18"/><rect x="100" y="92" width="22" height="18"/><rect x="144" y="92" width="22" height="18"/><rect x="188" y="92" width="22" height="18"/><rect x="232" y="92" width="22" height="18"/><rect x="276" y="92" width="22" height="18"/></g>
+  <g><rect x="22" y="4" width="18" height="84" rx="9" fill="#e9b62c"/><rect x="22" y="26" width="18" height="10" fill="#1e1a17"/><rect x="22" y="50" width="18" height="10" fill="#1e1a17"/>
+   <rect x="300" y="4" width="18" height="84" rx="9" fill="#e9b62c"/><rect x="300" y="26" width="18" height="10" fill="#1e1a17"/><rect x="300" y="50" width="18" height="10" fill="#1e1a17"/></g>
+  <rect x="56" y="54" width="30" height="34" rx="5" fill="#4f6f7d"/><rect x="56" y="54" width="30" height="7" rx="3" fill="#2f4651"/>
+ </svg>
+ <svg id="pump" class="a" viewBox="0 0 130 340" data-px="off" style="overflow:visible">
+  <defs><linearGradient id="pBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9d1c2"/><stop offset=".45" stop-color="#f7f3eb"/><stop offset="1" stop-color="#c9c0b0"/></linearGradient>
+   <linearGradient id="pHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4038"/><stop offset="1" stop-color="#1e1a17"/></linearGradient></defs>
+  <rect x="10" y="34" width="110" height="306" rx="6" fill="url(#pBody)" stroke="#a8823c" stroke-width="1.5"/>
+  <rect x="4" y="0" width="122" height="42" rx="9" fill="url(#pHead)"/><rect x="4" y="38" width="122" height="4" fill="#e2c9a0"/>
+  <rect x="47" y="5" width="36" height="31" rx="5" fill="#f3efe6"/><text x="65" y="28" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="20" fill="#17150F">4</text>
+  <rect id="screen" x="22" y="58" width="86" height="72" rx="6" fill="#1e1a17"/>
+  <text id="scrA" x="100" y="100" text-anchor="end" font-family="DM Mono" font-size="24" fill="#f2b84b">0.00</text>
   
-  <svg id="carSvg" class="a" width="168" height="410" viewBox="0 0 168 410" style="left:0;top:0;overflow:visible">
-   <rect id="w1" x="-6" y="62" width="14" height="60" rx="6"/><rect id="w2" x="160" y="62" width="14" height="60" rx="6"/><rect id="w3" x="-6" y="292" width="14" height="62" rx="6"/><rect id="w4" x="160" y="292" width="14" height="62" rx="6"/>
-   <path id="body" d="M34 8 Q84 -4 134 8 Q160 16 162 60 L164 340 Q164 392 126 404 Q84 412 42 404 Q4 392 4 340 L6 60 Q8 16 34 8 Z"/>
-   <path id="bonnetHi" d="M30 22 Q84 10 138 22 L140 86 Q84 78 28 86 Z" opacity=".5"/>
-   <path id="wind" d="M24 108 Q84 92 144 108 L134 160 Q84 150 34 160 Z"/>
-   <rect id="roof" x="32" y="160" width="104" height="128" rx="14"/>
-   <path id="rearW" d="M34 288 Q84 296 134 288 L142 326 Q84 336 26 326 Z"/>
-   <path id="roofHi" d="M44 170 L70 170 L58 280 L40 280 Z" opacity=".28"/>
-   <path id="m1" d="M6 120 L-14 112 Q-20 124 -14 134 L6 132 Z"/><path id="m2" d="M162 120 L182 112 Q188 124 182 134 L162 132 Z"/>
-   <rect id="hl1" x="18" y="6" width="34" height="9" rx="4"/><rect id="hl2" x="116" y="6" width="34" height="9" rx="4"/>
-   <rect id="tl1" x="14" y="396" width="38" height="8" rx="4"/><rect id="tl2" x="116" y="396" width="38" height="8" rx="4"/>
-  </svg>
-  <div id="dash" class="a" data-px="off"></div>
-  <div id="flapIn" class="a" data-px="off"></div><div id="flap" class="a" data-px="off"></div>
- </div>
- <div id="pump" class="a" data-px="off"></div><div id="screen" class="a" data-px="off"></div><div id="fill" class="a" data-px="off"></div>
- <div id="holL" class="hol" data-px="off" style="left:224px"></div><div id="holR" class="hol" data-px="off" style="left:302px"></div>
- <svg id="hose" class="a" viewBox="0 0 540 960"><path id="hoseSh" fill="none" stroke-width="12" stroke-linecap="round"/><path id="hoseP" fill="none" stroke-width="10" stroke-linecap="round"/><path id="hoseHi" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>
- <div id="nozzle" class="a"><svg width="44" height="22" viewBox="0 0 44 22"><path id="nozP" d="M0 6 L26 4 L44 9 L44 13 L26 18 L0 16 Z"/><rect id="nozG" x="6" y="15" width="14" height="7" rx="3"/></svg></div>
- <svg id="gap" class="a" viewBox="0 0 540 960"><line id="gapL" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><line id="sp1" stroke-width="4" stroke-linecap="round"/><line id="sp2" stroke-width="4" stroke-linecap="round"/><line id="sp3" stroke-width="4" stroke-linecap="round"/><path id="ringF" d="M 82 528 C 98 548 96 582 70 592 C 44 600 30 570 36 548 C 42 526 66 518 86 534" fill="none" stroke-width="4.5" stroke-linecap="round"/></svg>
- <svg id="ringS" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;overflow:visible"><path id="ringT" d="M 82 528 C 98 548 96 582 70 592 C 44 600 30 570 36 548 C 42 526 66 518 86 534" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
- <svg id="tail" class="a" viewBox="0 0 168 150"><path id="tailB" d="M6 150 L6 70 Q8 14 40 6 Q84 -4 128 6 Q160 14 162 70 L162 150 Z"/><path id="tailW" d="M28 92 Q84 80 140 92 L136 150 L32 150 Z"/>
-  <ellipse id="hd1" cx="36" cy="16" rx="22" ry="7"/><ellipse id="hd2" cx="132" cy="16" rx="22" ry="7"/></svg>
- <div id="beam" class="a" style="left:20px;top:520px;width:260px;height:380px;border-radius:50% 50% 40% 40%;filter:blur(26px);opacity:0"></div>
+  <rect x="30" y="118" width="70" height="5" rx="2" fill="#3a332d"/><rect id="fill" x="30" y="118" width="0" height="5" rx="2"/>
+  <g><rect x="24" y="144" width="22" height="14" rx="3" fill="#6f8f8a"/><rect x="54" y="144" width="22" height="14" rx="3" fill="#c9a24a"/><rect x="84" y="144" width="22" height="14" rx="3" fill="#3a332d"/></g>
+  <rect x="22" y="176" width="86" height="54" rx="5" fill="#ebe6dc" stroke="#cfc7b8"/><g fill="#8d8a82"><rect x="32" y="186" width="12" height="9" rx="2"/><rect x="50" y="186" width="12" height="9" rx="2"/><rect x="68" y="186" width="12" height="9" rx="2"/><rect x="32" y="200" width="12" height="9" rx="2"/><rect x="50" y="200" width="12" height="9" rx="2"/><rect x="68" y="200" width="12" height="9" rx="2"/></g>
+  <rect id="holR" x="114" y="150" width="16" height="50" rx="5" fill="#1e1a17"/><circle cx="122" cy="132" r="7" fill="#1e1a17"/>
+ </svg>
+ <div id="car" class="a" data-hero="1"><svg id="carSvg" class="a" width="440" height="180" viewBox="0 0 440 180" style="left:0;top:0;overflow:visible"></svg><div id="dash" class="a" data-px="off"></div></div>
+ <div id="tail" class="a" data-px="off"><svg id="tailSvg" class="a" width="440" height="180" viewBox="0 0 440 180" style="left:0;top:0;overflow:visible"></svg></div>
+ <div id="beam" class="a" data-px="off"></div>
+ <svg id="hose" class="a" viewBox="0 0 540 960" data-px="off"><path id="hoseSh" fill="none" stroke-width="10" stroke-linecap="round"/><path id="hoseP" fill="none" stroke-width="8" stroke-linecap="round"/><path id="hoseHi" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+ <div id="nozzle" class="a" data-px="off"><svg width="44" height="22" viewBox="0 0 44 22"><path id="nozP" d="M0 6 L26 4 L44 9 L44 13 L26 18 L0 16 Z"/><rect id="nozG" x="6" y="14" width="14" height="8" rx="3"/></svg></div>
+ <svg id="gap" class="a" viewBox="0 0 540 960" data-px="off"><line id="gapL" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><line id="sp1" stroke-width="4" stroke-linecap="round"/><line id="sp2" stroke-width="4" stroke-linecap="round"/><line id="sp3" stroke-width="4" stroke-linecap="round"/></svg>
+ <svg id="ringS" class="a" viewBox="0 0 540 960" data-px="off" style="left:0;top:0;width:540px;height:960px;overflow:visible"><circle id="ringF" r="34" fill="none" stroke-width="5" stroke-linecap="round"/><circle id="ringT" r="34" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
  <div id="dim" class="a"></div>
- <div id="gHalo" class="a" style="left:30px;top:260px;width:480px;height:460px;border-radius:50%;opacity:0" data-px="off"></div>
+ <div id="gHalo" class="a" style="left:-160px;top:110px;width:860px;height:760px;border-radius:50%;opacity:0" data-px="off"></div>
  <svg id="gauge" class="a" viewBox="0 0 360 280" style="overflow:visible">
   <defs><radialGradient id="gFace" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#2b2621"/><stop offset="1" stop-color="#1e1a17"/></radialGradient></defs>
   <clipPath id="gClip"><path id="gClipP" d="M0 0 Z"/></clipPath>
@@ -108,7 +132,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 </div>
 <div id="hook" class="a" data-hook><div id="h1">You parked on the</div><div id="h2"><em id="hg">wrong side.</em></div></div>
 <div id="endl" class="a"><span id="endS">Check the arrow first.</span></div>
-<div id="subj" class="a" data-subject style="left:40px;top:240px;width:280px;height:440px;pointer-events:none"></div>
+<div id="subj" class="a" data-subject style="left:20px;top:548px;width:440px;height:150px;pointer-events:none"></div>
 </div>
 <script>
 (function(){
@@ -2829,7 +2853,7 @@ if (typeof PC !== 'undefined') PC.install();   // COLOUR DESIGN + EDGE POLISH (1
 if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 // the finish layer: hero = the car body (then the gauge); nothing snaps, so nothing to soften
-(function(){ var O = {"rim":"#car","soften":"#none-here"}, base = null;
+(function(){ var O = {"rim":"#none-here","soften":"#none-here"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('c3', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -2838,7 +2862,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   else new MutationObserver(function(m, ob){ if (document.documentElement.hasAttribute('data-ready')) { ob.disconnect(); ready(); } }).observe(document.documentElement, { attributes: true });
 })();
 
-  // ================= SCENE: Turns Out fuel arrow (house look c3-daylight-stone). Top-down forecourt, still camera, one hero spot. =================
+  // ================= SCENE: Turns Out fuel arrow (house look c3-daylight-stone). Street-level forecourt (client 18 Dec: real world), still camera, one hero spot. =================
   // You parked on the wrong side: the hose stops short of the far-side flap. Turns out many cars tell you: the arrow by the fuel icon on the
   // gauge points to the fuel door's side (Mazda, Ford owner's manuals). The gauge is drawn on like a VFX shot, its arrow's light flies to the flap.
   var $ = function(id){ return document.getElementById(id); };
@@ -2848,7 +2872,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var lerp = function(a, b, k){ return a + (b - a) * k; };
   var mix = function(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, A0 = p(a), B0 = p(b); return 'rgb(' + A0.map(function(v, i){ return Math.round(lerp(v, B0[i], cl(k))); }).join(',') + ')'; };
   var TEXT = "You parked on the wrong side. The hose won't reach, and someone's waiting behind you. Turns out, many cars tell you. See the tiny arrow by the fuel icon? That arrow points to your fuel door. Check the arrow first.";
-  var DUR = 19.0, END_HOLD = 1.4, ALERT = '#c4452f', FIX = '#1f8a74', INK = '#17150F';
+  var DUR = 18.6, END_HOLD = 1.4, ALERT = '#c4452f', FIX = '#1f8a74', INK = '#17150F';
   var th = { ground: 'radial-gradient(120% 80% at 50% 40%,#ece8df 0%,#e0dbd1 60%,#d2ccc1 100%)', joints: 'repeating-linear-gradient(0deg,rgba(120,108,92,.16) 0 1.5px,rgba(0,0,0,0) 1.5px 160px),repeating-linear-gradient(90deg,rgba(120,108,92,.12) 0 1.5px,rgba(0,0,0,0) 1.5px 180px)',
     pool: 'rgba(255,244,214,.75)', stain: 'rgba(60,52,44,.10)', island: 'linear-gradient(90deg,#2b2621,#3a332d 50%,#1e1a17)', islandTop: 'linear-gradient(90deg,#d8cfbf,#f3efe6 50%,#cfc5b3)',
     pump: 'linear-gradient(180deg,#3a332d,#1e1a17)', screen: '#2b2621', body: '#3a332d', bodyHi: '#8d7a62', glass: '#1e1a17', roof: '#2f2924', roofHi: '#fbf7ef', wheel: '#141210', lamp: '#fff6dc', tail: '#c4452f',
@@ -2858,26 +2882,30 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var CAR = { x0: 60, x1: 320, y: 270 }, PL0 = [256, 498], HOL = [231, 452];
   function S(id, css){ var e = $(id); if (e) for (var k in css) e.style[k] = css[k]; }
   function A(id, k, v){ var e = $(id); if (e) e.setAttribute(k, v); }
+  // the car in profile, facing left (440 x 180 box): body, glass, wheels (spokes turn), lamps, the fuel door on the rear quarter at (382, 107)
+  function carMarkup(q, body, hi){ var id = function(n){ return q ? q + n.charAt(0).toUpperCase() + n.slice(1) : n; };
+    var wheel = function(cx, n){ return '<circle cx="' + cx + '" cy="150" r="35" fill="#141210"/><circle cx="' + cx + '" cy="150" r="28" fill="#1e1a17"/><circle cx="' + cx + '" cy="150" r="18" fill="#8d8a82"/>' +
+      '<g id="' + id('wh' + n) + '">' + [0, 72, 144, 216, 288].map(function(a){ return '<rect x="' + (cx - 2.5) + '" y="133" width="5" height="16" rx="2" fill="#5e5852" transform="rotate(' + a + ' ' + cx + ' 150)"/>'; }).join('') + '</g><circle cx="' + cx + '" cy="150" r="5" fill="#cfc7b8"/>'; };
+    return '<ellipse cx="222" cy="176" rx="214" ry="9" fill="rgba(30,26,23,.35)"/>' +
+      '<path d="M18 128 C12 112 14 98 30 94 L112 84 C130 70 150 46 182 36 L300 34 C326 36 346 56 360 78 L414 86 C430 88 434 100 432 116 L430 140 C430 148 424 152 416 152 L26 152 C18 152 14 146 16 138 Z" fill="' + body + '" stroke="#e2c9a0" stroke-opacity=".55" stroke-width="1.5"/>' +
+      '<path d="M30 95 L112 85 C130 71 150 47 182 37 L300 35 C326 37 346 57 360 79 L414 87" fill="none" stroke="' + hi + '" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M140 82 C156 60 170 48 190 44 L234 42 L234 82 Z" fill="#1e1a17"/><path d="M242 42 L296 42 C316 44 330 58 342 80 L242 82 Z" fill="#1e1a17"/>' +
+      '<path d="M176 80 L204 44 L216 44 L188 80 Z" fill="rgba(255,255,255,.16)"/><path d="M262 80 L284 44 L292 44 L270 80 Z" fill="rgba(255,255,255,.12)"/>' +
+      '<path d="M24 104 L410 104" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><path d="M238 46 L238 146 M136 88 L132 146 M330 90 L326 146" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>' +
+      '<rect x="202" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><rect x="296" y="96" width="20" height="5" rx="2.5" fill="' + hi + '"/><path d="M140 72 L156 70 L158 82 L142 82 Z" fill="#1e1a17"/>' +
+      '<path id="' + id('hl') + '" d="M22 100 L54 96 L52 107 L24 110 Z" fill="#fff6dc"/><path d="M418 92 L432 97 L432 113 L420 111 Z" fill="#c4452f"/>' +
+      wheel(96, 1) + wheel(350, 2) +
+      '<g id="' + id('flIn') + '" opacity="0"><rect x="372" y="96" width="20" height="22" rx="5" fill="#141210"/><circle cx="382" cy="107" r="6" fill="#a8823c"/><circle cx="382" cy="107" r="2.5" fill="#1e1a17"/></g>' +
+      '<g id="' + id('fl') + '"><rect x="372" y="96" width="20" height="22" rx="5" fill="' + body + '" stroke="#e2c9a0" stroke-opacity=".8" stroke-width="1.2"/><rect x="375" y="99" width="14" height="16" rx="3" fill="none" stroke="rgba(255,255,255,.18)"/></g>'; }
   function paint(){ if (built) return; built = true;
-    S('ground', { background: th.ground }); S('joints', { background: th.joints });
-    ['pool1', 'pool2'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,' + th.pool + ',rgba(255,244,214,0))' }); });
-    S('sheen', { background: 'linear-gradient(90deg,rgba(255,250,236,0),rgba(255,250,236,.28),rgba(255,250,236,0))' });
-    [].forEach.call(document.querySelectorAll('.bayBox'), function(e){ e.style.border = '4px dashed rgba(201,162,74,.75)'; e.style.borderRadius = '6px'; });
-    S('stain', { background: 'radial-gradient(closest-side,' + th.stain + ',rgba(0,0,0,0))' });
-    S('island', { background: th.island, boxShadow: '0 10px 22px rgba(43,38,33,.35)' }); S('islandTop', { background: 'repeating-linear-gradient(180deg,#c9a24a 0 30px,#6e6052 30px 40px)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.35)' });
-    S('pump', { background: th.pump, boxShadow: 'inset 0 1.5px 0 ' + th.rim + ',0 12px 24px rgba(30,26,23,.45)' }); S('screen', { background: th.screen, boxShadow: 'inset 0 0 0 2px #4a4038' });
-    S('fill', { background: FIX }); ['holL', 'holR'].forEach(function(i){ S(i, { background: '#1e1a17', boxShadow: 'inset 0 1px 0 ' + th.rim }); });
-    S('carSvg', { filter: 'drop-shadow(6px 12px 10px rgba(30,26,23,.5))' });
-    A('body', 'fill', th.body); A('bonnetHi', 'fill', th.bodyHi); A('wind', 'fill', th.glass); A('rearW', 'fill', th.glass); A('roof', 'fill', th.roof); A('roofHi', 'fill', th.roofHi);
-    ['w1', 'w2', 'w3', 'w4'].forEach(function(i){ A(i, 'fill', th.wheel); }); ['m1', 'm2'].forEach(function(i){ A(i, 'fill', th.body); });
-    ['hl1', 'hl2'].forEach(function(i){ A(i, 'fill', th.lamp); }); ['tl1', 'tl2'].forEach(function(i){ A(i, 'fill', th.tail); });
-    A('body', 'stroke', th.rim); A('body', 'stroke-width', '1.5'); A('body', 'stroke-opacity', '.6');
-    S('flap', { background: 'linear-gradient(90deg,#4a4038,#5e5247 60%,#6e6052)', boxShadow: 'inset 0 0 0 1.5px rgba(226,201,160,.7), -3px 4px 6px rgba(20,18,16,.45)' }); S('flapIn', { background: 'radial-gradient(circle at 50% 50%,#2b2621 0 4px,#fbf7ef 5px 8px,#a8823c 9px 10px,#141210 11px)', boxShadow: 'inset 0 0 0 3px ' + FIX });
-    S('dash', { background: 'radial-gradient(closest-side,rgba(31,138,116,.9),rgba(31,138,116,0))', opacity: 0 });
-    A('hoseSh', 'stroke', 'rgba(30,26,23,.28)'); A('hoseP', 'stroke', th.hose); A('hoseHi', 'stroke', th.hoseHi);
-    A('nozP', 'fill', th.noz); A('nozG', 'fill', '#1e1a17'); A('gapL', 'stroke', ALERT); ['sp1', 'sp2', 'sp3'].forEach(function(i){ A(i, 'stroke', ALERT); }); A('ringF', 'stroke', ALERT); A('ringT', 'stroke', FIX);
-    A('tailB', 'fill', '#4a4038'); A('tailW', 'fill', th.glass); ['hd1', 'hd2'].forEach(function(i){ A(i, 'fill', th.lamp); });
-    S('beam', { background: 'radial-gradient(closest-side,rgba(255,246,220,.85),rgba(255,246,220,0))' });
+    ['pool1', 'pool2'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(255,248,226,.55),rgba(255,248,226,0))' }); });
+    S('sheen', { background: 'linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0))', transform: 'rotate(18deg)' });
+    $('carSvg').innerHTML = carMarkup('', '#3a332d', '#6b5d4e'); $('tailSvg').innerHTML = carMarkup('t', '#8d8a82', '#b9b4aa');
+    S('carSvg', { filter: 'drop-shadow(0 8px 8px rgba(30,26,23,.35))' }); S('tailSvg', { filter: 'drop-shadow(0 8px 8px rgba(30,26,23,.3))' });
+    S('dash', { background: 'radial-gradient(closest-side,rgba(31,138,116,.95),rgba(31,138,116,0))', opacity: 0 });
+    A('hoseSh', 'stroke', 'rgba(30,26,23,.25)'); A('hoseP', 'stroke', '#1e1a17'); A('hoseHi', 'stroke', 'rgba(255,255,255,.3)');
+    A('nozP', 'fill', th.noz); A('nozG', 'fill', '#1e1a17'); A('gapL', 'stroke', ALERT); ['sp1', 'sp2', 'sp3'].forEach(function(i){ A(i, 'stroke', ALERT); }); A('ringF', 'stroke', ALERT); A('ringT', 'stroke', FIX); A('fill', 'fill', FIX);
+    S('beam', { background: 'radial-gradient(closest-side,rgba(255,246,220,.9),rgba(255,246,220,0))' });
     S('dim', { background: 'rgba(43,38,33,.34)' });
     A('gRim', 'stroke', th.rim); A('gE', 'fill', ALERT); A('gF', 'fill', th.cream); A('gNeedle', 'stroke', ALERT); A('gHub', 'fill', th.rim);
     [].forEach.call($('gIcon').children, function(e){ e.setAttribute('fill', e.id === 'gIconH' ? 'none' : th.cream); if (e.id === 'gIconH') e.setAttribute('stroke', th.cream); });
@@ -2888,10 +2916,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       L.setAttribute('stroke', i === 0 ? ALERT : th.cream); L.setAttribute('stroke-width', big ? 6 : 4); L.setAttribute('stroke-linecap', 'round'); G.appendChild(L); TICKS.push(L); }
     S('loupe', { boxShadow: '0 0 0 4px ' + FIX + ', 0 0 24px rgba(31,138,116,.55)' });
     ['tr1', 'tr2', 'tr3'].forEach(function(i){ S(i, { background: 'radial-gradient(closest-side,rgba(31,138,116,.9),rgba(31,138,116,0))' }); });
-    S('gHalo', { background: 'radial-gradient(closest-side,#e3ddd2 0,#e3ddd2 72%,rgba(227,221,210,0) 100%)' });
+    S('gHalo', { background: 'radial-gradient(closest-side,#e3ddd2 0,#e3ddd2 86%,rgba(227,221,210,0) 100%)' });
     S('flapGlow', { background: 'radial-gradient(closest-side,rgba(31,138,116,.7),rgba(31,138,116,0))' });
     S('dart', { background: 'radial-gradient(closest-side,#ffffff,' + FIX + ' 55%,rgba(31,138,116,0))', boxShadow: '0 0 22px 6px rgba(31,138,116,.6)' });
-    S('pen', { background: 'radial-gradient(closest-side,#ffffff,#fff3d6 45%,rgba(255,236,190,0))', boxShadow: '0 0 26px 10px rgba(255,236,190,.75)' });
+    S('pen', { background: 'radial-gradient(closest-side,#ffffff,#fff3d6 55%,rgba(255,236,190,0))', boxShadow: '0 0 10px 3px rgba(255,236,190,.7)', width: '22px', height: '22px' });
     S('hook', { color: INK }); S('hg', { color: ALERT }); S('endS', { color: INK, background: th.capBg, boxShadow: '0 10px 26px rgba(43,38,33,.22)' }); S('vig', { background: th.vig });
     RIML = $('gRim').getTotalLength();
   }
@@ -2910,16 +2938,16 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.turn = s2; T.dim = s2 + .3; T.pen = Math.max(T.dim + .5, s3 - .7); T.drawn = s3;
     T.tiny = at('tiny', 1, s3 + .5); T.icon = at('icon', 1, s3 + 2.2);
     T.door = dw ? dw.s - V.lead : s4 + 1.7; T.doorEnd = dw ? dw.e - V.lead : T.door + .35; T.dart = T.door - 1.0;
-    T.arc = T.door + 1.0; T.plug = T.arc + 1.6; T.endl = T.arc; T.fillEnd = DUR - .3;
+    T.arc = T.door + 1.0; T.plug = T.arc + 1.6; T.endl = s5; T.fillEnd = DUR - .3;
     window.COVER = 0.5; window.__T = T;
-    if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.door, 'resolve']] });
-    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g * .55, p: p || 0 }); };
+    if (typeof PS !== 'undefined') PS.on({ g: .4, lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.door, 'resolve']] });
+    var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t + .04), k: k, g: g * .55, p: p || 0 }); };
     C(.02, 'tick', .04, 2); C(T.tug1, 'snap', .04, -2); C(T.tug1 + .35, 'snap', .035, -1); C(2.2, 'tap', .04, -3);
     C(T.wait + .05, 'tick', .035, 4); C(T.wait + .4, 'tick', .035, 4); C(T.retry, 'snap', .04, -2); C(T.back, 'swish', .035, 0); C(T.back + .55, 'tap', .045, -3);
-    C(T.dim, 'swish', .03, 1); C(T.pen, 'whoosh', .04, 2); C(T.pen + .5, 'rustle', .03, 3); C(T.drawn + .05, 'tap', .035, 1);
-    C(T.tiny + .45, 'pop', .04, 3); C(T.icon + .55, 'chime', .035, 4);
+    C(T.dim, 'swish', .03, 1); C(T.turn + .15, 'whoosh', .025, 2); C(T.pen + .5, 'rustle', .011, 3);
+    C(T.tiny + .45, 'pop', .025, 3); C(T.icon + .55, 'chime', .022, 4);
     C(T.dart, 'whoosh', .045, 2); C(T.door + .04, 'snap', .045, 1); C(T.doorEnd + .08, 'tick', .03, 5); C(T.doorEnd + .12, 'chime', .04, 3); C(T.doorEnd + .32, 'chime', .04, 7);
-    C(T.arc, 'whoosh', .04, -1); C(T.arc + .75, 'swish', .04, 1); C(T.arc + 1.5, 'tap', .035, -2); C(T.plug + .6, 'snap', .045, 0); C(T.plug + .75, 'resolve', .04, 0);
+    C(T.arc, 'whoosh', .035, -1); C(T.arc + .7, 'swish', .03, 1); C(T.arc + 1.4, 'tap', .03, -2); C(T.plug + .6, 'snap', .045, 0); C(T.plug + .75, 'resolve', .04, 0);
     ['st', 'cam', 'car', 'hose', 'nozzle', 'gap', 'tail', 'beam', 'dim', 'gauge', 'loupe', 'pen', 'dart', 'hook', 'endl', 'flap', 'fill', 'screen', 'dash'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.cap - .05 && w.s < s5 - .1; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -2928,70 +2956,78 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.HOLDS = [[DUR - END_HOLD, DUR], [T.door, T.arc], [.4, T.cap - .2]];
     window.CALM = { dur: DUR, beats: [[0, s1, 'the hose stops short'], [s1, s2, 'someone is waiting'], [s2, s3, 'the gauge is drawn'], [s3, s4, 'the tiny arrow'], [s4, s5, 'the flap is on that side'], [s5, DUR, 'fuelling, the line']],
       steps: [[0, s1], [s1, s2], [s2, s3], [s3, s4], [s4, s5], [s5, DUR]],
-      moves: [[T.tug1, T.tug1 + .5, 'the nozzle tugs'], [T.back, T.back + .6, 'the nozzle swings back'], [T.pen, T.drawn, 'the gauge is drawn on'], [T.dart, T.door, 'the arrow light flies to the flap'], [T.arc, T.arc + 1.5, 'the car goes round and re-parks'], [T.plug, T.plug + .6, 'the nozzle clicks in']] };
+      moves: [[T.tug1, T.tug1 + .5, 'the nozzle tugs'], [T.back, T.back + .6, 'the nozzle swings back'], [T.turn + .15, T.drawn, 'the pen leaves the dashboard and draws the gauge'], [T.dart, T.door, 'the arrow light flies to the flap'], [T.arc, T.arc + 1.4, 'the car goes round the island and re-parks'], [T.plug, T.plug + .6, 'the nozzle clicks in']] };
     PK.publish();
   }
   // nozzle pose: handle point (hx, hy), angle a (deg; 0 = tip to the right), and the hose from the pump base to the handle
-  function noz(hx, hy, a, base, sag){ var r = a * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r);
-    $('nozzle').style.transform = 'translate(' + (hx - 4).toFixed(1) + 'px,' + (hy - 11).toFixed(1) + 'px) rotate(' + a.toFixed(1) + 'deg) scale(1.35)'; $('nozzle').style.transformOrigin = '4px 11px';
-    var c1x = base[0], c1y = base[1] + 50 + sag, c2x = hx - dx * (60 + sag * .4), c2y = hy - dy * (60 + sag * .4) + sag * .5;
-    var d = 'M' + base[0] + ' ' + base[1] + ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + hx.toFixed(1) + ' ' + hy.toFixed(1);
-    A('hoseP', 'd', d); A('hoseHi', 'd', d); A('hoseSh', 'd', d); $('hoseSh').style.transform = 'translate(6px,10px)'; $('hoseHi').style.transform = 'translate(-1.5px,-2px)';
-    return [hx + dx * 58, hy + dy * 58]; }
+  // the nozzle (grip at hx, hy, pointing at angle a, 1.2x) on a hose from the pump outlet O; sag pulls the middle down; returns the tip
+  var O = [392, 428];
+  function noz(hx, hy, a, sag, c1){ var r = a * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r);
+    $('nozzle').style.transform = 'translate(' + (hx - 4).toFixed(1) + 'px,' + (hy - 11).toFixed(1) + 'px) rotate(' + a.toFixed(1) + 'deg) scale(1.2)';
+    var p1 = c1 || [O[0] + 26, O[1] + 18 + sag], p2 = [hx - dx * 30, hy - dy * 30 + sag * .6];
+    var d = 'M' + O[0] + ' ' + O[1] + ' C ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' ' + hx.toFixed(1) + ' ' + hy.toFixed(1);
+    A('hoseP', 'd', d); A('hoseHi', 'd', d); A('hoseSh', 'd', d); $('hoseSh').style.transform = 'translate(4px,7px)'; $('hoseHi').style.transform = 'translate(-1px,-2px)';
+    return [hx + dx * 53, hy + dy * 53]; }
   function draw(t){
-    ['pool1', 'pool2'].forEach(function(i, k){ $(i).style.transform = 'translate(' + (Math.sin(t * 1.4 + k * 2) * 40).toFixed(1) + 'px,' + (Math.cos(t * 1.4 + k * 2) * 26).toFixed(1) + 'px) scale(' + (1 + .06 * Math.sin(t * 1.3 + k)).toFixed(3) + ')'; $(i).style.opacity = (.8 + .2 * Math.sin(t * 1.7 + k * 3)).toFixed(3); });
-    var shx = ((t * 150) % 1100) - 200; $('sheen').style.transform = 'translateX(' + shx.toFixed(1) + 'px) rotate(18deg)';
-    $('cam').style.transform = 'scale(' + (1.06 + Math.sin(t * 1.1) * .008).toFixed(4) + ') translate(' + (Math.sin(t * 1.6) * 3).toFixed(2) + 'px,' + (Math.cos(t * 1.6) * 3).toFixed(2) + 'px)';
-    // car: left bay, then one arc (back, swing, forward) into the right bay
-    var o1 = ei(seg(t, T.arc, T.arc + .55)), o2 = eo(seg(t, T.arc + .75, T.arc + 1.5)), inR = t >= T.arc + .65;
-    var cx = inR ? CAR.x1 : CAR.x0, cy = inR ? CAR.y + (1 - o2) * 720 : CAR.y - o1 * 720, rot = inR ? (1 - o2) * -4 : o1 * 3;
-    var settle = t > T.arc + 1.5 ? Math.sin((t - T.arc - 1.5) * 14) * Math.exp(-(t - T.arc - 1.5) * 6) * 1.2 : 0;
-    $('car').style.transform = 'translate(' + (cx - CAR.x0).toFixed(1) + 'px,' + (cy - CAR.y + settle * 3).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
-    // flap: closed, pops open on "door" (hinge at its front edge, swings out to the left)
-    var fp = back(seg(t, T.door, T.door + .3)); $('flap').style.transformOrigin = '2px 0'; $('flap').style.transform = 'rotate(' + (fp * 62).toFixed(1) + 'deg)';
-    $('flapIn').style.opacity = cl(fp * 1.5).toFixed(3); $('flapIn').style.boxShadow = 'inset 0 0 0 3px ' + FIX + ',0 0 ' + (18 * Math.max(0, 1 - Math.abs(t - T.door - .25) / .8)).toFixed(1) + 'px rgba(31,138,116,.8)';
-    // hose + nozzle
-    var tip, q = 0;
+    ['pool1', 'pool2'].forEach(function(i, k){ $(i).style.transform = 'translate(' + (Math.sin(t * 1.4 + k * 2) * 30).toFixed(1) + 'px,' + (Math.cos(t * 1.4 + k * 2) * 14).toFixed(1) + 'px) scale(' + (1 + .06 * Math.sin(t * 1.3 + k)).toFixed(3) + ')'; $(i).style.opacity = (.8 + .2 * Math.sin(t * 1.7 + k * 3)).toFixed(3); });
+    var shx = ((t * 150) % 900) - 300; $('sheen').style.left = shx.toFixed(1) + 'px';
+    $('cam').style.transform = 'scale(' + (1.04 + Math.sin(t * 1.1) * .008).toFixed(4) + ') translate(' + (Math.sin(t * 1.6) * 3).toFixed(2) + 'px,' + (Math.cos(t * 1.6) * 3).toFixed(2) + 'px)';
+    // the car: in the near lane in front of pump 4, then drives off left and comes back from the right into the far lane, behind the pump
+    var fw = eio(seg(t, T.arc, T.arc + .7)), rv = eio(seg(t, T.arc + .75, T.arc + 1.45)), far = t >= T.arc + .6;
+    var idle = t < T.arc ? Math.sin(t * 31) * .35 : 0, rock = Math.max(0, Math.sin(seg(t, T.tug1, T.tug1 + .6) * Math.PI * 2)) * 1.6 + Math.max(0, Math.sin(seg(t, T.retry, T.retry + .5) * Math.PI)) * 2;
+    var dip = t > T.arc + 1.4 ? Math.sin((t - T.arc - 1.4) * 12) * Math.exp(-(t - T.arc - 1.4) * 5) * 3 : 0;
+    var cs = lerp(lerp(1, .84, fw), .74, rv), carX = lerp(lerp(20, -110, fw), 150, rv), carY = lerp(lerp(520, 500, fw), 487, rv) + idle + rock + dip;
+    $('car').style.transform = 'translate(' + (carX - 20).toFixed(1) + 'px,' + (carY - 520).toFixed(1) + 'px) scale(' + cs + ')'; $('car').style.zIndex = far ? 2 : 4;
+    var wr = (130 * fw - 260 * rv) / 28 * 57.3; ['wh1', 'wh2'].forEach(function(i, k){ A(i, 'transform', 'rotate(' + (-wr).toFixed(1) + ' ' + (k ? 350 : 96) + ' 150)'); });
+    var fx = carX + 382 * cs, fy = carY + 107 * cs;
+    // the fuel door pops open on "door" (a flip toward us) and stays open
+    var fp = back(seg(t, T.door, T.door + .3)); A('fl', 'transform', 'translate(372 0) scale(' + (1 - 1.45 * cl(fp, 0, 1.2)).toFixed(3) + ' 1) translate(-372 0)'); A('flIn', 'opacity', cl(fp * 3).toFixed(3));
+    // hose + nozzle: taut over the boot, short of the door; back on the pump; then into the door of the re-parked car
+    var tip;
     if (t < T.back){
-      var tug = Math.max(0, Math.sin(seg(t, T.tug1, T.tug1 + .6) * Math.PI * 2)) * 9 + Math.max(0, Math.sin(seg(t, T.retry, T.retry + .5) * Math.PI)) * 10;
-      var slap = t > 2.2 && t < 2.8 ? Math.sin((t - 2.2) * 18) * Math.exp(-(t - 2.2) * 6) * 4 : 0; q = Math.sin(t * 40) * .8 * (t < 2.2 ? 1 : .3);
-      tip = noz(150 - tug, 568 + slap + q, 180, PL0, -36);
+      var tug = Math.max(0, Math.sin(seg(t, T.tug1, T.tug1 + .6) * Math.PI * 2)) + Math.max(0, Math.sin(seg(t, T.retry, T.retry + .5) * Math.PI)) * 1.3, q = Math.sin(t * 40) * .6 * (t < 2.2 ? 1 : .3);
+      tip = noz(432 - tug * 3, 486 + tug * 10 + q, 84, -16, null);
     } else if (t < T.plug){
-      var bk = eio(seg(t, T.back, T.back + .6)), sw = bk < 1 ? 0 : (t > T.back + .6 ? Math.sin((t - T.back - .6) * 9) * Math.exp(-(t - T.back - .6) * 4) * 3 : 0);
-      tip = noz(lerp(148, HOL[0], bk), lerp(568, HOL[1], bk), lerp(180, 90 + sw, bk), PL0, lerp(-36, 10, bk));
+      var bk = eio(seg(t, T.back, T.back + .6)), sw = t > T.back + .6 ? Math.sin((t - T.back - .6) * 9) * Math.exp(-(t - T.back - .6) * 4) * 3 : 0;
+      tip = noz(lerp(432, 402, bk), lerp(486, 452, bk), lerp(84, 90, bk) + sw * bk, lerp(-10, 60, bk), [lerp(418, 440, bk), lerp(440, 560, bk)]);
     } else {
-      var pk = eio(seg(t, T.plug, T.plug + .6)), lift = Math.sin(pk * Math.PI) * -40;
-      tip = noz(lerp(HOL[0], 286, pk), lerp(HOL[1], 576, pk) + lift, lerp(90, 0, pk), PL0, lerp(10, 18, pk));
+      var pk = eio(seg(t, T.plug, T.plug + .6)), lift = Math.sin(pk * Math.PI) * -26, gx = fx - Math.cos(125 * Math.PI / 180) * 53, gy = fy - Math.sin(125 * Math.PI / 180) * 53;
+      tip = noz(lerp(402, gx, pk), lerp(452, gy, pk) + lift, lerp(90, 125, pk), lerp(60, 30, pk), [lerp(440, 430, pk), lerp(560, 520, pk)]);
     }
-    // the red gap between the nozzle tip and the far-side flap (only while it falls short)
-    var go = (1 - seg(t, T.back - .1, T.back + .2)); var fx = CAR.x0 + 8, fy = CAR.y + 307;
-    A('gapL', 'x1', tip[0].toFixed(1)); A('gapL', 'y1', tip[1].toFixed(1)); A('gapL', 'x2', fx); A('gapL', 'y2', fy);
-    var gp = 1 + .5 * Math.max(0, 1 - Math.abs(t - .4) / .25) + .5 * Math.max(0, 1 - Math.abs(t - T.retry - .25) / .25);
-    $('gap').style.opacity = (go * (.85 + .15 * Math.sin(t * 6))).toFixed(3); $('ringF').style.opacity = go.toFixed(3); var rfk = .35 + .65 * eo(seg(t, .25, .75)); $('ringF').style.strokeDasharray = 240; $('ringF').style.translate = '0 20px'; $('ringF').style.strokeDashoffset = (240 * (1 - rfk)).toFixed(1); $('flapGlow').style.opacity = (eo(seg(t, T.door, T.door + .25)) * (1 - seg(t, T.arc - .1, T.arc + .2)) * (.85 + .15 * Math.sin(t * 6))).toFixed(3); var rtk = eo(seg(t, T.door + .05, T.door + .4)), RTL = 230; $('ringT').style.strokeDasharray = RTL; $('ringT').style.strokeDashoffset = (RTL * (1 - rtk)).toFixed(1); $('ringT').style.opacity = (rtk > 0 ? 1 - seg(t, T.arc - .1, T.arc + .15) : 0).toFixed(3); $('ringT').style.transformOrigin = '66px 560px'; $('ringT').style.translate = '0 20px'; $('ringT').style.transform = 'scale(' + (2.2 + .06 * Math.sin(Math.max(0, t - T.door) * 5)).toFixed(3) + ')'; $('ringT').style.filter = 'drop-shadow(0 0 ' + (10 * rtk).toFixed(1) + 'px rgba(31,138,116,.9))'; A('gapL', 'stroke-width', (5 * gp).toFixed(2));
-    // the car behind: headlights flash twice on "waiting", calm at the end
+    var behind = t < T.back + .3 ? 3 : 5; $('hose').style.zIndex = behind; $('nozzle').style.zIndex = behind;
+    // the red gap between the nozzle tip and the door (only while it falls short)
+    var go = 1 - seg(t, T.back - .1, T.back + .2);
+    A('gapL', 'x1', tip[0].toFixed(1)); A('gapL', 'y1', tip[1].toFixed(1)); A('gapL', 'x2', fx.toFixed(1)); A('gapL', 'y2', fy.toFixed(1));
+    $('gap').style.opacity = (go * (.85 + .15 * Math.sin(t * 6))).toFixed(3); $('gapL').style.opacity = 1;
+    var rfk = .35 + .65 * eo(seg(t, .25, .75)); A('ringF', 'cx', fx.toFixed(1)); A('ringF', 'cy', fy.toFixed(1)); $('ringF').style.strokeDasharray = 214; $('ringF').style.strokeDashoffset = (214 * (1 - rfk)).toFixed(1); $('ringF').style.opacity = go.toFixed(3);
+    var rtk = eo(seg(t, T.door + .05, T.door + .4)); A('ringT', 'cx', fx.toFixed(1)); A('ringT', 'cy', fy.toFixed(1)); A('ringT', 'r', (34 + 2 * Math.sin(Math.max(0, t - T.door) * 5)).toFixed(1));
+    $('ringT').style.strokeDasharray = 214; $('ringT').style.strokeDashoffset = (214 * (1 - rtk)).toFixed(1); $('ringT').style.opacity = (rtk > 0 ? 1 - seg(t, T.arc - .1, T.arc + .15) : 0).toFixed(3);
+    $('flapGlow').style.left = (fx - 80).toFixed(1) + 'px'; $('flapGlow').style.top = (fy - 80).toFixed(1) + 'px'; $('flapGlow').style.opacity = (eo(seg(t, T.door, T.door + .25)) * (1 - seg(t, T.arc - .1, T.arc + .2)) * (.85 + .15 * Math.sin(t * 6))).toFixed(3);
+    // the car behind: rolls up at 2.2 s, headlights flash twice on "waiting", nudges forward; takes the near lane after you re-park
     var fl = Math.max(0, 1 - Math.abs(t - T.wait - .1) / .12) + Math.max(0, 1 - Math.abs(t - T.wait - .45) / .12);
-    ['hd1', 'hd2'].forEach(function(i){ $(i).style.opacity = (.55 + .45 * cl(fl)).toFixed(3); }); $('beam').style.opacity = (cl(fl) * .95).toFixed(3);
-    $('tail').style.transform = 'translateY(' + ((1 - eo(seg(t, 2.2, 2.9))) * 190 + Math.sin(t * 2.2) * .8 - back(seg(t, T.wait - .3, T.wait + .2)) * 26 + seg(t, T.plug, T.plug + 1) * 20).toFixed(2) + 'px)';
-    var spk2 = seg(t, T.retry + .1, T.retry + .5); ['sp1', 'sp2', 'sp3'].forEach(function(id, i){ var a = (-40 + i * 40) * Math.PI / 180, r0 = 8 + 14 * eo(spk2), r1 = r0 + 12 * (1 - spk2); A(id, 'x1', (tip[0] - 6 - Math.cos(a) * r0).toFixed(1)); A(id, 'y1', (tip[1] + Math.sin(a) * r0).toFixed(1)); A(id, 'x2', (tip[0] - 6 - Math.cos(a) * r1).toFixed(1)); A(id, 'y2', (tip[1] + Math.sin(a) * r1).toFixed(1)); $(id).style.opacity = (spk2 > 0 && spk2 < 1 ? 1 : 0); });
+    var tx = 506 + (1 - eo(seg(t, 2.2, 2.9))) * 100 - back(seg(t, T.wait - .3, T.wait + .2)) * 30;
+    $('tail').style.transform = 'translate(' + (tx - 470).toFixed(1) + 'px,' + (Math.sin(t * 29) * .3).toFixed(2) + 'px)'; var twr = (600 - tx) / 28 * 57.3; ['tWh1', 'tWh2'].forEach(function(i, k){ A(i, 'transform', 'rotate(' + (-twr).toFixed(1) + ' ' + (k ? 350 : 96) + ' 150)'); });
+    A('tHl', 'fill', fl > .05 ? '#ffffff' : '#fff6dc'); $('beam').style.transform = 'translate(' + (tx - 470 - 40).toFixed(1) + 'px,0)'; $('beam').style.opacity = (cl(fl) * .95).toFixed(3);
+    var spk2 = seg(t, T.retry + .1, T.retry + .5); ['sp1', 'sp2', 'sp3'].forEach(function(id, i){ var a = (40 + i * 50) * Math.PI / 180, r0 = 8 + 14 * eo(spk2), r1 = r0 + 12 * (1 - spk2); A(id, 'x1', (tip[0] + Math.cos(a) * r0).toFixed(1)); A(id, 'y1', (tip[1] + Math.sin(a) * r0).toFixed(1)); A(id, 'x2', (tip[0] + Math.cos(a) * r1).toFixed(1)); A(id, 'y2', (tip[1] + Math.sin(a) * r1).toFixed(1)); $(id).style.opacity = (spk2 > 0 && spk2 < 1 ? 1 : 0); });
     // the turn: the dashboard glows, the world dims, a light pen draws the gauge in the centre
     var dg = seg(t, T.turn, T.turn + .5) * (1 - seg(t, T.pen, T.pen + .3)); $('dash').style.opacity = (dg * (.7 + .3 * Math.sin(t * 8))).toFixed(3);
     var sink = ei(seg(t, T.dart + .15, T.dart + .6)), dm = eio(seg(t, T.dim, T.dim + .6)) * (1 - .55 * eio(seg(t, T.dart, T.dart + .9))) * (1 - eio(seg(t, T.arc, T.arc + .5))); $('dim').style.opacity = (dm * 1.3).toFixed(3);
     var dk = eio(seg(t, T.pen, T.drawn)), up = t >= T.pen ? 1 : 0;
     $('gRim').style.strokeDasharray = RIML; $('gRim').style.strokeDashoffset = (RIML * (1 - dk)).toFixed(1);
     TICKS.forEach(function(L, i){ L.style.opacity = cl((dk - i / 9) * 6).toFixed(3); });
-    var fillK = seg(t, T.pen + .25, T.drawn + .1), faceK = seg(t, T.pen, T.pen + .1); ['gE', 'gF', 'gIcon', 'gArrow'].forEach(function(i){ $(i).style.opacity = fillK.toFixed(3); }); ['gFaceP', 'gShadow'].forEach(function(i){ $(i).style.opacity = 1; }); var hk = eio(seg(t, T.pen - .4, T.drawn)), hs = ei(seg(t, T.dart, T.dart + .45)); $('gHalo').style.opacity = (t >= T.pen - .4 && hs < 1 ? 1 : 0); $('gHalo').style.transformOrigin = '114px 139px'; $('gHalo').style.transform = 'scale(' + Math.max(.02, hk * (1 - hs)).toFixed(3) + ')'; var cp, ang = Math.PI * cl(dk); if (dk >= .999) cp = 'M-40 -40 L400 -40 L400 320 L-40 320 Z'; else { cp = 'M180 200 L180 320 L-40 320 L-80 200'; for (var ci = 0; ci <= 16; ci++){ var aa = Math.PI + ang * ci / 16; cp += ' L' + (180 + Math.cos(aa) * 260).toFixed(1) + ' ' + (200 + Math.sin(aa) * 260).toFixed(1); } cp += ' Z'; } A('gClipP', 'd', cp);
+    var fillK = seg(t, T.pen + .25, T.drawn + .1), faceK = seg(t, T.pen, T.pen + .1); var gReach = { gE: .72, gIcon: .2, gArrow: .25, gF: .7 }; ['gE', 'gF', 'gIcon', 'gArrow'].forEach(function(i){ $(i).style.opacity = (fillK * cl((dk - gReach[i]) * 10)).toFixed(3); }); ['gFaceP', 'gShadow'].forEach(function(i){ $(i).style.opacity = 1; }); var hk = eo(seg(t, T.drawn, T.drawn + .4)), hs = ei(seg(t, T.dart, T.dart + .45)); var hz = hk * (1 - hs); $('gHalo').style.opacity = cl(hz * 6).toFixed(3); $('gHalo').style.transform = 'scale(' + (.32 + .68 * hz).toFixed(3) + ')'; var ir = 178 * eo(seg(dk, .5, 1)), cp = dk >= .999 ? 'M-40 -40 L400 -40 L400 320 L-40 320 Z' : 'M' + (180 - ir).toFixed(1) + ' 200 A' + ir.toFixed(1) + ' ' + ir.toFixed(1) + ' 0 1 0 ' + (180 + ir).toFixed(1) + ' 200 A' + ir.toFixed(1) + ' ' + ir.toFixed(1) + ' 0 1 0 ' + (180 - ir).toFixed(1) + ' 200 Z'; A('gClipP', 'd', cp);
     $('gNeedle').style.opacity = $('gHub').style.opacity = seg(t, T.pen + .35, T.drawn).toFixed(3);
     var nd = 20 - 68 * eo(seg(t, T.pen + .35, T.drawn + .2)) + (t > T.drawn + .2 ? Math.sin((t - T.drawn - .2) * 10) * Math.exp(-(t - T.drawn - .2) * 3) * 4 : 0) + Math.sin(t * 3) * .6;
     A('gNeedle', 'transform', 'rotate(' + nd.toFixed(2) + ' 180 200)');
     var spk = seg(t, T.drawn - .1, T.drawn + .5); $('gSpec').style.opacity = (Math.sin(spk * Math.PI) * .9).toFixed(3); $('gSpec').style.strokeDasharray = '80 600'; $('gSpec').style.strokeDashoffset = (80 - spk * 420).toFixed(1);
     var gs = 1.04 + .12 * eo(seg(t, T.pen, T.drawn + .2));
     $('gauge').style.opacity = (up * (sink >= 1 ? 0 : 1)).toFixed(3);
-    $('gauge').style.transform = 'translate(' + (sink * -126).toFixed(1) + 'px,' + (sink * -91).toFixed(1) + 'px) scale(' + (gs * (1 - .85 * sink)).toFixed(3) + ')';
+    $('gauge').style.transform = 'translate(' + (sink * 132).toFixed(1) + 'px,' + (sink * 137).toFixed(1) + 'px) scale(' + (gs * (1 - .85 * sink)).toFixed(3) + ')';
     // the pen: leaves the dashboard spot, flies to the rim's start, traces the rim (the tip is the brightest spot)
     var pv = 0, ppx = 0, ppy = 0;
-    if (t >= T.pen - .4 && t < T.pen){ var fk = eio(seg(t, T.pen - .4, T.pen)); ppx = lerp(144, 110, fk); ppy = lerp(399, 530, fk) - Math.sin(fk * Math.PI) * 40; pv = fk; }
+    if (t >= T.turn + .15 && t < T.pen){ var fk = eio(seg(t, T.turn + .15, T.pen)); ppx = lerp(200, 90 + 180 - 160 * gs, fk) + Math.sin(fk * Math.PI) * 120; ppy = lerp(588, 330 + 160 + 40 * gs, fk) - Math.sin(fk * Math.PI) * 150; pv = seg(t, T.turn + .15, T.turn + .35); }
     else if (t >= T.pen && t < T.drawn + .05){ var p = $('gRim').getPointAtLength(RIML * dk); ppx = 90 + 180 + (p.x - 180) * gs; ppy = 330 + 160 + (p.y - 160) * gs; pv = 1 - seg(t, T.drawn - .05, T.drawn + .05); }
-    $('pen').style.opacity = pv.toFixed(3); $('pen').style.transform = 'translate(' + (ppx - 9).toFixed(1) + 'px,' + (ppy - 9).toFixed(1) + 'px)';
+    $('pen').style.opacity = pv.toFixed(3); $('pen').style.transform = 'translate(' + (ppx - 11).toFixed(1) + 'px,' + (ppy - 11).toFixed(1) + 'px)';
     // the arrow: loupe forms on "tiny", the arrow grows 3x and turns teal; the icon lights on "icon"
     var ar = back(seg(t, T.tiny, T.tiny + .45)) * (1 - eio(seg(t, T.dart + .1, T.dart + .5)) * .45), arc = seg(t, T.tiny + .1, T.tiny + .35);
     A('gArrow', 'transform', 'translate(132 222) scale(' + (1 + 1.7 * ar).toFixed(3) + ')'); A('gArrowP', 'fill', mix(th.cream, FIX, arc));
@@ -3006,8 +3042,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('dart').style.opacity = dvis.toFixed(3); $('dart').style.transform = 'translate(' + (dp[0] - 14).toFixed(1) + 'px,' + (dp[1] - 14).toFixed(1) + 'px) scale(' + (1 + .35 * Math.sin(dp[2] * Math.PI)).toFixed(3) + ')';
     ['tr1', 'tr2', 'tr3'].forEach(function(id, i){ var q = dpos(t - (i + 1) * .045); $(id).style.opacity = (dvis * (dk2 > .05 ? .5 - i * .14 : 0)).toFixed(3); $(id).style.transform = 'translate(' + (q[0] - 10).toFixed(1) + 'px,' + (q[1] - 10).toFixed(1) + 'px) scale(' + (.8 - i * .15).toFixed(2) + ')'; });
     // pump screen and fill bar after the nozzle clicks in
-    var on = seg(t, T.plug + .6, T.plug + .8); $('screen').style.background = on > .5 ? '#123f35' : th.screen; $('fill').style.width = (32 * seg(t, T.plug + .7, T.fillEnd)).toFixed(1) + 'px';
-    $('screen').style.boxShadow = 'inset 0 0 0 2px ' + (on > .5 ? FIX : '#4a4038') + (on > .5 ? ',0 0 14px rgba(31,138,116,.5)' : '');
+    var on = seg(t, T.plug + .6, T.plug + .8), fk2 = seg(t, T.plug + .7, T.fillEnd); A('fill', 'width', (70 * fk2).toFixed(1)); A('scrA', 'textContent', ''); $('scrA').textContent = (fk2 * 18.4).toFixed(2); 
+    A('screen', 'stroke', on > .5 ? FIX : 'none'); A('screen', 'stroke-width', 3); A('scrA', 'fill', on > .5 ? '#7fd8c0' : '#f2b84b');
     // hook, end line
     var hk = eio(seg(t, T.cap - .25, T.cap + .25)); $('hook').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3 + 16 * hk).toFixed(2) + 'px) scale(' + (1 - .04 * hk).toFixed(3) + ')'; $('hook').style.opacity = (1 - hk).toFixed(3);
     var el = eo(seg(t, T.endl, T.endl + .45)); $('endl').style.opacity = el.toFixed(3); $('endl').style.transform = 'translateY(' + ((1 - el) * 24).toFixed(1) + 'px)';

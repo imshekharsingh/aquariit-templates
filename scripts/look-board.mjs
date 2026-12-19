@@ -6,7 +6,8 @@
 //   node scripts/look-board.mjs status <reel>                 the newest board and what the client said: prints one STATUS line (below) and exits 0
 // spec.json (paths are relative to the spec file):
 //   { "reel": "showreel-79-aspect", "ch": "web", "pick": "B", "moments": ["the fault 1.5 s", "the middle", "the payoff"],
-//     "options": [ { "id": "A", "line": "Last approved: espresso + sand", "safe": true, "img": "board-a.jpg" }, { "id": "B", "line": "...", "img": "board-b.jpg" }, ... ] }
+//     "options": [ { "id": "A", "line": "Last approved: espresso + sand", "safe": true, "img": "board-a.jpg", "video": "sample-a.mp4",
+//       "palette": [{ "role": "ground", "hex": "#10111d" }, { "role": "hero", "hex": "#f0603a" }], "why": "plain-words reason", "from": "Ref 42 (9/10)" },   (palette card: client 19 Dec 2026) { "id": "B", "line": "...", "img": "board-b.jpg" }, ... ] }
 //   Each img is ONE JPEG/PNG (at most 6 MB): that look's moments side by side, or the poster of its sample. Since 16 Dec 22:48 IST (rule 6) each look also
 //   carries "video": its SILENT SAMPLE MP4 (540x960, at most 15 MB); the client watches the samples and picks, then the draft (the clip step is optional).
 // status also prints one DRAFT line: the newest draft in the app and the client's Good / Not yet on it.
@@ -54,7 +55,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       // FULL-SIZE LOOK (client, 17 Dec 2026, design/ground-rules.md 12): every sample video was looked at full size, frame by frame, before it goes
       if (!v) { console.error(`option ${o.id}: a look board is short VIDEO samples (storyboard-first rule 6), add "video"`); process.exit(2); }
       const why = gate(spec.reel, v); if (why) { console.error(`option ${o.id} NOT sent: ${why}`); process.exit(2); }
-      return { id: o.id, line: o.line, safe: o.safe === true, ...(o.img ? { img: readFileSync(p).toString('base64') } : {}), ...(v ? { video: readFileSync(v).toString('base64') } : {}) }; }) };
+      return { id: o.id, line: o.line, safe: o.safe === true, ...(o.palette ? { palette: o.palette } : {}), ...(o.why ? { why: o.why } : {}), ...(o.from ? { from: o.from } : {}), ...(o.img ? { img: readFileSync(p).toString('base64') } : {}), ...(v ? { video: readFileSync(v).toString('base64') } : {}) }; }) };
     const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'board.json'); writeFileSync(tmp, JSON.stringify(body));
     const r = call('POST', '/api/looks/board', 'application/json', tmp); rmSync(dir, { recursive: true, force: true });
     if (r.code !== 200 || !r.j.n) fail('board', r);

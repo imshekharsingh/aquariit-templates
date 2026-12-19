@@ -563,6 +563,11 @@
   .lkhd{display:flex;gap:10px;align-items:baseline}.lkid{font:800 1.4rem/1 system-ui,sans-serif}.lkline{font-size:.9rem;overflow-wrap:anywhere}
   .lktags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lktag{padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);font:650 .72rem/1.5 system-ui,sans-serif}.lktag.pick{background:var(--actbg);color:var(--act)}.lktag.you{background:var(--okbg);color:var(--ok)}
   .lkvid{display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px;background:#000}.lkimg{display:block;margin-top:8px}.lkimg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+  .lkpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:8px}.lkpair .lkvid{margin:0;max-width:none}.lkpair .lkimg{margin:0}
+  .lkcard{min-width:0}.lksw{display:grid;gap:6px}.lkc{display:flex;gap:8px;align-items:center;min-width:0}.lkchip{flex:none;width:30px;height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+  .lkct{display:flex;flex-direction:column;min-width:0;line-height:1.2}.lkct b{font-size:.82rem;overflow-wrap:anywhere}.lkct small{font-size:.72rem;color:var(--mute);font-family:ui-monospace,monospace}
+  .lkwhy{margin:8px 0 0;font-size:.84rem;line-height:1.4}.lkfrom{margin:6px 0 0;font-size:.76rem;color:var(--mute)}
+  @media (min-width:760px){.lkgrid.pairs{grid-template-columns:1fr}.lkpair{grid-template-columns:minmax(0,1fr) 300px}}
   .lkopt .btn,.lknone{width:100%;min-height:48px;margin-top:8px}.lkopt .btn.on,.lknone.on{background:var(--act);color:#fff;border-color:var(--act)}
   #r-look textarea{display:block;width:100%;min-height:64px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
   #r-look .dcsend{width:100%;margin-top:8px}.lkclip{margin-top:14px}.lkdone summary{cursor:pointer}
@@ -1946,7 +1951,7 @@
     if (done) { var fold = el('details', 'lkdone'); fold.appendChild(el('summary', 'lbl', 'Look board #' + bd.n + (rx && rx.v !== 'None' ? ' · you picked ' + rx.v : ''))); b.appendChild(fold); host = fold; }
     else { host.appendChild(el('h2', 'lbl', 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
     host.appendChild(el('p', 'mute', ((bd.moments || []).length ? 'The same moments in each look: ' + bd.moments.join(' · ') + '. ' : 'The same moments in each look. ') + 'Judge the colour and the look only; sound is the studio’s job. ' + ((bd.options || []).some(function(o){ return o.video; }) ? 'Each sample plays silent.' : 'Tap a picture to see it full size.')));
-    var canPick = !done && (!rx || LCHANGE[key]), sel = '', grid = el('div', 'lkgrid'), ta = document.createElement('textarea'), send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'), btns = [];
+    var canPick = !done && (!rx || LCHANGE[key]), sel = '', grid = el('div', 'lkgrid' + ((bd.options || []).some(function(o){ return o.video && ((o.palette || []).length || o.img || o.why); }) ? ' pairs' : '')), ta = document.createElement('textarea'), send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'), btns = [];
     send.type = 'button'; ta.hidden = send.hidden = true; ta.rows = 2; ta.maxLength = 600;
     var upd = function(){ btns.forEach(function(x){ var on = x.id === sel; x.b.setAttribute('aria-pressed', on ? 'true' : 'false'); x.b.classList.toggle('on', on); if (x.card) x.card.classList.toggle('on', on); });
       ta.hidden = send.hidden = !sel; ta.placeholder = sel === 'None' ? 'What is wrong with all of them? One or two lines.' : 'Anything to change in look ' + sel + '? (optional)'; ta.setAttribute('aria-label', ta.placeholder);
@@ -1954,9 +1959,18 @@
     ta.addEventListener('input', upd);
     (bd.options || []).forEach(function(o){ var card = el('div', 'lkopt' + (rx && rx.v === o.id ? ' picked' : '')), hd = el('div', 'lkhd'), tags = el('span', 'lktags'); card.setAttribute('data-id', o.id);
       hd.appendChild(el('b', 'lkid', o.id)); hd.appendChild(el('span', 'lkline', o.line));
-      if (o.safe) tags.appendChild(el('span', 'lktag', 'Last approved look')); if (bd.pick === o.id) tags.appendChild(el('span', 'lktag pick', 'Studio’s pick')); if (rx && rx.v === o.id) tags.appendChild(el('span', 'lktag you', 'Your pick'));
+      if (o.safe) tags.appendChild(el('span', 'lktag', 'Current look')); if (bd.pick === o.id) tags.appendChild(el('span', 'lktag pick', 'Studio’s pick')); if (rx && rx.v === o.id) tags.appendChild(el('span', 'lktag you', 'Your pick'));
       card.appendChild(hd); if (tags.children.length) card.appendChild(tags);
-      if (o.video) { var vv = document.createElement('video'); vv.className = 'lkvid'; vv.controls = true; vv.muted = true; vv.loop = true; vv.setAttribute('playsinline', ''); vv.preload = 'metadata'; if (o.img) vv.poster = o.img; vv.src = o.video; vv.setAttribute('aria-label', 'Look ' + o.id + ' sample: ' + o.line); card.appendChild(vv); }   // the silent sample video (rule 6, 16 Dec 22:48 IST)
+      // 19 Dec 2026 (client: "this approach works for me to pick colours"): each option is its palette card BESIDE the 5 s video of the same moment.
+      // The card is drawn from the option's palette (role swatches + hex), why and from; a builder's card picture (img) stands in when there is no palette.
+      var pal = (o.palette || []).length, pair = (o.video && (pal || o.img || o.why)) ? el('div', 'lkpair') : null, holder = pair || card;
+      if (pair) { var pc = el('div', 'lkcard');
+        if (pal) { var sw = el('div', 'lksw'); o.palette.forEach(function(c){ var r = el('div', 'lkc'), chip = el('span', 'lkchip'); chip.style.background = c.hex; r.appendChild(chip); var tx = el('span', 'lkct'); tx.appendChild(el('b', null, c.role || '')); tx.appendChild(el('small', null, c.hex)); r.appendChild(tx); sw.appendChild(r); }); pc.appendChild(sw);
+          if (o.why) pc.appendChild(el('p', 'lkwhy', o.why)); if (o.from) pc.appendChild(el('p', 'lkfrom', 'From ' + o.from)); }
+        else if (o.img) { var ca = el('a', 'lkimg'), ci = document.createElement('img'); ca.href = o.img; ca.target = '_blank'; ca.rel = 'noopener'; ci.src = o.img; ci.alt = 'Look ' + o.id + ' palette card: ' + o.line; ci.loading = 'lazy'; ca.appendChild(ci); pc.appendChild(ca); if (o.why) pc.appendChild(el('p', 'lkwhy', o.why)); }
+        else pc.appendChild(el('p', 'lkwhy', o.why));
+        pair.appendChild(pc); card.appendChild(pair); }
+      if (o.video) { var vv = document.createElement('video'); vv.className = 'lkvid'; vv.controls = true; vv.muted = true; vv.loop = true; vv.setAttribute('playsinline', ''); vv.preload = 'metadata'; if (o.img && !pair) vv.poster = o.img; vv.src = o.video; vv.setAttribute('aria-label', 'Look ' + o.id + ' sample: ' + o.line); holder.appendChild(vv); }   // the silent sample video (rule 6, 16 Dec 22:48 IST)
       else if (o.img) { var a = el('a', 'lkimg'), im = document.createElement('img'); a.href = o.img; a.target = '_blank'; a.rel = 'noopener'; im.src = o.img; im.alt = 'Look ' + o.id + ': ' + o.line; im.loading = 'lazy'; a.appendChild(im); card.appendChild(a); }
       else card.appendChild(el('p', 'mute', 'Picture missing.'));
       if (canPick) { var pb = el('button', 'btn g', 'Pick ' + o.id); pb.type = 'button'; pb.addEventListener('click', function(){ sel = sel === o.id ? '' : o.id; upd(); }); card.appendChild(pb); btns.push({ id: o.id, b: pb, card: card }); }

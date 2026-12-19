@@ -1,14 +1,141 @@
 {
  "_doc": "House looks per channel (client, 18 Dec 2026; design/core.md principle 9). Each channel is refined in these approved looks instead of a new world per reel. A look board offers house looks first plus at most one new candidate that starts from a reference the client rated high; a new look joins this list only on the client's approval. A design/colour-ledger.json line with \"house\": \"<id>\" naming one of its channel's looks skips the 3-reel colour-repeat test (scripts/check.mjs 5d). Fix finish faults in the look and the kit, so they stay fixed for the next reel.",
  "web": [
-  { "id": "web-onyx-amber", "set": "m1-onyx-amber", "from": "80-anchor-flip (client pick on look board 3 and Good, 17 Dec)", "rated_ref": "Market M1 (dark metal object, one warm glow from inside)" },
-  { "id": "web-night-indigo", "set": "own (79-aspect: hero #2b3a6b on ground #110e1d)", "from": "79-aspect cart-button reel (client Good, 17 Dec)", "rated_ref": "Ref 42 (client 9/10: still camera, one hero zone, glossy hero, warm light on the ground)" }
+  {
+   "id": "web-onyx-amber",
+   "set": "m1-onyx-amber",
+   "from": "80-anchor-flip (client pick on look board 3 and Good, 17 Dec)",
+   "rated_ref": "Market M1 (dark metal object, one warm glow from inside)"
+  },
+  {
+   "id": "web-night-indigo",
+   "set": "own (79-aspect: hero #2b3a6b on ground #110e1d)",
+   "from": "79-aspect cart-button reel (client Good, 17 Dec)",
+   "rated_ref": "Ref 42 (client 9/10: still camera, one hero zone, glossy hero, warm light on the ground)"
+  }
  ],
  "tech": [
-  { "id": "tech-light-studio", "set": "light-studio-magenta (toned)", "from": "tech-siri-limit (client pick C, look board 1, 17 Dec)", "rated_ref": "reference set of 5 Dec (light-ground refs, one magenta accent)" },
-  { "id": "tech-navy-layers", "set": "own (tech-azure-outage: hero #4682cc on ground #151a36)", "from": "tech-azure-outage (client approved, posted 17 Dec)", "rated_ref": "layers format (16 Dec)" }
+  {
+   "id": "tech-light-studio",
+   "set": "light-studio-magenta (toned)",
+   "from": "tech-siri-limit (client pick C, look board 1, 17 Dec)",
+   "rated_ref": "reference set of 5 Dec (light-ground refs, one magenta accent)"
+  },
+  {
+   "id": "tech-navy-layers",
+   "set": "own (tech-azure-outage: hero #4682cc on ground #151a36)",
+   "from": "tech-azure-outage (client approved, posted 17 Dec)",
+   "rated_ref": "layers format (16 Dec)"
+  }
  ],
  "c3": [
-  { "id": "c3-daylight-stone", "set": "own: look B Daylight stone", "from": "c3-lift-buttons and c3-glass-door (client pick, 17 Dec); lift-buttons reached 1,058 at skip 37 %", "rated_ref": "Turns Out look v2 (design/rules-c3.md L2)" }
- ]
+  {
+   "id": "c3-daylight-stone",
+   "set": "own: look B Daylight stone",
+   "from": "c3-lift-buttons and c3-glass-door (client pick, 17 Dec); lift-buttons reached 1,058 at skip 37 %",
+   "rated_ref": "Turns Out look v2 (design/rules-c3.md L2)"
+  }
+ ],
+ "candidates": {
+  "_doc": "Colour study 19 Dec 2026 (design/colour-study-2026-12-19.md): palettes on the look board for the client. NOT house looks until he picks; a pick moves its line into the channels named. Pass the set object to PC.use(set) (scripts/kit/colour.js accepts a set object).",
+  "cs-ink-vermilion": {
+   "option": "B",
+   "for": [
+    "web"
+   ],
+   "set": {
+    "from": "Colour study 19 Dec, B (Ref 42, Ref 43 dark)",
+    "hue": 36,
+    "ground": [
+     "#191a2e",
+     "#10111d",
+     "#08080f"
+    ],
+    "lift": "#4c468c",
+    "hero": [
+     "#f0603a",
+     "#c8401f"
+    ],
+    "rim": "#ffc9b5",
+    "spec": "#fff3ec",
+    "ink": "#ffffff",
+    "paper": "#f4f2ee",
+    "surface": [
+     "#262839",
+     "#1a1b28"
+    ],
+    "accent": "#5fd3a0",
+    "text": "#f4f2ee",
+    "soft": "#8a8aa0",
+    "shadow": "#02020a"
+   }
+  },
+  "cs-mist-vermilion": {
+   "option": "C",
+   "for": [
+    "web",
+    "c3"
+   ],
+   "set": {
+    "from": "Colour study 19 Dec, C (Ref 43 / 39 light, Turns Out daylight winner)",
+    "hue": 36,
+    "light": true,
+    "ground": [
+     "#f3f6f6",
+     "#e6eded",
+     "#d3dcdc"
+    ],
+    "lift": "#82a8a0",
+    "hero": [
+     "#ef5a32",
+     "#d0401c"
+    ],
+    "rim": "#ffffff",
+    "spec": "#ffffff",
+    "ink": "#ffffff",
+    "paper": "#ffffff",
+    "surface": [
+     "#ffffff",
+     "#f4f6f7"
+    ],
+    "accent": "#16806f",
+    "text": "#15191c",
+    "soft": "#5a6366",
+    "shadow": "#284646"
+   }
+  },
+  "cs-graphite-cobalt": {
+   "option": "D",
+   "for": [
+    "tech",
+    "web"
+   ],
+   "set": {
+    "from": "Colour study 19 Dec, D (Ref 40, Ref 46)",
+    "hue": 266,
+    "ground": [
+     "#16171a",
+     "#101113",
+     "#08090a"
+    ],
+    "lift": "#1838d6",
+    "hero": [
+     "#2b55ff",
+     "#1838d6"
+    ],
+    "rim": "#c8d7ff",
+    "spec": "#eef2ff",
+    "ink": "#efece2",
+    "paper": "#efece2",
+    "surface": [
+     "#1f2024",
+     "#16171a"
+    ],
+    "accent": "#9be15a",
+    "text": "#efece2",
+    "soft": "#6d7078",
+    "shadow": "#000000"
+   }
+  }
+ }
 }

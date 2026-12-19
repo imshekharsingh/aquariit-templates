@@ -11,6 +11,11 @@ import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
+// Trial reel (client, 18 Dec 2026: repost the 31 Oct number-wiggle reel as a trial): TRIAL = MANUAL | SS_PERFORMANCE adds trial_params
+// (Meta changelog, 3 Dec 2025: Trial Reels in the Content Publishing API, Instagram Login too). A trial is shown to non-followers first and is not on the grid.
+// It never reports to the app (an old reel keeps its Posted mark and post time) and FIRST_LINE replaces the caption's first line, so its words are new.
+const TRIAL = String(opt('--trial', process.env.TRIAL || '')).trim().toUpperCase(), FIRST_LINE = String(opt('--first-line', process.env.FIRST_LINE || '')).trim();
+if (TRIAL && !['MANUAL', 'SS_PERFORMANCE'].includes(TRIAL)) { console.error('✗ TRIAL is MANUAL or SS_PERFORMANCE (or empty for a normal post).'); process.exit(1); }
 const IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
 const POLL_MS = +(process.env.POLL_MS || 6000), POLL_MAX_MS = +(process.env.POLL_MAX_MS || 12 * 60e3);
 const SLOT = Object.keys(SLOT_CHANNEL).find((k) => SLOT_CHANNEL[k] === CH), SECRET = SLOT === '1' ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT, ACCOUNT = '@' + (CHANNEL_ACCOUNT[CH] || CH);
@@ -21,6 +26,7 @@ const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { 'X-Re
 let lastState = 'queued';
 async function report(state, extra = {}) {
   lastState = state;
+  if (TRIAL) { console.log(`[trial ${state}] ${extra.line || extra.error || extra.permalink || ''}`); return; }
   try { await site('/api/post/status', { method: 'POST', body: JSON.stringify({ reel: REEL, state, ...extra }) }); } catch { /* the app can still be told later */ }
   console.log(`[${state}] ${extra.line || extra.error || extra.permalink || ''}`);
 }
@@ -75,6 +81,7 @@ try { const r = await site('/showreels/captions.json'); if (r.ok) caps = (await 
 const m = { ...conf, ...caps };
 if (!m.caption || !String(m.caption).trim()) await fail('This reel has no post text, so it was not posted.');
 let caption = String(m.caption).trim();
+if (TRIAL && FIRST_LINE) caption = [FIRST_LINE, ...caption.split('\n').slice(1)].join('\n');
 if (m.keywords && m.keywords.length) caption += '\n\n' + m.keywords.slice(0, 6).join(' · ');
 if (m.hashtags && m.hashtags.length) caption += '\n\n' + m.hashtags.slice(0, 5).join(' ');
 if (caption.length > 2200) await fail('The post text is longer than Instagram allows (2,200 characters).');
@@ -94,9 +101,11 @@ const sr = await site('/api/post/sign', { method: 'POST', body: JSON.stringify({
 if (!sr.ok) await fail('The app would not give out the video link (HTTP ' + sr.status + ').');
 const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
+if (TRIAL) { delete params.share_to_feed; params.trial_params = JSON.stringify({ graduation_strategy: TRIAL }); console.log(`Trial reel, graduation ${TRIAL}`); }
 if (links.cover) params.cover_url = links.cover;
 if (m.aiLabel === true) params.is_ai_generated = 'true';   // the AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media); set per reel as "aiLabel" in captions.json
 const made = await ig('/me/media', { method: 'POST', params });
+if (!made.ok && TRIAL) await fail(`Instagram would not make a trial reel on ${ACCOUNT}, so nothing was posted (${plain(made.error)}) It may not be eligible yet (Instagram's follower minimum).`);
 if (!made.ok) await fail(m.aiLabel === true ? 'Instagram would not take the AI label, so nothing was posted. Post it by hand and turn on AI info in Instagram for this reel.' : plain(made.error));
 const cid = made.json.id;
 
