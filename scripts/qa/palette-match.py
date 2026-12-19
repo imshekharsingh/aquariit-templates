@@ -8,7 +8,7 @@ saw "the samples looked far better". This measures the reel's frames against the
   python3 scripts/qa/palette-match.py <frames dir | video.mp4> --look <house look id> [--every 2]
 
 Prints one line per measure and PALETTE MATCH: PASS | FAIL (reasons). Measures (OKLab, frames resized to 180x320):
-  hero chroma   the 99.5th-percentile chroma of the frames vs the set's hero[0] chroma: FAIL under 0.85x (the picked colour went dull)
+  hero chroma   the best frame's 99.9th-percentile chroma vs the set's hero[0] chroma: FAIL under 0.92x (the picked colour went dull; samples read 0.98-1.03x, reel 81 #1 0.87x)
   hero hue      the hue of the most saturated pixels vs the set's hero hue: FAIL over 20 deg apart (a different colour leads)
   families      30-deg hue families with C > .07 over 1.5 % of the frame: FAIL over 2 (rule C1)
   mud           pixels at L .30-.68 and C .025-.07: FAIL over 6 % (rule C5)
@@ -43,10 +43,12 @@ def main():
     if not look or not isinstance(look.get('set'), dict): sys.exit(f'house look {a.look} has no set object in design/house-looks.json')
     s = look['set']; fs = frames(a.src, a.every)
     if not fs: sys.exit('no frames')
-    lab = np.concatenate([oklab(np.asarray(Image.open(f).convert('RGB').resize((180, 320))).reshape(-1, 3).astype(np.float64)) for f in fs])
+    per = [oklab(np.asarray(Image.open(f).convert('RGB').resize((180, 320))).reshape(-1, 3).astype(np.float64)) for f in fs]
+    lab = np.concatenate(per)
     L = lab[:, 0]; C = np.hypot(lab[:, 1], lab[:, 2]); H = (np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) + 360) % 360
     hero = hexlab(s['hero'][0]); heroC = float(np.hypot(hero[1], hero[2])); heroH = float((np.degrees(np.arctan2(hero[2], hero[1])) + 360) % 360)
-    peak = float(np.percentile(C, 99.5)); top = C >= np.percentile(C, 99.5)
+    # the hero may be small (a 2 % arrow): take each frame's 99.9th-percentile chroma and the best frame, so area does not dilute it
+    peak = max(float(np.percentile(np.hypot(q[:, 1], q[:, 2]), 99.9)) for q in per); top = C >= np.percentile(C, 99.9)
     topH = float((np.degrees(np.arctan2(lab[top, 2].mean(), lab[top, 1].mean())) + 360) % 360)
     chrom = C > .07; hb = np.bincount((H[chrom] // 30).astype(int), minlength=12) / len(L); fam = int((hb > .015).sum())
     mud = float(((L > .3) & (L < .68) & (C > .025) & (C < .07)).mean()); topL = float(np.percentile(L, 98))
@@ -54,7 +56,7 @@ def main():
     print(f'frames {len(fs)} | look {a.look} hero {s["hero"][0]} C {heroC:.3f} h {heroH:.0f}')
     print(f'hero chroma  {peak:.3f} = {peak / heroC:.2f}x of the set'); print(f'hero hue     {topH:.0f} deg ({dh:.0f} deg from the set)')
     print(f'families     {fam}'); print(f'mud          {mud * 100:.1f} %'); print(f'top L        {topL:.2f}')
-    if peak < .85 * heroC: why.append(f'hero colour went dull ({peak / heroC:.2f}x of the picked set): paint the hero from the set, not a hand-set hex')
+    if peak < .92 * heroC: why.append(f'hero colour went dull ({peak / heroC:.2f}x of the picked set): paint the hero from the set, not a hand-set hex')
     if dh > 20: why.append(f'the most saturated colour is {dh:.0f} deg away from the set hero: another colour leads')
     if fam > 2: why.append(f'{fam} hue families (rule C1: at most 2)')
     if mud > .06: why.append(f'mud {mud * 100:.1f} % (rule C5: under 6 %)')
