@@ -42,6 +42,9 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    client rated high. If the studio's pick is a house look, the build goes on to the draft without waiting (client 18 Dec 08:10 IST: keep working
    while he is away), and the board stays in the app so he can redirect. Only a NEW look waits for his pick. The 30-degree colour-repeat test
    does not apply to a ledger line that names its house look ("house": "<id>").
+   PALETTE MATCH (19 Dec 2026, client on reel 81: "the samples looked far better"): after a look pick, coloured parts take their colour from the
+   picked set (data-pc roles or the set object), never a hand-set hex from before the pick; before the draft goes to the client run
+   `python3 scripts/qa/palette-match.py <draft full-size frames> --look <house look id>` and fix until PALETTE MATCH: PASS (design/colour-study-2026-12-19.md 6).
    Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
    premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real motion, never inside the build.
    Tool used: palette/world swaps of the scene into temp copies (an injected layer + a per-frame __post(t) hook) filmed by seek(t); see

@@ -88,3 +88,16 @@ use the hero's lighter step (C6).
 Studio pick: B for web (keeps our dark world, strongest single focus, closest to Ref 42 which he rated 9/10). C is the strongest alternative and the
 natural Turns Out look (daylight winner); D suits Tech (graphic, code-heavy). Kit sets for each are in design/house-looks.json "candidates"
 (PC.use(set object) works today; no kit file changed, so built scenes keep their fingerprints).
+
+## 6. Sample to reel: what was lost on reel 81 (client 19 Dec 12:25 IST: "these ones looked far better")
+Measured with scripts/qa/palette-match.py on the draft's full-size frames vs the picked sample B (same look, web-ink-vermilion):
+| | peak chroma (hero) | hero hue | families | mud |
+|---|---|---|---|---|
+| sample B | .185 (1.00x of the set) | 35 | 1 | 5.5 % |
+| reel 81 draft #1 | .142 (0.77x) | 37 | 1 | 3.0 % |
+The structure held (one colour family, little mud) but the hero colour went a quarter weaker: the scene's own "you" bubbles and fault words keep
+hand-set hexes (#d87d61, #e07655, #ff8a7a: dusty coral, C ~.12-.15) from before the pick. PC.use(set) only paints elements marked data-pc, and the
+set's "hero" role is the dark page, so the vermilion never reached the bubbles. Fix (runbook, storyboard-first rule 6): after a look pick, every
+coloured element takes its colour from the set (data-pc roles or the set object), no hand-set hex for coloured parts; before the draft goes to the
+client, `python3 scripts/qa/palette-match.py <draft frames> --look <house look>` must print PALETTE MATCH: PASS (hero chroma >= 0.85x of the set,
+hero hue within 20 deg, <= 2 families, mud < 6 %).
