@@ -51,7 +51,7 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: wall, pole and signs, car and kerb in front
 PREMIUM: animation 8/10 (t 7.4 the grid is drawn), cleanliness 7/10 (t 13.7 NOW lands), premium 7/10 (t 14.4 the grid with the ring) (builder)
 
-LOCAL DRAFT: PASS ff377e14 voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T07:24Z, 214 s)
+LOCAL DRAFT: PASS 567ad79f voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T08:58Z, 197 s)
 
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 66 px at 1080 wide, 2.4x the median word (28 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -65,6 +65,3 @@ LOCAL DRAFT: PASS ff377e14 voice 8b93717cb37a (showreel-c3-parking-signs; prefli
 - OWNERCHECK N7 PASS: median move 0.75 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hit offset +52 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PALETTE MATCH: PASS (19 Dec, scripts/qa/palette-match.py --look c3-mist-vermilion on the local draft ff377e14: hero chroma 1.04x of the set, hue 1 deg off, families 0, mud 2.8 %, top L 1.00)
-DRAFT REVIEW (critic round 2, 19 Dec 2026, local draft ff377e14, sheet review/c3/showreel-c3-parking-signs.grade-2.md): GRADE: STORY 9, LOOK 9, MOTION 8, SOUND 8, CLARITY 9 = 43/50 (weakest MOTION 7.0-7.8 s: signs vanish, frame dims to grey-sage, plate see-through); PREMIUM 8/7/7; REF PATTERNS: 3 of 3; CLIENT NOTES: 0 of 0 hold; LOCKED: 4 of 4 hold. FIX (5): turn hand-over -> Motion designer; light pool on the grid and road -> Art director; sign padding and caption chunk -> Motion designer; flutter density and hit timing -> Sound designer; tail -0.45 s -> Scriptwriter. Local-draft verdict READY (40+, no layer under 7); the formal CRITIC marker waits for the cloud draft.
-Cloud Draft run 50461205405 PASS ff377e14 (same fingerprint as the local draft the critic graded 43/50); full size noted (review/c3/showreel-c3-parking-signs.fullsize-run50461205405.json, verdict send); sent to the app as DRAFT #1 with grade 43/50.

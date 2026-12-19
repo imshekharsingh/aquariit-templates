@@ -1,0 +1,55 @@
+// Look picked test (client 19 Dec 2026: "I picked the colour and it still asked me to pick it"): once the client taps a pick, no screen asks for that pick again,
+// on a 390 px phone, even when the pick waits in the phone outbox (no connection) and the server list has not caught up, and after the app reloads.
+//   1. a colour-study board: tap B, Send, with the server failing every save -> the board says "you picked B", no Pick buttons, no "Pick a look" heading
+//   2. reload (the answer still only on the phone): still decided; the waiting bar asks for nothing
+//   3. the server catches up (its list carries the pick): the phone copy is dropped and the board stays decided
+//   4. a colour pick never promises a draft ("house colour set"), a reel board's pick still says "the draft is next"
+// Run: node scripts/qa/app-look-picked-test.mjs   (LOOK_SHOT=dir saves screenshots)
+import { readFileSync } from 'node:fs';
+const html = readFileSync(new URL('../../templates/index.html', import.meta.url), 'utf8');
+let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
+let chromium; try { ({ chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright')); } catch { console.log('LOOK PICKED TEST: skipped (no playwright)'); process.exit(0); }
+
+const NOW = Date.now(), IST = 5.5 * 3600e3, today = new Date(NOW + IST).toISOString().slice(0, 10), REEL = 'showreel-colour-study';
+const mp4 = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/sample-A.mp4', import.meta.url));
+const opt = (id, safe) => ({ id, line: 'Look ' + id, safe, palette: [{ role: 'ink', hex: '#111111' }, { role: 'hero', hex: '#e2401c' }], why: 'Why ' + id, from: 'Ref 42', img: null, video: `/reels/looks/${REEL}-b1-${id.toLowerCase()}.mp4?v=1` });
+const board = (react) => ({ reel: REEL, n: 1, at: new Date(NOW - 2 * 36e5).toISOString(), ch: 'web', moments: ['the bubble'], pick: 'B', options: [opt('A', true), opt('B', false), opt('C', false)], react, clips: [] });
+let serverReact = null, failSaves = true; const posts = [];
+const caps = { [REEL]: { channel: 'web', hidden: true, caption: 'Colour study' } };
+const journey = { now: new Date(NOW).toISOString(), today, github: 'ok', reels: [] };
+
+const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+const json = (route, o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
+await page.route('**/*', async (route) => {
+  const u = new URL(route.request().url()), p = u.pathname, m = route.request().method();
+  if (p === '/' || p === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html', body: html });
+  if (p === '/showreels/captions.json') return json(route, caps);
+  if (p === '/api/showreels') return json(route, { showreels: [] });
+  if (p === '/api/journey') return json(route, journey);
+  if (p === '/api/looks') return json(route, u.searchParams.get('reel') ? { boards: [board(serverReact)], draft: null } : { boards: [board(serverReact)] });
+  if (p === '/api/feedback' && m === 'POST') { posts.push(route.request().postData() || ''); return failSaves ? route.fulfill({ status: 503, body: '' }) : json(route, { ok: true }); }
+  if (p.startsWith('/reels/')) return route.fulfill({ status: 200, contentType: 'video/mp4', body: mp4 });
+  if (p.startsWith('/api/')) return json(route, p === '/api/stage' ? { rows: [] } : {});
+  return route.fulfill({ status: 404, body: '' });
+});
+const shot = async (n) => { if (process.env.LOOK_SHOT) await page.screenshot({ path: `${process.env.LOOK_SHOT}/${n}.png` }); };
+const view = () => page.evaluate(() => { const b = document.getElementById('r-look'); return { head: (b && b.querySelector('h2, summary') || {}).textContent || '', pick: b ? [...b.querySelectorAll('.lkopt .btn')].filter((x) => x.offsetParent).length : -1, text: b ? b.textContent : '', wait: (document.getElementById('wait-bar') || {}).textContent || '' }; });
+const open = async () => { await page.goto(`https://app.test/#reel=${REEL}`); await page.waitForTimeout(2500); };
+
+await open(); let v = await view();
+ok('before the pick: the board asks (Pick A, B, C)', /Pick a look/.test(v.head) && v.pick === 3);
+await page.locator('#r-look .lkopt .btn', { hasText: 'Pick B' }).click(); await page.locator('#r-look .dcsend').click();
+await page.waitForTimeout(800); v = await view(); await shot('1-picked');
+ok('right after Send (the save still trying): "you picked B", no Pick buttons, no "Pick a look"', /you picked B/.test(v.head) && v.pick === 0 && !/Pick a look/.test(v.head));
+await page.waitForTimeout(6500); v = await view();
+ok('the server refused every try: the answer waits in the phone outbox, the board stays decided', posts.length >= 3 && /you picked B/.test(v.head) && v.pick === 0);
+await open(); v = await view(); await shot('2-reloaded');
+ok('after a reload (server still without the pick): still decided, nothing asks to pick', /you picked B/.test(v.head) && v.pick === 0 && !/pick a look/i.test(v.wait));
+ok('a colour pick says it is the house colour set, never "the draft is next"', /house colour set/.test(v.text) && !/draft is next/.test(v.text));
+failSaves = false; serverReact = { v: 'B', note: null, at: new Date(NOW).toISOString().replace('T', ' ').slice(0, 19) };
+await open(); v = await view();
+ok('the server caught up: the phone copy is dropped, the board stays decided', /you picked B/.test(v.head) && v.pick === 0 && await page.evaluate(() => !Object.keys(JSON.parse(localStorage.getItem('studio-lsaid') || '{}')).length));
+ok('no page errors', errors.length === 0); if (errors.length) console.log('  ', errors.slice(0, 3).join(' | '));
+await browser.close();
+console.log(bad ? `LOOK PICKED TEST: ${bad} FAILED` : 'LOOK PICKED TEST: all passed'); process.exit(bad ? 1 : 0);
