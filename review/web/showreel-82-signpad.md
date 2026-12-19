@@ -122,8 +122,37 @@ FIX (4 items, by gain):
 What keeps it from 9 on MOTION after these: the "touch action" sweep (14.45) is too faint to carry the light; double its peak if it costs nothing.
 Showing draft #2 to the client: it is 44/50 with no layer under 7, so it may go to the app for the client's reaction; the finish draft is made only after fix 1 (LOCKED 1) holds.
 
-CRITIC: NOT READY (LOCKED 4 of 5: the pad is cool grey #aba9b4, not the look's paper; fix 1 plus the frozen PV.draw sweep on #seal; fixes 2-4 for the finish draft; grade 44/50, no layer under 7)
+Draft #2 verdict (replaced by the draft #3 line below): NOT READY (LOCKED 4 of 5: the pad was cool grey #aba9b4, not the look's paper; fix 1 plus the frozen PV.draw sweep on #seal; fixes 2-4 for the finish draft; grade 44/50, no layer under 7)
 PREFLIGHT-ALL: PASS 1dc8e0b7 (showreel-82-signpad, 87 s)
+
+
+## Critic on draft #3 (19 Dec)
+Independent critic session (built none of this reel). Draft #3 = cloud Draft run 50514002038 (PREFLIGHT-ALL / LOCAL DRAFT PASS 1dc8e0b7, voice a768795b8962, DUR 20.9).
+Evidence: full-size frames t000, t004, t011, t012, t016, t017, t019, t020 of this run opened; pixel rows across the pad at t000/t012/t017/t019/t020. Quick round (owner chat's "one last round"): no 4 fps step, no ear run; SOUND carried from draft #2 (bed unchanged).
+
+CLIENT NOTES: 0 of 0 hold (draft #3; no client reaction yet)
+GRADE D3 (critic): 47/50 (S 10 L 9 M 9 So 9 C 10), gut 8/10
+DRAFT REVIEW (critic, 19 Dec): GRADE: STORY 10, LOOK 9, MOTION 9, SOUND 9, CLARITY 10 = 47/50 (sheet 18 Dec; weakest: LOOK L2, 0-20.9 s the pad is warm greige #bab2a5 -> #b1a99e (h 35, S .10-.11, V .73 -> .69), house paper is #f4f2ee: LOCKED 1 needs a ruling, fix 1); REF PATTERNS: 2 of 2 (as draft #2); LOCKED: 4 of 5 hold (paper-white pad: warm now, not white; ruling owed)
+
+Draft #2 fixes, checked:
+- Fix 1 (pad): PARTLY. The cool lilac is gone: the pad is now a warm paper tone and still the lightest surface in every frame, so it no longer reads as a grey panel of the same UI. But it is a mid greige (V .73), clearly darker than the near-white hook and caption text in the same frame (t000, t019); at phone speed it reads as card stock in shade or a putty panel, not as the look's paper-white. It also sits 8 points below the V .81 that fix 1 asked for, and fix 1 said: if BULK fails at V .81, ask the owner chat for one ruling with both hexes and do neither alone. No ruling is on file. render-size.py BULK fails any area with V > .82 and S < .2 over 150 px at 270x480, so a paper-white pad this size cannot pass. The locked look and the gate conflict, and only the owner chat or the client can settle that.
+- Frozen PV.draw band: GONE. t017 row across the pad is flat (#b9b1a4-#bab2a7 edge to edge); a soft gloss crosses left to right 19-20 s (t019 lighter at x 200-300, t020 at x 850-900) and leaves. It reads as one sweep, not glare.
+- Fix 2 (framing 10-12 s): HOLDS. t011: card bottom ~1418 px, caption pill top ~1470 px (~50 px, 24 asked); the "scroll" chip ends ~45 px above the finger ring and the ring is whole; the struck "pen" chip is fading while it moves (leaving). t012 clean.
+- Fix 3 (DUR 20.9): HOLDS. "put" ends ~19.5 s, tail ~1.4 s (S10 now Y).
+- Fix 4 (bed ducking): NOT DONE (bed unchanged at .55; So2 stays N on draft #2's meters).
+
+LOOK 9: L2 N (above); L9 now Y (t011). L4 Y (the 19-20 s gloss crosses and leaves). Others as draft #2.
+STORY 10: S10 Y. MOTION 9: M5 N carried (the 14.45 "touch action" sweep, not re-checked in motion this round). SOUND 9: So2 N carried. CLARITY 10: C8 Y (t011).
+SEEN ONLY FRAME BY FRAME: t016 a faint dotted horizontal row across the pad at y ~760 while the seal draws; faint ground rings as in drafts #1-2.
+
+FIX (3 items):
+1. LOCKED 1 ruling (blocks READY): owner chat, one plain question to the client with draft #3 in the app: the pad as drawn (#b9b5ac -> #aaa59b, warm paper under the BULK gate) or the house paper (#ebe7df -> #ddd8ce, needs a BULK waiver for the pad only; BULK reads it as a white core). If the client says Good to this pad, reword LOCKED 1 to "warm paper pad (V .82 max on dark looks)" and this reel is READY with no rebuild; if paper-white, the Gatekeeper asks the waiver and the Art director sets the hex. Do neither alone (ground rule 1). -> Owner chat (Art director, Gatekeeper)
+2. Finish draft: duck the bed 2 dB deeper under speech (-10.4 -> <= -12 dB) and -0.5 dB in the gaps, as draft #2 fix 4; re-run BED LEVEL and N14. -> Sound designer
+3. Finish draft, 0-3 s: "Sign here" #8f8a7e on #bab2a5 is ~1.6:1 and vanishes at 360 px; darken it to #77726a (~2.3:1, still a placeholder, no BULK cost) so the pad says what it is in the hook. -> Art director
+What keeps it from 48+: the paper question (L2) and the faint 14.45 sweep (M5).
+
+CRITIC: NOT READY (LOCKED 4 of 5: pad is warm greige #bab2a5 V .73, not the look's paper-white #f4f2ee, and BULK forbids white; one owner chat / client ruling on the pad, then READY with no rebuild if this pad is accepted; fixes 2-3 for the finish draft; grade 47/50, no layer under 7)
+HANDOFF critic -> owner chat (19 Dec): draft #3 47/50, band gone, framing 10-12 s clean; LOCKED 1 needs one ruling (this pad vs paper-white with a BULK waiver); fixes 2-3 go into the finish draft. LOCKED: 4 of 5 hold.
 
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 70 px at 1080 wide, 1.7x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
