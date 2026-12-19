@@ -1437,7 +1437,7 @@ function lookBoards(objs, metas, reacts) {   // objs: R2 list rows under looks/;
     m = LOOK_JSON.exec(o.key); if (m && metas[`${m[1]}#${+m[2]}`]) boards.set(`${m[1]}#${+m[2]}`, { reel: m[1], n: +m[2], at: o.uploaded.toISOString() }); }
   return [...boards.values()].map((b) => { const j = metas[`${b.reel}#${b.n}`] || {}, rx = reacts[b.reel] || { boards: {}, clips: {} };
     const clips = (files.get(`${b.reel}#${b.n}#clips`) || []).sort((x, y) => y.m - x.m).map((c) => ({ ...c, react: rx.clips[b.n + '.' + c.m] || null }));
-    return { ...b, ch: j.ch || null, moments: j.moments || [], pick: j.pick || null, options: (j.options || []).map((o) => ({ id: o.id, line: o.line, safe: !!o.safe, img: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}`) || null, video: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}#v`) || null })),
+    return { ...b, ch: j.ch || null, moments: j.moments || [], pick: j.pick || null, options: (j.options || []).map((o) => ({ id: o.id, line: o.line, safe: !!o.safe, palette: o.palette || [], why: o.why || '', from: o.from || '', img: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}`) || null, video: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}#v`) || null })),
       react: rx.boards[b.n] || null, clips }; });
 }
 async function looksApi(request, env, p, url) {
@@ -1473,11 +1473,13 @@ async function looksApi(request, env, p, url) {
       let vid = null;
       if (typeof o.video === 'string') { try { const v64 = o.video.replace(/^data:video\/mp4;base64,/, ''); if (v64.length > LOOK_VID_MAX * 1.37) throw 0; vid = Uint8Array.from(atob(v64), (c) => c.charCodeAt(0)); } catch { vid = null; }
         if (!vid || vid.length < 1024 || vid.length > LOOK_VID_MAX || String.fromCharCode(...vid.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'video must be an MP4 of at most 15 MB, as base64', at: id }, 400); }
-      if (typeof o.img !== 'string') { ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin: null, ext: null, vid }); continue; }
+      // the palette card (client 19 Dec 2026: "this approach works for me to pick colours"): role swatches, the reason in plain words, what it comes from
+      const card = { palette: (Array.isArray(o.palette) ? o.palette : []).filter((c) => c && /^#[0-9a-f]{6}$/i.test(c.hex || '')).slice(0, 6).map((c) => ({ role: nStr(c.role, 24) || '', hex: c.hex.toLowerCase() })), why: nStr(o.why, 400) || '', from: nStr(o.from, 160) || '' };
+      if (typeof o.img !== 'string') { ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin: null, ext: null, vid, ...card }); continue; }
       let bin; try { const s64 = o.img.replace(/^data:image\/[a-z]+;base64,/, ''); if (s64.length > LOOK_IMG_MAX * 1.37) throw 0; bin = Uint8Array.from(atob(s64), (c) => c.charCodeAt(0)); } catch { return jres({ error: 'bad-request', need: 'img as base64, at most 6 MB', at: id }, 400); }
       const png = bin[0] === 0x89 && bin[1] === 0x50, jpg = bin[0] === 0xff && bin[1] === 0xd8;
       if (!(png || jpg) || bin.length > LOOK_IMG_MAX) return jres({ error: 'bad-request', need: 'img must be a JPEG or PNG of at most 6 MB', at: id }, 400);
-      ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin, ext: png ? 'png' : 'jpg', vid });
+      ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin, ext: png ? 'png' : 'jpg', vid, ...card });
     }
     if (clean.filter((o) => o.safe).length !== 1) return jres({ error: 'bad-request', need: 'exactly one option marked safe: the last approved look (design/storyboard-first.md rule 6)' }, 400);
     const pick = typeof b.pick === 'string' ? b.pick.trim().toUpperCase() : '';
@@ -1486,7 +1488,7 @@ async function looksApi(request, env, p, url) {
     const have = (await listAll(env.REELS, `looks/${r}-b`)).map((o) => LOOK_JSON.exec(o.key)).filter((m) => m && m[1] === r), n = Math.max(0, ...have.map((m) => +m[2])) + 1;
     for (const o of clean) { if (o.bin) await env.REELS.put(`looks/${r}-b${n}-${o.id.toLowerCase()}.${o.ext}`, o.bin, { httpMetadata: { contentType: o.ext === 'png' ? 'image/png' : 'image/jpeg' } });
       if (o.vid) await env.REELS.put(`looks/${r}-b${n}-${o.id.toLowerCase()}.mp4`, o.vid, { httpMetadata: { contentType: 'video/mp4' } }); }
-    await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
+    await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe, palette: o.palette, why: o.why, from: o.from })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
     let push;
     try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
       push = db ? await sendType(env, db, 'look', `look:${r}:${n}`, { title: `${pushWho(r, caps[r])}: looks to pick`, body: '', url: '/#reel=' + r, tag: 'look-' + r }) : { skipped: 'no-db' };
