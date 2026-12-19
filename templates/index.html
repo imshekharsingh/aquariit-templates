@@ -1679,12 +1679,19 @@
       if (mine) { if (bd.react && (bd.react.v === mine.v || String(bd.react.at || '').replace(' ', 'T') > mine.at)) { delete LSAID[k]; dirty = true; } else bd.react = mine; }   // the server has it (or a newer answer): drop ours
       (bd.clips || []).forEach(function(c){ var ck = k + '.' + c.m, mc = LSAID[ck]; if (!mc) return; if (c.react) { delete LSAID[ck]; dirty = true; } else c.react = mc; }); });
     Object.keys(LSAID).forEach(function(k){ if (String(LSAID[k].at || '') < cut) { delete LSAID[k]; dirty = true; } }); if (dirty) lsaidSave(); return list; }
-  function lookDone(bd){ return DLATEST.concat(DRAFTS[bd.reel] || []).some(function(d){ return d.reel === bd.reel && String(d.at || '') > String(bd.at || ''); }); }   // a draft after the board: the look step is over
+  // 19 Dec 2026 19:14 IST (client: "why am I still being asked about colour pick in app?"): the board pushes ("<who>: looks to pick", tag look-<reel>)
+  // stayed in the phone's notification list after the pick and kept asking. Once a board is decided, its notification is closed on every app load.
+  function lookNotesClose(list){ try { if (!('serviceWorker' in navigator) || !navigator.serviceWorker.getRegistration) return;
+    var done = {}; (list || []).forEach(function(bd){ var st = lookStatus(bd); if (st && !st.wait) done['look-' + bd.reel] = 1; }); if (!Object.keys(done).length) return;
+    navigator.serviceWorker.getRegistration().then(function(r){ return r && r.getNotifications ? r.getNotifications() : []; }).then(function(ns){ (ns || []).forEach(function(n){ if (done[n.tag]) n.close(); }); }).catch(function(){}); } catch (e) {} }
+  function colourBoard(bd){ return /colou?r-study/.test((bd && bd.reel) || ''); }
+  function lookDone(bd){ if (colourBoard(bd) && bd.react && bd.react.v !== 'None' && !LCHANGE[bd.reel + '#' + bd.n]) return true;   // a decided colour pick has no draft to wait for: it is over
+    return DLATEST.concat(DRAFTS[bd.reel] || []).some(function(d){ return d.reel === bd.reel && String(d.at || '') > String(bd.at || ''); }); }   // a draft after the board: the look step is over
   function reelInfo(name, at){ var r = jLast ? (jLast.reels || []).filter(function(x){ return x.name === name; })[0] : null, c = DATA && DATA.c ? DATA.c[name] || {} : {};
     return { posted: !!(ticks[name] || (r && r.state && r.state.k === 'posted')), day: (r && r.day) || c.postOn || '', today: jLast && jLast.today || istToday(), ageH: (Date.now() - Date.parse(at || 0)) / 36e5 }; }
   function lWaiting(){ return LLATEST.filter(function(bd){ var st = lookStatus(bd); return st && st.wait && !lookDone(bd) && waitOpen(reelInfo(bd.reel, bd.at)); }); }
   function lookYou(name){ return lWaiting().some(function(bd){ return bd.reel === name; }); }
-  function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = lookOverlay((j && j.boards) || []); if (typeof wfRender === 'function') wfRender(); }, function(){}); }
+  function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = lookOverlay((j && j.boards) || []); lookNotesClose(LLATEST); if (typeof wfRender === 'function') wfRender(); }, function(){}); }
   function lForRender(){ var sec = document.getElementById('l-for'); if (!sec) return; var l = document.getElementById('l-for-list'), inRows = {}; ((jLast && jLast.reels) || []).forEach(function(r){ inRows[r.name] = 1; });
     var w = lWaiting().filter(function(bd){ return !inRows[bd.reel]; });   // a reel with a row in the channel blocks shows its samples there (17 Dec 2026); this list keeps only reels not scheduled yet l.textContent = ''; sec.hidden = !w.length; document.getElementById('l-for-h').textContent = w.length > 1 ? 'Looks for you · ' + w.length : 'Looks for you';
     w.forEach(function(bd){ var st = lookStatus(bd), b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), o = (bd.options || []).filter(function(x){ return x.img; })[0]; b.type = 'button'; b.setAttribute('data-look', bd.reel);
@@ -2143,12 +2150,13 @@
     if (bad) { var a = el('a', null, 'Sign in'); a.href = '/login?next=' + encodeURIComponent(location.pathname + location.hash); x.appendChild(document.createTextNode(' ')); x.appendChild(a); }
     clearTimeout(x._t); x._t = setTimeout(function(){ x.className = 'taptoast'; }, bad ? 12000 : 3000); }
   function tapFail(btn, e){ btn.disabled = false; btn.textContent = e && e.signin ? 'Sign in, then tap again' : 'Try again'; }
-  function lookPost(k, text, btn, name){ btn.disabled = true; var lk = lsaidPut(text); lookOverlay(LOOKS[name]); lookOverlay(LLATEST); Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); if (lk) { rLook(name); if (typeof wfRender === 'function') wfRender(); }   // decided on screen at once
+  function lookPost(k, text, btn, name){ btn.disabled = true; var lk = lsaidPut(text); lookOverlay(LOOKS[name]); lookOverlay(LLATEST); lookNotesClose(LOOKS[name]); Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); if (lk) { rLook(name); if (typeof wfRender === 'function') wfRender(); }   // decided on screen at once
     return tapSend({ channel: k, text: text })
       .then(function(){ Object.keys(LCHANGE).forEach(function(x){ if (x.indexOf(name + '#') === 0) delete LCHANGE[x]; }); btn.textContent = 'Saved \u2713'; return rLookLoad(name, true).then(lLoadAll).catch(function(){}); }, function(e){ if (lk && LSAID[lk] && LSAID[lk].local) { delete LSAID[lk]; lsaidSave(); } tapFail(btn, e); }); }
   function rLook(name){ var b = document.getElementById('r-look'); if (!b || b.getAttribute('data-reel') !== name) return;
     var list = LOOKS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
     var bd = list[0], k = bd.ch || b.getAttribute('data-ch'), st = lookStatus(bd), done = lookDone(bd), host = b, rx = bd.react, key = name + '#' + bd.n; b.hidden = false; b.textContent = '';
+    if (done && colourBoard(bd) && st) b.appendChild(el('div', 'dstat good', st.t));
     if (done) { var fold = el('details', 'lkdone'); fold.appendChild(el('summary', 'lbl', 'Look board #' + bd.n + (rx && rx.v !== 'None' ? ' · you picked ' + pickWords(rx.v) : ''))); b.appendChild(fold); host = fold; }
     else { host.appendChild(el('h2', 'lbl', rx && !LCHANGE[key] ? (rx.v === 'None' ? 'Look board #' + bd.n + ' · none of these' : 'Look board #' + bd.n + ' · you picked ' + pickWords(rx.v)) : 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
     host.appendChild(el('p', 'mute', ((bd.moments || []).length ? 'The same moments in each look: ' + bd.moments.join(' · ') + '. ' : 'The same moments in each look. ') + 'Judge the colour and the look only; sound is the studio’s job. ' + ((bd.options || []).some(function(o){ return o.video; }) ? 'Each sample plays silent.' : 'Tap a picture to see it full size.')));
@@ -2209,7 +2217,7 @@
         row.appendChild(gb); row.appendChild(nyb); cs.appendChild(row); cs.appendChild(nt); cs.appendChild(ns); } }
     if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ ul.appendChild(el('li', null, 'Board #' + o.n + (o.react ? (o.react.v === 'None' ? ' · none of these' : ' · you picked ' + pickWords(o.react.v)) : ' · replaced'))); }); host.appendChild(ul); } }
   function rLookLoad(name, force){ return fetch('/api/looks?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
-    .then(function(j){ LOOKS[name] = lookOverlay((j && j.boards) || []); if (sec === 'reel' && reelName === name && (force || !rBusy())) rLook(name); }, function(){}); }
+    .then(function(j){ LOOKS[name] = lookOverlay((j && j.boards) || []); lookNotesClose(LOOKS[name]); if (sec === 'reel' && reelName === name && (force || !rBusy())) rLook(name); }, function(){}); }
   // ---- the draft video on a reel's page (owner chat, 11 Dec 2026): the full-size 1080x1920 draft with the real voice and sound, 10 seconds on the phone, then Good or Not yet + a short note.
   // Each tap is a Feedback item "DRAFT <name> #<n>: Good" / "DRAFT <name> #<n>: Not yet: <note>"; the builder waits for it, the reviewer scores every note (design/draft-check.md, studio-draft-check skill).
   function finalOf(name){ var sr = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; if (!sr || !(sr.video || sr.play)) return null;

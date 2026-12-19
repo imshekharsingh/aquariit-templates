@@ -4456,3 +4456,7 @@ Client Good on draft #5 (draft #4 + guides without dashes). Render run 502433685
 ## 19 Dec 2026 ~18:00 IST: Tech skydive render passed, unhidden for 20:30
 - Render run 50483258544 PASS (OUTPUT QA PASS, -14.0 LUFS, issue #4070); item 13 + RENDER in review/tech/showreel-tech-skydive-mac.md; hidden false, postOn 19 Dec postAt 20:30 (client posts it himself).
 - check.mjs tech rotation: new `rotationWaived` (client|studio) field; skydive is laptop the day after siri-limit, studio exception logged (rules-tech.md Rotation).
+
+## 19 Dec 2026 ~19:40 IST: decided look boards stop asking (client 19:14 IST: "why am I still being asked about colour pick in app?")
+- Server check: every board with a recent push is decided (colour-study web/tech/c3 B, 80 #3 B, siri C, glass-door B, lift-buttons C); no board posted since 03:33Z/07:02Z. The board pushes ("<who>: looks to pick", tag look-<reel>) stayed in the phone's notification list.
+- lookNotesClose(): on every /api/looks load and pick, closes the phone's notifications tagged look-<reel> for boards that no longer wait. colourBoard(): a decided colour-study board counts as done (lookDone), so its page shows one "house colour set" line and the board folded, with no "Change my answer" showing. SW v57. Test: app-look-picked-test step 6 (fake notification list).

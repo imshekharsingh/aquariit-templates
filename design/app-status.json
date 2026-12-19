@@ -3,6 +3,14 @@
  "updated": "2026-12-19",
  "issues": [
   {
+   "id": "look-push-stale",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "Old 'looks to pick' notifications kept asking after the pick",
+   "note": "Every look board on the server is decided (all three colour picks are B), but the notifications sent when the boards came in stayed on the phone, and a decided colour board still read like an open pick. Now the app closes a board's notification as soon as the board is decided, and a decided colour pick folds away as done, with one line saying it is now the channel's house colours."
+  },
+  {
    "id": "look-asked-again",
    "sev": "critical",
    "state": "fixed",
