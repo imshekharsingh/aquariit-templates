@@ -85,7 +85,7 @@ const outs = (f) => { const o = {}; const t = (() => { try { return readFileSync
 
 let f = outFile(), res = await run('scripts/trial-pick.mjs', { ...base, GITHUB_OUTPUT: f });
 let o = outs(f);
-ok('picker: no queue entry -> the most-viewed web reel old enough (not a newer or tech one)', res.code === 0 && o.reel === B && o.skip === '0' && o.posted_day === '2026-10-05' && o.first_line === '');
+ok('picker: no queue entry -> the most-viewed web reel old enough (not a newer or tech one)', res.code === 0 && o.reel === B && o.skip === '0' && o.posted_day === '2026-10-05' && o.ig_id === '2' && o.first_line === '');
 ok('picker: claims the day in the app', log.status.at(-1).state === 'queued' && log.status.at(-1).reel === B && log.status.at(-1).day === D2);
 log.trialRows = [{ day: '2029-12-01', reel: B, state: 'posted' }];
 f = outFile(); res = await run('scripts/trial-pick.mjs', { ...base, GITHUB_OUTPUT: f }); o = outs(f);

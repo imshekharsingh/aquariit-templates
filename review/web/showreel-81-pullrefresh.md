@@ -11,8 +11,9 @@ STEP: motion proof round 2, then local draft.
 NEXT: draft, critic grade, app draft for the client's Good; cap $20.
 
 ## CLIENT
-CURRENT DRAFT: none yet
-CLIENT NOTES: 0 of 0 hold
+CURRENT DRAFT: #1 (draft run 50450127401, 19 Dec, in the app)
+DRAFT #1 (19 Dec): Good (client in the app, 11:44 IST)
+CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## SCOUT
 SCOUT (18 Dec): topic = Chrome on Android pull to refresh reloads the page mid-task (a fault you did with your own thumb); fix overscroll-behavior-y: contain on body.
@@ -79,3 +80,4 @@ CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the ho
 - OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS fe09b73d voice 4c4d26450482 (showreel-81-pullrefresh; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T05:30Z, 172 s)
+PREFLIGHT-ALL: PASS fe09b73d (showreel-81-pullrefresh, 78 s)
