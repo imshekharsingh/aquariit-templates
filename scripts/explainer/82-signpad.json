@@ -2,7 +2,7 @@
  "name": "showreel-82-signpad",
  "seek": "scripts/explainer/82-signpad.html",
  "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot, still camera with one push-in for the turn. A parcel delivery web page with a paper signature pad: the finger's drag becomes a scroll, the vermilion ink dies as a tiny tick and the page slides away; the browser's scroll rail grabs the finger; a one-line code card drops in, none flies to the pad and draws a mint seal; the finger signs Asha in one stroke, the page stays still, Confirm turns to Signed.",
- "dur": 21.3,
+ "dur": 20.9,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -157,7 +157,7 @@
  },
  "max_len": 25,
  "calm": {
-  "dur": 21.3,
+  "dur": 20.9,
   "beats": [
    [
     0,
@@ -166,12 +166,12 @@
    ],
    [
     3.4,
-    12.45,
+    12.35,
     "the retry snaps the same, the browser grabs the finger"
    ],
    [
-    12.45,
-    21.3,
+    12.35,
+    20.9,
     "one line seals the pad; the finger draws and the page stays"
    ]
   ],
@@ -182,19 +182,19 @@
    ],
    [
     3.4,
-    6.471693181818181
+    6.921693181818181
    ],
    [
-    6.471693181818181,
-    11.350829545454543
+    6.921693181818181,
+    11.400829545454544
    ],
    [
-    11.350829545454543,
-    14.458625
+    11.400829545454544,
+    14.458624999999998
    ],
    [
-    14.458625,
-    21.3,
+    14.458624999999998,
+    20.9,
     "loop"
    ]
   ],
@@ -205,28 +205,28 @@
     "the pan carries the page and the finger up"
    ],
    [
-    3.9499999999999997,
-    4.6499999999999995,
+    3.8,
+    4.5,
     "the finger drags the page back"
    ],
    [
-    6.821693181818181,
-    9,
+    7.271693181818181,
+    9.421693181818181,
     "the retry: the page lurches, is dragged back, and the camera pushes in on the pad and the rail"
    ],
    [
-    12.150829545454544,
-    12.850829545454543,
+    12.200829545454544,
+    12.900829545454544,
     "the camera eases back, the code card drops in"
    ],
    [
-    15.108625,
-    16.058625,
+    15.008624999999999,
+    15.958624999999998,
     "none flies to the pad and draws the seal"
    ],
    [
-    17.180670454545456,
-    18.780670454545458,
+    16.980670454545457,
+    18.58067045454546,
     "the signature is drawn in one stroke"
    ]
   ]
