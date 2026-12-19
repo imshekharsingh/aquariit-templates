@@ -151,6 +151,9 @@ Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Resu
 
 - 12 Dec 2026 (builder web 68-enterkey): kit bug in scripts/kit/look.js line 187: `PL.travel` ignores a `{ x, y }` `from` because `else if (src && src.x != null) { ... }` sits at the end of a `//` comment on the same line, so it never runs and the part reports "no source on screen". Workaround in 68-enterkey: `from` an invisible element. Fix needs the kit and its inlined copies (kit-inline.mjs); not a tooling job today (owner chat).
 
+- 2026-12-19 (dated, Ref 48 study, review/refs/ref-48/motion-read.md), MISSING for the kit (morning audit kit-of-the-day candidate, under ~$5):
+  #1 counter piece `PL.count(el, at, { from, to, d, steps, format: 'en-IN' | 'en-US' })`: a number climbs in eased steps (Ref 48: 4,509 -> 1,84,000 in ~2.5 s), text set from t, optional rising line beside it; a soft tick per step (RS-48-3).
+
 - 2026-12-18 (dated, Ref 47 study, review/refs/ref-47/motion-read.md), MISSING for the kit thread (ask the client first if over ~$5):
   #1 draft loop check: compare the last frame with frame 0 (mean difference on a 1/4-size grey frame, report LOOP n %) when the storyboard has a `Loop:` line (RS-47-6).
 
