@@ -18,24 +18,23 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 22.3,
+ "dur": 22.4,
  "max_len": 23,
  "voice": {
-  "text": "You parked. Still got a ticket. Four signs. Which one counts right now? Turns out, one sign can say it all. Days across, hours down. Green, park. Red, don't. Los Angeles tested it in 2015. Parking shouldn't need a law degree.",
+  "text": "You parked, and still got a ticket. Four signs. Which one counts right now? Turns out, one sign can say it all. Days across, hours down. Green, park. Red, don't. In 2015, Los Angeles tested it. Parking shouldn't need a law degree.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
-   1.55,
-   3.2,
-   4.65,
-   7.0,
+   3.15,
+   4.6,
+   6.95,
    10.1,
    12.35,
    13.8,
-   15.7,
-   18.75
+   15.6,
+   18.95
   ]
  },
  "qa": {
