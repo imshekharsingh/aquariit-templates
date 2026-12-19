@@ -15,6 +15,10 @@ const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(o
 // (Meta changelog, 3 Dec 2025: Trial Reels in the Content Publishing API, Instagram Login too). A trial is shown to non-followers first and is not on the grid.
 // It never reports to the app (an old reel keeps its Posted mark and post time) and FIRST_LINE replaces the caption's first line, so its words are new.
 const TRIAL = String(opt('--trial', process.env.TRIAL || '')).trim().toUpperCase(), FIRST_LINE = String(opt('--first-line', process.env.FIRST_LINE || '')).trim();
+// The daily trial slot (client, 19 Dec 2026; .github/workflows/trial-daily.yml): a trial reports to the day's row (/api/trial/status, TRIAL_DAY = IST day,
+// default today) and gets its links from /api/trial/sign, so an old reel that is already Posted can go out again as a trial. CHECK=1 only proves the token
+// can publish (GET /me/content_publishing_limit needs the publish permission) and posts nothing.
+const TRIAL_DAY = String(opt('--trial-day', process.env.TRIAL_DAY || '')).trim() || new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), CHECK = process.env.CHECK === '1';
 if (TRIAL && !['MANUAL', 'SS_PERFORMANCE'].includes(TRIAL)) { console.error('✗ TRIAL is MANUAL or SS_PERFORMANCE (or empty for a normal post).'); process.exit(1); }
 const IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
 const POLL_MS = +(process.env.POLL_MS || 6000), POLL_MAX_MS = +(process.env.POLL_MAX_MS || 12 * 60e3);
@@ -26,7 +30,9 @@ const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { 'X-Re
 let lastState = 'queued';
 async function report(state, extra = {}) {
   lastState = state;
-  if (TRIAL) { console.log(`[trial ${state}] ${extra.line || extra.error || extra.permalink || ''}`); return; }
+  if (CHECK) { console.log(`[check ${state}] ${extra.line || extra.error || ''}`); return; }
+  if (TRIAL) { try { await site('/api/trial/status', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY, state, ...extra }) }); } catch { /* the app can still be told later */ }
+    console.log(`[trial ${state}] ${extra.line || extra.error || extra.permalink || ''}`); return; }
   try { await site('/api/post/status', { method: 'POST', body: JSON.stringify({ reel: REEL, state, ...extra }) }); } catch { /* the app can still be told later */ }
   console.log(`[${state}] ${extra.line || extra.error || extra.permalink || ''}`);
 }
@@ -73,6 +79,12 @@ let me = null;
 for (const c of candidates) { TOKEN = c; me = await ig('/me', { params: { fields: 'user_id,username' } }); if (me.ok) break; if (!(me.error.code === 190 || me.error.status === 401)) break; }
 if (!me.ok) await fail(plain(me.error));
 console.log(`Account: @${me.json.username}`);
+if (CHECK) {
+  const lim = await ig('/me/content_publishing_limit', { params: { fields: 'quota_usage,config' } });
+  if (!lim.ok) await fail(plain(lim.error));
+  const d = (lim.json.data || [])[0] || {};
+  console.log(`CHECK OK: ${ACCOUNT} can publish (${d.quota_usage ?? '?'} of ${(d.config && d.config.quota_total) ?? '?'} posts used in 24 h)`); process.exit(0);
+}
 
 // 3. the post text, exactly as the app's "Copy post text": caption, up to 6 keywords joined with " · ", up to 5 hashtags (captions.json fields win)
 let conf = {}, caps = {};
@@ -97,7 +109,7 @@ async function alreadyThere() {
   if (dup) { await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }
 
 // 5. signed links, then the container
-const sr = await site('/api/post/sign', { method: 'POST', body: JSON.stringify({ reel: REEL }) });
+const sr = TRIAL ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify({ reel: REEL }) });
 if (!sr.ok) await fail('The app would not give out the video link (HTTP ' + sr.status + ').');
 const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };

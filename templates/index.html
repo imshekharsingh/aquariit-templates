@@ -556,6 +556,7 @@
   .ppill{flex:none;padding:2px 8px;border-radius:999px;font:650 .72rem/1.5 system-ui,sans-serif}.ppill.yes{background:var(--okbg);color:var(--ok)}.ppill.part{background:var(--actbg);color:var(--act)}.ppill.no,.ppill.blocked{background:var(--soft);color:var(--mute)}.ppill.blocked{color:var(--bad)}
   .poc .pba{display:grid;gap:6px;margin-top:8px;font-size:.86rem}.poc .pba b{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.poc dl{margin:8px 0 0;font-size:.86rem}.poc dt{font-weight:650;margin-top:6px}.poc dd{margin:2px 0 0;overflow-wrap:anywhere}
   @media (min-width:760px){.poc .pba{grid-template-columns:1fr 1fr}}
+  .trial h2.lbl span{color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}.trial .tsub{margin:0 0 6px;font-size:.86rem;color:var(--mute)}.trial .poc.now{border-color:var(--act)}.trial .poc.crit{border-color:var(--bad)}.trial .trow2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.trial h3.lbl{margin:12px 0 4px}.trial .tnum{font-variant-numeric:tabular-nums}
   .appst summary.lbl{cursor:pointer}.appst summary.lbl span{color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}.appst h3.lbl{margin:12px 0 4px}.poc.crit{border-color:var(--bad)}.poc .pnote{margin:8px 0 0;font-size:.88rem}.vlist li.okd{color:var(--ok)}
   /* look board (16 Dec 2026): one card per look, picture full width, 48 px pick buttons; two or three across on a wide screen */
   .lkgrid{display:grid;gap:12px;margin:8px 0}@media (min-width:760px){.lkgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
@@ -738,6 +739,9 @@
     <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
     <section class="tsec" id="t-post"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
+    <!-- 19 Dec 2026 (client: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and put a section in the app"):
+         today's trial (19:00 IST, .github/workflows/trial-daily.yml), what is lined up, and how the last trials did with strangers; data /api/trial -->
+    <section class="tsec trial" id="trial" hidden><h2 class="lbl">Trial reel <span id="trial-s"></span></h2><p class="tsub" id="trial-sub"></p><div id="trial-list"></div></section>
     <details class="tsec tfold" id="t-done" hidden><summary class="lbl">Done <span id="done-n"></span></summary><div class="tlist" id="done-list"></div></details>
     <div class="tlist tlinks"><button type="button" class="trow" id="t-all"><span class="m"><span class="n">All reels and posted</span><span class="s">Every reel by channel, post text, channel profiles</span></span><span class="chev" aria-hidden="true">›</span></button></div>
     <details class="tfold studio" id="studio"><summary class="lbl">Studio <span>how the reels are being made</span></summary>
@@ -1918,6 +1922,48 @@
     pl.forEach(function(w){ var d = el('details', 'poc'), sm = el('summary'), hd = el('div', 'ph'); if (w.state === 'doing') d.open = true; hd.appendChild(el('span', 'pn', w.week + ': ' + w.title)); hd.appendChild(el('span', 'ppill ' + (w.state === 'done' ? 'yes' : w.state === 'doing' ? 'part' : 'no'), w.state === 'done' ? 'Done' : w.state === 'doing' ? 'This week' : 'Next')); sm.appendChild(hd); d.appendChild(sm);
       var ul = el('ul', 'vlist'); (w.done || []).forEach(function(t){ ul.appendChild(el('li', 'okd', '\u2713 ' + t)); }); (w.next || []).forEach(function(t){ ul.appendChild(el('li', null, '\u25cb ' + t)); }); d.appendChild(ul); box.appendChild(d); }); }).catch(function(){}); }
   appStLoad();
+  // ---- Trial reel (client 19 Dec 2026): one web reel a day at 19:00 IST as an Instagram trial (strangers first, off the grid). Today's card first (Posted /
+  // Posting / Post it by hand), then what is lined up, then the last trials with their views. A failed day shows the video, the words and "I posted it".
+  var TRS = { queued: ['part', 'Starting'], uploading: ['part', 'Uploading'], processing: ['part', 'Processing'], publishing: ['part', 'Publishing'], posted: ['yes', 'Posted'], failed: ['blocked', 'Post it by hand'] };
+  var trialCaps = null;
+  function trialText(reel, first){ var m = (trialCaps && trialCaps[reel]) || {}, c = String(m.caption || '').trim(); if (!c) return '';
+    if (first) c = [first].concat(c.split('\n').slice(1)).join('\n');
+    if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
+  function trialName(reel){ return String(reel || '').replace(/^showreel-(\d+-)?/, '').replace(/-/g, ' '); }
+  function trialLoad(){ Promise.all([fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }),
+      trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
+    var j = a[0]; trialCaps = a[1] || {}; var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
+    var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
+    document.getElementById('trial-sub').textContent = 'Every day at ' + (j.clock || '19:00') + ' one web reel goes to people who don\u2019t follow us yet. It doesn\u2019t show on the grid, so the main post is untouched.';
+    var st = today ? (TRS[today.state] || ['part', today.state]) : null;
+    document.getElementById('trial-s').textContent = today ? '\u00b7 ' + st[1] : '\u00b7 today ' + (j.clock || '19:00');
+    var card = function(r, isToday){ var d = el('details', 'poc' + (isToday ? (r.state === 'failed' ? ' crit' : ' now') : '')), sm = el('summary'), hd = el('div', 'ph'), s2 = TRS[r.state] || ['no', 'Planned'];
+      if (isToday && r.state === 'failed') d.open = true;
+      hd.appendChild(el('span', 'pn', (isToday ? 'Today \u00b7 ' : nice(r.day) + ' \u00b7 ') + trialName(r.reel))); hd.appendChild(el('span', 'ppill ' + s2[0], s2[1])); sm.appendChild(hd);
+      var bits = [r.first_line ? '\u201c' + r.first_line + '\u201d' : 'Its own caption']; if (r.views != null) bits.push((+r.views).toLocaleString('en-GB') + ' views'); if (r.reach != null) bits.push((+r.reach).toLocaleString('en-GB') + ' reached');
+      sm.appendChild(el('p', 'pd tnum', bits.join(' \u00b7 '))); d.appendChild(sm);
+      if (r.why) d.appendChild(el('p', 'pnote', r.why));
+      if (r.state === 'failed') { d.appendChild(el('p', 'pnote', (r.error ? r.error + ' ' : '') + 'To post it yourself: save the video, copy the words, and in Instagram turn on \u201cTrial\u201d before you share. Then tap I posted it.'));
+        var row = el('div', 'trow2'), v = el('a', 'btn', 'Save the video'), cp = el('button', 'btn', 'Copy the words'), done = el('button', 'btn', 'I posted it'), txt = trialText(r.reel, r.first_line);
+        v.href = '/reels/' + r.reel + '.mp4'; v.setAttribute('download', r.reel + '.mp4'); cp.type = 'button'; done.type = 'button'; cp.disabled = !txt;
+        cp.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ cp.textContent = 'Copied'; setTimeout(function(){ cp.textContent = 'Copy the words'; }, 1800); }, function(){}); });
+        done.addEventListener('click', function(){ done.disabled = true; fetch('/api/trial/hand', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ day: r.day }) })
+          .then(function(x){ if (!x.ok) throw 0; tapToast('Saved \u2713'); trialLoad(); }, function(){ done.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); });
+        row.appendChild(v); row.appendChild(cp); row.appendChild(done); d.appendChild(row); }
+      if (r.permalink) { var a2 = el('a', 'btn', 'Open on Instagram'); a2.href = r.permalink; a2.target = '_blank'; a2.rel = 'noopener'; var rw = el('div', 'trow2'); rw.appendChild(a2); d.appendChild(rw); }
+      return d; };
+    if (today) box.appendChild(card(today, true));
+    else { var pl = (j.queue || []).filter(function(q){ return q.day === j.today; })[0]; var d0 = el('div', 'poc now'), h0 = el('div', 'ph');
+      h0.appendChild(el('span', 'pn', 'Today \u00b7 ' + (pl ? trialName(pl.reel) : 'best free web reel'))); h0.appendChild(el('span', 'ppill no', 'At ' + (j.clock || '19:00'))); d0.appendChild(h0);
+      d0.appendChild(el('p', 'pd', pl ? (pl.first_line ? '\u201c' + pl.first_line + '\u201d' : 'Its own caption') : 'Picked at ' + (j.clock || '19:00') + ' from our best web reels by views')); box.appendChild(d0); }
+    if (queue.length) { box.appendChild(el('h3', 'lbl', 'Lined up'));
+      queue.slice(0, 7).forEach(function(q){ var d = el('div', 'poc'), h = el('div', 'ph'); h.appendChild(el('span', 'pn', nice(q.day) + ' \u00b7 ' + trialName(q.reel))); h.appendChild(el('span', 'ppill no', (j.kinds && q.kind === 'hook') ? 'New opening' : 'Past winner')); d.appendChild(h);
+        d.appendChild(el('p', 'pd', q.first_line ? '\u201c' + q.first_line + '\u201d' : 'Its own caption')); box.appendChild(d); }); }
+    var past = rows.filter(function(r){ return r.day !== j.today; }).concat((j.history || []).map(function(h){ return { day: h.day, reel: h.reel, first_line: h.first_line, why: (h.why || '') + (h.by === 'hand' ? ' (posted by hand)' : ''), state: 'posted' }; }))
+      .sort(function(x, y){ return x.day < y.day ? 1 : -1; });
+    if (past.length) { box.appendChild(el('h3', 'lbl', 'Last trials')); past.slice(0, 14).forEach(function(r){ box.appendChild(card(r, false)); }); }
+  }).catch(function(){}); }
+  trialLoad(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) trialLoad(); });
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
   // reads them back into the board, so the builder and every device see the same answer. Once a draft is made after the board, the board folds away.
