@@ -3097,14 +3097,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.land = T.dont + .05; T.fly = T.land - .6; T.pill = s4 + .05; T.roll = s4 + 1.5; T.endl = s5;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';   // PV.draw measures the hero on screen: no camera scale while it does
-    DRAWN = PV.draw($('grid'), T.draw, { from: 'left', trace: .55, color: '#16806f', max: 2, dim: .75, context: [$('world'), $('car'), $('clock'), $('tower'), $('pole')] });
+    DRAWN = PV.draw($('grid'), T.draw, { from: 'left', trace: .55, color: '#16806f', max: 2, dim: .93, context: [$('world'), $('car'), $('clock'), $('pole')] })   // motion round (client 19 Dec 22:45 IST: too still): the world barely dims, the signs fly into the plate;
     var PD = PV.drop($('pill'), T.pill, { from: 'top', nudge: [] });
     if (typeof PS !== 'undefined') PS.on({ g: .4, lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.land, 'resolve']] });
     var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t + .04), k: k, g: g * .55, p: p || 0 }); };
     C(.05, 'rustle', .03, 2); C(1.2, 'swish', .025, 3); C(T.tk + .05, 'rustle', .03, 4);
     [0, 1, 2, 3].forEach(function(i){ C(T.four + .3 * i, 'tap', .03, -2 + i); }); C(T.now, 'tick', .035, 4);
     C(T.nowEnd + .1, 'snap', .03, -5); C(T.nowEnd + .26, 'snap', .03, -6);
-    C(T.stack + .45, 'tap', .045, -4);
+    C(DRAWN.t0, 'swish', .03, -3); C(DRAWN.t0 + .55, 'tap', .035, -4);
     [0, 2, 4, 6].forEach(function(d){ C(T.across + d * .06, 'tick', .02, d); }); C(T.down + .1, 'tick', .02, 1);
     C(T.green + .05, 'chime', .02, 3); C(T.red + .05, 'tap', .025, -3);
     C(T.dontEnd + .1, 'snap', .045, -4); C(T.dontEnd + .2, 'chime', .035, 5);
@@ -3117,14 +3117,23 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.HOLDS = [[DUR - END_HOLD, DUR], [DRAWN.t1, s3], [T.land, s4], [.4, T.cap - .2]];
     window.CALM = { dur: DUR, beats: [[0, s1, 'a ticket under a tower of signs'], [s1, s2, 'four signs, which counts'], [s2, s3, 'one sign is drawn'], [s3, s4, 'days, hours, green, red: NOW lands in red'], [s4, s5, 'Los Angeles 2015'], [s5, DUR, 'the line']],
       steps: [[0, s1], [s1, s2], [s2, s3], [s3, s4], [s4, s5], [s5, DUR]],
-      moves: [[1.2, 1.6, 'the ticket flaps'], [T.four, T.four + 1.2, 'the reading light runs down the signs'], [T.stack, T.stack + .5, 'the signs slide down and stack'], [T.draw, DRAWN.t1, 'the grid is drawn'], [T.fly, T.land, 'NOW flies from the clock to Tue 9:10'], [T.pill, PD.t1, 'the LA pill drops'], [T.roll, T.roll + 1.0, 'the car rolls away']] };
+      moves: [[1.2, 1.6, 'the ticket flaps'], [T.four, T.four + 1.2, 'the reading light runs down the signs'], [DRAWN.t0, DRAWN.t0 + .7, 'the four signs fly into their bands of the grid'], [T.draw, DRAWN.t1, 'the grid is drawn'], [T.fly, T.land, 'NOW flies from the clock to Tue 9:10'], [T.pill, PD.t1, 'the LA pill drops'], [T.roll, T.roll + 1.0, 'the car rolls away']] };
     PK.publish();
     if (window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.55)).sort(function(a, b){ return a.t - b.t; });
   }
   function cellXY(d, h){ return [175 + GX + GW * d + GW / 2, 238 + GY + GH * (h - 8)]; }
   function draw(t){
     ['pool1', 'pool2', 'pool3'].forEach(function(i, k){ $(i).style.opacity = (.75 + .25 * Math.sin(t * 1.3 + k * 2)).toFixed(3); });
-    $('cam').style.transform = 'scale(' + (1 + Math.sin(t * 1.1) * .006).toFixed(4) + ') translate(' + (Math.sin(t * 1.6) * 2).toFixed(2) + 'px,' + (Math.cos(t * 1.6) * 2).toFixed(2) + 'px)';
+    // the camera journey (motion round, client 19 Dec): opens a little in on the ticket and pulls back to the signs; follows the reading light down
+    // the tower; back to 1 for the draw; creeps in on the grid through days / hours / colours; pushes in on NOW; pulls back for LA; creeps in at the end.
+    // Zoom about an anchor (ax, ay) that keeps every label inside the safe zone (x 30-480 css).
+    var cs = 1, ax = 150, ay = 620;
+    if (t < T.four) { cs = lerp(1.06, 1, eio(seg(t, .3, T.cap))); }
+    else if (t < DRAWN.t0) { ax = 40; ay = lerp(300, 520, eio(seg(t, T.four, T.four + 1.3))) - 90 * eio(seg(t, T.now - .3, T.now + .5)); cs = 1 + .09 * eio(seg(t, T.four, T.four + 1.2)) * (1 - eio(seg(t, T.turn - .1, DRAWN.t0 - .05))); }
+    else { ax = 445; ay = 370; cs = 1 + .06 * eio(seg(t, DRAWN.t1, T.land)) + .065 * eo(seg(t, T.land, T.land + .5)); cs = lerp(cs, 1, eio(seg(t, T.pill - .1, T.pill + .6))) + .04 * eio(seg(t, T.endl, DUR)); }
+    cs *= 1 + Math.sin(t * 1.1) * .004;
+    $('cam').style.transformOrigin = '0 0';
+    $('cam').style.transform = 'translate(' + (ax * (1 - cs) + Math.sin(t * 1.6) * 1.5).toFixed(2) + 'px,' + (ay * (1 - cs) + Math.cos(t * 1.6) * 1.5).toFixed(2) + 'px) scale(' + cs.toFixed(4) + ')';
     // the car: parked at the kerb (idle breath), rolls out left on the last line; the ticket rides on its windscreen
     var rl = ei(seg(t, T.roll, T.roll + 1.0)), carX = -10 - 470 * rl, carY = 548 + Math.sin(t * 2.2) * .4 * (1 - rl);
     $('carSvg').style.transformOrigin = '0 0'; $('carSvg').style.transform = 'translate(' + (carX + 10).toFixed(1) + 'px,' + (carY - 548).toFixed(1) + 'px) scale(.8)';   // on the svg: the kit's context dim owns #car's transform
@@ -3143,11 +3152,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var rd = seg(t, T.four - .1, T.four + 1.1), ry = 240 + 36 + 82 * Math.min(3, rd * 3.4);
     $('read').style.transform = 'translate(' + (325 - 150) + 'px,' + (ry - 60).toFixed(1) + 'px)'; $('read').style.opacity = (Math.sin(Math.PI * seg(t, T.four - .1, T.four + 1.4)) * .9).toFixed(3);
     var fl = Math.max(0, Math.sin(seg(t, T.nowEnd + .05, T.nowEnd + .6) * Math.PI * 2)) * (1 - seg(t, T.nowEnd + .6, T.nowEnd + .8));
-    var st = eio(seg(t, T.stack, T.stack + .5)), stB = spring(seg(t, T.stack + .5, T.stack + 1.0)) * 6, gone = seg(t, DRAWN.t0 - .04, DRAWN.t0 + .04), shr = eio(seg(t, T.stack + .5, DRAWN.t0));
+    var st = 0, wob = Math.sin(Math.PI * seg(t, T.turn - .05, DRAWN.t0 + .05)), fold = eio(seg(t, DRAWN.t0 - .3, DRAWN.t0 + .3)), FT = [[286, 343], [366, 410], [335, 514], [400, 552]];
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, rdk = spring(seg(t, T.four + .3 * i, T.four + .3 * i + .6)), tip = rdk * 6, q = Math.sin(t * 2.1 + i) * .35 * (1 - st);
-      var y0 = i * 82, y1 = 124 + (i - 1.5) * 5, y = lerp(y0, y1, st) + (st >= 1 ? stB * (i + 1) / 4 : 0) * (1 - shr);
-      [].forEach.call($('sg' + n).children, function(e){ e.style.opacity = (1 - seg(t, T.stack, T.stack + .35)).toFixed(3); });
-      S('sg' + n, { top: y.toFixed(1) + 'px', transformOrigin: shr > 0 ? '0 0' : '50% 0', transform: (rdk > .01 && shr <= 0 ? 'scale(' + (1 + .12 * rdk).toFixed(3) + ') ' : '') + (shr > 0 ? 'translate(' + (-35 * shr).toFixed(1) + 'px,' + ((-4 - y) * shr).toFixed(1) + 'px) scale(' + (1 - .94 * shr).toFixed(3) + ') ' : '') + 'rotate(' + (tip + q).toFixed(2) + 'deg)', opacity: (1 - gone).toFixed(3),
+      var y = i * 82, fk = eio(seg(t, DRAWN.t0 - .05 + i * .06, DRAWN.t0 + .5 + i * .06)), dx = (FT[i][0] - 325) * fk, dy = (FT[i][1] - (240 + y + 36)) * fk, wz = wob * (i % 2 ? -3 : 3) * Math.sin(t * 9 + i);
+      S('sg' + n, { top: y + 'px', transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ((1 + .12 * rdk) * (1 - .72 * fk)).toFixed(3) + ') rotate(' + (tip + q + wz).toFixed(2) + 'deg)', opacity: (1 - seg(fk, .55, 1)).toFixed(3),
         boxShadow: '0 6px 14px rgba(40,70,70,.22), inset 0 0 0 3px #2b3134' + (fl > 0 && n <= 2 ? ', 0 0 ' + (24 * fl).toFixed(1) + 'px ' + (6 * fl).toFixed(1) + 'px ' + (n === 1 ? 'rgba(239,90,50,.75)' : 'rgba(22,128,111,.75)') : '') }); });
     $('pole').style.opacity = 1;
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, k = back(seg(t, T.four + .05 + .3 * i, T.four + .3 + .3 * i)), out = seg(t, T.stack - .1, T.stack + .2), pf = n <= 2 ? fl : 0;   // a mark per sign as it is read: they disagree
@@ -3156,18 +3164,20 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var ck = seg(t, T.now - .1, T.now + .2) * (1 - .6 * seg(t, T.stack, T.stack + .4)) + Math.sin(Math.PI * seg(t, T.fly - .1, T.land)) * .8, mt = 9 + back(seg(t, T.now, T.now + .35));
     A('ckM', 'transform', 'rotate(' + (mt * 6).toFixed(1) + ' 68 56)'); A('ckH', 'transform', 'rotate(' + (270 + mt * .5).toFixed(1) + ' 68 56)');
     $('clock').style.filter = ck > .01 ? 'drop-shadow(0 0 ' + (16 * ck).toFixed(1) + 'px rgba(22,128,111,.55))' : 'none';
-    $('gridSvg').style.opacity = eio(seg(t, DRAWN.t0 + .15, DRAWN.t0 + .55)).toFixed(3);   // the plate eases in under the kit's fill (POP: the fill alone lands a third of the plate in 2 frames)
+    $('gridSvg').style.opacity = eio(seg(t, DRAWN.t0 + .1, DRAWN.t0 + .4)).toFixed(3);   // the plate eases in under the kit's fill (POP: the fill alone lands a third of the plate in 2 frames)
     // the grid: days light on "across", hours on "down", teal wave on "green", red on "red"
-    DAYS.forEach(function(e, d){ e.setAttribute('opacity', eo(seg(t, T.across + d * .07, T.across + d * .07 + .2)).toFixed(3)); });
-    HOURS.forEach(function(e, i){ e.setAttribute('opacity', (eo(seg(t, T.down + i * .06, T.down + i * .06 + .2))).toFixed(3)); });   // the NOW tag takes the 10 AM label's place
+    DAYS.forEach(function(e, d){ var k = seg(t, T.across + d * .07, T.across + d * .07 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(0 ' + (-14 * (1 - back(k))).toFixed(2) + ')'); });   // each day drops in on its column
+    HOURS.forEach(function(e, i){ var k = seg(t, T.down + i * .06, T.down + i * .06 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(' + (-16 * (1 - back(k))).toFixed(2) + ' 0)'); });   // hours slide in down the side   // the NOW tag takes the 10 AM label's place
     CELLS.forEach(function(c){ var k = c.red ? eo(seg(t, T.red + c.r * .03, T.red + c.r * .03 + .25)) : eo(seg(t, T.green + c.d * .05, T.green + c.d * .05 + .25));
       var fls = c.d === NOWC.d && c.red && c.r < 2 ? Math.max(0, 1 - Math.abs(t - T.land - .08) / .22) : 0, nowCell = c.d === NOWC.d && c.red && c.r < 2, dimO = nowCell ? 1 : 1 - .25 * eio(seg(t, T.land, T.land + .8));   // after NOW lands, Tue 8-10 stays full and the rest settles at 75 %
       c.el.setAttribute('opacity', dimO.toFixed(3));
-      var col = fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#e6eded', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
+      var pk = k <= 0 || k >= 1 ? 1 : .55 + .45 * cl(back(k), 0, 1.12), ccx = GX + GW * c.d + GW / 2, ccy = GY + GH * c.r + GH / 2; c.el.setAttribute('transform', pk === 1 ? '' : 'translate(' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ') scale(' + pk.toFixed(3) + ') translate(' + (-ccx).toFixed(1) + ' ' + (-ccy).toFixed(1) + ')');   // each cell pops as its colour lands
+      var rip = !c.red && t > T.land ? Math.max(0, 1 - Math.abs(Math.hypot(c.d - NOWC.d, c.r - 1.5) / 2.2 - (t - T.land - .15) * 4)) * (1 - seg(t, T.land + .2, T.land + 2.2)) : 0;
+      var col = rip > .01 && k >= 1 ? mix(FIX, '#ffffff', .4 * rip) : fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#e6eded', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
     // NOW: flies from the clock to Tue 9:10 (an arc), lands on "don't" in red; a ring and the tag
     var tg = cellXY(NOWC.d, NOWC.h), fk = eio(seg(t, T.fly, T.land)), src = [98, 452];
     var nx = lerp(src[0], tg[0], fk), ny = lerp(src[1], tg[1], fk) - Math.sin(fk * Math.PI) * 70, on = t >= T.fly ? 1 : 0, sq = spring(seg(t, T.land, T.land + .5));
-    $('now').style.opacity = on; $('now').style.transform = 'translate(' + (nx - 23).toFixed(1) + 'px,' + (ny - 6).toFixed(1) + 'px) scale(' + (lerp(.7, 1, fk) * (1 + .12 * sq)).toFixed(3) + ',' + (1 - .3 * sq).toFixed(3) + ')';
+    $('now').style.opacity = (on * (1 - seg(t, T.land + .45, T.land + .85))).toFixed(3); $('now').style.transform = 'translate(' + (nx - 23).toFixed(1) + 'px,' + (ny - 6).toFixed(1) + 'px) scale(' + (lerp(.7, 1, fk) * (1 + .12 * sq)).toFixed(3) + ',' + (1 - .3 * sq).toFixed(3) + ')';
     ['ntr1', 'ntr2', 'ntr3'].forEach(function(id, i){ var k2 = eio(seg(t - (i + 1) * .05, T.fly, T.land)), vx = lerp(src[0], tg[0], k2), vy = lerp(src[1], tg[1], k2) - Math.sin(k2 * Math.PI) * 70; $(id).style.opacity = (t > T.fly && t < T.land + .1 ? (.8 - i * .22) * (1 - seg(t, T.land, T.land + .1)) : 0).toFixed(3); $(id).style.transform = 'translate(' + (vx - 11).toFixed(1) + 'px,' + (vy - 11).toFixed(1) + 'px) scale(' + (1 - i * .2).toFixed(2) + ')'; });
     var tgk = eo(seg(t, T.land, T.land + .25)); $('nowTag').style.opacity = tgk.toFixed(3); $('nowTag').style.transform = 'translate(' + (111 - 8 * (1 - tgk)).toFixed(1) + 'px,' + (tg[1] - 13).toFixed(1) + 'px)';
     var rgk = seg(t, T.land, T.land + .6); $('nowRing').style.opacity = (rgk > 0 ? (1 - .45 * seg(t, T.land + 1.0, T.land + 1.4)) * (1 - seg(t, T.pill, T.pill + .3) * .4) : 0).toFixed(3); $('nowRing').style.transform = 'translate(' + (tg[0] - 23).toFixed(1) + 'px,' + (tg[1] - 23).toFixed(1) + 'px) scale(' + (.5 + .5 * eo(rgk)).toFixed(3) + ')';

@@ -107,6 +107,11 @@
     0.0,
     7.2,
     "declared: each stacked sign's three lines sit inside that sign's own 3 px frame (a real street sign layout, 6+ px inside the frame at rest; the frame is the sign, not another element); they fade before the signs stack"
+   ],
+   [
+    7.2,
+    8.2,
+    "declared: the four signs fly into their bands of the grid as the plate draws over them (motion round 19 Dec); their lines pass the plate edge for ~0.6 s while shrinking and fading, never read as a resting overlap"
    ]
   ]
  },
