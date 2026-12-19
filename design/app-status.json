@@ -3,6 +3,14 @@
  "updated": "2026-12-18",
  "issues": [
   {
+   "id": "posted-too-early",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "A reel showed \"Posted\" before it went out",
+   "note": "Once the reviewer passed a reel, the step bar lit its last step, \"Posted\", as the current step, so the pull-to-refresh reel looked posted while it was still being recoloured. Now the last step reads \"Posts 14:00\" (or \"Due now\" after the slot) and only says Posted after a real post (Instagram or Mark posted). A step set by hand can no longer reach Posted either."
+  },
+  {
    "id": "tap-try-again",
    "sev": "critical",
    "state": "fixed",
