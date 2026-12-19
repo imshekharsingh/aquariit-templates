@@ -19,7 +19,7 @@ SCRIPT: TIMED 19 Dec 2026 43 words, 20.6 s, 2.09 w/s (local draft PACE 2, voice-
 TIMING: Voice check sample run 50449435799 (speed 0.9, lines 2.0-3.2 w/s); speed 0.85, 41 words, 10 spoken sentences, voice.at 0.2 / 1.15 / 2.8 / 3.95 / 6.5 / 9.9 / 11.75 / 13.15 / 15.05 / 18.2, dur 22.0 s; re-timed on the real voice by the local draft.
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 (cloud Draft run 50461205405, 19 Dec 13:30 IST, ff377e14, house look c3-mist-vermilion)
 CLIENT NOTES: 0 of 0 hold
 
 ## LOCKED
@@ -67,3 +67,4 @@ LOCAL DRAFT: PASS ff377e14 voice 8b93717cb37a (showreel-c3-parking-signs; prefli
 - OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 PALETTE MATCH: PASS (19 Dec, scripts/qa/palette-match.py --look c3-mist-vermilion on the local draft ff377e14: hero chroma 1.04x of the set, hue 1 deg off, families 0, mud 2.8 %, top L 1.00)
 DRAFT REVIEW (critic round 2, 19 Dec 2026, local draft ff377e14, sheet review/c3/showreel-c3-parking-signs.grade-2.md): GRADE: STORY 9, LOOK 9, MOTION 8, SOUND 8, CLARITY 9 = 43/50 (weakest MOTION 7.0-7.8 s: signs vanish, frame dims to grey-sage, plate see-through); PREMIUM 8/7/7; REF PATTERNS: 3 of 3; CLIENT NOTES: 0 of 0 hold; LOCKED: 4 of 4 hold. FIX (5): turn hand-over -> Motion designer; light pool on the grid and road -> Art director; sign padding and caption chunk -> Motion designer; flutter density and hit timing -> Sound designer; tail -0.45 s -> Scriptwriter. Local-draft verdict READY (40+, no layer under 7); the formal CRITIC marker waits for the cloud draft.
+Cloud Draft run 50461205405 PASS ff377e14 (same fingerprint as the local draft the critic graded 43/50); full size noted (review/c3/showreel-c3-parking-signs.fullsize-run50461205405.json, verdict send); sent to the app as DRAFT #1 with grade 43/50.

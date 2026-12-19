@@ -10,12 +10,13 @@ name: Trial reel (daily)
 run-name: "Trial reel · ${{ inputs.mode || 'post' }} ${{ inputs.reel }}"
 on:
   schedule:
-    - cron: '30 13 * * *'   # 19:00 IST: post today's trial
-    - cron: '0 4 * * *'     # 09:30 IST: prepare (videos of today's and the next 2 days' trials back in the store, so they play in the app)
+    # NO automatic posting (client, 19 Dec 2026 13:12 IST: "I don't think I ever gave that kind of permission"): the client posts every trial himself
+    # from the app. The only schedule is the 09:30 IST prepare (videos + covers of today's and the next 2 days' trials back in the store).
+    - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: "post (today's trial), list (candidates only), prepare (videos of the next 3 days back in the store) or check (token can publish; posts nothing)"
+        description: "list (candidates only), prepare (videos of the next 3 days back in the store), check (token check; posts nothing). post = posts to Instagram: ONLY on the client's own explicit go for that one post"
         default: list
         type: string
       reel:
@@ -39,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode || (github.event.schedule == '0 4 * * *' && 'prepare') || 'post' }}
+      MODE: ${{ inputs.mode || 'prepare' }}
       BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
       BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
     steps:

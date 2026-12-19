@@ -83,7 +83,10 @@ if (CHECK) {
   const lim = await ig('/me/content_publishing_limit', { params: { fields: 'quota_usage,config' } });
   if (!lim.ok) await fail(plain(lim.error));
   const d = (lim.json.data || [])[0] || {};
-  console.log(`CHECK OK: ${ACCOUNT} can publish (${d.quota_usage ?? '?'} of ${(d.config && d.config.quota_total) ?? '?'} posts used in 24 h)`); process.exit(0);
+  console.log(`CHECK OK: ${ACCOUNT} can publish (${d.quota_usage ?? '?'} of ${(d.config && d.config.quota_total) ?? '?'} posts used in 24 h)`);
+  const rec = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp,media_product_type', limit: '12' } });   // what is on the account lately (trials included, if the API lists them)
+  for (const x of (rec.ok && rec.json.data) || []) console.log(`RECENT ${x.timestamp} | ${x.media_product_type || ''} | ${x.permalink || ''} | ${String(x.caption || '').split('\n')[0].slice(0, 90)}`);
+  process.exit(0);
 }
 
 // 3. the post text, exactly as the app's "Copy post text": caption, up to 6 keywords joined with " · ", up to 5 hashtags (captions.json fields win)
@@ -102,8 +105,9 @@ if (caption.length > 2200) await fail('The post text is longer than Instagram al
 async function alreadyThere() {
   const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '15' } });
   if (!l.ok) return null;
-  const head = norm(caption);
-  return (l.json.data || []).find((x) => x.caption && norm(x.caption) === head && Date.now() - Date.parse(x.timestamp) < 36 * 3600e3) || null;
+  const head = norm(caption), orig = norm(m.caption);
+  // a trial never goes out twice (19 Dec 2026): the client may have posted it by hand, with the trial's first line or the reel's own
+  return (l.json.data || []).find((x) => x.caption && Date.now() - Date.parse(x.timestamp) < (TRIAL ? 20 : 36) * 3600e3 && (norm(x.caption) === head || (TRIAL && norm(x.caption) === orig))) || null;
 }
 { const dup = await alreadyThere();
   if (dup) { await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }

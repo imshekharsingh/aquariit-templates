@@ -1717,8 +1717,12 @@ async function trialApi(request, env, p) {
     const cover = await env.REELS.head('c/' + cur.reel + '-cover.jpg') ? await link(cur.reel + '-cover.jpg') : null;
     return jres({ video: await link(cur.reel + '.mp4'), cover, exp });
   }
-  if (p === '/api/trial/hand') {   // the client posted it by hand from the app (after a failed run): "I posted it"
-    if (!cur) return jres({ error: 'not-found' }, 404);
+  if (p === '/api/trial/hand') {   // the client posted it himself: "I posted it" (any time; before 19:00 it also cancels that day's automatic post)
+    if (!cur) { const reel = clip(b.reel, 80);
+      if (!reel || !POST_REEL.test(reel)) return jres({ error: 'not-found' }, 404);
+      await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, NULL, NULL, ?7, ?7)')
+        .bind(day, ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : 'web', reel, clip(b.first_line, 300), clip(b.kind, 20), clip(b.why, 300), now).run();
+      return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) }); }
     const permalink = clip(b.permalink, 300);
     await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), at = ?3 WHERE day = ?1')
       .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();

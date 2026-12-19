@@ -56,7 +56,7 @@ BOARD: STORY 6, CLARITY 9, SOUND plan 7 = 22/30, REVISE. Voice was 71 words (not
 Script, 52 words (~22 s at ~2.35 w/s, speed ~.9; voice.at planned 0.2 / 4.9 / 8.1 / 11.6 / 15.6 / 19.6):
 1. (0.2) "You open a link in dark mode. The page blasts white."
 2. (~4.9) "That site never made a dark version."   [0.8 s breath after]
-3. (~8.1) "Safari in iOS 27.3 can darken it. Tap Try."
+3. (~8.1) "Safari in iOS 27.3 can darken it when you tap Try."
 4. (~11.6) "White goes dark, but colours keep their hue."   [GRASP aha: 0.8 s hold after "hue" on the red button]
 5. (~15.6) "Text gets lighter, and most photos stay as they are."
 6. (~19.6) "Next white page at night? Tap Try."   [last word ~21.9-22.4 s; dur 23.6]
@@ -76,3 +76,14 @@ BOARD v1.1: STORY 9, CLARITY 7, SOUND plan 8 = 24/30 (52 words counted). STORY +
 - Photo chip reads "as is" (2 words) 18.2-19.8 s; logo flips silently at 18.6 s with its chime; sheets fold home 19.4-20.0 s with 2 soft clicks (chime >= 0.5 s before the first click).
 - Chips (centre y, % of frame; x 62-86 %): "No dark version" tag y 22 %; "same hue" y 50 % (left of the button's right edge, above it); "4.5:1 aim" y 38 %; "as is" y 44 %. One chip at a time.
 - Sound: Try press tick pinned on the spoken "Try" in line 3 (~11.0 s, real voice, -60 to +45 ms) and on the end "Try".
+
+## Motion proof 1 (critic, 19 Dec ~11:15 IST local clock, reel 10.8-15.0 s, planned voice)
+PROOF: LOOK 6, MOTION 5. Weakest 3.0-4.2 s of the clip ("but colours keep"): no hero, the button never lit, the stack read as outlines with the phone showing through; labels at 2 % x; scan-line banding in the grain.
+Fixes applied: each sheet in turn steps forward out of the stack into the hero spot (flatter, 0.9 scale) while the others dim to ~40 %, so every GRASP has ONE sheet; tinted glass fill on the clear sheets; phone fades to 15 % while fanned, status bar hidden; one 26 px label at a time (6 % x) with its sheet; red button bigger (21 px text) with a red glow on "hue"; chips beside what they name; grain re-hashed per pixel (no bands).
+
+## Motion proof 2 (critic, real voice, reel 11.2-16.4 s)
+PROOF 2: LOOK 6, MOTION 9 (build score 16 + 8 + 15 = 39). Proof 1 faults fixed (one sheet per GRASP, button lit on "hue", no bands). Left: the lift scattered (M7), the Colours sheet a bare wireframe with the pan showing through (L4, L7), "same hue" on the sheet edge (L9), no side-by-side (L10).
+Applied: orderly lift (sheets rise flat first, rotation follows, 0.04 s stagger; the Background focus waits for the fan); clear sheets get a 90 % indigo glass fill and a contact shadow; stray circle removed; chips placed inside their sheet. One point short of 40 on the written proof, with its fixes in: judged again on the draft (cap; core 12 "one draft, one fix round").
+
+## Recolour (client 19 Dec ~12:30 IST: new Tech house look tech-graphite-cobalt, via the coordinator)
+Every colour now comes from the set (graphite ground, cobalt hero, pale rim, spec, ink, surface, lime accent). The invented page became a travel blog "Tidewalk" (night-sea photo, wave logo) so its photo and content stay on the set; the "keeps its hue" button is cobalt (hero -> hero2 on dark). Page background = the set's rim (pale cobalt-white: reads as a bright page, passes BULK). palette-match.py on 12 stills: hero chroma 1.05x, hue 1 deg off, families 0, mud 4.2 %: PASS.

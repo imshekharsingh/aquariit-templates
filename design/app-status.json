@@ -1,7 +1,31 @@
 {
  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "issues": [
+  {
+   "id": "today-folds",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "Today: each channel and each reel folds away",
+   "note": "Today is now three folds: Web (with the trial), Tech and Turns Out. Each channel header says what it holds: '1 needs you', '1 to post today', or '3 reels, nothing for you'. Inside, each reel is its own fold: closed it is two lines (title; day, time and status). Open it shows its steps and one button (Watch the draft, Pick a look, Post it, or Open the reel). Only what needs you opens by itself; a fold you open or close stays that way when the app refreshes. The separate Post now list under it was a second copy and is gone."
+  },
+  {
+   "id": "today-clutter",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "Today was cluttered: hard to see what is being worked on",
+   "note": "Today now lists the days (Today, Tomorrow, then each day) with one compact card per reel: Web, Tech, Turns Out, then the trial. Each card has the title in plain words, one status (Planned, Building, Pick a look, Draft waiting for you, Fixing draft, Making the final video, Ready to post at 14:00, Posted) and one button only when you are needed. The step dots, draft lines, sample lines, the post date and the separate Looks / Drafts / Coming up lists moved behind a tap, onto the reel's own page."
+  },
+  {
+   "id": "ready-rows",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "A reel page had no Save video (trial reels, posted reels)",
+   "note": "A reel that was already posted (as every trial reel is) opened without Save video, and the trial's fresh first line and 'I posted the trial' were missing. Reels with a video but no older versions also showed their card twice. Now every ready reel page has the video, Save video, Save cover, Copy post text and I posted it (or I posted the trial), and a failed trial says plainly what to do. An automated check now fails the build if any ready row lacks one of these."
+  },
   {
    "id": "posted-too-early",
    "sev": "critical",
@@ -67,7 +91,9 @@
     "True draft numbers and times",
     "Final video clearly marked, drafts folded",
     "Taps always land, with a Saved note",
-    "Look boards: palette card beside each 5 s sample"
+    "Look boards: palette card beside each 5 s sample",
+    "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)",
+    "Today: one clear card per reel per day"
    ],
    "next": [
     "One plain line per stage saying what it is doing or waiting for"

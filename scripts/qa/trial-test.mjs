@@ -40,6 +40,8 @@ r = await call('/api/trial/status', { method: 'POST', body: { day: D, state: 'qu
 r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-20', state: 'queued', reel: 'showreel-gone' } }); r = await call('/api/trial/sign', { method: 'POST', body: { day: '2026-12-20' } });
 ok('no links when the video is not in the store', r.s === 409 && r.j.error === 'no-video');
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-20' } }); ok('"I posted it" marks the day posted by hand', r.s === 200 && r.j.row.state === 'posted' && r.j.row.line === 'Posted by hand');
+r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21', reel: 'showreel-19-numbers', first_line: 'New words' } }); ok('"I posted the trial" before the run creates a posted day', r.s === 200 && r.j.row.state === 'posted' && r.j.row.reel === 'showreel-19-numbers');
+r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-21', state: 'queued', reel: 'showreel-19-numbers' } }); ok('...and that day\'s 19:00 run is cancelled (claim refused)', r.s === 409 && r.j.error === 'posted');
 
 // ---------- part 2: the picker and the publisher against a mock site + mock Instagram ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });
@@ -72,7 +74,7 @@ const igSrv = await serve(async (q, s) => {
   const u = new URL(q.url, 'http://x'), body = new URLSearchParams(await read(q)), send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
   if (u.pathname === '/me') return send({ user_id: '1', username: 'webin20sec' });
   if (u.pathname === '/me/content_publishing_limit') return send({ data: [{ quota_usage: 1, config: { quota_total: 50 } }] });
-  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: [] });
+  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.existing || [] });
   if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); return send({ id: 'C1' }); }
   if (u.pathname === '/C1') return send({ status_code: 'FINISHED' });
   if (u.pathname === '/me/media_publish') { log.published = (log.published || 0) + 1; return send({ id: 'M1' }); }
@@ -107,7 +109,10 @@ ok('publisher: trial posts with trial_params MANUAL, no share_to_feed, the fresh
 ok('publisher: trial links come from /api/trial/sign for the day, never /api/post/sign', log.signed && log.signed.day === D2 && !log.postSign);
 ok('publisher: each stage is reported to the day\'s trial row', log.status.map((x) => x.state).join() === 'uploading,processing,publishing,posted' && log.status.every((x) => x.day === D2) && log.status.at(-1).media_id === 'M1');
 ok('publisher: the token is never printed', !/TOK-/.test(res.t));
-log.created = null; log.status = [];
+log.created = null; log.status = []; log.existing = [{ id: 'HAND', caption: 'Old first line\nBody line.', permalink: 'https://www.instagram.com/reel/HAND/', timestamp: new Date().toISOString() }];
+res = await run('scripts/ig-publish.mjs', { ...base, IG_API_BASE, POLL_MS: '20', REEL: B, CHANNEL: 'web', TRIAL: 'MANUAL', FIRST_LINE: 'Fresh words', INSTAGRAM_TOKEN: 'TOK-WEB' });
+ok('publisher: a trial already posted by hand today (its own caption) is marked posted, never posted twice', res.code === 0 && !log.created && log.status.at(-1).state === 'posted' && log.status.at(-1).media_id === 'HAND');
+log.existing = []; log.created = null; log.status = [];
 res = await run('scripts/ig-publish.mjs', { ...base, IG_API_BASE, REEL: 'showreel-check', CHANNEL: 'web', CHECK: '1', INSTAGRAM_TOKEN: 'TOK-WEB' });
 ok('publisher CHECK=1: proves the token can publish and posts nothing', res.code === 0 && /CHECK OK: @webin20sec can publish \(1 of 50/.test(res.t) && !log.created && !log.status.length);
 siteSrv.close(); igSrv.close();
