@@ -153,10 +153,29 @@ if (chromium) {
   ok('the override shows on the card (tap-pay at 16:30, not 14:00)', (await page.textContent('#wf-blocks .rc[data-reel="showreel-tech-tap-pay"]')).includes('16:30'));
   ok('requested reels show as "Requested · date · starting|started"', /Requested · .* · starting/.test(await page.textContent('[data-req="7"]')) && /started/.test(await page.textContent('[data-req="8"]')));
   ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .rcb, #wf-blocks .rca')].every((b) => b.getBoundingClientRect().height >= 43.5)));
+  ok('Today: one fold per channel, Web, Tech, Turns Out (client, 19 Dec: "make each channel section collapsible")', (await page.evaluate(() => [...document.querySelectorAll('#wf-blocks > details.tch')].map((d) => d.dataset.ch).join(','))) === 'web,tech,c3');
+  ok('every reel is its own fold; only folds that need the client start open', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.rc')].every((d) => d.open === !!d.dataset.need)));
+  ok('a channel fold starts open only when something inside needs the client', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.tch')].every((d) => d.open === !!d.querySelector('[data-need]'))));
   if (process.env.REQ_SHOT) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-top.png') }); await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
+  await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = true; }));
+  ok('the Tech header splits what needs him: "1 needs you · 1 to post today"', (await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim() === '1 needs you \u00b7 1 to post today');
+  ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .tchs, #wf-blocks .rcb, #wf-blocks .rca, #wf-blocks .rco')].every((b) => b.getBoundingClientRect().height >= 43.5)));
+  ok('no horizontal scroll with every fold open', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   // change a post date (on the reel page since 19 Dec 2026)
-  await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] .rcb'); await page.waitForTimeout(800);
+  for (const [reel, act] of [['showreel-tech-tap-pay', 'Watch the draft'], ['showreel-tech-phone-tilt', 'Post it']]) {
+    const b = page.locator(`#wf-blocks .rc[data-reel="${reel}"] .rca`);
+    const okText = (await b.count()) === 1 && (await b.textContent()).trim() === act;
+    if (okText) { await b.click(); await page.waitForTimeout(700); }
+    ok(`"${act}" on its card opens that reel's page`, okText && await page.evaluate((r) => { const p = document.getElementById('reel-page'); return !!p && p.offsetParent !== null && !!p.querySelector(`[data-pd="${r}"]`); }, reel));
+    await page.goto('https://app.test/'); await page.waitForTimeout(1500);
+  }
+  await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = false; }));
+  await page.click('#wf-blocks details.tch[data-ch="web"] > .tchs'); await page.waitForTimeout(200);
+  ok('tapping a channel header opens it', await page.evaluate(() => document.querySelector('#wf-blocks details.tch[data-ch="web"]').open));
+  await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] > .rcb'); await page.waitForTimeout(200);
+  ok('tapping a reel line opens it: its steps and one button show', await page.evaluate(() => { const d = document.querySelector('#wf-blocks .rc[data-reel="showreel-68-next"]'); return d.open && d.querySelectorAll('.rcsteps li').length >= 6 && d.querySelectorAll('.rca, .rco').length === 1; }));
+  if (process.env.REQ_SHOT) { await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-open.png') }); }
+  await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] :is(.rca, .rco)'); await page.waitForTimeout(800);
   await page.click('#reel-page [data-pd="showreel-68-next"] .pdb'); await page.waitForSelector('.pdform');
   await page.fill('.pdform input[type=date]', d(6)); await page.fill('.pdform input[type=time]', '18:45'); await page.click('.pdform .btn:not(.g)'); await page.waitForTimeout(600);
   ok('Save posts the new Post date for that reel', sent.length === 1 && sent[0].p === '/api/reel-schedule' && sent[0].b.reel === 'showreel-68-next' && sent[0].b.postOn === d(6) && sent[0].b.postAt === '18:45' && sent[0].h === 'reel');

@@ -1,7 +1,15 @@
 {
  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "issues": [
+  {
+   "id": "today-folds",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "Today: each channel and each reel folds away",
+   "note": "Today is now three folds: Web (with the trial), Tech and Turns Out. Each channel header says what it holds: '1 needs you', '1 to post today', or '3 reels, nothing for you'. Inside, each reel is its own fold: closed it is two lines (title; day, time and status). Open it shows its steps and one button (Watch the draft, Pick a look, Post it, or Open the reel). Only what needs you opens by itself; a fold you open or close stays that way when the app refreshes. The separate Post now list under it was a second copy and is gone."
+  },
   {
    "id": "today-clutter",
    "sev": "high",

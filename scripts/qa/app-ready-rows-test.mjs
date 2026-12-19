@@ -67,8 +67,9 @@ ok('I posted the trial records the hand post', posts.includes('/api/trial/hand')
 
 // 3. tomorrow's trial whose reel is not in the list: the pack under the row
 await page.goto('https://app.test/'); await page.waitForTimeout(2500);
-const later = page.locator('#wf-blocks .rc-trial .rcb').filter({ hasText: 'Older first line' });
-if (await later.count()) { await later.first().scrollIntoViewIfNeeded(); await later.first().click(); await page.waitForTimeout(800); }
+await page.evaluate(() => document.querySelectorAll('#wf-blocks details.tch').forEach((d) => { d.open = true; }));
+const later = page.locator('#wf-blocks .rc-trial > .rcb').filter({ hasText: 'Older first line' });
+if (await later.count()) { await later.first().scrollIntoViewIfNeeded(); if (!(await later.first().evaluate((s) => s.parentElement.open))) await later.first().click(); await page.waitForTimeout(800); }
 b = await btns('.tpack .btn'); await shot('3-trial-pack');
 ok('trial pack (reel not in the list): the video is there', await page.locator('.tpack video').count() >= 1);
 ok('trial pack: Save video, Save cover and Copy post text', has(b, 'Save video') && has(b, 'Save cover') && has(b, 'Copy post text'));
