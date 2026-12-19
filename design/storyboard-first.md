@@ -90,9 +90,13 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
 11. PACE MAP (client, 18 Dec 2026: "where to slow down ourselves, where to take a pace, where the hero object should be staying on the screen and
    non-hero elements should be moving at a better pace or slower pace"; design/core.md principle 5). The board carries a `Pace:` table, one row per
    beat: time, GRASP or FLOW, what the eye must take in, where the hero sits, what the side pieces do, voice (talking / pause). Rules:
-   - 2-3 GRASP moments (the fault, the turn, the fix). Hero still and large in its spot, side pieces quiet, the voice pauses or slows, one bright spot.
-     The slowest beat is the "aha" (usually the fix landing), held at least 0.8 s after its word.
-   - FLOW moments between them: quicker moves, side pieces lead the eye toward the next grasp spot, the camera may make its one move here.
+   CORRECTED 19 Dec (client: "all of our reels are just reducing their motion"; design/core.md principle 5): the table adds `Moves:` per beat (what
+   starts moving, about one new move every 0.5 s, Ref 42 grammar ~19 per 10 s) and `Around the hero:` (what keeps moving while the hero holds).
+   - 2-3 GRASP moments (the fault, the turn, the fix), each 0.6-1.2 s: the HERO holds its spot and shape, large, one bright spot on it, while parts
+     arrive into it, light runs over it, side pieces react and the caption lands. Side pieces are NEVER all still; the frame is never dimmed to wait.
+     The voice may take a short breath (0.3-0.6 s); the picture does not stop for it.
+   - FLOW moments between them: a new move every ~0.5 s (0.3-0.5 s each, eased), things travel into the hero zone, the camera may make its one move.
+   - The critic fails a board with a beat whose `Moves:` is empty or "hold", and a proof or draft under the motion floor (grade sheet).
    - Read time: each on-screen text stays at least (words / 3) + 0.5 s. A caption on screen during a fast flow beat counts its words too.
    - VFX hero draw (client 18 Dec, design/core.md principle 4): the `Pace:` row of each hero arrival or change says `draw` with its length; the draw
      sits in a FLOW beat and finishes on the frame its GRASP beat starts; the critic checks it on the proof (grade sheet L4, M2, C1: the eye goes
