@@ -30,7 +30,7 @@ const sql = new DatabaseSync(':memory:');
 const stmt = (q) => { let a = []; const o = { bind(...x) { a = x; return o; }, async run() { const r = sql.prepare(q).run(...a); return { meta: { changes: Number(r.changes) } }; },
   async first() { return sql.prepare(q).get(...a) || null; }, async all() { return { results: sql.prepare(q).all(...a) }; } }; return o; };
 const DB = { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l) => { for (const x of l) await x.run(); } };
-const now = Date.now(), today = new Date(now + IST).toISOString().slice(0, 10), hm = new Date(now + IST - 20 * 60e3).toISOString().slice(11, 16);
+const now = at('2026-12-10', '14:20'), today = '2026-12-10', hm = '14:00';   // a fixed clock: the test never depends on the time it runs
 const CAPS = { 'showreel-tech-9-demo': { channel: 'tech', postOn: today, postAt: hm, caption: "Skydive puts a second cursor on your Mac. Here's how it sees and clicks. 🖱️\n\nmore" },
   'showreel-hid': { hidden: true, channel: 'tech', postOn: today, postAt: hm, caption: 'A hidden reel that must never be marked by anything' } };
 const ASSETS = { fetch: async (r) => (/captions\.json$/.test(new URL(r.url).pathname) ? new Response(JSON.stringify(CAPS)) : new Response('APP')) };
@@ -42,9 +42,7 @@ globalThis.fetch = async (u, init) => { const s = String(u);
   return realFetch(u, init); };
 const tick = async (t) => { const w = []; await worker.scheduled({ cron: '*/2 * * * *', scheduledTime: t }, env, { waitUntil: (p) => w.push(p) }); await Promise.all(w); };
 const last = () => { const r = sql.prepare('SELECT result FROM cron_log ORDER BY rowid DESC LIMIT 1').get(); return r ? JSON.parse(r.result).watch : null; };
-const mins = (new Date(now + IST).getUTCHours() * 60 + new Date(now + IST).getUTCMinutes());
-if (mins < 30 || mins > 22 * 60 + 40) console.log('SKIP part 2: the test clock is too close to IST midnight (part 2 ticks up to 60 min ahead and the watch stops after 23:45 IST)');
-else {
+{
   await tick(now);
   ok('no stored token: the check says so and calls nothing', igCalls.length === 0 && last() && last().checked === true && last().errors.includes('tech: no stored token'));
   sql.exec("DELETE FROM post_watch; INSERT INTO ig_tokens (slot, token, saved_at) VALUES (2, 'dummy-tech-token-0123456789', '2026-12-19T00:00:00Z')");
@@ -64,14 +62,15 @@ else {
   await tick(now + 40 * 60e3);
   ok('once everything is marked nothing more is read', igCalls.filter((c) => c.token === 'dummy-tech-token-0123456789').length === 2);
   ok('the cron log says what the watch did', /"watch":\{"checked":true[^}]*"marked":\["showreel-tech-9-demo \d\d:\d\d"\]/.test(sql.prepare('SELECT group_concat(result, char(10)) AS r FROM cron_log').get().r));
-  const tq = ((await import('../../design/trial-plan.json', { with: { type: 'json' } })).default.queue || []).find((q) => q.day === today);
-  if (!tq) console.log('SKIP trial in the Worker: design/trial-plan.json has no trial for today');
-  else {
-    sql.exec("DELETE FROM post_watch; INSERT INTO ig_token (id, token, saved_at) VALUES (1, 'dummy-web-token-0123456789', '2026-12-19T00:00:00Z')");
-    igPosts = [{ id: '17900000000000950', caption: tq.first_line + '\nmore', permalink: 'https://www.instagram.com/reel/TRI/', timestamp: new Date(now - 60e3).toISOString() }];
-    await tick(now + 60 * 60e3);
-    const tr = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(today);
-    ok("today's trial is found by its first line on the web account and its row marked posted with id and link", tr && tr.state === 'posted' && tr.reel === tq.reel && tr.media_id === '17900000000000950' && tr.permalink === 'https://www.instagram.com/reel/TRI/');
+  const tq = ((await import('../../design/trial-plan.json', { with: { type: 'json' } })).default.queue || []).find((q) => q && q.day && q.reel && q.first_line);
+  if (!tq) console.log('SKIP trial in the Worker: design/trial-plan.json has no queued trial');
+  else {   // the Worker reads the real plan, so its trial day is the queue's own day, 20:00 IST
+    const tnow = at(tq.day, '20:00');
+    sql.exec("DELETE FROM post_watch; INSERT INTO ig_token (id, token, saved_at) VALUES (1, 'dummy-web-token-0123456789', '2026-12-19T00:00:00Z') ON CONFLICT(id) DO NOTHING");
+    igPosts = [{ id: '17900000000000950', caption: tq.first_line + '\nmore', permalink: 'https://www.instagram.com/reel/TRI/', timestamp: new Date(tnow - 50 * 60e3).toISOString() }];
+    await tick(tnow);
+    const tr = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(tq.day);
+    ok("the trial is found by its first line on the web account and its row marked posted with id and link", tr && tr.state === 'posted' && tr.reel === tq.reel && tr.media_id === '17900000000000950' && tr.permalink === 'https://www.instagram.com/reel/TRI/');
     ok('the trial post marks no main reel', !sql.prepare("SELECT 1 FROM reel_uploaded WHERE id <> 'showreel-tech-9-demo'").get());
   }
 }
@@ -79,7 +78,7 @@ globalThis.fetch = realFetch;
 
 // ---------- part 3: the collector finds the trial ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });
-const istNow = new Date(Date.now() + IST).toISOString().slice(0, 10), ts = (minAgo) => new Date(Date.now() - minAgo * 60e3).toISOString().replace(/\.\d+Z$/, '+0000');
+const istNow = '2026-12-10', NOW3 = at(istNow, '19:20'), ts = (minAgo) => new Date(NOW3 - minAgo * 60e3).toISOString().replace(/\.\d+Z$/, '+0000');
 const posts = [
   { id: '17900000000001801', caption: 'You scroll inside a popup and the page behind it moves. Seen it? 📜\nmore', media_product_type: 'REELS', permalink: 'https://www.instagram.com/reel/TRIAL1/', timestamp: ts(5) },
   { id: '17900000000001800', caption: 'Some older post about something else entirely', media_product_type: 'REELS', permalink: 'https://www.instagram.com/reel/OLD/', timestamp: '2026-11-01T10:00:00+0000' } ];
@@ -94,7 +93,7 @@ const siteSrv = await serve((q, s) => { let b = ''; q.on('data', (d) => (b += d)
 const dir = mkdtempSync(join(tmpdir(), 'pw-')), planFile = join(dir, 'trial-plan.json');
 writeFileSync(planFile, JSON.stringify({ channel: 'web', clock: '19:00', queue: [{ day: istNow, reel: 'showreel-18-overscroll', kind: 'winner', first_line: 'You scroll inside a popup and the page behind it moves. Seen it? 📜', why: 'test' }] }));
 const run = (extra = {}) => new Promise((res) => { const c = spawn(process.execPath, ['scripts/ig-collect.mjs', '--post-check'], { env: { PATH: process.env.PATH, INSTAGRAM_TOKEN: 'dummy-ig-token', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p',
-  SITE_BASE: `http://127.0.0.1:${siteSrv.address().port}`, IG_API_BASE: `http://127.0.0.1:${igSrv.address().port}`, TRIAL_PLAN_FILE: planFile, ...extra } });
+  SITE_BASE: `http://127.0.0.1:${siteSrv.address().port}`, IG_API_BASE: `http://127.0.0.1:${igSrv.address().port}`, TRIAL_PLAN_FILE: planFile, POSTED_CHECK_NOW: new Date(NOW3).toISOString(), ...extra } });
   let t = ''; c.stdout.on('data', (d) => (t += d)); c.stderr.on('data', (d) => (t += d)); c.on('close', (code) => res({ code, t })); });
 let o = await run();
 const hand = hits.find((h) => h.p === '/api/trial/hand'), ingest = hits.find((h) => h.p === '/api/perf/ingest'), imp = hits.find((h) => h.p === '/api/uploaded/import');
