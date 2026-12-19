@@ -29,26 +29,45 @@ SCOUT: DONE 19 Dec
 
 ## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
 1. Topic: PASS: fault you did with your own finger on your own phone; one fix; real CSS (MDN touch-action)
-2. Frame 0: PENDING
-3. Safe zone: PENDING
-4. No overlap: PENDING
-5. Motion: PENDING
-6. Subtitles: PENDING
-7. Voice: PENDING
-8. Sound: PENDING
-9. Payoff: PENDING
+2. Frame 0: PASS: AUTO SUBJECT FILL: 50% at frame 0; the parcel page already slid up, one tiny vermilion tick on the pad, the finger dot on the glass; hook on from 0.0 s, voice at 0.3 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; hook at top 129 css, captions at y 79.5 %, the scroll chip kept clear of the right-side buttons
+4. No overlap: PASS: AUTO OVERLAP: none (stills run 19 Dec); TEXT CLEAR after the hook pill became coloured text; RENDER-SIZE CARDS PASS
+5. Motion: PASS: POP, CALM, DEAD, VARIETY, MUTE pass on the local draft; one camera journey (push into the pad, pull back to the card, code drops in from the top)
+6. Subtitles: PASS: live captions word by word, TEXT SIZE PASS (36 px+ as drawn)
+7. Voice: PASS: AUTO voice fits on the real voice (pack 31c4c755718b): PACE PASS 2.63 w/s, longest line 4.44 w/s; ENDING last word 19.4 s of 21.3 s
+8. Sound: PASS: LOUD -14.0 LUFS / -2.9 dBTP, SOUND PASS (8 element sounds), N14 PASS; N5 and BED LEVEL warnings only
+9. Payoff: PASS: the mint seal draws round the pad (PV draw), the finger writes the full name, the page stays put and Confirm turns to Signed with a mint tick
 10. Facts: PASS: MDN touch-action + pointercancel (read 19 Dec 2026)
 11. Post data: PASS: captions.json showreel-82-signpad, channel web, postOn 2026-12-20 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
 13. After the render: PENDING
-14. Cuts: PENDING
-15. Dead runs: PENDING
-16. Continuity: PENDING
-17. Strobes: PENDING
-18. Element sound (web): PENDING
+14. Cuts: PASS: AUTO FLOW: cuts 0; every section change is a camera move or a drop-in
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 58% (median step 0.5, 2 declared transitions); one card, one pad, one camera from 0 to 21.3 s
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 88 of 90 animated elements have a cue (98%): ok; SOUND DETAIL 8 element sounds, N14 offset -15 ms
 
 ## SCRIPT
-SCRIPT: You sign for your parcel, and the page scrolls away. / You get one tiny tick of ink. Try again, same thing. / Your phone reads that as a scroll, not a pen. / One line on the pad fixes it: touch action, none. / Now your finger draws, and the page stays put.
+SCRIPT: TIMED 19 Dec 51 words, 19.4 s, 2.63 w/s (voice pack 31c4c755718b, voice-only run 50453092465, af_heart speed .88 (.85 on line 2): voice.at 0.3 / 4.2 / 6.6 / 9.1 / 12.7 / 16.9; heard 0.33-19.81 s; pauses 0.58-0.88 s; DUR 21.3 = last word + 1.5 s)
+SCRIPT: You sign for your parcel, and the page scrolls away. / You get just one tiny tick of ink. Try again, same thing. / Your phone reads that as a scroll, not a pen. / One line on the pad fixes it: touch action, none. / Now your finger draws, and the page stays put.
+
+STILLS CHECK: APPROVED (day-ahead web build thread, 19 Dec): stills sheet of the scene on the real voice opened (0-21.2 s): hook clear of the page, the tick readable at the x, chips inside the safe zone, code on one line, delivery strip fills the lower third until the code card takes its place, signature reads "Asha", Signed tick lands; house look web-ink-vermilion
+PREMIUM: animation 8/10 (proof critic MOTION 9), cleanliness 7/10 (proof critic LOOK 7), premium 7/10 (build score 44/50; draft critic pending)
 
 ## CRITIC (independent sessions)
 BOARD + PROOF (19 Dec): board v1 16/20 BUILD; board v2 + motion proof v1 = STORY 9, LOOK 7, MOTION 9, SOUND plan 10, CLARITY 9 = 44/50 BUILD (storyboard file); finish fixes 1-6 applied in the scene.
+
+LOCAL DRAFT: PASS 8188c53e voice 31c4c755718b (showreel-82-signpad; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T06:42Z, 179 s)
+
+## LAB lines (2026-12-19, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 68 px at 1080 wide, 1.6x the median word (49 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.27
+- LAB ticks: 0.00 high-band ticks a second against 3.24 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -25 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +4.6 dB over the median level - inside the rule (at most about 6 dB)
+- LAB effects against voice: +0.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -11 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 55 %))
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -25 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.00 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
