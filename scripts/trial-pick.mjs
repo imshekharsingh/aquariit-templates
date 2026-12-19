@@ -35,7 +35,8 @@ if (has('--fail')) {
 
 // what was trialled lately: the app's rows + the plan's history (trials posted by hand before the slot)
 let rows = [];
-try { const r = await site('/api/trial'); if (r.ok) rows = (await r.json()).rows || []; } catch { /* the plan history still counts */ }
+let appSays = 'no answer';
+try { const r = await site('/api/trial'); appSays = 'HTTP ' + r.status; if (r.ok) { const j = await r.json(); rows = j.rows || []; appSays += ` · ${rows.length} rows · ${(j.queue || []).length} lined up`; } } catch { /* the plan history still counts */ }
 const tried = [...rows.filter((r) => r.state === 'posted' || r.day === DAY), ...(PLAN.history || [])].map((r) => ({ reel: r.reel, day: r.day }));
 const recentlyTried = (reel) => tried.some((t) => t.reel === reel && t.day !== DAY && daysBetween(t.day, DAY) < REPEAT);
 
@@ -54,6 +55,7 @@ const ranked = [...best.values()].filter((b) => b.first && daysBetween(b.first.s
 const queue = (PLAN.queue || []).filter((q) => q && q.day >= DAY);
 
 if (has('--list')) {
+  console.log(`APP /api/trial: ${appSays}`);
   console.log(`TRIAL DAY ${DAY} · channel ${CH} · ${best.size} reels with numbers · min age ${MIN_AGE} d · no repeat within ${REPEAT} d`);
   for (const q of queue) console.log(`TRIAL QUEUE ${q.day} | ${q.reel} | ${q.kind || ''} | ${q.first_line || '(own caption)'}`);
   ranked.slice(0, 30).forEach((b, i) => console.log(`TRIAL CANDIDATE ${i + 1} | ${b.reel} | views ${b.views} | reach ${b.reach} | watch ${b.watch ? (b.watch / 1000).toFixed(1) + ' s' : '?'} of ${b.dur ? (+b.dur).toFixed(1) + ' s' : '?'} | first ${String(b.first).slice(0, 10)} | ${recentlyTried(b.reel) ? 'TRIED LATELY' : 'free'} | ${String(CAPS[b.reel].caption).split('\n')[0].slice(0, 90)}`));
