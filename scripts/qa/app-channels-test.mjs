@@ -5,24 +5,26 @@ const html = readFileSync(new URL('../../templates/index.html', import.meta.url)
 const a = html.indexOf('// TODAY-START'), b = html.indexOf('// TODAY-END');
 const { wfSteps, wfBlocks, wfDay } = new Function(html.slice(a, b) + '; return { wfSteps, wfBlocks, wfDay };')();
 let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
-const line = (w) => w.steps.map((s) => s.s[0]).join('');   // d done, n now, w wait, f fail
+const line = (w) => w.steps.map((s) => (s.s === 'next' ? 'x' : s.s[0])).join('');   // d done, n now, w wait, f fail, x next (the unposted last step, 19 Dec 2026)
 const S = (o) => ({ planned: { s: 'done' }, built: { s: 'wait' }, render: { s: 'wait' }, critic: { s: 'wait' }, posted: { s: 'wait' }, ...o });
-ok('eight steps in order', wfSteps({ stages: S() }).steps.map((s) => s.l).join() === 'Idea,Script,Look,Build,Draft,Render,Review,Posted');
-ok('only planned: Idea is lit', line(wfSteps({ stages: S() })) === 'nwwwwwww');
-ok('the stage field lights the step a builder set', line(wfSteps({ stage: 'look', stages: S() })) === 'ddnwwwww');
-ok('built (on main) means Build is lit', line(wfSteps({ stages: S({ built: { s: 'done' } }) })) === 'dddnwwww');
+ok('eight steps in order', wfSteps({ stages: S() }).steps.map((s) => s.l).join() === 'Idea,Script,Look,Build,Draft,Render,Review,To post' && wfSteps({ stages: S({ posted: { s: 'done' } }) }).steps[7].l === 'Posted');
+ok('only planned: Idea is lit', line(wfSteps({ stages: S() })) === 'nwwwwwwx');
+ok('the stage field lights the step a builder set', line(wfSteps({ stage: 'look', stages: S() })) === 'ddnwwwwx');
+ok('built (on main) means Build is lit', line(wfSteps({ stages: S({ built: { s: 'done' } }) })) === 'dddnwwwx');
 const dr = { reel: 'x', n: 2, grade: { score: '61/78' } };
 const w1 = wfSteps({ stages: S({ built: { s: 'done' } }) }, dr, {});
-ok('a draft with no reaction: Draft lit, no reaction yet, grade shown', line(w1) === 'ddddnwww' && w1.draft.v === null && w1.draft.score === '61/78' && w1.draft.n === 2);
-ok('Not yet keeps Draft lit and shows the reaction', wfSteps({ stages: S() }, dr, { 2: { v: 'notyet' } }).draft.v === 'notyet' && line(wfSteps({ stages: S() }, dr, { 2: { v: 'notyet' } })) === 'ddddnwww');
-ok('Good ticks Draft and lights Render', line(wfSteps({ stages: S() }, dr, { 2: { v: 'good' } })) === 'dddddnww');
+ok('a draft with no reaction: Draft lit, no reaction yet, grade shown', line(w1) === 'ddddnwwx' && w1.draft.v === null && w1.draft.score === '61/78' && w1.draft.n === 2);
+ok('Not yet keeps Draft lit and shows the reaction', wfSteps({ stages: S() }, dr, { 2: { v: 'notyet' } }).draft.v === 'notyet' && line(wfSteps({ stages: S() }, dr, { 2: { v: 'notyet' } })) === 'ddddnwwx');
+ok('Good ticks Draft and lights Render', line(wfSteps({ stages: S() }, dr, { 2: { v: 'good' } })) === 'dddddnwx');
 ok('a reaction to an older draft does not count for the newest', wfSteps({ stages: S() }, dr, { 1: { v: 'good' } }).draft.v === null);
-ok('rendering: Render lit, Draft ticked even without Good (owner chat call)', line(wfSteps({ stages: S({ built: { s: 'done' }, render: { s: 'now' } }) }, dr, {})) === 'dddddnww');
-ok('a failed render shows as failed', line(wfSteps({ stages: S({ render: { s: 'fail' } }) }, dr, {})) === 'dddddfww');
-ok('rendered, waiting for the reviewer: Review lit', line(wfSteps({ stages: S({ render: { s: 'done' } }) }, dr, {})) === 'ddddddnw');
-ok('reviewer READY: Posted lit', line(wfSteps({ stages: S({ render: { s: 'done' }, critic: { s: 'done' } }) }, dr, {})) === 'dddddddn');
+ok('rendering: Render lit, Draft ticked even without Good (owner chat call)', line(wfSteps({ stages: S({ built: { s: 'done' }, render: { s: 'now' } }) }, dr, {})) === 'dddddnwx');
+ok('a failed render shows as failed', line(wfSteps({ stages: S({ render: { s: 'fail' } }) }, dr, {})) === 'dddddfwx');
+ok('rendered, waiting for the reviewer: Review lit', line(wfSteps({ stages: S({ render: { s: 'done' } }) }, dr, {})) === 'ddddddnx');
+ok('reviewer READY but not posted: Review ticked, the last step is "Posts 14:00", never Posted (client 19 Dec 2026)', (() => { const w = wfSteps({ slot: '14:00', stages: S({ render: { s: 'done' }, critic: { s: 'done' } }) }, dr, {}); return line(w) === 'dddddddx' && w.steps[7].l === 'Posts 14:00'; })());
+ok('after the slot with no post: "Due now", still not Posted', (() => { const w = wfSteps({ slot: '14:00', stages: S({ render: { s: 'done' }, critic: { s: 'done' }, posted: { s: 'now' } }) }, dr, {}); return w.steps[7].l === 'Due now' && w.steps[7].s === 'now'; })());
+ok('a hand-set stage never reaches Posted', wfSteps({ stage: 'posted', stages: S() }).steps[7].l === 'To post');
 ok('posted: everything ticked', line(wfSteps({ stages: S({ posted: { s: 'done' } }) })) === 'dddddddd');
-ok('the stage field never moves a reel backward past the evidence', line(wfSteps({ stage: 'idea', stages: S({ render: { s: 'done' } }) })) === 'ddddddnw');
+ok('the stage field never moves a reel backward past the evidence', line(wfSteps({ stage: 'idea', stages: S({ render: { s: 'done' } }) })) === 'ddddddnx');
 const reels = [
   { name: 'showreel-tech-a', ch: 'tech', day: '2026-12-12', slot: '14:00', title: 'T2', stages: S() }, { name: 'showreel-65-w1', ch: 'web', day: '2026-12-11', slot: '14:00', title: 'W1', stages: S() },
   { name: 'showreel-65-w2', ch: 'web', day: '2026-12-12', slot: '14:00', title: 'W2', stages: S() }, { name: 'showreel-c3-old', ch: 'c3', day: '2026-12-10', slot: '14:00', title: 'old', stages: S() },
