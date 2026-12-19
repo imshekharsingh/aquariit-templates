@@ -1,0 +1,6 @@
+{ "reel": "showreel-colour-study-tech", "ch": "tech", "pick": "B",
+  "moments": ["the agent's cursor moves 0.8 s", "permissions switch on 2.6 s", "Stop 4.6 s"],
+  "options": [
+    { "id": "A", "line": "Today's Tech look (violet night, as on Skydive): 3 colour families, laptop barely separates", "safe": true, "img": "card-A.jpg", "video": "sample-A.mp4" },
+    { "id": "B", "line": "Graphite + cobalt (Ref 40, Ref 46): one cobalt on neutral graphite, lime only for Stop. Studio pick", "img": "card-B.jpg", "video": "sample-B.mp4" },
+    { "id": "C", "line": "Silver + cobalt, light (Ref 46 light, Ref 43): cool silver, white laptop, one cobalt", "img": "card-C.jpg", "video": "sample-C.mp4" } ] }

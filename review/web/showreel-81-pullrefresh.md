@@ -41,7 +41,7 @@ SCOUT: DONE 18 Dec
 10. Facts: PASS: Chrome for Developers + MDN overscroll-behavior-y (read 18 Dec 2026)
 11. Post data: PASS: captions.json showreel-81-pullrefresh, channel web, postOn 2026-12-19 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 50454023127, parts 3, 20.3 s, 1080x1920, draft #1 PASS fe09b73d, client Good 19 Dec 11:44 IST): OQA LOUD -13.9 LUFS, true peak -2.9 dBTP; OUTPUT QA: PASS; R2 v/showreel-81-pullrefresh.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a camera move (pull close-up, code push-in, page drop back)
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 70% (median step 0.9, 5 declared transitions); one chat page carried through all 20.3 s

@@ -542,6 +542,7 @@
   .wfs i{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-style:normal;font-size:.62rem;line-height:1.1;color:var(--mute)}
   .wfs i b{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700}
   .wfs i.done b{background:var(--ok,#2e8b57);border-color:var(--ok,#2e8b57);color:#fff}
+  .wfs i.next{color:var(--ink)}.wfs i.next b{border-style:dashed;border-color:var(--ink)}
   .wfs i.now{color:var(--ink);font-weight:700}.wfs i.now b{background:#e8a317;border-color:#e8a317;color:#1a1a1a}
   .wfs i.fail b{background:#c0392b;border-color:#c0392b;color:#fff}
   .wfrow .wx{margin-top:5px;color:var(--mute);font-size:.78rem}
@@ -1016,10 +1017,13 @@
     var cap = el('div', 'cap wait', 'Loading post text…'), row = el('div', 'row'), copy = el('button', 'btn', 'Copy post text'), src = el('div', 'src'); copy.type = 'button'; copy.disabled = true; src.hidden = true;
     copy.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(cap.textContent) : Promise.reject()).then(function(){ copy.textContent = 'Copied'; copy.classList.add('done'); setTimeout(function(){ copy.textContent = 'Copy post text'; copy.classList.remove('done'); }, 1800); }, function(){}); });
     row.appendChild(copy);
+    // Save video on a posted reel too, while its MP4 exists (client 19 Dec 2026: a trial reel reposts an old one, "where is save video option?")
+    if (s.video) { var dv = el('button', 'btn g', 'Save video'); dv.type = 'button'; dv.addEventListener('click', function(){ save(s, dv); }); row.appendChild(dv); }
     if (s.cover) { var cv = el('button', 'btn g', 'Save cover'); cv.type = 'button'; cv.lab = 'Save cover'; cv.addEventListener('click', function(){ save(s, cv, true); }); row.appendChild(cv); }
     d.appendChild(cap); d.appendChild(row); d.appendChild(src);
     fetch(s.info || '/reels/' + s.name + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }).then(function(j){
-      var m = Object.assign({}, j, meta);
+      var m = Object.assign({}, j, meta), tr = typeof trialFor === 'function' ? trialFor(s.name) : null;
+      if (m.caption && tr && tr.first_line) { m.caption = [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n'); d.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 goes to non-followers ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with this post text'), cap); }
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; } else cap.textContent = 'No post text for this reel.';
       if (Array.isArray(m.sources) && m.sources.length) sources(src, m.sources); });
     return d; }
@@ -1510,8 +1514,13 @@
     if (dr && react && react[dr.n]) v = react[dr.n].v;
     if (posted) cur = 8; else if (g('critic').s === 'done' || (r && r.override && rs === 'done')) cur = 7; else if (rs === 'done') cur = 6; else if (rs === 'now' || rs === 'fail' || (dr && v === 'good')) cur = 5;
     else if (dr) cur = 4; else cur = g('built').s === 'done' ? 3 : 0;
-    if (sx > cur && !posted && cur < 5) cur = sx;   // a step set by hand (design/runbook-reels.md) only moves a reel forward, never past what exists
-    var steps = WF.map(function(k, i){ var s = i < cur ? 'done' : i === cur ? 'now' : 'wait'; if (k === 'render' && rs === 'fail' && i === cur) s = 'fail'; return { k: k, l: WFL[i], s: s }; });
+    if (sx > cur && !posted && cur < 5) cur = Math.min(sx, 6);   // a step set by hand (design/runbook-reels.md) only moves a reel forward, never past what exists, and never to Posted
+    // 19 Dec 2026 (client: "it already is at posted stage, which I'm not liking"): a reviewed reel that has NOT gone out never lights the last step.
+    // Until a real post (Instagram or Mark posted) it reads "Posts 14:00" (or "Due now" after the slot) as a plain next step; only a real post says "Posted".
+    var slot = (r && r.slot) || '', due = g('posted').s === 'now';
+    var steps = WF.map(function(k, i){ var s = i < cur ? 'done' : i === cur ? 'now' : 'wait', l = WFL[i]; if (k === 'render' && rs === 'fail' && i === cur) s = 'fail';
+      if (k === 'posted' && !posted) { l = due ? 'Due now' : slot ? 'Posts ' + slot : 'To post'; s = due ? 'now' : 'next'; }
+      return { k: k, l: l, s: s }; });
     return { steps: steps, cur: cur, draft: dr ? { n: dr.n, v: v, score: dr.grade && dr.grade.score || null, status: draftStatus(dr, dr.n, react && react[dr.n]) } : null }; }
   function wfDay(d){ var t = new Date(Date.parse(d + 'T12:00:00Z')); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]; }
   function wfBlocks(reels, today, drafts, dreact){ var out = { web: [], tech: [], c3: [] }, seen = {};

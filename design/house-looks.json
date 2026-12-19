@@ -80,6 +80,38 @@
  ],
  "tech": [
   {
+   "id": "tech-graphite-cobalt",
+   "set": {
+    "from": "Colour study 19 Dec, D (Ref 40, Ref 46)",
+    "hue": 266,
+    "ground": [
+     "#16171a",
+     "#101113",
+     "#08090a"
+    ],
+    "lift": "#1838d6",
+    "hero": [
+     "#2b55ff",
+     "#1838d6"
+    ],
+    "rim": "#c8d7ff",
+    "spec": "#eef2ff",
+    "ink": "#efece2",
+    "paper": "#efece2",
+    "surface": [
+     "#1f2024",
+     "#16171a"
+    ],
+    "accent": "#9be15a",
+    "text": "#efece2",
+    "soft": "#6d7078",
+    "shadow": "#000000"
+   },
+   "from": "colour study Tech board 1 (client pick B, 19 Dec ~12:30 IST)",
+   "rated_ref": "Colour study 19 Dec, D (Ref 40, Ref 46); rules design/colour-study-2026-12-19.md",
+   "default": true
+  },
+  {
    "id": "tech-light-studio",
    "set": "light-studio-magenta (toned)",
    "from": "tech-siri-limit (client pick C, look board 1, 17 Dec)",
@@ -93,6 +125,39 @@
   }
  ],
  "c3": [
+  {
+   "id": "c3-mist-vermilion",
+   "set": {
+    "from": "Colour study 19 Dec, C (Ref 43 / 39 light, Turns Out daylight winner)",
+    "hue": 36,
+    "light": true,
+    "ground": [
+     "#f3f6f6",
+     "#e6eded",
+     "#d3dcdc"
+    ],
+    "lift": "#82a8a0",
+    "hero": [
+     "#ef5a32",
+     "#d0401c"
+    ],
+    "rim": "#ffffff",
+    "spec": "#ffffff",
+    "ink": "#ffffff",
+    "paper": "#ffffff",
+    "surface": [
+     "#ffffff",
+     "#f4f6f7"
+    ],
+    "accent": "#16806f",
+    "text": "#15191c",
+    "soft": "#5a6366",
+    "shadow": "#284646"
+   },
+   "from": "colour study Turns Out board 1 (client pick B, 19 Dec ~12:30 IST)",
+   "rated_ref": "Colour study 19 Dec, C (Ref 43 / 39 light, Turns Out daylight winner); rules design/colour-study-2026-12-19.md",
+   "default": true
+  },
   {
    "id": "c3-daylight-stone",
    "set": "own: look B Daylight stone",
@@ -168,7 +233,8 @@
     "soft": "#5a6366",
     "shadow": "#284646"
    },
-   "picked": "19 Dec 12:25 IST: client liked C too; added as second web house look web-mist-vermilion"
+   "picked": "19 Dec 12:25 IST: client liked C too; added as second web house look web-mist-vermilion | 19 Dec ~12:30 IST: client picked B on the c3 board; house look c3-mist-vermilion",
+   "board": "c3 board 1 option B (studio pick for Turns Out); also web house look web-mist-vermilion"
   },
   "cs-graphite-cobalt": {
    "option": "D",
@@ -201,6 +267,74 @@
     "text": "#efece2",
     "soft": "#6d7078",
     "shadow": "#000000"
+   },
+   "board": "tech board 1 option B (studio pick for Tech)",
+   "picked": "19 Dec ~12:30 IST: client picked B on the tech board; house look tech-graphite-cobalt"
+  },
+  "cs-silver-cobalt": {
+   "option": "tech C",
+   "for": [
+    "tech"
+   ],
+   "set": {
+    "from": "Colour study 19 Dec, Tech C (Ref 46 light, Ref 43 light)",
+    "hue": 266,
+    "light": true,
+    "ground": [
+     "#f2f4f8",
+     "#e6eaf2",
+     "#d4dbe7"
+    ],
+    "lift": "#a0b4d6",
+    "hero": [
+     "#2b55ff",
+     "#1838d6"
+    ],
+    "rim": "#ffffff",
+    "spec": "#ffffff",
+    "ink": "#ffffff",
+    "paper": "#ffffff",
+    "surface": [
+     "#ffffff",
+     "#e9ecf2"
+    ],
+    "accent": "#159a5a",
+    "text": "#1a1c31",
+    "soft": "#6a7288",
+    "shadow": "#28375a"
+   }
+  },
+  "cs-linen-cobalt": {
+   "option": "c3 C",
+   "for": [
+    "c3"
+   ],
+   "set": {
+    "from": "Colour study 19 Dec, Turns Out C (Ref 47 warm neutrals + one cobalt)",
+    "hue": 266,
+    "light": true,
+    "ground": [
+     "#f4efe9",
+     "#e9e3da",
+     "#d8d1c6"
+    ],
+    "lift": "#fffaf0",
+    "hero": [
+     "#2b55ff",
+     "#1838d6"
+    ],
+    "rim": "#ffffff",
+    "spec": "#ffffff",
+    "ink": "#ffffff",
+    "paper": "#fbf8f3",
+    "surface": [
+     "#fbf8f3",
+     "#efe9df"
+    ],
+    "accent": "#1f9d6b",
+    "text": "#1b1a19",
+    "soft": "#6f6a62",
+    "shadow": "#3c3228"
    }
   }
  }

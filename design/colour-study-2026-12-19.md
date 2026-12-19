@@ -93,11 +93,24 @@ natural Turns Out look (daylight winner); D suits Tech (graphic, code-heavy). Ki
 Measured with scripts/qa/palette-match.py on the draft's full-size frames vs the picked sample B (same look, web-ink-vermilion):
 | | peak chroma (hero) | hero hue | families | mud |
 |---|---|---|---|---|
-| sample B | .185 (1.00x of the set) | 35 | 1 | 5.5 % |
-| reel 81 draft #1 | .142 (0.77x) | 37 | 1 | 3.0 % |
-The structure held (one colour family, little mud) but the hero colour went a quarter weaker: the scene's own "you" bubbles and fault words keep
+| sample B | .192 (1.03x of the set) | 35 | 1 | 5.5 % |
+| reel 81 draft #1 | .161 (0.87x) | 37 | 1 | 3.0 % |
+The structure held (one colour family, little mud) but the hero colour went clearly weaker (dustier, darker: rgb 203,91,58 vs 243,95,57): the scene's own "you" bubbles and fault words keep
 hand-set hexes (#d87d61, #e07655, #ff8a7a: dusty coral, C ~.12-.15) from before the pick. PC.use(set) only paints elements marked data-pc, and the
 set's "hero" role is the dark page, so the vermilion never reached the bubbles. Fix (runbook, storyboard-first rule 6): after a look pick, every
 coloured element takes its colour from the set (data-pc roles or the set object), no hand-set hex for coloured parts; before the draft goes to the
-client, `python3 scripts/qa/palette-match.py <draft frames> --look <house look>` must print PALETTE MATCH: PASS (hero chroma >= 0.85x of the set,
+client, `python3 scripts/qa/palette-match.py <draft frames> --look <house look>` must print PALETTE MATCH: PASS (hero chroma >= 0.92x of the set, best frame's 99.9th percentile so a small hero counts;
 hero hue within 20 deg, <= 2 families, mud < 6 %).
+
+## 7. Tech and Turns Out boards (19 Dec, coordinator after the client's "is it for one channel?")
+The rules (C1-C7) are for every channel; each channel picks its own house looks. Same method: one 5 s moment per channel (proof2.html ?ch=tech|c3&p=A-C),
+today's look as A, palettes from rated references. Tech (Skydive moment): A violet night (today), B graphite + cobalt (studio pick), C silver + cobalt
+light. Turns Out (fuel-arrow moment): A daylight stone (today: red, teal and gold compete on the dial), B mist + vermilion (studio pick), C linen + cobalt.
+Sets in design/house-looks.json "candidates"; a pick moves the set into the channel's house looks.
+
+## 8. HARMONY H2 aligned with the house looks (19 Dec, web Sun 20 build found the clash)
+The draft gate's HARMONY H2 capped frame chroma at p99 0.15, below the picked heroes (vermilion C .19, cobalt C .25): with the full set colour a reel
+passed palette-match (0.89x) but failed H2 (p99 0.171), and reel 81 had been dulled to pass it. scripts/qa/harmony.py now reads design/house-looks.json:
+a house look with a set object is a client-chosen look, and its H2 cap is its own hero chroma x 1.05 (web-ink-vermilion 0.195, mist-vermilion 0.201,
+graphite-cobalt 0.267). Reels name the look in qa.palette.look as before. No look named = the 0.15 cap, unchanged.
+
