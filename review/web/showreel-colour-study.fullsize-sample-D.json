@@ -1,0 +1,83 @@
+{
+ "reel": "showreel-colour-study",
+ "ch": "web",
+ "tag": "sample-D",
+ "kind": "video",
+ "src": "sample-D.mp4",
+ "src_sha": "a4d6ee8f313f4629f7aa3622fe9a06427def3c19ca151b8f912a95c907516d7d",
+ "dur": 5,
+ "dir": "/mnt/project-files/fullsize/showreel-colour-study/sample-D",
+ "sheet": "review/web/showreel-colour-study.fullsize-sample-D.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.6,
+   "file": "t000.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.3,
+   "file": "t001.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.8,
+   "file": "t002.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3.2,
+   "file": "t003.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.7,
+   "file": "t004.70.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T03:28:24.420Z",
+ "notes": {
+  "feel": "bold graphic look, cobalt page dominates (1.3, 4.7 s)",
+  "clutter": "cobalt page + paper pills, nothing else (all)",
+  "colour": "neutral graphite, cobalt block, paper, lime only on lip (3.2 s); ghost words paper on cobalt readable (1.3 s)",
+  "side": "graphite tiles quiet (all)"
+ },
+ "verdict": "send",
+ "spend": "~$4 of $8",
+ "noted": "2026-12-19T03:29:36.976Z"
+}
