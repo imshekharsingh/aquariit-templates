@@ -40,7 +40,10 @@ const before = s.drop[0], hit = s.drop.find((r) => /scale\(1\.0[2-9][\d]*, 0\.9/
 ok(before[2] === '0', 'drop: hidden before it starts', before);
 ok(!!hit, 'drop: squashes on contact (wider, shorter)', s.drop.map((r) => r[1]).slice(8, 20));
 ok(after[2] !== '0' && Math.abs(sc(after[1] || '') - 1) < .007, 'drop: lands and settles to its own size', after);
-const bad = await p.evaluate(() => { PV.reset(); var d = document.createElement('div'); document.body.appendChild(d); PV.draw(d, .4, { trace: .3 }); PV.draw(d, .6, {}); return PV.problems(); });
+const twice = await p.evaluate(() => { PK.reset(8); PV.reset(); var h = document.getElementById('hero'); PV.draw(h, 2, {}); PK.publish(); PK.apply(2.75); PK.reset(8); PV.draw(h, 2, {}); PV.drop(document.getElementById('side'), 6); PV.drop(document.getElementById('side'), 6); PK.publish(); PK.apply(7.5);
+  var sw = [].slice.call(h.querySelectorAll('[data-pv=sweep]')); return { sweeps: sw.length, op: sw.map(function(b){ return b.style.opacity; }), overlays: document.querySelectorAll('[data-pv=overlay]').length, cues: PV.cues().length, probs: PV.problems() }; });
+ok(twice.sweeps === 1 && twice.op[0] === '0' && twice.cues === 4 && twice.probs.length === 0, 'a scene that builds twice (82-signpad): one sweep band, hidden after its sweep, cues not doubled, no overlap warning', twice);
+const bad = await p.evaluate(() => { PV.reset(); var d = document.createElement('div'); document.body.appendChild(d); var d2 = document.createElement('div'); document.body.appendChild(d2); PV.draw(d, .4, { trace: .3 }); PV.draw(d2, .6, {}); return PV.problems(); });
 ok(bad.some((w) => /1\.5 s/.test(w)) && bad.some((w) => /0\.4-0\.7/.test(w)) && bad.some((w) => /one draw at a time/.test(w)), 'early draw, short trace and overlapping draws are reported', bad);
 ok(errs.length === 0, 'no page errors', errs);
 await b.close();
