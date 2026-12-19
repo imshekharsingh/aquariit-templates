@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>You scrolled up. It reloaded.</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Sora:wght@500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 81 (18 Dec 2026, storyboard v2: review/web/showreel-81-pullrefresh.storyboard.md): "You scrolled up. It reloaded."
    Chrome on Android's pull-to-refresh reloads a web chat and eats a half-typed message; body { overscroll-behavior-y: contain; } stops it.
@@ -18,7 +18,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #glow{position:absolute;filter:blur(30px);left:-230px;top:-80px;width:1000px;height:1000px;border-radius:50%;pointer-events:none}
 #pool{position:absolute;filter:blur(30px);left:-110px;top:650px;width:760px;height:300px;border-radius:50%;pointer-events:none}
 #hook{left:0;top:129px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:43px;letter-spacing:-.02em;white-space:nowrap}
-#hook b{color:#f0603a;font-weight:800}
+#hook b{color:#df6343;font-weight:800}
 .sd{width:32px;height:44px;border-radius:11px;background:linear-gradient(180deg,#2f3143,#2a2c3c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.12),0 14px 28px -10px rgba(2,2,10,.8)}.sd i{position:absolute;left:8px;height:5px;border-radius:3px;background:#8a8aa0;opacity:.8}
 [data-pl=cap]{margin-top:var(--capdy,0px)}
 /* the hero: a web chat page in a glossy indigo card */
@@ -40,7 +40,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #field{left:0;top:0;width:306px;height:62px;border-radius:31px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 2px 0 rgba(255,252,240,.8),inset 0 -3px 6px rgba(120,90,50,.18),0 8px 16px rgba(0,0,0,.3)}
 #ctext{left:22px;top:0;font-size:24px;font-weight:600;line-height:62px;color:#22180f;white-space:pre}
 #caret{left:22px;top:16px;width:3px;height:30px;border-radius:2px;background:#3b2a18}
-#uline{left:24px;top:52px;width:258px;height:3px;border-radius:2px;background:#f0603a;transform-origin:0 50%}
+#uline{left:24px;top:52px;width:258px;height:3px;border-radius:2px;background:#df6343;transform-origin:0 50%}
 #send{left:318px;top:5px;width:52px;height:52px;border-radius:26px;background:linear-gradient(180deg,#575047,#36332e);box-shadow:inset 0 1px 0 rgba(236,235,250,.4),0 6px 12px rgba(0,0,0,.35)}
 #send svg{position:absolute;left:13px;top:13px;width:26px;height:26px}
 #sheen{position:absolute;inset:0;border-radius:34px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%);background-size:300% 100%}
@@ -78,15 +78,33 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #send{background:linear-gradient(180deg,#f0603a,#b54a33);box-shadow:inset 0 1px 0 rgba(255,214,200,.6),0 6px 12px rgba(0,0,0,.35)}
 .who{color:#9d9cb2}#addr{color:#ecebf2;background:rgba(8,8,15,.4)}
 #field{background:linear-gradient(180deg,#33354a,#2b2c3c);box-shadow:inset 0 2px 0 #ffffff,inset 0 -3px 6px rgba(20,20,40,.10),0 8px 16px rgba(0,0,0,.35)}
-#ctext{color:#ecebf2}#caret{background:#f0603a}
+#ctext{color:#ecebf2}#caret{background:#df6343}
 #bfF{background:linear-gradient(180deg,#33354a,#2b2c3c)!important;box-shadow:inset 0 3px 0 #ffffff,inset 0 -5px 10px rgba(20,20,40,.10),0 24px 48px rgba(0,0,0,.6)!important}
-#bfT{color:#ecebf2!important}#bfC{background:#f0603a!important}
+#bfT{color:#ecebf2!important}#bfC{background:#df6343!important}
 #bfL{background:linear-gradient(90deg,rgba(236,235,242,0),rgba(236,235,242,.5) 20%,rgba(236,235,242,.5) 80%,rgba(236,235,242,0))!important}
 #blank{background:linear-gradient(180deg,#3a3c52,#2f3142)}
 #puck{background:linear-gradient(180deg,#33354a,#2b2c3c);box-shadow:inset 0 1px 0 #ffffff,0 10px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45)}
 .td{background:radial-gradient(circle at 40% 38%,#cfcedb,#b4b3c4 62%,rgba(180,179,196,0) 100%);box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 22px rgba(255,255,255,.35)}
 .tr{background:rgba(236,235,242,.45)}
 #code{background:linear-gradient(180deg,#1f2030,#181924)}.cl{color:#d9d8e3}.se{color:#ff8a66}.pr{color:#c9c8d6}
+/* 19 Dec 14:20 IST (client: "redo it like the colour pick B; fonts and hero elements are bulgy, the pick is cleaner"): the colour-study sample B finish
+   (review/web/looks/showreel-colour-study/proof.html ?p=B) on this reel's story: Inter 600, flat fills, thin rims, no inner glows, page at the sample's size */
+#st{font-family:'Inter',system-ui,sans-serif}
+#hook{font-family:'Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;color:#f4f2ee}
+#card{background:linear-gradient(180deg,#2c2e41,#1f2030);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(255,255,255,.08),0 30px 55px -15px rgba(2,2,10,.75),0 9px 15px -6px rgba(2,2,10,.75)}
+#bar{background:#20212f;border-bottom:0}#addr{background:transparent;color:#b9b8c6;font-weight:600}
+.bub{font-weight:600;letter-spacing:0}
+.mira{background:#3a3c51;color:#ecebf2;box-shadow:none;border-bottom-left-radius:23px}
+.you{background:#df6343;color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);border-bottom-right-radius:23px}
+.who{font-weight:600;color:#8a8aa0;font-size:22px}#addr{font-size:22px}.bub{font-size:22px}
+#field{background:#2b2c3c;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}#ctext{font-weight:500}
+#send{background:#df6343;box-shadow:none}
+#bfF{background:#2b2c3c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px rgba(0,0,0,.6)!important}#bfT{font-weight:500!important}
+#puck{background:#b9b8c6;box-shadow:0 10px 26px -6px rgba(2,2,10,.75)}
+#code{background:#1c1d2a;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 20px 35px -12px rgba(2,2,10,.75)}.cl{color:#d9d8e3}
+.chip{font-family:'Inter',system-ui,sans-serif;font-weight:700}
+.bk{display:none;background:#1e1f2d;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px rgba(0,0,0,.5)}
+.sd{width:48px;height:48px;border-radius:14px;background:#2d2f40;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 14px -5px rgba(2,2,10,.75)}.sd i{left:12px;height:4px;border-radius:2px;background:#8a8aa0}
 </style>
 </head>
 <body data-look="A">
@@ -97,11 +115,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
   <div id="lostw" class="a" style="left:0;top:146px;width:540px;text-align:center;z-index:22;opacity:0"><span id="lost" class="chip bad" style="display:inline-block">5 words lost</span><span id="lost0" class="chip okc" style="display:none">0 words lost</span></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="cshad" class="a" style="left:80px;top:692px;width:380px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(10px);pointer-events:none"></div>
-  <div id="sd0" class="a sd" style="left:11px;top:330px"><i style="top:14px;width:16px"></i><i style="top:25px;width:11px"></i></div><div id="sd1" class="a sd" style="left:497px;top:420px"><i style="top:14px;width:16px"></i><i style="top:25px;width:11px"></i></div><div id="sd2" class="a sd" style="left:11px;top:640px"><i style="top:14px;width:16px"></i><i style="top:25px;width:11px"></i></div><div id="sd3" class="a sd" style="left:497px;top:690px"><i style="top:14px;width:16px"></i><i style="top:25px;width:11px"></i></div>
-  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(40px) scale(1.12);transform-origin:270px 380px">
+  <div id="sd0" class="a sd" style="left:35px;top:330px"><i style="top:15px;width:24px;opacity:.8"></i><i style="top:25px;width:15px;opacity:.45"></i></div><div id="sd1" class="a sd" style="left:457px;top:400px"><i style="top:15px;width:24px;opacity:.8"></i><i style="top:25px;width:15px;opacity:.45"></i></div><div id="sd2" class="a sd" style="left:42px;top:600px"><i style="top:15px;width:24px;opacity:.8"></i><i style="top:25px;width:15px;opacity:.45"></i></div><div id="sd3" class="a sd" style="left:451px;top:650px"><i style="top:15px;width:24px;opacity:.8"></i><i style="top:25px;width:15px;opacity:.45"></i></div>
+  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(80px) scale(.9);transform-origin:270px 380px">
   <div id="bk2" class="a bk" style="left:110px;top:168px;width:320px;height:430px"><i style="top:14px;width:120px"></i><i style="top:52px;width:200px"></i><i style="top:84px;width:150px"></i></div>
   <div id="bk1" class="a bk" style="left:90px;top:179px;width:360px;height:440px"><i style="top:14px;width:140px"></i><i style="top:52px;width:230px"></i><i style="top:84px;width:170px"></i></div>
-  <div id="card" class="a" data-hero="1">
+  <div id="card" class="a" data-hero="1" data-px="off">
     <div id="bodyT" class="a" style="left:190px;top:58px;width:110px;height:34px"></div><div id="bar" class="a"><div id="addr" class="a"><i></i>trip.chat</div></div>
     <div id="inner" class="a">
       <div class="who" style="top:6px">Mira</div>
@@ -117,7 +135,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
     <div id="sheen"></div>
   </div>
   <div id="lip" class="a"><i style="left:-2px"></i><i style="right:-2px"></i></div>
-  <div id="puck" class="a" data-px="off"><svg viewBox="0 0 36 36"><path id="parc" d="M29 18a11 11 0 1 1-3.2-7.8" fill="none" stroke="#f0603a" stroke-width="4" stroke-linecap="round"/><path id="phead" d="M22.5 5.5l6.5 1.2-1.4 6.4z" fill="#f0603a"/></svg></div>
+  <div id="puck" class="a" data-px="off"><svg viewBox="0 0 36 36"><path id="parc" d="M29 18a11 11 0 1 1-3.2-7.8" fill="none" stroke="#df6343" stroke-width="4" stroke-linecap="round"/><path id="phead" d="M22.5 5.5l6.5 1.2-1.4 6.4z" fill="#df6343"/></svg></div>
   <div id="gws" class="a" style="left:0;top:0"></div>
   <div id="tr2" class="a tr" data-px="off"></div><div id="tr1" class="a tr" data-px="off"></div><div id="tr0" class="a tr" data-px="off"></div><div id="dot" class="a td" data-px="off"></div>
   <div id="chip" class="a chip bad">pull to refresh</div>
@@ -130,7 +148,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
   </div><i id="cfoot" class="a" style="left:18px;width:412px;top:89px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(240,96,58,0),rgba(240,96,58,.7) 18%,rgba(240,96,58,.7) 82%,rgba(240,96,58,0))"></i></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
   </div>
-  <div id="bigF" class="a" style="left:0;top:0;width:480px;height:104px;transform-origin:0 0;visibility:hidden;z-index:30"><div id="bfF" class="a" style="left:0;top:0;width:480px;height:104px;border-radius:52px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 3px 0 rgba(255,252,240,.8),inset 0 -5px 10px rgba(120,90,50,.18),0 24px 48px rgba(0,0,0,.55)"></div><div id="bfT" class="a" style="left:36px;top:0;font-size:40px;font-weight:600;line-height:104px;color:#22180f;white-space:pre"></div><div id="bfC" class="a" style="left:36px;top:29px;width:4px;height:46px;border-radius:2px;background:#3b2a18"></div><div id="bfL" class="a" style="left:60px;top:118px;width:360px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(236,214,170,0),rgba(236,214,170,.55) 20%,rgba(236,214,170,.55) 80%,rgba(236,214,170,0))"></div><div id="bfU" class="a" style="left:38px;top:84px;width:404px;height:5px;border-radius:3px;background:#f0603a;transform-origin:0 50%"></div></div>
+  <div id="bigF" class="a" style="left:0;top:0;width:480px;height:104px;transform-origin:0 0;visibility:hidden;z-index:30"><div id="bfF" class="a" style="left:0;top:0;width:480px;height:104px;border-radius:52px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 3px 0 rgba(255,252,240,.8),inset 0 -5px 10px rgba(120,90,50,.18),0 24px 48px rgba(0,0,0,.55)"></div><div id="bfT" class="a" style="left:36px;top:0;font-size:40px;font-weight:600;line-height:104px;color:#22180f;white-space:pre"></div><div id="bfC" class="a" style="left:36px;top:29px;width:4px;height:46px;border-radius:2px;background:#3b2a18"></div><div id="bfL" class="a" style="left:60px;top:118px;width:360px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(236,214,170,0),rgba(236,214,170,.55) 20%,rgba(236,214,170,.55) 80%,rgba(236,214,170,0))"></div><div id="bfU" class="a" style="left:38px;top:84px;width:404px;height:5px;border-radius:3px;background:#df6343;transform-origin:0 50%"></div></div>
   <div id="bgw" class="a" data-ui style="left:0;top:0;z-index:31"></div>
 </div>
 <script>
@@ -3051,7 +3069,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var appear = function(k){ return cl(k / .25, 0, 1); };
   var TEXT = "Why did your page just reload? You scrolled up, and the message you were typing, gone. That's Chrome on Android, turning your swipe into pull to refresh. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays.";
   var MSG = 'Late! Save me a se', GW = ['Late!', 'Save', 'me', 'a', 'se'], RETYPE = 'Late! Save me';
-  var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#f0603a', INK = '#f2efe6', BASEL = '50,48,90';
+  var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#df6343', INK = '#f2efe6', BASEL = '50,48,90';
   // the house look web-night-indigo as a K3 colour set (hero #2b3a6b family on ground #110e1d; 79-aspect, client Good 17 Dec)
   var NIGHT = { id: 'web-ink-vermilion', from: 'colour study 19 Dec, B ink + vermilion (client pick; Ref 42, Ref 43 dark)', hue: 36,
     ground: ['#191a2e', '#10111d', '#08080f'], lift: '#2e2c52', hero: ['#2a2c3e', '#1e1f2d'], rim: '#c9c8de', spec: '#ffffff', ink: '#ffffff',
@@ -3090,7 +3108,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= S[1] - .3; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .785, keys: [key('reloads', 1, A.reloads, ALERT), key('gone', 1, A.gone, ALERT), key('pull', 1, A.chip, ALERT), key('contain', 1, A.cont, MINT), key('stays', 1, A.stay, MINT)] });
+    PL.captions(st, cw, { y: .785, size: 56, keys: [key('reloads', 1, A.reloads, ALERT), key('gone', 1, A.gone, ALERT), key('pull', 1, A.chip, ALERT), key('contain', 1, A.cont, MINT), key('stays', 1, A.stay, MINT)] });
     // ---- code that acts (K2): body -> the page; contain -> the lip ----
     PT.lines([$('c0'), $('c1')]);
     PT.act($('c0'), { at: A.bodyAt, target: $('bodyT'), token: $('ctb'), effect: 'into', d: .42, stay: .5 });
@@ -3232,7 +3250,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var bt = $('bfT'); if (bt.textContent !== m) bt.textContent = m; $('bfC').style.left = (36 + (m ? bt.offsetWidth : 0) + 2).toFixed(1) + 'px'; $('bfC').style.opacity = t < A.peel + .5 ? '0' : $('caret').style.opacity;
       $('bfU').style.opacity = $('uline').style.opacity || '1'; $('bfU').style.transform = $('uline').style.transform; $('bfU').style.visibility = getComputedStyle($('uline')).visibility; $('bfU').style.boxShadow = lp > .01 ? '0 0 ' + (10 * lp).toFixed(1) + 'px rgba(' + CORAL + ',.8)' : '';
       $('comp').style.visibility = 'hidden'; GW.forEach(function(w, i){ $('gw' + i).style.visibility = 'hidden'; }); }
-    else { bF.style.visibility = 'hidden'; $('comp').style.visibility = ''; $('gws').style.opacity = ''; }
+    else { bF.style.visibility = 'hidden'; $('bfU').style.visibility = 'hidden'; $('comp').style.visibility = ''; $('gws').style.opacity = ''; }
     var bh = $('bgw'); if (!bh.children.length) GW.forEach(function(w, i){ var e = document.createElement('div'); e.className = 'a'; e.id = 'bg' + i; e.textContent = w; e.style.cssText += 'font-size:40px;font-weight:700;line-height:48px;color:#f47a55;white-space:pre;text-shadow:0 0 18px rgba(240,138,110,.5)'; bh.appendChild(e); });
     GW.forEach(function(w, i){ var e = $('bg' + i), t0 = A.peel + .07 * i, k = P(t, t0, t0 + .9), sh = P(t, A.half + .1 * i, A.half + .1 * i + .25), on = kf > .3 && sh > 0 && k < 1; e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
       var e2 = out(k), x = 30 + 36 + GX[i] * 40 / 24 + (i - 2) * 26 * e2, y = 588 + 28 - (190 + 40 * i) * e2;
