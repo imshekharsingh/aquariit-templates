@@ -64,7 +64,14 @@ jobs:
             if bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/have.mp4" >/dev/null 2>&1 && [ -s out/trial/have.mp4 ]; then echo "VIDEO: $REEL already in the store"; continue; fi
             if bash scripts/keep-winners.sh restore "$REEL"; then continue; fi
             if [ "$IGID" != "-" ] && INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --id "$IGID" --save "out/trial/$REEL.mp4" && [ -s "out/trial/$REEL.mp4" ]; then
-              bash scripts/r2.sh put "out/trial/$REEL.mp4" "v/$REEL.mp4" >/dev/null && echo "VIDEO: restored $REEL (id $IGID)"; else echo "::warning::could not fetch $REEL back"; fi
+              bash scripts/r2.sh put "out/trial/$REEL.mp4" "v/$REEL.mp4" >/dev/null && echo "VIDEO: restored $REEL (id $IGID)"; else echo "::warning::could not fetch $REEL back"; continue; fi
+          done
+          # a cover for every lined-up trial, like any finished reel (client 19 Dec 2026: "I should be able to download the cover ... don't treat trial reel as any different"):
+          # the reel's saved cover if it has one, else the frame at 1.0 s of the video
+          node scripts/trial-pick.mjs --ahead 2 | grep '^AHEAD ' | while read -r _ REEL _ _; do
+            if bash scripts/r2.sh get "c/$REEL-cover.jpg" "out/trial/c.jpg" >/dev/null 2>&1 && [ -s out/trial/c.jpg ]; then echo "COVER: $REEL has one"; continue; fi
+            bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/v.mp4" >/dev/null 2>&1 || continue
+            ffmpeg -v error -y -ss 1.0 -i out/trial/v.mp4 -frames:v 1 -q:v 2 "out/trial/$REEL-cover.jpg" && bash scripts/r2.sh put "out/trial/$REEL-cover.jpg" "c/$REEL-cover.jpg" >/dev/null && echo "COVER: made $REEL (frame at 1.0 s)"
           done
       - name: Token check
         if: env.MODE == 'check'
