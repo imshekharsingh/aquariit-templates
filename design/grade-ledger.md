@@ -33,13 +33,18 @@ Grade vs what Instagram did with the reel. Source: the "Instagram collect" run l
 |---|---|---|---|---|---|---|---|
 | showreel-74-download | 20/30 | 13 Dec 16:50 | 401 (33 h) | 404 (65 h) | 62 % | 29 % | 7.4 / 2.5 |
 | showreel-75-reducemotion | 22/30 | 14 Dec 12:49 | 424 (37 h) | 425 (66 h) | 63 % | 30 % | 9.4 / 0 |
-| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | 551 (31 h) | pending (18 Dec 14:12; 563 at 63 h) | 50 % | 32 % | 28 / 1.8 |
-| showreel-78-hyphens | 38/50 (#5, critic; not in the rows above) | 16 Dec 20:09 | 453 (33 h; late climber, 2.2x) | pending (19 Dec 20:09) | 53 % | 37 % | 15 / 4.4 |
-| showreel-79-aspect | 38/50 (#6, critic) | 17 Dec 17:37 | pending (18 Dec 17:37; 327 at 11 h) | pending | 69 % | 23 % (24.5 s) | 3.1 / 3.1 |
-| showreel-tech-azure-outage (tech) | 38/50 (critic) | 17 Dec 09:41 | pending (18 Dec 09:41; 53 at 19 h) | pending | 69 % | 21 % (25 s) | 0 / 0 |
-| showreel-c3-lift-buttons (Turns Out) | 38/50 (critic r3) | 17 Dec 13:28 | pending (18 Dec 13:28; 1,058 at 16 h) | pending | 37 % | 54 % (18.6 s) | 0 / 0 |
+| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | 551 (31 h) | 568 (91 h) | 50 % | 32 % | 28 / 1.8 |
+| showreel-78-hyphens | 38/50 (#5, critic; not in the rows above) | 16 Dec 20:09 | 453 (33 h; late climber, 2.2x) | pending (19 Dec 20:09; 455 at 61 h) | 53 % | 37 % | 15 / 4.4 |
+| showreel-79-aspect | 38/50 (#6, critic) | 17 Dec 17:37 | 390 (32 h) | pending (20 Dec 17:37) | 67 % | 24 % (24.5 s) | 5.1 / 2.6 |
+| showreel-tech-azure-outage (tech) | 38/50 (critic) | 17 Dec 09:41 | 54 (31 h) | pending (20 Dec 09:41) | 70 % | 21 % (25 s) | 0 / 0 |
+| showreel-c3-lift-buttons (Turns Out) | 38/50 (critic r3) | 17 Dec 13:28 | 1,058 (28 h) | pending (20 Dec 13:28) | 37 % | 54 % (18.6 s) | 0 / 0 |
 | showreel-tech-airplane-lock (tech) | 35/50 (critic, draft #1 sent as is by client) | pending | pending | pending | pending | pending (25 s) | pending |
-| showreel-c3-glass-door (Turns Out) | 37/50 (grade sheet 18 Dec, draft #7; SOUND 5 under the floor) | pending | pending | pending | pending | pending | pending |
+| showreel-c3-glass-door (Turns Out) | 37/50 (grade sheet 18 Dec, draft #7; SOUND 5 under the floor) | 18 Dec 16:02 | pending (19 Dec 16:02; 1,140 at ~17 h) | pending | 31 % | 58 % (20.6 s) | 0 / 0 |
+| showreel-80-anchor-flip | see its review file (posted after the client's Good) | 18 Dec 14:35 | pending (19 Dec 14:35; 1,260 at ~18 h) | pending | 52 % | 36 % (24 s) | 13 / 0.8 |
+| showreel-tech-siri-limit (tech) | see its review file (client Good on draft #4) | 18 Dec 17:49 | pending (19 Dec 17:49; 106 at ~15 h) | pending | 59 % | 28 % (24 s) | 0 / 0 |
+| showreel-19-numbers (web, TRIAL repost of the 31 Oct reel, client) | 31 Oct reel | 18 Dec 23:59 | pending (19 Dec 23:59; 2,888 at ~9 h) | pending | 41 % | 60 % (21 s) | 22 / 1.7 |
 | showreel-c3-fuel-arrow (Turns Out) | 42/50 (grade sheet, draft #2 street-level rebuild after the client's realism note, critic r4 on local 9a1c5b78, STORY 9 LOOK 8 MOTION 8 SOUND 8 CLARITY 9, cloud run 50364676236; draft #1 top-down was also 42) | pending | pending | pending | pending | pending (18.6 s) | pending |
 
 18 Dec read: three reels at the same grade (38/50) landed 53, 327 and 1,058. The two 24-25 s reels kept only 21-23 % and lost 69 % in 3 s; the 18.6 s Turns Out reel kept 54 %. Grade still does not predict reach; the opening and length do.
+
+19 Dec read (morning audit): the 31 Oct number-wiggle reel, reposted as a trial reel, reached 2,888 in ~9 h at skip 41 % / hold 60 % (21 s): the same reel and length that won in October still wins, so the mould holds and the drop since is in our new reels' openings and length, not the audience. Anchor-flip 1,260 at ~18 h (skip 52 %) is web's best new reel since 68-enterkey. Tech is still under 110 on every news reel (24-25 s, skip 59-70 %); Turns Out holds at 1,058-1,140 (skip 31-37 %, 18.6-20.6 s).

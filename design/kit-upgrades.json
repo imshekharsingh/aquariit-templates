@@ -25,6 +25,15 @@
       "install": "PC.install()",
       "call": "PC.use(",
       "since": "2026-12-17"
+    },
+    {
+      "id": "K11",
+      "name": "VFX hero draw",
+      "file": "scripts/kit/vfxdraw.js",
+      "block": "/*vfxdraw:begin*/",
+      "install": "/*vfxdraw:end*/",
+      "since": "2026-12-19",
+      "note": "block required (node scripts/starter.mjs puts it in); the PV.draw call is the board's choice: core 4 says skip it where a draw-on would distract"
     }
   ],
   "before": {
@@ -56,6 +65,22 @@
       "80-anchor-flip.html",
       "c3-lift-buttons.html",
       "tech-azure-outage.html",
+      "tech-usb-cable.html"
+    ],
+    "K11": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "81-pullrefresh.html",
+      "c3-fuel-arrow.html",
+      "c3-glass-door.html",
+      "c3-lift-buttons.html",
+      "tech-airplane-lock.html",
+      "tech-azure-outage.html",
+      "tech-siri-limit.html",
+      "tech-skydive-mac.html",
       "tech-usb-cable.html"
     ]
   }
