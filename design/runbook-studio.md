@@ -16,6 +16,7 @@ Client: "the reels for the next day are available a day before with all the impr
 | ~19:00 | every draft graded and in the app (look-board.yml cmd=draft with the true draft number); one "Needs you" round-up | "19:00 drafts round-up" |
 | by 22:00 | the client's Good / Not yet; fix rounds overnight, next draft before 09:00 | build thread |
 | 14:00 next day | post | pipeline |
+| 19:00 daily | web TRIAL reel (client 19 Dec): one past web reel to non-followers, off the grid (design/trial-plan.json; app Today > Trial reel). The 09:00 morning audit keeps the plan's queue 3+ days ahead: run trial-daily.yml mode=list, pick from the ranked candidates, write a FRESH first line per entry (hook in their words, core.md 2); no entry = best free reel with its own caption | GitHub cron trial-daily.yml (no session) |
 Cap $20 per reel. The Fri 18 Dec 20:10-21:10 evening builds were the last ones (they made Sat 19's reels); the 09:41 audit and 18:47 reference study are switched off.
 
 ## Weekly rhythm and token budget (client, 8 Dec 2026; replaces anything below that says otherwise)

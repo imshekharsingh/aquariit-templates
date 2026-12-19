@@ -8,7 +8,8 @@ import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
 import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
-import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
+import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
+import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
@@ -1656,6 +1657,76 @@ async function postApi(request, env, p) {
   return jres({ error: 'not-found' }, 404);
 }
 
+// ---- The daily trial reel (client, 19 Dec 2026: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and
+// put a section in the app"). .github/workflows/trial-daily.yml runs at 19:00 IST: scripts/trial-pick.mjs picks the reel (design/trial-plan.json queue,
+// else the best web reel by views not trialled lately) and claims the day here; scripts/ig-publish.mjs (TRIAL) gets signed links and reports each stage.
+// One row per IST day in D1 ig_trial is the lock: a day that is Posted is never posted again. If the post fails, the app shows "Post it by hand" with the
+// video and the words, and "I posted it" marks the day. GET /api/trial: the plan (clock, queue ahead, history) + the last 30 days with views.
+const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}$/;
+let trialReady = null;
+async function trialDb(env) {
+  if (!env.DB) return null;
+  trialReady = trialReady || env.DB.exec('CREATE TABLE IF NOT EXISTS ig_trial (day TEXT PRIMARY KEY, ch TEXT NOT NULL, reel TEXT NOT NULL, first_line TEXT, kind TEXT, why TEXT, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL)')
+    .catch((e) => { trialReady = null; throw e; });
+  await trialReady;
+  return env.DB;
+}
+const trialRow = (r) => r && ({ day: r.day, ch: r.ch, reel: r.reel, first_line: r.first_line || '', kind: r.kind || '', why: r.why || '', state: r.state, line: r.line || POST_LINE[r.state] || r.state, error: r.error || null,
+  media_id: r.media_id || null, permalink: r.permalink || null, at: r.at, started: r.started, views: r.views == null ? null : r.views, reach: r.reach == null ? null : r.reach, metrics_day: r.metrics_day || null });
+async function trialApi(request, env, p) {
+  let db;
+  try { db = await trialDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  const plan = TRIAL_PLAN || {}, today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  if (request.method === 'GET' && p === '/api/trial') {
+    let rows = [];
+    try { await perfDb(env); rows = (await db.prepare(`SELECT t.*, x.views, x.reach, x.day AS metrics_day FROM ig_trial t LEFT JOIN ig_metrics x ON x.ig_id = t.media_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = t.media_id)
+      WHERE t.day >= ?1 ORDER BY t.day DESC`).bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
+    catch { rows = (await db.prepare('SELECT * FROM ig_trial WHERE day >= ?1 ORDER BY day DESC').bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
+    return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
+      history: plan.history || [], rows: rows.map(trialRow) });
+  }
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* handled below */ }
+  const day = b && typeof b.day === 'string' && TRIAL_DAY.test(b.day) ? b.day : null, clip = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null), now = new Date().toISOString();
+  if (!day) return jres({ error: 'bad-request' }, 400);
+  const cur = await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first();
+  if (p === '/api/trial/status') {
+    const state = b.state;
+    if (!TRIAL_STATES.includes(state)) return jres({ error: 'bad-request', states: TRIAL_STATES }, 400);
+    if (state === 'queued') {   // the picker claims the day; a posted day or a run that is still going is never claimed twice
+      const reel = clip(b.reel, 80);
+      if (!reel || !POST_REEL.test(reel)) return jres({ error: 'bad-request' }, 400);
+      if (cur && cur.state === 'posted') return jres({ error: 'posted', message: 'Today\u2019s trial reel is already posted.', row: trialRow(cur) }, 409);
+      if (cur && cur.state !== 'failed' && Date.parse(cur.at) > Date.now() - POST_STALE_MS) return jres({ error: 'running', message: 'Today\u2019s trial reel is already being posted.', row: trialRow(cur) }, 409);
+      await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'queued\', \'Starting\', NULL, NULL, NULL, ?7, ?7) ON CONFLICT(day) DO UPDATE SET ch = excluded.ch, reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting\', error = NULL, media_id = NULL, permalink = NULL, at = excluded.at, started = excluded.started')
+        .bind(day, ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : 'web', reel, clip(b.first_line, 300), clip(b.kind, 20), clip(b.why, 300), now).run();
+      return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });
+    }
+    if (!cur) return jres({ error: 'not-running', message: 'No trial reel is set for that day.' }, 409);
+    const permalink = clip(b.permalink, 300);
+    await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
+      .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
+    if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: post it by hand`, body: '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
+    return jres({ ok: true });
+  }
+  if (p === '/api/trial/sign') {   // links for the workflow to hand to Instagram (the day's trial, while it runs)
+    if (!cur || cur.state === 'posted' || cur.state === 'failed') return jres({ error: 'not-running', message: 'No trial reel is being posted for that day.' }, 409);
+    if (!env.REELS || !(await env.REELS.head('v/' + cur.reel + '.mp4'))) return jres({ error: 'no-video', message: 'The video file is not in the store.' }, 409);
+    const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    const cover = await env.REELS.head('c/' + cur.reel + '-cover.jpg') ? await link(cur.reel + '-cover.jpg') : null;
+    return jres({ video: await link(cur.reel + '.mp4'), cover, exp });
+  }
+  if (p === '/api/trial/hand') {   // the client posted it by hand from the app (after a failed run): "I posted it"
+    if (!cur) return jres({ error: 'not-found' }, 404);
+    const permalink = clip(b.permalink, 300);
+    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), at = ?3 WHERE day = ?1')
+      .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
+    return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });
+  }
+  return jres({ error: 'not-found' }, 404);
+}
+
 export { projectsApi };
 export default {
   async scheduled(controller, env, ctx) { ctx.waitUntil(runCron(env, controller.cron, controller.scheduledTime)); },
@@ -1699,7 +1770,7 @@ export default {
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
