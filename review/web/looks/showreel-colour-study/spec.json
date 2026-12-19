@@ -1,0 +1,8 @@
+{ "reel": "showreel-colour-study", "ch": "web", "pick": "B",
+  "moments": ["the reload 1.3 s", "the fix line lands 3.2 s", "message stays 4.7 s"],
+  "options": [
+    { "id": "A", "line": "Today's look (night indigo): hero melts into the ground, 5 colour patches", "safe": true, "img": "card-A.jpg", "video": "sample-A.mp4" },
+    { "id": "B", "line": "Ink + vermilion (Ref 42): one warm hero colour on blue-black, all else neutral. Studio pick", "img": "card-B.jpg", "video": "sample-B.mp4" },
+    { "id": "C", "line": "Mist + vermilion (Ref 43 light): misty white, white material, one vermilion", "img": "card-C.jpg", "video": "sample-C.mp4" },
+    { "id": "D", "line": "Graphite + cobalt (Ref 40): neutral graphite, one cobalt block, warm paper", "img": "card-D.jpg", "video": "sample-D.mp4" }
+  ] }

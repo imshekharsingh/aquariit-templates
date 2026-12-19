@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Colour study proof (19 Dec 2026, design/colour-study-2026-12-19.md): the hardest moment of web reel 81 (pull to refresh) as a 5 s scene whose every
+     colour comes from ONE palette object, so the 4 looks differ only in colour, light and material. ?p=A|B|C|D picks the palette. window.seek(t) draws frame t. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+#st{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#card{left:190px;top:500px;width:700px;height:840px;border-radius:58px;transform-origin:50% 0;overflow:hidden}
+#bar{left:0;top:0;width:700px;height:112px;display:flex;align-items:center;justify-content:center;font:600 34px Inter;letter-spacing:.2px}
+.bub{position:absolute;padding:22px 32px;border-radius:36px;font:600 34px Inter;white-space:nowrap}
+#comp{left:40px;top:704px;width:520px;height:96px;border-radius:48px;font:500 34px Inter;display:flex;align-items:center;padding-left:36px;box-sizing:border-box}
+#send{left:582px;top:704px;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#puck{width:104px;height:104px;border-radius:50%;left:488px}
+#code{left:120px;top:1400px;width:840px;height:236px;border-radius:40px;font:500 34px 'JetBrains Mono';padding:34px 40px;box-sizing:border-box;line-height:56px}
+#head{left:0;width:1080px;top:214px;text-align:center;font:800 76px Inter;letter-spacing:-1.5px;line-height:88px}
+#cap{left:50%;top:1716px;transform:translateX(-50%);padding:18px 34px;border-radius:44px;font:700 44px Inter;white-space:nowrap}
+.tile{width:96px;height:96px;border-radius:28px}
+.ghost{position:absolute;font:700 46px Inter;white-space:nowrap}
+#thumb{width:84px;height:84px;border-radius:50%;left:498px}
+#lip{left:190px;height:10px;border-radius:5px}
+#tok{font:700 36px 'JetBrains Mono';padding:6px 14px;border-radius:14px;white-space:nowrap}
+</style></head><body><div id="st">
+<div id="g" class="abs" style="inset:0"></div><div id="pool" class="abs" style="inset:0"></div><div id="haze" class="abs" style="inset:0"></div>
+<div class="abs tile" id="t1" style="left:70px;top:610px"></div><div class="abs tile" id="t2" style="left:922px;top:760px"></div>
+<div class="abs tile" id="t3" style="left:84px;top:1150px"></div><div class="abs tile" id="t4" style="left:906px;top:1240px"></div>
+<div id="puck" class="abs"><svg width="104" height="104" viewBox="0 0 104 104"><circle id="arc" cx="52" cy="52" r="30" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/></svg></div>
+<div id="card" class="abs"><div id="bar" class="abs">trip.chat</div>
+ <div id="list" class="abs" style="left:0;top:0;width:700px;height:840px">
+  <div class="bub o" style="left:40px;top:150px">Boat at 7?</div><div class="bub m" style="right:40px;top:260px">In!</div>
+  <div class="bub o" style="left:40px;top:370px">Bring snacks</div><div class="bub m" style="right:40px;top:480px">Leaving now</div>
+  <div class="bub m" id="sent" style="right:40px;top:590px;opacity:0">Late! Save me a seat</div></div>
+ <div id="comp" class="abs"><span id="ctext">Late! Save me a seat</span></div>
+ <div id="send" class="abs"><svg width="40" height="40" viewBox="0 0 40 40"><path id="sendp" d="M6 20 L34 8 L24 34 L19 22 Z"/></svg></div>
+ <div id="spec" class="abs" style="left:0;top:0;width:700px;height:840px;pointer-events:none"></div></div>
+<div id="lip" class="abs"></div>
+<div id="g1" class="ghost">Late!</div><div id="g2" class="ghost">Save</div><div id="g3" class="ghost">me a</div><div id="g4" class="ghost">seat</div>
+<div id="thumb" class="abs"></div>
+<div id="code" class="abs"><div>body {</div><div>&nbsp;&nbsp;overscroll-behavior-y: <span id="ckey">contain</span>;</div><div>}</div></div>
+<div id="tok" class="abs">contain</div>
+<div id="head" class="abs"></div><div id="cap" class="abs"></div>
+</div>
+<script>
+// Each palette: one ground family, one hero hue (the only saturated mass), at most one signal hue (<= 2 % area), neutrals tinted by the ground.
+var P = {
+ // A = today's house look web-night-indigo as built in reel 81 (indigo glass page, sand composer, coral fault, mint fix, amber dot)
+ A: { name: 'A  Current: night indigo', ground: ['#16132a', '#110e1d', '#0a0812'], pool: 'rgba(120,96,200,.28)', haze: null,
+      card: ['#3a4c86', '#1f2a52'], cardRim: 'rgba(180,200,255,.35)', bar: '#2a3768', barText: '#cfd8ff',
+      other: '#e3c99a', otherText: '#3a2a10', mine: '#5a6eb0', mineText: '#f2f4ff', comp: '#efdcb4', compText: '#4a3818', send: '#ffb547', sendIcon: '#2a1a00',
+      problem: '#ff7a6b', fix: '#5ff2b0', tiles: ['#ffb547', '#ff7a6b', '#5fd6ad', '#8fa6ff'], codeBg: '#e8d7b0', codeText: '#4a3818', tok: '#5ff2b0', tokText: '#0d3a2a',
+      head: '#ffffff', capBg: '#0b0a12', capText: '#f2f2f2', thumb: 'rgba(255,255,255,.35)', shadow: 'rgba(0,0,0,.6)', spec: .25, puck: '#e9e6f2' },
+ // B = Ink + vermilion (Ref 42 9/10, Ref 43 dark frames): cool blue-black ground, one warm saturated hero hue, paper neutrals, mint signal
+ B: { name: 'B  Ink + vermilion', ground: ['#191a2e', '#10111d', '#08080f'], pool: 'rgba(255,98,58,.20)', haze: 'rgba(76,70,140,.30)',
+      card: ['#262839', '#1a1b28'], cardRim: 'rgba(255,255,255,.16)', bar: '#20212f', barText: '#b9b8c6',
+      other: '#2f3142', otherText: '#ecebf2', mine: '#f0603a', mineText: '#ffffff', comp: '#2b2c3c', compText: '#ecebf2', send: '#f0603a', sendIcon: '#ffffff',
+      problem: '#ff6a40', fix: '#5fd3a0', tiles: ['#2d2f40', '#2d2f40', '#2d2f40', '#2d2f40'], tileDot: '#8a8aa0', codeBg: '#1c1d2a', codeText: '#d9d8e3', tok: '#f0603a', tokText: '#ffffff',
+      head: '#f4f2ee', capBg: 'rgba(10,10,16,.8)', capText: '#f4f2ee', thumb: 'rgba(255,255,255,.30)', shadow: 'rgba(2,2,10,.75)', spec: .55, puck: '#f4f2ee' },
+ // C = Mist + vermilion (Ref 43 / 39 9/10 light frames, Turns Out daylight winner): misty cool-white ground, white cards, graphite ink, vermilion hero, teal signal
+ C: { name: 'C  Mist + vermilion', ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], pool: 'rgba(240,96,58,.10)', haze: 'rgba(130,168,160,.45)', light: true,
+      card: ['#ffffff', '#f4f6f7'], cardRim: 'rgba(255,255,255,1)', bar: '#f1f4f5', barText: '#5a6366',
+      other: '#e9eef0', otherText: '#1b1f22', mine: '#ef5a32', mineText: '#ffffff', comp: '#eef2f3', compText: '#1b1f22', send: '#ef5a32', sendIcon: '#ffffff',
+      problem: '#ef5a32', fix: '#16806f', tiles: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'], tileDot: '#9aa8a8', codeBg: '#1d2124', codeText: '#e9eeef', tok: '#ef5a32', tokText: '#ffffff',
+      head: '#15191c', capBg: '#15191c', capText: '#ffffff', thumb: 'rgba(20,25,28,.22)', shadow: 'rgba(40,70,70,.28)', spec: .9, puck: '#ffffff' },
+ // D = Graphite + cobalt (Ref 40 8/10, Ref 46 navy): neutral graphite ground, the page IS a cobalt block, warm paper bubbles, lime signal
+ D: { name: 'D  Graphite + cobalt', ground: ['#16171a', '#101113', '#08090a'], pool: 'rgba(40,80,255,.20)', haze: null,
+      card: ['#2b55ff', '#1838d6'], cardRim: 'rgba(200,215,255,.45)', bar: '#2148ec', barText: '#e8edff',
+      other: '#efece2', otherText: '#16171a', mine: '#0f1d6e', mineText: '#efece2', comp: '#efece2', compText: '#16171a', send: '#16171a', sendIcon: '#efece2',
+      problem: '#efece2', fix: '#9be15a', tiles: ['#1f2024', '#1f2024', '#1f2024', '#1f2024'], tileDot: '#6d7078', codeBg: '#1c1d21', codeText: '#efece2', tok: '#2b55ff', tokText: '#ffffff',
+      head: '#efece2', capBg: '#efece2', capText: '#16171a', thumb: 'rgba(255,255,255,.30)', shadow: 'rgba(0,0,0,.7)', spec: .5, puck: '#efece2', keyBox: '#2b55ff' }
+};
+var id = (location.search.match(/p=([A-D])/) || [0, 'B'])[1], p = P[id], $ = function(i){ return document.getElementById(i); };
+function cl(x){ return x < 0 ? 0 : x > 1 ? 1 : x; } function ease(x){ x = cl(x); return 1 - Math.pow(1 - x, 3); } function io(x){ x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x){ x = cl(x); var c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); } function seg(t, a, b){ return cl((t - a) / (b - a)); }
+// static paint
+$('g').style.background = 'linear-gradient(180deg,' + p.ground[0] + ' 0%,' + p.ground[1] + ' 55%,' + p.ground[2] + ' 100%)';
+if (p.haze) $('haze').style.background = p.light ? 'radial-gradient(60% 22% at 20% 88%,' + p.haze + ',transparent 70%),radial-gradient(55% 20% at 85% 12%,' + p.haze.replace('.45', '.30') + ',transparent 70%)'
+  : 'radial-gradient(70% 40% at 50% 42%,' + p.haze + ',transparent 70%)';
+var card = $('card'); card.style.background = 'linear-gradient(180deg,' + p.card[0] + ',' + p.card[1] + ')';
+card.style.boxShadow = 'inset 0 2px 0 ' + p.cardRim + ',0 0 0 1px ' + p.cardRim.replace(/[\d.]+\)$/, function(a){ return (parseFloat(a) * .5) + ')'; }) + ',0 60px 110px -30px ' + p.shadow + ',0 18px 30px -12px ' + p.shadow;
+$('bar').style.background = p.bar; $('bar').style.color = p.barText;
+[].forEach.call(document.querySelectorAll('.bub.o'), function(e){ e.style.background = p.other; e.style.color = p.otherText; });
+[].forEach.call(document.querySelectorAll('.bub.m'), function(e){ e.style.background = p.mine; e.style.color = p.mineText; e.style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.28)'; });
+$('comp').style.background = p.comp; $('comp').style.color = p.compText; $('send').style.background = p.send; $('sendp').setAttribute('fill', p.sendIcon);
+$('spec').style.background = 'linear-gradient(180deg,rgba(255,255,255,' + (p.spec * .16) + ') 0%,rgba(255,255,255,0) 22%)';
+['t1', 't2', 't3', 't4'].forEach(function(k, i){ var e = $(k); e.style.background = p.tiles[i]; e.style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,' + (p.light ? .9 : .12) + '),0 14px 28px -10px ' + p.shadow;
+  if (p.tileDot) e.innerHTML = '<div style="position:absolute;left:24px;top:30px;width:48px;height:8px;border-radius:4px;background:' + p.tileDot + ';opacity:.8"></div><div style="position:absolute;left:24px;top:50px;width:30px;height:8px;border-radius:4px;background:' + p.tileDot + ';opacity:.45"></div>'; });
+$('puck').style.background = p.puck; $('puck').style.boxShadow = '0 10px 26px -6px ' + p.shadow; $('arc').setAttribute('stroke', p.problem === p.puck ? '#16171a' : p.problem);
+$('thumb').style.background = p.thumb; $('thumb').style.border = '2px solid ' + (p.light ? 'rgba(20,25,28,.3)' : 'rgba(255,255,255,.5)');
+$('code').style.background = p.codeBg; $('code').style.color = p.codeText; $('code').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,' + (p.light ? .12 : .1) + '),0 40px 70px -24px ' + p.shadow;
+$('tok').style.background = p.tok; $('tok').style.color = p.tokText; $('ckey').style.color = id === 'A' ? '#0d8a5f' : p.tok === p.codeBg ? p.fix : (id === 'D' ? '#8fa6ff' : p.tok);
+$('head').style.color = p.head; $('cap').style.background = p.capBg; $('cap').style.color = p.capText; $('lip').style.background = p.fix;
+['g1', 'g2', 'g3', 'g4'].forEach(function(k){ $(k).style.color = p.problem; });
+function key(word, col){ return p.keyBox ? '<span style="background:' + p.keyBox + ';color:#fff;padding:0 18px;border-radius:16px">' + word + '</span>' : '<span style="color:' + col + '">' + word + '</span>'; }
+window.seek = function(t){
+  // 0-1.1 pull; 1.1-1.6 reload; 1.6-2.6 code rises; 2.6-3.3 token -> lip; 3.3-4.4 pull again, page only stretches; 4.4-5 send
+  var pull1 = ease(seg(t, .05, 1.05)) * (1 - io(seg(t, 1.25, 1.6))), y = 150 * pull1, reload = Math.sin(Math.PI * seg(t, 1.1, 1.6));
+  var pull2 = Math.sin(Math.PI * seg(t, 3.4, 4.4)), stretch = 1 + .045 * pull2;
+  card.style.transform = 'translateY(' + y + 'px) scaleY(' + stretch + ')';
+  $('list').style.opacity = 1 - .85 * reload; $('ctext').style.opacity = t < 1.15 ? 1 : t < 3.4 ? 0 : ease(seg(t, 3.4, 3.7));
+  var lipOn = ease(seg(t, 3.0, 3.35));
+  $('lip').style.top = (488) + 'px'; $('lip').style.width = (700 * lipOn) + 'px'; $('lip').style.left = (190 + 350 * (1 - lipOn)) + 'px';
+  $('lip').style.boxShadow = '0 0 ' + (24 + 40 * Math.sin(Math.PI * seg(t, 3.0, 3.8))) + 'px ' + p.fix; $('lip').style.opacity = lipOn;
+  // puck: drops in with the first pull, spins, gone with the reload; peeks and bumps the lip on the second pull
+  var pk1 = ease(seg(t, .2, .9)) * (1 - ease(seg(t, 1.35, 1.6))), pk2 = pull2 * .55;
+  var py = 380 + 160 * Math.max(pk1, 0) ; if (t > 3.3) py = 380 + 92 * pk2;
+  $('puck').style.top = py + 'px'; $('puck').style.opacity = t > 3.3 ? Math.min(1, pk2 * 2.2) * (1 - seg(t, 4.1, 4.4)) : cl(pk1 * 1.6);
+  $('arc').setAttribute('stroke-dashoffset', 188 * (1 - ease(seg(t, .3, 1.1)))); $('puck').style.transform = 'rotate(' + (t * 260) + 'deg)';
+  // thumb
+  var th = t < 1.2 ? cl(seg(t, 0, .25) * 4) * (1 - seg(t, 1.0, 1.2)) : t > 3.3 && t < 4.5 ? Math.min(seg(t, 3.3, 3.45), 1 - seg(t, 4.3, 4.5)) : 0;
+  $('thumb').style.opacity = th * .9; $('thumb').style.top = (t < 2 ? 660 + 190 * ease(seg(t, .05, 1.05)) : 660 + 150 * ease(seg(t, 3.4, 4.2))) + 'px';
+  // lost words: leave the composer at the reload and drift to the top edge
+  ['g1', 'g2', 'g3', 'g4'].forEach(function(k, i){ var s = seg(t, 1.12 + i * .06, 2.3 + i * .06), e = $(k);
+    e.style.left = (240 + i * 150 + 40 * Math.sin(i + s * 3)) + 'px'; e.style.top = (1240 - 760 * ease(s) - i * 20) + 'px';
+    e.style.opacity = s <= 0 || s >= 1 ? 0 : Math.min(1, s * 6) * (1 - s); e.style.transform = 'rotate(' + ((i % 2 ? 1 : -1) * 10 * s) + 'deg)'; });
+  // code card rises out of the bottom
+  var cu = back(seg(t, 1.6, 2.3)); $('code').style.transform = 'translateY(' + (300 * (1 - cu)) + 'px)'; $('code').style.opacity = ease(seg(t, 1.6, 1.9)) ;
+  // token rides from the code line to the page top and draws the lip
+  var tk = io(seg(t, 2.55, 3.05)), x0 = 720, y0 = 1470, x1 = 470, y1 = 466;
+  $('tok').style.left = (x0 + (x1 - x0) * tk) + 'px'; $('tok').style.top = (y0 + (y1 - y0) * tk - 160 * Math.sin(Math.PI * tk)) + 'px';
+  $('tok').style.opacity = t < 2.5 || t > 3.15 ? 0 : 1; $('tok').style.transform = 'scale(' + (1 + .15 * Math.sin(Math.PI * tk)) + ')';
+  // send: the message flies up into the list with the fix signal
+  var sd = ease(seg(t, 4.4, 4.85)); $('sent').style.opacity = sd; $('sent').style.transform = 'translateY(' + (110 * (1 - sd)) + 'px)';
+  if (t > 4.4) $('ctext').style.opacity = 1 - sd;
+  $('sent').style.boxShadow = sd > 0 ? '0 0 0 3px ' + p.fix + ', inset 0 1.5px 0 rgba(255,255,255,.28)' : 'inset 0 1.5px 0 rgba(255,255,255,.28)';
+  // light follows the voice: the pool under the page breathes on the reload, the lip and the send
+  var flare = .75 + .45 * reload + .5 * Math.sin(Math.PI * seg(t, 3.0, 3.8)) + .35 * Math.sin(Math.PI * seg(t, 4.4, 5));
+  var poolCol = t > 2.9 ? p.fix.replace('#', '') : null;
+  $('pool').style.background = 'radial-gradient(48% 16% at 50% 75%,' + p.pool.replace(/[\d.]+\)$/, function(a){ return (parseFloat(a) * flare).toFixed(3) + ')'; }) + ',transparent 70%)';
+  // headline and caption
+  var H = t < 1.9 ? 'You scrolled up.<br>' + key('It reloaded.', p.problem === p.head ? p.fix : p.problem) : t < 3.5 ? 'One line<br>stops it.' : 'Your message<br>' + key('stays put.', p.fix === '#9be15a' ? '#9be15a' : p.fix);
+  if ($('head').innerHTML !== H) $('head').innerHTML = H;
+  $('head').style.opacity = t < 1.9 ? 1 : t < 2.05 ? 1 - seg(t, 1.9, 2.0) : t < 3.5 ? Math.min(1, seg(t, 2.0, 2.2)) * (1 - seg(t, 3.42, 3.5)) : seg(t, 3.5, 3.7);
+  var C = t < 1.6 ? 'the whole page <b style="color:' + (p.capBg === p.problem ? p.capText : (id === 'D' ? '#2b55ff' : p.problem)) + '">reloads</b>' : t < 3.4 ? 'one line: <b style="color:' + (id === 'D' ? '#2b55ff' : id === 'C' ? '#7fe0cf' : p.fix) + '">contain</b>' : 'and it <b style="color:' + (id === 'D' ? '#2b55ff' : id === 'C' ? '#7fe0cf' : p.fix) + '">stays</b>';
+  if ($('cap').innerHTML !== C) $('cap').innerHTML = C;
+};
+seek(0);
+</script></body></html>

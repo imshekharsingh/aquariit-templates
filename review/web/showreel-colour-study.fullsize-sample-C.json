@@ -1,0 +1,83 @@
+{
+ "reel": "showreel-colour-study",
+ "ch": "web",
+ "tag": "sample-C",
+ "kind": "video",
+ "src": "sample-C.mp4",
+ "src_sha": "f2b653facfd2380b5c428f69b6584588c76a9f7517aabe09e9a588e33557d2c7",
+ "dur": 5,
+ "dir": "/mnt/project-files/fullsize/showreel-colour-study/sample-C",
+ "sheet": "review/web/showreel-colour-study.fullsize-sample-C.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.6,
+   "file": "t000.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.3,
+   "file": "t001.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.8,
+   "file": "t002.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3.2,
+   "file": "t003.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.7,
+   "file": "t004.70.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T03:28:22.479Z",
+ "notes": {
+  "feel": "light, clean, most premium-product feel; strong in a dark feed (0, 3.2 s)",
+  "clutter": "white page + dark code card, nothing else loud (2.8 s)",
+  "colour": "mist ground with soft sage haze, white material + real shadow, one vermilion, teal lip (3.2 s)",
+  "side": "white tiles near-invisible, fine (all)"
+ },
+ "verdict": "send",
+ "spend": "~$4 of $8",
+ "noted": "2026-12-19T03:29:36.947Z"
+}
