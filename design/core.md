@@ -35,10 +35,17 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
    contact shadow and a short bloom that the world catches (K1 scene light). Keep context and focus: the world and the fault stay visible, only
    dimmed a little; one draw at a time; the draw lands in a FLOW beat and ends exactly where the next GRASP moment holds it still; no draw at 0.0 s
    (frame 0 stays finished, principle 2). Skip it where a draw-on would distract from the fault (the broken thing in the hook is already there).
-5. PACE MAP (client, 18 Dec: "where to slow down ... where the hero object should be staying"). Every board marks 2-3 GRASP moments (the fault,
-   the turn, the fix). In a grasp moment the hero holds still and large in its spot, the side pieces go quiet, and the voice pauses. Between grasp
-   moments, FLOW moments move quicker and side pieces lead the eye to what comes next. The rhythm is fast, slow, fast, with the slowest beat on the
-   "aha". Text on screen stays up for at least (its words / 3) + 0.5 s.
+5. PACE MAP: CONTINUOUS MOTION, A STILL HERO (client, 18 Dec: "where to slow down ... where the hero object should be staying"; CORRECTED 19 Dec,
+   client: "all of our reels are just reducing their motion and no clear improvements"). The 18 Dec reading "side pieces go quiet, the voice pauses"
+   made reels static: still share went from 0.06-0.11 to 0.27-0.38 and parking-signs moved at a 0.75 s median, yet graded 43. The picture NEVER
+   stops. Ref 42 grammar: about 19 moves per 10 s, median move about 0.4 s, still camera, ONE hero zone that things keep arriving into.
+   - GRASP moments (2-3: the fault, the turn, the fix) are SHORT (0.6-1.2 s). Slowing down means the HERO holds its spot and shape so the eye can
+     read it; around it the motion goes on: parts arrive into it, light runs over it, side pieces react to it, the caption lands word by word.
+     Never every element still at once; never the whole frame dimmed and waiting.
+   - FLOW moments carry the story between them: a new move starts every ~0.5 s, eased, 0.3-0.5 s long, things travel into the hero zone.
+   - Measured floor on every draft (design/grade-sheet.md "Motion floor"): still share 0.15 or less, median move 0.55 s or quicker, 2.5+ picture
+     actions a second. Miss any = MOTION 6 at most, the draft cannot reach 40 (scripts/draft-grade.mjs refuses).
+   - Text on screen stays up for at least (its words / 3) + 0.5 s; the picture keeps moving while it is read.
 6. CONTINUITY. Sections hand over to each other. The hero stays in its spot (still camera, objects arrive into it and change there), or the
    camera makes ONE move that carries the eye to the next section. Never a pan between static cards, which reads as a slideshow, and never a
    cut or fade (web and Turns Out; Tech may cut between news cards).

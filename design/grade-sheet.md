@@ -11,6 +11,13 @@ design/critic.md ("Layered grade", "First look" caps, "Market cap"); critic.md's
    frame counts even if it lasts 0.1 s. Anything seen only by stepping goes under `SEEN ONLY FRAME BY FRAME:` (logged, not fixed, no point lost).
 4. Write: `GRADE: STORY n, LOOK n, MOTION n, SOUND n, CLARITY n = N/50 (sheet 18 Dec; weakest: <layer, time, what, fix>)` and the 50 Y/N lines.
 
+## Motion floor (client, 19 Dec 2026: "I don't think it should get more than 40. Looks like all of our reels are just reducing their motion")
+Before MOTION is scored, read the draft's LAB lines: still share 0.15 or less, median move 0.55 s or quicker, 2.5 or more picture actions a second
+(the client's high-rated references: still share ~0.06, median 0.37-0.53 s, 2.5-4.3 actions/s). ANY miss, or numbers not measured: MOTION is 6 at
+most (CRITIC: NOT READY) and the draft cannot be graded 40+; scripts/draft-grade.mjs refuses such a score (scripts/qa/motion-floor.mjs). Then the
+eye test: before scoring MOTION, watch 5 s of Ref 42 at full speed, then the draft. If the draft feels slower or emptier, M1 is N. A still, clean
+reel is NOT a premium reel: clean finish never makes up for missing motion. Proofs: the 3-5 s proof is held to the same floor (the lab on the clip).
+
 ## STORY
 S1 Topic: a fault the viewer caused with their own hands (Tech: a news event shown through what it does to the viewer).
 S2 Frame 0 is a finished picture of the fault in mid-action (nothing drawing itself, fading in or assembling at 0.0 s).
@@ -37,12 +44,12 @@ L10 Side by side with the house look's rated reference at the same kind of momen
     ours would not look out of place next to it. Name what is weaker in one line.
 
 ## MOTION
-M1 Pace map followed: in each grasp moment the hero holds still and large, the side pieces go quiet and the voice pauses (core 5).
+M1 Continuous motion (core 5, 19 Dec): the MOTION FLOOR is met, and at full speed the picture never feels like it is waiting; in grasp moments the hero holds while things keep moving around it.
 M2 Flow moments move with intent: eased starts and stops, anticipation or follow-through where a thing starts or stops.
 M3 Sections hand over to each other (core 6): no pan between static cards; no cut or fade on web and Turns Out.
 M4 Every spoken line has a cause, a travel and a reaction (core 7).
 M5 The brightest spot sits on what the voice is naming (core 8).
-M6 No dead hold: outside the grasp moments, nothing sits for more than 1.5 s without a live detail.
+M6 No dead hold anywhere, grasp moments included: no stretch over 1.0 s where nothing new moves; no moment where every element is still at once.
 M7 Nothing pops, jumps or jerks by accident at full speed (rule 3 of "How to look").
 M8 Code or settings act on the object (web and Tech), or the mechanism is shown working (Turns Out).
 M9 Live captions: each word appears at its own spoken time.
