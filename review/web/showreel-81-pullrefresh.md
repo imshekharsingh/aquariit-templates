@@ -13,7 +13,8 @@ NEXT: draft, critic grade, app draft for the client's Good; cap $20.
 ## CLIENT
 CURRENT DRAFT: #3 (run 50472491169, rebuilt from colour pick B)
 DRAFT #1 (19 Dec): Good (client in the app, 11:44 IST)
-CLIENT NOTES: 0 of 0 hold (draft #1)
+DRAFT #3 (19 Dec): Good (client in the app, ~16:55 IST)
+CLIENT NOTES: 0 of 0 hold (draft #3)
 
 ## SCOUT
 SCOUT (18 Dec): topic = Chrome on Android pull to refresh reloads the page mid-task (a fault you did with your own thumb); fix overscroll-behavior-y: contain on body.
@@ -80,3 +81,4 @@ CRITIC: READY (43/50, every layer 7+; still waiting on the HUE waiver for the ho
 - OWNERCHECK N5 WARN: 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 62281846 voice 4c4d26450482 (showreel-81-pullrefresh; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T09:39Z, 197 s)
+PREFLIGHT-ALL: PASS 62281846 (showreel-81-pullrefresh, 106 s)
