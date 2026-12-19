@@ -6684,5 +6684,51 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-82-signpad": {
+  "channel": "web",
+  "postOn": "2026-12-20",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Signature pad scrolls the page on your phone? ✍️ You start to sign, the page takes your finger as a scroll, and all you get is one tiny tick of ink.\n\nOne CSS line on the pad fixes it: .pad { touch-action: none; } The browser stops treating a drag there as a scroll or zoom, so your finger draws and the page stays put. Put it on the pad only, never the whole page, so people can still pinch to zoom.\n\nSource: MDN, touch-action.\n\nEver had to sign three times? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone a web signature pad without touch-action loses the finger to the page scroll (pointercancel): one tick of ink and the page slides away; .pad { touch-action: none; } lets the finger draw (MDN touch-action, pointercancel). Day-ahead build 19 Dec for Sun 20 Dec.",
+  "concept": "Number-wiggle mould, house look web-ink-vermilion: a parcel page's signature pad; the drag becomes a scroll and the ink dies as a tick; one line seals the pad and the finger signs in one stroke while the page stays still.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You signed.",
+    "The page scrolled."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign"
+  ],
+  "keywords": [
+   "signature pad scrolls page",
+   "page scrolls when drawing on phone",
+   "touch-action none",
+   "canvas drawing scroll mobile",
+   "CSS touch-action",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper signature pad on a parcel delivery page: the ink dies as a tick when the page scrolls, then a full signature in one stroke",
+   "hookType": "you-did",
+   "lengthS": 22.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  }
 }
