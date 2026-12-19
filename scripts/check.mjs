@@ -150,7 +150,8 @@ if (caps) {
   for (let i = 1; i < tech.length; i++) {
     const [pn, p] = tech[i - 1], [n, e] = tech[i];
     if (p.postOn === e.postOn) err(`captions.json ${n}: a second visible tech reel on ${e.postOn} (with ${pn}); one a day (hide the replaced one)`);
-    else if (day(e.postOn) - day(p.postOn) === 1) {
+    else if (day(e.postOn) - day(p.postOn) === 1 && !/^(client|studio) /.test(e.rotationWaived || '')) {
+      // "rotationWaived": "client <date time> ..." = the client's OK, or a studio call on our own house rule (logged),  to repeat a format or device class the day after
       if (p.format && p.format === e.format) err(`captions.json ${n}: format "${e.format}" again the day after ${pn}; rotate formats (design/rules-tech.md "Rotation")`);
       if (p.device && p.device === e.device) err(`captions.json ${n}: device "${e.device}" again the day after ${pn}; rotate device classes (design/rules-tech.md "Rotation")`);
     }
