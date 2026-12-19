@@ -1,0 +1,6 @@
+{ "reel": "showreel-colour-study-c3", "ch": "c3", "pick": "B",
+  "moments": ["hose won't reach 0.8 s", "the arrow lights 2.6 s", "cap on the pump side 4.6 s"],
+  "options": [
+    { "id": "A", "line": "Today's Turns Out look (daylight stone): red, teal and gold compete on the dial", "safe": true, "img": "card-A.jpg", "video": "sample-A.mp4" },
+    { "id": "B", "line": "Mist + vermilion (Ref 43 light, web's second look): the arrow is the one colour. Studio pick", "img": "card-B.jpg", "video": "sample-B.mp4" },
+    { "id": "C", "line": "Linen + cobalt (Ref 47 warm neutrals): warm daylight kept, one cobalt hero", "img": "card-C.jpg", "video": "sample-C.mp4" } ] }

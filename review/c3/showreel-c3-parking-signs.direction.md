@@ -1,7 +1,7 @@
 # Direction card: showreel-c3-parking-signs (c3; post Sun 20 Dec 14:00 IST after the client's Good; Turns Out day-ahead build thread, 19 Dec 11:00 IST)
-GO: owner, 2026-12-19 (day-ahead Turns Out build routine; house look c3-daylight-stone = no wait for a pick, client 18 Dec 08:10 / 09:58 IST; cap $20 per reel, client 17 Dec 22:17 IST).
+GO: owner, 2026-12-19 (day-ahead Turns Out build routine; house look c3-mist-vermilion = no wait for a pick, client 18 Dec 08:10 / 09:58 IST; cap $20 per reel, client 17 Dec 22:17 IST).
 Pack: ref-42
-Ref patterns: house look c3-daylight-stone (lift buttons, glass door, fuel arrow); RS-48-1 (the doubt, then the use); core 4 VFX draw (K11 PV.draw); storyboard review/c3/showreel-c3-parking-signs.storyboard.md (board 16/20, proof r2 17/20, build score 41).
+Ref patterns: house look c3-mist-vermilion (lift buttons, glass door, fuel arrow); RS-48-1 (the doubt, then the use); core 4 VFX draw (K11 PV.draw); storyboard review/c3/showreel-c3-parking-signs.storyboard.md (board 16/20, proof r2 17/20, build score 41).
 
 1. Hook: frame 0 finished and mid-fault: your car at the kerb with a vermilion ticket under the wiper and a pencil ring round it, the pole of four stacked signs beside it; hook "You parked. Still got a / ticket." from 0.0 s. | Why: core 2, the viewer names the fault from the 0.5 s still with the sound off
 2. Pacing curve: ticket flutter (big flap 1.2), reading light down the four signs on "Four signs", clock lights on "now", signs 1 and 2 flash after "now?", breath, signs stack on "Turns out", the grid is drawn (PV.draw), grasp on the blank grid, days on "across", hours on "down", teal on "Green", red on "Red", NOW lands in red on "don't" (aha hold), LA pill drops, car rolls away, end line. | Why: core 5 pace map
