@@ -3,6 +3,14 @@
  "updated": "2026-12-18",
  "issues": [
   {
+   "id": "ready-rows",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "A reel page had no Save video (trial reels, posted reels)",
+   "note": "A reel that was already posted (as every trial reel is) opened without Save video, and the trial's fresh first line and 'I posted the trial' were missing. Reels with a video but no older versions also showed their card twice. Now every ready reel page has the video, Save video, Save cover, Copy post text and I posted it (or I posted the trial), and a failed trial says plainly what to do. An automated check now fails the build if any ready row lacks one of these."
+  },
+  {
    "id": "posted-too-early",
    "sev": "critical",
    "state": "fixed",
@@ -67,7 +75,8 @@
     "True draft numbers and times",
     "Final video clearly marked, drafts folded",
     "Taps always land, with a Saved note",
-    "Look boards: palette card beside each 5 s sample"
+    "Look boards: palette card beside each 5 s sample",
+    "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)"
    ],
    "next": [
     "One plain line per stage saying what it is doing or waiting for"
