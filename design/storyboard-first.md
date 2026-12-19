@@ -30,35 +30,42 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    1:1 / 2x crops of every object and every join (plug, cable, port, edges, overlaps) on the full-size frames and steps frame by frame through
    every move. Nothing goes to the client until that check says READY; at the cap, report the critic's verdict instead of showing the video.
 
-6. THREE LOOK SAMPLES (SHORT VIDEOS) BEFORE ANY DRAFT (client, 16 Dec 2026, every channel: web, Tech, Turns Out). After the scene is built and the local
-   checks pass, and BEFORE the first draft run, the builder puts THREE SILENT SAMPLE VIDEOS in the app (client 16 Dec 22:48 IST: "samples are much
-   more helpful, not the stills"): the same scene in 3 genuinely different directions (world and colour, not three shades of one idea), labelled
-   A/B/C with one line each and the studio's pick. One of the three is always the client's last approved look (the safe option).
-   Each sample: the whole reel or at least 0-12 s, 30 fps, 1080x1920 (FULL size since 17 Dec: half-size samples hid the faults the client saw; crf 23 keeps it under 15 MB), no sound (frames stepped with seek(t), ffmpeg), ~10 min, ~$1-3 for all three.
-   The client picks (he judges visuals; sound stays the studio's call). Then the draft. Nightly builds stop at the samples and wait for the pick;
-   no draft is run on an unpicked look. Vary the WORLD across reels (dark stage, real scene, daylight studio, full-bleed UI, macro), not only hue.
-   AMENDED 18 Dec (design/core.md principle 9, design/house-looks.json): the samples are the MOTION PROOF (rule 12), the 3-5 s hardest moment,
-   not a 0-12 s cut of a built scene. Options = the channel's house looks first, plus at most ONE new candidate that starts from a reference the
-   client rated high. If the studio's pick is a house look, the build goes on to the draft without waiting (client 18 Dec 08:10 IST: keep working
-   while he is away), and the board stays in the app so he can redirect. Only a NEW look waits for his pick. The 30-degree colour-repeat test
-   does not apply to a ledger line that names its house look ("house": "<id>").
-   PALETTE MATCH (19 Dec 2026, client on reel 81: "the samples looked far better"): after a look pick, coloured parts take their colour from the
-   picked set (data-pc roles or the set object), never a hand-set hex from before the pick; before the draft goes to the client run
-   `python3 scripts/qa/palette-match.py <draft full-size frames> --look <house look id>` and fix until PALETTE MATCH: PASS (design/colour-study-2026-12-19.md 6).
-   Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
-   premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real motion, never inside the build.
-   Tool used: palette/world swaps of the scene into temp copies (an injected layer + a per-frame __post(t) hook) filmed by seek(t); see
-   /mnt/project-files/aspect-reel/world-*.mp4. App step: node scripts/look-board.mjs (thread "Add look-board step to the app").
-   In the app: `node scripts/look-board.mjs board <spec.json>`: per look a "video" (the silent sample MP4, at most 15 MB) and an "img" (a still, the poster),
-   exactly one "safe": true and the studio's "pick" (spec format in the script head). The client taps a look (optional note) or "None of these" (with a note).
-   COLOUR (17 Dec, kit K3): the three samples are three different PC colour sets (scripts/kit/colour.js: PC.use, data-pc roles), none within 30 deg of
-   the channel's last 3 reels (design/colour-ledger.json, npm run check 5d); the picked set's line goes in the ledger.
-   FULL-SIZE LOOK FIRST (ground rules 12): `node scripts/qa/fullsize.mjs shoot <sample.mp4> <reel> b<n>-<A|B|C>` per sample, open every frame, `note ... --verdict send`,
-   commit the records; `look-board.mjs board` and `clip` refuse any sample without one.
-   PALETTE CARD (client, 19 Dec 2026: "this approach works for me to pick colours, show it in the app"): every option also carries `"palette": [{"role": "ground", "hex": "#10111d"}, ...]` (up to 6 roles), `"why"` (the reason in plain words, up to 400 characters) and `"from"` (the reference or look it comes from). The app shows that card BESIDE the 5 s video of the same moment; A is the current look ("Current look"), the studio pick is named. Without a palette the option's "img" is shown as the card instead.
-   `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)
-   Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run the command through the "Look board" workflow
-   (.github/workflows/look-board.yml, dispatch with gh api; cmd board|clip|status, arg as above, files_ref for an unmerged branch). The result is in the run log.
+6. LOOK BOARD = THE REEL'S OWN KEY MOMENT (client, 19 Dec 2026, every channel, from the Sun 20 Dec 11:00 builds; replaces the 16-19 Dec sample
+   rules). Client: "we make it the actual pick for the reel itself, so that we understand what the reel theme would look like, where you can put
+   variations and the colors, and we can decide which color to pick from which option and which variation to take from that option."
+   Why: on 19 Dec the colour-study sample B (one clean 5 s page: light type, flat bubbles, calm hero sizes) looked far better than reel 81 built
+   afterwards (bulgy type and heroes), because the reel was an older scene with the picked colours ported in. The look must be decided on the
+   reel itself, and the reel must grow from what was picked.
+   a. KEY MOMENT FIRST. After the storyboard (40+/50), the builder builds the reel's hardest 3-6 s moment (the motion proof, core 12) IN THE REEL'S
+      OWN SCENE PAGE (web scripts/explainer/<slug>.html, Tech techkit/scenes/<slug>.html, Turns Out the built scripts/channel3/design/<slug>.html)
+      at REAL FINISH: final type, weights and sizes, the hero at its real size, the real layout, the real animation. Start the type, weights, hero
+      sizes and spacing from the colour-study pages (review/web/looks/showreel-colour-study/proof.html, proof2.html), not from an older reel.
+      The page reads window.__LOOK.set into PC.use() and window.__VAR as the variation key (contract in the head of scripts/look-samples.mjs).
+   b. OPTIONS. 3-4 options, A-D, in review/<ch>/looks/<reel>/board.json. Each option = one colour look + (where useful) one variation of layout or
+      hero treatment (hero big and centred vs to the side, card vs full bleed, type scale): at most 2 variations per board, colour stays the main
+      choice. A = the channel's current default house look (the safe option); the others are the channel's other house looks plus at most ONE
+      candidate from design/house-looks.json "candidates" (core 9). Colours come only from the set (data-pc roles / PC.use), never a hand-set hex.
+   c. FILM AND SEND. `node scripts/look-samples.mjs film <board.json>`: each option filmed from the page at 1080x1920, 30 fps, silent, 5 s,
+      plus spec.json with the palette card (role swatches from the look, the why, the from) and the variation in plain words. Full-size look
+      on every sample (`node scripts/qa/fullsize.mjs shoot <sample.mp4> <reel> b<n>-<id>`, open every frame, note --verdict send, commit), then
+      look-board.yml cmd=board with that spec. Target: board in the app by ~13:00 IST, ~$2-4 of session time per board.
+   d. THE PICK. The client picks an option ("B") or mixes: colour from one option with the variation of another ("C+A"); the app and
+      `look-board.mjs pick <reel> <n> C+A` record it, `look-board.mjs status` reads it back. The build does NOT wait: it goes on in the studio's
+      pick (house looks only, so no risk), and when his pick lands it switches: a mix is filmed with `look-samples.mjs film <board.json> --mix C+A`
+      (the exact page the build grows from). A pick of the candidate makes it a house look only on his explicit approval (core 9).
+      "None of these" with a note = a new board on the same page.
+   e. GROW FROM THE PICKED PAGE. Pin the pick in the page (`const LOOK_PIN = { look: '<id>', var: '<key>' }`) and build the rest of the reel
+      AROUND that moment in the same page. Never copy the picked colours into another scene, never swap type, weights or hero sizes after the pick.
+   f. MATCH BEFORE THE DRAFT. Before any draft goes to the app: `node scripts/look-samples.mjs match <board.json> <draft.mp4> <pick> [--shift S]`
+      (picked sample vs draft at the same moment, full size, side by side, /mnt/project-files/look-match/<reel>/), open it at full size and write
+      in the review file what differs (type, hero size and place, spacing, colour); fix until the draft reads as the sample. Then
+      `python3 scripts/qa/palette-match.py <draft full-size frames> --look <house look id>` must say PALETTE MATCH: PASS
+      (design/colour-study-2026-12-19.md 6). The critic grades LOOK against the picked sample first.
+   Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run look-board.yml (dispatch with gh api; cmd
+   board|pick|status, arg as in the head of scripts/look-board.mjs, files_ref for an unmerged branch). The 5 s clip step is optional.
+   Kept from 16-19 Dec: samples are short VIDEOS, never stills (client 16 Dec 22:48 IST); the palette card beside each video with A as
+   "Current look" and the studio pick named (client 19 Dec 09:07 IST); full size, never half size (17 Dec); world and colour options start from a
+   reference he rated high or a look he approved, never invented worlds (16 Dec 23:20 IST).
 7. NO MONOTONY: ROLES AND CODE THAT ACTS (client, 17 Dec 2026 on 80-anchor-flip: "not much happening", "code is a flat thing lying there",
    "the non-hero elements are doing the same job", "each reel looks almost the same"; open-items 63). The board adds two lines, and the critic
    FAILS the board (back to the board, no code) if either is missing:

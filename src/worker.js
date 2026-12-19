@@ -1413,7 +1413,7 @@ async function draftsApi(request, env, p, url) {
 //   "LOOK <reel> #<n>: <A-D>" (+ " — <note>") or "LOOK <reel> #<n>: None: <note>";  "CLIP <reel> #<n>.<m>: Good" or "CLIP <reel> #<n>.<m>: Not yet: <note>". Newest counts.
 const LOOK_IDS = ['A', 'B', 'C', 'D'], LOOK_IMG_MAX = 6 * 1048576, LOOK_CLIP_MAX = 40 * 1048576;
 const LOOK_JSON = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})\.json$/, LOOK_CLIP = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})-c(\d{1,3})\.mp4$/, LOOK_IMG = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})-([a-d])\.(jpg|png|mp4)$/, LOOK_VID_MAX = 15 * 1048576;   // .mp4 = that look's silent sample video (rule 6, 16 Dec 22:48 IST)
-const LOOK_RX = /^LOOK (showreel-[a-z0-9-]{1,60}) #(\d{1,3}): (A|B|C|D|None)(?:(?: — |: )([\s\S]*))?$/, CLIP_RX = /^CLIP (showreel-[a-z0-9-]{1,60}) #(\d{1,3})\.(\d{1,3}): (Good|Not yet)(?:: ([\s\S]*))?$/;
+const LOOK_RX = /^LOOK (showreel-[a-z0-9-]{1,60}) #(\d{1,3}): ([A-D](?:\+[A-D])?|None)(?:(?: — |: )([\s\S]*))?$/, CLIP_RX = /^CLIP (showreel-[a-z0-9-]{1,60}) #(\d{1,3})\.(\d{1,3}): (Good|Not yet)(?:: ([\s\S]*))?$/;
 // the client's answers, oldest first so the newest wins: { reel: { boards: { n: {v, note, at} }, clips: { 'n.m': {v, note, at} } } }
 export function lookReacts(rows) {
   const out = {}, put = (r) => (out[r] = out[r] || { boards: {}, clips: {} });
@@ -1438,7 +1438,7 @@ function lookBoards(objs, metas, reacts) {   // objs: R2 list rows under looks/;
     m = LOOK_JSON.exec(o.key); if (m && metas[`${m[1]}#${+m[2]}`]) boards.set(`${m[1]}#${+m[2]}`, { reel: m[1], n: +m[2], at: o.uploaded.toISOString() }); }
   return [...boards.values()].map((b) => { const j = metas[`${b.reel}#${b.n}`] || {}, rx = reacts[b.reel] || { boards: {}, clips: {} };
     const clips = (files.get(`${b.reel}#${b.n}#clips`) || []).sort((x, y) => y.m - x.m).map((c) => ({ ...c, react: rx.clips[b.n + '.' + c.m] || null }));
-    return { ...b, ch: j.ch || null, moments: j.moments || [], pick: j.pick || null, options: (j.options || []).map((o) => ({ id: o.id, line: o.line, safe: !!o.safe, palette: o.palette || [], why: o.why || '', from: o.from || '', img: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}`) || null, video: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}#v`) || null })),
+    return { ...b, ch: j.ch || null, moments: j.moments || [], pick: j.pick || null, options: (j.options || []).map((o) => ({ id: o.id, line: o.line, safe: !!o.safe, palette: o.palette || [], why: o.why || '', from: o.from || '', ...(o.var ? { var: o.var, varLine: o.varLine || o.var } : {}), img: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}`) || null, video: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}#v`) || null })),
       react: rx.boards[b.n] || null, clips }; });
 }
 async function looksApi(request, env, p, url) {
@@ -1475,7 +1475,7 @@ async function looksApi(request, env, p, url) {
       if (typeof o.video === 'string') { try { const v64 = o.video.replace(/^data:video\/mp4;base64,/, ''); if (v64.length > LOOK_VID_MAX * 1.37) throw 0; vid = Uint8Array.from(atob(v64), (c) => c.charCodeAt(0)); } catch { vid = null; }
         if (!vid || vid.length < 1024 || vid.length > LOOK_VID_MAX || String.fromCharCode(...vid.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'video must be an MP4 of at most 15 MB, as base64', at: id }, 400); }
       // the palette card (client 19 Dec 2026: "this approach works for me to pick colours"): role swatches, the reason in plain words, what it comes from
-      const card = { palette: (Array.isArray(o.palette) ? o.palette : []).filter((c) => c && /^#[0-9a-f]{6}$/i.test(c.hex || '')).slice(0, 6).map((c) => ({ role: nStr(c.role, 24) || '', hex: c.hex.toLowerCase() })), why: nStr(o.why, 400) || '', from: nStr(o.from, 160) || '' };
+      const card = { palette: (Array.isArray(o.palette) ? o.palette : []).filter((c) => c && /^#[0-9a-f]{6}$/i.test(c.hex || '')).slice(0, 6).map((c) => ({ role: nStr(c.role, 24) || '', hex: c.hex.toLowerCase() })), why: nStr(o.why, 400) || '', from: nStr(o.from, 160) || '', ...(typeof o.var === 'string' && /^[a-z0-9-]{1,16}$/.test(o.var) ? { var: o.var, varLine: nStr(o.varLine, 120) || o.var } : {}) };   // variation (client 19 Dec 2026: colour from one option, variation from another)
       if (typeof o.img !== 'string') { ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin: null, ext: null, vid, ...card }); continue; }
       let bin; try { const s64 = o.img.replace(/^data:image\/[a-z]+;base64,/, ''); if (s64.length > LOOK_IMG_MAX * 1.37) throw 0; bin = Uint8Array.from(atob(s64), (c) => c.charCodeAt(0)); } catch { return jres({ error: 'bad-request', need: 'img as base64, at most 6 MB', at: id }, 400); }
       const png = bin[0] === 0x89 && bin[1] === 0x50, jpg = bin[0] === 0xff && bin[1] === 0xd8;
@@ -1489,7 +1489,7 @@ async function looksApi(request, env, p, url) {
     const have = (await listAll(env.REELS, `looks/${r}-b`)).map((o) => LOOK_JSON.exec(o.key)).filter((m) => m && m[1] === r), n = Math.max(0, ...have.map((m) => +m[2])) + 1;
     for (const o of clean) { if (o.bin) await env.REELS.put(`looks/${r}-b${n}-${o.id.toLowerCase()}.${o.ext}`, o.bin, { httpMetadata: { contentType: o.ext === 'png' ? 'image/png' : 'image/jpeg' } });
       if (o.vid) await env.REELS.put(`looks/${r}-b${n}-${o.id.toLowerCase()}.mp4`, o.vid, { httpMetadata: { contentType: 'video/mp4' } }); }
-    await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe, palette: o.palette, why: o.why, from: o.from })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
+    await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe, palette: o.palette, why: o.why, from: o.from, ...(o.var ? { var: o.var, varLine: o.varLine } : {}) })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
     let push;
     try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
       push = db ? await sendType(env, db, 'look', `look:${r}:${n}`, { title: `${pushWho(r, caps[r])}: looks to pick`, body: '', url: '/#reel=' + r, tag: 'look-' + r }) : { skipped: 'no-db' };
@@ -1499,7 +1499,7 @@ async function looksApi(request, env, p, url) {
   if (request.method === 'POST' && p === '/api/looks/pick') {   // STAGE_KEY only: the client's pick said in chat, recorded so the board stops asking (16 Dec 2026). Same Feedback text the app sends.
     let b = null; try { b = await request.json(); } catch { /* below */ }
     const r = b && typeof b.reel === 'string' ? b.reel.trim() : '', n = b && Number(b.n), v = b && typeof b.v === 'string' ? b.v.trim() : '', note = b && nStr(b.note, 300);
-    if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !/^(A|B|C|D|None)$/.test(v)) return jres({ error: 'bad-request', need: 'reel, n, v (A-D or None)' }, 400);
+    if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !/^([A-D](\+[A-D])?|None)$/.test(v)) return jres({ error: 'bad-request', need: 'reel, n, v (A-D, C+A = colour from C with the variation of A, or None)' }, 400);
     if (!(await env.REELS.head(`looks/${r}-b${n}.json`))) return jres({ error: 'no-such-board' }, 404);
     const db = await fbDb(env); if (!db) return jres({ error: 'db-unavailable' }, 503);
     const said = ((note || '').trim() ? note.trim() + ' ' : '') + '(said in chat)', text = `LOOK ${r} #${n}: ${v === 'None' ? 'None: ' + said : v + ' \u2014 ' + said}`;
