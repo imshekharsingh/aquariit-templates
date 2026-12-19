@@ -56,7 +56,9 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
     (tense, lift, resolve); one short sound signature per channel; no hit more than about 6.5 dB over the bed (the kit's automatic sound included), measured as what the effects add
     (the mixer's stems, 18 Dec: the full mix at a cue reads the voice, +8.7 dB on glass-door with every effect removed).
 12. PROVE THEN BUILD, AND STOP AT THE CAP. The board is scored on STORY and CLARITY. LOOK and MOTION are scored on a 3-5 s MOTION PROOF of the
-    hardest moment in the chosen look. The full scene is built only when the board plus the proof reach 40. One draft, one fix round, then post
+    hardest moment in the chosen look. The full scene is built only when the board plus the proof reach 40. (Client, 19 Dec: the look board's
+    samples ARE this proof: the reel's own key moment at real finish, in its own page, 3-4 colour options with variations; the reel grows from
+    the picked sample page and matches it side by side before any draft; design/storyboard-first.md 6.) One draft, one fix round, then post
     the better draft or hold it. Every channel stops at the cap ($20 per reel, client 17 Dec). Every draft gate runs here first
     (scripts/draft-local.mjs, client 18 Dec): a cloud Draft is never spent on a known failure, and the likely-last draft is made on the render path
     (finish draft) so the client's Good posts it.

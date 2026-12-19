@@ -12,7 +12,7 @@ Client: "the reels for the next day are available a day before with all the impr
 | 09:00 | morning audit: numbers, reference study (design/ref-study.md), design + market study, kit piece of the day, usage watch | "Morning audit and study (09:00)" |
 | by 10:30 | execution fixes (kit piece, recipe, storyboard check, repeat-fault fix) merged; a "TODAY'S BUILD INPUTS <date>" line in project memory weekly-audit.md. Core / grade sheet / house-look changes are only proposed (design/core-proposals.md) and decided at the Monday audit | same |
 | 11:00 | web, Tech and Turns Out builds of TOMORROW's reels, reading CLAUDE.md and design/core.md first; one thread per reel from topic to post | "<channel> reel build, a day ahead (11:00)" |
-| ~15:00 | look samples in the app, only if a reel is not on a house look | build thread |
+| ~13:00 | look board of the reel's OWN key moment at real finish, every reel (3-4 colour options, variations; storyboard-first 6); the build goes on in the studio pick and switches when the client picks or mixes | build thread |
 | ~19:00 | every draft graded and in the app (look-board.yml cmd=draft with the true draft number); one "Needs you" round-up | "19:00 drafts round-up" |
 | by 22:00 | the client's Good / Not yet; fix rounds overnight, next draft before 09:00 | build thread |
 | 14:00 next day | post | pipeline |
