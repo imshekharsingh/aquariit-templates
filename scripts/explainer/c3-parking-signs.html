@@ -18,13 +18,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #pool1,#pool2,#pool3{top:560px;width:260px;height:120px;border-radius:50%;filter:blur(22px)}
 #pool1{left:-40px}#pool2{left:150px}#pool3{left:330px}
 #pole{left:319px;top:230px;width:12px;height:480px;z-index:3}
-#tower{left:210px;top:240px;width:230px;height:320px;z-index:4}
+#tower{left:210px;top:240px;width:230px;height:320px;z-index:6}
 .sg{position:absolute;left:0;width:230px;height:72px;border-radius:8px;text-align:center;font-family:'Inter Tight';font-weight:800;padding-top:4px;transform-origin:50% 0}
 .sg b{display:block;font-size:19px;line-height:22px;letter-spacing:.5px}
 .sg i{display:block;font-style:normal;font-size:18px;line-height:21px}
 #grid{left:175px;top:238px;width:300px;height:324px;z-index:5;border-radius:14px}
-#car{left:-10px;top:548px;width:352px;height:150px;z-index:6}
-#ticket{left:0;top:0;width:28px;height:42px;z-index:7;transform-origin:14px 2px;border-radius:2px}
+#car{left:-10px;top:548px;width:352px;height:150px;z-index:7}
+#ticket{left:0;top:0;width:28px;height:42px;z-index:8;transform-origin:14px 2px;border-radius:2px}
 #ring{left:0;top:0;width:540px;height:960px;overflow:visible;z-index:7}
 #clock{left:30px;top:396px;width:130px;height:140px;z-index:3;overflow:visible}
 .mk{left:166px;width:36px;height:36px;border-radius:50%;text-align:center;font:800 24px/36px 'Inter Tight';color:#ffffff;opacity:0;z-index:4}
@@ -39,6 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #h2 em{font-style:italic}
 #endl{left:0;top:672px;width:540px;text-align:center;opacity:0;z-index:10}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 36px/46px 'Inter Tight';white-space:nowrap;padding:6px 24px}
 #vig{inset:0;pointer-events:none;z-index:11}
+.mini{top:546px;width:64px;height:118px;z-index:6;opacity:0;transform-origin:50% 100%}
 </style>
 </head>
 <body>
@@ -74,6 +75,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
    <rect x="40" y="58" width="110" height="14" rx="5" fill="#ffffff"/><rect x="215" y="58" width="110" height="14" rx="5" fill="#ffffff"/><rect x="390" y="58" width="110" height="14" rx="5" fill="#ffffff"/></g>
   <rect x="0" y="96" width="540" height="10" fill="#f4f6f7"/><rect x="0" y="106" width="540" height="3" fill="#2b3134"/>
  </svg>
+ <div id="mini1" class="a mini" data-px="off"></div><div id="mini2" class="a mini" data-px="off"></div>
+ <div id="pass" class="a" data-px="off" style="left:0;top:800px;width:540px;height:160px;overflow:hidden;z-index:2;pointer-events:none"><div id="passB" style="position:absolute;top:0;bottom:0;left:0;width:200px;background:linear-gradient(90deg,rgba(21,25,28,0),rgba(21,25,28,.28) 30%,rgba(21,25,28,.28) 70%,rgba(21,25,28,0));transform:skewX(-18deg);opacity:0"></div></div>
+ <div id="dap" class="a" data-px="off" style="left:0;top:0;width:540px;height:960px;z-index:2;pointer-events:none"></div>
  <div id="pool1" class="a" data-px="off"></div><div id="pool2" class="a" data-px="off"></div><div id="pool3" class="a" data-px="off"></div>
  <svg id="clock" class="a" viewBox="0 0 130 140" data-px="off">
   <rect x="0" y="50" width="16" height="10" fill="#2b3134"/><rect x="14" y="46" width="12" height="18" rx="3" fill="#2b3134"/>
@@ -3028,7 +3032,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, A0 = p(a), B0 = p(b); return 'rgb(' + A0.map(function(v, i){ return Math.round(lerp(v, B0[i], cl(k))); }).join(',') + ')'; };
   var TEXT = "You parked, and still got a ticket. Four signs, but which one counts right now? Turns out, one sign can say it all. Days across, hours down. Green, park. Red, don\'t. In 2015, Los Angeles tested it. Parking shouldn\'t need a law degree.";
   var DUR = 21.85, END_HOLD = 1.4, ALERT = '#ef5a32', RED2 = '#f38365', FIX = '#16806f', INK = '#15191c', CREAM = '#ffffff';
-  var V, T = {}, built = false, CELLS = [], DAYS = [], HOURS = [], DRAWN = null;
+  var FLECKS = [], V, T = {}, built = false, CELLS = [], DAYS = [], HOURS = [], DRAWN = null;
   // the grid: 7 day columns (Mon..Sun) x 12 hour rows (8 AM .. 8 PM); red = Tue 8-10 AM, Mon-Fri 4-7 PM; the rest green (teal)
   var GX = 62, GW = 32.6, GY = 86, GH = 19, NOWC = { d: 1, h: 9 + 10 / 60 };
   var red = function(d, h){ return (d === 1 && h < 10) || (d <= 4 && h >= 16 && h < 19); };
@@ -3053,7 +3057,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     h += '<rect x="2" y="2" width="296" height="320" rx="14" fill="url(#gPl)" stroke="#2b3134" stroke-width="4"/>';
     h += '<path d="M8 318 L8 50 M8 50 L292 50" stroke="rgba(255,255,255,.9)" stroke-width="2" fill="none"/>';
     h += '<path d="M2 16 Q2 2 16 2 L284 2 Q298 2 298 16 L298 44 L2 44 Z" fill="#2b3134"/>';
-    h += '<text x="150" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="22" letter-spacing="3" fill="#ffffff">PARKING</text>';
+    h += '<text id="ghd" x="150" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="22" letter-spacing="3" fill="#ffffff">PARKING</text>';
     'MTWTFSS'.split('').forEach(function(c, d){ h += '<text id="gd' + d + '" x="' + (GX + GW * d + GW / 2).toFixed(1) + '" y="72" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="20" fill="#15191c" opacity="0">' + c + '</text>'; });
     ['8AM', '10', '12PM', '2PM', '4PM', '6PM'].forEach(function(s, i){ h += '<text id="gh' + i + '" x="54" y="' + (GY + GH * 2 * i + 6).toFixed(1) + '" text-anchor="end" font-family="Inter Tight" font-weight="800" font-size="18" fill="#15191c" opacity="0">' + s + '</text>'; });
     for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) h += '<rect id="gc' + d + '_' + r + '" x="' + (GX + GW * d + 1.5).toFixed(1) + '" y="' + (GY + GH * r + 1).toFixed(1) + '" width="' + (GW - 3).toFixed(1) + '" height="' + (GH - 2) + '" rx="3" fill="#e6eded"/>';
@@ -3061,6 +3065,15 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     return h; }
   function paint(){ if (built) return; built = true;
     $('carSvg').innerHTML = carMarkup('#2b3134', '#5a6366'); S('carSvg', { filter: 'drop-shadow(0 8px 8px rgba(40,70,70,.35))' });
+    // sun flecks through a street tree behind us (motion round, client 19 Dec: the world keeps living around the still hero): soft light spots on the
+    // sage panel and the pavement that sway and blink as leaves move; white from the set, never over the signs or the grid (they sit above)
+    var FP = [[158, 260, 22], [480, 300, 26], [470, 470, 20], [160, 520, 24], [300, 205, 28], [420, 212, 22], [380, 640, 34], [470, 660, 28], [210, 655, 26], [60, 820, 52], [180, 880, 64], [300, 812, 46], [420, 900, 60], [500, 830, 44], [120, 930, 40], [360, 945, 50]];
+    var dh = ''; for (var q = 0; q < FP.length; q++){ var fx = FP[q][0], fy = FP[q][1], fw = FP[q][2];
+      dh += '<div class="fk" style="position:absolute;left:' + fx + 'px;top:' + fy + 'px;width:' + fw + 'px;height:' + Math.round(fw * .55) + 'px;border-radius:50%;background:rgba(255,255,255,' + (fy > 780 ? .3 : .5) + ');filter:blur(' + (fy > 780 ? 5 : 2.5) + 'px)"></div>'; }
+    var mm = function(){ var h = '<svg viewBox="0 0 64 118" width="64" height="118" style="overflow:visible"><rect x="29" y="62" width="6" height="56" fill="#2b3134"/><rect x="2" y="2" width="60" height="64" rx="6" fill="#ffffff" stroke="#2b3134" stroke-width="2.5"/><rect x="2" y="2" width="60" height="12" rx="5" fill="#2b3134"/>';
+      for (var d = 0; d < 7; d++) for (var r = 0; r < 6; r++) h += '<rect class="mc" x="' + (6 + d * 7.6).toFixed(1) + '" y="' + (18 + r * 7.6).toFixed(1) + '" width="6.4" height="6.4" rx="1.2" fill="' + ((r === 4 && d < 5) || (d === 1 && r === 0) ? '#f38365' : '#16806f') + '"/>';
+      return h + '</svg>'; }; $('mini1').innerHTML = mm(); $('mini2').innerHTML = mm(); S('mini1', { left: '36px' }); S('mini2', { left: '150px', top: '552px' });
+    $('dap').innerHTML = dh; FLECKS = [].slice.call($('dap').children);
     $('gridSvg').innerHTML = gridMarkup(); S('grid', { boxShadow: '12px 22px 26px rgba(40,70,70,.30), 0 2px 4px rgba(40,70,70,.25), inset 0 0 0 1px rgba(130,168,160,.6)' });
     for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) CELLS.push({ d: d, r: r, el: $('gc' + d + '_' + r), red: red(d, 8 + r) });
     for (var i = 0; i < 7; i++) DAYS.push($('gd' + i)); for (var j = 0; j < 6; j++) HOURS.push($('gh' + j));
@@ -3094,21 +3107,21 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var tkW = wd2(/^ticket/i, 0); T.tk = tkW ? tkW.s - V.lead : 2.2; T.cap = s1 - .1; T.four = s1; T.now = nowW ? nowW.s - V.lead : s1 + 2.3; T.nowEnd = nowW ? nowW.e - V.lead : T.now + .35;
     T.turn = s2; T.stack = s2 + .1; T.draw = s2 + 1.0; T.across = at('across', 1, s3 + .3); T.down = at('down', 1, s3 + 1.3);
     T.green = grW ? grW.s - V.lead : s3 + 2.0; T.red = redW ? redW.s - V.lead : s3 + 3.1; T.dont = dont ? dont.s - V.lead : s3 + 3.6; T.dontEnd = dont ? dont.e - V.lead : T.dont + .35;
-    T.land = T.dont + .05; T.fly = T.land - .6; T.pill = s4 + .05; T.roll = s4 + 1.5; T.endl = s5;
+    T.land = T.dont + .05; T.fly = T.land - .6; T.pill = s4 + .05; T.roll = s4 + .85; T.endl = s5;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';   // PV.draw measures the hero on screen: no camera scale while it does
     DRAWN = PV.draw($('grid'), T.draw, { from: 'left', trace: .55, color: '#16806f', max: 2, dim: .93, context: [$('world'), $('car'), $('clock'), $('pole')] })   // motion round (client 19 Dec 22:45 IST: too still): the world barely dims, the signs fly into the plate;
-    var PD = PV.drop($('pill'), T.pill, { from: 'top', nudge: [] });
+    var PD = PV.drop($('pill'), T.pill, { from: 'top', nudge: [$('grid')] });
     if (typeof PS !== 'undefined') PS.on({ g: .4, lightAlpha: .12, score: [[0, 'tense'], [T.turn, 'lift'], [T.land, 'resolve']] });
     var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t + .04), k: k, g: g * .55, p: p || 0 }); };
     C(.05, 'rustle', .03, 2); C(1.2, 'swish', .025, 3); C(T.tk + .05, 'rustle', .03, 4);
     [0, 1, 2, 3].forEach(function(i){ C(T.four + .3 * i, 'tap', .03, -2 + i); }); C(T.now, 'tick', .035, 4);
     C(T.nowEnd + .1, 'snap', .03, -5); C(T.nowEnd + .26, 'snap', .03, -6);
     C(DRAWN.t0, 'swish', .03, -3); C(DRAWN.t0 + .55, 'tap', .035, -4);
-    [0, 2, 4, 6].forEach(function(d){ C(T.across + d * .06, 'tick', .02, d); }); C(T.down + .1, 'tick', .02, 1);
+    [0, 6].forEach(function(d){ C(T.across + d * .07, 'tick', .02, d); }); C(T.down + .1, 'tick', .02, 1);
     C(T.green + .05, 'chime', .02, 3); C(T.red + .05, 'tap', .025, -3);
     C(T.dontEnd + .1, 'snap', .045, -4); C(T.dontEnd + .2, 'chime', .035, 5);
-    C(T.roll, 'whoosh', .03, -2); C(T.endl + .5, 'resolve', .04, 0);
+    C(T.roll, 'whoosh', .03, -2); C(T.roll + 1.25, 'pop', .025, 2); C(T.roll + 1.6, 'pop', .022, 4); C(T.endl + .5, 'resolve', .04, 0); C(T.endl + 1.0, 'tick', .025, 3); C(T.endl + 1.6, 'chime', .025, 5);
     ['st', 'cam', 'car', 'ticket', 'tower', 'sg1', 'sg2', 'sg3', 'sg4', 'grid', 'clock', 'read', 'now', 'nowTag', 'nowRing', 'hook', 'pill', 'endl'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.cap - .05 && w.s < s4 - .1; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -3117,30 +3130,39 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.HOLDS = [[DUR - END_HOLD, DUR], [DRAWN.t1, s3], [T.land, s4], [.4, T.cap - .2]];
     window.CALM = { dur: DUR, beats: [[0, s1, 'a ticket under a tower of signs'], [s1, s2, 'four signs, which counts'], [s2, s3, 'one sign is drawn'], [s3, s4, 'days, hours, green, red: NOW lands in red'], [s4, s5, 'Los Angeles 2015'], [s5, DUR, 'the line']],
       steps: [[0, s1], [s1, s2], [s2, s3], [s3, s4], [s4, s5], [s5, DUR]],
-      moves: [[1.2, 1.6, 'the ticket flaps'], [T.four, T.four + 1.2, 'the reading light runs down the signs'], [DRAWN.t0, DRAWN.t0 + .7, 'the four signs fly into their bands of the grid'], [T.draw, DRAWN.t1, 'the grid is drawn'], [T.fly, T.land, 'NOW flies from the clock to Tue 9:10'], [T.pill, PD.t1, 'the LA pill drops'], [T.roll, T.roll + 1.0, 'the car rolls away']] };
+      moves: [[1.2, 1.6, 'the ticket flaps'], [T.four, T.four + 1.2, 'the reading light runs down the signs'], [DRAWN.t0, DRAWN.t0 + .7, 'the four signs fly into their bands of the grid'], [T.draw, DRAWN.t1, 'the grid is drawn'], [T.fly, T.land, 'NOW flies from the clock to Tue 9:10'], [T.pill, PD.t1, 'the LA pill drops'], [T.roll, T.roll + .75, 'the car rolls away'], [T.roll + .9, T.roll + 1.7, 'two more grid signs rise on the kerb (the LA pilot)'], [T.endl + .9, T.endl + 1.6, 'the clock runs to 10:00, NOW steps into the green']] };
     PK.publish();
     if (window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.55)).sort(function(a, b){ return a.t - b.t; });
   }
   function cellXY(d, h){ return [175 + GX + GW * d + GW / 2, 238 + GY + GH * (h - 8)]; }
   function draw(t){
+    FLECKS.forEach(function(e, q){ var w = .9 + (q % 5) * .23, ph = q * 1.7, bl = .5 + .5 * Math.sin(t * (3.1 + q % 4) + ph) * Math.sin(t * (1.3 + q % 3 * .4) + ph * .5);
+      e.style.opacity = (.25 + .75 * cl(bl * 1.6 - .2)).toFixed(3); e.style.transform = 'translate(' + (9 * Math.sin(t * w + ph) + 3 * Math.sin(t * 2.7 * w)).toFixed(1) + 'px,' + (4 * Math.cos(t * w * .8 + ph)).toFixed(1) + 'px)'; });
     ['pool1', 'pool2', 'pool3'].forEach(function(i, k){ $(i).style.opacity = (.75 + .25 * Math.sin(t * 1.3 + k * 2)).toFixed(3); });
     // the camera journey (motion round, client 19 Dec): opens a little in on the ticket and pulls back to the signs; follows the reading light down
     // the tower; back to 1 for the draw; creeps in on the grid through days / hours / colours; pushes in on NOW; pulls back for LA; creeps in at the end.
     // Zoom about an anchor (ax, ay) that keeps every label inside the safe zone (x 30-480 css).
-    var cs = 1, ax = 150, ay = 620;
-    if (t < T.four) { cs = lerp(1.06, 1, eio(seg(t, .3, T.cap))); }
-    else if (t < DRAWN.t0) { ax = 40; ay = lerp(300, 520, eio(seg(t, T.four, T.four + 1.3))) - 90 * eio(seg(t, T.now - .3, T.now + .5)); cs = 1 + .09 * eio(seg(t, T.four, T.four + 1.2)) * (1 - eio(seg(t, T.turn - .1, DRAWN.t0 - .05))); }
-    else { ax = 445; ay = 370; cs = 1 + .06 * eio(seg(t, DRAWN.t1, T.land)) + .065 * eo(seg(t, T.land, T.land + .5)); cs = lerp(cs, 1, eio(seg(t, T.pill - .1, T.pill + .6))) + .04 * eio(seg(t, T.endl, DUR)); }
+    var cs = 1, ax = 150, ay = 60, py = 0;
+    if (t < T.four) { cs = lerp(1.12, 1, eio(seg(t, .5, 1.9))); }   // opens 12 % in on the car and ticket (anchored at the sign top, clear of the hook), pulls back to the tower
+    else if (t < DRAWN.t0) { ax = 125; ay = 420; var fo = eio(seg(t, T.four, T.four + .9)) * (1 - eio(seg(t, T.now - .2, T.now + .4))); cs = 1 + .12 * fo; py = -60 * fo * (1 - eio(seg(t, T.turn - .1, DRAWN.t0 - .05))); }   // follows the reading light down the tower, back up to the clock on "now"
+    else { ax = 445; ay = 370; cs = 1 + .12 * eo(seg(t, T.land, T.land + .5)); cs = lerp(cs, 1, eio(seg(t, T.pill - .1, T.pill + .6))); }   // the push in on NOW, the pull back for LA
     cs *= 1 + Math.sin(t * 1.1) * .004;
     $('cam').style.transformOrigin = '0 0';
-    $('cam').style.transform = 'translate(' + (ax * (1 - cs) + Math.sin(t * 1.6) * 1.5).toFixed(2) + 'px,' + (ay * (1 - cs) + Math.cos(t * 1.6) * 1.5).toFixed(2) + 'px) scale(' + cs.toFixed(4) + ')';
+    $('cam').style.transform = 'translate(' + (ax * (1 - cs) + Math.sin(t * 1.6) * 1.5).toFixed(2) + 'px,' + (ay * (1 - cs) + py + Math.cos(t * 1.6) * 1.5).toFixed(2) + 'px) scale(' + cs.toFixed(4) + ')';
+    // traffic behind us: the shadow of a passing car slides across the near lane now and then (the street stays alive around the sign)
+    var PASS = [.15, 1.95, 5.0, 8.95, 10.3, 12.55, 17.7, 18.85, 20.7], pb = 0, px2 = -260;
+    PASS.forEach(function(p, j){ var k = seg(t, p, p + .4); if (k > 0 && k < 1) { pb = Math.sin(Math.PI * k); px2 = j % 2 ? lerp(-260, 600, k) : lerp(600, -260, k); } });
+    $('passB').style.opacity = pb.toFixed(3); $('passB').style.transform = 'translateX(' + px2.toFixed(1) + 'px) skewX(-18deg)';
+    // the LA pilot: two more grid signs rise on the empty kerb once the car has gone (a city putting them up), one after the other
+    [['mini1', T.roll + .9], ['mini2', T.roll + 1.25]].forEach(function(m){ var k = seg(t, m[1], m[1] + .45), sh = Math.max(0, Math.sin(Math.PI * seg(t, T.endl + 1.9, T.endl + 2.5)));
+      $(m[0]).style.opacity = cl(k * 3).toFixed(3); $(m[0]).style.transform = 'translateY(' + (40 * (1 - cl(back(k), 0, 1.1))).toFixed(1) + 'px) scale(' + (.82 + .18 * cl(back(k), 0, 1.1)).toFixed(3) + ') scaleY(' + (1 + .05 * sh).toFixed(3) + ')'; });
     // the car: parked at the kerb (idle breath), rolls out left on the last line; the ticket rides on its windscreen
-    var rl = ei(seg(t, T.roll, T.roll + 1.0)), carX = -10 - 470 * rl, carY = 548 + Math.sin(t * 2.2) * .4 * (1 - rl);
+    var rl = ei(seg(t, T.roll, T.roll + .75)), carX = -10 - 470 * rl, carY = 548 + Math.sin(t * 2.2) * .4 * (1 - rl);
     $('carSvg').style.transformOrigin = '0 0'; $('carSvg').style.transform = 'translate(' + (carX + 10).toFixed(1) + 'px,' + (carY - 548).toFixed(1) + 'px) scale(.8)';   // on the svg: the kit's context dim owns #car's transform
     var wr = 470 * rl / 28 * 57.3 / .8; ['wh1', 'wh2'].forEach(function(i, k){ A(i, 'transform', 'rotate(' + (-wr).toFixed(1) + ' ' + (k ? 350 : 96) + ' 150)'); });
     // the ticket: tucked under the wiper at the windscreen base, flutters in bursts (a big flap at 1.2 s), pulses when NOW lands in red
-    var tx = carX + 150 * .8, ty = carY + 74 * .8, burst = 1 + 2.2 * Math.max(0, Math.sin(seg(t, 1.2, 1.8) * Math.PI)), flut = Math.sin(t * 15) * 5 * burst * (.6 + .4 * Math.sin(t * 2.3)) + Math.sin(t * 23) * 1.5;
-    var tkk = seg(t, T.tk, T.tk + .35); $('tkTail').style.transform = 'scaleY(' + (tkk <= 0 ? 0 : cl(back(tkk), 0, 1.15)).toFixed(3) + ')';   // the ticket unrolls its receipt on "ticket"
+    var tx = carX + 150 * .8, ty = carY + 74 * .8, burst = 1 + 2.2 * Math.max(0, Math.sin(seg(t, 1.2, 1.8) * Math.PI)), flut = Math.sin(t * 13) * 11 * burst * (.65 + .35 * Math.sin(t * 2.3)) + Math.sin(t * 23) * 3;   // the ticket keeps flapping in the street wind (motion round: something always alive in the picture)
+    var tkk = seg(t, T.tk, T.tk + .35); $('tkTail').style.transform = 'scaleY(' + (tkk <= 0 ? 0 : cl(back(tkk), 0, 1.15)).toFixed(3) + ') rotate(' + (tkk > 0 ? 14 * Math.sin(t * 9 + 1) : 0).toFixed(1) + 'deg)';   // the ticket unrolls its receipt on "ticket"
     var tp = 1 + .22 * spring(seg(t, T.land + .1, T.land + .9));
     var flap = -38 * Math.sin(Math.PI * seg(t, 1.1, 1.75)) * (1 - .4 * seg(t, 1.4, 1.75));
     $('ticket').style.transform = 'translate(' + (tx - 14).toFixed(1) + 'px,' + (ty - 4).toFixed(1) + 'px) rotate(' + (-14 + flut + flap).toFixed(2) + 'deg) scale(' + tp.toFixed(3) + ')';
@@ -3154,34 +3176,36 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var fl = Math.max(0, Math.sin(seg(t, T.nowEnd + .05, T.nowEnd + .6) * Math.PI * 2)) * (1 - seg(t, T.nowEnd + .6, T.nowEnd + .8));
     var st = 0, wob = Math.sin(Math.PI * seg(t, T.turn - .05, DRAWN.t0 + .05)), fold = eio(seg(t, DRAWN.t0 - .3, DRAWN.t0 + .3)), FT = [[286, 343], [366, 410], [335, 514], [400, 552]];
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, rdk = spring(seg(t, T.four + .3 * i, T.four + .3 * i + .6)), tip = rdk * 6, q = Math.sin(t * 2.1 + i) * .35 * (1 - st);
-      var y = i * 82, fk = eio(seg(t, DRAWN.t0 - .05 + i * .06, DRAWN.t0 + .5 + i * .06)), dx = (FT[i][0] - 325) * fk, dy = (FT[i][1] - (240 + y + 36)) * fk, wz = wob * (i % 2 ? -3 : 3) * Math.sin(t * 9 + i);
-      S('sg' + n, { top: y + 'px', transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ((1 + .12 * rdk) * (1 - .72 * fk)).toFixed(3) + ') rotate(' + (tip + q + wz).toFixed(2) + 'deg)', opacity: (1 - seg(fk, .55, 1)).toFixed(3),
+      var y = i * 82, fk = eio(seg(t, DRAWN.t0 - .05 + i * .08, DRAWN.t0 + .5 + i * .08)), dx = (FT[i][0] - 325) * fk, dy = (FT[i][1] - (240 + y + 36)) * fk, wz = wob * (i % 2 ? -3 : 3) * Math.sin(t * 9 + i);
+      S('sg' + n, { top: y + 'px', transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ((1 + .12 * rdk) * (1 - .84 * fk)).toFixed(3) + ') rotate(' + (tip + q + wz).toFixed(2) + 'deg)', opacity: (1 - seg(fk, .55, 1)).toFixed(3),
         boxShadow: '0 6px 14px rgba(40,70,70,.22), inset 0 0 0 3px #2b3134' + (fl > 0 && n <= 2 ? ', 0 0 ' + (24 * fl).toFixed(1) + 'px ' + (6 * fl).toFixed(1) + 'px ' + (n === 1 ? 'rgba(239,90,50,.75)' : 'rgba(22,128,111,.75)') : '') }); });
     $('pole').style.opacity = 1;
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, k = back(seg(t, T.four + .05 + .3 * i, T.four + .3 + .3 * i)), out = seg(t, T.stack - .1, T.stack + .2), pf = n <= 2 ? fl : 0;   // a mark per sign as it is read: they disagree
       S('mk' + n, { top: (240 + i * 82 + 18).toFixed(1) + 'px', opacity: (cl(k) * (1 - out)).toFixed(3), transform: 'scale(' + (cl(k, 0, 1.3) * (1 + .15 * pf)).toFixed(3) + ')' }); });
     // the clock: lights on "now", its minute hand ticks into 9:10, then shares the NOW light
-    var ck = seg(t, T.now - .1, T.now + .2) * (1 - .6 * seg(t, T.stack, T.stack + .4)) + Math.sin(Math.PI * seg(t, T.fly - .1, T.land)) * .8, mt = 9 + back(seg(t, T.now, T.now + .35));
+    var ck = seg(t, T.now - .1, T.now + .2) * (1 - .6 * seg(t, T.stack, T.stack + .4)) + Math.sin(Math.PI * seg(t, T.fly - .1, T.land)) * .8, mt = 9 + back(seg(t, T.now, T.now + .35)) + 50 * eio(seg(t, T.endl + .9, T.endl + 1.6)), ten = t > T.endl + 1.3;   // the end: the clock runs on to 10:00 and NOW steps down into the green
     A('ckM', 'transform', 'rotate(' + (mt * 6).toFixed(1) + ' 68 56)'); A('ckH', 'transform', 'rotate(' + (270 + mt * .5).toFixed(1) + ' 68 56)');
+    if ($('ckT').textContent !== (ten ? 'TUE 10:00' : 'TUE 9:10')) $('ckT').textContent = ten ? 'TUE 10:00' : 'TUE 9:10';
     $('clock').style.filter = ck > .01 ? 'drop-shadow(0 0 ' + (16 * ck).toFixed(1) + 'px rgba(22,128,111,.55))' : 'none';
     $('gridSvg').style.opacity = eio(seg(t, DRAWN.t0 + .1, DRAWN.t0 + .4)).toFixed(3);   // the plate eases in under the kit's fill (POP: the fill alone lands a third of the plate in 2 frames)
     // the grid: days light on "across", hours on "down", teal wave on "green", red on "red"
-    DAYS.forEach(function(e, d){ var k = seg(t, T.across + d * .07, T.across + d * .07 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(0 ' + (-14 * (1 - back(k))).toFixed(2) + ')'); });   // each day drops in on its column
-    HOURS.forEach(function(e, i){ var k = seg(t, T.down + i * .06, T.down + i * .06 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(' + (-16 * (1 - back(k))).toFixed(2) + ' 0)'); });   // hours slide in down the side   // the NOW tag takes the 10 AM label's place
-    CELLS.forEach(function(c){ var k = c.red ? eo(seg(t, T.red + c.r * .03, T.red + c.r * .03 + .25)) : eo(seg(t, T.green + c.d * .05, T.green + c.d * .05 + .25));
+    var hs = seg(t, DRAWN.t1 - .45, DRAWN.t1 - .1); A('ghd', 'transform', hs > 0 && hs < 1 ? 'translate(150 24) scale(' + (1.35 - .35 * back(hs)).toFixed(3) + ') translate(-150 -24)' : ''); A('ghd', 'opacity', eo(cl(hs * 3)).toFixed(3));   // PARKING stamps in on the header
+    DAYS.forEach(function(e, d){ var k = seg(t, T.across + d * .12, T.across + d * .12 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(0 ' + (-14 * (1 - back(k))).toFixed(2) + ')'); });   // each day drops in on its column
+    HOURS.forEach(function(e, i){ var k = seg(t, T.down + i * .1, T.down + i * .1 + .3); e.setAttribute('opacity', eo(cl(k * 2)).toFixed(3)); e.setAttribute('transform', 'translate(' + (-16 * (1 - back(k))).toFixed(2) + ' 0)'); });   // hours slide in down the side   // the NOW tag takes the 10 AM label's place
+    CELLS.forEach(function(c){ var k = c.red ? eo(seg(t, T.red + Math.max(0, c.r - 8) * .06 + c.d * .03, T.red + Math.max(0, c.r - 8) * .06 + c.d * .03 + .25)) : eo(seg(t, T.green + c.d * .11, T.green + c.d * .11 + .25));
       var fls = c.d === NOWC.d && c.red && c.r < 2 ? Math.max(0, 1 - Math.abs(t - T.land - .08) / .22) : 0, nowCell = c.d === NOWC.d && c.red && c.r < 2, dimO = nowCell ? 1 : 1 - .25 * eio(seg(t, T.land, T.land + .8));   // after NOW lands, Tue 8-10 stays full and the rest settles at 75 %
-      c.el.setAttribute('opacity', dimO.toFixed(3));
-      var pk = k <= 0 || k >= 1 ? 1 : .55 + .45 * cl(back(k), 0, 1.12), ccx = GX + GW * c.d + GW / 2, ccy = GY + GH * c.r + GH / 2; c.el.setAttribute('transform', pk === 1 ? '' : 'translate(' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ') scale(' + pk.toFixed(3) + ') translate(' + (-ccx).toFixed(1) + ' ' + (-ccy).toFixed(1) + ')');   // each cell pops as its colour lands
+      var cin = seg(t, DRAWN.t1 - .3 + c.d * .12 + c.r * .02, DRAWN.t1 - .05 + c.d * .12 + c.r * .02); c.el.setAttribute('opacity', (dimO * eo(cin)).toFixed(3));   // the empty cells sweep in, column by column, while the plate rests
+      var pk = cin > 0 && cin < 1 ? .4 + .6 * cl(back(cin), 0, 1.1) : k <= 0 || k >= 1 ? 1 : .55 + .45 * cl(back(k), 0, 1.12), ccx = GX + GW * c.d + GW / 2, ccy = GY + GH * c.r + GH / 2; c.el.setAttribute('transform', pk === 1 ? '' : 'translate(' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ') scale(' + pk.toFixed(3) + ') translate(' + (-ccx).toFixed(1) + ' ' + (-ccy).toFixed(1) + ')');   // each cell pops as its colour lands
       var rip = !c.red && t > T.land ? Math.max(0, 1 - Math.abs(Math.hypot(c.d - NOWC.d, c.r - 1.5) / 2.2 - (t - T.land - .15) * 4)) * (1 - seg(t, T.land + .2, T.land + 2.2)) : 0;
       var col = rip > .01 && k >= 1 ? mix(FIX, '#ffffff', .4 * rip) : fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#e6eded', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
     // NOW: flies from the clock to Tue 9:10 (an arc), lands on "don't" in red; a ring and the tag
-    var tg = cellXY(NOWC.d, NOWC.h), fk = eio(seg(t, T.fly, T.land)), src = [98, 452];
+    var mv = eio(seg(t, T.endl + 1.0, T.endl + 1.6)), tg = cellXY(NOWC.d, lerp(NOWC.h, 10.5, mv)), fk = eio(seg(t, T.fly, T.land)), src = [98, 452];
     var nx = lerp(src[0], tg[0], fk), ny = lerp(src[1], tg[1], fk) - Math.sin(fk * Math.PI) * 70, on = t >= T.fly ? 1 : 0, sq = spring(seg(t, T.land, T.land + .5));
     $('now').style.opacity = (on * (1 - seg(t, T.land + .45, T.land + .85))).toFixed(3); $('now').style.transform = 'translate(' + (nx - 23).toFixed(1) + 'px,' + (ny - 6).toFixed(1) + 'px) scale(' + (lerp(.7, 1, fk) * (1 + .12 * sq)).toFixed(3) + ',' + (1 - .3 * sq).toFixed(3) + ')';
     ['ntr1', 'ntr2', 'ntr3'].forEach(function(id, i){ var k2 = eio(seg(t - (i + 1) * .05, T.fly, T.land)), vx = lerp(src[0], tg[0], k2), vy = lerp(src[1], tg[1], k2) - Math.sin(k2 * Math.PI) * 70; $(id).style.opacity = (t > T.fly && t < T.land + .1 ? (.8 - i * .22) * (1 - seg(t, T.land, T.land + .1)) : 0).toFixed(3); $(id).style.transform = 'translate(' + (vx - 11).toFixed(1) + 'px,' + (vy - 11).toFixed(1) + 'px) scale(' + (1 - i * .2).toFixed(2) + ')'; });
     var tgk = eo(seg(t, T.land, T.land + .25)); $('nowTag').style.opacity = tgk.toFixed(3); $('nowTag').style.transform = 'translate(' + (111 - 8 * (1 - tgk)).toFixed(1) + 'px,' + (tg[1] - 13).toFixed(1) + 'px)';
-    var rgk = seg(t, T.land, T.land + .6); $('nowRing').style.opacity = (rgk > 0 ? (1 - .45 * seg(t, T.land + 1.0, T.land + 1.4)) * (1 - seg(t, T.pill, T.pill + .3) * .4) : 0).toFixed(3); $('nowRing').style.transform = 'translate(' + (tg[0] - 23).toFixed(1) + 'px,' + (tg[1] - 23).toFixed(1) + 'px) scale(' + (.5 + .5 * eo(rgk)).toFixed(3) + ')';
-    var swk = eio(seg(t, T.endl + 1.7, T.endl + 2.4)); $('gswB').style.opacity = (Math.sin(Math.PI * swk)).toFixed(3); $('gswB').style.transform = 'translateX(' + (lerp(-150, 330, swk)).toFixed(1) + 'px) skewX(-12deg)';   // a light sweep across the sign while the end line rests
+    var rgk = seg(t, T.land, T.land + .6); $('nowRing').style.opacity = (rgk > 0 ? Math.max((1 - .45 * seg(t, T.land + 1.0, T.land + 1.4)) * (1 - seg(t, T.pill, T.pill + .3) * .4), Math.sin(Math.PI * Math.min(1, seg(t, T.endl + .9, T.endl + 2.0) * 1.4)) > 0 ? .95 : 0) : 0).toFixed(3); $('nowRing').style.boxShadow = '0 0 0 4px ' + (mv > .5 ? FIX : ALERT) + ', 0 0 22px ' + (mv > .5 ? 'rgba(22,128,111,.6)' : 'rgba(239,90,50,.6)'); $('nowRing').style.transform = 'translate(' + (tg[0] - 23).toFixed(1) + 'px,' + (tg[1] - 23).toFixed(1) + 'px) scale(' + ((.5 + .5 * eo(rgk)) * (1 + .12 * Math.max(0, Math.sin((t - T.land) * 5)))).toFixed(3) + ')';
+    var swk = eio(seg(t, T.endl + 1.9, T.endl + 2.6)); $('gswB').style.opacity = (Math.sin(Math.PI * swk)).toFixed(3); $('gswB').style.transform = 'translateX(' + (lerp(-150, 330, swk)).toFixed(1) + 'px) skewX(-12deg)';   // a light sweep across the sign while the end line rests
     // hook, end line
     var hk = eio(seg(t, T.cap - .25, T.cap + .25)); $('hook').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3 - 16 * hk).toFixed(2) + 'px) scale(' + (1 - .04 * hk).toFixed(3) + ')'; $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.visibility = hk >= 1 ? 'hidden' : 'visible';
     var el = eo(seg(t, T.endl, T.endl + .45)); $('endl').style.opacity = el.toFixed(3); $('endl').style.transform = 'translateY(' + ((1 - el) * 24).toFixed(1) + 'px)';
