@@ -6489,8 +6489,8 @@
  },
  "showreel-tech-airplane-lock": {
   "channel": "tech",
-  "postOn": "2026-12-19",
-  "postAt": "14:00",
+  "postOn": null,
+  "postAt": null,
   "hidden": true,
   "aiLabel": false,
   "caption": "Locked phone, but Airplane mode still works? Pixel's December update adds a fix. ✈️\n\nOn a locked phone, anyone can pull down Quick Settings and turn on Airplane mode. Cut off like that, a stolen phone goes quiet, and your remote lock can't reach it. Google's December Pixel update adds a switch that makes Wi-Fi, Bluetooth, mobile data and Airplane mode ask you to unlock first.\n\nWhere: Settings › Display & touch › Lock screen › Lock Quick Settings connectivity. Switch it on tonight.\n\nIs it on, on your phone? Yes or no.\n\nSource: Google, Pixel update December 2026 (changelog).",
@@ -6537,7 +6537,9 @@
    "firstSecondTension": "yes",
    "payoff": "tip",
    "source": "plan"
-  }
+  },
+  "hold": true,
+  "superseded": "showreel-tech-skydive-mac (client 18 Dec 23:07 IST: topic dropped)"
  },
  "showreel-81-pullrefresh": {
   "channel": "web",

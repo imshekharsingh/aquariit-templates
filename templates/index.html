@@ -1653,9 +1653,11 @@
       var names = {}; g[c[0]].forEach(function(it){ names[it.r.name] = 1; });
       (REQS || []).filter(function(q){ return q && q.channel === c[0] && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= (j ? j.today : istToday()); }).forEach(function(q){ items.push({ day: q.postOn, q: q }); });
       g[c[0]].forEach(function(it){ items.push({ day: it.r.day, it: it }); });
-      items.sort(function(a, b){ return a.day < b.day ? -1 : a.day > b.day ? 1 : a.q ? -1 : 1; });
+      if (c[0] === (TRIALJ && TRIALJ.channel || 'web')) trialItems(j ? j.today : istToday()).forEach(function(x){ items.push(x); });   // the day's trial reel sits in the same day as the main reel (client 19 Dec 2026)
+      var rk = function(x){ return x.q ? 0 : x.it ? 1 : 2; };
+      items.sort(function(a, b){ return a.day < b.day ? -1 : a.day > b.day ? 1 : rk(a) - rk(b); });
       if (!items.length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
-      items.forEach(function(x){ if (x.q) { l.appendChild(rqRow(x.q)); return; } var it = x.it, wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
+      items.forEach(function(x){ if (x.q) { l.appendChild(rqRow(x.q)); return; } if (x.trial) { l.appendChild(trialRow(x)); return; } var it = x.it, wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
         t.appendChild(el('span', 'wd', it.day)); t.appendChild(el('span', 'wn', it.r.title || label(it.r))); b.appendChild(t);
         var lyou = lookYou(it.r.name), fin = finalOf(it.r.name);   // fin: the final video is newer than the newest draft (18 Dec 2026)   // a look board or 5 s clip waiting on the client lights the Look step (16 Dec 2026)
         it.wf.steps.forEach(function(x){ var you = (x.k === 'draft' && !fin && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting') || (x.k === 'look' && lyou), i = el('i', (you && x.s === 'wait' ? 'now' : x.s) + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
@@ -1925,14 +1927,25 @@
   // ---- Trial reel (client 19 Dec 2026): one web reel a day at 19:00 IST as an Instagram trial (strangers first, off the grid). Today's card first (Posted /
   // Posting / Post it by hand), then what is lined up, then the last trials with their views. A failed day shows the video, the words and "I posted it".
   var TRS = { queued: ['part', 'Starting'], uploading: ['part', 'Uploading'], processing: ['part', 'Processing'], publishing: ['part', 'Publishing'], posted: ['yes', 'Posted'], failed: ['blocked', 'Post it by hand'] };
-  var trialCaps = null;
+  var trialCaps = null, TRIALJ = null;
+  // the day's row in the channel block: today (from the app's row, else the plan) and tomorrow's lined-up trial
+  function trialItems(today){ var j = TRIALJ; if (!j) return [{ day: today, trial: { day: today, reel: '', state: 'wait' } }]; var out = [], rows = j.rows || [], q = j.queue || [];
+    var tom = new Date(Date.parse(today + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+    [today, tom].forEach(function(d){ var r = rows.filter(function(x){ return x.day === d; })[0], p = q.filter(function(x){ return x.day === d; })[0];
+      if (r) out.push({ day: d, trial: r }); else if (p) out.push({ day: d, trial: { day: d, reel: p.reel, first_line: p.first_line, state: 'planned' } }); else if (d === today) out.push({ day: d, trial: { day: d, reel: '', state: 'planned' } }); });
+    return out; }
+  function trialRow(x){ var r = x.trial, clock = (TRIALJ && TRIALJ.clock) || '19:00', wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
+    t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
+    var st = r.state === 'posted' ? ['good', 'Trial posted to non-followers' + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Goes to non-followers at ' + clock + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
+    b.appendChild(el('div', 'dstat ' + st[0], st[1]));
+    b.addEventListener('click', function(){ var s2 = document.getElementById('trial'); if (s2) { s2.hidden = false; s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); wrap.appendChild(b); return wrap; }
   function trialText(reel, first){ var m = (trialCaps && trialCaps[reel]) || {}, c = String(m.caption || '').trim(); if (!c) return '';
     if (first) c = [first].concat(c.split('\n').slice(1)).join('\n');
     if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
   function trialName(reel){ return String(reel || '').replace(/^showreel-(\d+-)?/, '').replace(/-/g, ' '); }
   function trialLoad(){ Promise.all([fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }),
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
-    var j = a[0]; trialCaps = a[1] || {}; var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
+    var j = a[0]; trialCaps = a[1] || {}; var was = TRIALJ ? JSON.stringify(TRIALJ) : ''; TRIALJ = j; if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
     var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
     document.getElementById('trial-sub').textContent = 'Every day at ' + (j.clock || '19:00') + ' one web reel goes to people who don\u2019t follow us yet. It doesn\u2019t show on the grid, so the main post is untouched.';
     var st = today ? (TRS[today.state] || ['part', today.state]) : null;
@@ -1962,7 +1975,7 @@
     var past = rows.filter(function(r){ return r.day !== j.today; }).concat((j.history || []).map(function(h){ return { day: h.day, reel: h.reel, first_line: h.first_line, why: (h.why || '') + (h.by === 'hand' ? ' (posted by hand)' : ''), state: 'posted' }; }))
       .sort(function(x, y){ return x.day < y.day ? 1 : -1; });
     if (past.length) { box.appendChild(el('h3', 'lbl', 'Last trials')); past.slice(0, 14).forEach(function(r){ box.appendChild(card(r, false)); }); }
-  }).catch(function(){}); }
+  }).catch(function(){ var sec = document.getElementById('trial'), box = document.getElementById('trial-list'); if (!sec || !box) return; sec.hidden = false; box.textContent = ''; box.appendChild(el('p', 'tempty', 'Could not load the trial reel just now. Pull down to refresh.')); }); }
   trialLoad(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) trialLoad(); });
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
