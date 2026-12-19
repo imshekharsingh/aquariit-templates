@@ -3,6 +3,14 @@
  "updated": "2026-12-19",
  "issues": [
   {
+   "id": "look-asked-again",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-19",
+   "title": "A look you had picked asked you to pick again",
+   "note": "When a pick could not reach the server at once (weak connection), the phone kept it to send later, but the board still showed the Pick buttons until the server caught up, so it looked unsaved. Now a pick counts on the phone the moment you tap Send, survives a reload, and the board heading says 'you picked B' instead of 'Pick a look'. Colour picks say they are now the house colours instead of promising a draft. A release check fails if any of this comes back."
+  },
+  {
    "id": "today-folds",
    "sev": "high",
    "state": "fixed",
