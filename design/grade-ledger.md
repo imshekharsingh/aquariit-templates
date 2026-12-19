@@ -39,6 +39,7 @@ Grade vs what Instagram did with the reel. Source: the "Instagram collect" run l
 | showreel-tech-azure-outage (tech) | 38/50 (critic) | 17 Dec 09:41 | 54 (31 h) | pending (20 Dec 09:41) | 70 % | 21 % (25 s) | 0 / 0 |
 | showreel-c3-lift-buttons (Turns Out) | 38/50 (critic r3) | 17 Dec 13:28 | 1,058 (28 h) | pending (20 Dec 13:28) | 37 % | 54 % (18.6 s) | 0 / 0 |
 | showreel-tech-airplane-lock (tech) | 35/50 (critic, draft #1 sent as is by client) | pending | pending | pending | pending | pending (25 s) | pending |
+| showreel-tech-skydive-mac (tech) | 36/50 (critic confirm, draft #1) | pending | pending | pending | pending | pending (24 s) | pending |
 | showreel-c3-glass-door (Turns Out) | 37/50 (grade sheet 18 Dec, draft #7; SOUND 5 under the floor) | 18 Dec 16:02 | pending (19 Dec 16:02; 1,140 at ~17 h) | pending | 31 % | 58 % (20.6 s) | 0 / 0 |
 | showreel-80-anchor-flip | see its review file (posted after the client's Good) | 18 Dec 14:35 | pending (19 Dec 14:35; 1,260 at ~18 h) | pending | 52 % | 36 % (24 s) | 13 / 0.8 |
 | showreel-tech-siri-limit (tech) | see its review file (client Good on draft #4) | 18 Dec 17:49 | pending (19 Dec 17:49; 106 at ~15 h) | pending | 59 % | 28 % (24 s) | 0 / 0 |

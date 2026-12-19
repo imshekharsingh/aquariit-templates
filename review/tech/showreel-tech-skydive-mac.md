@@ -18,7 +18,7 @@ SCRIPT: You ask ChatGPT to tidy your Downloads. A second cursor moves. / Skydive
 SCRIPT: TIMED 19 Dec 2026 57 words, 22.3 s, 2.6 w/s (real voice, voice-only run 50356636332, words 0.22-22.5 s; pauses 0.7-1.1 s), speed 0.9, voice.at 0.2 / 3.1 / 5.4 / 9.7 / 15.0 / 17.3 / 19.3 / 21.3, dur 24 s.
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 = Draft run 50372040256 (c3211a1b), critic 36/50, in the app 19 Dec ~11:40 IST (client asked to see it); waiting Good / Not yet
 
 ## GATE (design/mandatory.md; builder, 19 Dec 2026)
 1. Topic: PASS: this week's AI news (OpenAI Skydive, 14 Dec 2026), a real product (ChatGPT Mac app on a Mac), explains how an AI agent uses a computer and what each permission hands over (client 18 Dec: enlighten)
