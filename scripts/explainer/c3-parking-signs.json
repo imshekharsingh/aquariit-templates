@@ -64,26 +64,26 @@
   },
   "palette": {
    "ground": [
-    "#e9e5dc",
-    "#e0dbd1",
-    "#d2ccc1"
+    "#f3f6f6",
+    "#e6eded",
+    "#d3dcdc"
    ],
    "product": [
-    "#3a332d",
-    "#2b2621",
-    "#1e1a17"
+    "#284646",
+    "#1d3233",
+    "#15191c"
    ],
-   "lead": "#1f8a74",
+   "lead": "#16806f",
    "support": [
-    "#fbf7ef",
-    "#f1e6d2",
-    "#a8823c"
-   ],
-   "alert": "#b9533f",
-   "ink": [
-    "#17150F",
     "#ffffff",
-    "#fbf7ef"
+    "#f4f6f7",
+    "#82a8a0"
+   ],
+   "alert": "#ef5a32",
+   "ink": [
+    "#15191c",
+    "#ffffff",
+    "#f4f6f7"
    ]
   },
   "subs": [
