@@ -33,9 +33,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #nowTag{left:0;top:0;padding:0 8px;height:26px;border-radius:13px;font:800 18px/26px 'Inter Tight';opacity:0;z-index:8;white-space:nowrap}
 #nowRing{left:0;top:0;width:46px;height:46px;border-radius:50%;opacity:0;z-index:8}
 #pill{left:0;top:172px;width:540px;text-align:center;z-index:9}#pill span{display:inline-block;padding:10px 24px;border-radius:22px;font:800 22px/30px 'Inter Tight';white-space:nowrap}
-#hook{left:0;top:131px;width:540px;text-align:center;font-family:'Instrument Serif';z-index:10}
+#hook{left:0;top:125px;width:540px;text-align:center;font-family:'Instrument Serif';z-index:10}
 #h1{font-size:40px;line-height:42px}
-#h2{font-size:56px;line-height:58px}
+#h2{font-size:56px;line-height:52px}
 #h2 em{font-style:italic}
 #endl{left:0;top:672px;width:540px;text-align:center;opacity:0;z-index:10}#endl span{display:inline-block;padding:4px 22px;border-radius:22px;font:800 36px/46px 'Inter Tight';white-space:nowrap;padding:6px 24px}
 #vig{inset:0;pointer-events:none;z-index:11}
@@ -76,7 +76,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
   <rect x="0" y="96" width="540" height="10" fill="#f4f6f7"/><rect x="0" y="106" width="540" height="3" fill="#2b3134"/>
  </svg>
  <div id="mini1" class="a mini" data-px="off"></div><div id="mini2" class="a mini" data-px="off"></div>
- <div id="pass" class="a" data-px="off" style="left:0;top:800px;width:540px;height:160px;overflow:hidden;z-index:2;pointer-events:none"><div id="passB" style="position:absolute;top:0;bottom:0;left:0;width:200px;background:linear-gradient(90deg,rgba(21,25,28,0),rgba(21,25,28,.28) 30%,rgba(21,25,28,.28) 70%,rgba(21,25,28,0));transform:skewX(-18deg);opacity:0"></div></div>
+ <div id="pass" class="a" data-px="off" style="left:0;top:800px;width:540px;height:160px;overflow:hidden;z-index:2;pointer-events:none"><div id="passB" style="position:absolute;top:0;bottom:0;left:0;width:300px;background:radial-gradient(ellipse 50% 32% at 50% 55%,rgba(21,25,28,.32),rgba(21,25,28,.12) 60%,rgba(21,25,28,0) 100%);opacity:0"></div></div>
  <div id="dap" class="a" data-px="off" style="left:0;top:0;width:540px;height:960px;z-index:2;pointer-events:none"></div>
  <div id="pool1" class="a" data-px="off"></div><div id="pool2" class="a" data-px="off"></div><div id="pool3" class="a" data-px="off"></div>
  <svg id="clock" class="a" viewBox="0 0 130 140" data-px="off">
@@ -3060,7 +3060,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     h += '<text id="ghd" x="150" y="31" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="22" letter-spacing="3" fill="#ffffff">PARKING</text>';
     'MTWTFSS'.split('').forEach(function(c, d){ h += '<text id="gd' + d + '" x="' + (GX + GW * d + GW / 2).toFixed(1) + '" y="72" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="20" fill="#15191c" opacity="0">' + c + '</text>'; });
     ['8AM', '10', '12PM', '2PM', '4PM', '6PM'].forEach(function(s, i){ h += '<text id="gh' + i + '" x="54" y="' + (GY + GH * 2 * i + 6).toFixed(1) + '" text-anchor="end" font-family="Inter Tight" font-weight="800" font-size="18" fill="#15191c" opacity="0">' + s + '</text>'; });
-    for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) h += '<rect id="gc' + d + '_' + r + '" x="' + (GX + GW * d + 1.5).toFixed(1) + '" y="' + (GY + GH * r + 1).toFixed(1) + '" width="' + (GW - 3).toFixed(1) + '" height="' + (GH - 2) + '" rx="3" fill="#e6eded"/>';
+    for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) h += '<rect id="gc' + d + '_' + r + '" x="' + (GX + GW * d + 1.5).toFixed(1) + '" y="' + (GY + GH * r + 1).toFixed(1) + '" width="' + (GW - 3).toFixed(1) + '" height="' + (GH - 2) + '" rx="3" fill="#c9d3d3"/>';
     h += '<g stroke="rgba(21,25,28,.18)" stroke-width="1">'; for (var k = 0; k <= 12; k += 2) h += '<line x1="58" y1="' + (GY + GH * k) + '" x2="292" y2="' + (GY + GH * k) + '"/>'; h += '</g>';
     return h; }
   function paint(){ if (built) return; built = true;
@@ -3072,7 +3072,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       dh += '<div class="fk" style="position:absolute;left:' + fx + 'px;top:' + fy + 'px;width:' + fw + 'px;height:' + Math.round(fw * .55) + 'px;border-radius:50%;background:rgba(255,255,255,' + (fy > 780 ? .3 : .5) + ');filter:blur(' + (fy > 780 ? 5 : 2.5) + 'px)"></div>'; }
     var mm = function(){ var h = '<svg viewBox="0 0 64 118" width="64" height="118" style="overflow:visible"><rect x="29" y="62" width="6" height="56" fill="#2b3134"/><rect x="2" y="2" width="60" height="64" rx="6" fill="#ffffff" stroke="#2b3134" stroke-width="2.5"/><rect x="2" y="2" width="60" height="12" rx="5" fill="#2b3134"/>';
       for (var d = 0; d < 7; d++) for (var r = 0; r < 6; r++) h += '<rect class="mc" x="' + (6 + d * 7.6).toFixed(1) + '" y="' + (18 + r * 7.6).toFixed(1) + '" width="6.4" height="6.4" rx="1.2" fill="' + ((r === 4 && d < 5) || (d === 1 && r === 0) ? '#f38365' : '#16806f') + '"/>';
-      return h + '</svg>'; }; $('mini1').innerHTML = mm(); $('mini2').innerHTML = mm(); S('mini1', { left: '36px' }); S('mini2', { left: '150px', top: '552px' });
+      return h + '</svg>'; }; $('mini1').innerHTML = mm(); $('mini2').innerHTML = mm(); S('mini1', { left: '8px' }); S('mini2', { left: '78px', top: '552px' });
     $('dap').innerHTML = dh; FLECKS = [].slice.call($('dap').children);
     $('gridSvg').innerHTML = gridMarkup(); S('grid', { boxShadow: '12px 22px 26px rgba(40,70,70,.30), 0 2px 4px rgba(40,70,70,.25), inset 0 0 0 1px rgba(130,168,160,.6)' });
     for (var d = 0; d < 7; d++) for (var r = 0; r < 12; r++) CELLS.push({ d: d, r: r, el: $('gc' + d + '_' + r), red: red(d, 8 + r) });
@@ -3121,7 +3121,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     [0, 6].forEach(function(d){ C(T.across + d * .07, 'tick', .02, d); }); C(T.down + .1, 'tick', .02, 1);
     C(T.green + .05, 'chime', .02, 3); C(T.red + .05, 'tap', .025, -3);
     C(T.dontEnd + .1, 'snap', .045, -4); C(T.dontEnd + .2, 'chime', .035, 5);
-    C(T.roll, 'whoosh', .03, -2); C(T.roll + 1.25, 'pop', .025, 2); C(T.roll + 1.6, 'pop', .022, 4); C(T.endl + .5, 'resolve', .04, 0); C(T.endl + 1.0, 'tick', .025, 3); C(T.endl + 1.6, 'chime', .025, 5);
+    C(T.roll, 'whoosh', .03, -2); [.15, 1.95, 5.0, 8.95, 10.3, 12.55, 17.7, 18.85, 20.7].forEach(function(p, j){ C(p + .12, 'swish', .012, j % 2 ? 3 : -3); }); C(T.roll + 1.25, 'pop', .025, 2); C(T.roll + 1.6, 'pop', .022, 4); C(T.endl + .5, 'resolve', .04, 0); C(T.endl + 1.0, 'tick', .025, 3); C(T.endl + 1.6, 'chime', .025, 5);
     ['st', 'cam', 'car', 'ticket', 'tower', 'sg1', 'sg2', 'sg3', 'sg4', 'grid', 'clock', 'read', 'now', 'nowTag', 'nowRing', 'hook', 'pill', 'endl'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.cap - .05 && w.s < s4 - .1; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
@@ -3151,8 +3151,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('cam').style.transform = 'translate(' + (ax * (1 - cs) + Math.sin(t * 1.6) * 1.5).toFixed(2) + 'px,' + (ay * (1 - cs) + py + Math.cos(t * 1.6) * 1.5).toFixed(2) + 'px) scale(' + cs.toFixed(4) + ')';
     // traffic behind us: the shadow of a passing car slides across the near lane now and then (the street stays alive around the sign)
     var PASS = [.15, 1.95, 5.0, 8.95, 10.3, 12.55, 17.7, 18.85, 20.7], pb = 0, px2 = -260;
-    PASS.forEach(function(p, j){ var k = seg(t, p, p + .4); if (k > 0 && k < 1) { pb = Math.sin(Math.PI * k); px2 = j % 2 ? lerp(-260, 600, k) : lerp(600, -260, k); } });
-    $('passB').style.opacity = pb.toFixed(3); $('passB').style.transform = 'translateX(' + px2.toFixed(1) + 'px) skewX(-18deg)';
+    PASS.forEach(function(p, j){ var k = seg(t, p, p + .4); if (k > 0 && k < 1) { pb = Math.sin(Math.PI * k); px2 = j % 2 ? lerp(-320, 620, k) : lerp(620, -320, k); } });
+    $('passB').style.opacity = pb.toFixed(3); $('passB').style.transform = 'translateX(' + px2.toFixed(1) + 'px)';
     // the LA pilot: two more grid signs rise on the empty kerb once the car has gone (a city putting them up), one after the other
     [['mini1', T.roll + .9], ['mini2', T.roll + 1.25]].forEach(function(m){ var k = seg(t, m[1], m[1] + .45), sh = Math.max(0, Math.sin(Math.PI * seg(t, T.endl + 1.9, T.endl + 2.5)));
       $(m[0]).style.opacity = cl(k * 3).toFixed(3); $(m[0]).style.transform = 'translateY(' + (40 * (1 - cl(back(k), 0, 1.1))).toFixed(1) + 'px) scale(' + (.82 + .18 * cl(back(k), 0, 1.1)).toFixed(3) + ') scaleY(' + (1 + .05 * sh).toFixed(3) + ')'; });
@@ -3177,7 +3177,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var st = 0, wob = Math.sin(Math.PI * seg(t, T.turn - .05, DRAWN.t0 + .05)), fold = eio(seg(t, DRAWN.t0 - .3, DRAWN.t0 + .3)), FT = [[286, 343], [366, 410], [335, 514], [400, 552]];
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, rdk = spring(seg(t, T.four + .3 * i, T.four + .3 * i + .6)), tip = rdk * 6, q = Math.sin(t * 2.1 + i) * .35 * (1 - st);
       var y = i * 82, fk = eio(seg(t, DRAWN.t0 - .05 + i * .08, DRAWN.t0 + .5 + i * .08)), dx = (FT[i][0] - 325) * fk, dy = (FT[i][1] - (240 + y + 36)) * fk, wz = wob * (i % 2 ? -3 : 3) * Math.sin(t * 9 + i);
-      S('sg' + n, { top: y + 'px', transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ((1 + .12 * rdk) * (1 - .84 * fk)).toFixed(3) + ') rotate(' + (tip + q + wz).toFixed(2) + 'deg)', opacity: (1 - seg(fk, .55, 1)).toFixed(3),
+      [].forEach.call($('sg' + n).children, function(e){ e.style.opacity = (1 - seg(fk, .04, .28)).toFixed(3); });   // the words go as the sign starts to shrink (TEXT SIZE), the card flies on solid
+      S('sg' + n, { top: y + 'px', transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ((1 + .12 * rdk) * (1 - .84 * fk)).toFixed(3) + ') rotate(' + (tip + q + wz).toFixed(2) + 'deg)', opacity: (1 - seg(fk, .86, 1)).toFixed(3),
         boxShadow: '0 6px 14px rgba(40,70,70,.22), inset 0 0 0 3px #2b3134' + (fl > 0 && n <= 2 ? ', 0 0 ' + (24 * fl).toFixed(1) + 'px ' + (6 * fl).toFixed(1) + 'px ' + (n === 1 ? 'rgba(239,90,50,.75)' : 'rgba(22,128,111,.75)') : '') }); });
     $('pole').style.opacity = 1;
     [1, 2, 3, 4].forEach(function(n){ var i = n - 1, k = back(seg(t, T.four + .05 + .3 * i, T.four + .3 + .3 * i)), out = seg(t, T.stack - .1, T.stack + .2), pf = n <= 2 ? fl : 0;   // a mark per sign as it is read: they disagree
@@ -3197,14 +3198,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var cin = seg(t, DRAWN.t1 - .3 + c.d * .12 + c.r * .02, DRAWN.t1 - .05 + c.d * .12 + c.r * .02); c.el.setAttribute('opacity', (dimO * eo(cin)).toFixed(3));   // the empty cells sweep in, column by column, while the plate rests
       var pk = cin > 0 && cin < 1 ? .4 + .6 * cl(back(cin), 0, 1.1) : k <= 0 || k >= 1 ? 1 : .55 + .45 * cl(back(k), 0, 1.12), ccx = GX + GW * c.d + GW / 2, ccy = GY + GH * c.r + GH / 2; c.el.setAttribute('transform', pk === 1 ? '' : 'translate(' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ') scale(' + pk.toFixed(3) + ') translate(' + (-ccx).toFixed(1) + ' ' + (-ccy).toFixed(1) + ')');   // each cell pops as its colour lands
       var rip = !c.red && t > T.land ? Math.max(0, 1 - Math.abs(Math.hypot(c.d - NOWC.d, c.r - 1.5) / 2.2 - (t - T.land - .15) * 4)) * (1 - seg(t, T.land + .2, T.land + 2.2)) : 0;
-      var col = rip > .01 && k >= 1 ? mix(FIX, '#ffffff', .4 * rip) : fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#e6eded', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
+      var col = rip > .01 && k >= 1 ? mix(FIX, '#ffffff', .4 * rip) : fls > 0 ? mix(ALERT, '#ffffff', fls * .85) : nowCell && t > T.land && k >= 1 ? mix(ALERT, '#d0401c', .5 + .5 * Math.sin((t - T.land) * 4)) : mix('#c9d3d3', c.red ? (nowCell ? ALERT : RED2) : FIX, k); c.el.setAttribute('fill', col); });
     // NOW: flies from the clock to Tue 9:10 (an arc), lands on "don't" in red; a ring and the tag
     var mv = eio(seg(t, T.endl + 1.0, T.endl + 1.6)), tg = cellXY(NOWC.d, lerp(NOWC.h, 10.5, mv)), fk = eio(seg(t, T.fly, T.land)), src = [98, 452];
     var nx = lerp(src[0], tg[0], fk), ny = lerp(src[1], tg[1], fk) - Math.sin(fk * Math.PI) * 70, on = t >= T.fly ? 1 : 0, sq = spring(seg(t, T.land, T.land + .5));
     $('now').style.opacity = (on * (1 - seg(t, T.land + .45, T.land + .85))).toFixed(3); $('now').style.transform = 'translate(' + (nx - 23).toFixed(1) + 'px,' + (ny - 6).toFixed(1) + 'px) scale(' + (lerp(.7, 1, fk) * (1 + .12 * sq)).toFixed(3) + ',' + (1 - .3 * sq).toFixed(3) + ')';
     ['ntr1', 'ntr2', 'ntr3'].forEach(function(id, i){ var k2 = eio(seg(t - (i + 1) * .05, T.fly, T.land)), vx = lerp(src[0], tg[0], k2), vy = lerp(src[1], tg[1], k2) - Math.sin(k2 * Math.PI) * 70; $(id).style.opacity = (t > T.fly && t < T.land + .1 ? (.8 - i * .22) * (1 - seg(t, T.land, T.land + .1)) : 0).toFixed(3); $(id).style.transform = 'translate(' + (vx - 11).toFixed(1) + 'px,' + (vy - 11).toFixed(1) + 'px) scale(' + (1 - i * .2).toFixed(2) + ')'; });
     var tgk = eo(seg(t, T.land, T.land + .25)); $('nowTag').style.opacity = tgk.toFixed(3); $('nowTag').style.transform = 'translate(' + (111 - 8 * (1 - tgk)).toFixed(1) + 'px,' + (tg[1] - 13).toFixed(1) + 'px)';
-    var rgk = seg(t, T.land, T.land + .6); $('nowRing').style.opacity = (rgk > 0 ? Math.max((1 - .45 * seg(t, T.land + 1.0, T.land + 1.4)) * (1 - seg(t, T.pill, T.pill + .3) * .4), Math.sin(Math.PI * Math.min(1, seg(t, T.endl + .9, T.endl + 2.0) * 1.4)) > 0 ? .95 : 0) : 0).toFixed(3); $('nowRing').style.boxShadow = '0 0 0 4px ' + (mv > .5 ? FIX : ALERT) + ', 0 0 22px ' + (mv > .5 ? 'rgba(22,128,111,.6)' : 'rgba(239,90,50,.6)'); $('nowRing').style.transform = 'translate(' + (tg[0] - 23).toFixed(1) + 'px,' + (tg[1] - 23).toFixed(1) + 'px) scale(' + ((.5 + .5 * eo(rgk)) * (1 + .12 * Math.max(0, Math.sin((t - T.land) * 5)))).toFixed(3) + ')';
+    var rgk = seg(t, T.land, T.land + .6); $('nowRing').style.opacity = (rgk > 0 ? Math.max((1 - .45 * seg(t, T.land + 1.0, T.land + 1.4)) * (1 - seg(t, T.pill, T.pill + .3) * .4), Math.sin(Math.PI * Math.min(1, seg(t, T.endl + .9, T.endl + 2.0) * 1.4)) > 0 ? .95 : 0) : 0).toFixed(3); $('nowRing').style.boxShadow = '0 0 0 4px ' + (mv > .5 ? FIX : ALERT) + ', 0 0 22px ' + (mv > .5 ? 'rgba(22,128,111,.6)' : 'rgba(239,90,50,.6)'); $('nowRing').style.transform = 'translate(' + (tg[0] - 23).toFixed(1) + 'px,' + (tg[1] - 23).toFixed(1) + 'px) scale(' + ((.5 + .5 * eo(rgk)) * (1 + .12 * Math.max(0, Math.sin((t - T.land) * 5))) * (1 - .42 * mv)).toFixed(3) + ')';
     var swk = eio(seg(t, T.endl + 1.9, T.endl + 2.6)); $('gswB').style.opacity = (Math.sin(Math.PI * swk)).toFixed(3); $('gswB').style.transform = 'translateX(' + (lerp(-150, 330, swk)).toFixed(1) + 'px) skewX(-12deg)';   // a light sweep across the sign while the end line rests
     // hook, end line
     var hk = eio(seg(t, T.cap - .25, T.cap + .25)); $('hook').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3 - 16 * hk).toFixed(2) + 'px) scale(' + (1 - .04 * hk).toFixed(3) + ')'; $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.visibility = hk >= 1 ? 'hidden' : 'visible';
