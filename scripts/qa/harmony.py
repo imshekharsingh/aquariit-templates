@@ -99,6 +99,11 @@ def measure(f, hues, box=None, css_w=540):
 # A recalibration for that look, not a waiver: a grey or a neon ground still fails.
 LOOKS = {
     'c3-burgundy': {'h5': (.035, .095), 'why': 'Turns Out C Burgundy theatre (client 11 Dec): ground #2a0b12 -> #45131f, C 0.052-0.094; board C 0.071'},
+    # client 19 Dec: colour study pick B (web house look web-ink-vermilion) and his yes on the 81-pullrefresh card to let this look through H4/H6.
+    # The picked sample itself (colour-study sample-B.mp4) measures H4 0.24 and H6 0.06: the bands below are that sample's, minus a small margin.
+    # H4/H6 for this look go to the Monday audit (design/core-proposals.md: colour study C1-C7 vs HARMONY H4/H6).
+    'web-ink-vermilion': {'h5': (.006, .035), 'h4': .22, 'h6': (.05, .05),
+                          'why': 'web ink + vermilion (client pick 19 Dec, colour study B): sample B H4 0.24, H6 0.06'},
 }
 
 
@@ -112,6 +117,7 @@ def h5_range(look=None):
 def judge(samples, look=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
     n = len(samples); h5lo, h5hi = h5_range(look)
+    lk = LOOKS.get(look) or {}; H = dict(globals()['H'], **({'h4_min': lk['h4']} if 'h4' in lk else {}), **({'h6_dl': lk['h6'][0], 'h6_de': lk['h6'][1]} if 'h6' in lk else {}))
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))

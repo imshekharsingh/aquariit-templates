@@ -57,78 +57,26 @@
       "span": 1.5
     },
     "palette": {
+      "look": "web-ink-vermilion",
       "ground": [
-        "#121019",
-        "#0e0c15",
-        "#08070c",
-        "#120e14",
-        "#0c0f12"
+        "#191a2e",
+        "#10111d",
+        "#08080f"
       ],
-      "lead": "#5fd6ad",
-      "support": [
-        "#05040a",
-        "#0b3a2c",
-        "#131830",
-        "#1b2140",
-        "#1f2a52",
-        "#2b3a6b",
-        "#2e130b",
-        "#2e3a78",
-        "#2f6f63",
-        "#33447a",
-        "#3d5089",
-        "#46589a",
-        "#4a5c98",
-        "#4fc79f",
-        "#5a6eb0",
-        "#7a4a52",
-        "#7ff0cf",
-        "#8a8fb0",
-        "#8fe0bd",
-        "#a8f5dc",
-        "#aab6e6",
-        "#b97a3a",
-        "#b9c2ec",
-        "#c9d4ff",
-        "#d6fff0",
-        "#d8674c",
-        "#dfe5ff",
-        "#e4cfa6",
-        "#e6d5b4",
-        "#e8b874",
-        "#e9d6b4",
-        "#e9e3d8",
-        "#efe5d3",
-        "#f0f3ff",
-        "#f1e2c4",
-        "#f2c98a",
-        "#f3e8d2",
-        "#f6a08a",
-        "#f6efe3",
-        "#fbf8f2",
-        "#fff6e6",
-        "#d9c9a8",
-        "#c9b58e",
-        "#dcc79f",
-        "#cbb385",
-        "#d8d2c8",
-        "#c3bcb0",
-        "#b9b2a6",
-        "#a9a194",
-        "#e6dccb",
-        "#cdb998",
-        "#5a3a3e",
-        "#262a48",
-        "#24483f",
-        "#e2a876"
+      "hero": [
+        "#d87d61",
+        "#c96f53",
+        "#e07655"
       ],
-      "alert": "#f08a6e",
-      "ink": [
-        "#f2efe6",
-        "#22180f",
-        "#e6e4f6",
-        "#ecede9",
-        "#3b2a18"
+      "page": [
+        "#2a2c3e",
+        "#2b2c3c"
+      ],
+      "paper": "#f4f2ee",
+      "accent": "#5fd3a0",
+      "text": [
+        "#ecebf2",
+        "#f4f2ee"
       ]
     },
     "subject": [
@@ -169,7 +117,7 @@
       ]
     ]
   },
-  "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
+  "caption": "Page reloads when you scroll up on your phone? \ud83d\udd04 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never \ud83d\udc47",
   "keywords": [
     "pull to refresh",
     "page reloads when scrolling up",

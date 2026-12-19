@@ -12,13 +12,14 @@
    the code card and the mint lip all act on it. House look web-night-indigo (design/house-looks.json). Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
-#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif;background:linear-gradient(180deg,#141524 0%,#0c0d17 48%,#06060b 100%)}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif;background:linear-gradient(180deg,#191a2e 0%,#10111d 48%,#08080f 100%)}
 .a{position:absolute}
 #hero{left:250px;top:400px;width:40px;height:40px}
 #glow{position:absolute;filter:blur(30px);left:-230px;top:-80px;width:1000px;height:1000px;border-radius:50%;pointer-events:none}
 #pool{position:absolute;filter:blur(30px);left:-110px;top:650px;width:760px;height:300px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:78px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:46px;letter-spacing:-.02em;white-space:nowrap}
+#hook{left:0;top:129px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:43px;letter-spacing:-.02em;white-space:nowrap}
 #hook b{color:#f08a6e;font-weight:800}
+[data-pl=cap]{margin-top:var(--capdy,0px)}
 /* the hero: a web chat page in a glossy indigo card */
 .bk{border-radius:30px;background:linear-gradient(180deg,#26315e,#171e3c);box-shadow:inset 0 1px 0 rgba(236,235,250,.16),0 18px 36px rgba(0,0,0,.5)}
 .bk i{position:absolute;left:24px;height:9px;border-radius:5px;background:rgba(236,235,250,.16)}
@@ -60,7 +61,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 .cl{left:20px;font-family:'DM Mono',monospace;font-size:20px;line-height:27px;color:#e6e4f6;white-space:pre}
 .cl em{font-style:normal}.se{color:#f2c98a}.pr{color:#d2c8b8}.mt{color:#7ff0cf}
 /* the fix: a mint lip along the page's top edge */
-#lip{z-index:16;left:70px;top:184px;width:400px;height:12px;border-radius:6px;background:linear-gradient(180deg,#a8f5dc,#4fc79f);transform-origin:50% 50%;
+#lip{z-index:16;left:70px;top:184px;width:400px;height:7px;border-radius:4px;background:linear-gradient(180deg,#a8f5dc,#4fc79f);transform-origin:50% 50%;
   box-shadow:0 0 0 1px rgba(200,255,236,.45),0 0 18px rgba(95,214,173,.55),0 4px 10px rgba(0,0,0,.35)}
 #lip i{position:absolute;top:-4px;width:12px;height:20px;border-radius:6px;background:linear-gradient(180deg,#d6fff0,#5fd6ad)}
 #sent{z-index:9}
@@ -69,19 +70,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 /* 19 Dec: colour study palette B, ink + vermilion (client pick 09:06 IST; design/colour-study-2026-12-19.md): cool blue-black ground, ONE saturated hue
    (vermilion) on your own message and the send, tinted neutrals, true-white paper for the field, mint only for the fix */
-#sheen{display:none}
+#sheen{display:none}#ck{display:none!important}
 #bar{background:linear-gradient(180deg,#24253a,#20212f)}.bk{background:linear-gradient(180deg,#222336,#161722)}#bk2{background:linear-gradient(180deg,#1d1e2e,#13141d)}.bk i{background:rgba(236,235,242,.10)}
-.mira{background:linear-gradient(180deg,#5c5f7a,#50536c);color:#ecebf2;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 12px rgba(0,0,0,.3)}
+.mira{background:linear-gradient(180deg,#363849,#2f3142);color:#ecebf2;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 12px rgba(0,0,0,.3)}
 .you{background:linear-gradient(180deg,#d87d61,#c96f53);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,214,200,.55),0 6px 14px rgba(120,30,10,.35)}
 #send{background:linear-gradient(180deg,#e07655,#c8613f);box-shadow:inset 0 1px 0 rgba(255,214,200,.6),0 6px 12px rgba(0,0,0,.35)}
 .who{color:#9d9cb2}#addr{color:#ecebf2;background:rgba(8,8,15,.4)}
-#field{background:linear-gradient(180deg,#bdbccb,#adacbd);box-shadow:inset 0 2px 0 #ffffff,inset 0 -3px 6px rgba(20,20,40,.10),0 8px 16px rgba(0,0,0,.35)}
-#ctext{color:#15161f}#caret{background:#e07655}
-#bfF{background:linear-gradient(180deg,#bdbccb,#adacbd)!important;box-shadow:inset 0 3px 0 #ffffff,inset 0 -5px 10px rgba(20,20,40,.10),0 24px 48px rgba(0,0,0,.6)!important}
-#bfT{color:#15161f!important}#bfC{background:#e07655!important}
+#field{background:linear-gradient(180deg,#33354a,#2b2c3c);box-shadow:inset 0 2px 0 #ffffff,inset 0 -3px 6px rgba(20,20,40,.10),0 8px 16px rgba(0,0,0,.35)}
+#ctext{color:#ecebf2}#caret{background:#e07655}
+#bfF{background:linear-gradient(180deg,#33354a,#2b2c3c)!important;box-shadow:inset 0 3px 0 #ffffff,inset 0 -5px 10px rgba(20,20,40,.10),0 24px 48px rgba(0,0,0,.6)!important}
+#bfT{color:#ecebf2!important}#bfC{background:#e07655!important}
 #bfL{background:linear-gradient(90deg,rgba(236,235,242,0),rgba(236,235,242,.5) 20%,rgba(236,235,242,.5) 80%,rgba(236,235,242,0))!important}
 #blank{background:linear-gradient(180deg,#3a3c52,#2f3142)}
-#puck{background:linear-gradient(180deg,#bdbccb,#adacbd);box-shadow:inset 0 1px 0 #ffffff,0 10px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45)}
+#puck{background:linear-gradient(180deg,#33354a,#2b2c3c);box-shadow:inset 0 1px 0 #ffffff,0 10px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45)}
 .td{background:radial-gradient(circle at 40% 38%,#cfcedb,#b4b3c4 62%,rgba(180,179,196,0) 100%);box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 22px rgba(255,255,255,.35)}
 .tr{background:rgba(236,235,242,.45)}
 #code{background:linear-gradient(180deg,#1f2030,#181924)}.cl{color:#d9d8e3}.se{color:#ff8a66}.pr{color:#c9c8d6}
@@ -92,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"><div id="hero" class="a"></div></div>
   <div id="glow"></div><div id="pool"></div>
   <div id="hook" class="a" data-hook>Why did your page<br><b>just reload?</b></div>
-  <div id="lostw" class="a" style="left:0;top:70px;width:540px;text-align:center;z-index:22;opacity:0"><span id="lost" class="chip bad" style="display:inline-block">5 words lost</span><span id="lost0" class="chip okc" style="display:none">0 words lost</span></div>
+  <div id="lostw" class="a" style="left:0;top:146px;width:540px;text-align:center;z-index:22;opacity:0"><span id="lost" class="chip bad" style="display:inline-block">5 words lost</span><span id="lost0" class="chip okc" style="display:none">0 words lost</span></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="cshad" class="a" style="left:80px;top:692px;width:380px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(10px);pointer-events:none"></div>
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(40px) scale(1.12);transform-origin:270px 380px">
@@ -128,7 +129,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
   <canvas id="fx" width="1080" height="1920"></canvas>
   </div>
   <div id="bigF" class="a" style="left:0;top:0;width:480px;height:104px;transform-origin:0 0;visibility:hidden;z-index:30"><div id="bfF" class="a" style="left:0;top:0;width:480px;height:104px;border-radius:52px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 3px 0 rgba(255,252,240,.8),inset 0 -5px 10px rgba(120,90,50,.18),0 24px 48px rgba(0,0,0,.55)"></div><div id="bfT" class="a" style="left:36px;top:0;font-size:40px;font-weight:600;line-height:104px;color:#22180f;white-space:pre"></div><div id="bfC" class="a" style="left:36px;top:29px;width:4px;height:46px;border-radius:2px;background:#3b2a18"></div><div id="bfL" class="a" style="left:60px;top:118px;width:360px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(236,214,170,0),rgba(236,214,170,.55) 20%,rgba(236,214,170,.55) 80%,rgba(236,214,170,0))"></div><div id="bfU" class="a" style="left:38px;top:84px;width:404px;height:5px;border-radius:3px;background:#f08a6e;transform-origin:0 50%"></div></div>
-  <div id="bgw" class="a" style="left:0;top:0;z-index:31"></div>
+  <div id="bgw" class="a" data-ui style="left:0;top:0;z-index:31"></div>
 </div>
 <script>
 (function(){
@@ -3045,7 +3046,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#f08a6e', INK = '#f2efe6', BASEL = '50,48,90';
   // the house look web-night-indigo as a K3 colour set (hero #2b3a6b family on ground #110e1d; 79-aspect, client Good 17 Dec)
   var NIGHT = { id: 'web-ink-vermilion', from: 'colour study 19 Dec, B ink + vermilion (client pick; Ref 42, Ref 43 dark)', hue: 36,
-    ground: ['#141524', '#0c0d17', '#06060b'], lift: '#2e2c52', hero: ['#4b4e67', '#34374e'], rim: '#c9c8de', spec: '#ffffff', ink: '#ffffff',
+    ground: ['#191a2e', '#10111d', '#08080f'], lift: '#2e2c52', hero: ['#2a2c3e', '#1e1f2d'], rim: '#c9c8de', spec: '#ffffff', ink: '#ffffff',
     paper: '#f4f2ee', surface: ['#1f2030', '#181924'], accent: '#5fd3a0', text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var WS = 1.12, st = $('st'), V, A = {}, DUR = 20.3, CW = 0, GX = [];
   var CX = 70, CY = 190, CWD = 400, CHT = 450;   // the card at rest (css px)
@@ -3057,7 +3058,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     measure();
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(NIGHT); PB.install(); PL.install();
-    PL.use('web', { ground: '#0c0d17', accent: MINT, text: INK });
+    if (KM.mark) { KM.mark($('cam'), 'self', 'the camera: its moves carry the kit move sounds (PS)'); KM.mark($('cshad'), 'self', 'the code card shadow rides #code and its sounds');
+      KM.mark($('dimv'), 'self', 'the dim rides the camera push into the code'); ['bigF', 'bfF', 'bfL', 'bfU'].forEach(function (id) { KM.mark($(id), 'self', 'close-up copy of the composer field: the field typing and peel cues are its sound'); });
+      [].forEach.call(document.querySelectorAll('.px-edge'), function (e) { KM.mark(e, 'self', 'kit edge light: rides its card'); }); }
+    PL.use('web', { ground: '#10111d', accent: MINT, text: INK });
     S = [S[0] || .3, at('you', 1, 2.75), at('thats', 1, 6.42), at('one', 1, 10.8), at('now', 1, 15.7)];   // line starts by word ("message?" and "Gone." also end sentences)
     // ---- beats (storyboard v2; each on a voice word) ----
     A.flare = .45; A.rel = .5; A.blank0 = .9; A.blank1 = 1.3; A.reb = 1.32; A.reb1 = 1.75;
@@ -3075,7 +3079,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     if (PL.grade) PL.grade([[0, { ground: '#120e14', glow: '#5a3a3e' }], [S[1] + 2.0, { ground: '#0e0c15', glow: '#262a48' }, .6], [A.land - .1, { ground: '#0c0f12', glow: '#24483f' }, .45]]);
     PB.style('bouncy'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.land - .1, 'lift'], [A.stay, 'resolve']] });
     // ---- captions ----
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= S[1] - .3; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
     PL.captions(st, cw, { y: .785, keys: [key('reloads', 1, A.reloads, ALERT), key('gone', 1, A.gone, ALERT), key('pull', 1, A.chip, ALERT), key('contain', 1, A.cont, MINT), key('stays', 1, A.stay, MINT)] });
     // ---- code that acts (K2): body -> the page; contain -> the lip ----
@@ -3102,9 +3106,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     ['st:ground', 'card:hero', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('card'));
     // 19 Dec (client: "drop in and draw both, with a bit more liveliness and better flow"): kit PV draw for the sent message, drops for the readout
-    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('lost'), A.gone + .05, { from: 'top', nudge: [] }); PV.drop($('lost0'), A.stay - .1, { from: 'top', nudge: [] });
+    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('lost'), A.gone + .05, { from: 'top', nudge: [] }); PV.drop($('lost0'), A.rel3 - .3, { from: 'top', nudge: [] });
       PV.draw($('sent'), A.send, { trace: .5, from: 'right' }); }
     PK.publish(); window.__A = A;
+    if (KM.mark) { KM.mark($('lostw'), 'tree', 'the readout: PV.drop cues on both drops'); KM.mark($('bgw'), 'tree', 'the lost words: the swish and thud cues on the peel'); [].forEach.call(document.querySelectorAll('.px-edge'), function (e) { KM.mark(e, 'self', 'kit edge light: rides its card'); }); }
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
   }
@@ -3139,13 +3144,15 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var lk = io(P(t, A.code - .75, A.code - .15)) * (1 - io(P(t, A.rw - .05, A.rw + .9))), lift = -95 * lk - 70 * (A.k2 || 0), dx = 1.2 * Math.sin(t * .7), dy = 1.0 * Math.sin(t * .9) + lift, cd = $('card');
     $('cshad').style.opacity = (1 - lk).toFixed(3);
     // the camera (client 18 Dec 23:43 IST: "staring at one object"): into the message field on the loss, up to the top edge on the grab, back for the lift, a little wider for the fix
-    var V0 = [1, 270, 480, 270, 480], VF = [1.18, 270, 640, 270, 580], VT = [1.08, 270, 208, 270, 158], VW = [1.0, 270, 440, 270, 470];
+    var V0 = [1, 270, 480, 270, 518], VF = [1.18, 270, 640, 270, 580], VT = [1.08, 270, 208, 270, 158], VW = [1.0, 270, 440, 270, 456];
     var CK = [[0, V0], [A.rw - .05, V0], [A.rw + 1.3, VW], [DUR, VW]];   // still camera (Ref 42); the shots change by hand-overs into the hero spot, the camera only widens for the fix
     var cv = V0; for (var ci = 0; ci < CK.length - 1; ci++) { if (t >= CK[ci][0] && t <= CK[ci + 1][0]) { var ck2 = io(P(t, CK[ci][0], CK[ci + 1][0])); cv = CK[ci][1].map(function(v, j){ return mix(v, CK[ci + 1][1][j], ck2); }); break; } }
     if (t > CK[CK.length - 1][0]) cv = VW;
     cv = [cv[0] * (1 - .06 * A.kf), cv[1], mix(cv[2], 300, A.kf), cv[3], mix(cv[4], 250, A.kf)];   // the page steps back and up while the field is the hero
-    var kp = io(P(t, A.ulOut + .5, A.ulOut + 1.2)) * (1 - io(P(t, A.code - .85, A.code + .05))), VP = [1.4, 270, 300, 270, 380];   // shot: close on the top of the page, where Chrome grabs the swipe
+    var kp = io(P(t, A.ulOut + .5, A.ulOut + 1.2)) * (1 - io(P(t, A.code - .85, A.code + .05))), VP = [1.28, 270, 300, 240, 380];   // shot: close on the top of the page, where Chrome grabs the swipe
     if (kp > .001) cv = cv.map(function(v, j){ return mix(v, VP[j], kp); });
+    if (t > A.sw - .1) cv[4] -= .45 * Math.max(0, pullAt(t));   // the stretch grows down: the camera rises with it
+    document.documentElement.style.setProperty('--capdy', (t > A.sw - .1 ? -112 * io(Math.min(1, Math.max(0, pullAt(t)) / 70)) : 0).toFixed(1) + 'px');   // and the captions ride up into the stretched, empty page so they never sit on the composer
     var mX = function(f){ return ((cv[1] + (f * 540 - cv[3]) / cv[0]) / 5.4).toFixed(1) + '%'; }, mY = function(f){ return ((cv[2] + (f * 960 - cv[4]) / cv[0]) / 9.6).toFixed(1) + '%'; };   // the mask sits in the camera's own space: map screen fractions into it
     var cmk = kp > .001 ? 'linear-gradient(90deg,transparent ' + mX(.04 * kp) + ',#000 ' + mX(.15 * kp) + ',#000 ' + mX(1 - .15 * kp) + ',transparent ' + mX(1 - .04 * kp) + '),linear-gradient(180deg,#000 ' + mY(1 - .34 * kp) + ',transparent ' + mY(1 - .24 * kp) + ')' : '';
     $('cam').style.webkitMaskImage = cmk; $('cam').style.maskImage = cmk; $('cam').style.webkitMaskComposite = kp > .001 ? 'source-in' : ''; $('cam').style.maskComposite = kp > .001 ? 'intersect' : '';
@@ -3219,12 +3226,13 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var bh = $('bgw'); if (!bh.children.length) GW.forEach(function(w, i){ var e = document.createElement('div'); e.className = 'a'; e.id = 'bg' + i; e.textContent = w; e.style.cssText += 'font-size:40px;font-weight:700;line-height:48px;color:#f6a08a;white-space:pre;text-shadow:0 0 18px rgba(240,138,110,.5)'; bh.appendChild(e); });
     GW.forEach(function(w, i){ var e = $('bg' + i), t0 = A.peel + .07 * i, k = P(t, t0, t0 + .9), sh = P(t, A.half + .1 * i, A.half + .1 * i + .25), on = kf > .3 && sh > 0 && k < 1; e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
       var e2 = out(k), x = 30 + 36 + GX[i] * 40 / 24 + (i - 2) * 26 * e2, y = 588 + 28 - (190 + 40 * i) * e2;
-      e.style.opacity = (Math.min(1, kf) * (k > 0 ? (1 - P(k, .55, 1)) : .55 * appear(sh))).toFixed(3); e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (10 * e2 * (i % 2 ? 1 : -1)).toFixed(1) + 'deg)'; });
+      e.style.opacity = (Math.min(1, kf) * (k > 0 ? (1 - P(k, .2, .55)) : .55 * appear(sh))).toFixed(3); e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (10 * e2 * (i % 2 ? 1 : -1)).toFixed(1) + 'deg)'; });
     // 7. hook and the turn chip
     // the readout (19 Dec, number-wiggle mould): the fault as a number, then 0 once contain holds
-    var lw = $('lostw'), lin = io(P(t, A.gone + .05, A.gone + .4)) * (1 - io(P(t, A.ulOut + .15, A.ulOut + .45))), lmid = io(P(t, A.code + .2, A.code + .6)) * (1 - io(P(t, A.cont - .3, A.cont))), lend = io(P(t, A.stay - .1, A.stay + .3)), lo = Math.max(lin, lmid, lend);
-    lw.style.opacity = lo.toFixed(3); lw.style.transform = 'translateY(' + (8 * (1 - lo) + (lmid > 0 ? 494 : 0)).toFixed(1) + 'px) scale(' + (.94 + .06 * lo).toFixed(3) + ')';
-    $('lost').style.display = lend > 0 ? 'none' : 'inline-block'; $('lost0').style.display = lend > 0 ? 'inline-block' : 'none';
+    var lw = $('lostw'), lin = io(P(t, A.gone + .05, A.gone + .4)) * (1 - io(P(t, A.ulOut - .25, A.ulOut + .05))), lmid = 0, lend = io(P(t, A.rel3 - .3, A.rel3 + .1)), lo = Math.max(lin, lmid, lend);
+    lw.style.opacity = lo.toFixed(3); lw.style.transform = 'translateY(' + (8 * (1 - lo) + (lmid > 0 ? 420 : 0)).toFixed(1) + 'px) scale(' + (.94 + .06 * lo).toFixed(3) + ')';
+    var cnt = lend > 0 ? Math.max(0, 5 - Math.floor(P(t, A.rel3 + .1, A.stay + .1) * 5.999)) : 5, l0 = $('lost0'), lt0 = cnt + (cnt === 1 ? ' word lost' : ' words lost');
+    $('lost').style.display = lend > 0 ? 'none' : 'inline-block'; l0.style.display = lend > 0 ? 'inline-block' : 'none'; if (l0.textContent !== lt0) { l0.textContent = lt0; l0.className = cnt === 0 ? 'chip okc' : 'chip bad'; }
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
     var ck = P(t, A.chip, A.chip + .4), co = P(t, A.chipOut, A.chipOut + .3), ch = $('chip'), cx0 = A.pk.x, cy0 = Math.max(A.pk.y, CY + dy);
     ch.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden'; ch.style.opacity = (appear(ck) * (1 - co)).toFixed(3);
@@ -3234,8 +3242,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var kk = P(t, A.code - .55, A.code + .15), cdd = io(P(t, A.dim, A.dim + .4)), cc = $('code');
     cc.style.visibility = kk > 0 ? 'visible' : 'hidden';
     var k2 = A.k2;   // shot 3: the code card becomes the hero (page dimmed behind), then hands back before contain flies
-    cc.style.transform = 'translateY(' + (0 * k2).toFixed(1) + 'px) scale(' + mix(1, 1.15, k2).toFixed(4) + ') translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
-    $('dimv').style.opacity = Math.max(.5 * kf, .94 * k2).toFixed(3);
+    cc.style.transform = 'translateY(' + (-75 * k2).toFixed(1) + 'px) scale(' + mix(1, 1.09, k2).toFixed(4) + ') translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
+    $('dimv').style.opacity = Math.max(.5 * kf, .45 * k2).toFixed(3);
     cc.style.filter = k2 > .005 ? 'brightness(' + (1 + .45 * k2).toFixed(3) + ')' : (cdd > .01 ? 'brightness(' + (1 - .15 * cdd).toFixed(3) + ')' : '');
     cc.style.opacity = (io(cl(kk / .7, 0, 1)) * (1 - .12 * cdd) * (1 - .85 * cl(pullAt(t) / 120, 0, 1)) * (1 - io(P(t, A.lip1 + .2, A.lip1 + .8)))).toFixed(3);   // the stretched page slides over the card: let it fade under
     A.ty.forEach(function(v, i){ var k = P(t, v, v + (i === 1 ? .6 : .25)), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.clipPath = 'inset(-4px ' + (100 - 100 * out(k)).toFixed(1) + '% -4px 0)'; });
@@ -3243,7 +3251,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // 9. the mint lip on the page's top edge: drawn on from the middle like a VFX light pen, then it holds the edge
     var lp = io(P(t, A.land, A.lip1)), lo = P(t, A.land, A.land + .05), li = $('lip'), bumpG = pop(t, A.bump);
     li.style.visibility = lo > 0 ? 'visible' : 'hidden'; li.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + (dy - 2 * jolt(t, A.bump)).toFixed(1) + 'px) scaleX(' + Math.max(.002, lp).toFixed(3) + ')';
-    li.style.boxShadow = '0 0 0 1px rgba(200,255,236,.45),0 0 ' + (18 + 16 * bumpG + 8 * gk).toFixed(0) + 'px rgba(' + MINTR + ',' + (.5 + .35 * bumpG).toFixed(3) + '),0 4px 10px rgba(0,0,0,.35)';
+    li.style.boxShadow = '0 0 0 1px rgba(200,255,236,.3),0 0 ' + (6 + 12 * bumpG + 4 * gk).toFixed(0) + 'px rgba(' + MINTR + ',' + (.25 + .3 * bumpG).toFixed(3) + '),0 4px 10px rgba(0,0,0,.35)';
     A.lipP = { lp: lp, y: CY + dy - 6 + 6, dx: dx };
     draw(t, dx, dy);
   }
@@ -3256,7 +3264,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       x.strokeStyle = 'rgba(' + CORAL + ',' + a + ')'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(A.pk.x, A.pk.y + 26); x.quadraticCurveTo(A.pk.x + 40, (A.pk.y + A.dotP.y) / 2, A.dotP.x, A.dotP.y - 14); x.stroke();
       x.fillStyle = x.strokeStyle; x.beginPath(); x.arc(A.dotP.x, A.dotP.y - 14, 5, 0, 7); x.fill(); }
     // body {: a mint outline traces the whole page (the selector names the page)
-    var bk = P(t, A.bodyAt + .42, A.bodyAt + 1.0), bo = P(t, A.bodyAt + 1.5, A.bodyAt + 1.9); if (bk > 0 && bo < 1){ var per = 2 * (CWD + CHT); x.save(); x.strokeStyle = 'rgba(' + MINTR + ',' + (.9 * (1 - bo)).toFixed(3) + ')'; x.lineWidth = 3;
+    var bk = P(t, A.bodyAt + .42, A.bodyAt + 1.0), bo = P(t, A.bodyAt + 1.5, A.bodyAt + 1.9); if (bk > 0 && bo < 1){ var per = 2 * (CWD + CHT); x.save(); x.strokeStyle = 'rgba(' + MINTR + ',' + (.45 * (1 - bo)).toFixed(3) + ')'; x.lineWidth = 1.5;
       x.shadowColor = 'rgba(' + MINTR + ',.6)'; x.shadowBlur = 10; x.setLineDash([per * out(bk), per]); x.beginPath(); x.roundRect(CX + dx - 3, CY + dy - 3, CWD + 6, CHT + 6, 36); x.stroke(); x.restore(); }
     // the lip's light pens: two bright tips running out from the middle, then one specular sweep along it
     if (A.lipP){ var lp = A.lipP.lp, cx = 270 + dx, yy = A.lipP.y; if (lp > 0 && lp < 1){ [-1, 1].forEach(function(s){ var px = cx + s * 200 * lp; var g = x.createRadialGradient(px, yy, 0, px, yy, 26); g.addColorStop(0, 'rgba(240,255,250,.95)'); g.addColorStop(.3, 'rgba(' + MINTR + ',.6)'); g.addColorStop(1, 'rgba(' + MINTR + ',0)'); x.fillStyle = g; x.beginPath(); x.arc(px, yy, 26, 0, 7); x.fill(); }); }
