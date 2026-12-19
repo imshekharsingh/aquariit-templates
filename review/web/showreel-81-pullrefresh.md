@@ -11,7 +11,7 @@ STEP: motion proof round 2, then local draft.
 NEXT: draft, critic grade, app draft for the client's Good; cap $20.
 
 ## CLIENT
-CURRENT DRAFT: #1 (draft run 50450127401, 19 Dec, in the app)
+CURRENT DRAFT: #2 (draft run 50461878906, 19 Dec, in the app: full vermilion + side cards)
 DRAFT #1 (19 Dec): Good (client in the app, 11:44 IST)
 CLIENT NOTES: 0 of 0 hold (draft #1)
 
