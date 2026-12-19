@@ -2,6 +2,38 @@
  "_doc": "House looks per channel (client, 18 Dec 2026; design/core.md principle 9). Each channel is refined in these approved looks instead of a new world per reel. A look board offers house looks first plus at most one new candidate that starts from a reference the client rated high; a new look joins this list only on the client's approval. A design/colour-ledger.json line with \"house\": \"<id>\" naming one of its channel's looks skips the 3-reel colour-repeat test (scripts/check.mjs 5d). Fix finish faults in the look and the kit, so they stay fixed for the next reel.",
  "web": [
   {
+   "id": "web-ink-vermilion",
+   "set": {
+    "from": "Colour study 19 Dec, B (Ref 42, Ref 43 dark)",
+    "hue": 36,
+    "ground": [
+     "#191a2e",
+     "#10111d",
+     "#08080f"
+    ],
+    "lift": "#4c468c",
+    "hero": [
+     "#f0603a",
+     "#c8401f"
+    ],
+    "rim": "#ffc9b5",
+    "spec": "#fff3ec",
+    "ink": "#ffffff",
+    "paper": "#f4f2ee",
+    "surface": [
+     "#262839",
+     "#1a1b28"
+    ],
+    "accent": "#5fd3a0",
+    "text": "#f4f2ee",
+    "soft": "#8a8aa0",
+    "shadow": "#02020a"
+   },
+   "from": "colour study look board 1 (client pick B, 19 Dec 09:06 IST)",
+   "rated_ref": "Ref 42 (9/10) + Ref 43 dark frames; rules design/colour-study-2026-12-19.md",
+   "default": true
+  },
+  {
    "id": "web-onyx-amber",
    "set": "m1-onyx-amber",
    "from": "80-anchor-flip (client pick on look board 3 and Good, 17 Dec)",
@@ -68,7 +100,8 @@
     "text": "#f4f2ee",
     "soft": "#8a8aa0",
     "shadow": "#02020a"
-   }
+   },
+   "picked": "19 Dec 09:06 IST: client picked B; now web house look web-ink-vermilion (default for the next web builds)"
   },
   "cs-mist-vermilion": {
    "option": "C",

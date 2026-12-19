@@ -27,12 +27,12 @@
   },
   {
    "scene": "81-pullrefresh.html",
-   "set": "web-night-indigo (PC.use set object, house look)",
-   "hero": "#33447a",
-   "ground": "#110e1d",
+   "set": "web-ink-vermilion (PC.use set object, house look; colour study 19 Dec B)",
+   "hero": "#d87d61",
+   "ground": "#0c0d17",
    "date": "2026-12-19",
-   "note": "house look web-night-indigo (79-aspect, client Good 17 Dec); core 9",
-   "house": "web-night-indigo"
+   "note": "client picked colour study B ink + vermilion (19 Dec 09:06 IST) for web; replaces onyx",
+   "house": "web-ink-vermilion"
   }
  ],
  "tech": [

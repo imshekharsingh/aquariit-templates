@@ -12,31 +12,34 @@
    the code card and the mint lip all act on it. House look web-night-indigo (design/house-looks.json). Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
-#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif;background:linear-gradient(180deg,#0e0d13 0%,#0b0a10 48%,#060509 100%)}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif;background:linear-gradient(180deg,#141524 0%,#0c0d17 48%,#06060b 100%)}
 .a{position:absolute}
 #hero{left:250px;top:400px;width:40px;height:40px}
 #glow{position:absolute;filter:blur(30px);left:-230px;top:-80px;width:1000px;height:1000px;border-radius:50%;pointer-events:none}
-#pool{position:absolute;filter:blur(30px);left:-180px;top:640px;width:900px;height:260px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:96px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:46px;letter-spacing:-.02em;white-space:nowrap}
+#pool{position:absolute;filter:blur(30px);left:-110px;top:650px;width:760px;height:300px;border-radius:50%;pointer-events:none}
+#hook{left:0;top:78px;width:540px;text-align:center;color:#f2efe6;font-weight:800;font-size:38px;line-height:46px;letter-spacing:-.02em;white-space:nowrap}
 #hook b{color:#f08a6e;font-weight:800}
 /* the hero: a web chat page in a glossy indigo card */
-#card{left:70px;top:190px;width:400px;height:450px;border-radius:34px;background:linear-gradient(180deg,#33447a,#1f2a52);overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(220,228,255,.28),0 0 0 1px rgba(190,205,255,.14),0 34px 64px rgba(0,0,0,.6),0 10px 20px rgba(0,0,0,.32),0 60px 40px -30px rgba(0,0,0,.45)}
-#bar{left:0;top:0;width:400px;height:58px;background:linear-gradient(180deg,#3d5089,#33447a);border-bottom:1px solid rgba(220,228,255,.10)}
-#addr{left:70px;top:12px;width:260px;height:34px;border-radius:17px;background:rgba(10,12,30,.35);color:#dfe5ff;font-size:18px;font-weight:600;line-height:34px;text-align:center}
+.bk{border-radius:30px;background:linear-gradient(180deg,#26315e,#171e3c);box-shadow:inset 0 1px 0 rgba(236,235,250,.16),0 18px 36px rgba(0,0,0,.5)}
+.bk i{position:absolute;left:24px;height:9px;border-radius:5px;background:rgba(236,235,250,.16)}
+#bk2{background:linear-gradient(180deg,#1e2750,#131932)}
+#card{left:70px;top:190px;width:400px;height:450px;border-radius:34px;background:linear-gradient(180deg,#2f2c28,#1a1815);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(236,235,250,.28),0 0 0 1px rgba(255,230,200,.14),0 34px 64px rgba(0,0,0,.6),0 10px 20px rgba(0,0,0,.32),0 60px 40px -30px rgba(0,0,0,.45)}
+#bar{left:0;top:0;width:400px;height:58px;background:linear-gradient(180deg,#36332e,#2f2c28);border-bottom:1px solid rgba(236,235,250,.10)}
+#addr{left:70px;top:12px;width:260px;height:34px;border-radius:17px;background:rgba(10,12,30,.35);color:#efe7da;font-size:18px;font-weight:600;line-height:34px;text-align:center}
 #addr i{display:inline-block;width:9px;height:9px;border-radius:5px;background:#8fe0bd;margin-right:8px;vertical-align:1px}
 #inner{left:0;top:58px;width:400px;height:392px}
 .bub{position:absolute;height:46px;padding:0 18px;border-radius:23px;font-size:21px;font-weight:600;line-height:46px;white-space:nowrap}
 .mira{left:16px;background:linear-gradient(180deg,#dcc79f,#cbb385);color:#22180f;border-bottom-left-radius:8px;box-shadow:inset 0 1px 0 rgba(255,250,236,.7),0 6px 12px rgba(0,0,0,.25)}
-.you{right:16px;background:linear-gradient(180deg,#5a6eb0,#46589a);color:#f2efe6;border-bottom-right-radius:8px;box-shadow:inset 0 1px 0 rgba(220,228,255,.35),0 6px 12px rgba(0,0,0,.25)}
-.who{position:absolute;left:16px;font-size:17px;font-weight:700;color:#aab6e6;white-space:nowrap}
+.you{right:16px;background:linear-gradient(180deg,#575047,#463f37);color:#f2efe6;border-bottom-right-radius:8px;box-shadow:inset 0 1px 0 rgba(236,235,250,.35),0 6px 12px rgba(0,0,0,.25)}
+.who{position:absolute;left:16px;font-size:18px;font-weight:700;color:#b9b0a2;white-space:nowrap}
 #ck{display:inline-block;width:18px;height:18px;border-radius:9px;background:radial-gradient(circle at 35% 35%,#e8b874,#b97a3a);margin-left:8px;vertical-align:-2px;box-shadow:inset -2px -2px 0 rgba(90,50,20,.35)}
 #comp{left:14px;top:376px;width:372px;height:62px}
 #field{left:0;top:0;width:306px;height:62px;border-radius:31px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 2px 0 rgba(255,252,240,.8),inset 0 -3px 6px rgba(120,90,50,.18),0 8px 16px rgba(0,0,0,.3)}
 #ctext{left:22px;top:0;font-size:24px;font-weight:600;line-height:62px;color:#22180f;white-space:pre}
 #caret{left:22px;top:16px;width:3px;height:30px;border-radius:2px;background:#3b2a18}
 #uline{left:24px;top:52px;width:258px;height:3px;border-radius:2px;background:#f08a6e;transform-origin:0 50%}
-#send{left:318px;top:5px;width:52px;height:52px;border-radius:26px;background:linear-gradient(180deg,#5a6eb0,#3d5089);box-shadow:inset 0 1px 0 rgba(220,228,255,.4),0 6px 12px rgba(0,0,0,.35)}
+#send{left:318px;top:5px;width:52px;height:52px;border-radius:26px;background:linear-gradient(180deg,#575047,#36332e);box-shadow:inset 0 1px 0 rgba(236,235,250,.4),0 6px 12px rgba(0,0,0,.35)}
 #send svg{position:absolute;left:13px;top:13px;width:26px;height:26px}
 #sheen{position:absolute;inset:0;border-radius:34px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%);background-size:300% 100%}
 #blank{left:0;top:0;width:400px;height:450px;background:linear-gradient(180deg,#b9b2a6,#a9a194);visibility:hidden}
@@ -49,12 +52,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 /* the lost words */
 .gw{z-index:13;font-size:24px;font-weight:700;line-height:30px;color:#f6a08a;white-space:pre;text-shadow:0 0 14px rgba(240,138,110,.45)}
 .chip{z-index:22;height:46px;padding:0 18px;border-radius:23px;font-weight:800;font-size:28px;line-height:46px;white-space:nowrap}
+.okc{background:#0c2a20;color:#8ff0cf;box-shadow:inset 0 0 0 1px rgba(95,214,173,.55),0 10px 22px rgba(0,0,0,.45)}
 .bad{background:#2e130b;color:#f6a08a;box-shadow:inset 0 0 0 1px rgba(240,138,110,.5),0 10px 22px rgba(0,0,0,.45)}
 /* the code card */
-#code{z-index:12;left:46px;top:624px;width:448px;height:92px;border-radius:24px;background:linear-gradient(180deg,#252c56,#1a2044);overflow:hidden;transform-origin:50% 0;
-  box-shadow:inset 0 1.5px 0 rgba(220,228,255,.30),inset 0 -3px 0 rgba(196,208,255,.62),0 24px 48px rgba(0,0,0,.55)}
+#code{z-index:12;left:46px;top:624px;width:448px;height:92px;border-radius:24px;background:linear-gradient(180deg,#26231f,#191714);overflow:hidden;transform-origin:50% 0;
+  box-shadow:inset 0 1.5px 0 rgba(236,235,250,.30),inset 0 -3px 0 rgba(240,96,58,.62),0 24px 48px rgba(0,0,0,.55)}
 .cl{left:20px;font-family:'DM Mono',monospace;font-size:20px;line-height:27px;color:#e6e4f6;white-space:pre}
-.cl em{font-style:normal}.se{color:#f2c98a}.pr{color:#b9c2ec}.mt{color:#7ff0cf}
+.cl em{font-style:normal}.se{color:#f2c98a}.pr{color:#d2c8b8}.mt{color:#7ff0cf}
 /* the fix: a mint lip along the page's top edge */
 #lip{z-index:16;left:70px;top:184px;width:400px;height:12px;border-radius:6px;background:linear-gradient(180deg,#a8f5dc,#4fc79f);transform-origin:50% 50%;
   box-shadow:0 0 0 1px rgba(200,255,236,.45),0 0 18px rgba(95,214,173,.55),0 4px 10px rgba(0,0,0,.35)}
@@ -63,14 +67,37 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
 #sent b{display:inline-block;width:22px;height:22px;border-radius:11px;background:#5fd6ad;margin-left:10px;vertical-align:-3px;position:relative}
 #sent b:after{content:'';position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
+/* 19 Dec: colour study palette B, ink + vermilion (client pick 09:06 IST; design/colour-study-2026-12-19.md): cool blue-black ground, ONE saturated hue
+   (vermilion) on your own message and the send, tinted neutrals, true-white paper for the field, mint only for the fix */
+#sheen{display:none}
+#bar{background:linear-gradient(180deg,#24253a,#20212f)}.bk{background:linear-gradient(180deg,#222336,#161722)}#bk2{background:linear-gradient(180deg,#1d1e2e,#13141d)}.bk i{background:rgba(236,235,242,.10)}
+.mira{background:linear-gradient(180deg,#5c5f7a,#50536c);color:#ecebf2;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 12px rgba(0,0,0,.3)}
+.you{background:linear-gradient(180deg,#d87d61,#c96f53);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,214,200,.55),0 6px 14px rgba(120,30,10,.35)}
+#send{background:linear-gradient(180deg,#e07655,#c8613f);box-shadow:inset 0 1px 0 rgba(255,214,200,.6),0 6px 12px rgba(0,0,0,.35)}
+.who{color:#9d9cb2}#addr{color:#ecebf2;background:rgba(8,8,15,.4)}
+#field{background:linear-gradient(180deg,#bdbccb,#adacbd);box-shadow:inset 0 2px 0 #ffffff,inset 0 -3px 6px rgba(20,20,40,.10),0 8px 16px rgba(0,0,0,.35)}
+#ctext{color:#15161f}#caret{background:#e07655}
+#bfF{background:linear-gradient(180deg,#bdbccb,#adacbd)!important;box-shadow:inset 0 3px 0 #ffffff,inset 0 -5px 10px rgba(20,20,40,.10),0 24px 48px rgba(0,0,0,.6)!important}
+#bfT{color:#15161f!important}#bfC{background:#e07655!important}
+#bfL{background:linear-gradient(90deg,rgba(236,235,242,0),rgba(236,235,242,.5) 20%,rgba(236,235,242,.5) 80%,rgba(236,235,242,0))!important}
+#blank{background:linear-gradient(180deg,#3a3c52,#2f3142)}
+#puck{background:linear-gradient(180deg,#bdbccb,#adacbd);box-shadow:inset 0 1px 0 #ffffff,0 10px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45)}
+.td{background:radial-gradient(circle at 40% 38%,#cfcedb,#b4b3c4 62%,rgba(180,179,196,0) 100%);box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 22px rgba(255,255,255,.35)}
+.tr{background:rgba(236,235,242,.45)}
+#code{background:linear-gradient(180deg,#1f2030,#181924)}.cl{color:#d9d8e3}.se{color:#ff8a66}.pr{color:#c9c8d6}
 </style>
 </head>
 <body data-look="A">
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"><div id="hero" class="a"></div></div>
   <div id="glow"></div><div id="pool"></div>
-  <div id="hook" class="a" data-hook>You scrolled up. <b>It reloaded.</b></div>
-  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(50px) scale(1.12);transform-origin:270px 380px">
+  <div id="hook" class="a" data-hook>Why did your page<br><b>just reload?</b></div>
+  <div id="lostw" class="a" style="left:0;top:70px;width:540px;text-align:center;z-index:22;opacity:0"><span id="lost" class="chip bad" style="display:inline-block">5 words lost</span><span id="lost0" class="chip okc" style="display:none">0 words lost</span></div>
+  <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
+  <div id="cshad" class="a" style="left:80px;top:692px;width:380px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(10px);pointer-events:none"></div>
+  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform:translateY(40px) scale(1.12);transform-origin:270px 380px">
+  <div id="bk2" class="a bk" style="left:110px;top:168px;width:320px;height:430px"><i style="top:14px;width:120px"></i><i style="top:52px;width:200px"></i><i style="top:84px;width:150px"></i></div>
+  <div id="bk1" class="a bk" style="left:90px;top:179px;width:360px;height:440px"><i style="top:14px;width:140px"></i><i style="top:52px;width:230px"></i><i style="top:84px;width:170px"></i></div>
   <div id="card" class="a" data-hero="1">
     <div id="bodyT" class="a" style="left:190px;top:58px;width:110px;height:34px"></div><div id="bar" class="a"><div id="addr" class="a"><i></i>trip.chat</div></div>
     <div id="inner" class="a">
@@ -87,17 +114,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
     <div id="sheen"></div>
   </div>
   <div id="lip" class="a"><i style="left:-2px"></i><i style="right:-2px"></i></div>
-  <div id="puck" class="a" data-px="off"><svg viewBox="0 0 36 36"><path id="parc" d="M29 18a11 11 0 1 1-3.2-7.8" fill="none" stroke="#4a5c98" stroke-width="4" stroke-linecap="round"/><path id="phead" d="M22.5 5.5l6.5 1.2-1.4 6.4z" fill="#4a5c98"/></svg></div>
+  <div id="puck" class="a" data-px="off"><svg viewBox="0 0 36 36"><path id="parc" d="M29 18a11 11 0 1 1-3.2-7.8" fill="none" stroke="#e07655" stroke-width="4" stroke-linecap="round"/><path id="phead" d="M22.5 5.5l6.5 1.2-1.4 6.4z" fill="#e07655"/></svg></div>
   <div id="gws" class="a" style="left:0;top:0"></div>
   <div id="tr2" class="a tr" data-px="off"></div><div id="tr1" class="a tr" data-px="off"></div><div id="tr0" class="a tr" data-px="off"></div><div id="dot" class="a td" data-px="off"></div>
   <div id="chip" class="a chip bad">pull to refresh</div>
   </div>
+  <div id="dimv" class="a" style="left:-60px;top:-60px;width:660px;height:1080px;background:#07060b;opacity:0;pointer-events:none"></div>
   <div id="code" class="a"><div id="lines" class="a" style="left:0;top:0;width:448px">
     <div id="c0" class="a cl" style="top:6px"><em class="se" id="ctb">body</em> {</div>
     <div id="c1" class="a cl" style="top:33px">  <em class="pr">overscroll-behavior-y</em>: <em class="mt" id="ctc">contain</em>;</div>
     <div id="c2" class="a cl" style="top:60px">}</div>
-  </div><i id="cfoot" class="a" style="left:18px;width:412px;top:89px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(196,208,255,0),rgba(196,208,255,.7) 18%,rgba(196,208,255,.7) 82%,rgba(196,208,255,0))"></i></div>
+  </div><i id="cfoot" class="a" style="left:18px;width:412px;top:89px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(240,96,58,0),rgba(240,96,58,.7) 18%,rgba(240,96,58,.7) 82%,rgba(240,96,58,0))"></i></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
+  </div>
+  <div id="bigF" class="a" style="left:0;top:0;width:480px;height:104px;transform-origin:0 0;visibility:hidden;z-index:30"><div id="bfF" class="a" style="left:0;top:0;width:480px;height:104px;border-radius:52px;background:linear-gradient(180deg,#d9c9a8,#c9b58e);box-shadow:inset 0 3px 0 rgba(255,252,240,.8),inset 0 -5px 10px rgba(120,90,50,.18),0 24px 48px rgba(0,0,0,.55)"></div><div id="bfT" class="a" style="left:36px;top:0;font-size:40px;font-weight:600;line-height:104px;color:#22180f;white-space:pre"></div><div id="bfC" class="a" style="left:36px;top:29px;width:4px;height:46px;border-radius:2px;background:#3b2a18"></div><div id="bfL" class="a" style="left:60px;top:118px;width:360px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(236,214,170,0),rgba(236,214,170,.55) 20%,rgba(236,214,170,.55) 80%,rgba(236,214,170,0))"></div><div id="bfU" class="a" style="left:38px;top:84px;width:404px;height:5px;border-radius:3px;background:#f08a6e;transform-origin:0 50%"></div></div>
+  <div id="bgw" class="a" style="left:0;top:0;z-index:31"></div>
 </div>
 <script>
 (function(){
@@ -2400,6 +2431,145 @@ var PS = (function(){
 })();
 /*kitsound:end*/
 if (typeof PS !== 'undefined') PS.install();
+/*vfxdraw:begin*/
+// ---- VFX hero draw (PV), scripts/kit/vfxdraw.js, 19 Dec 2026; design/kit-upgrades.md K11, design/core.md principle 4 ----
+// Client, 18 Dec 12:06 IST (standing, all channels): "draw the hero objects so that it looks like VFX result without losing the context and viewer
+// focus". Where the story has a hero ARRIVING or BECOMING (the fix object, the turn's reveal, the transformed state) it is drawn on like a VFX shot,
+// not dropped in. Until today scenes hand-wired the steps (storyboard-first 7b); this is the one kit call that does them all, the same way every reel:
+//   1. TRACE  a bright light pen runs along the hero's silhouette and key edges (o.trace 0.55 s, eased in-out; the pen tip is the brightest spot in
+//             the frame; a soft glow line runs under it). An HTML hero's pen runs round its rounded box and its own SVG shapes (key edges) draw
+//             with it; an SVG hero is traced along its shapes (path, rect, circle, ellipse, polygon, polyline, line: the o.max 6 longest).
+//   2. FILL   the material fills in behind the pen from the key-light side (o.from 'left' | 'right' | 'top' | 'bottom', default 'top'), starting
+//             when the pen is 35 % round and done 0.1 s after it closes; the hero's own gradient and depth do the rest.
+//   3. SWEEP  one specular band crosses the filled hero (o.sweep 0.35 s; false = none).
+//   4. SETTLE it rises into its spot and lands on a spring (0.96 -> ~1.01 -> 1) with a short bloom (brightness 1.12 -> 1 over 0.4 s), and one scene-light wave from the hero (PX.pulse) so the
+//             world catches the new light (K1).
+//   Context stays: the hero's siblings (or o.context) dim to o.dim 0.85 while it draws and come back as it settles; never hidden.
+// Rules it reports (PV.problems, merged into window.PK_PROBLEMS by PK when present): a draw before 1.5 s (frame 0 stays finished, core 2: the
+// broken thing in the hook is already there), a trace outside 0.4-0.7 s, and two draws at once (one draw at a time).
+// Sound: PV.cues(g) gives each draw a swish along the trace and a spark as the fill lands; add them to the scene's hand cues
+// (CUES.cues = CUES.cues.concat(PV.cues())) so kit sound leaves those moments to them (kitsound.js is not changed: scenes keep their copies).
+//   PV.draw(el, at, o)  o: { trace, from, sweep, dim, context: [els], color, max, settle } -> { t0, trace1, t1 } (t1 = settled: put the next GRASP
+//                       hold there, core 5)
+//   PV.drop(el, at, o)  the lively drop-in for side pieces (fall, squash, spring, bloom, the world bumps): o { from, dist, d, tilt, nudge, idle }
+//                       -> { t0, hit, t1 }
+//   PV.cues(g)          per draw a swish + a spark, per drop air + a snap, in time order (g default 1)
+// 19 Dec 09:23 IST (client: "a bit more liveliness and better flow"): the drawn hero rises into its spot while it fills, lands on a damped spring
+// (0.96 -> ~1.01 -> 1) with the sweep overlapping the fill, then breathes (0.6 % scale, 2 px, 2.6 s; o.idle false = still).
+//   PV.problems() · PV.reset() · PV.timeline()
+// Own file and markers (vfxdraw:begin / vfxdraw:end, filled by node scripts/channel3/kit-inline.mjs), so scenes built before it never change.
+// Every frame is a pure function of t (PK.fx and per-frame attribute writes), no random, no Date.now. Needs PK (premium.js) first.
+var PV = (function(){
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var EZ = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, OUT3 = function(k){ return 1 - Math.pow(1 - k, 3); };
+  var NS = 'http://www.w3.org/2000/svg', WARN = [], REG = [], SHAPES = 'path,rect,circle,ellipse,polygon,polyline,line';
+  var U = function(){ return (document.documentElement.clientWidth || 540) / 1080; };
+  function idOf(e){ return e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''); }
+  function accent(o){ if (o.color) return o.color; var r = getComputedStyle(document.documentElement).getPropertyValue('--pc-accent').trim(); return r || '#ffd9a0'; }
+  function len(s){ try { return s.getTotalLength(); } catch (e) { return 0; } }
+  // the pen's lines live on an overlay BESIDE the hero (in its offset parent, over its box), so the fill's clip never hides them: the hero's own SVG
+  // shapes are cloned there with their on-screen matrix (taken when PV.draw is called: the hero holds its spot while it draws, core 5-6), else its rounded box
+  function lines(el, o, col){ var host = el.offsetParent || el.parentElement || document.body, sv = document.createElementNS(NS, 'svg'), er = el.getBoundingClientRect(), hr = host.getBoundingClientRect(), w = er.width, h = er.height, sw = Math.max(1.5, 3 * U());
+    sv.setAttribute('data-pv', 'overlay'); sv.setAttribute('data-pl', 'path'); sv.setAttribute('data-px', 'off');
+    sv.style.cssText = 'position:absolute;left:' + (er.left - hr.left - (host.clientLeft || 0)).toFixed(2) + 'px;top:' + (er.top - hr.top - (host.clientTop || 0)).toFixed(2) + 'px;width:' + w + 'px;height:' + h + 'px;overflow:visible;pointer-events:none;z-index:' + (o.z || 7);
+    host.appendChild(sv); var out = [], isSvg = !(el instanceof HTMLElement), shapes = el.matches && el.matches(SHAPES) ? [el] : [].slice.call(el.querySelectorAll(SHAPES)), inv = null;
+    if (!isSvg) out.push(boxLine(el, sv, w, h, col, sw));   // an HTML hero: its silhouette is the pen, its own shapes are the key edges
+    try { inv = sv.getScreenCTM().inverse(); } catch (e) {}
+    shapes = shapes.map(function(s){ return { s: s, L: len(s) }; }).filter(function(x){ return x.L > 8 && x.s.getScreenCTM && x.s.getScreenCTM(); }).sort(function(a, b){ return b.L - a.L; }).slice(0, (o.max || 6) - out.length);
+    shapes.forEach(function(x){ if (!inv) return; var c = x.s.cloneNode(false), m = inv.multiply(x.s.getScreenCTM());
+      ['id', 'class', 'filter', 'mask', 'clip-path', 'style', 'transform'].forEach(function(a){ c.removeAttribute(a); });
+      c.setAttribute('transform', 'matrix(' + [m.a, m.b, m.c, m.d, m.e, m.f].map(function(v){ return +v.toFixed(4); }).join(' ') + ')');
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', col); c.setAttribute('stroke-linecap', 'round'); c.setAttribute('stroke-linejoin', 'round');
+      c.setAttribute('vector-effect', 'non-scaling-stroke'); c.setAttribute('stroke-width', String(sw)); c.style.opacity = '0';
+      sv.appendChild(c); out.push({ p: c, L: x.L, host: sv, m: m }); });
+    if (!out.length) out.push(boxLine(el, sv, w, h, col, sw));
+    return out; }
+  function boxLine(el, sv, w, h, col, sw){ var rad = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', '0'); r.setAttribute('y', '0'); r.setAttribute('width', String(w)); r.setAttribute('height', String(h)); r.setAttribute('rx', String(rad));
+    r.setAttribute('fill', 'none'); r.setAttribute('stroke', col); r.setAttribute('stroke-width', String(sw)); r.setAttribute('stroke-linecap', 'round'); r.style.opacity = '0';
+    sv.appendChild(r); return { p: r, L: len(r) || 2 * (w + h), host: sv, m: null }; }
+  function tip(host, col){ var g = document.createElementNS(NS, 'g'), halo = document.createElementNS(NS, 'circle'), dot = document.createElementNS(NS, 'circle');
+    halo.setAttribute('r', String(Math.max(6, 16 * U()))); halo.setAttribute('fill', col); halo.setAttribute('opacity', '.35');
+    dot.setAttribute('r', String(Math.max(2, 5 * U()))); dot.setAttribute('fill', '#ffffff');
+    g.appendChild(halo); g.appendChild(dot); g.setAttribute('data-pv', 'tip'); g.style.opacity = '0'; host.appendChild(g); return g; }
+  function clipFrom(from, q){ var v = (100 * (1 - q)).toFixed(2) + '%';
+    return from === 'left' ? 'inset(0 ' + v + ' 0 0)' : from === 'right' ? 'inset(0 0 0 ' + v + ')' : from === 'bottom' ? 'inset(' + v + ' 0 0 0)' : 'inset(0 0 ' + v + ' 0)'; }
+  // damped spring 0 -> 1 with one soft overshoot (~3 %) and a small return, x = 0..1 of its time
+  function SPR(x){ x = cl(x); return 1 - Math.exp(-4 * x) * Math.cos(9 * x) * (1 - x * x); }
+  function draw(el, at, o){ o = o || {}; var IDLE = o.idle === false ? 0 : 1; var tr = o.trace == null ? .55 : o.trace, from = o.from || 'top', sw = o.sweep === false ? 0 : (o.sweep || .35), dim = o.dim == null ? .85 : o.dim;
+    var t0 = at, tr1 = at + tr, f0 = at + .35 * tr, f1 = tr1 + .1, s0 = f1 - .15, s1 = s0 + sw, st = Math.max(f1, s1) + (o.settle == null ? .4 : o.settle), col = accent(o);
+    if (at < 1.5) WARN.push('vfx draw at ' + at + ' s: before 1.5 s the hook\'s frame must stay finished (core 2); draw only what enters after it');
+    if (tr < .4 || tr > .7) WARN.push('vfx draw at ' + at + ' s: trace of ' + tr + ' s (core 4 asks 0.4-0.7 s)');
+    REG.forEach(function(r){ if (at < r.t1 && st > r.t0) WARN.push('vfx draw at ' + at + ' s overlaps the draw at ' + r.t0 + ' s: one draw at a time (core 4)'); });
+    var L = lines(el, o, col), pen = L[0];
+    // 1. trace: every line draws together (stroke-dashoffset), the brightest line carries the tip; the trace glows, then fades as the fill lands
+    L.forEach(function(x){ x.p.setAttribute('stroke-dasharray', x.L.toFixed(1) + ' ' + (x.L * 1.1 + 4).toFixed(1));   // the gap a little longer than the line, so no second dash shows at the start
+      var g = x.p.cloneNode(false); g.setAttribute('stroke-width', String(Math.max(5, 12 * U()))); g.setAttribute('stroke-opacity', '.22'); x.p.parentNode.insertBefore(g, x.p); x.glow = g; });
+    var tp = tip(pen.host, col);
+    PK.fx(el, function(t){ var k = EZ(P(t, t0, tr1)), a = t < t0 ? 0 : 1 - P(t, f1, f1 + .3);
+      L.forEach(function(x){ var d = (x.L * (1 - k)).toFixed(2); x.p.style.opacity = a.toFixed(3); x.p.setAttribute('stroke-dashoffset', d); x.glow.style.opacity = a.toFixed(3); x.glow.setAttribute('stroke-dashoffset', d); });
+      var ta = t < t0 || t > tr1 + .08 ? 0 : 1 - P(t, tr1, tr1 + .08); tp.style.opacity = ta.toFixed(3);
+      if (ta > 0) { var pt = { x: 0, y: 0 }; try { pt = pen.p.getPointAtLength(pen.L * Math.min(.999, k)); if (pen.m) pt = { x: pen.m.a * pt.x + pen.m.c * pt.y + pen.m.e, y: pen.m.b * pt.x + pen.m.d * pt.y + pen.m.f }; } catch (e) {} tp.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ' ' + pt.y.toFixed(2) + ')'); }
+      // 2. fill behind the pen from the key side, 4. settle with a bloom
+      var q = OUT3(P(t, f0, f1)), out = {}, set = P(t, f1, st);
+      if (t < t0 || q <= 0) return { o: 0 };   // nothing of the body before the fill starts (a 0.1 % clip read as a hairline)
+      if (q < 1) out.clip = clipFrom(from, Math.max(.001, q));
+      // lively, not placed (client 19 Dec 09:23 IST: "a bit more liveliness and better flow"): the body rises into its spot while it fills and lands
+      // on a damped spring (0.96 -> ~1.01 -> 1), so the draw flows into the hold instead of stopping dead; then it breathes (idle) while it stays
+      var rise = 1 - OUT3(P(t, f0, st)), ps = f1 - .15, x = cl((t - ps) / Math.max(.3, st - ps));
+      out.ty = 14 * U() * rise; out.s = (t < st ? 1 - .04 * Math.exp(-4 * x) * Math.cos(9 * x) * (1 - x * x) : 1) * (1 + idle(t)); if (t >= st) out.ty = -2 * U() * Math.sin(2 * Math.PI * (t - st) / 2.6) * cl((t - st) / .4) * IDLE;
+      if (t < st) out.bri = 1 + .12 * Math.sin(Math.PI * Math.min(1, P(t, f1 - .05, st)));
+      return out; });
+    function idle(t){ return IDLE && t > st ? .006 * Math.sin(2 * Math.PI * (t - st) / 2.6) * cl((t - st) / .4) : 0; }
+    // 3. specular sweep: a soft white band crossing the filled hero, clipped to its rounded box
+    if (sw && !(el instanceof HTMLElement)) sw = 0;   // an <svg> hero has no box to clip a band to: its trace and bloom carry it
+    if (sw) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var box = document.createElement('div'), band = document.createElement('div');
+      box.setAttribute('data-pv', 'sweep'); box.setAttribute('data-pl', 'path'); box.setAttribute('data-px', 'off');
+      box.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:6;opacity:0';
+      band.style.cssText = 'position:absolute;top:-20%;bottom:-20%;left:0;width:60%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 25%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 75%,rgba(255,255,255,0) 100%);mix-blend-mode:screen';
+      box.appendChild(band); el.appendChild(box);
+      PK.fx(box, function(t){ var k = P(t, s0, s1); return { o: k > 0 && k < 1 ? Math.sin(Math.PI * k) : 0 }; });
+      PK.fx(band, function(t){ var k = EZ(P(t, s0, s1)); return { tx: mix(-.7, 1.2, k) * (el.getBoundingClientRect().width || 0) }; }); }
+    // context stays visible, a little dimmer, while the hero draws
+    var ctx = o.context ? [].slice.call(o.context.length != null ? o.context : [o.context]) : (el.parentElement ? [].slice.call(el.parentElement.children).filter(function(e){ return e !== el && !/pk-cap|caption/.test(String(e.className || '')) && !e.getAttribute('data-pv'); }) : []);
+    ctx.forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, t0 - .15, t0 + .15)) * (1 - OUT3(P(t, f1, st))); return k > 0 ? { bri: mix(1, dim, k) } : null; }); });
+    // the edge belongs to the draw while it runs (scene light and kit sound's act light stand aside), then the world catches the new light
+    window.PEDGE = window.PEDGE || []; window.PEDGE.push({ el: el, t0: t0, t1: st });
+    if (typeof PX !== 'undefined' && PX.pulse) PX.pulse(+f1.toFixed(3), el);
+    var r = { kind: 'vfxdraw', id: idOf(el), t0: +t0.toFixed(3), trace1: +tr1.toFixed(3), fill1: +f1.toFixed(3), t1: +st.toFixed(3), lines: L.length }; REG.push(r);
+    return { t0: r.t0, trace1: r.trace1, fill1: r.fill1, t1: r.t1 }; }
+  // PV.drop(el, at, o) (client 19 Dec 09:23 IST: "drop in and draw both can be used with a bit more liveliness and better flow"): the lively drop-in
+  // for side pieces and quick arrivals, where a full draw would be too slow. It falls in from o.from ('top' default | 'bottom' | 'left' | 'right',
+  // o.dist 70 px at 1080) over o.d 0.34 s (ease-in, a slight tilt o.tilt 4 deg), lands with a 2-frame squash (1.06 x 0.92), springs back with one
+  // small overshoot and a short bloom, and the world answers: a scene-light wave from the contact (PX.pulse) and o.nudge (default its siblings)
+  // bump 3 px and settle, so the landing travels instead of stopping. Then it breathes like a drawn hero (o.idle false = still). -> { t0, hit, t1 }
+  function drop(el, at, o){ o = o || {}; var d = o.d == null ? .34 : o.d, hit = at + d, t1 = hit + .45, dist = (o.dist == null ? 70 : o.dist), tilt = o.tilt == null ? 4 : o.tilt, from = o.from || 'top', IDLE = o.idle === false ? 0 : 1;
+    var dx = from === 'left' ? -1 : from === 'right' ? 1 : 0, dy = from === 'top' ? -1 : from === 'bottom' ? 1 : 0, F = 1 / 30;
+    if (at < .3) WARN.push('vfx drop at ' + at + ' s: frame 0 stays finished (core 2): start drops after 0.3 s');
+    PK.fx(el, function(t){ if (t < at) return { o: 0 };
+      if (t < hit) { var k = P(t, at, hit), e = k * k; return { o: cl(k / .25), tx: dx * dist * U() * (1 - e), ty: dy * dist * U() * (1 - e), rz: tilt * (1 - e) * (dx || 1) }; }
+      var x = (t - hit) / (t1 - hit), sq = 1 - P(t, hit + 2 * F, hit + 5 * F), sp = SPR(x), out = { o: 1 };
+      if (t < hit + 5 * F) { out.sx = 1 + .06 * sq; out.sy = 1 - .08 * sq; out.origin = '50% 100%'; }
+      else if (t < t1) { out.s = 1 - .04 * (1 - sp); out.rz = -1.2 * Math.exp(-6 * x) * Math.sin(9 * x) * (dx || 1); }
+      if (t < t1) out.bri = 1 + .1 * Math.exp(-5 * x);
+      if (t >= t1 && IDLE) { var b = cl((t - t1) / .4), w = 2 * Math.PI * (t - t1) / 2.9; out.s = 1 + .005 * Math.sin(w) * b; out.ty = -1.5 * U() * Math.sin(w) * b; }
+      return out; });
+    var nb = o.nudge ? [].slice.call(o.nudge.length != null ? o.nudge : [o.nudge]) : (el.parentElement ? [].slice.call(el.parentElement.children).filter(function(e){ return e !== el && !/pk-cap|caption/.test(String(e.className || '')) && !e.getAttribute('data-pv'); }) : []);
+    nb.forEach(function(e){ PK.fx(e, function(t){ if (t < hit || t > hit + .5) return null; var x = (t - hit) / .5; return { ty: 3 * U() * Math.exp(-5 * x) * Math.sin(Math.PI * Math.min(1, x * 3)) }; }); });
+    window.PEDGE = window.PEDGE || []; window.PEDGE.push({ el: el, t0: at, t1: t1 });
+    if (typeof PX !== 'undefined' && PX.pulse) PX.pulse(+hit.toFixed(3), el);
+    var r = { kind: 'drop', id: idOf(el), t0: +at.toFixed(3), hit: +hit.toFixed(3), t1: +t1.toFixed(3) }; DROPS.push(r); return { t0: r.t0, hit: r.hit, t1: r.t1 }; }
+  var DROPS = [];
+  function problems(){ return WARN.slice(); }
+  function reset(){ WARN = []; REG = []; DROPS = []; }
+  function timeline(){ return REG.concat(DROPS).sort(function(a, b){ return a.t0 - b.t0; }); }
+  function cues(g){ g = g == null ? 1 : g; var out = []; REG.forEach(function(r){ out.push({ t: +(r.t0 + .02).toFixed(3), k: 'swish', d: +Math.max(.3, r.trace1 - r.t0).toFixed(3), g: +(.3 * g).toFixed(3) }, { t: r.fill1, k: 'spark', g: +(.5 * g).toFixed(3) }); });
+    DROPS.forEach(function(r){ out.push({ t: r.t0, k: 'move', d: +Math.max(.25, r.hit - r.t0).toFixed(3), g: +(.12 * g).toFixed(3) }, { t: +(r.hit - .02).toFixed(3), k: 'snap', g: +(.8 * g).toFixed(3) }); });
+    return out.sort(function(a, b){ return a.t - b.t; }); }
+  return { draw: draw, drop: drop, cues: cues, problems: problems, reset: reset, timeline: timeline };
+})();
+/*vfxdraw:end*/
 /*light:begin*/
 // ---- Scene light (PX), scripts/kit/light.js, 17 Dec 2026; design/kit-upgrades.md K1 ----
 // Client, 17 Dec: "colour combination, edge polishing, glow on the edges, defining the world, moving the world, effectively working even with the
@@ -2870,14 +3040,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
   var back = function(k){ var c = 1.70158 * 1.1; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
   var appear = function(k){ return cl(k / .25, 0, 1); };
-  var TEXT = "You scroll up too far, and the whole page reloads. And the message you were halfway through, gone. Now you're retyping every single word, all over again. That's Chrome's pull to refresh, grabbing your swipe. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays put.";
-  var MSG = 'Late! Save me a se', GW = ['Late!', 'Save', 'me', 'a', 'se'], RETYPE = 'Late! S';
-  var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#f08a6e', INK = '#f2efe6', BASEL = '120,136,220';
+  var TEXT = "Why did your page just reload? You scrolled up, and the message you were typing, gone. That's Chrome on Android, turning your swipe into pull to refresh. One line on the body stops it: overscroll behavior Y, contain. Now the swipe just stretches, and your message stays.";
+  var MSG = 'Late! Save me a se', GW = ['Late!', 'Save', 'me', 'a', 'se'], RETYPE = 'Late! Save me';
+  var CORAL = '240,138,110', MINTR = '95,214,173', MINT = '#5fd6ad', ALERT = '#f08a6e', INK = '#f2efe6', BASEL = '50,48,90';
   // the house look web-night-indigo as a K3 colour set (hero #2b3a6b family on ground #110e1d; 79-aspect, client Good 17 Dec)
-  var NIGHT = { id: 'web-night-indigo', from: 'house look web-night-indigo (79-aspect, client Good 17 Dec; Ref 42 still camera, glossy hero, warm light on the ground)', hue: 226,
-    ground: ['#0e0d13', '#0b0a10', '#060509'], lift: '#232848', hero: ['#33447a', '#1f2a52'], rim: '#c9d4ff', spec: '#f0f3ff', ink: '#22180f',
-    paper: '#f3e8d2', surface: ['#1b2140', '#131830'], accent: '#5fd6ad', text: '#ecede9', soft: '#8a8fb0', shadow: '#05040a' };
-  var WS = 1.12, st = $('st'), V, A = {}, DUR = 25.0, CW = 0, GX = [];
+  var NIGHT = { id: 'web-ink-vermilion', from: 'colour study 19 Dec, B ink + vermilion (client pick; Ref 42, Ref 43 dark)', hue: 36,
+    ground: ['#141524', '#0c0d17', '#06060b'], lift: '#2e2c52', hero: ['#4b4e67', '#34374e'], rim: '#c9c8de', spec: '#ffffff', ink: '#ffffff',
+    paper: '#f4f2ee', surface: ['#1f2030', '#181924'], accent: '#5fd3a0', text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
+  var WS = 1.12, st = $('st'), V, A = {}, DUR = 20.3, CW = 0, GX = [];
   var CX = 70, CY = 190, CWD = 400, CHT = 450;   // the card at rest (css px)
   function rnd(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function measure(){ var c = document.createElement('canvas').getContext('2d'); c.font = "600 24px 'Sora', sans-serif"; var x = 0; GX = [];
@@ -2887,18 +3057,18 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     measure();
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(NIGHT); PB.install(); PL.install();
-    PL.use('web', { ground: '#0e0c15', accent: MINT, text: INK });
-    S = [S[0] || .3, at('and', 2, 4.1), at('thats', 1, 9.6), at('one', 1, 13.0), at('now', 2, 17.6)];   // line starts by word ("message?" and "Gone." also end sentences)
+    PL.use('web', { ground: '#0c0d17', accent: MINT, text: INK });
+    S = [S[0] || .3, at('you', 1, 2.75), at('thats', 1, 6.42), at('one', 1, 10.8), at('now', 1, 15.7)];   // line starts by word ("message?" and "Gone." also end sentences)
     // ---- beats (storyboard v2; each on a voice word) ----
     A.flare = .45; A.rel = .5; A.blank0 = .9; A.blank1 = 1.3; A.reb = 1.32; A.reb1 = 1.75;
-    A.reloads = at('reloads', 1, S[1] - 1.3); A.out = A.reloads - .1; A.ul = A.reloads + .05; A.hookOut = Math.min(3.2, S[1] - .3);
-    A.half = at('message', 1, S[1] + .6) - .05; A.gone = at('gone', 1, S[1] + 1.7); A.peel = A.gone - .05; A.type = Math.max(A.gone + .95, at('retyping', 1, A.gone + .8) - .05);
-    A.ulOut = S[2] - .8;
-    A.dot2 = S[2] + .05; A.chip = at('pull', 1, S[2] + .9) - .05; A.grab = at('grabbing', 1, S[2] + 2.1) - .05; A.rel2 = Math.max(A.grab + .7, at('swipe', 1, S[2] + 2.7) + .25); A.chipOut = S[3] - 1.0;
-    A.code = S[3] - .1; A.ty = [A.code - .15]; A.ty.push(Math.max(A.ty[0] + .9, at('overscroll', 1, S[3] + 1.6) - .15)); A.ty.push(A.ty[0] + .3);   // body { and } land with the card; the fix line is typed into the gap on the word
+    A.reloads = at('reload', 1, S[1] - 1.3); A.out = A.reloads - .1; A.ul = A.reloads + .05; A.hookOut = Math.min(3.2, S[1] - .3);
+    A.half = at('message', 1, S[1] + .6) - .05; A.gone = at('gone', 1, S[1] + 1.7); A.peel = A.gone - .05; A.type = A.gone + .55; A.rt = .12;   // 19 Dec: no 'retyping' line any more; the retype runs fast inside the field shot
+    A.ulOut = S[2] - .3;
+    A.dot2 = S[2] + .5; A.chip = at('pull', 1, S[2] + 2.6) - .05; A.grab = at('turning', 1, S[2] + 1.6) - .05; A.rel2 = Math.max(A.grab + .7, at('swipe', 1, S[2] + 2.1) + .25); A.chipOut = S[3] - .6;
+    A.code = S[3] - .1; A.ty = [A.code - .15]; A.ty.push(A.ty[0] + .9);   // 19 Dec critic d7: type the fix line early, the code shot was an empty body { } for 2 s A.ty.push(A.ty[0] + .3);   // body { and } land with the card; the fix line is typed into the gap on the word
     A.bodyAt = A.ty[0] + .3; A.cont = Math.max(A.ty[1] + .7, at('contain', 1, S[3] + 3.4) - .2); A.land = A.cont + .5; A.lip1 = A.land + .5;
-    A.rw = Math.max(A.lip1 + .3, S[4] - .25); A.sw = Math.max(A.rw + .5, at('swipe', 2, S[4] + 1.0) - .3); A.bump = A.sw + .45; A.rel3 = Math.max(A.bump + .25, at('stretches', 1, A.sw + .9) + .1);
-    A.stay = at('stays', 1, A.rel3 + 1.0); A.send = Math.min(DUR - 1.05, A.stay + 1.0); A.dim = S[4] - .3;
+    A.rw = Math.max(A.lip1 + .3, S[4] - .25); A.sw = Math.max(A.rw + .5, at('swipe', 2, S[4] + 1.0) - .3); A.bump = A.sw + .45; A.rel3 = Math.max(A.bump + .5, at('and', 2, A.sw + 1.3) - .1);
+    A.stay = at('stays', 1, A.rel3 + 1.0); A.send = Math.min(DUR - 1.05, A.stay + .6); A.dim = S[4] - .3;
     window.COVER = .45;
     // ---- colour story: coral light while the page breaks, the indigo base light, mint once the lip is on ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
@@ -2929,9 +3099,13 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'the pull reloads the page and empties the message'], [A.hookOut, S[3] - .1, 'the lost words, then the browser grabs the swipe'], [S[3] - .1, DUR, 'one line seals the top edge; the swipe only stretches; sent']],
       steps: [[0, A.reb1], [A.reb1, A.peel], [A.peel, S[2]], [S[2], A.code], [A.code, A.land], [A.land, A.rw], [A.rw, A.send], [A.send, DUR, 'rest']],
       moves: [[0, .9, 'the pull and the spring back'], [A.blank0, A.reb1, 'the reload'], [A.peel, A.peel + .9, 'the lost words stream away'], [A.code - .75, A.code + .15, 'the page lifts and the code card rises'], [A.cont, A.lip1, 'contain rides to the edge and draws the lip'], [A.rw, A.rw + .45, 'the rewind'], [A.sw, A.rel3 + .5, 'the stretch and spring back'], [A.send, A.send + .6, 'the message is sent']] };
-    ['st:ground', 'card:hero', 'code:surface', 'glow:lift', 'pool:lift'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
+    ['st:ground', 'card:hero', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('card'));
+    // 19 Dec (client: "drop in and draw both, with a bit more liveliness and better flow"): kit PV draw for the sent message, drops for the readout
+    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('lost'), A.gone + .05, { from: 'top', nudge: [] }); PV.drop($('lost0'), A.stay - .1, { from: 'top', nudge: [] });
+      PV.draw($('sent'), A.send, { trace: .5, from: 'right' }); }
     PK.publish(); window.__A = A;
+    if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
   }
 
@@ -2944,12 +3118,12 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   function pullAt(t){   // how far the page content is pulled down (css px)
     var p = 0;
     if (t < A.blank0) p = t < A.rel ? mix(70, 82, out(P(t, 0, A.rel))) : 82 * spring(t, A.rel, 1) * (1 - P(t, A.rel, A.rel + .45));
-    var d3 = io(P(t, A.sw, A.sw + .6)) * 80; if (t >= A.sw && t < A.rel3) p = d3 - 6 * jolt(t, A.bump); else if (t >= A.rel3) p = 80 * spring(t, A.rel3, 1) * (1 - P(t, A.rel3, A.rel3 + .7));
+    var d3 = io(P(t, A.sw, A.sw + .6)) * 190; if (t >= A.sw && t < A.rel3) p = d3 - 6 * jolt(t, A.bump); else if (t >= A.rel3) { var rq = P(t, A.rel3, A.rel3 + .55); p = 190 * (1 - io(rq)) - 7 * Math.sin(Math.PI * P(t, A.rel3 + .4, A.rel3 + .85)); }
     return p; }
   function msgAt(t){   // the composer text and the caret position
     if (t < A.blank0 + .05) return MSG;
     if (t < A.type) return '';
-    if (t < A.rw) { var n = Math.min(RETYPE.length, Math.floor((t - A.type) / .07) + 1); return RETYPE.slice(0, n); }
+    if (t < A.rw) { var n = Math.min(RETYPE.length, Math.floor((t - A.type) / A.rt) + 1); return RETYPE.slice(0, n); }
     if (t < A.rw + .55) { var n2 = RETYPE.length + Math.max(0, Math.floor((t - A.rw - .05) / .03)); return MSG.slice(0, Math.min(MSG.length, n2)); }
     if (t < A.send + .05) return MSG;
     return ''; }
@@ -2958,11 +3132,31 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var g0 = [240, 138, 110], g1 = BASEL.split(',').map(Number), g2 = MINTR.split(',').map(Number), k1 = P(t, A.reloads, A.reloads + 1.2), k2 = P(t, A.land - .1, A.land + .4);
     var gl = g0.map(function(v, j){ var a = v + (g1[j] - v) * k1; return Math.round(a + (g2[j] - a) * k2); }), warm = .032 + .008 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 50% 42%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.03) 30%,rgba(14,12,24,0) 60%)';
-    $('pool').style.background = 'radial-gradient(closest-side,rgba(226,168,118,' + (.2 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',.05) 55%,rgba(' + gl + ',0))';   // the house look's warm light on the ground under the page
+    $('pool').style.background = 'radial-gradient(closest-side,rgba(240,96,58,' + (.2 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(76,70,140,.16) 55%,rgba(' + gl + ',0))';   // the house look's warm light on the ground under the page
     // 1. the card: idle drift; lifts 18 px while the code card is up
-    var lk = io(P(t, A.code - .75, A.code - .15)), lift = -95 * lk, dx = 1.2 * Math.sin(t * .7), dy = 1.5 * Math.sin(t * .9) + lift, cd = $('card');
-    var pull = pullAt(t), stretch = 1 + Math.max(0, pull) / 1400;
-    cd.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (.8 * Math.sin(t * .8)).toFixed(2) + 'deg) scaleY(' + stretch.toFixed(4) + ')';
+    A.kf = io(P(t, A.half - .35, A.half + .35)) * (1 - io(P(t, A.ulOut + .15, A.ulOut + .75)));   // shot 2 weight (the message field is the hero)
+    A.k2 = io(P(t, A.code - .35, A.code + .35)) * (1 - io(P(t, A.cont + .1, A.cont + .65)));   // shot 3 weight (the code card is the hero)
+    var lk = io(P(t, A.code - .75, A.code - .15)) * (1 - io(P(t, A.rw - .05, A.rw + .9))), lift = -95 * lk - 70 * (A.k2 || 0), dx = 1.2 * Math.sin(t * .7), dy = 1.0 * Math.sin(t * .9) + lift, cd = $('card');
+    $('cshad').style.opacity = (1 - lk).toFixed(3);
+    // the camera (client 18 Dec 23:43 IST: "staring at one object"): into the message field on the loss, up to the top edge on the grab, back for the lift, a little wider for the fix
+    var V0 = [1, 270, 480, 270, 480], VF = [1.18, 270, 640, 270, 580], VT = [1.08, 270, 208, 270, 158], VW = [1.0, 270, 440, 270, 470];
+    var CK = [[0, V0], [A.rw - .05, V0], [A.rw + 1.3, VW], [DUR, VW]];   // still camera (Ref 42); the shots change by hand-overs into the hero spot, the camera only widens for the fix
+    var cv = V0; for (var ci = 0; ci < CK.length - 1; ci++) { if (t >= CK[ci][0] && t <= CK[ci + 1][0]) { var ck2 = io(P(t, CK[ci][0], CK[ci + 1][0])); cv = CK[ci][1].map(function(v, j){ return mix(v, CK[ci + 1][1][j], ck2); }); break; } }
+    if (t > CK[CK.length - 1][0]) cv = VW;
+    cv = [cv[0] * (1 - .06 * A.kf), cv[1], mix(cv[2], 300, A.kf), cv[3], mix(cv[4], 250, A.kf)];   // the page steps back and up while the field is the hero
+    var kp = io(P(t, A.ulOut + .5, A.ulOut + 1.2)) * (1 - io(P(t, A.code - .85, A.code + .05))), VP = [1.4, 270, 300, 270, 380];   // shot: close on the top of the page, where Chrome grabs the swipe
+    if (kp > .001) cv = cv.map(function(v, j){ return mix(v, VP[j], kp); });
+    var mX = function(f){ return ((cv[1] + (f * 540 - cv[3]) / cv[0]) / 5.4).toFixed(1) + '%'; }, mY = function(f){ return ((cv[2] + (f * 960 - cv[4]) / cv[0]) / 9.6).toFixed(1) + '%'; };   // the mask sits in the camera's own space: map screen fractions into it
+    var cmk = kp > .001 ? 'linear-gradient(90deg,transparent ' + mX(.04 * kp) + ',#000 ' + mX(.15 * kp) + ',#000 ' + mX(1 - .15 * kp) + ',transparent ' + mX(1 - .04 * kp) + '),linear-gradient(180deg,#000 ' + mY(1 - .34 * kp) + ',transparent ' + mY(1 - .24 * kp) + ')' : '';
+    $('cam').style.webkitMaskImage = cmk; $('cam').style.maskImage = cmk; $('cam').style.webkitMaskComposite = kp > .001 ? 'source-in' : ''; $('cam').style.maskComposite = kp > .001 ? 'intersect' : '';
+    $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
+    // the other chats behind the page: they jolt with the reload, rise with the page, and catch the mint edge once contain holds
+    var jl = P(t, A.blank0 - .1, A.reb1 + .5), jolt1 = Math.sin(jl * Math.PI * 3) * 7 * (1 - jl) * (jl > 0 ? 1 : 0), mk = io(P(t, A.lip1, A.lip1 + .6));
+    var fan = 0;   // (19 Dec critic d5: the fanned stack read as doubled outlines)
+    [['bk1', 1, .8, -1], ['bk2', 1.7, .6, 1]].forEach(function(b){ var e = $(b[0]); e.style.transform = 'translate(' + (dx * b[2] + b[3] * 50 * fan).toFixed(1) + 'px,' + (dy * .9 + jolt1 * b[1] - 12 * fan).toFixed(1) + 'px) rotate(' + (b[3] * 5 * fan).toFixed(2) + 'deg)';
+      e.style.boxShadow = 'inset 0 ' + (1 + 1.5 * mk).toFixed(1) + 'px 0 rgba(' + (mk > .01 ? MINTR + ',' + (.16 + .5 * mk / b[1]).toFixed(3) : '220,228,255,.16') + '),0 18px 36px rgba(0,0,0,.5)'; });   // the contact shadow under the page's base (the code card carries its own once the page lifts)
+    var pull = pullAt(t), stretch = 1 + Math.max(0, pull) / 620;
+    cd.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (.4 * Math.sin(t * .8)).toFixed(2) + 'deg) scaleY(' + stretch.toFixed(4) + ')';
     cd.style.transformOrigin = '50% 0';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     $('inner').style.transform = 'translateY(' + pull.toFixed(1) + 'px)';
@@ -2974,7 +3168,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       e.style.transform = 'translateY(' + (t >= A.reb && r < 1 ? 10 * (1 - out(r)) : 1.2 * Math.sin(t * 1.6 + i)).toFixed(1) + 'px) scale(' + (t >= A.reb && r < 1 ? mix(.9, 1, back(r)) : 1).toFixed(3) + ')'; });
     // 3. the composer: text, caret, coral underline on the empty field, the coral flash on "Gone", the mint glow on "stays put"
     var m = msgAt(t), ct = $('ctext'); if (ct.textContent !== m) ct.textContent = m;
-    var cwid = m ? (m === MSG ? CW : ct.getBoundingClientRect().width - (/ $/.test(m) ? 6 : 0)) : 0, blink = (Math.floor(t * 2.2) % 2 === 0) || (t > A.type && t < A.type + .6) ? 1 : 0;
+    var cwid = m ? (m === MSG ? CW : ct.offsetWidth - (/ $/.test(m) ? 6 : 0)) : 0, blink = (Math.floor(t * 2.2) % 2 === 0) || (t > A.type && t < A.type + .6) ? 1 : 0;
     $('caret').style.left = (22 + cwid + 2).toFixed(1) + 'px'; $('caret').style.opacity = (t > A.blank0 && t < A.reb1 ? 0 : blink).toFixed(0);
     var uk = P(t, A.ul, A.ul + .3) * (1 - P(t, A.ulOut, A.ulOut + .3)); $('uline').style.opacity = uk.toFixed(3); $('uline').style.transform = 'scaleX(' + Math.max(.001, out(P(t, A.ul, A.ul + .3))).toFixed(3) + ')';
     var fl = pop(t, A.gone) * 1, gk = P(t, A.stay - .1, A.stay + .2) * (1 - P(t, A.send - .1, A.send + .1));
@@ -2983,23 +3177,22 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       (gk > .01 ? ',0 0 0 3px rgba(' + MINTR + ',' + (.8 * gk).toFixed(3) + '),0 0 30px rgba(' + MINTR + ',' + ((.5 + .08 * Math.sin(t * 4)) * gk).toFixed(3) + ')' : '');
     var sp = pop(t, A.send); $('send').style.transform = 'scale(' + (1 - .12 * sp + .04 * Math.sin(t * 2)).toFixed(3) + ')';
     // the sent bubble: flies up from the field into the chat
-    var sk = P(t, A.send, A.send + .5), se = $('sent'); se.style.visibility = sk > 0 ? 'visible' : 'hidden'; se.style.opacity = appear(sk).toFixed(3);
-    se.style.transform = 'translateY(' + mix(76, 0, back(sk)).toFixed(1) + 'px) scale(' + mix(.8, 1, out(sk)).toFixed(3) + ')'; se.style.transformOrigin = '100% 100%';
+    $('sent').style.visibility = t >= A.send ? 'visible' : 'hidden';   // 19 Dec: the sent bubble is drawn on by the kit (PV.draw), the fix landing as a VFX shot
     // 4. the refresh puck: drops in with the pull, spins, reloads; peeks and grabs the second swipe; pushed out by the lip; bumps the lip later
     var py = -40, fill = 0, spin = 0, pa = 0, hot = 0;
-    if (t < A.out + .4) { py = t < A.rel ? mix(52, 88, out(P(t, 0, .45))) : 88 - 6 * Math.sin(Math.min(1, (t - A.rel) * 3) * Math.PI) * 0; fill = t < A.rel ? mix(.62, 1, out(P(t, 0, .45))) : 1;
+    if (t < A.out + .4) { py = t < A.rel ? mix(84, 100, out(P(t, 0, .45))) : 100 - 6 * Math.sin(Math.min(1, (t - A.rel) * 3) * Math.PI) * 0; fill = t < A.rel ? mix(.62, 1, out(P(t, 0, .45))) : 1;
       spin = t >= A.rel ? (t - A.rel) * 540 * (1 - .7 * P(t, A.reb1, A.reb1 + .5)) : 0; pa = 1 - P(t, A.out, A.out + .35); py -= 110 * io(P(t, A.out, A.out + .35)); hot = pop(t, A.flare) + (t > A.flare && t < A.reb1 ? .35 : 0); }
     else if (t >= A.dot2 && t < A.lip1 + .2) { var d2 = io(P(t, A.dot2, A.dot2 + .7)), rt = io(P(t, A.rel2, A.rel2 + .3)), po = io(P(t, A.land - .05, A.land + .3));
-      py = mix(-10, 34, d2) - 66 * rt + 6 * jolt(t, A.grab) - 60 * po + (t > A.rel2 + .3 && t < A.land ? 2 * Math.sin(t * 3) : 0); fill = .55 * d2 * (1 - .4 * rt); pa = appear(P(t, A.dot2, A.dot2 + .4)) * (1 - po); hot = .6 * pop(t, A.grab) + .2 * d2; }
-    else if (t >= A.sw && t < A.bump + .8) { var d3 = io(P(t, A.sw, A.bump)); py = mix(-80, -29, d3) - 60 * io(P(t, A.bump + .25, A.bump + .6)); A.flat = pop(t, A.bump) * .15 * (1 - P(t, A.bump + .2, A.bump + .25)); py += 29 * A.flat; fill = .4 * d3; pa = appear(P(t, A.sw, A.sw + .3)) * (1 - P(t, A.bump + .3, A.bump + .65)); }
+      py = mix(-10, 78, d2) - 110 * rt + 6 * jolt(t, A.grab) - 60 * po + (t > A.rel2 + .3 && t < A.land ? 2 * Math.sin(t * 3) : 0); fill = .55 * d2 * (1 - .4 * rt); pa = appear(P(t, A.dot2, A.dot2 + .4)) * (1 - po); hot = .6 * pop(t, A.grab) + .2 * d2; }
+    else if (t >= A.sw && t < A.bump + .8) { var d3 = io(P(t, A.sw, A.bump)); py = mix(-80, -21, d3) - 60 * io(P(t, A.bump + .25, A.bump + .6)); A.flat = pop(t, A.bump) * .15 * (1 - P(t, A.bump + .15, A.bump + .2)); py += 29 * A.flat; fill = .4 * d3; pa = appear(P(t, A.sw, A.sw + .3)) * (1 - P(t, A.bump + .3, A.bump + .65)); }
     if (!(t >= A.sw && t < A.bump + .8)) A.flat = 0; var pk = $('puck'), ptop = CY + dy - 6 + py; pk.style.visibility = pa > .01 ? 'visible' : 'hidden'; pk.style.opacity = pa.toFixed(3);
     pk.style.transform = 'translate(' + (270 - 29 + dx).toFixed(1) + 'px,' + (ptop - 29).toFixed(1) + 'px) scale(' + (mix(.7, 1, cl((py + 10) / 40, 0, 1)) + .12 * pop(t, A.flare)).toFixed(3) + ') scaleY(' + (1 - (A.flat || 0)).toFixed(3) + ') rotate(' + (spin + 200 * fill).toFixed(1) + 'deg)';
     pk.style.boxShadow = 'inset 0 1px 0 #fff,0 10px 20px rgba(0,0,0,.45)' + (hot > .01 ? ',0 0 0 ' + (3 + 3 * hot).toFixed(1) + 'px rgba(' + CORAL + ',' + (.7 * Math.min(1, hot)).toFixed(3) + '),0 0 28px rgba(' + CORAL + ',' + (.55 * Math.min(1, hot)).toFixed(3) + ')' : '');
-    var arcC = hot > .2 || (t < A.out) ? '#d8674c' : '#4a5c98'; $('parc').setAttribute('stroke', arcC); $('phead').setAttribute('fill', arcC);
+    var arcC = hot > .2 || (t < A.out) ? '#d8674c' : '#5a4a34'; $('parc').setAttribute('stroke', arcC); $('phead').setAttribute('fill', arcC);
     $('parc').setAttribute('stroke-dasharray', (fill * 58).toFixed(1) + ' 100'); $('phead').style.opacity = fill > .9 ? 1 : 0;
     A.pk = { x: 270 + dx, y: ptop, a: pa };
     // 5. the thumb dot and its trail (three swipes: the fault, the grab, the stretch)
-    var D = [[-.6, .5, .5, 300, 404], [A.dot2, A.dot2 + .7, A.rel2, 262, 334], [A.sw, A.sw + .6, A.rel3, 262, 344]], cur = null, curD = null;
+    var D = [[-.6, .5, .5, 340, 430], [A.dot2, A.dot2 + .7, A.rel2, 304, 376], [A.sw, A.sw + .6, A.rel3, 262, 344]], cur = null, curD = null;
     D.forEach(function(d){ var g = drag(t, d); if (g.on > 0 || (t >= d[0] - .15 && t < d[2] + .22)) { cur = g; curD = d; } });
     var dt = $('dot'); if (cur && cur.on > .01) { var dxx = 300 + dx; dt.style.visibility = 'visible'; dt.style.opacity = cur.on.toFixed(3);
         dt.style.transform = 'translate(' + (dxx - 15).toFixed(1) + 'px,' + (cur.y + dy - 15).toFixed(1) + 'px) scale(' + (1 + .12 * cur.lift).toFixed(3) + ')';
@@ -3015,7 +3208,23 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var x0 = fx0 + GX[i], y0 = fy0 + dy, x1 = 236 + 14 * i, y1 = CY + dy + (last ? 40 : 6), e2 = last ? out(k) : io(k), bow = -60 * Math.sin(Math.PI * e2) * (i % 2 ? 1 : -1);
       var x = mix(x0, x1, e2) + bow * .4, y = mix(y0, y1, e2) - 4 * Math.sin(Math.PI * P(t, t0 - .1, t0 + .05));
       e.style.opacity = ((.38 + .5 * k) * appear(sh) * (1 - gone)).toFixed(3); e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + mix(1, .8, e2).toFixed(3) + ') rotate(' + (8 * Math.sin(Math.PI * e2) * (i % 2 ? 1 : -1)).toFixed(1) + 'deg)'; });
+    // 6b. shot 2 (client 18 Dec: "staring at one object"): the message field lifts out of the page and becomes the hero, big; the lost words peel off it big; the retype reacts; then it hands back into the page
+    var kf = A.kf, bF = $('bigF');
+    if (kf > .005) { var fr = $('field').getBoundingClientRect(), sc = mix(fr.width / 480, 1, kf), bx = mix(fr.left, 30, kf), by = mix(fr.top, 588, kf), li = Math.floor((t - A.type) / A.rt), lp = t > A.type && t < A.type + A.rt * RETYPE.length + .2 ? pop(t, A.type + A.rt * li) : 0;
+      bF.style.visibility = 'visible'; bF.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')'; $('bfF').style.transform = 'scale(' + (1 + .012 * lp).toFixed(4) + ')';
+      var bt = $('bfT'); if (bt.textContent !== m) bt.textContent = m; $('bfC').style.left = (36 + (m ? bt.offsetWidth : 0) + 2).toFixed(1) + 'px'; $('bfC').style.opacity = t < A.peel + .5 ? '0' : $('caret').style.opacity;
+      $('bfU').style.opacity = $('uline').style.opacity || '1'; $('bfU').style.transform = $('uline').style.transform; $('bfU').style.visibility = getComputedStyle($('uline')).visibility; $('bfU').style.boxShadow = lp > .01 ? '0 0 ' + (10 * lp).toFixed(1) + 'px rgba(' + CORAL + ',.8)' : '';
+      $('comp').style.visibility = 'hidden'; GW.forEach(function(w, i){ $('gw' + i).style.visibility = 'hidden'; }); }
+    else { bF.style.visibility = 'hidden'; $('comp').style.visibility = ''; $('gws').style.opacity = ''; }
+    var bh = $('bgw'); if (!bh.children.length) GW.forEach(function(w, i){ var e = document.createElement('div'); e.className = 'a'; e.id = 'bg' + i; e.textContent = w; e.style.cssText += 'font-size:40px;font-weight:700;line-height:48px;color:#f6a08a;white-space:pre;text-shadow:0 0 18px rgba(240,138,110,.5)'; bh.appendChild(e); });
+    GW.forEach(function(w, i){ var e = $('bg' + i), t0 = A.peel + .07 * i, k = P(t, t0, t0 + .9), sh = P(t, A.half + .1 * i, A.half + .1 * i + .25), on = kf > .3 && sh > 0 && k < 1; e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+      var e2 = out(k), x = 30 + 36 + GX[i] * 40 / 24 + (i - 2) * 26 * e2, y = 588 + 28 - (190 + 40 * i) * e2;
+      e.style.opacity = (Math.min(1, kf) * (k > 0 ? (1 - P(k, .55, 1)) : .55 * appear(sh))).toFixed(3); e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (10 * e2 * (i % 2 ? 1 : -1)).toFixed(1) + 'deg)'; });
     // 7. hook and the turn chip
+    // the readout (19 Dec, number-wiggle mould): the fault as a number, then 0 once contain holds
+    var lw = $('lostw'), lin = io(P(t, A.gone + .05, A.gone + .4)) * (1 - io(P(t, A.ulOut + .15, A.ulOut + .45))), lmid = io(P(t, A.code + .2, A.code + .6)) * (1 - io(P(t, A.cont - .3, A.cont))), lend = io(P(t, A.stay - .1, A.stay + .3)), lo = Math.max(lin, lmid, lend);
+    lw.style.opacity = lo.toFixed(3); lw.style.transform = 'translateY(' + (8 * (1 - lo) + (lmid > 0 ? 494 : 0)).toFixed(1) + 'px) scale(' + (.94 + .06 * lo).toFixed(3) + ')';
+    $('lost').style.display = lend > 0 ? 'none' : 'inline-block'; $('lost0').style.display = lend > 0 ? 'inline-block' : 'none';
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
     var ck = P(t, A.chip, A.chip + .4), co = P(t, A.chipOut, A.chipOut + .3), ch = $('chip'), cx0 = A.pk.x, cy0 = Math.max(A.pk.y, CY + dy);
     ch.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden'; ch.style.opacity = (appear(ck) * (1 - co)).toFixed(3);
@@ -3024,8 +3233,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // 8. the code card rises out of the page's bottom edge; lines type on their words; it dims in place for the payoff
     var kk = P(t, A.code - .55, A.code + .15), cdd = io(P(t, A.dim, A.dim + .4)), cc = $('code');
     cc.style.visibility = kk > 0 ? 'visible' : 'hidden';
-    cc.style.transform = 'translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
-    cc.style.opacity = (io(cl(kk / .7, 0, 1)) * (1 - .12 * cdd)).toFixed(3); cc.style.filter = cdd > .01 ? 'brightness(' + (1 - .15 * cdd).toFixed(3) + ')' : '';
+    var k2 = A.k2;   // shot 3: the code card becomes the hero (page dimmed behind), then hands back before contain flies
+    cc.style.transform = 'translateY(' + (0 * k2).toFixed(1) + 'px) scale(' + mix(1, 1.15, k2).toFixed(4) + ') translateY(' + (mix(-50, 0, out(kk)) + 1.2 * Math.sin(t * 1.1)).toFixed(1) + 'px) scaleY(' + mix(.55, 1, Math.min(1.04, back(kk))).toFixed(3) + ')';
+    $('dimv').style.opacity = Math.max(.5 * kf, .94 * k2).toFixed(3);
+    cc.style.filter = k2 > .005 ? 'brightness(' + (1 + .45 * k2).toFixed(3) + ')' : (cdd > .01 ? 'brightness(' + (1 - .15 * cdd).toFixed(3) + ')' : '');
+    cc.style.opacity = (io(cl(kk / .7, 0, 1)) * (1 - .12 * cdd) * (1 - .85 * cl(pullAt(t) / 120, 0, 1)) * (1 - io(P(t, A.lip1 + .2, A.lip1 + .8)))).toFixed(3);   // the stretched page slides over the card: let it fade under
     A.ty.forEach(function(v, i){ var k = P(t, v, v + (i === 1 ? .6 : .25)), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.clipPath = 'inset(-4px ' + (100 - 100 * out(k)).toFixed(1) + '% -4px 0)'; });
     $('ctc').style.opacity = t >= A.cont && t < A.land + .3 ? .3 : 1;
     // 9. the mint lip on the page's top edge: drawn on from the middle like a VFX light pen, then it holds the edge
@@ -3036,7 +3248,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     draw(t, dx, dy);
   }
   // ===================== the light layer (canvas, 2x) =====================
-  function draw(t, dx, dy){ var c = $('fx'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(2 * WS, 0, 0, 2 * WS, 2 * 270 * (1 - WS), 2 * (380 * (1 - WS) + 50));   // the world's scale
+  function draw(t, dx, dy){ var c = $('fx'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(2 * WS, 0, 0, 2 * WS, 2 * 270 * (1 - WS), 2 * (380 * (1 - WS) + 40));   // the world's scale
     // the reload scan line (top to bottom over the blank page)
     var sk = P(t, A.blank1, A.blank1 + .3); if (sk > 0 && sk < 1){ var yy = CY + dy + CHT * sk; var g = x.createLinearGradient(0, yy - 20, 0, yy + 4); g.addColorStop(0, 'rgba(240,138,110,0)'); g.addColorStop(1, 'rgba(240,138,110,.55)'); x.fillStyle = g; x.fillRect(CX + dx, yy - 20, CWD, 24); }
     // the browser grabs the swipe: a coral hook line from the puck to the thumb, the trail bends toward it
@@ -3051,7 +3263,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var sw = P(t, A.lip1, A.lip1 + .5); if (sw > 0 && sw < 1){ var px2 = 70 + dx + 400 * io(sw); var g2 = x.createLinearGradient(px2 - 50, 0, px2 + 50, 0); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(.5, 'rgba(255,255,255,.75)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(px2 - 50, yy - 6, 100, 12); } }
     // the bump: a mint ripple runs along the lip both ways; the stretch: a soft mint glow under the lip
     var rp = P(t, A.bump, A.bump + .25); if (rp > 0 && rp < 1 && A.lipP){ [-1, 1].forEach(function(sg){ var px = 270 + A.lipP.dx + sg * 200 * out(rp), g = x.createRadialGradient(px, A.lipP.y, 0, px, A.lipP.y, 22); g.addColorStop(0, 'rgba(230,255,246,' + (.9 * (1 - rp)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + MINTR + ',0)'); x.fillStyle = g; x.beginPath(); x.arc(px, A.lipP.y, 22, 0, 7); x.fill(); }); }
-    var sg2 = t >= A.sw ? Math.max(0, pullAt(t)) / 80 : 0; if (sg2 > .01){ var yy2 = CY + dy, g4 = x.createLinearGradient(0, yy2, 0, yy2 + 90 * sg2); g4.addColorStop(0, 'rgba(' + MINTR + ',' + (.4 * sg2).toFixed(3) + ')'); g4.addColorStop(1, 'rgba(' + MINTR + ',0)'); x.fillStyle = g4; x.fillRect(CX + dx + 6, yy2, CWD - 12, 90 * sg2); }
+    var sg2 = t >= A.sw ? Math.min(1, Math.max(0, pullAt(t)) / 130) * .8 : 0;   // 19 Dec critic d7: a thin mint band under the lip, not a slab if (sg2 > .01){ var yy2 = CY + dy, g4 = x.createLinearGradient(0, yy2, 0, yy2 + 90 * sg2); g4.addColorStop(0, 'rgba(' + MINTR + ',' + (.4 * sg2).toFixed(3) + ')'); g4.addColorStop(1, 'rgba(' + MINTR + ',0)'); x.fillStyle = g4; x.fillRect(CX + dx + 6, yy2, CWD - 12, 90 * sg2); }
     // the rewind: a mint scan line runs up the page (the same moment again, now with the fix)
     var rk = P(t, A.rw, A.rw + .42); if (rk > 0 && rk < 1){ var y2 = CY + dy + CHT * (1 - io(rk)); var g3 = x.createLinearGradient(0, y2 - 4, 0, y2 + 22); g3.addColorStop(0, 'rgba(' + MINTR + ',.6)'); g3.addColorStop(1, 'rgba(' + MINTR + ',0)'); x.fillStyle = g3; x.fillRect(CX + dx, y2 - 4, CWD, 26); }
     // small bursts on the fault and on the lip

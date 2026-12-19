@@ -6544,15 +6544,15 @@
   "postOn": "2026-12-19",
   "postAt": "14:00",
   "hidden": true,
-  "caption": "Page reloads when you scroll up on your phone? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
+  "caption": "Why does your page reload when you scroll up? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
   "aiLabel": false,
   "about": "Chrome on Android's pull to refresh reloads a page when you swipe down at the top; body { overscroll-behavior-y: contain; } stops it so a half-typed message is not lost",
-  "concept": "Ref 42 grammar, house look web-night-indigo: a web chat page pulled down reloads and eats a half-typed message; contain rides to the top edge and draws a mint lip; the swipe only stretches; the message is sent",
+  "concept": "Number-wiggle mould (client 19 Dec), house look web-onyx-amber: a web chat page pulled down reloads and eats a half-typed message (5 words lost); contain rides to the top edge and draws a mint lip; the swipe only stretches; 0 words lost; sent",
   "cover": {
    "accent": 1,
    "lines": [
-    "You scrolled up.",
-    "It reloaded."
+    "Why did your page",
+    "just reload?"
    ],
    "t": 0.45
   },
@@ -6576,8 +6576,8 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a web chat page that reloads under a pull-down and loses the typed message, then only stretches",
-   "hookType": "claim",
-   "lengthS": 25.0,
+   "hookType": "question",
+   "lengthS": 20.3,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,

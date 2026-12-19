@@ -1076,7 +1076,8 @@ def calm_check(G, fps, mp4, qa):
     # qa.calm_open (14 Dec 2026, client picked "the reel itself becomes the broken carousel" for 76): a declared full-frame OPENING act (the whole screen is the
     # demo for its first second or so) is left out of CALM, at most 1.8 s from frame 0. "Too wiggly" was drift and shake on held frames, never one deliberate move.
     co = min(1.8, float(qa.get('calm_open') or 0)); lag = max(1, int(round(.2 * fps)))
-    if co > 0 and len(e): e = e[max(0, int(np.ceil(co * fps)) - lag):]
+    off = max(0, int(np.ceil(co * fps)) - lag) if co > 0 else 0   # frames cut from the front: the calm_moves windows below are real times, so they shift by this
+    if co > 0 and len(e): e = e[off:]
     # qa.calm_loop: the last <= 0.8 s, when a declared LOOP hands the frame back to the opening (the same reel, 14 Dec 2026)
     cl_ = min(.8, float(qa.get('calm_loop') or 0))
     if cl_ > 0 and len(e) > int(cl_ * fps): e = e[:len(e) - int(np.ceil(cl_ * fps))]
@@ -1085,7 +1086,7 @@ def calm_check(G, fps, mp4, qa):
     mv = [m for m in (qa.get('calm_moves') or []) if isinstance(m, list) and len(m) == 2 and 0 < m[1] - m[0] <= 1.4][:4]
     if mv and len(e):
         keep = np.ones(len(e), bool)
-        for a, b in mv: keep[max(0, int(a * fps) - lag):int(np.ceil(b * fps)) + 1] = False
+        for a, b in mv: keep[max(0, int(a * fps) - lag - off):max(0, int(np.ceil(b * fps)) + 1 - off)] = False   # (19 Dec 2026: was not shifted by calm_open, so every window landed co - 0.2 s late)
         e = e[keep[:len(e)]]
     if not len(e): line('CALM', 'SKIP', 'no frames'); return
     med, mean = float(np.median(e)), float(e.mean())
