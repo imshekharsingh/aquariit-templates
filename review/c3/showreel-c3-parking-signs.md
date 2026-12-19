@@ -15,6 +15,7 @@ SCOUT: DONE 19 Dec
 
 ## SCRIPT
 SCRIPT: You parked. Still got a ticket. / Four signs. Which one counts right now? / Turns out, one sign can say it all. / Days across, hours down. Green, park. Red, don't. / Los Angeles tested it in 2015. / Parking shouldn't need a law degree.
+SCRIPT: TIMED 19 Dec 2026 41 words, 20.7 s, 2.0 w/s (real voice, voice-only run 50453092235 at the first voice.at: sentences ran 1.0-2.7 s; the breath before "Turns out" had shrunk to 0.2 s, so voice.at moved to 0.2 / 1.55 / 3.2 / 4.65 / 7.0 / 10.1 / 12.35 / 13.8 / 15.7 / 18.75, dur 22.3)
 TIMING: Voice check sample run 50449435799 (speed 0.9, lines 2.0-3.2 w/s); speed 0.85, 41 words, 10 spoken sentences, voice.at 0.2 / 1.15 / 2.8 / 3.95 / 6.5 / 9.9 / 11.75 / 13.15 / 15.05 / 18.2, dur 22.0 s; re-timed on the real voice by the local draft.
 
 ## CLIENT
@@ -49,3 +50,6 @@ CLIENT NOTES: 0 of 0 hold
 19. Journey: PASS: engine design, one live street changed in place
 20. Depth: PASS: wall, pole and signs, car and kerb in front
 PREMIUM: animation 8/10 (t 7.4 the grid is drawn), cleanliness 7/10 (t 13.7 NOW lands), premium 7/10 (t 14.4 the grid with the ring) (builder)
+PREFLIGHT-ALL: PASS ff3980fa (showreel-c3-parking-signs, 50 s)
+
+LOCAL DRAFT: FAIL ff3980fa DRAFT CHECKS did not finish
