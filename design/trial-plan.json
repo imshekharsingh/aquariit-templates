@@ -1,5 +1,5 @@
 {
-  "note": "Daily trial reel (client, 19 Dec 2026: 'we start today, schedule it and put a section in the app'). One web reel a day goes out as an Instagram TRIAL reel: shown to non-followers first, not on the grid, so it tests new reach without touching the main 14:00 post. Run by .github/workflows/trial-daily.yml at 19:00 IST (scripts/trial-pick.mjs picks, scripts/ig-publish.mjs posts with TRIAL). The morning audit keeps 'queue' at least 3 days ahead with a FRESH first line per entry (Instagram limits reach of content already shared, so a trial of an old reel needs new opening words). A day with no queue entry still posts: the best web reel by views that is old enough and not trialled lately, with its own caption. 'history' lists trials posted by hand before the slot existed. Shown in the app on Today > Trial reel (/api/trial).",
+  "note": "Daily trial reel (client, 19 Dec 2026: 'we start today, schedule it and put a section in the app'). One web reel a day goes out as an Instagram TRIAL reel: shown to non-followers first, not on the grid, so it tests new reach without touching the main 14:00 post. Run by .github/workflows/trial-daily.yml at 19:00 IST (scripts/trial-pick.mjs picks, scripts/ig-publish.mjs posts with TRIAL). The morning audit keeps 'queue' at least 3 days ahead with a FRESH first line per entry (Instagram limits reach of content already shared, so a trial of an old reel needs new opening words). A day with no queue entry still posts: the best web reel by views that is old enough and not trialled lately, with its own caption. 'history' lists trials posted by hand before the slot existed. Shown in the app on Today > Trial reel (/api/trial). 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
   "clock": "19:00",
   "graduation": "MANUAL",
@@ -12,52 +12,52 @@
   "queue": [
     {
       "day": "2026-12-19",
-      "reel": "showreel-14-stagger",
-      "kind": "winner",
-      "first_line": "Your list lands as one flat block. One CSS line makes it flow. 🧱",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #2 web reel ever, 10,844 views; #1 (number wiggle) was trialled on 18 Dec"
-    },
-    {
-      "day": "2026-12-20",
       "reel": "showreel-18-overscroll",
       "kind": "winner",
       "first_line": "You scroll inside a popup and the page behind it moves. Seen it? 📜",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #3, 6,307 views"
     },
     {
-      "day": "2026-12-21",
+      "day": "2026-12-20",
       "reel": "showreel-29-flash",
       "kind": "winner",
       "first_line": "Dark mode on, tap a link, and the screen flashes white. Why? 🌙",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #4, 5,600 views"
     },
     {
-      "day": "2026-12-22",
+      "day": "2026-12-21",
       "reel": "showreel-35-list",
       "kind": "winner",
       "first_line": "Delete one message and every row below snaps up. There's a fix. 🗑️",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #5, 3,869 views"
     },
     {
-      "day": "2026-12-23",
+      "day": "2026-12-22",
       "reel": "showreel-26-longname",
       "kind": "winner",
       "first_line": "One long name pushes the button right out of the card. 💳",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #6, 3,802 views"
     },
     {
-      "day": "2026-12-24",
+      "day": "2026-12-23",
       "reel": "showreel-46-tabwiggle",
       "kind": "winner",
       "first_line": "Tap a tab, it turns bold, and every tab beside it jumps sideways. 👆",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #7, 3,687 views"
     },
     {
-      "day": "2026-12-25",
+      "day": "2026-12-24",
       "reel": "showreel-23-sideways",
       "kind": "winner",
       "first_line": "One long link, and your whole page drags sideways on a phone. 📱",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #8, 3,545 views"
+    },
+    {
+      "day": "2026-12-25",
+      "reel": "showreel-15-transform",
+      "kind": "winner",
+      "first_line": "Your animation stutters on a phone. It's the property you animate. 🐢",
+      "why": "From the 19 Dec ranking (trial-daily.yml list): #9, 3,502 views"
     }
   ],
   "history": [
@@ -69,5 +69,8 @@
       "first_line": "",
       "why": "The 31 Oct number-wiggle reel, the client's first trial: 2,888 at ~9 h, skip 41 %"
     }
-  ]
+  ],
+  "unavailable": {
+    "showreel-14-stagger": "19 Dec: Instagram gives no video file for it (likely its music), and our copy expired, so it cannot be posted again"
+  }
 }

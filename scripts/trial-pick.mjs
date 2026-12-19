@@ -50,7 +50,7 @@ for (const m of (perf && perf.media) || []) {
   if ((m.views || 0) > b.views) Object.assign(b, { views: m.views || 0, reach: m.reach || 0, watch: m.watch_avg_ms, dur: m.duration_s });
   best.set(reel, b);
 }
-const captioned = (reel) => !!(CAPS[reel] && String(CAPS[reel].caption || '').trim());
+const captioned = (reel) => !!(CAPS[reel] && String(CAPS[reel].caption || '').trim()) && !(PLAN.unavailable && PLAN.unavailable[reel]);   // a reel whose video can't be fetched back is never picked
 const ranked = [...best.values()].filter((b) => b.first && daysBetween(b.first.slice(0, 10), DAY) >= MIN_AGE && captioned(b.reel)).sort((a, b) => b.views - a.views);
 const queue = (PLAN.queue || []).filter((q) => q && q.day >= DAY);
 
