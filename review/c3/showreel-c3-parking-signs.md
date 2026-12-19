@@ -19,7 +19,7 @@ SCRIPT: TIMED 19 Dec 2026 43 words, 20.6 s, 2.09 w/s (local draft PACE 2, voice-
 TIMING: Voice check sample run 50449435799 (speed 0.9, lines 2.0-3.2 w/s); speed 0.85, 41 words, 10 spoken sentences, voice.at 0.2 / 1.15 / 2.8 / 3.95 / 6.5 / 9.9 / 11.75 / 13.15 / 15.05 / 18.2, dur 22.0 s; re-timed on the real voice by the local draft.
 
 ## CLIENT
-CURRENT DRAFT: #1 (cloud Draft run 50461205405, 19 Dec 13:30 IST, ff377e14, house look c3-mist-vermilion)
+CURRENT DRAFT: #2 (cloud Draft run 50522998007, 20 Dec 00:10 IST, cc56d4ff, motion round)
 CLIENT NOTES: 0 of 0 hold
 
 ## LOCKED
@@ -74,3 +74,4 @@ HAND-OFF (critic -> producer, 19 Dec 2026): 58313782 at 40/50 NOT READY for the 
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +38 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+Cloud Draft run 50522998007 PASS cc56d4ff (motion round); full size noted (review/c3/showreel-c3-parking-signs.fullsize-run50522998007.json, verdict send); sent to the app as DRAFT #2 with grade 40/50 (critic round 4).

@@ -1,0 +1,156 @@
+{
+ "reel": "showreel-c3-parking-signs",
+ "ch": "web",
+ "tag": "run50522998007",
+ "kind": "video",
+ "src": "showreel-c3-parking-signs.mp4",
+ "src_sha": "42548c33ba8fbe086f1e896c4042c362e9f61a3c651c912ecb2492fa96452c94",
+ "dur": 21.85,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-parking-signs/run50522998007",
+ "sheet": "review/c3/showreel-c3-parking-signs.fullsize-run50522998007.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T18:32:25.687Z",
+ "notes": {
+  "feel": "the street now moves: camera opens in on the ticket and pulls back, follows the reading down the signs, the board builds piece by piece, NOW lands with a push, car drives off, two more grid signs rise, clock runs to 10:00",
+  "clutter": "low-medium: two small kerb signs and soft traffic shadows added in the second half; caption and hero stay clear",
+  "colour": "mist + vermilion house look unchanged; PALETTE MATCH PASS",
+  "side": "turn at 7.5 s: the four cards fly into the plate (better than the blank bar, still the weakest second); empty board 8-9.7 s now readable grey cells"
+ },
+ "verdict": "send",
+ "from_run": 50522998007,
+ "spend": "~$35 of $20 (client ok: motion round over cap, 19 Dec 22:46 IST card)",
+ "noted": "2026-12-19T18:32:43.559Z"
+}
