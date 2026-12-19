@@ -1090,7 +1090,49 @@ async function runCron(env, cron, scheduled) {
   let r;
   if (cron === SPARE_CRON) { try { const db = await refDb(env); if (db) await purgeClosedRefs(env, db); } catch { /* the list call purges too */ } }
   try { r = cron === SPARE_CRON ? await sparePush(env) : await notifyTick(env, scheduled || Date.now()); } catch (e) { r = { error: String(e && e.message || e) }; }
+  if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
+    if (w) r = { watch: w, out: r }; }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
+}
+// ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).
+// The client posts every reel himself (nothing auto-posts). While a reel due today (or today's trial) is not marked posted, the 2-minute cron starts the
+// read-only post check (ig-collect.yml post_check=true: latest 5 posts per account, match + mark at Instagram's time) through GH_DISPATCH_TOKEN, because
+// GitHub starts this repo's scheduled runs hours late. Every 30 min from 30 min before a slot to 2 h after it, hourly otherwise from 2 h before the first
+// slot to 23:45 IST, at most POST_WATCH_MAX runs a day; nothing runs once everything due today is marked. It never posts or changes anything on Instagram.
+export const POST_WATCH_MAX = 16;
+export function postWatchDue(now, items, last, count) {
+  const ist = new Date(now + IST_MS), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const open = items.filter((x) => !x.posted && Number.isFinite(x.due));
+  if (!open.length) return { due: false, why: 'all posted' };
+  if (count >= POST_WATCH_MAX) return { due: false, why: 'daily cap' };
+  if (mins > 23 * 60 + 45) return { due: false, why: 'after 23:45 IST' };
+  if (now < Math.min(...open.map((x) => x.due)) - 2 * 3600e3) return { due: false, why: 'before the window' };
+  const near = open.some((x) => now >= x.due - 30 * 60e3 && now <= x.due + 2 * 3600e3), gap = (near ? 30 : 60) * 60e3;
+  if (last && now - last < gap - 60e3) return { due: false, why: 'ran ' + Math.round((now - last) / 60e3) + ' min ago' };
+  return { due: true, why: near ? 'near a slot' : 'hourly' };
+}
+async function postWatch(env, now = Date.now()) {
+  const token = typeof env.GH_DISPATCH_TOKEN === 'string' ? env.GH_DISPATCH_TOKEN.trim() : '';
+  const db = await postDb(env);
+  if (!db || !token) return { dispatched: false, why: token ? 'no db' : 'no dispatch key' };
+  const day = istParts(now).day, caps = await captionsOf(env);
+  const up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
+  const items = Object.entries(caps).filter(([, m]) => m && !m.hidden && !m.sample && m.postOn === day)
+    .map(([n, m]) => ({ name: n, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
+  const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day);
+  if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
+    items.push({ name: 'trial:' + tq.reel, due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') }); }
+  await db.prepare('CREATE TABLE IF NOT EXISTS post_watch (day TEXT PRIMARY KEY, last TEXT NOT NULL, n INTEGER NOT NULL)').run();
+  const row = await db.prepare('SELECT last, n FROM post_watch WHERE day = ?1').bind(day).first();
+  const d = postWatchDue(now, items, row ? Date.parse(row.last) : 0, row ? row.n : 0);
+  if (!d.due) return { dispatched: false, why: d.why };
+  // claim the run first (one per gap even if two cron ticks overlap), then dispatch
+  await db.prepare('INSERT INTO post_watch (day, last, n) VALUES (?1, ?2, 1) ON CONFLICT(day) DO UPDATE SET last = excluded.last, n = post_watch.n + 1').bind(day, new Date(now).toISOString()).run();
+  let res = null;
+  try { res = await fetch(`https://api.github.com/repos/${POST_REPO}/actions/workflows/ig-collect.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { post_check: true } }) }); } catch { /* logged below */ }
+  return { dispatched: !!(res && res.status === 204), status: res ? res.status : 0, why: d.why, waiting: items.filter((x) => !x.posted).map((x) => x.name) };
 }
 // GET /api/push/status (signed in, read-only): devices by push host only (never endpoints or keys), the send logs, the cron runs, and the reels due
 async function pushStatus(env, db) {
@@ -1720,12 +1762,17 @@ async function trialApi(request, env, p) {
   if (p === '/api/trial/hand') {   // the client posted it himself: "I posted it" (any time; before 19:00 it also cancels that day's automatic post)
     if (!cur) { const reel = clip(b.reel, 80);
       if (!reel || !POST_REEL.test(reel)) return jres({ error: 'not-found' }, 404);
-      await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, NULL, NULL, ?7, ?7)')
-        .bind(day, ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : 'web', reel, clip(b.first_line, 300), clip(b.kind, 20), clip(b.why, 300), now).run();
+      const mediaId = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null, permalink = clip(b.permalink, 300);
+      const at = typeof b.posted_at === 'string' && !isNaN(Date.parse(b.posted_at)) ? new Date(b.posted_at).toISOString() : now;
+      await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?8, ?9, ?7, ?7)')
+        .bind(day, ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : 'web', reel, clip(b.first_line, 300), clip(b.kind, 20), clip(b.why, 300), at, mediaId,
+          permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null).run();
       return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) }); }
-    const permalink = clip(b.permalink, 300);
-    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), at = ?3 WHERE day = ?1')
-      .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
+    const permalink = clip(b.permalink, 300), mediaId = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null;
+    // the posted check (scripts/ig-collect.mjs, client 19 Dec 2026) also sends the post's id and Instagram time, so the trial's views show; a day already posted keeps its time
+    const at = typeof b.posted_at === 'string' && !isNaN(Date.parse(b.posted_at)) ? new Date(b.posted_at).toISOString() : now;
+    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
+      .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at, mediaId).run();
     return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });
   }
   return jres({ error: 'not-found' }, 404);

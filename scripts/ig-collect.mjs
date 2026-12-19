@@ -14,8 +14,8 @@
 //   --dry         read from Instagram and print the result, but do not write to the site
 //   --no-refresh  never refresh the token this run;  --refresh  refresh it now (normally: when no stored token exists or it is over 6 days old)
 // Exit code 1 on any problem the owner must know about (bad token, missing permission, site refused); the message says what to do.
-import { appendFileSync } from 'node:fs';
-import { matchPosts, SLOT_CHANNEL, catalogue, istDay } from './reel-match.mjs';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { matchPosts, SLOT_CHANNEL, catalogue, istDay, norm } from './reel-match.mjs';
 
 const args = process.argv.slice(2), has = (f) => args.includes(f), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const ENV_TOKEN = process.env.INSTAGRAM_TOKEN || '', IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
@@ -112,14 +112,25 @@ async function insightsFor(m) {
 // 4. match each post to its reel (owner, 5 Nov 2026): the old brand-name match pointed at the deleted templates, so every post was "unmatched".
 // scripts/reel-match.mjs matches by the first caption line against captions.json and the reel configs, else by channel + IST day = postOn.
 const CHANNEL = SLOT_CHANNEL[SLOT] || 'web';
-const { byPost, how } = matchPosts(items.map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
+// the daily trial reel (client, 19 Dec 2026): a past reel the client posts himself with a new first line (design/trial-plan.json). It is found by that
+// first line and kept out of the reel match (else the day fallback could mark today's main reel posted), and marked on the app's trial row (/api/trial/hand)
+// with its Instagram id and time, so its numbers show there.
+let trialId = null, trialToday = null;
+try {
+  const plan = JSON.parse(readFileSync(process.env.TRIAL_PLAN_FILE || new URL('../design/trial-plan.json', import.meta.url), 'utf8')), today = istDay(new Date().toISOString());
+  trialToday = CHANNEL === (plan.channel || 'web') ? (plan.queue || []).find((q) => q && q.day === today) || null : null;
+  if (trialToday) trialToday.clock = plan.clock || '19:00';
+  const key = trialToday ? norm(trialToday.first_line) : '';
+  if (key.length >= 12) trialId = (items.find((m) => m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(key)) || {}).id || null;
+} catch (e) { say('⚠ Trial plan not read: ' + String(e.message || e).slice(0, 120)); }
+const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
 const templateFor = (m) => byPost[m.id] || null;
 
 const media = [];
 for (const m of POST_CHECK ? items.slice().reverse() : items) {   // post check: probe on the oldest post, a minutes-old reel may not have insights yet
   const x = await insightsFor(m);
   media.push({
-    ig_id: m.id, template_id: templateFor(m), permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
+    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
     metrics: { views: x.views ?? null, reach: x.reach ?? null, likes: x.likes ?? m.like_count ?? null, comments: x.comments ?? m.comments_count ?? null, saves: x.saved ?? null, shares: x.shares ?? null,
       watch_avg_ms: x.ig_reels_avg_watch_time ?? null, watch_total_ms: x.ig_reels_video_view_total_time ?? null,
       follows: x.follows ?? null, profile_visits: x.profile_visits ?? null, profile_activity: x.profile_activity ?? null,
@@ -271,18 +282,30 @@ let markedOk = false;
     say(r.ok ? `Marked posted from Instagram: ${Object.keys(ids).length} reels (at their Instagram time)` : `⚠ Marking reels posted failed (HTTP ${r.status})`);
   }
 }
+const trialHit = media.find((m) => m.trial) || null;
+let trialMarked = false;
+if (trialHit && cookie) {
+  const r = await fetch(SITE + '/api/trial/hand', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie },
+    body: JSON.stringify({ day: istDay(trialHit.posted_at), reel: trialToday.reel, ch: CHANNEL, first_line: trialToday.first_line, kind: trialToday.kind, why: trialToday.why,
+      permalink: trialHit.permalink, media_id: String(trialHit.ig_id), posted_at: trialHit.posted_at }) }).catch(() => null);
+  trialMarked = !!(r && r.ok);
+  if (!trialMarked) say(`⚠ Marking the trial reel posted failed (HTTP ${r ? r.status : 'network'})`);
+}
 // 8. today's posting state for this channel (owner, 7 Nov 2026): sessions read these lines instead of asking the owner
 if (POST_CHECK) {
   const IST = 5.5 * 3600e3, today = istDay(new Date().toISOString()), hm = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(11, 16);
   const cat = catalogue(), seen = new Set(), lines = [];
   for (const m of media.filter((x) => x.posted_at && istDay(x.posted_at) === today).sort((a, b) => a.posted_at.localeCompare(b.posted_at))) {
     if (m.template_id) seen.add(m.template_id);
+    if (m.trial) { lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
   for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {
     const late = Date.now() > Date.parse(`${today}T${r.postAt || '23:59'}:00+05:30`) + 30 * 60e3;
     lines.push(`NOT POSTED ${CHANNEL} ${r.postAt || '?'}: ${r.name}${late ? ' (overdue)' : ' (not due yet)'}`);
   }
+  if (trialToday && !trialHit) { const late = Date.now() > Date.parse(`${today}T${trialToday.clock}:00+05:30`) + 30 * 60e3;
+    lines.push(`NOT POSTED trial ${trialToday.clock}: ${trialToday.reel}${late ? ' (overdue)' : ' (not due yet)'}`); }
   if (!lines.length) lines.push(`POSTED ${CHANNEL}: nothing planned or posted today (${today})`);
   for (const l of lines) say(l);
 }
