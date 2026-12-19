@@ -45,8 +45,8 @@ const perf = await site(`/api/perf?account=${encodeURIComponent(CHANNEL_ACCOUNT[
 const best = new Map();
 for (const m of (perf && perf.media) || []) {
   const reel = m.template_id; if (!reel || !CAPS[reel] || chOf(reel, CAPS[reel]) !== CH) continue;
-  const b = best.get(reel) || { reel, first: m.posted_at, views: 0, reach: 0, watch: null, dur: m.duration_s };
-  if (m.posted_at && (!b.first || m.posted_at < b.first)) b.first = m.posted_at;
+  const b = best.get(reel) || { reel, first: m.posted_at, id: m.ig_id, views: 0, reach: 0, watch: null, dur: m.duration_s };
+  if (m.posted_at && (!b.first || m.posted_at <= b.first)) { b.first = m.posted_at; b.id = m.ig_id; }
   if ((m.views || 0) > b.views) Object.assign(b, { views: m.views || 0, reach: m.reach || 0, watch: m.watch_avg_ms, dur: m.duration_s });
   best.set(reel, b);
 }
@@ -54,11 +54,18 @@ const captioned = (reel) => !!(CAPS[reel] && String(CAPS[reel].caption || '').tr
 const ranked = [...best.values()].filter((b) => b.first && daysBetween(b.first.slice(0, 10), DAY) >= MIN_AGE && captioned(b.reel)).sort((a, b) => b.views - a.views);
 const queue = (PLAN.queue || []).filter((q) => q && q.day >= DAY);
 
+// --ahead N: the reels lined up for today and the next N days, one "AHEAD <reel> <ig_id> <first post day>" line each, so the morning run
+// (trial-daily.yml mode=prepare) puts their videos back in the store and the client can watch each one in the app before it goes out
+if (has('--ahead')) {
+  const n = Math.max(0, Math.min(7, +opt('--ahead', '2') || 2)), last = new Date(Date.parse(DAY + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  for (const q of queue.filter((x) => x.day <= last)) { const b = best.get(q.reel); console.log(`AHEAD ${q.reel} ${(b && b.id) || '-'} ${b && b.first ? String(b.first).slice(0, 10) : '-'}`); }
+  process.exit(0);
+}
 if (has('--list')) {
   console.log(`APP /api/trial: ${appSays}`);
   console.log(`TRIAL DAY ${DAY} · channel ${CH} · ${best.size} reels with numbers · min age ${MIN_AGE} d · no repeat within ${REPEAT} d`);
   for (const q of queue) console.log(`TRIAL QUEUE ${q.day} | ${q.reel} | ${q.kind || ''} | ${q.first_line || '(own caption)'}`);
-  ranked.slice(0, 30).forEach((b, i) => console.log(`TRIAL CANDIDATE ${i + 1} | ${b.reel} | views ${b.views} | reach ${b.reach} | watch ${b.watch ? (b.watch / 1000).toFixed(1) + ' s' : '?'} of ${b.dur ? (+b.dur).toFixed(1) + ' s' : '?'} | first ${String(b.first).slice(0, 10)} | ${recentlyTried(b.reel) ? 'TRIED LATELY' : 'free'} | ${String(CAPS[b.reel].caption).split('\n')[0].slice(0, 90)}`));
+  ranked.slice(0, 30).forEach((b, i) => console.log(`TRIAL CANDIDATE ${i + 1} | ${b.reel} | views ${b.views} | reach ${b.reach} | watch ${b.watch ? (b.watch / 1000).toFixed(1) + ' s' : '?'} of ${b.dur ? (+b.dur).toFixed(1) + ' s' : '?'} | first ${String(b.first).slice(0, 10)} id ${b.id} | ${recentlyTried(b.reel) ? 'TRIED LATELY' : 'free'} | ${String(CAPS[b.reel].caption).split('\n')[0].slice(0, 90)}`));
   process.exit(0);
 }
 
@@ -80,4 +87,4 @@ const claim = await site('/api/trial/status', { method: 'POST', body: JSON.strin
 if (claim.status === 409) { const j = await claim.json().catch(() => ({})); console.log(`SKIP: ${j.message || 'today is already taken'}`); out('skip', '1'); process.exit(0); }
 if (!claim.ok) { console.error(`✗ The app would not take today's trial (HTTP ${claim.status}).`); process.exit(1); }
 console.log(`TRIAL PICK ${DAY}: ${pick.reel} (${pick.kind}) · ${pick.first_line ? 'first line: ' + pick.first_line : 'own caption'} · ${pick.why}`);
-out('skip', '0'); out('reel', pick.reel); out('first_line', pick.first_line); out('kind', pick.kind); out('posted_day', b && b.first ? String(b.first).slice(0, 10) : '');
+out('skip', '0'); out('reel', pick.reel); out('first_line', pick.first_line); out('kind', pick.kind); out('posted_day', b && b.first ? String(b.first).slice(0, 10) : ''); out('ig_id', b && b.id ? b.id : '');
