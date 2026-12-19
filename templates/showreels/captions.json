@@ -6544,8 +6544,8 @@
  "showreel-81-pullrefresh": {
   "channel": "web",
   "postOn": "2026-12-19",
-  "postAt": "14:00",
-  "hidden": true,
+  "postAt": "18:30",
+  "hidden": false,
   "caption": "Why does your page reload when you scroll up? 🔄 You pull down a bit too far at the top, Chrome on Android's pull to refresh kicks in, and the page reloads, taking your half-typed message with it.\n\nOne CSS line stops it: body { overscroll-behavior-y: contain; } The swipe still stretches the page, it just never reloads it.\n\nSources: Chrome for Developers, \"Take control of your scroll\"; MDN overscroll-behavior-y.\n\nEver lost a message this way? Yes or never 👇",
   "aiLabel": false,
   "about": "Chrome on Android's pull to refresh reloads a page when you swipe down at the top; body { overscroll-behavior-y: contain; } stops it so a half-typed message is not lost",
