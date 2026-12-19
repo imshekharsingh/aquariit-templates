@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Colour study proofs for Tech and Turns Out (19 Dec 2026, design/colour-study-2026-12-19.md section 7). ?ch=tech|c3&p=A-C picks the moment and the
+     palette; every colour comes from the palette object, so the options differ only in colour, light and material. window.seek(t) draws frame t. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+#st{position:absolute;inset:0;overflow:hidden}.abs{position:absolute}
+#head{left:0;width:1080px;top:200px;text-align:center;font:800 76px Inter;letter-spacing:-1.5px;line-height:88px}
+#cap{left:50%;top:1716px;transform:translateX(-50%);padding:18px 34px;border-radius:44px;font:700 44px Inter;white-space:nowrap}
+.pill{position:absolute;padding:14px 26px;border-radius:30px;font:700 32px Inter;white-space:nowrap}
+</style></head><body><div id="st"><div id="g" class="abs" style="inset:0"></div><div id="haze" class="abs" style="inset:0"></div><div id="pool" class="abs" style="inset:0"></div>
+<div id="scene" class="abs" style="inset:0"></div><div id="head" class="abs"></div><div id="cap" class="abs"></div></div>
+<script>
+var Q = new URLSearchParams(location.search), CH = Q.get('ch') || 'tech', ID = Q.get('p') || 'A';
+var P = {
+ tech: {
+  // A = today's tech look as on the Skydive reel (violet-navy ground, silver laptop, lavender window, magenta accent)
+  A: { name: 'A Current: violet night', ground: ['#1c1834', '#120f24', '#07060f'], haze: 'rgba(120,80,200,.30)', pool: 'rgba(224,90,160,.20)',
+       obj: ['#d2d1d8', '#a9a8b2'], screen: '#241d3d', win: '#d9d4ea', winBar: '#c6c0dc', winText: '#2a2440', file: '#b9b2d2', hero: '#e05aa0', heroText: '#ffffff',
+       signal: '#4fd1b5', head: '#ffffff', key: '#e05aa0', capBg: 'rgba(0,0,0,0)', capText: '#ffffff', shadow: 'rgba(0,0,0,.65)', panel: '#2a2446', panelText: '#e8e4f4', off: '#5b5478' },
+  // B = Graphite + cobalt (study D; Ref 40 8/10, Ref 46): neutral graphite, the screen's working parts in one cobalt, warm paper, lime only for "stopped"
+  B: { name: 'B Graphite + cobalt', ground: ['#17181b', '#101113', '#08090a'], haze: null, pool: 'rgba(43,85,255,.22)',
+       obj: ['#3a3c42', '#26272c'], screen: '#0d0e10', win: '#efece2', winBar: '#e2ded2', winText: '#16171a', file: '#d6d2c6', hero: '#2b55ff', heroText: '#ffffff',
+       signal: '#9be15a', head: '#efece2', key: '#2b55ff', keyBox: true, capBg: '#efece2', capText: '#16171a', shadow: 'rgba(0,0,0,.7)', panel: '#1c1d21', panelText: '#efece2', off: '#4a4c52' },
+  // C = Silver + cobalt (light; Ref 46 light frames #e7ebf4 / #b2c1d6 and Ref 43 light): cool silver ground, white material, navy ink, one cobalt, green signal
+  C: { name: 'C Silver + cobalt (light)', light: true, ground: ['#f2f4f8', '#e6eaf2', '#d4dbe7'], haze: 'rgba(160,180,214,.55)', pool: 'rgba(43,85,255,.10)',
+       obj: ['#ffffff', '#e9ecf2'], screen: '#1a1c31', win: '#ffffff', winBar: '#eef1f6', winText: '#1a1c31', file: '#dfe4ee', hero: '#2b55ff', heroText: '#ffffff',
+       signal: '#159a5a', head: '#1a1c31', key: '#2b55ff', capBg: '#1a1c31', capText: '#ffffff', shadow: 'rgba(40,55,90,.28)', panel: '#ffffff', panelText: '#1a1c31', off: '#c3cad8' }
+ },
+ c3: {
+  // A = today's Turns Out look (daylight stone: warm stone ground, dark dial, red E, teal ring, gold)
+  A: { name: 'A Current: daylight stone', light: true, ground: ['#ece6dc', '#e4dcd1', '#c9c2b6'], haze: 'rgba(255,240,200,.55)', pool: 'rgba(255,230,170,.35)',
+       dial: ['#2d2a25', '#1d1a16'], rim: '#d9c39a', tick: '#f1ebe0', hero: '#3aa58a', needle: '#c8402e', warn: '#c8402e', car: '#3b3732', pump: '#efe9df', hose: '#2d2a25',
+       signal: '#3aa58a', gold: '#e0b040', head: '#221e1a', key: '#c8402e', capBg: '#efe9df', capText: '#221e1a', shadow: 'rgba(60,45,30,.35)' },
+  // B = Mist + vermilion (study C; Ref 43 / 39 light 9/10): misty cool white, white material, graphite dial, the arrow is the one vermilion thing
+  B: { name: 'B Mist + vermilion', light: true, ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], haze: 'rgba(130,168,160,.45)', pool: 'rgba(239,90,50,.10)',
+       dial: ['#23282b', '#15191c'], rim: '#ffffff', tick: '#e9eeef', hero: '#ef5a32', needle: '#e9eeef', warn: '#e9eeef', car: '#2a3033', pump: '#ffffff', hose: '#2a3033',
+       signal: '#16806f', gold: null, head: '#15191c', key: '#ef5a32', capBg: '#15191c', capText: '#ffffff', shadow: 'rgba(40,70,70,.28)' },
+  // C = Linen + cobalt (Ref 47 warm neutrals #f1e9e9 / #dcdad6 / #232225, 3,162 saves; cool hero on a warm ground = temperature contrast C4)
+  C: { name: 'C Linen + cobalt', light: true, ground: ['#f4efe9', '#e9e3da', '#d8d1c6'], haze: 'rgba(255,250,240,.6)', pool: 'rgba(43,85,255,.10)',
+       dial: ['#2a2927', '#1b1a19'], rim: '#ffffff', tick: '#f1ece4', hero: '#2b55ff', needle: '#f1ece4', warn: '#f1ece4', car: '#2a2927', pump: '#fbf8f3', hose: '#2a2927',
+       signal: '#1f9d6b', gold: null, head: '#1b1a19', key: '#2b55ff', keyBox: true, capBg: '#1b1a19', capText: '#f4efe9', shadow: 'rgba(60,50,40,.28)' }
+ }
+};
+var p = P[CH][ID], sc = document.getElementById('scene'), $ = function(i){ return document.getElementById(i); };
+function cl(x){ return x < 0 ? 0 : x > 1 ? 1 : x; } function ease(x){ x = cl(x); return 1 - Math.pow(1 - x, 3); } function io(x){ x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x){ x = cl(x); var c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); } function seg(t, a, b){ return cl((t - a) / (b - a)); }
+$('g').style.background = 'linear-gradient(180deg,' + p.ground[0] + ',' + p.ground[1] + ' 55%,' + p.ground[2] + ')';
+if (p.haze) $('haze').style.background = p.light ? 'radial-gradient(60% 24% at 18% 86%,' + p.haze + ',transparent 70%),radial-gradient(55% 22% at 86% 14%,' + p.haze + ',transparent 70%)' : 'radial-gradient(70% 40% at 50% 45%,' + p.haze + ',transparent 70%)';
+$('head').style.color = p.head; $('cap').style.background = p.capBg; $('cap').style.color = p.capText;
+function key(w){ return p.keyBox ? '<span style="background:' + p.key + ';color:#fff;padding:0 18px;border-radius:16px">' + w + '</span>' : '<span style="color:' + p.key + '">' + w + '</span>'; }
+function capKey(w){ var lightPill = /^#(e|f)/i.test(p.capBg); var c = p.capBg === 'rgba(0,0,0,0)' || lightPill ? p.key : (p.key === '#ef5a32' ? '#ff8a66' : p.key === '#2b55ff' ? '#8fa6ff' : p.key); return '<b style="color:' + c + '">' + w + '</b>'; }
+var seek;
+if (CH === 'tech') {
+  sc.innerHTML = '<div id="lap" class="abs" style="left:110px;top:560px;width:860px;height:560px;border-radius:36px"></div>' +
+   '<div id="scr" class="abs" style="left:140px;top:590px;width:800px;height:500px;border-radius:14px;overflow:hidden"><div id="win" class="abs" style="left:60px;top:50px;width:520px;height:380px;border-radius:22px;overflow:hidden">' +
+   '<div id="wbar" class="abs" style="left:0;top:0;width:520px;height:64px;font:700 30px Inter;display:flex;align-items:center;padding-left:100px;box-sizing:border-box">Downloads</div></div>' +
+   '<div id="fold" class="abs" style="width:120px;height:92px;border-radius:14px"></div><div id="flab" class="abs" style="font:700 26px Inter">Receipts</div>' +
+   '<svg id="cur" class="abs" width="46" height="60" viewBox="0 0 46 60"><path id="curp" d="M4 2 L4 48 L16 37 L25 57 L33 53 L24 34 L40 34 Z" stroke-width="3"/></svg><div id="ctag" class="pill" style="font-size:26px;padding:8px 18px">ChatGPT</div></div>' +
+   '<div id="base" class="abs" style="left:40px;top:1110px;width:1000px;height:34px;border-radius:0 0 40px 40px"></div>' +
+   '<div id="panel" class="abs" style="left:150px;top:1230px;width:780px;height:300px;border-radius:40px;padding:34px 44px;box-sizing:border-box"></div>';
+  $('lap').style.background = 'linear-gradient(180deg,' + p.obj[0] + ',' + p.obj[1] + ')'; $('lap').style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,.6),0 60px 110px -30px ' + p.shadow;
+  $('base').style.background = 'linear-gradient(180deg,' + p.obj[0] + ',' + p.obj[1] + ')'; $('base').style.boxShadow = '0 30px 50px -16px ' + p.shadow;
+  $('scr').style.background = p.screen; $('win').style.background = p.win; $('wbar').style.background = p.winBar; $('wbar').style.color = p.winText;
+  for (var i = 0; i < 6; i++) { var f = document.createElement('div'); f.className = 'abs'; f.style.cssText = 'left:' + (40 + (i % 3) * 160) + 'px;top:' + (100 + Math.floor(i / 3) * 140) + 'px;width:100px;height:110px;border-radius:14px;background:' + p.file; $('win').appendChild(f); }
+  ['#ff5f57', '#febc2e', '#28c840'].forEach(function(c, i){ var d = document.createElement('div'); d.className = 'abs'; d.style.cssText = 'left:' + (24 + i * 24) + 'px;top:24px;width:16px;height:16px;border-radius:50%;background:' + (p.light || ID === 'B' ? '#c8ccd4' : c); $('win').appendChild(d); });
+  $('fold').style.background = p.file; $('flab').style.color = p.light ? '#ffffff' : '#efece2';
+  $('curp').setAttribute('fill', p.hero); $('curp').setAttribute('stroke', '#ffffff'); $('ctag').style.background = p.hero; $('ctag').style.color = p.heroText;
+  $('panel').style.background = p.panel; $('panel').style.color = p.panelText; $('panel').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,' + (p.light ? 1 : .1) + '),0 40px 70px -24px ' + p.shadow;
+  $('panel').innerHTML = ['Screen Recording', 'Accessibility'].map(function(n, i){ return '<div style="display:flex;justify-content:space-between;align-items:center;height:72px;font:600 36px Inter">' + n + '<div id="tg' + i + '" style="width:96px;height:54px;border-radius:27px;position:relative"><div id="kn' + i + '" style="position:absolute;top:5px;width:44px;height:44px;border-radius:50%;background:#fff"></div></div></div>'; }).join('') +
+    '<div id="stop" style="margin-top:22px;height:78px;border-radius:39px;display:flex;align-items:center;justify-content:center;font:800 36px Inter">Stop</div>';
+  seek = function(t){
+    // 0-1.6 a second cursor moves on its own and grabs the folder; 1.6-3.0 the panel rises: the two permissions it uses switch on; 3.0-4.0 Stop lights; 4.0-5 cursor halts, Stop = signal
+    var m = io(seg(t, 0, 1.5)), x = 640 - 320 * m, y = 380 - 120 * m; if (t > 1.5 && t < 4.0) { var d = io(seg(t, 1.6, 3.4)); x = 320 + 250 * d; y = 260 + 120 * d; } if (t >= 4.0) { x = 570; y = 380; }
+    $('cur').style.left = x + 'px'; $('cur').style.top = y + 'px'; $('ctag').style.left = (x + 40) + 'px'; $('ctag').style.top = (y + 52) + 'px';
+    var carry = t > 1.5 && t < 4.0; $('fold').style.left = (carry ? x - 70 : t >= 4.0 ? 500 : 620) + 'px'; $('fold').style.top = (carry ? y - 70 : t >= 4.0 ? 310 : 330) + 'px';
+    $('fold').style.background = carry ? p.hero : p.file; $('fold').style.opacity = carry ? .9 : 1; $('flab').style.left = parseFloat($('fold').style.left) + 'px'; $('flab').style.top = (parseFloat($('fold').style.top) + 100) + 'px';
+    $('flab').style.color = p.light ? '#ffffff' : '#efece2';
+    var pu = back(seg(t, 1.5, 2.2)); $('panel').style.transform = 'translateY(' + (360 * (1 - pu)) + 'px)'; $('panel').style.opacity = ease(seg(t, 1.5, 1.8));
+    [0, 1].forEach(function(i){ var on = ease(seg(t, 2.2 + i * .45, 2.5 + i * .45)); $('tg' + i).style.background = on > .5 ? p.hero : p.off; $('kn' + i).style.left = (5 + 42 * on) + 'px'; });
+    var st = seg(t, 3.9, 4.2); $('stop').style.background = st > 0 ? p.signal : (p.light ? '#eef1f6' : 'rgba(255,255,255,.08)'); $('stop').style.color = st > 0 ? (p.light ? '#ffffff' : '#0b0c0e') : p.panelText;
+    $('stop').style.transform = 'scale(' + (1 + .06 * Math.sin(Math.PI * st)) + ')';
+    var fl = .8 + .5 * Math.sin(Math.PI * seg(t, 2.2, 3.2)) + .4 * Math.sin(Math.PI * seg(t, 3.9, 4.8));
+    $('pool').style.background = 'radial-gradient(50% 14% at 50% 64%,' + p.pool.replace(/[\d.]+\)$/, function(a){ return (parseFloat(a) * fl).toFixed(3) + ')'; }) + ',transparent 70%)';
+    var H = t < 1.6 ? 'That cursor<br>' + key('isn\u2019t yours.') : t < 3.9 ? 'It needs two<br>' + key('permissions.') : 'One tap<br>' + key('stops it.');
+    if ($('head').innerHTML !== H) $('head').innerHTML = H;
+    var C = t < 1.6 ? 'a second cursor ' + capKey('moves') : t < 3.9 ? 'it sees and ' + capKey('acts') : 'and ' + capKey('Stop') + ' ends it';
+    if ($('cap').innerHTML !== C) $('cap').innerHTML = C;
+  };
+} else {
+  sc.innerHTML = '<div id="dial" class="abs" style="left:190px;top:470px;width:700px;height:420px;border-radius:350px 350px 60px 60px"><svg id="dsv" width="700" height="420" viewBox="0 0 700 420"></svg></div>' +
+   '<div id="pump" class="abs" style="left:150px;top:1080px;width:150px;height:330px;border-radius:24px"></div>' +
+   '<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="hose" fill="none" stroke-width="12" stroke-linecap="round"/><circle id="miss" r="34" fill="none" stroke-width="6"/></svg>' +
+   '<div id="car" class="abs" style="top:1210px;width:520px;height:190px"><div id="body" class="abs" style="left:0;top:50px;width:520px;height:110px;border-radius:40px 60px 30px 30px"></div><div id="roof" class="abs" style="left:110px;top:0;width:280px;height:80px;border-radius:50px 60px 0 0"></div>' +
+   '<div id="cap1" class="abs" style="top:80px;width:40px;height:40px;border-radius:10px"></div><div class="abs wh" style="left:70px;top:130px"></div><div class="abs wh" style="left:370px;top:130px"></div></div>';
+  [].forEach.call(document.querySelectorAll('.wh'), function(w){ w.style.cssText += ';width:84px;height:84px;border-radius:50%;background:#16171a;box-shadow:inset 0 0 0 18px #3a3c40'; });
+  $('dial').style.background = 'linear-gradient(180deg,' + p.dial[0] + ',' + p.dial[1] + ')'; $('dial').style.boxShadow = '0 0 0 10px ' + p.rim + ',0 60px 110px -30px ' + p.shadow;
+  var sv = '', cx = 350, cy = 330, r = 260; for (var i = 0; i <= 8; i++) { var a = Math.PI * (1 - i / 8), x1 = cx + Math.cos(a) * (r - 10), y1 = cy - Math.sin(a) * (r - 10), x2 = cx + Math.cos(a) * (r - (i % 4 ? 46 : 70)), y2 = cy - Math.sin(a) * (r - (i % 4 ? 46 : 70));
+    sv += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + p.tick + '" stroke-width="' + (i % 4 ? 8 : 12) + '" stroke-linecap="round"/>'; }
+  sv += '<text x="70" y="380" font-family="Inter" font-weight="800" font-size="58" fill="' + p.warn + '">E</text><text x="590" y="380" font-family="Inter" font-weight="800" font-size="58" fill="' + p.tick + '">F</text>';
+  sv += '<g id="pumpic" transform="translate(410 250)"><rect x="0" y="0" width="56" height="74" rx="8" fill="' + p.tick + '"/><rect x="10" y="10" width="36" height="22" rx="4" fill="' + p.dial[1] + '"/><path d="M56 20 L72 34 L72 70" stroke="' + p.tick + '" stroke-width="7" fill="none"/></g>';
+  sv += '<g id="arr"><circle id="ring" cx="300" cy="290" r="62" fill="none" stroke-width="8"/><path id="tri" d="M330 250 L330 330 L262 290 Z"/></g>';
+  sv += '<line id="ndl" x1="350" y1="330" x2="140" y2="200" stroke="' + p.needle + '" stroke-width="12" stroke-linecap="round"/><circle cx="350" cy="330" r="24" fill="' + (p.gold || p.tick) + '"/>';
+  $('dsv').innerHTML = sv;
+  $('pump').style.background = 'linear-gradient(180deg,' + p.pump + ',' + p.ground[2] + ')'; $('pump').style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,.9),0 30px 60px -20px ' + p.shadow;
+  $('body').style.background = $('roof').style.background = p.car; $('hose').setAttribute('stroke', p.hose); $('cap1').style.background = p.hero;
+  seek = function(t){
+    // 0-1.4 car parks with its cap on the far side, the hose stops short (miss ring); 1.4-2.8 the dial: the small arrow next to the pump lights in the hero colour;
+    // 2.8-4.2 the car comes back the other way, cap on the pump side; 4.2-5 hose reaches, signal tick
+    var inA = ease(seg(t, 0, 1.0)), out = io(seg(t, 2.8, 3.4)), inB = ease(seg(t, 3.4, 4.2)), flip = t > 3.4;
+    var x = t < 2.8 ? 1100 - 690 * inA : t < 3.4 ? 410 + 700 * out : 1100 - 690 * inB;
+    $('car').style.left = x + 'px'; $('car').style.transform = flip ? 'scaleX(-1)' : 'none'; $('cap1').style.left = (flip ? 470 : 470) + 'px';
+    var capX = flip ? x + 520 - 490 : x + 490, capY = 1310, hx0 = 300, hy0 = 1150;
+    var reach = flip ? ease(seg(t, 4.1, 4.5)) : ease(seg(t, .9, 1.3)) * .55;
+    var ex = hx0 + (capX - hx0) * reach, ey = hy0 + (capY - hy0) * reach; $('hose').setAttribute('d', 'M' + hx0 + ' ' + hy0 + ' Q ' + ((hx0 + ex) / 2) + ' ' + (Math.max(hy0, ey) + 90) + ' ' + ex + ' ' + ey);
+    var miss = !flip && t > 1.2 && t < 2.9; $('miss').setAttribute('cx', x + 490); $('miss').setAttribute('cy', capY); $('miss').setAttribute('stroke', p.key); $('miss').style.opacity = miss ? Math.min(1, seg(t, 1.2, 1.35) * 1) : 0;
+    var lit = ease(seg(t, 1.8, 2.3)) * (1 - .4 * seg(t, 4.2, 4.6)); $('tri').setAttribute('fill', lit > .3 ? p.hero : p.tick); $('tri').style.opacity = .55 + .45 * lit;
+    $('ring').setAttribute('stroke', p.hero); $('ring').style.opacity = lit; $('ring').setAttribute('r', 62 + 10 * Math.sin(Math.PI * seg(t, 1.8, 2.6)));
+    $('dial').style.transform = 'scale(' + (1 + .05 * io(seg(t, 1.4, 1.9)) - .05 * io(seg(t, 2.8, 3.3))) + ')';
+    var done = seg(t, 4.3, 4.6); $('cap1').style.boxShadow = done > 0 ? '0 0 0 6px ' + p.signal : 'none';
+    var fl = .8 + .6 * Math.sin(Math.PI * seg(t, 1.8, 2.8)) + .4 * Math.sin(Math.PI * seg(t, 4.2, 5));
+    $('pool').style.background = 'radial-gradient(40% 14% at 50% 34%,' + p.pool.replace(/[\d.]+\)$/, function(a){ return (parseFloat(a) * fl).toFixed(3) + ')'; }) + ',transparent 70%)';
+    var H = t < 1.6 ? 'Wrong side<br>' + key('again?') : t < 3.6 ? 'Your fuel gauge<br>' + key('already knows.') : 'Follow the<br>' + key('little arrow.');
+    if ($('head').innerHTML !== H) $('head').innerHTML = H;
+    var C = t < 1.6 ? 'the hose won\u2019t ' + capKey('reach') : t < 3.6 ? 'see the tiny ' + capKey('arrow') : 'it points to your ' + capKey('cap');
+    if ($('cap').innerHTML !== C) $('cap').innerHTML = C;
+  };
+}
+window.seek = seek; seek(0);
+</script></body></html>

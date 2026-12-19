@@ -101,3 +101,9 @@ set's "hero" role is the dark page, so the vermilion never reached the bubbles. 
 coloured element takes its colour from the set (data-pc roles or the set object), no hand-set hex for coloured parts; before the draft goes to the
 client, `python3 scripts/qa/palette-match.py <draft frames> --look <house look>` must print PALETTE MATCH: PASS (hero chroma >= 0.85x of the set,
 hero hue within 20 deg, <= 2 families, mud < 6 %).
+
+## 7. Tech and Turns Out boards (19 Dec, coordinator after the client's "is it for one channel?")
+The rules (C1-C7) are for every channel; each channel picks its own house looks. Same method: one 5 s moment per channel (proof2.html ?ch=tech|c3&p=A-C),
+today's look as A, palettes from rated references. Tech (Skydive moment): A violet night (today), B graphite + cobalt (studio pick), C silver + cobalt
+light. Turns Out (fuel-arrow moment): A daylight stone (today: red, teal and gold compete on the dial), B mist + vermilion (studio pick), C linen + cobalt.
+Sets in design/house-looks.json "candidates"; a pick moves the set into the channel's house looks.
