@@ -36,7 +36,7 @@ CLIENT NOTES: 0 of 0 hold (draft #1)
 10. Facts: PASS: OpenAI Help Center "Using Skydive on your Mac" (help.openai.com/en/articles/20001745); MacRumors 14 Dec 2026 for the launch date only
 11. Post data: PASS: captions.json showreel-tech-skydive-mac, channel tech, postOn 2026-12-19 20:30, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 50483258544, 19 Dec 2026, issue #4070, 24.0 s, 1080x1920, draft #1): SOUND GATE ok -14.0 LUFS, true peak -2.4 dBTP; SOUND DETAIL 9 element sounds, density ok; OUTPUT QA: PASS
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.3, 0 declared transitions)
@@ -75,3 +75,4 @@ GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 7 = 36/50 (t 12.0/14.6 Mac cr
 FIX (4 items): 1 (11-15 s Mac in frame, names below the base); 2 (15.6-24 s ring and "You" tag clear of Receipts and Stop); 3 (0-3.2 s hook = voice); 4 (hits on 0.4/5.6-6.8/16.3/17.8 s, bed 8-14 dB under, listen by ear)
 CRITIC: NOT READY: 36/50, items 1-4. Stopped at the ~$20 cap; client asked.
 PREFLIGHT-ALL: PASS c3211a1b (showreel-tech-skydive-mac, 86 s)
+RENDER: v1 run 50483258544 (19 Dec 2026), checks passed; unhidden 19 Dec 2026 on the client's Good (draft #1) for his slot Sat 19 Dec 20:30 IST. ROTATION: laptop the day after showreel-tech-siri-limit (laptop); studio exception 19 Dec 17:15 IST (rotationWaived in captions.json): client approved this topic and the draft, story differs (an AI agent working the Mac vs Siri's daily limits). Sun 20 tech is phone.

@@ -6639,7 +6639,7 @@
   "channel": "tech",
   "postOn": "2026-12-19",
   "postAt": "20:30",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Skydive puts a second cursor on your Mac. Here's how it sees and clicks. 🖱️\n\nOpenAI's new Skydive mode lets ChatGPT use your Mac. With Screen Recording on, it can see what's on your screen and find the controls. With Accessibility on, it moves its own cursor to click and type. Move your mouse or type and it can pause; Stop (or Escape twice) ends the task.\n\nOne key lets it see. One key lets it act. Know which you're giving.\n\nWould you give an AI both keys? Yes or no.\n\nSource: OpenAI Help Center, \"Using Skydive on your Mac\" (December 2026).",
   "about": "OpenAI's Skydive (ChatGPT Mac app, Dec 2026) uses two macOS permissions: Screen Recording to see what's on your screen and Accessibility to move its own cursor, click and type; moving the mouse can pause it and Stop ends it.",
@@ -6671,6 +6671,7 @@
   "palette": "black",
   "format": "xray",
   "device": "laptop",
+  "rotationWaived": "studio 19 Dec 2026 17:15 IST: laptop the day after siri-limit; client approved the topic and draft, story differs (coordinator call, house rule)",
   "refs": [
    "showreel-tech-siri-limit (house look tech-light-studio, client Good 18 Dec)",
    "showreel-tech-airplane-lock (layers grammar, held)"
