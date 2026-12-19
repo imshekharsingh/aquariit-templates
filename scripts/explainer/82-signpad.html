@@ -29,9 +29,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #inner{left:0;top:50px;width:420px;height:700px}
 #title{left:30px;top:14px;font-size:22px;font-weight:700;color:#f4f2ee;white-space:nowrap}
 #sub{left:30px;top:44px;width:150px;height:8px;border-radius:4px;background:rgba(244,242,238,.10)}
-#pad{left:30px;top:70px;width:360px;height:200px;border-radius:18px;background:linear-gradient(180deg,#a9a8b2,#a2a1ac 60%,#9a99a5);
+#pad{left:30px;top:70px;width:360px;height:200px;border-radius:18px;background:linear-gradient(180deg,#b9b5ac,#b2aea4 60%,#aaa59b);
   box-shadow:inset 0 1.5px 0 #dedde4,inset 0 -2px 4px rgba(16,17,29,.10),0 14px 26px rgba(2,2,10,.5),0 3px 6px rgba(2,2,10,.35)}
-#plab{left:18px;top:12px;font-size:18px;font-weight:600;color:#8a8aa0}
+#plab{left:18px;top:12px;font-size:18px;font-weight:600;color:#8f8a7e}
 #base{left:40px;top:156px;width:290px;height:2px;background:rgba(26,27,40,.22)}
 #xm{left:22px;top:136px;font-size:22px;font-weight:700;color:#8a8aa0}
 #pad svg{position:absolute;left:0;top:0;width:360px;height:200px;overflow:visible}
@@ -3025,7 +3025,7 @@ if (typeof PL !== 'undefined') PL.install();
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
-  var st = $('st'), V, A = {}, DUR = 21.3, L = 0, TICK = 18;
+  var st = $('st'), V, A = {}, DUR = 20.9, L = 0, TICK = 18;
   var CX = 60, CY = 200, IY = 50, PX0 = 30, PY0 = 70;   // card, inner offset, pad offset (css px)
   var ink = $('ink');
   // the pad point (pad px) -> world px, given the page scroll s
@@ -3079,7 +3079,7 @@ if (typeof PL !== 'undefined') PL.install();
     PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'signed' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'the finger signs, the page scrolls away, the ink dies as a tick'], [A.hookOut, S[3] - .1, 'the retry snaps the same, the browser grabs the finger'], [S[3] - .1, DUR, 'one line seals the pad; the finger draws and the page stays']],
-      steps: [[0, A.hookOut], [A.hookOut, A.retry - .35], [A.retry - .35, A.pull - .8], [A.pull - .8, A.none - .65], [A.none - .65, DUR, 'loop']],
+      steps: [[0, A.hookOut], [A.hookOut, A.retry - .35], [A.retry - .35, A.pull - .8], [A.pull - .8, A.none - .55], [A.none - .55, DUR, 'loop']],
       moves: [[0, 1.5, 'the pan carries the page and the finger up'], [A.back1, A.back1 + .7, 'the finger drags the page back'], [A.retry, A.push + .8, 'the retry: the page lurches, is dragged back, and the camera pushes in on the pad and the rail'], [A.pull, A.pull + .7, 'the camera eases back, the code card drops in'], [A.none, A.draw1, 'none flies to the pad and draws the seal'], [A.drawS, A.drawE, 'the signature is drawn in one stroke']] };
     ['st:ground', 'cfm:hero', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('pad'));
@@ -3123,7 +3123,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.land, A.land + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn (in the breath), back for the fix
-    var V0 = [1.03, 270, 440, 270, 461], VP = [1.2, 296, 420, 270, 466], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
+    var V0 = [1.03, 270, 440, 270, 461], VP = [1.18, 296, 420, 270, 450], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .7)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     // the page: idle drift; its content scrolls under the fixed address bar
@@ -3167,7 +3167,7 @@ if (typeof PL !== 'undefined') PL.install();
       sn.style.opacity = (.85 * sg).toFixed(3); sn.setAttribute('stroke-dashoffset', (-t * 30).toFixed(1)); } else sn.style.opacity = 0;
     // the chips: "scroll" out of the rail (kit drop), "pen" struck out beside the finger
     var co = P(t, A.pull - .3, A.pull - .12), cs = $('chS');   // the chips leave by moving (0.18 s), gone before the pull-back
-    cs.style.left = Math.min(CX + 300 + dx, 326) + 'px'; cs.style.top = (CY + 150) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.translate = co > 0 ? '0 ' + (-26 * io(co)).toFixed(1) + 'px' : ''; cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
+    cs.style.left = Math.min(CX + 300 + dx, 326) + 'px'; cs.style.top = (CY + 112) + 'px'; cs.style.opacity = (t >= A.scroll ? 1 - co : 0).toFixed(3); cs.style.translate = co > 0 ? '0 ' + (-26 * io(co)).toFixed(1) + 'px' : ''; cs.style.visibility = t >= A.scroll && co < 1 ? 'visible' : 'hidden';
     var pk = P(t, A.pen, A.pen + .3), cpn = $('chP');
     cpn.style.left = (CX + 140 + dx) + 'px'; cpn.style.top = (CY + 220) + 'px'; cpn.style.visibility = pk > 0 && co < 1 ? 'visible' : 'hidden';
     cpn.style.opacity = (pk * (1 - co)).toFixed(3); cpn.style.transform = 'translateY(' + (10 * (1 - out(pk)) + 26 * io(co)).toFixed(1) + 'px) scale(' + mix(.9, 1, out(pk)).toFixed(3) + ')';
