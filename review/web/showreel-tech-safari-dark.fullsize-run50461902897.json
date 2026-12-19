@@ -1,0 +1,168 @@
+{
+ "reel": "showreel-tech-safari-dark",
+ "ch": "web",
+ "tag": "run50461902897",
+ "kind": "video",
+ "src": "showreel-tech-safari-dark.mp4",
+ "src_sha": "4351228ea1d4daa81fac9f7afdab62256d6eca35d3486e6758d5740a3925dade",
+ "dur": 23.4,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-safari-dark/run50461902897",
+ "sheet": "review/web/showreel-tech-safari-dark.fullsize-run50461902897.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T08:07:14.250Z",
+ "notes": {
+  "feel": "Clear story: white page glares in a dark room (0-6 s), Safari asks (8-11 s), the page lifts into 4 sheets and each layer turns dark (12-19 s), folds home dark with Tap Try (20-23 s). Opening holds one picture for 6 s with little change.",
+  "clutter": "7 s: the prompt is drawn on while still see-through, so Darken this page? garbles with Save trip and tidewalk.example underneath for ~0.5 s. 19 s fold + prompt rise overlap. Otherwise one subject at a time.",
+  "colour": "Graphite + cobalt set only: pale cobalt page, cobalt Save trip, rim/cobalt pills, lime fix accent. Dark sheets 12-19 s read grey on near-black, low contrast.",
+  "side": "Labels Background/Colours/Text/Images top left, chips same hue / 4.5:1 aim / as is beside the sheet. same hue chip at 14 s lost its colour dot (empty gap)."
+ },
+ "verdict": "send",
+ "from_run": 50461902897,
+ "spend": "~$19 of $20",
+ "noted": "2026-12-19T08:07:29.306Z"
+}
