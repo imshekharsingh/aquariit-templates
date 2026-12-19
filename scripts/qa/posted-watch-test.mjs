@@ -43,7 +43,7 @@ globalThis.fetch = async (u, init) => { const s = String(u);
 const tick = async (t) => { const w = []; await worker.scheduled({ cron: '*/2 * * * *', scheduledTime: t }, env, { waitUntil: (p) => w.push(p) }); await Promise.all(w); };
 const last = () => { const r = sql.prepare('SELECT result FROM cron_log ORDER BY rowid DESC LIMIT 1').get(); return r ? JSON.parse(r.result).watch : null; };
 const mins = (new Date(now + IST).getUTCHours() * 60 + new Date(now + IST).getUTCMinutes());
-if (mins < 30 || mins > 23 * 60 + 40) console.log('SKIP part 2: the test clock is too close to IST midnight');
+if (mins < 30 || mins > 22 * 60 + 40) console.log('SKIP part 2: the test clock is too close to IST midnight (part 2 ticks up to 60 min ahead and the watch stops after 23:45 IST)');
 else {
   await tick(now);
   ok('no stored token: the check says so and calls nothing', igCalls.length === 0 && last() && last().checked === true && last().errors.includes('tech: no stored token'));
