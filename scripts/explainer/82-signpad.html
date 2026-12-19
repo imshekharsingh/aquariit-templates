@@ -3070,8 +3070,8 @@ if (typeof PL !== 'undefined') PL.install();
     PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'signed' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'the finger signs, the page scrolls away, the ink dies as a tick'], [A.hookOut, S[3] - .1, 'the retry snaps the same, the browser grabs the finger'], [S[3] - .1, DUR, 'one line seals the pad; the finger draws and the page stays']],
-      steps: [[0, 1.6], [1.6, A.retry], [A.retry, A.push], [A.push, A.code], [A.code, A.draw1], [A.draw1, A.drawE], [A.drawE, DUR, 'rest']],
-      moves: [[0, 1.5, 'the pan carries the page and the finger up'], [A.back1, A.back1 + .7, 'the finger drags the page back'], [A.retry, A.retry + .7, 'the retry, the page lurches'], [A.back2, A.back2 + .55, 'the page dragged back'], [A.push, A.push + .8, 'the camera pushes in on the pad and the rail'], [A.pull, A.pull + .7, 'the camera eases back, the code card drops in'], [A.none, A.draw1, 'none flies to the pad and draws the seal'], [A.drawS, A.drawE, 'the signature is drawn in one stroke']] };
+      steps: [[0, A.hookOut], [A.hookOut, A.retry - .35], [A.retry - .35, A.pull - .8], [A.pull - .8, A.none - .65], [A.none - .65, DUR, 'loop']],
+      moves: [[0, 1.5, 'the pan carries the page and the finger up'], [A.back1, A.back1 + .7, 'the finger drags the page back'], [A.retry, A.push + .8, 'the retry: the page lurches, is dragged back, and the camera pushes in on the pad and the rail'], [A.pull, A.pull + .7, 'the camera eases back, the code card drops in'], [A.none, A.draw1, 'none flies to the pad and draws the seal'], [A.drawS, A.drawE, 'the signature is drawn in one stroke']] };
     ['st:ground', 'cfm:hero', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('pad'));
     PK.publish(); window.__A = A;
