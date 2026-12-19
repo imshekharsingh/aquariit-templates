@@ -14,8 +14,8 @@ DO NOT SAY: results of the pilot; who designed it; that every city uses it; real
 SCOUT: DONE 19 Dec
 
 ## SCRIPT
-SCRIPT: You parked, and still got a ticket. / Four signs. Which one counts right now? / Turns out, one sign can say it all. / Days across, hours down. Green, park. Red, don't. / In 2015, Los Angeles tested it. / Parking shouldn't need a law degree.
-SCRIPT: TIMED 19 Dec 2026 42 words, 20.4 s, 2.06 w/s (local draft PACE 1: "Still got a ticket." 4.35 w/s and "Los Angeles tested it in 2015." 5.0 w/s as heard, pause 1.70 s before the last line: line 1 is now one sentence "You parked, and still got a ticket.", line 5 "In 2015, Los Angeles tested it.", voice.at 0.2 / 3.15 / 4.6 / 6.95 / 10.1 / 12.35 / 13.8 / 15.6 / 18.95, dur 22.4); earlier (real voice, voice-only run 50453092235 at the first voice.at: sentences ran 1.0-2.7 s; the breath before "Turns out" had shrunk to 0.2 s, so voice.at moved to 0.2 / 1.55 / 3.2 / 4.65 / 7.0 / 10.1 / 12.35 / 13.8 / 15.7 / 18.75, dur 22.3)
+SCRIPT: You parked, and still got a ticket. / Four signs, but which one counts right now? / Turns out, one sign can say it all. / Days across, hours down. Green, park. Red, don't. / In 2015, Los Angeles tested it. / Parking shouldn't need a law degree.
+SCRIPT: TIMED 19 Dec 2026 43 words, 20.6 s, 2.09 w/s (local draft PACE 2, voice-only run 50455580404: "Four signs." 4.17 w/s and a 1.44 s pause: line 2 is one sentence "Four signs, but which one counts right now?", voice.at 0.2 / 2.75 / 6.4 / 9.55 / 11.8 / 13.25 / 15.05 / 18.4, dur 21.85); before that 42 words, 20.4 s, 2.06 w/s (local draft PACE 1: "Still got a ticket." 4.35 w/s and "Los Angeles tested it in 2015." 5.0 w/s as heard, pause 1.70 s before the last line: line 1 is now one sentence "You parked, and still got a ticket.", line 5 "In 2015, Los Angeles tested it.", voice.at 0.2 / 3.15 / 4.6 / 6.95 / 10.1 / 12.35 / 13.8 / 15.6 / 18.95, dur 22.4); earlier (real voice, voice-only run 50453092235 at the first voice.at: sentences ran 1.0-2.7 s; the breath before "Turns out" had shrunk to 0.2 s, so voice.at moved to 0.2 / 1.55 / 3.2 / 4.65 / 7.0 / 10.1 / 12.35 / 13.8 / 15.7 / 18.75, dur 22.3)
 TIMING: Voice check sample run 50449435799 (speed 0.9, lines 2.0-3.2 w/s); speed 0.85, 41 words, 10 spoken sentences, voice.at 0.2 / 1.15 / 2.8 / 3.95 / 6.5 / 9.9 / 11.75 / 13.15 / 15.05 / 18.2, dur 22.0 s; re-timed on the real voice by the local draft.
 
 ## CLIENT
@@ -51,18 +51,17 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: wall, pole and signs, car and kerb in front
 PREMIUM: animation 8/10 (t 7.4 the grid is drawn), cleanliness 7/10 (t 13.7 NOW lands), premium 7/10 (t 14.4 the grid with the ring) (builder)
 
-LOCAL DRAFT: FAIL afff7ca0 PACE 1.7s 3 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "Still got a ticket." 4.35 words/s at 1.7 s; "Los Angeles t (+1 more)
-PREFLIGHT-ALL: PASS afff7ca0 (showreel-c3-parking-signs, 61 s)
+LOCAL DRAFT: PASS ff8ba244 voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T07:01Z, 313 s)
 
 ## LAB lines (2026-12-19, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 134 px at 1080 wide, 4.5x the median word (30 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.18
-- LAB ticks: 0.13 high-band ticks a second against 4.84 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +5 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -11.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.8 dB, mostly the voice)
-- LAB effects against voice: -3.0 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 84 px at 1080 wide, 3.0x the median word (28 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.1 s - inside the rule (1.5 s); references about 2.3 s; still share 0.17
+- LAB ticks: 0.27 high-band ticks a second against 4.95 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +48 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.0 dB, mostly the voice)
+- LAB effects against voice: -11.4 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 39 deg, saturation 12 %))
-- OWNERCHECK N7 PASS: median move 0.70 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.13 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 60 deg, saturation 9 %))
+- OWNERCHECK N7 PASS: median move 0.72 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset +48 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
