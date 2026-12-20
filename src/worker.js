@@ -380,8 +380,14 @@ const FB_FLAG = /^\/api\/feedback\/([0-9]{1,9})\/flag$/, FB_CLOSE = /^\/api\/fee
 // reel's inbox pull request (branch inbox/<reel>, opened by look-board.yml cmd=draft|board). The reel's builder session is subscribed to that PR, so the
 // comment wakes it within a minute or two. A reel with no inbox PR gets the comment on the "App verdicts" issue instead. Never blocks the tap.
 export const VERDICT_RX = /^(DRAFT|LOOK|CLIP) (showreel-[a-z0-9-]{1,60}) #\d/;
+// 20 Dec 2026: the GitHub secret GH_DISPATCH_TOKEN was never added, so no tap reached a builder. The wake has its own key, GH_WAKE_TOKEN
+// (fine-grained, this repo only, Actions: read and write), so adding it switches on nothing else (Post now keeps GH_DISPATCH_TOKEN).
+export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
+// shown at the top of the 'Studio app' card until the key is in (it disappears by itself once GH_WAKE_TOKEN or GH_DISPATCH_TOKEN reaches the Worker)
+export const WAKE_ASK = { id: 'wake-key', sev: 'critical', state: 'needs-you', date: '2026-12-20', title: 'Your Good / Not yet taps do not reach the builders by themselves yet',
+  note: 'They are saved, but the app needs one GitHub key to pass them on at once. Add it as the GitHub secret GH_WAKE_TOKEN (a fine-grained token for this repo only with Actions: read and write). Until then the builders check for your answers every 15 minutes.' };
 export function verdictWake(env, text, fetchFn = fetch) {
-  const m = VERDICT_RX.exec(text || ''), token = typeof env.GH_DISPATCH_TOKEN === 'string' ? env.GH_DISPATCH_TOKEN.trim() : '';
+  const m = VERDICT_RX.exec(text || ''), token = wakeToken(env);
   if (!m || !token) return null;
   return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
@@ -1856,7 +1862,7 @@ export default {
     if ((p === '/api/drafts/upload' || p === '/api/drafts/grade' || p === '/api/drafts/checks') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/reel-requests' || p === '/api/reel-schedule' || p.startsWith('/api/reel-requests/')) return reelRequestApi(request, env, p);   // signed-in primary (the client) or STAGE_KEY, decided inside
-    if (p === '/api/app-status' && request.method === 'GET') return signedIn ? jres({ issues: (APP_STATUS && APP_STATUS.issues) || [], plan: (APP_STATUS && APP_STATUS.plan) || [], updated: (APP_STATUS && APP_STATUS.updated) || null }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p === '/api/app-status' && request.method === 'GET') return signedIn ? jres({ issues: [...(wakeToken(env) ? [] : [WAKE_ASK]), ...((APP_STATUS && APP_STATUS.issues) || [])], plan: (APP_STATUS && APP_STATUS.plan) || [], updated: (APP_STATUS && APP_STATUS.updated) || null }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
