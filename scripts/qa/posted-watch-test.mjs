@@ -16,8 +16,9 @@ const IST = 5.5 * 3600e3, at = (day, hm) => Date.parse(`${day}T${hm}:00+05:30`),
 // ---------- part 1: the plan ----------
 const slot = at(D, '14:00'), R = (posted, due = slot) => ({ due, posted });
 ok('nothing runs when everything due today is posted', !postWatchDue(at(D, '14:30'), [R(true)], 0, 0).due);
-ok('nothing runs more than 2 h before the first slot', !postWatchDue(at(D, '11:30'), [R(false)], 0, 0).due);
-ok('every 30 min from 2 h before the slot', postWatchDue(at(D, '12:05'), [R(false)], 0, 0).why === 'window' && !postWatchDue(at(D, '12:25'), [R(false)], at(D, '12:05'), 1).due);
+ok('nothing runs before 08:00 IST', !postWatchDue(at(D, '07:50'), [R(false)], 0, 0).due);
+ok('an early post is still looked for (19:00 trial posted at 14:51)', postWatchDue(at(D, '14:55'), [R(false, at(D, '19:00'))], at(D, '14:20'), 9).due);
+ok('every 30 min away from the slot', postWatchDue(at(D, '12:05'), [R(false)], 0, 0).why === 'window' && !postWatchDue(at(D, '12:25'), [R(false)], at(D, '12:05'), 1).due);
 ok('every 15 min around the slot', postWatchDue(at(D, '14:20'), [R(false)], at(D, '14:05'), 3).due);
 ok('not twice inside 15 min', !postWatchDue(at(D, '14:20'), [R(false)], at(D, '14:10'), 3).due);
 ok('every 30 min after slot + 2 h (Skydive case: an 18:53 post is seen by about 19:20)', postWatchDue(at(D, '19:20'), [R(false)], at(D, '18:50'), 6).due && !postWatchDue(at(D, '19:05'), [R(false)], at(D, '18:50'), 6).due);

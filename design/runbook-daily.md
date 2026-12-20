@@ -155,8 +155,8 @@ research are all Claude's to improve every day without waiting to be asked. The 
 - Post check (owner, 7 Nov 2026; posted watch, client 19 Dec 2026): the read-only post check (Instagram collect, input `post_check`; latest 5
   posts per account, auto-marked at Instagram's time). The marking itself is done by the app: its 2-minute timer (src/worker.js postWatch) reads
   each account's latest 5 posts with the collector's stored token while any reel due today, or today's trial (design/trial-plan.json, found by
-  its first line), is not marked posted: every 15 min from 30 min before a slot to 2 h after it, every 30 min otherwise from 2 h before the first
-  slot to 23:45 IST, none once all is marked; no GitHub run, no key. GitHub's post-check crons (13:43, 16:17, 21:17, 23:43 IST) add the first
+  its first line), is not marked posted: every 15 min from 30 min before a slot to 2 h after it, every 30 min otherwise from 08:00 to 23:45 IST
+  (the client also posts early), none once all is marked; no GitHub run, no key. GitHub's post-check crons (13:43, 16:17, 21:17, 23:43 IST) add the first
   numbers and the lines below, but GitHub starts them hours late. Its log has one line per reel due today:
   "POSTED web: showreel-29-flash at 19:04 IST (marked)", "POSTED trial: showreel-18-overscroll at 13:10 IST (marked)" or "NOT POSTED web
   19:00: showreel-29-flash". Sessions run `bash scripts/posted-check.sh` (or `--last`) to know what went out, and every builder runs it about
