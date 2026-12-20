@@ -42,16 +42,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #goOff{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(180deg,#5a2a20,#47211a);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.38);pointer-events:none}
 #goT{position:relative}
 /* the keyboard (drawn, iPhone-like layout; no brand) */
-#kb{left:42px;top:506px;width:450px;height:228px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);
+#kb{left:42px;top:516px;width:450px;height:222px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);
   box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
-.ly{position:absolute;left:0;top:0;width:450px;height:228px}
+.ly{position:absolute;left:0;top:0;width:450px;height:222px}
 .k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;
   box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
 .k.f{background:#1c1d2a;color:#c9c8d6;font-size:19px}
 .k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
 #kAt,#kDot{background:#262839;color:#5fd3a0;font-size:24px}
 #kpop{z-index:6;width:54px;height:60px;border-radius:12px;background:#4c468c;color:#ffffff;font-size:28px;font-weight:600;line-height:52px;text-align:center;box-shadow:0 10px 18px rgba(2,2,10,.5)}
-#sweep{left:0;top:0;width:90px;height:228px;background:linear-gradient(90deg,rgba(255,201,181,0),rgba(255,201,181,.14),rgba(255,201,181,0));pointer-events:none;opacity:0}
+#sweep{left:0;top:0;width:90px;height:222px;background:linear-gradient(90deg,rgba(255,201,181,0),rgba(255,201,181,.14),rgba(255,201,181,0));pointer-events:none;opacity:0}
 /* the finger (no drawn hand) */
 .td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 .tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
@@ -3014,7 +3014,7 @@ if (typeof PL !== 'undefined') PL.install();
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
   var st = $('st'), V, A = {}, DUR = 13.3, TAPS = [];
-  var CX = 60, CY = 218, KX = 42, KY = 506;   // card and keyboard origins (css px)
+  var CX = 60, CY = 218, KX = 42, KY = 516;   // card and keyboard origins (css px)
   var FX0 = CX + 30, FY0 = CY + 126;          // the email box (world)
   // ---- the keyboard: key boxes in keyboard px; two layers (letters A, numbers N) ----
   var KEYS = {}, ROWY = [10, 64, 118, 172];
@@ -3120,7 +3120,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.land, A.land + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: wide; it pushes in on the keyboard for the hunt, back wide for the fix, then in on the box for the payoff
-    var CV = [[0, 1, 270, 480, 270, 480], [S[1] - .1, 1, 270, 480, 270, 480], [S[1] + .6, 1, 270, 630, 270, 600], [S[2] + .05, 1, 270, 630, 270, 600], [S[2] + .55, 1, 270, 480, 270, 480],
+    var CV = [[0, 1, 270, 480, 270, 480], [S[1] - .1, 1, 270, 480, 270, 480], [S[1] + .6, 1, 270, 618, 270, 600], [S[2] + .05, 1, 270, 618, 270, 600], [S[2] + .55, 1, 270, 480, 270, 480],
       [A.land - .2, 1, 270, 480, 270, 480], [A.land + .3, 1.035, 270, 385, 265, 382], [A.land + .55, 1.035, 270, 385, 265, 382], [A.land + 1.0, 1, 270, 480, 270, 480], [A.land + 1.5, 1, 270, 480, 270, 462]], cv = CV[0].slice(1);
     for (var ci = 0; ci < CV.length - 1; ci++) if (t >= CV[ci][0]) { var ck0 = io(P(t, CV[ci][0], CV[ci + 1][0])); cv = CV[ci].slice(1).map(function(v, j){ return mix(v, CV[ci + 1][j + 1], ck0); }); }
     if (t >= CV[CV.length - 1][0]) cv = CV[CV.length - 1].slice(1);
