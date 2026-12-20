@@ -92,3 +92,8 @@ Phone-size pass (critic note, posting-plan 3): topic and opening clear by 0.5 s,
 2. x-ray: the tab labels, indicator and thumb fade out fully and the bar thins to 35 %, so only the hidden title shows inside the dashed box.
 3. the list fades out above the button (150 px fade), no sliced row.
 LOCAL DRAFT PASS 5f63d70a; full-size local shoot local-fix4 (0.5 / 3.2 / 4 / 12.5 / 17 s) noted send.
+
+## BAR review round 2 (craft-review thread, 20 Dec ~17:09 IST, on local-fix4 = LOCAL DRAFT 5f63d70a)
+- BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg
+- Taste note (not blocking): mute every rust thumb but the first. Not taken: the rust thumbs carry HARMONY H3 (1.1 %, floor 1 %) since the button went quiet; muting four of five would drop the house accent below the floor.
+- OWNER CHAT CALL 2026-12-20: studio decides (posting plan; trial experiment 2, client posts it as a Trial at 20:00 Mon 21)
