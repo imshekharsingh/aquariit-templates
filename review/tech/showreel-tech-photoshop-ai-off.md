@@ -4,7 +4,7 @@
 IDEA: Adobe's 16 Dec 2026 switch: in Photoshop 28.1 and Lightroom (Classic 16.1, 10.1), unticking "Enable generative AI features" in Preferences greys out the tools that paint new pixels (Generative Fill, Expand, Remove) while tools that only find (Select Subject, Masking) keep working. The viewer leaves knowing the difference between AI that finds and AI that makes.
 CLIENT: 18 Dec 23:07 IST "people should be enlightened, not tricksters"; 17 Dec Tech topics from this week's news, an AI story every 2nd-3rd day (Sat 19 skydive was AI, Sun 20 safari-dark was not: Mon 21 is AI).
 STEP: draft #2 critic READY 44/50 (draft #1 40/50 NOT READY, one fix round + K13 in-place fix); house look tech-graphite-cobalt.
-NEXT: finish render (Showreel finish=yes), then unhide for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
+NEXT: finish render PASS (run 50618076664, issue #4213), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: board v1 (AI-tag pill: Content Credentials is metadata, platforms decide labels; "eraser" is not generative); board v2 (hook had no viewer action; "tools that paint go grey" overclaimed: Content-Aware Fill / Healing also paint and stay on, so the voice says "the painting AI").
 
 ## SCOUT
@@ -139,3 +139,5 @@ Optional: the bottom ~20 % is empty at 0 s and at the end; the end mark "finds: 
 ## Bar re-review 2 (fix4 frames, fingerprint a3ab33f5), craft-review thread, 2026-12-20
 Both finish faults fixed at full size: the painted patch is a soft feathered sky band (no sawtooth), the tool rail has real glyphs with the brush lit, the end mark sits on its row.
 - BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
+
+13. After the render: PASS: finish render #1 (run 50618076664, 21.4 s, 1080x1920, parts=3, finish=yes, local draft PASS a3ab33f5, BAR: HOLDS, studio call under the 20 Dec handover, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 49 words 2.45 w/s; OUTPUT QA: PASS; LAB still share 0.10, longest still 1.4 s; issue #4213. Unhidden for Mon 21 Dec 20:00 IST.
