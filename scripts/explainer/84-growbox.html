@@ -25,7 +25,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #ttl span{color:#8a8aa0;font-weight:500}
 #marks{left:0;top:0;width:540px;height:960px;z-index:18;pointer-events:none;overflow:visible}
 #marks path{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.8}
-#fml{left:0;top:744px;width:540px;text-align:center;font:600 30px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
+#fml{left:0;top:728px;width:540px;text-align:center;font:600 30px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
 #fml b{color:#5fd3a0;font-weight:600}
 .mlab{font:italic 500 18px/1 'Inter',system-ui,sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18;opacity:0}
 /* the page: one phone web page, every UI piece from the clean-UI kit (K12: pu-* classes, one left edge, the 8 px rhythm) */
@@ -44,8 +44,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #cnt .lk2:before{content:'';position:absolute;left:2px;top:-6px;width:8px;height:8px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box}
 /* the hero: the text box (a textarea, 2 lines tall), a kit input */
 #box{left:20px;top:124px;width:440px;height:96px;overflow:hidden;display:block;padding:0;background:#0c0d16}
+/* a soft light sweep that crosses the fixed box (and the code card while it types): the page stays alive in its holds */
+.sh{position:absolute;top:-30px;bottom:-30px;left:0;width:110px;background:linear-gradient(100deg,rgba(214,240,228,0),rgba(214,240,228,.13),rgba(214,240,228,0));pointer-events:none;visibility:hidden}
 #box:before{content:'';position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(180deg,rgba(226,101,74,var(--wash,0)),rgba(226,101,74,0));pointer-events:none}
-#txw{left:0;top:0;width:100%;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)}
+#txw{left:0;top:0;width:100%;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 20px),transparent calc(100% - 5px));mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 20px),transparent calc(100% - 5px))}
 #tx{left:16px;top:12px;width:408px}
 .tl{height:36px;white-space:pre;color:var(--pu-text);font-size:28px;line-height:36px;font-weight:500}
 #caret{left:0;top:0;width:3px;height:30px;border-radius:2px;background:#f0603a}
@@ -76,10 +78,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .k{position:absolute;height:46px;border-radius:10px;background:#323449;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
 .k.f{background:#2b2d41;color:#c9c8d6;font-size:19px}
 .k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
-#code{z-index:12;left:50px;top:626px;width:440px;height:96px}
-#mb{z-index:12;left:24px;top:626px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
-#mbx{left:14px;top:30px;width:132px;height:52px;border-radius:10px;background:#0c0d16;box-shadow:0 0 0 1.5px rgba(240,96,58,.8)}
-#mbx i{position:absolute;left:12px;height:8px;border-radius:4px;background:rgba(244,242,238,.35)}
+#code{overflow:hidden;z-index:12;left:50px;top:608px;width:440px;height:96px}
+#mb{z-index:12;left:32px;top:608px;width:148px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
+#mbx{left:12px;top:30px;width:124px;height:52px;border-radius:10px;background:#0c0d16;box-shadow:0 0 0 1.5px rgba(240,96,58,.8)}
+#mbx b{display:block;padding-left:10px;font:500 18px/21px 'Inter',system-ui,sans-serif;color:#c9c8d6;white-space:nowrap}
+#mbx b:first-child{margin-top:5px}
 #mbl{left:14px;top:6px;font:500 18px/20px 'Inter',system-ui,sans-serif;color:#8a8aa0}
 .cl{position:absolute;left:24px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
 .cl em{font-style:normal}
@@ -103,7 +106,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">shop.review</div></div>
     <div id="prow" class="a"><div id="ptl" class="a pu-title">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div><div id="lbl" class="a pu-label">Your review</div><div id="cnt" class="a pu-label"><span class="lk2"></span><span id="cntT">2 lines hidden</span></div></div>
     <div id="gw" class="a"><div id="gx" class="a"></div></div>
-    <div id="box" data-subject="1" class="a pu-input" data-ui="input">
+    <div id="box" data-subject="1" class="a pu-input" data-ui="input"><span class="sh" id="shB"></span>
       <div id="txw" class="a"><div id="tx" class="a"></div><div id="caret" class="a"></div></div><div id="thumb" class="a"></div><div id="bspec" class="a"></div>
     </div>
     <div id="seal" class="a"></div><div id="growK" class="a"></div>
@@ -115,8 +118,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   </div>
   </div>
   <div id="kb" class="a"><div id="lyA" class="a" style="left:0;top:0;width:450px;height:222px"></div></div>
-  <div id="mb" class="a"><div id="mbl" class="a">before</div><div id="mbx" class="a"><i style="top:12px;width:96px"></i><i style="top:30px;width:70px"></i></div></div>
-  <div id="code" class="a pu-card" data-ui="card">
+  <div id="mb" class="a"><div id="mbl" class="a">before</div><div id="mbx" class="a"><b>and the zip</b><b>feels solid.</b></div></div>
+  <div id="code" class="a pu-card" data-ui="card"><span class="sh" id="shC"></span>
     <div class="cl pu-code" id="cl0" style="top:12px"><em class="se" id="csel">textarea</em> {</div>
     <div class="cl pu-code" id="cl1" style="top:36px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
     <div class="cl pu-code" id="cl2" style="top:60px">}</div>
@@ -3585,7 +3588,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the camera: still; one push-in for the turn, back before the fix
     var V0 = [1.0, 270, 400, 270, 400], VP = [1.03, 270, 380, 270, 372], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
-    cv[2] += 70 * io(P(t, A.pull, A.pull + .6));   // the page rises with the pull: room for the code card and the keep frame above the captions
+    function sweep(el, t0, t1, w){ var on = t >= t0 && t <= t1, k = on ? ((t - t0) % 2.0) / 1.3 : 2; el.style.visibility = on && k <= 1 ? 'visible' : 'hidden'; if (on && k <= 1) el.style.transform = 'translateX(' + (-120 + (w + 140) * io(k)).toFixed(1) + 'px) skewX(-12deg)'; }
+    var cq = 1 - io(P(t, A.grows2 - .15, A.grows2 + .35));   // the code card types big under the page, then the page's 6th line presses it into its small keep size
+    $('code').style.top = (608 - 42 * cq).toFixed(1) + 'px'; $('code').style.height = (96 + 60 * cq).toFixed(1) + 'px';
+    for (var ci = 0; ci < 3; ci++) { var ce = $('cl' + ci); ce.style.fontSize = (20 + 5 * cq).toFixed(2) + 'px'; ce.style.lineHeight = ce.style.height = (24 + 8 * cq).toFixed(2) + 'px'; ce.style.top = (12 + 18 * cq + ci * (24 + 12 * cq)).toFixed(2) + 'px'; ce.style.left = (24 - 8 * io(P(t, A.last - .35, A.last + .1))).toFixed(2) + 'px'; }
+    sweep($('shB'), A.fits + .25, DUR, 440); sweep($('shC'), A.code + .5, A.fits - .1, 440);
+    var lift = io(P(t, A.pull, A.pull + .6)); cv[2] += 70 * lift;
+    $('hero').style.top = (350 - 85 * lift).toFixed(1) + 'px'; $('pool').style.top = (250 - 80 * lift).toFixed(1) + 'px';   // the floor light and the pool rise with the page (no fog left where the keyboard was)   // the page rises with the pull: room for the code card and the keep frame above the captions
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
@@ -3653,7 +3662,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the code card types itself in; "textarea" glows while it names the box; dims after the fix (>= 4.5:1)
     $('code').style.visibility = t >= A.code - .02 ? 'visible' : 'hidden'; $('code').style.translate = '0 ' + (2 * Math.sin(t * 1.9)).toFixed(2) + 'px';
     var tl = [[A.code + .15, A.code + .5, 'cl0', 10], [A.field - .1, A.sizing + .35, 'cl1', 24], [A.content + .1, A.content + .25, 'cl2', 1]];
-    tl.forEach(function(r){ var k = P(t, r[0], r[1]), w = 24 + 10.9 * r[3] * k; $(r[2]).style.width = (k <= 0 ? 0 : Math.min(430, w)).toFixed(1) + 'px'; });
+    tl.forEach(function(r){ var k = P(t, r[0], r[1]), w = 24 + .62 * (20 + 5 * cq) * r[3] * k; $(r[2]).style.width = k <= 0 ? '0px' : k >= 1 ? '' : Math.min(430, w).toFixed(1) + 'px'; });
     var sg = pop(t, A.sel, .7); $('csel').style.textShadow = sg > .01 ? '0 0 ' + (10 * sg).toFixed(1) + 'px rgba(255,201,181,' + (.8 * sg).toFixed(3) + ')' : '';
     var cdim = P(t, A.fits + .1, A.fits + .5); ['cl0', 'cl2'].forEach(function(id){ $(id).style.opacity = (1 - .3 * cdim).toFixed(3); });
     // the hook
@@ -3670,7 +3679,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var L = pth.getTotalLength ? pth.getTotalLength() : 400; pth.style.strokeDasharray = k <= 0 ? '0 ' + L : k >= 1 ? '4 5' : '4 5'; pth.style.opacity = k <= 0 ? 0 : .8;
       pth.style.clipPath = k >= 1 ? '' : 'inset(0 0 ' + (100 - 100 * e).toFixed(1) + '% 0)'; });
     // the keep frame (design-study 20 Dec): the before (small, dimmed) beside the fix, under the held after
-    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (50 + 146 * kq).toFixed(2) + 'px'; $('code').style.width = (440 - 116 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.visibility = kq > 0 ? 'visible' : 'hidden'; $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
+    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (50 + 138 * kq).toFixed(2) + 'px'; $('code').style.width = (440 - 116 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.visibility = kq > 0 ? 'visible' : 'hidden'; $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
     // the send line (posting-plan 5, RS-49-5): the rule as a formula under the held, fixed box
     var fk = io(P(t, A.tick + .3, A.tick + .65)); $('fml').style.opacity = fk.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fk)).toFixed(1) + 'px)';
         draw(t, bh, dx, dy);

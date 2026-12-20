@@ -1,0 +1,156 @@
+{
+ "reel": "showreel-84-growbox",
+ "ch": "web",
+ "tag": "run50627762517",
+ "kind": "video",
+ "src": "showreel-84-growbox.mp4",
+ "src_sha": "fec9e5b499a613273e26efd6fed4924cc0836bcff8d5972434b504a5bf9fb6dc",
+ "dur": 21.3,
+ "dir": "/mnt/project-files/fullsize/showreel-84-growbox/run50627762517",
+ "sheet": "review/web/showreel-84-growbox.fullsize-run50627762517.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T13:56:28.658Z",
+ "notes": {
+  "feel": "final finish render, same as critic-READY draft #4: one big clean review card, real keyboard, big text",
+  "clutter": "low: card, keyboard, counter, caption; code card then keep row",
+  "colour": "ink + vermilion while words hide, mint once fixed",
+  "side": "matches 82 (BAR HOLDS); no fog, no half-cut rows"
+ },
+ "verdict": "send",
+ "from_run": 50627762517,
+ "spend": "~$33 of $33, client ok (rework card 20 Dec 15:13 IST)",
+ "noted": "2026-12-20T13:56:38.477Z"
+}

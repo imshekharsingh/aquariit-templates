@@ -6884,7 +6884,7 @@
   "channel": "web",
   "postOn": "2026-12-21",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Text box hides what you typed on your phone? ✍️ The review box stays two lines tall, so every new line pushes the one before out of sight.\n\nOne CSS line fixes it: textarea { field-sizing: content; } The box now grows with your words. Add a max-height so a very long message scrolls instead of filling the page.\n\nWorks in Chrome, Safari and Firefox now. Source: MDN, field-sizing.\n\nEver lost track of a long message in a tiny box? Yes or no 👇",
   "aiLabel": false,
   "about": "On a phone a fixed two-line textarea pushes each new line out of sight while you type; textarea { field-sizing: content; } lets the box grow with the text (MDN field-sizing; BCD: Chrome 123, Firefox 152, Safari 26.2). Day-ahead build 20 Dec for Mon 21 Dec.",
