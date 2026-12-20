@@ -375,7 +375,19 @@ async function fbDb(env) {
 }
 const FB_CH = ['web', 'tech', 'c3', 'app'], FB_ID = /^\/api\/feedback\/([0-9]{1,9})\/done$/, FB_READ = /^\/api\/feedback\/([0-9]{1,9})\/read$/;
 const FB_FLAG = /^\/api\/feedback\/([0-9]{1,9})\/flag$/, FB_CLOSE = /^\/api\/feedback\/([0-9]{1,9})\/(close|reopen)$/;
-async function feedbackApi(request, env, p, url) {
+// APP VERDICTS (client 20 Dec 2026: "I already gave Good on this but it's still not captured"; the Good was tapped at 00:24 IST and seen at 08:20).
+// Every DRAFT / LOOK / CLIP answer the client taps starts .github/workflows/app-verdict.yml (GH_DISPATCH_TOKEN, Actions write), which comments it on the
+// reel's inbox pull request (branch inbox/<reel>, opened by look-board.yml cmd=draft|board). The reel's builder session is subscribed to that PR, so the
+// comment wakes it within a minute or two. A reel with no inbox PR gets the comment on the "App verdicts" issue instead. Never blocks the tap.
+export const VERDICT_RX = /^(DRAFT|LOOK|CLIP) (showreel-[a-z0-9-]{1,60}) #\d/;
+export function verdictWake(env, text, fetchFn = fetch) {
+  const m = VERDICT_RX.exec(text || ''), token = typeof env.GH_DISPATCH_TOKEN === 'string' ? env.GH_DISPATCH_TOKEN.trim() : '';
+  if (!m || !token) return null;
+  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel: m[2], text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+}
+async function feedbackApi(request, env, p, url, ctx) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ feedback: [] }) : jres({ error: 'forbidden' }, 403);
   let db;
   try { db = await fbDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -406,6 +418,8 @@ async function feedbackApi(request, env, p, url) {
     if (same) return jres({ ok: true, id: same.id, repeat: true });
     let r; try { r = await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), ch, text.trim(), b.priority ? '1' : null).run(); }
     catch { await new Promise((res) => setTimeout(res, 400)); r = await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), ch, text.trim(), b.priority ? '1' : null).run(); }   // one quiet retry on a busy database
+    const wake = verdictWake(env, text.trim());   // 20 Dec 2026: the builder hears a Good / Not yet / pick at once (verdictWake below)
+    if (wake) { if (ctx && ctx.waitUntil) ctx.waitUntil(wake); else await wake; }
     return jres({ ok: true, id: r.meta && r.meta.last_row_id });
   }
   const rd = FB_READ.exec(p);
@@ -1856,7 +1870,7 @@ export default {
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
