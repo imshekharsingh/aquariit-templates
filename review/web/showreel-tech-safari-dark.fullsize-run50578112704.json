@@ -1,0 +1,168 @@
+{
+ "reel": "showreel-tech-safari-dark",
+ "ch": "web",
+ "tag": "run50578112704",
+ "kind": "video",
+ "src": "showreel-tech-safari-dark.mp4",
+ "src_sha": "1717236004dc66274ebe5f3517a73b24bbcb873f66096a5a009cef7eaf8d72d8",
+ "dur": 23.8,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-safari-dark/run50578112704",
+ "sheet": "review/web/showreel-tech-safari-dark.fullsize-run50578112704.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T04:21:33.477Z",
+ "notes": {
+  "feel": "Phone now acts on every line: tilted settle at 0 s, flinch back on blasts (3 s), head-shake on never (5 s), rises toward the viewer as Safari asks (8-11 s), Try press dip; then the 4-sheet stack and the dark fold home with Save trip still cobalt; end line holds 3.5 s.",
+  "clutter": "Phone edge is a thin graphite rim with a 1 px light line (no heavy ring). 20 s: one dark sheet still slides over the phone top for a moment during the fold. Specks in the gutters are fewer but still visible.",
+  "colour": "Graphite + cobalt set only: light page with cobalt lines and button, rim pills, lime fix accent; dark sheets low contrast but back sheets dim.",
+  "side": "Labels one at a time; same hue / 4.5:1 aim / as is chips; source pill clear of the phone."
+ },
+ "verdict": "send",
+ "from_run": 50578112704,
+ "spend": "~$34 of $20, client ok on both fix rounds",
+ "noted": "2026-12-20T04:21:44.148Z"
+}
