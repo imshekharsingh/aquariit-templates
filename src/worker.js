@@ -1017,8 +1017,10 @@ async function notifyDb(env) {
     db.prepare('CREATE TABLE IF NOT EXISTS notif_log (key TEXT PRIMARY KEY, at TEXT NOT NULL, type TEXT, sent INTEGER, failed INTEGER)')]);
   return db;
 }
+const ASK_PUSHES = ['draft', 'look'];
 async function notifyPrefs(db) {
-  const o = Object.fromEntries(NOTIFY_TYPES.map((t) => [t, true]));
+  // 20 Dec 2026 (design/posting-plan.md: the studio decides; no Good or pick is asked): draft and look/clip "waiting" pushes start off; the switch can turn them back on
+  const o = Object.fromEntries(NOTIFY_TYPES.map((t) => [t, !ASK_PUSHES.includes(t)]));
   for (const r of ((await db.prepare('SELECT type, on_ FROM push_prefs').all().catch(() => ({}))).results || [])) if (r.type in o) o[r.type] = !!r.on_;
   return o;
 }

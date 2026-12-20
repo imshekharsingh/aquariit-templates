@@ -44,10 +44,11 @@ ok('the stage script and the check know the eight steps', /idea\|script\|look\|b
   const cs = (o) => cardState({ ...base, ...o });
   ok('card: planned', cs({ wf: W() }).t === 'Planned' && !cs({ wf: W() }).act);
   ok('card: building', cs({ wf: W({ built: { s: 'done' } }) }).t === 'Building');
-  ok('card: a look board waiting: "Pick a look" with one button', cs({ wf: W(), look: { k: 'pick', wait: true } }).act === 'Pick a look' && cs({ wf: W(), look: { k: 'pick', wait: true } }).k === 'you');
+  ok('card: a look board waiting is the studio\'s step (posting plan 20 Dec): "Setting the look", no button', cs({ wf: W(), look: { k: 'pick', wait: true } }).t === 'Setting the look' && !cs({ wf: W(), look: { k: 'pick', wait: true } }).act && cs({ wf: W(), look: { k: 'pick', wait: true } }).k === 'work');
+  ok('card: a held reel says Held with its reason, no button', cs({ wf: W(), held: true, why: 'opening not clear' }).k === 'held' && /^Held: opening not clear/.test(cs({ wf: W(), held: true, why: 'opening not clear' }).t) && !cs({ wf: W(), held: true }).act);
   ok('card: picked: "Building the draft", no button', cs({ wf: W(), look: { k: 'picked' } }).t === 'Building the draft' && !cs({ wf: W(), look: { k: 'picked' } }).act);
   const dr = { reel: 'x', n: 3, grade: { gut: '8/10', status: 'waiting' } };
-  ok('card: a draft waiting: "Draft #3 waiting for you" + Watch the draft', cs({ wf: W({ built: { s: 'done' } }, dr) }).t === 'Draft #3 waiting for you' && cs({ wf: W({ built: { s: 'done' } }, dr) }).act === 'Watch the draft');
+  ok('card: a draft waiting is "Finishing", never asks the client (posting plan 20 Dec)', cs({ wf: W({ built: { s: 'done' } }, dr) }).t === 'Finishing: draft #3 in final checks' && !cs({ wf: W({ built: { s: 'done' } }, dr) }).act && cs({ wf: W({ built: { s: 'done' } }, dr) }).k === 'work');
   ok('card: Not yet: "Fixing draft #3", no button', cs({ wf: W({}, dr, { 3: { v: 'notyet' } }) }).t === 'Fixing draft #3' && !cs({ wf: W({}, dr, { 3: { v: 'notyet' } }) }).act);
   ok('card: rendering: "Making the final video"', cs({ wf: W({ render: { s: 'now' } }, dr, { 3: { v: 'good' } }) }).t === 'Making the final video');
   ok('card: final, posts another day: "Ready \u00b7 posts Sun 20 Dec 14:00", no button', cs({ wf: W(), fin: {} }).t === 'Ready \u00b7 posts Sun 20 Dec 14:00' && !cs({ wf: W(), fin: {} }).act);

@@ -551,6 +551,20 @@
   .tchb .wfreq{margin:0 0 8px}
   #wf-blocks .rc{margin:0 0 8px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
   #wf-blocks .rc.rc-you{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}
+  #wf-blocks .tnight{margin:0 0 16px;padding:14px 12px 6px;border:1px solid var(--line);border-radius:18px;background:var(--card);counter-reset:tn}
+  #wf-blocks .tnight h2{margin:0 4px 2px;font:700 1.08rem system-ui,sans-serif}
+  #wf-blocks .tnl{margin:0 4px 12px;color:var(--mute);font:500 .82rem/1.45 system-ui,sans-serif}
+  #wf-blocks .tnlist>.rc{counter-increment:tn}
+  #wf-blocks .tnlist>.rc .rct::before{content:counter(tn) ". ";color:var(--mute)}
+  #wf-blocks .rc.rc-ready{border-color:var(--ok)}
+  #wf-blocks .rc.rc-held{opacity:.85}
+  #wf-blocks .rcs.held{color:var(--act)}
+  #wf-blocks .tcome{margin:4px 4px 8px}
+  .plat{margin:14px 0 6px;font:700 .82rem system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  .shorts{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
+  .shorts .shn{margin:0 0 8px;color:var(--mute);font-size:.84rem}
+  .shorts .shl{display:block;margin:8px 0 4px;color:var(--mute);font-weight:600;font-size:.74rem}
+  .shorts .sh-t{font-weight:700}
   #wf-blocks .rcb{display:grid;margin:0;grid-template-columns:1fr auto;column-gap:10px;row-gap:3px;align-items:center;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none;color:var(--ink)}
   #wf-blocks .rcb::after{grid-column:2;grid-row:1/3}
   #wf-blocks .rct{grid-column:1;font:700 .98rem/1.3 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -695,6 +709,7 @@
   #reel-page .reel .body{padding-top:4px}
   #reel-page .reel .body{display:flex;flex-direction:column}
   #reel-page .reel .body>.row{order:-1;margin:0 0 4px}
+  #reel-page .reel .body>.plat{order:-2;margin-top:6px}   /* the Instagram label sits above its buttons (20 Dec 2026, Shorts split) */
   .trow .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .stepl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:5px;color:var(--mute);font:600 .68rem system-ui,sans-serif}
   .stepl .on{color:var(--ink)}.stepl .on.a{color:var(--act)}
@@ -911,6 +926,29 @@
     w.appendChild(v); w.appendChild(ov); return w; }
   // what gets pasted into Instagram: the caption, one line of niche search keywords, then exactly 5 niche hashtags (owner, 22 Oct 2026)
   function postText(j){ var t = j.caption.trim(); if (j.keywords && j.keywords.length) t += '\n\n' + j.keywords.slice(0, 6).join(' · '); if (j.hashtags && j.hashtags.length) t += '\n\n' + j.hashtags.slice(0, 5).join(' '); return t; }
+  // SHORTS (scripts/qa/app-shorts-test.mjs)
+  // YouTube Shorts copy (client 20 Dec 2026: "start giving me Shorts copy as well"; posting plan: same MP4, the post's first line as title).
+  // Only channels that have a YouTube channel get it: Turns Out now; Web and Tech once the client makes theirs.
+  var SHORTS = { c3: true };
+  function shortsText(cap, tags){ var lines = String(cap || '').split('\n'), t = firstLine(lines[0]).replace(/\s+#\S+/g, '').trim();
+    if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
+    var body = lines.slice(1).join('\n').replace(/(^|\s)#\S+/g, '').replace(/\n{3,}/g, '\n\n').trim(), m = /^([\s\S]{40,420}?[.?!])(\s|$)/.exec(body); if (body.length > 420) body = m ? m[1] : body.slice(0, 419).replace(/\s+\S*$/, '') + '\u2026';
+    var h = (tags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts');
+    return { title: title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
+  function copyFrom(lab, get){ var b = el('button', 'btn g', lab); b.type = 'button'; b.disabled = true;
+    b.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(get()) : Promise.reject()).then(function(){ b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function(){ b.textContent = lab; b.classList.remove('done'); }, 1800); }, function(){}); }); return b; }
+  // the Shorts block under a reel: Save video (the same file), the title and the description, each with its own Copy; fill(m) once the caption loads
+  function shortsBlock(s){ var box = el('div', 'shorts'), tt = el('div', 'cap sh-t wait', 'Loading\u2026'), dd = el('div', 'cap sh-d wait', 'Loading\u2026'), row = el('div', 'row');
+    box.appendChild(el('h3', 'plat', 'YouTube Shorts')); box.appendChild(el('p', 'shn', 'Same video. Upload it as a Short with this title and description.'));
+    var sv = el('button', 'btn g', 'Save video'); sv.type = 'button'; sv.lab = 'Save video'; sv.addEventListener('click', function(){ save(s, sv); });
+    var ct = copyFrom('Copy title', function(){ return tt.textContent; }), cd = copyFrom('Copy description', function(){ return dd.textContent; });
+    box.appendChild(el('small', 'shl', 'Title')); box.appendChild(tt); box.appendChild(el('small', 'shl', 'Description')); box.appendChild(dd);
+    if (s.video) row.appendChild(sv); row.appendChild(ct); row.appendChild(cd); box.appendChild(row);
+    box.fill = function(m){ var x = m && m.caption ? shortsText(m.caption, m.hashtags) : null;
+      if (!x) { tt.textContent = dd.textContent = 'No post text for this reel yet.'; return; }
+      tt.textContent = x.title; dd.textContent = x.desc; tt.classList.remove('wait'); dd.classList.remove('wait'); ct.disabled = cd.disabled = false; };
+    return box; }
+  function shortsOn(s, meta){ return !!SHORTS[chOf(s, Object.assign({}, DATA ? DATA.c : {}, meta && meta.channel ? (function(){ var o = {}; o[s.name] = meta; return o; })() : {}))]; }
   // never navigate to the mp4: in the installed iOS app that opens a file viewer with no way back. Fetch it, then hand it to the share sheet ("Save Video"),
   // or download it from a blob URL where sharing files is not supported
   function save(s, btn, cover){
@@ -1060,9 +1098,10 @@
     if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day);
       d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'));
       row.appendChild(trialPostedBtn(tr)); }
-    d.appendChild(cap); d.appendChild(row); d.appendChild(src);
+    var sh = shortsOn(s, meta) ? shortsBlock(s) : null; if (sh) d.appendChild(el('h3', 'plat', 'Instagram'));
+    d.appendChild(cap); d.appendChild(row); d.appendChild(src); if (sh) d.appendChild(sh);
     fetch(s.info || '/reels/' + s.name + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }).then(function(j){
-      var m = Object.assign({}, j, meta); if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
+      var m = Object.assign({}, j, meta); if (sh) sh.fill(m); if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; } else cap.textContent = 'No post text for this reel.';
       if (Array.isArray(m.sources) && m.sources.length) sources(src, m.sources); });
     return d; }
@@ -1348,12 +1387,13 @@
     row.appendChild(copy); row.appendChild(dl); if (cv) row.appendChild(cv); row.appendChild(tick);
     // the post text sits on the card, above the buttons (owner, 24 Oct: "Where?"). It comes from the reel's NAME.json, asked for even when the
     // list did not link it (a re-render can briefly hide it from a cached list), with one retry; fields in captions.json win
+    var sh = !compact && shortsOn(s, meta) ? shortsBlock(s) : null; if (sh) b.appendChild(el('h3', 'plat', 'Instagram'));
     cap.textContent = 'Loading post text…'; cap.classList.add('wait'); cap.hidden = compact; b.appendChild(cap);
     var src = el('div', 'src'); src.hidden = true; if (!compact) b.appendChild(src);
     var info = s.info || '/reels/' + s.name + '.json';
     var get = function(){ return fetch(info, { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); };
     get().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 1500); }).then(get); }).catch(function(){ return {}; }).then(function(j){
-      var m = Object.assign({}, j, meta);
+      var m = Object.assign({}, j, meta); if (sh) sh.fill(m);
       var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
       if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
       if (tr && !compact) row.appendChild(trialPostedBtn(tr));
@@ -1364,7 +1404,7 @@
       if (!compact && Array.isArray(m.sources) && m.sources.length) sources(src, m.sources); });
     var jr = jLast ? (jLast.reels || []).filter(function(y){ return y.name === s.name; })[0] : null, pn = null;
     if (s.video && !ticks[s.name] && !meta.hidden && !meta.sample && (!jr || status(jr).k === 'ready')) { pn = postNowBtn(s, meta, cap); b.appendChild(pn); }
-    b.appendChild(row); card.appendChild(b); return card;
+    b.appendChild(row); if (sh) b.appendChild(sh); card.appendChild(b); return card;
   }
   // open one reel: a tap on a tile or cover, or a post reminder's link /#reel=<name> (owner, 5 Nov 2026): its tab, open, scrolled to and highlighted
   var hl = null, pendingReel = null, reelName = null;
@@ -1437,7 +1477,7 @@
   document.getElementById('t-chk').addEventListener('click', function(){ go('inbox'); });
   // 9 Dec 2026 (client): the Today badge = the reels the client must tap now (ready in "Post now"); questions show in their own block above it
   function syncNeeds(){ var q = needsList.children.length, rd = TPOST || 0, b = document.getElementById('today-n');
-    needs.hidden = !q; document.getElementById('needs-h').textContent = q > 1 ? 'Questions for you · ' + q : 'Questions for you'; b.textContent = rd; b.hidden = !rd; tSubQ = q; tSubR = rd; tSubD = dWaiting().length; tSubS = 0; tSub(rd); }
+    needs.hidden = !q; document.getElementById('needs-h').textContent = q > 1 ? 'Questions for you · ' + q : 'Questions for you'; b.textContent = rd; b.hidden = !rd; tSubQ = q; tSubR = rd; tSubD = 0;   /* 20 Dec 2026: the studio decides drafts, so none count as waiting on the client */ tSubS = 0; tSub(rd); }
   // ---- the reel journey (owner, 15 Nov 2026: "cover the whole flow of reel making in the app"): GET /api/journey, one card per reel, its seven
   // stages in order. The Worker caches GitHub for a minute; this page asks again every minute only while a reel is rendering and Journey is open.
   var STAGES = [['planned', 'Planned'], ['built', 'Built'], ['render', 'Rendering'], ['checks', 'Checks'], ['critic', 'Critic'], ['ready', 'Ready to post'], ['posted', 'Posted']];
@@ -1595,8 +1635,10 @@
   function cardState(o){ var wf = o.wf || {}, st = wf.steps || [], dr = wf.draft, ds = dr && dr.status, lk = o.look, sl = o.slot || '14:00', g = function(k){ return (st.filter(function(x){ return x.k === k; })[0] || {}).s; };
     if (o.posted) return { k: 'done', t: 'Posted' };
     if (o.fin) return o.day === o.today ? { k: 'ready', t: o.due ? 'Due now: post it' : 'Ready to post at ' + sl, act: 'Post it' } : { k: 'ready', t: 'Ready \u00b7 posts ' + (o.dayName || '') + ' ' + sl };
-    if (lk && lk.wait) return lk.k === 'clip' ? { k: 'you', t: '5 s clip waiting for you', act: 'Watch the clip' } : { k: 'you', t: 'Pick a look', act: 'Pick a look' };
-    if (ds && (ds.k === 'waiting' || ds.k === 'grading')) return { k: 'you', t: 'Draft #' + dr.n + ' waiting for you', act: 'Watch the draft' };
+    // 20 Dec 2026 (posting plan: the studio decides): a look, clip or draft is the studio's own step now, never a prompt for the client
+    if (o.held) return { k: 'held', t: 'Held' + (o.why ? ': ' + o.why : '') + ' \u00b7 nothing posts for this channel today' };
+    if (lk && lk.wait) return { k: 'work', t: lk.k === 'clip' ? 'Checking the motion' : 'Setting the look' };
+    if (ds && (ds.k === 'waiting' || ds.k === 'grading')) return { k: 'work', t: 'Finishing: draft #' + dr.n + ' in final checks' };
     if (g('render') === 'fail') return { k: 'work', t: 'Final video failed, being fixed' };
     if (g('render') === 'now') return { k: 'work', t: 'Making the final video' };
     if (g('review') === 'now') return { k: 'work', t: 'Final video in review' };
@@ -1727,7 +1769,8 @@
     g.next.forEach(function(it){ nl.appendChild(tdRow(it, false)); }); document.getElementById('t-next').hidden = !g.next.length;
     g.done.forEach(function(it){ dl.appendChild(tdRow(it, false)); }); document.getElementById('t-done').hidden = !g.done.length; document.getElementById('done-n').textContent = g.done.length ? String(g.done.length) : '';
     wfRender(); syncNeeds(); }
-  function waitBar(){ var bar = document.getElementById('wait-bar'); if (!bar) return; var j = jLast, rs = (j && j.reels) || [], list = dWaiting(), lw = lWaiting(); bar.textContent = '';
+  function waitBar(){ var bar = document.getElementById('wait-bar'); if (!bar) return; var j = jLast, rs = (j && j.reels) || [], list = [], lw = [];   // 20 Dec 2026 (posting plan): drafts and looks are the studio's call; only questions wait on the client
+    bar.textContent = '';
     var q = (ASKS || []).length;   // open questions count as waiting on you too (11 Dec 2026)
     if (!list.length && !q && !lw.length) { bar.className = 'waitbar none'; bar.textContent = 'Nothing waiting on you'; return; }
     bar.className = 'waitbar'; bar.appendChild(el('h2', null, 'Waiting on you (' + (list.length + q + lw.length) + ')'));
@@ -1757,23 +1800,36 @@
   function whenLbl(day, today){ return day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : wfDay(day); }
   function wfRender(){ waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, today = j ? j.today : istToday(), g = wfBlocks(j && j.reels, today, DLATEST, DREACT); box.textContent = '';
     if (!j) { box.appendChild(el('p', 'tempty', 'Loading\u2026')); return; }
-    var tch = (TRIALJ && TRIALJ.channel) || 'web';
+    var tch = (TRIALJ && TRIALJ.channel) || 'web', tonight = [], fold = [], RANK = { web: 0, c3: 1, tech: 2 };
+    // 20 Dec 2026 (posting plan 2: the client opens Today at 8 PM and posts each ready reel in order: Web, Turns Out, Tech, then the web trial).
+    // Today's reels are ONE numbered list at the top; the channel folds below hold only the coming days, closed.
     ['web', 'tech', 'c3'].forEach(function(c){ var items = [], names = {};
       // a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is one card: its own reel card, tagged Trial, never a second trial row
       var trs = c === tch ? trialItems(today).filter(function(x){ return x.day >= today; }) : [], trOf = {}; trs.forEach(function(x){ if (x.trial.reel) trOf[x.trial.reel + '@' + x.day] = x; });
-      g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; items.push({ day: it.r.day, t: it.r.slot || '', o: 0, node: reelCardToday(it, c, today, !!tx) }); });
-      (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ items.push({ day: q.postOn, t: q.postAt || '', o: 1, node: rqRow(q) }); });
-      trs.filter(function(x){ return !x.merged; }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, node: trialCard(x.trial, c, today) }); });
+      g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; items.push({ day: it.r.day, t: it.r.slot || '', o: 0, rk: tx ? 3 : RANK[c], node: reelCardToday(it, c, today, !!tx) }); });
+      (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ items.push({ day: q.postOn, t: q.postAt || '', o: 1, rk: RANK[c], node: rqRow(q) }); });
+      trs.filter(function(x){ return !x.merged; }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
       items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.o - b.o; });
-      var cnt = function(v){ return items.filter(function(x){ return x.node.getAttribute('data-need') === v; }).length; }, ask = cnt('you'), post = cnt('post'), need = ask + post, reels = items.filter(function(x){ return x.o !== 1; }).length;
+      items.filter(function(x){ return x.day <= today; }).forEach(function(x){ tonight.push(x); }); items = items.filter(function(x){ return x.day > today; });
+      var reels = items.filter(function(x){ return x.o !== 1; }).length, nx = items[0];
       var d = el('details', 'tch'), s = el('summary', 'tchs'), b = el('div', 'tchb'), key = 'ch:' + c; d.setAttribute('data-ch', c);
       s.appendChild(chDot(c)); s.appendChild(el('span', 'tchn', CHN[c]));
-      s.appendChild(el('span', 'tchc' + (need ? ' you' : ''), need ? [ask ? ask + ' need' + (ask === 1 ? 's' : '') + ' you' : '', post ? post + ' to post today' : ''].filter(Boolean).join(' \u00b7 ') : reels ? reels + (reels === 1 ? ' reel' : ' reels') + ', nothing for you' : 'Nothing planned'));
+      s.appendChild(el('span', 'tchc', reels ? reels + (reels === 1 ? ' reel' : ' reels') + ' coming \u00b7 next ' + whenLbl(nx.day, today) : 'Nothing planned yet'));
       d.appendChild(s); items.forEach(function(x){ b.appendChild(x.node); }); if (!items.length) b.appendChild(el('p', 'tempty', 'No reel planned yet.'));
-      d.appendChild(b); d.open = foldOpen(key, need > 0); foldKeep(d, key); box.appendChild(d); }); }
+      d.appendChild(b); d.open = foldOpen(key, false); foldKeep(d, key); fold.push(d); });
+    var held = function(x){ return /\brc-held\b/.test(x.node.className) ? 1 : 0; };   // a held reel goes after its channel's live one
+    tonight.sort(function(a, b){ return a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : held(a) - held(b); });
+    var sec = el('section', 'tnight'), kinds = { ready: 0, work: 0, held: 0, done: 0 }; sec.id = 'tonight';
+    tonight.forEach(function(x){ var k = (/\brc-(\w+)/.exec(x.node.className) || [])[1]; if (k === 'you') k = 'ready'; if (k === 'plan') k = 'work'; if (k in kinds) kinds[k]++; });
+    sec.appendChild(el('h2', null, 'Today \u00b7 post in this order'));
+    sec.appendChild(el('p', 'tnl', tonight.length ? [kinds.ready ? kinds.ready + ' ready' : '', kinds.work ? kinds.work + ' finishing' : '', kinds.held ? kinds.held + ' held' : '', kinds.done ? kinds.done + ' posted' : ''].filter(Boolean).join(' \u00b7 ') + '. Open each ready reel, save the video, copy the text, post it, then the next.' : 'Nothing to post today.'));
+    var ol = el('div', 'tnlist'); tonight.forEach(function(x){ ol.appendChild(x.node); }); sec.appendChild(ol); box.appendChild(sec);
+    box.appendChild(el('h2', 'lbl tcome', 'Coming days')); fold.forEach(function(d){ box.appendChild(d); }); }
   function reelCardToday(it, ch, today, trial){ var r = it.r, lb = LLATEST.filter(function(x){ return x.reel === r.name; })[0] || null, fin = finalOf(r.name);
     var posted = !!(ticks[r.name] || (r.state && r.state.k === 'posted') || (r.stages && r.stages.posted && r.stages.posted.s === 'done'));
-    var cs = cardState({ wf: it.wf, posted: posted, fin: fin, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
+    var held = !!(r.held || (r.state && r.state.k === 'held')), why = (r.state && r.state.k === 'held' && (r.state.why || r.state.t)) || (typeof r.held === 'string' ? r.held : '');
+    if (/^held$/i.test(why)) why = '';
+    var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
     // the steps agree with the status: a final ready to post has every step before Post done; a posted reel has all of them done
     var steps = it.wf && it.wf.steps && it.wf.steps.map(function(p){ var q = { k: p.k, l: p.l, s: p.s }; if ((cs.k === 'ready' && p.k !== 'posted') || cs.k === 'done') q.s = 'done'; return q; });
     if (cs.k === 'ready' && /^Ready \u00b7 posts /.test(cs.t)) cs = { k: cs.k, t: 'Ready', act: cs.act };   // the day and time already lead the line
