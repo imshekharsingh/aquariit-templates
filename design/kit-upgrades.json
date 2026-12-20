@@ -43,6 +43,15 @@
       "install": "PO.install()",
       "since": "2026-12-20",
       "note": "ON by itself on every data-pc hero/surface/accent; PO.key only when the scene's light comes from another side"
+    },
+    {
+      "id": "K12",
+      "name": "clean UI",
+      "file": "scripts/kit/ui.js",
+      "block": "/*ui:begin*/",
+      "install": "PU.install()",
+      "since": "2026-12-20",
+      "note": "type scale, real inputs, form-width buttons, thin device edges, one left edge, 8 px rhythm, and the audit of every fault fixed once (design/fixed-faults.md); node scripts/qa/ui-clean.mjs <scene> must print UI CLEAN: PASS; scenes listed under before keep theirs, but every reel posting from 22 Dec passes UI CLEAN in draft-local"
     }
   ],
   "before": {
@@ -93,6 +102,26 @@
       "tech-usb-cable.html"
     ],
     "K4": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "81-pullrefresh.html",
+      "82-signpad.html",
+      "83-email.html",
+      "c3-fuel-arrow.html",
+      "c3-glass-door.html",
+      "c3-lift-buttons.html",
+      "c3-parking-signs.html",
+      "tech-airplane-lock.html",
+      "tech-azure-outage.html",
+      "tech-safari-dark.html",
+      "tech-siri-limit.html",
+      "tech-skydive-mac.html",
+      "tech-usb-cable.html"
+    ],
+    "K12": [
       "76-snapstop.html",
       "77-cvis.html",
       "78-hyphens.html",

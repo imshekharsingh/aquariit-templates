@@ -1,0 +1,51 @@
+# Fixed faults: once fixed, never back (client, 20 Dec 2026)
+
+Client, 20 Dec 11:12 IST: "at times I feel like you have done a right job, then you go back to basics with the next reel ... If something is
+improved, it should be working on those lines. It should not be like I passed 10th grade and now I'm back to nursery." 11:11 IST: "on screen
+everything matters ... you are handling my whole design studio ... I do not really have to flag it."
+
+## Why fixes went backwards (found 20 Dec, craft review)
+1. The hero is hand-drawn in each scene's own CSS. The kit pieces (light, form light, colour, alive, VFX draw) are layers that act ON the hero; none of
+   them owns the hero's type, its input box, its button, its phone frame or its spacing. So a fix made in one reel lives in that one file.
+   Example: the Tech phone frame was cut from a 9 px light rim to 4 px in safari-dark draft 3 (20 Dec), as CSS inside tech-safari-dark.html only.
+2. New scenes start from an old file. `node scripts/starter.mjs web` still copies the 25 Nov gold reel (46-tabwiggle), which fails today's UI check
+   on 5 counts (24-30 px text, mono prose, 6 sizes), and builders copy the previous reel's file for its hero (83-email was built "on the kit of
+   82-signpad"). Whatever that file got wrong comes along; whatever a newer reel fixed in its own CSS does not.
+3. Nothing measured the finish. The grade sheet had no check on type, inputs, alignment or edges, so 82 was graded 42-44/50 (LOOK 8) with Sora 700-800
+   on every label and a beige slab pad, and the client had to flag it, more than once.
+4. Some checks counted the wrong thing. The motion floor reads the whole frame, so dust drifting in the room met it (safari-dark still share 0.01,
+   8.6 actions/s) while the phone itself did nothing for about 10 s.
+5. A gate pushed a fault in: render-size BULK forbids a near-white panel on dark looks, so the 82 signature pad became a warm grey slab (beige paper
+   on a dark card), which is the "unformatted document" look.
+
+## The rule from now on (owners: the builder of the reel, the 09:00 audit for the kit)
+- A fix is made in the KIT (scripts/kit/*.js) or in the starter, never only in one scene. A fix that had to be made in a scene's CSS gets a line in
+  the table below and a probe in the audit the same day, by the session that made it.
+- Every hero UI piece is built from the clean-UI kit (scripts/kit/ui.js, K12): type classes, card, address bar, input, button, device, quiet lines,
+  PU.stack for one left edge and the 8 px rhythm. Hand-set font, size, weight, border or padding on a hero UI piece is a fault.
+- `node scripts/qa/ui-clean.mjs <scene>` must print UI CLEAN: PASS. draft-local runs it and fails the step for any reel posting from 22 Dec (and any
+  scene with the kit); scripts/draft-grade.mjs refuses a 40+ grade while the last UI CLEAN line is a FAIL (grade sheet "UI finish floor").
+- New scenes start from `node scripts/starter.mjs` (the current kit), not from a copy of the last reel. A builder may copy the last reel's STORY parts
+  (choreography, beats), never its hero CSS.
+
+## The ledger (each line: what came back, where it was flagged or fixed, the check that now fails a draft that falls back)
+| id | fault | flagged / fixed | probe (PU.audit code, ui-clean) |
+|---|---|---|---|
+| F1 | hero UI in a display face (Sora, Inter Tight), not the UI face | client 19 Dec 14:20 (proof pages vs reels), 20 Dec 11:07 | FONTS |
+| F2 | everything bold: 700-900 on labels, buttons and body | client 19 Dec ("bulgy fonts"), 20 Dec | HEAVY, WEIGHTS |
+| F3 | no hierarchy: 6-11 text sizes in one hero | craft review 20 Dec (83: 6, safari-dark: 9-11) | SIZES |
+| F4 | hero text under 36 px at 1080 | grade sheet L8 (since 18 Dec), seen in the gold starter | SMALL |
+| F5 | input box = flat slab: no border, no inner padding | client 20 Dec (83 email box), 81 | INPUTS (no visible border, padding) |
+| F6 | light beige/paper slab on a dark card | client 20 Dec (83), 82 pad (BULK gate pushed it there) | INPUTS (light slab on a dark card) |
+| F7 | a centred narrow button under a left-aligned form | client 20 Dec (83 Sign up) | ALIGN |
+| F8 | near-miss left edges inside one card | craft review 20 Dec | EDGES |
+| F9 | gaps off the rhythm, a label jammed on its field | client 20 Dec (83: 18 / 8 / 28 px) | GAPS |
+| F10 | heavy light frame on the hero (Tech phone rim 9 px) | client 20 Dec 08:27 IST, fixed in safari-dark d3 scene only | RIM (device frame over 6 px, card edge over 3 px at 1080) |
+| F11 | mono used for prose and meta lines ("Safari · iOS 27.3") | craft review 20 Dec | MONO |
+| F12 | saturated skeleton bars standing in for words (wireframe look) | craft review 20 Dec (safari-dark blue lines) | BARS |
+| F13 | black-weight world text everywhere (Turns Out signs at 800-900) | craft review 20 Dec (parking-signs) | HEAVY world, WEIGHTS 900 |
+| F14 | the hero idles while the room moves (motion floor met by background drift) | client 20 Dec 08:27 IST (Tech: "doesn't do much ... around 10 seconds") | NOT AUTOMATED YET: critic M4 counts the hero's own actions per voice line; a hero-zone motion floor goes to the Mon 21 audit (design/core-proposals.md) |
+
+Tests: scripts/qa/ui-kit-test.mjs (in npm run check) builds a BEFORE page with F1-F13 and an AFTER page from the kit: every code must fire on the
+first and none on the second. Baseline 20 Dec (ui-clean on the latest scenes): 82-signpad FAIL (F1, F2, F6), 83-email FAIL (F1, F3, F6, F7, F9),
+tech-safari-dark FAIL (F1, F2, F12), c3-parking-signs FAIL (F13), 81-pullrefresh FAIL (F5); the starter's gold copy FAIL (F3, F4, F11).
