@@ -122,7 +122,7 @@ FIX (4 items, by gain):
 What keeps it from 9 on MOTION after these: the "touch action" sweep (14.45) is too faint to carry the light; double its peak if it costs nothing.
 Showing draft #2 to the client: it is 44/50 with no layer under 7, so it may go to the app for the client's reaction; the finish draft is made only after fix 1 (LOCKED 1) holds.
 
-CRITIC: NOT READY (LOCKED 4 of 5: the pad is cool grey #aba9b4, not the look's paper; fix 1 plus the frozen PV.draw sweep on #seal; fixes 2-4 for the finish draft; grade 44/50, no layer under 7)
+Earlier verdict (draft #2, replaced by the draft #4 line): NOT READY (LOCKED 4 of 5: the pad is cool grey #aba9b4, not the look's paper; fix 1 plus the frozen PV.draw sweep on #seal; fixes 2-4 for the finish draft; grade 44/50, no layer under 7)
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 106 px at 1080 wide, 2.1x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -136,3 +136,25 @@ CRITIC: NOT READY (LOCKED 4 of 5: the pad is cool grey #aba9b4, not the look's p
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +31 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 20 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## Critic on draft #4 (20 Dec)
+Cloud Draft run 50574722682, PASS 7e08cb64; full-size frames 0, 3, 5, 9, 13, 15, 20 s opened; motion read by seeking the scene on the real voice (pad top in css px at 540x960, every 0.1 s). Built none of this reel. This file holds no "Critic on draft #3" section and no line naming run 50574722682: the run id and the 39/50 correction are taken from the owner chat's brief and design/handoff-log.md (20 Dec ~08:45).
+
+CLIENT NOTES: 0 of 0 hold (draft #4; no draft note in CLIENT)
+GRADE D4 (critic): 42/50 (S 9 L 8 M 7 So 9 C 9), gut 7/10
+DRAFT REVIEW (critic, 20 Dec): GRADE: STORY 9, LOOK 8, MOTION 7, SOUND 9, CLARITY 9 = 42/50 (vs its card); motion floor PASS on the lab (0.13 / 0.37 s / 2.88 per s); LOCKED: 4 of 5 hold, 1 pending the client (LOCKED 1, paper-white pad: the pad is the warm paper-grey the BULK gate allows, the client rules on it with their Good)
+STORY 9: unchanged (hook, fault, fix, payoff in one told story; tail now 20.9 s). The new end strip "Signed for A27 · Confirmed" closes the loop the "Out for delivery" strip opened at 0 s.
+LOOK 8: 20.0 s the pad with "Asha", mint rim, "Signed" + tick and the mint strip read as one finished page; 13-15 s code card clean, typed line on one line. Pad warm grey (LOCKED 1, client's call).
+MOTION 7 (what keeps it from 8): the page nudges are a symmetric bob, not a fight. Pad top 1.4-4.0 s: 195 / 213 / 191 / 211 / 193 css px; 4.5-7.4 s: 342 / 324 / 347 / 326 / 345; 8.7-9.9 s: 347 / 324 / 339 (about +-10 css px = +-20 px at 1080, alternating up and down every 0.68 s round a fixed point). No finger is on the glass at 3, 5 or 9 s, so nothing pulls the page: at phone speed it reads as the page breathing or jittering, not as the browser taking the drag (core: cause-travel-reaction). The waiting finger (12.6-16.6) is right for the story and only mildly competes with the token: at 15.0 s it sits mid-pad, small and grey, while the vermilion "none" flies 15.24-15.59 to the corner; the token still wins, but two movers share the pad for 0.35 s. Code line typing 12.5-13.3 lands clean (13.0 s ".pad { touch-action", 15.0 s full line).
+SOUND 9: unchanged plan and meters; LAB sound timing +31 ms late and N5 WARN (20 % of actions with a hit) stand as report-only lines; the new nudges carry no cue, which is right (they are not events).
+CLARITY 9: one idea, every word readable; 9.0 s the fading "Out for delivery" strip sits on the top edge of the "Your phone reads" pill for its last frames (transitional, frame-by-frame only).
+Ending strip as payoff: yes, it works (callback to the hook's strip, mint bar running); it reads as a status line more than a reward because "Confirmed" is plain white and the bar is ~65 % at 20.0 s and still running on the last frame (fix 3).
+
+FIX (3 items, for the finish draft):
+1. 0.5-11.5 s, the nudges: make them go one way with the drag, not up-down. Each 0.38 s move adds 5-10 css px in the scroll direction of that drag (the page slides further with the finger), the 0.3 s rest holds, the steps add up and are taken back by the existing back1 / back2 / snag returns (no oscillation round a fixed point). Where the finger is off the glass (1.5-3.8, 4.5-7.3, 8.7-9.9 s) either keep the finger dot on the glass, moving with each step, or cut the nudge there to <= 3 css px. Keep the 0.38 / 0.3 timing so the lab still share stays <= 0.15 and actions >= 2.5 per s; re-run the LAB. -> Motion designer
+2. 14.95-16.1 s: the waiting finger stops its loops (<= 2 css px) from 0.3 s before the token lifts (15.24) until the seal has drawn (~16.1), so the "none" token is the only mover in the pad during its flight; the loops/settle to the pen start resume after 16.1. -> Motion designer
+3. 19.5-20.9 s end strip: put the mint tick before "Confirmed" (or set "Confirmed" in the fix mint) and let the bar reach 100 % by 20.5 s, holding full for the last 0.4 s, so the strip lands as the reward and the reel ends on a resolved frame. -> Art director (Motion designer applies)
+
+LOCKED: 4 of 5 hold (code acts: "none" flies to the pad and the seal draws 15.24-16.1; text 36 px+ per the local draft TEXT SIZE PASS; still camera, one hero; finger a ringed dot); LOCKED 1 paper-white pad pending the client's word, not a blocker by itself (owner chat brief, 20 Dec).
+
+CRITIC: READY (draft #4, 42/50, no layer under 7; motion floor met by the lab (still share 0.13, 2.88 actions/s, median move 0.37 s); fixes 1-3 go into the finish draft and are re-confirmed on the final; LOCKED 1 paper pad is the client's call on their Good)
