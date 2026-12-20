@@ -18,6 +18,7 @@ draft only after `CLIP #m GOOD`. Rules: design/storyboard-first.md rule 6.
 Hearing the client (20 Dec 2026, replaces timer-only checking): every board, clip and draft job prints `INBOX PR #<n>`; subscribe to that
 pull request with subscribe_pr_activity and end your turn. Each answer the client taps in the app is commented there within a minute or two and
 wakes you (design/runbook-reels.md "App verdicts"). Close the inbox when the reel is done.
+Backup (20 Dec): until App verdict runs with cmd=verdict show up in Actions (the GH_WAKE_TOKEN key is in), ALSO check cmd=status every 15 minutes while waiting.
 Hearing the client fast (17 Dec 2026): while waiting on a pick, a clip answer or Good / Not yet, run the Look board workflow with cmd=status
 (arg=<reel>) every ~10 minutes (send_later), never only when the client asks. Its log has the STATUS line (samples, clip) and the DRAFT line
 (newest draft in the app and the client's answer). Act on the first change; stop checking once it is answered.

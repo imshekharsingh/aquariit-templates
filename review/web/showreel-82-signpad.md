@@ -3,16 +3,18 @@
 ## REEL CARD (studio-handover)
 IDEA: you sign for a parcel on a phone web page, the browser takes the drag as a scroll, the ink dies as one tiny tick and the page slides away;
   .pad { touch-action: none; } on the pad lets the finger draw: one clean signature, the page stays put.
-CLIENT'S WORDS: none yet (day-ahead build 19 Dec 11:00 IST; Sun 20 Dec web slot was empty).
+CLIENT'S WORDS: Good on draft #4 in the app (20 Dec, confirmed in chat 09:51 IST: "I already gave it a good").
 - New scene from scratch (storyboard-first rule 2): scripts/explainer/82-signpad.html; storyboard v2 + motion proof v1 = critic build score 44/50 (BUILD).
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: the signature breaking "halfway" (not what the browser does: pointercancel ends the stroke in its first pixels, critic board v1).
-STEP: real voice timing, local draft.
-NEXT: draft, critic grade, app draft for the client's Good; cap $20.
+STEP: finish draft (draft #4 + three polish touches: hook without pill, warm pad, confirm button lands from a dim state) on a fresh cloud Draft, then the Showreel render finish=yes.
+NEXT: item 13 + RENDER, unhide, client posts 14:00; posted-check ~14:30.
 
 ## CLIENT
-CURRENT DRAFT: none yet
-CLIENT NOTES: 0 of 0 hold
+CURRENT DRAFT: #5 (finish build of draft #4; cloud Draft run 50580479892, DRAFT: PASS c77de638)
+DRAFT #4 (20 Dec): Good (client in the app; confirmed in chat 09:51 IST)
+CLIENT D4
+CLIENT NOTES: 0 of 0 hold (draft #4 Good, no notes)
 
 ## SCOUT
 SCOUT (19 Dec): topic = a web signature pad on a phone scrolls the page instead of drawing (a fault you did with your own finger); fix touch-action: none on the pad.

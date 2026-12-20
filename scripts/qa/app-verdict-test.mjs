@@ -7,7 +7,7 @@
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
 let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
-const { verdictWake, VERDICT_RX } = await import('../../src/worker.js');
+const { verdictWake, VERDICT_RX, wakeToken, WAKE_ASK } = await import('../../src/worker.js');
 const { verdictComment } = await import('../app-inbox.mjs');
 
 // 1. the Worker
@@ -21,6 +21,11 @@ ok('every DRAFT / LOOK / CLIP answer starts app-verdict.yml with cmd=verdict, th
 ok('other Feedback (notes, NEW REEL, SCHEDULE) starts nothing; no key = nothing', verdictWake(env, 'Make the hook faster', fake) === null && verdictWake(env, 'NEW REEL web 2026-12-21 14:00: x', fake) === null && verdictWake({}, 'DRAFT showreel-x #1: Good', fake) === null && calls.length === 3);
 ok('a GitHub failure never fails the tap (resolves to a status)', (await verdictWake(env, 'DRAFT showreel-x #1: Good', async () => { throw new Error('down'); })) === 0);
 ok('the tap path calls it after the insert, in the background', /const wake = verdictWake\(env, text\.trim\(\)\);[^\n]*\n\s*if \(wake\) \{ if \(ctx && ctx\.waitUntil\) ctx\.waitUntil\(wake\)/.test((await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8')) && VERDICT_RX.test('LOOK showreel-a #2: B'));
+ok('the wake uses its own key GH_WAKE_TOKEN (falls back to GH_DISPATCH_TOKEN); none = off', wakeToken({ GH_WAKE_TOKEN: ' w ' }) === 'w' && wakeToken({ GH_DISPATCH_TOKEN: 'd' }) === 'd' && wakeToken({ GH_WAKE_TOKEN: 'w', GH_DISPATCH_TOKEN: 'd' }) === 'w' && wakeToken({}) === '');
+{ const c2 = []; await verdictWake({ GH_WAKE_TOKEN: 'wk' }, 'DRAFT showreel-x #2: Good', async (u, o) => { c2.push(o.headers.Authorization); return { status: 204 }; }); ok('a tap with only GH_WAKE_TOKEN set starts the run with that key', c2[0] === 'Bearer wk'); }
+{ const src = (await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8'), pl = (await import('node:fs')).readFileSync(new URL('../../.github/workflows/pipeline.yml', import.meta.url), 'utf8');
+  ok('without the key the Studio app card asks the client for it (needs-you, first); with it the ask is gone', WAKE_ASK.state === 'needs-you' && /issues: \[\.\.\.\(wakeToken\(env\) \? \[\] : \[WAKE_ASK\]\)/.test(src));
+  ok('the pipeline publishes GH_WAKE_TOKEN to the Worker when the secret exists', /if \[ -n "\$GH_WAKE_TOKEN" \]; then echo GH_WAKE_TOKEN; fi/.test(pl) && (pl.match(/GH_WAKE_TOKEN: \$\{\{ secrets\.GH_WAKE_TOKEN \}\}/g) || []).length === 2); }
 const vc = verdictComment('showreel-c3-x', 'DRAFT showreel-c3-x #3: Good', '2026-12-20 00:24 IST');
 ok('the comment says what was answered, when (IST), the exact text, and what the builder does', /draft #3: Good/.test(vc) && /00:24 IST/.test(vc) && /`DRAFT showreel-c3-x #3: Good`/.test(vc) && /App verdicts/.test(vc));
 

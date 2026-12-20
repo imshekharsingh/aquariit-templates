@@ -2158,6 +2158,13 @@
   function rLook(name){ var b = document.getElementById('r-look'); if (!b || b.getAttribute('data-reel') !== name) return;
     var list = LOOKS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
     var bd = list[0], k = bd.ch || b.getAttribute('data-ch'), st = lookStatus(bd), done = lookDone(bd), host = b, rx = bd.react, key = name + '#' + bd.n; b.hidden = false; b.textContent = '';
+    // 20 Dec 2026 09:28 IST (client, again: "I again see color pick cards in the app today"): a decided colour board is not a reel and has nothing
+    // left to do. Its page used to stay the app's current page (the app reopens on its last page), so every morning it opened on the colour cards.
+    // Now a decided colour board never draws its cards: the page leaves for Today with one line saying the pick is in.
+    if (colourBoard(bd) && rx && rx.v !== 'None' && !LCHANGE[key]) { b.hidden = true; b.textContent = '';
+      if (sec === 'reel' && reelName === name) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} reelName = null; go('today');
+        tapToast('Colour ' + pickWords(rx.v) + ' is already picked for ' + ((CH[bd.ch] && CH[bd.ch].name) || 'this channel') + '. Nothing to do here.'); }
+      return; }
     if (done && colourBoard(bd) && st) b.appendChild(el('div', 'dstat good', st.t));
     if (done) { var fold = el('details', 'lkdone'); fold.appendChild(el('summary', 'lbl', 'Look board #' + bd.n + (rx && rx.v !== 'None' ? ' · you picked ' + pickWords(rx.v) : ''))); b.appendChild(fold); host = fold; }
     else { host.appendChild(el('h2', 'lbl', rx && !LCHANGE[key] ? (rx.v === 'None' ? 'Look board #' + bd.n + ' · none of these' : 'Look board #' + bd.n + ' · you picked ' + pickWords(rx.v)) : 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
