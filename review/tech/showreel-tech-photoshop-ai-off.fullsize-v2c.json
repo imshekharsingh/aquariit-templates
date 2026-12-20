@@ -1,0 +1,221 @@
+{
+ "reel": "showreel-tech-photoshop-ai-off",
+ "ch": "tech",
+ "tag": "v2c",
+ "kind": "page",
+ "src": "tech-photoshop-ai-off.html",
+ "src_sha": "34b4be40d29f10e2aa8d7ec53a2cf6940960e13b1808644034bb32091722e9d9",
+ "dur": 21.4,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-photoshop-ai-off/v2c",
+ "sheet": "review/tech/showreel-tech-photoshop-ai-off.fullsize-v2c.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.6,
+   "file": "t005.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.8,
+   "file": "t005.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.2,
+   "file": "t006.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.4,
+   "file": "t006.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.6,
+   "file": "t006.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.8,
+   "file": "t006.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7.2,
+   "file": "t007.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7.4,
+   "file": "t007.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7.6,
+   "file": "t007.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.5,
+   "file": "t014.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T15:39:21.964Z",
+ "notes": {
+  "feel": "bar fix: the painted band is marked in place inside the photo (brightens, soft glow, thin dashed outline), no lift over the lid, AI-painted pill stays on the photo; twinkle is a soft glint not a square",
+  "clutter": "nothing on the lid chrome 5.6-7.6 s",
+  "colour": "unchanged tech-graphite-cobalt",
+  "side": "same as fix4 elsewhere"
+ },
+ "verdict": "send",
+ "spend": "~$38 of $39 (client ok: rework ~$33 + simpler voice ~$6-8)",
+ "noted": "2026-12-20T15:39:32.656Z"
+}

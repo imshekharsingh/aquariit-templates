@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 /* the photo (our own drawing) and the painted strip */
 #pho{left:120px;top:208px;width:340px;height:222px;border-radius:4px;overflow:hidden}
 #pho svg{position:absolute;left:0;top:0;width:340px;height:222px}
-#gap{left:120px;top:255px;width:340px;height:18px;background:var(--g2);opacity:0}
+#gap{left:120px;top:255px;width:340px;height:18px;background:transparent;opacity:0;z-index:7}
 #gap i{position:absolute;inset:0;border:1.5px dashed color-mix(in srgb,var(--rim) 55%,transparent)}
 #stripw{left:120px;top:255px;width:340px;height:18px;transform-origin:50% 50%;z-index:6}
 #strip{position:absolute;left:0;top:0;width:340px;height:18px;background:linear-gradient(180deg,#a6b8f3,#b8c8f6 50%,#c2d0f8);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent);filter:blur(.6px)}
@@ -166,7 +166,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    </div>
    <div id="phdim" class="a" style="left:120px;top:208px;width:340px;height:222px;background:#08090a;opacity:0;pointer-events:none"></div>
    <div id="gap" class="a"><i></i></div>
-   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div><i id="tw" style="position:absolute;top:0;width:9px;height:18px;background:#c8d7ff;opacity:0"></i></div><div id="sout"></div><b id="aitag">AI-painted</b></div>
+   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div><i id="tw" style="position:absolute;top:0;width:28px;height:18px;margin-left:-10px;background:radial-gradient(closest-side,rgba(238,242,255,.9),rgba(200,215,255,0));opacity:0"></i></div><div id="sout"></div><b id="aitag">AI-painted</b></div>
    <div id="selw" class="a"><svg viewBox="0 0 142 80" aria-hidden="true"><path id="selp" d="M2 14Q2 2 14 2H128Q140 2 140 14V66Q140 78 128 78H14Q2 78 2 66Z" fill="none" stroke="#9be15a" stroke-width="2.5" stroke-dasharray="7 5"/></svg></div>
    <div id="glw" class="a"><i id="glint"></i></div>
    <div id="brush" class="a"></div>
@@ -3616,10 +3616,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $(pk2 % 2 ? 'found' : 'made').style.boxShadow = '0 0 0 1.5px ' + (pk2 % 2 ? SET.accent : SET.hero[0]) + ',0 0 ' + (14 * pul).toFixed(1) + 'px ' + (pk2 % 2 ? SET.accent : SET.hero[0]);
     // ---- beat 2: the strip lifts forward out of the photo; a dark gap is left: there was no sky there to keep ----
     var up = E.out3(P(t, A.lift, A.lift + .5)) - E.inOut3(P(t, A.home, A.home + .45)) * 1, ov = Math.sin(P(t, A.lift + .3, A.lift + .7) * Math.PI) * .04;
-    var su = cl(up); $('stripw').style.transform = 'translateY(' + (-74 * su).toFixed(1) + 'px) scale(' + (1 + .22 * su + ov).toFixed(4) + ') rotate(' + (-2 * su * Math.sin(t * 1.3)).toFixed(3) + 'deg)';
-    $('stripw').style.filter = su > .01 ? 'drop-shadow(0 ' + (16 * su).toFixed(1) + 'px ' + (18 * su).toFixed(1) + 'px rgba(0,0,0,.75))' : 'none';
+    // BAR 20 Dec (craft review): the band is marked IN PLACE, inside the photo (a lifted strip read as a broken overlay on the lid): it brightens with a soft glow and a dashed outline
+    var su = cl(up); $('stripw').style.transform = 'none';
+    $('stripw').style.filter = su > .01 ? 'brightness(' + (1 + .3 * su + ov * 3).toFixed(3) + ') drop-shadow(0 0 ' + (6 * su).toFixed(1) + 'px rgba(200,215,255,' + (.55 * su).toFixed(2) + '))' : 'none';
+    $('sout').style.opacity = (outl * cl(1 - su * 2)).toFixed(3); $('tw').style.opacity = (+$('tw').style.opacity * (1 - su)).toFixed(3);   // one edge at a time: the dashed outline owns the band while it is marked
     $('aitag').style.opacity = ((1 - P(t, A.made - .3, A.made)) * (1 - P(t, A.lab - .15, A.lab + .1) * (1 - P(t, A.home - .1, A.home + .2)))).toFixed(3);
-    $('gap').style.opacity = su.toFixed(3); $('gap').style.clipPath = 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)';
+    $('gap').style.opacity = cl(su * 2 - 1).toFixed(3); $('gap').style.clipPath = 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)';
     var lo = P(t, A.lab, A.lab + .3) * (1 - P(t, A.home - .2, A.home + .1)); $('lab1').style.opacity = lo.toFixed(3); $('lab1').style.transform = 'translateY(' + ((1 - E.out3(P(t, A.lab, A.lab + .35))) * 12).toFixed(1) + 'px)';
     // the tool in your hand (0 s to the contest card): the brush's own card, its size knob nudging with the stroke
     var bto = 1 - E.inOut3(P(t, A.ct - .35, A.ct)); $('bt').style.opacity = bto.toFixed(3); $('bt').style.transform = 'translateY(' + (E.inOut3(P(t, A.ct - .35, A.ct)) * 24).toFixed(1) + 'px)';
