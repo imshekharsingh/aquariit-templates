@@ -25,50 +25,61 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #ttl span{color:#8a8aa0;font-weight:500}
 #marks{left:0;top:0;width:540px;height:960px;z-index:18;pointer-events:none;overflow:visible}
 #marks path{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.8}
-#fml{left:0;top:770px;width:540px;text-align:center;font:600 22px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
+#fml{left:0;top:792px;width:540px;text-align:center;font:600 30px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
 #fml b{color:#5fd3a0;font-weight:600}
 .mlab{font:italic 500 18px/1 'Inter',system-ui,sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18;opacity:0}
 /* the page: one phone web page, every UI piece from the clean-UI kit (K12: pu-* classes, one left edge, the 8 px rhythm) */
-#card{left:70px;top:210px;width:400px;height:416px;overflow:hidden}
-#cshad{left:100px;top:612px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
-#bar{left:0;top:0;width:400px;height:52px}
-#addr{left:90px;top:10px;width:220px;height:32px;line-height:32px}
-#prow{left:0;top:0;width:400px;height:164px}
+#card{left:30px;top:210px;width:480px;height:300px;overflow:hidden}
+#cshad{left:70px;top:500px;width:400px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
+#bar{left:0;top:0;width:480px;height:52px}
+#addr{left:130px;top:10px;width:220px;height:32px;line-height:32px}
+#prow{left:0;top:0;width:480px;height:124px}
 #ptl{left:20px;top:64px;white-space:nowrap}
-#stars{left:20px;top:100px;height:16px;white-space:nowrap}
+#stars{display:none}
 #stars i{display:inline-block;width:15px;height:15px;margin-right:4px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 #stars i.o{background:#4a4b60}
-#lbl{left:20px;top:134px;white-space:nowrap}
+#lbl{left:20px;top:96px;white-space:nowrap}
+#cnt{right:20px;top:96px;white-space:nowrap;color:#f0603a;opacity:0;display:flex;align-items:center;gap:8px}
+#cnt .lk2{position:relative;width:12px;height:10px;border-radius:2px;background:currentColor;margin-top:5px}
+#cnt .lk2:before{content:'';position:absolute;left:2px;top:-6px;width:8px;height:8px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box}
 /* the hero: the text box (a textarea, 2 lines tall), a kit input */
-#box{left:20px;top:164px;width:360px;height:76px;overflow:hidden;display:block;padding:0;background:#0c0d16}
-#tx{left:16px;top:12px;width:328px}
-.tl{height:26px;white-space:pre;color:var(--pu-text)}
-#caret{left:0;top:0;width:2.5px;height:22px;border-radius:2px;background:#f0603a}
-#thumb{left:350px;top:6px;width:4px;height:40px;border-radius:2px;background:rgba(244,242,238,.30)}
-#old{left:382px;top:240px;width:18px;height:0;border-top:2px dashed rgba(201,200,214,.8);pointer-events:none}
+#box{left:20px;top:124px;width:440px;height:96px;overflow:hidden;display:block;padding:0;background:#0c0d16}
+#txw{left:0;top:0;width:100%;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)}
+#tx{left:16px;top:12px;width:408px}
+.tl{height:36px;white-space:pre;color:var(--pu-text);font-size:28px;line-height:36px;font-weight:500}
+#caret{left:0;top:0;width:3px;height:30px;border-radius:2px;background:#f0603a}
+#thumb{left:430px;top:6px;width:4px;height:40px;border-radius:2px;background:rgba(244,242,238,.30)}
+#old{left:382px;top:244px;width:18px;height:0;border-top:2px dashed rgba(201,200,214,.8);pointer-events:none}
 #gw{left:20px;top:14px;width:360px;height:150px;overflow:hidden;pointer-events:none}
 #gx{left:16px;top:0;width:328px}
 #gx .tl{color:#8a8aa0}
-#seal{left:16px;top:160px;width:368px;height:162px;border-radius:14px;box-shadow:inset 0 0 0 2.5px #5fd3a0,0 0 16px rgba(95,211,160,.4);pointer-events:none}
-#growK{left:190px;top:302px;width:20px;height:20px}
-#send{left:20px;top:252px;width:360px;height:48px}
+#seal{left:16px;top:120px;width:448px;height:162px;border-radius:14px;box-shadow:inset 0 0 0 2.5px #5fd3a0,0 0 16px rgba(95,211,160,.4);pointer-events:none}
+#growK{left:230px;top:302px;width:20px;height:20px}
+#send{left:20px;top:232px;width:440px;height:48px}
 #sendK{display:none;width:22px;height:22px;border-radius:11px;background:#ffffff;position:relative;flex:none}
 #sendK:after{content:'';position:absolute;left:7.5px;top:4px;width:5px;height:10px;border:solid #1f8a5c;border-width:0 3px 3px 0;transform:rotate(40deg)}
-#brk{left:386px;top:164px;width:8px;height:76px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
+#brk{left:386px;top:164px;width:8px;height:80px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
 #lock{left:380px;top:190px;width:22px;height:22px;border-radius:11px;background:#2c2e40;box-shadow:0 0 0 1.5px rgba(201,200,214,.6),0 4px 10px rgba(2,2,10,.45)}
 #lock .lk{position:absolute;left:6px;top:9px;width:10px;height:8px;border-radius:2px;background:#c9c8d6}
 #lock .lk:before{content:'';position:absolute;left:1.5px;top:-6px;width:7px;height:8px;border:2px solid #c9c8d6;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box}
 #lock .ck{display:none;position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #5fd3a0;border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
-#more{left:20px;top:316px;width:360px;height:120px}
+#more{display:none}
+#gw,#brk,#old,#lock,#ttl,#marks,.mlab{display:none!important}
 #nm{left:0;top:4px;white-space:nowrap}
 #tg{left:308px;top:2px;width:52px;height:28px;border-radius:14px;background:#3a3c52}
 #tg i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:#8a8aa0}
 #phl{left:0;top:48px;white-space:nowrap}
 .ph{position:absolute;top:80px;width:54px;height:54px;border-radius:12px;background:color-mix(in srgb,var(--pu-text) 7%,transparent);box-shadow:0 0 0 1px var(--pu-line)}
 /* the keyboard (the typing; no drawn hands) and the code card that takes its slot */
-#kb{left:40px;top:632px;width:460px;height:96px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:0 0 0 1px rgba(244,242,238,.08),0 16px 30px rgba(2,2,10,.5)}
-.ky{position:absolute;height:19px;border-radius:5px;background:#3a3d55;box-shadow:0 1.5px 0 rgba(2,2,10,.5)}
-#code{z-index:12;left:40px;top:632px;width:460px;height:96px}
+#kb{left:45px;top:524px;width:450px;height:222px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
+.k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
+.k.f{background:#1c1d2a;color:#c9c8d6;font-size:19px}
+.k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
+#code{z-index:12;left:108px;top:668px;width:324px;height:96px}
+#mb{z-index:12;left:24px;top:668px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
+#mbx{left:14px;top:30px;width:132px;height:52px;border-radius:10px;background:#0c0d16;box-shadow:0 0 0 1.5px rgba(240,96,58,.8)}
+#mbx i{position:absolute;left:12px;height:8px;border-radius:4px;background:rgba(244,242,238,.35)}
+#mbl{left:14px;top:6px;font:500 18px/20px 'Inter',system-ui,sans-serif;color:#8a8aa0}
 .cl{position:absolute;left:24px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
 .cl em{font-style:normal}
 #bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
@@ -89,20 +100,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
   <div id="card" class="a pu-card" data-ui="card">
     <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">shop.review</div></div>
-    <div id="prow" class="a"><div id="ptl" class="a pu-title">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div><div id="lbl" class="a pu-label">Your review</div></div>
+    <div id="prow" class="a"><div id="ptl" class="a pu-title">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div><div id="lbl" class="a pu-label">Your review</div><div id="cnt" class="a pu-label"><span class="lk2"></span><span id="cntT">2 lines hidden</span></div></div>
     <div id="gw" class="a"><div id="gx" class="a"></div></div>
     <div id="box" data-subject="1" class="a pu-input" data-ui="input">
-      <div id="tx" class="a"></div><div id="caret" class="a"></div><div id="thumb" class="a"></div><div id="bspec" class="a"></div>
+      <div id="txw" class="a"><div id="tx" class="a"></div><div id="caret" class="a"></div></div><div id="thumb" class="a"></div><div id="bspec" class="a"></div>
     </div>
     <div id="seal" class="a"></div><div id="growK" class="a"></div>
     <div id="brk" class="a"></div><div id="old" class="a"></div><div id="lock" class="a"><span class="lk"></span><span class="ck"></span></div>
-    <div id="send" class="a pu-btn" data-ui="button"><span>Post review</span><span id="sendK"></span></div>
+    <div id="send" class="a pu-btn ghost" data-ui="button"><span>Post review</span><span id="sendK"></span></div>
     <div id="more" class="a"><div id="nm" class="a pu-label">Show my name</div><div id="tg" class="a"><i></i></div><div id="phl" class="a pu-label">Add photos</div><div class="ph" style="left:0"></div><div class="ph" style="left:66px"></div><div class="ph" style="left:132px"></div></div>
   </div>
   <div id="dot" class="a td" data-px="off"></div>
   </div>
   </div>
-  <div id="kb" class="a"></div>
+  <div id="kb" class="a"><div id="lyA" class="a" style="left:0;top:0;width:450px;height:222px"></div></div>
+  <div id="mb" class="a"><div id="mbl" class="a">before</div><div id="mbx" class="a"><i style="top:12px;width:96px"></i><i style="top:30px;width:70px"></i></div></div>
   <div id="code" class="a pu-card" data-ui="card">
     <div class="cl pu-code" id="cl0" style="top:12px"><em class="se" id="csel">textarea</em> {</div>
     <div class="cl pu-code" id="cl1" style="top:36px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
@@ -3432,17 +3444,24 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
   // the review, one line per row (each fits the 336 css text width at Inter 500 20 css)
   var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', 'so size down.', 'The colour is a deep olive', 'and the zip feels solid.', 'Would buy again.'];
-  var LH = 26, H2 = 76, CX = 70, CY = 210, BX = 20, BY = 164;   // line height, 2-line box height, card and box offsets (css px)
+  var LH = 36, H2 = 96, CX = 30, CY = 210, BX = 20, BY = 124;   // line height, 2-line box height, card and box offsets (css px)
   var st = $('st'), V, A = {}, DUR = 21.3, TY = [], KEYS = [];
   var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
 
   // the text rows (box and its x-ray copy) and the keyboard, built once
   (function(){ ['tx', 'gx'].forEach(function(id){ var h = $(id); h.innerHTML = ''; LN.forEach(function(){ var d = document.createElement('div'); d.className = 'tl pu-body'; h.appendChild(d); }); });
-    var kb = $('kb'), rows = [[10, 0], [9, 17], [7, 52]], y = 8; kb.innerHTML = '';
-    rows.forEach(function(r){ for (var i = 0; i < r[0]; i++) { var k = document.createElement('i'); k.className = 'ky'; k.style.left = (16 + r[1] * 1.15 + i * 43) + 'px'; k.style.top = y + 'px'; k.style.width = '38px'; kb.appendChild(k); KEYS.push(k); } y += 24; });
-    var sp = document.createElement('i'); sp.className = 'ky'; sp.style.left = '122px'; sp.style.top = y + 'px'; sp.style.width = '216px'; kb.appendChild(sp); KEYS.push(sp); })();
+    var ly = $('lyA'), ROWY = [10, 64, 118, 172]; ly.innerHTML = '';
+    var key = function(x, row, w, label, cls){ var e = document.createElement('div'); e.className = 'k' + (cls ? ' ' + cls : ''); e.style.left = x + 'px'; e.style.top = ROWY[row] + 'px'; e.style.width = w + 'px'; e.innerHTML = label; ly.appendChild(e); return e; };
+    var byC = {};
+    'qwertyuiop'.split('').forEach(function(c, i){ byC[c] = key(2.25 + i * 45, 0, 40.5, c); });
+    'asdfghjkl'.split('').forEach(function(c, i){ byC[c] = key(24.75 + i * 45, 1, 40.5, c); });
+    'zxcvbnm'.split('').forEach(function(c, i){ byC[c] = key(69.75 + i * 45, 2, 40.5, c); });
+    key(2.25, 2, 60, '<svg viewBox="0 0 22 22"><path d="M11 3 L19 12 L14.5 12 L14.5 19 L7.5 19 L7.5 12 L3 12 Z" fill="none" stroke="#c9c8d6" stroke-width="2" stroke-linejoin="round"/></svg>', 'f');
+    key(387.75, 2, 60, '<svg viewBox="0 0 22 22"><path d="M8 5 L19 5 L19 17 L8 17 L2 11 Z M11 8.5 L16 13.5 M16 8.5 L11 13.5" fill="none" stroke="#c9c8d6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>', 'f');
+    key(2.25, 3, 92, '123', 'f'); var sp = key(98.75, 3, 248.5, 'space', 'f'); key(351.75, 3, 96, 'return', 'f');
+    'qwertyuiopasdfghjklzxcvbnm'.split('').forEach(function(c){ KEYS.push(byC[c]); }); KEYS.push(byC['.'] || byC.l); KEYS.push(sp); })();
   var QW = 'qwertyuiopasdfghjklzxcvbnm';
-  function keyOf(ch){ if (ch === ' ') return KEYS.length - 1; var i = QW.indexOf(ch.toLowerCase()); return i < 0 ? 26 : i; }
+  function keyOf(ch){ if (ch === ' ') return KEYS.length - 1; var i = QW.indexOf(ch.toLowerCase()); return i < 0 ? -1 : i; }
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -3466,7 +3485,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.keep = Math.min(A.type2End + .3, A.last - .5);
     // ---- the typing schedule: [t0, t1, row, from char, to char] ----
     var L = function(i){ return LN[i].length; }, sp = A.wrap2 - A.wrap1 - .3;
-    TY = [[-1.2, A.wrap1, 1, 0, L(1)], [A.wrap1 + .3, A.wrap2, 2, 0, L(2)], [A.wrap2 + .25, A.wrap3, 3, 0, L(3)], [A.wrap3 + .2, A.chk - .05, 4, 0, 9],
+    TY = [[-1.2, A.wrap1, 1, 0, L(1)], [-.05, A.wrap2, 2, 0, L(2)], [A.wrap2 + .25, A.wrap3, 3, 0, L(3)], [A.wrap3 + .2, A.chk - .05, 4, 0, 9],
       [A.snap, A.typeEnd, 4, 9, 13], [A.type2, A.wrap5, 4, 13, L(4)], [A.wrap5 + .12, A.type2End, 5, 0, L(5)]];
     window.COVER = 1.2;
     // ---- light and score (critic fix 11: lift at the turn, resolve on the grow) ----
@@ -3481,15 +3500,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PT.lines([$('cl1')]);
     PT.act($('cl1'), { at: A.sizing, target: $('growK'), token: $('ctn'), effect: 'into', d: Math.max(.3, A.content - A.sizing), stay: .6 });
     // ---- kit pieces: VFX draw of the grown outline (K11), lively drops (K11b) ----
-    $('seal').style.height = (H2 + 78 + 8) + 'px';   // the kit measures the pen's outline now: the grown 5-line box (a rebuild after seeks would catch the 2-line size)
+    $('seal').style.height = (H2 + 3 * LH + 8) + 'px';   // the kit measures the pen's outline now: the grown 5-line box (a rebuild after seeks would catch the 2-line size)
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
       PV.drop($('code'), A.code, { from: 'bottom' });
-      PV.drop($('lock'), A.fixed + .15, { from: 'top' });
       PV.draw($('seal'), A.grow, { trace: .55, from: 'left', color: MINT, sweep: false, context: [] }); }
     // ---- K13 in-place fix (Ref 49): on "content" the page's label wakes and the rest goes quiet; teacher marks on the held, fixed box ----
     if (typeof PR !== 'undefined') {
       PR.restyle($('lbl'), A.fits, { to: { color: '#f4f2ee' }, d: .42 });
-      PR.restyle($('nm'), A.fits + .1, { to: { opacity: .5 }, d: .42 }); PR.restyle($('phl'), A.fits + .1, { to: { opacity: .5 }, d: .42 });
       // PR.mark not used here: the box takes the card's full width, so the kit's side labels fall off the 540 frame; the two marks are hand-wired in seek (same grammar)
     }
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
@@ -3507,7 +3524,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'you type, each line pushes the last one out of the two-line box'], [A.hookOut, S[3] - .1, 'you scroll back to check; the x-ray shows the hidden lines and the fixed size'], [S[3] - .1, DUR, 'one line: content goes into the box, it grows and the lines drop back in']],
       steps: [[0, A.hookOut], [A.hookOut, A.chk - .2], [A.chk - .2, A.pull - .2], [A.pull - .2, A.content - .45], [A.content - .45, DUR, 'loop']],
-      moves: [[A.wrap1, A.wrap1 + .3, 'the text slides up one line'], [A.chk, A.snap + .2, 'you scroll back to check and the text snaps back'], [A.push, A.push + .7, 'the camera pushes in on the box'], [A.pull, A.pull + .6, 'the camera eases back, the keyboard leaves, the code card rises'], [A.grow, A.grow + .65, 'content goes into the box; it grows and the lines drop back in'], [A.wrap5, A.wrap5 + .35, 'the box grows one more line as you type']] };
+      moves: [[A.wrap1, A.wrap1 + .3, 'the text slides up one line'], [A.chk, A.snap + .2, 'you scroll back to check and the text snaps back'], [A.push, A.push + .7, 'the camera pushes in on the box'], [A.pull, A.pull + .6, 'the camera eases back, the keyboard leaves, the code card rises'], [A.last - .35, A.last + .1, 'headline row of the keep frame: the before card beside the fix'], [A.grow, A.grow + .65, 'content goes into the box; it grows and the lines drop back in'], [A.wrap5, A.wrap5 + .35, 'the box grows one more line as you type']] };
     ['st:ground', 'card:surface', 'code:surface', 'kb:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('box'));
     if (typeof PR !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PR.cues());
@@ -3529,12 +3546,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // hidden lines (box scroll, in lines) and the box height (css px)
   var gE = function(k){ return io(k) + .1 * Math.sin(Math.PI * P(k, .55, 1)); };   // eased, ~3 css overshoot per line
   function grownAt(t){ var g = 0; for (var i = 0; i < 3; i++) g += gE(P(t, A.grow + .1 * i, A.grow + .1 * i + .5)); return g; }   // 0..3 lines back in
-  function hiddenAt(t){ var h = kf(t, [[0, .55], [A.wrap1, .55], [A.wrap1 + .3, 1, out], [A.wrap2, 1], [A.wrap2 + .28, 2, out], [A.wrap3, 2], [A.wrap3 + .28, 3, out]]);
+  function hiddenAt(t){ var h = kf(t, [[0, .9], [.25, 1, out], [A.wrap2, 1], [A.wrap2 + .28, 2, out], [A.wrap3, 2], [A.wrap3 + .28, 3, out]]);
     if (t > A.chk + .15 && t < A.snap + .25) h -= io(P(t, A.chk + .15, A.chk + .6)) * (1 - out(P(t, A.snap, A.snap + .18)));   // you scroll back to check, the next letter snaps it back
     return t < A.grow ? h : Math.max(0, h - grownAt(t)); }
   function boxH(t){ var g = grownAt(t) / 3, g2 = gE(P(t, A.wrap5, A.wrap5 + .38));
     var bulge = 6 * Math.max(0, Math.sin(Math.PI * P(t, A.grows1 + .1, A.grows1 + .32))) - 1.2 * spring(t, A.grows1 + .32);
-    return H2 + 78 * g + 26 * g2 + bulge; }
+    return H2 + 3 * LH * g + LH * g2 + bulge; }
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.grow == null) return;
     var hid = hiddenAt(t), bh = boxH(t), T = typed(t);
@@ -3542,7 +3559,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fk = P(t, A.grow, A.grow + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.15 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn, back before the fix
-    var V0 = [1.0, 270, 400, 270, 410], VP = [1.06, 270, 392, 270, 372], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
+    var V0 = [1.0, 270, 400, 270, 400], VP = [1.03, 270, 380, 270, 372], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
@@ -3555,7 +3572,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // caret: after the last typed character of the current row; blinks only while you are not typing
     var cr = rowsTx[T.row], cw = cr.firstChild ? (function(){ var r = document.createRange(); r.selectNodeContents(cr); return r.getBoundingClientRect().width / ($('cam').getBoundingClientRect().width / 540); })() : 0;
     var typing = t - T.last < .35, blink = typing ? 1 : (Math.sin(t * Math.PI * 2 / 1.05) > -.2 ? 1 : 0);
-    $('caret').style.transform = 'translate(' + (16 + cw + 1).toFixed(2) + 'px,' + (12 + T.row * LH + 2 - hid * LH).toFixed(2) + 'px)'; $('caret').style.opacity = (t > A.grow + .1 && t < A.type2 - .05 ? .25 + .75 * blink : blink).toFixed(2);
+    $('caret').style.transform = 'translate(' + (16 + cw + 1).toFixed(2) + 'px,' + (12 + T.row * LH + 3 - hid * LH).toFixed(2) + 'px)'; $('caret').style.opacity = (t > A.grow + .1 && t < A.type2 - .05 ? .25 + .75 * blink : blink).toFixed(2);
     // the scroll thumb inside the box: only while text is hidden
     var tot = Math.max(2, T.row + 1), vis = (bh - 24) / LH, ov = P(tot - vis, 0, .4) * (1 - P(t, A.grow + .2, A.grow + .6));
     var th = Math.max(16, (bh - 12) * Math.min(1, vis / tot)), ty = 6 + (bh - 12 - th) * (tot > vis ? hid / Math.max(.01, tot - vis) : 0);
@@ -3568,7 +3585,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       e.style.opacity = g < 2 ? (xdim * out(gk) * (1 - P(t, A.grow + .75, A.grow + .9))).toFixed(3) : '0'; e.style.transform = 'translateY(' + (6 * (1 - out(gk))).toFixed(2) + 'px)'; }
     gw.style.visibility = xon > 0 ? 'visible' : 'hidden';
     // the product row folds away while the x-ray needs its room (critic fix 5), and comes back after the fix
-    var fold = io(P(t, A.xray - .3, A.xray)) * (1 - io(P(t, A.fits + .3, A.fits + .75)));
+    var fold = 0;
     $('prow').style.opacity = (1 - fold).toFixed(3); $('prow').style.transform = 'translateY(' + (-12 * fold).toFixed(2) + 'px)';
     // the box outline: lights on "two lines tall"; the selector "textarea" traces it; the focus ring stays
     var ol = pop(t, A.tall - .1, .6), sl = pop(t, A.sel, .7);
@@ -3583,25 +3600,30 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     brk.style.translate = (1.5 * Math.sin(Math.PI * 2 * P(t, A.grows1 + .25, A.grows1 + .55) * 3) * (1 - P(t, A.grows1 + .25, A.grows1 + .55))).toFixed(2) + 'px 0';
     // Post review and the rest of the page ride under the box; the lock on the bracket turns into a mint check
     var by = BY + bh + 12, fl = t >= A.fits;
-    $('send').style.top = by.toFixed(2) + 'px'; $('more').style.top = (by + 48 + 20).toFixed(2) + 'px'; $('more').style.opacity = (.3 + .7 * io(P(t, 2.8, 3.4))).toFixed(3);
+    $('send').style.top = by.toFixed(2) + 'px'; var cardH = by + 48 + 20; $('card').style.height = cardH.toFixed(2) + 'px'; $('cshad').style.top = (CY + cardH - 14).toFixed(2) + 'px';
+    // the counter on the label row: how many lines the box hides, with a lock on "fixed"; on the fix it reads "nothing hidden" in mint
+    var nh = Math.round(hid), cn = $('cntT'), ctxt = t >= A.fits ? 'nothing hidden' : (nh <= 1 ? '1 line hidden' : nh + ' lines hidden'); if (cn.textContent !== ctxt) cn.textContent = ctxt;
+    $('cnt').style.opacity = (t < A.grow ? P(hid, .3, .5) : 1).toFixed(3); $('cnt').style.color = t >= A.fits ? MINT : '#f0603a'; $('cnt').querySelector('.lk2').style.display = t >= A.fixed && t < A.fits ? 'block' : 'none';
+    $('cnt').style.scale = (1 + .12 * Math.max(pop(t, A.wrap2 + .1, .3), pop(t, A.wrap3 + .1, .3), pop(t, A.fixed, .35), pop(t, A.fits, .35))).toFixed(3);
+    var hidE = t < A.grow + .2 ? P(hid, .3, .6) : 0; if (t < A.fits) $('box').style.borderColor = hidE > .01 ? 'rgba(240,96,58,' + (.35 + .5 * hidE).toFixed(3) + ')' : ''; else $('box').style.borderColor = ''; $('more').style.top = (by + 48 + 20).toFixed(2) + 'px'; $('more').style.opacity = (.3 + .7 * io(P(t, 2.8, 3.4))).toFixed(3);
     var lkE = $('lock'); lkE.style.top = (BY + bh / 2 - 11).toFixed(2) + 'px'; lkE.style.visibility = t >= A.fixed + .15 ? 'visible' : 'hidden';
     lkE.querySelector('.lk').style.display = fl ? 'none' : 'block'; lkE.querySelector('.ck').style.display = fl ? 'block' : 'none';
     lkE.style.boxShadow = '0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.8)' : 'rgba(' + SOFTR + ',.6)') + ',0 4px 10px rgba(2,2,10,.45)';
     var lsh = spring(t, A.grows1 + .25); lkE.style.rotate = (16 * lsh).toFixed(2) + 'deg'; lkE.style.scale = (1 + .15 * pop(t, A.fits, .35)).toFixed(3);
     var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'block' : 'none';
-    var gh = t < A.tick - .1; $('send').style.background = gh ? 'linear-gradient(180deg,#e2654a 0%,#b8492f 100%)' : ''; $('send').style.color = gh ? '' : '#0a2a1c';
-    var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
+    var gh = t < A.tick - .1; $('send').classList.toggle('ghost', gh); $('send').style.color = gh ? '' : '#0a2a1c';
+    var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = gh ? '' : '0 8px 16px rgba(2,2,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
     // the seal (the grown outline the kit draws on at the grow), it follows the box and settles to a soft mint focus
     var sd = P(t, A.fits, A.fits + .5); $('seal').style.height = (bh + 8).toFixed(2) + 'px';
     $('seal').style.boxShadow = 'inset 0 0 0 2.5px rgba(' + MINTR + ',' + (1 - .55 * sd).toFixed(3) + '),0 0 16px rgba(' + MINTR + ',' + (.4 * (1 - .6 * sd)).toFixed(3) + ')';
     $('growK').style.top = (BY + bh - 12).toFixed(2) + 'px';
     // the touch dot: you scroll back inside the box to check
     var dt = $('dot'), don = P(t, A.chk - .15, A.chk) * (1 - P(t, A.chkUp, A.chkUp + .2));
-    if (don > .01) { var dyy = CY + BY + 50 + 26 * io(P(t, A.chk + .15, A.chk + .6)); dt.style.visibility = 'visible'; dt.style.opacity = don.toFixed(3); dt.style.transform = 'translate(' + (CX + 230 - 14 + dx).toFixed(1) + 'px,' + (dyy - 14 + dy).toFixed(1) + 'px)'; }
+    if (don > .01) { var dyy = CY + BY + 50 + 26 * io(P(t, A.chk + .15, A.chk + .6)); dt.style.visibility = 'visible'; dt.style.opacity = don.toFixed(3); dt.style.transform = 'translate(' + (CX + BX + 220 - 14 + dx).toFixed(1) + 'px,' + (dyy - 14 + dy).toFixed(1) + 'px)'; }
     else dt.style.visibility = 'hidden';
     // the keyboard: each typed letter lights its key; it slides away for the code card
     var lastK = -1, kt = -9; if (T.last > 0 && t - T.last < .14) { var rr = T.row, ch = LN[rr][Math.max(0, T.n[rr] - 1)] || ' '; lastK = keyOf(ch); kt = t - T.last; }
-    for (var k = 0; k < KEYS.length; k++) { var onk = k === lastK, a = onk ? 1 - kt / .14 : 0; KEYS[k].style.background = onk ? 'rgba(244,242,238,' + (.25 + .55 * a).toFixed(3) + ')' : (k === KEYS.length - 1 ? '#34364d' : '#3a3d55'); KEYS[k].style.transform = onk ? 'translateY(' + (-1.5 * a).toFixed(2) + 'px)' : ''; }
+    for (var k = 0; k < KEYS.length; k++) { var onk = k === lastK, a = onk ? 1 - kt / .14 : 0; KEYS[k].style.background = onk ? 'rgba(' + Math.round(mix(38, 76, a)) + ',' + Math.round(mix(40, 70, a)) + ',' + Math.round(mix(57, 140, a)) + ',1)' : ''; KEYS[k].style.transform = onk ? 'translateY(' + (2 * a).toFixed(2) + 'px) scale(' + (1 - .06 * a).toFixed(3) + ')' : ''; }
     var ko = io(P(t, A.kbOut, A.kbOut + .35)); $('kb').style.transform = 'translateY(' + (130 * ko).toFixed(1) + 'px)'; $('kb').style.opacity = (1 - ko).toFixed(3); $('kb').style.visibility = ko >= 1 ? 'hidden' : 'visible';
     // the code card types itself in; "textarea" glows while it names the box; dims after the fix (>= 4.5:1)
     $('code').style.visibility = t >= A.code - .02 ? 'visible' : 'hidden'; $('code').style.translate = '0 ' + (2 * Math.sin(t * 1.9)).toFixed(2) + 'px';
@@ -3622,6 +3644,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       pth.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0 + ' C' + cx + ' ' + (y0 + 60) + ' ' + cx + ' ' + (y1 - 50).toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1));
       var L = pth.getTotalLength ? pth.getTotalLength() : 400; pth.style.strokeDasharray = k <= 0 ? '0 ' + L : k >= 1 ? '4 5' : '4 5'; pth.style.opacity = k <= 0 ? 0 : .8;
       pth.style.clipPath = k >= 1 ? '' : 'inset(0 0 ' + (100 - 100 * e).toFixed(1) + '% 0)'; });
+    // the keep frame (design-study 20 Dec): the before (small, dimmed) beside the fix, under the held after
+    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (108 + 88 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
     // the send line (posting-plan 5, RS-49-5): the rule as a formula under the held, fixed box
     var fk = io(P(t, A.tick + .3, A.tick + .65)); $('fml').style.opacity = fk.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fk)).toFixed(1) + 'px)';
         draw(t, bh, dx, dy);
@@ -3629,7 +3653,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // ===================== the light layer (canvas, 2x): small mint motes as the lost lines land back in the box =====================
   function draw(t, bh, dx, dy){ var c = $('fx'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(2, 0, 0, 2, 0, 0);
     var k = P(t, A.grow + .15, A.grow + .75); if (k <= 0 || k >= 1) return;
-    for (var i = 0; i < 9; i++){ var px = CX + BX + 30 + i * 37 + dx, py = CY + BY + bh + 2 + dy - 18 * out(k) * (1 + (i % 3) * .3);
+    for (var i = 0; i < 9; i++){ var px = CX + BX + 30 + i * 47 + dx, py = CY + BY + bh + 2 + dy - 18 * out(k) * (1 + (i % 3) * .3);
       x.fillStyle = 'rgba(' + MINTR + ',' + (.75 * (1 - k)).toFixed(3) + ')'; x.beginPath(); x.arc(px, py, 2.2 * (1 - k) + .7, 0, 7); x.fill(); } }
   window.DUR = DUR; window.PL_END_CARD = 1.4; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };

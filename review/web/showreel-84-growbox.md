@@ -89,18 +89,50 @@ FIX (5 items; all cheap, no new scene, no voice change):
 Verdict: gate items 1-4 pass once fixes 1-4 are in; all five are timing, masking and gain changes. Draft #1 is fine to show to the client as it is. Before the one render the builder puts fixes 1-5 in, and the critic checks the final frames at 0.0, 7.2, 12, 19.2 and 20.9 s. SOUND 6 is a plan reading, not heard; fix 5 lifts it to 7 by the lab numbers.
 CRITIC: READY
 
+## CRITIC confirm on draft #2 (run 50599599729)
+CLIENT NOTES: 0 of 0 hold (draft #2)
+Looked at: all 22 full-size frames t000-t021 (1080x1920), crops at 0, 7, 12, 19, 21 s; scene stills on the real voice (pack 3b2de898f2f4) at 0.0, 0.3, 0.5, 2.5, 7.2, 12.0, 19.2, 19.5, 19.6, 19.7, 19.8, 19.9, 20.0, 20.2, 21.2 s. Sound not heard; no lab file for this run is in the repo.
+
+EARLIER FIXES:
+1. Opening: DOES NOT HOLD at frame 0 (holds from 0.3 s). The lower rows ("Show my name", toggle, "Add photos") are dimmed 0-3 s: holds (t000-t003). But frame 0.0 (MP4 t000 and scene 0.0 are the same) shows two whole lines, "The jacket fits well, but / the sleeves run a bit long|", with the top line only touching the box's top edge, nothing cut off, and an empty third row under it. The first line is half cut at 0.3 s and the third line "s|" types in at 0.5 s. So the fault is visible from frame 9, not frame 0. In 0.0-0.45 s the box also shows a free row below while the top line slides away, so it looks as if it scrolls for no reason.
+2. 7.0-7.3 s text below the box: HOLDS. At 7.0 s (t007) and 7.2 s, "and the z..." is clipped inside the box's bottom edge, with the thumb ring sitting on that edge. Nothing draws below the box.
+3. Ghost doubling 10-14.5 s: HOLDS. At 12.0 s (t012, scene 12.0) only the two fully hidden lines are ghosts above the box. "so size down." shows once, clipped at the box top, with no ghost on it (t010-t014).
+4. End hold: HOLDS. The left mark is drawn at 19.2 s and both marks are on at 19.5 s. The button tick is on at 19.6 s. The send line starts at 19.8 s and is fully readable at 20.0 s. The reel ends at 21.3 s, so the finished hero holds 1.7 s and the send line reads for 1.3 s (t020, t021).
+5. Sound: HOLDS ON PAPER, NOT HEARD. The builder reports the cloud log line "OWNERCHECK N14 PASS, median offset -7 ms" with the mixer ceiling on. This file's LAB lines show hits -14.1 dB under the median level on the stems and +17 ms late, which is inside the level rule but late; they may be from the local draft. I have not heard the mix.
+
+GATE (design/posting-plan.md section 1):
+1. Topic: PASS. Your own review box on your own phone hides your own lines (0-9 s), and one real fix, field-sizing: content, comes at 14-15 s (MDN, read 20 Dec).
+2. Opening: FAIL. The hook in their words ("You typed. Your words slid away.") is on from 0.0 s, which is fine. 0-3 s reads as three things (hook, box, caption), with the rows below dimmed, which is fine. But frame 0 does not show the fault: nothing is hidden until 0.3 s (see fix 1), and frame 0 is the cover and the first look in the feed.
+3. Nothing broken at phone size: PASS. Nothing leaks out of the box (7 s), there is no doubled line (10-14.5 s), the chip lands on the box edge (15 s), the grow and the lines dropping back in are clean (16-17 s), and the end state is clean (19.6-21.3 s). Small, not blocking: at 10-14.5 s and 19-21 s the lock and tick circles on the right bracket sit across the page card's right edge.
+4. Ending built for sending: PASS. The fixed hero (grown six-line box, mint "Post review" with its tick, code card, both teacher marks) holds 19.6-21.3 s = 1.7 s. The formula "Let the box grow. Nothing hides." is 6 words and readable at 20.0 s.
+Section 7 (Ref 49 in place): PASS. One hero, the review box, from 0 to 21.3 s; the fix plays in place with no cut.
+
+FINAL REVIEW (critic session, 20 Dec 2026): GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7 (from the builder's N14 line and the lab lines only, not heard), CLARITY 8 = 37/50 (vs its card)
+- STORY 8: the fault happens on your own phone, told once: cause (fixed size + lock, 10-12 s), then one line of code (14-15 s), then the same box grows and the review is whole (16-19 s). It ends on a 6-word formula.
+- LOOK 7: clean K12 page, one vermilion, mint only for the fix (16-21 s). Kept from 8 by the focus ring at 13 s, which still reads brown rather than vermilion, and the bracket circles crossing the card edge.
+- MOTION 7: typing, keys lighting, scroll, ghosts, bracket and lock, the chip flying to the box edge, the grow, the marks drawing, the tick. Kept from 8 because the grow is still the one big move, landing in about 1 s with only the button answering it.
+- SOUND 7: N14 PASS is the builder's report. Timing is -7 ms (cloud) against +17 ms (lab line); the critic did not hear it.
+- CLARITY 8: the doubled line is gone; the code and the end state read in one glance at phone size (t021).
+PREMIUM 7/7/7 /10. REF PATTERNS: in-place fix and teacher marks on screen (16-21 s): 2 of 2.
+LOCKED: 4 of 5 hold. Same as draft #1: "warm paper box" does not hold as written (the box is near-black, the K12 input). Not a viewer fault, but the LOCKED line should be rewritten by the owner chat or the box restored.
+
+MUST-FIX (1 item):
+1. 0.0 s: start the scene clock for the typing and scroll about 0.5 s ahead, so that frame 0 = today's 0.5 s state: the first line half cut at the box top, "the sleeves run a bit long," whole, and "s|" typing on the third row. This also removes the empty row under a sliding line at 0.0-0.45 s. Keep the hook, the voice at 0.3 s and the dimmed rows as they are. -> Motion designer. It is one number. A scene still at 0.0 s plus the finish render's t000 is enough to confirm it; whether that needs a draft round is the owner chat's call (posting plan: two rounds).
+Not blocking: give the focus ring at 13 s the house vermilion; pull the lock and tick circles 10-12 px inside the card edge (10-14.5 s, 19-21 s).
+CRITIC: NOT READY
+
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 102 px at 1080 wide, 2.3x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.09 high-band ticks a second against 4.74 picture actions a second; 25 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 92 px at 1080 wide, 2.2x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.8 s - inside the rule (1.5 s); references about 2.3 s; still share 0.14
+- LAB ticks: 0.09 high-band ticks a second against 5.59 picture actions a second; 24 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -14.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.6 dB, mostly the voice)
+- LAB hits over bed: median hit -14.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.5 dB, mostly the voice)
 - LAB effects against voice: +1.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 227 deg, saturation 33 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.48 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.09 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS b3b7d723 voice 3b2de898f2f4 (showreel-84-growbox; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T08:00Z, 252 s)
-UI CLEAN: PASS (showreel-84-growbox; 2026-12-20T07:57Z)
+LOCAL DRAFT: FAIL 81a132ac PREFLIGHT RENDER-SIZE-BULK 19.5s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 16.5-18.0 s, 18.5-20.0 s (largest 737 px at 19.5 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them
+UI CLEAN: FAIL INPUTS #box a light slab on a dark card (field L 0.53 on 0.02)
