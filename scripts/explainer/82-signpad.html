@@ -3087,6 +3087,8 @@ if (typeof PL !== 'undefined') PL.install();
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
+    // render N14 (20 Dec): the finish build's hits sat 68 ms before their frames (rule -60..+45): every effect cue moves 45 ms later (the voice is not a cue here)
+    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ if (c.k !== 'voice') c.t = +c.t + .045; });
   }
 
   // ===================== DRAWING: every element is a pure function of t =====================
