@@ -126,3 +126,11 @@ Gaps (fix, re-shoot full-size, ask for a new BAR line):
 PREFLIGHT-ALL: PASS 28a168a1 (showreel-tech-photoshop-ai-off, 96 s)
 
 Bar rework (builder, 20 Dec ~15:50 IST, client chose "Rework now" past the cap after BAR: BELOW): lit layered photo (twilight sky, three skyline layers with lit windows, catenary, wet street, tram with gradients, headlight and reflection); the painted area is a soft sky patch with a brush texture and an "AI-painted" tag from frame 0 (before/after in one frame: wire on the right, painted patch on the left); Preferences card holds the source pill inside its left edge; end card = 3 rows (Generative Fill / Generative Remove dimmed, Select Subject white with a lime check), one teacher mark "finds: still on"; hook/end/card type at 600-700 (UI CLEAN PASS); laptop reflection removed (render speed). LOCAL DRAFT PASS 28a168a1.
+
+## Bar re-review (Draft run 50614070850, fingerprint 28a168a1), craft-review thread, 2026-12-20
+Fixed: start reads in one glance (wire still there on the right, "AI-painted" tag on the patch, hook names it), source pill clear of text, 3-row end card with one check and one mark, type 600-700, UI CLEAN PASS. Picture is now a coherent lit illustration at the level of skydive-mac.
+Two finish faults left (quick, no story change):
+1. Frame 0-2 s, top-left of the photo: the painted patch along the erased wire is a row of jagged zigzag spikes. At phone size it reads as a render glitch (the client's "glitch" complaint). Make it a soft, slightly lighter sky band (blurred edge, faint brush grain at most), no sawtooth.
+2. The tool rail left of the photo is 5 empty rounded squares (placeholder look, same family as blank keys F18). Give each a real tool glyph (move, lasso, brush, eraser, crop) in the UI grey, the active one lit.
+Optional: the bottom ~20 % is empty at 0 s and at the end; the end mark "finds: still on" could sit higher, closer to its row.
+- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; finish: jagged zigzag "painted" patch reads as a glitch at 0-2 s, blank tool-rail squares
