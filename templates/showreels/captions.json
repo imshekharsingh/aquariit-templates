@@ -6930,7 +6930,7 @@
   "channel": "tech",
   "postOn": "2026-12-21",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Photoshop and Lightroom can now switch generative AI off. What stops, and what keeps working. 🖼️\n\nSince 16 Dec (Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1), one box in Preferences, \"Enable generative AI features\", turns off the tools that paint new pixels: Generative Fill, Generative Expand, Generative Remove. Tools that only find what's already in your photo, like Select Subject and Masking, keep working. Edits you already made stay as they are, and Illustrator and InDesign get the same switch in January.\n\nAI on or off? One word 👇\n\nSource: Adobe blog, 16 Dec 2026.",
   "about": "Adobe added a switch (16 Dec 2026) in Photoshop 28.1 and Lightroom that turns off generative AI features (Generative Fill, Expand, Remove) while non-generative AI tools such as Select Subject and Masking keep working.",
@@ -6967,12 +6967,12 @@
    "19 Dec design study: uses, not news"
   ],
   "style": {
-   "lengthS": null,
-   "wordsPerS": null,
-   "shotChanges": null,
-   "hookType": "statement",
+   "lengthS": 21.4,
+   "wordsPerS": 2.29,
+   "shotChanges": 0,
+   "hookType": "contrast",
    "look": "dark",
-   "hero": "a laptop photo editor whose painted sky strip lifts out",
+   "hero": "a laptop photo editor whose AI-painted sky patch lifts out",
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
