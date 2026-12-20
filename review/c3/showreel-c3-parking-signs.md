@@ -20,7 +20,8 @@ TIMING: Voice check sample run 50449435799 (speed 0.9, lines 2.0-3.2 w/s); speed
 
 ## CLIENT
 CURRENT DRAFT: #2 (cloud Draft run 50522998007, 20 Dec 00:10 IST, cc56d4ff, motion round)
-CLIENT NOTES: 0 of 0 hold
+DRAFT #2 (20 Dec 2026): Good (client in the app, 20 Dec 00:24 IST, feedback 56)
+CLIENT NOTES: 0 of 0 hold (draft #2; the motion note came in chat 19 Dec 22:45 IST, not as an app Not yet)
 
 ## LOCKED
 - house look c3-mist-vermilion (client pick 19 Dec): mist wall, sage panel, ink pole / car / grid rim, teal fix, vermilion fault (full vermilion only on the Tue 8-10 cells and the ticket), white caption pill. Every colour from the set.
@@ -56,7 +57,7 @@ CRITIC: NOT READY: client motion note fails (only 9.7-14.6 s reads as new motion
 HAND-OFF (critic -> producer, 19 Dec 2026): e5006c27 NOT READY at 41/50; the client will most likely react to the turn (7.3-7.9 s) and the near-still end (18.6-21.85 s); the motion is better only in the grid build and NOW landing.
 
 LOCAL DRAFT: PASS cc56d4ff voice 8b93717cb37a (showreel-c3-parking-signs; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-19T18:11Z, 197 s)
-CLIENT NOTES: 1 of 1 hold (draft #1 motion note, scored on 58313782: PASS, weak spots 7.45-7.85 and 8.0-9.7)
+Critic round 4 client-note check: 1 of 1 hold (draft #1 motion note given in chat, scored on 58313782: PASS, weak spots 7.45-7.85 and 8.0-9.7)
 DRAFT REVIEW (critic, 19 Dec 2026, local 58313782, sheet review/c3/showreel-c3-parking-signs.grade-4.md): GRADE: STORY 9, LOOK 7, MOTION 7, SOUND 9, CLARITY 8 = 40/50 (t 7.45-7.85, 8.0-9.7, 1.3-2.8, 17.0-21.85; vs its card); PREMIUM animation 7 / cleanliness 6 / premium 7 /10; REF PATTERNS: 3 of 3 on screen; LOCKED: 4 of 4 hold
 FIX (5 items): 1. turn 7.40-7.90 opaque signs fly up into their rows, no ghost in the plate -> Motion designer; 2. empty cells in ink 3:1+ so the plate never reads blank 8.0-9.7 -> Motion designer; 3. "ticket." clear of sign 1 1.3-2.8, pilot sign 2 off the plate corner, NOW ring inside one cell -> Motion designer; 4. road shadows soft car-length with a swish, not a blotch -> Motion designer, Sound designer; 5. tail to last word +1.2-1.5 s with one small act, effects at most 3 a second at 0.83-1.37 and 15.05-15.81 -> Scriptwriter, Sound designer
 CRITIC: NOT READY: see-through signs on the hero at the turn 7.50-7.80 (L7), blank plate 8.0-9.7 (M6); 40/50 with no layer under 7, so by the sheet it may go to the app as draft #2 with this grade
@@ -75,3 +76,4 @@ HAND-OFF (critic -> producer, 19 Dec 2026): 58313782 at 40/50 NOT READY for the 
 - OWNERCHECK N14 PASS: median hit offset +38 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 Cloud Draft run 50522998007 PASS cc56d4ff (motion round); full size noted (review/c3/showreel-c3-parking-signs.fullsize-run50522998007.json, verdict send); sent to the app as DRAFT #2 with grade 40/50 (critic round 4).
+PREFLIGHT-ALL: PASS cc56d4ff (showreel-c3-parking-signs, 42 s)
