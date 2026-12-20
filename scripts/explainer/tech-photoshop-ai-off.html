@@ -95,7 +95,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #hook .l1{font-size:38px;color:var(--txt)}
 #hook .l2{font-size:46px;color:var(--rim);margin-top:6px;text-shadow:0 0 18px color-mix(in srgb,var(--hero) 80%,transparent)}
 #end{left:34px;top:132px;width:470px;opacity:0;z-index:10}
-#end b{display:block;font:700 38px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
+#end b{display:block;width:fit-content;font:700 38px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
 #end b span{color:var(--fix)}
 #cap2{left:34px;top:742px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -188,7 +188,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  </div>
 </div>
 <div id="hook" class="a" data-hook><span class="l1">You erased it.</span><span class="l2">AI painted sky.</span></div>
-<div id="end" class="a"><b>AI that finds,</b><b>or makes. <span>You choose.</span></b></div>
+<div id="end" class="a"><b>AI that helps,</b><b>or makes. <span>You choose.</span></b></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
@@ -3534,8 +3534,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "You brushed out a wire, and AI painted new sky. Fine for fun, not for a contest. Now Photoshop and Lightroom have a switch. Untick one box: the painting AI goes grey. Select Subject only finds, so it keeps working. AI that finds, or AI that makes: you choose.";
-  var DUR = 21.4, AT = [0.2, 3.9, 6.5, 9.8, 13.2, 17.0], LINES = [10, 7, 7, 8, 8, 9];
+  var TEXT = "You erased a wire, and AI painted in new sky. Fine for fun, but many photo contests ban that. Now Photoshop and Lightroom have a switch. Untick one box, and the AI that paints goes grey. AI that just selects things keeps working. AI that helps, or AI that makes: you choose.";
+  var DUR = 21.4, AT = [0.2, 3.9, 7.5, 10.0, 13.6, 16.7], LINES = [10, 9, 7, 10, 7, 9];
   var V, PH, A = {}, BK = [];
   // photo box in world px; the wire runs at y 264 (photo y 56); the brush walks it left to right
   var PX0 = 120, PY0 = 208, PW = 340, WY = 264;
@@ -3556,10 +3556,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     while (S.length < 6) S.push(S[S.length - 1] + 3.5);
     var L = S.slice(0, 6); A.L = L;
     A.brushEnd = 1.6; A.sky = at('sky', 1, L[0] + 2.9); A.painted = at('painted', 1, L[0] + 2.2);
-    A.lift = Math.max(A.sky + .15, L[1] - .15); A.lab = A.lift + .55; A.contest = at('contest', 1, L[1] + 1.9); A.ct = Math.min(A.contest - .05, L[1] + .1);
-    A.home = Math.max(A.ct + 1.55, L[2] - .25); A.sw = at('switch', 1, L[2] + 2.2); A.pf = L[2] + .5; A.pfa = at('photoshop', 1, L[2] + .3); A.pfb = at('lightroom', 1, L[2] + .9);
+    A.lift = Math.max(A.sky + .15, L[1] - .15); A.lab = A.lift + .55; A.contest = at('contests', 1, L[1] + 1.9); A.ct = Math.min(A.contest - .05, L[1] + .1);
+    A.home = Math.max(A.ct + 1.55, L[2] - .45); A.sw = at('switch', 1, L[2] + 2.2); A.pf = L[2] + .1; A.pfa = at('photoshop', 1, L[2] + .3); A.pfb = at('lightroom', 1, L[2] + .9);
     A.curIn = A.sw + .35; A.untick = at('untick', 1, L[3]); A.flip = A.untick + .45; A.grey = at('grey', 1, at('gray', 1, L[3] + 2.7));
-    A.tok = Math.min(A.grey - .95, A.flip + .7); A.sel = at('select', 1, L[4]); A.tap = A.sel + .35; A.trace = A.tap + .3; A.found = A.trace + .75;
+    A.tok = Math.min(A.grey - .95, A.flip + .7); A.sel = at('selects', 1, L[4] + .8) - .5; A.tap = A.sel + .35; A.trace = A.tap + .3; A.found = A.trace + .75;
     A.work = Math.max(A.found + .5, at('working', 1, A.found + 1.2)); A.tuck = DUR + 5; A.endl = L[5] - .1; A.made = A.endl + .2; A.choose = at('choose', 1, L[5] + 3.2);
     // K11: Select Subject FINDS the tram: a lime light pen traces its outline (the reel's one draw), settles into the selection
     var lt = $('lap').style.transform; $('lap').style.transform = 'none'; var dr = PV.draw($('selw'), A.trace, { from: 'left', color: SET.accent, context: [$('pho')] }); A.drawn = dr && dr.t1 || A.trace + 1; $('lap').style.transform = lt;
@@ -3573,11 +3573,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.tap - .02, k: 'tick', g: .13, p: 5 }); KM.cue({ t: A.work, k: 'swish', d: .4, g: .06, p: 3 }); KM.cue({ t: A.choose + .3, k: 'resolve', g: .17, x: 270, r: .3, notes: [60, 67, 72, 79] });
     if (PV.cues) PV.cues(.5).forEach(function(c){ KM.cue(c); });
     // IN-PLACE FIX (K13, Ref 49): the setting row, the painting tools and Select Subject change on their own spoken words; teacher marks on the held tool card
+    A.ban = at('ban', 1, A.contest + .55); PR.restyle($('ct').querySelector('small'), A.ban, { to: { color: SET.spec, weight: 600 }, d: .3 });   // the rule lands on "ban"
     PR.restyle($('pfe'), A.untick + .05, { to: { color: SET.soft }, d: .4 });
     [['r0', 0], ['r2', 1]].forEach(function(q){ PR.restyle($(q[0]), A.grey - .1 + .3 * q[1], { to: { color: '#55575e', opacity: .8 }, d: .4 }); });
     PR.restyle($('r3'), A.sel, { to: { color: SET.spec, weight: 600, size: 44 }, d: .42 });
     var MS = ['tl', 'world', 'vp'].map(function(id){ var e = $(id); return [e, e.style.transform]; }); MS.forEach(function(q){ q[0].style.transform = 'none'; });   // measure the marks on the card as it stands at the end, not mid-flip
-    PR.mark($('r3'), A.endl + 1.0, { label: 'finds: still on', side: 'bottom', gap: 44, dx: 30, root: document.body });
+    PR.mark($('r3'), A.endl + 1.0, { label: 'selects: still on', side: 'bottom', gap: 44, dx: 30, root: document.body });
     MS.forEach(function(q){ q[0].style.transform = q[1]; });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('brush'), 'tree', 'the brush swish');
@@ -3636,7 +3637,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tick = P(t, A.untick + .02, A.untick + .3); $('tick').setAttribute('stroke-dashoffset', tick.toFixed(3)); $('cb').style.background = tick > .5 ? 'transparent' : SET.accent;
     $('cb').style.boxShadow = tick > .5 ? 'inset 0 0 0 2px ' + SET.soft : (t > A.sw && t < A.untick ? '0 0 ' + (8 + 6 * Math.sin(t * 7)).toFixed(1) + 'px 1px color-mix(in srgb,' + SET.accent + ' 60%,transparent)' : 'none');
     var so = P(t, A.pf + .9, A.pf + 1.2) * (1 - P(t, A.flip, A.flip + .2)) + P(t, A.endl + .6, A.endl + .9) * (t > A.endl ? 1 : 0); $('src').style.opacity = cl(so).toFixed(3);
-    var se = t > A.endl; $('src').style.top = (se ? 138 : 684) + 'px'; $('src').style.left = (se ? 282 : 72) + 'px'; $('src').textContent = se ? 'Adobe, 16 Dec' : 'Source: Adobe, 16 Dec';
+    var se = t > A.endl; $('src').style.top = (se ? 138 : 684) + 'px'; $('src').style.left = (se ? 300 : 72) + 'px'; $('src').textContent = se ? 'Adobe, 16 Dec' : 'Source: Adobe, 16 Dec';
     // ---- the tool card (the back of the switch): generative rows grey ON "goes grey"; finding rows stay lit ----
     var tf = flip < .5 ? 0 : 1, tout = E.inOut3(P(t, A.tuck, A.tuck + .45)); $('tl').style.opacity = (tf * (1 - tout)).toFixed(3);
     $('tl').style.transform = 'translateY(' + (tout * 40).toFixed(1) + 'px) scaleY(' + Math.max(0, flip * 2 - 1).toFixed(3) + ')';
@@ -3680,7 +3681,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     function glow(x, y, r, hex, a){ var g = pc.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = g; pc.fillRect(0, 0, 270, 480); }
     glow(145, (WY - 74 * su) / 2, 150, SET.lift, .22 * cob); glow(135, 252, 150, SET.lift, .14); if (lim > 0) glow(153, 180, 130, SET.accent, .12 * lim);
     // ---- live captions ----
-    KM.subs($('cap2'), t, V, PH, 0, A.endl - .1, function(w){ return /^(painted|ai|sky|contest)/i.test(w) ? 'var(--acc)' : /^(untick|select|subject|finds|switch)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, 0, A.endl - .1, function(w){ return /^(painted|ai|sky|contest|ban)/i.test(w) ? 'var(--acc)' : /^(untick|select|helps|switch)/i.test(w) ? 'var(--fix)' : null; });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (PV draw + drop) last in seek
     function at2(w, n){ var x = V.at(w, n || 1); return x < 90 ? x : A.endl + 1.2; }
   }

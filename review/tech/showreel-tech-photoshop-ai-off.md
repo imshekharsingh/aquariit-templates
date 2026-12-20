@@ -4,7 +4,7 @@
 IDEA: Adobe's 16 Dec 2026 switch: in Photoshop 28.1 and Lightroom (Classic 16.1, 10.1), unticking "Enable generative AI features" in Preferences greys out the tools that paint new pixels (Generative Fill, Expand, Remove) while tools that only find (Select Subject, Masking) keep working. The viewer leaves knowing the difference between AI that finds and AI that makes.
 CLIENT: 18 Dec 23:07 IST "people should be enlightened, not tricksters"; 17 Dec Tech topics from this week's news, an AI story every 2nd-3rd day (Sat 19 skydive was AI, Sun 20 safari-dark was not: Mon 21 is AI).
 STEP: draft #2 critic READY 44/50 (draft #1 40/50 NOT READY, one fix round + K13 in-place fix); house look tech-graphite-cobalt.
-NEXT: finish render PASS (run 50618076664, issue #4213), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
+NEXT: simpler voice v2 (client yes 20 Dec 20:36 IST, ~$6-8): voice-only run, re-time, draft-local, preflight-all, BAR line, finish render #2; the v1 render (run 50618076664, issue #4213) stays unhidden as the fallback until v2 passes. Posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: board v1 (AI-tag pill: Content Credentials is metadata, platforms decide labels; "eraser" is not generative); board v2 (hook had no viewer action; "tools that paint go grey" overclaimed: Content-Aware Fill / Healing also paint and stay on, so the voice says "the painting AI").
 
 ## SCOUT
@@ -13,23 +13,25 @@ DO NOT SAY: "turns off all AI"; "your photo gets an AI label" (platforms decide)
 SCOUT: DONE 20 Dec
 
 ## CLIENT
-CURRENT DRAFT: #3 (cloud Draft run 50614070850, 20 Dec ~16:25 IST, 28a168a1; bar finish fixes a3ab33f5 after it, BAR: HOLDS on fix4 frames; critic READY 44/50 on draft #2, rework approved by the client past the cap)
-CLIENT NOTES: 0 of 0 hold (draft #3) (the critic's count, CRITIC (draft #2) section below; no client notes under the posting plan)
-OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is this week's Adobe change the viewer can use (one box in Preferences turns the painting AI off, Select Subject and Masking keep working, Adobe blog 16 Dec); opening shows the painted-in sky at frame 0 with the hook "You erased it. AI painted sky." from 0.0 s; nothing broken at phone size (critic READY 44/50 on draft #2, UI CLEAN PASS, LOCAL DRAFT PASS 3f135db8, cloud DRAFT PASS 3f135db8); send line "AI that finds, or AI that makes: you choose." held on the fixed editor with two teacher marks from 19.7 s
+CURRENT DRAFT: #4 (simpler voice v2, client yes 20 Dec 20:36 IST; LOCAL DRAFT PASS 56124347 with the real cloud voice, voice-only run 50641813638; same visuals as #3 re-timed; full-size v2b noted send)
+CLIENT NOTES: 0 of 0 hold (draft #4) (the critic's count, CRITIC (draft #2) section below; no client notes under the posting plan)
+OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is this week's Adobe change the viewer can use (one box in Preferences turns the painting AI off, Select Subject and Masking keep working, Adobe blog 16 Dec); opening shows the painted-in sky at frame 0 with the hook "You erased it. AI painted sky." from 0.0 s; nothing broken at phone size (critic READY 44/50 on draft #2, UI CLEAN PASS, LOCAL DRAFT PASS 3f135db8, cloud DRAFT PASS 3f135db8); send line "AI that helps, or AI that makes: you choose." (simpler voice v2, client 20 Dec 20:36 IST) held on the fixed editor with the teacher mark from ~19 s
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 44/50 -> finish render -> unhidden for Mon 21 Dec 20:00 IST.
 
 ## LOCKED
 - house look tech-graphite-cobalt (client 19 Dec house looks); our own drawn editor and photo, no Adobe logos or real UI.
 - frame 0 finished and mid-fault: the wire half brushed out, the painted sky already in; hook "You erased it. AI painted sky." from 0.0 s.
 - never say "turns off all AI" or that photos get an AI label (Adobe blog 16 Dec: generative tools grey out, Select Subject and Masking keep working).
-- end on the send line "AI that finds, or AI that makes: you choose." over the fixed editor.
+- end on the send line "AI that helps, or AI that makes: you choose." over the fixed editor (client 20 Dec 20:36 IST chose the simpler voice; was "AI that finds...").
 
 ## SCRIPT
-SCRIPT: You brushed out a wire, and AI painted new sky. / Fine for fun, not for a contest. / Now Photoshop and Lightroom have a switch. / Untick one box: the painting AI goes grey. / Select Subject only finds, so it keeps working. / AI that finds, or AI that makes: you choose.
+SCRIPT: You erased a wire, and AI painted in new sky. / Fine for fun, but many photo contests ban that. / Now Photoshop and Lightroom have a switch. / Untick one box, and the AI that paints goes grey. / AI that just selects things keeps working. / AI that helps, or AI that makes: you choose.
+SCRIPT v2 (client 20 Dec 20:36 IST chose "Yes, simpler voice": plain words, no product jargon in the voice, same visuals; 52 words). Old v1 below kept for the record:
+SCRIPT v1: You brushed out a wire, and AI painted new sky. / Fine for fun, not for a contest. / Now Photoshop and Lightroom have a switch. / Untick one box: the painting AI goes grey. / Select Subject only finds, so it keeps working. / AI that finds, or AI that makes: you choose.
 SCRIPT: TIMED 20 Dec 2026 49 words, 21.4 s, 2.29 w/s (real voice: voice-only run 50589100039, first word 0.23 s, last word ends ~21.6 s; sample run 50586620650 at speed .9: line spans 3.32 / 1.94-2.34 / 2.52 / 3.48 / 3.46 / 3.38 s); "Fine for fun..." and the last line at speed .85; voice.at per sentence 0.2 / 4.0 / 6.9 / 10.4 / 14.5 / 18.6, re-timed on the real voice.
 
-LOCAL DRAFT: PASS a3ab33f5 voice f7f6c3f336e8 (showreel-tech-photoshop-ai-off; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T11:01Z, 254 s)
-UI CLEAN: PASS (showreel-tech-photoshop-ai-off; 2026-12-20T10:58Z)
+LOCAL DRAFT: PASS 56124347 voice d27953a31729 (showreel-tech-photoshop-ai-off; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T15:22Z, 188 s)
+UI CLEAN: PASS (showreel-tech-photoshop-ai-off; 2026-12-20T15:21Z)
 
 ## GATE (design/mandatory.md; builder, 20 Dec 2026)
 1. Topic: PASS: this week's news (Adobe blog 16 Dec 2026: generative AI switch in Photoshop 28.1 and Lightroom), a real product people use (Photoshop / Lightroom on a laptop), explains the idea behind it (AI that finds vs AI that makes) and a usage decision
@@ -114,20 +116,6 @@ Gaps (fix, re-shoot full-size, ask for a new BAR line):
 
 Bar rework (builder, 20 Dec ~15:50 IST, client chose "Rework now" past the cap after BAR: BELOW): lit layered photo (twilight sky, three skyline layers with lit windows, catenary, wet street, tram with gradients, headlight and reflection); the painted area is a soft sky patch with a brush texture and an "AI-painted" tag from frame 0 (before/after in one frame: wire on the right, painted patch on the left); Preferences card holds the source pill inside its left edge; end card = 3 rows (Generative Fill / Generative Remove dimmed, Select Subject white with a lime check), one teacher mark "finds: still on"; hook/end/card type at 600-700 (UI CLEAN PASS); laptop reflection removed (render speed). LOCAL DRAFT PASS 28a168a1.
 
-## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 116 px at 1080 wide, 2.2x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.2 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.05 high-band ticks a second against 3.33 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +83 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.8 dB, mostly the voice)
-- LAB effects against voice: -0.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 226 deg, saturation 46 %))
-- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset +83 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS a3ab33f5 (showreel-tech-photoshop-ai-off, 107 s)
-
 ## Bar re-review (Draft run 50614070850, fingerprint 28a168a1), craft-review thread, 2026-12-20
 Fixed: start reads in one glance (wire still there on the right, "AI-painted" tag on the patch, hook names it), source pill clear of text, 3-row end card with one check and one mark, type 600-700, UI CLEAN PASS. Picture is now a coherent lit illustration at the level of skydive-mac.
 Two finish faults left (quick, no story change):
@@ -141,3 +129,17 @@ Both finish faults fixed at full size: the painted patch is a soft feathered sky
 - BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
 
 13. After the render: PASS: finish render #1 (run 50618076664, 21.4 s, 1080x1920, parts=3, finish=yes, local draft PASS a3ab33f5, BAR: HOLDS, studio call under the 20 Dec handover, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 49 words 2.45 w/s; OUTPUT QA: PASS; LAB still share 0.10, longest still 1.4 s; issue #4213. Unhidden for Mon 21 Dec 20:00 IST.
+
+## LAB lines (2026-12-20, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 100 px at 1080 wide, 2.2x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.15
+- LAB ticks: 0.14 high-band ticks a second against 3.43 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.7 dB, mostly the voice)
+- LAB effects against voice: -8.9 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 42 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 56124347 (showreel-tech-photoshop-ai-off, 84 s)
