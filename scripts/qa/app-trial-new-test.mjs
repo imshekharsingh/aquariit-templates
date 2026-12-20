@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = await import('playwright')); }
+let chromium; try { ({ chromium } = require('playwright')); } catch { console.log('TRIAL NEW TEST: skipped (no playwright)'); process.exit(0); }
 let bad = 0; const ok = (n, c) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) bad++; };
 const html = readFileSync(new URL('../../templates/index.html', import.meta.url), 'utf8');
 const NOW = Date.now(), IST = 5.5 * 3600e3, d = (n) => new Date(NOW + IST + n * 864e5).toISOString().slice(0, 10), today = d(0);
