@@ -10,6 +10,9 @@
 // 2. PREFLIGHT-ALL with that voice (scripts/preflight-all.mjs: preview + Output QA, TEXT CLEAR, REVIEW LINT, RENDER SIZE, TEXT SIZE, EDGE STACK).
 // 3. DRAFT CHECKS (scripts/draft.mjs --local): the reel at 540x960 (the size the checks read) and 30 fps in 3 parallel parts, the real voice, the kit sound
 //    and the mixer, Output QA (PACE, ENDING, FLICKER, POP, BLACKBG, FILL, HARMONY, ...), LAB N5/N14, N4, LOOKKIT, MOTION, TEXT FIT, SOUND lines.
+// 3b. UI CLEAN (20 Dec 2026, client: the hero UI read like "an unformatted document", and fixed faults came back in the next reel; scripts/qa/ui-clean.mjs,
+//    scripts/kit/ui.js audit, design/fixed-faults.md): the scene's hero cards, inputs, buttons, devices and type against every fault fixed once. A FAIL fails
+//    this step for a scene with the clean-UI kit (/*ui:begin*/) or a reel posting from 22 Dec; older reels get the line as a report.
 // 4. One line "LOCAL DRAFT: PASS|FAIL <fingerprint> ..." (--write puts it in review/<channel>/<name>.md, replacing the last one). The cloud Draft stays the gate
 //    of record (full size, its own voice and recogniser on the final mix); this step only makes sure it is not spent on a known failure.
 import { spawn, spawnSync } from 'node:child_process';
@@ -43,17 +46,29 @@ const voiceArgs = pack.dir ? ['--voice', join(pack.dir, 'narration.wav'), '--wor
 
 const pf = await run('node', ['scripts/preflight-all.mjs', cfgPath, ...(pack.dir ? ['--voice', join(pack.dir, 'narration.wav')] : []), ...(argv.includes('--write') ? ['--write'] : [])]);
 const pfLine = last(pf.out, /^PREFLIGHT-ALL: /);
+let caps = {}; try { caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || {}; } catch { /* no entry yet */ }
+let scene = null; try { scene = JSON.parse(readFileSync(cfgPath, 'utf8')).seek || null; } catch { /* not a seek config */ }
+let uiLine = '', uiGate = false;
+if (scene && existsSync(join(root, scene))) {
+  const ui = await run('node', ['scripts/qa/ui-clean.mjs', scene]), probs = ui.out.split('\n').filter((l) => /^\s+PU: /.test(l)).map((l) => l.trim().replace(/^PU: /, ''));
+  uiGate = readFileSync(join(root, scene), 'utf8').includes('/*ui:begin*/') || String(caps.postOn || '') >= '2026-12-22';
+  uiLine = /UI CLEAN: PASS/.test(ui.out) ? `UI CLEAN: PASS (${name}; ${new Date().toISOString().slice(0, 16)}Z)`
+    : /UI CLEAN: FAIL/.test(ui.out) ? `UI CLEAN: FAIL${uiGate ? '' : ' (report only: reel before K12)'} ${probs.map((x) => x.split(':')[0]).join('; ')}`.slice(0, 600) : '';
+  if (!uiLine) uiGate = false;
+}
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
-const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), drOk = /^LOCAL DRAFT: PASS/.test(drLine);
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
-  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
-log(''); log(verdict);
+  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
+log(''); if (uiLine) log(uiLine); log(verdict);
 if (argv.includes('--write')) {
-  let ch = kind; try { ch = (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || {}).channel || kind; } catch { /* no entry yet */ }
+  const ch = caps.channel || kind;
   const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });
   const txt = existsSync(rf) ? readFileSync(rf, 'utf8') : '';
-  writeFileSync(rf, /^LOCAL DRAFT: .*$/m.test(txt) ? txt.replace(/^LOCAL DRAFT: .*$/m, verdict) : txt.replace(/\n*$/, '\n\n') + verdict + '\n');
+  let out = /^LOCAL DRAFT: .*$/m.test(txt) ? txt.replace(/^LOCAL DRAFT: .*$/m, verdict) : txt.replace(/\n*$/, '\n\n') + verdict + '\n';
+  if (uiLine) out = /^UI CLEAN: .*$/m.test(out) ? out.replace(/^UI CLEAN: .*$/m, uiLine) : out.replace(/\n*$/, '\n') + uiLine + '\n';
+  writeFileSync(rf, out);
   log(`written to review/${ch}/${name}.md`);
 }
 process.exit(pfOk && drOk ? 0 : 1);

@@ -1139,9 +1139,10 @@ async function postWatch(env, now = Date.now()) {
   if (!db) return { checked: false, why: 'no db' };
   const day = istParts(now).day, caps = await captionsOf(env);
   const up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
-  const items = Object.entries(caps).filter(([, m]) => m && !m.hidden && !m.sample && m.postOn === day)
-    .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
   const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day && q.reel && q.first_line);
+  // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
+  const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n))
+    .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
   if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
     items.push({ name: 'trial:' + tq.reel, trial: tq, ch: TRIAL_PLAN.channel || 'web', key: capKey(tq.first_line), due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') }); }
   await db.prepare('CREATE TABLE IF NOT EXISTS post_watch (day TEXT PRIMARY KEY, last TEXT NOT NULL, n INTEGER NOT NULL)').run();
@@ -1171,9 +1172,10 @@ async function postWatch(env, now = Date.now()) {
       if (x.trial) {
         await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = \'Posted by hand\', error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
           .bind(day, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
+        if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.trial.reel, at).run();
       } else await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.name, at).run();
       await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING')
-        .bind(String(p.id), x.trial ? null : x.name, link, at, String(p.caption || '').slice(0, 2000)).run().catch(() => {});
+        .bind(String(p.id), x.trial ? (x.trial.kind === 'experiment' ? x.trial.reel : null) : x.name, link, at, String(p.caption || '').slice(0, 2000)).run().catch(() => {});
       marked.push(`${x.name} ${new Date(Date.parse(at) + IST_MS).toISOString().slice(11, 16)}`);
     }
   }
@@ -1744,6 +1746,12 @@ async function postApi(request, env, p) {
   return jres({ error: 'not-found' }, 404);
 }
 
+// a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is that day's main post too: when the trial is marked posted, so is the reel
+async function trialExpPosted(db, day, at) {
+  const q = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((x) => x && x.day === day && x.kind === 'experiment' && x.reel);
+  if (!q) return;
+  try { await db.prepare('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)').run(); await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(q.reel, at).run(); } catch { /* the trial row is what counts */ }
+}
 // ---- The daily trial reel (client, 19 Dec 2026: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and
 // put a section in the app"). .github/workflows/trial-daily.yml runs at 19:00 IST: scripts/trial-pick.mjs picks the reel (design/trial-plan.json queue,
 // else the best web reel by views not trialled lately) and claims the day here; scripts/ig-publish.mjs (TRIAL) gets signed links and reports each stage.
@@ -1812,12 +1820,14 @@ async function trialApi(request, env, p) {
       await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?8, ?9, ?7, ?7)')
         .bind(day, ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : 'web', reel, clip(b.first_line, 300), clip(b.kind, 20), clip(b.why, 300), at, mediaId,
           permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null).run();
+      await trialExpPosted(db, day, at);
       return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) }); }
     const permalink = clip(b.permalink, 300), mediaId = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null;
     // the posted check (scripts/ig-collect.mjs, client 19 Dec 2026) also sends the post's id and Instagram time, so the trial's views show; a day already posted keeps its time
     const at = typeof b.posted_at === 'string' && !isNaN(Date.parse(b.posted_at)) ? new Date(b.posted_at).toISOString() : now;
     await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
       .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at, mediaId).run();
+    await trialExpPosted(db, day, at);
     return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });
   }
   return jres({ error: 'not-found' }, 404);

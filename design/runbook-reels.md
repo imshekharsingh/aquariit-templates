@@ -154,6 +154,15 @@ A second render only for a defect the draft could not show (name it in the revie
 - **Finish draft.** When a draft is the likely last one (every client note applied and locked, the reviewer wrote CLIENT NOTES n of n hold and CRITIC: READY on the fixed quick draft, whose cloud DRAFT: PASS matches), dispatch the **Showreel** workflow with `finish=yes` instead of showing the quick draft. The render gate (scripts/review-gate.mjs --finish) skips only the wait for the client's Good; Output QA, the owner checks, R2 (v/<name>.mp4, where posting reads) and the issue run as on any render. The run also uploads a "draft" artifact and prints full-size frames: `node scripts/qa/fullsize.mjs from-log <run id>`, look, note, commit, then `look-board.yml cmd=draft arg="<reel> <render run id> <n>"`. The client's Good on it is the post: write item 13 and unhide, no second render. A Not yet goes back to quick drafts (the finish render is spent once).
 - **N14 level** (18 Dec): from STEMS_FROM (posts from 20 Dec) the mixer measures what the effects add (scripts/showreel/ceiling.py, "N14 STEMS:" in sound.log) and the lab's N14 reads it. The full-mix number read the voice (glass-door: +8.7 dB with every effect removed) and made the ceiling push effects 10 dB under their designed level.
 
+### Hero UI from the kit, fixed faults stay fixed (client, 20 Dec 2026: hero UI "like an unformatted document"; "I passed 10th grade and now I'm back to nursery")
+- Build every hero UI piece (card, address bar, title, label, input, button, phone, text lines) from scripts/kit/ui.js (K12): the pu-* classes and
+  PU.stack, never hand-set font, size, weight, border or padding. New scenes start from `node scripts/starter.mjs`; copy the last reel's choreography
+  if useful, never its hero CSS.
+- `node scripts/qa/ui-clean.mjs <scene>` before the look board and before every draft; draft-local runs it and writes the UI CLEAN line. Posts from
+  22 Dec: a FAIL fails LOCAL DRAFT and draft-grade refuses 40+. Each code maps to a fault in design/fixed-faults.md.
+- A fix you had to make in your scene's own CSS: add it to the kit or the starter, or add a ledger line + probe in design/fixed-faults.md, the same day.
+- Full-size look (ground rules 12): put the hero card beside the colour-study proof page (sample B) at the same size before sending.
+
 ### App verdicts reach the builder by themselves (client, 20 Dec 2026: "I already gave Good on this but it's still not captured. Why are we missing these?")
 - A Good tapped at 00:24 IST on the Turns Out Sun 20 draft reached its builder only at 08:20, when the client complained. Polling on a timer stops when the builder's session goes quiet, so it is no longer the way answers arrive.
 - **Every answer the client taps in the app (draft Good / Not yet, look pick, clip answer) is commented, within a minute or two, on the reel's INBOX pull request** (branch `inbox/<reel>`, a draft PR that is never merged). The Worker starts `.github/workflows/app-verdict.yml` on each tap; `scripts/app-inbox.mjs` writes the comment.

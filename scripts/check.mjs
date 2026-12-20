@@ -232,6 +232,17 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
       for (const k of KU.required) { if ((KU.before[k.id] || []).includes(f)) continue;
         if (!sc.includes(k.block) || !sc.includes(k.install) || (k.call && !sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, '').includes(k.call))) err(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install}${k.call ? ' and a ' + k.call + '...) call' : ''} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/kit-upgrades.md)`); } } } }
 
+// 5c2. kit effects are wired (20 Dec 2026, Tech Mon 21 builder; design/fixed-faults.md F15): PV.draw / PV.drop (and every PK.fx piece) only draw if the
+// scene calls PK.reset(DUR) in anchors() and PK.apply(t) at the end of seek(t). tech-safari-dark called only KM.reset, so its VFX draws never showed
+// (overlay opacity 0 for the whole reel) and scenes copied from it inherited the silent loss. Kit blocks are left out of the search.
+{ const OLD = ['tech-safari-dark.html'];   // posted 20 Dec before this check; never add a new scene here
+  for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
+    for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { if (OLD.includes(f)) continue;
+      const body = readFileSync(join(D, f), 'utf8').replace(/\/\*(\w+):begin\*\/[\s\S]*?\/\*\1:end\*\//g, '');
+      if (!/\bPV\.(draw|drop)\(/.test(body)) continue;
+      const miss = ['PK.reset(', 'PK.apply('].filter((k) => !body.includes(k));
+      if (miss.length) err(`${d}/${f}: calls PV.draw / PV.drop but never ${miss.join(' or ')}: the VFX draw silently never shows (PK.reset(DUR) in anchors(), PK.apply(t) at the end of seek(t); design/fixed-faults.md F15)`); } } }
+
 // 5d. colour design per reel (client 17 Dec 2026 on 80-anchor-flip: "Hero object colour grading should be done better, it gives same feel across all
 // our reels"; scripts/kit/colour.js, design/kit-upgrades.md K3): a scene that calls PC.use has its line in design/colour-ledger.json, and its hero and
 // ground are not both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground is its own family); a ledger line with
