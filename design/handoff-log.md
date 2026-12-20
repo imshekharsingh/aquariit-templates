@@ -4556,3 +4556,6 @@ Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LU
 
 ## 20 Dec 2026 ~15:30 IST: trial marker line in the app (SW v60)
 - Client 15:04 IST: "can we make this switch a marker in app too?" (trial ON, auto-share OFF). One line `.tmark` on every trial row (Today, Trial section) and trial reel page: "Instagram: Trial ON · Auto-share OFF". design/trial-plan.json `share` [{day, reel, why, done}] (the studio adds a winner from its 24/72 h numbers) turns it into "Won: share to followers · Instagram: open the reel › Insights › Share to followers"; done: true = "Shared to followers". /api/trial returns share. Test in scripts/qa/app-shorts-test.mjs (390 px).
+## 20 Dec 2026 ~15:15 IST: posted watch checked live on Sunday's posts; looks from 08:00 IST
+- Live: Sun 20 Dec tech 12:40, c3 12:43, web 12:55, trial 83-email 14:51 IST all marked at their Instagram times (app slots, push check 09:3x UTC); no token errors.
+- Gap: the watch only looked from 2 h before the first open slot, so the 19:00 trial posted at 14:51 was caught by a session's post check, not the timer. Now the timer looks from 08:00 IST (every 30 min, 15 min around a slot). ig-collect no longer prints NOT POSTED for an experiment trial reel once its trial post is found.

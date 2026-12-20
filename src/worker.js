@@ -1120,7 +1120,7 @@ async function runCron(env, cron, scheduled) {
 // The client posts every reel himself (nothing auto-posts). While a reel due today (or today's trial) is not marked posted, the 2-minute cron reads the
 // account's latest 5 posts itself (Instagram's official API, read-only, the collector's stored token per account in D1) and marks a reel whose first caption
 // line matches at its Instagram time, and today's trial by its first line (design/trial-plan.json). GitHub's scheduled post checks start hours late, so this
-// runs here: every 15 min from 30 min before a slot to 2 h after it, every 30 min otherwise from 2 h before the first slot to 23:45 IST, at most
+// runs here: every 15 min from 30 min before a slot to 2 h after it, every 30 min otherwise from 08:00 to 23:45 IST, at most
 // POST_WATCH_MAX checks a day; nothing runs once everything due today is marked. It never posts or changes anything on Instagram.
 export const POST_WATCH_MAX = 60;
 export function postWatchDue(now, items, last, count) {
@@ -1129,7 +1129,7 @@ export function postWatchDue(now, items, last, count) {
   if (!open.length) return { due: false, why: 'all posted' };
   if (count >= POST_WATCH_MAX) return { due: false, why: 'daily cap' };
   if (mins > 23 * 60 + 45) return { due: false, why: 'after 23:45 IST' };
-  if (now < Math.min(...open.map((x) => x.due)) - 2 * 3600e3) return { due: false, why: 'before the window' };
+  if (mins < 8 * 60) return { due: false, why: 'before 08:00 IST' };   // from 08:00, not slot - 2 h: the client posts early too (20 Dec: the 19:00 trial at 14:51)
   const near = open.some((x) => now >= x.due - 30 * 60e3 && now <= x.due + 2 * 3600e3), gap = (near ? 15 : 30) * 60e3;
   if (last && now - last < gap - 60e3) return { due: false, why: 'checked ' + Math.round((now - last) / 60e3) + ' min ago' };
   return { due: true, why: near ? 'near a slot' : 'window' };
