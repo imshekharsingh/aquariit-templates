@@ -20,10 +20,10 @@
     },
     {
       "day": "2026-12-20",
-      "reel": "showreel-29-flash",
-      "kind": "winner",
-      "first_line": "Dark mode on, tap a link, and the screen flashes white. Why? 🌙",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #4, 5,600 views"
+      "reel": "showreel-83-email",
+      "kind": "experiment",
+      "first_line": "Your phone capitalises your email and hides the @? 📧",
+      "why": "Experiment 1: length 12-14 s"
     }
   ],
   "history": [
