@@ -46,6 +46,14 @@ everything matters ... you are handling my whole design studio ... I do not real
 | F13 | black-weight world text everywhere (Turns Out signs at 800-900) | craft review 20 Dec (parking-signs) | HEAVY world, WEIGHTS 900 |
 | F14 | the hero idles while the room moves (motion floor met by background drift) | client 20 Dec 08:27 IST (Tech: "doesn't do much ... around 10 seconds") | NOT AUTOMATED YET: critic M4 counts the hero's own actions per voice line; a hero-zone motion floor goes to the Mon 21 audit (design/core-proposals.md) |
 | F15 | the VFX hero draw never shows: the scene uses PV.draw / PV.drop but never calls PK.reset / PK.apply (tech-safari-dark, and scenes copied from it) | Tech Mon 21 builder, 20 Dec | npm run check 5c2 fails the scene. Also: PV.draw measures the hero when called, so call it while a scaled parent is at rest |
+| F16 | a side control is the hottest shape for most of the reel (84: a full-width vermilion "Post review" while the hero was the text box) | client 20 Dec 15:06 IST ("way below the level"), craft review; K12 itself made buttons accent-filled by default | LOUD (pu-btn is quiet by default since 20 Dec; .pu-btn.primary only for the subject) |
+| F17 | rows of the hero card half-hidden under the keyboard / code card, or sliced by the card edge (84 "Show my name", "Add photos") | same | COVERED, CUT |
+| F18 | a placeholder object: a keyboard of blank keys | same (84; 83 had a real keyboard) | BLANK |
+
+Why 84 passed (20 Dec): it used the K12 type kit correctly, so UI CLEAN passed, but UI CLEAN only judged type and boxes; the critic gave LOOK 7 and
+READY at 35/50. A clean font does not make a premium frame: what the client saw was a small all-text hero, a loud side button, glitch-like ghost
+text, a blank keyboard and cut rows. F16-F18 now fail it; ghost text outside the hero and "small all-text hero" stay with the critic (grade sheet L1,
+L7) until they can be measured.
 
 Tests: scripts/qa/ui-kit-test.mjs (in npm run check) builds a BEFORE page with F1-F13 and an AFTER page from the kit: every code must fire on the
 first and none on the second. Baseline 20 Dec (ui-clean on the latest scenes): 82-signpad FAIL (F1, F2, F6), 83-email FAIL (F1, F3, F6, F7, F9),
