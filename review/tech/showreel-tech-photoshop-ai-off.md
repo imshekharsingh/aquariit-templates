@@ -146,3 +146,4 @@ PREFLIGHT-ALL: PASS 9daf4f92 (showreel-tech-photoshop-ai-off, 73 s)
 
 - BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; 6-7.4 s band glow and AI-painted pill drawn on the lid chrome above the photo, dark stripe across the sky (reads as a glitch)
   Builder fix (9daf4f92): band marked in place inside the photo (no lift), dashed outline instead of dark stripe, soft glint; frames v2c 5.6-7.6 s every 0.2 s + 0.5/14.5/21.
+- BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
