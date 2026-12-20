@@ -6777,7 +6777,7 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a paper signature pad on a parcel delivery page: the ink dies as a tick when the page scrolls, then a full signature in one stroke",
-   "hookType": "you-did",
+   "hookType": "contrast",
    "lengthS": 20.9,
    "look": "dark",
    "payoff": "tip",
