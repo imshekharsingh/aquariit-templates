@@ -6883,7 +6883,7 @@
  "showreel-tech-photoshop-ai-off": {
   "channel": "tech",
   "postOn": "2026-12-21",
-  "postAt": "14:00",
+  "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
   "caption": "Photoshop and Lightroom can now switch generative AI off. What stops, and what keeps working. 🖼️\n\nSince 16 Dec (Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1), one box in Preferences, \"Enable generative AI features\", turns off the tools that paint new pixels: Generative Fill, Generative Expand, Generative Remove. Tools that only find what's already in your photo, like Select Subject and Masking, keep working. Edits you already made stay as they are, and Illustrator and InDesign get the same switch in January.\n\nAI on or off? One word 👇\n\nSource: Adobe blog, 16 Dec 2026.",
