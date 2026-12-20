@@ -4,7 +4,7 @@
 IDEA: Adobe's 16 Dec 2026 switch: in Photoshop 28.1 and Lightroom (Classic 16.1, 10.1), unticking "Enable generative AI features" in Preferences greys out the tools that paint new pixels (Generative Fill, Expand, Remove) while tools that only find (Select Subject, Masking) keep working. The viewer leaves knowing the difference between AI that finds and AI that makes.
 CLIENT: 18 Dec 23:07 IST "people should be enlightened, not tricksters"; 17 Dec Tech topics from this week's news, an AI story every 2nd-3rd day (Sat 19 skydive was AI, Sun 20 safari-dark was not: Mon 21 is AI).
 STEP: draft #2 critic READY 44/50 (draft #1 40/50 NOT READY, one fix round + K13 in-place fix); house look tech-graphite-cobalt.
-NEXT: simpler voice v2 (client yes 20 Dec 20:36 IST, ~$6-8): voice-only run, re-time, draft-local, preflight-all, BAR line, finish render #2; the v1 render (run 50618076664, issue #4213) stays unhidden as the fallback until v2 passes. Posted-check ~20:30 IST Mon, then mark done.
+NEXT: simpler voice v2 finish render #2 PASS (run 50647263121, issue #4228), unhidden for Mon 21 Dec 20:00 IST. Posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: board v1 (AI-tag pill: Content Credentials is metadata, platforms decide labels; "eraser" is not generative); board v2 (hook had no viewer action; "tools that paint go grey" overclaimed: Content-Aware Fill / Healing also paint and stay on, so the voice says "the painting AI").
 
 ## SCOUT
@@ -147,3 +147,5 @@ PREFLIGHT-ALL: PASS 9daf4f92 (showreel-tech-photoshop-ai-off, 73 s)
 - BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; 6-7.4 s band glow and AI-painted pill drawn on the lid chrome above the photo, dark stripe across the sky (reads as a glitch)
   Builder fix (9daf4f92): band marked in place inside the photo (no lift), dashed outline instead of dark stripe, soft glint; frames v2c 5.6-7.6 s every 0.2 s + 0.5/14.5/21.
 - BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
+
+13. After the render: PASS: finish render #2, simpler voice v2 (run 50647263121, 21.4 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT + PREFLIGHT-ALL PASS 9daf4f92, BAR: HOLDS on v2c, client chose the simpler voice 20 Dec 20:36 IST): OQA LOUD PASS -14.0 LUFS, true peak -2.9 dBTP; OQA PACE PASS 52 words 2.69 w/s; OUTPUT QA: PASS; issue #4228. Replaces render #1 (issue #4213) for Mon 21 Dec 20:00 IST.
