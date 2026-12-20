@@ -34,6 +34,15 @@
       "install": "/*vfxdraw:end*/",
       "since": "2026-12-19",
       "note": "block required (node scripts/starter.mjs puts it in); the PV.draw call is the board's choice: core 4 says skip it where a draw-on would distract"
+    },
+    {
+      "id": "K4",
+      "name": "form light",
+      "file": "scripts/kit/form.js",
+      "block": "/*form:begin*/",
+      "install": "PO.install()",
+      "since": "2026-12-20",
+      "note": "ON by itself on every data-pc hero/surface/accent; PO.key only when the scene's light comes from another side"
     }
   ],
   "before": {
@@ -79,6 +88,26 @@
       "c3-lift-buttons.html",
       "tech-airplane-lock.html",
       "tech-azure-outage.html",
+      "tech-siri-limit.html",
+      "tech-skydive-mac.html",
+      "tech-usb-cable.html"
+    ],
+    "K4": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "81-pullrefresh.html",
+      "82-signpad.html",
+      "83-email.html",
+      "c3-fuel-arrow.html",
+      "c3-glass-door.html",
+      "c3-lift-buttons.html",
+      "c3-parking-signs.html",
+      "tech-airplane-lock.html",
+      "tech-azure-outage.html",
+      "tech-safari-dark.html",
       "tech-siri-limit.html",
       "tech-skydive-mac.html",
       "tech-usb-cable.html"
