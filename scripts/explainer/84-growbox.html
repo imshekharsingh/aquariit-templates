@@ -3,116 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>CHANGE: hook</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>You typed. Your words slid away.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec Nº 46, "Why do your tabs wiggle?" (E30 wiggle family, try 1; rules-web.md rules 19 and 20). The black look. Top zone: the hook,
-   then the width picture (one word, regular to bold, the extra width in red), then the code card. Band: subtitles. Hero: the top of a phone
-   with three big tabs; BEFORE every tap turns one tab bold and shoves the others sideways (ghost of the old place, a red ring, a reaction
-   word); AFTER every tab keeps a slot as wide as its bold copy, so a tap moves nothing. Under the phone: TAPS / WIGGLES, counted on every
-   tap, from frame 0 to the last frame. One camera, still. Every frame a pure function of t. */
-:root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
+/* @webin20sec Nº 84 (20 Dec 2026, storyboard: review/web/showreel-84-growbox.storyboard.md): "You typed. Your words slid away."
+   You type a long review on a phone; the text box stays two lines tall, so every new line pushes the one before out of sight. One line,
+   textarea { field-sizing: content; }, lets the box grow with the words and the lost lines drop back in (MDN field-sizing).
+   House look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec): ink ground, ONE saturated hue (vermilion) on the caret, focus ring
+   and Post review; paper text box; mint only for the fix. Type, weights and spacing from the colour-study proof page (Inter 500-800, flat surfaces).
+   Still camera with one push-in for the turn. Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#191a2e 0%,#10111d 50%,#08080f 100%)}
 .a{position:absolute}
-#vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
-#world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
-#ph{left:18px;top:390px;width:504px;height:446px;border-radius:62px;background:var(--glass);padding:10px;box-shadow:var(--edge),var(--lift)}
-#scr{position:absolute;left:10px;top:10px;width:484px;height:426px;border-radius:52px;overflow:hidden;background:var(--pg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-#sb{position:absolute;left:0;right:0;top:0;height:44px;background:var(--pg);color:var(--paper);font:500 15px/44px var(--m);padding:0 34px;z-index:4}
-.pg{position:absolute;left:0;top:44px;width:484px;height:382px;background:var(--pg);overflow:hidden}
-.tabs{position:absolute;left:0;top:20px;width:484px;height:60px}
-.tab{position:absolute;top:0;z-index:2;font:400 34px/56px var(--t);letter-spacing:-.01em;white-space:nowrap;color:var(--dim)}
-.ind{position:absolute;top:1px;left:0;height:56px;border-radius:16px;background:var(--acc);z-index:0}
-.rule{position:absolute;left:0;top:96px;width:484px;height:1px;background:rgba(255,255,255,.09)}
-.gh{position:absolute;top:1px;height:56px;border-radius:16px;border:2px dashed var(--red);opacity:0;font-style:normal;z-index:1}
-.slot{position:absolute;top:1px;height:56px;border-radius:16px;border:2px solid var(--acc);opacity:0;font-style:normal;z-index:1}
-.row{position:absolute;left:20px;width:444px;height:84px;border-radius:20px;background:linear-gradient(120deg,#1f4a42,#15302d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.row .th{position:absolute;left:10px;top:10px;width:64px;height:64px;border-radius:14px}
-.row b{position:absolute;left:88px;top:19px;font:650 20px/1 var(--f);letter-spacing:-.025em;white-space:nowrap}
-.row u{position:absolute;inset:0;text-decoration:none;opacity:0}
-.row small{position:absolute;left:88px;top:50px;font:500 12px/1 var(--m);letter-spacing:.12em;color:var(--dim);white-space:nowrap}
-.good{visibility:hidden}
-#pill{position:absolute;left:167px;bottom:9px;width:150px;height:6px;border-radius:3px;background:#fff;opacity:.85}
-#fg{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);z-index:6;opacity:0}
-.tr{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--red);z-index:6;opacity:0}
-.rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
-#ghost{left:0;top:0;padding:8px 12px;border-radius:12px;background:var(--raise);border:2px solid var(--acc);font:500 17px/1 var(--m);color:var(--acc);white-space:nowrap;opacity:0;z-index:5}
-/* screen space: the label row, the hook, the width picture, the code card, the payoff label, the subtitles, the measurement */
-#lbl{left:34px;top:130px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#hook{left:34px;top:158px;font-weight:var(--hw);font-size:54px;line-height:.98;letter-spacing:var(--ht)}
-#hook .ln{display:block;white-space:nowrap}
-#hook .ln > span{display:inline-block;transform-origin:0 80%}
-#hook .acc{color:var(--acc)}
-#wide{left:34px;top:132px;width:472px;height:156px;opacity:0}
-#ww{position:absolute;left:0;top:6px;font:400 56px/1.1 var(--t);letter-spacing:-.02em;white-space:nowrap}
-#wb{position:absolute;left:0;top:86px;height:8px;border-radius:4px;background:#6b665d}
-#wx{position:absolute;top:86px;height:8px;border-radius:0 4px 4px 0;background:var(--red)}
-#wt{position:absolute;top:78px;width:2px;height:24px;background:var(--paper);opacity:.7}
-#ws{position:absolute;left:0;top:112px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#wl{position:absolute;top:104px;font:800 34px/1 var(--f);font-style:normal;letter-spacing:-.04em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
-#code{left:30px;top:124px;width:450px;height:164px;border-radius:20px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
-#cd{position:absolute;left:22px;top:13px;font:500 19px/1.42 var(--m);white-space:pre;color:var(--paper)}
-#cd b{font-weight:500;color:var(--acc);border-radius:4px}#cd .dim{color:var(--dim)}
-.km-caret{display:inline-block;width:3px;height:21px;margin-left:2px;vertical-align:-4px;background:var(--acc)}
-#lead{left:0;top:0;width:540px;height:960px;overflow:visible}
-#lead line{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round}
-#lab{left:300px;top:560px;font:500 15px/1 var(--m);letter-spacing:.12em;color:var(--on);background:var(--acc);padding:9px 12px;border-radius:9px;white-space:nowrap;opacity:0;z-index:7}
-#band{left:0;top:292px;width:540px;height:96px;background:transparent}
-#cap{left:34px;top:296px;width:450px;min-height:80px;padding:6px 0 0;font:600 30px/1.16 var(--f);letter-spacing:-.025em}
-#cap span{display:inline-block;margin-right:.24em}
-.rx{font:800 italic 38px/1 var(--f);letter-spacing:-.03em;color:var(--red);white-space:nowrap;opacity:0;transform-origin:0 100%;text-shadow:0 2px 14px rgba(0,0,0,.8);z-index:7}
-#hud{position:absolute;left:0;bottom:0;width:484px;height:160px;background:#111114;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);z-index:5}
-#meter{position:absolute;left:10px;top:9px;width:440px;display:flex;gap:22px}
-.km-m{padding:11px 18px 13px 16px;border-radius:18px;min-width:118px}
-.km-bad{background:rgba(255,95,109,.32);min-width:160px}.km-good{background:rgba(95,227,192,.27);min-width:160px}
-.km-m small{display:block;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);margin-bottom:10px}
-.km-m b{display:inline-block;font:800 72px/.9 var(--f);letter-spacing:-.05em;transform-origin:0 100%;font-variant-numeric:tabular-nums}
-.km-bad b{color:var(--red)}.km-good b{color:var(--acc)}
-#mtag{position:absolute;right:24px;top:66px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--acc);white-space:nowrap;opacity:0}
-#msr{position:absolute;left:-2000px;top:0;white-space:nowrap;font-family:var(--t);visibility:hidden}
+#hero{left:250px;top:350px;width:40px;height:40px}
+#pool{position:absolute;filter:blur(34px);left:30px;top:250px;width:480px;height:360px;border-radius:50%;pointer-events:none}
+#hook{left:0;top:94px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook b{color:#f0603a;font-weight:800}
+/* the page: one phone web page */
+#card{left:70px;top:188px;width:400px;height:424px;border-radius:29px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
+#cshad{left:100px;top:600px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
+#bar{left:0;top:0;width:400px;height:46px;background:linear-gradient(180deg,#20212f,#1c1d2a);border-bottom:1px solid rgba(244,242,238,.07)}
+#addr{left:90px;top:8px;width:220px;height:30px;border-radius:15px;background:rgba(8,8,15,.45);color:#c9c8d6;font-size:18px;font-weight:600;line-height:30px;text-align:center}
+#addr i{display:inline-block;width:8px;height:8px;border-radius:4px;background:#8a8aa0;margin-right:8px;vertical-align:1px}
+#prow{left:20px;top:60px;width:360px;height:46px}
+#sw{left:0;top:2px;width:42px;height:42px;border-radius:12px;background:linear-gradient(160deg,#4c468c,#2f2b5c);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+#sw:after{content:'';position:absolute;left:12px;top:9px;width:18px;height:24px;border-radius:5px 5px 3px 3px;background:rgba(244,242,238,.20)}
+#ptl{left:56px;top:0;font-size:22px;font-weight:700;color:#f4f2ee;white-space:nowrap;line-height:26px}
+#stars{left:56px;top:28px;height:18px;white-space:nowrap}
+#stars i{display:inline-block;width:15px;height:15px;margin-right:4px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#stars i.o{background:#4a4b60}
+/* the hero: the text box (a textarea, 2 lines tall) */
+#box{left:20px;top:134px;width:360px;height:84px;border-radius:14px;background:linear-gradient(180deg,#f4f2ee,#ecebe6);overflow:hidden;
+  box-shadow:0 0 0 2px #f0603a,0 0 0 5px rgba(240,96,58,.18),0 14px 26px rgba(2,2,10,.45),0 3px 6px rgba(2,2,10,.3)}
+#tx{left:12px;top:12px;width:336px}
+.tl{height:30px;line-height:30px;font-size:20px;font-weight:500;color:#191a2e;white-space:pre;letter-spacing:-.005em}
+#caret{left:0;top:0;width:2.5px;height:24px;border-radius:2px;background:#f0603a}
+#thumb{left:350px;top:6px;width:5px;height:40px;border-radius:3px;background:rgba(26,27,40,.30)}
+#bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%;mix-blend-mode:soft-light}
+#old{left:0;top:84px;width:360px;height:0;border-top:2px dashed rgba(138,138,160,.6);pointer-events:none}
+#gw{left:20px;top:14px;width:360px;height:120px;overflow:hidden;pointer-events:none}
+#gx{left:12px;top:0;width:336px}
+#gx .tl{color:#8a8aa0}
+#seal{left:16px;top:130px;width:368px;height:182px;border-radius:17px;box-shadow:inset 0 0 0 2.5px #5fd3a0,0 0 16px rgba(95,211,160,.4);pointer-events:none}
+#growK{left:190px;top:302px;width:20px;height:20px}
+#send{left:20px;top:236px;width:150px;height:42px;border-radius:21px;color:#ffffff;font-size:18px;font-weight:700;line-height:42px;text-align:center;
+  background:linear-gradient(180deg,#f0603a,#c8401f);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
+#send b{display:none;width:20px;height:20px;border-radius:10px;background:#5fd3a0;margin-left:8px;vertical-align:-4px;position:relative}
+#send b:after{content:'';position:absolute;left:7px;top:3.5px;width:5px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
+#brk{left:386px;top:134px;width:10px;height:84px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
+#chip{left:280px;top:236px;height:42px;padding:0 16px 0 14px;border-radius:21px;font-size:22px;font-weight:700;line-height:42px;white-space:nowrap;color:#f4f2ee;background:#2c2e40;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.45),0 8px 18px rgba(2,2,10,.45)}
+#chip i{display:inline-block;position:relative;width:15px;height:12px;border-radius:3px;background:#c9c8d6;margin-right:9px;vertical-align:-1px}
+#chip i:before{content:'';position:absolute;left:3px;top:-8px;width:9px;height:10px;border:2.5px solid #c9c8d6;border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box}
+#chip u{display:none;text-decoration:none;position:relative;width:14px;height:14px;margin-right:9px}
+#chip u:after{content:'';position:absolute;left:4px;top:-1px;width:5px;height:11px;border:solid #5fd3a0;border-width:0 3px 3px 0;transform:rotate(40deg)}
+/* the keyboard (the typing; no drawn hands) and the code card that takes its slot */
+#kb{left:70px;top:622px;width:400px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 16px 30px rgba(2,2,10,.5)}
+.ky{position:absolute;height:20px;border-radius:6px;background:#2e3043;box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 1.5px 0 rgba(2,2,10,.5)}
+#code{z-index:12;left:70px;top:622px;width:400px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
+  box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
+.cl{position:absolute;left:26px;font-family:'JetBrains Mono',monospace;font-size:24px;line-height:28px;color:#d9d8e3;white-space:pre;height:28px;overflow:hidden}
+.cl em{font-style:normal}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
+#head2{left:0;top:104px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#head2 b{color:#5fd3a0;font-weight:800}
+.td{z-index:15;width:28px;height:28px;border-radius:14px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
+#fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
 </head>
 <body>
-<!-- STARTER (node scripts/starter.mjs web 84-growbox) from the GOLD web reel showreel-46-tabwiggle (design/gold.md "Web"). Keep: the black look
-     (KM.black, one accent), the label row + hook top-left (54 px, last word in the accent), the subtitles under it (30 px), the phone hero
-     filling y 390-836 with the bug happening by 0.5 s and again before 2 s, the reaction words, the meter (72 px numbers), the code card that
-     takes the hook's place, one still camera. Change only the "CHANGE: " places: the phone's content (#bad / #good), the hook words, the
-     code, the reaction words, the meter labels and the voice text (TEXT here and voice.text in the config, the same words). -->
-<!-- CHANGE: the phone's content: draw this topic's broken (#bad) and fixed (#good) state; keep #ph, #scr, #hud and their boxes. -->
-<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
-  <div id="ph" class="a" data-subject>
-    <div id="scr">
-      <div id="sb">9:41</div>
-      <div class="pg bad" id="bad">
-        <div class="tabs" id="tb"><em class="gh"></em><em class="gh"></em><em class="gh"></em><span class="tab">Following</span><span class="tab">Popular</span><span class="tab">New</span><i class="ind"></i></div>
-        <div class="rule"></div>
-        <div class="row" style="top:112px"><u><div class="th" style="background:linear-gradient(135deg,#4cc0aa,#1f6a60)"></div><b>Night ride</b><small>12 KM</small></u><u><div class="th" style="background:linear-gradient(135deg,#3fae9c,#1b5a52)"></div><b>Harbour loop</b><small>8 KM</small></u><u><div class="th" style="background:linear-gradient(135deg,#58cdb6,#226f64)"></div><b>Hill repeats</b><small>5 KM</small></u></div>
-      </div>
-      <div class="pg good" id="good">
-        <div class="tabs" id="tg"><em class="slot"></em><em class="slot"></em><em class="slot"></em><span class="tab">Following</span><span class="tab">Popular</span><span class="tab">New</span><i class="ind"></i></div>
-        <div class="rule"></div>
-        <div class="row" style="top:112px"><u><div class="th" style="background:linear-gradient(135deg,#4cc0aa,#1f6a60)"></div><b>Night ride</b><small>12 KM</small></u><u><div class="th" style="background:linear-gradient(135deg,#3fae9c,#1b5a52)"></div><b>Harbour loop</b><small>8 KM</small></u><u><div class="th" style="background:linear-gradient(135deg,#58cdb6,#226f64)"></div><b>Hill repeats</b><small>5 KM</small></u></div>
-      </div>
-      <div id="hud"><div id="meter"></div><div id="mtag">AFTER THE FIX</div><i id="pill"></i></div>
-      <div class="tr" id="tr0"></div><div class="tr" id="tr1"></div><div class="tr" id="tr2"></div><div class="tr" id="tr3"></div><div class="tr" id="tr4"></div>
-      <div class="rp" id="rp0"></div><div class="rp" id="rp1"></div><div class="rp" id="rp2"></div><div class="rp" id="rp3"></div><div id="fg"></div>
+<div id="st">
+  <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
+  <div id="pool"></div>
+  <div id="hook" class="a" data-hook>You typed.<br>Your words <b>slid away.</b></div>
+  <div id="head2" class="a">Now the box <b>grows.</b></div>
+  <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
+  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
+  <div id="hero" class="a"></div><div id="cshad" class="a"></div>
+  <div id="card" class="a">
+    <div id="bar" class="a"><div id="addr" class="a"><i></i>shop.review</div></div>
+    <div id="prow" class="a"><div id="sw" class="a"></div><div id="ptl" class="a">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+    <div id="gw" class="a"><div id="gx" class="a"></div></div>
+    <div id="box" class="a">
+      <div id="tx" class="a"></div><div id="caret" class="a"></div><div id="thumb" class="a"></div><div id="old" class="a"></div><div id="bspec" class="a"></div>
     </div>
+    <div id="seal" class="a"></div><div id="growK" class="a"></div>
+    <div id="brk" class="a"></div>
+    <div id="send" class="a">Post review<b id="sendK"></b></div>
+    <div id="chip" class="a"><i></i><u></u><span id="chipT">fixed</span></div>
   </div>
-</div></div>
-<div id="ghost" class="a" aria-hidden="true">content: attr(data-text)</div>
-<!-- CHANGE: the label (Nº and topic), the hook words, the width picture (#wide: this topic's measurement), the payoff label (#lab), the reaction words (.rx). -->
-<div id="lbl" class="a">Nº 46 · TABS</div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>your</span></span><span class="ln"><span>tabs</span> <span class="acc">wiggle?</span></span></div>
-<div id="wide" class="a"><span id="ww">Following</span><i id="wb"></i><i id="wx"></i><i id="wt"></i><small id="ws">REGULAR</small><em id="wl">+0 PX</em></div>
-<div id="code" class="a"><div id="cd"></div></div>
-<svg id="lead" class="a" aria-hidden="true"><line id="ll" x1="0" y1="0" x2="0" y2="0"/></svg>
-<div id="lab" class="a">WIDTH HELD · 0 PX</div>
-<div id="rx1" class="a rx">hey!</div><div id="rx2" class="a rx">again?!</div>
-<div id="fe" class="a" aria-hidden="true"></div>
-<div id="band" class="a" data-band></div>
-<div id="cap" class="a" data-subs></div>
-<span id="msr">x</span>
+  <div id="dot" class="a td" data-px="off"></div>
+  </div>
+  </div>
+  <div id="kb" class="a"></div>
+  <div id="code" class="a">
+    <div class="cl" id="cl0" style="top:11px"><em class="se" id="csel">textarea</em> {</div>
+    <div class="cl" id="cl1" style="top:39px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
+    <div class="cl" id="cl2" style="top:67px">}</div>
+  </div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
 <script>
 (function(){
 /*kitmotion:begin*/
@@ -3094,8 +3084,7 @@ if (typeof PO !== 'undefined') PO.install();   // FORM LIGHT (20 Dec 2026, scrip
 // KIT (12 Dec 2026, required for every new reel): PL (look kit) and SC (ShotCraft recipes) are both loaded here. Use the pieces and the recipe the direction card's "Kit PL:" / "Kit SC:" lines name (design/direction.md "Kit block"); a piece you leave out needs its reason on the card.
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
-// CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
-(function(){ var O = {"rim":"#ph","soften":"#vp [id]"}, base = null;
+(function(){ var O = {"rim":"#box","soften":"#none-here","grade":{"lift":0.5}}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -3104,147 +3093,198 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   else new MutationObserver(function(m, ob){ if (document.documentElement.hasAttribute('data-ready')) { ob.disconnect(); ready(); } }).observe(document.documentElement, { attributes: true });
 })();
 
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#5fe3c0' });   // the black look (rules-web.md rule 19) with a mint accent: one accent a reel, a new one each time (rule 17, Output QA HUE)
-  [['--soft', 'rgba(95,227,192,.16)'], ['--ring', 'rgba(95,227,192,.55)'], ['--on', '#04140f']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  // CHANGE: TEXT = the config's voice.text, word for word.
-  var TEXT = "Why do your tabs wiggle? The one you tap turns bold, and bold letters are wider. So it shoves its neighbours aside. The fix: hide a bold copy inside every tab. Now every tab is already wide enough, so nothing moves.", DUR = 15, HOOK_N = 5, FIX_S = 3;
-  // CHANGE: CODE = this fix's code (2 lit lines, the rest dim).
-  // the code: the hidden bold copy (the two lit lines are the fix; the dim lines keep it out of sight)
-  var CODE = '<span class="dim">.tab::after {</span>\n  <b>content: attr(data-text);</b>\n  <b>font-weight: 800;</b>\n  <span class="dim">display: block; height: 0;</span>\n  <span class="dim">visibility: hidden; }</span>';
-  var V, PH, A = {}, CAM, T = {}, TB = [], TG = [];
-  // CHANGE: the demo's own logic below (here: tab widths, taps, wiggles). Keep the bug times (KM.bugs: first by 0.6 s, again before 2 s).
-  // the tabs: real widths, measured from the font (regular 400, bold 800); BEFORE lays them out one after another, so a bold tab moves the rest;
-  // AFTER gives every tab a slot as wide as its bold copy
-  var LABS = ['Following', 'Popular', 'New'], W4 = [], W8 = [], WW = [0, 0], GAP = 22, GAPG = 22, X0 = 30, SEQ = [2, 0, 1, 0, 2], GSEQ = [0, 1, 2, 0], LB = [], LG = [];
-  var BOX = { x: 30, y: 150, w: 450, h: 110, r: 20 }, CARD = { x: 30, y: 124, w: 450, h: 164, r: 20 };
-  var bt = $('tb').querySelectorAll('.tab'), bg = $('tb').querySelectorAll('.gh'), gt = $('tg').querySelectorAll('.tab'), gs = $('tg').querySelectorAll('.slot'), bi = $('tb').querySelector('.ind'), gi = $('tg').querySelector('.ind'), cb = $('bad').querySelectorAll('.row u'), cg = $('good').querySelectorAll('.row u');
-  function measure(){ var m = $('msr'), a, i, x, sum = 0;
-    m.style.fontSize = '34px'; m.style.letterSpacing = '-.01em';
-    LABS.forEach(function(s, k){ m.textContent = s; m.style.fontWeight = 400; W4[k] = m.getBoundingClientRect().width; m.style.fontWeight = 800; W8[k] = m.getBoundingClientRect().width; sum += W8[k]; });
-    m.textContent = LABS[0]; m.style.fontSize = '56px'; m.style.letterSpacing = '-.02em'; m.style.fontWeight = 400; WW[0] = m.getBoundingClientRect().width; m.style.fontWeight = 800; WW[1] = m.getBoundingClientRect().width;
-    for (a = 0; a < 3; a++) { LB[a] = []; for (i = 0, x = X0; i < 3; i++) { LB[a][i] = x; x += (i === a ? W8 : W4)[i] + GAP; } }
-    GAPG = Math.min(22, (424 - sum) / 2); for (i = 0, x = X0; i < 3; i++) { LG[i] = x; x += W8[i] + GAPG; }
-    [].forEach.call(gt, function(el, k){ el.style.left = LG[k].toFixed(2) + 'px'; el.style.width = W8[k].toFixed(2) + 'px'; el.style.textAlign = 'center'; });
-    [].forEach.call(gs, function(el, k){ el.style.left = (LG[k] - 9).toFixed(2) + 'px'; el.style.width = (W8[k] + 18).toFixed(2) + 'px'; });
-    $('wb').style.width = WW[0].toFixed(1) + 'px'; $('wx').style.left = WW[0].toFixed(1) + 'px'; $('wt').style.left = (WW[0] - 1).toFixed(1) + 'px';
-    $('wl').textContent = '+' + Math.round(WW[1] - WW[0]) + ' PX'; $('wl').style.left = (WW[1] + 14).toFixed(1) + 'px'; }
-  function anchors(words){
-    V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); measure();
-    var S = V.starts(), W = V.words, at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    A.hookIn = (W[HOOK_N - 1] ? W[HOOK_N - 1].s - V.lead : 1.2) + .3; A.leave = Math.max(S[1] - .1, A.hookIn + .45);
-    A.fix = S[FIX_S]; A.typeEnd = Math.min(A.fix + 1.7, (S[FIX_S + 1] || A.fix + 2.4) - .3); A.pay = S[S.length - 1]; A.end = V.end;
-    A.wideIn = Math.max(A.leave + .2, at('turns', 1, S[1] + 1) - .25); A.bold2 = at('bold', 2, S[1] + 1.9); A.wider = at('wider', 1, S[2] - .8);
-    A.wipe = A.typeEnd + .7;
-    CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
-    T.morph = KM.transition('morph', A.fix - .1, .5);
-    T.glide = KM.transition('sharedElement', A.typeEnd + .1, .7);
-    T.wipe = KM.transition('morph', A.wipe, .6);
-    // the bug happens at once and again before 2 s (rule 20): a tap on a tab, it turns bold, the others are shoved sideways; then on "tap", "shoves", "aside"
-    var tb = [.25, 1.45, at('tap', 1, S[1] + .7) - .05, at('shoves', 1, S[2] + .4) - .05, at('aside', 1, S[2] + 1.5) - .1], i;
-    for (i = 1; i < tb.length; i++) tb[i] = Math.max(tb[i], tb[i - 1] + .8);
-    TB = KM.bugs(tb.filter(function(x){ return x < A.fix - .6; }), { g: .4 });
-    TB.forEach(function(x, k){ KM.tap(x, 28 + LB[k ? SEQ[k - 1] : 0][SEQ[k]] + 40); KM.cue({ t: x + .06, k: 'swish', d: .32, g: .34, p: k % 2 ? .3 : -.3 }); });
-    window.COVER = +(Math.min(TB[1] - .06, A.leave - .02)).toFixed(2);   // the cover: the hook complete, the finger on a tab, no reaction word
-    // after the fix the same taps move nothing
-    var tg = [Math.max(A.wipe + 1, at('already', 1, A.pay + 1) - .1), at('nothing', 1, A.pay + 1.7) - .05, at('nothing', 1, A.pay + 1.7) + .95, at('nothing', 1, A.pay + 1.7) + 1.9];
-    for (i = 1; i < tg.length; i++) tg[i] = Math.max(tg[i], tg[i - 1] + .8);
-    TG = tg.filter(function(x){ return x < DUR - .9; });
-    TG.forEach(function(x, k){ KM.tap(x, 28 + LG[GSEQ[k]] + 40); KM.cue({ t: x + .08, k: 'pop', g: .22, p: 2 + 2 * k }); });
-    A.lab = (TG[1] || TG[0]) + .25;
-    KM.cue({ t: 0, k: 'hit', g: .45, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .35 });
-    for (var c = 0, t0 = A.fix + .35; t0 + c * .09 < A.typeEnd; c++) KM.cue({ t: t0 + c * .09, k: 'tick', g: .08, p: (c * 5) % 7 });
-    KM.cue({ t: A.typeEnd + .15, k: 'pop', g: .3, p: 4 }); KM.cue({ t: TG[0] + .45, k: 'resolve', g: .42, x: 255, r: .3, notes: [57, 64, 69, 76] });
-    KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .4, p: -.6 });
-    // element sound (scripts/explainer/kitsfx.js): every element that enters, moves or changes has a cue by its size, or is marked with the cue that covers it
-    KM.mark($('ph'), 'tree', 'the tabs move on the tap and bug cues; the wipe has its cue');
-    KM.mark($('fg'), 'self', 'the tap cue'); ['tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'rp0', 'rp1', 'rp2', 'rp3'].forEach(function(id){ KM.mark($(id), 'self', 'the tap cue'); });
-    KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
-    KM.mark($('meter'), 'tree', 'each number steps on its tap and bug cue'); KM.sfx($('mtag'), A.wipe + .5, 'enter', { size: 'small', g: .5 });
-    KM.sfx($('wide'), A.wideIn, 'enter', { size: 'medium', g: .6 }); KM.sfx($('ww'), A.bold2, 'change', { size: 'medium', g: .7 }); KM.sfx($('wl'), A.wider, 'enter', { size: 'small', g: .8, deg: 2 });
-    ['wb', 'wx', 'wt', 'ws'].forEach(function(id){ KM.mark($(id), 'self', 'with the width picture'); });
-    ['rx1', 'rx2'].forEach(function(id, k){ KM.sfx($(id), TB[k] + .28, 'enter', { size: 'small', g: .7, deg: k }); });
-    KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks');
-    KM.sfx($('ghost'), A.typeEnd + .1, 'enter', { size: 'small', g: .7 }); KM.sfx($('ghost'), A.typeEnd + .78, 'land', { size: 'small', g: .6 });
-    KM.sfx($('good'), A.wipe, 'change', { size: 'large', g: .6 }); KM.sfxRun(gs, A.wipe + .15, .1, 'land', { size: 'small' });
-    KM.sfx($('lab'), A.lab, 'enter', { size: 'small', deg: 1 }); KM.mark($('ll'), 'self', 'drawn with its label');
-    var hs = $('hook').querySelectorAll('.ln > span'); for (var h = 0; h < hs.length; h++) KM.sfx(hs[h], h === 0 ? 0 : V.words[h].s - V.lead, 'enter', { size: 'small', g: .6, deg: h % 3 });
-    KM.publish();
+  // ===================== SCENE 84 (storyboard v1 + critic fixes): the text box owns the spot; the typing, the x-ray, the code and the grow act on it =====================
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
+  var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
+  var back = function(k){ var c = 1.5; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  var TEXT = "You're typing a long review, and the box stays two lines tall. Each new line pushes the last one out of sight. The box has a fixed size, so it never grows. One line fixes it: field sizing, content. Now the box grows with you, and nothing hides.";
+  // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
+  var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
+    hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
+    text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
+  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
+  // the review, one line per row (each fits the 336 css text width at Inter 500 20 css)
+  var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', "so I'd size down one. The", 'colour is a deep olive and', 'the zip feels solid. Would', 'buy again.'];
+  var LH = 30, H2 = 84, CX = 70, CY = 188, BX = 20, BY = 134;   // line height, 2-line box height, card and box offsets (css px)
+  var st = $('st'), V, A = {}, DUR = 20.9, TY = [], KEYS = [];
+  var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
+
+  // the text rows (box and its x-ray copy) and the keyboard, built once
+  (function(){ ['tx', 'gx'].forEach(function(id){ var h = $(id); h.innerHTML = ''; LN.forEach(function(){ var d = document.createElement('div'); d.className = 'tl'; h.appendChild(d); }); });
+    var kb = $('kb'), rows = [[10, 0], [9, 17], [7, 52]], y = 8; kb.innerHTML = '';
+    rows.forEach(function(r){ for (var i = 0; i < r[0]; i++) { var k = document.createElement('i'); k.className = 'ky'; k.style.left = (14 + r[1] + i * 37.2) + 'px'; k.style.top = y + 'px'; k.style.width = '33px'; kb.appendChild(k); KEYS.push(k); } y += 24; });
+    var sp = document.createElement('i'); sp.className = 'ky'; sp.style.left = '106px'; sp.style.top = y + 'px'; sp.style.width = '188px'; kb.appendChild(sp); KEYS.push(sp); })();
+  var QW = 'qwertyuiopasdfghjklzxcvbnm';
+  function keyOf(ch){ if (ch === ' ') return KEYS.length - 1; var i = QW.indexOf(ch.toLowerCase()); return i < 0 ? 26 : i; }
+
+  function build(wd){
+    V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
+    KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK); PB.install(); PL.install();
+    PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER });
+    var S = [.3, at('each', 1, 4.85), at('the', 3, 8.85), at('one', 2, 12.65), at('now', 1, 16.65)];   // line starts ("the" 3rd = "The box has")
+    A.S = S;
+    // ---- beats (each on a voice word) ----
+    A.wrap1 = .35; A.tall = at('tall', 1, 3.6); A.hookOut = Math.min(3.6, S[1] - .4);
+    A.pushes = at('pushes', 1, S[1] + .9); A.wrap3 = A.pushes - .05; A.wrap2 = (A.wrap1 + .3 + A.wrap3) / 2;
+    A.sight = at('sight', 1, S[1] + 2.3); A.chk = Math.max(A.wrap3 + .9, A.sight - .45); A.chkUp = A.chk + .85; A.snap = A.chkUp + .3;
+    A.typeEnd = Math.min(A.snap + .45, S[2] - .35);
+    A.push = S[2] - .25;                                                   // the one push-in, at the turn
+    A.xray = at('box', 2, S[2] + .25); A.fixed = at('fixed', 1, S[2] + .9); A.never = at('never', 1, S[2] + 2.0); A.grows1 = at('grows', 1, A.never + .3);
+    A.pull = Math.max(A.grows1 + .55, S[3] - 1.0);                         // camera back
+    A.kbOut = Math.max(A.pull + .2, S[3] - .5); A.code = A.kbOut + .35; A.sel = A.code + .45;
+    A.field = at('field', 1, S[3] + 1.5); A.sizing = at('sizing', 1, A.field + .35); A.content = at('content', 1, A.sizing + .5);
+    A.grow = A.content; A.fits = A.grow + .75;
+    A.type2 = S[4] + .05; A.grows2 = at('grows', 2, S[4] + .65); A.wrap5 = A.grows2 - .05; A.type2End = A.wrap5 + .95;
+    A.last = (V.words[V.words.length - 1].e - V.lead); A.tick = A.last + .25;
+    A.keep = Math.min(A.type2End + .3, A.last - .5);
+    // ---- the typing schedule: [t0, t1, row, from char, to char] ----
+    var L = function(i){ return LN[i].length; }, sp = A.wrap2 - A.wrap1 - .3;
+    TY = [[-1.2, A.wrap1, 1, 0, L(1)], [A.wrap1 + .3, A.wrap2, 2, 0, L(2)], [A.wrap2 + .25, A.wrap3, 3, 0, L(3)], [A.wrap3 + .2, A.chk - .05, 4, 0, 9],
+      [A.snap, A.typeEnd, 4, 9, 13], [A.type2, A.wrap5, 4, 13, L(4)], [A.wrap5 + .12, A.type2End, 5, 0, L(5)]];
+    window.COVER = 1.2;
+    // ---- light and score (critic fix 11: lift at the turn, resolve on the grow) ----
+    PL.ground(st, $('hero'), { breathe: true, peak: 0 });
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.push, 'lift'], [A.grow, 'resolve']] });
+    // ---- captions (critic fix 9: the hook alone carries the opening; live captions from the hook's exit) ----
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= A.hookOut - .05; });
+    var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
+    var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
+    PL.captions(st, cw, { y: .795, keys: [key('sight', 1, A.sight, '#f0603a'), key('fixed', 1, A.fixed, '#f0603a'), key('content', 1, A.content, MINT), key('hides', 1, A.last - .5, MINT)] });
+    // ---- code that acts (K2): "content" leaves its line and goes into the box's bottom edge ----
+    PT.lines([$('cl1')]);
+    PT.act($('cl1'), { at: A.sizing, target: $('growK'), token: $('ctn'), effect: 'into', d: Math.max(.3, A.content - A.sizing), stay: .6 });
+    // ---- kit pieces: VFX draw of the grown outline (K11), lively drops (K11b) ----
+    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
+      PV.drop($('code'), A.code, { from: 'bottom' });
+      PV.drop($('chip'), A.fixed + .15, { from: 'top' });
+      PV.draw($('seal'), A.grow, { trace: .55, from: 'left', color: MINT, dim: .9 }); }
+    // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
+    var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
+    [A.wrap1, A.wrap2].forEach(function(t, i){ C(t + .05, 'swish', .04, i ? 1 : -1); });
+    C(A.pushes + .05, 'thud', .05, 0); C(A.chk + .1, 'tick', .03, 2); C(A.snap, 'snap', .045, -1);
+    C(A.xray + .1, 'shimmer', .05, -1); C(A.fixed + .45, 'tick', .04, 2); C(A.grows1 + .25, 'thud', .06, -2); C(A.kbOut, 'swish', .04, 1);
+    C(A.wrap5 + .05, 'swish', .04, 2); C(A.tick, 'pop', .07, 2); C(A.tick + .6, 'resolve', .08, 3);
+    // soft key taps: one per typed word (<= 3 a second)
+    TY.forEach(function(s){ var txt = LN[s[2]].slice(s[3], s[4]), n = txt.length; if (n < 1) return; for (var c = 0; c < n; c++) if (txt[c] === ' ') { var tt = s[0] + (s[1] - s[0]) * (c + 1) / n; if (tt > .2 && tt < A.content - .3) C(tt, 'tick', .025, (c % 3) - 1); } });
+    ['stack', 'cam', 'world', 'hook', 'card', 'box', 'tx', 'gw', 'gx', 'dot', 'chip', 'brk', 'code', 'seal', 'pool', 'fx', 'kb', 'send', 'prow', 'caret', 'thumb', 'old'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the typing, the x-ray and the fix act on the box'); });
+    [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
+    PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'typed' }], { dur: DUR, endCard: 1.4, draw: false });
+    window.HOLDS = [[DUR - 1.3, DUR]];
+    window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'you type, each line pushes the last one out of the two-line box'], [A.hookOut, S[3] - .1, 'you scroll back to check; the x-ray shows the hidden lines and the fixed size'], [S[3] - .1, DUR, 'one line: content goes into the box, it grows and the lines drop back in']],
+      steps: [[0, A.hookOut], [A.hookOut, A.chk - .2], [A.chk - .2, A.pull - .2], [A.pull - .2, A.content - .45], [A.content - .45, DUR, 'loop']],
+      moves: [[A.wrap1, A.wrap1 + .3, 'the text slides up one line'], [A.chk, A.snap + .2, 'you scroll back to check and the text snaps back'], [A.push, A.push + .7, 'the camera pushes in on the box'], [A.pull, A.pull + .6, 'the camera eases back, the keyboard leaves, the code card rises'], [A.grow, A.grow + .65, 'content goes into the box; it grows and the lines drop back in'], [A.wrap5, A.wrap5 + .35, 'the box grows one more line as you type']] };
+    ['st:ground', 'send:hero', 'card:surface', 'code:surface', 'kb:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
+    if (typeof PX !== 'undefined' && PX.hero) PX.hero($('box'));
+    PK.publish(); window.__A = A;
+    if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
   }
-  function seek(t){
-    t = Math.max(0, Math.min(DUR, t));
-    var c = CAM.apply($('world'), t, $('ph')), i, j;
-    KM.lights(t, c);
-    // ---- BEFORE: every tap turns one tab bold; the row is laid out again, so the others jump (one clean move, the ghost of the old place) ----
-    var prev = 0, cur = 0, tj = -9; for (j = 0; j < TB.length; j++) if (t >= TB[j]) { prev = j ? SEQ[j - 1] : 0; cur = SEQ[j]; tj = TB[j]; }
-    var mv = E.back(P(t, tj + .03, tj + .43), 1.1), wv = E.out3(P(t, tj, tj + .16));
-    var pbl = mix(LB[prev][prev], LB[cur][cur], mv) - 9, pbw = mix(W8[prev], W8[cur], mv) + 18;   // the pill: a label is dark only while the pill is under most of it
-    for (i = 0; i < 3; i++) { var wg = i === cur ? mix(400, 800, wv) : i === prev ? mix(800, 400, wv) : 400;
-      bt[i].style.left = mix(LB[prev][i], LB[cur][i], mv).toFixed(2) + 'px'; bt[i].style.fontWeight = Math.round(wg); var bl = mix(LB[prev][i], LB[cur][i], mv), bw = (i === cur ? W8 : W4)[i]; bt[i].style.color = Math.min(bl + bw, pbl + pbw) - Math.max(bl, pbl) > .96 * bw ? 'var(--on)' : 'var(--dim)';
-      var dx = LB[cur][i] - LB[prev][i], go = Math.abs(dx) > 1 ? cl((t - tj) * 14) * (1 - P(t, tj + .4, tj + .9)) : 0;
-      bg[i].style.left = (LB[prev][i] - 9).toFixed(2) + 'px'; bg[i].style.width = ((i === prev ? W8 : W4)[i] + 18).toFixed(2) + 'px'; bg[i].style.opacity = (go * .9).toFixed(3); }
-    bi.style.left = (mix(LB[prev][prev], LB[cur][cur], mv) - 9).toFixed(2) + 'px'; bi.style.width = (mix(W8[prev], W8[cur], mv) + 18).toFixed(2) + 'px';
-    var shb = wv > .5 || prev === cur ? cur : prev; for (i = 0; i < 3; i++) { cb[i].style.opacity = i === shb ? (i === cur && prev !== cur ? .4 + .6 * P(wv, .5, 1) : 1).toFixed(3) : 0; cb[i].style.display = i === shb ? 'block' : 'none'; }   // the card shows the tapped tab's content (one at a time: no text over text)
-    TB.forEach(function(x, k){ var a0 = k ? SEQ[k - 1] : 0; KM.ripple($('tr' + k), t, x, LB[a0][SEQ[k]] + W4[SEQ[k]] / 2, 93); });
-    // the reaction words sit beside the place it happens (inside the phone, on the empty side of the first card): never in the subtitle band
-    [['rx1', 318, 0, .5], ['rx2', 296, 1, .55]].forEach(function(q){ var s3 = CAM.toScreen(c, q[1], 578); $(q[0]).style.left = s3[0].toFixed(1) + 'px'; $(q[0]).style.top = s3[1].toFixed(1) + 'px'; KM.react($(q[0]), t, TB[q[2]] + .28, { rot: q[2] % 2 ? 5 : -7, hold: q[3] }); });
-    // ---- AFTER: every tab sits in a slot as wide as its bold copy, a tap moves nothing ----
-    // (no wipe through the text: the page changes under the eye, then every tab slides once into its slot)
-    var on = t >= A.wipe, sl = E.inOut3(P(t, A.wipe + .05, A.wipe + .6)), last = SEQ[Math.max(0, TB.length - 1)], GL = [];
-    $('good').style.visibility = on ? 'visible' : 'hidden'; $('bad').style.visibility = on ? 'hidden' : 'visible';
-    var gp = last, gc = last, tk = -9; for (j = 0; j < TG.length; j++) if (t >= TG[j]) { gp = j ? GSEQ[j - 1] : last; gc = GSEQ[j]; tk = TG[j]; }
-    var gv = E.out3(P(t, tk, tk + .16)), gm = E.inOut3(P(t, tk, tk + .32));
-    for (i = 0; i < 3; i++) { var w2 = gp === gc ? (i === gc ? 800 : 400) : i === gc ? mix(400, 800, gv) : i === gp ? mix(800, 400, gv) : 400;
-      GL[i] = mix(LB[last][i] - (i === last ? 0 : (W8[i] - W4[i]) / 2), LG[i], sl);
-      gt[i].style.left = GL[i].toFixed(2) + 'px'; gt[i].style.fontWeight = Math.round(w2);
-      var lit = i === gc && tk > 0 ? 1 - P(t, tk + .1, tk + .7) : 0; gs[i].style.left = (GL[i] - 9).toFixed(2) + 'px';
-      gs[i].style.opacity = (E.out3(P(t, A.wipe + .1 + i * .1, A.wipe + .45 + i * .1)) * (.4 + .6 * lit)).toFixed(3); }
-    var shg = gv > .5 || gp === gc ? gc : gp; for (i = 0; i < 3; i++) { cg[i].style.opacity = i === shg ? (i === gc && gp !== gc ? .4 + .6 * P(gv, .5, 1) : 1).toFixed(3) : 0; cg[i].style.display = i === shg ? 'block' : 'none'; }
-    var pgl = mix(GL[gp], GL[gc], gm) - 9, pgw = mix(W8[gp], W8[gc], gm) + 18; gi.style.left = pgl.toFixed(2) + 'px'; gi.style.width = pgw.toFixed(2) + 'px';
-    for (i = 0; i < 3; i++) gt[i].style.color = Math.min(GL[i] + W8[i], pgl + pgw) - Math.max(GL[i], pgl) > .96 * W8[i] ? 'var(--on)' : 'var(--dim)';
-    TG.forEach(function(x, k){ KM.ripple($('rp' + k), t, x, LG[GSEQ[k]] + W8[GSEQ[k]] / 2, 93); });
-    // the finger: comes in, presses, lifts (scr-local coordinates; the camera holds still)
-    var fx = 300, fy = 300, fo = 0, taps = [];
-    TB.forEach(function(x, k){ var a0 = k ? SEQ[k - 1] : 0; taps.push([x, LB[a0][SEQ[k]] + W4[SEQ[k]] / 2]); }); TG.forEach(function(x, k){ taps.push([x, LG[GSEQ[k]] + W8[GSEQ[k]] / 2]); });
-    taps.forEach(function(q){ var a1 = E.inOut3(P(t, q[0] - .4, q[0] - .04)), l1 = E.inOut3(P(t, q[0] + .12, q[0] + .5)), o = cl((t - q[0] + .4) * 5) * (1 - l1);
-      if (o > fo) { fo = o; fx = mix(q[1] + 70, q[1], a1) + l1 * 30; fy = mix(93 + 110, 93 + 34, a1) + l1 * 60; } });
-    $('fg').style.left = (fx - 23).toFixed(1) + 'px'; $('fg').style.top = (fy - 23).toFixed(1) + 'px'; $('fg').style.opacity = fo.toFixed(3);
-    // ---- the measurement, from frame 0 to the last frame: TAPS and WIGGLES; after the fix the taps go on and the wiggles stay at 0 ----
-    var after = t >= A.wipe + .35, dip = cl(Math.abs(t - (A.wipe + .35)) / .22);
-    KM.meter($('meter'), t, after ? [{ label: 'TAPS', at: TG }, { label: 'WIGGLES', at: [], tone: 'good' }] : [{ label: 'TAPS', at: TB }, { label: 'WIGGLES', at: TB.map(function(x){ return x + .12; }), tone: 'bad' }]);
-    $('meter').style.opacity = dip.toFixed(3); $('mtag').style.opacity = P(t, A.wipe + .5, A.wipe + .8).toFixed(3);
-    // ---- the hook: word by word; it lifts away before the first sentence ----
-    var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
-    for (i = 0; i < HOOK_N; i++) st.push(i === 0 ? -.3 : V.words[i].s - V.lead);
-    KM.rise($('hook').querySelectorAll('.ln > span'), t, st, gone);
-    $('lbl').style.opacity = (1 - P(t, A.leave - .2, A.leave)).toFixed(3);
-    // ---- why: the same word, regular then bold; the extra width in red, measured from the font ----
-    var wi = E.out3(P(t, A.wideIn, A.wideIn + .35)) * (1 - P(t, A.fix - .4, A.fix - .15)), wb2 = E.inOut3(P(t, A.bold2 - .05, A.bold2 + .4)), wp = P(t, A.wider, A.wider + .25);
-    $('wide').style.opacity = wi.toFixed(3); $('wide').style.transform = 'translateY(' + ((1 - E.out3(P(t, A.wideIn, A.wideIn + .35))) * 12).toFixed(2) + 'px)';
-    $('ww').style.fontWeight = Math.round(mix(400, 800, wb2)); $('wx').style.width = ((WW[1] - WW[0]) * wb2).toFixed(2) + 'px';
-    var wst = wb2 < .5 ? 'REGULAR' : 'BOLD'; if ($('ws').textContent !== wst) $('ws').textContent = wst;
-    $('wl').style.opacity = cl(wp * 4).toFixed(3); $('wl').style.transform = 'scale(' + mix(.5, 1, E.back(wp, 2.2)).toFixed(4) + ')';
-    // ---- the fix: the width picture's place becomes the code card; the hidden bold copy is typed and swept ----
-    var mk = T.morph(t), cd = $('code');
-    KM.morph(cd, BOX, CARD, mk); cd.style.opacity = P(t, A.fix - .1, A.fix + .1).toFixed(3);
-    KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, .6, 1).toFixed(3);
-    [].forEach.call($('cd').querySelectorAll('b'), function(b, k){ KM.sweep(b, t, A.typeEnd + .05 + k * .12, .4, 'var(--soft)'); });
-    // the fix line glides from the code card into the tab row (a copy: the card keeps it on screen for the save)
-    var g = T.glide(t), gh = $('ghost'), a = { x: 62, y: 164, w: 300, h: 32, r: 12 }, sc = CAM.toScreen(c, 250, 490), b = { x: sc[0] - 130, y: sc[1] - 16, w: 260, h: 32, r: 14 };
-    KM.shared(gh, a, b, g); gh.style.opacity = (t >= A.typeEnd + .1 && g < 1 ? 1 - P(g, .8, 1) : 0).toFixed(3);
-    // ---- payoff: a leader line from the tab row to its label, on the empty side of the first card ----
-    var lp = CAM.toScreen(c, 250, 592), lk = P(t, A.lab, A.lab + .7);
-    $('lab').style.left = lp[0].toFixed(1) + 'px'; $('lab').style.top = lp[1].toFixed(1) + 'px';
-    KM.leader($('ll'), $('lab'), [lp[0] + 30, lp[1] - 46], [lp[0] + 30, lp[1] - 4], lk);
-    // ---- the subtitles sit between the top zone and the phone ----
-    KM.cutBelow($('vp'), $('fe'), 960, 0);
-    var bk = E.out3(P(t, A.leave - .1, A.leave + .35)) * (1 - E.out3(P(t, A.end + 1.1, A.end + 1.6)));
-    $('band').style.opacity = bk.toFixed(3);
-    KM.subs($('cap'), t, V, PH, HOOK_N, Math.min(DUR - .9, A.end + 1.1), function(w, j2){ return V.words[j2].s >= A.fix + V.lead && /^(fix|bold|copy|now|wide|nothing)/i.test(w) ? 'var(--acc)' : null; });
+
+  // ===================== DRAWING: every element is a pure function of t =====================
+  function pop(t, t0, d){ d = d || .5; var k = t - t0; return k < 0 || k > d ? 0 : Math.sin(Math.PI * k / d); }
+  function spring(t, t0){ var k = t - t0; return k < 0 ? 0 : Math.exp(-k * 7) * Math.sin(k * 15); }
+  // how many characters of each row are typed at t, and the time of the last typed character
+  function typed(t){ var n = [LN[0].length, 0, 0, 0, 0, 0], last = -9, row = 1;
+    TY.forEach(function(s){ if (t < s[0]) return; var k = P(t, s[0], s[1]), c = Math.floor(s[3] + (s[4] - s[3]) * k + 1e-6); n[s[2]] = Math.max(n[s[2]], c); row = s[2];
+      if (k < 1) last = s[0] + (c - s[3]) * (s[1] - s[0]) / Math.max(1, s[4] - s[3]); });
+    return { n: n, last: last, row: row }; }
+  // hidden lines (box scroll, in lines) and the box height (css px)
+  function hiddenAt(t){ var h = kf(t, [[0, 0], [A.wrap1, 0], [A.wrap1 + .28, 1, out], [A.wrap2, 1], [A.wrap2 + .28, 2, out], [A.wrap3, 2], [A.wrap3 + .28, 3, out]]);
+    if (t > A.chk + .15 && t < A.snap + .25) h -= io(P(t, A.chk + .15, A.chk + .6)) * (1 - out(P(t, A.snap, A.snap + .18)));   // you scroll back to check, the next letter snaps it back
+    return h * (1 - back(P(t, A.grow, A.grow + .6))); }
+  function boxH(t){ var g = back(P(t, A.grow, A.grow + .6)), g2 = back(P(t, A.wrap5, A.wrap5 + .32));
+    var bulge = 6 * Math.max(0, Math.sin(Math.PI * P(t, A.grows1 + .1, A.grows1 + .32))) - 1.2 * spring(t, A.grows1 + .32);
+    return H2 + 90 * g + 30 * g2 + bulge; }
+
+  function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.grow == null) return;
+    var hid = hiddenAt(t), bh = boxH(t), T = typed(t);
+    // light: the ground's own pool under the page; it brightens on the fix
+    var fk = P(t, A.grow, A.grow + .6);
+    $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.15 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
+    // the camera: still; one push-in for the turn, back before the fix
+    var V0 = [1.0, 270, 400, 270, 400], VP = [1.18, 270, 372, 270, 420], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
+    var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
+    $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
+    var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
+    $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
+    // the text: rows typed so far; the box scrolls by the hidden lines
+    var rowsTx = $('tx').children, rowsGx = $('gx').children;
+    for (var i = 0; i < LN.length; i++) { var s = LN[i].slice(0, T.n[i]); if (rowsTx[i].textContent !== s) rowsTx[i].textContent = s; if (rowsGx[i].textContent !== s) rowsGx[i].textContent = s; }
+    $('tx').style.transform = 'translateY(' + (-hid * LH).toFixed(2) + 'px)';
+    $('box').style.height = bh.toFixed(2) + 'px';
+    // caret: after the last typed character of the current row; blinks only while you are not typing
+    var cr = rowsTx[T.row], cw = cr.firstChild ? (function(){ var r = document.createRange(); r.selectNodeContents(cr); return r.getBoundingClientRect().width / ($('cam').getBoundingClientRect().width / 540); })() : 0;
+    var typing = t - T.last < .35, blink = typing ? 1 : (Math.sin(t * Math.PI * 2 / 1.05) > -.2 ? 1 : 0);
+    $('caret').style.transform = 'translate(' + (12 + cw + 1).toFixed(2) + 'px,' + (12 + T.row * LH + 3 - hid * LH).toFixed(2) + 'px)'; $('caret').style.opacity = (t > A.grow + .1 && t < A.type2 - .05 ? .25 + .75 * blink : blink).toFixed(2);
+    // the scroll thumb inside the box: only while text is hidden
+    var tot = Math.max(2, T.row + 1), vis = (bh - 24) / LH, ov = P(tot - vis, 0, .4) * (1 - P(t, A.grow + .2, A.grow + .6));
+    var th = Math.max(16, (bh - 12) * Math.min(1, vis / tot)), ty = 6 + (bh - 12 - th) * (tot > vis ? hid / Math.max(.01, tot - vis) : 0);
+    $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)'; $('thumb').style.opacity = (ov * (.6 + .4 * P(t, A.chk, A.chk + .2) * (1 - P(t, A.snap, A.snap + .3)))).toFixed(3);
+    // the x-ray: the hidden lines stacked above the box (one by one), they fall back in as it grows
+    var gw = $('gw'), gwH = BY - 14; gw.style.height = gwH + 'px';
+    $('gx').style.top = (gwH + 12 - hid * LH).toFixed(2) + 'px';
+    var xon = P(t, A.xray - .1, A.xray + .25), xdim = .35 - .1 * P(t, A.pull, A.pull + .4);
+    for (var g = 0; g < LN.length; g++) { var gk = P(t, A.xray + .12 * (2 - g), A.xray + .12 * (2 - g) + .3), e = rowsGx[g];
+      e.style.opacity = g < 3 ? (xdim * out(gk) * (1 - P(t, A.grow + .5, A.grow + .7))).toFixed(3) : '0'; e.style.transform = 'translateY(' + (6 * (1 - out(gk))).toFixed(2) + 'px)'; }
+    gw.style.visibility = xon > 0 ? 'visible' : 'hidden';
+    // the product row folds away while the x-ray needs its room (critic fix 5), and comes back after the fix
+    var fold = io(P(t, A.xray - .3, A.xray)) * (1 - io(P(t, A.fits, A.fits + .4)));
+    $('prow').style.opacity = (1 - fold).toFixed(3); $('prow').style.transform = 'translateY(' + (-12 * fold).toFixed(2) + 'px)';
+    // the box outline: lights on "two lines tall"; the selector "textarea" traces it; the focus ring stays
+    var ol = pop(t, A.tall - .1, .6), sl = pop(t, A.sel, .7);
+    $('box').style.boxShadow = '0 0 0 2px #f0603a,0 0 0 ' + (5 + 3 * ol).toFixed(1) + 'px rgba(' + VERR + ',' + (.18 + .3 * ol).toFixed(3) + '),' + (sl > .01 ? '0 0 0 ' + (6 + 2 * sl).toFixed(1) + 'px rgba(255,201,181,' + (.7 * sl).toFixed(3) + '),' : '') + '0 14px 26px rgba(2,2,10,.45),0 3px 6px rgba(2,2,10,.3)';
+    var swp = t < A.grow + .3 ? ((t * .55) % 1) : t < A.grow + 1.1 ? P(t, A.grow + .3, A.grow + 1.1) : (((t - A.grow - 1.1) * .45) % 1); $('bspec').style.backgroundPosition = (100 - 100 * swp).toFixed(1) + '% 0';   // a slow light sweep keeps the paper alive
+    // the old height: a dashed line at 2 lines, from the fix on (the before inside the after)
+    $('old').style.opacity = (.85 * P(t, A.fits, A.fits + .4)).toFixed(3);
+    // the bracket: draws down the box's edge on "fixed", stretches in mint on the grow
+    var bd = out(P(t, A.fixed - .05, A.fixed + .25)), mk = P(t, A.grow + .1, A.grow + .45);
+    var brk = $('brk'); brk.style.height = bh.toFixed(2) + 'px'; brk.style.transform = 'scaleY(' + bd.toFixed(3) + ')'; brk.style.opacity = bd > 0 ? '1' : '0';
+    var bc = mk > .5 ? MINT : 'rgb(' + SOFTR + ')'; brk.style.borderColor = bc; brk.style.boxShadow = mk > .5 ? '4px 0 10px -4px rgba(' + MINTR + ',.6)' : '';
+    brk.style.translate = (1.5 * Math.sin(Math.PI * 2 * P(t, A.grows1 + .25, A.grows1 + .55) * 3) * (1 - P(t, A.grows1 + .25, A.grows1 + .55))).toFixed(2) + 'px 0';
+    // Post review and the chip ride under the box
+    var by = BY + bh + 18, chip = $('chip'), fl = t >= A.fits;
+    $('send').style.top = by.toFixed(2) + 'px'; chip.style.top = by.toFixed(2) + 'px';
+    $('chipT').textContent = fl ? 'fits' : 'fixed'; chip.querySelector('i').style.display = fl ? 'none' : 'inline-block'; chip.querySelector('u').style.display = fl ? 'inline-block' : 'none';
+    chip.style.left = (BX + 360 - chip.offsetWidth) + 'px'; chip.style.color = fl ? MINT : PAPER;
+    chip.style.boxShadow = 'inset 0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.7)' : 'rgba(' + SOFTR + ',.45)') + ',0 8px 18px rgba(2,2,10,.45)';
+    var cpk = P(t, A.fixed + .15, A.fixed + .2); chip.style.visibility = cpk > 0 ? 'visible' : 'hidden';
+    var lk = spring(t, A.grows1 + .25); chip.querySelector('i').style.transform = 'rotate(' + (14 * lk).toFixed(2) + 'deg)';
+    chip.style.scale = (1 + .08 * pop(t, A.fits, .35)).toFixed(3);
+    var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'inline-block' : 'none';
+    var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
+    // the seal (the grown outline the kit draws on at the grow), it follows the box and settles to a soft mint focus
+    var sd = P(t, A.fits, A.fits + .5); $('seal').style.height = (bh + 8).toFixed(2) + 'px';
+    $('seal').style.boxShadow = 'inset 0 0 0 2.5px rgba(' + MINTR + ',' + (1 - .55 * sd).toFixed(3) + '),0 0 16px rgba(' + MINTR + ',' + (.4 * (1 - .6 * sd)).toFixed(3) + ')';
+    $('growK').style.top = (BY + bh - 12).toFixed(2) + 'px';
+    // the touch dot: you scroll back inside the box to check
+    var dt = $('dot'), don = P(t, A.chk - .15, A.chk) * (1 - P(t, A.chkUp, A.chkUp + .2));
+    if (don > .01) { var dyy = CY + BY + 50 + 26 * io(P(t, A.chk + .15, A.chk + .6)); dt.style.visibility = 'visible'; dt.style.opacity = don.toFixed(3); dt.style.transform = 'translate(' + (CX + 230 - 14 + dx).toFixed(1) + 'px,' + (dyy - 14 + dy).toFixed(1) + 'px)'; }
+    else dt.style.visibility = 'hidden';
+    // the keyboard: each typed letter lights its key; it slides away for the code card
+    var lastK = -1, kt = -9; if (T.last > 0 && t - T.last < .14) { var rr = T.row, ch = LN[rr][Math.max(0, T.n[rr] - 1)] || ' '; lastK = keyOf(ch); kt = t - T.last; }
+    for (var k = 0; k < KEYS.length; k++) { var onk = k === lastK, a = onk ? 1 - kt / .14 : 0; KEYS[k].style.background = onk ? 'rgba(244,242,238,' + (.25 + .55 * a).toFixed(3) + ')' : (k === KEYS.length - 1 ? '#2a2c3e' : '#2e3043'); KEYS[k].style.transform = onk ? 'translateY(' + (-1.5 * a).toFixed(2) + 'px)' : ''; }
+    var ko = io(P(t, A.kbOut, A.kbOut + .35)); $('kb').style.transform = 'translateY(' + (130 * ko).toFixed(1) + 'px)'; $('kb').style.opacity = (1 - ko).toFixed(3); $('kb').style.visibility = ko >= 1 ? 'hidden' : 'visible';
+    // the code card types itself in; "textarea" glows while it names the box; dims after the fix (>= 4.5:1)
+    $('code').style.visibility = t >= A.code - .02 ? 'visible' : 'hidden'; $('code').style.translate = '0 ' + (2 * Math.sin(t * 1.9)).toFixed(2) + 'px';
+    var tl = [[A.code + .15, A.code + .5, 'cl0', 10], [A.field - .1, A.sizing + .35, 'cl1', 24], [A.content + .1, A.content + .25, 'cl2', 1]];
+    tl.forEach(function(r){ var k = P(t, r[0], r[1]), w = 26 + 14.45 * r[3] * k; $(r[2]).style.width = (k <= 0 ? 0 : Math.min(380, w)).toFixed(1) + 'px'; });
+    var sg = pop(t, A.sel, .7); $('csel').style.textShadow = sg > .01 ? '0 0 ' + (10 * sg).toFixed(1) + 'px rgba(255,201,181,' + (.8 * sg).toFixed(3) + ')' : '';
+    var cdim = P(t, A.fits + .1, A.fits + .5); ['cl0', 'cl2'].forEach(function(id){ $(id).style.opacity = (1 - .3 * cdim).toFixed(3); });
+    // the hook
+    var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
+    // the keep frame's plain words (design-study 20 Dec): the fix in one line, up from the grow to the end
+    var h2 = out(P(t, A.fits, A.fits + .45)); $('head2').style.opacity = h2.toFixed(3); $('head2').style.transform = 'translateY(' + (12 * (1 - h2)).toFixed(1) + 'px)';
+    draw(t, bh, dx, dy);
   }
-  window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
-  window.seek = seek; window.DURATION = DUR;
-  document.fonts.load("680 50px 'Sora'").then(function(){ return document.fonts.load("400 30px 'Sora'"); }).then(function(){ return document.fonts.load("800 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
-    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+  // ===================== the light layer (canvas, 2x): small mint motes as the lost lines land back in the box =====================
+  function draw(t, bh, dx, dy){ var c = $('fx'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(2, 0, 0, 2, 0, 0);
+    var k = P(t, A.grow + .15, A.grow + .75); if (k <= 0 || k >= 1) return;
+    for (var i = 0; i < 9; i++){ var px = CX + BX + 30 + i * 37 + dx, py = CY + BY + bh + 2 + dy - 18 * out(k) * (1 + (i % 3) * .3);
+      x.fillStyle = 'rgba(' + MINTR + ',' + (.75 * (1 - k)).toFixed(3) + ')'; x.beginPath(); x.arc(px, py, 2.2 * (1 - k) + .7, 0, 7); x.fill(); } }
+  window.DUR = DUR; window.PL_END_CARD = 1.4; window.seek = seek; window.render = seek; window.DURATION = DUR;
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };
+  var go = function(){ build(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; };
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 2500); })]) : Promise.resolve()).then(go);
 })();
 </script>
 </body>
