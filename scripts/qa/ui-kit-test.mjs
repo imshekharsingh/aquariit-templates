@@ -9,12 +9,15 @@ let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')
 const kit = ['premium.js', 'colour.js', 'ui.js'].map((f) => readFileSync(new URL('../kit/' + f, import.meta.url), 'utf8')).join('\n').replace(/<\/script/gi, '<\\/script');
 const fails = [], ok = (c, m, x) => { if (!c) fails.push(m + (x === undefined ? '' : ' ' + JSON.stringify(x))); };
 const BEFORE = `<div id=st style="position:absolute;inset:0;font-family:Sora,sans-serif;background:#10111d">
-<div id=card style="position:absolute;left:60px;top:200px;width:420px;height:262px;border-radius:32px;background:linear-gradient(180deg,#262839,#1a1b28);box-shadow:0 0 0 3px rgba(255,255,255,.2)">
+<div id=card style="position:absolute;left:60px;top:200px;width:420px;height:290px;border-radius:32px;background:linear-gradient(180deg,#262839,#1a1b28);box-shadow:0 0 0 3px rgba(255,255,255,.2)">
+ <div id=row style="position:absolute;left:30px;top:250px;font-size:20px;font-weight:500;color:#8a8aa0">Show my name</div>
  <div id=title style="position:absolute;left:30px;top:64px;font-size:22px;font-weight:800;color:#f4f2ee">Create account</div>
  <div id=lab style="position:absolute;left:36px;top:100px;font-size:19px;font-weight:700;color:#8a8aa0">Email address</div>
- <div id=field style="position:absolute;left:30px;top:126px;width:360px;height:62px;border-radius:16px;background:linear-gradient(180deg,#c3beb5,#b6b1a7)"><div style="position:absolute;left:4px;top:0;font-size:28px;line-height:62px;font-weight:700;color:#1a1b28">Sam</div></div>
- <div id=go style="position:absolute;left:90px;top:202px;width:240px;height:44px;border-radius:22px;background:#5a2a20;color:#f0603a;font-size:20px;font-weight:700;line-height:44px;text-align:center">Sign up</div>
+ <div id=field data-hero=1 style="position:absolute;left:30px;top:126px;width:360px;height:62px;border-radius:16px;background:linear-gradient(180deg,#c3beb5,#b6b1a7)"><div style="position:absolute;left:4px;top:0;font-size:28px;line-height:62px;font-weight:700;color:#1a1b28">Sam</div></div>
+ <div id=go style="position:absolute;left:90px;top:202px;width:240px;height:44px;border-radius:22px;background:#e8552f;color:#f0603a;font-size:20px;font-weight:700;line-height:44px;text-align:center">Sign up</div>
  <div id=meta style="position:absolute;left:30px;top:236px;font:500 16px 'DM Mono',monospace;color:#8a8aa0">Safari · iOS 27</div></div>
+<div id=over style="position:absolute;left:40px;top:440px;width:460px;height:60px;border-radius:16px;background:#22232f"></div>
+<div id=kb style="position:absolute;left:40px;top:300px;width:300px;height:60px"><b style=\"position:absolute;left:8px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:40px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:72px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:104px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:136px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:168px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:200px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:232px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b><b style=\"position:absolute;left:264px;top:10px;width:26px;height:30px;border-radius:6px;background:#2a2c3a\"></b></div>
 <div id=phone style="position:absolute;left:150px;top:500px;width:240px;height:440px;border-radius:42px;background:linear-gradient(160deg,#c9ccd6,#9aa0ad)">
  <div id=scr style="position:absolute;left:9px;top:9px;width:222px;height:422px;border-radius:34px;background:#eef0f4">
   <i style="position:absolute;left:20px;top:200px;width:170px;height:8px;border-radius:4px;background:#3456e6"></i><i style="position:absolute;left:20px;top:218px;width:150px;height:8px;border-radius:4px;background:#3456e6"></i><i style="position:absolute;left:20px;top:236px;width:160px;height:8px;border-radius:4px;background:#3456e6"></i>
@@ -40,7 +43,7 @@ const run = async (html) => { const p = await b.newPage({ viewport: { width: 540
   await p.waitForTimeout(300); const r = await p.evaluate(() => { const a = PU.audit(); return { a, pk: (window.PK_PROBLEMS || []).filter((x) => /^PU: /.test(x)), styles: document.querySelectorAll('#pu-style').length, links: document.querySelectorAll('link[data-pu=fonts]').length }; }); await p.close(); return r; };
 const before = await run(page(BEFORE, false)), after = await run(page(AFTER, true));
 const codes = (r) => r.a.problems.map((x) => x.split(' ')[1]);
-for (const c of ['FONTS', 'MONO', 'HEAVY', 'SMALL', 'ALIGN', 'EDGES', 'GAPS', 'INPUTS', 'RIM', 'BARS', 'WEIGHTS']) ok(codes(before).includes(c), 'BEFORE page does not trip ' + c, before.a.problems);
+for (const c of ['FONTS', 'MONO', 'HEAVY', 'SMALL', 'ALIGN', 'EDGES', 'GAPS', 'INPUTS', 'RIM', 'BARS', 'WEIGHTS', 'LOUD', 'BLANK', 'COVERED']) ok(codes(before).includes(c), 'BEFORE page does not trip ' + c, before.a.problems);
 ok(before.pk.length >= 5, 'PK_PROBLEMS does not carry the PU lines', before.pk);
 ok(after.a.problems.length === 0, 'AFTER page (kit classes + PU.stack) is not clean', after.a);
 ok(after.styles === 1 && after.links === 1, 'install twice added the style or font link twice', [after.styles, after.links]);
