@@ -57,6 +57,14 @@
    "ground": "#10111d",
    "date": "2026-12-20",
    "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "85-jumpbar.html",
+   "set": "web-ink-vermilion (PC.use set object, house look)",
+   "hero": "#f0603a",
+   "ground": "#10111d",
+   "date": "2026-12-21",
+   "house": "web-ink-vermilion"
   }
  ],
  "tech": [

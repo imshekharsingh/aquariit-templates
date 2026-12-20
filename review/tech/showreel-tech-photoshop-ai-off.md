@@ -113,6 +113,16 @@ CRITIC: READY
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hit offset +78 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+## Bar review (Mon 21 Dec post), craft-review thread, 2026-12-20
+Frames: /mnt/project-files/fullsize/showreel-tech-photoshop-ai-off/run50597826849. Side sheet: review/tech/showreel-tech-photoshop-ai-off.bar.jpg. UI CLEAN: FAIL (HEAVY: 3 of 5 hero UI texts at 700+).
+Gaps (fix, re-shoot full-size, ask for a new BAR line):
+1. Picture: the photo inside the laptop is a crude flat drawing (blocky buildings, pixelated blue band for the erased wire, cartoon bus). Skydive and Ref 49 show crisp UI and a real-looking image. Use a free real photo (CC0/PD, licence noted) or a layered gradient-lit scene; the erased wire shows as a soft content-aware patch, not a pixel band.
+2. Start: at 0.5 s a stranger can't tell what was erased or that the sky was AI-painted. Frame 0 = before/after on the same photo (wire visible -> wire gone, a small "AI" sparkle tag on the painted area), hook names the consequence.
+3. Finish: the "Source: Adobe, 16 Dec" pill hangs off the card's bottom edge (t009): inside the card, on the left edge.
+4. End: the grey-out list is long and low contrast, "still works" marks small and grey, bottom ~20 % empty. One keep frame: 3 rows max, off = dimmed, on = full white with a clear check, fill the frame.
+5. Hook and hero UI at 800/700: PU scale (title 700 max, body 500), until UI CLEAN passes.
+- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture N, hierarchy Y, finish N, start N, end N; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; flat drawn photo, unreadable 0.5 s, source pill off the card, weak end list, heavy type (UI CLEAN FAIL)
+
 PREFLIGHT-ALL: PASS 28a168a1 (showreel-tech-photoshop-ai-off, 96 s)
 
 Bar rework (builder, 20 Dec ~15:50 IST, client chose "Rework now" past the cap after BAR: BELOW): lit layered photo (twilight sky, three skyline layers with lit windows, catenary, wet street, tram with gradients, headlight and reflection); the painted area is a soft sky patch with a brush texture and an "AI-painted" tag from frame 0 (before/after in one frame: wire on the right, painted patch on the left); Preferences card holds the source pill inside its left edge; end card = 3 rows (Generative Fill / Generative Remove dimmed, Select Subject white with a lime check), one teacher mark "finds: still on"; hook/end/card type at 600-700 (UI CLEAN PASS); laptop reflection removed (render speed). LOCAL DRAFT PASS 28a168a1.
