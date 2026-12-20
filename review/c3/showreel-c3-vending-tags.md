@@ -5,7 +5,7 @@ The reel card (studio-handover skill):
 IDEA: you pressed B2 on a snack machine and the wrong snack dropped; the B2 tag hangs 40 px under its own row of bags and 8 px above the cans, so you read it as the can. Turns out your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.
 CLIENT'S WORDS: none yet on this reel. Standing: house look = no wait for a pick (18 Dec); street-level real world for Turns Out (18 Dec 23:45 IST); no drawn hands; motion floor (19 Dec 22:45 IST); $20 per reel.
 STEP: draft build (board v2.1 16/20 after 3 critic rounds).
-NEXT: finish render PASS (run 50591117096), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
+NEXT: Ref 49 finish render PASS (run 50598167960), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: equal gaps above and below the tag (board v1: closeness then picks nothing, critic round 1); the "?" over the can (the can's teal glow says what you wanted from 0.0); the end line on the plinth (bottom 18 % unsafe; now in the hook band).
 
 ## SCOUT
@@ -45,7 +45,7 @@ LOCAL DRAFT: PASS 58c179a5 voice dc62b48fca88 (showreel-c3-vending-tags; preflig
 10. Facts: PASS: NN/g "Proximity Principle in Visual Design" (Aurora Harley, 2020), read 20 Dec 2026
 11. Post data: PASS: captions.json showreel-c3-vending-tags, channel c3, postOn 2026-12-21 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render #1 (run 50591117096, 21.15 s, 1080x1920, parts=3, finish=yes, local draft PASS 3ecefbad, studio call under the 20 Dec handover, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 49 words 2.53 w/s (pauses 0.70, 0.80, 1.02, 1.04, 1.12, 1.00); OQA LOUD, EDGES, VIBRANCY, POP PASS; OUTPUT QA: PASS; LAB still share 0.14, longest still 1.5 s; keywords in captions.json.
+13. After the render: PASS: finish render #2 after the Ref 49 rework (run 50598167960, 17.65 s, 1080x1920, parts=3, finish=yes, local draft PASS 58c179a5, studio call under the 20 Dec handover): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 36 words 2.40 w/s (pauses 0.76, 0.82, 0.92, 1.00, 1.42 payoff); OUTPUT QA: PASS; LAB still share 0.10, longest still 0.9 s. Replaces finish render #1 (run 50591117096, the 21.15 s cut).
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one machine, the rails change in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something moves every 0.5 s (sheen, ticks, pen, drops, passing shadows)
 16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.1, 0 declared transitions); one world, still camera with one push; the hero (the B2 tag) stays in its spot
