@@ -1781,7 +1781,7 @@ async function trialApi(request, env, p) {
       WHERE t.day >= ?1 ORDER BY t.day DESC`).bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
     catch { rows = (await db.prepare('SELECT * FROM ig_trial WHERE day >= ?1 ORDER BY day DESC').bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
     return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
-      history: plan.history || [], rows: rows.map(trialRow) });
+      history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow) });   // share: trials the studio says won (client 20 Dec 2026)
   }
   if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
   let b = null; try { b = await request.json(); } catch { /* handled below */ }

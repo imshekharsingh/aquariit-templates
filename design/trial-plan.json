@@ -84,5 +84,7 @@
       }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = 5 one-variable experiments (this ladder) + 2 reposts of past winners (Sat and Wed; 10k+ kept masters first, then 2,000+ reach), each repost with a fresh first line. The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel. Posted by the client at 20:00 IST after the main reels."
-  }
+  },
+  "shareNote": "Client 20 Dec 2026: the app shows each trial's Instagram settings as one marker line: 'Trial ON · Auto-share OFF' (auto-share off keeps each test clean). When the studio decides a posted trial won (24 h / 72 h numbers vs our usual reels), add {day, reel, why} here: the app then shows 'Share to followers' on that trial (Instagram: the reel's Insights > Share to followers). Set done: true once it shows on the grid.",
+  "share": []
 }
