@@ -1,0 +1,157 @@
+{
+ "name": "showreel-84-growbox",
+ "seek": "scripts/explainer/84-growbox.html",
+ "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot, still camera with one push-in for the turn. A phone review page with a paper text box two lines tall: typed lines slide up out of sight; an x-ray shows the hidden lines above the box and a bracket marks its fixed size; a code card rises from the keyboard's slot, content flies into the box's edge and the box grows, the lost lines drop back in; keep frame: before height dashed, after bracket 'fits', the code line.",
+ "dur": 24.0,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You're typing a long review, and the box stays two lines tall. Each new line pushes the last one out of sight. The box has a fixed size, so it never grows. One line fixes it: field sizing, content. Now the box grows with you, and nothing hides.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   5.6,
+   10.4,
+   14.9,
+   18.6
+  ],
+  "speeds": [
+   0.88,
+   0.86,
+   0.86,
+   0.86,
+   0.88
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    200,
+    480,
+    650
+   ],
+   "subject": [
+    60,
+    200,
+    480,
+    650
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "sight"
+   },
+   "after": {
+    "say": "hides"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   60,
+   200,
+   480,
+   650
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Text box hides what you typed on your phone? ✍️ The review box stays two lines tall, so every new line pushes the one before out of sight.\n\nOne CSS line fixes it: textarea { field-sizing: content; } The box now grows with your words. Add a max-height so a very long message scrolls instead of filling the page.\n\nWorks in Chrome, Safari and Firefox now. Source: MDN, field-sizing.\n\nEver lost track of a long message in a tiny box? Yes or no 👇",
+ "keywords": [
+  "text box too small on phone",
+  "textarea auto grow",
+  "field-sizing content",
+  "textarea grow with text CSS",
+  "auto resize textarea",
+  "CSS tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/field-sizing",
+   "note": "MDN field-sizing (read 20 Dec 2026 from the mdn/content source): content lets text inputs shrinkwrap and grow as more text is entered; fixed is the default; a textarea that cannot grow wider grows in height, then scrolls at a height limit; min/max sizes work alongside"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/field-sizing.json",
+   "note": "browser-compat-data (read 20 Dec 2026): Chrome 123, Edge 123, Firefox 152, Safari 26.2 (iOS mirror); standard track, not experimental"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25
+}
