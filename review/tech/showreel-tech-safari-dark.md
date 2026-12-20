@@ -39,7 +39,7 @@ DRAFT #3 (20 Dec 2026 10:39 IST): Good (client in thread: "Gave it good, it's no
 10. Facts: PASS: WebKit "Introducing Adaptive Dark Mode" (webkit.org/blog/18541); Apple Newsroom 14 Dec 2026 (iOS 27.3)
 11. Post data: PASS: captions.json showreel-tech-safari-dark, channel tech, postOn 2026-12-20 14:00, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 50585344047, 20 Dec 2026, issue #4147, 23.8 s, 1080x1920, draft #3): SOUND GATE ok -14.0 LUFS, true peak -2.7 dBTP; SOUND DETAIL 10 element sounds, density ok; OUTPUT QA: PASS
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 94% (median step 1.1, 0 declared transitions)

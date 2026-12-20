@@ -1,0 +1,156 @@
+{
+ "reel": "showreel-c3-vending-tags",
+ "ch": "web",
+ "tag": "run50589902230",
+ "kind": "video",
+ "src": "showreel-c3-vending-tags.mp4",
+ "src_sha": "ddab5725b5f7866989dafbfbfe267f4f1ab866b6af4800504fa62728f4bec002",
+ "dur": 21.15,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-vending-tags/run50589902230",
+ "sheet": "review/c3/showreel-c3-vending-tags.fullsize-run50589902230.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T06:20:11.196Z",
+ "notes": {
+  "feel": "fault reads in 1 s (ringed tag right over the cans, bag falling); rails slide on 'up', new tag draws on, B2 then C2 drop; keep frame with both snacks in the tray",
+  "clutter": "one machine, keypad, one caption at a time; end line on the empty glass top",
+  "colour": "house look mist-vermilion: ink machine, vermilion bags, teal cans and fix, white rails",
+  "side": "the B2 bag falls in front of the C2 can for ~0.3 s at 15.7 s (reads as falling); hook is one line at 32 css"
+ },
+ "verdict": "send",
+ "from_run": 50589902230,
+ "spend": "~$13 of $20",
+ "noted": "2026-12-20T06:20:19.866Z"
+}

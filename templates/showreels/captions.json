@@ -6692,7 +6692,7 @@
   "channel": "tech",
   "postOn": "2026-12-20",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Dark mode on, but websites still blinding white? Safari in iOS 27.3 can darken them. 🌙\n\nWhen a site never made a dark version, Safari's new Adaptive Dark Mode can adapt it for you: light backgrounds turn dark, colours keep their hue, text gets lighter so it stays readable, and most photos are left as they are. Simple black-and-white logos flip too.\n\nTo try it, set your iPhone to Dark, open a bright page, and tap Try when Safari offers it. Sites with their own dark theme are left alone.\n\nDark mode or light mode? One word.\n\nSources: WebKit, \"Introducing Adaptive Dark Mode\"; Apple Newsroom, iOS 27.3 (14 Dec 2026).",
   "about": "Safari's Adaptive Dark Mode (iOS 27.3, Dec 2026) darkens bright web pages that have no dark theme: it inverts luminosity while keeping hue, aims for readable text contrast, leaves most photos unchanged and flips simple black-and-white logos; you turn it on with Try.",
@@ -6729,10 +6729,10 @@
    "showreel-tech-airplane-lock (phone + layers grammar)"
   ],
   "style": {
-   "lengthS": null,
-   "wordsPerS": null,
-   "shotChanges": null,
-   "hookType": "statement",
+   "lengthS": 23.8,
+   "wordsPerS": 2.35,
+   "shotChanges": 0,
+   "hookType": "claim",
    "look": "dark",
    "hero": "an iPhone whose white page lifts into 4 layers",
    "firstSecondTension": "yes",
@@ -6878,6 +6878,106 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  }
+ },
+ "showreel-tech-photoshop-ai-off": {
+  "channel": "tech",
+  "postOn": "2026-12-21",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Photoshop and Lightroom can now switch generative AI off. What stops, and what keeps working. 🖼️\n\nSince 16 Dec (Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1), one box in Preferences, \"Enable generative AI features\", turns off the tools that paint new pixels: Generative Fill, Generative Expand, Generative Remove. Tools that only find what's already in your photo, like Select Subject and Masking, keep working. Edits you already made stay as they are, and Illustrator and InDesign get the same switch in January.\n\nAI on or off? One word 👇\n\nSource: Adobe blog, 16 Dec 2026.",
+  "about": "Adobe added a switch (16 Dec 2026) in Photoshop 28.1 and Lightroom that turns off generative AI features (Generative Fill, Expand, Remove) while non-generative AI tools such as Select Subject and Masking keep working.",
+  "concept": "our laptop and photo editor: a brush removes a power wire and the gap is painted with new sky (a cobalt pixel grid); the painted strip lifts out (painted, not erased); a contest card wants real pixels; the Preferences switch is unticked and the generative rows grey; Select Subject traces the tram in lime; keep frame: made vs found.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "You erased it.",
+    "AI painted sky."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#photoshop",
+   "#lightroom",
+   "#generativeai",
+   "#photoediting",
+   "#technews"
+  ],
+  "keywords": [
+   "photoshop turn off generative ai",
+   "lightroom disable generative ai",
+   "photoshop 28.1 new features",
+   "enable generative ai features setting",
+   "generative fill off",
+   "select subject ai",
+   "adobe ai off switch"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "laptop",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "19 Dec design study: uses, not news"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "a laptop photo editor whose painted sky strip lifts out",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
+ "showreel-c3-vending-tags": {
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-21",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nSend this to the friend who always blames the machine. Ever got the wrong snack from one? One word: yes or no 👇",
+  "about": "You pressed B2 on a snack machine and the wrong snack dropped: the B2 tag hung 40 px under its own row and 8 px above the cans, so you read it as the can. Your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.",
+  "concept": "Eye level at a snack machine: the wrong red bag mid-fall from B2, the display reads B2, a pencil ring round the B2 tag that hangs right over the cans, the can you wanted glowing teal; measure ticks 40 / 8; a pen pairs the tag with the can; on 'up' the rails slide up tight under their rows and the new B2 tag is drawn on; B2 drops a bag, C2 the can; the end line sits over the machine, both snacks in the tray",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "You pressed B2.",
+    "Wrong snack."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#everydaydesign",
+   "#vendingmachine",
+   "#designprinciples",
+   "#uxdesign",
+   "#turnsout"
+  ],
+  "keywords": [
+   "vending machine labels",
+   "wrong snack vending machine",
+   "proximity principle",
+   "label placement design",
+   "everyday design flaws",
+   "gestalt proximity"
+  ],
+  "palette": "black",
+  "refs": [
+   "house look c3-mist-vermilion (picked 19 Dec)"
+  ],
+  "style": {
+   "hookType": "claim",
+   "lengthS": 21.15,
+   "wordsPerS": 2.0,
+   "shotChanges": 0,
+   "look": "light",
+   "hero": "a snack machine's B2 tag rail between a row of bags and a row of cans",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
   }
  }
 }
