@@ -52,21 +52,24 @@ SCOUT: DONE 20 Dec
 SCRIPT: TIMED 20 Dec 41 words, 15.47 s, 2.65 w/s (voice pack b0809b7b0a4e, voice-only run 50609204870, af_heart speed .88/.85: voice.at 0.3 / 3.85 / 7.35 / 10.45 / 13.65; heard 0.33-15.80 s; pauses 0.8-1.5 s)
 SCRIPT: You tapped Reviews, and the title hid under the bar. / So you scroll back up, every single time. / One line fixes it: scroll padding top. / Now every jump lands just below the bar. / Scroll padding equals the bar's height.
 
-LOCAL DRAFT: PASS 0dbf43b2 voice 67f746dc6044 (showreel-85-jumpbar; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T10:22Z, 158 s)
-UI CLEAN: PASS (showreel-85-jumpbar; 2026-12-20T10:21Z)
+LOCAL DRAFT: PASS 40fa9b74 voice 67f746dc6044 (showreel-85-jumpbar; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T10:48Z, 175 s)
+UI CLEAN: PASS (showreel-85-jumpbar; 2026-12-20T10:47Z)
 
 STILLS CHECK: APPROVED (trial experiment 2 thread, 20 Dec): stills sheet 0-16.5 s opened at 540x960 and 1080 crops: hook clear of the page, x-ray shows the hidden title in its dashed box, 64px chip inside the bar, code on three lines docked on the page, the fixed jump lands the title below the bar inside the mint band, both marks inside the frame
 PREMIUM: animation 7/10, cleanliness 8/10, premium 7/10 (builder's own check: K12 page passes UI CLEAN, one vermilion button, mint only on the fix)
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 98 px at 1080 wide, 2.5x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.24
-- LAB ticks: 0.28 high-band ticks a second against 6.76 picture actions a second; 25 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 88 px at 1080 wide, 2.2x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.19
+- LAB ticks: 0.28 high-band ticks a second against 6.87 picture actions a second; 23 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.0 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 50 %))
-- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 25 % of actions have a hit, 0.28 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 23 % of actions have a hit, 0.28 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## DRAFT #1 (cloud Draft run 50613352371, DRAFT: PASS 0dbf43b2, N14 PASS -2 ms): builder's full-size look = FIX (not sent anywhere)
+- picture: the page was text rows only -> customer photo thumbnails on every review (house palette); half-cut row above Add to bag -> a taller, smoother fade; hook tight on the card -> card 12 px lower. LOCAL DRAFT PASS 40fa9b74.
