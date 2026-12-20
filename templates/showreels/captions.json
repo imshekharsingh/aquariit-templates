@@ -6916,7 +6916,7 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a paper text box on a phone review page: two lines tall, typed lines slide out of sight; then it grows with the text and the lost lines drop back",
+   "hero": "a dark review text box on a phone page: two lines tall, a counter shows lines hidden as typed lines slide out of sight; then it grows with the text and the lost lines drop back",
    "hookType": "contrast",
    "lengthS": 21.3,
    "look": "dark",
