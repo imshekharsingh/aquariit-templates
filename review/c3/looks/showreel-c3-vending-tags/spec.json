@@ -1,0 +1,82 @@
+{
+ "reel": "showreel-c3-vending-tags",
+ "ch": "c3",
+ "pick": "A",
+ "moments": [
+  "the rails slide up under their own rows",
+  "the new B2 tag is drawn",
+  "B2 drops the right bag"
+ ],
+ "options": [
+  {
+   "id": "A",
+   "line": "Current look: mist wall, ink machine, vermilion bags, teal cans",
+   "safe": true,
+   "img": "poster-A.jpg",
+   "video": "sample-A.mp4",
+   "palette": [
+    {
+     "role": "ground",
+     "hex": "#e6eded"
+    },
+    {
+     "role": "hero",
+     "hex": "#ef5a32"
+    },
+    {
+     "role": "surface",
+     "hex": "#ffffff"
+    },
+    {
+     "role": "accent",
+     "hex": "#16806f"
+    },
+    {
+     "role": "text",
+     "hex": "#15191c"
+    },
+    {
+     "role": "rim",
+     "hex": "#ffffff"
+    }
+   ],
+   "why": "The Turns Out house look you picked on 19 Dec; clean contrast on a light wall; the build goes on in it.",
+   "from": "Colour study 19 Dec, C (Ref 43 / 39 light, Turns Out daylight winner); rules design/colour-study-2026-12-19.md"
+  },
+  {
+   "id": "B",
+   "line": "Linen and cobalt: warm linen wall, cobalt fix colour",
+   "safe": false,
+   "img": "poster-B.jpg",
+   "video": "sample-B.mp4",
+   "palette": [
+    {
+     "role": "ground",
+     "hex": "#e9e3da"
+    },
+    {
+     "role": "hero",
+     "hex": "#2b55ff"
+    },
+    {
+     "role": "surface",
+     "hex": "#fbf8f3"
+    },
+    {
+     "role": "accent",
+     "hex": "#1f9d6b"
+    },
+    {
+     "role": "text",
+     "hex": "#1b1a19"
+    },
+    {
+     "role": "rim",
+     "hex": "#ffffff"
+    }
+   ],
+   "why": "The one Turns Out candidate from the 19 Dec colour study: a warmer wall, the fix in cobalt instead of teal.",
+   "from": "Colour study 19 Dec"
+  }
+ ]
+}

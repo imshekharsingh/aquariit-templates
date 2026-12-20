@@ -1,0 +1,53 @@
+{
+ "reel": "showreel-c3-vending-tags",
+ "ch": "c3",
+ "tag": "b1-A",
+ "kind": "video",
+ "src": "sample-A.mp4",
+ "src_sha": "747b060ccc382f74bdc2b4e079a9aa49f386a40e3879848bec538b8b421283c8",
+ "dur": 5,
+ "dir": "/mnt/project-files/fullsize/showreel-c3-vending-tags/b1-A",
+ "sheet": "review/c3/showreel-c3-vending-tags.fullsize-b1-A.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T05:49:34.765Z",
+ "notes": {
+  "feel": "the rails slide up and lock, the new B2 tag draws on, B2 drops the right bag: reads at phone size",
+  "clutter": "one machine, 3 rows, keypad; caption pill over the dark lower body, clear of the tray",
+  "colour": "house look mist-vermilion: ink machine on a mist wall, vermilion bags, teal cans",
+  "side": "the B2 slot refill fades in see-through for ~0.3 s at 4 s (to fix in the build: refill solid from behind)"
+ },
+ "verdict": "send",
+ "noted": "2026-12-20T05:49:50.511Z",
+ "spend": "~$6 of $20"
+}

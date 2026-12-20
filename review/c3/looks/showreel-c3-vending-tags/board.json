@@ -1,0 +1,13 @@
+{
+ "reel": "showreel-c3-vending-tags",
+ "ch": "c3",
+ "page": "scripts/explainer/c3-vending-tags.html",
+ "at": 10.6,
+ "dur": 5,
+ "pick": "A",
+ "moments": ["the rails slide up under their own rows", "the new B2 tag is drawn", "B2 drops the right bag"],
+ "options": [
+  { "id": "A", "look": "c3-mist-vermilion", "line": "Current look: mist wall, ink machine, vermilion bags, teal cans", "why": "The Turns Out house look you picked on 19 Dec; clean contrast on a light wall; the build goes on in it." },
+  { "id": "B", "look": "candidate:cs-linen-cobalt", "line": "Linen and cobalt: warm linen wall, cobalt fix colour", "why": "The one Turns Out candidate from the 19 Dec colour study: a warmer wall, the fix in cobalt instead of teal.", "from": "Colour study 19 Dec" }
+ ]
+}
