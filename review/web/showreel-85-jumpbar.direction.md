@@ -1,0 +1,22 @@
+# Direction card: showreel-85-jumpbar
+GO: builder, trial experiment 2 thread, 2026-12-20 (coordinator brief 15:06 IST; Mon 21 Dec web trial slot was empty); house look web-ink-vermilion (core 9: no look wait); posting-plan 1: studio decides
+Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
+"N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
+
+1. Hook: frame 0 finished and mid-fault: a phone shop page mid-jump with the touch dot on "Reviews" in the sticky tab bar; by 0.45 s the page lands with the Reviews title under the bar; hook "You tapped Reviews. It hid under the bar." (38 css, "under the bar." vermilion) on at 0.0, a STATEMENT in the viewer's words (the experiment's one variable). | Why: the broken result named in their words with no question (trial experiment 2)
+2. Pacing curve: jump 0-0.6 s, re-tap lands under the bar again 1.45-2.0 s, GRASP 1 the bar lifts to show the hidden title on "under" (~2.6-4.0 s), scroll back up on "back", tap Sizes and it hides again on "every", scroll back on "time", breath, code card drops (S3), 64px flies onto the bar on "padding top", GRASP 2 the mint band drawn under the bar, the tap on "every" lands Reviews just below the bar, GRASP 3 the title lit mint on "below", keep frame with marks and the formula. | Why: fast, slow, fast; slowest beat on the fix (core 5)
+3. Camera: still at 1.0; the page floats 2 px (idle life); no push. | Why: Ref 49 in-place fix: all motion inside the one object (posting-plan 7)
+4. Light and mood: house look web-ink-vermilion: ink ground with its lifted pool, tinted neutral page card, opaque sticky bar a step lighter, vermilion only on the hook words, the x-ray's dashed box and "time"; mint only on 64px, the bracket, the padding band, the landed title. | Why: one hero hue, signal only for the fix (colour study C1-C7)
+5. Type motion: hook static from frame 0, gone by ~3.4 s, then the fixed top title "Fix: the jump that hides the title"; caption pill word by word at y 83 %, keys vermilion (time) and mint (top, below); code types line by line; the formula line replaces the captions after the last word. | Why: key words land on their hits
+6. Transitions: the page scrolls under the bar (eased jumps with a small settle), the bar slides up and back for the x-ray, the tab indicator slides between tabs, the code card drops under the page, 64px flies onto the bar's chip, the pen draws the padding band, the page jumps into place. | Why: every change grows out of the last owner, no cuts or fades
+7. Sound moments: tick + swish on every tap, thud as each jump lands, shimmer on the x-ray, tick on the bracket, swish on each scroll back, kit tick + pop on the token, snap as 64px lands, pop as the fixed jump lands, resolve in the end hold; score tense -> lift (turn) -> resolve (fixed jump). | Why: hits on picture events (core 11)
+8. Rewatch moment: the fixed jump stopping exactly at the mint band's edge with the title in view (~10.1-11.6 s). | Why: satisfying, the fix seen working on the same tap
+9. Payoff: "Now every jump lands just below the bar. Scroll padding equals the bar's height." the title sits below the bar, two teacher marks "bar: 64px" and "padding: 64px", the formula line. | Why: the title from the hook is back in view, and the rule is one repeatable line
+
+Kit PL: ground (PL.ground under the page), type scale (hook 38 css), word captions (PL.captions y .83); not card: the page is its own hero card (K12 pu-card); not arrival ring: the code card drops with PV.drop
+Kit SC: none: one page; no recipe fits scroll jumps better than the hand-timed path
+Kit PB: open @0 (tapped); no planner beats: every move is hand-timed on the voice
+Kit cast: style glide; holds: x-ray (bar up, dashed box), fixed title under the band; text fit: every row fits 400 css
+Ref patterns: RS-49-1 in-place fix on the same page; RS-49-4 teacher marks on the held page; RS-49-5 formula ending; RS-49-6 fixed top title from ~3.6 s; design-study 20 Dec "Keep frame"
+Pack: none: report-only; the house look and core carry the reel
+STILLS CHECK: APPROVED (trial experiment 2 thread, 20 Dec): stills sheet 0-16.5 s opened at 540x960 and 1080 crops: hook clear of the page, x-ray shows the hidden title in its dashed box, 64px chip inside the bar, code on three lines docked on the page, the fixed jump lands the title below the bar inside the mint band, both marks inside the frame

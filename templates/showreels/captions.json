@@ -7025,5 +7025,51 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-85-jumpbar": {
+  "channel": "web",
+  "postOn": "2026-12-21",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "You tap a link on a shop page and the title lands under the sticky bar. 😤 So you scroll back up, every time.\n\nOne CSS line fixes it: html { scroll-padding-top: 64px; } Use your bar's real height. Every jump to a section now stops just below the bar.\n\nWorks in every modern browser. Source: MDN, scroll-padding-top.\n\nDoes your favourite shop do this? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone shop page with a sticky tab bar, tapping a section link scrolls the section's title to the very top of the viewport, under the bar; html { scroll-padding-top: <bar height>; } makes every jump stop below the bar (MDN scroll-padding-top: excludes regions of the scrollport obscured by fixed-positioned toolbars). TRIAL experiment 2 (hook as a statement in the viewer's words) for Mon 21 Dec, posted by the client as an Instagram Trial after the main reels.",
+  "concept": "In-place fix (Ref 49), house look web-ink-vermilion, ~17 s: one phone shop page; tap Reviews, the title lands under the sticky bar, tap again, same; the bar lifts to show it; scroll back up, tap Sizes, hidden again; 64px flies onto the bar, a mint padding band is drawn under it, the next tap lands Reviews just below the bar; teacher marks + formula line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You tapped Reviews.",
+    "It hid under the bar."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign"
+  ],
+  "keywords": [
+   "sticky header covers heading",
+   "anchor link hidden under header",
+   "scroll-padding-top",
+   "fixed header anchor offset CSS",
+   "jump link scrolls too far",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone shop page with a sticky tab bar: the Reviews title lands under the bar; after scroll-padding-top the jump stops just below it",
+   "hookType": "statement",
+   "lengthS": 16.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }
