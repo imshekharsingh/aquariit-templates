@@ -7,7 +7,8 @@
   "repeatAfterDays": 45,
   "kinds": {
     "winner": "A past reel that did well, reposted to strangers with a fresh first line",
-    "hook": "A recent reel with a different opening line, to learn which first words pull strangers in"
+    "hook": "A recent reel with a different opening line, to learn which first words pull strangers in",
+    "experiment": "A NEW web reel that changes ONE thing from our usual mould, read against our recent reels at 24 h / 72 h"
   },
   "queue": [
     {
@@ -23,41 +24,6 @@
       "kind": "winner",
       "first_line": "Dark mode on, tap a link, and the screen flashes white. Why? 🌙",
       "why": "From the 19 Dec ranking (trial-daily.yml list): #4, 5,600 views"
-    },
-    {
-      "day": "2026-12-21",
-      "reel": "showreel-35-list",
-      "kind": "winner",
-      "first_line": "Delete one message and every row below snaps up. There's a fix. 🗑️",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #5, 3,869 views"
-    },
-    {
-      "day": "2026-12-22",
-      "reel": "showreel-26-longname",
-      "kind": "winner",
-      "first_line": "One long name pushes the button right out of the card. 💳",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #6, 3,802 views"
-    },
-    {
-      "day": "2026-12-23",
-      "reel": "showreel-46-tabwiggle",
-      "kind": "winner",
-      "first_line": "Tap a tab, it turns bold, and every tab beside it jumps sideways. 👆",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #7, 3,687 views"
-    },
-    {
-      "day": "2026-12-24",
-      "reel": "showreel-23-sideways",
-      "kind": "winner",
-      "first_line": "One long link, and your whole page drags sideways on a phone. 📱",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #8, 3,545 views"
-    },
-    {
-      "day": "2026-12-25",
-      "reel": "showreel-15-transform",
-      "kind": "winner",
-      "first_line": "Your animation stutters on a phone. It's the property you animate. 🐢",
-      "why": "From the 19 Dec ranking (trial-daily.yml list): #9, 3,502 views"
     }
   ],
   "history": [
@@ -72,5 +38,40 @@
   ],
   "unavailable": {
     "showreel-14-stagger": "19 Dec: Instagram gives no video file for it (likely its music), and our copy expired, so it cannot be posted again"
+  },
+  "experiments": {
+    "note": "Client 20 Dec 08:16 IST: 'use web trial reels to upload as new experiments so that we learn what works best for us, not just pick up the old reels'. Reposts stop after 20 Dec. Each trial = new topic, house look, one draft, cap ~$8, one variable changed; the client posts it himself as a Trial. Read 24 h / 72 h reach, skip 3 s, hold, shares into design/grade-ledger.md; a winning change goes to design/core-proposals.md for the Monday audit. Start waits on the client's yes (card 20 Dec: full week vs 3-day test).",
+    "ladder": [
+      {
+        "n": 1,
+        "variable": "length",
+        "test": "12-14 s instead of ~20 s"
+      },
+      {
+        "n": 2,
+        "variable": "hook",
+        "test": "opening line as a statement in the viewer's words, not a question"
+      },
+      {
+        "n": 3,
+        "variable": "look",
+        "test": "plain real-phone screen, no designed world"
+      },
+      {
+        "n": 4,
+        "variable": "topic type",
+        "test": "a feature you didn't know, not a fault"
+      },
+      {
+        "n": 5,
+        "variable": "voice",
+        "test": "no voice: on-screen text + sound only"
+      },
+      {
+        "n": 6,
+        "variable": "opening",
+        "test": "fixed result first, then rewind to the fault"
+      }
+    ]
   }
 }
