@@ -73,3 +73,13 @@ PREMIUM: animation 7/10, cleanliness 8/10, premium 7/10 (builder's own check: K1
 
 ## DRAFT #1 (cloud Draft run 50613352371, DRAFT: PASS 0dbf43b2, N14 PASS -2 ms): builder's full-size look = FIX (not sent anywhere)
 - picture: the page was text rows only -> customer photo thumbnails on every review (house palette); half-cut row above Add to bag -> a taller, smoother fade; hook tight on the card -> card 12 px lower. LOCAL DRAFT PASS 40fa9b74.
+
+## Bar review (Draft #2, run 50615722029), craft-review thread, 2026-12-20
+Strong: the start reads in one glance (statement hook, the list already jumped, title gone), one big card, real store content, clean code card, the end formula with two quiet marks. UI CLEAN PASS.
+Gaps (quick, no story change):
+1. Hierarchy: "Add to bag · €59" is a full vermilion button for the whole reel, the hottest shape on screen while the subject is the bar and the hidden title (the 84 "loud side button" fault, F16). Make it quiet (graphite fill or outline, white text); the vermilion belongs to the hook word and the fault only.
+2. Finish, about 3.5-5 s: the revealed "Reviews" heading is drawn on top of the tab labels ("Reviews" over "Sizes"), so two lines of text overlap and it reads as a glitch. Show it as a designed reveal: fade the bar to ~40 % (x-ray) or dim the tab labels while the dashed outline shows the heading beneath; never two full-strength texts on each other.
+3. Finish: the bottom review row is sliced by the button (stars and a half thumbnail peeking under "Add to bag" in every frame). Add a soft fade at the list's bottom edge above the button, or end the list on a whole row.
+4. Optional: the small "Fix: the jump that hides the title" label above the card is meta text at label size; drop it or make it the caption line.
+Phone-size pass (critic note, posting-plan 3): topic and opening clear by 0.5 s, nothing else broken at 360 px, send line "Scroll padding = the bar's height." lands on the keep frame. After 1-3 it is ready to render.
+- BAR: BELOW vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy N, finish N, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg; loud vermilion "Add to bag" all reel, heading drawn over the tab labels at 3.5-5 s, bottom row sliced by the button
