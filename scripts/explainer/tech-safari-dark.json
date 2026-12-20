@@ -2,7 +2,7 @@
   "name": "showreel-tech-safari-dark",
   "seek": "scripts/explainer/tech-safari-dark.html",
   "style": "Tech news in the layers format (L4): an iPhone in dark mode opens a white page that glares in a dark room; the site has no dark version; Safari (iOS 27.3) offers Try; the page lifts out of the glass into its 4 sheets (background, colours, text, images) and Safari's pass crosses each: white goes dark, the red keeps its hue, text gets lighter, the photo stays, the black logo flips; the sheets fold home. One still camera, one hero spot; house look tech-graphite-cobalt (client pick 19 Dec).",
-  "dur": 24.0,
+  "dur": 23.8,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -94,13 +94,13 @@
     "flicker_ok": [
       [
         0.0,
-        0.6,
-        "declared: the hook's last line settles (scale), the glare is the page's own light"
+        0.7,
+        "declared: the hook's last line settles, the phone settles from the tap that opened the link"
       ],
       [
         2.4,
-        3.0,
-        "declared: the photo finishes loading and pops in brighter, the glare pulses once"
+        3.9,
+        "declared: the photo pops in, the phone flinches back from the glare on \"blasts\" and the glare flares"
       ],
       [
         5.1,
@@ -129,7 +129,7 @@
       ],
       [
         20.7,
-        24.0,
+        23.8,
         "declared: the end line and source pill rise, the dark page settles home, the moon glows"
       ]
     ]
