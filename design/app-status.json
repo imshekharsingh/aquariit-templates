@@ -3,6 +3,14 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "colour-cards-again",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-20",
+   "title": "Colour pick cards kept showing after the pick",
+   "note": "The app reopens on the last page you looked at. Yesterday's colour boards were opened from their notifications, so the app kept opening on them, with all the colour cards, even though the picks were saved. Now a colour board that is already decided never shows its cards: the app goes straight to Today with one line saying the colour is picked. A release check fails if a decided colour board shows cards or pick buttons, including when the app reopens on that page."
+  },
+  {
    "id": "verdict-missed",
    "sev": "critical",
    "state": "fixed",
