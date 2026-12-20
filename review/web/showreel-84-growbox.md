@@ -40,7 +40,7 @@ SCOUT: DONE 20 Dec
 10. Facts: PASS: MDN field-sizing + browser-compat-data (read 20 Dec 2026)
 11. Post data: PASS: captions.json showreel-84-growbox, channel web, postOn 2026-12-21 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 50627762517 (finish=yes, parts=3), Output QA success, OWNERCHECK N7/N14 PASS (N5 WARN), R2 v/showreel-84-growbox.mp4 (10.6 MB), 22 full-size frames noted send (review/web/showreel-84-growbox.fullsize-run50627762517.json), same picture as CRITIC READY draft #4
 14. Cuts: PASS: AUTO FLOW: cuts 0; one push-in for the turn and back
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 0.8, 0 declared transitions); one page, one box, one camera from 0 to 20.9 s; the keyboard hands its slot to the code card
