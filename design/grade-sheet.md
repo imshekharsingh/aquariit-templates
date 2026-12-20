@@ -18,6 +18,18 @@ most (CRITIC: NOT READY) and the draft cannot be graded 40+; scripts/draft-grade
 eye test: before scoring MOTION, watch 5 s of Ref 42 at full speed, then the draft. If the draft feels slower or emptier, M1 is N. A still, clean
 reel is NOT a premium reel: clean finish never makes up for missing motion. Proofs: the 3-5 s proof is held to the same floor (the lab on the clip).
 
+## UI finish floor (client, 20 Dec 2026: the hero's UI "feels like an unformatted document piece ... I didn't choose the fonts, I didn't choose the
+alignment"; and "if something is improved, it should be working on those lines")
+Before LOOK is scored, read the draft's UI CLEAN line (scripts/draft-local.mjs runs scripts/qa/ui-clean.mjs: one UI face, 500-700 weights, at most 5
+sizes, nothing under 36 px, real inputs with a border and padding, a step off their card, buttons on the form's left edge and width, gaps on the 8 px
+rhythm, thin device edges, no mono prose, no saturated placeholder bars, no black-weight world text; design/fixed-faults.md F1-F13). A FAIL, or no
+line on a reel posting from 22 Dec: LOOK is 6 at most and the draft cannot be graded 40+ (scripts/draft-grade.mjs refuses; client waiver only).
+Then the eye test at full size: put the hero's card or screen beside the colour-study proof page the client liked (review/web/looks/
+showreel-colour-study/proof.html, sample B) at the same size. If ours reads heavier, busier or less aligned, L1 is N. Clean UI never makes up for
+missing motion, and motion never makes up for unformatted UI.
+F14 (the hero idles while the room moves) is read by eye until the lab measures the hero zone: count the hero's OWN actions per voice line for M4;
+dust, bokeh or side drift do not count for it.
+
 ## STORY
 S1 Topic: a fault the viewer caused with their own hands (Tech: a news event shown through what it does to the viewer).
 S2 Frame 0 is a finished picture of the fault in mid-action (nothing drawing itself, fading in or assembling at 0.0 s).
