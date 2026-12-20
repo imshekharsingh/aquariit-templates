@@ -1,7 +1,7 @@
 {
   "name": "showreel-tech-photoshop-ai-off",
   "seek": "scripts/explainer/tech-photoshop-ai-off.html",
-  "style": "Tech news in the layers format (L4): you brush a power wire out of a photo and the gap is painted with brand-new sky (generative AI); the painted strip lifts out of the photo (painted, not erased); a contest wants real pixels; Photoshop and Lightroom now have a switch (Adobe, 16 Dec 2026): untick it and the generative tools go grey, while Select Subject, which only finds, keeps working and traces the tram. Keep frame: made vs found. One still camera, one hero (our laptop and photo); house look tech-graphite-cobalt.",
+  "style": "Tech news in the layers format (L4): you brush a power wire out of a photo and the gap is painted with brand-new sky (generative AI); the painted strip lifts out of the photo (painted, not erased); a contest wants real pixels; Photoshop and Lightroom now have a switch (Adobe, 16 Dec 2026): untick it and the generative tools go grey, while Select Subject, AI that just selects things, keeps working and traces the tram. Keep frame: helps vs makes. One still camera, one hero (our laptop and photo); house look tech-graphite-cobalt.",
   "dur": 21.4,
   "fps": 60,
   "blur": 3,
@@ -11,17 +11,17 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "You brushed out a wire, and AI painted new sky. Fine for fun, not for a contest. Now Photoshop and Lightroom have a switch. Untick one box: the painting AI goes grey. Select Subject only finds, so it keeps working. AI that finds, or AI that makes: you choose.",
+    "text": "You erased a wire, and AI painted in new sky. Fine for fun, but many photo contests ban that. Now Photoshop and Lightroom have a switch. Untick one box, and the AI that paints goes grey. AI that just selects things keeps working. AI that helps, or AI that makes: you choose.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
     "at": [
       0.2,
-      3.9,
-      6.5,
-      9.8,
-      13.2,
-      17.0
+      3.8,
+      7.1,
+      9.9,
+      13.5,
+      16.6
     ],
     "speeds": [
       null,
