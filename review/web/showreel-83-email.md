@@ -6,13 +6,15 @@ IDEA: you type your email on a phone sign-up page and it becomes "Sam"; delete i
 CLIENT'S WORDS: "use web trial reels to upload as new experiments so that we learn what works best for us" / "How about we start today?" (20 Dec 08:16-08:24 IST).
 - TRIAL experiment 1 (design/trial-plan.json experiments n 1): the one variable = LENGTH 12-14 s instead of ~20 s. Everything else on the web mould.
 - New scene from scratch: scripts/explainer/83-email.html (kit of 82-signpad); house look web-ink-vermilion (core 9: no look-board wait). Cap ~$8, one draft.
-TRIED AND REJECTED: none yet.
-STEP: real voice timing, local draft.
+TRIED AND REJECTED: draft #1 look (Sora heavy weights, beige slab input, centred pill button, header bar) = 'unformatted document' (client 20 Dec).
+STEP: finish render (Showreel finish=yes) of draft #2.
 NEXT: draft to the app by ~17:00 IST, critic grade, the client's Good, finish render; never auto-posted.
 
 ## CLIENT
-CURRENT DRAFT: none yet
-CLIENT NOTES: 0 of 0 hold
+CURRENT DRAFT: #2 (finish pass + critic r2 fixes; cloud Draft run 50592271787, DRAFT: PASS efce6570)
+DRAFT #1 (20 Dec): Not yet: the hero UI (fonts, text box, email) reads like an unformatted rough document; make it as premium as it can be (client 11:07 IST, then "Go ahead" 11:09 IST on the finish pass)
+CLIENT NOTES: 1 of 1 hold (draft #2: Inter type scale, dark input with icon and hint, full-width aligned button, one spacing rhythm, no header bar)
+20 Dec 11:54 IST: the client handed the studio over (his Good is no longer a gate; coordinator relay of his words in another thread): the finish render goes to the app for 19:00 without a Good.
 
 ## SCOUT
 SCOUT (20 Dec): topic = a phone capitalises the first letter of an email typed into a plain text box and hides @ on another keyboard layer (a fault you typed into yourself); fix <input type="email">.
@@ -27,6 +29,7 @@ SCOUT: DONE 20 Dec
 - still camera, one hero spot; never a slideshow of static cards (client 16 Dec).
 - no drawn hands: the finger is a ringed dot (client 16 Dec).
 - the picture never stops (client 19 Dec, core 5 motion floor).
+- CLIENT D1: the hero UI is formatted like a real product screen: one type scale (Inter 500/600, quiet label), a real input (dark field, thin border, icon, hint, padding), full-width button on the same left edge, one spacing rhythm; never an "unformatted document" (client 20 Dec).
 
 ## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
 1. Topic: PASS: fault you typed into on your own phone; one fix; real HTML (MDN)
@@ -75,3 +78,9 @@ Fixes taken into the next draft: (1) the end hold now shows the fix itself, `<in
 - OWNERCHECK N14 FAIL: hit offset +60 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 35 % of actions have a hit, 0.15 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 PREFLIGHT-ALL: PASS efce6570 (showreel-83-email, 49 s)
+
+## Critic round 2 (20 Dec, independent critic on draft run 50590429188)
+GRADE: STORY 8, LOOK 8, MOTION 7, SOUND 7 (not heard, from plan), CLARITY 7 = 37/50, gut 7.5/10
+CLIENT NOTES: 1 of 1 hold (the formatting note: type scale, real input, aligned button, spacing)
+Fixes 1 (caption pill on the keys at 9 s) and 2 (code line gone 9-11.5 s; card width = page) are in draft #2 (run 50592271787, full-size checked). Fix 3 (sound hits ~+65 ms) logged for the kit.
+CRITIC: READY (draft #2, 37/50, no layer under 7)
