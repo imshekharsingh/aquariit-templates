@@ -3046,7 +3046,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.hookOut = Math.min(3.0, S[1] - .3); A.shOn = 1.2;
     A.tS = Math.max(A.cap1 - .3, A.shOn + .55);                                   // the finger taps s and gets S again
     A.t123 = S[1] + .7; A.tAt = Math.max(A.t123 + 1.1, A.kbW - .1); A.tAbc = A.tAt + .45;
-    A.code = S[2] - .15; A.land = A.email2 + .35; A.wipe = A.land + .3; A.morph = A.land + .15;
+    A.code = S[2] + .45; A.land = A.email2 + .35; A.wipe = A.land + .3; A.morph = A.land + .15;
     A.ts = S[3] + .1; A.go = A.there + .35;
     window.COVER = .45;
     // ---- the taps: what the finger does (op: add a letter, del, a layer switch, or just a hover) ----
@@ -3068,7 +3068,7 @@ if (typeof PL !== 'undefined') PL.install();
     PT.act($('c0'), { at: A.email2 - .05, target: $('fieldK'), token: $('cte'), effect: 'into', d: .35, stay: .6 });
     // ---- kit pieces: VFX draw of the box's seal (K11), lively drop of the code (K11b) ----
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
-      PV.drop($('code'), A.code, { from: 'top' });
+      PV.drop($('code'), A.code, { from: 'left', dist: 50 });
       PV.draw($('seal'), A.land, { trace: .5, from: 'left', color: MINT, dim: .9 }); }
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
     KM.bugs([0, A.shOn], { g: .3 });
@@ -3117,7 +3117,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.land, A.land + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: wide; it pushes in on the keyboard for the hunt, back wide for the fix, then in on the box for the payoff
-    var CV = [[0, 1, 270, 480, 270, 480], [S[1] - .1, 1, 270, 480, 270, 480], [S[1] + .6, 1, 270, 630, 270, 600], [S[2] - .55, 1, 270, 630, 270, 600], [S[2] + .1, 1, 270, 480, 270, 480],
+    var CV = [[0, 1, 270, 480, 270, 480], [S[1] - .1, 1, 270, 480, 270, 480], [S[1] + .6, 1, 270, 630, 270, 600], [S[2] + .05, 1, 270, 630, 270, 600], [S[2] + .55, 1, 270, 480, 270, 480],
       [A.land + .9, 1, 270, 480, 270, 480], [A.land + 1.5, 1, 270, 480, 270, 462]], cv = CV[0].slice(1);
     for (var ci = 0; ci < CV.length - 1; ci++) if (t >= CV[ci][0]) { var ck0 = io(P(t, CV[ci][0], CV[ci + 1][0])); cv = CV[ci].slice(1).map(function(v, j){ return mix(v, CV[ci + 1][j + 1], ck0); }); }
     if (t >= CV[CV.length - 1][0]) cv = CV[CV.length - 1].slice(1);
