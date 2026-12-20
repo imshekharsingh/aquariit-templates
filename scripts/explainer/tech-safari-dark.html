@@ -28,13 +28,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 724px}
 #table{left:-60px;top:610px;width:660px;height:260px;border-radius:50%;background:radial-gradient(55% 45% at 50% 30%,color-mix(in srgb,var(--rim) 12%,transparent),rgba(0,0,0,0) 72%)}
 /* the phone (our own drawing: titanium frame, glass, island) */
-#ph,#phtop{left:136px;top:176px;width:268px;height:548px}
+#ph,#phtop{left:141px;top:181px;width:258px;height:538px}
 #phtop{pointer-events:none;z-index:5}
-#frame{position:absolute;inset:0;border-radius:46px;background:linear-gradient(135deg,var(--spec),var(--rim) 45%,var(--soft));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.18),0 34px 50px -16px #000,0 0 0 1px rgba(0,0,0,.25)}
-#frame::after{content:'';position:absolute;right:-3px;top:130px;width:4px;height:64px;border-radius:2px;background:linear-gradient(180deg,var(--rim),var(--soft))}
-#scr{position:absolute;left:9px;top:9px;width:250px;height:530px;border-radius:38px;overflow:hidden;background:radial-gradient(90% 60% at 30% 70%,var(--surf),var(--g2) 70%)}
+#frame{position:absolute;inset:0;border-radius:42px;background:linear-gradient(160deg,color-mix(in srgb,var(--soft) 70%,var(--spec)),var(--soft) 40%,color-mix(in srgb,var(--soft) 60%,var(--g0)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--spec) 55%,transparent),0 30px 46px -18px #000}
+#frame::after{content:'';position:absolute;right:-2px;top:130px;width:2.5px;height:58px;border-radius:2px;background:linear-gradient(180deg,var(--rim),var(--soft))}
+#scr{position:absolute;left:4px;top:4px;width:250px;height:530px;border-radius:38px;overflow:hidden;background:radial-gradient(90% 60% at 30% 70%,var(--surf),var(--g2) 70%)}
 #isl{position:absolute;left:98px;top:9px;width:72px;height:20px;border-radius:10px;background:var(--g2);z-index:9}
-#sbar{position:absolute;left:9px;top:9px;width:250px;height:38px;z-index:8;font:600 20px/38px var(--f);letter-spacing:-.01em}
+#sbar{position:absolute;left:4px;top:4px;width:250px;height:38px;z-index:8;font:600 20px/38px var(--f);letter-spacing:-.01em}
 #clk{position:absolute;left:28px;top:1px}
 #moon{position:absolute;right:58px;top:11px;width:16px;height:16px}
 #bat{position:absolute;right:22px;top:14px;width:26px;height:12px;border-radius:3.5px;box-shadow:inset 0 0 0 1.5px currentColor}
@@ -47,8 +47,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .lab{position:absolute;left:0;top:0;white-space:nowrap;z-index:8;font:700 19px/1 var(--f);letter-spacing:-.015em;color:var(--txt);opacity:0}
 #s0 .w{position:absolute;inset:0;border-radius:38px;background:color-mix(in srgb,var(--spec) 78%,var(--g0))}
 #s0 .d{position:absolute;inset:0;border-radius:38px;background:linear-gradient(180deg,var(--surf),var(--surf2))}
-#s0 .ab{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--g1) 12%,var(--rim));font:500 20px/32px var(--f);color:var(--g1);text-align:center}
-#s0 .abd{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:var(--g1);font:500 20px/32px var(--f);color:var(--ink);text-align:center}
+#s0 .ab{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--g1) 12%,var(--rim));font:500 21px/32px var(--f);color:var(--g1);text-align:center}
+#s0 .abd{position:absolute;left:18px;top:486px;width:214px;height:32px;border-radius:16px;background:var(--g1);font:500 21px/32px var(--f);color:var(--ink);text-align:center}
 #s1 .btn{position:absolute;left:18px;top:424px;width:140px;height:44px;border-radius:22px;font:700 23px/44px var(--f);color:var(--spec);text-align:center;letter-spacing:-.01em}
 #s1 .bw{background:var(--hero)}
 #s1 .bd{background:var(--hero2);color:var(--spec)}
@@ -97,12 +97,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="world" class="a" data-fit="free" data-ui>
   <div id="table" class="a"></div>
   <div id="ph" class="a">
-   <div id="frame" data-pc="hero"></div>
+   <div id="frame"></div>
    <div id="scr"></div>
   </div>
   <div id="pgw" class="a">
    <div id="s0" class="sh"><div class="w"></div><div class="d"></div><div class="ab">tidewalk.example</div><div class="abd">tidewalk.example</div><i class="pass"></i><i class="gl"></i></div>
-   <div id="s1" class="sh"><div class="btn bw" data-subject>Save trip</div><div class="btn bd" style="clip-path:inset(0 0 100% 0)">Save trip</div><i class="pass"></i><i class="gl"></i></div>
+   <div id="s1" class="sh"><div class="btn bw" data-subject data-pc="hero">Save trip</div><div class="btn bd" style="clip-path:inset(0 0 100% 0)">Save trip</div><i class="pass"></i><i class="gl"></i></div>
    <div id="s2" class="sh"><div class="t tw" style="color:var(--g1)">Night swims, 5&nbsp;quiet beaches</div><div class="t td" style="color:var(--rim);clip-path:inset(0 0 100% 0)">Night swims, 5&nbsp;quiet beaches</div><div id="lns"></div><i class="pass"></i><i class="gl"></i></div>
    <div id="s3" class="sh">
     <svg class="ph" viewBox="0 0 218 158" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--surf)"/></linearGradient></defs>
@@ -113,7 +113,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     <svg class="lg" viewBox="0 0 132 26" aria-hidden="true"><g id="lgk" fill="#101113"><path d="M2 15c4-6 8-6 12 0s8 6 12 0" stroke="#101113" stroke-width="3.4" fill="none" id="lgw"/><text x="34" y="21" font-family="Sora,sans-serif" font-weight="800" font-size="18" letter-spacing="-.5">TIDEWALK</text></g></svg>
     <i class="ok"></i><i class="pass"></i><i class="gl"></i></div>
   </div>
-  <div id="phtop" class="a">
+  <div id="phtop" class="a"><div id="glw" style="position:absolute;left:4px;top:4px;width:250px;height:530px;border-radius:38px;overflow:hidden;pointer-events:none;z-index:9"><i id="glint" style="position:absolute;left:-120px;top:-60px;width:80px;height:700px;z-index:20;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0))"></i></div>
    <div id="isl"></div>
    <div id="sbar"><span id="clk">23:48</span><svg id="moon" viewBox="0 0 16 16"><path d="M10.8 1.2A6.6 6.6 0 1 0 14.8 11 5.4 5.4 0 0 1 10.8 1.2z" fill="currentColor"/></svg><span id="bat"><i></i></span></div>
   </div>
@@ -3016,7 +3016,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // CHANGE: TEXT = the config's voice.text, word for word.
   var TEXT = "You open a link in dark mode. The page blasts white. That site never made a dark version. Safari in iOS 27.3 can darken it when you tap Try. White goes dark, but colours keep their hue. Text gets lighter, and most photos stay as they are. Next white page you open at night? Tap Try.";
-  var DUR = 24.0, AT = [0.2, 4.6, 7.15, 12.4, 16.0, 19.6], LINES = [11, 7, 11, 8, 10, 9];
+  var DUR = 23.8, AT = [0.2, 4.6, 7.15, 12.4, 16.0, 19.6], LINES = [11, 7, 11, 8, 10, 9];
   var V, PH, A = {}, BK = [], SH = [], LB = [];
   // fanned stack (in #pgw's own px, the screen at rest): back (background) top-left -> front (images) bottom-right
   var FAN = [[6, -300], [6, -152], [6, -4], [6, 144]], FS = .7, FRZ = -38, FRX = 58;
@@ -3035,7 +3035,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 1400).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,transparent 70%);opacity:' + (.06 + s3 * .1).toFixed(2);
       $('far').appendChild(e); BK.push(e); }
     // dust in the dark room, lit by the page: small motes drift up the side gutters the whole reel (the room is never still; core 5 motion floor)
-    for (i = 0; i < 16; i++) { e = document.createElement('i'); var sz = 16 + (i * 7) % 8; e.style.cssText = 'position:absolute;left:0;top:0;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,' + SET.rim + ' 80%,transparent) 0 40%,rgba(0,0,0,0) 72%)';
+    for (i = 0; i < 12; i++) { e = document.createElement('i'); var sz = 16 + (i * 7) % 9; e.style.cssText = 'position:absolute;left:0;top:0;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,' + SET.rim + ' 85%,transparent) 0 42%,rgba(0,0,0,0) 72%)';
       $('motes').appendChild(e); MT.push({ e: e, x: i % 2 ? 448 + (i * 23) % 70 : 16 + (i * 29) % 92, v: 55 + (i * 17) % 40, ph: (i * 97) % 420, sw: 6 + i % 5 }); }
     var gc = $('grain').getContext('2d'), im = gc.createImageData(270, 480); for (i = 0; i < im.data.length; i += 4) { var q = i >> 2, v = (((q * 2654435761) ^ (q >>> 7) * 40503) >>> 0) % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } gc.putImageData(im, 0, 0);
     $('grain').style.width = '540px'; $('grain').style.height = '960px'; $('pool').style.width = '540px'; $('pool').style.height = '960px';
@@ -3048,7 +3048,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 9) S.push(S[S.length - 1] + 2.5);
     var L = [S[0], S[2], S[3], S[4], S[5], S[6]]; A.s = S; A.L = L; A.photo = 2.6;
-    A.ping = at('never', 1, L[1] + .4); A.tag = at('version', 1, L[1] + 1.4);
+    A.ping = at('never', 1, L[1] + .4); A.blast = at('blasts', 1, S[1] + .4); A.ios = at('27.3', 1, L[2] + 1.2); A.tag = at('version', 1, L[1] + 1.4);
     A.prm = Math.max(A.tag + .9, L[2] - .55); A.try = at('try', 1, L[2] + 2.6); A.lift = A.try + .3; A.fan = A.lift + 1.0;
     A.bg = at('dark', 3, L[3] + .55); A.hue = at('hue', 1, L[3] + 2.2); A.txt = at('lighter', 1, L[4] + .6);
     A.pho = at('photos', 1, L[4] + 1.7); A.img = at('are', 1, L[4] + 2.6); A.logo = A.img + .45;
@@ -3081,15 +3081,22 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var sj = t >= A.prm - .1 && t < A.lift ? $('try') : BW; if (sj !== SJ) { SJ.removeAttribute('data-subject'); sj.setAttribute('data-subject', ''); SJ = sj; }
     // camera: still; a slow push while the glare holds, back out for the fan, a small rest push at the end
     var z = 1 + .008 * E.inOut3(P(t, 0, A.lift)) - .008 * E.inOut3(P(t, A.lift - .2, A.lift + .8)) + .008 * E.inOut3(P(t, A.home, DUR));
-    $('world').style.transform = 'scale(' + (.9 * z * (1 + .004 * Math.sin(t * .6))).toFixed(4) + ')';
+    // the hero acts on every line before the turn: settles from the tap that opened the link, flinches back from the glare on "blasts",
+    // shakes its head on "never", leans in and rises toward you as Safari asks, nods on "27.3", dips on the Try press
+    var a0 = E.out3(P(t, 0, .55)), fl = Math.sin(P(t, A.blast - .05, A.blast + .7) * Math.PI) * (1 - P(t, A.blast + .2, A.blast + .7) * .4);
+    var nv = Math.sin(P(t, A.ping, A.ping + .7) * Math.PI * 3) * (1 - P(t, A.ping, A.ping + .7)), lean = E.inOut3(P(t, A.prm - .2, A.prm + .7)) * (1 - E.inOut3(P(t, A.lift - .3, A.lift + .3)));
+    var nod = Math.sin(P(t, A.ios - .05, A.ios + .45) * Math.PI), dip = Math.sin(P(t, A.try - .05, A.try + .3) * Math.PI);
+    var px = -6 * (1 - a0) + 4 * nv, py = 18 * (1 - a0) + 16 * fl - 34 * lean + 6 * nod + 8 * dip, prz = -3 * (1 - a0) - 2.5 * fl + 3.2 * nv, psc = 1 - .05 * fl + .07 * lean - .02 * dip;
+    $('world').style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + prz.toFixed(3) + 'deg) scale(' + (.9 * z * psc * (1 + .004 * Math.sin(t * .6))).toFixed(4) + ')';
     // a slow, constant light sweep across the room (the ground never sits dead)
     $('gsh').style.transform = 'translateX(' + (((t * 160) % 1100) - 380).toFixed(1) + 'px) rotate(18deg)';
     $('far').style.transform = 'translate(' + (t * 14 - 300).toFixed(1) + 'px,0)';
+    var gq = ((t + .4) % 1.8) / 1.05; $('glint').style.transform = 'translateX(' + (gq < 1 ? gq * 480 : 600).toFixed(1) + 'px) rotate(18deg)';
     MT.forEach(function(m, j){ var kk = t / .6 + j * .37, nn = Math.floor(kk), ff = E.inOut3(Math.min(1, (kk - nn) / .55)), y = 700 - (((nn + ff) * .6 * m.v + m.ph) % 420), fo = cl((700 - y) / 50) * cl((y - 280) / 50); m.e.style.transform = 'translate(' + (m.x + m.sw * Math.sin(t * 1.1 + j)).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; m.e.style.opacity = (fo * (.55 + .45 * Math.sin(t * 2 + j * 1.7) * .5 + .225)).toFixed(3); });
     // ---- the white page's glare: the brightest thing in the room until white goes dark ----
-    var dk0 = P(t, A.bg - .3, A.bg + .2), glare = (1 - E.inOut3(dk0)) * (1 + .18 * Math.sin(P(t, A.photo, A.photo + .5) * Math.PI));
+    var dk0 = P(t, A.bg - .3, A.bg + .2), glare = (1 - E.inOut3(dk0)) * (1 + .18 * Math.sin(P(t, A.photo, A.photo + .5) * Math.PI) + .35 * Math.sin(P(t, A.blast - .05, A.blast + .6) * Math.PI));
     $('glare').style.opacity = (glare * .7).toFixed(3);
-    $('frame').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.18),0 34px 50px -16px #000,0 0 0 1px rgba(0,0,0,.25),0 0 ' + (60 * glare).toFixed(0) + 'px ' + (10 * glare).toFixed(0) + 'px color-mix(in srgb,' + SET.spec + ' ' + (35 * glare).toFixed(1) + '%,transparent)';
+    $('frame').style.boxShadow = 'inset 0 0 0 1px color-mix(in srgb,' + SET.spec + ' ' + (55 + 30 * glare).toFixed(0) + '%,transparent),0 30px 46px -18px #000';
     // ---- status bar: dark text on the white page, light once dark; the moon pings in beat 2 and glows on the end ----
     $('sbar').style.color = dk0 > .5 ? SET.ink : SET.ground[1];
     var fk = fanK(t, 0); $('sbar').style.color = fk > .05 ? 'var(--txt)' : $('sbar').style.color;
@@ -3147,7 +3154,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- chips: one at a time ----
     $('c1w').style.opacity = ((t >= A.hue - .2 ? 1 : 0) * (1 - P(t, A.txt - .95, A.txt - .75))).toFixed(3); $('c2w').style.opacity = ((t >= A.txt - .6 ? 1 : 0) * (1 - P(t, A.pho - .45, A.pho - .25))).toFixed(3); $('c3w').style.opacity = ((t >= A.img - .35 ? 1 : 0) * (1 - P(t, A.fold - .4, A.fold - .2))).toFixed(3);
     // the phone dims behind the lifted sheets (context stays)
-    var pd = fanK(t, 0); $('ph').style.filter = pd > .01 ? 'brightness(' + (1 - .5 * pd).toFixed(3) + ')' : 'none'; $('ph').style.opacity = (1 - .85 * pd).toFixed(3); $('phtop').style.opacity = (1 - pd).toFixed(3); $('ph').style.transform = $('phtop').style.transform = 'translateY(' + (70 * pd).toFixed(1) + 'px) scale(' + (1 - .08 * pd).toFixed(4) + ')';
+    var pd = fanK(t, 0); $('ph').style.filter = pd > .01 ? 'brightness(' + (1 - .5 * pd).toFixed(3) + ')' : 'none'; $('ph').style.opacity = (1 - .85 * pd).toFixed(3); var pdx = Math.max(fanK(t, 0), fanK(t, 1), fanK(t, 2), fanK(t, 3)); $('phtop').style.opacity = (1 - P(pdx, 0, .08)).toFixed(3); $('ph').style.transform = $('phtop').style.transform = 'translateY(' + (70 * pd).toFixed(1) + 'px) scale(' + (1 - .08 * pd).toFixed(4) + ')';
     // ---- light: the house pool, held down by the glare, on what the voice names ----
     var ty = t < A.lift ? 470 : t < A.fold ? [330, 420, 500, 560][Math.min(3, (t > A.pho - .2) * 3 || (t > A.txt - .4) * 2 || (t > A.hue - .4) * 1)] : 470;
     var pc = $('pool').getContext('2d'); pc.clearRect(0, 0, 270, 480); var gk2 = P(t, A.bg, A.bg + 1.2), al = .14 + .2 * (1 - glare * .8);
