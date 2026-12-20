@@ -95,3 +95,13 @@ slow (>0.8 s) and crowded (>2 at once) changes and marks under 0.25 s apart. Tes
 kit-upgrades.json "required" yet (in-flight Mon 21 builds started before it); the posting plan 7 recipe asks for it from the 21 Dec builds; the Monday
 audit makes it required. Demo (house look web ink + vermilion, invented "Nimbus Buds"): /mnt/project-files/kit-upgrades/K13-in-place-fix/.
 
+## K14 real parts + FRAME checks + web starter from the bar (20 Dec 2026 evening; client 15:27 IST: "whether I look at it or not, kit should advance to provide that constant experience")
+Every BAR: BELOW finding of 20 Dec becomes a default, not a review note. scripts/kit/parts.js (PP), markers /*parts:begin*/ ... /*parts:end*/, in the
+starter after the in-place fix: PP.keyboard(screen, { theme, bottom }) a real keyboard (31 labelled keys, PP.press per letter), PP.status(device) status
+bar + home indicator, PP.fault(el, wordTime, { color, label, until }) a designed fault (two decaying shakes, a ring in the hot colour, a small label pill
+on the top-right edge) instead of glitch slices or ghost copies, PP.pin(pill, card, { corner }) a pill inside its card; PP.cues(); rebuild-safe.
+REQUIRED for new scenes (design/kit-upgrades.json K14; every scene that existed on 20 Dec is under before). ui-clean adds FRAME GHOST / OVERLAP / FAINT
+(scripts/qa/frame-probe.js; fixed-faults F19-F21), so draft-local fails them where it fails UI CLEAN. scripts/starter.mjs web now copies the web BAR reel
+82-signpad (hook, one big hero card at 38 % of the frame, code-card ending, keep frame) with the hero UI in Inter and every kit block (--gold46 keeps the
+old gold). Tech and Turns Out starters stay on their golds until a bar reel of theirs is built on the current kit (skydive-mac is provisional,
+parking-signs predates K12): the morning audit moves them when one is. Test scripts/qa/parts-kit-test.mjs (npm run check).
