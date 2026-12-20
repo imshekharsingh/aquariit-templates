@@ -6936,10 +6936,10 @@
   "channel": "c3",
   "engine": "design",
   "postOn": "2026-12-21",
-  "postAt": "14:00",
-  "hidden": true,
+  "postAt": "20:00",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nEver got the wrong snack from a machine? One word: yes or no 👇 Send this to the friend who blames the machine.",
+  "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nSend this to the friend who always blames the machine. Ever got the wrong snack from one? One word: yes or no 👇",
   "about": "You pressed B2 on a snack machine and the wrong snack dropped: the B2 tag hung 40 px under its own row and 8 px above the cans, so you read it as the can. Your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.",
   "concept": "Eye level at a snack machine: the wrong red bag mid-fall from B2, the display reads B2, a pencil ring round the B2 tag that hangs right over the cans, the can you wanted glowing teal; measure ticks 40 / 8; a pen pairs the tag with the can; on 'up' the rails slide up tight under their rows and the new B2 tag is drawn on; B2 drops a bag, C2 the can; the end line sits over the machine, both snacks in the tray",
   "cover": {
