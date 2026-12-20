@@ -29,8 +29,8 @@ Data: news and "uses" reels 54-132 reach (skip 57-70 %); November buyer's questi
 1,443, "Laptop plugged in all day?" 1,422, "Why your phone says hold still at night" 1,483, "5 ATM watch" 1,212, "120 Hz worth it?" 1,018,
 "Less memory, AI is why" 1,203). Topic = a question a buyer or owner asks about a thing they hold: "Is X worth it?", "Should you X?",
 "What does X really mean?", answered with one clear verdict. This week's news may supply the thing (an AI feature every 2nd-3rd reel, global
-angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00 (build task Sun, Tue, Thu
-11:00). The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
+angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00. The Tech 11:00 build task still fires daily (its schedule can only be changed by the client
+on claude.ai): a run whose tomorrow is not Mon, Wed or Fri stops at start in one line. The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
@@ -59,9 +59,12 @@ Recipe for every channel, from the 21 Dec builds (review/refs/ref-49/motion-read
 5. The last 2-3 s: the fixed object held, thin teacher marks label its parts (dashed curve + small italic label, 0.3-0.4 s apart), the
    formula line (section 5).
 6. Fixed top title naming the rule or the fault from 1.5 s ("Rule: <name>" style, our own words), captions one centred line below the object.
-7. Length follows the lesson: 12-18 s when the fix is one idea (Ref 49: 11 s of lesson, ~25 words).
+7. Kit (K13, scripts/kit/restyle.js, in the starter): PR.restyle(el, wordTime, { to: { size, weight, color, bg, opacity, x, y } }) for each change,
+   PR.stack([...pieces], { x, top, width, gap }) so the column reflows as pieces grow, PR.mark(part, t, { label, side }) for the teacher marks,
+   CUES.cues = CUES.cues.concat(PR.cues()). Demo: /mnt/project-files/kit-upgrades/K13-in-place-fix/.
+8. Length follows the lesson: 12-18 s when the fix is one idea (Ref 49: 11 s of lesson, ~25 words).
 
-## 8. How we judge it (~3 Jan 2027, in the morning audit)
+## 8b. How we judge it (~3 Jan 2027, in the morning audit)
 Web median reach back over 1,000 (Dec 571), Tech two breakouts, Turns Out shares above 0 per 1,000, spend per reel down, and zero reels that
 needed the client to flag a fault. One line per channel every Monday until then.
 
