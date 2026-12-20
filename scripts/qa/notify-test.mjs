@@ -51,7 +51,7 @@ const lg = await worker.fetch(new Request('https://t/login', { method: 'POST', b
 const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
 const call = async (method, body, path = '/api/push/prefs') => { const r = await worker.fetch(new Request('https://t' + path, { method, headers: { Cookie: cookie, 'X-Requested-With': 'reel', 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }), env, { waitUntil() {} }); return { s: r.status, j: await r.json() }; };
 let r = await call('GET');
-ok('every type is on by default', r.s === 200 && Object.values(r.j.prefs).length === NOTIFY_TYPES.length && Object.values(r.j.prefs).every(Boolean));
+ok('every type is on by default except the draft and look asks (20 Dec 2026 posting plan: the studio decides)', r.s === 200 && Object.values(r.j.prefs).length === NOTIFY_TYPES.length && Object.entries(r.j.prefs).every(([k, v]) => v === !['draft', 'look'].includes(k)));
 r = await call('PUT', { type: 'nudge', on: false });
 ok('a switch turns one type off', r.s === 200 && r.j.prefs.nudge === false && r.j.prefs.ready === true);
 r = await call('PUT', { type: 'nudge', on: true });
