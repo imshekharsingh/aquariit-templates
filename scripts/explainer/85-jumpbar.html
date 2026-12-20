@@ -28,7 +28,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #fml b{color:#5fd3a0;font-weight:600}
 .mlab{font:italic 500 18px/1 'Inter',system-ui,sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18;opacity:0}
 /* the phone page: a viewport card that scrolls, with a sticky tab bar (K12 pieces) */
-#card{left:50px;top:220px;width:440px;height:504px;overflow:hidden}
+#card{left:50px;top:232px;width:440px;height:492px;overflow:hidden}
 #cshad{left:90px;top:710px;width:360px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
 #pg{left:0;top:0;width:440px;height:1200px}
 #photo{left:20px;top:80px;width:400px;height:132px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2c2e44 0%,#1e2032 60%,#191a2a 100%);box-shadow:0 0 0 1px rgba(244,242,238,.08)}
@@ -41,6 +41,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .chip{position:absolute;top:0;width:64px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(244,242,238,.22);display:flex;align-items:center;justify-content:center}
 #rt{right:20px;top:576px;white-space:nowrap}
 .rv{left:20px;white-space:nowrap}
+.th{position:absolute;left:356px;width:64px;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(244,242,238,.10)}
+.th svg{position:absolute;left:12px;top:8px;width:40px;height:48px}
 .st5{left:20px;height:14px;white-space:nowrap}
 .st5 i{display:inline-block;width:13px;height:13px;margin-right:3px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 /* the sticky bar: opaque, on top of the page */
@@ -51,10 +53,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #gh{left:20px;white-space:nowrap;color:#f4f2ee}
 #gbox{left:10px;width:420px;height:46px;border-radius:10px;border:2px dashed #f0603a}
 #pad{left:0;top:64px;width:440px;height:64px;z-index:4;pointer-events:none;border-radius:6px;background:rgba(95,211,160,.07);box-shadow:inset 0 0 0 1.5px rgba(95,211,160,.55)}
-#brk{left:38px;top:220px;width:8px;height:64px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9}
-#bk2{left:38px;top:284px;width:8px;height:64px;transform-origin:50% 0;border:solid #5fd3a0;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9;opacity:0}
-#chip64{left:402px;top:235px;white-space:nowrap;line-height:34px;height:34px;padding:0 10px;border-radius:17px;background:#262839;color:#c9c8d6;box-shadow:0 0 0 1px rgba(244,242,238,.14);z-index:9;opacity:0}
-#tgt{left:426px;top:242px;width:20px;height:20px}
+#brk{left:38px;top:232px;width:8px;height:64px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9}
+#bk2{left:38px;top:296px;width:8px;height:64px;transform-origin:50% 0;border:solid #5fd3a0;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9;opacity:0}
+#chip64{left:402px;top:247px;white-space:nowrap;line-height:34px;height:34px;padding:0 10px;border-radius:17px;background:#262839;color:#c9c8d6;box-shadow:0 0 0 1px rgba(244,242,238,.14);z-index:9;opacity:0}
+#tgt{left:426px;top:254px;width:20px;height:20px}
 /* the code card under the page */
 #code{z-index:12;left:62px;top:616px;width:416px;height:104px}
 .cl{position:absolute;left:22px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
@@ -62,7 +64,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 .td{z-index:15;width:28px;height:28px;border-radius:14px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 #buy{left:20px;top:436px;width:400px;height:52px;z-index:5}
-#buyb{left:0;top:420px;width:440px;height:84px;z-index:4;background:linear-gradient(180deg,rgba(38,40,57,0),#262839 30%)}
+#buyb{left:0;top:420px;width:440px;height:84px;z-index:4;background:linear-gradient(180deg,rgba(38,40,57,0) 0%,rgba(38,40,57,.85) 30%,#262839 55%)}
 #sheen{left:0;top:0;width:440px;height:504px;z-index:7;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
@@ -100,9 +102,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       <div class="a rv pu-body" style="top:984px">Washes well, no shrinking.</div>
       <div class="a st5" style="top:1044px"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="a rv pu-body" style="top:1068px">Light enough for summer.</div>
+      <div class="th" style="top:622px;background:linear-gradient(160deg,#3a3c52,#232535)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:706px;background:linear-gradient(160deg,#2c2e44,#1a1b28)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:790px;background:linear-gradient(160deg,#4c468c,#262839)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:874px;background:linear-gradient(160deg,#34364d,#1e2032)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:958px;background:linear-gradient(160deg,#2c2e44,#20212f)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:1042px;background:linear-gradient(160deg,#3a3c52,#1a1b28)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
     </div>
     <div id="pad" class="a"></div>
-    <div id="buyb" class="a"></div><div id="buy" class="a pu-btn" data-ui="button">Add to bag · €59</div>
+    <div id="buyb" class="a" data-form="off" data-px="off"></div><div id="buy" class="a pu-btn" data-ui="button">Add to bag · €59</div>
     <div id="bar" class="a pu-bar"><div id="t0" class="tab pu-label" style="left:20px">Details</div><div id="t1" class="tab pu-label" style="left:132px">Sizes</div><div id="t2" class="tab pu-label" style="left:228px">Reviews</div><div id="ind" class="a"></div></div>
     <div id="sheen" class="a"></div><div id="ghost" class="a"><div id="gbox" class="a"></div><div id="gh" class="a pu-title">Reviews</div></div>
   </div>
@@ -3459,7 +3467,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
-  var BH = 64, CX = 50, CY = 220, VH = 504;            // bar height, card offset, viewport height (css px)
+  var BH = 64, CX = 50, CY = 232, VH = 492;            // bar height, card offset, viewport height (css px)
   var HY = { d: 340, s: 448, r: 568 };                 // heading tops in the page: Details, Sizes, Reviews
   var st = $('st'), V, A = {}, DUR = 17.6, SK = [], TAPS = [], DRAGS = [], TABX = [];
   var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
@@ -3553,7 +3561,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     ['brk', 'bk2', 'chip64'].forEach(function(id){ $(id).style.translate = dx.toFixed(2) + 'px ' + dy.toFixed(2) + 'px'; });
     // the page makes room for the code card: its window shortens (the buy bar rides up with its bottom edge), the card docks below it
     var ch = kf(t, [[A.code - .35, VH], [A.code + .1, VH - 116]]); $('card').style.height = ch.toFixed(2) + 'px';
-    $('buy').style.top = (ch - 68).toFixed(2) + 'px'; $('buyb').style.top = (ch - 84).toFixed(2) + 'px'; $('cshad').style.top = (CY + ch - 14).toFixed(2) + 'px';
+    $('buy').style.top = (ch - 68).toFixed(2) + 'px'; $('buyb').style.top = (ch - 104).toFixed(2) + 'px'; $('buyb').style.height = '104px'; $('cshad').style.top = (CY + ch - 14).toFixed(2) + 'px';
     // the page scrolls under the sticky bar
     $('pg').style.transform = 'translateY(' + (-sc).toFixed(2) + 'px)';
     // the tab indicator slides to the tapped tab; the tapped tab is bright
