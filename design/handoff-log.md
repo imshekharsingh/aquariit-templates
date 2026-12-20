@@ -4536,3 +4536,4 @@ Client Good on draft #5 (draft #4 + guides without dashes). Render run 502433685
 - Scene scripts/explainer/c3-vending-tags.html on the house look, K1/K3/K4/K11/K12 on, colours from window.__LOOK.set; look board #1 (A house look, B linen-cobalt candidate) in the app. Local draft PASS 3ecefbad; critic 42/50 READY on the local draft, fixes applied; cloud Draft 50589902230 PASS, full-size noted, PALETTE MATCH PASS; sent as app draft #1 with grade 42.
 - Lesson: PV.drop without `nudge` bumps every sibling of the dropped element and PK.apply then wipes their per-frame styles (the hook and end line froze); always pass nudge.
 
+- 20 Dec ~12:25 IST (82-signpad): cloud Draft run 50590784526 PASS bb6c0ca0 (N14 -57 ms) transcribed, PREFLIGHT-ALL PASS bb6c0ca0, review gate --finish PASS; render #2 finish=yes parts 3 next.

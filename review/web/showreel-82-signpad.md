@@ -11,7 +11,7 @@ STEP: finish draft (draft #4 + three polish touches: hook without pill, warm pad
 NEXT: item 13 + RENDER, unhide, client posts 14:00; posted-check ~14:30.
 
 ## CLIENT
-CURRENT DRAFT: #5 (finish build of draft #4; cloud Draft run 50580479892, DRAFT: PASS c77de638)
+CURRENT DRAFT: #5 (finish build of draft #4, effect cues +45 ms; cloud Draft run 50590784526, DRAFT: PASS bb6c0ca0)
 DRAFT #4 (20 Dec): Good (client in the app; confirmed in chat 09:51 IST)
 CLIENT D4
 CLIENT NOTES: 0 of 0 hold (draft #4 Good, no notes)
@@ -160,3 +160,4 @@ CRITIC: READY (draft #4, 42/50, no layer under 7; motion floor met by the lab (s
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -27 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS bb6c0ca0 (showreel-82-signpad, 80 s)
