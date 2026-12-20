@@ -1,0 +1,69 @@
+// App verdict inbox (client 20 Dec 2026: "I already gave Good on this but it's still not captured. Why are we missing these?").
+// Each reel waiting on the client has one draft pull request, branch inbox/<reel>, that is never merged (the pipeline only runs on claude/**).
+// The reel's builder session subscribes to it (subscribe_pr_activity); every Good / Not yet / look pick / clip answer the client taps in the app
+// is commented there by .github/workflows/app-verdict.yml within a minute or two, and the comment wakes the builder. Closed when the reel is done.
+//   node scripts/app-inbox.mjs open <reel>            -> prints "INBOX PR #<n> <url>" (creates it once; later calls print the same PR)
+//   node scripts/app-inbox.mjs verdict <reel> <text>  -> comments the answer on the inbox PR; with no inbox, on the open "App verdicts" issue
+//   node scripts/app-inbox.mjs close <reel>           -> closes the inbox PR and deletes its branch (reel posted, held or dropped)
+//   node scripts/app-inbox.mjs sweep                  -> closes inbox PRs untouched for 4 days
+// env: GH_TOKEN (contents, pull-requests, issues write), GITHUB_REPOSITORY (owner/name).
+const [cmd, reel, ...rest] = process.argv.slice(2), text = rest.join(' ').trim();
+const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
+const API = process.env.GH_API || 'https://api.github.com';
+export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
+const gh = async (method, path, body) => {
+  const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { j = t; }
+  return { s: r.status, j };
+};
+const owner = REPO.split('/')[0], branch = (r) => 'inbox/' + r;
+export const istNow = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' IST';
+async function findPr(r) { const x = await gh('GET', `/repos/${REPO}/pulls?state=open&head=${owner}:${encodeURIComponent(branch(r))}&per_page=5`); return Array.isArray(x.j) && x.j[0] ? x.j[0] : null; }
+async function open(r) {
+  const have = await findPr(r); if (have) { console.log(`INBOX PR #${have.number} ${have.html_url} (already open)`); return have; }
+  const main = await gh('GET', `/repos/${REPO}/git/ref/heads/main`); if (main.s !== 200) throw new Error('main ref: HTTP ' + main.s);
+  const mk = await gh('POST', `/repos/${REPO}/git/refs`, { ref: 'refs/heads/' + branch(r), sha: main.j.object.sha });
+  if (mk.s !== 201 && mk.s !== 422) throw new Error('branch: HTTP ' + mk.s);
+  const path = `inbox/${r}.md`, cur = await gh('GET', `/repos/${REPO}/contents/${path}?ref=${encodeURIComponent(branch(r))}`);
+  const body = `# Inbox: ${r}\n\nThe client's answers from the app arrive as comments on this pull request. Never merged; closed when the reel is done.\n`;
+  const put = await gh('PUT', `/repos/${REPO}/contents/${path}`, { message: `Inbox for ${r} (app answers wake the builder)`, content: Buffer.from(body).toString('base64'), branch: branch(r), ...(cur.s === 200 ? { sha: cur.j.sha } : {}) });
+  if (put.s !== 201 && put.s !== 200) throw new Error('inbox file: HTTP ' + put.s);
+  const pr = await gh('POST', `/repos/${REPO}/pulls`, { title: `Inbox · ${r}: the client's app answers`, head: branch(r), base: 'main', draft: true,
+    body: `Every Good / Not yet, look pick and clip answer the client taps in the app for **${r}** is commented here within a minute or two (.github/workflows/app-verdict.yml).\n\n**Builder of ${r}:** subscribe to this pull request (subscribe_pr_activity) when you send a draft or a look board, and act on each comment as the client's answer (design/runbook-reels.md "App verdicts").\n\nNever merge this. It is closed when the reel is posted, held or dropped (\`node scripts/app-inbox.mjs close ${r}\`, or the 4-day sweep).` });
+  if (pr.s !== 201) throw new Error('pull request: HTTP ' + pr.s + ' ' + JSON.stringify(pr.j).slice(0, 200));
+  console.log(`INBOX PR #${pr.j.number} ${pr.j.html_url} (new)`); return pr.j;
+}
+async function fallbackIssue() {
+  const l = await gh('GET', `/repos/${REPO}/issues?state=open&labels=app-verdicts&per_page=5`);
+  if (Array.isArray(l.j) && l.j[0]) return l.j[0];
+  const c = await gh('POST', `/repos/${REPO}/issues`, { title: 'App verdicts for reels with no inbox', labels: ['app-verdicts'], body: 'Answers the client tapped in the app for a reel whose builder had no inbox pull request. The coordinator and the morning audit read this; the builder acts on them.' });
+  if (c.s !== 201) throw new Error('issue: HTTP ' + c.s); return c.j;
+}
+export function verdictComment(r, t, when = istNow()) {
+  const m = /^(DRAFT|LOOK|CLIP) \S+ #([\d.]+): (.*)$/s.exec(t) || [];
+  const what = m[1] === 'DRAFT' ? `draft #${m[2]}` : m[1] === 'LOOK' ? `look board #${m[2]}` : m[1] === 'CLIP' ? `5 s clip #${m[2]}` : 'the reel';
+  return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;
+}
+async function verdict(r, t) {
+  const pr = await findPr(r), target = pr ? pr.number : (await fallbackIssue()).number;
+  const c = await gh('POST', `/repos/${REPO}/issues/${target}/comments`, { body: verdictComment(r, t) });
+  if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
+  console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
+}
+async function close(r) {
+  const pr = await findPr(r); if (!pr) { console.log(`no open inbox for ${r}`); return; }
+  await gh('PATCH', `/repos/${REPO}/pulls/${pr.number}`, { state: 'closed' }); await gh('DELETE', `/repos/${REPO}/git/refs/heads/${branch(r)}`);
+  console.log(`INBOX closed #${pr.number} (${r})`);
+}
+async function sweep() {
+  const l = await gh('GET', `/repos/${REPO}/pulls?state=open&per_page=100`), cut = Date.now() - 4 * 864e5;
+  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\//.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
+}
+if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
+  try {
+    if (!TOKEN) throw new Error('GH_TOKEN is not set');
+    if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
+    if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
+    else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);
+  } catch (e) { console.error('APP INBOX: ' + e.message); process.exit(1); }
+}
