@@ -13,8 +13,8 @@ DO NOT SAY: "turns off all AI"; "your photo gets an AI label" (platforms decide)
 SCOUT: DONE 20 Dec
 
 ## CLIENT
-CURRENT DRAFT: #2 (cloud Draft run 50597826849, 20 Dec ~13:35 IST, 3f135db8; critic READY 44/50)
-CLIENT NOTES: 0 of 0 hold (draft #2) (the critic's count, CRITIC (draft #2) section below; no client notes under the posting plan)
+CURRENT DRAFT: #3 (cloud Draft run 50614070850, 20 Dec ~16:25 IST, 28a168a1; bar finish fixes a3ab33f5 after it, BAR: HOLDS on fix4 frames; critic READY 44/50 on draft #2, rework approved by the client past the cap)
+CLIENT NOTES: 0 of 0 hold (draft #3) (the critic's count, CRITIC (draft #2) section below; no client notes under the posting plan)
 OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is this week's Adobe change the viewer can use (one box in Preferences turns the painting AI off, Select Subject and Masking keep working, Adobe blog 16 Dec); opening shows the painted-in sky at frame 0 with the hook "You erased it. AI painted sky." from 0.0 s; nothing broken at phone size (critic READY 44/50 on draft #2, UI CLEAN PASS, LOCAL DRAFT PASS 3f135db8, cloud DRAFT PASS 3f135db8); send line "AI that finds, or AI that makes: you choose." held on the fixed editor with two teacher marks from 19.7 s
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 44/50 -> finish render -> unhidden for Mon 21 Dec 20:00 IST.
 
@@ -127,3 +127,15 @@ Bar rework (builder, 20 Dec ~15:50 IST, client chose "Rework now" past the cap a
 - OWNERCHECK N14 WARN: hit offset +83 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 PREFLIGHT-ALL: PASS a3ab33f5 (showreel-tech-photoshop-ai-off, 107 s)
+
+## Bar re-review (Draft run 50614070850, fingerprint 28a168a1), craft-review thread, 2026-12-20
+Fixed: start reads in one glance (wire still there on the right, "AI-painted" tag on the patch, hook names it), source pill clear of text, 3-row end card with one check and one mark, type 600-700, UI CLEAN PASS. Picture is now a coherent lit illustration at the level of skydive-mac.
+Two finish faults left (quick, no story change):
+1. Frame 0-2 s, top-left of the photo: the painted patch along the erased wire is a row of jagged zigzag spikes. At phone size it reads as a render glitch (the client's "glitch" complaint). Make it a soft, slightly lighter sky band (blurred edge, faint brush grain at most), no sawtooth.
+2. The tool rail left of the photo is 5 empty rounded squares (placeholder look, same family as blank keys F18). Give each a real tool glyph (move, lasso, brush, eraser, crop) in the UI grey, the active one lit.
+Optional: the bottom ~20 % is empty at 0 s and at the end; the end mark "finds: still on" could sit higher, closer to its row.
+- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; finish: jagged zigzag "painted" patch reads as a glitch at 0-2 s, blank tool-rail squares
+
+## Bar re-review 2 (fix4 frames, fingerprint a3ab33f5), craft-review thread, 2026-12-20
+Both finish faults fixed at full size: the painted patch is a soft feathered sky band (no sawtooth), the tool rail has real glyphs with the brush lit, the end mark sits on its row.
+- BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
