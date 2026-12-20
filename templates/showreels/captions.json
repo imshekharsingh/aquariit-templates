@@ -6883,7 +6883,7 @@
  "showreel-84-growbox": {
   "channel": "web",
   "postOn": "2026-12-21",
-  "postAt": "14:00",
+  "postAt": "20:00",
   "hidden": true,
   "caption": "Text box hides what you typed on your phone? ✍️ The review box stays two lines tall, so every new line pushes the one before out of sight.\n\nOne CSS line fixes it: textarea { field-sizing: content; } The box now grows with your words. Add a max-height so a very long message scrolls instead of filling the page.\n\nWorks in Chrome, Safari and Firefox now. Source: MDN, field-sizing.\n\nEver lost track of a long message in a tiny box? Yes or no 👇",
   "aiLabel": false,
@@ -6918,7 +6918,7 @@
    "firstSecondTension": "yes",
    "hero": "a paper text box on a phone review page: two lines tall, typed lines slide out of sight; then it grows with the text and the lost lines drop back",
    "hookType": "you-did",
-   "lengthS": 24.0,
+   "lengthS": 20.9,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,

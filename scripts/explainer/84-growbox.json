@@ -116,7 +116,14 @@
    480,
    650
   ],
-  "calm_open": 1.8
+  "calm_open": 1.8,
+  "textclear_ok": [
+   [
+    14,
+    15,
+    "the code token flies from the code card up into the box, over the Post review button for ~0.5 s (PT.act flight, on purpose)"
+   ]
+  ]
  },
  "caption": "Text box hides what you typed on your phone? ✍️ The review box stays two lines tall, so every new line pushes the one before out of sight.\n\nOne CSS line fixes it: textarea { field-sizing: content; } The box now grows with your words. Add a max-height so a very long message scrolls instead of filling the page.\n\nWorks in Chrome, Safari and Firefox now. Source: MDN, field-sizing.\n\nEver lost track of a long message in a tiny box? Yes or no 👇",
  "keywords": [
@@ -153,5 +160,80 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "max_len": 25
+ "max_len": 25,
+ "calm": {
+  "dur": 20.9,
+  "beats": [
+   [
+    0,
+    3.6,
+    "you type, each line pushes the last one out of the two-line box"
+   ],
+   [
+    3.6,
+    12.3,
+    "you scroll back to check; the x-ray shows the hidden lines and the fixed size"
+   ],
+   [
+    12.3,
+    20.9,
+    "one line: content goes into the box, it grows and the lines drop back in"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.6
+   ],
+   [
+    3.6,
+    8.3
+   ],
+   [
+    8.3,
+    11.392399999999999
+   ],
+   [
+    11.392399999999999,
+    13.945000000000002
+   ],
+   [
+    13.945000000000002,
+    20.9,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.35,
+    0.6499999999999999,
+    "the text slides up one line"
+   ],
+   [
+    6.5756,
+    7.925599999999999,
+    "you scroll back to check and the text snaps back"
+   ],
+   [
+    8.45,
+    9.149999999999999,
+    "the camera pushes in on the box"
+   ],
+   [
+    11.592399999999998,
+    12.192399999999997,
+    "the camera eases back, the keyboard leaves, the code card rises"
+   ],
+   [
+    14.395000000000001,
+    15.045000000000002,
+    "content goes into the box; it grows and the lines drop back in"
+   ],
+   [
+    17.0322,
+    17.3822,
+    "the box grows one more line as you type"
+   ]
+  ]
+ }
 }

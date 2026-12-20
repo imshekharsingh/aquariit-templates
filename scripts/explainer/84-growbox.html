@@ -18,62 +18,52 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:350px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:30px;top:250px;width:480px;height:360px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:36px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;white-space:nowrap;z-index:20;line-height:1.04}
 #hook b{color:#f0603a;font-weight:800}
-/* the page: one phone web page */
-#card{left:70px;top:210px;width:400px;height:404px;border-radius:29px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
-#cshad{left:100px;top:602px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
-#bar{left:0;top:0;width:400px;height:46px;background:linear-gradient(180deg,#20212f,#1c1d2a);border-bottom:1px solid rgba(244,242,238,.07)}
-#addr{left:90px;top:8px;width:220px;height:30px;border-radius:15px;background:rgba(8,8,15,.45);color:#c9c8d6;font-size:18px;font-weight:600;line-height:30px;text-align:center}
-#addr i{display:inline-block;width:8px;height:8px;border-radius:4px;background:#8a8aa0;margin-right:8px;vertical-align:1px}
-#prow{left:20px;top:60px;width:360px;height:46px}
-#sw{left:0;top:2px;width:42px;height:42px;border-radius:12px;background:linear-gradient(160deg,#4c468c,#2f2b5c);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-#sw:after{content:'';position:absolute;left:12px;top:9px;width:18px;height:24px;border-radius:5px 5px 3px 3px;background:rgba(244,242,238,.20)}
-#ptl{left:56px;top:0;font-size:22px;font-weight:700;color:#f4f2ee;white-space:nowrap;line-height:26px}
-#stars{left:56px;top:28px;height:18px;white-space:nowrap}
+/* the page: one phone web page, every UI piece from the clean-UI kit (K12: pu-* classes, one left edge, the 8 px rhythm) */
+#card{left:70px;top:210px;width:400px;height:416px;overflow:hidden}
+#cshad{left:100px;top:612px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
+#bar{left:0;top:0;width:400px;height:52px}
+#addr{left:90px;top:10px;width:220px;height:32px;line-height:32px}
+#prow{left:0;top:0;width:400px;height:164px}
+#ptl{left:20px;top:64px;white-space:nowrap}
+#stars{left:20px;top:100px;height:16px;white-space:nowrap}
 #stars i{display:inline-block;width:15px;height:15px;margin-right:4px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 #stars i.o{background:#4a4b60}
-/* the hero: the text box (a textarea, 2 lines tall) */
-#box{left:20px;top:134px;width:360px;height:84px;border-radius:14px;background:linear-gradient(180deg,#c3bfb6,#b6b1a7);overflow:hidden;
-  box-shadow:0 0 0 2px #f0603a,0 0 0 5px rgba(240,96,58,.18),0 14px 26px rgba(2,2,10,.45),0 3px 6px rgba(2,2,10,.3)}
-#tx{left:12px;top:12px;width:336px}
-.tl{height:30px;line-height:30px;font-size:20px;font-weight:500;color:#191a2e;white-space:pre;letter-spacing:-.005em}
-#caret{left:0;top:0;width:2.5px;height:24px;border-radius:2px;background:#f0603a}
-#thumb{left:350px;top:6px;width:5px;height:40px;border-radius:3px;background:rgba(26,27,40,.30)}
-#bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%;mix-blend-mode:soft-light}
-#old{left:364px;top:218px;width:34px;height:0;border-top:2px dashed rgba(201,200,214,.8);pointer-events:none}
-#gw{left:20px;top:14px;width:360px;height:120px;overflow:hidden;pointer-events:none}
-#gx{left:12px;top:0;width:336px}
+#lbl{left:20px;top:134px;white-space:nowrap}
+/* the hero: the text box (a textarea, 2 lines tall), a kit input */
+#box{left:20px;top:164px;width:360px;height:76px;overflow:hidden;display:block;padding:0;background:#0c0d16}
+#tx{left:16px;top:12px;width:328px}
+.tl{height:26px;white-space:pre;color:var(--pu-text)}
+#caret{left:0;top:0;width:2.5px;height:22px;border-radius:2px;background:#f0603a}
+#thumb{left:350px;top:6px;width:4px;height:40px;border-radius:2px;background:rgba(244,242,238,.30)}
+#old{left:382px;top:240px;width:18px;height:0;border-top:2px dashed rgba(201,200,214,.8);pointer-events:none}
+#gw{left:20px;top:14px;width:360px;height:150px;overflow:hidden;pointer-events:none}
+#gx{left:16px;top:0;width:328px}
 #gx .tl{color:#8a8aa0}
-#seal{left:16px;top:130px;width:368px;height:182px;border-radius:17px;box-shadow:inset 0 0 0 2.5px #5fd3a0,0 0 16px rgba(95,211,160,.4);pointer-events:none}
+#seal{left:16px;top:160px;width:368px;height:162px;border-radius:14px;box-shadow:inset 0 0 0 2.5px #5fd3a0,0 0 16px rgba(95,211,160,.4);pointer-events:none}
 #growK{left:190px;top:302px;width:20px;height:20px}
-#send{left:20px;top:236px;width:150px;height:42px;border-radius:21px;color:#ffffff;font-size:18px;font-weight:700;line-height:42px;text-align:center;
-  background:linear-gradient(180deg,#f0603a,#c8401f);box-shadow:inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)}
-#send b{display:none;width:20px;height:20px;border-radius:10px;background:#5fd3a0;margin-left:8px;vertical-align:-4px;position:relative}
-#send b:after{content:'';position:absolute;left:7px;top:3.5px;width:5px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
-#brk{left:386px;top:134px;width:10px;height:84px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
-#more{left:20px;top:298px;width:360px;height:140px}
-#phl{left:0;top:0;font-size:18px;font-weight:600;color:#c9c8d6;line-height:22px}
-.ph{position:absolute;top:30px;width:54px;height:54px;border-radius:14px;background:linear-gradient(160deg,#34364b,#2a2c3e);box-shadow:inset 0 1px 0 rgba(244,242,238,.10)}
-.ph b{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:28px;font-weight:600;color:#8a8aa0}
-#nm{left:0;top:100px;font-size:18px;font-weight:600;color:#c9c8d6;line-height:24px}
-#tg{left:302px;top:98px;width:52px;height:28px;border-radius:14px;background:#3a3c52}
+#send{left:20px;top:252px;width:360px;height:48px}
+#sendK{display:none;width:22px;height:22px;border-radius:11px;background:#ffffff;position:relative;flex:none}
+#sendK:after{content:'';position:absolute;left:7.5px;top:4px;width:5px;height:10px;border:solid #c8401f;border-width:0 3px 3px 0;transform:rotate(40deg)}
+#brk{left:386px;top:164px;width:8px;height:76px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
+#lock{left:380px;top:190px;width:22px;height:22px;border-radius:11px;background:#2c2e40;box-shadow:0 0 0 1.5px rgba(201,200,214,.6),0 4px 10px rgba(2,2,10,.45)}
+#lock .lk{position:absolute;left:6px;top:9px;width:10px;height:8px;border-radius:2px;background:#c9c8d6}
+#lock .lk:before{content:'';position:absolute;left:1.5px;top:-6px;width:7px;height:8px;border:2px solid #c9c8d6;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box}
+#lock .ck{display:none;position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #5fd3a0;border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
+#more{left:20px;top:316px;width:360px;height:120px}
+#nm{left:0;top:4px;white-space:nowrap}
+#tg{left:308px;top:2px;width:52px;height:28px;border-radius:14px;background:#3a3c52}
 #tg i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:#8a8aa0}
-#chip{left:280px;top:236px;height:42px;padding:0 16px 0 14px;border-radius:21px;font-size:22px;font-weight:700;line-height:42px;white-space:nowrap;color:#f4f2ee;background:#2c2e40;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.45),0 8px 18px rgba(2,2,10,.45)}
-#chip .lk{display:inline-block;position:relative;width:15px;height:12px;border-radius:3px;background:#c9c8d6;margin-right:9px;vertical-align:-1px}
-#chip .lk:before{content:'';position:absolute;left:3px;top:-8px;width:9px;height:10px;border:2.5px solid #c9c8d6;border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box}
-#chip .ck{display:none;position:relative;width:14px;height:14px;margin-right:9px}
-#chip .ck:after{content:'';position:absolute;left:4px;top:-1px;width:5px;height:11px;border:solid #5fd3a0;border-width:0 3px 3px 0;transform:rotate(40deg)}
+#phl{left:0;top:48px;white-space:nowrap}
+.ph{position:absolute;top:80px;width:54px;height:54px;border-radius:12px;background:color-mix(in srgb,var(--pu-text) 7%,transparent);box-shadow:0 0 0 1px var(--pu-line)}
 /* the keyboard (the typing; no drawn hands) and the code card that takes its slot */
-#kb{left:40px;top:622px;width:460px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 16px 30px rgba(2,2,10,.5)}
-.ky{position:absolute;height:20px;border-radius:6px;background:#3a3d55;box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 1.5px 0 rgba(2,2,10,.5)}
-#code{z-index:12;left:40px;top:622px;width:460px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
-  box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
-.cl{position:absolute;left:40px;font-family:'JetBrains Mono',monospace;font-size:24px;line-height:28px;color:#d9d8e3;white-space:pre;height:28px;overflow:hidden}
-.cl em{font-style:normal}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
-#head2{left:0;top:104px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
-#head2 b{color:#5fd3a0;font-weight:800}
+#kb{left:40px;top:632px;width:460px;height:96px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:0 0 0 1px rgba(244,242,238,.08),0 16px 30px rgba(2,2,10,.5)}
+.ky{position:absolute;height:19px;border-radius:5px;background:#3a3d55;box-shadow:0 1.5px 0 rgba(2,2,10,.5)}
+#code{z-index:12;left:40px;top:632px;width:460px;height:96px}
+.cl{position:absolute;left:24px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
+.cl em{font-style:normal}
+#bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 .td{z-index:15;width:28px;height:28px;border-radius:14px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
@@ -82,31 +72,30 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
   <div id="pool"></div>
-  <div id="hook" class="a" data-hook>You typed.<br>Your words <b>slid away.</b></div>
+  <div id="hook" class="a pu-display" data-hook>You typed.<br>Your words <b>slid away.</b></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
-  <div id="card" class="a">
-    <div id="bar" class="a"><div id="addr" class="a"><i></i>shop.review</div></div>
-    <div id="prow" class="a"><div id="sw" class="a"></div><div id="ptl" class="a">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+  <div id="card" class="a pu-card" data-ui="card">
+    <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">shop.review</div></div>
+    <div id="prow" class="a"><div id="ptl" class="a pu-title">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div><div id="lbl" class="a pu-label">Your review</div></div>
     <div id="gw" class="a"><div id="gx" class="a"></div></div>
-    <div id="box" class="a">
+    <div id="box" data-subject="1" class="a pu-input" data-ui="input">
       <div id="tx" class="a"></div><div id="caret" class="a"></div><div id="thumb" class="a"></div><div id="bspec" class="a"></div>
     </div>
     <div id="seal" class="a"></div><div id="growK" class="a"></div>
-    <div id="brk" class="a"></div><div id="old" class="a"></div>
-    <div id="send" class="a">Post review<b id="sendK"></b></div>
-    <div id="more" class="a"><div id="phl" class="a">Add photos</div><div class="ph" style="left:0"></div><div class="ph" style="left:64px"></div><div class="ph" style="left:128px"><b>+</b></div><div id="nm" class="a">Show my name</div><div id="tg" class="a"><i></i></div></div>
-    <div id="chip" class="a"><span class="lk"></span><span class="ck"></span><span id="chipT">fixed</span></div>
+    <div id="brk" class="a"></div><div id="old" class="a"></div><div id="lock" class="a"><span class="lk"></span><span class="ck"></span></div>
+    <div id="send" class="a pu-btn" data-ui="button"><span>Post review</span><span id="sendK"></span></div>
+    <div id="more" class="a"><div id="nm" class="a pu-label">Show my name</div><div id="tg" class="a"><i></i></div><div id="phl" class="a pu-label">Add photos</div><div class="ph" style="left:0"></div><div class="ph" style="left:66px"></div><div class="ph" style="left:132px"></div></div>
   </div>
   <div id="dot" class="a td" data-px="off"></div>
   </div>
   </div>
   <div id="kb" class="a"></div>
-  <div id="code" class="a">
-    <div class="cl" id="cl0" style="top:11px"><em class="se" id="csel">textarea</em> {</div>
-    <div class="cl" id="cl1" style="top:39px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
-    <div class="cl" id="cl2" style="top:67px">}</div>
+  <div id="code" class="a pu-card" data-ui="card">
+    <div class="cl pu-code" id="cl0" style="top:12px"><em class="se" id="csel">textarea</em> {</div>
+    <div class="cl pu-code" id="cl1" style="top:36px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
+    <div class="cl pu-code" id="cl2" style="top:60px">}</div>
   </div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
@@ -3087,6 +3076,191 @@ var PO = (function(){
 })();
 /*form:end*/
 if (typeof PO !== 'undefined') PO.install();   // FORM LIGHT (20 Dec 2026, scripts/kit/form.js, design/kit-upgrades.md K4): every data-pc hero / surface / accent (and any HTML element marked data-form="hero | surface") is lit as a form from ONE key side: a light-to-shade sheet under its content and a key-side bevel; nothing to call. Optional in anchors() after PK.reset: PO.key('top' | 'top-left' | 'top-right' | 'left' | 'right') to match where the scene's light comes from, PO.use({ light, shade, bevel }) to scale; data-form="off" leaves one element flat
+/*ui:begin*/
+// ---- Clean UI (PU), scripts/kit/ui.js, 20 Dec 2026; design/kit-upgrades.md K12, design/fixed-faults.md ----
+// Client, 20 Dec 11:07 IST (all channels): the hero's own UI pieces (the email, the text box, its fonts) "feel like an unformatted document piece ...
+// I didn't choose the fonts, I didn't choose the alignment"; 19 Dec 14:20 IST: the colour-study proof pages (clean page, lighter type, flat bubbles)
+// read far better than built reels (bulgy fonts). 20 Dec 11:12 IST: "if something is improved, it should be working on those lines" (fixes regress
+// from one reel to the next). Measured on 82 / 83 / tech safari-dark / c3 parking-signs: one heavy display face (Sora 700-800, Inter Tight 800-900)
+// on every label, 6-11 text sizes in one hero, input boxes as flat beige slabs on dark cards (no border, no hint), a centred narrow button under a
+// left-aligned form, mono used for prose, a 9 px light phone rim, saturated skeleton bars standing in for words.
+// This piece is the proof pages' UI grammar as ONE kit, the same in every reel, so a fix lives here and not in one scene:
+//   1. TYPE SCALE (px at a 1080-wide frame; scaled to the scene, 540 css = x0.5): display 76/800 (the one headline only), title 48/700, value 56/600
+//      (the text the story is about, e.g. what is typed in the hero input), body 40/500, label 36/600 soft, hint 36/500 soft, code 36/500 mono.
+//      Nothing under 36 (grade sheet L8). Inter + JetBrains Mono (open licence, Google Fonts). Weights 500/600/700 (+800 for the one headline).
+//   2. PIECES (classes the scene puts on its own absolutely placed elements; the scene keeps its ids and its motion):
+//      .pu-card (one radius, 1 px hairline, no inset rims) · .pu-bar + .pu-addr (quiet address bar, no hard rule under it) · .pu-input (field fill a
+//      step off the card, 1 px line, inner padding 32, focus ring with .focus) + .pu-hint / .pu-value · .pu-btn (full width of the form, 600 weight)
+//      and .pu-btn.ghost · .pu-device (phone body: thin metal edge, dark bezel, never a light 4 px+ frame) · .pu-line (a quiet text line where a
+//      sentence would sit: low contrast, never a saturated bar) · .pu-display .pu-title .pu-value .pu-body .pu-label .pu-hint .pu-code (type).
+//   3. LAYOUT: PU.stack(els, { x, top, width, gap }) puts absolutely placed pieces on ONE left edge, one width, and gaps on the 8 px rhythm
+//      (PU.gap.tight 16 = label to its field, base 24, loose 40 = between groups; px at 1080). Call it in build() before the motion.
+//   4. AUDIT (PU.audit(root), at every PK.publish; lines in PK_PROBLEMS as "PU: <CODE> ..."): every code is a fault the client flagged or we fixed once
+//      (design/fixed-faults.md), so a later scene cannot fall back to it: FONTS, MONO, WEIGHTS, HEAVY, SIZES, SMALL, ALIGN, EDGES, GAPS, INPUTS, RIM,
+//      BARS. scripts/qa/ui-clean.mjs prints the same lines and UI CLEAN: PASS | FAIL for any scene; scripts/draft-local.mjs fails a scene that carries
+//      this kit (/*ui:begin*/) on UI CLEAN: FAIL, and reports it for older scenes.
+//   PU.install() · PU.stack(els, o) · PU.field({ label, value, hint, icon, focus }) · PU.button(text, { ghost }) · PU.tidy(el) · PU.audit(root)
+//   PU.scale · PU.gap · PU.problems()
+// Idempotent (scenes build twice): the style and font link are added once; stack() only sets left/top/width; helpers only make elements the scene places.
+var PU = (function(){
+  var SCALE = { display: [76, 800, -1.5, 88], title: [48, 700, -.6, 58], value: [56, 600, -.3, 64], body: [40, 500, 0, 52], label: [36, 600, .1, 44],
+    hint: [36, 500, 0, 44], code: [36, 500, 0, 48] };
+  var GAP = { tight: 16, base: 24, loose: 40 }, FONT = "'Inter',system-ui,-apple-system,'Segoe UI',sans-serif", MONO = "'JetBrains Mono','DM Mono',ui-monospace,monospace";
+  var WARN = [], AUD = null, installed = false;
+  var U = function(){ return ((document.documentElement && document.documentElement.clientWidth) || 1080) / 1080; };
+  var px = function(v){ return (Math.round(v * U() * 100) / 100) + 'px'; };
+  function rgb(h){ h = String(h || '#000').replace('#', ''); if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join(''); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgba(h, a){ var c = rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function vars(){ var s = typeof PC !== 'undefined' && PC.set && PC.set(), r = document.documentElement.style, light = s && s.light;
+    var text = s ? s.text : '#efede6', soft = s ? s.soft : '#8a8a99', surf = s ? s.surface[0] : '#1f2130', acc = s ? s.accent : '#e8552f';
+    var set = function(k, v){ if (!r.getPropertyValue('--pu-' + k + '-own')) r.setProperty('--pu-' + k, v); };
+    set('text', text); set('soft', soft); set('surface', surf); set('accent', acc); set('on-accent', '#ffffff');
+    set('field', light ? '#ffffff' : 'color-mix(in srgb,' + surf + ' 70%,#000)'); set('line', light ? rgba(s ? s.ink : '#1c1a22', .14) : rgba(text, .14));
+    set('line-strong', light ? rgba(s ? s.ink : '#1c1a22', .28) : rgba(text, .26)); }
+  function css(){ if (document.getElementById('pu-style')) return; var S = SCALE, t = function(k){ var s = S[k]; return 'font:' + s[1] + ' ' + px(s[0]) + '/' + px(s[3]) + ' ' + (k === 'code' ? MONO : FONT) + ';letter-spacing:' + px(s[2]) + ';'; };
+    var st = document.createElement('style'); st.id = 'pu-style';
+    st.textContent = [
+      ':where(.pu,.pu-card,.pu-device,[data-ui=card],[data-ui=screen]){font-family:' + FONT + ';font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}',
+      '.pu-display{' + t('display') + '}', '.pu-title{' + t('title') + 'color:var(--pu-text)}', '.pu-value{' + t('value') + '}', '.pu-body{' + t('body') + '}',
+      '.pu-label{' + t('label') + 'color:var(--pu-soft)}', '.pu-hint{' + t('hint') + 'color:var(--pu-soft)}', '.pu-code{' + t('code') + '}',
+      '.pu-card{box-sizing:border-box;border-radius:' + px(40) + ';background:var(--pu-surface);border:0;box-shadow:0 0 0 ' + px(2) + ' var(--pu-line),0 ' + px(40) + ' ' + px(80) + ' rgba(0,0,0,.45)}',
+      '.pu-bar{box-sizing:border-box;background:transparent;border:0;box-shadow:none}',
+      '.pu-addr{box-sizing:border-box;border-radius:' + px(999) + ';background:color-mix(in srgb,var(--pu-text) 7%,transparent);color:var(--pu-soft);' + t('hint') + 'text-align:center}',
+      '.pu-input{box-sizing:border-box;display:flex;align-items:center;gap:' + px(20) + ';padding:0 ' + px(32) + ';border-radius:' + px(24) + ';background:var(--pu-field);border:' + px(2) + ' solid var(--pu-line-strong);color:var(--pu-text);' + t('body') + 'white-space:nowrap;overflow:hidden}',
+      '.pu-input.focus{border-color:var(--pu-accent);box-shadow:0 0 0 ' + px(8) + ' color-mix(in srgb,var(--pu-accent) 22%,transparent)}',
+      '.pu-input svg{width:' + px(40) + ';height:' + px(40) + ';flex:none;color:var(--pu-soft)}',
+      '.pu-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:' + px(16) + ';border-radius:' + px(24) + ';background:var(--pu-accent);color:var(--pu-on-accent);font:600 ' + px(40) + '/1 ' + FONT + ';letter-spacing:' + px(.2) + ';border:0;text-align:center}',
+      '.pu-btn.ghost{background:transparent;color:var(--pu-text);box-shadow:inset 0 0 0 ' + px(2) + ' var(--pu-line-strong)}',
+      '.pu-device{box-sizing:border-box;background:#0b0c0f;box-shadow:0 0 0 ' + px(3) + ' color-mix(in srgb,var(--pu-soft) 55%,#000),0 0 0 ' + px(4) + ' rgba(255,255,255,.10),0 ' + px(60) + ' ' + px(90) + ' rgba(0,0,0,.55)}',
+      '.pu-line{height:' + px(16) + ';border-radius:' + px(8) + ';background:color-mix(in srgb,var(--pu-text) 16%,transparent)}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st); }
+  function fonts(){ if (document.querySelector('link[data-pu=fonts]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.setAttribute('data-pu', 'fonts');
+    l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap'; (document.head || document.documentElement).appendChild(l); }
+  function mk(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  // ONE left edge, one width, gaps on the rhythm (px at 1080; numbers or 'tight' | 'base' | 'loose' per gap). Elements stay absolutely placed.
+  function stack(els, o){ o = o || {}; var y = o.top || 0, gaps = [].concat(o.gap == null ? 'base' : o.gap);
+    (els || []).forEach(function(e, i){ if (!e) return; e.style.left = o.x + 'px'; if (o.width) e.style.width = o.width + 'px'; e.style.top = y + 'px';
+      var g = gaps[Math.min(i, gaps.length - 1)]; g = typeof g === 'string' ? GAP[g] : g; y += (e.offsetHeight || parseFloat(e.style.height) || 0) + g * U(); });
+    return y; }
+  function field(o){ o = o || {}; var f = mk('div', 'pu-field'); if (o.label) f.appendChild(mk('div', 'pu-label', o.label));
+    var box = mk('div', 'pu-input' + (o.focus ? ' focus' : '')); box.setAttribute('data-ui', 'input');
+    if (o.icon) { var w = mk('span'); w.innerHTML = o.icon; box.appendChild(w.firstChild || w); }
+    if (o.value) box.appendChild(mk('span', 'pu-value', o.value)); else if (o.hint) box.appendChild(mk('span', 'pu-hint', o.hint));
+    f.appendChild(box); f.input = box; return f; }
+  function button(text, o){ var b = mk('div', 'pu-btn' + (o && o.ghost ? ' ghost' : ''), text); b.setAttribute('data-ui', 'button'); return b; }
+  // re-set an existing subtree's text to the scale (scenes built before the kit): family, nearest size step, nearest allowed weight
+  function tidy(root){ if (!root) return; var steps = Object.keys(SCALE).map(function(k){ return SCALE[k][0] * U(); });
+    [root].concat([].slice.call(root.querySelectorAll('*'))).forEach(function(e){ if (!(e instanceof HTMLElement) || !ownText(e)) return; var st = getComputedStyle(e), mono = /mono|courier|consol/i.test(st.fontFamily);
+      var fs = parseFloat(st.fontSize), near = steps.reduce(function(a, b){ return Math.abs(b - fs) < Math.abs(a - fs) ? b : a; }), w = +st.fontWeight || 400;
+      e.style.fontFamily = mono ? MONO : FONT; e.style.fontSize = near.toFixed(2) + 'px'; e.style.fontWeight = String(w >= 750 ? 700 : w >= 650 ? 600 : 500); }); }
+  function ownText(e){ for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function visible(e){ for (var x = e; x && x !== document.body; x = x.parentElement) { var s = getComputedStyle(x); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .05) return false; }
+    var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
+  var KIT = '[data-pl],[data-pv],[data-hook],.pl-pill,.pl-t,.pl-cap,#cap,#caps,#captions,[id^=cap],[class*=caption],#hook,#endt,[data-pu=off]';
+  function lum(c){ var v, m = /rgba?\(([^)]+)\)/.exec(c || ''), k = /color\(srgb ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)(?: \/ ([\d.]+))?\)/.exec(c || '');
+    if (m) v = m[1].split(',').map(parseFloat); else if (k) v = [k[1] * 255, k[2] * 255, k[3] * 255].concat(k[4] != null ? [+k[4]] : []); else return null; if (v.length > 3 && v[3] < .05) return null;
+    var f = function(x){ x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; return { L: .2126 * f(v[0]) + .7152 * f(v[1]) + .0722 * f(v[2]), S: (Math.max(v[0], v[1], v[2]) - Math.min(v[0], v[1], v[2])) / 255, a: v.length > 3 ? v[3] : 1 }; }
+  function bgL(e, own){ var st = getComputedStyle(e), c = lum(st.backgroundColor); if (c && c.a > .3) return c; if (st.backgroundImage === 'none') return null;
+    var all = st.backgroundImage.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/g) || []; var ls = all.map(lum).filter(Boolean); if (!ls.length) return null;
+    return { L: ls.reduce(function(a, b){ return a + b.L; }, 0) / ls.length, S: ls[0].S, a: 1 }; }
+  function name(e){ return e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''); }
+  // a card: a rounded, filled box of real size holding 2+ text pieces (the scene's page, form, sheet or screen), or anything marked data-ui=card|screen / .pu-card
+  function cards(scope){ var s = 1 / U(), out = [];
+    [].slice.call(scope.querySelectorAll('*')).forEach(function(e){ if (!(e instanceof HTMLElement) || e.closest(KIT) || !visible(e)) return; var st = getComputedStyle(e), r = e.getBoundingClientRect();
+      var marked = /^(card|screen)$/.test(e.getAttribute('data-ui') || '') || e.classList.contains('pu-card');
+      var filled = st.backgroundImage !== 'none' || (lum(st.backgroundColor) || { a: 0 }).a > .5, round = parseFloat(st.borderTopLeftRadius) * s >= 16;
+      if (!filled && round && e.parentElement) filled = [].slice.call(e.parentElement.children).some(function(o){ if (o === e) return false; var q = o.getBoundingClientRect(), os = getComputedStyle(o);
+        return Math.abs(q.left - r.left) < 3 && Math.abs(q.top - r.top) < 3 && Math.abs(q.width - r.width) < 3 && (os.backgroundImage !== 'none' || (lum(os.backgroundColor) || { a: 0 }).a > .5); });   // a page drawn over its own screen box (Tech phones)
+      if (!marked && (/blur/.test(st.filter) || /%/.test(st.borderTopLeftRadius) && parseFloat(st.borderTopLeftRadius) >= 40)) return;
+      if (!marked && !(filled && round && r.width * s >= 360 && r.height * s >= 200 && r.width * s < 1060)) return;
+      var tx = inside(scope, r);
+      if (marked || tx.length >= 2) { e.__puText = tx; out.push(e); } });
+    var R = function(e){ return e.getBoundingClientRect(); }, within = function(a, b){ var p = R(a), q = R(b); return p.left >= q.left - 2 && p.right <= q.right + 2 && p.top >= q.top - 2 && p.bottom <= q.bottom + 2; };
+    out = out.filter(function(c){ return !out.some(function(o){ return o !== c && within(c, o) && !(within(o, c) && out.indexOf(o) > out.indexOf(c)) && !/^(card|screen)$/.test(c.getAttribute('data-ui') || ''); }); });
+    return out; }
+  // the visible texts drawn over a box: its own children, or sheets layered over it (a phone screen made of page layers is one card)
+  function inside(scope, r){ return [].slice.call(scope.querySelectorAll('*')).filter(function(k){ if (!(k instanceof HTMLElement) || !ownText(k) || k.closest(KIT) || !visible(k)) return false;
+    var q = k.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2; return x > r.left && x < r.right && y > r.top && y < r.bottom; }); }
+  // ---------- the audit: every code is a fault flagged by the client or fixed once (design/fixed-faults.md) ----------
+  function audit(root){ var scope = root || document.body, lines = [], probs = [], s = 1 / U(), add = function(x){ if (probs.indexOf(x) < 0) probs.push(x); };
+    var CS = cards(scope);
+    var texts = [], fam = {}, wts = {}, sizes = {};
+    CS.forEach(function(c){ (c.__puText || []).forEach(function(e){ if (texts.indexOf(e) >= 0) return;
+      var st = getComputedStyle(e), f = st.fontFamily.split(',')[0].replace(/["']/g, '').trim().toLowerCase(), mono = /mono|courier|consol/.test(st.fontFamily.toLowerCase());
+      fam[mono ? 'mono' : f] = 1; if (!mono) wts[st.fontWeight] = 1; sizes[Math.round(parseFloat(st.fontSize) * s)] = 1; texts.push(e);
+      var words = (e.textContent || '').trim();
+      if (mono && !/[{}();=<>_\/]|--|:\s*\S+;/.test(words) && !e.closest('[data-code],code,pre,[class*=code],[id*=code]') && words.split(/\s+/).length >= 2) add('PU: MONO ' + name(e) + ' "' + words.slice(0, 24) + '" set in mono: mono is for code only; prose and meta lines use the UI face (.pu-hint)'); }); });
+    var F = Object.keys(fam), W = Object.keys(wts).map(Number).sort(), S = Object.keys(sizes).map(Number).sort(function(a, b){ return a - b; });
+    lines.push(CS.length + ' card(s) ' + CS.map(name).join(' ') + ' · fonts ' + F.join(', ') + ' · weights ' + W.join('/') + ' · sizes ' + S.join('/') + ' px@1080 · ' + texts.length + ' text pieces');
+    var face = F.filter(function(f){ return f !== 'mono'; });
+    if (face.length > 1) add('PU: FONTS ' + face.length + ' UI faces in the hero cards (' + face.join(', ') + '): one UI face (Inter) + mono for code');
+    else if (face.length && !/^inter$|^system-ui$|^-apple-system$/.test(face[0])) add('PU: FONTS hero UI set in ' + face[0] + ': the UI face is Inter (the proof pages); display faces stay in the hook and captions');
+    if (W.some(function(w){ return w > 800 || w < 400; }) || W.length > 4) add('PU: WEIGHTS ' + W.join('/') + ' in the hero UI: 500 body, 600 label/button, 700 title, 800 only the one headline');
+    var heavy = texts.filter(function(e){ return !/mono/i.test(getComputedStyle(e).fontFamily) && (+getComputedStyle(e).fontWeight || 400) >= 700; }).length;
+    if (texts.length >= 4 && heavy / texts.length > .5) add('PU: HEAVY ' + heavy + ' of ' + texts.length + ' hero UI texts at 700+: bulgy; the title alone is 700, labels and buttons 600, body 500');
+    if (S.length > 5) add('PU: SIZES ' + S.length + ' text sizes in the hero UI (' + S.join('/') + ' px): use the scale (title 48, value 56, body 40, label/hint 36)');
+    var small = texts.filter(function(e){ return parseFloat(getComputedStyle(e).fontSize) * s < 35; });
+    if (small.length) add('PU: SMALL ' + small.length + ' hero UI text(s) under 36 px at 1080 (' + small.slice(0, 3).map(function(e){ return name(e) + ' ' + Math.round(parseFloat(getComputedStyle(e).fontSize) * s); }).join(', ') + '): grade sheet L8');
+    CS.forEach(function(c){ var cr = c.getBoundingClientRect(), cst = getComputedStyle(c);
+      // edges, alignment and gaps over the card's direct layout pieces (absolutely placed, as our scenes draw them)
+      var kids = [].slice.call(c.children).filter(function(k){ if (!(k instanceof HTMLElement) || !visible(k) || k.closest(KIT) || /^(PO-FORM|I|SVG|STYLE|CANVAS)$/i.test(k.tagName)) return false;
+        var r = k.getBoundingClientRect(); if (r.width * s < 40 || r.height * s < 20 || r.width > cr.width * .98) return false; return ownText(k) || k.querySelector('*') && [].slice.call(k.querySelectorAll('*')).some(ownText) || (lum(getComputedStyle(k).backgroundColor) || { a: 0 }).a > .3 || getComputedStyle(k).backgroundImage !== 'none'; });
+      if (kids.length >= 2) { var R = kids.map(function(k){ var r = k.getBoundingClientRect(), tr = k; if (ownText(k) && getComputedStyle(k).textAlign !== 'center') { var rg = document.createRange(); rg.selectNodeContents(k); var b = rg.getBoundingClientRect(); if (b.width) r = { left: b.left, right: b.right, top: r.top, bottom: r.bottom, width: b.width }; }
+          return { e: tr, l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, mid: (r.left + r.right) / 2 }; }).sort(function(a, b){ return a.t - b.t; });
+        var cmid = (cr.left + cr.right) / 2, L = [];
+        R.forEach(function(b){ if (Math.abs(b.mid - cmid) * s < 6 && b.w < cr.width * .9) return; if (!L.some(function(x){ return Math.abs(x - b.l) * s <= 4; })) L.push(b.l); });
+        var near = L.filter(function(x, i){ return L.some(function(y, j){ return j !== i && Math.abs(x - y) * s > 4 && Math.abs(x - y) * s <= 40; }); });
+        if (near.length) add('PU: EDGES ' + name(c) + ' pieces start ' + L.map(function(x){ return Math.round((x - cr.left) * s); }).sort(function(a, b){ return a - b; }).join(' / ') + ' px in: near-miss left edges; one left edge (PU.stack)');
+        var leftish = R.filter(function(b){ return Math.abs(b.mid - cmid) * s >= 6; }).length, centred = R.filter(function(b){ return Math.abs(b.mid - cmid) * s < 6 && b.w < cr.width * .8 && b.w * s > 120 && !ownText(b.e) || (Math.abs(b.mid - cmid) * s < 6 && b.w < cr.width * .8 && (lum(getComputedStyle(b.e).backgroundColor) || { a: 0 }).a > .3); });
+        if (leftish >= 2 && centred.length) add('PU: ALIGN ' + name(c) + ': ' + centred.map(function(b){ return name(b.e); }).join(', ') + ' centred and narrow under left-aligned pieces: mixed alignment; buttons and fields take the form width on its left edge');
+        var col = R.filter(function(b){ return Math.abs(b.l - R[0].l) * s <= 4 || Math.abs(b.mid - cmid) * s < 6; }), G = [];
+        for (var i = 1; i < col.length; i++) { var g = (col[i].t - col[i - 1].b) * s; if (g >= -2) G.push(Math.round(g)); }
+        var off = G.filter(function(g){ return g > 4 && Math.abs(g / 8 - Math.round(g / 8)) * 8 > 3; });
+        if (G.length >= 2 && (off.length || G.some(function(g){ return g < 8 && g > -2; }) && G.length >= 3)) add('PU: GAPS ' + name(c) + ' gaps ' + G.join(' / ') + ' px@1080: off the 8 px rhythm or jammed; label to field 16, field to button 24-40 (PU.stack)');
+      }
+      // heavy edge on the card itself
+      var ring = 0; (cst.boxShadow.match(/0px 0px 0px ([\d.]+)px/g) || []).forEach(function(m){ ring = Math.max(ring, parseFloat(m.replace('0px 0px 0px ', ''))); });
+      var bw = Math.max(parseFloat(cst.borderTopWidth) || 0, ring) * s, dev = c.matches('[data-ui=device],.pu-device,[id*=phone],[id=frame],[id*=device],[class*=phone],[class*=device]'); if (bw > 3.5 && !dev) add('PU: RIM ' + name(c) + ' edge ' + Math.round(bw) + ' px at 1080: heavy; hairline 2 px (.pu-card)');
+    });
+    // world text (signs, labels, SVG text) across the frame, hook and captions left out: never black-weight everywhere (Turns Out signs at 800-900)
+    var wt = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement || (typeof SVGTextElement !== 'undefined' && e instanceof SVGTextElement)) || !ownText(e) || e.closest(KIT) || texts.indexOf(e) >= 0) return false;
+      for (var x = e; x && x !== document.body; x = x.parentElement || x.parentNode) { if (!(x instanceof Element)) break; var q = getComputedStyle(x); if (q.display === 'none' || q.visibility === 'hidden' || +q.opacity < .05) return false; }
+      var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; });
+    var wh = wt.filter(function(e){ return (+getComputedStyle(e).fontWeight || 400) >= 800 && !/mono/i.test(getComputedStyle(e).fontFamily); });
+    if (wt.length >= 6 && wh.length / wt.length > .6) add('PU: HEAVY ' + wh.length + ' of ' + wt.length + ' world texts (signs, labels) at 800+: shouting; signs 600-700, labels 500-600, one 800 headline');
+    if (wt.some(function(e){ return (+getComputedStyle(e).fontWeight || 400) > 800; })) add('PU: WEIGHTS 900 in the frame (' + wt.filter(function(e){ return +getComputedStyle(e).fontWeight > 800; }).slice(0, 2).map(name).join(', ') + '): 800 is the ceiling');
+    lines.push('world text ' + wt.length + ' (' + wh.length + ' at 800+)');
+    // devices (a hero marked data-ui=device / .pu-device, or a phone/frame/device name): a light frame thicker than 6 px at 1080 reads heavy (Tech, 19-20 Dec)
+    [].slice.call(scope.querySelectorAll('[data-ui=device],.pu-device,[id*=phone],[id=frame],[id*=device],[class*=phone],[class*=device]')).forEach(function(d){ if (!(d instanceof HTMLElement) || !visible(d)) return;
+      var dr = d.getBoundingClientRect(); if (dr.width * s < 300 || dr.height * s < 500) return; var dl = lum(getComputedStyle(d).backgroundColor);
+      var scr = [].slice.call(d.querySelectorAll('*')).filter(function(k){ var r = k.getBoundingClientRect(); return r.width > dr.width * .8 && r.height > dr.height * .8 && r.width < dr.width - 1; })[0];
+      if (!scr) return; var sr = scr.getBoundingClientRect(), inset = Math.min(sr.left - dr.left, dr.right - sr.right) * s; var bg = getComputedStyle(d).backgroundImage !== 'none' || (dl && dl.L > .2);
+      if (inset > 6.5 && bg) add('PU: RIM ' + name(d) + ' light device frame ' + Math.round(inset) + ' px at 1080: heavy; thin metal edge + dark bezel (.pu-device)'); });
+    // inputs: real inputs, data-ui=input, .pu-input and boxes named like one (field, input, pad, search)
+    [].slice.call(scope.querySelectorAll('input,textarea,[data-ui=input],.pu-input,[id*=input],[id=field],[id^=field][id$=box],[id=pad],[id=search],[class*=input],[class~=field]')).forEach(function(e){
+      if (!(e instanceof HTMLElement) || !visible(e) || e.closest(KIT) || e.classList.contains('pu-field')) return; var r = e.getBoundingClientRect(); if (r.width * s < 200 || r.height * s < 60) return;
+      var st = getComputedStyle(e), bw = parseFloat(st.borderTopWidth) || 0, bnone = st.borderTopStyle === 'none' || /rgba\([^)]*,\s*0\)/.test(st.borderTopColor);
+      var line = /(inset )?0px 0px 0px [0-9.]+px/.test(st.boxShadow);
+      if ((bw < .5 || bnone) && !line) add('PU: INPUTS ' + name(e) + ' has no visible border: a slab, not a text box (.pu-input)');
+      var fl = bgL(e, true), host = null; for (var h = e.parentElement; h && h !== document.body && !host; h = h.parentElement) host = bgL(h, true);
+      if (fl && host && host.L < .08 && fl.L > .3) add('PU: INPUTS ' + name(e) + ' a light slab on a dark card (field L ' + fl.L.toFixed(2) + ' on ' + host.L.toFixed(2) + '): the field is a step off its card, not paper (.pu-input)'); });
+    // skeleton bars standing in for words: quiet, never saturated
+    var bars = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || ownText(e) || e.children.length || !visible(e) || e.closest(KIT)) return false; var r = e.getBoundingClientRect(); return r.height * s >= 6 && r.height * s <= 22 && r.width * s >= 80; });
+    var loud = bars.filter(function(e){ var c = lum(getComputedStyle(e).backgroundColor) || lum((getComputedStyle(e).backgroundImage.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/) || [])[0]); return c && c.S > .25 && c.a > .5; });
+    if (loud.length >= 3) add('PU: BARS ' + loud.length + ' saturated bars stand in for words (' + loud.slice(0, 2).map(name).join(', ') + '): a wireframe look; real short words, or quiet .pu-line');
+    AUD = { lines: lines, problems: probs }; window.PU_AUDIT = AUD; return AUD; }
+  function install(){ if (installed || typeof document === 'undefined') return; installed = true; window.PU_ON = true; fonts(); css(); vars();
+    if (typeof PK === 'undefined') return;
+    var p0 = PK.publish; PK.publish = function(){ var r = p0.apply(this, arguments); try { vars(); audit(); } catch (x) { WARN.push('PU audit failed: ' + x.message); } return r; };
+    var merge = function(){ var dsc = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), gp = dsc && dsc.get; if (gp && gp.__pu) return;
+      var g = function(){ return (gp ? gp.call(window) : PK.problems()).concat(WARN, AUD ? AUD.problems : []); }; g.__pu = 1;
+      try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: g, set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) {} };
+    var p1 = PK.publish; PK.publish = function(){ var r = p1.apply(this, arguments); merge(); return r; }; }
+  return { install: install, stack: stack, field: field, button: button, tidy: tidy, audit: audit, scale: SCALE, gap: GAP, problems: function(){ return WARN.slice(); } };
+})();
+/*ui:end*/
+if (typeof PU !== 'undefined') PU.install();   // CLEAN UI (20 Dec 2026, scripts/kit/ui.js, K12): hero UI from the pu-* classes and PU.stack
 //   // COLOUR DESIGN + EDGE POLISH (17 Dec 2026, scripts/kit/colour.js, design/kit-upgrades.md K3; client: "hero colour grading gives same feel across all our reels"): in anchors() after PK.reset pick the reel's colour set with PC dot use and a set name (PC.sets: r42-indigo-ember, r40-graphite-cobalt, r41-teal-gold, light-studio-magenta, m1-onyx-amber, or PC.golden of a main hex); mark the roles data-pc="ground | hero | surface | accent | ink | text | soft" (the hero gets edge polish and its light on the ground); add the reel to design/colour-ledger.json (npm run check refuses a set within 30 deg of the channel's last 3 reels); the A/B/C samples are three different sets   // KIT SOUND (13 Dec 2026, scripts/kit/kitsound.js): every PB beat, PB.act and PL.arrive gets its sound and an edge light at PK.publish, a room tone and a deeper duck under the caption key words; hand cues within 0.3 s win. PS.on({ off: [kinds], light: false }) to tune (design/gold.md "Kit sound")
 // KIT (12 Dec 2026, required for every new reel): PL (look kit) and SC (ShotCraft recipes) are both loaded here. Use the pieces and the recipe the direction card's "Kit PL:" / "Kit SC:" lines name (design/direction.md "Kit block"); a piece you leave out needs its reason on the card.
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
@@ -3112,12 +3286,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
   // the review, one line per row (each fits the 336 css text width at Inter 500 20 css)
   var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', 'so size down.', 'The colour is a deep olive', 'and the zip feels solid.', 'Would buy again.'];
-  var LH = 30, H2 = 84, CX = 70, CY = 210, BX = 20, BY = 134;   // line height, 2-line box height, card and box offsets (css px)
+  var LH = 26, H2 = 76, CX = 70, CY = 210, BX = 20, BY = 164;   // line height, 2-line box height, card and box offsets (css px)
   var st = $('st'), V, A = {}, DUR = 20.9, TY = [], KEYS = [];
   var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
 
   // the text rows (box and its x-ray copy) and the keyboard, built once
-  (function(){ ['tx', 'gx'].forEach(function(id){ var h = $(id); h.innerHTML = ''; LN.forEach(function(){ var d = document.createElement('div'); d.className = 'tl'; h.appendChild(d); }); });
+  (function(){ ['tx', 'gx'].forEach(function(id){ var h = $(id); h.innerHTML = ''; LN.forEach(function(){ var d = document.createElement('div'); d.className = 'tl pu-body'; h.appendChild(d); }); });
     var kb = $('kb'), rows = [[10, 0], [9, 17], [7, 52]], y = 8; kb.innerHTML = '';
     rows.forEach(function(r){ for (var i = 0; i < r[0]; i++) { var k = document.createElement('i'); k.className = 'ky'; k.style.left = (16 + r[1] * 1.15 + i * 43) + 'px'; k.style.top = y + 'px'; k.style.width = '38px'; kb.appendChild(k); KEYS.push(k); } y += 24; });
     var sp = document.createElement('i'); sp.className = 'ky'; sp.style.left = '122px'; sp.style.top = y + 'px'; sp.style.width = '216px'; kb.appendChild(sp); KEYS.push(sp); })();
@@ -3161,10 +3335,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PT.lines([$('cl1')]);
     PT.act($('cl1'), { at: A.sizing, target: $('growK'), token: $('ctn'), effect: 'into', d: Math.max(.3, A.content - A.sizing), stay: .6 });
     // ---- kit pieces: VFX draw of the grown outline (K11), lively drops (K11b) ----
-    $('seal').style.height = (H2 + 90 + 8) + 'px';   // the kit measures the pen's outline now: the grown 5-line box (a rebuild after seeks would catch the 2-line size)
+    $('seal').style.height = (H2 + 78 + 8) + 'px';   // the kit measures the pen's outline now: the grown 5-line box (a rebuild after seeks would catch the 2-line size)
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
       PV.drop($('code'), A.code, { from: 'bottom' });
-      PV.drop($('chip'), A.fixed + .15, { from: 'top' });
+      PV.drop($('lock'), A.fixed + .15, { from: 'top' });
       PV.draw($('seal'), A.grow, { trace: .55, from: 'left', color: MINT, sweep: false, context: [] }); }
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -3175,14 +3349,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // soft key taps: one per typed word (<= 3 a second)
     TY.forEach(function(s){ var txt = LN[s[2]].slice(s[3], s[4]), n = txt.length; if (n < 1) return; for (var c = 0; c < n; c++) if (txt[c] === ' ') { var tt = s[0] + (s[1] - s[0]) * (c + 1) / n; if (tt > .2 && tt < A.content - .3) C(tt, 'tick', .025, (c % 3) - 1); } });
     KM.bugs([A.wrap1, A.wrap2], { g: .3 });   // the fault on screen from frame 0 (rules-web.md rule 20)
-    ['stack', 'cam', 'world', 'hook', 'card', 'box', 'tx', 'gw', 'gx', 'dot', 'chip', 'brk', 'code', 'seal', 'pool', 'fx', 'kb', 'send', 'prow', 'caret', 'thumb', 'old'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the typing, the x-ray and the fix act on the box'); });
+    ['stack', 'cam', 'world', 'hook', 'card', 'box', 'tx', 'gw', 'gx', 'dot', 'lock', 'brk', 'code', 'seal', 'pool', 'fx', 'kb', 'send', 'prow', 'caret', 'thumb', 'old'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the typing, the x-ray and the fix act on the box'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'typed' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'you type, each line pushes the last one out of the two-line box'], [A.hookOut, S[3] - .1, 'you scroll back to check; the x-ray shows the hidden lines and the fixed size'], [S[3] - .1, DUR, 'one line: content goes into the box, it grows and the lines drop back in']],
       steps: [[0, A.hookOut], [A.hookOut, A.chk - .2], [A.chk - .2, A.pull - .2], [A.pull - .2, A.content - .45], [A.content - .45, DUR, 'loop']],
       moves: [[A.wrap1, A.wrap1 + .3, 'the text slides up one line'], [A.chk, A.snap + .2, 'you scroll back to check and the text snaps back'], [A.push, A.push + .7, 'the camera pushes in on the box'], [A.pull, A.pull + .6, 'the camera eases back, the keyboard leaves, the code card rises'], [A.grow, A.grow + .65, 'content goes into the box; it grows and the lines drop back in'], [A.wrap5, A.wrap5 + .35, 'the box grows one more line as you type']] };
-    ['st:ground', 'send:hero', 'card:surface', 'code:surface', 'kb:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
+    ['st:ground', 'card:surface', 'code:surface', 'kb:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('box'));
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
@@ -3205,7 +3379,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     return t < A.grow ? h : Math.max(0, h - grownAt(t)); }
   function boxH(t){ var g = grownAt(t) / 3, g2 = gE(P(t, A.wrap5, A.wrap5 + .38));
     var bulge = 6 * Math.max(0, Math.sin(Math.PI * P(t, A.grows1 + .1, A.grows1 + .32))) - 1.2 * spring(t, A.grows1 + .32);
-    return H2 + 90 * g + 30 * g2 + bulge; }
+    return H2 + 78 * g + 26 * g2 + bulge; }
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.grow == null) return;
     var hid = hiddenAt(t), bh = boxH(t), T = typed(t);
@@ -3213,7 +3387,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fk = P(t, A.grow, A.grow + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.15 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn, back before the fix
-    var V0 = [1.0, 270, 400, 270, 400], VP = [1.12, 270, 386, 270, 344], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
+    var V0 = [1.0, 270, 400, 270, 410], VP = [1.12, 270, 386, 270, 344], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
@@ -3226,14 +3400,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // caret: after the last typed character of the current row; blinks only while you are not typing
     var cr = rowsTx[T.row], cw = cr.firstChild ? (function(){ var r = document.createRange(); r.selectNodeContents(cr); return r.getBoundingClientRect().width / ($('cam').getBoundingClientRect().width / 540); })() : 0;
     var typing = t - T.last < .35, blink = typing ? 1 : (Math.sin(t * Math.PI * 2 / 1.05) > -.2 ? 1 : 0);
-    $('caret').style.transform = 'translate(' + (12 + cw + 1).toFixed(2) + 'px,' + (12 + T.row * LH + 3 - hid * LH).toFixed(2) + 'px)'; $('caret').style.opacity = (t > A.grow + .1 && t < A.type2 - .05 ? .25 + .75 * blink : blink).toFixed(2);
+    $('caret').style.transform = 'translate(' + (16 + cw + 1).toFixed(2) + 'px,' + (12 + T.row * LH + 2 - hid * LH).toFixed(2) + 'px)'; $('caret').style.opacity = (t > A.grow + .1 && t < A.type2 - .05 ? .25 + .75 * blink : blink).toFixed(2);
     // the scroll thumb inside the box: only while text is hidden
     var tot = Math.max(2, T.row + 1), vis = (bh - 24) / LH, ov = P(tot - vis, 0, .4) * (1 - P(t, A.grow + .2, A.grow + .6));
     var th = Math.max(16, (bh - 12) * Math.min(1, vis / tot)), ty = 6 + (bh - 12 - th) * (tot > vis ? hid / Math.max(.01, tot - vis) : 0);
     $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)'; $('thumb').style.opacity = (ov * (.6 + .4 * P(t, A.chk, A.chk + .2) * (1 - P(t, A.snap, A.snap + .3)))).toFixed(3);
     // the x-ray: the hidden lines stacked above the box (one by one), they fall back in as it grows
-    var gw = $('gw'), gwH = BY - 14; gw.style.height = gwH + 'px';
-    $('gx').style.top = (gwH + 12 - hid * LH - 6 * (1 - P(t, A.grow - .15, A.grow + .05))).toFixed(2) + 'px';
+    var gw = $('gw'), gwH = BY - 18; gw.style.height = gwH + 'px';
+    $('gx').style.top = (BY - 14 + 12 - hid * LH - 6 * (1 - P(t, A.grow - .15, A.grow + .05))).toFixed(2) + 'px';
     var xon = P(t, A.xray - .1, A.xray + .25), xdim = .35 - .1 * P(t, A.pull, A.pull + .4);
     for (var g = 0; g < LN.length; g++) { var gk = P(t, A.xray + .12 * (2 - g), A.xray + .12 * (2 - g) + .3), e = rowsGx[g];
       e.style.opacity = g < 3 ? (xdim * out(gk) * (1 - P(t, A.grow + .75, A.grow + .9))).toFixed(3) : '0'; e.style.transform = 'translateY(' + (6 * (1 - out(gk))).toFixed(2) + 'px)'; }
@@ -3243,7 +3417,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('prow').style.opacity = (1 - fold).toFixed(3); $('prow').style.transform = 'translateY(' + (-12 * fold).toFixed(2) + 'px)';
     // the box outline: lights on "two lines tall"; the selector "textarea" traces it; the focus ring stays
     var ol = pop(t, A.tall - .1, .6), sl = pop(t, A.sel, .7);
-    $('box').style.boxShadow = '0 0 0 2px #f0603a,0 0 0 ' + (5 + 3 * ol).toFixed(1) + 'px rgba(' + VERR + ',' + (.18 + .3 * ol).toFixed(3) + '),' + (sl > .01 ? '0 0 0 ' + (6 + 2 * sl).toFixed(1) + 'px rgba(255,201,181,' + (.7 * sl).toFixed(3) + '),' : '') + '0 14px 26px rgba(2,2,10,.45),0 3px 6px rgba(2,2,10,.3)';
+    var gl = Math.max(ol, sl); $('box').style.boxShadow = gl > .01 ? '0 0 0 ' + (4 + 3 * gl).toFixed(1) + 'px rgba(' + (sl > ol ? '255,201,181,' : VERR + ',') + (.45 * gl).toFixed(3) + ')' : ''; $('box').classList.toggle('focus', t >= A.fits);
     var swp = t < A.grow + .3 ? ((t * .55) % 1) : t < A.grow + 1.1 ? P(t, A.grow + .3, A.grow + 1.1) : (((t - A.grow - 1.1) * .45) % 1); $('bspec').style.backgroundPosition = (100 - 100 * swp).toFixed(1) + '% 0';   // a slow light sweep keeps the paper alive
     // the old height: a dashed line at 2 lines, from the fix on (the before inside the after)
     $('old').style.opacity = (.85 * P(t, A.fits, A.fits + .4)).toFixed(3);
@@ -3252,17 +3426,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var brk = $('brk'); brk.style.height = bh.toFixed(2) + 'px'; brk.style.transform = 'scaleY(' + bd.toFixed(3) + ')'; brk.style.opacity = bd > 0 ? '1' : '0';
     var bc = mk > .5 ? MINT : 'rgb(' + SOFTR + ')'; brk.style.borderColor = bc; brk.style.boxShadow = mk > .5 ? '4px 0 10px -4px rgba(' + MINTR + ',.6)' : '';
     brk.style.translate = (1.5 * Math.sin(Math.PI * 2 * P(t, A.grows1 + .25, A.grows1 + .55) * 3) * (1 - P(t, A.grows1 + .25, A.grows1 + .55))).toFixed(2) + 'px 0';
-    // Post review and the chip ride under the box
-    var by = BY + bh + 18, chip = $('chip'), fl = t >= A.fits;
-    $('send').style.top = by.toFixed(2) + 'px'; chip.style.top = by.toFixed(2) + 'px';
-    $('more').style.top = (by + 62).toFixed(2) + 'px';   // the rest of the page reflows down as the box grows
-    $('chipT').textContent = fl ? 'fits' : 'fixed'; chip.querySelector('.lk').style.display = fl ? 'none' : 'inline-block'; chip.querySelector('.ck').style.display = fl ? 'inline-block' : 'none';
-    chip.style.left = (BX + 360 - chip.offsetWidth) + 'px'; chip.style.color = fl ? MINT : PAPER;
-    chip.style.boxShadow = 'inset 0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.7)' : 'rgba(' + SOFTR + ',.45)') + ',0 8px 18px rgba(2,2,10,.45)';
-    var cpk = P(t, A.fixed + .15, A.fixed + .2); chip.style.visibility = cpk > 0 ? 'visible' : 'hidden';
-    var lk = spring(t, A.grows1 + .25); chip.querySelector('.lk').style.transform = 'rotate(' + (14 * lk).toFixed(2) + 'deg)';
-    chip.style.scale = (1 + .08 * pop(t, A.fits, .35)).toFixed(3);
-    var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'inline-block' : 'none';
+    // Post review and the rest of the page ride under the box; the lock on the bracket turns into a mint check
+    var by = BY + bh + 12, fl = t >= A.fits;
+    $('send').style.top = by.toFixed(2) + 'px'; $('more').style.top = (by + 48 + 20).toFixed(2) + 'px';
+    var lkE = $('lock'); lkE.style.top = (BY + bh / 2 - 11).toFixed(2) + 'px'; lkE.style.visibility = t >= A.fixed + .15 ? 'visible' : 'hidden';
+    lkE.querySelector('.lk').style.display = fl ? 'none' : 'block'; lkE.querySelector('.ck').style.display = fl ? 'block' : 'none';
+    lkE.style.boxShadow = '0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.8)' : 'rgba(' + SOFTR + ',.6)') + ',0 4px 10px rgba(2,2,10,.45)';
+    var lsh = spring(t, A.grows1 + .25); lkE.style.rotate = (16 * lsh).toFixed(2) + 'deg'; lkE.style.scale = (1 + .15 * pop(t, A.fits, .35)).toFixed(3);
+    var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'block' : 'none';
+    var gh = t < A.tick - .1; $('send').style.background = gh ? 'linear-gradient(180deg,#e2654a 0%,#b8492f 100%)' : '';
     var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
     // the seal (the grown outline the kit draws on at the grow), it follows the box and settles to a soft mint focus
     var sd = P(t, A.fits, A.fits + .5); $('seal').style.height = (bh + 8).toFixed(2) + 'px';
@@ -3279,7 +3451,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the code card types itself in; "textarea" glows while it names the box; dims after the fix (>= 4.5:1)
     $('code').style.visibility = t >= A.code - .02 ? 'visible' : 'hidden'; $('code').style.translate = '0 ' + (2 * Math.sin(t * 1.9)).toFixed(2) + 'px';
     var tl = [[A.code + .15, A.code + .5, 'cl0', 10], [A.field - .1, A.sizing + .35, 'cl1', 24], [A.content + .1, A.content + .25, 'cl2', 1]];
-    tl.forEach(function(r){ var k = P(t, r[0], r[1]), w = 26 + 14.45 * r[3] * k; $(r[2]).style.width = (k <= 0 ? 0 : Math.min(380, w)).toFixed(1) + 'px'; });
+    tl.forEach(function(r){ var k = P(t, r[0], r[1]), w = 24 + 10.9 * r[3] * k; $(r[2]).style.width = (k <= 0 ? 0 : Math.min(430, w)).toFixed(1) + 'px'; });
     var sg = pop(t, A.sel, .7); $('csel').style.textShadow = sg > .01 ? '0 0 ' + (10 * sg).toFixed(1) + 'px rgba(255,201,181,' + (.8 * sg).toFixed(3) + ')' : '';
     var cdim = P(t, A.fits + .1, A.fits + .5); ['cl0', 'cl2'].forEach(function(id){ $(id).style.opacity = (1 - .3 * cdim).toFixed(3); });
     // the hook
