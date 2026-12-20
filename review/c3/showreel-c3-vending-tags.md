@@ -91,3 +91,7 @@ Gaps (fix, re-shoot full-size, ask for a new BAR line):
 5. Rail labels A1-C3 at black weight: drop to 600-700.
 6. Keypad panel empty under the keys and an empty dark slot right of the tray read as placeholders: fill with real machine parts (coin slot, card reader, price strip) or shrink the panel.
 - BAR: BELOW vs c3-parking-signs + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/c3/showreel-c3-vending-tags.bar.jpg; finish: ghost double "2" on B2, B2 box off its row, pointer at empty space, stray check, black-weight rail labels, empty keypad/slot
+
+## Bar re-review (bar1 frames, local draft 8f1bb882), craft-review thread, 2026-12-20
+All 6 gaps fixed at full size: one B2 glyph, tag on its row, one mark ("its snack"), check pinned to the tag corner, rail codes at 600, real machine parts (coin slot, contactless reader, note feeder, coin-return cup). Finish now matches parking-signs. Minor, not blocking: the keypad display reads "C2" on the end frame while the fixed tag is B2; if it isn't part of the story, show "B2".
+- BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/c3/showreel-c3-vending-tags.bar.jpg
