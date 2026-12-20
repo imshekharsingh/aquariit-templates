@@ -2,7 +2,7 @@
  "name": "showreel-84-growbox",
  "seek": "scripts/explainer/84-growbox.html",
  "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot, still camera with one push-in for the turn. A phone review page with a paper text box two lines tall: typed lines slide up out of sight; an x-ray shows the hidden lines above the box and a bracket marks its fixed size; a code card rises from the keyboard's slot, content flies into the box's edge and the box grows, the lost lines drop back in; keep frame: before height dashed, after bracket 'fits', the code line.",
- "dur": 20.9,
+ "dur": 21.3,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -162,7 +162,7 @@
  },
  "max_len": 25,
  "calm": {
-  "dur": 20.9,
+  "dur": 21.3,
   "beats": [
    [
     0,
@@ -199,7 +199,7 @@
    ],
    [
     13.945000000000002,
-    20.9,
+    21.3,
     "loop"
    ]
   ],

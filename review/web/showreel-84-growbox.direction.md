@@ -1,4 +1,5 @@
 # Direction card: showreel-84-growbox
+GO: day-ahead build 2026-12-20 11:00 IST (routine "Web reel build, a day ahead (11:00)"; Mon 21 Dec web slot was empty); house look web-ink-vermilion (core 9: no look wait)
 Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
 "N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
 
