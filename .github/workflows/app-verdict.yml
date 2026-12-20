@@ -1,0 +1,52 @@
+# App verdicts (client 20 Dec 2026: a Good tapped at 00:24 IST reached the builder only at 08:20).
+# The Worker starts this on every DRAFT / LOOK / CLIP answer the client taps (cmd=verdict); it comments the answer on the reel's inbox pull
+# request (branch inbox/<reel>), which wakes the builder session subscribed to it. look-board.yml opens the inbox (cmd=open) with each
+# board and draft. scripts/app-inbox.mjs has the details; design/runbook-reels.md "App verdicts" has the builder side.
+name: App verdict
+run-name: App verdict · ${{ inputs.cmd }} · ${{ inputs.reel }}
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: verdict (the Worker), open, close, sweep
+        type: choice
+        options: [verdict, open, close, sweep]
+        default: verdict
+      reel:
+        description: showreel-... (not for sweep)
+        type: string
+        required: false
+      text:
+        description: the answer as the app sent it (verdict)
+        type: string
+        required: false
+  schedule:
+    - cron: '17 3 * * *'   # 08:47 IST: close inbox PRs untouched for 4 days
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: app-verdict-${{ inputs.reel || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inbox
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CMD: ${{ inputs.cmd || 'sweep' }}
+          REEL: ${{ inputs.reel }}
+          TEXT: ${{ inputs.text }}
+        run: node scripts/app-inbox.mjs "$CMD" "$REEL" "$TEXT" | tee -a "$GITHUB_STEP_SUMMARY"

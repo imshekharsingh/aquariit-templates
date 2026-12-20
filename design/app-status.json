@@ -1,7 +1,15 @@
 {
  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "issues": [
+  {
+   "id": "verdict-missed",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-20",
+   "title": "A Good you tapped at night was not seen until morning",
+   "note": "Your Good on the Turns Out draft (00:24) was saved, but the reel's builder only checked on a timer and had stopped. Now every Good, Not yet and look pick you tap is passed to the reel's builder within a minute or two, which wakes it to act. If a reel has no builder watching, the answer goes to a list the coordinator reads."
+  },
   {
    "id": "look-push-stale",
    "sev": "high",
