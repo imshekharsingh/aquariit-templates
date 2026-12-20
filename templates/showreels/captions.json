@@ -6916,7 +6916,7 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a paper text box on a phone review page: two lines tall, typed lines slide out of sight; then it grows with the text and the lost lines drop back",
+   "hero": "a dark review text box on a phone page: two lines tall, a counter shows lines hidden as typed lines slide out of sight; then it grows with the text and the lost lines drop back",
    "hookType": "contrast",
    "lengthS": 21.3,
    "look": "dark",
@@ -6983,7 +6983,7 @@
   "engine": "design",
   "postOn": "2026-12-21",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nSend this to the friend who always blames the machine. Ever got the wrong snack from one? One word: yes or no 👇",
   "about": "You pressed B2 on a snack machine and the wrong snack dropped: the B2 tag hung 40 px under its own row and 8 px above the cans, so you read it as the can. Your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.",
@@ -7024,6 +7024,52 @@
    "hero": "a snack machine's B2 tag rail between a row of bags and a row of cans",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  }
+ },
+ "showreel-85-jumpbar": {
+  "channel": "web",
+  "postOn": "2026-12-21",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "You tap a link on a shop page and the title lands under the sticky bar. 😤 So you scroll back up, every time.\n\nOne CSS line fixes it: html { scroll-padding-top: 64px; } Use your bar's real height. Every jump to a section now stops just below the bar.\n\nWorks in every modern browser. Source: MDN, scroll-padding-top.\n\nDoes your favourite shop do this? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone shop page with a sticky tab bar, tapping a section link scrolls the section's title to the very top of the viewport, under the bar; html { scroll-padding-top: <bar height>; } makes every jump stop below the bar (MDN scroll-padding-top: excludes regions of the scrollport obscured by fixed-positioned toolbars). TRIAL experiment 2 (hook as a statement in the viewer's words) for Mon 21 Dec, posted by the client as an Instagram Trial after the main reels.",
+  "concept": "In-place fix (Ref 49), house look web-ink-vermilion, ~17 s: one phone shop page; tap Reviews, the title lands under the sticky bar, tap again, same; the bar lifts to show it; scroll back up, tap Sizes, hidden again; 64px flies onto the bar, a mint padding band is drawn under it, the next tap lands Reviews just below the bar; teacher marks + formula line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You tapped Reviews.",
+    "It hid under the bar."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign"
+  ],
+  "keywords": [
+   "sticky header covers heading",
+   "anchor link hidden under header",
+   "scroll-padding-top",
+   "fixed header anchor offset CSS",
+   "jump link scrolls too far",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone shop page with a sticky tab bar: the Reviews title lands under the bar; after scroll-padding-top the jump stops just below it",
+   "hookType": "statement",
+   "lengthS": 16.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
   }
  }
 }

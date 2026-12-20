@@ -4,7 +4,7 @@
 // and hero text held half-faded (84 "Show my name" at 30 %), which reads as a glitch. Calibrated 20 Dec on the bar reels (82-signpad,
 // c3-parking-signs, tech-skydive-mac: no code fires) and the reels below the bar (each fires on the fault the reviewer named).
 //   __FRAME.measure() -> { big, problems: [code strings] } for the current frame. ui-clean keeps a code only when it holds on 2 or more samples
-//   (FAINT: 30 % of them), so a crossfade or a typed character never fails a reel.
+//   (FAINT and HOT: 30 % of them), so a crossfade or a typed character never fails a reel.
 // Left out: the hook, captions (data-hook, data-cap, ids / classes cap*, sub*), kit overlays (tags p?-*), text hidden under an opaque box.
 window.__FRAME = (function(){
   var W = innerWidth || 540, H = innerHeight || 960;
@@ -35,6 +35,15 @@ window.__FRAME = (function(){
       out.push(same ? 'FRAME: GHOST ' + q(A.t) + ' drawn twice on top of itself (a doubled or ghost copy reads as a glitch: one element, or PP.fault for the fault)'
                     : 'FRAME: OVERLAP ' + q(A.t) + ' sits on ' + q(B.t) + ' (text on text: move one, or PP.pin the pill inside its card)'); }
     if (big) tv.forEach(function(x){ if (x.o > .12 && x.o < .45 && inter(x.b, big.b) > .8 * x.b.w * x.b.h) out.push('FRAME: FAINT ' + q(x.t) + ' held half-faded in the hero (#.## opacity reads as a glitch: full, dimmed to 0.6+, or gone)'.replace('#.##', x.o.toFixed(2))); });
+    // HERO-WIDE / HOT (21 Dec, 85-jumpbar: data-hero on the whole page and the vermilion fill on a sibling layer, so PU LOUD never saw the loud
+    // "Add to bag" button): the hero mark must name the subject piece, and no saturated fill outside it may hold the eye for most of the reel.
+    var hero = document.querySelector('[data-hero="1"],[data-hero=true]');
+    if (hero) { var hb = box(hero), ha = (Math.min(W, hb.r) - Math.max(0, hb.x)) * (Math.min(H, hb.b) - Math.max(0, hb.y)) / (W * H);
+      if (ha > .5) out.push('FRAME: HERO-WIDE data-hero (' + (hero.id || hero.tagName) + ') covers ' + Math.round(ha * 100) + ' % of the frame: mark the subject piece (the bar, the title, the field), not the whole page');
+      else all.forEach(function(el){ if (hero.contains(el) || el.contains(hero) || skip(el) || /^(svg|text|tspan)$/.test(el.tagName)) return; var b = box(el), a = b.w * b.h / (W * H); if (a < .012 || a > .2) return;
+        var s = getComputedStyle(el); if (op(el) < .6) return; var m = s.backgroundColor.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .8)) return;
+        var r = +m[0] / 255, g = +m[1] / 255, bl = +m[2] / 255, mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), l = (mx + mn) / 2, sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1));
+        if (sat > .55 && l > .3 && l < .8) out.push('FRAME: HOT #' + (el.id || el.tagName.toLowerCase()) + ' is a saturated fill outside the hero (' + (hero.id || 'hero') + '): quiet it (graphite or outline) unless the voice is on it'); }); }
     st.remove();
     return { big: big ? +big.a.toFixed(3) : 0, problems: out };
   }

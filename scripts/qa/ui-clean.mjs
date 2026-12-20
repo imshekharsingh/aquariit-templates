@@ -16,7 +16,7 @@ for (const f of files) {
     const seen = {};   
     const ts = atArg ? atArg.split(',').map(Number) : Array.from({ length: Math.max(3, Math.floor((d - 1) / 1.5)) }, (_, i) => 1 + i * 1.5).filter((t) => t < d - .3);
     for (const t of ts) { if (seek) seek(t); const a = window.__PU.audit(document.body), fr = window.__FRAME ? window.__FRAME.measure() : { problems: [] }; out.lines.push(t.toFixed(1) + ' s: ' + a.lines.join(' ')); a.problems.concat(fr.problems).forEach((x) => { const k = x.replace(/[\d.]+/g, '#'); seen[k] = (seen[k] || 0) + 1; if (!out.probs.some((y) => y.replace(/[\d.]+/g, '#') === k)) out.probs.push(x); }); }
-    out.probs = out.probs.filter((x) => { const n = seen[x.replace(/[\d.]+/g, '#')]; return /^(PU: LOUD |FRAME: FAINT )/.test(x) ? n >= Math.max(2, .3 * ts.length) : /^FRAME: /.test(x) ? n >= 2 : true; });
+    out.probs = out.probs.filter((x) => { const n = seen[x.replace(/[\d.]+/g, '#')]; return /^(PU: LOUD |FRAME: (FAINT|HOT) )/.test(x) ? n >= Math.max(2, .3 * ts.length) : /^FRAME: /.test(x) ? n >= 2 : true; });
     return out; }, atArg);
   console.log(f); r.lines.forEach((l) => console.log('  ' + l)); r.probs.forEach((l) => console.log('  ' + l));
   console.log('UI CLEAN: ' + (r.probs.length ? 'FAIL (' + r.probs.length + ')' : 'PASS')); if (r.probs.length) bad++;

@@ -1,6 +1,6 @@
 // Test of the real-parts kit (scripts/kit/parts.js, K14) and the FRAME probe (scripts/qa/frame-probe.js), 21 Dec 2026; design/fixed-faults.md F19-F21.
 // BEFORE: what the bar reviews of 20 Dec found (84 ghost copy of the typed text, Turns Out "B2" doubled, Tech source pill on a text line, 84 rows held
-// at 30 %, a keyboard of blank keys) must trip FRAME GHOST / OVERLAP / FAINT and PU BLANK. AFTER: the same card built with PP.keyboard, PP.status,
+// at 30 %, a keyboard of blank keys) must trip FRAME GHOST / OVERLAP / FAINT / HOT (a vermilion button outside the hero, 85-jumpbar) and PU BLANK. AFTER: the same card built with PP.keyboard, PP.status,
 // PP.fault and PP.pin must trip none of them; building twice leaves one keyboard, one status bar and one fault ring; the cues come out in time
 // order; a fault on frame 0 is warned. Needs Playwright's Chromium (SKIP without it).
 import { readFileSync } from 'node:fs';
@@ -19,7 +19,7 @@ const BEFORE = `<div id=dev><div id=card data-hero=1>
  <div class=t style="top:120px;opacity:.3">Show my name</div>
  <div class=t style="top:160px">AI that finds the subject</div>
  <div style="position:absolute;left:180px;top:156px;height:30px;padding:0 10px;border-radius:15px;background:#33343f;color:#c9c8d6;font-size:18px;line-height:30px">Source: Adobe</div>
-</div><div id=kb style="position:absolute;left:0;right:0;bottom:40px;height:200px">${Array.from({ length: 12 }, (_, i) => `<b style="position:absolute;left:${10 + (i % 6) * 56}px;top:${10 + Math.floor(i / 6) * 60}px;width:48px;height:50px;border-radius:8px;background:#3a3a44"></b>`).join('')}</div></div>`;
+</div><div id=buy style="position:absolute;left:20px;top:380px;width:320px;height:48px;border-radius:24px;background:#f0603a"></div><div id=kb style="position:absolute;left:0;right:0;bottom:40px;height:200px">${Array.from({ length: 12 }, (_, i) => `<b style="position:absolute;left:${10 + (i % 6) * 56}px;top:${10 + Math.floor(i / 6) * 60}px;width:48px;height:50px;border-radius:8px;background:#3a3a44"></b>`).join('')}</div></div>`;
 const AFTER = `<div id=dev><div id=card data-hero=1>
  <div class=t style="top:20px;font-weight:600">Your review</div>
  <div id=f class=t style="top:70px;width:280px;height:44px;border-radius:12px;background:#15161f;box-shadow:inset 0 0 0 1px #3a3b48;padding-left:14px;line-height:44px">The jacket fit</div>
@@ -36,9 +36,9 @@ const run = async (html, ts) => { await p.setContent(html); return p.evaluate((t
   ts.forEach((t) => { seek(t); window.__FRAME.measure().problems.forEach((x) => { const k = x.split(' ')[1]; codes[k] = (codes[k] || 0) + 1; }); PU.audit(document.body).problems.forEach((x) => pu.push(x.split(' ')[1])); });
   return { codes, pu: [...new Set(pu)] }; }, ts); };
 const B = await run(page(BEFORE), [0, 1.5, 3]);
-['GHOST', 'OVERLAP', 'FAINT'].forEach((c) => ok(B.codes[c] >= 2, 'BEFORE should trip FRAME ' + c, B.codes)); ok(B.pu.includes('BLANK'), 'BEFORE should trip PU BLANK', B.pu);
+['GHOST', 'OVERLAP', 'FAINT', 'HOT'].forEach((c) => ok(B.codes[c] >= 2, 'BEFORE should trip FRAME ' + c, B.codes)); ok(B.pu.includes('BLANK'), 'BEFORE should trip PU BLANK', B.pu);
 const A = await run(page(AFTER, AFTER_BUILD), [0, 1.1, 2.05, 2.6, 3.5]);
-['GHOST', 'OVERLAP', 'FAINT'].forEach((c) => ok(!A.codes[c], 'AFTER should not trip FRAME ' + c, A.codes)); ok(!A.pu.includes('BLANK'), 'AFTER keyboard should not be BLANK', A.pu);
+['GHOST', 'OVERLAP', 'FAINT', 'HOT', 'HERO-WIDE'].forEach((c) => ok(!A.codes[c], 'AFTER should not trip FRAME ' + c, A.codes)); ok(!A.pu.includes('BLANK'), 'AFTER keyboard should not be BLANK', A.pu);
 const r = await p.evaluate(() => { build(); build(); seek(2.2); const d = document.getElementById('dev');
   return { kb: d.querySelectorAll('pp-kb').length, keys: d.querySelectorAll('pp-key').length, st: d.querySelectorAll('pp-status').length, home: d.querySelectorAll('pp-home').length,
     ring: document.querySelectorAll('pp-fault').length, lab: document.querySelectorAll('pp-flab').length, ringOp: +getComputedStyle(document.querySelector('pp-fault')).opacity,
