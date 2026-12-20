@@ -44,7 +44,7 @@ SCOUT: DONE 20 Dec
 13. After the render: PENDING
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a tap, a layer flip, a drop-in or the camera pan
 15. Dead runs: PASS: AUTO FLOW: dead runs none
-16. Continuity: PASS: AUTO FLOW: continuity 77% (median step 0.7, 1 declared transition); one page, one keyboard, one camera from 0 to 13.3 s
+16. Continuity: PASS: AUTO FLOW: continuity 76% (median step 0.7, 1 declared transition); one page, one keyboard, one camera from 0 to 13.3 s
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 41 of 44 animated elements have a cue (93%): ok
 
@@ -52,7 +52,7 @@ SCOUT: DONE 20 Dec
 SCRIPT: TIMED 20 Dec 31 words, 11.96 s, 2.6 w/s (voice pack 58cb097003fc, voice-only run 50573896056, af_heart speed .9 (.88 on line 3): voice.at 0.3 / 3.55 / 6.6 / 9.2; every word heard; pauses ~0.4-0.6 s)
 SCRIPT: You type your email, it starts with a capital. / And the at sign hides on another keyboard. / One fix: type equals email. / Now no capital, and the at sign's right there.
 
-LOCAL DRAFT: PASS c9b8a9fd voice 58cb097003fc (showreel-83-email; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T04:29Z, 135 s)
+LOCAL DRAFT: PASS 5613937c voice 58cb097003fc (showreel-83-email; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T04:50Z, 132 s)
 
 STILLS CHECK: APPROVED (trial thread, 20 Dec): stills of the scene opened at 0, 1.6, 3.0, 4.5, 5.6, 6.9, 8.2-13 s: hook clear above the page, "S" reads at phone size, shift lights by itself, the numbers layer with @ found, code on one line in the hook's place, seal round the box, @ and . grow in, sam@ small, Sign up lights; house look web-ink-vermilion
 PREMIUM: animation 8/10 (taps with key bubbles every ~0.3 s, two layer flips, two pans, the seal draw, the row morph; still share 0.09), cleanliness 7/10 (one page, one keyboard, one hero box, house colours only), premium 7/10 (builder; the critic grades the draft)
@@ -61,11 +61,16 @@ PREMIUM: animation 8/10 (taps with key bubbles every ~0.3 s, two layer flips, tw
 - LAB keyword jump: largest word 114 px at 1080 wide, 2.4x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.14
 - LAB ticks: 0.15 high-band ticks a second against 4.14 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB sound timing: median hit offset +31 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +5.8 dB over the median level - inside the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 47 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 51 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +31 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.15 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## Critic round 1 (20 Dec, independent critic on draft run 50580967472, 14 full-size frames + real-voice preview)
+GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7 (not heard, from plan), CLARITY 7 = 36/50, gut 7/10
+CRITIC: READY
+Fixes taken into the next draft: (1) the end hold now shows the fix itself, `<input type="email">`, in the top slot (was a summary line); (3) Sign up mint ripple spread cut 40 -> 24 px so it no longer tints the box. Not taken (trial cap): (2) sound hit timing, logged for the kit.
