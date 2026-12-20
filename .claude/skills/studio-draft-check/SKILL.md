@@ -15,6 +15,9 @@ The likely-last draft (every client note locked, CLIENT NOTES n of n hold and CR
 No draft runs on an unpicked look. `node scripts/look-board.mjs board <spec.json>` -> stop; `status <reel>` reads the pick; then `clip <reel> <n> <clip.mp4>` -> stop;
 draft only after `CLIP #m GOOD`. Rules: design/storyboard-first.md rule 6.
 
+Hearing the client (20 Dec 2026, replaces timer-only checking): every board, clip and draft job prints `INBOX PR #<n>`; subscribe to that
+pull request with subscribe_pr_activity and end your turn. Each answer the client taps in the app is commented there within a minute or two and
+wakes you (design/runbook-reels.md "App verdicts"). Close the inbox when the reel is done.
 Hearing the client fast (17 Dec 2026): while waiting on a pick, a clip answer or Good / Not yet, run the Look board workflow with cmd=status
 (arg=<reel>) every ~10 minutes (send_later), never only when the client asks. Its log has the STATUS line (samples, clip) and the DRAFT line
 (newest draft in the app and the client's answer). Act on the first change; stop checking once it is answered.

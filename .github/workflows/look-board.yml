@@ -64,3 +64,33 @@ jobs:
             node scripts/look-board.mjs "$CMD" $ARG 2>&1 | tee out.txt
           fi
           { echo '### Look board'; cat out.txt; } >> "$GITHUB_STEP_SUMMARY"
+
+  # 20 Dec 2026 (client: a Good tapped at 00:24 IST reached the builder at 08:20): every board, clip and draft opens the reel's inbox pull
+  # request once (scripts/app-inbox.mjs). The builder subscribes to it; each answer the client taps is commented there and wakes the builder.
+  inbox:
+    needs: look
+    if: contains(fromJSON('["board","clip","draft"]'), inputs.cmd)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Open the reel's inbox
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CMD: ${{ inputs.cmd }}
+          ARG: ${{ inputs.arg }}
+        run: |
+          # shellcheck disable=SC2086
+          set -- $ARG
+          if [ "$CMD" = board ]; then reel=$(basename "$(dirname "$1")"); else reel="$1"; fi
+          node scripts/app-inbox.mjs open "$reel" | tee out.txt
+          { echo '### Inbox'; cat out.txt; echo; echo "Builder: subscribe to this pull request (subscribe_pr_activity) so the client's answers wake you."; } >> "$GITHUB_STEP_SUMMARY"
