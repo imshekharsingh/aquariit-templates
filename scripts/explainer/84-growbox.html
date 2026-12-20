@@ -3114,13 +3114,14 @@ if (typeof PO !== 'undefined') PO.install();   // FORM LIGHT (20 Dec 2026, scrip
 //   2. PIECES (classes the scene puts on its own absolutely placed elements; the scene keeps its ids and its motion):
 //      .pu-card (one radius, 1 px hairline, no inset rims) · .pu-bar + .pu-addr (quiet address bar, no hard rule under it) · .pu-input (field fill a
 //      step off the card, 1 px line, inner padding 32, focus ring with .focus) + .pu-hint / .pu-value · .pu-btn (full width of the form, 600 weight)
-//      and .pu-btn.ghost · .pu-device (phone body: thin metal edge, dark bezel, never a light 4 px+ frame) · .pu-line (a quiet text line where a
+//      and .pu-btn.ghost; QUIET by default (20 Dec, 84-growbox: a full-width vermilion button was the loudest shape for 15 s while the hero was the box):
+//      .pu-btn.primary fills it with the accent only when the button IS the subject or the fix lands on it · .pu-device (phone body: thin metal edge, dark bezel, never a light 4 px+ frame) · .pu-line (a quiet text line where a
 //      sentence would sit: low contrast, never a saturated bar) · .pu-display .pu-title .pu-value .pu-body .pu-label .pu-hint .pu-code (type).
 //   3. LAYOUT: PU.stack(els, { x, top, width, gap }) puts absolutely placed pieces on ONE left edge, one width, and gaps on the 8 px rhythm
 //      (PU.gap.tight 16 = label to its field, base 24, loose 40 = between groups; px at 1080). Call it in build() before the motion.
 //   4. AUDIT (PU.audit(root), at every PK.publish; lines in PK_PROBLEMS as "PU: <CODE> ..."): every code is a fault the client flagged or we fixed once
 //      (design/fixed-faults.md), so a later scene cannot fall back to it: FONTS, MONO, WEIGHTS, HEAVY, SIZES, SMALL, ALIGN, EDGES, GAPS, INPUTS, RIM,
-//      BARS. scripts/qa/ui-clean.mjs prints the same lines and UI CLEAN: PASS | FAIL for any scene; scripts/draft-local.mjs fails a scene that carries
+//      BARS, LOUD, COVERED, BLANK. scripts/qa/ui-clean.mjs prints the same lines and UI CLEAN: PASS | FAIL for any scene; scripts/draft-local.mjs fails a scene that carries
 //      this kit (/*ui:begin*/) on UI CLEAN: FAIL, and reports it for older scenes.
 //   PU.install() · PU.stack(els, o) · PU.field({ label, value, hint, icon, focus }) · PU.button(text, { ghost }) · PU.tidy(el) · PU.audit(root)
 //   PU.scale · PU.gap · PU.problems()
@@ -3152,7 +3153,8 @@ var PU = (function(){
       '.pu-input{box-sizing:border-box;display:flex;align-items:center;gap:' + px(20) + ';padding:0 ' + px(32) + ';border-radius:' + px(24) + ';background:var(--pu-field);border:' + px(2) + ' solid var(--pu-line-strong);color:var(--pu-text);' + t('body') + 'white-space:nowrap;overflow:hidden}',
       '.pu-input.focus{border-color:var(--pu-accent);box-shadow:0 0 0 ' + px(8) + ' color-mix(in srgb,var(--pu-accent) 22%,transparent)}',
       '.pu-input svg{width:' + px(40) + ';height:' + px(40) + ';flex:none;color:var(--pu-soft)}',
-      '.pu-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:' + px(16) + ';border-radius:' + px(24) + ';background:var(--pu-accent);color:var(--pu-on-accent);font:600 ' + px(40) + '/1 ' + FONT + ';letter-spacing:' + px(.2) + ';border:0;text-align:center}',
+      '.pu-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:' + px(16) + ';border-radius:' + px(24) + ';background:color-mix(in srgb,var(--pu-text) 9%,var(--pu-surface));color:var(--pu-text);box-shadow:inset 0 0 0 ' + px(2) + ' var(--pu-line);font:600 ' + px(40) + '/1 ' + FONT + ';letter-spacing:' + px(.2) + ';border:0;text-align:center}',
+      '.pu-btn.primary{background:var(--pu-accent);color:var(--pu-on-accent);box-shadow:none}',
       '.pu-btn.ghost{background:transparent;color:var(--pu-text);box-shadow:inset 0 0 0 ' + px(2) + ' var(--pu-line-strong)}',
       '.pu-device{box-sizing:border-box;background:#0b0c0f;box-shadow:0 0 0 ' + px(3) + ' color-mix(in srgb,var(--pu-soft) 55%,#000),0 0 0 ' + px(4) + ' rgba(255,255,255,.10),0 ' + px(60) + ' ' + px(90) + ' rgba(0,0,0,.55)}',
       '.pu-line{height:' + px(16) + ';border-radius:' + px(8) + ';background:color-mix(in srgb,var(--pu-text) 16%,transparent)}'
@@ -3272,6 +3274,27 @@ var PU = (function(){
     var bars = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || ownText(e) || e.children.length || !visible(e) || e.closest(KIT)) return false; var r = e.getBoundingClientRect(); return r.height * s >= 6 && r.height * s <= 22 && r.width * s >= 80; });
     var loud = bars.filter(function(e){ var c = lum(getComputedStyle(e).backgroundColor) || lum((getComputedStyle(e).backgroundImage.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/) || [])[0]); return c && c.S > .25 && c.a > .5; });
     if (loud.length >= 3) add('PU: BARS ' + loud.length + ' saturated bars stand in for words (' + loud.slice(0, 2).map(name).join(', ') + '): a wireframe look; real short words, or quiet .pu-line');
+    // LOUD (F16): a saturated filled shape in a card, bigger than a chip, that is not the hero, while the card has a hero (core 8: the hottest colour sits on what the voice names)
+    CS.forEach(function(c){ var hero = c.querySelector('[data-hero],[data-subject]') || (c.matches('[data-hero]') ? c : null); if (!hero) return; var ca = c.getBoundingClientRect(); ca = ca.width * ca.height;
+      [].slice.call(c.querySelectorAll('*')).forEach(function(e){ if (!(e instanceof HTMLElement) || !visible(e) || e.closest(KIT) || hero.contains(e) || e.contains(hero) || e.closest('[data-hero],[data-subject]')) return;
+        var st = getComputedStyle(e), col = bgL(e); if (!col || col.S < .45 || col.L < .08) return; var r = e.getBoundingClientRect(); if (r.width * r.height < ca * .04 || +st.opacity < .6) return;
+        add('PU: LOUD ' + name(e) + ' is the hottest shape in ' + name(c) + ' but not the hero (' + name(hero) + '): keep it quiet (.pu-btn default) until the fix lands on it; .pu-btn.primary only for the subject'); }); });
+    // COVERED (F17): a card's text hidden under another card or panel at rest (rows cut off by the keyboard or the code card)
+    CS.forEach(function(c){ var hid = (c.__puText || []).filter(function(e){ var q = e.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2; if (y < 0 || y > innerHeight) return false;
+        var top = document.elementsFromPoint(x, y).filter(function(k){ if (!(k instanceof HTMLElement) || k.closest(KIT)) return false; var ks = getComputedStyle(k); return ks.pointerEvents !== 'none' && (+ks.opacity > .6) && ((lum(ks.backgroundColor) || { a: 0 }).a > .6 || ks.backgroundImage !== 'none' && !/radial/.test(ks.backgroundImage)); })[0];
+        if (!top || c.contains(top) || top.contains(c) || e.contains(top)) return false; var tr = top.getBoundingClientRect(), cr2 = c.getBoundingClientRect(); return tr.width * tr.height >= cr2.width * cr2.height * .05; });
+      if (hid.length) add('PU: COVERED ' + hid.length + ' text(s) of ' + name(c) + ' (' + hid.slice(0, 2).map(function(e){ return '"' + (e.textContent || '').trim().slice(0, 16) + '"'; }).join(', ') + ') sit under another card at rest: cut the rows or move the card; nothing half-hidden'); });
+    // CUT (F17): a card's own rows sliced by its edge at rest (the hero's inside is the story and is left out)
+    CS.forEach(function(c){ var cs = getComputedStyle(c); if (cs.overflow === 'visible' && cs.overflowY === 'visible') return; var cr = c.getBoundingClientRect(), hero = c.querySelector('[data-hero]');
+      var cut = [].slice.call(c.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || e.closest(KIT) || (hero && hero.contains(e)) || !visible(e) || /^(PO-FORM|I)$/i.test(e.tagName)) return false;
+        var r = e.getBoundingClientRect(); if (r.width * s < 40 || r.height * s < 24 || r.height > cr.height * .8) return false; var over = Math.max(r.bottom - cr.bottom, cr.top - r.top);
+        return over * s > 8 && over < r.height - 2 && (ownText(e) || !!bgL(e)); });
+      if (cut.length) add('PU: CUT ' + cut.length + ' piece(s) of ' + name(c) + ' (' + cut.slice(0, 2).map(name).join(', ') + ') sliced by its edge: a half-shown row reads unfinished; leave it out or fit the card'); });
+    // BLANK (F18): a row of key-like boxes with no labels (a keyboard of blank keys reads as a placeholder)
+    var blank = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || e.closest(KIT) || !visible(e) || (e.textContent || '').trim() || e.querySelector('svg,img')) return false;
+      var r = e.getBoundingClientRect(), w = r.width * s, h = r.height * s; if (w < 28 || w > 140 || h < 28 || h > 110) return false; return !!bgL(e) && parseFloat(getComputedStyle(e).borderTopLeftRadius) > 0; });
+    var byP = {}; blank.forEach(function(e){ var k = name(e.parentElement || e); byP[k] = (byP[k] || 0) + 1; });
+    Object.keys(byP).forEach(function(k){ if (byP[k] >= 8) add('PU: BLANK ' + byP[k] + ' key-like boxes in ' + k + ' with no labels: a placeholder, not an object; label them (a real keyboard) or leave the object out'); });
     AUD = { lines: lines, problems: probs }; window.PU_AUDIT = AUD; return AUD; }
   function install(){ if (installed || typeof document === 'undefined') return; installed = true; window.PU_ON = true; fonts(); css(); vars();
     if (typeof PK === 'undefined') return;

@@ -7,7 +7,7 @@ CLIENT'S WORDS: "use web trial reels to upload as new experiments so that we lea
 - TRIAL experiment 1 (design/trial-plan.json experiments n 1): the one variable = LENGTH 12-14 s instead of ~20 s. Everything else on the web mould.
 - New scene from scratch: scripts/explainer/83-email.html (kit of 82-signpad); house look web-ink-vermilion (core 9: no look-board wait). Cap ~$8, one draft.
 TRIED AND REJECTED: draft #1 look (Sora heavy weights, beige slab input, centred pill button, header bar) = 'unformatted document' (client 20 Dec).
-STEP: finish render (Showreel finish=yes) of draft #2.
+STEP: rendered, unhidden for Sun 20 Dec 19:00 IST trial; the client posts it himself.
 NEXT: draft to the app by ~17:00 IST, critic grade, the client's Good, finish render; never auto-posted.
 
 ## CLIENT
@@ -44,7 +44,7 @@ SCOUT: DONE 20 Dec
 10. Facts: PASS: MDN autocapitalize, inputmode, input type=email (read 20 Dec 2026)
 11. Post data: PASS: captions.json showreel-83-email, channel web, postOn 2026-12-20 19:00 (trial), hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 = FINISH DRAFT (Showreel run 50595518837, main, 13.3 s, 1080x1920, draft #2 PASS efce6570; studio handover 20 Dec 11:54 IST, no Good gate): OQA LOUD -14.0 LUFS, true peak -2.8 dBTP; OUTPUT QA: PASS; issue #4177 checks passed; R2 v/showreel-83-email.mp4. Full-size frames of the render could not be shot in the run (workflow step ran before ffprobe was installed: 0 x 0); the same scene and fingerprint were checked full size on draft #2 (run 50592271787). (fullsize.mjs now falls back to ffmpeg -i: fixed on main by the 82-signpad thread the same day).
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a tap, a layer flip, a drop-in or the camera pan
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.7, 1 declared transition); one page, one keyboard, one camera from 0 to 13.3 s

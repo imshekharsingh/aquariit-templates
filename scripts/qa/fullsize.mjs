@@ -33,6 +33,9 @@ const REEL = /^showreel-[a-z0-9-]{1,60}$/;
 
 export const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
 const probe = (f) => { const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', f], { encoding: 'utf8' });
+  if (r.error || !r.stdout) {   // no ffprobe (render jobs carry only imageio's ffmpeg, 82-signpad 20 Dec): read size and length from ffmpeg -i
+    const e = spawnSync('ffmpeg', ['-hide_banner', '-i', f], { encoding: 'utf8' }).stderr || '', v = e.match(/Video:.*?\b(\d{2,5})x(\d{2,5})\b/), d = e.match(/Duration:\s*(\d+):(\d+):([\d.]+)/);
+    return { w: v ? +v[1] : 0, h: v ? +v[2] : 0, dur: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0 }; }
   const j = JSON.parse(r.stdout || '{}'); const s = (j.streams || [])[0] || {}; return { w: +s.width || 0, h: +s.height || 0, dur: +((j.format || {}).duration) || 0 }; };
 const jpgSize = (f) => { const b = readFileSync(f); for (let i = 2; i < b.length - 9;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1];
   if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) }; i += 2 + b.readUInt16BE(i + 2); } return { w: 0, h: 0 }; };

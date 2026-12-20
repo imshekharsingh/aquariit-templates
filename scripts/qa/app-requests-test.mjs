@@ -158,12 +158,13 @@ if (chromium) {
   ok('a channel fold starts open only when something inside needs the client', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.tch')].every((d) => d.open === !!d.querySelector('[data-need]'))));
   if (process.env.REQ_SHOT) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-top.png') }); await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
   await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = true; }));
-  ok('the Tech header splits what needs him: "1 needs you · 1 to post today"', (await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim() === '1 needs you \u00b7 1 to post today');
+  ok('Today\'s reels sit in ONE ordered list at the top (posting plan 20 Dec): phone-tilt is there, numbered, and not repeated in a fold', await page.evaluate(() => { const t = document.querySelector('#wf-blocks > #tonight'); return !!t && t.querySelectorAll('.rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && document.querySelectorAll('#wf-blocks .rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && /Today · post in this order/.test(t.textContent) && /1 ready/.test(t.textContent); }));
+  ok('the Tech fold says what is coming, never asks: "1 reel coming · next …"', /^1 reel coming · next /.test((await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim()));
   ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .tchs, #wf-blocks .rcb, #wf-blocks .rca, #wf-blocks .rco')].every((b) => b.getBoundingClientRect().height >= 43.5)));
   ok('no horizontal scroll with every fold open', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   // change a post date (on the reel page since 19 Dec 2026)
-  for (const [reel, act] of [['showreel-tech-tap-pay', 'Watch the draft'], ['showreel-tech-phone-tilt', 'Post it']]) {
-    const b = page.locator(`#wf-blocks .rc[data-reel="${reel}"] .rca`);
+  for (const [reel, act] of [['showreel-tech-tap-pay', 'Open the reel'], ['showreel-tech-phone-tilt', 'Post it']]) {   // a waiting draft no longer asks (posting plan 20 Dec)
+    const b = page.locator(`#wf-blocks .rc[data-reel="${reel}"] :is(.rca, .rco)`);
     const okText = (await b.count()) === 1 && (await b.textContent()).trim() === act;
     if (okText) { await b.click(); await page.waitForTimeout(700); }
     ok(`"${act}" on its card opens that reel's page`, okText && await page.evaluate((r) => { const p = document.getElementById('reel-page'); return !!p && p.offsetParent !== null && !!p.querySelector(`[data-pd="${r}"]`); }, reel));
