@@ -44,17 +44,20 @@ const open = async () => { await page.goto(`https://app.test/#reel=${REEL}`); aw
 
 await open(); let v = await view();
 ok('before the pick: the board asks (Pick A, B, C)', /Pick a look/.test(v.head) && v.pick === 3);
+// what the client sees after a decided colour pick (client 20 Dec 09:28 IST: "I again see color pick cards in the app today"): no cards anywhere, Today
+const seen = () => page.evaluate(() => ({ cards: [...document.querySelectorAll('.lkopt, .lkpair')].filter((x) => x.offsetParent).length, picks: [...document.querySelectorAll('.lkopt .btn, .lknone, .lkmix .btn')].filter((x) => x.offsetParent).length,
+  today: !document.getElementById('s-today').hidden, toast: (document.getElementById('tap-toast') || {}).textContent || '' }));
 await page.locator('#r-look .lkopt .btn', { hasText: 'Pick B' }).click(); await page.locator('#r-look .dcsend').click();
-await page.waitForTimeout(800); v = await view(); await shot('1-picked');
-ok('right after Send (the save still trying): "you picked B", no Pick buttons, no "Pick a look"', /you picked B/.test(v.head) && v.pick === 0 && !/Pick a look/.test(v.head));
-await page.waitForTimeout(6500); v = await view();
-ok('the server refused every try: the answer waits in the phone outbox, the board stays decided', posts.length >= 3 && /you picked B/.test(v.head) && v.pick === 0);
-await open(); v = await view(); await shot('2-reloaded');
-ok('after a reload (server still without the pick): still decided, nothing asks to pick', /you picked B/.test(v.head) && v.pick === 0 && !/pick a look/i.test(v.wait));
-ok('a colour pick says it is the house colour set, never "the draft is next"', /house colour set/.test(v.text) && !/draft is next/.test(v.text));
+await page.waitForTimeout(800); let s1 = await seen(); await shot('1-picked');
+ok('right after Send (the save still trying): the colour cards are gone, the app is on Today, a line says B is picked', s1.cards === 0 && s1.picks === 0 && s1.today && /already picked/.test(s1.toast));
+await page.waitForTimeout(6500);
+ok('the server refused every try: the answer waits in the phone outbox', posts.length >= 3);
+await open(); s1 = await seen(); await shot('2-reloaded');
+ok('the app reopens on that colour board (its last page, server still without the pick): it goes to Today, no cards', s1.cards === 0 && s1.picks === 0 && s1.today);
+v = await view(); ok('nothing on Today asks to pick', !/pick a look/i.test(v.wait));
 failSaves = false; serverReact = { v: 'B', note: null, at: new Date(NOW).toISOString().replace('T', ' ').slice(0, 19) };
-await open(); v = await view();
-ok('the server caught up: the phone copy is dropped, the board stays decided', /you picked B/.test(v.head) && v.pick === 0 && await page.evaluate(() => !Object.keys(JSON.parse(localStorage.getItem('studio-lsaid') || '{}')).length));
+await open(); s1 = await seen();
+ok('the server caught up: the phone copy is dropped, still Today with no cards', s1.cards === 0 && s1.today && await page.evaluate(() => !Object.keys(JSON.parse(localStorage.getItem('studio-lsaid') || '{}')).length));
 // 5. a mixed pick
 failSaves = true; posts.length = 0; caps[MIX] = { channel: 'web', hidden: true, caption: 'Mix test' };
 await page.goto(`https://app.test/#reel=${MIX}`); await page.waitForTimeout(2500);
@@ -79,7 +82,7 @@ await page.addInitScript(() => { window.__gone = []; const ns = ['look-showreel-
 await page.goto('about:blank'); await page.goto(`https://app.test/#reel=${REEL}`); await page.waitForTimeout(2500);
 const gone = (await page.evaluate(() => window.__gone)) || [];
 ok('a decided board closes its old "looks to pick" notification; a waiting board and other notifications stay', gone.includes('look-showreel-colour-study') && !gone.includes('draft-x'));
-ok('a decided colour pick is folded as done: no "Change my answer" showing', await page.evaluate(() => { const b = document.getElementById('r-look'); return !!b && !!b.querySelector('details.lkdone') && ![...b.querySelectorAll('.jmore')].some((x) => x.offsetParent); }));
+ok('a decided colour board reached by an old notification or a cached page: Today, no cards, no pick buttons', await page.evaluate(() => ![...document.querySelectorAll('.lkopt, .lknone')].some((x) => x.offsetParent) && !document.getElementById('s-today').hidden));
 ok('no page errors', errors.length === 0); if (errors.length) console.log('  ', errors.slice(0, 3).join(' | '));
 await browser.close();
 console.log(bad ? `LOOK PICKED TEST: ${bad} FAILED` : 'LOOK PICKED TEST: all passed'); process.exit(bad ? 1 : 0);
