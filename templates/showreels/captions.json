@@ -6692,7 +6692,7 @@
   "channel": "tech",
   "postOn": "2026-12-20",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Dark mode on, but websites still blinding white? Safari in iOS 27.3 can darken them. 🌙\n\nWhen a site never made a dark version, Safari's new Adaptive Dark Mode can adapt it for you: light backgrounds turn dark, colours keep their hue, text gets lighter so it stays readable, and most photos are left as they are. Simple black-and-white logos flip too.\n\nTo try it, set your iPhone to Dark, open a bright page, and tap Try when Safari offers it. Sites with their own dark theme are left alone.\n\nDark mode or light mode? One word.\n\nSources: WebKit, \"Introducing Adaptive Dark Mode\"; Apple Newsroom, iOS 27.3 (14 Dec 2026).",
   "about": "Safari's Adaptive Dark Mode (iOS 27.3, Dec 2026) darkens bright web pages that have no dark theme: it inverts luminosity while keeping hue, aims for readable text contrast, leaves most photos unchanged and flips simple black-and-white logos; you turn it on with Try.",
@@ -6729,10 +6729,10 @@
    "showreel-tech-airplane-lock (phone + layers grammar)"
   ],
   "style": {
-   "lengthS": null,
-   "wordsPerS": null,
-   "shotChanges": null,
-   "hookType": "statement",
+   "lengthS": 23.8,
+   "wordsPerS": 2.35,
+   "shotChanges": 0,
+   "hookType": "claim",
    "look": "dark",
    "hero": "an iPhone whose white page lifts into 4 layers",
    "firstSecondTension": "yes",

@@ -4537,3 +4537,6 @@ Client Good on draft #5 (draft #4 + guides without dashes). Render run 502433685
 - Lesson: PV.drop without `nudge` bumps every sibling of the dropped element and PK.apply then wipes their per-frame styles (the hook and end line froze); always pass nudge.
 
 - 20 Dec ~12:25 IST (82-signpad): cloud Draft run 50590784526 PASS bb6c0ca0 (N14 -57 ms) transcribed, PREFLIGHT-ALL PASS bb6c0ca0, review gate --finish PASS; render #2 finish=yes parts 3 next.
+
+## 20 Dec 2026 ~12:20 IST: Tech safari-dark rendered and unhidden
+Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LUFS, true peak -2.7 dBTP. Item 13 written. captions.json: hidden false, postOn 2026-12-20 postAt 14:00 (client posts it himself); style record from the plan (MP4 fetch blocked here: templates.aquariit.com not allowed), shotChanges 0 = FLOW cuts 0. Next: posted-check ~14:30 IST.
