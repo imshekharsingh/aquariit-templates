@@ -3,6 +3,14 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "trial-marker",
+   "sev": "normal",
+   "state": "fixed",
+   "date": "2026-12-20",
+   "title": "Trial reels show their Instagram settings as one marker line",
+   "note": "Client 20 Dec: 'can we make this switch a marker in app too?'. Every trial row (Today, Trial section) and trial reel page shows 'Instagram: Trial ON · Auto-share OFF'. When the studio lists a trial in design/trial-plan.json share (it won on 24/72 h numbers), the line turns green: 'Won: share to followers · Instagram: open the reel › Insights › Share to followers'; done: true shows 'Shared to followers'."
+  },
+  {
    "id": "posting-routine",
    "sev": "high",
    "state": "fixed",

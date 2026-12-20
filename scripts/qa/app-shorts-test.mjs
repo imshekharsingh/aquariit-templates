@@ -6,6 +6,8 @@
 //   2. a Turns Out reel page: Instagram block (post text, Save video, Save cover, Copy post text, I posted it) and a YouTube Shorts block under
 //      it (Save video, a title under 100 characters ending #Shorts, a description, Copy title, Copy description), one player only
 //   3. a web reel page has no Shorts block (web has no YouTube channel yet)
+//   3b. trial marker (client 20 Dec: "make this switch a marker in app"): the trial row and its reel page say "Instagram: Trial ON · Auto-share OFF";
+//       once the studio lists it in trial-plan share, both say "share to followers"
 //   4. shortsText: long first lines are cut under 100 characters; hashtags at most 3 + #Shorts
 // Run: node scripts/qa/app-shorts-test.mjs   (SHORTS_SHOT=dir saves the 390 px screenshots)
 import { readFileSync } from 'node:fs';
@@ -95,6 +97,22 @@ await page.evaluate(() => { const s = document.querySelector('#reel-page .plat')
 // 3. web reel page: no Shorts
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, WEB); await page.waitForTimeout(1800);
 ok('web reel page: no Shorts block (no YouTube channel yet)', await page.evaluate(() => { const p = document.getElementById('reel-page'); return !!p && !p.querySelector('.shorts') && !p.querySelector('.plat') && p.querySelectorAll('video').length === 1; }));
+
+// 3b. trial marker
+const mk = (sel) => page.evaluate((x) => [...document.querySelectorAll(x)].filter((e) => e.offsetParent !== null).map((e) => e.textContent).join(' | '), sel);
+await page.goto('about:blank'); await page.goto('https://app.test/'); await page.waitForTimeout(2500);
+ok('Today trial row: "Instagram: Trial ON · Auto-share OFF" on one line', (await mk(`#tonight .rc[data-reel="${TRIAL}"] .tmark`)) === 'Instagram: Trial ON \u00b7 Auto-share OFF');
+ok('only the trial row carries the marker on Today', await page.evaluate(() => document.querySelectorAll('#wf-blocks .tmark').length) === 1);
+ok('the marker line fits at 390 px (one line, no overflow)', await page.evaluate(() => { const m = document.querySelector('#tonight .tmark'); return !!m && m.getBoundingClientRect().height < 24 && document.documentElement.scrollWidth <= window.innerWidth; }));
+await page.evaluate((n) => document.querySelector('#tonight .rc[data-reel="' + n + '"]').scrollIntoView({ block: 'center' }), TRIAL); await shot('3-trial-marker');
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(1800);
+ok('trial reel page: the same marker under the trial line', /Instagram: Trial ON · Auto-share OFF/.test(await mk('#reel-page .tmark')));
+trial.share = [{ day: today, reel: TRIAL, why: '3x our usual reach' }];
+await page.goto('about:blank'); await page.goto('https://app.test/'); await page.waitForTimeout(2500);
+ok('a winning trial: the row says share to followers, with where to tap', /^Won: share to followers · Instagram: open the reel › Insights › Share to followers/.test(await mk(`#tonight .rc[data-reel="${TRIAL}"] .tmark`)));
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(1800);
+ok('a winning trial: its reel page says it too', /share to followers/.test(await mk('#reel-page .tmark')));
+await page.evaluate(() => { const m = document.querySelector('#reel-page .tmark'); if (m) m.scrollIntoView({ block: 'center' }); }); await shot('3b-trial-won-page');
 
 // 4. shortsText edge cases, in the page
 ok('no page errors', errors.length === 0); if (errors.length) console.log('  errors:', errors.slice(0, 4).join(' | '));

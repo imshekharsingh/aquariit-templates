@@ -560,6 +560,12 @@
   #wf-blocks .rc.rc-held{opacity:.85}
   #wf-blocks .rcs.held{color:var(--act)}
   #wf-blocks .tcome{margin:4px 4px 8px}
+  .tmark{display:block;margin:6px 0 4px;font:700 .8rem/1.4 system-ui,sans-serif;color:var(--ink)}
+  .tmark::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--mute);vertical-align:1px}
+  .tmark.set::before{background:var(--ink)}
+  .tmark.win{color:var(--ok)}.tmark.win::before,.tmark.shared::before{background:var(--ok)}
+  #wf-blocks .rcb .rcm{grid-column:1;margin:1px 0 0;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wf-blocks .rc[open] .rcm{white-space:normal}
   .plat{margin:14px 0 6px;font:700 .82rem system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
   .shorts{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
   .shorts .shn{margin:0 0 8px;color:var(--mute);font-size:.84rem}
@@ -1096,7 +1102,7 @@
     // a posted reel lined up as a trial: the post text is the trial's (fresh first line), and once the trial day has a row, "I posted the trial" records a hand post
     var tr = trialFor(s.name);
     if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day);
-      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'));
+      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below, then tap I posted the trial.')); d.appendChild(trialMark(tr));
       row.appendChild(trialPostedBtn(tr)); }
     var sh = shortsOn(s, meta) ? shortsBlock(s) : null; if (sh) d.appendChild(el('h3', 'plat', 'Instagram'));
     d.appendChild(cap); d.appendChild(row); d.appendChild(src); if (sh) d.appendChild(sh);
@@ -1397,7 +1403,7 @@
       var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
       if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
       if (tr && !compact) row.appendChild(trialPostedBtn(tr));
-      if (tr && !compact) b.insertBefore(el('div', 'ai on', 'Trial reel \u00b7 post it ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below. In Instagram, turn on \u201cTrial\u201d before you share, then tap I posted the trial.'), cap);
+      if (tr && !compact) { b.insertBefore(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted' : 'Trial reel \u00b7 post it ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below, then tap I posted the trial.'), cap); b.insertBefore(trialMark(tr), cap); }
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; if (pn) pn.disabled = false;
         TITLES[s.name] = firstLine(orig || m.caption); nm.textContent = TITLES[s.name]; }
       else { cap.textContent = 'No post text for this reel yet.'; }
@@ -1806,7 +1812,7 @@
     ['web', 'tech', 'c3'].forEach(function(c){ var items = [], names = {};
       // a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is one card: its own reel card, tagged Trial, never a second trial row
       var trs = c === tch ? trialItems(today).filter(function(x){ return x.day >= today; }) : [], trOf = {}; trs.forEach(function(x){ if (x.trial.reel) trOf[x.trial.reel + '@' + x.day] = x; });
-      g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; items.push({ day: it.r.day, t: it.r.slot || '', o: 0, rk: tx ? 3 : RANK[c], node: reelCardToday(it, c, today, !!tx) }); });
+      g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; items.push({ day: it.r.day, t: it.r.slot || '', o: 0, rk: tx ? 3 : RANK[c], node: reelCardToday(it, c, today, tx ? tx.trial : null) }); });
       (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ items.push({ day: q.postOn, t: q.postAt || '', o: 1, rk: RANK[c], node: rqRow(q) }); });
       trs.filter(function(x){ return !x.merged; }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
       items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.o - b.o; });
@@ -1833,16 +1839,17 @@
     // the steps agree with the status: a final ready to post has every step before Post done; a posted reel has all of them done
     var steps = it.wf && it.wf.steps && it.wf.steps.map(function(p){ var q = { k: p.k, l: p.l, s: p.s }; if ((cs.k === 'ready' && p.k !== 'posted') || cs.k === 'done') q.s = 'done'; return q; });
     if (cs.k === 'ready' && /^Ready \u00b7 posts /.test(cs.t)) cs = { k: cs.k, t: 'Ready', act: cs.act };   // the day and time already lead the line
-    return rcard({ ch: ch, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : '', title: r.title || label(r), st: cs, reel: r.name, steps: steps, need: needsYou(cs, r.day, today), onOpen: function(){ openReel(r.name); } }); }
+    return rcard({ ch: ch, mark: trial || null, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : '', title: r.title || label(r), st: cs, reel: r.name, steps: steps, need: needsYou(cs, r.day, today), onOpen: function(){ openReel(r.name); } }); }
   function trialCard(t, ch, today){ var clock = (TRIALJ && TRIALJ.clock) || '19:00', cs = trialState(t, clock), has = t.reel && DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === t.reel && x.video; });
     if (cs.k === 'plan') cs = { k: 'plan', t: 'Goes out to non-followers' };   // the time already leads the line
-    var c = rcard({ ch: ch, when: whenLbl(t.day || today, today), time: clock, tag: 'Trial', title: t.reel ? trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', need: cs.k === 'you', open: has ? 'Open the reel' : null,
+    var c = rcard({ ch: ch, mark: t, when: whenLbl(t.day || today, today), time: clock, tag: 'Trial', title: t.reel ? trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', need: cs.k === 'you', open: has ? 'Open the reel' : null,
       onOpen: function(){ if (has) { openReel(t.reel); return; } c.open = true; var pk = c.querySelector('.tpack'); if (pk) pk.scrollIntoView({ block: 'nearest' }); }, body: !has && t.reel ? function(){ return trialPack(t); } : null });
     c.classList.add('rc-trial'); return c; }
   function rcard(o){ var key = 'rc:' + (o.reel || o.title) + ':' + (o.tag || ''), c = el('details', 'rc rc-' + o.st.k), s = el('summary', 'rcb'), top = el('span', 'rct'), bot = el('span', 'rch'), x = el('div', 'rcx');
     if (o.reel) { c.setAttribute('data-reel', o.reel); s.setAttribute('data-reel', o.reel); } if (o.need) c.setAttribute('data-need', o.st.k === 'ready' ? 'post' : 'you');
     top.textContent = (o.tag ? o.tag + ': ' : '') + o.title; s.appendChild(top);
-    bot.appendChild(document.createTextNode((o.when || '') + (o.time ? ' ' + o.time : '') + ' \u00b7 ')); bot.appendChild(el('span', 'rcs ' + o.st.k, o.st.t)); s.appendChild(bot); c.appendChild(s);
+    bot.appendChild(document.createTextNode((o.when || '') + (o.time ? ' ' + o.time : '') + ' \u00b7 ')); bot.appendChild(el('span', 'rcs ' + o.st.k, o.st.t)); s.appendChild(bot);
+    if (o.mark) { var mk = trialMark(o.mark); mk.classList.add('rcm'); s.appendChild(mk); } c.appendChild(s);
     if (o.steps && o.steps.length) { var ol = el('ol', 'rcsteps'); o.steps.forEach(function(p){ ol.appendChild(el('li', 'st-' + p.s, p.l)); }); x.appendChild(ol); }
     if (o.st.act) { var a = el('button', 'btn rca', o.st.act); a.type = 'button'; a.addEventListener('click', o.onOpen); x.appendChild(a); }
     else if (o.reel && o.open !== null) { var op = el('button', 'btn g rco', o.open || 'Open the reel'); op.type = 'button'; op.addEventListener('click', o.onOpen); x.appendChild(op); }
@@ -2117,11 +2124,18 @@
   function trialRow(x){ var r = x.trial, clock = (TRIALJ && TRIALJ.clock) || '19:00', wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
     t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
     var st = r.state === 'posted' ? ['good', (r.line === 'Posted by hand' ? 'Trial posted by you' : 'Trial posted') + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Ready for you to post at ' + clock + ' as a Trial' + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
-    b.appendChild(el('div', 'dstat ' + st[0], st[1]));
+    b.appendChild(el('div', 'dstat ' + st[0], st[1])); b.appendChild(trialMark(r));
     if (r.reel) b.appendChild(el('div', 'wx', 'Tap to open the reel: video, cover, post text'));
     // the same reel page as every finished reel (client 19 Dec 2026: "don't treat trial reel as any different"): video, Save video, Save cover, Copy post text
     var vbox = null; b.addEventListener('click', function(){ if (!r.reel) return; var has = DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === r.reel && x.video; });
       if (has) { openReel(r.reel); return; } if (vbox) { vbox.remove(); vbox = null; return; } vbox = trialPack(r); wrap.appendChild(vbox); }); wrap.appendChild(b); return wrap; }
+  // TRIAL-MARK (client 20 Dec 2026: "can we make this switch a marker in app too?"): one line with the Instagram settings for a trial:
+  // "Trial ON · Auto-share OFF" (auto-share off keeps each test clean), or, once the studio says it won (design/trial-plan.json share), "Share to followers"
+  function trialWin(t){ var l = (TRIALJ && TRIALJ.share) || []; return t ? l.filter(function(x){ return x && (x.day === t.day || (!x.day && x.reel === t.reel)); })[0] || null : null; }
+  function trialMarkText(t){ var w = trialWin(t);
+    if (w) return w.done ? { k: 'shared', t: 'Shared to followers \u2713' } : { k: 'win', t: 'Won: share to followers \u00b7 Instagram: open the reel \u203a Insights \u203a Share to followers' + (w.why ? ' (' + w.why + ')' : '') };
+    return { k: 'set', t: 'Instagram: Trial ON \u00b7 Auto-share OFF' }; }
+  function trialMark(t){ var m = trialMarkText(t), d = el('div', 'tmark ' + m.k, m.t); d.setAttribute('data-tmark', m.k); return d; }
   // "I posted the trial" (client 19 Dec 2026: "I don't see a way to tell you that it's posted"): marks the day posted, which also cancels that day's 19:00 post
   function trialPostedBtn(tr){ if (!tr || tr.state === 'posted') return el('div', 'ai on', tr && tr.state === 'posted' ? 'Trial posted \u2713' + (tr.line === 'Posted by hand' ? ' (by you)' : '') : '');
     var bt = el('button', 'btn tick post', 'I posted the trial'); bt.type = 'button';
@@ -2160,7 +2174,7 @@
       if (isToday && r.state === 'failed') d.open = true;
       hd.appendChild(el('span', 'pn', (isToday ? 'Today \u00b7 ' : nice(r.day) + ' \u00b7 ') + trialName(r.reel))); hd.appendChild(el('span', 'ppill ' + s2[0], s2[1])); sm.appendChild(hd);
       var bits = [r.first_line ? 'New first line: \u201c' + r.first_line + '\u201d' : 'Its own caption']; if (r.views != null) bits.push((+r.views).toLocaleString('en-GB') + ' views'); if (r.reach != null) bits.push((+r.reach).toLocaleString('en-GB') + ' reached');
-      sm.appendChild(el('p', 'pd tnum', bits.join(' \u00b7 '))); d.appendChild(sm);
+      sm.appendChild(el('p', 'pd tnum', bits.join(' \u00b7 '))); sm.appendChild(trialMark(r)); d.appendChild(sm);
       if (r.reel) { var vb = null; d.addEventListener('toggle', function(){ if (d.open && !vb) { vb = trialPack(r); d.insertBefore(vb, d.children[1] || null); } }); if (d.open) { vb = trialPack(r); d.appendChild(vb); } }
       if (r.why) d.appendChild(el('p', 'pnote', r.why));
       if (r.state === 'failed') { d.appendChild(el('p', 'pnote', (r.error ? r.error + ' ' : '') + 'To post it yourself: save the video, copy the words, and in Instagram turn on \u201cTrial\u201d before you share. Then tap I posted it.'));
