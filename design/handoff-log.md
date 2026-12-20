@@ -4582,3 +4582,7 @@ Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LU
 
 ## 20 Dec 2026 ~17:45 IST: Tech photoshop-ai-off READY for Mon 21 Dec 20:00 IST
 Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2 (K13 in-place fix + teacher marks) critic READY 44 -> bar gate BELOW (flat drawn photo, start, end, heavy type) -> client chose a rework past the $20 cap -> draft #3 (lit layered photo, AI-painted tag from frame 0, 3-row end card, type 600-700) -> bar BELOW on finish (zigzag patch, empty rail squares) -> fixed a3ab33f5 -> BAR: HOLDS. Finish render run 50618076664 PASS (parts=3; the first single-job render timed out at 7 s/frame because of -webkit-box-reflect: avoid it). Unhidden, postOn 2026-12-21 postAt 20:00. Spend ~$31. Local npm run check fails only app-requests-test.mjs (TimeoutError, unrelated; the pipeline passes).
+
+## 20 Dec 2026 ~18:40 IST: web trial experiment 2 (85-jumpbar) rendered and unhidden
+- BAR HOLDS (craft-review round 2), cloud Draft #3 PASS 5f63d70a, CRITIC READY, finish render Showreel run 50624620065 (OQA PASS, -13.9 LUFS, issue #4217), full-size noted send, item 13, captions hidden false for Mon 21 20:00 IST (Trial on, auto-share off; client posts). hookType "statement" is not a valid style value: use "claim".
+- Lesson: the Draft artifact host is blocked from sessions; rebuild draft.md from the draft job log (DRAFT CHECKS rows + verdict line). After a squash merge of the branch, merge origin/main and keep your own file version rather than force-pushing a fresh branch.

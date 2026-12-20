@@ -41,7 +41,7 @@ SCOUT: DONE 20 Dec
 10. Facts: PASS: MDN scroll-padding-top + browser-compat-data (read 20 Dec 2026)
 11. Post data: PASS: captions.json showreel-85-jumpbar, channel web, postOn 2026-12-21 20:00, hidden true until the finish render; trial-plan queue 2026-12-21 experiment
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 = FINISH DRAFT (Showreel run 50624620065, main, parts 3, 17.6 s, 1080x1920, draft #3 PASS 5f63d70a; BAR HOLDS, CRITIC READY draft #3, OWNER CHAT CALL studio decides): OQA LOUD -13.9 LUFS, true peak -2.9 dBTP; OUTPUT QA: PASS; owner checks success; issue #4217 checks passed; R2 v/showreel-85-jumpbar.mp4; full-size frames run50624620065 looked at, noted send.
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page, still camera
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 96% (median step 1.0, 0 declared transitions); one page from 0 to the end; the code card docks on it
