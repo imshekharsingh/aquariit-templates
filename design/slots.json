@@ -6,7 +6,7 @@
   },
   "setOn": "2026-12-21",
   "reviewOn": "2027-01-03",
-  "note": "Posting slots (IST). Client, 20 Dec 2026 (design/posting-plan.md 2): from Mon 21 Dec every main reel posts at 20:00 IST; he posts in one sitting: web, Turns Out, Tech, then the web trial. Tech posts Mon, Wed and Fri only (posting-plan 3); web and Turns Out daily. Builders take postAt for every new captions.json entry from here. Earlier: 14:00 all channels (1 Dec-20 Dec).",
+  "note": "Posting slots (IST). Client, 20 Dec 2026 (design/posting-plan.md 2): from Mon 21 Dec every main reel posts at 20:00 IST; he posts in one sitting: web, Turns Out, Tech, then the web trial. Tech posts Mon 21, then daily from Wed 23 Dec (posting-plan 3: full reels Mon/Wed/Fri, light verdict reels the other days); web and Turns Out daily. Builders take postAt for every new captions.json entry from here. Earlier: 14:00 all channels (1 Dec-20 Dec).",
   "tests": {},
   "tests_note": "Slot tests (owner, 26 Nov 2026): while a channel is listed here and today is between from and until, its pushes follow the \"test\" plan in design/notify-policy.json (day n of the test, nudge at 10 min, late at 30 min, logged when posted); after until they return to the regular plan by themselves."
 }

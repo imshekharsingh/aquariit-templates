@@ -24,13 +24,26 @@ afternoon in Europe and morning in the US (reach: India ~5,900, USA ~2,100, Germ
 small effect next to topic, so we stop moving it. The client posts in one sitting at 20:00, in this order: web, Turns Out, Tech, then the
 web trial. Reels already set for Sun 20 Dec keep their times.
 
-## 3. Tech: buyer's questions, Mon / Wed / Fri (replaces daily news and "uses, not news")
-Data: news and "uses" reels 54-132 reach (skip 57-70 %); November buyer's questions 6 of 7 over 1,000 ("Is wireless charging worth it?"
-1,443, "Laptop plugged in all day?" 1,422, "Why your phone says hold still at night" 1,483, "5 ATM watch" 1,212, "120 Hz worth it?" 1,018,
-"Less memory, AI is why" 1,203). Topic = a question a buyer or owner asks about a thing they hold: "Is X worth it?", "Should you X?",
-"What does X really mean?", answered with one clear verdict. This week's news may supply the thing (an AI feature every 2nd-3rd reel, global
-angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00. The Tech 11:00 build task still fires daily (its schedule can only be changed by the client
-on claude.ai): a run whose tomorrow is not Mon, Wed or Fri stops at start in one line. The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
+## 3. Tech: buyer's questions, daily from Wed 23 Dec, built toward gadget-brand work (client, 20 Dec 12:52 IST)
+Client: "can we consider posting daily so that we can experiment better, I want to engage with brands from electronics and gadgets category ...
+I want to try out products. Can you research and decide". Decision (studio, 20 Dec):
+- **Format**: a buyer's or owner's question about a gadget, answered with one clear verdict ("Is X worth it?", "Should you X?", "What does X
+  really mean?"). Data: November reels in this mould 6 of 7 over 1,000 reach (wireless charging 1,443, laptop plugged in 1,422, night mode
+  1,483, 5 ATM 1,212, 120 Hz 1,018, AI memory 1,203); news and "uses" reels 54-132. This is also exactly the content gadget brands pay for
+  (a verdict on a product people are about to buy). News may supply the product, never the hook. Not tricks or hacks (client 18 Dec).
+- **Cadence**: Mon 21 posts as built; Tue 22 no Tech post (weekly usage 63 % on Sun, resets Wed 04:30 IST); DAILY from Wed 23 Dec at 20:00.
+  Mon / Wed / Fri = full reels (cap $20); Tue / Thu / Sat / Sun = LIGHT verdict reels (cap $8, 12-15 s, one product, one question, one
+  verdict, in-place fix grammar, one variable changed vs the last full reel, so every light reel is an experiment). The Tech 11:00 build task
+  fires daily: the Mon 21 run (for Tue 22) stops at start; from Tue 22 (for Wed 23) every run builds.
+- **Brand path (the goal)**: brands judge engagement rate first (3 %+ on Instagram; under 1 % is rejected), then niche and audience; there is
+  no follower minimum, but product seeding (barter) is common for nano creators at 1K-10K followers and tech pays 1.5-2x other niches
+  (identitykit.in 2026 India guide). Tech has 15 followers after 60 posts, so the gate now is followers and saves, not outreach.
+  Milestones: (1) 1,000 followers and engagement 3 %+ -> media kit page in the app (reach, saves, audience countries, best reels) and the
+  first barter pitches to small D2C electronics brands (5K-100K followers) plus registration on Winkl / Qoruz / Chtrbox (the client's
+  account matter); (2) first product in hand -> a "worth it?" reel on that product. Real product footage needs either the brand's press
+  assets (permitted in a collab) or a few phone clips the client takes: asked only when a product actually arrives.
+- **Judge**: Wed 30 Dec: Tech median reach of the week's 7 reels vs 115 now, follower gain, saves per 1,000. If light reels do as well as
+  full ones, more days go light; if Tech stays at ~120, back to 3 a week and move the spend to web.
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
