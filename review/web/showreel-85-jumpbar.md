@@ -96,4 +96,10 @@ LOCAL DRAFT PASS 5f63d70a; full-size local shoot local-fix4 (0.5 / 3.2 / 4 / 12.
 ## BAR review round 2 (craft-review thread, 20 Dec ~17:09 IST, on local-fix4 = LOCAL DRAFT 5f63d70a)
 - BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg
 - Taste note (not blocking): mute every rust thumb but the first. Not taken: the rust thumbs carry HARMONY H3 (1.1 %, floor 1 %) since the button went quiet; muting four of five would drop the house accent below the floor.
+PREFLIGHT-ALL: PASS 5f63d70a (showreel-85-jumpbar, 69 s)
+
+## DRAFT #3 (cloud Draft run 50620570248, DRAFT: PASS 5f63d70a = the scene the bar reviewer held; full-size noted send; not shown in the app: release check)
+CURRENT DRAFT: #3
 - OWNER CHAT CALL 2026-12-20: studio decides (posting plan; trial experiment 2, client posts it as a Trial at 20:00 Mon 21)
+- CRITIC: READY (draft #3) (reviewer: craft-review thread, 2026-12-20; cloud frames match the held local-fix4)
+CLIENT NOTES: 0 of 0 hold (draft #3)
