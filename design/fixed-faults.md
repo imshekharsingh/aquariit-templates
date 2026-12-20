@@ -45,6 +45,7 @@ everything matters ... you are handling my whole design studio ... I do not real
 | F12 | saturated skeleton bars standing in for words (wireframe look) | craft review 20 Dec (safari-dark blue lines) | BARS |
 | F13 | black-weight world text everywhere (Turns Out signs at 800-900) | craft review 20 Dec (parking-signs) | HEAVY world, WEIGHTS 900 |
 | F14 | the hero idles while the room moves (motion floor met by background drift) | client 20 Dec 08:27 IST (Tech: "doesn't do much ... around 10 seconds") | NOT AUTOMATED YET: critic M4 counts the hero's own actions per voice line; a hero-zone motion floor goes to the Mon 21 audit (design/core-proposals.md) |
+| F15 | the VFX hero draw never shows: the scene uses PV.draw / PV.drop but never calls PK.reset / PK.apply (tech-safari-dark, and scenes copied from it) | Tech Mon 21 builder, 20 Dec | npm run check 5c2 fails the scene. Also: PV.draw measures the hero when called, so call it while a scaled parent is at rest |
 
 Tests: scripts/qa/ui-kit-test.mjs (in npm run check) builds a BEFORE page with F1-F13 and an AFTER page from the kit: every code must fire on the
 first and none on the second. Baseline 20 Dec (ui-clean on the latest scenes): 82-signpad FAIL (F1, F2, F6), 83-email FAIL (F1, F3, F6, F7, F9),
