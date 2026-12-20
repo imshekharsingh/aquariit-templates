@@ -42,7 +42,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #rt{right:20px;top:576px;white-space:nowrap}
 .rv{left:20px;white-space:nowrap}
 .th{position:absolute;left:356px;width:64px;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(244,242,238,.10)}
-.th svg{position:absolute;left:12px;top:8px;width:40px;height:48px}
+.th svg{position:absolute;left:4px;top:3px;width:56px;height:60px}
 .st5{left:20px;height:14px;white-space:nowrap}
 .st5 i{display:inline-block;width:13px;height:13px;margin-right:3px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 /* the sticky bar: opaque, on top of the page */
@@ -52,11 +52,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #ghost{left:0;top:0;width:440px;height:64px;z-index:6;overflow:hidden;pointer-events:none;opacity:0}
 #gh{left:20px;white-space:nowrap;color:#f4f2ee}
 #gbox{left:10px;width:420px;height:46px;border-radius:10px;border:2px dashed #f0603a}
-#pad{left:0;top:64px;width:440px;height:64px;z-index:4;pointer-events:none;border-radius:6px;background:rgba(95,211,160,.07);box-shadow:inset 0 0 0 1.5px rgba(95,211,160,.55)}
+#pad{left:0;top:64px;width:440px;height:64px;z-index:4;pointer-events:none;border-radius:6px;background:rgba(95,211,160,.13);box-shadow:inset 0 0 0 1.5px rgba(95,211,160,.55)}
 #brk{left:38px;top:232px;width:8px;height:64px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9}
 #bk2{left:38px;top:296px;width:8px;height:64px;transform-origin:50% 0;border:solid #5fd3a0;border-width:2px 0 2px 2px;border-radius:3px 0 0 3px;z-index:9;opacity:0}
-#chip64{left:402px;top:247px;white-space:nowrap;line-height:34px;height:34px;padding:0 10px;border-radius:17px;background:#262839;color:#c9c8d6;box-shadow:0 0 0 1px rgba(244,242,238,.14);z-index:9;opacity:0}
-#tgt{left:426px;top:254px;width:20px;height:20px}
+#chip64{left:356px;top:247px;white-space:nowrap;line-height:34px;height:34px;padding:0 10px;border-radius:17px;background:#262839;color:#c9c8d6;box-shadow:0 0 0 1px rgba(244,242,238,.14);z-index:9;opacity:0}
+#tgt{left:380px;top:254px;width:20px;height:20px}
 /* the code card under the page */
 #code{z-index:12;left:62px;top:616px;width:416px;height:104px}
 .cl{position:absolute;left:22px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
@@ -64,7 +64,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 .td{z-index:15;width:28px;height:28px;border-radius:14px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 #buy{left:20px;top:436px;width:400px;height:52px;z-index:5}
-#buyb{left:0;top:420px;width:440px;height:84px;z-index:4;background:linear-gradient(180deg,rgba(38,40,57,0) 0%,rgba(38,40,57,.85) 30%,#262839 55%)}
+#buyb{left:0;top:420px;width:440px;height:84px;z-index:4;background:linear-gradient(180deg,rgba(38,40,57,0) 0%,rgba(38,40,57,.9) 40%,#262839 58%)}
 #sheen{left:0;top:0;width:440px;height:504px;z-index:7;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
@@ -82,13 +82,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
   <div id="card" class="a pu-card" data-ui="card" data-subject="1">
     <div id="pg" class="a" data-hero="1">
-      <div id="photo" class="a"><svg id="shirt" class="a" viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a" opacity=".9"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="1.5"/></svg></div>
+      <div id="photo" class="a"><svg id="shirt" class="a" viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="1.5"/></svg></div>
       <div id="pnm" class="a pu-title">Linen overshirt</div>
-      <div id="ppr" class="a pu-label">€59 · Sand</div>
+      <div id="ppr" class="a pu-label">€59 · Rust</div>
       <div id="h1" class="a sh pu-title">Details</div>
       <div id="d1" class="a pu-body" style="left:20px;white-space:nowrap">Washed linen, relaxed fit.</div>
       <div id="h2" class="a sh pu-title">Sizes</div>
-      <div id="chips" class="a"><div class="chip pu-label" style="left:0">S</div><div class="chip pu-label" style="left:76px">M</div><div class="chip pu-label" style="left:152px">L</div><div class="chip pu-label" style="left:228px">XL</div></div>
+      <div id="chips" class="a"><div class="chip pu-label" style="left:0">S</div><div class="chip pu-label" style="left:76px;background:#c8401f;color:#ffffff;box-shadow:none">M</div><div class="chip pu-label" style="left:152px">L</div><div class="chip pu-label" style="left:228px">XL</div></div>
       <div id="h3" class="a sh pu-title">Reviews</div><div id="rt" class="a pu-label">4.8 ★</div>
       <div class="a st5" style="top:624px"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="a rv pu-body" style="top:648px">Soft, and true to size.</div>
@@ -102,16 +102,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
       <div class="a rv pu-body" style="top:984px">Washes well, no shrinking.</div>
       <div class="a st5" style="top:1044px"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="a rv pu-body" style="top:1068px">Light enough for summer.</div>
-      <div class="th" style="top:622px;background:linear-gradient(160deg,#3a3c52,#232535)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
-      <div class="th" style="top:706px;background:linear-gradient(160deg,#2c2e44,#1a1b28)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
-      <div class="th" style="top:790px;background:linear-gradient(160deg,#4c468c,#262839)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
-      <div class="th" style="top:874px;background:linear-gradient(160deg,#34364d,#1e2032)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
-      <div class="th" style="top:958px;background:linear-gradient(160deg,#2c2e44,#20212f)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
-      <div class="th" style="top:1042px;background:linear-gradient(160deg,#3a3c52,#1a1b28)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#c9b89a"/><path d="M44 14 L44 96" stroke="#a8977a" stroke-width="2"/></svg></div>
+      <div class="th" style="top:622px;background:linear-gradient(160deg,#3a3c52,#262839)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
+      <div class="th" style="top:706px;background:linear-gradient(160deg,#3a3c52,#232535)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
+      <div class="th" style="top:790px;background:linear-gradient(160deg,#34364d,#1e2032)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
+      <div class="th" style="top:874px;background:linear-gradient(160deg,#2c2e44,#1a1b28)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
+      <div class="th" style="top:958px;background:linear-gradient(160deg,#3a3c52,#232535)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
+      <div class="th" style="top:1042px;background:linear-gradient(160deg,#34364d,#1e2032)"><svg viewBox="0 0 88 100"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div>
     </div>
     <div id="pad" class="a"></div>
     <div id="buyb" class="a" data-form="off" data-px="off"></div><div id="buy" class="a pu-btn" data-ui="button">Add to bag · €59</div>
-    <div id="bar" class="a pu-bar"><div id="t0" class="tab pu-label" style="left:20px">Details</div><div id="t1" class="tab pu-label" style="left:132px">Sizes</div><div id="t2" class="tab pu-label" style="left:228px">Reviews</div><div id="ind" class="a"></div></div>
+    <div id="bar" class="a pu-bar"><div id="t0" class="tab pu-label" style="left:20px">Details</div><div id="t1" class="tab pu-label" style="left:132px">Sizes</div><div id="t2" class="tab pu-label" style="left:228px">Reviews</div><div id="ind" class="a"></div><div id="bth" class="th" style="left:384px;top:10px;width:44px;height:44px;background:linear-gradient(160deg,#3a3c52,#262839)"><svg viewBox="0 0 88 100" style="left:3px;top:2px;width:38px;height:40px"><path d="M30 6 L44 14 L58 6 L80 18 L74 40 L66 36 L66 96 L22 96 L22 36 L14 40 L8 18 Z" fill="#a84a33"/><path d="M44 14 L44 96" stroke="#7d3322" stroke-width="2"/></svg></div></div>
     <div id="sheen" class="a"></div><div id="ghost" class="a"><div id="gbox" class="a"></div><div id="gh" class="a pu-title">Reviews</div></div>
   </div>
   <div id="brk" class="a"></div><div id="bk2" class="a"></div><div id="chip64" class="a pu-code">64px</div><div id="tgt" class="a"></div>
@@ -3561,7 +3561,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     ['brk', 'bk2', 'chip64'].forEach(function(id){ $(id).style.translate = dx.toFixed(2) + 'px ' + dy.toFixed(2) + 'px'; });
     // the page makes room for the code card: its window shortens (the buy bar rides up with its bottom edge), the card docks below it
     var ch = kf(t, [[A.code - .35, VH], [A.code + .1, VH - 116]]); $('card').style.height = ch.toFixed(2) + 'px';
-    $('buy').style.top = (ch - 68).toFixed(2) + 'px'; $('buyb').style.top = (ch - 104).toFixed(2) + 'px'; $('buyb').style.height = '104px'; $('cshad').style.top = (CY + ch - 14).toFixed(2) + 'px';
+    $('buy').style.top = (ch - 68).toFixed(2) + 'px'; $('buyb').style.top = (ch - 150).toFixed(2) + 'px'; $('buyb').style.height = '150px'; $('cshad').style.top = (CY + ch - 14).toFixed(2) + 'px';
     // the page scrolls under the sticky bar
     $('pg').style.transform = 'translateY(' + (-sc).toFixed(2) + 'px)';
     // the tab indicator slides to the tapped tab; the tapped tab is bright
@@ -3571,10 +3571,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var i = 0; i < 3; i++) $('t' + i).style.color = i === ta ? PAPER : '';
     // the x-ray: on "under", the bar thins and the hidden title shows inside a dashed vermilion box
     var xr = io(P(t, A.under - .1, A.under + .25)) * (1 - io(P(t, A.xOut, A.xOut + .3)));
-    $('bar').style.background = 'rgba(32,33,47,' + (1 - .8 * xr).toFixed(3) + ')';
+    $('bar').style.background = 'rgba(32,33,47,' + (1 - .65 * xr).toFixed(3) + ')';
     $('ghost').style.opacity = xr.toFixed(3);
     var gy = HY.r - sc; $('gh').style.top = (gy).toFixed(2) + 'px'; $('gbox').style.top = Math.max(3, gy - 7).toFixed(2) + 'px'; 
-    [0, 1, 2].forEach(function(i){ $('t' + i).style.opacity = xr > .01 ? (1 - .85 * xr).toFixed(3) : ''; }); $('ind').style.opacity = (1 - .85 * xr).toFixed(3);
+    [0, 1, 2].forEach(function(i){ $('t' + i).style.opacity = xr > .01 ? (1 - xr).toFixed(3) : ''; }); $('ind').style.opacity = (1 - xr).toFixed(3); $('bth').style.opacity = (1 - xr).toFixed(3);
     // the bracket on the bar's height: draws on "bar", turns mint when 64px lands on it
     var bd = out(P(t, A.bar1 - .05, A.bar1 + .25)), bm = t >= A.top + .05;
     var brk = $('brk'); brk.style.transform = 'scaleY(' + bd.toFixed(3) + ')'; brk.style.opacity = bd > 0 ? '1' : '0';
@@ -3613,7 +3613,6 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       pth.style.opacity = k <= 0 ? 0 : .8; pth.style.clipPath = k >= 1 ? '' : 'inset(0 0 ' + (100 - 100 * e).toFixed(1) + '% 0)'; });
     // the send line (posting-plan 5, RS-49-5): the rule as a formula under the held, fixed page
     var fm = io(P(t, A.last + .05, A.last + .4)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)';
-    $('buy').style.background = 'linear-gradient(180deg,#e2654a 0%,#b8492f 100%)'; $('buy').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.6),0 8px 16px rgba(120,30,10,.35)';
     draw(t, dx, dy);
   }
   // ===================== the light layer (canvas, 2x): small mint motes as the fixed jump lands =====================
