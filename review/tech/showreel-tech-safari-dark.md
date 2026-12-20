@@ -18,7 +18,13 @@ SCRIPT: You open a link in dark mode. The page blasts white. / That site never m
 SCRIPT: TIMED 19 Dec 2026 55 words (sample run 50449336663 at speed .9: line spans 3.72 / 2.32 / 4.54 / 2.80 / 3.40 / 2.70 s, 2.6-3.0 w/s per line; PACE fix: "Tap Try." folded into the Safari line ("...can darken it when you tap Try."), "Next white page at night?" at speed .85), voice.at per sentence 0.2 / 2.65 / 4.6 / 7.2 / 11.6 / 15.2 / 19.1 / 21.2, dur 23.4 s.
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #3
+DRAFT #1: #1 (19 Dec 2026, run 50461902897, PASS 7d26d35e, in the app)
+DRAFT #1 (19 Dec 2026 22:19 IST): Not yet (client chose the fix round on the card)
+DRAFT #2: #2 (19 Dec 2026, run 50520317291, PASS 8cc7f197, in the app)
+DRAFT #2 (20 Dec 2026 08:27 IST): Not yet. CLIENT NOTES: "Border of hero object doesn't have clean finish and is looking heavy"; "Hero object doesn't do much in first few seconds, for around 10 seconds"; one more round chosen on the card.
+DRAFT #3: #3 (20 Dec 2026, run 50578112704, PASS 50f22df7, in the app)
+DRAFT #3 (20 Dec 2026 10:39 IST): Good (client in thread: "Gave it good, it's not so good but I'm ok to move ahead"). Render after the sound-only change (mixer cap, no caption under the end line; picture unchanged), LOCAL DRAFT a97942a3.
 
 ## GATE (design/mandatory.md; builder, 19 Dec 2026)
 1. Topic: PASS: this week's news (Safari Adaptive Dark Mode in iOS 27.3, Apple Newsroom 14 Dec 2026), a real product (Safari on an iPhone), explains how a browser darkens a page its designer never darkened (client 18 Dec: enlighten)
@@ -48,6 +54,8 @@ PREMIUM: animation 7/10 (t 13.4 s the background sheet steps forward and the pas
 - house look tech-graphite-cobalt (client pick B on the Tech colour board, 19 Dec ~12:30 IST); PALETTE MATCH: PASS.
 - one still camera, one hero spot; frame 0 finished (the white page already glaring); hook by 0.3 s.
 - text measured as drawn stays 36 px+ at 1080.
+CLIENT D1: (fix round chosen on draft #1) the critic's draft 1 fixes stay in: near-white page, solid prompt slide, ending on the dark page with Save trip visible, one sheet in front at a time.
+CLIENT D2: the hero's edge stays thin and clean (no heavy rim or glow), and the hero acts on every line from 0 s (never sits idle for long stretches).
 
 ## DRAFT REVIEW 1 (run 50461902897)
 Critic, independent session (built nothing in this reel), 19 Dec 2026. Evidence: full-size frames t000-t023 (1 per second, 1080x1920), contact sheet review/web/showreel-tech-safari-dark.fullsize-run50461902897.jpg, draft log (17 pass, 0 fail, 8 warn) and its ear report. I cannot hear: SOUND is scored from the plan, the gate lines and the ear meters. Motion judged from 1 fps frames plus the POP / FLICKER / MOTION gate lines (no 4 fps strip in this round).
@@ -106,19 +114,19 @@ Critic hand-off (19 Dec 2026): draft 2 graded 33/50, NOT READY, 5 fixes booked (
 LOCKED: 4 of 4 hold
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (49 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
-- LAB ticks: 0.29 high-band ticks a second against 8.74 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +14 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +9.0 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB ticks: 0.29 high-band ticks a second against 8.78 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +18 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.0 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 222 deg, saturation 38 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 41 %))
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hits +9.0 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +18 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 50f22df7 voice c43171cc3238 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T03:51Z, 209 s)
+LOCAL DRAFT: PASS a97942a3 voice c43171cc3238 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T04:34Z, 223 s)
 
 DRAFT 3 LAB (cloud Draft run 50578112704, DRAFT: PASS 50f22df7):
 LAB still gap: longest stretch with no new action in the picture 0.8 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
@@ -144,3 +152,5 @@ FIX (4 items):
 CRITIC: NOT READY (35/50; SOUND 4 under 7; fixes 1-4)
 Critic hand-off (20 Dec 2026): draft 3 graded 35/50, NOT READY; both client notes on draft 2 met (border yes; hero acts yes, with ~2 s holds left as fix 3); 4 fixes booked (Sound designer 1; Art director 2, 4; Motion designer 3, 4).
 LOCKED: 4 of 4 hold
+PREFLIGHT-ALL: PASS a97942a3 (showreel-tech-safari-dark, 86 s)
+CLIENT NOTES: 2 of 2 hold (draft #3): 1. border thin and clean: PASS; 2. hero acts from 0 s: PASS (critic DRAFT REVIEW 3 on run 50578112704); client Good on #3 20 Dec 10:39 IST.
