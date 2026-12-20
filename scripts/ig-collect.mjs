@@ -298,7 +298,8 @@ if (POST_CHECK) {
   const cat = catalogue(), seen = new Set(), lines = [];
   for (const m of media.filter((x) => x.posted_at && istDay(x.posted_at) === today).sort((a, b) => a.posted_at.localeCompare(b.posted_at))) {
     if (m.template_id) seen.add(m.template_id);
-    if (m.trial) { lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
+    if (m.trial) { seen.add(trialToday.reel);   // a new reel made for the trial (kind experiment) is not also listed as NOT POSTED
+      lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
   for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {

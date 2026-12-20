@@ -4553,3 +4553,7 @@ Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LU
 - Reel page for channels in SHORTS (c3 only now): "Instagram" label above its buttons, then a YouTube Shorts block (Save video, title = caption first line + #Shorts <= 100 chars, description = rest of caption + up to 3 hashtags + #Shorts, Copy title / Copy description). Add web/tech to SHORTS when the client makes those channels.
 - Test scripts/qa/app-shorts-test.mjs (390 px, in npm run check); channels/draft/look/requests/notify tests updated.
 - 20 Dec ~13:35 IST (82-signpad DONE for 14:00): render #2 run 50593523713 PASS (Output QA PASS, N14 -57 ms, R2 v/showreel-82-signpad.mp4 v2); item 13 written, captions unhidden. Full-size look: the render job's frame step refused the MP4 as 0 x 0 (no ffprobe on render runners), so the scene page was shot at full size (record render2-page, send); fullsize.mjs now falls back to ffmpeg -i for size and length.
+
+## 20 Dec 2026 ~15:15 IST: posted watch checked live on Sunday's posts; looks from 08:00 IST
+- Live: Sun 20 Dec tech 12:40, c3 12:43, web 12:55, trial 83-email 14:51 IST all marked at their Instagram times (app slots, push check 09:3x UTC); no token errors.
+- Gap: the watch only looked from 2 h before the first open slot, so the 19:00 trial posted at 14:51 was caught by a session's post check, not the timer. Now the timer looks from 08:00 IST (every 30 min, 15 min around a slot). ig-collect no longer prints NOT POSTED for an experiment trial reel once its trial post is found.
