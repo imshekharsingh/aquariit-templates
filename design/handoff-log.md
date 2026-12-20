@@ -4526,3 +4526,9 @@ Client Good on draft #5 (draft #4 + guides without dashes). Render run 502433685
 ## 20 Dec 2026 ~11:45 IST: Tech photoshop-ai-off (Mon 21 Dec 14:00) built on the house look
 - Topic: Adobe 16 Dec 2026, Photoshop 28.1 / Lightroom switch "Enable generative AI features" (AI story; quickmyth, laptop). Board v1 21/30 -> v2 22/30 -> v3 28/30; motion proof 1 LOOK 4 MOTION 5 -> proof 2 LOOK 7 MOTION 7 (build 42/50). Scene scripts/explainer/tech-photoshop-ai-off.html (starter head, K4 + K12 in, UI CLEAN: PASS), hidden, postOn 21 Dec 14:00.
 - KIT BUG FOUND: PV.draw / PV.drop write through PK.fx, which only runs when the scene calls PK.reset(DUR) in anchors() and PK.apply(t) at the end of seek(t). Scenes that call only KM.reset (tech-safari-dark and likely others built from it) registered draws that never showed (overlay opacity 0 all reel). This scene calls both. Also: PV.draw measures the hero at call time, so a scaled parent must be reset (transform none) while PV.draw is called. Raised for the morning audit (kit owner).
+
+## 20 Dec 2026 ~12:10 IST: Turns Out vending tags (Mon 21 Dec 14:00) draft #1 in the app
+- Topic: you pressed B2 and the wrong snack dropped; the B2 tag hangs 40 px under its own bags and 8 px over the cans (proximity principle, NN/g). Board critic 13 -> 14 -> 16/20 (v1 had equal gaps, so proximity picked nothing).
+- Scene scripts/explainer/c3-vending-tags.html on the house look, K1/K3/K4/K11/K12 on, colours from window.__LOOK.set; look board #1 (A house look, B linen-cobalt candidate) in the app. Local draft PASS 3ecefbad; critic 42/50 READY on the local draft, fixes applied; cloud Draft 50589902230 PASS, full-size noted, PALETTE MATCH PASS; sent as app draft #1 with grade 42.
+- Lesson: PV.drop without `nudge` bumps every sibling of the dropped element and PK.apply then wipes their per-frame styles (the hook and end line froze); always pass nudge.
+
