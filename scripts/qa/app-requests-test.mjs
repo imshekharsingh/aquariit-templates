@@ -159,7 +159,7 @@ if (chromium) {
   if (process.env.REQ_SHOT) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-top.png') }); await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
   await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = true; }));
   ok('Today\'s reels sit in ONE ordered list at the top (posting plan 20 Dec): phone-tilt is there, numbered, and not repeated in a fold', await page.evaluate(() => { const t = document.querySelector('#wf-blocks > #tonight'); return !!t && t.querySelectorAll('.rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && document.querySelectorAll('#wf-blocks .rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && /Today · post in this order/.test(t.textContent) && /1 ready/.test(t.textContent); }));
-  ok('the Tech fold says what is coming, never asks: "1 reel coming · next …"', /^1 reel coming · next /.test((await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim()));
+  ok('the Tech fold says what is ready next, never asks: "1 reel ready · next …"', /^1 reel ready · next /.test((await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim()));
   ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .tchs, #wf-blocks .rcb, #wf-blocks .rca, #wf-blocks .rco')].every((b) => b.getBoundingClientRect().height >= 43.5)));
   ok('no horizontal scroll with every fold open', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   // change a post date (on the reel page since 19 Dec 2026)

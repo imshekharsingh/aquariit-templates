@@ -117,3 +117,13 @@ Hand-off: critic round 2 done on draft #2 3f135db8; READY for the finish render;
 CRITIC: READY
 
 PREFLIGHT-ALL: PASS 3f135db8 (showreel-tech-photoshop-ai-off, 102 s)
+
+## Bar review (Mon 21 Dec post), craft-review thread, 2026-12-20
+Frames: /mnt/project-files/fullsize/showreel-tech-photoshop-ai-off/run50597826849. Side sheet: review/tech/showreel-tech-photoshop-ai-off.bar.jpg. UI CLEAN: FAIL (HEAVY: 3 of 5 hero UI texts at 700+).
+Gaps (fix, re-shoot full-size, ask for a new BAR line):
+1. Picture: the photo inside the laptop is a crude flat drawing (blocky buildings, pixelated blue band for the erased wire, cartoon bus). Skydive and Ref 49 show crisp UI and a real-looking image. Use a free real photo (CC0/PD, licence noted) or a layered gradient-lit scene; the erased wire shows as a soft content-aware patch, not a pixel band.
+2. Start: at 0.5 s a stranger can't tell what was erased or that the sky was AI-painted. Frame 0 = before/after on the same photo (wire visible -> wire gone, a small "AI" sparkle tag on the painted area), hook names the consequence.
+3. Finish: the "Source: Adobe, 16 Dec" pill hangs off the card's bottom edge (t009): inside the card, on the left edge.
+4. End: the grey-out list is long and low contrast, "still works" marks small and grey, bottom ~20 % empty. One keep frame: 3 rows max, off = dimmed, on = full white with a clear check, fill the frame.
+5. Hook and hero UI at 800/700: PU scale (title 700 max, body 500), until UI CLEAN passes.
+- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture N, hierarchy Y, finish N, start N, end N; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; flat drawn photo, unreadable 0.5 s, source pill off the card, weak end list, heavy type (UI CLEAN FAIL)

@@ -80,3 +80,14 @@ Hand-off (Critic, 20 Dec 2026): draft #1 graded 42/50 READY with 5 fixes to the 
 - OWNERCHECK N5 PASS: 25 % of actions have a hit, 0.23 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 UI CLEAN: PASS (showreel-c3-vending-tags; 2026-12-20T10:01Z)
 PREFLIGHT-ALL: PASS 8f1bb882 (showreel-c3-vending-tags, 31 s)
+
+## Bar review (Mon 21 Dec post), craft-review thread, 2026-12-20
+Frames: /mnt/project-files/fullsize/showreel-c3-vending-tags/r49 (same build as finish render 50598167960). Side sheet: review/c3/showreel-c3-vending-tags.bar.jpg. UI CLEAN: PASS.
+Gaps (fix, re-shoot full-size, ask for a new BAR line):
+1. End frame (15-17.6 s, centre, on the hero): the B2 tag's "2" shows a doubled ghost glyph (two labels overlap). One label only.
+2. B2 tag box overflows the rail and sits lower than B1/B3: same box, same baseline as its row.
+3. The "gap below" dashed mark points at empty space: point it at the actual gap under the B2 slot or drop it.
+4. The green check floats between snacks like a stray badge: pin it to the correct tag (corner of B2) or remove.
+5. Rail labels A1-C3 at black weight: drop to 600-700.
+6. Keypad panel empty under the keys and an empty dark slot right of the tray read as placeholders: fill with real machine parts (coin slot, card reader, price strip) or shrink the panel.
+- BAR: BELOW vs c3-parking-signs + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/c3/showreel-c3-vending-tags.bar.jpg; finish: ghost double "2" on B2, B2 box off its row, pointer at empty space, stray check, black-weight rail labels, empty keypad/slot
