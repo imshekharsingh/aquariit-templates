@@ -5,7 +5,7 @@ The reel card (studio-handover skill):
 IDEA: you pressed B2 on a snack machine and the wrong snack dropped; the B2 tag hangs 40 px under its own row of bags and 8 px above the cans, so you read it as the can. Turns out your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.
 CLIENT'S WORDS: none yet on this reel. Standing: house look = no wait for a pick (18 Dec); street-level real world for Turns Out (18 Dec 23:45 IST); no drawn hands; motion floor (19 Dec 22:45 IST); $20 per reel.
 STEP: draft build (board v2.1 16/20 after 3 critic rounds).
-NEXT: finish render PASS (run 50591117096), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
+NEXT: Ref 49 finish render PASS (run 50598167960), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: equal gaps above and below the tag (board v1: closeness then picks nothing, critic round 1); the "?" over the can (the can's teal glow says what you wanted from 0.0); the end line on the plinth (bottom 18 % unsafe; now in the hook band).
 
 ## SCOUT
@@ -20,8 +20,8 @@ OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client han
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 42/50 -> finish render (run 50591117096) -> unhidden for Mon 21 Dec 20:00 IST (main reels at 20:00 from Mon 21).
 
 ## SCRIPT
-SCRIPT: You pressed B2. / The wrong snack dropped. / That tag sits closer to the cans below. / Turns out, your eye pairs a label with whatever's closest. / So the tag moves up, right under its snack. / Now B2 means one thing. / If you have to guess, the label's wrong.
-SCRIPT: TIMED 20 Dec 2026 47 words, 20.6 s, 2.28 w/s (voice-only run 50587796309, speed .85: lines 2.14 / 2.58 / 2.99 / 2.70 / 3.43 / 2.60 / 3.30 w/s; draft-size PACE pauses 1.28 before "Turns out" and "Now" -> voice.at 0.2 / 1.55 / 3.86 / 7.1 / 11.35 / 14.64 / 17.34, dur 21.4)
+SCRIPT: You pressed B2. / Wrong snack. / That tag sits closer to the cans. / Turns out, your eye pairs a label with what's closest. / So the tag moves up, under its snack. / Label close, everything else far.
+SCRIPT: TIMED 20 Dec 2026 36 words, 15.0 s, 2.41 w/s (Ref 49 rework, voice-only run 50595788057, speed .85: sentences 3.12 / 3.85 / 3.76 / 3.70 / 3.74 / 3.05 w/s; first take paused 1.40 / 1.80 s, voice.at 0.2 / 1.55 / 3 / 6.05 / 9.8 / 12.95, dur 17.65); before the rework 47 words, 20.6 s, 2.28 w/s
 TIMING: Voice check sample run 50586485268 (speed 0.88: lines 2.36 / 2.80 / 2.70 / 3.23 / 2.31 / 3.44 w/s); speed 0.85, 47 words, 7 spoken sentences, voice.at 0.2 / 1.55 / 3.86 / 7.35 / 11.78 / 15.59 / 18.43, dur 23.0 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
@@ -30,7 +30,7 @@ TIMING: Voice check sample run 50586485268 (speed 0.88: lines 2.36 / 2.80 / 2.70
 - frame 0 finished and mid-fault; hook "You pressed B2. Wrong snack." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 3ecefbad voice 8c0bd67ac8c4 (showreel-c3-vending-tags; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T06:10Z, 126 s)
+LOCAL DRAFT: PASS 58c179a5 voice dc62b48fca88 (showreel-c3-vending-tags; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T07:38Z, 110 s)
 
 ## REVIEW
 1. Topic: PASS: a real shop object (a snack machine's tag rail), the fault (the wrong bag falling, the ringed tag right over the cans) visible in frame 0
@@ -45,7 +45,7 @@ LOCAL DRAFT: PASS 3ecefbad voice 8c0bd67ac8c4 (showreel-c3-vending-tags; preflig
 10. Facts: PASS: NN/g "Proximity Principle in Visual Design" (Aurora Harley, 2020), read 20 Dec 2026
 11. Post data: PASS: captions.json showreel-c3-vending-tags, channel c3, postOn 2026-12-21 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render #1 (run 50591117096, 21.15 s, 1080x1920, parts=3, finish=yes, local draft PASS 3ecefbad, studio call under the 20 Dec handover, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 49 words 2.53 w/s (pauses 0.70, 0.80, 1.02, 1.04, 1.12, 1.00); OQA LOUD, EDGES, VIBRANCY, POP PASS; OUTPUT QA: PASS; LAB still share 0.14, longest still 1.5 s; keywords in captions.json.
+13. After the render: PASS: finish render #2 after the Ref 49 rework (run 50598167960, 17.65 s, 1080x1920, parts=3, finish=yes, local draft PASS 58c179a5, studio call under the 20 Dec handover): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 36 words 2.40 w/s (pauses 0.76, 0.82, 0.92, 1.00, 1.42 payoff); OUTPUT QA: PASS; LAB still share 0.10, longest still 0.9 s. Replaces finish render #1 (run 50591117096, the 21.15 s cut).
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one machine, the rails change in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something moves every 0.5 s (sheen, ticks, pen, drops, passing shadows)
 16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.1, 0 declared transitions); one world, still camera with one push; the hero (the B2 tag) stays in its spot
@@ -60,21 +60,23 @@ CLIENT NOTES: 0 of 0 hold (draft #1)
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 42/50 -> finish render (run 50591117096) -> unhidden for Mon 21 Dec 20:00 IST (main reels at 20:00 from Mon 21).
 DRAFT REVIEW (critic, 20 Dec 2026): GRADE: STORY 8, LOOK 8, MOTION 9, SOUND 8, CLARITY 9 = 42/50 (sheet 18 Dec; detail review/c3/showreel-c3-vending-tags.grade-1.md); REF PATTERNS: 3 of 3 on screen; LOCKED: 4 of 4 hold
 FIX (5 items): 1. rails slide on the spoken "up" (~12.0, now 11.1) -> Motion designer; 2. hook/end pills 16+ px clear of the machine rim -> Art director; 3. 7.2 s hit off "Turns out", cues ~45 ms earlier -> Sound designer; 4. DUR ~20.8 + one act in the keep frame -> Scriptwriter + Motion designer; 5. form light/shadow on the tag rails -> Art director
-CRITIC: READY
+REWORK (Ref 49 in-place fix, 20 Dec ~12:45-13:15 IST; owner chat relaying Prashant 12:47 IST "if required complete what's pending from improvement side then work on those reels"): script cut to 35 words / 17.65 s with the formula ending "Label close, everything else far."; K13 kit (PR.restyle: the B2 code takes the fault colour on "tag"; PR.mark teacher marks "its snack" / "gap below" on the held fixed machine); fixed top title "Rule: the closest label wins" from 3.75 s, giving way to the formula line built word by word in the hook band; camera push 2 %; rails slide 0.6 s with a small settle; kit sound g .2, cue gains lower. PR.problems() empty; UI CLEAN: PASS.
+- Critic round 1 (independent, local draft 5a1b7b8f): 35/50 NOT READY: rails jump in 2 frames, marks 34 px, end line crowded by 2.5 moves, end pill inside the glass, hits over the voice. All five applied.
+- Critic round 2 (independent, local draft 38c5c4fd): STORY 8, LOOK 7, MOTION 8, SOUND 7, CLARITY 9 = 39/50; posting-plan gate PASS on all four points, nothing broken at phone size, LOCKED 4 of 4 hold. Its 4 fixes applied (title out before the formula, formula built on its words, "its tag" mark that sat over the cans relabelled "gap below" in the gap, chime/hit gains down). Local draft PASS 58c179a5. Full-size record fullsize-r49 noted, verdict send.
+CRITIC: READY (studio call, design/posting-plan.md 1: gate topic + opening + nothing broken + send line all PASS; last measured grade 39/50 before the round-2 fixes, said plainly; max 2 rounds reached)
 Hand-off (Critic, 20 Dec 2026): draft #1 graded 42/50 READY with 5 fixes to the builder for the render. LOCKED: 4 of 4 hold.
-PREFLIGHT-ALL: PASS 3ecefbad (showreel-c3-vending-tags, 35 s)
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 124 px at 1080 wide, 2.1x the median word (60 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.19 high-band ticks a second against 7.11 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +55 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.5 dB, mostly the voice)
+- LAB keyword jump: largest word 126 px at 1080 wide, 2.3x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.9 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
+- LAB ticks: 0.23 high-band ticks a second against 7.77 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +5 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 170 deg, saturation 7 %))
-- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset +55 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-UI CLEAN: PASS (showreel-c3-vending-tags; 2026-12-20T06:08Z)
-Critic round 1 fixes applied (builder, 20 Dec ~11:40 IST, on top of 42/50 READY): camera returns during the breath so only the rails move on "up" (they start at the spoken "up", 12.06 s); the hook is one line on its card, clear of the machine; the end line sits on the empty glass top, away from the display; effects 45 ms earlier, kit score g .3; length 21.15 s with one tray settle ~1.6 s before the end; tag rails lit as forms (top-left light, lit edge, shade). LOCAL DRAFT PASS 3ecefbad (still share 0.11, 7.11 actions/s).
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 198 deg, saturation 29 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+UI CLEAN: PASS (showreel-c3-vending-tags; 2026-12-20T07:37Z)
+PREFLIGHT-ALL: PASS 58c179a5 (showreel-c3-vending-tags, 34 s)

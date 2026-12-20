@@ -6744,7 +6744,7 @@
   "channel": "web",
   "postOn": "2026-12-20",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Signature pad scrolls the page on your phone? ✍️ You start to sign, the page takes your finger as a scroll, and all you get is one tiny tick of ink.\n\nOne CSS line on the pad fixes it: .pad { touch-action: none; } The browser stops treating a drag there as a scroll or zoom, so your finger draws and the page stays put. Put it on the pad only, never the whole page, so people can still pinch to zoom.\n\nSource: MDN, touch-action.\n\nEver had to sign three times? Yes or no 👇",
   "aiLabel": false,
   "about": "On a phone a web signature pad without touch-action loses the finger to the page scroll (pointercancel): one tick of ink and the page slides away; .pad { touch-action: none; } lets the finger draw (MDN touch-action, pointercancel). Day-ahead build 19 Dec for Sun 20 Dec.",
@@ -6777,7 +6777,7 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a paper signature pad on a parcel delivery page: the ink dies as a tick when the page scrolls, then a full signature in one stroke",
-   "hookType": "you-did",
+   "hookType": "contrast",
    "lengthS": 20.9,
    "look": "dark",
    "payoff": "tip",
@@ -6880,6 +6880,52 @@
    "wordsPerS": 2.4
   }
  },
+ "showreel-84-growbox": {
+  "channel": "web",
+  "postOn": "2026-12-21",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Text box hides what you typed on your phone? ✍️ The review box stays two lines tall, so every new line pushes the one before out of sight.\n\nOne CSS line fixes it: textarea { field-sizing: content; } The box now grows with your words. Add a max-height so a very long message scrolls instead of filling the page.\n\nWorks in Chrome, Safari and Firefox now. Source: MDN, field-sizing.\n\nEver lost track of a long message in a tiny box? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone a fixed two-line textarea pushes each new line out of sight while you type; textarea { field-sizing: content; } lets the box grow with the text (MDN field-sizing; BCD: Chrome 123, Firefox 152, Safari 26.2). Day-ahead build 20 Dec for Mon 21 Dec.",
+  "concept": "Number-wiggle mould, house look web-ink-vermilion: a phone review page's two-line text box; typed lines slide up out of sight; an x-ray shows them hidden above the box; content flies into the box's edge and it grows, the lines drop back in; keep frame before/after.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You typed.",
+    "Your words slid away."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign"
+  ],
+  "keywords": [
+   "text box too small on phone",
+   "textarea auto grow",
+   "field-sizing content",
+   "textarea grow with text CSS",
+   "auto resize textarea",
+   "CSS tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper text box on a phone review page: two lines tall, typed lines slide out of sight; then it grows with the text and the lost lines drop back",
+   "hookType": "you-did",
+   "lengthS": 21.3,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
  "showreel-tech-photoshop-ai-off": {
   "channel": "tech",
   "postOn": "2026-12-21",
@@ -6971,7 +7017,7 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 21.15,
+   "lengthS": 17.65,
    "wordsPerS": 2.0,
    "shotChanges": 0,
    "look": "light",
