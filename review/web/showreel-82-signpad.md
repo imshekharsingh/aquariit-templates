@@ -42,7 +42,7 @@ SCOUT: DONE 19 Dec
 10. Facts: PASS: MDN touch-action + pointercancel (read 19 Dec 2026)
 11. Post data: PASS: captions.json showreel-82-signpad, channel web, postOn 2026-12-20 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #2 (run 50593523713, parts 3, 20.9 s, 1080x1920, DRAFT: PASS bb6c0ca0, client Good on draft #4 20 Dec): OQA LOUD -14.0 LUFS, true peak -2.9 dBTP; OUTPUT QA: PASS; OWNERCHECK N14 PASS -57 ms; R2 v/showreel-82-signpad.mp4 (v2). Render #1 (run 50583231852) failed only N14 -68 ms.
 14. Cuts: PASS: AUTO FLOW: cuts 0; every section change is a camera move or a drop-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 58% (median step 0.5, 2 declared transitions); one card, one pad, one camera from 0 to 21.3 s
