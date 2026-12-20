@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 470px}
 #desk{left:-60px;top:440px;width:660px;height:150px;border-radius:50%;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--rim) 10%,transparent),rgba(0,0,0,0) 72%)}
 /* the laptop (our own drawing): graphite lid, thin bezel, base with a lit front lip */
-#lap{left:0;top:0;width:540px;height:500px;transform-origin:270px 320px;-webkit-box-reflect:below 2px linear-gradient(180deg,transparent calc(100% - 40px),rgba(255,255,255,.18))}
+#lap{left:0;top:0;width:540px;height:500px;transform-origin:270px 320px}
 #lid{left:58px;top:168px;width:424px;height:292px;border-radius:18px;background:linear-gradient(170deg,#2a2b30,var(--surf) 30%,var(--surf2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rim) 22%,transparent),0 26px 40px -18px #000}
 #scr{position:absolute;left:10px;top:10px;width:404px;height:266px;border-radius:9px;overflow:hidden;background:var(--g2)}
 #bar{position:absolute;left:0;top:0;width:404px;height:22px;background:#141518;box-shadow:inset 0 -1px 0 rgba(255,255,255,.05)}
@@ -46,15 +46,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #gap{left:120px;top:255px;width:340px;height:18px;background:var(--g2);opacity:0}
 #gap i{position:absolute;inset:0;border:1.5px dashed color-mix(in srgb,var(--rim) 55%,transparent)}
 #stripw{left:120px;top:255px;width:340px;height:18px;transform-origin:50% 50%;z-index:6}
-#strip{position:absolute;left:0;top:0;width:340px;height:18px;background:linear-gradient(180deg,#2b55ff,#1838d6);overflow:hidden}
-#grid{position:absolute;inset:0;background-image:linear-gradient(90deg,color-mix(in srgb,var(--spec) 70%,transparent) 1px,transparent 1px),linear-gradient(0deg,color-mix(in srgb,var(--spec) 70%,transparent) 1px,transparent 1px);background-size:9px 9px}
+#strip{position:absolute;left:0;top:0;width:340px;height:18px;background:linear-gradient(180deg,#8ea4f0,#9db1f2 50%,#a9bbf3);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 30%,#000 70%,rgba(0,0,0,.55));mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 30%,#000 70%,rgba(0,0,0,.55))}
+#grid{position:absolute;inset:0;background-image:repeating-linear-gradient(104deg,rgba(238,242,255,.16) 0 5px,transparent 5px 13px),repeating-linear-gradient(76deg,rgba(43,85,255,.18) 0 3px,transparent 3px 17px)}
+#aitag{position:absolute;left:10px;top:-32px;height:26px;padding:0 9px;border-radius:13px;background:var(--hero);color:var(--spec);font:600 18px/26px 'Inter',system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 #fill{position:absolute;left:0;top:0;width:340px;height:18px;opacity:0}
 #sout{position:absolute;inset:-1px;box-shadow:0 0 0 1.5px var(--hero),0 0 14px 2px color-mix(in srgb,var(--hero) 70%,transparent)}
 #brush{left:0;top:0;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--spec),0 0 0 1px rgba(0,0,0,.5),0 0 16px 3px color-mix(in srgb,var(--hero) 60%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--spec) 22%,transparent),transparent 70%);z-index:7}
 #selw{left:236px;top:322px;width:142px;height:80px;z-index:6}
 #selw svg{position:absolute;left:0;top:0;width:142px;height:80px;overflow:visible}
 /* labels */
-.lab{position:absolute;white-space:nowrap;font:700 21px/1 var(--f);letter-spacing:-.015em;color:var(--txt);opacity:0;z-index:9}
+.lab{position:absolute;white-space:nowrap;font:600 21px/1 var(--f);letter-spacing:-.015em;color:var(--txt);opacity:0;z-index:9}
 #lab1{left:120px;top:126px}
 #lab1 span{color:var(--rim)}
 #found{left:362px;top:292px;color:var(--fix);padding:5px 10px;border-radius:12px;background:var(--surf);box-shadow:0 0 0 1.5px var(--fix)}
@@ -62,22 +63,26 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 /* cards below the laptop (y 536-704) */
 .card{position:absolute;left:50px;top:578px;width:440px;border-radius:20px;background:linear-gradient(180deg,#24252a,var(--surf) 40%,var(--surf2));box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 32px -12px #000;opacity:0;transform-origin:50% 50%;backface-visibility:hidden}
 #ct{height:116px;top:594px}
-#ct p{position:absolute;left:22px;top:28px;font:700 22px/1 var(--f);letter-spacing:-.02em}
+#ct p{position:absolute;left:22px;top:28px;font:600 22px/1 var(--f);letter-spacing:-.02em}
 #ct small{position:absolute;left:22px;top:64px;font:500 20px/1 var(--f);color:var(--rim)}
-#ctq{position:absolute;right:20px;top:34px;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--hero) 40%,var(--surf));box-shadow:0 0 0 2px var(--hero);font:800 28px/48px var(--f);text-align:center;color:var(--spec)}
-#pf{height:146px}
-#pft{position:absolute;left:22px;top:18px;font:700 22px/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
+#ctq{position:absolute;right:20px;top:34px;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--hero) 40%,var(--surf));box-shadow:0 0 0 2px var(--hero);font:600 28px/48px var(--f);text-align:center;color:var(--spec)}
+#pf{height:150px}
+#pft{position:absolute;left:22px;top:18px;font:600 22px/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
 #pft span{display:inline-block}
-#pfr{position:absolute;left:22px;top:62px;width:396px;height:44px;border-radius:12px;background:rgba(255,255,255,.05)}
+#pfr{position:absolute;left:22px;top:54px;width:396px;height:44px;border-radius:12px;background:rgba(255,255,255,.05)}
 #cb{position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:7px;background:var(--fix)}
 #cb svg{position:absolute;left:4px;top:5px;width:18px;height:16px}
 #pfr em{position:absolute;left:50px;top:12px;font:600 19px/1 var(--f);font-style:normal;letter-spacing:-.015em;white-space:nowrap}
-#src{left:34px;top:688px;height:28px;padding:0 12px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.14);font:500 18px/28px var(--m);color:var(--rim);white-space:nowrap;opacity:0;z-index:9}
-#tl{height:148px}
-.col{position:absolute;top:16px;width:200px}
+#src{left:34px;top:688px;height:28px;padding:0 12px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.14);font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap;opacity:0;z-index:9}
+#tl{height:150px}
+.col{position:absolute;left:22px;top:12px;width:396px}
+.row .app{position:absolute;right:4px;top:0;font:500 18px/42px 'Inter',system-ui,sans-serif;color:var(--soft)}
+.row .ck{position:absolute;left:-1px;top:11px;width:20px;height:20px;border-radius:50%;background:var(--fix);opacity:0}
+.row .ck svg{position:absolute;left:2px;top:2px;width:16px;height:16px}
 .col h6{font:700 18px/1 var(--m);letter-spacing:.04em;color:var(--soft);margin-bottom:10px}
-.row{position:relative;height:30px;font:600 19px/30px var(--f);letter-spacing:-.015em;white-space:nowrap;padding-left:24px}
-.row i{position:absolute;left:2px;top:9px;width:12px;height:12px;border-radius:50%}
+.row{position:relative;height:42px;font:500 21px/42px var(--f);letter-spacing:-.015em;white-space:nowrap;padding-left:30px;border-bottom:1px solid rgba(255,255,255,.06)}
+#r3{border-bottom:0}
+.row i{position:absolute;left:3px;top:14px;width:14px;height:14px;border-radius:50%}
 .row.gen i{background:var(--hero)}
 .row.find i{background:var(--fix)}
 #tok{left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 12px 4px rgba(200,215,255,.55),-10px 0 10px 2px rgba(200,215,255,.25),-20px 0 10px 0 rgba(200,215,255,.12);opacity:0;z-index:12}
@@ -85,12 +90,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #cur{left:0;top:0;width:26px;height:30px;opacity:0;z-index:14}
 #ring{left:0;top:0;width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 3px var(--fix),0 0 20px 2px var(--fix);opacity:0;z-index:13}
 /* screen space */
-#hook{left:34px;top:132px;font-weight:800;letter-spacing:-.035em;line-height:1;z-index:10}
+#hook{left:34px;top:132px;font-weight:700;letter-spacing:-.035em;line-height:1;z-index:10}
 #hook span{display:block;transform-origin:0 80%}
 #hook .l1{font-size:38px;color:var(--txt)}
 #hook .l2{font-size:46px;color:var(--rim);margin-top:6px;text-shadow:0 0 18px color-mix(in srgb,var(--hero) 80%,transparent)}
 #end{left:34px;top:132px;width:470px;opacity:0;z-index:10}
-#end b{display:block;font:800 38px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
+#end b{display:block;font:700 38px/1.04 var(--f);letter-spacing:-.035em;color:var(--txt)}
 #end b span{color:var(--fix)}
 #cap2{left:34px;top:742px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -119,25 +124,49 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    </div>
    <div id="pho" class="a" data-subject>
     <svg viewBox="0 0 340 222" aria-hidden="true">
-     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa0e8"/><stop offset=".55" stop-color="#98aeee"/><stop offset="1" stop-color="#a4b8f2"/></linearGradient>
-      <linearGradient id="trm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f73ff"/><stop offset="1" stop-color="#1838d6"/></linearGradient></defs>
+     <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5674ec"/><stop offset=".3" stop-color="#b0c1f4"/><stop offset=".48" stop-color="#c8d7ff"/><stop offset="1" stop-color="#c8d7ff"/></linearGradient>
+      <radialGradient id="sun" cx=".72" cy=".62" r=".45"><stop offset="0" stop-color="#eef2ff" stop-opacity=".85"/><stop offset=".25" stop-color="#c8d7ff" stop-opacity=".45"/><stop offset="1" stop-color="#c8d7ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eef2ff" stop-opacity=".55"/><stop offset=".6" stop-color="#c8d7ff" stop-opacity=".18"/><stop offset="1" stop-color="#c8d7ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86de"/><stop offset="1" stop-color="#8ea2ea"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3d8f"/><stop offset="1" stop-color="#3b4fa8"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2024"/><stop offset="1" stop-color="#101113"/></linearGradient>
+      <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3570"/><stop offset=".3" stop-color="#16171a"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+      <linearGradient id="trm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7cff"/><stop offset=".5" stop-color="#2b55ff"/><stop offset="1" stop-color="#1838d6"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#c8d7ff"/></linearGradient>
+      <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b55ff" stop-opacity=".45"/><stop offset="1" stop-color="#2b55ff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eef2ff"/><stop offset=".35" stop-color="#c8d7ff" stop-opacity=".6"/><stop offset="1" stop-color="#c8d7ff" stop-opacity="0"/></radialGradient>
+     </defs>
      <rect width="340" height="222" fill="url(#sky)"/>
-     
-     <path d="M0 150V96h30v-18h26v26h22V84h34v40h20v-30h28v56h28v-62h36v44h22V78h40v34h20v-20h34v58z" fill="#16171a"/>
-     <g fill="#c8d7ff" fill-opacity=".35"><rect x="64" y="94" width="5" height="6"/><rect x="92" y="100" width="5" height="6"/><rect x="214" y="98" width="5" height="6"/><rect x="264" y="92" width="5" height="6"/><rect x="290" y="112" width="5" height="6"/></g>
-     <rect y="150" width="340" height="72" fill="#101113"/>
-     <path d="M0 196h340" stroke="#6d7078" stroke-opacity=".5" stroke-width="2"/>
-     <path d="M20 150V40M320 150V34" stroke="#16171a" stroke-width="4"/>
+     <rect width="340" height="222" fill="url(#sun)"/>
+     <ellipse cx="70" cy="34" rx="70" ry="12" fill="url(#cl)"/><ellipse cx="250" cy="22" rx="60" ry="9" fill="url(#cl)"/><ellipse cx="180" cy="78" rx="90" ry="10" fill="url(#cl)" opacity=".7"/>
+     <path d="M0 128V104h14v-8h18v12h16V92h12v-6h10v6h14v22h18V98h22v18h14v-24h8v-8h6v8h10v30h20V96h24v14h18V88h10v-6h12v6h8v30h16V100h22v10h18v18z" fill="url(#far)"/>
+     <path d="M0 150V112h22v-14h30v20h18V90h36v34h14v-22h26v48h24v-52h34v36h18V84h40v30h20v-16h30v52z" fill="url(#mid)"/>
+     <g fill="#c8d7ff" fill-opacity=".55"><rect x="78" y="98" width="4" height="5"/><rect x="88" y="98" width="4" height="5"/><rect x="78" y="110" width="4" height="5"/><rect x="98" y="110" width="4" height="5"/><rect x="146" y="110" width="4" height="5"/><rect x="226" y="100" width="4" height="5"/><rect x="236" y="112" width="4" height="5"/><rect x="278" y="92" width="4" height="5"/><rect x="288" y="104" width="4" height="5"/><rect x="278" y="116" width="4" height="5"/><rect x="34" y="104" width="4" height="5"/></g>
+     <path d="M0 160V128h18v-10h26v42zM300 160V122h16v-12h24v50z" fill="url(#near)"/>
+     <rect y="150" width="340" height="72" fill="url(#st)"/>
+     <path d="M0 176h340M0 204h340" stroke="#c8d7ff" stroke-opacity=".16" stroke-width="1.5"/>
+     <path d="M20 156V40M320 156V34" stroke="#16171a" stroke-width="4"/><path d="M20 44h14M320 40h-14" stroke="#16171a" stroke-width="2.5"/>
+     <path d="M0 64Q170 70 340 62" stroke="#16171a" stroke-width="1.2" fill="none" opacity=".7"/>
      <path id="wire" d="M0 56L340 56" stroke="#101113" stroke-width="3"/>
-     <g id="tram"><path d="M186 116L196 100M196 100L210 100" stroke="#08090a" stroke-width="2.5" fill="none"/>
-      <rect x="120" y="118" width="134" height="64" rx="10" fill="url(#trm)"/><rect x="120" y="164" width="134" height="18" rx="4" fill="#c8d7ff"/>
-      <g fill="#c8d7ff" fill-opacity=".9"><rect x="130" y="128" width="22" height="22" rx="3"/><rect x="158" y="128" width="22" height="22" rx="3"/><rect x="186" y="128" width="22" height="22" rx="3"/><rect x="214" y="128" width="30" height="22" rx="3"/></g>
-      <circle cx="146" cy="186" r="7" fill="#08090a"/><circle cx="228" cy="186" r="7" fill="#08090a"/></g>
+     <g id="tram">
+      <ellipse cx="187" cy="190" rx="84" ry="6" fill="#08090a" opacity=".8"/>
+      <rect x="120" y="188" width="134" height="26" fill="url(#refl)"/>
+      <path d="M180 118L194 100M194 100L212 100M188 100L194 92" stroke="#08090a" stroke-width="2.2" fill="none"/>
+      <rect x="120" y="118" width="134" height="64" rx="12" fill="url(#trm)"/>
+      <rect x="124" y="121" width="126" height="4" rx="2" fill="#eef2ff" opacity=".45"/>
+      <g fill="url(#win)"><rect x="130" y="130" width="22" height="20" rx="3"/><rect x="158" y="130" width="22" height="20" rx="3"/><rect x="186" y="130" width="22" height="20" rx="3"/><rect x="214" y="130" width="30" height="20" rx="3"/></g>
+      <g fill="#2b55ff" opacity=".35"><rect x="130" y="142" width="22" height="8"/><rect x="158" y="142" width="22" height="8"/><rect x="186" y="142" width="22" height="8"/><rect x="214" y="142" width="30" height="8"/></g>
+      <rect x="120" y="160" width="134" height="22" rx="5" fill="#c8d7ff"/><rect x="120" y="160" width="134" height="3" fill="#eef2ff" opacity=".7"/>
+      <rect x="120" y="170" width="134" height="2" fill="#2b55ff" opacity=".5"/>
+      <circle cx="250" cy="168" r="10" fill="url(#hl)"/>
+      <circle cx="146" cy="186" r="7" fill="#08090a"/><circle cx="228" cy="186" r="7" fill="#08090a"/><circle cx="146" cy="186" r="2.5" fill="#6d7078"/><circle cx="228" cy="186" r="2.5" fill="#6d7078"/>
+     </g>
     </svg>
    </div>
    <div id="phdim" class="a" style="left:120px;top:208px;width:340px;height:222px;background:#08090a;opacity:0;pointer-events:none"></div>
    <div id="gap" class="a"><i></i></div>
-   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div><i id="tw" style="position:absolute;top:0;width:9px;height:18px;background:#c8d7ff;opacity:0"></i></div><div id="sout"></div></div>
+   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div><i id="tw" style="position:absolute;top:0;width:9px;height:18px;background:#c8d7ff;opacity:0"></i></div><div id="sout"></div><b id="aitag">AI-painted</b></div>
    <div id="selw" class="a"><svg viewBox="0 0 142 80" aria-hidden="true"><path id="selp" d="M2 14Q2 2 14 2H128Q140 2 140 14V66Q140 78 128 78H14Q2 78 2 66Z" fill="none" stroke="#9be15a" stroke-width="2.5" stroke-dasharray="7 5"/></svg></div>
    <div id="glw" class="a"><i id="glint"></i></div>
    <div id="brush" class="a"></div>
@@ -150,8 +179,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="pf" class="card pu-card" data-form="surface"><div id="pft"><span id="pfa">Photoshop</span><span id="pfd">&nbsp;·&nbsp;</span><span id="pfb">Lightroom</span></div>
    <div id="pfr"><div id="cb"><svg viewBox="0 0 18 16"><path id="tick" d="M2 8l5 5L16 3" fill="none" stroke="#101113" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></div><em id="pfe">Enable generative AI features</em></div></div>
   <div id="tl" class="card pu-card" data-form="surface">
-   <div class="col" style="left:22px"><h6>PHOTOSHOP</h6><div class="row gen" id="r0"><i></i>Generative Fill</div><div class="row gen" id="r1"><i></i>Generative Expand</div><div class="row find" id="r3"><i></i>Select Subject</div></div>
-   <div class="col" style="left:222px"><h6>LIGHTROOM</h6><div class="row gen" id="r2"><i></i>Generative Remove</div><div class="row find" id="r4" style="margin-top:30px"><i></i>Masking</div></div>
+   <div class="col"><div class="row gen" id="r0"><i></i>Generative Fill<small class="app">Photoshop</small></div><div class="row gen" id="r2"><i></i>Generative Remove<small class="app">Lightroom</small></div><div class="row find" id="r3"><i></i>Select Subject<b class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small class="app">Photoshop</small></div><div id="r1" hidden></div><div id="r4" hidden></div></div>
   </div>
   <div id="src" class="a">Source: Adobe, 16 Dec</div>
   <div id="tok" class="a"></div><div id="spk" class="a"></div>
@@ -3546,12 +3574,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (PV.cues) PV.cues(.5).forEach(function(c){ KM.cue(c); });
     // IN-PLACE FIX (K13, Ref 49): the setting row, the painting tools and Select Subject change on their own spoken words; teacher marks on the held tool card
     PR.restyle($('pfe'), A.untick + .05, { to: { color: SET.soft }, d: .4 });
-    [['r0', 0], ['r1', 1], ['r2', 2]].forEach(function(q){ PR.restyle($(q[0]), A.grey - .2 + .2 * q[1], { to: { color: '#55575e', opacity: .8 }, d: .35 }); });
-    PR.restyle($('r3'), A.sel, { to: { color: SET.accent, weight: 700, size: 40 }, d: .42 });
-    PR.restyle($('r4'), A.work + .1, { to: { color: SET.accent, weight: 700 }, d: .4 });
+    [['r0', 0], ['r2', 1]].forEach(function(q){ PR.restyle($(q[0]), A.grey - .1 + .3 * q[1], { to: { color: '#55575e', opacity: .8 }, d: .4 }); });
+    PR.restyle($('r3'), A.sel, { to: { color: SET.spec, weight: 600, size: 44 }, d: .42 });
     var MS = ['tl', 'world', 'vp'].map(function(id){ var e = $(id); return [e, e.style.transform]; }); MS.forEach(function(q){ q[0].style.transform = 'none'; });   // measure the marks on the card as it stands at the end, not mid-flip
-    PR.mark($('r3'), A.endl + .9, { label: 'still works', side: 'bottom', gap: 70, root: document.body });
-    PR.mark($('r4'), A.endl + 1.3, { label: 'still works', side: 'bottom', gap: 70, root: document.body });
+    PR.mark($('r3'), A.endl + 1.0, { label: 'finds: still on', side: 'bottom', gap: 64, dx: 30, root: document.body });
     MS.forEach(function(q){ q[0].style.transform = q[1]; });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit'); KM.mark($('brush'), 'tree', 'the brush swish');
@@ -3591,6 +3617,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var up = E.out3(P(t, A.lift, A.lift + .5)) - E.inOut3(P(t, A.home, A.home + .45)) * 1, ov = Math.sin(P(t, A.lift + .3, A.lift + .7) * Math.PI) * .04;
     var su = cl(up); $('stripw').style.transform = 'translateY(' + (-74 * su).toFixed(1) + 'px) scale(' + (1 + .22 * su + ov).toFixed(4) + ') rotate(' + (-2 * su * Math.sin(t * 1.3)).toFixed(3) + 'deg)';
     $('stripw').style.filter = su > .01 ? 'drop-shadow(0 ' + (16 * su).toFixed(1) + 'px ' + (18 * su).toFixed(1) + 'px rgba(0,0,0,.75))' : 'none';
+    $('aitag').style.opacity = ((1 - P(t, A.made - .3, A.made)) * (1 - P(t, A.lab - .15, A.lab + .1) * (1 - P(t, A.home - .1, A.home + .2)))).toFixed(3);
     $('gap').style.opacity = su.toFixed(3); $('gap').style.clipPath = 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)';
     var lo = P(t, A.lab, A.lab + .3) * (1 - P(t, A.home - .2, A.home + .1)); $('lab1').style.opacity = lo.toFixed(3); $('lab1').style.transform = 'translateY(' + ((1 - E.out3(P(t, A.lab, A.lab + .35))) * 12).toFixed(1) + 'px)';
     // the tool in your hand (0 s to the contest card): the brush's own card, its size knob nudging with the stroke
@@ -3609,19 +3636,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tick = P(t, A.untick + .02, A.untick + .3); $('tick').setAttribute('stroke-dashoffset', tick.toFixed(3)); $('cb').style.background = tick > .5 ? 'transparent' : SET.accent;
     $('cb').style.boxShadow = tick > .5 ? 'inset 0 0 0 2px ' + SET.soft : (t > A.sw && t < A.untick ? '0 0 ' + (8 + 6 * Math.sin(t * 7)).toFixed(1) + 'px 1px color-mix(in srgb,' + SET.accent + ' 60%,transparent)' : 'none');
     var so = P(t, A.pf + .9, A.pf + 1.2) * (1 - P(t, A.flip, A.flip + .2)) + P(t, A.endl + .6, A.endl + .9) * (t > A.endl ? 1 : 0); $('src').style.opacity = cl(so).toFixed(3);
-    var se = t > A.endl; $('src').style.top = (se ? 138 : 688) + 'px'; $('src').style.left = (se ? 282 : 34) + 'px'; $('src').textContent = se ? 'Adobe, 16 Dec' : 'Source: Adobe, 16 Dec';
+    var se = t > A.endl; $('src').style.top = (se ? 138 : 684) + 'px'; $('src').style.left = (se ? 282 : 72) + 'px'; $('src').textContent = se ? 'Adobe, 16 Dec' : 'Source: Adobe, 16 Dec';
     // ---- the tool card (the back of the switch): generative rows grey ON "goes grey"; finding rows stay lit ----
     var tf = flip < .5 ? 0 : 1, tout = E.inOut3(P(t, A.tuck, A.tuck + .45)); $('tl').style.opacity = (tf * (1 - tout)).toFixed(3);
     $('tl').style.transform = 'translateY(' + (tout * 40).toFixed(1) + 'px) scaleY(' + Math.max(0, flip * 2 - 1).toFixed(3) + ')';
     var GT = [A.grey - .2, A.grey, A.grey + .2];
     var RI = $('rail').children; [1, 2, 3].forEach(function(n, j){ var g = P(t, A.grey - .15 + .15 * j, A.grey + .1 + .15 * j); RI[n].style.opacity = (1 - .65 * g).toFixed(3); RI[n].style.filter = 'grayscale(' + g.toFixed(2) + ')'; });
     var rs = E.out3(P(t, A.tap - .05, A.tap + .3)) * (1 - E.inOut3(P(t, A.endl + 2.5, A.endl + 3))); RI[4].style.boxShadow = 'inset 0 0 0 1.5px ' + (rs > .5 ? SET.accent : 'color-mix(in srgb,' + SET.soft + ' 80%,transparent)') + (rs > 0 ? ',0 0 ' + (10 * rs).toFixed(1) + 'px ' + SET.accent : ''); RI[4].style.background = rs > .5 ? 'color-mix(in srgb,' + SET.accent + ' 28%,' + SET.surface[0] + ')' : '';
-    ['r0', 'r1', 'r2'].forEach(function(id, j){ var g = P(t, GT[j], GT[j] + .25), e = $(id); 
+    ['r0', 'r1', 'r2'].forEach(function(id, j){ var g = P(t, GT[j], GT[j] + .25), e = $(id); if (e.hidden) return; 
       e.querySelector('i').style.background = g > .5 ? SET.soft : SET.hero[0]; e.style.textDecoration = 'none'; });
     var sp = Math.sin(P(t, A.grey + .5, A.tap) * Math.PI * 2) * (t < A.tap ? 1 : 0), tp = Math.sin(P(t, A.tap - .05, A.tap + .4) * Math.PI);
-    $('r3').style.transform = 'scale(' + (1 + .04 * Math.max(0, sp) + .05 * tp).toFixed(3) + ')'; $('r3').style.transformOrigin = '0 50%';
+    var wk3 = Math.sin(P(t, A.work + .1, A.work + .55) * Math.PI); $('r3').style.transform = 'scale(' + (1 + .04 * Math.max(0, sp) + .05 * tp + .05 * wk3).toFixed(3) + ')'; $('r3').style.transformOrigin = '0 50%'; var ck = E.out3(P(t, A.tap + .1, A.tap + .45)); $('r3').querySelector('.ck').style.opacity = ck.toFixed(3); $('r3').querySelector('.ck').style.transform = 'scale(' + (.6 + .4 * ck + .15 * Math.sin(P(t, A.tap + .1, A.tap + .5) * Math.PI)).toFixed(3) + ')'; $('r3').querySelector('i').style.opacity = (1 - ck).toFixed(3);
     // the grey token runs from the checkbox along the three generative rows (Lightroom's row last)
-    var tk = P(t, A.tok, A.grey + .25), tpts = [[97, 662], [80, 637], [80, 667], [280, 637]], seg = Math.min(2.999, tk * 3), si = Math.floor(seg), sf = E.inOut3(seg - si);
+    var tk = P(t, A.tok, A.grey + .25), tpts = [[97, 654], [84, 611], [84, 653], [300, 632]], seg = Math.min(2.999, tk * 3), si = Math.floor(seg), sf = E.inOut3(seg - si);
     var tx = mix(tpts[si][0], tpts[si + 1][0], sf), ty = mix(tpts[si][1], tpts[si + 1][1], sf); $('tok').style.opacity = (tk > 0 && tk < 1 ? 1 : 0).toFixed(3);
     $('tok').style.transform = 'translate(' + (tx - 7).toFixed(1) + 'px,' + (ty - 7).toFixed(1) + 'px)';
     // ---- the cursor: in during the breath, onto the checkbox, clicks on "Untick", then onto Select Subject, taps, leaves ----
@@ -3629,16 +3656,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cx = CP[0][0], cy = CP[0][1]; for (var k = 0; k < CP.length - 1; k++) { if (t >= CP[k][2]) { var f2 = E.inOut3(P(t, CP[k][2], CP[k + 1][2])); cx = mix(CP[k][0], CP[k + 1][0], f2); cy = mix(CP[k][1], CP[k + 1][1], f2); } }
     var cop = P(t, A.curIn - .4, A.curIn - .1) * (1 - P(t, A.tap + .8, A.tap + 1.1)), cdip = .12 * Math.sin(P(t, A.untick - .06, A.untick + .14) * Math.PI) + .12 * Math.sin(P(t, A.tap - .06, A.tap + .14) * Math.PI);
     $('cur').style.opacity = cop.toFixed(3); $('cur').style.transform = 'translate(' + (cx - 3).toFixed(1) + 'px,' + (cy - 2).toFixed(1) + 'px) scale(' + (1 - cdip).toFixed(3) + ')';
-    var r1 = P(t, A.untick - .05, A.untick + .45), r2 = P(t, A.tap - .05, A.tap + .45), rr = r1 > 0 && r1 < 1 ? r1 : r2, rx = r1 > 0 && r1 < 1 ? [97, 662] : [112, 698];
+    var r1 = P(t, A.untick - .05, A.untick + .45), r2 = P(t, A.tap - .05, A.tap + .45), rr = r1 > 0 && r1 < 1 ? r1 : r2, rx = r1 > 0 && r1 < 1 ? [97, 654] : [112, 698];
     $('ring').style.opacity = (rr > 0 && rr < 1 ? (1 - rr) : 0).toFixed(3); $('ring').style.transform = 'translate(' + (rx[0] - 27).toFixed(1) + 'px,' + (rx[1] - 27).toFixed(1) + 'px) scale(' + mix(.5, 1.3, E.out3(rr)).toFixed(3) + ')';
     // the photo steps back while the switch acts (the eye goes to the box, then the rows); the checkbox and each greying row carry the light
     var dimk = E.inOut3(P(t, A.flip + .5, A.flip + 1.1)) * (1 - E.inOut3(P(t, A.tap - .1, A.tap + .3)));
     $('phdim').style.opacity = (.32 * dimk).toFixed(3);
-    ['r0', 'r1', 'r2'].forEach(function(id, j){ var hg = Math.sin(P(t, GT[j] - .15, GT[j] + .45) * Math.PI); $(id).style.textShadow = hg > .01 ? '0 0 ' + (14 * hg).toFixed(1) + 'px ' + SET.rim : 'none'; });
+    ['r0', 'r2'].forEach(function(id, j){ var hg = Math.sin(P(t, GT[j] - .15, GT[j] + .45) * Math.PI); $(id).style.textShadow = hg > .01 ? '0 0 ' + (14 * hg).toFixed(1) + 'px ' + SET.rim : 'none'; });
     var sk = P(t, A.tap + .1, A.trace + .05), skx = mix(112, 239, E.inOut3(sk)), sky2 = mix(698, 406, E.inOut3(sk)) - 40 * Math.sin(sk * Math.PI);
     $('spk').style.opacity = (sk > 0 && sk < 1 ? 1 : 0).toFixed(3); $('spk').style.transform = 'translate(' + (skx - 9).toFixed(1) + 'px,' + (sky2 - 9).toFixed(1) + 'px)'; $('spk').style.boxShadow = '0 0 16px 5px color-mix(in srgb,' + SET.accent + ' 70%,transparent),' + (-(239 - 112) * .08).toFixed(1) + 'px ' + ((698 - 406) * .08).toFixed(1) + 'px 10px 3px color-mix(in srgb,' + SET.accent + ' 35%,transparent)';
     // ---- Select Subject finds the tram: the selection (PV.draw) and its marching ants; "Found" lands ----
-    $('selp').setAttribute('stroke-dashoffset', (-t * 22).toFixed(1)); var wk = Math.sin(P(t, A.work - .1, A.work + .5) * Math.PI); $('selp').setAttribute('stroke-width', (2.5 + 1.5 * wk).toFixed(2)); $('selp').style.filter = wk > .01 ? 'drop-shadow(0 0 ' + (6 * wk).toFixed(1) + 'px ' + SET.accent + ')' : 'none'; $('r4').style.transform = 'scale(' + (1 + .06 * Math.sin(P(t, A.work + .1, A.work + .55) * Math.PI)).toFixed(3) + ')'; $('r4').style.transformOrigin = '0 50%'; $('selp').style.opacity = t < A.trace - .05 ? '0' : '1';
+    $('selp').setAttribute('stroke-dashoffset', (-t * 22).toFixed(1)); var wk = Math.sin(P(t, A.work - .1, A.work + .5) * Math.PI); $('selp').setAttribute('stroke-width', (2.5 + 1.5 * wk).toFixed(2)); $('selp').style.filter = wk > .01 ? 'drop-shadow(0 0 ' + (6 * wk).toFixed(1) + 'px ' + SET.accent + ')' : 'none'; $('selp').style.opacity = t < A.trace - .05 ? '0' : '1';
     var fo = E.out3(P(t, A.found, A.found + .35)); $('found').style.opacity = fo.toFixed(3); $('found').style.transform = 'translateY(' + ((1 - fo) * 10).toFixed(1) + 'px)';
     var mo = E.out3(P(t, A.made, A.made + .35)); $('made').style.opacity = mo.toFixed(3); $('made').style.transform = 'translateY(' + ((1 - mo) * 10 - 6 * Math.sin(P(t, A.choose - 1.3, A.choose - .9) * Math.PI)).toFixed(1) + 'px)';
     // ---- hook (frame 0, finished) -> end line (keep frame) ----
