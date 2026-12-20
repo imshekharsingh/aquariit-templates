@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 470px}
 #desk{left:-60px;top:440px;width:660px;height:150px;border-radius:50%;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--rim) 10%,transparent),rgba(0,0,0,0) 72%)}
 /* the laptop (our own drawing): graphite lid, thin bezel, base with a lit front lip */
-#lap{left:0;top:0;width:540px;height:540px;transform-origin:270px 320px}
+#lap{left:0;top:0;width:540px;height:500px;transform-origin:270px 320px;-webkit-box-reflect:below 4px linear-gradient(180deg,transparent 52%,rgba(255,255,255,.34))}
 #lid{left:58px;top:168px;width:424px;height:292px;border-radius:18px;background:linear-gradient(170deg,#2a2b30,var(--surf) 30%,var(--surf2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rim) 22%,transparent),0 26px 40px -18px #000}
 #scr{position:absolute;left:10px;top:10px;width:404px;height:266px;border-radius:9px;overflow:hidden;background:var(--g2)}
 #bar{position:absolute;left:0;top:0;width:404px;height:22px;background:#141518;box-shadow:inset 0 -1px 0 rgba(255,255,255,.05)}
@@ -46,9 +46,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #gap{left:120px;top:255px;width:340px;height:18px;background:var(--g2);opacity:0}
 #gap i{position:absolute;inset:0;border:1.5px dashed color-mix(in srgb,var(--rim) 55%,transparent)}
 #stripw{left:120px;top:255px;width:340px;height:18px;transform-origin:50% 50%;z-index:6}
-#strip{position:absolute;left:0;top:0;width:340px;height:18px;background:linear-gradient(180deg,#4f73ff,#2b55ff);overflow:hidden}
+#strip{position:absolute;left:0;top:0;width:340px;height:18px;background:linear-gradient(180deg,#2b55ff,#1838d6);overflow:hidden}
 #grid{position:absolute;inset:0;background-image:linear-gradient(90deg,color-mix(in srgb,var(--spec) 70%,transparent) 1px,transparent 1px),linear-gradient(0deg,color-mix(in srgb,var(--spec) 70%,transparent) 1px,transparent 1px);background-size:9px 9px}
-#fill{position:absolute;left:0;top:0;width:340px;height:18px;background:color-mix(in srgb,var(--hero) 70%,var(--rim));opacity:.0}
+#fill{position:absolute;left:0;top:0;width:340px;height:18px;opacity:0}
 #sout{position:absolute;inset:-1px;box-shadow:0 0 0 1.5px var(--hero),0 0 14px 2px color-mix(in srgb,var(--hero) 70%,transparent)}
 #brush{left:0;top:0;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--spec),0 0 0 1px rgba(0,0,0,.5),0 0 16px 3px color-mix(in srgb,var(--hero) 60%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--spec) 22%,transparent),transparent 70%);z-index:7}
 #selw{left:236px;top:322px;width:142px;height:80px;z-index:6}
@@ -119,25 +119,25 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
    </div>
    <div id="pho" class="a" data-subject>
     <svg viewBox="0 0 340 222" aria-hidden="true">
-     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a5c"/><stop offset=".5" stop-color="#161c38"/><stop offset="1" stop-color="#111320"/></linearGradient>
-      <linearGradient id="trm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4c3ee"/><stop offset="1" stop-color="#7d8fc4"/></linearGradient></defs>
+     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bdf5"/><stop offset=".55" stop-color="#c8d7ff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient>
+      <linearGradient id="trm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f73ff"/><stop offset="1" stop-color="#1838d6"/></linearGradient></defs>
      <rect width="340" height="222" fill="url(#sky)"/>
-     <circle cx="276" cy="28" r="9" fill="#c8d7ff" fill-opacity=".5"/>
+     
      <path d="M0 150V96h30v-18h26v26h22V84h34v40h20v-30h28v56h28v-62h36v44h22V78h40v34h20v-20h34v58z" fill="#16171a"/>
      <g fill="#c8d7ff" fill-opacity=".35"><rect x="64" y="94" width="5" height="6"/><rect x="92" y="100" width="5" height="6"/><rect x="214" y="98" width="5" height="6"/><rect x="264" y="92" width="5" height="6"/><rect x="290" y="112" width="5" height="6"/></g>
      <rect y="150" width="340" height="72" fill="#101113"/>
      <path d="M0 196h340" stroke="#6d7078" stroke-opacity=".5" stroke-width="2"/>
-     <path d="M20 150V40M320 150V34" stroke="#08090a" stroke-width="4"/>
-     <path id="wire" d="M0 56L340 56" stroke="#9aa0ad" stroke-width="3"/>
+     <path d="M20 150V40M320 150V34" stroke="#16171a" stroke-width="4"/>
+     <path id="wire" d="M0 56L340 56" stroke="#101113" stroke-width="3"/>
      <g id="tram"><path d="M186 116L196 100M196 100L210 100" stroke="#08090a" stroke-width="2.5" fill="none"/>
-      <rect x="120" y="118" width="134" height="64" rx="10" fill="url(#trm)"/><rect x="120" y="164" width="134" height="18" rx="4" fill="#2b55ff"/>
-      <g fill="#101113"><rect x="130" y="128" width="22" height="22" rx="3"/><rect x="158" y="128" width="22" height="22" rx="3"/><rect x="186" y="128" width="22" height="22" rx="3"/><rect x="214" y="128" width="30" height="22" rx="3"/></g>
+      <rect x="120" y="118" width="134" height="64" rx="10" fill="url(#trm)"/><rect x="120" y="164" width="134" height="18" rx="4" fill="#c8d7ff"/>
+      <g fill="#c8d7ff" fill-opacity=".9"><rect x="130" y="128" width="22" height="22" rx="3"/><rect x="158" y="128" width="22" height="22" rx="3"/><rect x="186" y="128" width="22" height="22" rx="3"/><rect x="214" y="128" width="30" height="22" rx="3"/></g>
       <circle cx="146" cy="186" r="7" fill="#08090a"/><circle cx="228" cy="186" r="7" fill="#08090a"/></g>
     </svg>
    </div>
    <div id="phdim" class="a" style="left:120px;top:208px;width:340px;height:222px;background:#08090a;opacity:0;pointer-events:none"></div>
    <div id="gap" class="a"><i></i></div>
-   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div></div><div id="sout"></div></div>
+   <div id="stripw" class="a" data-pc="hero"><div id="strip"><div id="fill"></div><div id="grid"></div><i id="tw" style="position:absolute;top:0;width:9px;height:18px;background:#eef2ff;opacity:0"></i></div><div id="sout"></div></div>
    <div id="selw" class="a"><svg viewBox="0 0 142 80" aria-hidden="true"><path id="selp" d="M2 14Q2 2 14 2H128Q140 2 140 14V66Q140 78 128 78H14Q2 78 2 66Z" fill="none" stroke="#9be15a" stroke-width="2.5" stroke-dasharray="7 5"/></svg></div>
    <div id="glw" class="a"><i id="glint"></i></div>
    <div id="brush" class="a"></div>
@@ -3348,7 +3348,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "You brushed out a wire, and AI painted new sky. Fine for fun, not for a contest. Now Photoshop and Lightroom have a switch. Untick one box: the painting AI goes grey. Select Subject only finds, so it keeps working. AI that finds, or AI that makes: you choose.";
-  var DUR = 23.6, AT = [0.2, 4.0, 6.9, 10.4, 14.5, 18.6], LINES = [10, 7, 7, 8, 8, 9];
+  var DUR = 21.4, AT = [0.2, 3.9, 6.5, 9.8, 13.2, 17.0], LINES = [10, 7, 7, 8, 8, 9];
   var V, PH, A = {}, BK = [];
   // photo box in world px; the wire runs at y 264 (photo y 56); the brush walks it left to right
   var PX0 = 120, PY0 = 208, PW = 340, WY = 264;
@@ -3397,7 +3397,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     //      dips with the untick click, leans in as Select Subject finds; breathes all reel ----
     var a0 = E.out3(P(t, 0, .6)), bump = Math.sin(P(t, A.brushEnd - .05, A.brushEnd + .4) * Math.PI), lean = E.inOut3(P(t, A.lift - .1, A.lift + .5)) * (1 - E.inOut3(P(t, A.home - .1, A.home + .4)));
     var nod = Math.sin(P(t, A.sw - .05, A.sw + .45) * Math.PI), dip = Math.sin(P(t, A.untick - .05, A.untick + .3) * Math.PI), lin = E.inOut3(P(t, A.tap - .3, A.tap + .3)) * (1 - E.inOut3(P(t, A.tuck, A.tuck + .6)));
-    var py = 10 * (1 - a0) + 4 * bump + 10 * lean + 5 * nod + 6 * dip - 8 * lin, rz = -1.2 * (1 - a0) + .6 * bump - .5 * lean, sc = 1.12 * (1 - .02 * lean + .03 * lin + .004 * Math.sin(t * .9));
+    var py = 10 * (1 - a0) + 4 * bump + 10 * lean + 5 * nod + 6 * dip - 8 * lin, rz = -1.2 * (1 - a0) + .6 * bump - .5 * lean, sc = 1.12 * (1 - .02 * lean + .03 * lin + .008 * Math.sin(t * 2.1));
     $('lap').style.transform = 'translateY(' + py.toFixed(2) + 'px) rotate(' + rz.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
     var z = 1 + .012 * E.inOut3(P(t, 0, DUR));
     $('world').style.transform = 'scale(' + z.toFixed(4) + ')';
@@ -3410,11 +3410,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('brush').style.transform = 'translate(' + (bx - 19 + 10 * lift0).toFixed(1) + 'px,' + (WY - 19 - 16 * lift0 + 2 * Math.sin(t * 9) * (1 - lift0)).toFixed(1) + 'px) scale(' + (1 - .2 * lift0).toFixed(3) + ')';
     $('strip').style.clipPath = 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)'; $('sout').style.clipPath = $('strip').style.clipPath;
     // the grid: bright while it is new and named, a cell-by-cell fill runs along it on "painted new sky", it stays outlined (past edits keep their mark)
-    var fl = P(t, A.painted - .1, A.sky + .5), cells = Math.floor(fl * 38) / 38; $('fill').style.width = (cells * 340).toFixed(1) + 'px';
+    var fl = P(t, A.painted - .1, A.sky + .5), cells = Math.floor(fl * 38) / 38, cp = (cells * 100).toFixed(2); $('fill').style.background = 'linear-gradient(90deg,color-mix(in srgb,' + SET.hero[0] + ' 70%,' + SET.rim + ') ' + cp + '%,transparent ' + cp + '%)';
     $('fill').style.opacity = (.55 * Math.sin(P(t, A.painted - .1, A.home) * Math.PI)).toFixed(3);
     var outl = t < A.grey ? 1 : mix(1, .55, P(t, A.grey, A.grey + .4)); var gl = t < A.home ? 1 : mix(1, .35, P(t, A.home, A.home + .5));
     $('grid').style.opacity = (gl * (.75 + .25 * Math.sin(t * 3.1))).toFixed(3); $('sout').style.opacity = outl.toFixed(3);
     var sweep = P(t, 2.4, 3.1); $('sout').style.boxShadow = '0 0 0 1.5px ' + SET.hero[0] + ',0 0 ' + (14 + 16 * Math.sin(sweep * Math.PI)).toFixed(1) + 'px 2px color-mix(in srgb,' + SET.hero[0] + ' 70%,transparent)';
+    var tw = Math.floor(t / .45), twk = (t / .45) - tw, col = (tw * 7) % 37; $('tw').style.left = (col * 9).toFixed(0) + 'px'; $('tw').style.opacity = (Math.sin(twk * Math.PI) * .9 * cl(w * 1.6 - .5)).toFixed(3);
+    var pk2 = Math.floor((t - 17) / .9), pkf = (t - 17) / .9 - pk2, pul = t > A.made + .5 ? Math.sin(pkf * Math.PI) : 0;
+    $(pk2 % 2 ? 'found' : 'made').style.boxShadow = '0 0 0 1.5px ' + (pk2 % 2 ? SET.accent : SET.hero[0]) + ',0 0 ' + (14 * pul).toFixed(1) + 'px ' + (pk2 % 2 ? SET.accent : SET.hero[0]);
     // ---- beat 2: the strip lifts forward out of the photo; a dark gap is left: there was no sky there to keep ----
     var up = E.out3(P(t, A.lift, A.lift + .5)) - E.inOut3(P(t, A.home, A.home + .45)) * 1, ov = Math.sin(P(t, A.lift + .3, A.lift + .7) * Math.PI) * .04;
     var su = cl(up); $('stripw').style.transform = 'translateY(' + (-74 * su).toFixed(1) + 'px) scale(' + (1 + .22 * su + ov).toFixed(4) + ') rotate(' + (-2 * su * Math.sin(t * 1.3)).toFixed(3) + 'deg)';
