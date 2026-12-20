@@ -4559,3 +4559,7 @@ Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LU
 ## 20 Dec 2026 ~15:15 IST: posted watch checked live on Sunday's posts; looks from 08:00 IST
 - Live: Sun 20 Dec tech 12:40, c3 12:43, web 12:55, trial 83-email 14:51 IST all marked at their Instagram times (app slots, push check 09:3x UTC); no token errors.
 - Gap: the watch only looked from 2 h before the first open slot, so the 19:00 trial posted at 14:51 was caught by a session's post check, not the timer. Now the timer looks from 08:00 IST (every 30 min, 15 min around a slot). ig-collect no longer prints NOT POSTED for an experiment trial reel once its trial post is found.
+
+## 20 Dec 2026 ~15:40 IST: 84-growbox "way below the level" (client 15:06 IST): review + kit checks F16-F18
+- Review of 84 draft #2 (run 50599599729) at full size vs 82 posted, 83 clean card, Ref 49: small all-text hero, loud vermilion side button for 15 s, ghost/half-cut text reading as a glitch, blank-key keyboard, rows cut by keyboard/code card, empty code card, debug-like top label, weak ending. Fix list sent to the 84 builder thread.
+- scripts/kit/ui.js: pu-btn QUIET by default, .pu-btn.primary for the subject; audit LOUD (side shape hotter than the hero), COVERED + CUT (rows hidden or sliced at rest), BLANK (8+ unlabeled key boxes). ui-clean samples every 1.5 s (LOUD must hold 30 % of samples). Re-inlined 84-growbox, c3-vending-tags, tech-photoshop-ai-off. design/fixed-faults.md F16-F18.

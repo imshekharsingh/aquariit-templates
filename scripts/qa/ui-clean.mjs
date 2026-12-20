@@ -1,5 +1,5 @@
 // UI CLEAN (20 Dec 2026; design/kit-upgrades.md K12, client: hero UI "feels like an unformatted document piece"): measures a scene's hero UI with
-// the clean-UI kit's audit (scripts/kit/ui.js PU.audit: fonts, weights, sizes, left edges, gaps, slab inputs) over every hero card and device in the frame (hook, captions and kit pieces left out) at 30 / 55 / 80 % of the reel (or --at t1,t2) and
+// the clean-UI kit's audit (scripts/kit/ui.js PU.audit: fonts, weights, sizes, left edges, gaps, slab inputs) over every hero card and device in the frame (hook, captions and kit pieces left out) every 1.5 s of the reel (or --at t1,t2); LOUD counts only when it holds for 30 % of those times (a button lit as the fix lands is the payoff) and
 // prints UI CLEAN: PASS | FAIL. Works on any scene (the kit is added to the page only to measure). Usage: node scripts/qa/ui-clean.mjs <scene.html> [...]
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -13,8 +13,10 @@ for (const f of files) {
   await p.goto('file://' + resolve(f)); await p.waitForSelector('html[data-ready]', { state: 'attached', timeout: 60000 }).catch(() => {});
   await p.addScriptTag({ content: kit + '\nwindow.__PU = PU;' });
   const r = await p.evaluate((atArg) => { const d = window.DUR || window.DURATION || (window.CUES && window.CUES.dur) || 15, seek = window.seek || window.render, out = { lines: [], probs: [] };
-    const ts = atArg ? atArg.split(',').map(Number) : [.3, .55, .8].map((k) => d * k);
-    for (const t of ts) { if (seek) seek(t); const a = window.__PU.audit(document.body); out.lines.push(t.toFixed(1) + ' s: ' + a.lines.join(' ')); a.problems.forEach((x) => { const k = x.replace(/[\d.]+/g, '#'); if (!out.probs.some((y) => y.replace(/[\d.]+/g, '#') === k)) out.probs.push(x); }); }
+    const seen = {};   
+    const ts = atArg ? atArg.split(',').map(Number) : Array.from({ length: Math.max(3, Math.floor((d - 1) / 1.5)) }, (_, i) => 1 + i * 1.5).filter((t) => t < d - .3);
+    for (const t of ts) { if (seek) seek(t); const a = window.__PU.audit(document.body); out.lines.push(t.toFixed(1) + ' s: ' + a.lines.join(' ')); a.problems.forEach((x) => { const k = x.replace(/[\d.]+/g, '#'); seen[k] = (seen[k] || 0) + 1; if (!out.probs.some((y) => y.replace(/[\d.]+/g, '#') === k)) out.probs.push(x); }); }
+    out.probs = out.probs.filter((x) => !/^PU: LOUD /.test(x) || seen[x.replace(/[\d.]+/g, '#')] >= Math.max(2, .3 * ts.length));
     return out; }, atArg);
   console.log(f); r.lines.forEach((l) => console.log('  ' + l)); r.probs.forEach((l) => console.log('  ' + l));
   console.log('UI CLEAN: ' + (r.probs.length ? 'FAIL (' + r.probs.length + ')' : 'PASS')); if (r.probs.length) bad++;
