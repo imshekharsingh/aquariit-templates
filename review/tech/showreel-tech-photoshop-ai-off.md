@@ -134,3 +134,7 @@ Two finish faults left (quick, no story change):
 2. The tool rail left of the photo is 5 empty rounded squares (placeholder look, same family as blank keys F18). Give each a real tool glyph (move, lasso, brush, eraser, crop) in the UI grey, the active one lit.
 Optional: the bottom ~20 % is empty at 0 s and at the end; the end mark "finds: still on" could sit higher, closer to its row.
 - BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg; finish: jagged zigzag "painted" patch reads as a glitch at 0-2 s, blank tool-rail squares
+
+## Bar re-review 2 (fix4 frames, fingerprint a3ab33f5), craft-review thread, 2026-12-20
+Both finish faults fixed at full size: the painted patch is a soft feathered sky band (no sawtooth), the tool rail has real glyphs with the brush lit, the end mark sits on its row.
+- BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-photoshop-ai-off.bar.jpg
