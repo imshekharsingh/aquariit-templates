@@ -21,7 +21,7 @@ DO NOT SAY: that it grows forever (a max-height caps it; the post text says so),
 SCOUT: DONE 20 Dec
 
 ## LOCKED
-- house look web-ink-vermilion: ink ground, one saturated hue (vermilion) on the caret, focus ring and Post review, warm paper box, mint only for the fix (client pick B, 19 Dec).
+- house look web-ink-vermilion: ink ground, one saturated hue (vermilion) on the caret, the hiding box edge and the "lines hidden" counter, mint only for the fix (client pick B, 19 Dec). REWRITTEN 20 Dec: the warm paper box became the K12 dark input and Post review went quiet-then-mint after the client's 20 Dec "way below" note + the craft review (BULK at render size, loud side button).
 - the code acts: content flies into the box's edge and the box grows (client 17 Dec).
 - text measured as drawn stays 36 px+ at 1080; one outline per card (client 14 Dec).
 - still camera, one hero spot; never a slideshow of static cards (client 16 Dec).
@@ -181,3 +181,42 @@ CRITIC: NOT READY: fix 1 (grey fog blob 12.2-15.8 s, gate 3) and fix 2 (motion f
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.09 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+CURRENT DRAFT: #4 (cloud run 50620438586, DRAFT: PASS 2798608e; not sent to the app: client rule 20 Dec 15:08 IST, nothing in progress shows)
+
+## CRITIC confirm on draft #4 (run 50620438586)
+Critic session (independent, built nothing in this reel), 20 Dec 2026. Looked at: the sheet review/web/showreel-84-growbox.fullsize-run50620438586.jpg, full-size frames t000, t012, t013, t015, t016, t021 (1080x1920), and scene stills on the real voice (pack 3b2de898f2f4) at 11.9, 12.0, 12.2, 12.4, 12.7, 13.0, 13.6, 14.4, 15.1, 15.3, 15.4, 15.45, 15.5, 15.55, 15.6, 15.65, 15.7, 17.5, 19.3, 19.8 s. MP4 not downloaded, sound not heard. No builder hand-off line for draft #4 in this file; the draft facts (run 50620438586, DRAFT: PASS 2798608e, LAB still share 0.08, longest still gap 2.2 s) come from the launching session's brief.
+CLIENT NOTES: 0 of 0 hold (draft #4) (no open client note; 20 Dec craft gaps 1-8 addressed, per the critic's check above)
+
+EARLIER BLOCKING ITEMS:
+1. Grey fog blob 12.2-15.8 s: HOLDS. The big pool in the middle of the gap is gone: at 13 s and 15 s (t013, t015) only a soft halo hugs the card's bottom edge (about y 890-1040, 60 % of the width), and at 16 s (t016) the card sits on the code card with no haze at all. What is left: for about 0.5 s, 12.0-12.6 s, while the keyboard leaves and before the code card is in, the uncovered light reads as a bright white oval under the card (scene 12.2 s). Not broken, but a blotch in the centre (fix 1).
+2. Motion floor (still share 0.19): HOLDS. LAB still share 0.08 (floor 0.15). Median move and actions a second were not re-measured in this file for draft #4; draft #3 had 0.53 s and 5.16/s, and the changes only add motion. Longest still gap 2.2 s is the end hold (keep frame).
+Polish from draft #3: keyboard on the card's bottom corners 0-11.9 s: NOT DONE (t000, t012: keyboard top y 1008 against card bottom y 1018; the scene probe also reports "COVERED: keyboard texts sit under another card"). Mint Post review fill 19.5-21.3 s: NOT DONE (still a full mint fill, about 8 % of the frame).
+
+GATE (design/posting-plan.md section 1):
+1. Topic: PASS. Your own review box on your own phone hides your own lines; one real fix, field-sizing: content (MDN, read 20 Dec).
+2. Opening: PASS. Frame 0 (t000): the caret on a fresh row, the top line already gone, vermilion "1 line hidden"; the hook "You typed. Your words slid away." on from 0.0 s; 0-3 s = hook, the phone (card + keyboard read as one), caption from 1 s.
+3. Nothing broken at phone size: PASS. No fog through the fix (13-15.8 s), nothing leaks from the box, no doubled line, the grow (15.0-15.6 s) and the end state are clean. The 12.0-12.6 s white pool is a polish fix, not a break. UI CLEAN: PASS and LOCAL DRAFT: PASS are in this file.
+4. Ending built for sending: PASS. Grown six-line box + mint tick + before thumb + code card from 19.53 s to 21.3 s = 1.8 s; formula "Let the box grow. Nothing hides." readable at 20.2-21.3 s (t021).
+Section 7 (in place): PASS, one hero, no cut.
+
+DRAFT CONFIRM (critic session, 20 Dec 2026): GRADE: STORY 9, LOOK 7, MOTION 8, SOUND 7 (from the LAB lines only, not heard), CLARITY 8 = 39/50 (sheet 18 Dec; weakest: LOOK, 12.0-12.6 s white pool under the card and the keyboard on the card corners 0-11.9 s; fixes 1-2)
+- STORY 9: S1-S9 Y; S10 N: last word 19.0 s, reel ends 21.3 s (2.3 s; the keep frame asks for it).
+- LOOK 7: L6 N (white pool 12.0-12.6 s; the top back-light above the card from 3.6 s is steady and reads as a lamp, kept), L9 N (keyboard on the card corners 0-11.9 s), L10 N (beside 82-signpad: bare lower fifth y 1560-1920 from 16 s and the strong top halo). Rest Y. What keeps it from 8: fixes 1-2.
+- MOTION 8: floor met (still share 0.08). M6 N (end hold 2.2 s with only the light sweep); M2 N on the rewatch moment: the box grows in about 0.4 s (15.0-15.4 s) and the hidden lines scroll back as one block, not one by one (card line 8). Code card types big and is pressed small by the 6th line (17.1-19.3 s), light sweeps in holds: Y.
+- SOUND 7: lab only (-10 ms timing, hits -13.7 dB on the stems, N14 PASS, N5 WARN 0.09 ticks/s); not heard.
+- CLARITY 8: C1 N 12.0-12.6 s (the pool pulls the eye off the card); C9 N (send line fully up about 1.1 s). C10: "Your review box hides your lines; field-sizing: content makes it grow." Rest Y.
+PREMIUM 7/7/7 /10. REF PATTERNS: code card rises in the keyboard's slot 12.4 s Y; tick on Post review 19.5 s Y; keep frame from 19.3 s Y: 3 of 3.
+LOCKED: 4 of 5 hold. Not as written: line 1 ("warm paper box", vermilion on Post review); the box is the K12 near-black input and Post review is quiet then mint, per the client's 20 Dec "loud side button" note. Not a viewer fault; the owner chat should rewrite the line.
+SEEN ONLY FRAME BY FRAME: 15.4-15.6 s the counter still reads "1 line hidden" with all five lines back; 15.3-15.5 s the mint pen outline runs a few px outside the box edge and over the top of Post review; a faint full-frame ring at 13 s.
+
+FIX (3 items, none blocking; take them into the finish draft only if they cost no extra round):
+1. 11.97-12.6 s: fade the under-card light with the keyboard (to the 13 s halo level by 12.1 s), so no white oval shows in the empty slot before the code card lands. -> Motion designer (light: Art director).
+2. 0-11.9 s: move the keyboard 16 px lower so its top edge clears the card's bottom corners. -> Motion designer.
+3. 19.5-21.3 s: mint outline + mint tick on Post review instead of the full mint fill (accent 2 % or less, posting plan 7.4). -> Art director.
+HAND-OFF (Critic, stage 7, 20 Dec): draft #4 confirmed READY for the finish draft / render; fixes 1-3 are optional polish; BAR: HOLDS is in this file; LOCKED: 4 of 5 hold (line 1 to be rewritten by the owner chat).
+CRITIC: READY
+
+
+OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md, client 11:54 IST "I'll only go to app and see what's available to post"; client yes on the rework card 15:13 IST; BAR: HOLDS, CRITIC: READY on draft #4); render the finish draft and unhide.
+PREFLIGHT-ALL: PASS 2798608e (showreel-84-growbox, 91 s)
