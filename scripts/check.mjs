@@ -243,6 +243,12 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
       const miss = ['PK.reset(', 'PK.apply('].filter((k) => !body.includes(k));
       if (miss.length) err(`${d}/${f}: calls PV.draw / PV.drop but never ${miss.join(' or ')}: the VFX draw silently never shows (PK.reset(DUR) in anchors(), PK.apply(t) at the end of seek(t); design/fixed-faults.md F15)`); } } }
 
+// 5e. BAR gate (client, 20 Dec 2026: 84-growbox was below the reels we post and every check passed it; design/bar-gate.md): a reel posting from
+// design/bar-reels.json "from" is not unhidden until its review file has BAR: HOLDS from a reviewer who did not build it (scripts/qa/bar-gate.mjs)
+if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');
+  for (const [n, e] of Object.entries(caps)) { if (!e || e.hidden || e.sample) continue; const f = join(root, 'review', e.channel || 'x', `${n}.md`);
+    for (const x of barProblems(n, e, existsSync(f) ? readFileSync(f, 'utf8') : '')) err(`captions.json ${n} is unhidden but ${x}`); } }
+
 // 5d. colour design per reel (client 17 Dec 2026 on 80-anchor-flip: "Hero object colour grading should be done better, it gives same feel across all
 // our reels"; scripts/kit/colour.js, design/kit-upgrades.md K3): a scene that calls PC.use has its line in design/colour-ledger.json, and its hero and
 // ground are not both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground is its own family); a ledger line with

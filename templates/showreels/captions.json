@@ -6983,7 +6983,7 @@
   "engine": "design",
   "postOn": "2026-12-21",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nSend this to the friend who always blames the machine. Ever got the wrong snack from one? One word: yes or no 👇",
   "about": "You pressed B2 on a snack machine and the wrong snack dropped: the B2 tag hung 40 px under its own row and 8 px above the cans, so you read it as the can. Your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.",

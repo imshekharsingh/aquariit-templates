@@ -14,6 +14,7 @@ import { cardProblems, kitWarnings, DIRECTION_FROM, KIT_FROM } from './direction
 import { resolveReel, reelHash } from './showreel/resolve.mjs';
 import { storyProblems, NEW_CHECKS_FROM } from './story-gate.mjs';
 import { clientGateRender } from './client-gate.mjs';
+import { barProblems } from './qa/bar-gate.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const GATE_FROM = '2026-11-08', ITEMS = 13, FLOW_FROM = '2026-11-08', FLOW_ITEMS = [14, 15, 16, 17];
@@ -89,6 +90,9 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
   // CLIENT gate (owner chat, 11 Dec 2026; scripts/client-gate.mjs, design/client-gate.md): reels whose first draft is made after the merge (postOn from design/client-gate.json, or "clientGate": true)
   // need the client's Good on the current draft (or an OWNER CHAT CALL line) and the reviewer's "CLIENT NOTES: n of n hold" before the one render
   if (render && preflight) out.push(...clientGateRender(name, e, root, { finish }));
+  // BAR gate (client, 20 Dec 2026; design/bar-gate.md): from posts on 21 Dec, no render for posting until a reviewer who did not build it wrote BAR: HOLDS
+  // against the channel's bar reels (design/bar-reels.json), picture / hierarchy / finish / start / end all Y, with the side-by-side sheet in the repo
+  if (render && preflight) out.push(...barProblems(name, e, readFileSync(f, 'utf8')));
   // FINISH render (18 Dec 2026, client yes; design/runbook-reels.md "Finish draft"): the likely-last draft made on the render path before the client's Good.
   // Allowed only when the reviewer's latest verdict is CRITIC: READY (the quick draft of this fingerprint passed, checked by draftProblems above).
   if (render && finish) { const crit = existsSync(join(root, reviewPath(e.channel, name))) ? readFileSync(join(root, reviewPath(e.channel, name)), 'utf8').split('\n').filter((l) => /^\s*[-*]?\s*CRITIC: (READY|NOT READY)\b/.test(l)).pop() : null;

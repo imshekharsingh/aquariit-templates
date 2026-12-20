@@ -6,6 +6,8 @@
 //   2. a Turns Out reel page: Instagram block (post text, Save video, Save cover, Copy post text, I posted it) and a YouTube Shorts block under
 //      it (Save video, a title under 100 characters ending #Shorts, a description, Copy title, Copy description), one player only
 //   3. a web reel page has no Shorts block (web has no YouTube channel yet)
+//   3b. trial marker (client 20 Dec: "make this switch a marker in app"): the trial row and its reel page say "Instagram: Trial ON · Auto-share OFF";
+//       once the studio lists it in trial-plan share, both say "share to followers"
 //   4. shortsText: long first lines are cut under 100 characters; hashtags at most 3 + #Shorts
 // Run: node scripts/qa/app-shorts-test.mjs   (SHORTS_SHOT=dir saves the 390 px screenshots)
 import { readFileSync } from 'node:fs';
@@ -38,7 +40,7 @@ const mp4 = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons
 const jpg = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/board-A.jpg', import.meta.url));
 
 const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.SHORTS_SHOT ? 2 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
+page.on('pageerror', (e) => { errors.push(e.message); if (process.env.DBG) console.log('ERR', e.message); });
 const json = (route, o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
 await page.route('**/*', async (route) => {
   const u = new URL(route.request().url()), p = u.pathname, m = route.request().method();
@@ -64,16 +66,16 @@ const T = await page.evaluate(() => { const t = document.querySelector('#wf-bloc
     today: document.getElementById('today') ? document.getElementById('today').textContent : document.body.textContent } : null; });
 ok('Today opens with the list "Today · post in this order"', !!T && /Today · post in this order/.test(T.text));
 const ord = T ? T.order.map((x) => x.split('|')[0]) : [];
-ok(`order is Web, Turns Out (ready, then held), Tech, then the trial: ${ord.join(', ')}`, ord.join() === [WEB, C3, HELD, TECH, TRIAL].join());
+ok(`order is Web, Turns Out (ready, then held), then the trial; Tech still being made is not shown (release check 20 Dec): ${ord.join(', ')}`, ord.join() === [WEB, C3, HELD, TRIAL].join());
 const row = (n) => (T ? T.order.find((x) => x.startsWith(n + '|')) || '' : '');
 ok('web and Turns Out rows are Ready with a Post it button', /rc-ready/.test(row(WEB)) && /rc-ready/.test(row(C3)) && await page.locator(`#tonight .rc[data-reel="${C3}"] .rca`).textContent() === 'Post it');
 ok('the held Turns Out reel says Held with its reason', /rc-held/.test(row(HELD)) && /Held: opening not clear yet/.test(row(HELD)));
-ok('the Tech reel with a draft out says Finishing, no button to answer', /rc-work/.test(row(TECH)) && /Finishing/.test(row(TECH)) && await page.locator(`#tonight .rc[data-reel="${TECH}"] .rca`).count() === 0);
-ok('the summary line counts ready / finishing / held', /2 ready · 2 finishing · 1 held/.test(T ? T.text : '') || /2 ready · 1 finishing · 1 held/.test(T ? T.text : ''));
+ok('the Tech reel with a draft out is not on Today at all (client 20 Dec: nothing still being made shows)', !row(TECH) && await page.locator(`#wf-blocks .rc[data-reel="${TECH}"]`).count() === 0);
+ok('the summary line counts ready / finishing / held', /^3 ready · 1 held\./m.test(T ? T.text.replace(/^.*?order/, '') : ''));
 const ask = await page.evaluate(() => /waiting for you|Pick a look|Watch the draft|Watch the clip|tap to watch and answer/i.test(document.getElementById('wf-blocks').textContent + document.getElementById('wait-bar').textContent));
 ok('no Good / pick / "waiting for you" prompt anywhere on Today', !ask);
-ok('each of today\'s reels shows once on Today', await page.evaluate((ns) => ns.every((n) => document.querySelectorAll(`#wf-blocks .rc[data-reel="${n}"]`).length === 1), [WEB, C3, HELD, TECH]));
-ok('channel folds below hold coming days only, closed', await page.evaluate((n) => [...document.querySelectorAll('#wf-blocks > details.tch')].every((d) => !d.open) && !!document.querySelector(`#wf-blocks details.tch[data-ch="web"] .rc[data-reel="${n}"]`), NEXT));
+ok('each of today\'s reels shows once on Today', await page.evaluate((ns) => ns.every((n) => document.querySelectorAll(`#wf-blocks .rc[data-reel="${n}"]`).length === 1), [WEB, C3, HELD]));
+ok('channel folds below are closed and hold no reel still being made', await page.evaluate((n) => [...document.querySelectorAll('#wf-blocks > details.tch')].every((d) => !d.open) && !document.querySelector(`#wf-blocks .rc[data-reel="${n}"]`), NEXT));
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.evaluate(() => window.scrollBy(0, -70)); await shot('1-today');
 
@@ -95,6 +97,22 @@ await page.evaluate(() => { const s = document.querySelector('#reel-page .plat')
 // 3. web reel page: no Shorts
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, WEB); await page.waitForTimeout(1800);
 ok('web reel page: no Shorts block (no YouTube channel yet)', await page.evaluate(() => { const p = document.getElementById('reel-page'); return !!p && !p.querySelector('.shorts') && !p.querySelector('.plat') && p.querySelectorAll('video').length === 1; }));
+
+// 3b. trial marker
+const mk = (sel) => page.evaluate((x) => [...document.querySelectorAll(x)].filter((e) => e.offsetParent !== null).map((e) => e.textContent).join(' | '), sel);
+await page.goto('about:blank'); await page.goto('https://app.test/'); await page.waitForTimeout(2500);
+ok('Today trial row: "Instagram: Trial ON · Auto-share OFF" on one line', (await mk(`#tonight .rc[data-reel="${TRIAL}"] .tmark`)) === 'Instagram: Trial ON \u00b7 Auto-share OFF');
+ok('only the trial row carries the marker on Today', await page.evaluate(() => document.querySelectorAll('#wf-blocks .tmark').length) === 1);
+ok('the marker line fits at 390 px (one line, no overflow)', await page.evaluate(() => { const m = document.querySelector('#tonight .tmark'); return !!m && m.getBoundingClientRect().height < 24 && document.documentElement.scrollWidth <= window.innerWidth; }));
+await page.evaluate((n) => document.querySelector('#tonight .rc[data-reel="' + n + '"]').scrollIntoView({ block: 'center' }), TRIAL); await shot('3-trial-marker');
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(1800);
+ok('trial reel page: the same marker under the trial line', /Instagram: Trial ON · Auto-share OFF/.test(await mk('#reel-page .tmark')));
+trial.share = [{ day: today, reel: TRIAL, why: '3x our usual reach' }];
+await page.goto('about:blank'); await page.goto('https://app.test/'); await page.waitForTimeout(2500);
+ok('a winning trial: the row says share to followers, with where to tap', /^Won: share to followers · Instagram: open the reel › Insights › Share to followers/.test(await mk(`#tonight .rc[data-reel="${TRIAL}"] .tmark`)));
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(1800);
+ok('a winning trial: its reel page says it too', /share to followers/.test(await mk('#reel-page .tmark')));
+await page.evaluate(() => { const m = document.querySelector('#reel-page .tmark'); if (m) m.scrollIntoView({ block: 'center' }); }); await shot('3b-trial-won-page');
 
 // 4. shortsText edge cases, in the page
 ok('no page errors', errors.length === 0); if (errors.length) console.log('  errors:', errors.slice(0, 4).join(' | '));

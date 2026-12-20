@@ -3,6 +3,22 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "no-wip",
+   "sev": "critical",
+   "state": "fixed",
+   "date": "2026-12-20",
+   "title": "Nothing still being made shows in the app",
+   "note": "Client 20 Dec 15:08 IST: 'if something is being made it shouldn't be available in app at all'. The app no longer loads drafts or look boards; Today, the Trial section and reel pages show only released reels (final render passed and unhidden, or posted) plus one Held line with its reason; a link to a reel still being made opens Today; draft, look and clip pushes are off. 84-growbox drafts #1 and #2 no longer show. Release check: scripts/qa/app-release-test.mjs (in npm run check)."
+  },
+  {
+   "id": "trial-marker",
+   "sev": "normal",
+   "state": "fixed",
+   "date": "2026-12-20",
+   "title": "Trial reels show their Instagram settings as one marker line",
+   "note": "Client 20 Dec: 'can we make this switch a marker in app too?'. Every trial row (Today, Trial section) and trial reel page shows 'Instagram: Trial ON · Auto-share OFF'. When the studio lists a trial in design/trial-plan.json share (it won on 24/72 h numbers), the line turns green: 'Won: share to followers · Instagram: open the reel › Insights › Share to followers'; done: true shows 'Shared to followers'."
+  },
+  {
    "id": "posting-routine",
    "sev": "high",
    "state": "fixed",

@@ -5,7 +5,7 @@ The reel card (studio-handover skill):
 IDEA: you pressed B2 on a snack machine and the wrong snack dropped; the B2 tag hangs 40 px under its own row of bags and 8 px above the cans, so you read it as the can. Turns out your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.
 CLIENT'S WORDS: none yet on this reel. Standing: house look = no wait for a pick (18 Dec); street-level real world for Turns Out (18 Dec 23:45 IST); no drawn hands; motion floor (19 Dec 22:45 IST); $20 per reel.
 STEP: draft build (board v2.1 16/20 after 3 critic rounds).
-NEXT: Ref 49 finish render PASS (run 50598167960), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
+NEXT: BAR review 20 Dec 15:28 IST BELOW on finish -> HIDDEN; 6 finish fixes applied (local draft PASS 8f1bb882, fullsize-bar1); new BAR line, then finish render #3 and unhide; earlier: Ref 49 finish render PASS (run 50598167960), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: equal gaps above and below the tag (board v1: closeness then picks nothing, critic round 1); the "?" over the can (the can's teal glow says what you wanted from 0.0); the end line on the plinth (bottom 18 % unsafe; now in the hook band).
 
 ## SCOUT
@@ -30,7 +30,7 @@ TIMING: Voice check sample run 50586485268 (speed 0.88: lines 2.36 / 2.80 / 2.70
 - frame 0 finished and mid-fault; hook "You pressed B2. Wrong snack." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 58c179a5 voice dc62b48fca88 (showreel-c3-vending-tags; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T07:38Z, 110 s)
+LOCAL DRAFT: PASS 8f1bb882 voice dc62b48fca88 (showreel-c3-vending-tags; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T10:02Z, 100 s)
 
 ## REVIEW
 1. Topic: PASS: a real shop object (a snack machine's tag rail), the fault (the wrong bag falling, the ringed tag right over the cans) visible in frame 0
@@ -67,16 +67,27 @@ CRITIC: READY (studio call, design/posting-plan.md 1: gate topic + opening + not
 Hand-off (Critic, 20 Dec 2026): draft #1 graded 42/50 READY with 5 fixes to the builder for the render. LOCKED: 4 of 4 hold.
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 126 px at 1080 wide, 2.3x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 0.9 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.23 high-band ticks a second against 7.77 picture actions a second; 19 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +5 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.5 dB, mostly the voice)
+- LAB keyword jump: largest word 122 px at 1080 wide, 3.8x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.12
+- LAB ticks: 0.23 high-band ticks a second against 7.20 picture actions a second; 25 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 198 deg, saturation 29 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-UI CLEAN: PASS (showreel-c3-vending-tags; 2026-12-20T07:37Z)
-PREFLIGHT-ALL: PASS 58c179a5 (showreel-c3-vending-tags, 34 s)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 204 deg, saturation 29 %))
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 25 % of actions have a hit, 0.23 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+UI CLEAN: PASS (showreel-c3-vending-tags; 2026-12-20T10:01Z)
+PREFLIGHT-ALL: PASS 8f1bb882 (showreel-c3-vending-tags, 31 s)
+
+## Bar review (Mon 21 Dec post), craft-review thread, 2026-12-20
+Frames: /mnt/project-files/fullsize/showreel-c3-vending-tags/r49 (same build as finish render 50598167960). Side sheet: review/c3/showreel-c3-vending-tags.bar.jpg. UI CLEAN: PASS.
+Gaps (fix, re-shoot full-size, ask for a new BAR line):
+1. End frame (15-17.6 s, centre, on the hero): the B2 tag's "2" shows a doubled ghost glyph (two labels overlap). One label only.
+2. B2 tag box overflows the rail and sits lower than B1/B3: same box, same baseline as its row.
+3. The "gap below" dashed mark points at empty space: point it at the actual gap under the B2 slot or drop it.
+4. The green check floats between snacks like a stray badge: pin it to the correct tag (corner of B2) or remove.
+5. Rail labels A1-C3 at black weight: drop to 600-700.
+6. Keypad panel empty under the keys and an empty dark slot right of the tray read as placeholders: fill with real machine parts (coin slot, card reader, price strip) or shrink the panel.
+- BAR: BELOW vs c3-parking-signs + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish N, start Y, end Y; sheet review/c3/showreel-c3-vending-tags.bar.jpg; finish: ghost double "2" on B2, B2 box off its row, pointer at empty space, stray check, black-weight rail labels, empty keypad/slot

@@ -23,6 +23,7 @@ const caps = { [REEL]: { channel: 'web', hidden: true, caption: 'Colour study' }
 const journey = { now: new Date(NOW).toISOString(), today, github: 'ok', reels: [] };
 
 const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [];
+await ctx.addInitScript(() => { try { localStorage.setItem('studio-wip', '1'); } catch (e) {} });   // the look board UI is off for the client since 20 Dec 2026 (release check); this test keeps it working
 page.on('pageerror', (e) => errors.push(e.message));
 const json = (route, o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
 await page.route('**/*', async (route) => {

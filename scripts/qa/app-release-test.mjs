@@ -1,0 +1,77 @@
+// RELEASE CHECK (client 20 Dec 2026, standing: "if something is being made it shouldn't be available in app at all, it's quite confusing and leads to
+// back and forth"). At 390 px, with the server offering drafts, a waiting look board and grades for a reel still being made (84-growbox drafts #1, #2):
+//   1. the app never asks for drafts or look boards (/api/drafts, /api/looks)
+//   2. Today: the reel being made is nowhere; no "Draft #", grade ("/50"), "Finishing", "Building", "Planned" or look text; the ready reel and the
+//      held reel (with its reason) are there
+//   3. a link or old notification to the reel being made (#reel=<name>) lands on Today, never on a draft page
+//   4. a ready reel's page has no draft, look, clip or stills section, and no "Draft #" or grade text
+//   5. a hidden reel with a finished video (rendered, not released) is not shown either
+// Run: node scripts/qa/app-release-test.mjs   (RELEASE_SHOT=dir saves screenshots)
+import { readFileSync } from 'node:fs';
+const html = readFileSync(new URL('../../templates/index.html', import.meta.url), 'utf8');
+let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
+let chromium; try { ({ chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright')); } catch { console.log('RELEASE TEST: skipped (no playwright)'); process.exit(0); }
+
+const NOW = Date.now(), IST = 5.5 * 3600e3, d = (n) => new Date(NOW + IST + n * 864e5).toISOString().slice(0, 10), today = d(0);
+const WIP = 'showreel-84-growbox', READY = 'showreel-c3-lift-buttons', HELD = 'showreel-tech-held-one', HIDDEN = 'showreel-85-rendered-hidden';
+const stages = (o) => ({ planned: { s: 'done' }, built: { s: 'done' }, render: { s: 'done' }, checks: { s: 'done' }, critic: { s: 'done', t: 'READY' }, ready: { s: 'done' }, posted: { s: 'wait', t: 'Not yet' }, ...o });
+const early = { planned: { s: 'done' }, built: { s: 'done' }, render: { s: 'wait' }, checks: { s: 'wait' }, critic: { s: 'wait' }, ready: { s: 'wait' }, posted: { s: 'wait' } };
+const reels = [
+  { name: WIP, ch: 'web', day: d(1), slot: '20:00', title: 'The review box that grows', stage: 'draft', stages: early, state: null },
+  { name: HIDDEN, ch: 'web', day: today, slot: '20:00', title: 'Rendered but not released', stage: 'render', stages: stages(), state: null },
+  { name: READY, ch: 'c3', day: today, slot: '20:00', title: 'The lift button that lies', stage: null, stages: stages(), state: { k: 'ready', t: 'Ready to post' } },
+  { name: HELD, ch: 'tech', day: today, slot: '20:00', title: 'A held tech reel', stage: null, stages: early, held: true, state: { k: 'held', t: 'Held', why: ['facts not confirmed yet'] } }];
+const journey = { now: new Date(NOW).toISOString(), today, github: 'ok', reels };
+const caps = { [WIP]: { channel: 'web', postOn: d(1), postAt: '20:00', hidden: true }, [HIDDEN]: { channel: 'web', postOn: today, postAt: '20:00', hidden: true, caption: 'Hidden one\nNot yet.' },
+  [READY]: { channel: 'c3', postOn: today, postAt: '20:00', hidden: false, caption: 'The lift button lies to you.\nPressing it again does nothing.' }, [HELD]: { channel: 'tech', postOn: today, postAt: '20:00', hidden: true } };
+const sr = (n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, play: `/reels/${n}.mp4?v=1`, info: `/reels/${n}.json`, uploaded: new Date(NOW - 36e5).toISOString() });
+const drafts = [{ reel: WIP, n: 2, at: new Date(NOW - 20 * 60e3).toISOString(), video: `/drafts/${WIP}-2.mp4`, grade: { score: '41/50', gut: 8, status: 'waiting' } }, { reel: WIP, n: 1, at: new Date(NOW - 3 * 36e5).toISOString(), grade: { score: '38/50' } }];
+const looks = [{ reel: WIP, n: 1, ch: 'web', at: new Date(NOW - 5 * 36e5).toISOString(), options: [{ id: 'A' }, { id: 'B' }, { id: 'C' }], answer: null }];
+const mp4 = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/sample-A.mp4', import.meta.url));
+const jpg = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/board-A.jpg', import.meta.url));
+
+const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.RELEASE_SHOT ? 2 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [], asked = [];
+page.on('pageerror', (e) => errors.push(e.message));
+const json = (route, o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
+await page.route('**/*', async (route) => {
+  const u = new URL(route.request().url()), p = u.pathname, m = route.request().method();
+  if (p === '/' || p === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html', body: html });
+  if (p === '/showreels/captions.json') return json(route, caps);
+  if (p === '/api/showreels') return json(route, { showreels: [sr(READY), sr(HIDDEN)] });
+  if (p === '/api/journey') return json(route, journey);
+  if (p === '/api/drafts') { asked.push(p); return json(route, { drafts }); }
+  if (p === '/api/looks') { asked.push(p); return json(route, { boards: looks, looks }); }
+  if (p === '/api/trial') return json(route, { today, channel: 'web', clock: '20:00', queue: [], rows: [] });
+  if (m === 'POST') return json(route, { ok: true });
+  const rm = /^\/reels\/(showreel-[a-z0-9-]+)(\.json|\.mp4|-cover\.jpg)$/.exec(p);
+  if (rm) return rm[2] === '.json' ? json(route, caps[rm[1]] || {}) : route.fulfill({ status: 200, contentType: rm[2] === '.mp4' ? 'video/mp4' : 'image/jpeg', body: rm[2] === '.mp4' ? mp4 : jpg });
+  if (p.startsWith('/api/')) return json(route, p === '/api/stage' ? { rows: [] } : {});
+  return route.fulfill({ status: 404, body: '' });
+});
+await page.goto('https://app.test/'); await page.waitForTimeout(2500);
+const shot = async (n) => { if (process.env.RELEASE_SHOT) await page.screenshot({ path: `${process.env.RELEASE_SHOT}/${n}.png` }); };
+const WIPTXT = /Draft #|\d\d\/50|Finishing|Building|Pick a look|5 s clip|waiting for you|Setting the look|Checking the motion/;
+
+ok('1. the app never asks for drafts or look boards', asked.length === 0);
+const todayText = await page.evaluate(() => (document.getElementById('s-today') || document.body).innerText);
+ok('2. the reel being made (84-growbox) is nowhere on Today', !/review box that grows/i.test(todayText) && await page.evaluate((n) => [...document.querySelectorAll(`[data-reel="${n}"]`)].every((e) => e.offsetParent === null), WIP));
+ok(`2. no draft, grade or work-in-progress words on Today (${(WIPTXT.exec(todayText) || [''])[0]})`, !WIPTXT.test(todayText) && !/· Planned/.test(todayText));
+ok('2. a rendered reel still hidden is not shown', await page.locator(`#wf-blocks [data-reel="${HIDDEN}"]`).count() === 0);
+ok('2. the ready reel is listed with Post it', (await page.locator(`#tonight .rc[data-reel="${READY}"] .rca`).textContent().catch(() => '')) === 'Post it');
+ok('2. the held reel shows one Held line with its reason', /Held: facts not confirmed yet/.test(await page.locator(`#tonight .rc[data-reel="${HELD}"]`).textContent().catch(() => '')));
+ok('the Today badge and top line count only released reels (1 ready)', (await page.textContent('#today-n')).trim() === '1' && /1 reel ready to post/.test(await page.textContent('#t-sub')));
+ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.evaluate(() => window.scrollBy(0, -70)); await shot('1-today');
+
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, WIP); await page.waitForTimeout(1500);
+ok('3. a link to the reel being made lands on Today, not a draft page', await page.evaluate(() => { const r = document.getElementById('s-reel'), t = document.getElementById('s-today'); return !!t && !t.hidden && (!r || r.hidden); }) && !(await page.evaluate(() => document.getElementById('reel-page').innerText)).includes('Draft'));
+
+await page.evaluate((n) => { location.hash = '#reel=' + n; }, READY); await page.waitForTimeout(2000);
+const pg = await page.evaluate(() => { const p = document.getElementById('reel-page'); return { text: p.innerText, wip: p.querySelectorAll('#r-look, #r-draft, #r-stills').length, vids: p.querySelectorAll('video').length, open: !document.getElementById('s-reel').hidden }; });
+ok('4. the ready reel page opens with one player', pg.open && pg.vids === 1);
+ok('4. no draft, look, clip or stills section on it', pg.wip === 0);
+ok(`4. no draft or grade words on it (${(WIPTXT.exec(pg.text) || [''])[0]})`, !WIPTXT.test(pg.text));
+await shot('2-ready-page');
+ok('no page errors', errors.length === 0); if (errors.length) console.log('  errors:', errors.slice(0, 4).join(' | '));
+await browser.close();
+console.log(bad ? `RELEASE TEST: ${bad} FAILED` : 'RELEASE TEST: PASS'); process.exit(bad ? 1 : 0);

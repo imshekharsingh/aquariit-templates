@@ -17,7 +17,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #world{left:0;top:0;width:540px;height:960px}
 .it{position:absolute;width:84px;height:52px;transform-origin:50% 100%}
 .rail{position:absolute;left:38px;width:330px;height:22px;border-radius:5px;z-index:6}
-.rail span{position:absolute;top:0;width:60px;margin-left:-30px;text-align:center;font:700 20px/22px 'Inter Tight';letter-spacing:.5px}
+.rail span{position:absolute;top:0;width:60px;margin-left:-30px;text-align:center;font:600 20px/22px 'Inter Tight';letter-spacing:.5px}
 #panel{left:382px;top:218px;width:108px;height:330px;border-radius:12px;z-index:4}
 #disp{left:390px;top:230px;width:80px;height:40px;border-radius:7px;z-index:5;text-align:center;font:500 26px/40px 'DM Mono'}
 .key{position:absolute;width:24px;height:28px;border-radius:7px;text-align:center;font:600 18px/28px 'Inter Tight';z-index:5}
@@ -28,7 +28,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #over{left:0;top:0;width:540px;height:960px;overflow:visible;z-index:8;pointer-events:none}
 .lab{position:absolute;font:500 22px/26px 'DM Mono';padding:0 6px;border-radius:6px;opacity:0;z-index:9}
 #newTag{left:173px;top:0;width:60px;height:22px;z-index:9}
-#chk{left:0;top:0;width:30px;height:30px;border-radius:50%;text-align:center;font:700 20px/30px 'Inter Tight';opacity:0;z-index:9}
+#chk{left:0;top:0;width:26px;height:26px;border-radius:50%;text-align:center;font:700 18px/26px 'Inter Tight';opacity:0;z-index:9}
 #glow{left:0;top:0;width:150px;height:110px;border-radius:50%;filter:blur(14px);opacity:0;z-index:2}
 #hook{left:0;top:126px;width:540px;text-align:center;font-family:'Instrument Serif';z-index:10}#hookC{display:inline-block;padding:4px 22px 6px;border-radius:22px}
 #h1{display:inline;font-size:32px;line-height:38px}
@@ -65,7 +65,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
   <g id="ticks" stroke-width="3" stroke-linecap="round"><line id="tkU" x1="0" y1="0" x2="0" y2="0"/><line id="tkUa" x1="0" y1="0" x2="0" y2="0"/><line id="tkUb" x1="0" y1="0" x2="0" y2="0"/><line id="tkD" x1="0" y1="0" x2="0" y2="0"/><line id="tkDa" x1="0" y1="0" x2="0" y2="0"/><line id="tkDb" x1="0" y1="0" x2="0" y2="0"/></g>
   <path id="pen" fill="none" stroke-width="4" stroke-linecap="round"/><circle id="penTip" r="6" cx="0" cy="0"/><path id="link" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
  <div id="l40" class="lab" data-px="off">40</div><div id="l8" class="lab" data-px="off">8</div>
- <div id="newTag" class="a"><svg width="60" height="34" viewBox="0 0 60 34" style="position:absolute;left:0;top:-12px;overflow:visible"><path id="ntP" d="M4 12 L22 12 L30 2 L38 12 L56 12 Q60 12 60 16 L60 30 Q60 34 56 34 L4 34 Q0 34 0 30 L0 16 Q0 12 4 12 Z" stroke-width="2.5"/><text id="ntT" x="30" y="30" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="20">B2</text></svg></div>
+ <div id="newTag" class="a"><svg width="60" height="34" viewBox="0 0 60 34" style="position:absolute;left:0;top:-12px;overflow:visible"><path id="ntP" d="M5 13 L55 13 Q59 13 59 17 L59 29 Q59 33 55 33 L5 33 Q1 33 1 29 L1 17 Q1 13 5 13 Z" stroke-width="2"/><text id="ntT" x="30" y="28.5" text-anchor="middle" font-family="Inter Tight" font-weight="600" font-size="20" letter-spacing=".5">B2</text></svg></div>
  <div id="chk" class="a" data-px="off">✓</div>
  <div id="vig" class="a" data-px="off"></div>
 </div>
@@ -3066,13 +3066,14 @@ if (typeof PO !== 'undefined') PO.install();   // FORM LIGHT (20 Dec 2026, scrip
 //   2. PIECES (classes the scene puts on its own absolutely placed elements; the scene keeps its ids and its motion):
 //      .pu-card (one radius, 1 px hairline, no inset rims) · .pu-bar + .pu-addr (quiet address bar, no hard rule under it) · .pu-input (field fill a
 //      step off the card, 1 px line, inner padding 32, focus ring with .focus) + .pu-hint / .pu-value · .pu-btn (full width of the form, 600 weight)
-//      and .pu-btn.ghost · .pu-device (phone body: thin metal edge, dark bezel, never a light 4 px+ frame) · .pu-line (a quiet text line where a
+//      and .pu-btn.ghost; QUIET by default (20 Dec, 84-growbox: a full-width vermilion button was the loudest shape for 15 s while the hero was the box):
+//      .pu-btn.primary fills it with the accent only when the button IS the subject or the fix lands on it · .pu-device (phone body: thin metal edge, dark bezel, never a light 4 px+ frame) · .pu-line (a quiet text line where a
 //      sentence would sit: low contrast, never a saturated bar) · .pu-display .pu-title .pu-value .pu-body .pu-label .pu-hint .pu-code (type).
 //   3. LAYOUT: PU.stack(els, { x, top, width, gap }) puts absolutely placed pieces on ONE left edge, one width, and gaps on the 8 px rhythm
 //      (PU.gap.tight 16 = label to its field, base 24, loose 40 = between groups; px at 1080). Call it in build() before the motion.
 //   4. AUDIT (PU.audit(root), at every PK.publish; lines in PK_PROBLEMS as "PU: <CODE> ..."): every code is a fault the client flagged or we fixed once
 //      (design/fixed-faults.md), so a later scene cannot fall back to it: FONTS, MONO, WEIGHTS, HEAVY, SIZES, SMALL, ALIGN, EDGES, GAPS, INPUTS, RIM,
-//      BARS. scripts/qa/ui-clean.mjs prints the same lines and UI CLEAN: PASS | FAIL for any scene; scripts/draft-local.mjs fails a scene that carries
+//      BARS, LOUD, COVERED, BLANK. scripts/qa/ui-clean.mjs prints the same lines and UI CLEAN: PASS | FAIL for any scene; scripts/draft-local.mjs fails a scene that carries
 //      this kit (/*ui:begin*/) on UI CLEAN: FAIL, and reports it for older scenes.
 //   PU.install() · PU.stack(els, o) · PU.field({ label, value, hint, icon, focus }) · PU.button(text, { ghost }) · PU.tidy(el) · PU.audit(root)
 //   PU.scale · PU.gap · PU.problems()
@@ -3104,7 +3105,8 @@ var PU = (function(){
       '.pu-input{box-sizing:border-box;display:flex;align-items:center;gap:' + px(20) + ';padding:0 ' + px(32) + ';border-radius:' + px(24) + ';background:var(--pu-field);border:' + px(2) + ' solid var(--pu-line-strong);color:var(--pu-text);' + t('body') + 'white-space:nowrap;overflow:hidden}',
       '.pu-input.focus{border-color:var(--pu-accent);box-shadow:0 0 0 ' + px(8) + ' color-mix(in srgb,var(--pu-accent) 22%,transparent)}',
       '.pu-input svg{width:' + px(40) + ';height:' + px(40) + ';flex:none;color:var(--pu-soft)}',
-      '.pu-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:' + px(16) + ';border-radius:' + px(24) + ';background:var(--pu-accent);color:var(--pu-on-accent);font:600 ' + px(40) + '/1 ' + FONT + ';letter-spacing:' + px(.2) + ';border:0;text-align:center}',
+      '.pu-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:' + px(16) + ';border-radius:' + px(24) + ';background:color-mix(in srgb,var(--pu-text) 9%,var(--pu-surface));color:var(--pu-text);box-shadow:inset 0 0 0 ' + px(2) + ' var(--pu-line);font:600 ' + px(40) + '/1 ' + FONT + ';letter-spacing:' + px(.2) + ';border:0;text-align:center}',
+      '.pu-btn.primary{background:var(--pu-accent);color:var(--pu-on-accent);box-shadow:none}',
       '.pu-btn.ghost{background:transparent;color:var(--pu-text);box-shadow:inset 0 0 0 ' + px(2) + ' var(--pu-line-strong)}',
       '.pu-device{box-sizing:border-box;background:#0b0c0f;box-shadow:0 0 0 ' + px(3) + ' color-mix(in srgb,var(--pu-soft) 55%,#000),0 0 0 ' + px(4) + ' rgba(255,255,255,.10),0 ' + px(60) + ' ' + px(90) + ' rgba(0,0,0,.55)}',
       '.pu-line{height:' + px(16) + ';border-radius:' + px(8) + ';background:color-mix(in srgb,var(--pu-text) 16%,transparent)}'
@@ -3224,6 +3226,27 @@ var PU = (function(){
     var bars = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || ownText(e) || e.children.length || !visible(e) || e.closest(KIT)) return false; var r = e.getBoundingClientRect(); return r.height * s >= 6 && r.height * s <= 22 && r.width * s >= 80; });
     var loud = bars.filter(function(e){ var c = lum(getComputedStyle(e).backgroundColor) || lum((getComputedStyle(e).backgroundImage.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/) || [])[0]); return c && c.S > .25 && c.a > .5; });
     if (loud.length >= 3) add('PU: BARS ' + loud.length + ' saturated bars stand in for words (' + loud.slice(0, 2).map(name).join(', ') + '): a wireframe look; real short words, or quiet .pu-line');
+    // LOUD (F16): a saturated filled shape in a card, bigger than a chip, that is not the hero, while the card has a hero (core 8: the hottest colour sits on what the voice names)
+    CS.forEach(function(c){ var hero = c.querySelector('[data-hero],[data-subject]') || (c.matches('[data-hero]') ? c : null); if (!hero) return; var ca = c.getBoundingClientRect(); ca = ca.width * ca.height;
+      [].slice.call(c.querySelectorAll('*')).forEach(function(e){ if (!(e instanceof HTMLElement) || !visible(e) || e.closest(KIT) || hero.contains(e) || e.contains(hero) || e.closest('[data-hero],[data-subject]')) return;
+        var st = getComputedStyle(e), col = bgL(e); if (!col || col.S < .45 || col.L < .08) return; var r = e.getBoundingClientRect(); if (r.width * r.height < ca * .04 || +st.opacity < .6) return;
+        add('PU: LOUD ' + name(e) + ' is the hottest shape in ' + name(c) + ' but not the hero (' + name(hero) + '): keep it quiet (.pu-btn default) until the fix lands on it; .pu-btn.primary only for the subject'); }); });
+    // COVERED (F17): a card's text hidden under another card or panel at rest (rows cut off by the keyboard or the code card)
+    CS.forEach(function(c){ var hid = (c.__puText || []).filter(function(e){ var q = e.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2; if (y < 0 || y > innerHeight) return false;
+        var top = document.elementsFromPoint(x, y).filter(function(k){ if (!(k instanceof HTMLElement) || k.closest(KIT)) return false; var ks = getComputedStyle(k); return ks.pointerEvents !== 'none' && (+ks.opacity > .6) && ((lum(ks.backgroundColor) || { a: 0 }).a > .6 || ks.backgroundImage !== 'none' && !/radial/.test(ks.backgroundImage)); })[0];
+        if (!top || c.contains(top) || top.contains(c) || e.contains(top)) return false; var tr = top.getBoundingClientRect(), cr2 = c.getBoundingClientRect(); return tr.width * tr.height >= cr2.width * cr2.height * .05; });
+      if (hid.length) add('PU: COVERED ' + hid.length + ' text(s) of ' + name(c) + ' (' + hid.slice(0, 2).map(function(e){ return '"' + (e.textContent || '').trim().slice(0, 16) + '"'; }).join(', ') + ') sit under another card at rest: cut the rows or move the card; nothing half-hidden'); });
+    // CUT (F17): a card's own rows sliced by its edge at rest (the hero's inside is the story and is left out)
+    CS.forEach(function(c){ var cs = getComputedStyle(c); if (cs.overflow === 'visible' && cs.overflowY === 'visible') return; var cr = c.getBoundingClientRect(), hero = c.querySelector('[data-hero]');
+      var cut = [].slice.call(c.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || e.closest(KIT) || (hero && hero.contains(e)) || !visible(e) || /^(PO-FORM|I)$/i.test(e.tagName)) return false;
+        var r = e.getBoundingClientRect(); if (r.width * s < 40 || r.height * s < 24 || r.height > cr.height * .8) return false; var over = Math.max(r.bottom - cr.bottom, cr.top - r.top);
+        return over * s > 8 && over < r.height - 2 && (ownText(e) || !!bgL(e)); });
+      if (cut.length) add('PU: CUT ' + cut.length + ' piece(s) of ' + name(c) + ' (' + cut.slice(0, 2).map(name).join(', ') + ') sliced by its edge: a half-shown row reads unfinished; leave it out or fit the card'); });
+    // BLANK (F18): a row of key-like boxes with no labels (a keyboard of blank keys reads as a placeholder)
+    var blank = [].slice.call(scope.querySelectorAll('*')).filter(function(e){ if (!(e instanceof HTMLElement) || e.closest(KIT) || !visible(e) || (e.textContent || '').trim() || e.querySelector('svg,img')) return false;
+      var r = e.getBoundingClientRect(), w = r.width * s, h = r.height * s; if (w < 28 || w > 140 || h < 28 || h > 110) return false; return !!bgL(e) && parseFloat(getComputedStyle(e).borderTopLeftRadius) > 0; });
+    var byP = {}; blank.forEach(function(e){ var k = name(e.parentElement || e); byP[k] = (byP[k] || 0) + 1; });
+    Object.keys(byP).forEach(function(k){ if (byP[k] >= 8) add('PU: BLANK ' + byP[k] + ' key-like boxes in ' + k + ' with no labels: a placeholder, not an object; label them (a real keyboard) or leave the object out'); });
     AUD = { lines: lines, problems: probs }; window.PU_AUDIT = AUD; return AUD; }
   function install(){ if (installed || typeof document === 'undefined') return; installed = true; window.PU_ON = true; fonts(); css(); vars();
     if (typeof PK === 'undefined') return;
@@ -3443,6 +3466,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     h += '<rect x="404" y="412" width="64" height="12" rx="6" fill="' + TXT + '"/><rect x="408" y="415" width="56" height="5" rx="2.5" fill="' + mix(SOFT, WHITE, .3) + '"/>';
     h += '<rect x="402" y="442" width="68" height="74" rx="8" fill="' + mix(TXT, SOFT, .2) + '"/><path d="M426 466 q10 13 0 26 M436 462 q14 17 0 34 M446 458 q18 21 0 42" fill="none" stroke="' + ACC + '" stroke-width="3" stroke-linecap="round" opacity=".85"/>';
     h += '<rect x="388" y="666" width="96" height="40" rx="8" fill="' + mix(TXT, BODY2, .4) + '"/>';
+    // coin return cup: a lit lip, the dark cup, one coin resting in it
+    h += '<rect x="396" y="672" width="80" height="28" rx="6" fill="' + mix(TXT, '#000000', .45) + '" stroke="' + rgba(WHITE, .3) + '" stroke-width="1.5"/>';
+    h += '<path d="M400 676 Q436 668 472 676" fill="none" stroke="' + rgba(WHITE, .35) + '" stroke-width="2" stroke-linecap="round"/>';
+    h += '<ellipse cx="452" cy="692" rx="9" ry="4.5" fill="' + mix(WHITE2, G2, .35) + '" stroke="' + rgba(SH, .5) + '" stroke-width="1"/>';
     return h; }
   function paint(){ if (built) return; built = true;
     $('world').innerHTML = worldMarkup();
@@ -3456,7 +3483,15 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('panel', { background: 'linear-gradient(160deg,' + mix(BODY2, WHITE, .12) + ',' + BODY1 + ')', boxShadow: 'inset 0 0 0 1.5px ' + rgba(WHITE, .25) });
     S('disp', { background: mix(TXT, '#000000', .35), color: ACC, boxShadow: 'inset 0 0 0 2px ' + rgba(ACC, .4) });
     var kh = ''; ['A', 'B', 'C', '1', '2', '3', '4', '5', '6'].forEach(function(k, i){ kh += '<div id="k' + k + '" class="key" style="left:' + (388 + (i % 3) * 28) + 'px;top:' + (284 + Math.floor(i / 3) * 36) + 'px">' + k + '</div>'; });
-    $('keys').innerHTML = kh; [].forEach.call($('keys').children, function(k){ S(k, { background: mix(WHITE, G1, .5), color: TXT, boxShadow: '0 3px 0 ' + mix(SOFT, TXT, .4) }); });
+    var ph = '';
+    // under the keypad (drawn above #panel, inside #keys): coin slot plate, contactless card reader, note feeder
+    ph += '<rect x="396" y="404" width="80" height="44" rx="7" fill="' + mix(BODY2, WHITE, .2) + '" stroke="' + rgba(WHITE, .28) + '" stroke-width="1.5"/>';
+    ph += '<rect x="432" y="412" width="8" height="28" rx="4" fill="' + mix(TXT, '#000000', .5) + '" stroke="' + rgba(WHITE, .35) + '" stroke-width="1"/>';
+    ph += '<rect x="396" y="458" width="80" height="50" rx="8" fill="' + mix(TXT, '#000000', .3) + '" stroke="' + rgba(WHITE, .28) + '" stroke-width="1.5"/>';
+    ph += '<g fill="none" stroke="' + mix(WHITE, G1, .3) + '" stroke-width="2.2" stroke-linecap="round"><path d="M428 474 a8 8 0 0 1 0 18"/><path d="M434 469 a14 14 0 0 1 0 28"/><path d="M440 464 a20 20 0 0 1 0 38"/></g>';
+    ph += '<rect x="396" y="518" width="80" height="20" rx="5" fill="' + mix(BODY2, WHITE, .12) + '" stroke="' + rgba(WHITE, .25) + '" stroke-width="1.2"/><rect x="404" y="526" width="64" height="4" rx="2" fill="' + mix(TXT, '#000000', .5) + '"/>';
+    kh += '<svg class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none" data-px="off" data-form="off">' + ph + '</svg>';
+    $('keys').innerHTML = kh; [].forEach.call($('keys').querySelectorAll('.key'), function(k){ S(k, { background: mix(WHITE, G1, .5), color: TXT, boxShadow: '0 3px 0 ' + mix(SOFT, TXT, .4) }); });
     S('sheenB', { background: 'linear-gradient(100deg,' + rgba(WHITE, 0) + ',' + rgba(WHITE, .32) + ',' + rgba(WHITE, 0) + ')' });
     S('passB', { background: 'radial-gradient(ellipse 50% 40% at 50% 60%,' + rgba(SH, .22) + ',' + rgba(SH, .08) + ' 60%,' + rgba(SH, 0) + ' 100%)' });
     S('glow', { background: 'radial-gradient(closest-side,' + rgba(ACC, .75) + ',' + rgba(ACC, 0) + ')' });
@@ -3484,15 +3519,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.lock = T.up + .6; T.draw = T.lock + .1; T.one = T.l5; T.thing = T.one + .55; T.c2 = at('everything', 1, T.l6 + .75) - .35; T.far = at('far', 1, T.l6 + 1.3); T.ew = [at('label', 1, T.l6), at('close', 1, T.l6 + .35), at('everything', 1, T.l6 + .9), T.far]; T.drop3 = T.c2 + .4; T.land3 = T.drop3 + .5; T.pill = Math.max(T.land3 + .2, T.far + .45);
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';   // PV.draw measures the hero on screen: no camera scale while it does
-    $('newTag').style.top = RAIL1[1] + 'px';
+    $('newTag').style.top = RAIL1[1] + 'px';   // the tag body (svg y 13-33) sits inside the 22 px rail: same box and baseline as B1 / B3
     DRAWN = PV.draw($('newTag'), T.draw, { from: 'left', trace: .55, color: ACC, max: 2, dim: .93, context: [$('items'), $('railA'), $('railC'), $('panel')] });
     var PD = PV.drop($('pill'), T.pill, { from: 'top', nudge: [$('flap')] });
     // K13 in-place fix (Ref 49): the wrong tag code turns to the fault colour on "tag"; on the held fixed machine two teacher marks name the pair
     if (typeof PR !== 'undefined') {
       PR.restyle($('tB2'), at('tag', 1, T.l2 + .2), { to: { color: HERO }, d: .4 });   // on "That TAG": the code takes the fault colour in place
       T.mk1 = Math.min(DUR - 1.9, PD.t1 + .3); T.mk2 = T.mk1 + .4;
-      PR.mark($('newTag'), T.mk1, { label: 'gap below', side: 'bottom', gap: 12, dx: 110, color: WHITE, root: $('cam') });
-      PR.mark($('it11'), T.mk2, { label: 'its snack', side: 'top', gap: 14, dx: 120, color: WHITE, root: $('cam') });
+      PR.mark($('it11'), T.mk1, { label: 'its snack', side: 'top', gap: 14, dx: 120, color: WHITE, root: $('cam') });
       window.PR_PROBLEMS = PR.problems();
     }
     if (typeof PS !== 'undefined') PS.on({ g: .2, lightAlpha: .12, score: [[0, 'tense'], [T.lock, 'lift'], [T.one, 'resolve']] });
@@ -3542,7 +3576,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var railY = function(i){ return lerp(RAIL0[i], RAIL1[i], rk) + 2 * lockB; };
     ['railA', 'railB', 'railC'].forEach(function(id, i){ $(id).style.top = railY(i).toFixed(1) + 'px'; });
     var lit = seg(t, T.l2, T.l2 + .3) * (1 - seg(t, T.l4 - .3, T.l4)), tb2 = $('tB2'); tb2.style.textShadow = lit > .01 ? '0 0 ' + (10 * lit).toFixed(1) + 'px ' + rgba(HERO, .7) : 'none';
-    tb2.style.opacity = (1 - seg(t, DRAWN.t0 + .25, DRAWN.t0 + .45)).toFixed(3);
+    var tbo = 1 - seg(t, DRAWN.t0 + .25, DRAWN.t0 + .45); tb2.style.opacity = tbo.toFixed(3); tb2.style.visibility = tbo < .02 ? 'hidden' : 'visible';
     $('railB').style.boxShadow = '0 3px 6px ' + rgba(SH, .35) + ', inset 0 1.5px 0 ' + WHITE + ', inset 0 -1.5px 0 ' + rgba(SOFT, .35) + (lit > .01 ? ', 0 0 ' + (22 * lit).toFixed(1) + 'px ' + rgba(WHITE, .9) : '');
     // the pencil ring round the B2 tag: there at frame 0, scribbles one last loop (the channel's sound signature), fades as line 2 starts
     var by = railY(1) + 11, ringK = 1 - seg(t, T.cap - .1, T.cap + .3), pts = [], loop = 1.04 + .12 * eo(seg(t, .25, .45));
@@ -3586,7 +3620,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // line 5: one stroke joins the new tag and its bag; a check on "thing"
     var lk = eio(seg(t, T.l5 + .05, T.l5 + .4)), lo = 1, ly0 = RAIL1[1] - 10, ly1 = SHELF[1] - 26;
     A('link', 'd', 'M203 ' + ly0 + ' L203 ' + lerp(ly0, ly1, lk).toFixed(1)); A('link', 'opacity', (lk > 0 ? lo : 0).toFixed(3));
-    var ck = seg(t, T.thing, T.thing + .3); S('chk', { left: '246px', top: (SHELF[1] - 36) + 'px', opacity: cl(ck * 3).toFixed(3), transform: 'scale(' + cl(back(ck), 0, 1.15).toFixed(3) + ')' });
+    var ck = seg(t, T.thing, T.thing + .3); S('chk', { left: '220px', top: (RAIL1[1] - 14) + 'px', opacity: cl(ck * 3).toFixed(3), transform: 'scale(' + cl(back(ck), 0, 1.15).toFixed(3) + ')' });
     // hook, end line
     var hk = eio(seg(t, T.cap - .25, T.cap + .25)); $('hook').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3 - 16 * hk).toFixed(2) + 'px) scale(' + (1 - .04 * hk).toFixed(3) + ')'; $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.visibility = hk >= 1 ? 'hidden' : 'visible';
     var rl = eo(seg(t, T.cap + .05, T.cap + .45)); rl *= 1 - seg(t, T.l6 - .35, T.l6 - .1); $('rule').style.opacity = rl.toFixed(3); $('rule').style.transform = 'translateY(' + ((1 - rl) * 10).toFixed(1) + 'px)';
