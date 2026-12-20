@@ -89,7 +89,9 @@ FIX (5 items; all cheap, no new scene, no voice change):
 Verdict: gate items 1-4 pass once fixes 1-4 are in; all five are timing, masking and gain changes. Draft #1 is fine to show to the client as it is. Before the one render the builder puts fixes 1-5 in, and the critic checks the final frames at 0.0, 7.2, 12, 19.2 and 20.9 s. SOUND 6 is a plan reading, not heard; fix 5 lifts it to 7 by the lab numbers.
 CRITIC: READY
 
-<<<<<<< HEAD
+## BAR (craft-review thread, 20 Dec, frames bar-frames-r3)
+- BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-84-growbox.bar.jpg
+
 ## CRITIC confirm on draft #2 (run 50599599729)
 CLIENT NOTES: 0 of 0 hold (draft #2)
 Looked at: all 22 full-size frames t000-t021 (1080x1920), crops at 0, 7, 12, 19, 21 s; scene stills on the real voice (pack 3b2de898f2f4) at 0.0, 0.3, 0.5, 2.5, 7.2, 12.0, 19.2, 19.5, 19.6, 19.7, 19.8, 19.9, 20.0, 20.2, 21.2 s. Sound not heard; no lab file for this run is in the repo.
@@ -135,19 +137,47 @@ CRITIC: NOT READY
 - OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.09 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 4ff1b351 voice 3b2de898f2f4 (showreel-84-growbox; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T10:52Z, 255 s)
-UI CLEAN: PASS (showreel-84-growbox; 2026-12-20T10:50Z)
-=======
+LOCAL DRAFT: PASS 2798608e voice 3b2de898f2f4 (showreel-84-growbox; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T11:38Z, 253 s)
+UI CLEAN: PASS (showreel-84-growbox; 2026-12-20T11:35Z)
+
+## CRITIC confirm on draft #3 (run 50615785130, rework)
+Critic session (independent, built nothing in this reel), 20 Dec 2026. Looked at: the sheet review/web/showreel-84-growbox.fullsize-run50615785130.jpg, full-size frames t000, t004, t013, t015, t021 (1080x1920), and scene stills on the real voice (pack 3b2de898f2f4) at 0.3, 0.6, 11.8, 12.2, 12.6, 15.4, 15.7, 16.0, 16.4, 17.5, 18.5, 19.3 s. MP4 not downloaded, sound not heard.
+CLIENT NOTES: 0 of 0 open (client's 20 Dec notes = the 8 craft gaps, all addressed: small all-text hero yes (box 880 px wide, 40 px text, grows to 6 lines); loud vermilion side button yes (quiet outline until the mint tick at 19.5 s); ghost/half-cut glitch text yes (counter "n lines hidden" + soft top fade, no ghosts); blank-key keyboard yes (labelled keys, keys light); rows cut by keyboard/code card yes (extra rows gone; code card takes the keyboard's slot); empty code card yes (types on the voice, full by 14.3 s); debug-like top label yes (gone); weak ending yes (before/after thumb + formula + mint tick 19.3-21.3 s))
+
+GATE (design/posting-plan.md section 1):
+1. Topic: PASS. Your own review box on your phone hides your own lines; one real fix, field-sizing: content (MDN, read 20 Dec).
+2. Opening: PASS. Frame 0: box with the caret on a new line, top line faded off, vermilion "1 line hidden" counter; hook "You typed. Your words slid away." on from 0.0 s. 0-3 s: hook, the phone (card + keyboard as one unit), caption from 1 s; borderline 3-4, acceptable because card and keyboard read as one phone.
+3. Nothing broken at phone size: FAIL. 12.2-15.8 s: the keyboard's under-light stays behind after the keyboard leaves (11.97 s) as a big grey fog blob (about y 900-1200, 80 % of the width) in the centre between the card and the code card, for about 3.5 s, exactly while the fix lands (t013, t014, t015). It reads as a lighting smear, not a designed light. Smaller version 3.6-11.9 s: a grey glow above the card (y 200-430) left where the hook was (t004-t011).
+4. Ending built for sending: PASS. Fixed hero + mint tick + before thumb + code card held 19.53-21.3 s = 1.8 s; formula "Let the box grow. Nothing hides." readable at 20 s (t021).
+Section 7 (in place): PASS, one hero, no cut.
+
+DRAFT CONFIRM (critic session, 20 Dec 2026): GRADE: STORY 9, LOOK 6, MOTION 6, SOUND 7 (from the LAB lines only, not heard), CLARITY 8 = 36/50 (sheet 18 Dec; weakest: LOOK, 12.2-15.8 s, grey fog blob under the card; fix 1)
+- STORY 9: S1-S9 Y; S10 N: last word ends 19.0 s, reel ends 21.3 s (2.3 s, sheet 1.2-1.5 s; the keep frame asks for it, so not fixed).
+- LOOK 6: L1 N (13-15 s the blob is the second focal point), L6 N (blob 12.2-15.8 s, glow above the card 3.6-11.9 s), L9 N (0-11.9 s the keyboard's top edge sits on the card's bottom corners, y about 1005-1018), L10 N (beside 82-signpad the empty centre at 13-15 s looks unfinished). UI CLEAN: PASS.
+- MOTION 6: motion floor miss: LAB still share 0.19 (floor 0.15); median move 0.53 s and 5.16 actions/s pass. The grade sheet caps MOTION at 6. Also the grow lands in about 0.4 s (15.0-15.4 s) with all lines back at once, so the rewatch moment of the card (lines falling back one by one) is too quick to see.
+- SOUND 7: LAB -24 ms (on target), hits -13.7 dB on the stems, N14 PASS, N5 WARN 0.09 high ticks/s. Not heard.
+- CLARITY 8: C1 N 13-15 s (blob pulls the eye), C10: "Your review box hides your lines; field-sizing: content makes it grow." Rest Y.
+PREMIUM 7/6/7 /10. REF PATTERNS: code card rises in the keyboard's slot 12.3 s Y; tick on Post review 19.5 s Y; keep frame from 19.3 s Y: 3 of 3.
+LOCKED: 4 of 5 hold. Not as written: line 1 ("warm paper box", vermilion on Post review); the box is the K12 near-black input and Post review is quiet then mint, per the client's 20 Dec "loud side button" note. Not a viewer fault; the owner chat should rewrite the line.
+SEEN ONLY FRAME BY FRAME: a faint full-frame ring at 13 s and a ring round the "content" chip at 15 s; counter reads "1 line hidden" for one frame at 15.4 s with all lines back.
+
+FIX (4 items):
+1. 11.97-15.8 s: fade the keyboard's under-light pool out with the keyboard (by 12.3 s), or shrink it to a soft contact shadow under the code card; and dim the glow above the card to half after hookOut 3.6 s. -> Motion designer (light: Art director). BLOCKING (gate 3).
+2. Motion floor: still share 0.19 -> 0.15 or less. Give the still stretches the lab names a hero action: e.g. in the keep frame stagger before thumb 19.3 s, code-line sweep 19.8 s, send line 20.0 s; stretch the grow 15.0-15.4 -> 15.0-15.9 s with the three lines dropping in 0.15 s apart (this is also the card's rewatch moment). -> Motion designer. BLOCKING (grade sheet layer under 7).
+3. 0-11.9 s: move the keyboard 16 px lower so it does not sit on the card's bottom corners. -> Motion designer. Polish.
+4. 19.5-21.3 s: the mint Post review fill is about 8 % of the frame (posting plan 7.4: accent 2 % or less); a mint outline + mint tick would keep the eye on the grown box. -> Art director. Polish.
+FOR THE OWNER CHAT: this file has unresolved merge markers (lines 92 and 140, no closing marker) and no BAR line (bar-gate.mjs check: BAR GATE: FAIL, no BAR line), so the render gate will refuse until the reviewer's BAR: HOLDS is written here.
+CRITIC: NOT READY: fix 1 (grey fog blob 12.2-15.8 s, gate 3) and fix 2 (motion floor, still share 0.19); both cheap, no voice change; re-check t012-t016 and the LAB still share on the next local draft.
 
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 74 px at 1080 wide, 1.9x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.2 s - inside the rule (1.5 s); references about 2.3 s; still share 0.19
-- LAB ticks: 0.09 high-band ticks a second against 5.16 picture actions a second; 27 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -24 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 78 px at 1080 wide, 2.2x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.1 s - inside the rule (1.5 s); references about 2.3 s; still share 0.15
+- LAB ticks: 0.09 high-band ticks a second against 4.74 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -10 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.0 dB, mostly the voice)
 - LAB effects against voice: +1.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 231 deg, saturation 36 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -24 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 231 deg, saturation 59 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.09 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
