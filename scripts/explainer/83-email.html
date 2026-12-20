@@ -30,7 +30,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #field{left:30px;top:126px;width:360px;height:58px;border-radius:14px;background:linear-gradient(180deg,#121320,#161727);
   box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.16),inset 0 2px 6px rgba(2,2,10,.5),0 1px 0 rgba(255,255,255,.05)}
 #fic{left:16px;top:19px;width:22px;height:20px}
-#fph{left:52px;top:0;height:58px;font-size:22px;font-weight:400;line-height:58px;color:#5d5e74;white-space:nowrap}
+#fph{left:58px;top:0;height:58px;font-size:22px;font-weight:400;line-height:58px;color:#5d5e74;white-space:nowrap}
 #ft{left:52px;top:0;height:58px;font-size:26px;font-weight:500;line-height:58px;color:#f4f2ee;white-space:pre;letter-spacing:-.005em}
 #ft .cap{color:#f0603a;display:inline-block;position:relative}
 #ft .low{display:inline-block;position:relative}
@@ -42,7 +42,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #goOff{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(180deg,#5a2a20,#47211a);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.38);pointer-events:none}
 #goT{position:relative}
 /* the keyboard (drawn, iPhone-like layout; no brand) */
-#kb{left:42px;top:516px;width:450px;height:228px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);
+#kb{left:42px;top:506px;width:450px;height:228px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);
   box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
 .ly{position:absolute;left:0;top:0;width:450px;height:228px}
 .k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;
@@ -60,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #csw{position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(100deg,rgba(255,201,181,0),rgba(255,201,181,.16),rgba(255,201,181,0));opacity:0;pointer-events:none}
 #c0{left:0;top:0;width:456px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;line-height:54px;color:#d9d8e3;white-space:pre}
-.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
+#c0 em{font-style:normal}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 #endt{z-index:21;left:0;top:126px;width:540px;text-align:center;font-size:24px;font-family:'JetBrains Mono',monospace;font-weight:500;line-height:32px;color:#f4f2ee;white-space:nowrap;opacity:0}
 #endt b{color:#5fd3a0;font-weight:500}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
@@ -3014,7 +3014,7 @@ if (typeof PL !== 'undefined') PL.install();
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
   var st = $('st'), V, A = {}, DUR = 13.3, TAPS = [];
-  var CX = 60, CY = 218, KX = 42, KY = 516;   // card and keyboard origins (css px)
+  var CX = 60, CY = 218, KX = 42, KY = 506;   // card and keyboard origins (css px)
   var FX0 = CX + 30, FY0 = CY + 126;          // the email box (world)
   // ---- the keyboard: key boxes in keyboard px; two layers (letters A, numbers N) ----
   var KEYS = {}, ROWY = [10, 64, 118, 172];
@@ -3064,7 +3064,7 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var ky = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .795, keys: [ky('capital', 1, A.cap1, '#f0603a'), ky('keyboard', 1, A.kbW, '#f0603a'), ky('email', 2, A.email2, MINT), ky('there', 1, A.there, MINT)] });
+    PL.captions(st, cw, { y: .797, keys: [ky('capital', 1, A.cap1, '#f0603a'), ky('keyboard', 1, A.kbW, '#f0603a'), ky('email', 2, A.email2, MINT), ky('there', 1, A.there, MINT)] });
     // ---- code that acts (K2): "email" flies into the box ----
     PT.lines([$('c0')]);
     PT.act($('c0'), { at: A.email2 - .05, target: $('fieldK'), token: $('cte'), effect: 'into', d: .35, stay: .6 });
