@@ -57,6 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 /* the code card: one line */
 #code{z-index:12;left:42px;top:678px;width:456px;height:56px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
+#ccov{position:absolute;top:6px;bottom:6px;right:14px;width:0;background:#1c1d2b;z-index:2;pointer-events:none}
 #csw{position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(100deg,rgba(255,201,181,0),rgba(255,201,181,.16),rgba(255,201,181,0));opacity:0;pointer-events:none}
 #c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:21px;line-height:56px;color:#d9d8e3;white-space:pre}
 .se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
@@ -106,7 +107,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   </div>
   </div>
   <div id="ship" class="a"><i></i><span>Out for delivery</span><b>A27 · 2 items</b><u></u><em></em></div>
-  <div id="code" class="a"><i id="csw"></i><div id="c0" class="a"><em class="se" id="ctp">.pad</em> { <em class="pr">touch-action</em>: <em class="mt" id="ctn">none</em>; }</div></div>
+  <div id="code" class="a"><i id="csw"></i><i id="ccov"></i><div id="c0" class="a"><em class="se" id="ctp">.pad</em> { <em class="pr">touch-action</em>: <em class="mt" id="ctn">none</em>; }</div></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
 <script>
@@ -3092,7 +3093,11 @@ if (typeof PL !== 'undefined') PL.install();
   function pop(t, t0, d){ d = d || .5; var k = t - t0; return k < 0 || k > d ? 0 : Math.sin(Math.PI * k / d); }
   function spring(t, t0){ var k = t - t0; return k < 0 ? 0 : Math.exp(-k * 7) * Math.sin(k * 15); }
   // the page scroll (css px) and the finger: the pan carries the page WITH the finger (the pad point under it stays under it)
-  function scrollAt(t){
+  // motion floor (19 Dec): while the browser owns the drag the page never rests: it keeps creeping under the finger (two beats, 0.83 s / 0.57 s)
+  function nudgeT(k){ var x = Math.sin(k * 12.9898 + 4.1) * 43758.5453; x = x - Math.floor(x); return (k % 2 ? 1 : -1) * (5 + 7 * x); }
+  function scrollAt(t){ var e = P(t, .2, .5) * (1 - P(t, A.pull - .4, A.pull)); if (e <= 0) return scrollBase(t);   // the page creeps in small nudges (0.38 s move, 0.3 s rest): each nudge a new action
+    var C = .68, k = Math.floor(t / C), u = io(Math.min(1, (t - k * C) / .38)); return scrollBase(t) + e * mix(nudgeT(k - 1), nudgeT(k), u); }
+  function scrollBase(t){
     if (t < A.back1) return kf(t, [[0, 60, io], [A.lift1, 100, function(k){ return k; }], [A.lift1 + .8, 132, out]]);
     if (t < A.retry + .1) return kf(t, [[A.back1, 132], [A.back1 + .65, 0, io]]);
     if (t < A.back2) return kf(t, [[A.retry + .1, 0], [A.retry + .55, 64, function(k){ return k; }], [A.retry + 1.0, 84, out]]);
@@ -3106,8 +3111,11 @@ if (typeof PL !== 'undefined') PL.install();
       o = { x: p3.x, y: p3.y, on: P(t, A.retry - .25, A.retry - .1) * (1 - P(t, A.retry + .55, A.retry + .75)), mv: t > A.retry - .05 && t < A.retry + .55 }; }
     else if (t > A.back2 - .2 && t < A.back2 + .8) { var p4 = pw(260, 160, s); o = { x: p4.x, y: p4.y, on: P(t, A.back2 - .2, A.back2) * (1 - P(t, A.back2 + .55, A.back2 + .75)), mv: t > A.back2 && t < A.back2 + .55 }; }
     else if (t > A.snag - .2 && t < A.pen + .9) { var p5 = pw(250, 110, s); o = { x: p5.x, y: p5.y, on: P(t, A.snag - .2, A.snag) * (1 - P(t, A.pen + .6, A.pen + .85)), mv: t > A.snag + .15 && t < A.snag + .95 }; }
+    else if (t > A.pull + .4 && t <= A.drawS - .3) {   // motion floor: the finger waits over the pad in small loops while the line is read, then settles on the pen start
+      var st0 = ink.getPointAtLength(.1), hk = 1 - io(P(t, A.drawS - 1.1, A.drawS - .3)), w = 2 * Math.PI * (t - A.pull) / 1.15, p7 = pw(st0.x + hk * (40 + 34 * Math.sin(w)), st0.y - hk * (46 + 16 * Math.sin(2 * w)), s);
+      o = { x: p7.x, y: p7.y, on: P(t, A.pull + .4, A.pull + .65), mv: true }; }
     else if (t > A.drawS - .3 && t < A.drawE + .5) { var l = L * io(P(t, A.drawS, A.drawE)), q2 = ink.getPointAtLength(Math.max(.1, l)), p6 = pw(q2.x, q2.y, s);
-      o = { x: p6.x, y: p6.y, on: P(t, A.drawS - .3, A.drawS - .1) * (1 - P(t, A.drawE + .1, A.drawE + .35)), mv: t > A.drawS && t < A.drawE }; }
+      o = { x: p6.x, y: p6.y, on: 1 - P(t, A.drawE + .1, A.drawE + .35), mv: t > A.drawS && t < A.drawE }; }
     return o; }
   function inkLen(t){   // how much of the signature is on the paper: a tick, wiped, a tick again, wiped, then the whole signature
     if (t < A.again + .3) return TICK;
@@ -3173,12 +3181,18 @@ if (typeof PL !== 'undefined') PL.install();
     cpn.style.opacity = (pk * (1 - co)).toFixed(3); cpn.style.transform = 'translateY(' + (10 * (1 - out(pk)) + 26 * io(co)).toFixed(1) + 'px) scale(' + mix(.9, 1, out(pk)).toFixed(3) + ')';
     // the hook
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
-    var sk = Math.max(P(t, A.code - .35, A.code - .05), P(t, A.push, A.push + .4)); $('ship').style.opacity = (1 - sk).toFixed(3); $('ship').style.transform = 'translateY(' + (14 * io(sk)).toFixed(1) + 'px) scale(' + (1 - .04 * sk).toFixed(3) + ')'; $('ship').style.visibility = sk >= 1 ? 'hidden' : '';
+    var sk = Math.max(P(t, A.code - .35, A.code - .05), P(t, A.push, A.push + .4)), bk = P(t, A.cfm + .45, A.cfm + .9);   // the ending: the code card steps down, the parcel strip comes back signed and its bar runs to the end
+    if (bk > 0) sk = 1 - io(bk);
+    $('ship').style.opacity = (1 - sk).toFixed(3); $('ship').style.transform = 'translateY(' + (14 * io(sk)).toFixed(1) + 'px) scale(' + (1 - .04 * sk).toFixed(3) + ')'; $('ship').style.visibility = sk >= 1 ? 'hidden' : '';
+    var sh = $('ship'), sgn = t >= A.cfm + .45; sh.querySelector('span').textContent = sgn ? 'Signed for A27' : 'Out for delivery'; sh.querySelector('b').textContent = sgn ? 'Confirmed' : 'A27 · 2 items';
+    var bf = P(t, A.cfm + .75, A.cfm + 1.55); sh.querySelector('em').style.width = (300 + 116 * io(bf)).toFixed(1) + 'px'; sh.querySelector('em').style.background = sgn ? MINT : '';
+    var cq = P(t, A.cfm + .3, A.cfm + .7); $('code').style.translate = cq > 0 ? '0 ' + (40 * io(cq)).toFixed(1) + 'px' : ''; $('code').style.filter = cq > 0 ? 'opacity(' + (1 - cq).toFixed(3) + ')' : '';
     // the code card dims after the seal lands
     // the code line acts while it is read: ".pad" glows on "pad" and the pad answers with a warm ring; a light sweep reads "touch-action"
     var pw2 = Math.sin(Math.PI * P(t, A.padW - .05, A.padW + .7)); $('ctp').style.textShadow = pw2 > .01 ? '0 0 ' + (10 * pw2).toFixed(1) + 'px rgba(255,201,181,' + (.8 * pw2).toFixed(3) + ')' : '';
     $('pad').style.outline = pw2 > .01 ? (2.5 * pw2).toFixed(2) + 'px solid rgba(255,201,181,' + (.75 * pw2).toFixed(3) + ')' : ''; $('pad').style.outlineOffset = '3px';
     var swp = P(t, A.touchW - .05, A.touchW + .75); $('csw').style.opacity = swp > 0 && swp < 1 ? Math.sin(Math.PI * swp).toFixed(3) : '0'; $('csw').style.transform = 'translateX(' + mix(60, 330, io(swp)).toFixed(1) + 'px)';
+    var ty = P(t, A.code + .1, A.code + .95); $('ccov').style.width = (400 * (1 - ty)).toFixed(1) + 'px';   // the line types itself in as it lands
     var cdim = P(t, A.draw1 + .2, A.draw1 + .6); $('c0').style.opacity = (1 - .35 * cdim).toFixed(3);
     draw(t, s, dx, dy);
   }
