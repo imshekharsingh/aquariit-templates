@@ -18,18 +18,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:350px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:30px;top:250px;width:480px;height:360px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;white-space:nowrap;z-index:20;line-height:1.04}
+#hook{left:0;top:127px;width:540px;text-align:center;color:#f4f2ee;white-space:nowrap;z-index:20;line-height:1.0}
 #hook b{color:#f0603a;font-weight:800}
 /* Ref 49 (RS-49-6): a fixed top title naming the fault, after the hook; RS-49-4: thin teacher marks on the fixed box at the end */
 #ttl{left:0;top:136px;width:540px;text-align:center;font:600 18px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;letter-spacing:.2px;z-index:19;opacity:0}
 #ttl span{color:#8a8aa0;font-weight:500}
 #marks{left:0;top:0;width:540px;height:960px;z-index:18;pointer-events:none;overflow:visible}
 #marks path{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.8}
-#fml{left:0;top:792px;width:540px;text-align:center;font:600 30px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
+#fml{left:0;top:744px;width:540px;text-align:center;font:600 30px/1.2 'Inter',system-ui,sans-serif;color:#f4f2ee;z-index:18;opacity:0;white-space:nowrap}
 #fml b{color:#5fd3a0;font-weight:600}
 .mlab{font:italic 500 18px/1 'Inter',system-ui,sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18;opacity:0}
 /* the page: one phone web page, every UI piece from the clean-UI kit (K12: pu-* classes, one left edge, the 8 px rhythm) */
-#card{left:30px;top:210px;width:480px;height:300px;overflow:hidden}
+#card{left:30px;top:216px;width:480px;height:300px;overflow:hidden}
 #cshad{left:70px;top:500px;width:400px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
 #bar{left:0;top:0;width:480px;height:52px}
 #addr{left:130px;top:10px;width:220px;height:32px;line-height:32px}
@@ -44,6 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #cnt .lk2:before{content:'';position:absolute;left:2px;top:-6px;width:8px;height:8px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box}
 /* the hero: the text box (a textarea, 2 lines tall), a kit input */
 #box{left:20px;top:124px;width:440px;height:96px;overflow:hidden;display:block;padding:0;background:#0c0d16}
+#box:before{content:'';position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(180deg,rgba(226,101,74,var(--wash,0)),rgba(226,101,74,0));pointer-events:none}
 #txw{left:0;top:0;width:100%;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)}
 #tx{left:16px;top:12px;width:408px}
 .tl{height:36px;white-space:pre;color:var(--pu-text);font-size:28px;line-height:36px;font-weight:500}
@@ -71,12 +72,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #phl{left:0;top:48px;white-space:nowrap}
 .ph{position:absolute;top:80px;width:54px;height:54px;border-radius:12px;background:color-mix(in srgb,var(--pu-text) 7%,transparent);box-shadow:0 0 0 1px var(--pu-line)}
 /* the keyboard (the typing; no drawn hands) and the code card that takes its slot */
-#kb{left:45px;top:524px;width:450px;height:222px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
-.k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
-.k.f{background:#1c1d2a;color:#c9c8d6;font-size:19px}
+#kb{left:45px;top:503px;transform-origin:50% 0;width:450px;height:222px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
+.k{position:absolute;height:46px;border-radius:10px;background:#323449;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
+.k.f{background:#2b2d41;color:#c9c8d6;font-size:19px}
 .k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
-#code{z-index:12;left:108px;top:668px;width:324px;height:96px}
-#mb{z-index:12;left:24px;top:668px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
+#code{z-index:12;left:50px;top:626px;width:440px;height:96px}
+#mb{z-index:12;left:24px;top:626px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
 #mbx{left:14px;top:30px;width:132px;height:52px;border-radius:10px;background:#0c0d16;box-shadow:0 0 0 1.5px rgba(240,96,58,.8)}
 #mbx i{position:absolute;left:12px;height:8px;border-radius:4px;background:rgba(244,242,238,.35)}
 #mbl{left:14px;top:6px;font:500 18px/20px 'Inter',system-ui,sans-serif;color:#8a8aa0}
@@ -3467,7 +3468,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
   // the review, one line per row (each fits the 336 css text width at Inter 500 20 css)
   var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', 'so size down.', 'The colour is a deep olive', 'and the zip feels solid.', 'Would buy again.'];
-  var LH = 36, H2 = 96, CX = 30, CY = 210, BX = 20, BY = 124;   // line height, 2-line box height, card and box offsets (css px)
+  var LH = 36, H2 = 96, CX = 30, CY = 216, BX = 20, BY = 124;   // line height, 2-line box height, card and box offsets (css px)
   var st = $('st'), V, A = {}, DUR = 21.3, TY = [], KEYS = [];
   var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
 
@@ -3584,6 +3585,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the camera: still; one push-in for the turn, back before the fix
     var V0 = [1.0, 270, 400, 270, 400], VP = [1.03, 270, 380, 270, 372], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
+    cv[2] += 70 * io(P(t, A.pull, A.pull + .6));   // the page rises with the pull: room for the code card and the keep frame above the captions
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
@@ -3623,18 +3625,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     brk.style.translate = (1.5 * Math.sin(Math.PI * 2 * P(t, A.grows1 + .25, A.grows1 + .55) * 3) * (1 - P(t, A.grows1 + .25, A.grows1 + .55))).toFixed(2) + 'px 0';
     // Post review and the rest of the page ride under the box; the lock on the bracket turns into a mint check
     var by = BY + bh + 12, fl = t >= A.fits;
-    $('send').style.top = by.toFixed(2) + 'px'; var cardH = by + 48 + 20; $('card').style.height = cardH.toFixed(2) + 'px'; $('cshad').style.top = (CY + cardH - 14).toFixed(2) + 'px';
+    $('send').style.top = by.toFixed(2) + 'px'; var cardH = by + 48 + 12 + 8 * io(P(t, A.kbOut, A.kbOut + .35)); $('card').style.height = cardH.toFixed(2) + 'px'; $('cshad').style.top = (CY + cardH - 14).toFixed(2) + 'px';   // the keyboard tucks under the page's bottom edge; the edge opens once it leaves
     // the counter on the label row: how many lines the box hides, with a lock on "fixed"; on the fix it reads "nothing hidden" in mint
     var nh = Math.round(hid), cn = $('cntT'), ctxt = t >= A.fits ? 'nothing hidden' : (nh <= 1 ? '1 line hidden' : nh + ' lines hidden'); if (cn.textContent !== ctxt) cn.textContent = ctxt;
     $('cnt').style.opacity = (t < A.grow ? P(hid, .3, .5) : 1).toFixed(3); $('cnt').style.color = t >= A.fits ? MINT : '#f0603a'; $('cnt').querySelector('.lk2').style.display = t >= A.fixed && t < A.fits ? 'block' : 'none';
     $('cnt').style.scale = (1 + .12 * Math.max(pop(t, A.wrap2 + .1, .3), pop(t, A.wrap3 + .1, .3), pop(t, A.fixed, .35), pop(t, A.fits, .35))).toFixed(3);
-    var hidE = t < A.grow + .2 ? P(hid, .3, .6) : 0; if (t < A.fits) $('box').style.borderColor = hidE > .01 ? 'rgba(240,96,58,' + (.35 + .5 * hidE).toFixed(3) + ')' : ''; else $('box').style.borderColor = ''; $('more').style.top = (by + 48 + 20).toFixed(2) + 'px'; $('more').style.opacity = (.3 + .7 * io(P(t, 2.8, 3.4))).toFixed(3);
+    var hidE = t < A.grow + .2 ? P(hid, .3, .6) : 0; if (t < A.fits) $('box').style.borderColor = hidE > .01 ? 'rgba(240,96,58,' + (.35 + .5 * hidE).toFixed(3) + ')' : ''; else $('box').style.borderColor = ''; $('box').style.setProperty('--wash', (.42 * hidE).toFixed(3));   // a warm wash at the top edge: this is where your words go (a custom property: the kit's edge polish caches the inline box-shadow) $('more').style.top = (by + 48 + 20).toFixed(2) + 'px'; $('more').style.opacity = (.3 + .7 * io(P(t, 2.8, 3.4))).toFixed(3);
     var lkE = $('lock'); lkE.style.top = (BY + bh / 2 - 11).toFixed(2) + 'px'; lkE.style.visibility = t >= A.fixed + .15 ? 'visible' : 'hidden';
     lkE.querySelector('.lk').style.display = fl ? 'none' : 'block'; lkE.querySelector('.ck').style.display = fl ? 'block' : 'none';
     lkE.style.boxShadow = '0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.8)' : 'rgba(' + SOFTR + ',.6)') + ',0 4px 10px rgba(2,2,10,.45)';
     var lsh = spring(t, A.grows1 + .25); lkE.style.rotate = (16 * lsh).toFixed(2) + 'deg'; lkE.style.scale = (1 + .15 * pop(t, A.fits, .35)).toFixed(3);
     var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'block' : 'none';
-    var gh = t < A.tick - .1; $('send').classList.toggle('ghost', gh); $('send').style.color = gh ? '' : '#0a2a1c';
+    var gh = t < A.tick - .1; $('send').classList.toggle('ghost', gh); $('send').style.color = gh ? '' : '#0a2a1c'; $('send').style.background = gh ? '' : '#5fd3a0';
     var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = gh ? '' : '0 8px 16px rgba(2,2,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
     // the seal (the grown outline the kit draws on at the grow), it follows the box and settles to a soft mint focus
     var sd = P(t, A.fits, A.fits + .5); $('seal').style.height = (bh + 8).toFixed(2) + 'px';
@@ -3668,7 +3670,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var L = pth.getTotalLength ? pth.getTotalLength() : 400; pth.style.strokeDasharray = k <= 0 ? '0 ' + L : k >= 1 ? '4 5' : '4 5'; pth.style.opacity = k <= 0 ? 0 : .8;
       pth.style.clipPath = k >= 1 ? '' : 'inset(0 0 ' + (100 - 100 * e).toFixed(1) + '% 0)'; });
     // the keep frame (design-study 20 Dec): the before (small, dimmed) beside the fix, under the held after
-    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (108 + 88 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
+    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (50 + 146 * kq).toFixed(2) + 'px'; $('code').style.width = (440 - 116 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.visibility = kq > 0 ? 'visible' : 'hidden'; $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
     // the send line (posting-plan 5, RS-49-5): the rule as a formula under the held, fixed box
     var fk = io(P(t, A.tick + .3, A.tick + .65)); $('fml').style.opacity = fk.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fk)).toFixed(1) + 'px)';
         draw(t, bh, dx, dy);
