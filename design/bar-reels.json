@@ -1,0 +1,17 @@
+{
+  "_doc": "Bar reels (client, 20 Dec 2026 15:14 IST: \"You become poor at everything soon as I ask you to do any decision making\"; 84-growbox was below the reels we post, and every check passed it). Before any reel is rendered for posting or unhidden, a reviewer who did not build it puts it side by side at full size with its channel's bar (scripts/qa/bar-gate.mjs side) and writes one BAR line in review/<ch>/<reel>.md. Replace a bar when a better reel posts (client Good + better reach or the client says so), with the date and why. design/bar-gate.md.",
+  "from": "2026-12-21",
+  "exempt": ["showreel-c3-vending-tags"],
+  "web": [
+    { "id": "web-82-signpad", "reel": "showreel-82-signpad", "still": "review/bar/web-82-signpad.jpg", "since": "2026-12-20", "why": "posted 20 Dec, client Good; big hero with a living picture (the signature draws), one hot colour on the subject, clean ending" },
+    { "id": "ref-49", "ref": "Ref 49", "still": "review/bar/ref-49-fixed.jpg", "since": "2026-12-20", "why": "client 20 Dec: \"that's the kind of design learning I expect\"; one real-grade card, accent on 1 % of the frame, in-place fix" }
+  ],
+  "tech": [
+    { "id": "tech-skydive-mac", "reel": "showreel-tech-skydive-mac", "still": "review/bar/tech-skydive-mac.jpg", "since": "2026-12-20", "why": "posted 19 Dec; a real object (laptop) acting on every line, one accent, readable hook; provisional until a Tech reel earns the client's clear Good" },
+    { "id": "ref-49", "ref": "Ref 49", "still": "review/bar/ref-49-fixed.jpg", "since": "2026-12-20", "why": "real-grade product card finish" }
+  ],
+  "c3": [
+    { "id": "c3-parking-signs", "reel": "showreel-c3-parking-signs", "still": "review/bar/c3-parking-signs.jpg", "since": "2026-12-20", "why": "posted 20 Dec, client Good; one world, the sign becomes a grid in place" },
+    { "id": "ref-49", "ref": "Ref 49", "still": "review/bar/ref-49-fixed.jpg", "since": "2026-12-20", "why": "in-place fix, one accent" }
+  ]
+}
