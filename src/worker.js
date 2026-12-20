@@ -1026,6 +1026,7 @@ async function notifyPrefs(db) {
 }
 // send one notification to every device unless its switch is off or its key was already used; returns { skipped } or { sent, failed }
 async function sendType(env, db, type, key, payload) {
+  if (ASK_PUSHES.includes(type)) return { skipped: 'studio-decides' };   // 20 Dec 2026 (client: nothing still being made reaches him): no draft, look or clip pushes
   if (!(await notifyPrefs(db))[type]) return { skipped: 'off' };
   if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return { skipped: 'no-keys' };
   const claim = await db.prepare('INSERT OR IGNORE INTO notif_log (key, at, type, sent, failed) VALUES (?1, ?2, ?3, 0, 0)').bind(key, new Date().toISOString(), type).run();

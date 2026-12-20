@@ -24,6 +24,9 @@ if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '') || !/^\d{1,3}$/.test(n || '')
     const r = motionFloor(text), w = opt('motion-waiver');
     // UI finish floor (client, 20 Dec 2026: hero UI "like an unformatted document"; fixed faults came back in the next reel): a draft whose last
     // UI CLEAN line (scripts/draft-local.mjs) is a gated FAIL cannot be graded 40+ (LOOK 6 at most); --ui-waiver "client <date time> <words>" only
+    // BAR gate (client, 20 Dec 2026; design/bar-gate.md): 40+ only with the bar reviewer's BAR: HOLDS (posts from design/bar-reels.json "from")
+    { const { barProblems } = await import('./qa/bar-gate.mjs'); let e = null; try { e = JSON.parse(readFileSync(root + 'templates/showreels/captions.json', 'utf8'))[reel]; } catch { /* none */ }
+      const bp = barProblems(reel, e, text); if (bp.length) { console.error(`--score ${opt('score')}: ${bp[0].slice(0, 260)}: a draft that does not hold up beside the bar is graded under 40`); process.exit(2); } }
     const ui = (text.match(/^UI CLEAN: .*$/gm) || []).pop() || '', uw = opt('ui-waiver');
     if (/^UI CLEAN: FAIL(?! \(report only)/.test(ui) && !/^client \S/.test(uw || '')) { console.error(`--score ${opt('score')}: ${ui.slice(0, 200)}: the hero UI falls back to a fault fixed before, so LOOK is 6 at most and the draft is graded under 40 (design/grade-sheet.md "UI finish floor", design/fixed-faults.md)`); process.exit(2); }
     if (!r.ok && !/^client \S/.test(w || '')) { console.error(`--score ${opt('score')}: MOTION FLOOR not met (${r.bad.join('; ')}): a draft this still is graded under 40 (MOTION 6 at most) and goes back to the builder (design/grade-sheet.md "Motion floor")`); process.exit(2); }
