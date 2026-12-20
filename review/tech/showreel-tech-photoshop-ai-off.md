@@ -3,14 +3,26 @@
 ## REEL CARD
 IDEA: Adobe's 16 Dec 2026 switch: in Photoshop 28.1 and Lightroom (Classic 16.1, 10.1), unticking "Enable generative AI features" in Preferences greys out the tools that paint new pixels (Generative Fill, Expand, Remove) while tools that only find (Select Subject, Masking) keep working. The viewer leaves knowing the difference between AI that finds and AI that makes.
 CLIENT: 18 Dec 23:07 IST "people should be enlightened, not tricksters"; 17 Dec Tech topics from this week's news, an AI story every 2nd-3rd day (Sat 19 skydive was AI, Sun 20 safari-dark was not: Mon 21 is AI).
-STEP: board v3 28/30, motion proof 2 LOOK 7 MOTION 7 (build score 42/50); scene built on the house look tech-graphite-cobalt.
-NEXT: voice on the real take -> local draft -> cloud Draft -> full-size record -> critic grade -> app -> client Good / Not yet.
+STEP: draft #2 critic READY 44/50 (draft #1 40/50 NOT READY, one fix round + K13 in-place fix); house look tech-graphite-cobalt.
+NEXT: finish render (Showreel finish=yes), then unhide for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: board v1 (AI-tag pill: Content Credentials is metadata, platforms decide labels; "eraser" is not generative); board v2 (hook had no viewer action; "tools that paint go grey" overclaimed: Content-Aware Fill / Healing also paint and stay on, so the voice says "the painting AI").
 
 ## SCOUT
 FACTS: Adobe blog, 16 Dec 2026 (blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud): Photoshop (desktop + web) 28.1, Lightroom Classic 16.1, Lightroom 10.1; uncheck "Enable generative AI features" in Preferences (on by default); covers features powered by generative AI models e.g. Generative Fill, Generative Expand (Photoshop), Generative Remove (Lightroom); non-generative AI such as Select Subject and Masking stays; Photoshop greys them out, Lightroom greys or hides them; existing metadata is not removed; third-party plugins not covered; Illustrator and InDesign in January, Premiere and After Effects in spring. Secondary: MacRumors 16 Dec 2026.
 DO NOT SAY: "turns off all AI"; "your photo gets an AI label" (platforms decide); Adobe logos or real UI (our own drawn editor and photo).
 SCOUT: DONE 20 Dec
+
+## CLIENT
+CURRENT DRAFT: #2 (cloud Draft run 50597826849, 20 Dec ~13:35 IST, 3f135db8; critic READY 44/50)
+CLIENT NOTES: 0 of 0 hold (draft #2) (the critic's count, CRITIC (draft #2) section below; no client notes under the posting plan)
+OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is this week's Adobe change the viewer can use (one box in Preferences turns the painting AI off, Select Subject and Masking keep working, Adobe blog 16 Dec); opening shows the painted-in sky at frame 0 with the hook "You erased it. AI painted sky." from 0.0 s; nothing broken at phone size (critic READY 44/50 on draft #2, UI CLEAN PASS, LOCAL DRAFT PASS 3f135db8, cloud DRAFT PASS 3f135db8); send line "AI that finds, or AI that makes: you choose." held on the fixed editor with two teacher marks from 19.7 s
+HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 44/50 -> finish render -> unhidden for Mon 21 Dec 20:00 IST.
+
+## LOCKED
+- house look tech-graphite-cobalt (client 19 Dec house looks); our own drawn editor and photo, no Adobe logos or real UI.
+- frame 0 finished and mid-fault: the wire half brushed out, the painted sky already in; hook "You erased it. AI painted sky." from 0.0 s.
+- never say "turns off all AI" or that photos get an AI label (Adobe blog 16 Dec: generative tools grey out, Select Subject and Masking keep working).
+- end on the send line "AI that finds, or AI that makes: you choose." over the fixed editor.
 
 ## SCRIPT
 SCRIPT: You brushed out a wire, and AI painted new sky. / Fine for fun, not for a contest. / Now Photoshop and Lightroom have a switch. / Untick one box: the painting AI goes grey. / Select Subject only finds, so it keeps working. / AI that finds, or AI that makes: you choose.
@@ -104,8 +116,4 @@ FIX (2 items, neither blocks; do them only if the finish render has not started,
 Hand-off: critic round 2 done on draft #2 3f135db8; READY for the finish render; fix 1 optional (CSS-sized), fix 2 optional. LOCKED: 0 of 0 hold.
 CRITIC: READY
 
-CURRENT DRAFT: #2 (cloud Draft run 50597826849, 20 Dec ~13:35 IST, 3f135db8; critic READY 44/50)
-CLIENT NOTES: 0 of 0 hold (draft #2) (the critic's count, CRITIC (draft #2) section above; no client notes under the posting plan)
-OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is this week's Adobe change the viewer can use (one box in Preferences turns the painting AI off, Select Subject and Masking keep working, Adobe blog 16 Dec); opening shows the painted-in sky at frame 0 with the hook "You erased it. AI painted sky." from 0.0 s; nothing broken at phone size (critic READY 44/50 on draft #2, UI CLEAN PASS, LOCAL DRAFT PASS 3f135db8, cloud DRAFT PASS 3f135db8); send line "AI that finds, or AI that makes: you choose." held on the fixed editor with two teacher marks from 19.7 s
-HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 44/50 -> finish render -> unhidden for Mon 21 Dec 20:00 IST.
 PREFLIGHT-ALL: PASS 3f135db8 (showreel-tech-photoshop-ai-off, 102 s)
