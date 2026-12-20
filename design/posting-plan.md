@@ -29,8 +29,8 @@ Data: news and "uses" reels 54-132 reach (skip 57-70 %); November buyer's questi
 1,443, "Laptop plugged in all day?" 1,422, "Why your phone says hold still at night" 1,483, "5 ATM watch" 1,212, "120 Hz worth it?" 1,018,
 "Less memory, AI is why" 1,203). Topic = a question a buyer or owner asks about a thing they hold: "Is X worth it?", "Should you X?",
 "What does X really mean?", answered with one clear verdict. This week's news may supply the thing (an AI feature every 2nd-3rd reel, global
-angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00 (build task Sun, Tue, Thu
-11:00). The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
+angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00. The Tech 11:00 build task still fires daily (its schedule can only be changed by the client
+on claude.ai): a run whose tomorrow is not Mon, Wed or Fri stops at start in one line. The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
