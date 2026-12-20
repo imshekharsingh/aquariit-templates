@@ -77,9 +77,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .k.f{background:#2b2d41;color:#c9c8d6;font-size:19px}
 .k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
 #code{z-index:12;left:50px;top:626px;width:440px;height:96px}
-#mb{z-index:12;left:24px;top:626px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
+#mb{z-index:12;left:32px;top:626px;width:160px;height:96px;opacity:0;border-radius:16px;background:#1a1b28;box-shadow:0 0 0 1px rgba(244,242,238,.08)}
 #mbx{left:14px;top:30px;width:132px;height:52px;border-radius:10px;background:#0c0d16;box-shadow:0 0 0 1.5px rgba(240,96,58,.8)}
-#mbx i{position:absolute;left:12px;height:8px;border-radius:4px;background:rgba(244,242,238,.35)}
+#mbx b{display:block;padding-left:10px;font:500 18px/21px 'Inter',system-ui,sans-serif;color:#c9c8d6;white-space:nowrap}
+#mbx b:first-child{margin-top:5px}
 #mbl{left:14px;top:6px;font:500 18px/20px 'Inter',system-ui,sans-serif;color:#8a8aa0}
 .cl{position:absolute;left:24px;white-space:pre;height:24px;overflow:hidden;color:#d9d8e3}
 .cl em{font-style:normal}
@@ -115,7 +116,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   </div>
   </div>
   <div id="kb" class="a"><div id="lyA" class="a" style="left:0;top:0;width:450px;height:222px"></div></div>
-  <div id="mb" class="a"><div id="mbl" class="a">before</div><div id="mbx" class="a"><i style="top:12px;width:96px"></i><i style="top:30px;width:70px"></i></div></div>
+  <div id="mb" class="a"><div id="mbl" class="a">before</div><div id="mbx" class="a"><b>and the zip</b><b>feels solid.</b></div></div>
   <div id="code" class="a pu-card" data-ui="card">
     <div class="cl pu-code" id="cl0" style="top:12px"><em class="se" id="csel">textarea</em> {</div>
     <div class="cl pu-code" id="cl1" style="top:36px">  <em class="pr">field-sizing</em>: <em class="mt" id="ctn">content</em>;</div>
@@ -3670,7 +3671,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var L = pth.getTotalLength ? pth.getTotalLength() : 400; pth.style.strokeDasharray = k <= 0 ? '0 ' + L : k >= 1 ? '4 5' : '4 5'; pth.style.opacity = k <= 0 ? 0 : .8;
       pth.style.clipPath = k >= 1 ? '' : 'inset(0 0 ' + (100 - 100 * e).toFixed(1) + '% 0)'; });
     // the keep frame (design-study 20 Dec): the before (small, dimmed) beside the fix, under the held after
-    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (50 + 146 * kq).toFixed(2) + 'px'; $('code').style.width = (440 - 116 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.visibility = kq > 0 ? 'visible' : 'hidden'; $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
+    var kq = io(P(t, A.last - .35, A.last + .1)); $('code').style.left = (50 + 154 * kq).toFixed(2) + 'px'; $('code').style.width = (440 - 133 * kq).toFixed(2) + 'px'; $('mb').style.opacity = (.75 * kq).toFixed(3); $('mb').style.visibility = kq > 0 ? 'visible' : 'hidden'; $('mb').style.transform = 'translateY(' + (14 * (1 - kq)).toFixed(1) + 'px)';
     // the send line (posting-plan 5, RS-49-5): the rule as a formula under the held, fixed box
     var fk = io(P(t, A.tick + .3, A.tick + .65)); $('fml').style.opacity = fk.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fk)).toFixed(1) + 'px)';
         draw(t, bh, dx, dy);
