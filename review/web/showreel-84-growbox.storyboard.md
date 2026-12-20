@@ -185,3 +185,48 @@ FIX (11 items, smallest first)
 9. Opening: first wrap slide at 0.35-0.63 so the push is in motion at 0.5; live caption pill starts at 3.6 (the hook alone carries 0-3.6) -> Motion designer.
 10. L5 to ~9 words, a line worth sending, e.g. "Now the box grows with you, and nothing hides." (9 w, ~3.9 s at 2.3 w/s; last word ~22.5, DUR ~23.9) -> Scriptwriter.
 11. Score: lift at the turn (10.4, with the x-ray shimmer), resolve on the grow (17.2), signature with the tick -> Sound designer.
+
+## Critic on motion proof v1
+Critic: independent studio critic session, 20 Dec 2026 (built nothing in this reel). Clip /mnt/project-files/web-84-growbox/84-motion-proof-v1.mp4
+(5.0 s, 1080x1920, 30 fps, silent; reel 13.2-18.2 s; proof times below are clip time, reel = +13.2). Watched as 5 fps sheet at phone size first,
+then 10 fps strips of the grow and full-size frames at 0.2 / 1.8 / 3.0 / 5.0 s; side still beside sample-B (Ref 42) at 1.5 s.
+CLIENT NOTES: 0 of 0 hold (no draft yet). LOCKED: 0 of 0 hold (review/web/showreel-84-growbox.md still does not exist: no locked list, no hand-off line).
+LAB (scripts/qa/ref-lab.py on the clip): still share 0.12 (<= .15), actions 5.2/s (>= 2.5), median move 0.48 s (<= .55), longest gap 0.6 s: motion floor MET.
+
+GRADE: STORY 9 (board), LOOK 7, MOTION 7, SOUND 9 (plan), CLARITY 7 (board) = 39/50 (build score; weakest: LOOK and MOTION at the grow, 1.8-2.6 s: the box jumps 3 lines in ~0.2 s, then the paper goes grey under a sliding mint band, and the ghost lines never visibly drop back in; fixes 1-3)
+
+LOOK
+- L1 N (0.0-5.0) one hero, but the page card's lower third is empty (the keyboard's old slot, ~140 css of bare card between Post review and the card bottom) and from 2.8 the top headline "Now the box grows." repeats the live caption under the code: two reads of the same words split the focus.
+- L2 Y web-ink-vermilion as set: ink ground with its pool, paper box, vermilion only on caret/ring/Post review, mint on token, bracket, "fits".
+- L3 Y one hot colour at a time; vermilion ring and mint pen meet only on the box outline at 1.9-2.6, no clashing panels.
+- L4 Y paper box lit from top-left with rim and contact shadow; Post review pill has its glow shadow.
+- L5 Y <= 4 side pieces (code card, bracket+chip, Post review, ghosts / product row).
+- L6 Y clean ground, no bands or blotches at full speed.
+- L7 N (2.0-2.6) during the grow the whole box turns grey and see-through with a mint band sliding down inside it; (0.0-1.8) the third ghost line is half under the box's top rim, reading as doubled text.
+- L8 Y all text >= 36 px as drawn (code 38 px, chips ~36 px); board fix 7 (code 24 css, chips 22 css) not applied.
+- L9 N (2.6-5.0) the dashed "old height" line runs straight through "so I'd size down one. The" (reads as a strike-through); (0.0-5.0) a stray small tail glyph sits after "fixed" / "fits" inside the chip.
+- L10 Y beside sample-B at 1.5 s it would not look out of place; weaker: ours is one flat card with an empty lower third, Ref 42 has side pieces in depth around the hero.
+
+MOTION
+- M1 Y floor met (0.12 / 5.2/s / 0.48 s); eye test vs Ref 42: 0.0-0.8 feels a beat slow (only the code line's first word and the caption move) but never waits.
+- M2 N (1.8-2.0) the grow is a ~0.2 s jump with no visible ease or the planned 3 css overshoot (board: 0.6 s eased); the token's arc (1.2-1.8) is eased and good.
+- M3 Y no cut, fade or pan; the code card holds the keyboard's slot.
+- M4 Y cause (token "content" lifts 1.2), travel (arc 1.2-1.8 into the bottom edge), reaction (box grows 1.8, chip flips "fits" 2.6, live grow 4.0).
+- M5 N (2.0-2.6) on "content" the hero dims to grey; the brightest thing on screen is the mint caption "content.", not the box.
+- M6 Y longest gap 0.6 s; something moves in every 0.2 s frame.
+- M7 N (1.8-2.0) the ghost lines vanish and the text is simply there inside the box (no drop-back, planned 0.1 s apart); (2.8-3.0) "Rate your jacket" row and the top headline pop in together.
+- M8 Y the code acts on the object: `textarea` lights with the box, the token flies into the box's edge and the box grows.
+- M9 Y captions light word by word on their spoken time ("One line fixes it:", "field sizing,", "content.", "Now the box grows").
+- M10 Y carried over from the board (loop to frame 0 planned; whole reel needed).
+
+VERDICT: REPROOF (39/50, under 40; no layer under 7). The look and the idea work; three visible faults at the payoff moment cost the point.
+
+FIX (8 items; what a viewer notices at full speed)
+1. Grow (1.8 s): 0.6 s eased with a 3 css overshoot, bottom edge visibly travelling; the 3 ghost lines fall INTO the box 0.1 s apart and turn ink as they land (now they just vanish) -> Motion designer.
+2. Keep the box paper bright through the grow (2.0-2.6 it greys out under a sliding mint band): PV.draw traces only the outline, the brightest spot stays the box on "content" -> Motion designer.
+3. Dashed old-height marker: sit it in the gap between lines 2 and 3 (or as a tick on the bracket outside the box), never through glyphs (2.6-5.0) -> Art director.
+4. Remove the stray tail glyph after "fixed" / "fits" in the chip (0.0-5.0) -> Motion designer.
+5. One read of "Now the box grows": drop the top headline (or the caption) for 2.8-5.0; if a headline stays, it enters eased, not popped -> Art director.
+6. Fill or close the empty lower third of the page card (0.0-5.0): shorten the card to end ~24 css under Post review, or lift the code card into the slot -> Art director.
+7. Ghosts stop 6 css above the box top rim (0.0-1.8; third ghost now under the rim) -> Motion designer.
+8. "Rate your jacket" row returns with a 0.3 s eased unfold, staggered 0.15 s from any headline (2.8 s) -> Motion designer.

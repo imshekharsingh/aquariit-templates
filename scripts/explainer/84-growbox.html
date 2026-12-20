@@ -18,12 +18,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:350px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:30px;top:250px;width:480px;height:360px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:94px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook{left:0;top:129px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:36px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
 #hook b{color:#f0603a;font-weight:800}
 /* the page: one phone web page */
-#card{left:70px;top:188px;width:400px;height:424px;border-radius:29px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
+#card{left:70px;top:210px;width:400px;height:404px;border-radius:29px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
-#cshad{left:100px;top:600px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
+#cshad{left:100px;top:602px;width:340px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
 #bar{left:0;top:0;width:400px;height:46px;background:linear-gradient(180deg,#20212f,#1c1d2a);border-bottom:1px solid rgba(244,242,238,.07)}
 #addr{left:90px;top:8px;width:220px;height:30px;border-radius:15px;background:rgba(8,8,15,.45);color:#c9c8d6;font-size:18px;font-weight:600;line-height:30px;text-align:center}
 #addr i{display:inline-block;width:8px;height:8px;border-radius:4px;background:#8a8aa0;margin-right:8px;vertical-align:1px}
@@ -35,14 +35,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #stars i{display:inline-block;width:15px;height:15px;margin-right:4px;background:#f4f2ee;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 #stars i.o{background:#4a4b60}
 /* the hero: the text box (a textarea, 2 lines tall) */
-#box{left:20px;top:134px;width:360px;height:84px;border-radius:14px;background:linear-gradient(180deg,#f4f2ee,#ecebe6);overflow:hidden;
+#box{left:20px;top:134px;width:360px;height:84px;border-radius:14px;background:linear-gradient(180deg,#c3bfb6,#b6b1a7);overflow:hidden;
   box-shadow:0 0 0 2px #f0603a,0 0 0 5px rgba(240,96,58,.18),0 14px 26px rgba(2,2,10,.45),0 3px 6px rgba(2,2,10,.3)}
 #tx{left:12px;top:12px;width:336px}
 .tl{height:30px;line-height:30px;font-size:20px;font-weight:500;color:#191a2e;white-space:pre;letter-spacing:-.005em}
 #caret{left:0;top:0;width:2.5px;height:24px;border-radius:2px;background:#f0603a}
 #thumb{left:350px;top:6px;width:5px;height:40px;border-radius:3px;background:rgba(26,27,40,.30)}
-#bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%;mix-blend-mode:soft-light}
-#old{left:0;top:84px;width:360px;height:0;border-top:2px dashed rgba(138,138,160,.6);pointer-events:none}
+#bspec{left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%;mix-blend-mode:soft-light}
+#old{left:364px;top:218px;width:34px;height:0;border-top:2px dashed rgba(201,200,214,.8);pointer-events:none}
 #gw{left:20px;top:14px;width:360px;height:120px;overflow:hidden;pointer-events:none}
 #gx{left:12px;top:0;width:336px}
 #gx .tl{color:#8a8aa0}
@@ -53,17 +53,24 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #send b{display:none;width:20px;height:20px;border-radius:10px;background:#5fd3a0;margin-left:8px;vertical-align:-4px;position:relative}
 #send b:after{content:'';position:absolute;left:7px;top:3.5px;width:5px;height:10px;border:solid #0b3a2c;border-width:0 3px 3px 0;transform:rotate(40deg)}
 #brk{left:386px;top:134px;width:10px;height:84px;transform-origin:50% 0;border:solid #c9c8d6;border-width:2px 2px 2px 0;border-radius:0 3px 3px 0}
+#more{left:20px;top:298px;width:360px;height:140px}
+#phl{left:0;top:0;font-size:18px;font-weight:600;color:#c9c8d6;line-height:22px}
+.ph{position:absolute;top:30px;width:54px;height:54px;border-radius:14px;background:linear-gradient(160deg,#34364b,#2a2c3e);box-shadow:inset 0 1px 0 rgba(244,242,238,.10)}
+.ph b{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:28px;font-weight:600;color:#8a8aa0}
+#nm{left:0;top:100px;font-size:18px;font-weight:600;color:#c9c8d6;line-height:24px}
+#tg{left:302px;top:98px;width:52px;height:28px;border-radius:14px;background:#3a3c52}
+#tg i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:#8a8aa0}
 #chip{left:280px;top:236px;height:42px;padding:0 16px 0 14px;border-radius:21px;font-size:22px;font-weight:700;line-height:42px;white-space:nowrap;color:#f4f2ee;background:#2c2e40;box-shadow:inset 0 0 0 1.5px rgba(201,200,214,.45),0 8px 18px rgba(2,2,10,.45)}
-#chip i{display:inline-block;position:relative;width:15px;height:12px;border-radius:3px;background:#c9c8d6;margin-right:9px;vertical-align:-1px}
-#chip i:before{content:'';position:absolute;left:3px;top:-8px;width:9px;height:10px;border:2.5px solid #c9c8d6;border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box}
-#chip u{display:none;text-decoration:none;position:relative;width:14px;height:14px;margin-right:9px}
-#chip u:after{content:'';position:absolute;left:4px;top:-1px;width:5px;height:11px;border:solid #5fd3a0;border-width:0 3px 3px 0;transform:rotate(40deg)}
+#chip .lk{display:inline-block;position:relative;width:15px;height:12px;border-radius:3px;background:#c9c8d6;margin-right:9px;vertical-align:-1px}
+#chip .lk:before{content:'';position:absolute;left:3px;top:-8px;width:9px;height:10px;border:2.5px solid #c9c8d6;border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box}
+#chip .ck{display:none;position:relative;width:14px;height:14px;margin-right:9px}
+#chip .ck:after{content:'';position:absolute;left:4px;top:-1px;width:5px;height:11px;border:solid #5fd3a0;border-width:0 3px 3px 0;transform:rotate(40deg)}
 /* the keyboard (the typing; no drawn hands) and the code card that takes its slot */
-#kb{left:70px;top:622px;width:400px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 16px 30px rgba(2,2,10,.5)}
-.ky{position:absolute;height:20px;border-radius:6px;background:#2e3043;box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 1.5px 0 rgba(2,2,10,.5)}
-#code{z-index:12;left:70px;top:622px;width:400px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
+#kb{left:40px;top:622px;width:460px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 16px 30px rgba(2,2,10,.5)}
+.ky{position:absolute;height:20px;border-radius:6px;background:#3a3d55;box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 1.5px 0 rgba(2,2,10,.5)}
+#code{z-index:12;left:40px;top:622px;width:460px;height:106px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
-.cl{position:absolute;left:26px;font-family:'JetBrains Mono',monospace;font-size:24px;line-height:28px;color:#d9d8e3;white-space:pre;height:28px;overflow:hidden}
+.cl{position:absolute;left:40px;font-family:'JetBrains Mono',monospace;font-size:24px;line-height:28px;color:#d9d8e3;white-space:pre;height:28px;overflow:hidden}
 .cl em{font-style:normal}.se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
 #head2{left:0;top:104px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
 #head2 b{color:#5fd3a0;font-weight:800}
@@ -76,7 +83,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
   <div id="pool"></div>
   <div id="hook" class="a" data-hook>You typed.<br>Your words <b>slid away.</b></div>
-  <div id="head2" class="a">Now the box <b>grows.</b></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
@@ -85,12 +91,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="prow" class="a"><div id="sw" class="a"></div><div id="ptl" class="a">Rate your jacket</div><div id="stars" class="a"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
     <div id="gw" class="a"><div id="gx" class="a"></div></div>
     <div id="box" class="a">
-      <div id="tx" class="a"></div><div id="caret" class="a"></div><div id="thumb" class="a"></div><div id="old" class="a"></div><div id="bspec" class="a"></div>
+      <div id="tx" class="a"></div><div id="caret" class="a"></div><div id="thumb" class="a"></div><div id="bspec" class="a"></div>
     </div>
     <div id="seal" class="a"></div><div id="growK" class="a"></div>
-    <div id="brk" class="a"></div>
+    <div id="brk" class="a"></div><div id="old" class="a"></div>
     <div id="send" class="a">Post review<b id="sendK"></b></div>
-    <div id="chip" class="a"><i></i><u></u><span id="chipT">fixed</span></div>
+    <div id="more" class="a"><div id="phl" class="a">Add photos</div><div class="ph" style="left:0"></div><div class="ph" style="left:64px"></div><div class="ph" style="left:128px"><b>+</b></div><div id="nm" class="a">Show my name</div><div id="tg" class="a"><i></i></div></div>
+    <div id="chip" class="a"><span class="lk"></span><span class="ck"></span><span id="chipT">fixed</span></div>
   </div>
   <div id="dot" class="a td" data-px="off"></div>
   </div>
@@ -3104,16 +3111,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee', SOFTR = '201,200,214';
   // the review, one line per row (each fits the 336 css text width at Inter 500 20 css)
-  var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', "so I'd size down one. The", 'colour is a deep olive and', 'the zip feels solid. Would', 'buy again.'];
-  var LH = 30, H2 = 84, CX = 70, CY = 188, BX = 20, BY = 134;   // line height, 2-line box height, card and box offsets (css px)
+  var LN = ['The jacket fits well, but', 'the sleeves run a bit long,', 'so size down.', 'The colour is a deep olive', 'and the zip feels solid.', 'Would buy again.'];
+  var LH = 30, H2 = 84, CX = 70, CY = 210, BX = 20, BY = 134;   // line height, 2-line box height, card and box offsets (css px)
   var st = $('st'), V, A = {}, DUR = 20.9, TY = [], KEYS = [];
   var kf = function(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; };
 
   // the text rows (box and its x-ray copy) and the keyboard, built once
   (function(){ ['tx', 'gx'].forEach(function(id){ var h = $(id); h.innerHTML = ''; LN.forEach(function(){ var d = document.createElement('div'); d.className = 'tl'; h.appendChild(d); }); });
     var kb = $('kb'), rows = [[10, 0], [9, 17], [7, 52]], y = 8; kb.innerHTML = '';
-    rows.forEach(function(r){ for (var i = 0; i < r[0]; i++) { var k = document.createElement('i'); k.className = 'ky'; k.style.left = (14 + r[1] + i * 37.2) + 'px'; k.style.top = y + 'px'; k.style.width = '33px'; kb.appendChild(k); KEYS.push(k); } y += 24; });
-    var sp = document.createElement('i'); sp.className = 'ky'; sp.style.left = '106px'; sp.style.top = y + 'px'; sp.style.width = '188px'; kb.appendChild(sp); KEYS.push(sp); })();
+    rows.forEach(function(r){ for (var i = 0; i < r[0]; i++) { var k = document.createElement('i'); k.className = 'ky'; k.style.left = (16 + r[1] * 1.15 + i * 43) + 'px'; k.style.top = y + 'px'; k.style.width = '38px'; kb.appendChild(k); KEYS.push(k); } y += 24; });
+    var sp = document.createElement('i'); sp.className = 'ky'; sp.style.left = '122px'; sp.style.top = y + 'px'; sp.style.width = '216px'; kb.appendChild(sp); KEYS.push(sp); })();
   var QW = 'qwertyuiopasdfghjklzxcvbnm';
   function keyOf(ch){ if (ch === ' ') return KEYS.length - 1; var i = QW.indexOf(ch.toLowerCase()); return i < 0 ? 26 : i; }
 
@@ -3125,7 +3132,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.S = S;
     // ---- beats (each on a voice word) ----
     A.wrap1 = .35; A.tall = at('tall', 1, 3.6); A.hookOut = Math.min(3.6, S[1] - .4);
-    A.pushes = at('pushes', 1, S[1] + .9); A.wrap3 = A.pushes - .05; A.wrap2 = (A.wrap1 + .3 + A.wrap3) / 2;
+    A.pushes = at('pushes', 1, S[1] + .9); A.wrap3 = A.pushes - .05; A.wrap2 = 1.95;   // the second push by 2.0 s (rules-web.md rule 20: the bug twice in the first 2 s)
     A.sight = at('sight', 1, S[1] + 2.3); A.chk = Math.max(A.wrap3 + .9, A.sight - .45); A.chkUp = A.chk + .85; A.snap = A.chkUp + .3;
     A.typeEnd = Math.min(A.snap + .45, S[2] - .35);
     A.push = S[2] - .25;                                                   // the one push-in, at the turn
@@ -3134,7 +3141,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.kbOut = Math.max(A.pull + .2, S[3] - .5); A.code = A.kbOut + .35; A.sel = A.code + .45;
     A.field = at('field', 1, S[3] + 1.5); A.sizing = at('sizing', 1, A.field + .35); A.content = at('content', 1, A.sizing + .5);
     A.grow = A.content; A.fits = A.grow + .75;
-    A.type2 = S[4] + .05; A.grows2 = at('grows', 2, S[4] + .65); A.wrap5 = A.grows2 - .05; A.type2End = A.wrap5 + .95;
+    A.type2 = S[4] + .05; A.grows2 = at('grows', 2, S[4] + .65); A.wrap5 = A.grows2 - .05; A.type2End = A.wrap5 + 1.35;
     A.last = (V.words[V.words.length - 1].e - V.lead); A.tick = A.last + .25;
     A.keep = Math.min(A.type2End + .3, A.last - .5);
     // ---- the typing schedule: [t0, t1, row, from char, to char] ----
@@ -3146,7 +3153,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.push, 'lift'], [A.grow, 'resolve']] });
     // ---- captions (critic fix 9: the hook alone carries the opening; live captions from the hook's exit) ----
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= A.hookOut - .05; });
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
     PL.captions(st, cw, { y: .795, keys: [key('sight', 1, A.sight, '#f0603a'), key('fixed', 1, A.fixed, '#f0603a'), key('content', 1, A.content, MINT), key('hides', 1, A.last - .5, MINT)] });
@@ -3154,18 +3161,20 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PT.lines([$('cl1')]);
     PT.act($('cl1'), { at: A.sizing, target: $('growK'), token: $('ctn'), effect: 'into', d: Math.max(.3, A.content - A.sizing), stay: .6 });
     // ---- kit pieces: VFX draw of the grown outline (K11), lively drops (K11b) ----
+    $('seal').style.height = (H2 + 90 + 8) + 'px';   // the kit measures the pen's outline now: the grown 5-line box (a rebuild after seeks would catch the 2-line size)
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset();
       PV.drop($('code'), A.code, { from: 'bottom' });
       PV.drop($('chip'), A.fixed + .15, { from: 'top' });
-      PV.draw($('seal'), A.grow, { trace: .55, from: 'left', color: MINT, dim: .9 }); }
+      PV.draw($('seal'), A.grow, { trace: .55, from: 'left', color: MINT, sweep: false, context: [] }); }
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     [A.wrap1, A.wrap2].forEach(function(t, i){ C(t + .05, 'swish', .04, i ? 1 : -1); });
     C(A.pushes + .05, 'thud', .05, 0); C(A.chk + .1, 'tick', .03, 2); C(A.snap, 'snap', .045, -1);
-    C(A.xray + .1, 'shimmer', .05, -1); C(A.fixed + .45, 'tick', .04, 2); C(A.grows1 + .25, 'thud', .06, -2); C(A.kbOut, 'swish', .04, 1);
-    C(A.wrap5 + .05, 'swish', .04, 2); C(A.tick, 'pop', .07, 2); C(A.tick + .6, 'resolve', .08, 3);
+    C(A.xray + .1, 'shimmer', .05, -1); C(A.fixed + .45, 'tick', .04, 2); C(A.grows1 + .25, 'thud', .045, -2); C(A.kbOut, 'swish', .04, 1);
+    C(A.wrap5 + .05, 'swish', .04, 2); C(A.tick, 'pop', .05, 2); C(A.tick + .6, 'resolve', .05, 3);
     // soft key taps: one per typed word (<= 3 a second)
     TY.forEach(function(s){ var txt = LN[s[2]].slice(s[3], s[4]), n = txt.length; if (n < 1) return; for (var c = 0; c < n; c++) if (txt[c] === ' ') { var tt = s[0] + (s[1] - s[0]) * (c + 1) / n; if (tt > .2 && tt < A.content - .3) C(tt, 'tick', .025, (c % 3) - 1); } });
+    KM.bugs([A.wrap1, A.wrap2], { g: .3 });   // the fault on screen from frame 0 (rules-web.md rule 20)
     ['stack', 'cam', 'world', 'hook', 'card', 'box', 'tx', 'gw', 'gx', 'dot', 'chip', 'brk', 'code', 'seal', 'pool', 'fx', 'kb', 'send', 'prow', 'caret', 'thumb', 'old'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the typing, the x-ray and the fix act on the box'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: A.hookOut, word: 'typed' }], { dur: DUR, endCard: 1.4, draw: false });
@@ -3177,7 +3186,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('box'));
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
-    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .48;
   }
 
   // ===================== DRAWING: every element is a pure function of t =====================
@@ -3189,10 +3198,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       if (k < 1) last = s[0] + (c - s[3]) * (s[1] - s[0]) / Math.max(1, s[4] - s[3]); });
     return { n: n, last: last, row: row }; }
   // hidden lines (box scroll, in lines) and the box height (css px)
+  var gE = function(k){ return io(k) + .1 * Math.sin(Math.PI * P(k, .55, 1)); };   // eased, ~3 css overshoot per line
+  function grownAt(t){ var g = 0; for (var i = 0; i < 3; i++) g += gE(P(t, A.grow + .1 * i, A.grow + .1 * i + .5)); return g; }   // 0..3 lines back in
   function hiddenAt(t){ var h = kf(t, [[0, 0], [A.wrap1, 0], [A.wrap1 + .28, 1, out], [A.wrap2, 1], [A.wrap2 + .28, 2, out], [A.wrap3, 2], [A.wrap3 + .28, 3, out]]);
     if (t > A.chk + .15 && t < A.snap + .25) h -= io(P(t, A.chk + .15, A.chk + .6)) * (1 - out(P(t, A.snap, A.snap + .18)));   // you scroll back to check, the next letter snaps it back
-    return h * (1 - back(P(t, A.grow, A.grow + .6))); }
-  function boxH(t){ var g = back(P(t, A.grow, A.grow + .6)), g2 = back(P(t, A.wrap5, A.wrap5 + .32));
+    return t < A.grow ? h : Math.max(0, h - grownAt(t)); }
+  function boxH(t){ var g = grownAt(t) / 3, g2 = gE(P(t, A.wrap5, A.wrap5 + .38));
     var bulge = 6 * Math.max(0, Math.sin(Math.PI * P(t, A.grows1 + .1, A.grows1 + .32))) - 1.2 * spring(t, A.grows1 + .32);
     return H2 + 90 * g + 30 * g2 + bulge; }
 
@@ -3202,7 +3213,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fk = P(t, A.grow, A.grow + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.15 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in for the turn, back before the fix
-    var V0 = [1.0, 270, 400, 270, 400], VP = [1.18, 270, 372, 270, 420], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
+    var V0 = [1.0, 270, 400, 270, 400], VP = [1.12, 270, 386, 270, 344], kp = io(P(t, A.push, A.push + .7)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = 2.2 * Math.sin(t * 1.3), dy = 1.8 * Math.sin(t * 1.7 + 1);   // idle life: the page floats (never a dead frame, motion floor)
@@ -3222,13 +3233,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)'; $('thumb').style.opacity = (ov * (.6 + .4 * P(t, A.chk, A.chk + .2) * (1 - P(t, A.snap, A.snap + .3)))).toFixed(3);
     // the x-ray: the hidden lines stacked above the box (one by one), they fall back in as it grows
     var gw = $('gw'), gwH = BY - 14; gw.style.height = gwH + 'px';
-    $('gx').style.top = (gwH + 12 - hid * LH).toFixed(2) + 'px';
+    $('gx').style.top = (gwH + 12 - hid * LH - 6 * (1 - P(t, A.grow - .15, A.grow + .05))).toFixed(2) + 'px';
     var xon = P(t, A.xray - .1, A.xray + .25), xdim = .35 - .1 * P(t, A.pull, A.pull + .4);
     for (var g = 0; g < LN.length; g++) { var gk = P(t, A.xray + .12 * (2 - g), A.xray + .12 * (2 - g) + .3), e = rowsGx[g];
-      e.style.opacity = g < 3 ? (xdim * out(gk) * (1 - P(t, A.grow + .5, A.grow + .7))).toFixed(3) : '0'; e.style.transform = 'translateY(' + (6 * (1 - out(gk))).toFixed(2) + 'px)'; }
+      e.style.opacity = g < 3 ? (xdim * out(gk) * (1 - P(t, A.grow + .75, A.grow + .9))).toFixed(3) : '0'; e.style.transform = 'translateY(' + (6 * (1 - out(gk))).toFixed(2) + 'px)'; }
     gw.style.visibility = xon > 0 ? 'visible' : 'hidden';
     // the product row folds away while the x-ray needs its room (critic fix 5), and comes back after the fix
-    var fold = io(P(t, A.xray - .3, A.xray)) * (1 - io(P(t, A.fits, A.fits + .4)));
+    var fold = io(P(t, A.xray - .3, A.xray)) * (1 - io(P(t, A.fits + .3, A.fits + .75)));
     $('prow').style.opacity = (1 - fold).toFixed(3); $('prow').style.transform = 'translateY(' + (-12 * fold).toFixed(2) + 'px)';
     // the box outline: lights on "two lines tall"; the selector "textarea" traces it; the focus ring stays
     var ol = pop(t, A.tall - .1, .6), sl = pop(t, A.sel, .7);
@@ -3244,11 +3255,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // Post review and the chip ride under the box
     var by = BY + bh + 18, chip = $('chip'), fl = t >= A.fits;
     $('send').style.top = by.toFixed(2) + 'px'; chip.style.top = by.toFixed(2) + 'px';
-    $('chipT').textContent = fl ? 'fits' : 'fixed'; chip.querySelector('i').style.display = fl ? 'none' : 'inline-block'; chip.querySelector('u').style.display = fl ? 'inline-block' : 'none';
+    $('more').style.top = (by + 62).toFixed(2) + 'px';   // the rest of the page reflows down as the box grows
+    $('chipT').textContent = fl ? 'fits' : 'fixed'; chip.querySelector('.lk').style.display = fl ? 'none' : 'inline-block'; chip.querySelector('.ck').style.display = fl ? 'inline-block' : 'none';
     chip.style.left = (BX + 360 - chip.offsetWidth) + 'px'; chip.style.color = fl ? MINT : PAPER;
     chip.style.boxShadow = 'inset 0 0 0 1.5px ' + (fl ? 'rgba(' + MINTR + ',.7)' : 'rgba(' + SOFTR + ',.45)') + ',0 8px 18px rgba(2,2,10,.45)';
     var cpk = P(t, A.fixed + .15, A.fixed + .2); chip.style.visibility = cpk > 0 ? 'visible' : 'hidden';
-    var lk = spring(t, A.grows1 + .25); chip.querySelector('i').style.transform = 'rotate(' + (14 * lk).toFixed(2) + 'deg)';
+    var lk = spring(t, A.grows1 + .25); chip.querySelector('.lk').style.transform = 'rotate(' + (14 * lk).toFixed(2) + 'deg)';
     chip.style.scale = (1 + .08 * pop(t, A.fits, .35)).toFixed(3);
     var sp = pop(t, A.tick, .3); $('send').style.transform = 'scale(' + (1 - .06 * sp).toFixed(3) + ')'; $('sendK').style.display = t >= A.tick ? 'inline-block' : 'none';
     var rp = P(t, A.tick, A.tick + .7), rq = out(rp); $('send').style.boxShadow = 'inset 0 1px 0 rgba(255,201,181,.7),0 8px 16px rgba(120,30,10,.35)' + (rp > 0 && rp < 1 ? ',0 0 0 ' + (3 + 40 * rq).toFixed(1) + 'px rgba(' + MINTR + ',' + (.42 * (1 - rp)).toFixed(3) + ')' : '');
@@ -3262,7 +3274,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     else dt.style.visibility = 'hidden';
     // the keyboard: each typed letter lights its key; it slides away for the code card
     var lastK = -1, kt = -9; if (T.last > 0 && t - T.last < .14) { var rr = T.row, ch = LN[rr][Math.max(0, T.n[rr] - 1)] || ' '; lastK = keyOf(ch); kt = t - T.last; }
-    for (var k = 0; k < KEYS.length; k++) { var onk = k === lastK, a = onk ? 1 - kt / .14 : 0; KEYS[k].style.background = onk ? 'rgba(244,242,238,' + (.25 + .55 * a).toFixed(3) + ')' : (k === KEYS.length - 1 ? '#2a2c3e' : '#2e3043'); KEYS[k].style.transform = onk ? 'translateY(' + (-1.5 * a).toFixed(2) + 'px)' : ''; }
+    for (var k = 0; k < KEYS.length; k++) { var onk = k === lastK, a = onk ? 1 - kt / .14 : 0; KEYS[k].style.background = onk ? 'rgba(244,242,238,' + (.25 + .55 * a).toFixed(3) + ')' : (k === KEYS.length - 1 ? '#34364d' : '#3a3d55'); KEYS[k].style.transform = onk ? 'translateY(' + (-1.5 * a).toFixed(2) + 'px)' : ''; }
     var ko = io(P(t, A.kbOut, A.kbOut + .35)); $('kb').style.transform = 'translateY(' + (130 * ko).toFixed(1) + 'px)'; $('kb').style.opacity = (1 - ko).toFixed(3); $('kb').style.visibility = ko >= 1 ? 'hidden' : 'visible';
     // the code card types itself in; "textarea" glows while it names the box; dims after the fix (>= 4.5:1)
     $('code').style.visibility = t >= A.code - .02 ? 'visible' : 'hidden'; $('code').style.translate = '0 ' + (2 * Math.sin(t * 1.9)).toFixed(2) + 'px';
@@ -3273,8 +3285,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the hook
     var hk = io(P(t, A.hookOut, A.hookOut + .3)); $('hook').style.opacity = (1 - hk).toFixed(3); $('hook').style.transform = 'translateY(' + (-10 * hk).toFixed(1) + 'px)';
     // the keep frame's plain words (design-study 20 Dec): the fix in one line, up from the grow to the end
-    var h2 = out(P(t, A.fits, A.fits + .45)); $('head2').style.opacity = h2.toFixed(3); $('head2').style.transform = 'translateY(' + (12 * (1 - h2)).toFixed(1) + 'px)';
-    draw(t, bh, dx, dy);
+        draw(t, bh, dx, dy);
   }
   // ===================== the light layer (canvas, 2x): small mint motes as the lost lines land back in the box =====================
   function draw(t, bh, dx, dy){ var c = $('fx'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(2, 0, 0, 2, 0, 0);
