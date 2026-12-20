@@ -95,6 +95,15 @@
    "date": "2026-12-20",
    "note": "house look, client pick B on the Tech colour board 19 Dec ~12:30 IST",
    "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-photoshop-ai-off.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-21",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
   }
  ],
  "c3": [

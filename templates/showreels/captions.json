@@ -6880,6 +6880,58 @@
    "wordsPerS": 2.4
   }
  },
+ "showreel-tech-photoshop-ai-off": {
+  "channel": "tech",
+  "postOn": "2026-12-21",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Photoshop and Lightroom can now switch generative AI off. What stops, and what keeps working. 🖼️\n\nSince 16 Dec (Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1), one box in Preferences, \"Enable generative AI features\", turns off the tools that paint new pixels: Generative Fill, Generative Expand, Generative Remove. Tools that only find what's already in your photo, like Select Subject and Masking, keep working. Edits you already made stay as they are, and Illustrator and InDesign get the same switch in January.\n\nAI on or off? One word 👇\n\nSource: Adobe blog, 16 Dec 2026.",
+  "about": "Adobe added a switch (16 Dec 2026) in Photoshop 28.1 and Lightroom that turns off generative AI features (Generative Fill, Expand, Remove) while non-generative AI tools such as Select Subject and Masking keep working.",
+  "concept": "our laptop and photo editor: a brush removes a power wire and the gap is painted with new sky (a cobalt pixel grid); the painted strip lifts out (painted, not erased); a contest card wants real pixels; the Preferences switch is unticked and the generative rows grey; Select Subject traces the tram in lime; keep frame: made vs found.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "You erased it.",
+    "AI painted sky."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#photoshop",
+   "#lightroom",
+   "#generativeai",
+   "#photoediting",
+   "#technews"
+  ],
+  "keywords": [
+   "photoshop turn off generative ai",
+   "lightroom disable generative ai",
+   "photoshop 28.1 new features",
+   "enable generative ai features setting",
+   "generative fill off",
+   "select subject ai",
+   "adobe ai off switch"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "laptop",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "19 Dec design study: uses, not news"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "a laptop photo editor whose painted sky strip lifts out",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
  "showreel-c3-vending-tags": {
   "channel": "c3",
   "engine": "design",
