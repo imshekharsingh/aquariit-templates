@@ -119,3 +119,28 @@ LOCKED: 4 of 4 hold
 - OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 LOCAL DRAFT: PASS 50f22df7 voice c43171cc3238 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T03:51Z, 209 s)
+
+DRAFT 3 LAB (cloud Draft run 50578112704, DRAFT: PASS 50f22df7):
+LAB still gap: longest stretch with no new action in the picture 0.8 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
+LAB ticks: 0.34 high-band ticks a second against 8.57 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+
+## DRAFT REVIEW 3 (run 50578112704)
+Critic, independent session (built nothing in this reel), 20 Dec 2026. Evidence: full-size frames t000-t023 (1 per second, 1080x1920), sheet review/web/showreel-tech-safari-dark.fullsize-run50578112704.jpg beside the draft 2 sheet (run 50520317291), 4 fps strip 0-12 s and 10 fps strip 19-21 s of the local MP4 with the same fingerprint (50f22df7, 23.8 s), crops of the phone rim at 0 s and 22 s, pixel reads of the page, the cloud log (17 pass, 0 fail, 8 warn). I cannot hear: SOUND from the log and plan lines. Previous line: LOCAL DRAFT: PASS 50f22df7 and cloud DRAFT: PASS 50f22df7.
+CLIENT NOTES: 2 of 2 hold (draft #2): 1. "border of hero object doesn't have clean finish and is looking heavy": PASS (t000-t011, t021-t023: thin graphite rim with a 1 px light edge, no glow ring, clean at full size). 2. "hero object doesn't do much in first ~10 s": PASS with a remainder (the phone now acts on each line: settle from tilt 0.0-0.5 s, flinch and glare 2.75-3.5 s, lean in and rise 6.75-7.5 s, dip on the Try press 10.25-11.0 s; but it still sits still about 2 s at a time, 0.6-2.6 s, 3.8-5.6 s, 8.0-9.8 s, only the glint and specks moving: fix 3).
+MOTION FLOOR: still share 0.01, median move 0.40 s, 8.57 picture actions a second: met; longest still gap 0.8 s.
+DRAFT REVIEW 3 (critic, 20 Dec 2026): GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 4, CLARITY 9 = 35/50 (sheet 18 Dec; weakest SOUND, unchanged from draft 2: N14 +8.9 dB, no signature cue, masking never measured; worst picture moment 0.0-11.4 s the page is still silver, RGB 191,194,201, not white); PREMIUM animation 7, cleanliness 7, premium 7 /10; REF PATTERNS: 2 of 2 on screen (fault first 0.0 s, Try 10.3 s and 21.3 s; Safari named only at 7.6 s); LOCKED: 4 of 4 hold
+Draft 2 fixes checked: 1 hero acts: DONE in part (5 acts, holds of ~2 s remain). 2 page white: NOT DONE (t001/t005 page RGB 191-193,194-196,201-205). 3 fold doubling: DONE (19.5-20.5 s one copy of each item, status bar only from ~20.6 s); caption "Tap Try." under the phone at 21.9-23.8 s still repeats the end line: NOT DONE. 4 specks: DONE (12, softer); "Not now" still 2 px from its pill (TEXT FIT WARN from 7.75 s); "No dark version" still sits on the moon's ring 6-11 s. 5 sound: NOT DONE (N14 +8.9 dB, N5 10 %).
+STORY 8: S4 N (0.0 s the page reads silver, so "Blinding white." is weaker than the picture should make it); the rest as draft 2.
+LOOK 7: rim clean and light (client note 1 met); specks no longer read as snow; fold clean. Keeps it from 8: silver page, text fit on "Not now" and the chip on the moon (6-11 s), 13-15 s the aha is plain black slabs.
+MOTION 7: M4 now Y (flinch and glare on "blasts" 2.75-3.5 s); M7 Y (fold doubling gone). Keeps it from 8: the phone still waits about 2 s three times in 0-10 s (see fix 3); M1 borderline at full speed.
+SOUND 4: So1 N (masking not measured), So4 N (N14 +8.9 dB, rule 6.5), So6 N (no signature cue), So9 N (busy second 13.9 s not re-measured), So10 N (nobody has listened).
+CLARITY 9: C8 N (21.9-23.8 s "Tap Try." said twice on screen, end line and caption).
+FIX (4 items):
+1. 0.0-23.8 s: bring every hit to 6 dB or less over the bed (N14 now +8.9 dB), cut 13.9 s to 3 effects or fewer, add one signature cue on the end "Try" (~22.1 s), run ear.py with --words so masking is measured. -> Sound designer
+2. 0.0-11.4 s: page background is RGB 191,194,201 (silver); lift it to about #eceff6 so it is the brightest thing on screen, brighter than the hook text; re-run palette match. -> Art director
+3. 0.6-2.6 s, 3.8-5.6 s, 8.0-9.8 s: the phone sits still about 2 s each time; keep it alive between the acts (slow push-in about 2 % over 0-6 s with the glare pulse breathing, the photo pop at 2.6 s, Try breathing 1.00-1.04 from 8.0 s to the press). -> Motion designer
+4. Text: give "Not now" 12 px or more padding (from 7.75 s), move "No dark version" clear of the moon's ring (6-11 s), drop the caption "Tap Try." under the phone from 21.9 s (the end line already says it). -> Art director (layout), Motion designer (caption)
+CRITIC: NOT READY (35/50; SOUND 4 under 7; fixes 1-4)
+Critic hand-off (20 Dec 2026): draft 3 graded 35/50, NOT READY; both client notes on draft 2 met (border yes; hero acts yes, with ~2 s holds left as fix 3); 4 fixes booked (Sound designer 1; Art director 2, 4; Motion designer 3, 4).
+LOCKED: 4 of 4 hold
