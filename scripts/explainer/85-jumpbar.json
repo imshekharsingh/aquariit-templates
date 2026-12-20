@@ -1,0 +1,218 @@
+{
+ "name": "showreel-85-jumpbar",
+ "seek": "scripts/explainer/85-jumpbar.html",
+ "style": "Ref 49 in-place fix, house look web-ink-vermilion: one phone shop page with a sticky tab bar, still camera. You tap Reviews and the page jumps with the title under the bar (twice); an x-ray thins the bar to show the hidden title; you scroll back up, tap Sizes, it hides again. A code card drops under the page, 64px flies onto the bar's height chip, a mint padding band is drawn under the bar, the next tap lands Reviews just below the bar; keep frame with two teacher marks and the formula line.",
+ "dur": 17.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You tapped Reviews, and the title hid under the bar. So you scroll back up, every single time. One line fixes it: scroll padding top. Now every jump lands just below the bar. Scroll padding equals the bar's height.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 1,
+  "at": [
+   0.3,
+   3.85,
+   7.35,
+   10.45,
+   13.65
+  ],
+  "speeds": [
+   0.86,
+   0.86,
+   0.88,
+   0.86,
+   0.86
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    50,
+    196,
+    490,
+    652
+   ],
+   "subject": [
+    50,
+    196,
+    490,
+    652
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "time"
+   },
+   "after": {
+    "say": "bar"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#2c2e44",
+    "#1e2032",
+    "#191a2a",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#c9b89a",
+    "#a8977a",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   50,
+   196,
+   490,
+   652
+  ],
+  "calm_open": 1.8,
+  "textclear_ok": [
+   [
+    11.6,
+    12.4,
+    "the 64px token flies from the code card up onto the bar's height chip, over the page for ~0.5 s (PT.act flight, on purpose)"
+   ]
+  ]
+ },
+ "caption": "You tap a link on a shop page and the title lands under the sticky bar. 😤 So you scroll back up, every time.\n\nOne CSS line fixes it: html { scroll-padding-top: 64px; } Use your bar's real height. Every jump to a section now stops just below the bar.\n\nWorks in every modern browser. Source: MDN, scroll-padding-top.\n\nDoes your favourite shop do this? Yes or no 👇",
+ "keywords": [
+  "sticky header covers heading",
+  "anchor link hidden under header",
+  "scroll-padding-top",
+  "fixed header anchor offset CSS",
+  "jump link scrolls too far",
+  "CSS tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/scroll-padding-top",
+   "note": "MDN scroll-padding-top (read 20 Dec 2026 from the mdn/content source): defines offsets for the top of the optimal viewing region of the scrollport, the region used as the target region for placing things in view of the user; allows the author to exclude regions of the scrollport that are obscured by other content (such as fixed-positioned toolbars or sidebars)"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/scroll-padding-top.json",
+   "note": "browser-compat-data (read 20 Dec 2026): Chrome 69, Firefox 68, Safari 14.1 (iOS mirror), Edge, Samsung Internet mirror; standard track, not experimental"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 17.51,
+  "beats": [
+   [
+    0,
+    3.391197674418604,
+    "you tap Reviews, the page jumps and the title lands under the sticky bar"
+   ],
+   [
+    3.391197674418604,
+    7.1,
+    "you scroll back up, tap Sizes, it hides again"
+   ],
+   [
+    7.1,
+    17.51,
+    "one line: 64px goes into the bar, the padding is drawn, the next jump lands below the bar"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.427860465116279
+   ],
+   [
+    4.427860465116279,
+    7
+   ],
+   [
+    7,
+    10.325453488372093
+   ],
+   [
+    10.325453488372093,
+    17.51,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    0.6,
+    "the page jumps to Reviews; the title lands under the bar (a quick re-tap lands the same at 1.5 s)"
+   ],
+   [
+    4.527860465116278,
+    5.027860465116278,
+    "you scroll back up (then Sizes hides the same way)"
+   ],
+   [
+    9.049081395348836,
+    9.599081395348836,
+    "the padding zone is drawn under the bar"
+   ],
+   [
+    10.425453488372092,
+    11.025453488372092,
+    "you tap Reviews; it lands just below the bar"
+   ]
+  ]
+ }
+}
