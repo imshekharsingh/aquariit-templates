@@ -101,3 +101,5 @@ PREFLIGHT-ALL: PASS 5f63d70a (showreel-85-jumpbar, 69 s)
 ## DRAFT #3 (cloud Draft run 50620570248, DRAFT: PASS 5f63d70a = the scene the bar reviewer held; full-size noted send; not shown in the app: release check)
 CURRENT DRAFT: #3
 - OWNER CHAT CALL 2026-12-20: studio decides (posting plan; trial experiment 2, client posts it as a Trial at 20:00 Mon 21)
+- CRITIC: READY (draft #3) (reviewer: craft-review thread, 2026-12-20; cloud frames match the held local-fix4)
+CLIENT NOTES: 0 of 0 hold (draft #3)
