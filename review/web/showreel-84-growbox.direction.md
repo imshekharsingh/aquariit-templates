@@ -1,0 +1,22 @@
+# Direction card: showreel-84-growbox
+GO: day-ahead build 2026-12-20 11:00 IST (routine "Web reel build, a day ahead (11:00)"; Mon 21 Dec web slot was empty); house look web-ink-vermilion (core 9: no look wait)
+Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
+"N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
+
+1. Hook: frame 0 finished and mid-fault: a phone review page, the warm paper text box two lines tall, the second line mid-type with the vermilion caret, a key lit on the keyboard; at 0.35 s the top line slides out of sight; hook "You typed. Your words slid away." (38 css, "slid away." in vermilion text) on at 0.0. | Why: the broken result in frame 0, named in the viewer's own words (core 2)
+2. Pacing curve: typing with a push-out every ~2.6 s 0-5.6 s, GRASP 1 the box outline lights on "two lines tall" 3.4-4.4 s, the shove on "pushes" + you scroll back to check and it snaps back 5.6-8.1 s, breath, push-in + x-ray ghosts 8.5-9.4 s, GRASP 2 bracket + "fixed" chip 9.4-10.6 s, bulge and snap back on "never grows", camera back + keyboard out + code card up 11.5-14.9 s, content -> grow and lines fall back 14.9-15.6 s, GRASP 3 the whole review 15.6-16.5 s, live grow on "grows", keep frame to the end. | Why: fast, slow, fast; slowest beat on the fix (core 5)
+3. Camera: still at 1.0; one push-in to 1.12 on the box for the turn (8.5-9.2 s), back at 11.6 s. | Why: one hero spot, one move that carries the eye to the cause (core 6)
+4. Light and mood: house look web-ink-vermilion: ink ground with its own lifted pool, tinted neutral page card, warm paper box (the hero, kit form light), vermilion only on caret, focus ring and Post review, mint only on the content token, the drawn outline, the bracket "fits" and the tick. | Why: one hero hue, signal only for the fix (colour study C1-C7)
+5. Type motion: hook static from frame 0, gone by 3.6 s; caption pill word by word at y 79.5 %, keys vermilion (sight, fixed) and mint (content, hides); the review types itself letter by letter; code types line by line in its card; chips "fixed" (drops in) flips to "fits". | Why: key words land on their hits
+6. Transitions: lines slide up inside the box; the x-ray ghosts rise above the box; push-in and back; the keyboard slides away and the code card rises in its slot; content flies into the box's edge, the light pen draws the new outline and the box grows with the lines falling back in; the page below reflows down. | Why: every change grows out of the last owner, no cuts or fades
+7. Sound moments: soft key taps once per word, swish on each push-out, thud on "pushes", tick + snap on the check-back, shimmer on the x-ray, tick as the lock lands, thud on the bulge, swish as the keyboard leaves, kit tick + pop on the token, swish on the live grow, pop on Post review's tick, resolve in the end hold; score tense -> lift (turn) -> resolve (grow). | Why: hits on picture events (core 11)
+8. Rewatch moment: the three hidden lines falling back into the growing box one by one (~15.0-15.6 s). | Why: satisfying, the fix seen working
+9. Payoff: "Now the box grows with you, and nothing hides." the box grows one more line live, the whole review readable, bracket "fits", a mint tick on Post review. | Why: the hidden words from the hook are all back
+
+Kit PL: card (no: the page is its own hero card), ground (PL.ground under the page), type scale (hook 38 css), word captions (PL.captions y .795); not arrival ring: the code card and chip drop with PV.drop
+Kit SC: none: one page and its text box; no recipe fits typing better than the hand-timed rows
+Kit PB: open @0 (typed); no planner beats: every move is hand-timed on the voice
+Kit cast: style glide; hold 9.4-10.6: bracket + lock chip + ghosts drift; hold 15.6-16.5: grown box + chip flip + code dims; text fit: each review row fits 336 css
+Ref patterns: RS-48-5 the code card rises out of the keyboard's slot @11.9; RS-48-4 a tick lands on Post review @19.2; design-study 20 Dec "Keep frame" from ~17.9 s
+Pack: none: report-only until 21 Dec; the house look and core carry the reel
+STILLS CHECK: APPROVED (day-ahead web build thread, 20 Dec): stills on the real voice opened 0.5-19.5 s; hook clear, rows inside the box, x-ray ghosts above the box with the product row folded away, chip and bracket inside the card, code on three lines, the grown box shows the whole review; house look web-ink-vermilion
