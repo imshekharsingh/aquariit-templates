@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>You typed sam. It wrote Sam.</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 83 (20 Dec 2026, TRIAL experiment 1 = length 12-14 s; storyboard review/web/showreel-83-email.storyboard.md): "You typed sam. It wrote Sam."
    A sign-up page on a phone: the email box is a plain text box, so the phone capitalises the first letter (Chrome and Safari default to sentences)
@@ -12,43 +12,45 @@
    (MDN input type=email, inputmode, autocapitalize). House look web-ink-vermilion. Still camera, one hero spot: the email box; the keyboard acts on it. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
-#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif;background:linear-gradient(180deg,#191a2e 0%,#10111d 50%,#08080f 100%)}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#191a2e 0%,#10111d 50%,#08080f 100%)}
 .a{position:absolute}
 #hero{left:250px;top:355px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:20px;top:220px;width:500px;height:300px;border-radius:50%;pointer-events:none}
-#hook{left:0;top:127px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook{left:0;top:127px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:36px;line-height:42px;letter-spacing:-.035em;white-space:nowrap;z-index:20}
 #hook b{color:#f0603a;font-weight:800}
 /* the page: a phone viewport card */
-#card{left:60px;top:218px;width:420px;height:262px;border-radius:32px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
+#card{left:60px;top:218px;width:420px;height:262px;border-radius:28px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
 #cshad{left:90px;top:466px;width:360px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
-#bar{left:0;top:0;width:420px;height:50px;background:linear-gradient(180deg,#20212f,#1c1d2a);border-bottom:1px solid rgba(244,242,238,.07);z-index:4}
-#addr{left:90px;top:10px;width:240px;height:30px;border-radius:15px;background:rgba(8,8,15,.45);color:#c9c8d6;font-size:18px;font-weight:600;line-height:30px;text-align:center}
-#addr i{display:inline-block;width:8px;height:8px;border-radius:4px;background:#8a8aa0;margin-right:8px;vertical-align:1px}
-#title{left:30px;top:64px;font-size:22px;font-weight:700;color:#f4f2ee;white-space:nowrap}
-#lab{left:30px;top:100px;font-size:18px;font-weight:600;color:#8a8aa0}
-#field{left:30px;top:126px;width:360px;height:62px;border-radius:16px;background:linear-gradient(180deg,#c3beb5,#b6b1a7);
-  box-shadow:inset 0 1.5px 0 #e9e7e2,inset 0 -2px 4px rgba(16,17,29,.10),0 14px 26px rgba(2,2,10,.5),0 3px 6px rgba(2,2,10,.35)}
-#ft{left:20px;top:0;height:62px;font-size:28px;font-weight:600;line-height:62px;color:#1a1b28;white-space:pre;letter-spacing:.01em}
-#ft .cap{color:#c8401f;display:inline-block;position:relative}
+#bar{left:0;top:0;width:420px;height:46px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));z-index:4}
+#addr{left:90px;top:12px;width:240px;height:28px;color:#9a9ab0;font-size:18px;font-weight:500;line-height:28px;text-align:center;letter-spacing:.005em}
+#addr i{display:inline-block;width:9px;height:7px;border-radius:2px;background:#8a8aa0;margin-right:8px;vertical-align:1px;position:relative}#addr i:before{content:'';position:absolute;left:1.5px;top:-5px;width:4px;height:5px;border:1.5px solid #8a8aa0;border-bottom:0;border-radius:4px 4px 0 0}
+#title{left:30px;top:56px;font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:28px;color:#f4f2ee;white-space:nowrap}
+#lab{left:30px;top:94px;font-size:18px;font-weight:500;line-height:22px;color:#8a8aa0}
+#field{left:30px;top:126px;width:360px;height:58px;border-radius:14px;background:linear-gradient(180deg,#121320,#161727);
+  box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.16),inset 0 2px 6px rgba(2,2,10,.5),0 1px 0 rgba(255,255,255,.05)}
+#fic{left:16px;top:19px;width:22px;height:20px}
+#fph{left:52px;top:0;height:58px;font-size:22px;font-weight:400;line-height:58px;color:#5d5e74;white-space:nowrap}
+#ft{left:52px;top:0;height:58px;font-size:26px;font-weight:500;line-height:58px;color:#f4f2ee;white-space:pre;letter-spacing:-.005em}
+#ft .cap{color:#f0603a;display:inline-block;position:relative}
 #ft .low{display:inline-block;position:relative}
-#caret{left:20px;top:15px;width:3px;height:32px;border-radius:2px;background:#f0603a}
-#uS{left:0;top:48px;width:20px;height:4px;border-radius:2px;background:#f0603a}
-#fspec{left:0;top:0;width:360px;height:62px;border-radius:16px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%;mix-blend-mode:soft-light}
-#seal{left:24px;top:120px;width:372px;height:74px;border-radius:20px;box-shadow:inset 0 0 0 3px #5fd3a0,0 0 18px rgba(95,211,160,.45);pointer-events:none}
-#go{left:90px;top:202px;width:240px;height:44px;border-radius:22px;font-size:20px;font-weight:700;line-height:44px;text-align:center;color:#0b3a2c;background:#5fd3a0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px rgba(2,2,10,.4)}
+#caret{left:52px;top:15px;width:2.5px;height:28px;border-radius:2px;background:#f0603a}
+#uS{left:52px;top:45px;width:20px;height:3px;border-radius:2px;background:#f0603a}
+#fspec{left:0;top:0;width:360px;height:58px;border-radius:14px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 54%);background-size:260% 100%}
+#seal{left:30px;top:126px;width:360px;height:58px;border-radius:14px;box-shadow:inset 0 0 0 3px #5fd3a0,0 0 18px rgba(95,211,160,.45);pointer-events:none}
+#go{left:30px;top:198px;width:360px;height:46px;border-radius:14px;font-size:19px;font-weight:600;letter-spacing:-.005em;line-height:46px;text-align:center;color:#0b3a2c;background:#5fd3a0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px rgba(2,2,10,.4)}
 #goOff{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(180deg,#5a2a20,#47211a);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.38);pointer-events:none}
 #goT{position:relative}
 /* the keyboard (drawn, iPhone-like layout; no brand) */
 #kb{left:42px;top:516px;width:450px;height:228px;border-radius:24px;background:linear-gradient(180deg,#1a1b28,#141524);
   box-shadow:inset 0 1px 0 rgba(244,242,238,.08),0 0 0 1px rgba(244,242,238,.05),0 24px 44px rgba(2,2,10,.55)}
 .ly{position:absolute;left:0;top:0;width:450px;height:228px}
-.k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:600;line-height:46px;text-align:center;
+.k{position:absolute;height:46px;border-radius:10px;background:#262839;color:#f4f2ee;font-size:22px;font-weight:500;line-height:46px;text-align:center;
   box-shadow:inset 0 1px 0 rgba(244,242,238,.10),0 2px 0 rgba(2,2,10,.55)}
 .k.f{background:#1c1d2a;color:#c9c8d6;font-size:19px}
 .k svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
 #kAt,#kDot{background:#262839;color:#5fd3a0;font-size:24px}
-#kpop{z-index:6;width:54px;height:60px;border-radius:12px;background:#4c468c;color:#ffffff;font-size:28px;font-weight:700;line-height:52px;text-align:center;box-shadow:0 10px 18px rgba(2,2,10,.5)}
+#kpop{z-index:6;width:54px;height:60px;border-radius:12px;background:#4c468c;color:#ffffff;font-size:28px;font-weight:600;line-height:52px;text-align:center;box-shadow:0 10px 18px rgba(2,2,10,.5)}
 #sweep{left:0;top:0;width:90px;height:228px;background:linear-gradient(90deg,rgba(255,201,181,0),rgba(255,201,181,.14),rgba(255,201,181,0));pointer-events:none;opacity:0}
 /* the finger (no drawn hand) */
 .td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
@@ -57,9 +59,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #code{z-index:12;left:42px;top:150px;width:456px;height:54px;border-radius:20px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.30),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #csw{position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(100deg,rgba(255,201,181,0),rgba(255,201,181,.16),rgba(255,201,181,0));opacity:0;pointer-events:none}
-#c0{left:0;top:0;width:456px;text-align:center;font-family:'DM Mono',monospace;font-size:22px;line-height:54px;color:#d9d8e3;white-space:pre}
+#c0{left:0;top:0;width:456px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;line-height:54px;color:#d9d8e3;white-space:pre}
 .se{color:#ffc9b5}.pr{color:#c9c8d6}.mt{color:#5fd3a0}
-#endt{z-index:21;left:0;top:126px;width:540px;text-align:center;font-size:25px;font-family:'DM Mono',monospace;font-weight:500;line-height:32px;color:#f4f2ee;white-space:nowrap;opacity:0}
+#endt{z-index:21;left:0;top:126px;width:540px;text-align:center;font-size:24px;font-family:'JetBrains Mono',monospace;font-weight:500;line-height:32px;color:#f4f2ee;white-space:nowrap;opacity:0}
 #endt b{color:#5fd3a0;font-weight:500}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
@@ -74,10 +76,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
   <div id="card" class="a">
-    <div id="bar" class="a"><div id="addr" class="a"><i></i>join.club</div></div>
+    <div id="addr" class="a"><i></i>join.club</div>
     <div id="title" class="a">Create account</div>
     <div id="lab" class="a">Email</div>
-    <div id="field" class="a" data-hero="1"><div id="ft" class="a"></div><div id="caret" class="a"></div><div id="uS" class="a"></div><div id="fspec" class="a"></div><div id="fieldK" class="a" style="left:300px;top:22px;width:16px;height:16px"></div></div>
+    <div id="field" class="a" data-hero="1"><svg id="fic" class="a" viewBox="0 0 22 20"><rect x="1.5" y="2.5" width="19" height="15" rx="3.5" fill="none" stroke="#8a8aa0" stroke-width="1.6"/><path d="M3 5 L11 11 L19 5" fill="none" stroke="#8a8aa0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="fph" class="a">you@example.com</div><div id="ft" class="a"></div><div id="caret" class="a"></div><div id="uS" class="a"></div><div id="fspec" class="a"></div><div id="fieldK" class="a" style="left:300px;top:22px;width:16px;height:16px"></div></div>
     <div id="seal" class="a"></div>
     <div id="go" class="a"><i id="goOff"></i><span id="goT">Sign up</span></div>
   </div>
@@ -3037,7 +3039,7 @@ if (typeof PL !== 'undefined') PL.install();
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK); PB.install(); PL.install();
-    PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER });
+    PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER, font: "'Inter',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" });
     keyboard();
     var S = [.3, at('and', 1, 3.55), at('one', 1, 6.6), at('now', 1, 9.0)]; A.S = S;
     // ---- beats (storyboard v1; each on a voice word) ----
@@ -3076,6 +3078,7 @@ if (typeof PL !== 'undefined') PL.install();
     C(.14, 'tick', .04, 1); C(.85, 'tick', .035, -1); C(1.15, 'tick', .035, -1); C(A.tS, 'snap', .06, -1); C(A.cap1 + .05, 'thud', .05, -2);
     C(A.t123, 'swish', .05, 1); C(A.tAt, 'tick', .05, 2); C(A.tAbc, 'swish', .04, -1);
     C(A.code, 'whoosh', .05, 1); C(A.morph + .1, 'shimmer', .05, 2); C(A.ts, 'tick', .04, 1); C(A.at2 - .05, 'pop', .06, 2); C(A.go, 'pop', .07, 2); C(A.go + .6, 'resolve', .08, 3);
+    [.42, A.tS + .32, A.tS + .56, A.ts + .25, A.ts + .5].forEach(function(x, i){ C(x - .05, 'tick', .03, i % 2 ? 1 : 0); });   // every letter tap clicks
     ['stack', 'cam', 'world', 'hook', 'card', 'field', 'kb', 'lyA', 'lyN', 'kpop', 'dot', 'tr0', 'tr1', 'tr2', 'code', 'seal', 'pool', 'fx', 'ov', 'go', 'sweep'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the keyboard and the fix act on the email box'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     KM.declare(1.15, 1.5, 'the shift key lights by itself: the phone capitalises an empty text box');
@@ -3118,7 +3121,7 @@ if (typeof PL !== 'undefined') PL.install();
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: wide; it pushes in on the keyboard for the hunt, back wide for the fix, then in on the box for the payoff
     var CV = [[0, 1, 270, 480, 270, 480], [S[1] - .1, 1, 270, 480, 270, 480], [S[1] + .6, 1, 270, 630, 270, 600], [S[2] + .05, 1, 270, 630, 270, 600], [S[2] + .55, 1, 270, 480, 270, 480],
-      [A.land + .9, 1, 270, 480, 270, 480], [A.land + 1.5, 1, 270, 480, 270, 462]], cv = CV[0].slice(1);
+      [A.land - .2, 1, 270, 480, 270, 480], [A.land + .3, 1.035, 270, 385, 265, 382], [A.land + .55, 1.035, 270, 385, 265, 382], [A.land + 1.0, 1, 270, 480, 270, 480], [A.land + 1.5, 1, 270, 480, 270, 462]], cv = CV[0].slice(1);
     for (var ci = 0; ci < CV.length - 1; ci++) if (t >= CV[ci][0]) { var ck0 = io(P(t, CV[ci][0], CV[ci + 1][0])); cv = CV[ci].slice(1).map(function(v, j){ return mix(v, CV[ci + 1][j + 1], ck0); }); }
     if (t >= CV[CV.length - 1][0]) cv = CV[CV.length - 1].slice(1);
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
@@ -3132,21 +3135,22 @@ if (typeof PL !== 'undefined') PL.install();
     if (ft.__h !== html) { ft.innerHTML = html; ft.__h = html; }
     var sp0 = ft.firstChild, cpk = pop(t, A.cap1 - .05, .45) + .6 * pop(t, A.tS, .3);
     if (sp0 && sp0.className === 'cap') sp0.style.transform = 'translateY(' + (-6 * cpk).toFixed(2) + 'px) scale(' + (1 + .22 * cpk).toFixed(3) + ')';
-    var caretX = 20 + (tx.length ? ft.scrollWidth : 0);
+    var caretX = 52 + (tx.length ? ft.scrollWidth : 0); $('fph').style.opacity = tx.length ? 0 : 1;
     $('caret').style.left = caretX.toFixed(1) + 'px'; $('caret').style.opacity = (Math.cos(t * Math.PI * 2.2) > -.3 || TAPS.some(function(tp){ return t - tp.t > 0 && t - tp.t < .35; }) ? 1 : 0).toFixed(0);
     $('caret').style.background = t >= A.land ? MINT : '#f0603a';
     // the underline under the first letter: vermilion on the capital, mint on the small s after the fix
     var w0 = sp0 ? sp0.offsetWidth : 0, ua = 0, ucol = '#f0603a';
     if (sp0 && sp0.className === 'cap' && t >= A.cap1 - .05 && t < S[1] + .2) ua = P(t, A.cap1 - .05, A.cap1 + .15) * (1 - P(t, S[1], S[1] + .2));
     if (sp0 && t >= A.cap2 - .05 && t >= A.ts) { ua = P(t, A.cap2 - .05, A.cap2 + .15); ucol = MINT; }
-    $('uS').style.left = '20px'; $('uS').style.width = (w0 * Math.min(1, ua * 1.4)).toFixed(1) + 'px'; $('uS').style.opacity = ua > 0 ? 1 : 0; $('uS').style.background = ucol;
+    $('uS').style.left = '52px'; $('uS').style.width = (w0 * Math.min(1, ua * 1.4)).toFixed(1) + 'px'; $('uS').style.opacity = ua > 0 ? 1 : 0; $('uS').style.background = ucol;
     var fsp = t < A.go + .7 ? P(t, A.land + .1, A.land + .8) : P(t, A.go + .75, A.go + 1.3); $('fspec').style.backgroundPosition = (100 - 100 * fsp).toFixed(1) + '% 0';
     var sd = P(t, A.land + .7, A.land + 1.2); $('seal').style.boxShadow = 'inset 0 0 0 3px rgba(' + MINTR + ',' + (1 - .55 * sd).toFixed(3) + '),0 0 18px rgba(' + MINTR + ',' + (.45 * (1 - .7 * sd)).toFixed(3) + ')';
     // the keyboard: layer flip (letters <-> numbers), key presses and the pop-up bubble
     var kN = io(P(t, A.t123, A.t123 + .24)) * (1 - io(P(t, A.tAbc, A.tAbc + .24)));
-    $('lyA').style.opacity = (1 - kN).toFixed(3); $('lyA').style.transform = 'translateY(' + (10 * kN).toFixed(1) + 'px)';
-    $('lyN').style.opacity = kN.toFixed(3); $('lyN').style.transform = 'translateY(' + (-10 * (1 - kN)).toFixed(1) + 'px)'; $('lyN').style.visibility = kN > .01 ? 'visible' : 'hidden';
+    $('lyA').style.opacity = (1 - kN).toFixed(3); $('lyA').style.transform = 'translateY(' + (22 * kN).toFixed(1) + 'px) scale(' + (1 - .04 * kN).toFixed(3) + ')';
+    $('lyN').style.opacity = kN.toFixed(3); $('lyN').style.transform = 'translateY(' + (-22 * (1 - kN)).toFixed(1) + 'px) scale(' + (1 - .04 * (1 - kN)).toFixed(3) + ')'; $('lyN').style.visibility = kN > .01 ? 'visible' : 'hidden';
     Object.keys(KEYS).forEach(function(id){ var k = KEYS[id], pr = 0; TAPS.forEach(function(tp){ if (tp.k === id && tp.op !== 'hover') pr = Math.max(pr, pop(t, tp.t - .04, .2)); });
+      if (!/^(A:sh|N:@)$/.test(id) && !/^(kSh|kAt|kDot)$/.test(k.el.id || '')) k.el.style.transform = pr > .01 ? 'translateY(' + (2.5 * pr).toFixed(2) + 'px) scale(' + (1 - .07 * pr).toFixed(3) + ')' : '';
       k.el.style.background = pr > .01 ? 'rgba(' + Math.round(mix(38, 76, pr)) + ',' + Math.round(mix(40, 70, pr)) + ',' + Math.round(mix(57, 140, pr)) + ',1)' : ''; });
     // shift: lights by itself on an empty text box (the phone capitalises), off after the S; never after the fix
     var shL = t >= A.shOn && t < A.tS + .05 ? P(t, A.shOn, A.shOn + .12) : 0, shP = pop(t, A.shOn, .35);
@@ -3171,7 +3175,7 @@ if (typeof PL !== 'undefined') PL.install();
     else kpE.style.visibility = 'hidden';
     // the arc: shift's capital travels into the box (vermilion)
     var ag = P(t, A.tS - .05, A.tS + .1) * (1 - P(t, A.cap1 + .35, A.cap1 + .6)), arc = $('arc');
-    if (ag > .01) { var a0 = kc('A:sh'), b0 = { x: FX0 + 30 + dx, y: FY0 + 52 + dy };
+    if (ag > .01) { var a0 = kc('A:sh'), b0 = { x: FX0 + 60 + dx, y: FY0 + 46 + dy };
       arc.setAttribute('d', 'M' + a0.x.toFixed(1) + ' ' + (a0.y - 16).toFixed(1) + ' Q ' + ((a0.x + b0.x) / 2 - 30).toFixed(1) + ' ' + ((a0.y + b0.y) / 2).toFixed(1) + ' ' + b0.x.toFixed(1) + ' ' + b0.y.toFixed(1));
       arc.style.opacity = (.85 * ag).toFixed(3); arc.setAttribute('stroke-dashoffset', (-t * 30).toFixed(1)); } else arc.style.opacity = 0;
     // Sign up: dim until the box is an email box with sam@ in it, then the press and a mint ripple
