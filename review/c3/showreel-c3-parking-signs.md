@@ -42,7 +42,7 @@ CLIENT NOTES: 0 of 0 hold (draft #2; the motion note came in chat 19 Dec 22:45 I
 10. Facts: PASS: NPR and LAist (read 19 Dec 2026)
 11. Post data: PASS: captions.json showreel-c3-parking-signs, channel c3, postOn 2026-12-20 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: TODO
+13. After the render: PASS: render #2 (run 50576682995, 21.9 s, 1080x1920, parts=3, local draft PASS a1fa8dbd voice dfce4ca32c75, client Good on draft #2 20 Dec 00:24 IST): SOUND GATE ok -14.0 LUFS, true peak -2.7 dBTP; SOUND DETAIL 16 element sounds, median -17.9 dB vs voice; OQA PACE PASS (pauses 1.04, 1.10, 1.20, 0.78, 0.78); OUTPUT QA: PASS; keywords parking sign design, confusing parking signs, parking ticket, parking sign grid, street sign design, everyday design hidden detail in captions.json. Render #1 (run 50573171519) failed OQA PACE only (pauses 1.22 / 1.36 s): voice.at 6.35 / 9.35.
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.1, 0 declared transitions); one street, the hero changes in place on the pole
