@@ -52,6 +52,15 @@
       "install": "PU.install()",
       "since": "2026-12-20",
       "note": "type scale, real inputs, form-width buttons, thin device edges, one left edge, 8 px rhythm, and the audit of every fault fixed once (design/fixed-faults.md); node scripts/qa/ui-clean.mjs <scene> must print UI CLEAN: PASS; scenes listed under before keep theirs, but every reel posting from 22 Dec passes UI CLEAN in draft-local"
+    },
+    {
+      "id": "K14",
+      "name": "real parts",
+      "file": "scripts/kit/parts.js",
+      "block": "/*parts:begin*/",
+      "install": "PP.install()",
+      "since": "2026-12-21",
+      "note": "PP.keyboard (labelled keys), PP.status (status bar + home indicator), PP.fault (designed fault: shake, ring, label pill; never glitch slices or ghost copies), PP.pin (a pill inside its card); ui-clean FRAME codes GHOST / OVERLAP / FAINT fail what these replace (design/fixed-faults.md F19-F21)"
     }
   ],
   "before": {
@@ -136,6 +145,29 @@
       "c3-parking-signs.html",
       "tech-airplane-lock.html",
       "tech-azure-outage.html",
+      "tech-safari-dark.html",
+      "tech-siri-limit.html",
+      "tech-skydive-mac.html",
+      "tech-usb-cable.html"
+    ],
+    "K14": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "81-pullrefresh.html",
+      "82-signpad.html",
+      "83-email.html",
+      "84-growbox.html",
+      "c3-fuel-arrow.html",
+      "c3-glass-door.html",
+      "c3-lift-buttons.html",
+      "c3-parking-signs.html",
+      "c3-vending-tags.html",
+      "tech-airplane-lock.html",
+      "tech-azure-outage.html",
+      "tech-photoshop-ai-off.html",
       "tech-safari-dark.html",
       "tech-siri-limit.html",
       "tech-skydive-mac.html",

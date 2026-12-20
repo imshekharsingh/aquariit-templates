@@ -4566,3 +4566,8 @@ Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LU
 
 ## 20 Dec 2026 ~16:00 IST: BAR gate (client: "You become poor at everything soon as I ask you to do any decision making")
 - design/bar-reels.json (bar reels per channel: web 82-signpad, Tech skydive-mac provisional, Turns Out parking-signs, + Ref 49; stills review/bar/), scripts/qa/bar-gate.mjs (side sheet + BAR line parser), design/bar-gate.md. From posts on 21 Dec: review-gate (render), check 5e (unhidden) and draft-grade (40+) need "BAR: HOLDS ... picture/hierarchy/finish/start/end Y" from a reviewer who did not build the reel. Exempt: c3-vending-tags (already unhidden). Test scripts/qa/bar-gate-test.mjs. Starter sheet for 84: review/web/showreel-84-growbox.bar.jpg (draft #2: below the bar on picture, hierarchy, finish).
+
+## 20 Dec 2026 ~16:45 IST: kit reaches the bar by default (craft review thread)
+- Client 15:27 IST: "whether I look at it or not, kit should advance to provide that constant experience". BAR reviews of the Mon 21 reels: c3-vending-tags BELOW (finish: doubled B2, off-row tag, stray marks, empty panels), tech-photoshop-ai-off BELOW (drawn photo, unreadable 0.5 s, source pill on a text line, weak end, HEAVY); lines + gaps in their review files, builders told.
+- New K14 scripts/kit/parts.js (PP.keyboard / status / fault / pin), required for new scenes; FRAME codes GHOST / OVERLAP / FAINT in ui-clean (scripts/qa/frame-probe.js); web starter copies the bar reel 82-signpad (--gold46 for the old gold); fixed-faults F19-F22; test scripts/qa/parts-kit-test.mjs.
+- Note for builds already on a branch: a scene created after 20 Dec that lacks /*parts:begin*/ fails npm run check 5c; add the block + PP.install() line from the starter and run kit-inline.
