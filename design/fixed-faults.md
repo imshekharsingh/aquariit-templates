@@ -49,11 +49,19 @@ everything matters ... you are handling my whole design studio ... I do not real
 | F16 | a side control is the hottest shape for most of the reel (84: a full-width vermilion "Post review" while the hero was the text box) | client 20 Dec 15:06 IST ("way below the level"), craft review; K12 itself made buttons accent-filled by default | LOUD (pu-btn is quiet by default since 20 Dec; .pu-btn.primary only for the subject) |
 | F17 | rows of the hero card half-hidden under the keyboard / code card, or sliced by the card edge (84 "Show my name", "Add photos") | same | COVERED, CUT |
 | F18 | a placeholder object: a keyboard of blank keys | same (84; 83 had a real keyboard) | BLANK |
+| F19 | the same text drawn twice on itself: a ghost copy of the typed line (84 "The jacket fit"), a doubled tag glyph (Turns Out vending "B2" at the end frame) | BAR reviews 20 Dec (84, c3-vending-tags) | FRAME GHOST (scripts/qa/frame-probe.js in ui-clean, 2+ samples). Kit default: PP.fault (shake, ring, label pill) shows a fault; one element per word |
+| F20 | text on text: a pill or line drawn over another line (Tech photoshop "Source: Adobe" pill over "AI that finds", hung off its card) | BAR review 20 Dec (tech-photoshop-ai-off) | FRAME OVERLAP (2+ samples). Kit default: PP.pin(pill, card, { corner }) |
+| F21 | hero text held half-faded (84 rows at 30 %): reads as a glitch, not as "dimmed" | client 20 Dec 15:06 IST ("ghost/half-cut text"), BAR review | FRAME FAINT (opacity .12-.45 inside the biggest object, 30 % of samples) |
+| F22 | new web reels started from the 25 Nov gold (46-tabwiggle, below today's posts, fails UI CLEAN) or from a copy of the last reel | craft review 20 Dec, client 15:27 IST ("kit should advance to provide that constant experience") | scripts/starter.mjs web copies the BAR reel 82-signpad (frame, card size, code-card ending, keep frame) with Inter hero UI and every kit block; config _starter.bar. Keyboard / status bar / fault / pill are kit parts (K14, required for new scenes: npm run check 5c) |
+| F23 | the loud side button came back by another road: data-hero on the whole page and the vermilion fill on a sibling layer, so PU LOUD saw nothing (85-jumpbar "Add to bag" for the whole reel) | BAR review 20 Dec (85-jumpbar trial) | FRAME HERO-WIDE (data-hero over 50 % of the frame) and FRAME HOT (a saturated fill outside the hero, 1.2-20 % of the frame, on 30 % of samples) |
 
 Why 84 passed (20 Dec): it used the K12 type kit correctly, so UI CLEAN passed, but UI CLEAN only judged type and boxes; the critic gave LOOK 7 and
 READY at 35/50. A clean font does not make a premium frame: what the client saw was a small all-text hero, a loud side button, glitch-like ghost
 text, a blank keyboard and cut rows. F16-F18 now fail it; ghost text outside the hero and "small all-text hero" stay with the critic (grade sheet L1,
 L7) until they can be measured.
+
+FRAME codes (21 Dec) were calibrated on the bar reels (82-signpad, c3-parking-signs, tech-skydive-mac: none fire) and the reels below the bar
+(each fires on the fault its reviewer named); scripts/qa/parts-kit-test.mjs tests them and the parts kit.
 
 Tests: scripts/qa/ui-kit-test.mjs (in npm run check) builds a BEFORE page with F1-F13 and an AFTER page from the kit: every code must fire on the
 first and none on the second. Baseline 20 Dec (ui-clean on the latest scenes): 82-signpad FAIL (F1, F2, F6), 83-email FAIL (F1, F3, F6, F7, F9),
