@@ -13,6 +13,10 @@ FACTS: CONFIRMED (read 20 Dec 2026 via WebFetch) Nielsen Norman Group, Aurora Ha
 DO NOT SAY: that any maker's machine is laid out this way; statistics; real brand names.
 SCOUT: DONE 20 Dec
 
+## CLIENT
+CURRENT DRAFT: #1 (cloud Draft run 50589902230, 20 Dec ~12:00 IST, 3ecefbad)
+CLIENT NOTES: 0 of 0 hold (draft #1)
+
 ## SCRIPT
 SCRIPT: You pressed B2. / The wrong snack dropped. / That tag sits closer to the cans below. / Turns out, your eye pairs a label with whatever's closest. / So the tag moves up, right under its snack. / Now B2 means one thing. / If you have to guess, the label's wrong.
 SCRIPT: TIMED 20 Dec 2026 47 words, 20.6 s, 2.28 w/s (voice-only run 50587796309, speed .85: lines 2.14 / 2.58 / 2.99 / 2.70 / 3.43 / 2.60 / 3.30 w/s; draft-size PACE pauses 1.28 before "Turns out" and "Now" -> voice.at 0.2 / 1.55 / 3.86 / 7.1 / 11.35 / 14.64 / 17.34, dur 21.4)
