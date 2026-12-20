@@ -75,3 +75,4 @@ HAND-OFF (critic -> producer, 19 Dec 2026): 58313782 at 40/50 NOT READY for the 
 - OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hit offset +48 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.23 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS a1fa8dbd (showreel-c3-parking-signs, 53 s)
