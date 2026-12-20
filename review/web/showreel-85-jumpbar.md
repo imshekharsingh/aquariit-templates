@@ -52,24 +52,27 @@ SCOUT: DONE 20 Dec
 SCRIPT: TIMED 20 Dec 41 words, 15.47 s, 2.65 w/s (voice pack b0809b7b0a4e, voice-only run 50609204870, af_heart speed .88/.85: voice.at 0.3 / 3.85 / 7.35 / 10.45 / 13.65; heard 0.33-15.80 s; pauses 0.8-1.5 s)
 SCRIPT: You tapped Reviews, and the title hid under the bar. / So you scroll back up, every single time. / One line fixes it: scroll padding top. / Now every jump lands just below the bar. / Scroll padding equals the bar's height.
 
-LOCAL DRAFT: PASS 40fa9b74 voice 67f746dc6044 (showreel-85-jumpbar; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T10:48Z, 175 s)
-UI CLEAN: PASS (showreel-85-jumpbar; 2026-12-20T10:47Z)
+LOCAL DRAFT: PASS 5f63d70a voice 67f746dc6044 (showreel-85-jumpbar; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T11:31Z, 171 s)
+UI CLEAN: PASS (showreel-85-jumpbar; 2026-12-20T11:29Z)
 
 STILLS CHECK: APPROVED (trial experiment 2 thread, 20 Dec): stills sheet 0-16.5 s opened at 540x960 and 1080 crops: hook clear of the page, x-ray shows the hidden title in its dashed box, 64px chip inside the bar, code on three lines docked on the page, the fixed jump lands the title below the bar inside the mint band, both marks inside the frame
 PREMIUM: animation 7/10, cleanliness 8/10, premium 7/10 (builder's own check: K12 page passes UI CLEAN, one vermilion button, mint only on the fix)
 
+## DRAFT #1 (cloud Draft run 50613352371, DRAFT: PASS 0dbf43b2, N14 PASS -2 ms): builder's full-size look = FIX (not sent anywhere)
+- picture: the page was text rows only -> customer photo thumbnails on every review (house palette); half-cut row above Add to bag -> a taller, smoother fade; hook tight on the card -> card 12 px lower. LOCAL DRAFT PASS 40fa9b74.
+
 ## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 88 px at 1080 wide, 2.2x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.19
-- LAB ticks: 0.28 high-band ticks a second against 6.87 picture actions a second; 23 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 102 px at 1080 wide, 2.5x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.17
+- LAB ticks: 0.28 high-band ticks a second against 6.48 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +18 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.0 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 47 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 23 % of actions have a hit, 0.28 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 43 %))
+- OWNERCHECK N7 PASS: median move 0.60 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +18 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.28 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 ## DRAFT #1 (cloud Draft run 50613352371, DRAFT: PASS 0dbf43b2, N14 PASS -2 ms): builder's full-size look = FIX (not sent anywhere)
 - picture: the page was text rows only -> customer photo thumbnails on every review (house palette); half-cut row above Add to bag -> a taller, smoother fade; hook tight on the card -> card 12 px lower. LOCAL DRAFT PASS 40fa9b74.
@@ -83,3 +86,14 @@ Gaps (quick, no story change):
 4. Optional: the small "Fix: the jump that hides the title" label above the card is meta text at label size; drop it or make it the caption line.
 Phone-size pass (critic note, posting-plan 3): topic and opening clear by 0.5 s, nothing else broken at 360 px, send line "Scroll padding = the bar's height." lands on the keep frame. After 1-3 it is ready to render.
 - BAR: BELOW vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy N, finish N, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg; loud vermilion "Add to bag" all reel, heading drawn over the tab labels at 3.5-5 s, bottom row sliced by the button
+
+## BAR review round 1 (craft thread, 20 Dec ~16:47 IST, on draft #2 run 50615722029): BELOW on hierarchy + finish, 3 fixes -> applied
+1. Add to bag is now the kit's quiet button (no vermilion); colour lives in the product: the overshirt is muted rust (#a84a33) in the review photos and the bar's product thumb (HARMONY H3 1.1 %).
+2. x-ray: the tab labels, indicator and thumb fade out fully and the bar thins to 35 %, so only the hidden title shows inside the dashed box.
+3. the list fades out above the button (150 px fade), no sliced row.
+LOCAL DRAFT PASS 5f63d70a; full-size local shoot local-fix4 (0.5 / 3.2 / 4 / 12.5 / 17 s) noted send.
+
+## BAR review round 2 (craft-review thread, 20 Dec ~17:09 IST, on local-fix4 = LOCAL DRAFT 5f63d70a)
+- BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg
+- Taste note (not blocking): mute every rust thumb but the first. Not taken: the rust thumbs carry HARMONY H3 (1.1 %, floor 1 %) since the button went quiet; muting four of five would drop the house accent below the floor.
+- OWNER CHAT CALL 2026-12-20: studio decides (posting plan; trial experiment 2, client posts it as a Trial at 20:00 Mon 21)
