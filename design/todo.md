@@ -166,6 +166,6 @@ Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Resu
   #1 PA.react option `tilt`: a rotate kick (~4 deg) that settles in 0.5 s on a spring, for a part that just became solid (RS-44-1).
   #2 PB.plan kind `undeal`: parts leave in REVERSE reading order, 2 f apart, each sinking ~12 px and fading in 6 f (RS-44-2; Ref 44 5.17-5.40 s).
   #3 PB.plan kind `bend` (or a PK.morph path mode): a straight pill bends at a point into a tick (or any 2-segment shape) over 0.6-0.7 s ease-in-out, its inner parts ride the arms and are swallowed at the joint; then PK.drawOn fills from the joint outward (RS-44-3).
-- 2026-12-20 (dated, Ref 49 study, review/refs/ref-49/motion-read.md), MISSING for the kit (morning audit kit-of-the-day candidates, under ~$5 each):
+- 2026-12-20 (dated, Ref 49 study, review/refs/ref-49/motion-read.md), DONE 20 Dec ~13:00 IST as K13 scripts/kit/restyle.js (PR.restyle, PR.mark, PR.stack; client: "do it right away"):
   #1 `PU.restyle(el, at, { to: { size, weight, color, opacity, x, y }, d: 0.4, ease: 'out' })`: change a K12 hero piece's type/colour/position in place on a spoken word, one at a time; the in-place fix (RS-49-1, posting-plan 7).
   #2 `PU.mark(target, at, { label, side, d: 0.35 })`: a thin dashed curve draws from a small italic label to a hero part (stroke-dashoffset), several 0.3-0.4 s apart, for the held ending (RS-49-4).

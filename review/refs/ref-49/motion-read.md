@@ -57,12 +57,12 @@ Sheet: ref-49-s01.jpg (2 frames a second). Strips: ref-49-km2-t2.0.jpg (the mess
 
 ## Taken (RS-49-1..7 in design/references.md) and where it lives
 - RS-49-1 in-place fix: frame 0 = the finished-looking object in its wrong state; the fix plays as property changes on the SAME object
-  (size, weight, colour intensity, spacing, position), camera still -> recipe "In-place fix" in design/posting-plan.md, PB.act / PK.fx
-  on the hero (existing); MISSING kit piece PU.restyle (todo)
+  (size, weight, colour intensity, spacing, position), camera still -> recipe "In-place fix" in design/posting-plan.md, kit K13 PR.restyle + PR.stack
+  (scripts/kit/restyle.js)
 - RS-49-2 one change per spoken word, 1-1.3 moving at once -> pace map rule in the recipe
 - RS-49-3 real-grade object first: system UI face, 400-500 weights, one accent on <=2 % of the frame -> K12 clean-UI kit (live), PU.audit
-- RS-49-4 teacher marks on the finished object: thin dashed curve + small italic label per part, drawn 0.3-0.4 s apart -> MISSING kit
-  piece PU.mark (todo); hand-wire with SVG stroke-dashoffset until then
+- RS-49-4 teacher marks on the finished object: thin dashed curve + small italic label per part, drawn 0.3-0.4 s apart -> kit K13 PR.mark
+  (scripts/kit/restyle.js)
 - RS-49-5 formula ending: the rule said as a 5-8 word formula over the held, fixed object (>=2 s) -> the "send line" in posting-plan.md
 - RS-49-6 series promise: a fixed top title "Rule: <name>" / "Fix <n>" on from 1.5 s -> core-proposals RS-47-1 now has a 3rd reference
 - RS-49-7 sound: voice + soft UI clicks on each change, no music bed -> try on the next web trial (one-variable experiment "no bed")

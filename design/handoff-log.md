@@ -4540,3 +4540,5 @@ Client Good on draft #5 (draft #4 + guides without dashes). Render run 502433685
 
 ## 20 Dec 2026 ~12:20 IST: Tech safari-dark rendered and unhidden
 Render #1 (Showreel run 50585344047, issue #4147) PASS: OUTPUT QA PASS, -14.0 LUFS, true peak -2.7 dBTP. Item 13 written. captions.json: hidden false, postOn 2026-12-20 postAt 14:00 (client posts it himself); style record from the plan (MP4 fetch blocked here: templates.aquariit.com not allowed), shotChanges 0 = FLOW cuts 0. Next: posted-check ~14:30 IST.
+- 20 Dec ~13:00 IST (client 12:29 IST "do it right away"): kit K13 in-place fix shipped, scripts/kit/restyle.js (PR.restyle, PR.stack, PR.mark, PR.cues, PR.problems), kit-inline entry, starter block, scripts/qa/restyle-kit-test.mjs in npm run check, kit-upgrades.md K13, posting-plan 7.7. Full-size demo checked (first try showed a growing name overlapping the price and marks measured at build time: fixed with PR.stack and measure-at-mark-time). Demo /mnt/project-files/kit-upgrades/K13-in-place-fix/.
+
