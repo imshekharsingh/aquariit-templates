@@ -75,26 +75,6 @@ Most likely client reaction: "the page isn't white" at 0 s, and the messy stack 
 CRITIC: NOT READY (30/50; LOOK 6, MOTION 6, SOUND 4 under 7; fixes 1-6)
 LOCKED: 4 of 4 hold
 
-## LAB lines (2026-12-20, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
-- LAB ticks: 0.29 high-band ticks a second against 8.70 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +23 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +8.4 dB over the median level - OVER the rule (at most about 6 dB)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 41 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hits +8.4 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-LOCAL DRAFT: PASS 1566b049 voice 35d5ceff9cc8 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T03:20Z, 212 s)
-
-DRAFT 2 LAB (cloud Draft run 50520317291, DRAFT: PASS 8cc7f197):
-LAB still gap: longest stretch with no new action in the picture 0.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
-LAB ticks: 0.29 high-band ticks a second against 12.75 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-
 ## DRAFT REVIEW 2 (run 50520317291)
 Critic, independent session (built nothing in this reel), 19 Dec 2026. Evidence: full-size frames t000-t023 (1 per second, 1080x1920, every one opened), contact sheet review/web/showreel-tech-safari-dark.fullsize-run50520317291.jpg beside the draft 1 sheet, 8-10 fps strips of the local draft MP4 with the same fingerprint (out/draft-local/showreel-tech-safari-dark, 8cc7f197: 0-2 s, 10.5-13.5 s, 14-15.5 s, 16-19.2 s, 19.5-24 s), the draft 2 log (17 pass, 0 fail, 8 warn), the ear report and the word timings in the voice pack (heard.json). I cannot hear: SOUND is scored from the plan, the gate lines and the ear meters. I could not play Ref 42 at full speed in this session, so the eye test was done on the strips, not side by side.
 Note: still no `GATE: READY TO RENDER` line in this file; the previous line is `LOCAL DRAFT: PASS 8cc7f197` plus the cloud `DRAFT: PASS 8cc7f197`. I graded on those.
@@ -122,5 +102,20 @@ What keeps it from 8 even after the fixes: the aha (13-15 s) is still abstract b
 Most likely client reaction: "nothing happens for the first 6 seconds" and "the page still isn't white".
 Dust motes: they help a little (the room never freezes), but as drawn they read as snow / polka dots and they are what lets the lab pass the motion floor while the hero is frozen; keep them only thinned and softer, and only beside real motion on the phone.
 CRITIC: NOT READY (33/50; LOOK 6, MOTION 6, SOUND 4 under 7; fixes 1-5)
-CRITIC HAND-OFF (19 Dec 2026): draft 2 graded 33/50, NOT READY, 5 fixes booked (Motion designer 1, 3, 4; Art director 2, 4; Sound designer 5; Scriptwriter 5); no client notes yet.
+Critic hand-off (19 Dec 2026): draft 2 graded 33/50, NOT READY, 5 fixes booked (Motion designer 1, 3, 4; Art director 2, 4; Sound designer 5; Scriptwriter 5); no client notes yet.
 LOCKED: 4 of 4 hold
+
+## LAB lines (2026-12-20, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (49 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.01
+- LAB ticks: 0.29 high-band ticks a second against 8.74 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +14 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +9.0 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 222 deg, saturation 38 %))
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hits +9.0 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS 50f22df7 voice c43171cc3238 (showreel-tech-safari-dark; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-20T03:51Z, 209 s)
