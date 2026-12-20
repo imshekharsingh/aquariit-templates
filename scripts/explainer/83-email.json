@@ -1,0 +1,225 @@
+{
+ "name": "showreel-83-email",
+ "seek": "scripts/explainer/83-email.html",
+ "style": "Ref 42 grammar, house look web-ink-vermilion: one hero spot (the email box), still camera with one small push toward the keyboard for the hunt. A sign-up page on a phone: the email box is a plain text box, so the phone capitalises sam into Sam (backspace, the shift key lights by itself, S again) and @ sits on the numbers layer; a one-line code card drops in, \"email\" flies into the box and draws a mint seal; the space bar makes room for @ and ., sam@ types in small letters, Sign up lights. TRIAL experiment 1: length 12-14 s.",
+ "dur": 13.3,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You type your email, it starts with a capital. And the at sign hides on another keyboard. One fix: type equals email. Now no capital, and the at sign's right there.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1,
+  "at": [
+   0.3,
+   3.55,
+   6.6,
+   9.2
+  ],
+  "speeds": [
+   0.9,
+   0.9,
+   0.88,
+   0.9
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    39,
+    200,
+    501,
+    690
+   ],
+   "subject": [
+    39,
+    200,
+    501,
+    690
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "capital"
+   },
+   "after": {
+    "say": "there"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   39,
+   200,
+   501,
+   690
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Your phone capitalises your email and hides the @? 📧 The sign-up box is a plain text box, so the phone treats your email like a sentence: capital first letter, and the letters keyboard with @ on another layer.\n\nOne attribute fixes it: <input type=\"email\"> Phones then open a keyboard made for email addresses, usually with @ right on it, and never auto-capitalise the box.\n\nSource: MDN, <input type=\"email\">, inputmode and autocapitalize.\n\nHas your email ever started with a capital letter? Yes or no 👇",
+ "keywords": [
+  "email field capital letter",
+  "phone capitalizes email",
+  "keyboard missing @ sign",
+  "input type email",
+  "HTML input types",
+  "HTML tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#html"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocapitalize",
+   "note": "MDN autocapitalize (read 20 Dec 2026 from the mdn/content source): it affects virtual keyboards on mobile devices; where it is not set, Chrome and Safari default to on/sentences; it has no effect on the url, email or password input types, where autocapitalization is never enabled"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inputmode",
+   "note": "MDN inputmode (read 20 Dec 2026): email = a virtual keyboard optimized for entering email addresses, typically including the @ character; inputs that require email addresses should use <input type=\"email\"> instead"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/email",
+   "note": "MDN <input type=\"email\"> (read 20 Dec 2026): a field for one email address, checked as username@domain"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 13.3,
+  "beats": [
+   [
+    0,
+    3,
+    "the finger types sam, deletes the capital, and the phone capitalises it again"
+   ],
+   [
+    3,
+    6.412,
+    "the hunt for @ on another keyboard"
+   ],
+   [
+    6.412,
+    13.3,
+    "type=email: the keyboard changes, sam@ types in small letters"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    6.311999999999999
+   ],
+   [
+    6.311999999999999,
+    9.011999999999999
+   ],
+   [
+    9.011999999999999,
+    13.3,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.1,
+    0.7,
+    "the finger types a and m"
+   ],
+   [
+    4.1,
+    4.3999999999999995,
+    "the keyboard flips to numbers to find @"
+   ],
+   [
+    7.962,
+    8.962,
+    "email flies into the box, draws the seal, and the space bar makes room for @"
+   ],
+   [
+    9.212,
+    9.812,
+    "the camera rises a little for the payoff"
+   ],
+   [
+    9.215,
+    11.915,
+    "sam@ types in small letters, Sign up lights"
+   ]
+  ]
+ }
+}

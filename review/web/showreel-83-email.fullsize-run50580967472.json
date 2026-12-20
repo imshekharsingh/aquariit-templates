@@ -1,0 +1,108 @@
+{
+ "reel": "showreel-83-email",
+ "ch": "web",
+ "tag": "run50580967472",
+ "kind": "video",
+ "src": "showreel-83-email.mp4",
+ "src_sha": "3e1a066934429b588a6aa486cb49b79c5e220d3bdafa3d3eb09582445aa203b5",
+ "dur": 13.3,
+ "dir": "/mnt/project-files/fullsize/showreel-83-email/run50580967472",
+ "sheet": "review/web/showreel-83-email.fullsize-run50580967472.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-20T04:45:34.004Z",
+ "notes": {
+  "feel": "calm phone moment, one page + one keyboard, the fault reads at 0 s (S already capital, hook by 0 s), finger hunt and 123 flip read; the fix lands green",
+  "clutter": "at most 3 things at once; the email token covers the code line for ~0.3 s while it flies (acts on it, fine); lower 20% below the caption kept empty for the Instagram bar",
+  "colour": "ink + vermilion house look; vermilion only on the fault, mint only on the fix; sand field, wine Sign up turns mint",
+  "side": "end line sits above the page, clear of the last caption (fixed from run 50578903619)"
+ },
+ "verdict": "send",
+ "from_run": 50580967472,
+ "spend": "~$5 of $8 (session only, 3 cloud drafts)",
+ "noted": "2026-12-20T04:45:46.819Z"
+}

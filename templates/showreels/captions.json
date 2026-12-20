@@ -6833,5 +6833,51 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-83-email": {
+  "channel": "web",
+  "postOn": "2026-12-20",
+  "postAt": "19:00",
+  "hidden": true,
+  "caption": "Your phone capitalises your email and hides the @? 📧 The sign-up box is a plain text box, so the phone treats your email like a sentence: capital first letter, and the letters keyboard with @ on another layer.\n\nOne attribute fixes it: <input type=\"email\"> Phones then open a keyboard made for email addresses, usually with @ right on it, and never auto-capitalise the box.\n\nSource: MDN, <input type=\"email\">, inputmode and autocapitalize.\n\nHas your email ever started with a capital letter? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone a plain text email box gets the sentence keyboard: the first letter is capitalised (Chrome and Safari default autocapitalize to sentences) and @ sits on another layer; <input type=\"email\"> gets the email keyboard (@ on it) and never auto-capitalises (MDN autocapitalize, inputmode, input type=email). TRIAL experiment 1 (length 12-14 s) for Sun 20 Dec 19:00, posted by the client as an Instagram Trial.",
+  "concept": "Number-wiggle mould, house look web-ink-vermilion, 13 s: a sign-up page's email box; sam becomes Sam, backspace, the shift key lights by itself, Sam again; @ hides on the numbers layer; type=\"email\" flies into the box, the space bar makes room for @, sam@ types small and Sign up lights.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You typed sam.",
+    "It wrote Sam."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#htmltips",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#html"
+  ],
+  "keywords": [
+   "email field capital letter",
+   "phone capitalizes email",
+   "keyboard missing @ sign",
+   "input type email",
+   "HTML input types",
+   "HTML tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an email box on a sign-up page: sam turns into Sam and @ hides on another keyboard; after type=email the keyboard has @ and the box stays small",
+   "hookType": "you-did",
+   "lengthS": 13.3,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
