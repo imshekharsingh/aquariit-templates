@@ -1,0 +1,144 @@
+{
+ "name": "showreel-c3-vending-tags",
+ "seek": "scripts/explainer/c3-vending-tags.html",
+ "engine": "design",
+ "style": "Turns Out vending tags, house look c3-mist-vermilion. Eye level at a snack machine, still camera with one push: frame 0 is mid-fault (the red bag from B2 mid-fall, the display reads B2, a vermilion pencil ring round the B2 tag that hangs 8 px above the cans and 40 px under its own bags, the can you wanted glowing teal); measure ticks 40 / 8; your eye's pen pairs the tag with the can; on 'up' the three rails slide up tight under their own rows and the new B2 tag is drawn on (K11); B2 drops a bag, C2 the can. No hand or figure drawn. Kit sound score tense -> lift -> resolve.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 21.15,
+ "max_len": 24,
+ "voice": {
+  "text": "You pressed B2. The wrong snack dropped. That tag sits closer to the cans below. Turns out, your eye pairs a label with whatever's closest. So the tag moves up, right under its snack. Now B2 means one thing. If you have to guess, the label's wrong.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   1.55,
+   3.86,
+   7.1,
+   11.35,
+   14.64,
+   17.34
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    34,
+    336,
+    372,
+    576
+   ],
+   "subject": [
+    34,
+    336,
+    372,
+    576
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "pressed"
+   },
+   "after": {
+    "say": "wrong"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#f3f6f6",
+    "#e6eded",
+    "#d3dcdc"
+   ],
+   "product": [
+    "#284646",
+    "#1d3233",
+    "#15191c"
+   ],
+   "lead": "#16806f",
+   "support": [
+    "#ffffff",
+    "#f4f6f7",
+    "#82a8a0"
+   ],
+   "alert": "#ef5a32",
+   "ink": [
+    "#15191c",
+    "#ffffff",
+    "#f4f6f7"
+   ],
+   "look": "c3-mist-vermilion"
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 21.15,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "eye level at the machine: the machine body runs near both side edges (x 20-500) and the wall panel meets the right edge"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0.0,
+    21.15,
+    "declared: each tag code (A1-C3) sits inside its own white tag rail, 1-3 css px from the rail's top and bottom edges (a real vending-machine price rail: the rail is the label, not another element); the codes never touch anything else"
+   ],
+   [
+    10.8,
+    12.4,
+    "declared: while the rails slide up and the new B2 tag is drawn over the old one, the old B2 text fades under the new tag for ~0.3 s (one tag becoming the other, never a resting overlap)"
+   ],
+   [
+    16.9,
+    21.15,
+    "declared: the end-line card sits over the empty top band of the glass on purpose (a caption card on the machine, 14+ css px clear of the first row of packs and away from the display)"
+   ]
+  ]
+ },
+ "caption": "Pressed B2, got the wrong snack? 🥫 Turns out the label sat closer to the wrong row.\n\nYour eye pairs a label with whatever sits closest to it (designers call it the proximity principle). When a tag hangs halfway between two rows, nearer to the one below, you read it as that one. Put each tag tight under its own item and leave the gap below: then B2 can only mean one thing.\n\nSource: Nielsen Norman Group, \"Proximity Principle in Visual Design\" (Aurora Harley, 2020). The machine and the snacks are a drawn example.\n\nSend this to the friend who always blames the machine. Ever got the wrong snack from one? One word: yes or no 👇",
+ "keywords": [
+  "vending machine labels",
+  "wrong snack vending machine",
+  "proximity principle",
+  "label placement design",
+  "everyday design flaws",
+  "gestalt proximity"
+ ],
+ "hashtags": [
+  "#everydaydesign",
+  "#vendingmachine",
+  "#designprinciples",
+  "#uxdesign",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://www.nngroup.com/articles/gestalt-proximity/",
+   "note": "\"Items close together are likely to be perceived as part of the same group\" (Aurora Harley, NN/g, 2 Aug 2020)"
+  }
+ ]
+}

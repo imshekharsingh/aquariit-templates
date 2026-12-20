@@ -1,0 +1,144 @@
+{
+  "name": "showreel-tech-photoshop-ai-off",
+  "seek": "scripts/explainer/tech-photoshop-ai-off.html",
+  "style": "Tech news in the layers format (L4): you brush a power wire out of a photo and the gap is painted with brand-new sky (generative AI); the painted strip lifts out of the photo (painted, not erased); a contest wants real pixels; Photoshop and Lightroom now have a switch (Adobe, 16 Dec 2026): untick it and the generative tools go grey, while Select Subject, which only finds, keeps working and traces the tram. Keep frame: made vs found. One still camera, one hero (our laptop and photo); house look tech-graphite-cobalt.",
+  "dur": 21.4,
+  "fps": 60,
+  "blur": 3,
+  "shutter": 0.1,
+  "grain": 1,
+  "vignette": false,
+  "cover": 0.4,
+  "palette": "black",
+  "voice": {
+    "text": "You brushed out a wire, and AI painted new sky. Fine for fun, not for a contest. Now Photoshop and Lightroom have a switch. Untick one box: the painting AI goes grey. Select Subject only finds, so it keeps working. AI that finds, or AI that makes: you choose.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "gap": 1.0,
+    "at": [
+      0.2,
+      3.9,
+      6.5,
+      9.8,
+      13.2,
+      17.0
+    ],
+    "speeds": [
+      null,
+      0.85,
+      null,
+      null,
+      null,
+      0.85
+    ]
+  },
+  "qa": {
+    "focus": {
+      "demo": [
+        120,
+        210,
+        460,
+        560
+      ],
+      "subject": [
+        120,
+        268,
+        460,
+        490
+      ],
+      "from": 0.3,
+      "to": 2.3
+    },
+    "mute": {
+      "before": {
+        "say": "sky"
+      },
+      "after": [
+        9.9,
+        11.0
+      ],
+      "span": 1.5
+    },
+    "palette": {
+      "ground": [
+        "#16171a",
+        "#101113",
+        "#08090a"
+      ],
+      "product": [
+        "#2b55ff",
+        "#1838d6",
+        "#c8d7ff",
+        "#eef2ff",
+        "#6d7078",
+        "#1f2024"
+      ],
+      "lead": "#2b55ff",
+      "support": [
+        "#c8d7ff",
+        "#efece2",
+        "#1f2024",
+        "#16171a",
+        "#6d7078",
+        "#9be15a"
+      ],
+      "alert": "#c8d7ff",
+      "ink": "#101113",
+      "look": "tech-graphite-cobalt"
+    },
+    "textclear_ok": [],
+    "flicker_ok": [
+      [
+        0.0,
+        1.8,
+        "declared: the brush walks the wire, the laptop settles, the hook's second line glows"
+      ],
+      [
+        1.9,
+        4.4,
+        "declared: the painted grid sweeps and fills cell by cell; the strip lifts out of the photo"
+      ],
+      [
+        4.4,
+        7.2,
+        "declared: the contest card slides up, its ? mark drops; the strip slides home; the switch card drops in"
+      ],
+      [
+        8.6,
+        12.6,
+        "declared: the cursor clicks the box, the card flips over into the tool card, the token runs along the rows, the rows grey"
+      ],
+      [
+        12.6,
+        15.2,
+        "declared: Select Subject is tapped, the spark flies, the lime pen traces the tram (PV draw), Found lands"
+      ],
+      [
+        15.9,
+        17.4,
+        "declared: the tool card tucks away, the end line and labels rise"
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "fact": "Photoshop 28.1 and Lightroom (Classic 16.1, Lightroom 10.1): uncheck 'Enable generative AI features' in Preferences; generative features (Generative Fill, Generative Expand, Generative Remove) greyed out (Photoshop) or greyed/hidden (Lightroom); non-generative AI such as Select Subject and Masking keeps working; existing metadata is not removed; Illustrator and InDesign in January, Premiere and After Effects in spring",
+      "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+      "read": "2026-12-20"
+    },
+    {
+      "fact": "Secondary: the toggle in Photoshop 28.1 / Lightroom Classic 16.1 / Lightroom 10.1, generative tools off, Select Subject stays",
+      "url": "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/",
+      "read": "2026-12-20"
+    }
+  ],
+  "capture": {
+    "noGpu": true
+  },
+  "look": {
+    "on": true,
+    "kit": "scripts/kit/look.js",
+    "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+  },
+  "max_len": 25
+}

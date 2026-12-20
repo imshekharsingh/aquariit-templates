@@ -1,0 +1,73 @@
+# Posting plan: the studio decides, the client posts (client, 20 Dec 2026)
+
+Client, 20 Dec 11:54 IST, after the posting review (https://claude.ai/artifact/PZBC6CwmD2esmW7i3W6YUU, Instagram collect run 50550798826):
+"go ahead, take things up from here and I'll only go to app and see what's available to post and do it as you say" and "I'm good with one
+draft or even no draft as long as you know what to do right and where to do it". He approved all six changes below. This file wins over any
+older rule about Good / Not yet, post times, draft rounds or Tech topics. Judge it on ~3 Jan 2027 (section 8).
+
+## 1. The post gate: the studio decides (replaces "wait for the client's Good")
+A reel is READY TO POST, and its builder renders it and unhides it in the app with no Good asked, when all four hold:
+1. **Topic**: the viewer has done or met this themselves (web: on their phone; Tech: a thing they own or are about to buy; Turns Out: a real
+   object in the street or a shop). Fails -> new topic, nothing built.
+2. **Opening**: frame 0 shows the fault already happening, the hook in their words is on screen by 1.5 s, at most 3 things on screen in 0-3 s.
+3. **Nothing broken at phone size**: one critic pass at real speed, phone size, two plays (design/critic.md). UI CLEAN: PASS (K12),
+   PALETTE MATCH: PASS, the scripted gates (LOCAL DRAFT, render gate, Output QA).
+4. **Ending built for sending** (section 5).
+The 50-point grade stays as our craft tracker in design/grade-ledger.md; it is not the gate (grade did not predict reach: three 38/50 reels
+reached 53, 327 and 1,058). At most TWO draft rounds; the second is the finish draft (design/runbook-reels.md "Turnaround"), which posts.
+If a reel fails 1-3 after two rounds, it is held, reported in one line with the reason, and the channel posts nothing that day.
+Never: auto-posting to Instagram (client 19 Dec). The client posts every reel himself from the app.
+
+## 2. One post time: 20:00 IST, every channel (replaces 14:00)
+From Mon 21 Dec, `postAt` is 20:00 for every main reel (design/slots.json). Why: followers are most online 17:30-22:30 IST, and 20:00 IST is
+afternoon in Europe and morning in the US (reach: India ~5,900, USA ~2,100, Germany ~2,000, Indonesia ~1,400, UK ~1,000 a day). Hour is a
+small effect next to topic, so we stop moving it. The client posts in one sitting at 20:00, in this order: web, Turns Out, Tech, then the
+web trial. Reels already set for Sun 20 Dec keep their times.
+
+## 3. Tech: buyer's questions, Mon / Wed / Fri (replaces daily news and "uses, not news")
+Data: news and "uses" reels 54-132 reach (skip 57-70 %); November buyer's questions 6 of 7 over 1,000 ("Is wireless charging worth it?"
+1,443, "Laptop plugged in all day?" 1,422, "Why your phone says hold still at night" 1,483, "5 ATM watch" 1,212, "120 Hz worth it?" 1,018,
+"Less memory, AI is why" 1,203). Topic = a question a buyer or owner asks about a thing they hold: "Is X worth it?", "Should you X?",
+"What does X really mean?", answered with one clear verdict. This week's news may supply the thing (an AI feature every 2nd-3rd reel, global
+angle, client 17 Dec), never the hook. Not tricks or hacks (client 18 Dec). Tech posts Mon, Wed, Fri at 20:00. The Tech 11:00 build task still fires daily (its schedule can only be changed by the client
+on claude.ai): a run whose tomorrow is not Mon, Wed or Fri stops at start in one line. The saved budget goes to web and Turns Out. Back to daily only after two breakouts (1,000+) in a row.
+
+## 4. Trials: 2 winner reposts + 5 experiments a week
+The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
+407. So the web trial queue (design/trial-plan.json) runs 5 one-variable experiments (client 20 Dec: trials are how we learn) and 2 reposts
+of 10k+ or 2,000+ winners a week (Sat and Wed), with a fresh first line. Cheapest experiment to add: the same day's main reel with a second
+opening, as the trial.
+
+## 5. Every ending is built to be sent (Instagram's strongest signal for non-followers is sends per reach)
+Shares are 0-4 per 1,000 on every channel (Turns Out 0). Each reel ends on (a) the fixed hero held >= 1.5 s with the whole answer readable in
+one glance (design-study 20 Dec "Keep frame"), (b) a 5-8 word formula or verdict the viewer can repeat (Ref 49: "One big, two medium, the rest
+small"), and (c) a caption that ends with a one-word-answer question (client 17 Dec). Storyboards carry a `Send line:` row; the critic fails
+an ending with no formula.
+
+## 6. YouTube Shorts: same file, no build cost
+Every posted reel also goes to YouTube Shorts from the same MP4 ("Save video" in the app), with the post text's first line as the title.
+Needs the client's YouTube channels (an account matter): until he says they exist, this step is listed in his plan as optional.
+
+## 7. Design: the in-place fix (from Ref 49, client 20 Dec: "that's the kind of design learning I expect in my reels")
+Recipe for every channel, from the 21 Dec builds (review/refs/ref-49/motion-read.md, RS-49-1..7):
+1. ONE real-grade hero object fills the middle 45-55 % of the frame (K12 clean-UI kit for screens; for Turns Out, the real object). Camera
+   still or a slow 1-2 % push; no journey between props.
+2. Frame 0 = that object in its wrong state, finished-looking, not a wireframe.
+3. The fix plays IN PLACE as property changes on the same object (size, weight, colour intensity, spacing, position), one change per spoken
+   word, 1-1.3 things moving at once, 0.35-0.5 s eases, little overshoot.
+4. One accent colour on <= 2 % of the frame, only on the piece that means the answer.
+5. The last 2-3 s: the fixed object held, thin teacher marks label its parts (dashed curve + small italic label, 0.3-0.4 s apart), the
+   formula line (section 5).
+6. Fixed top title naming the rule or the fault from 1.5 s ("Rule: <name>" style, our own words), captions one centred line below the object.
+7. Kit (K13, scripts/kit/restyle.js, in the starter): PR.restyle(el, wordTime, { to: { size, weight, color, bg, opacity, x, y } }) for each change,
+   PR.stack([...pieces], { x, top, width, gap }) so the column reflows as pieces grow, PR.mark(part, t, { label, side }) for the teacher marks,
+   CUES.cues = CUES.cues.concat(PR.cues()). Demo: /mnt/project-files/kit-upgrades/K13-in-place-fix/.
+8. Length follows the lesson: 12-18 s when the fix is one idea (Ref 49: 11 s of lesson, ~25 words).
+
+## 8b. How we judge it (~3 Jan 2027, in the morning audit)
+Web median reach back over 1,000 (Dec 571), Tech two breakouts, Turns Out shares above 0 per 1,000, spend per reel down, and zero reels that
+needed the client to flag a fault. One line per channel every Monday until then.
+
+## What the client does (his whole part)
+Daily at 20:00 IST: open the app, Today; for each reel marked ready: Save video, Copy post text, post it on Instagram (the trial with
+"Trial" on), then, if his YouTube channels exist, the same file as a Short. Nothing else is asked of him except money and account matters.
