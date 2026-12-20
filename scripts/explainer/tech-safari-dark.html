@@ -3163,7 +3163,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var eo = P(t, A.endl, A.endl + .4); $('end').style.opacity = eo.toFixed(3); $('end').style.transform = 'translateY(' + ((1 - E.out3(eo)) * 14).toFixed(1) + 'px)';
     var so = P(t, A.endl + .5, A.endl + .9); $('src').style.opacity = so.toFixed(3);
     // ---- live captions ----
-    KM.subs($('cap2'), t, V, PH, 0, DUR - .2, function(w){ return /^(blasts|white|never)/i.test(w) ? 'var(--acc)' : /^(try|hue|lighter|darken)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, 0, A.try2 - .1, function(w){ return /^(blasts|white|never)/i.test(w) ? 'var(--acc)' : /^(try|hue|lighter|darken)/i.test(w) ? 'var(--fix)' : null; });
     function S0(n){ return A.L[n]; }
     function at2(w){ var x = V.at(w, 1); return x < 90 ? x : -9; }
   }

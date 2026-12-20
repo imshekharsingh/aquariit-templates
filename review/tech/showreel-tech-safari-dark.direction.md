@@ -1,5 +1,5 @@
 # Direction card: showreel-tech-safari-dark (tech; day-ahead build 19 Dec 2026 for Sun 20 Dec 14:00 IST after the client's Good)
-GO: day-ahead routine (client 18 Dec 11:09 IST: builds at 11:00 for the next day's post); house look tech-graphite-cobalt, no board wait (design/core.md 9). Cap $20 for this reel.
+GO: owner, 2026-12-19 (day-ahead routine; client 18 Dec 11:09 IST: builds at 11:00 for the next day's post); house look tech-graphite-cobalt, no board wait (design/core.md 9). Cap $20 for this reel.
 
 1. Hook: frame 0 finished: the phone in a dark room with the bright pale, glaring travel page (Tidewalk, invented) already open, its cold light washing the ground; hook "You opened a link. / Blinding white." from 0.0 s, "Blinding white." magenta. | Why: one subject (a bright page in a dark room), named by the hook.
 2. Pacing curve: GRASP 0-3 s (the glare), FLOW photo pop + moon ping + tag, breath after "version", FLOW the Try prompt drawn on + Try, the lift, GRASP background (white goes dark), GRASP colours (cobalt keeps its hue, slowest), FLOW text, GRASP images (photo stays), FLOW fold home, END. | Why: core 5 pace map.
