@@ -155,6 +155,7 @@ A second render only for a defect the draft could not show (name it in the revie
 - **N14 level** (18 Dec): from STEMS_FROM (posts from 20 Dec) the mixer measures what the effects add (scripts/showreel/ceiling.py, "N14 STEMS:" in sound.log) and the lab's N14 reads it. The full-mix number read the voice (glass-door: +8.7 dB with every effect removed) and made the ceiling push effects 10 dB under their designed level.
 
 ### Hero UI from the kit, fixed faults stay fixed (client, 20 Dec 2026: hero UI "like an unformatted document"; "I passed 10th grade and now I'm back to nursery")
+Real parts (K14, 21 Dec 2026): keyboard, status bar, the fault effect and source / chip pills come from scripts/kit/parts.js (PP.keyboard, PP.status, PP.fault, PP.pin), never hand-drawn; ui-clean's FRAME codes fail ghost copies, text on text and half-faded hero text (design/fixed-faults.md F19-F22). New web reels start from the bar reel (node scripts/starter.mjs web <slug>).
 - Build every hero UI piece (card, address bar, title, label, input, button, phone, text lines) from scripts/kit/ui.js (K12): the pu-* classes and
   PU.stack, never hand-set font, size, weight, border or padding. New scenes start from `node scripts/starter.mjs`; copy the last reel's choreography
   if useful, never its hero CSS.

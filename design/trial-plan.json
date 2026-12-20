@@ -24,6 +24,13 @@
       "kind": "experiment",
       "first_line": "Your phone capitalises your email and hides the @? 📧",
       "why": "Experiment 1: length 12-14 s"
+    },
+    {
+      "day": "2026-12-21",
+      "reel": "showreel-85-jumpbar",
+      "kind": "experiment",
+      "first_line": "You tap a link on a shop page and the title lands under the sticky bar. 😤",
+      "why": "Experiment 2: hook as statement"
     }
   ],
   "history": [
