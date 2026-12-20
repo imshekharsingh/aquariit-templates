@@ -97,3 +97,4 @@ LOCAL DRAFT PASS 5f63d70a; full-size local shoot local-fix4 (0.5 / 3.2 / 4 / 12.
 - BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-20): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-85-jumpbar.bar.jpg
 - Taste note (not blocking): mute every rust thumb but the first. Not taken: the rust thumbs carry HARMONY H3 (1.1 %, floor 1 %) since the button went quiet; muting four of five would drop the house accent below the floor.
 - OWNER CHAT CALL 2026-12-20: studio decides (posting plan; trial experiment 2, client posts it as a Trial at 20:00 Mon 21)
+PREFLIGHT-ALL: PASS 5f63d70a (showreel-85-jumpbar, 69 s)
