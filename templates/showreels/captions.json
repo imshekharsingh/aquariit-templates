@@ -6838,7 +6838,7 @@
   "channel": "web",
   "postOn": "2026-12-20",
   "postAt": "19:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your phone capitalises your email and hides the @? 📧 The sign-up box is a plain text box, so the phone treats your email like a sentence: capital first letter, and the letters keyboard with @ on another layer.\n\nOne attribute fixes it: <input type=\"email\"> Phones then open a keyboard made for email addresses, usually with @ right on it, and never auto-capitalise the box.\n\nSource: MDN, <input type=\"email\">, inputmode and autocapitalize.\n\nHas your email ever started with a capital letter? Yes or no 👇",
   "aiLabel": false,
   "about": "On a phone a plain text email box gets the sentence keyboard: the first letter is capitalised (Chrome and Safari default autocapitalize to sentences) and @ sits on another layer; <input type=\"email\"> gets the email keyboard (@ on it) and never auto-capitalises (MDN autocapitalize, inputmode, input type=email). TRIAL experiment 1 (length 12-14 s) for Sun 20 Dec 19:00, posted by the client as an Instagram Trial.",
@@ -6871,7 +6871,7 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "an email box on a sign-up page: sam turns into Sam and @ hides on another keyboard; after type=email the keyboard has @ and the box stays small",
-   "hookType": "you-did",
+   "hookType": "contrast",
    "lengthS": 13.3,
    "look": "dark",
    "payoff": "tip",
@@ -6917,7 +6917,7 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a paper text box on a phone review page: two lines tall, typed lines slide out of sight; then it grows with the text and the lost lines drop back",
-   "hookType": "you-did",
+   "hookType": "contrast",
    "lengthS": 21.3,
    "look": "dark",
    "payoff": "tip",
