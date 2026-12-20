@@ -131,6 +131,14 @@
    "ground": "#e6eded",
    "date": "2026-12-20",
    "house": "c3-mist-vermilion"
+  },
+  {
+   "scene": "c3-vending-tags.html",
+   "set": "own: house look c3-mist-vermilion (PC.use set object, client pick 19 Dec)",
+   "hero": "#ef5a32",
+   "ground": "#e6eded",
+   "date": "2026-12-21",
+   "house": "c3-mist-vermilion"
   }
  ]
 }
