@@ -71,6 +71,8 @@ Pauses between lines 0.55-0.75 s (render takes add up to 0.2 s; keep all planned
 Read time: hook 5 words 0.0-3.9 (needs 2.2 s); "40"/"8" 1 word each, up 3.9-11.6; NN/g pill 4 words 19.6-22.9 (needs 1.8 s); end line 8 words
 19.0-22.9 (needs 3.2 s).
 
+Send line: "If you have to guess, the label's wrong." (8 words) over the fixed machine, both snacks in the tray, held ~3.5 s; caption ends with a one-word question.
+
 ## Roles (7a)
 - the keypad display = what YOU did (B2), and it acts again on line 5;
 - the can's teal glow = what you wanted (why it's annoying), visible at 0.0;

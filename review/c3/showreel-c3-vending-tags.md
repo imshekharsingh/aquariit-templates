@@ -5,7 +5,7 @@ The reel card (studio-handover skill):
 IDEA: you pressed B2 on a snack machine and the wrong snack dropped; the B2 tag hangs 40 px under its own row of bags and 8 px above the cans, so you read it as the can. Turns out your eye pairs a label with whatever sits closest (proximity principle, NN/g); tags tight under their own rows fix it.
 CLIENT'S WORDS: none yet on this reel. Standing: house look = no wait for a pick (18 Dec); street-level real world for Turns Out (18 Dec 23:45 IST); no drawn hands; motion floor (19 Dec 22:45 IST); $20 per reel.
 STEP: draft build (board v2.1 16/20 after 3 critic rounds).
-NEXT: local draft -> cloud Draft -> critic (grade sheet) -> app with the true grade -> Good -> review-gate -> render on main -> item 13 -> unhide 14:00 Mon.
+NEXT: finish render PASS (run 50591117096), unhidden for Mon 21 Dec 20:00 IST; posted-check ~20:30 IST Mon, then mark done.
 TRIED AND REJECTED: equal gaps above and below the tag (board v1: closeness then picks nothing, critic round 1); the "?" over the can (the can's teal glow says what you wanted from 0.0); the end line on the plinth (bottom 18 % unsafe; now in the hook band).
 
 ## SCOUT
@@ -16,6 +16,8 @@ SCOUT: DONE 20 Dec
 ## CLIENT
 CURRENT DRAFT: #1 (cloud Draft run 50589902230, 20 Dec ~12:00 IST, 3ecefbad)
 CLIENT NOTES: 0 of 0 hold (draft #1)
+OWNER CHAT CALL 2026-12-20: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is a real shop object the viewer has used; opening shows the fault at frame 0 with the hook on screen from 0.0 s and 3 things in 0-3 s; nothing broken at phone size (critic READY 42/50, UI CLEAN PASS, PALETTE MATCH PASS, LOCAL DRAFT PASS); send line 'If you have to guess, the label's wrong.' over the fixed machine held 3+ s
+HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 42/50 -> finish render (run 50591117096) -> unhidden for Mon 21 Dec 20:00 IST (main reels at 20:00 from Mon 21).
 
 ## SCRIPT
 SCRIPT: You pressed B2. / The wrong snack dropped. / That tag sits closer to the cans below. / Turns out, your eye pairs a label with whatever's closest. / So the tag moves up, right under its snack. / Now B2 means one thing. / If you have to guess, the label's wrong.
@@ -43,6 +45,7 @@ LOCAL DRAFT: PASS 3ecefbad voice 8c0bd67ac8c4 (showreel-c3-vending-tags; preflig
 10. Facts: PASS: NN/g "Proximity Principle in Visual Design" (Aurora Harley, 2020), read 20 Dec 2026
 11. Post data: PASS: captions.json showreel-c3-vending-tags, channel c3, postOn 2026-12-21 14:00, hidden until the client's Good
 12. Review file: PASS: this file, reel card at the top
+13. After the render: PASS: finish render #1 (run 50591117096, 21.15 s, 1080x1920, parts=3, finish=yes, local draft PASS 3ecefbad, studio call under the 20 Dec handover, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA PACE PASS 49 words 2.53 w/s (pauses 0.70, 0.80, 1.02, 1.04, 1.12, 1.00); OQA LOUD, EDGES, VIBRANCY, POP PASS; OUTPUT QA: PASS; LAB still share 0.14, longest still 1.5 s; keywords in captions.json.
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one machine, the rails change in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something moves every 0.5 s (sheen, ticks, pen, drops, passing shadows)
 16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.1, 0 declared transitions); one world, still camera with one push; the hero (the B2 tag) stays in its spot
@@ -54,6 +57,7 @@ PREMIUM: animation 8/10 (t 11.0 the rails slide and lock, the new tag draws on),
 
 ## CRITIC (draft #1, 20 Dec 2026, independent critic)
 CLIENT NOTES: 0 of 0 hold (draft #1)
+HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right". His Good is no longer a gate: critic READY 42/50 -> finish render (run 50591117096) -> unhidden for Mon 21 Dec 20:00 IST (main reels at 20:00 from Mon 21).
 DRAFT REVIEW (critic, 20 Dec 2026): GRADE: STORY 8, LOOK 8, MOTION 9, SOUND 8, CLARITY 9 = 42/50 (sheet 18 Dec; detail review/c3/showreel-c3-vending-tags.grade-1.md); REF PATTERNS: 3 of 3 on screen; LOCKED: 4 of 4 hold
 FIX (5 items): 1. rails slide on the spoken "up" (~12.0, now 11.1) -> Motion designer; 2. hook/end pills 16+ px clear of the machine rim -> Art director; 3. 7.2 s hit off "Turns out", cues ~45 ms earlier -> Sound designer; 4. DUR ~20.8 + one act in the keep frame -> Scriptwriter + Motion designer; 5. form light/shadow on the tag rails -> Art director
 CRITIC: READY
