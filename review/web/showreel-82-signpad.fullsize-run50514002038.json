@@ -1,0 +1,150 @@
+{
+ "reel": "showreel-82-signpad",
+ "ch": "web",
+ "tag": "run50514002038",
+ "kind": "video",
+ "src": "showreel-82-signpad.mp4",
+ "src_sha": "6a389d11a9d2658aa2752083a46e4cc46e61c82b807d410213e475dece521f7b",
+ "dur": 20.9,
+ "dir": "/mnt/project-files/fullsize/showreel-82-signpad/run50514002038",
+ "sheet": "review/web/showreel-82-signpad.fullsize-run50514002038.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-19T17:21:13.671Z",
+ "notes": {
+  "feel": "frame 0 (0 s) reads at once on a warm paper pad; tick leads (4-5 s); the seal (16 s), the stroke (17-19 s) and Signed (19-20 s) land; ends at 20.9 s",
+  "clutter": "no glare band on the pad after the seal (16-20 s); chips leave before 12 s; card clear of the captions",
+  "colour": "ink + vermilion set on a warm paper pad; dim wine Confirm until the seal, full vermilion after; mint only for the fix",
+  "side": "ship strip then code card fill the lower third (0-20 s)"
+ },
+ "verdict": "send",
+ "from_run": 50514002038,
+ "spend": "~$24-25 of $20 (client ok, one last round 19 Dec)",
+ "noted": "2026-12-19T17:21:29.653Z"
+}
