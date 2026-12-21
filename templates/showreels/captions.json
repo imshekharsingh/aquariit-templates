@@ -6579,7 +6579,7 @@
    "firstSecondTension": "yes",
    "hero": "a web chat page that reloads under a pull-down and loses the typed message, then only stretches",
    "hookType": "question",
-   "lengthS": 20.3,
+   "lengthS": 19.25,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -7112,7 +7112,7 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 20.3,
+   "lengthS": 19.25,
    "wordsPerS": 2.2,
    "shotChanges": 0,
    "look": "light",
