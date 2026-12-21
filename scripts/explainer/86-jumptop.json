@@ -1,0 +1,237 @@
+{
+ "name": "showreel-86-jumptop",
+ "seek": "scripts/explainer/86-jumptop.html",
+ "style": "Ref 49 in-place fix, house look web-ink-vermilion: one recipe page (K12 card) on a still camera with one push-in at the turn. The page flies back to the top photo every time the finger taps 'Show all 8 steps'; the '#' of its href climbs the scroll rail to the top; the link becomes a real button in place and the steps open where you are.",
+ "dur": 22.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap. Same jump. It's a link to hash, and hash means top of the page. Make it a button. Type, button. Now the steps open where you are. Links go places. Buttons do things.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   5.0,
+   6.2,
+   6.9,
+   8.3,
+   12.8,
+   14.4,
+   15.8,
+   18.6,
+   20.0
+  ],
+  "speeds": [
+   0.9,
+   0.88,
+   0.88,
+   0.88,
+   0.88,
+   0.88,
+   0.88,
+   0.9,
+   0.85,
+   0.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    39,
+    191,
+    501,
+    675
+   ],
+   "subject": [
+    39,
+    191,
+    501,
+    675
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "scrolls"
+   },
+   "after": {
+    "say": "stays"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   39,
+   191,
+   501,
+   675
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Tapped \"Show more\" and got thrown back to the top? 😤 The \"button\" is really a link to # and # means the top of the page.\n\nOne HTML change fixes it: <a href=\"#\"> becomes <button type=\"button\">. A button has nothing to follow, so the steps open right where you are.\n\nLinks go places. Buttons do things.\n\nSource: MDN, the <a> element (\"href=\\\"#\\\" links to the top of the current page\"; \"use a <button> instead\").\n\nSend this to whoever built your recipe site. Seen this happen? yes or no 👇",
+ "keywords": [
+  "page jumps to top when I tap",
+  "show more scrolls to top",
+  "href # jumps to top",
+  "link vs button",
+  "button type button",
+  "HTML tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/a",
+   "note": "MDN <a> (read 21 Dec 2026 from the mdn/content source): href=\"#top\" or the empty fragment (href=\"#\") links to the top of the current page, as defined in the HTML spec; anchors are often abused as fake buttons with href=\"#\"; use a <button> instead, and only use a hyperlink for navigation to a real URL"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/button",
+   "note": "MDN <button> (read 21 Dec 2026): type=\"button\" has no default behavior"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 27.254852272727277,
+  "beats": [
+   [
+    0,
+    14.185590909090909,
+    "the finger taps Show all and the page flies back to the top, twice"
+   ],
+   [
+    14.185590909090909,
+    17.66626136363637,
+    "the # of the link climbs to the top and the page follows it"
+   ],
+   [
+    17.66626136363637,
+    27.254852272727277,
+    "the link becomes a button; the steps open where you are"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.55
+   ],
+   [
+    4.55,
+    14.185590909090909
+   ],
+   [
+    14.185590909090909,
+    17.66626136363637
+   ],
+   [
+    17.66626136363637,
+    21.167761363636373
+   ],
+   [
+    21.167761363636373,
+    27.254852272727277,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.9103181818181825,
+    3.610318181818182,
+    "the page flies to the top"
+   ],
+   [
+    7.749999999999999,
+    8.45,
+    "the page flies to the top again"
+   ],
+   [
+    16.766261363636367,
+    17.61626136363637,
+    "the page follows the # to the top"
+   ],
+   [
+    18.91626136363637,
+    19.36626136363637,
+    "the link becomes a button in place"
+   ],
+   [
+    21.84063636363637,
+    22.54063636363637,
+    "the steps open under the button"
+   ]
+  ]
+ }
+}
