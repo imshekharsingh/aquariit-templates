@@ -1,0 +1,144 @@
+{
+ "reel": "showreel-87-autofill",
+ "ch": "web",
+ "tag": "run50771424160",
+ "kind": "video",
+ "src": "showreel-87-autofill.mp4",
+ "src_sha": "9d24020b308a5343e6867eea28edc9b9701b4d7b4879aa98d5102ae248030ded",
+ "dur": 19.07,
+ "dir": "/mnt/project-files/fullsize/showreel-87-autofill/run50771424160",
+ "sheet": "review/web/showreel-87-autofill.fullsize-run50771424160.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-21T10:16:42.091Z",
+ "notes": {
+  "feel": "final render, same frames as the draft and local3 the reviewer passed: typing, wrong-box fault, tags, code card, one-tap fill, clean keep frame",
+  "clutter": "one hero form; keyboard and code card take turns",
+  "colour": "ink ground, vermilion fault and hook word, mint tokens, rust tile; house look",
+  "side": "status bar, url pill and keyboard steady; marks clear their labels"
+ },
+ "verdict": "send",
+ "from_run": 50771424160,
+ "spend": "~$7 of $10",
+ "noted": "2026-12-21T10:16:50.046Z"
+}

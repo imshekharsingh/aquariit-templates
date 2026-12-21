@@ -12,6 +12,7 @@ NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST;
 
 ## CLIENT
 CURRENT DRAFT: #1 run 50765940515 DRAFT: PASS d6cb7ac1 (finish draft next: Showreel finish=yes)
+FINAL: run 50771424160 finish render PASS, unhidden for Tue 22 Dec 20:00 IST (trial)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
 
@@ -44,7 +45,7 @@ SCOUT: DONE 21 Dec
 10. Facts: PASS: MDN autocomplete (mdn/content, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-87-autofill, channel web, postOn 2026-12-22 20:00, hidden true until the finish render; trial-plan queue 2026-12-22 experiment
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 50771424160 (finish=yes, parts=3), Output QA PASS, OWNERCHECK N7/N14 PASS (N14 +16 ms; N5 WARN), R2 v/showreel-87-autofill.mp4 (8.4 MB), 20 full-size frames noted send (review/web/showreel-87-autofill.fullsize-run50771424160.json), same scene as CRITIC READY (local3) and BAR: HOLDS
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one screen, still camera with two screen-recording zooms
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the caret, the page's 3 px breath and the keyboard keep every hold alive; the keep frame is a declared HOLD
 16. Continuity: PASS: AUTO FLOW: continuity 90% (median step 0.8, 0 declared transitions); one screen from 0 to the end; the code card takes the keyboard's slot
