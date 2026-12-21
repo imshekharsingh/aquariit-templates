@@ -3633,7 +3633,7 @@ if (typeof PL !== 'undefined') PL.install();
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.tell == null) return;
     // the keyboard: up while typing, down for the code, up for the one tap, down for the held answer
     // the camera: a screen-recording zoom (plain phone grammar): in on the boxes and the keyboard's bar for the cause, out for the code, in for the one tap, out for the keep frame
-    var z1 = kf(t, [[A.knows - .6, 1], [A.knows + .2, 1.14], [A.kbDown - .35, 1.14], [A.kbDown + .2, 1]]), z2 = kf(t, [[A.kbUp - .1, 1], [A.kbUp + .45, 1.14], [A.form + .05, 1.14], [A.form + .6, 1]]);
+    var z1 = kf(t, [[A.knows - .6, 1], [A.knows + .2, 1.12], [A.kbDown - .35, 1.12], [A.kbDown + .2, 1]]), z2 = kf(t, [[A.kbUp - .1, 1], [A.kbUp + .45, 1.12], [A.form + .05, 1.12], [A.form + .6, 1]]);
     var ph = phase(t); $('pg').style.translate = (3.8 * Math.sin(ph)).toFixed(2) + 'px ' + (3.8 * Math.cos(ph)).toFixed(2) + 'px';   // idle life: the page breathes a hair (85 grammar), slower while a story beat moves (CALM)
     var cz = Math.max(z1, z2), form = $('form'); form.style.transformOrigin = '270px 140px'; var fy = kf(t, [[A.kbDown, 0], [A.kbDown + .5, 36], [A.kbUp - .1, 36], [A.kbUp + .4, 0]]);   // with the keyboard down, the form settles lower, over the code that fixes it
     form.style.transform = (fy > .01 ? 'translateY(' + fy.toFixed(2) + 'px) ' : '') + (cz > 1.0005 ? 'scale(' + cz.toFixed(4) + ')' : '');
@@ -3650,7 +3650,7 @@ if (typeof PL !== 'undefined') PL.install();
       var v = valAt(i, t), f = $('f' + i), cl = P(t, A.clear, A.clear + .3), fill = A.fills + .14 * (i - 1);
       $('v' + i).textContent = v; $('v' + i).style.opacity = (t >= A.clear && t < fill ? 1 - cl : 1).toFixed(3);
       if (t >= A.clear && t < A.clear + .3 && v === '') { $('v' + i).textContent = valAt(i, A.clear - .01); }
-      $('hn' + i).style.display = $('v' + i).textContent ? 'none' : '';
+      $('hn' + i).style.display = $('v' + i).textContent ? 'none' : ''; $('hn' + i).style.opacity = t >= A.clear && t < A.fills ? P(t, A.clear + .3, A.clear + .65).toFixed(3) : '';   // the empty boxes ease in: a new checkout, not a reset
       f.classList.toggle('focus', fo === i);
       var typing = TY.some(function(x){ return t >= x && t < x + .4; }) && i === 2;
       $('c' + i).style.opacity = fo === i ? (typing || ((t * 1.9) % 1) < .55 ? 1 : 0) : 0;
@@ -3681,7 +3681,7 @@ if (typeof PL !== 'undefined') PL.install();
     var fm = out(P(t, A.tell, A.tell + .4)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(2) + 'px)';
     // teacher marks on the held form (dashed curve + small italic label, .35 s apart)
     var m1 = P(t, A.m1, A.m1 + .4), m2 = P(t, A.m2, A.m2 + .4);
-    mark('mk1', 'mk1d', 'ml1', m1, [440, 566], [490, 448], 290, 560, [526, 500]);
+    mark('mk1', 'mk1d', 'ml1', m1, [478, 560], [490, 448], 290, 560, [530, 505]);
     mark('mk2', 'mk2d', 'ml2', m2, [44, 566], [50, 448], 52, 560, [18, 500]);
     draw(t); }
   function mark(p, d, l, k, a, b, lx, ly, c){ var e = $(p);

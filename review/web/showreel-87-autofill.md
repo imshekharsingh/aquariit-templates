@@ -60,17 +60,17 @@ SCRIPT: Why do you type your address every time? / Your phone knows it, but the 
 Send line: "Tell every box what it holds." (voice + fixed line on the keep frame)
 
 ## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 158 px at 1080 wide, 4.2x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.2 s - inside the rule (1.5 s); references about 2.3 s; still share 0.08
-- LAB ticks: 0.10 high-band ticks a second against 4.00 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +8 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 166 px at 1080 wide, 4.4x the median word (35 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.1 s - inside the rule (1.5 s); references about 2.3 s; still share 0.08
+- LAB ticks: 0.10 high-band ticks a second against 4.53 picture actions a second; 26 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +28 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -12.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 227 deg, saturation 78 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 79 %))
+- OWNERCHECK N7 PASS: median move 0.58 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 40a8e64b voice a8221d11a5d3 (showreel-87-autofill; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:22Z, 182 s)
-UI CLEAN: PASS (showreel-87-autofill; 2026-12-21T08:20Z)
+LOCAL DRAFT: PASS d6cb7ac1 voice a8221d11a5d3 (showreel-87-autofill; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:29Z, 188 s)
+UI CLEAN: PASS (showreel-87-autofill; 2026-12-21T08:27Z)
