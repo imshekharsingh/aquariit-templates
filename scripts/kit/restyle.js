@@ -81,13 +81,22 @@ var PR = (function(){
     if (getComputedStyle(host).position === 'static' && host !== document.body) host.style.position = 'relative';
     // the old mark of this target + label (a second build) goes first
     MARKS = MARKS.filter(function(m){ if (m.target === target && m.label === (o.label || '')) { m.nodes.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); return false; } return true; });
-    var end = side(tr, hr, sd), dir = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] }[sd] || [-1, 0];
-    var lx = end.x + dir[0] * gap + (o.dx || 0) * u, ly = end.y + dir[1] * gap + (o.dy || 0) * u - (dir[1] ? 0 : 36 * u);
     var col = o.color || (getComputedStyle(document.documentElement).getPropertyValue('--pu-soft').trim() || 'rgba(235,232,225,.72)');
     var lab = document.createElement('div'); lab.className = 'pr-label'; lab.textContent = o.label || ''; lab.setAttribute('data-px', 'off'); lab.setAttribute('data-form', 'off');
     lab.style.cssText = 'position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font:italic 500 ' + (36 * u).toFixed(2) + "px/1.2 'Inter',system-ui,sans-serif;letter-spacing:" + (.2 * u).toFixed(2) + 'px;color:' + col + ';z-index:40';
     host.appendChild(lab); var lw = lab.offsetWidth, lh = lab.offsetHeight;
-    var lxLeft = sd === 'left' ? lx - lw : sd === 'right' ? lx : lx - lw / 2, lyTop = dir[1] < 0 ? ly - lh : dir[1] > 0 ? ly : ly - lh / 2 + 36 * u;
+    // the label stays inside the frame: a side with no room (a near-full-width part) flips to the other side, then to above, then below
+    var de = document.documentElement, FW = (de && de.clientWidth) || 1080 * u, FH = (de && de.clientHeight) || 1920 * u, MG = 40 * u;
+    var fx0 = MG - hr.left, fx1 = FW - MG - hr.left, fy0 = MG - hr.top, fy1 = FH - MG - hr.top;
+    var opp = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }, tries = [sd, opp[sd] || 'right', 'top', 'bottom'], end, dir, lxLeft, lyTop;
+    for (var ti = 0; ti < tries.length; ti++) { var s2 = tries[ti], e2 = side(tr, hr, s2), d2 = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] }[s2] || [-1, 0];
+      var lx = e2.x + d2[0] * gap + (o.dx || 0) * u, ly = e2.y + d2[1] * gap + (o.dy || 0) * u - (d2[1] ? 0 : 36 * u);
+      var xl = s2 === 'left' ? lx - lw : s2 === 'right' ? lx : lx - lw / 2, yt = d2[1] < 0 ? ly - lh : d2[1] > 0 ? ly : ly - lh / 2 + 36 * u;
+      var fits = xl >= fx0 && xl + lw <= fx1 && yt >= fy0 && yt + lh <= fy1;
+      if (ti === 0 || fits) { end = e2; dir = d2; lxLeft = xl; lyTop = yt; sd = s2; }
+      if (fits) break; }
+    if (sd !== (o.side || 'left')) WARN.push('mark "' + (o.label || '') + '" at ' + at + ' s: no room ' + (o.side || 'left') + ' of the part inside the frame, placed ' + sd);
+    lxLeft = Math.min(Math.max(lxLeft, fx0), Math.max(fx0, fx1 - lw)); lyTop = Math.min(Math.max(lyTop, fy0), Math.max(fy0, fy1 - lh));
     // two labels never sit on each other: a label that would overlap an earlier one in the same place moves off it, away from the part
     for (var guard = 0; guard < 6; guard++) { var hit = MARKS.filter(function(m){ var q = m.box; return m.host === host && q && lxLeft < q.x + q.w && lxLeft + lw > q.x && lyTop < q.y + q.h + 8 * u && lyTop + lh + 8 * u > q.y; })[0];
       if (!hit) break; if (dir[1]) lxLeft = hit.box.x + hit.box.w + 16 * u; else lyTop = hit.box.y + hit.box.h + 14 * u; }

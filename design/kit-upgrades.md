@@ -94,6 +94,10 @@ with a small italic label (measured at its own time, labels never overlap); PR.c
 slow (>0.8 s) and crowded (>2 at once) changes and marks under 0.25 s apart. Test scripts/qa/restyle-kit-test.mjs (npm run check). Not in
 kit-upgrades.json "required" yet (in-flight Mon 21 builds started before it); the posting plan 7 recipe asks for it from the 21 Dec builds; the Monday
 audit makes it required. Demo (house look web ink + vermilion, invented "Nimbus Buds"): /mnt/project-files/kit-upgrades/K13-in-place-fix/.
+REQUIRED from 21 Dec (Monday audit; kit-upgrades.json K13, before-list = every scene without the block). K13b (21 Dec): PR.mark keeps its label inside
+the frame: a side with no room (a near-full-width part) flips to the other side, then above, then below, clamps to a 40 px margin and warns in
+PR.problems(). Re-inlined 84-growbox, 85-jumpbar, c3-vending-tags, tech-photoshop-ai-off (already rendered; no picture change to their posts).
+Before/after: /mnt/project-files/kit-upgrades/K13-in-place-fix/K13b-before-after.jpg.
 
 ## K14 real parts + FRAME checks + web starter from the bar (20 Dec 2026 evening; client 15:27 IST: "whether I look at it or not, kit should advance to provide that constant experience")
 Every BAR: BELOW finding of 20 Dec becomes a default, not a review note. scripts/kit/parts.js (PP), markers /*parts:begin*/ ... /*parts:end*/, in the

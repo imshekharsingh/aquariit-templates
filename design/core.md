@@ -23,11 +23,16 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
    through what it does to the viewer. Polish cannot rescue a weak topic (17 Dec: same grade, 20x the reach).
 2. HOOK IN THEIR WORDS. Frame 0 is a finished picture of the fault in mid-action. By 0.5 s a caption of 6 words or fewer says what YOU did and
    what went wrong, with no code word or design term before 3 s. A stranger can name the fault from the 0.5 s still with the sound off.
+   (Monday audit 21 Dec, studio call under the client's 20 Dec hand-over:) AT MOST 3 THINGS in 0-3 s: the one object, the fault on it and
+   the hook; chips, readouts, pills and second objects arrive after the turn (>= 3 s). The hook then stays as ONE FIXED TITLE at the top that
+   names the fault or the rule, from 1.5 s to the end (Ref 47, 48, 49; our skip <= 43 % reels all opened on one object).
 3. ONE TOLD STORY. You in the moment, why it is annoying, (a breath) the turn, the fix landing, one line worth sending to a friend. A calm grown-up
    voice at about 2.3 words a second; SLOW the voice (voice.speeds 0.85-1.0) rather than cut words. About 18-25 s; the last word lands
    1.2-1.5 s before the end.
 4. ONE HERO, ONE WORLD. One hero object, designed as a premium object (material, light, contact shadow), in one world. Side pieces (4 at most
    at once) each have a job in THIS story; none are there for decoration.
+   IN-PLACE FIX (Monday audit 21 Dec; Ref 49, design/posting-plan.md 7): the default grammar is ONE finished hero shown in its wrong state
+   from frame 0 and fixed IN PLACE on the voice (PR.restyle per spoken word, PR.mark teacher marks on the held fixed object; kit K13, required).
    VFX HERO DRAW (client, 18 Dec 12:06 IST, standing, all channels: "draw the hero objects so that it looks like VFX result without losing the
    context and viewer focus"). Where the story has a hero ARRIVING or BECOMING (the fix object, the turn's reveal, the transformed state), it is
    drawn on like a VFX shot, not dropped in: a bright light pen traces its silhouette and key edges (0.4-0.7 s, eased, the tip the brightest spot),
@@ -55,6 +60,8 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
 9. HOUSE LOOKS. Each channel is refined in 2-3 house looks (design/house-looks.json), all of them looks the client approved. A new look comes in
    only as an option on a look board, starts from a reference the client rated high, and joins the house set only once the client approves it.
    Faults get fixed in the look and the kit, so finish improves from one reel to the next instead of starting over every night.
+   Colour inside a house look follows the colour study (design/colour-study-2026-12-19.md C1-C7: one hero hue, tinted neutrals, the hero
+   separates by lightness or chroma, full value range); PALETTE MATCH holds every draft to its look's set (Monday audit 21 Dec).
 10. JUDGE WHAT A PERSON SEES (client, 18 Dec). A reel is judged at full speed, at phone size, watched twice (sound on, then off). A fault counts
     only if a person notices it at full speed. A flash, jump or doubled edge ON the hero or in the centre of the frame counts even at 0.1 s; a
     0.3 s glitch at the edge of the frame does not. Stepping frame by frame is only for locating and timing a fault that was seen, and for the

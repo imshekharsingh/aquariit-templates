@@ -61,6 +61,15 @@
       "install": "PP.install()",
       "since": "2026-12-21",
       "note": "PP.keyboard (labelled keys), PP.status (status bar + home indicator), PP.fault (designed fault: shake, ring, label pill; never glitch slices or ghost copies), PP.pin (a pill inside its card); ui-clean FRAME codes GHOST / OVERLAP / FAINT fail what these replace (design/fixed-faults.md F19-F21)"
+    },
+    {
+      "id": "K13",
+      "name": "in-place fix",
+      "file": "scripts/kit/restyle.js",
+      "block": "/*restyle:begin*/",
+      "install": "PR.install()",
+      "since": "2026-12-21",
+      "note": "Ref 49 grammar (design/posting-plan.md 7): PR.restyle per spoken word on one finished hero, PR.stack, PR.mark teacher marks (K13b 21 Dec: a label with no room on its side flips inside the frame and warns); node scripts/starter.mjs puts it in"
     }
   ],
   "before": {
@@ -169,6 +178,26 @@
       "tech-airplane-lock.html",
       "tech-azure-outage.html",
       "tech-photoshop-ai-off.html",
+      "tech-safari-dark.html",
+      "tech-siri-limit.html",
+      "tech-skydive-mac.html",
+      "tech-usb-cable.html"
+    ],
+    "K13": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "81-pullrefresh.html",
+      "82-signpad.html",
+      "83-email.html",
+      "c3-fuel-arrow.html",
+      "c3-glass-door.html",
+      "c3-lift-buttons.html",
+      "c3-parking-signs.html",
+      "tech-airplane-lock.html",
+      "tech-azure-outage.html",
       "tech-safari-dark.html",
       "tech-siri-limit.html",
       "tech-skydive-mac.html",
