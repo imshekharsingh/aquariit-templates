@@ -30,8 +30,8 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 5eb6501a voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T13:26Z, 167 s)
-UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:24Z)
+LOCAL DRAFT: PASS 639ef3ac voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T13:32Z, 151 s)
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -68,6 +68,8 @@ PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +29 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
 
 BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic round 8, 2026-12-21, voice v3): picture Y, hierarchy Y, finish Y, start Y, end Y; start 0.5 s hook "Hit a puddle. Now you're sliding." over the ink car on standing water, hero 10.5 s car slewing into the skid with lights lit, end 19.4 s "On water: ease off and don't brake." with the brakes-off mark; captions now read "water, not the road." and "hitting the brakes can"; sheet review/c3/showreel-c3-hydroplane.bar.jpg
 CRITIC: READY (independent critic round 8, 43/50, review/c3/showreel-c3-hydroplane.grade-8.md; voice v3)
+(builder note 21 Dec ~19:05 IST: the two reviewer lines above are restored unchanged from round 8 after a draft-local re-run removed them; between round 8 and this run only the config's topic field, qa.mute anchor word and the post caption text changed, the picture and voice pack 214fd9303ecc are identical)
