@@ -20,8 +20,8 @@ OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client han
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right and where to do it" (design/posting-plan.md 1).
 
 ## SCRIPT
-SCRIPT: You hit standing water, and the car started sliding. / Your tires are riding on water, not road. / Turns out, braking here can throw you into a skid. / Ease off the gas slowly, and don't touch the brake. / Hydroplaning: ease off gently, don't brake.
-SCRIPT: TIMED 21 Dec 2026 43 words, 17.6 s, 2.44 w/s (real voice pack 96b46bbb178b, speed .85, 5 sentences, voice.at 0.2 / 3.95 / 7.4 / 11.35 / 15.15; last word ~17.8 s, dur 19.25; PACE PASS in LOCAL DRAFT 93ad835a)
+SCRIPT: You hit a puddle, and your car starts sliding. / That's hydroplaning: your tires are on water, not road. / Turns out, braking now can throw you into a skid. / Ease off the gas slowly, until your tires find the road. / On water, ease off and don't brake. (v2 voice, 21 Dec 18:30 IST after the client's transcript note: topic named in line 2, no label line, no repeat, the fix says its result, screen words = voice words, one tense)
+SCRIPT: TIMED 21 Dec 2026 45 words, 18.3 s, 2.46 w/s (real voice pack 716aeb8a942f, voice-only run 50806144761, speed .85: sentences 2.65 / 3.73 / 3.15 / 3.72 / 2.40 s; voice.at 0.2 / 3.95 / 8.05 / 11.75 / 16.15; last word ends 18.57 s, dur 20.05)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 19.25 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
