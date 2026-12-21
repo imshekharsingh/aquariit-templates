@@ -2,7 +2,7 @@
   "name": "showreel-tech-5g-auto",
   "seek": "scripts/explainer/tech-5g-auto.html",
   "style": "Tech LIGHT verdict reel (posting-plan 3, 7): Is 5G On worth it? Our phone shows Voice & Data with 5G On checked and a low battery; it holds 5G even when it is not noticeably faster (the speed bars ease level); the check moves to 5G Auto in place, the status glyph rolls to LTE, the battery rim turns lime; keep frame: '5G when it helps. LTE when it doesn't.' (Apple Support 108383). One still camera, one hero; house look tech-graphite-cobalt.",
-  "dur": 17.4,
+  "dur": 16.9,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -20,8 +20,8 @@
       2.35,
       4.35,
       8.35,
-      12.65,
-      14.45
+      11.85,
+      13.65
     ],
     "speeds": [
       null,
@@ -95,17 +95,17 @@
       ],
       [
         4.0,
-        7.6,
-        "declared: the speed strip slides up, bars fill and ease level, the same tick lands"
+        7.4,
+        "declared: the phone pushes in, the 5G bar eases level, the same pill lands"
       ],
       [
         8.2,
-        11.8,
-        "declared: the check slides to Auto, the glyph rolls to LTE, the battery rim turns lime, the strip tucks"
+        11.4,
+        "declared: the check slides to Auto, the glyph rolls to LTE, the 5G Auto battery bar fills lime"
       ],
       [
-        12.3,
-        15.0,
+        11.6,
+        14.6,
         "declared: the glyph rolls on its words, the mark draws, the formula lines land"
       ]
     ]

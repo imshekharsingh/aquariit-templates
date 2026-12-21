@@ -66,3 +66,66 @@ PREMIUM: animation 7/10 (t 8.6 s the check slides to Auto as the pill changes co
 - OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC (draft #1, 21 Dec 2026, independent critic)
+I built no part of this reel. Looked at: contact sheet 2 fps at 270 px wide (0-17.4 s) and full-size stills at 0.5, 6.5, 8.5, 12, 16.5 s of the copy of draft1-698c75bc.mp4 (540x960). Sound judged from the plan and lab numbers only (no listen).
+CLIENT NOTES: 0 of 0 hold (draft #1)
+LOCKED: 4 of 4 hold (look tech-graphite-cobalt own K12 card, no Apple logo: 0.5-17 s; frame 0 finished 5G On + low cobalt battery + hook 0.5 s; no drain claim or number: whole reel, "can pay", "saves battery" only after Auto; end on formula over held phone with 5G Auto checked: 16.5 s)
+Motion floor: still 0.11 / median 0.53 s / 7.18 per s = met. UI CLEAN PASS, PALETTE MATCH PASS (given).
+
+STORY 8/10
+- S1 Y (own setting, 0.0). S2 Y (finished card, 0.5 s). S3 Y ("You set 5G On. / Battery pays.", 6 words, second person, 0.0-2.5 s). S4 Y (0.5 s still reads 5G On + low battery).
+- S5 Y (fault 0.2-4, why 4-8, turn ~9, fix 9-12, send line 12.6-17). S6 Y (slow beat before "5G Auto drops", ~7.5-8.4 s).
+- S7 N: "not noticeably faster" is said at ~6.5 s but the 5G bar is still clearly ahead of LTE at 6.5 s (88 % vs 60 %) and the "same" equals mark arrives ~7.5 s, about 1 s after its words.
+- S8 Y ("5G when it helps. LTE when it doesn't."). S9 Y (Apple Support 108383 in the card; "can pay" = "might reduce"; no number).
+- S10 N: 2.01 w/s against about 2.3; last word ends ~15.8 s, 1.6 s before the end (window 1.2-1.5); the room between the sentences is slack (3-8 s).
+
+LOOK 7/10
+- L1 Y (one phone, one focus, 0.5 / 8.5 / 16.5 s). L2 Y (graphite ground, cobalt, lime on the fix; PALETTE MATCH PASS). L3 Y (cobalt until 9 s, lime after). L4 Y (rim light, glass edge, contact glow, 8.5 s). L5 Y (title, battery, bars, one mark).
+- L6 Y (faint bokeh blobs at left, 12 s, soft and by design; grain only). L7 Y. 
+- L8 N: "Source: Apple Support" (12-17 s), the "Auto picks" label (14.5-17 s) and the status-bar 5G/LTE glyph are about 15-18 px at 540 wide = under 36 px at 1080.
+- L9 N: "Auto picks" dashed curve and label run over the phone's right edge and sit on the status glyph (16.5 s).
+- L10 N: no side-by-side jpg was saved for this round; by eye the weaker parts against the house reference are the small hook (cap height ~20 px at 360 wide) and the flat pale lavender list card, the biggest and brightest block on the frame, with the lowest 20 % of the frame empty.
+
+MOTION 7/10
+- M1 N: numbers pass but 3-7 s (sheet frames 6-14) the phone is nearly static; only the battery pulse, bars and caption words move: the hero idles while the room moves (F14).
+- M2 Y (check slide to Auto ~9 s, glyph roll to LTE ~9.5 s eased). M3 Y (no cuts, one object). M4 N for line 2 (cause "faster" 6.5 s, travel bars, reaction equals mark ~7.5 s: late).
+- M5 N: the pale list card is the brightest spot through 0-9 s, even when the voice names battery (1-3 s) and bars (6 s). M6 Y (lab: longest still gap 1.1 s). M7 Y. M8 Y (setting acts on the object). M9 Y (word captions in time, blurred word entering at 0.5 s is the live caption). M10 Y (rests on the formula, phone held ~2.9 s).
+
+SOUND 7/10 (plan and lab numbers; not heard)
+- So1 Y (bed -15 dB under voice, voice leads). So2 N: bed -15 dB is 1 dB under the 8-14 dB rule, and hits are -13 dB under the bed.
+- So3 Y (median +17 ms, inside -60/+45 but late). So4 Y. So5 N: with hits 13 dB under the bed and N5 WARN (17 % of actions with a hit, rule 20 %), the lift on "saves battery" and the resolve after "doesn't" cannot be heard as tension then release.
+- So6 Y (signature once at the end, per plan). So7 Y (room tone on, QA PASS). So8 Y (draft gates). So9 Y. So10 N (same reason as So5, unverified by ear).
+
+CLARITY 8/10
+- C1 Y. C2 N: hook (0-2.5 s) and formula (12.6-17.4 s) are the biggest text, yet only about 16-20 px high at 360 wide; largest word 2.0x the median (LAB). C3 Y. C4 Y (captions 79 %, formula 76-82 % y). C5 Y (check slides, glyph LTE, rim lime, 9-12 s). C6 Y. C7 Y.
+- C8 Y. C9 N: line 2 "LTE when it doesn't." is up from ~14.5 s to 17.4 s = 2.9 s, under the 3.7 s needed to read twice. C10 Y: "Keep 5G on Auto: it uses 5G only when it helps, and saves battery."
+
+GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 8 = 37/50 (sheet 18 Dec; weakest: SOUND/LOOK/MOTION 7 each: bed too low and hits inaudible; small labels at 15-18 px; phone idle 3-7 s while the payoff mark is ~1 s late)
+PREMIUM a/c/p 7/7/7; REF PATTERNS (RS-49-1): 4 of 5 on screen (one hero filling the middle, frame 0 wrong state, in-place fix, held fixed object with teacher mark: yes; accent <= 2 % of frame: lime battery rim + formula line 2 + title word is above that at 12-17 s).
+
+POST GATE (posting-plan 1 and 5)
+- Opening: fault visible at 0.5 s Y; hook by 1.5 s Y (on from 0.0 s). Things in 0-3 s: hook, phone and a word caption that repeats the hook ("You set 5G" at 0.5 s) = 3, then title swap at 2.5 s: borderline Y, and the duplicate text is a wasted thing.
+- Nothing broken at phone size: Y (no jump, ghost or overlap at speed; only the small-text and edge-touch notes above).
+- Ending formula: Y (fixed phone held, 8-word formula "5G when it helps. LTE when it doesn't."), but its second line is up only 2.9 s; caption one-word question not checked (captions.json not in my scope).
+- The post gate (1-4) would pass; the grade is 37/50 so by the grade sheet it is NOT READY.
+
+FIX (6 items):
+1. 0-2.5 s, Art director: the hook is too small and its line-1 caption repeats it. Enlarge the hook to a 2-line block of at least 40 css (80 px at 1080) and drop the bottom caption words "You set 5G" while the hook is up (start the caption on "for speed", ~1.4 s). Fixes C2, L10, the 0-3 s count.
+2. 6.0-7.6 s, Motion designer: payoff late. Ease the 5G bar down level with LTE ending on the word "faster" (~6.5 s, now still 88/60 % there) and land the "same" equals mark by 6.7 s (now ~7.5 s). Fixes S7, M4.
+3. 3-7 s, Motion designer: the phone idles. Give the hero its own action on each line: a settle or 1.5 % push on "holds 5G" (~4.4 s), a battery notch step down with a pulse on "not" (~5.5 s), a nod on "faster". Dim the pale list card to about 70 % brightness until the turn so the brightest spot is the battery or bar the voice names. Fixes M1, M5.
+4. 12.6-17.4 s, Scriptwriter + Motion designer: tighten the gaps between sentences 2-4 by about 0.8 s (voice.at 12.65 -> ~11.8, 14.45 -> ~13.6) so the last word ends ~15.0 s, keep the end at 17.4 s so line 2 (up from ~13.6 s) is held 3.8 s; pace comes to about 2.3 w/s. Then trim the end to ~16.4 s only if line 2 still holds 3.7 s, otherwise C9 wins over the S10 tail window. Fixes S10, C9.
+5. 12-17 s, Art director: "Source: Apple Support", "Auto picks" and the status-bar glyph to at least 18 css (36 px at 1080); move the "Auto picks" label and curve fully inside the phone's right edge (x <= 76 %) and off the status glyph. Fixes L8, L9.
+6. Whole mix, Sound designer: raise the bed to -12 dB under the voice (8-14 dB rule) and lift the hits to the cue table's +2 to +5 dB over the bed (now -13 dB under); add a tick on each of the 4-5 picture actions that have none so 20 % or more of the actions carry a hit (N5 WARN); keep each hit clear of the key words ("faster", "Auto", "LTE", "doesn't"). Fixes So2, So5, So10.
+
+CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one more round, then confirm)
+
+## BAR (draft #1)
+- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish N, start Y, end N; sheet review/tech/showreel-tech-5g-auto.bar.jpg; lavender slab list in a dark phone + low-contrast greyed row, battery near-empty on "saves battery", small phone with empty lower third
+
+## FIX ROUND (draft #2, builder, 21 Dec 2026): critic draft #1 must-fixes + BAR draft #1 in one round
+- List: dark grouped list (surface rows, hairline separators, ink titles, grey hints); the picked row shows only by the check + an accent title (rim on 5G On, lime on 5G Auto), no fill swap; the check slides in one move.
+- Battery: "Battery left" card with two bars: 5G On drains with cobalt pulses; on "saves battery" the 5G Auto bar fills further in lime (more left), 5G On greys. No numbers.
+- Phone x1.1 (61 % of the frame width), cut by a soft mask above the caption band at the battery row; home indicator hidden; source line under the title from the turn.
+- Proof: the 5G bar eases level ending on "faster", the "same" pill lands with it.
+- Hero acts on every line (push on "holds", nod on "faster", lift on "Auto"); captions start on "for speed"; voice.at 11.85 / 13.65, dur 16.9 (formula line 2 held ~3.2 s); hit levels raised (x2) for So2/So5.
