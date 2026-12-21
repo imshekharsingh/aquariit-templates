@@ -19,6 +19,7 @@ HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "g
 
 ## SCRIPT
 SCRIPT: You hit standing water, and the car started sliding. / Your tires are riding on water, not road. / Turns out, braking here can throw you into a skid. / Ease off the gas slowly, and don't touch the brake. / Tires on water? Ease off, don't brake.
+SCRIPT: TIMED 21 Dec 2026 44 words, 18.6 s, 2.37 w/s (voice-only run 50738107044, speed .85: sentences 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s; voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25; last word ~18.9 s, dur 20.3)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 20.3 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
@@ -26,3 +27,29 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - no hand or figure drawn (client 16 Dec 21:48 IST); a real recognisable street at road level (client 18 Dec 23:45 IST).
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
+PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.07 / 0.1 %, H3 1.0 %, H4 0.71, H5 0.012, H6 0.05; H7 WARN 0.005 at 135 deg / 0.010 at 209 deg (C 0.010+ each, 120+ deg apart; report only); 41 samples: H6 hero not separated: L gap 0.05 (at least 0.15 (+23 more)
+
+LOCAL DRAFT: FAIL 26ffbbda PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.07 / 0.1 %, H3 1.0 %, H4 0.71, H5 0.012, H6 0.05; H7 WARN 0.005 at 135 deg / 0.010 at 209 deg (C 0.010+ each, 120+ deg apart; report only); 41 samples: H6 hero not separated: L gap 0.05 (at least 0.15 (+23 more)
+UI CLEAN: FAIL
+
+## REVIEW
+1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
+2. Frame 0: PASS: frame 0 finished: the dark car on a bright sheet of standing water, spray, rain, lane dashes; hook from 0.0 s
+3. Safe zone: PASS: no text below y 787 or past x 500 (css); title band y 112-168, captions y 740, formula in the caption band
+4. No overlap: PASS: the off ring and the one teacher mark are declared marks on their parts; nothing else touches at rest
+5. Motion: PASS: rain at constant speed, lane dashes and lamp posts rushing, spray, wobble on the water, drift, brake flare, slew on "skid", rewind, speed falls, tires settle, patches drawn (K11)
+6. Subtitles: PASS: kit word captions for lines 2-4 (<= 4 words, keys water / skid / slowly); line 1 is the hook, line 5 the formula
+7. Voice: PASS: 6 timed sentences, 44 words at speed 0.85 on the real voice (voice-only run 50738107044)
+8. Sound: PASS: one cue per event (rustle, swish on water, tap on the flare, whoosh on skid, swish on the rewind, tap on the settle, tick on brake), score tense -> lift after the rewind -> resolve on the formula
+9. Payoff: PASS: the tires settle on "slowly", the off ring lands on "brake", the formula over the car back on the road
+10. Facts: PASS: California DMV, California Driver's Handbook, "Safe driving" (Hydroplaning), read 21 Dec 2026
+11. Post data: PASS: captions.json showreel-c3-hydroplane, channel c3, postOn 2026-12-22 20:00, hidden until the finish render passes
+12. Review file: PASS: this file, reel card at the top
+14. Cuts: PASS: no cuts or fades; one car changed in place
+15. Dead runs: PASS: rain, dashes, posts and spray move every frame
+16. Continuity: PASS: one world, still camera with one small push; the car stays in its spot
+17. Strobes: PASS: none
+18. Element sound: PASS: every moving element has a cue or is ambient (rain, dashes, posts)
+19. Journey: PASS: engine design, one car changed in place
+20. Depth: PASS: sky, verges and posts, road in perspective, the car with its contact shadow, water and spray, rain on top
+PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)

@@ -52,7 +52,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 <div id="src" class="a" data-px="off"><span id="srcS">Hydroplaning · California Driver Handbook</span></div>
 <div id="send" class="a" data-px="off"><span id="sendS">Send to whoever drives you home in the rain</span></div>
 <div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Tires</i> <i id="fw1">on</i> <i id="fw2">water?</i><br><i id="fw3">Ease</i> <i id="fw4">off,</i> <i id="fw5">don't</i> <i id="fw6">brake.</i></div></div>
-<div id="subj" class="a" data-subject style="left:110px;top:420px;width:320px;height:240px;pointer-events:none"></div>
+<div id="subj" class="a" data-subject style="left:60px;top:360px;width:420px;height:320px;pointer-events:none"></div>
 </div>
 <script>
 (function(){
@@ -3514,7 +3514,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     TXT = SET.text, SOFT = SET.soft, WHITE = SET.surface[0], WHITE2 = SET.surface[1], SH = SET.shadow;
   var INK2 = mix(TXT, SOFT, .28), ROAD0 = mix(G2, SOFT, .32), ROAD1 = mix(G2, SOFT, .55), LENS_OFF = mix(HERO2, TXT, .55);
   var V, T = {}, built = false, DRAWN = null, SPD = null;
-  var VPX = 270, VPY = 330, K = 330, BY = 664, CS = 1.22;   // vanishing point, lane half-width scale, the road line under the rear tires
+  var VPX = 270, VPY = 330, K = 330, BY = 668, CS = 1.42;   // vanishing point, lane half-width scale, the road line under the rear tires
   function S(id, css){ var e = typeof id === 'string' ? $(id) : id; if (e) for (var k in css) e.style[k] = css[k]; }
   // world x (lanes: the car's lane is -1..1) and depth y on the screen -> screen x
   var sx = function(X, y){ return VPX + X * K * (y - VPY) / 630; };
@@ -3540,7 +3540,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('rainP').setAttribute('stroke', rgba(WHITE, .5)); $('rainP').setAttribute('stroke-width', '1.6');
   }
   // the car's speed (1 = sliding along, falls on "Ease off the gas") and the distance travelled (dashes, trees): integrated, a pure function of t
-  function speed(t){ return 1 - .72 * eio(seg(t, T.gas, T.gas + 1.6)); }
+  function speed(t){ return 1 - .45 * eio(seg(t, T.gas, T.gas + 1.6)); }
   function dist(t){ var n = Math.ceil(t * 60), d = 0, dt = t / Math.max(1, n); for (var i = 0; i < n; i++) d += speed((i + .5) * dt) * dt; return d; }
   // the car's state at t: yaw (deg, drawn in 3D), dx (px along the lane), lift (px the tires float above the road), lights (0..1)
   function pose(t){
@@ -3577,10 +3577,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     h += '<ellipse cx="' + (cx + side * F * .4).toFixed(1) + '" cy="' + (BY + 4) + '" rx="' + (W / 2 + F * .5 + 20).toFixed(1) + '" ry="' + (9 + p.lift * .12).toFixed(1) + '" fill="' + rgba(SH, .34 - p.lift * .006) + '"/>';
     // the flank (far side, receding): body, a window strip, the front tire
     if (Math.abs(p.yaw) > 4) {
-      var ft = b - 186, fb = b - 30, fT = lerp(ft, b - 110, .22), fB = lerp(fb, b - 110, .22), fo = cl((Math.abs(p.yaw) - 4) / 3);
+      var ft = b - 186, fb = b - 30, fT = lerp(ft, b - 108, .42), fB = lerp(fb, b - 108, .42), fo = cl((Math.abs(p.yaw) - 4) / 3);
       var P2 = function(u, v){ return (lerp(fx, ff, u)).toFixed(1) + ' ' + lerp(lerp(ft, fT, u), lerp(fb, fB, u), v).toFixed(1); };
       h += '<g opacity="' + fo.toFixed(3) + '"><path d="M' + P2(0, 0) + ' L' + P2(1, .08) + ' L' + P2(1, 1) + ' L' + P2(0, 1) + ' Z" fill="url(#cFlank)"/>';
-      h += '<path d="M' + P2(.04, .16) + ' L' + P2(.86, .2) + ' L' + P2(.86, .44) + ' L' + P2(.04, .44) + ' Z" fill="' + INK2 + '"/>';
+      h += '<path d="M' + P2(.04, .16) + ' L' + P2(.86, .2) + ' L' + P2(.86, .44) + ' L' + P2(.04, .44) + ' Z" fill="' + mix(G2, SOFT, .4) + '" opacity=".8"/>';
       h += '<path d="M' + P2(0, .62) + ' L' + P2(1, .62) + '" stroke="' + rgba(WHITE, .7) + '" stroke-width="2"/>';
       var tc2 = P2(.74, .9).split(' '); h += '<ellipse cx="' + tc2[0] + '" cy="' + tc2[1] + '" rx="' + (6 + F * .08).toFixed(1) + '" ry="20" fill="' + TXT + '"/></g>';
     }
@@ -3591,12 +3591,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var bt = b - 34, tg = b - 196, wT = W * .86;
     h += '<path d="M' + (xl + 6).toFixed(1) + ' ' + bt + ' Q' + xl.toFixed(1) + ' ' + bt + ' ' + xl.toFixed(1) + ' ' + (bt - 14) + ' L' + (cx - wT / 2).toFixed(1) + ' ' + (tg + 14) + ' Q' + (cx - wT / 2).toFixed(1) + ' ' + tg + ' ' + (cx - wT / 2 + 14).toFixed(1) + ' ' + tg +
       ' L' + (cx + wT / 2 - 14).toFixed(1) + ' ' + tg + ' Q' + (cx + wT / 2).toFixed(1) + ' ' + tg + ' ' + (cx + wT / 2).toFixed(1) + ' ' + (tg + 14) + ' L' + xr.toFixed(1) + ' ' + (bt - 14) + ' Q' + xr.toFixed(1) + ' ' + bt + ' ' + (xr - 6).toFixed(1) + ' ' + bt + ' Z" fill="url(#cBody)"/>';
-    h += '<rect x="' + (xl + 4).toFixed(1) + '" y="' + (bt - 30) + '" width="' + (W - 8).toFixed(1) + '" height="34" rx="10" fill="' + INK2 + '"/>';
+    h += '<rect x="' + (xl + 4).toFixed(1) + '" y="' + (bt - 30) + '" width="' + (W - 8).toFixed(1) + '" height="34" rx="10" fill="' + mix(TXT, SOFT, .45) + '"/>';
     h += '<rect x="' + (xl + 10).toFixed(1) + '" y="' + (bt - 30) + '" width="' + (W - 20).toFixed(1) + '" height="3" rx="1.5" fill="' + rgba(WHITE, .35) + '"/>';
     var wy0 = tg + 16, wy1 = tg + 74, wb = W * .74, wtp = W * .6;
     h += '<path d="M' + (cx - wb / 2).toFixed(1) + ' ' + wy1 + ' L' + (cx - wtp / 2).toFixed(1) + ' ' + wy0 + ' L' + (cx + wtp / 2).toFixed(1) + ' ' + wy0 + ' L' + (cx + wb / 2).toFixed(1) + ' ' + wy1 + ' Z" fill="url(#cGlass)"/>';
     h += '<path d="M' + (cx - wtp / 2 + 18).toFixed(1) + ' ' + (wy0 + 6) + ' L' + (cx - wtp / 2 + 60).toFixed(1) + ' ' + (wy0 + 6) + ' L' + (cx - wb / 2 + 50).toFixed(1) + ' ' + (wy1 - 6) + ' L' + (cx - wb / 2 + 14).toFixed(1) + ' ' + (wy1 - 6) + ' Z" fill="' + rgba(WHITE, .14) + '"/>';
-    h += '<rect x="' + (cx - W * .3).toFixed(1) + '" y="' + (tg - 18) + '" width="' + (W * .6).toFixed(1) + '" height="22" rx="10" fill="' + mix(WHITE, G2, .25) + '"/>';
+    h += '<rect x="' + (cx - W * .3).toFixed(1) + '" y="' + (tg - 18) + '" width="' + (W * .6).toFixed(1) + '" height="22" rx="10" fill="' + mix(TXT, SOFT, .5) + '"/>';
+    h += '<path d="M' + (cx - wT / 2 + 6).toFixed(1) + ' ' + (tg + 2) + ' L' + (cx + wT / 2 - 6).toFixed(1) + ' ' + (tg + 2) + '" stroke="' + rgba(WHITE, .75) + '" stroke-width="2.5" stroke-linecap="round"/>';
+    h += '<path d="M' + (xl + 1).toFixed(1) + ' ' + (bt - 16) + ' L' + (cx - wT / 2 + 1).toFixed(1) + ' ' + (tg + 16) + ' M' + (xr - 1).toFixed(1) + ' ' + (bt - 16) + ' L' + (cx + wT / 2 - 1).toFixed(1) + ' ' + (tg + 16) + '" stroke="' + rgba(WHITE, .5) + '" stroke-width="2" stroke-linecap="round"/>';
     // blank plate, tail lights (lens + bloom when braking)
     h += '<rect x="' + (cx - 46).toFixed(1) + '" y="' + (bt - 70) + '" width="92" height="26" rx="5" fill="' + WHITE2 + '" stroke="' + rgba(SOFT, .45) + '" stroke-width="1.5"/>';
     [-1, 1].forEach(function(s){ var lx = s < 0 ? xl + 10 : xr - 74, ly = tg + 86;
@@ -3604,8 +3606,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       h += '<rect x="' + lx.toFixed(1) + '" y="' + ly + '" width="64" height="24" rx="8" fill="' + lens + '" stroke="' + rgba(WHITE, .5) + '" stroke-width="1.5"/>';
       h += '<rect x="' + (lx + 6).toFixed(1) + '" y="' + (ly + 4) + '" width="52" height="5" rx="2.5" fill="' + rgba(WHITE, .22 + .3 * cl(L)) + '"/>'; });
     h += '</g>';
-    var defs = '<defs><linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '"/><stop offset=".55" stop-color="' + WHITE2 + '"/><stop offset="1" stop-color="' + mix(G2, LIFT, .35) + '"/></linearGradient>' +
-      '<linearGradient id="cFlank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(WHITE2, LIFT, .35) + '"/><stop offset="1" stop-color="' + mix(G2, LIFT, .6) + '"/></linearGradient><linearGradient id="cGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + INK2 + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient><filter id="cBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
+    var defs = '<defs><linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(TXT, SOFT, .6) + '"/><stop offset=".4" stop-color="' + INK2 + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient>' +
+      '<linearGradient id="cFlank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(TXT, SOFT, .4) + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient><linearGradient id="cGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + INK2 + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient><filter id="cBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
     return defs + h;
   }
   function build(wd){
@@ -3680,6 +3682,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     for (var j = 0; j < 14; j++){ var X2 = (j % 2 ? 1 : -1) * (4.2 + (j % 3) * .9), z = 1.3 + ((j * 3.1 - D * .2) % 43.4 + 43.4) % 43.4, y = zy(z), s = (y - VPY) / 630, xx = sx(X2, y), a = cl(s * 3) * .9;
       if (j % 3 === 0) r += '<rect x="' + (xx - 3 * s).toFixed(1) + '" y="' + (y - 520 * s).toFixed(1) + '" width="' + (6 * s + .6).toFixed(1) + '" height="' + (520 * s).toFixed(1) + '" fill="' + rgba(SOFT, a * .7) + '"/><ellipse cx="' + xx.toFixed(1) + '" cy="' + (y - 520 * s).toFixed(1) + '" rx="' + (26 * s + 1).toFixed(1) + '" ry="' + (8 * s + .5).toFixed(1) + '" fill="' + rgba(WHITE, a) + '"/>';
       else r += '<ellipse cx="' + xx.toFixed(1) + '" cy="' + (y - 260 * s).toFixed(1) + '" rx="' + (130 * s + 2).toFixed(1) + '" ry="' + (190 * s + 3).toFixed(1) + '" fill="' + rgba(LIFT, a * .8) + '"/><rect x="' + (xx - 6 * s).toFixed(1) + '" y="' + (y - 90 * s).toFixed(1) + '" width="' + (12 * s + .5).toFixed(1) + '" height="' + (90 * s).toFixed(1) + '" fill="' + rgba(SOFT, a * .6) + '"/>'; }
+    for (var lp = 0; lp < 8; lp++){ var Xl = lp % 2 ? 3.9 : -3.9, zl = .55 + ((lp * 1.5 + .7 - D * .2) % 12 + 12) % 12, yl = zy(zl), sl = (yl - VPY) / 630, xl2 = sx(Xl, yl); if (sl > 1.6) continue;
+      r += '<rect x="' + (xl2 - 5 * sl).toFixed(1) + '" y="' + (yl - 560 * sl).toFixed(1) + '" width="' + (10 * sl + .8).toFixed(1) + '" height="' + (560 * sl).toFixed(1) + '" fill="' + rgba(SOFT, .75) + '"/><ellipse cx="' + xl2.toFixed(1) + '" cy="' + (yl - 566 * sl).toFixed(1) + '" rx="' + (14 * sl + 1).toFixed(1) + '" ry="' + (10 * sl + .8).toFixed(1) + '" fill="' + WHITE + '" stroke="' + rgba(SOFT, .75) + '" stroke-width="' + (3 * sl + .4).toFixed(1) + '"/>'; }
     // standing water: a wet sheet under the car (sheen streaks) and the brake lights' red sheen on it
     var cx = 270 + p.dx, wet = .55 + .45 * p.water;
     for (var q = 0; q < 6; q++){ var zz = 1.05 + ((q * .9 - D * .2) % 5.4 + 5.4) % 5.4, yq = zy(zz); r += '<rect x="' + (sx(-1.25, yq)).toFixed(1) + '" y="' + yq.toFixed(1) + '" width="' + (sx(1.25, yq) - sx(-1.25, yq)).toFixed(1) + '" height="' + (3 + 6 * (yq - VPY) / 630).toFixed(1) + '" rx="2" fill="' + rgba(WHITE, .22 * wet) + '"/>'; }
@@ -3703,11 +3707,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var rp = ''; for (var k = 0; k < 90; k++){ var hx0 = hash(k) * 600 - 30, ph = (t * (1.9 + hash(k + 9) * .6) + hash(k + 3)) % 1, y0 = ph * 1060 - 60, len = 22 + 18 * hash(k + 5); rp += 'M' + (hx0 - y0 * .18).toFixed(1) + ' ' + y0.toFixed(1) + ' l' + (-len * .25).toFixed(1) + ' ' + len.toFixed(1) + ' '; }
     $('rainP').setAttribute('d', rp);
     // line 2: the water tick across the gap under the left tire, with its label, on "water"
-    var tk = eo(seg(t, T.water, T.water + .3)), to = 1 - seg(t, T.l4 - .5, T.l4 - .1), tx0 = cx - half - 60, gy0 = BY - p.lift, gy1 = BY;
+    var tk = eo(seg(t, T.water, T.water + .3)), to = 1 - seg(t, T.l4 - .5, T.l4 - .1), tx0 = cx - half - 29 * CS - 12, gy0 = BY - p.lift, gy1 = BY;
     $('tickG').innerHTML = tk > 0 ? '<path d="M' + tx0.toFixed(1) + ' ' + gy1 + ' L' + tx0.toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' M' + (tx0 - 7).toFixed(1) + ' ' + gy1 + ' L' + (tx0 + 7).toFixed(1) + ' ' + gy1 + ' M' + (tx0 - 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' L' + (tx0 + 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + '" stroke="' + ACC + '" opacity="' + to.toFixed(3) + '"/>' +
       (t > T.notroad ? '<rect x="' + (tx0 + 10).toFixed(1) + '" y="' + (BY - 5) + '" width="68" height="12" rx="6" fill="none" stroke="' + HERO + '" stroke-width="2.5" stroke-dasharray="6 5" opacity="' + ((.55 + .45 * Math.sin(t * 9)) * to * cl((t - T.notroad) * 4)).toFixed(3) + '"/>' : '') : '';
     var lk = seg(t, T.water + .15, T.water + .45);
-    S('wlab', { left: (tx0 - 92).toFixed(1) + 'px', top: (gy0 - 6).toFixed(1) + 'px', opacity: (lk * to).toFixed(3), transform: 'scale(' + (.7 + .3 * cl(back(lk), 0, 1.1)).toFixed(3) + ')' });
+    S('wlab', { left: Math.max(12, tx0 - 30).toFixed(1) + 'px', top: (BY + 12).toFixed(1) + 'px', opacity: (lk * to).toFixed(3), transform: 'scale(' + (.7 + .3 * cl(back(lk), 0, 1.1)).toFixed(3) + ')' });
     // the hook card becomes the fixed title in the gap before line 2
     var tc = eio(seg(t, T.title, T.title + .35));
     S('hk', { opacity: (1 - tc).toFixed(3) }); S('tt', { opacity: tc.toFixed(3) });
