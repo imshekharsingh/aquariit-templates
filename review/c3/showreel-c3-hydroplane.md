@@ -14,7 +14,9 @@ DO NOT SAY: anything about steering during a skid; speeds or statistics; any car
 SCOUT: DONE 21 Dec
 
 ## CLIENT
-CLIENT NOTES: 0 of 0 hold (no draft yet)
+CURRENT DRAFT: #1 (cloud Draft run 50747359235, 21 Dec ~12:40 IST, 93ad835a)
+CLIENT NOTES: 0 of 0 hold (draft #1)
+OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is a road moment the viewer has felt (phenomenon test reel 1, c3-topic-widening); opening shows the car already sliding on water at frame 0 with the hook on screen from 0.0 s and 3 things in 0-3 s; nothing broken at phone size (critic READY 43/50, BAR: HOLDS, UI CLEAN PASS, LOCAL DRAFT PASS); send line 'Send to whoever drives you home in the rain' over the settled car with the formula card held 3+ s
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right and where to do it" (design/posting-plan.md 1).
 
 ## SCRIPT
