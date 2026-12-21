@@ -4601,6 +4601,10 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 ## 21 Dec 2026 ~10:45 IST: usage pause until the Wednesday reset
 - Client usage 79 % (Mon 10:09 IST; reset Wed 04:30 IST). No answer on the card by 10:40, so the stated fallback: Tech build task switched off (only the client can switch it on at claude.ai), coordinator asked to start no trial threads Mon 21 / Tue 22. Web + Turns Out continue. open-items 83 (review Wed 23 09:00).
 
+## 21 Dec 2026 ~12:30 IST: Turns Out Tue 22 reel showreel-c3-hydroplane (phenomenon test reel 1)
+- Hydroplaning from the California DMV handbook ("ease off the gas, don't brake"): rear chase view of a car on standing water, brake throws it into a skid, the moment rewinds, ease off and the tires settle. Scene scripts/explainer/c3-hydroplane.html (house look c3-mist-vermilion), config, hidden captions entry postOn 22 Dec 20:00.
+- Critic 33 -> 42 -> 42 -> 42 -> 43/50 READY; BAR: HOLDS from an independent reviewer (round 5). LOCAL DRAFT PASS 93ad835a. Next: cloud Draft, finish render, unhide.
+- Note: scripts/qa/app-requests-test.mjs times out on [data-req="7"] locally on origin/main too (not this change).
 ## 21 Dec 2026 ~12:30 IST: web 86-jumptop (Tue 22 Dec 20:00) to READY
 - Day-ahead web build. Topic: "Show all 8 steps" is `<a href="#">`, the tap throws you to the top; fix `<button type="button">` (MDN). House look web-ink-vermilion, new scene from the bar reel starter.
 - Board v1 15/20 -> v2. Local draft PASS bdc233ea on voice pack 79396bc2d70c. Critic D1 42/50 NOT READY (button moment late, chime on "link", push-in edge, hook caption, empty footer) -> one fix round -> D2/D3 READY 42/50; BAR: HOLDS (all five Y), PALETTE MATCH PASS.
