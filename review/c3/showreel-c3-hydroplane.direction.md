@@ -11,7 +11,7 @@ Ref patterns: Ref 49 in-place fix (one hero, fixed on the voice, one teacher mar
 6. Transitions: no cuts or fades; the car changes in place (slew, rewind, settle). | Why: core 6, one world, no slideshow
 7. Sound moments: rustle at 0.25, swish on "water", tick on the tick, low tap on the brake flare, whoosh on "skid", swish on the rewind, tap on the settle, tick on "brake", resolve. | Why: one cue per picture event, words stay clear
 8. Rewatch moment: the brake lights flare and the car slews off its lane on "skid". | Why: the wrong reflex shown in one picture
-9. Payoff: "Hydroplaning? Ease off gently, don't brake." over the car back in its lane, tires on the road on teal patches; send pill "Send to whoever drives you home in the rain". | Why: a line worth sending to a driver
+9. Payoff: "Hydroplaning: ease off gently, don't brake." over the car back in its lane, tires on the road on teal patches; send pill "Send to whoever drives you home in the rain". | Why: a line worth sending to a driver
 10. Lab: (a) claim only what the California DMV Driver Handbook says (riding on water, braking can throw you into a skid, slow down gradually, do not use the brakes); nothing about steering; (b) no hand or figure drawn, no brand or badge; (c) text 36 px+ as drawn; (d) invented plain car.
 
 STILLS CHECK: APPROVED (builder, 21 Dec): local stills at 0, 2.0, 4.2, 5.6, 10.4, 11.2, 14.0, 16.5, 19.5 s match lines 1-9.
