@@ -45,6 +45,11 @@ const st = await p.evaluate(() => { PK.reset(10); var mk = function(fs){ var e =
   var a = mk(20), c = mk(20); PR.restyle(a, 2, { to: { size: 120 } }); PR.stack([a, c], { x: 40, top: 100, gap: 'base' }); PK.publish();
   PK.apply(1); var y0 = parseFloat(c.style.top); PK.apply(3); var y1 = parseFloat(c.style.top); PK.apply(1); return [y0, y1, parseFloat(c.style.top), a.style.left]; });
 ok(st[1] > st[0] + 20 && st[2] === st[0] && st[3] === '20px', 'PR.stack: the piece below moves down as the one above grows, and back on an earlier seek', st);
+const fw = await p.evaluate(() => { PK.reset(10); var w = document.createElement('div'); w.style.cssText = 'position:absolute;left:24px;top:400px;width:492px;height:120px;background:#333'; document.body.appendChild(w);
+  PR.mark(w, 8, { label: 'grows with you', side: 'left' }); PK.publish(); PK.apply(9.5); var l = document.querySelector('.pr-label').getBoundingClientRect();
+  return { x0: l.left, x1: l.right, y1: l.bottom, top: 400, pr: PR.problems() }; });
+ok(fw.x0 >= 0 && fw.x1 <= 540 && fw.y1 <= fw.top, 'a near-full-width part: the label moves above it, inside the frame', fw);
+ok(fw.pr.some((x) => /no room left/.test(x)), 'the side change is reported', fw.pr);
 ok(errs.length === 0, 'no page errors', errs);
 await b.close();
 if (fails.length) { console.error('restyle-kit-test FAIL:\n - ' + fails.join('\n - ')); process.exit(1); }
