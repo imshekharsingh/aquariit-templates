@@ -21,7 +21,7 @@
  "dur": 19.75,
  "max_len": 23,
  "voice": {
-  "text": "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not road. Turns out, braking now can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.",
+  "text": "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not the road. Turns out, hitting the brakes can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,

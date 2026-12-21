@@ -3504,7 +3504,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not road. Turns out, braking now can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.";
+  var TEXT = "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not the road. Turns out, hitting the brakes can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.";
   var DUR = 19.75, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
@@ -3625,7 +3625,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.water1 = at('puddle', 1, 1.1); T.sliding = at('sliding', 1, 2.9);
     T.tires = at('tires', 1, T.l2 + .3); T.riding = at('are', 1, T.l2 + .9); T.water = at('water', 1, T.l2 + 1.8); T.notroad = at('road', 1, T.l2 + 2.6);
     T.title = Math.max(T.sliding + .5, T.l2 - .45);
-    T.braking = at('braking', 1, T.l3 + .7); T.brk = T.braking - .3;   T.skid = at('skid', 1, T.l3 + 3.0);   // brake lights flare just before "braking"
+    T.braking = at('hitting', 1, T.l3 + .7); T.brk = T.braking - .3;   T.skid = at('skid', 1, T.l3 + 3.0);   // brake lights flare just before "braking"
     T.rw0 = Math.max(T.skid + 1.0, T.l4 - .65); T.rw1 = T.rw0 + .55;
     T.gas = at('gas', 1, T.l4 + .75); T.slowly = at('slowly', 1, T.l4 + 1.3); T.brake = at('brake', 1, T.l5 + 1.6);
     T.road2 = at('road', 2, T.l4 + 3.0); T.settle = T.road2 - .35; T.draw = T.settle + .3;   // the tires touch down as the voice says "find the road"

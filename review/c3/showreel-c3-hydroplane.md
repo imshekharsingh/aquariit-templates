@@ -20,8 +20,8 @@ OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client han
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right and where to do it" (design/posting-plan.md 1).
 
 ## SCRIPT
-SCRIPT: You hit a puddle, and your car starts sliding. / That's hydroplaning: your tires are on water, not road. / Turns out, braking now can throw you into a skid. / Ease off the gas slowly, until your tires find the road. / On water, ease off and don't brake. (v2 voice, 21 Dec 18:30 IST after the client's transcript note: topic named in line 2, no label line, no repeat, the fix says its result, screen words = voice words, one tense)
-SCRIPT: TIMED 21 Dec 2026 45 words, 18.0 s, 2.50 w/s (real voice pack 2b746bc65925, voice-only run 50807056278, speed .85; voice.at 0.2 / 3.45 / 7.75 / 11.45 / 15.85; last word ends 18.27 s, dur 19.75; PACE PASS in LOCAL DRAFT 0ea3b264)
+SCRIPT: You hit a puddle, and your car starts sliding. / That's hydroplaning: your tires are on water, not the road. / Turns out, hitting the brakes can throw you into a skid. / Ease off the gas slowly, until your tires find the road. / On water, ease off and don't brake. (v3 voice, 21 Dec after the client's transcript note: topic named in line 2, no label line, no repeat, the fix says its result, screen words = voice words, one tense, no sound-alike words: "braking" heard as "breaking")
+SCRIPT: TIMED 21 Dec 2026 47 words, 18.0 s, 2.61 w/s (real voice pack 214fd9303ecc, voice-only run 50809889370, speed .85; voice.at 0.2 / 3.45 / 7.75 / 11.45 / 15.85; last word ends 18.27 s, dur 19.75)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 19.25 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
