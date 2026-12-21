@@ -19,7 +19,7 @@ HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "g
 
 ## SCRIPT
 SCRIPT: You hit standing water, and the car started sliding. / Your tires are riding on water, not road. / Turns out, braking here can throw you into a skid. / Ease off the gas slowly, and don't touch the brake. / Hydroplaning: ease off gently, don't brake.
-SCRIPT: TIMED 21 Dec 2026 42 words, 18.3 s, 2.30 w/s (voice-only run 50738107044, speed .85: sentences 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s; voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25; last word ~17.8 s, dur 19.25)
+SCRIPT: TIMED 21 Dec 2026 43 words, 17.6 s, 2.44 w/s (real voice pack 96b46bbb178b, speed .85, 5 sentences, voice.at 0.2 / 3.95 / 7.4 / 11.35 / 15.15; last word ~17.8 s, dur 19.25; PACE PASS in LOCAL DRAFT 93ad835a)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 19.25 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
@@ -66,3 +66,5 @@ PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the
 - OWNERCHECK N14 PASS: median hit offset -8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 6 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic session round 5, not the builder, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; red dashed box at 6.2-10.4 s gone in every page6 frame, nothing else changed; sheet review/c3/showreel-c3-hydroplane.bar.jpg
+
+CRITIC: READY (independent critic round 5, 43/50, review/c3/showreel-c3-hydroplane.grade-5.md; BAR: HOLDS above)

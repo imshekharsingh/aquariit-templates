@@ -4600,3 +4600,8 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 21 Dec 2026 ~10:45 IST: usage pause until the Wednesday reset
 - Client usage 79 % (Mon 10:09 IST; reset Wed 04:30 IST). No answer on the card by 10:40, so the stated fallback: Tech build task switched off (only the client can switch it on at claude.ai), coordinator asked to start no trial threads Mon 21 / Tue 22. Web + Turns Out continue. open-items 83 (review Wed 23 09:00).
+
+## 21 Dec 2026 ~12:30 IST: Turns Out Tue 22 reel showreel-c3-hydroplane (phenomenon test reel 1)
+- Hydroplaning from the California DMV handbook ("ease off the gas, don't brake"): rear chase view of a car on standing water, brake throws it into a skid, the moment rewinds, ease off and the tires settle. Scene scripts/explainer/c3-hydroplane.html (house look c3-mist-vermilion), config, hidden captions entry postOn 22 Dec 20:00.
+- Critic 33 -> 42 -> 42 -> 42 -> 43/50 READY; BAR: HOLDS from an independent reviewer (round 5). LOCAL DRAFT PASS 93ad835a. Next: cloud Draft, finish render, unhide.
+- Note: scripts/qa/app-requests-test.mjs times out on [data-req="7"] locally on origin/main too (not this change).
