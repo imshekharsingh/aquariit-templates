@@ -2203,7 +2203,7 @@
   function trialName(reel){ var m = trialCaps && trialCaps[reel]; if (m && m.caption) return firstLine(m.caption); return String(reel || '').replace(/^showreel-(\d+-)?/, '').replace(/-/g, ' '); }
   function trialVideo(reel){ var w = el('div', 'tvid'), v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = '/reels/' + reel + '.mp4';
     v.poster = '/reels/' + reel + '-cover.jpg'; v.addEventListener('error', function(){ w.textContent = ''; w.appendChild(el('p', 'pd', 'The video is fetched back from Instagram by 09:30 IST on the day before it goes out, and plays here from then.')); }); w.appendChild(v); return w; }
-  function trialLoad(){ Promise.all([fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }),
+  function trialLoad(){ Promise.all([fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
     var j = a[0]; trialCaps = a[1] || {}; var was = TRIALJ ? JSON.stringify(TRIALJ) : ''; TRIALJ = j; if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
     var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
@@ -2237,7 +2237,7 @@
     var past = rows.filter(function(r){ return r.day !== j.today; }).concat((j.history || []).map(function(h){ return { day: h.day, reel: h.reel, first_line: h.first_line, why: (h.why || '') + (h.by === 'hand' ? ' (posted by hand)' : ''), state: 'posted' }; }))
       .sort(function(x, y){ return x.day < y.day ? 1 : -1; });
     if (past.length) { box.appendChild(el('h3', 'lbl', 'Last trials')); past.slice(0, 14).forEach(function(r){ box.appendChild(card(r, false)); }); }
-  }).catch(function(){ var sec = document.getElementById('trial'), box = document.getElementById('trial-list'); if (!sec || !box) return; sec.hidden = false; box.textContent = ''; box.appendChild(el('p', 'tempty', 'Could not load the trial reel just now. Pull down to refresh.')); }); }
+  }).catch(function(e){ var sec = document.getElementById('trial'), box = document.getElementById('trial-list'); if (!sec || !box) return; sec.hidden = false; box.textContent = ''; box.appendChild(el('p', 'tempty', 'Could not load the trial reel just now. Pull down to refresh.')); box.appendChild(el('p', 'tnote', 'Reason: ' + String((e && e.message) || e || 'unknown').slice(0, 120))); }); }   // 21 Dec 2026: the reason shows, so a screenshot tells us what broke
   trialLoad(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) trialLoad(); });
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server

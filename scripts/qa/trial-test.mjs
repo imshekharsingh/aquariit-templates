@@ -115,6 +115,9 @@ ok('publisher: a trial already posted by hand today (its own caption) is marked 
 log.existing = []; log.created = null; log.status = [];
 res = await run('scripts/ig-publish.mjs', { ...base, IG_API_BASE, REEL: 'showreel-check', CHANNEL: 'web', CHECK: '1', INSTAGRAM_TOKEN: 'TOK-WEB' });
 ok('publisher CHECK=1: proves the token can publish and posts nothing', res.code === 0 && /CHECK OK: @webin20sec can publish \(1 of 50/.test(res.t) && !log.created && !log.status.length);
+{ const realPrep = DB.prepare.bind(DB); DB.prepare = (q) => { if (/ig_trial/.test(q)) throw new Error('D1 down'); return realPrep(q); };
+  const rr = await call('/api/trial'); DB.prepare = realPrep;
+  ok('21 Dec 2026 ("Where are web trials?"): a database fault still returns the plan (today\'s trial) with rows empty and dbError said', rr.s === 200 && Array.isArray(rr.j.queue) && Array.isArray(rr.j.rows) && rr.j.rows.length === 0 && /D1 down/.test(rr.j.dbError || '')); }
 siteSrv.close(); igSrv.close();
 
 console.log(bad ? `TRIAL TEST: ${bad} FAILED` : 'TRIAL TEST: all passed'); process.exit(bad ? 1 : 0);
