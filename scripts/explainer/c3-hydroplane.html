@@ -21,15 +21,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #wlab{left:0;top:0;font:600 20px/26px 'Inter Tight';padding:2px 10px;border-radius:13px;opacity:0;z-index:8}
 .mk{position:absolute;pointer-events:none}
 #offRing{border-radius:10px;z-index:6}
-#title{left:0;top:112px;width:540px;text-align:center;z-index:10}
+#title{left:0;top:130px;width:540px;text-align:center;z-index:10}
 #titleC{display:inline-block;position:relative;padding:8px 22px 10px;border-radius:22px;font-family:'Inter Tight';white-space:nowrap}
-#hk{font:700 30px/38px 'Inter Tight';letter-spacing:-.2px}#hk em{font-style:italic}
-#tt{position:absolute;left:0;right:0;top:0;bottom:0;font:700 26px/56px 'Inter Tight';letter-spacing:-.2px;text-align:center;opacity:0}
-#src{left:0;top:186px;width:540px;text-align:center;z-index:10;opacity:0}#src span{display:inline-block;font:600 18px/24px 'Inter Tight';padding:3px 12px;border-radius:12px}
-#send{left:0;top:184px;width:540px;text-align:center;z-index:10;opacity:0}#send span{display:inline-block;font:600 20px/26px 'Inter Tight';padding:6px 16px;border-radius:18px;white-space:nowrap}
-#form{left:0;top:712px;width:540px;text-align:center;z-index:10;opacity:0}
+#hk{font:700 27px/36px 'Inter Tight';letter-spacing:-.2px}#hk em{font-style:italic}
+#tt{position:absolute;left:0;right:0;top:0;bottom:0;font:700 25px/54px 'Inter Tight';letter-spacing:-.2px;text-align:center;opacity:0}
+#src{left:0;top:200px;width:540px;text-align:center;z-index:10;opacity:0}#src span{display:inline-block;font:600 18px/24px 'Inter Tight';padding:3px 12px;border-radius:12px}
+#send{left:0;top:200px;width:540px;text-align:center;z-index:10;opacity:0}#send span{display:inline-block;font:600 20px/26px 'Inter Tight';padding:6px 16px;border-radius:18px;white-space:nowrap}
+#form{left:0;top:684px;width:540px;text-align:center;z-index:10;opacity:0}
 #formC{display:inline-block;padding:10px 24px 12px;border-radius:24px;font:700 26px/34px 'Inter Tight'}#formC i{font-style:normal}
-.pr-label{font-size:20px!important;font-weight:600!important}
+.pr-label{font-size:20px!important;font-weight:600!important;background:#ffffff;color:#16806f!important;padding:2px 10px;border-radius:12px;font-style:normal!important;text-shadow:none!important}
 #vig{inset:0;pointer-events:none;z-index:9}
 </style>
 </head>
@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
  <svg id="world" class="a" viewBox="0 0 540 960" data-px="off" data-pc="ground"></svg>
  <svg id="road" class="a" viewBox="0 0 540 960" data-px="off" data-form="off"></svg>
  <div id="patches" class="a" data-px="off"><svg width="540" height="960" viewBox="0 0 540 960" style="position:absolute;left:0;top:0;overflow:visible"><g id="pG"></g></svg></div>
- <svg id="car" class="a" viewBox="0 0 540 960" data-hero="1" data-form="off"></svg>
+ <svg id="car" class="a" viewBox="0 0 540 960" data-px="off" data-form="off"></svg>
  <svg id="fx" class="a" viewBox="0 0 540 960" data-px="off"></svg>
  <svg id="tick" class="a" viewBox="0 0 540 960" data-px="off"><g id="tickG" fill="none" stroke-width="3" stroke-linecap="round"></g></svg>
  <div id="wlab" class="a" data-px="off">water</div>
@@ -51,8 +51,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 <div id="title" class="a" data-hook><div id="titleC"><span id="hk">Hit a puddle. Now you're <em id="hg">sliding.</em></span><span id="tt">Tires on water, not road</span></div></div>
 <div id="src" class="a" data-px="off"><span id="srcS">Hydroplaning · California Driver Handbook</span></div>
 <div id="send" class="a" data-px="off"><span id="sendS">Send to whoever drives you home in the rain</span></div>
-<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Tires</i> <i id="fw1">on</i> <i id="fw2">water?</i><br><i id="fw3">Ease</i> <i id="fw4">off,</i> <i id="fw5">don't</i> <i id="fw6">brake.</i></div></div>
-<div id="subj" class="a" data-subject style="left:60px;top:360px;width:420px;height:320px;pointer-events:none"></div>
+<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Hydroplaning?</i><br><i id="fw1">Ease off, don't brake.</i></div></div>
+<div id="subj" class="a" data-subject data-hero="1" data-form="off" style="left:60px;top:360px;width:420px;height:320px;pointer-events:none"></div>
 </div>
 <script>
 (function(){
@@ -3504,8 +3504,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Tires on water? Ease off, don't brake.";
-  var DUR = 20.3, END_HOLD = 1.4;
+  var TEXT = "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off, don't brake.";
+  var DUR = 20.0, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
     paper: '#ffffff', surface: ['#ffffff', '#f4f6f7'], accent: '#16806f', text: '#15191c', soft: '#5a6366', shadow: '#284646' };
@@ -3514,7 +3514,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     TXT = SET.text, SOFT = SET.soft, WHITE = SET.surface[0], WHITE2 = SET.surface[1], SH = SET.shadow;
   var INK2 = mix(TXT, SOFT, .28), ROAD0 = mix(G2, SOFT, .32), ROAD1 = mix(G2, SOFT, .55), LENS_OFF = mix(HERO2, TXT, .55);
   var V, T = {}, built = false, DRAWN = null, SPD = null;
-  var VPX = 270, VPY = 330, K = 330, BY = 668, CS = 1.42;   // vanishing point, lane half-width scale, the road line under the rear tires
+  var VPX = 270, VPY = 250, K = 330, BY = 668, CS = 1.42;   // vanishing point, lane half-width scale, the road line under the rear tires
   function S(id, css){ var e = typeof id === 'string' ? $(id) : id; if (e) for (var k in css) e.style[k] = css[k]; }
   // world x (lanes: the car's lane is -1..1) and depth y on the screen -> screen x
   var sx = function(X, y){ return VPX + X * K * (y - VPY) / 630; };
@@ -3528,6 +3528,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // kerbs / verges: pale bands left and right of the road
     h += '<path d="M' + VPX + ' ' + VPY + ' L' + sx(-3.2, 960) + ' 960 L-60 960 L-60 ' + VPY + ' Z" fill="' + mix(G1, LIFT, .22) + '"/>';
     h += '<path d="M' + VPX + ' ' + VPY + ' L' + sx(3.2, 960) + ' 960 L600 960 L600 ' + VPY + ' Z" fill="' + mix(G1, LIFT, .22) + '"/>';
+    var bx0 = -10; for (var bi = 0; bi < 18; bi++){ var bw = 26 + 30 * hash(bi + 40), bh = 30 + 70 * hash(bi + 7); h += '<rect x="' + bx0.toFixed(1) + '" y="' + (VPY - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + rgba(LIFT, .22 + .14 * hash(bi + 3)) + '"/>'; bx0 += bw + 2; }
     h += '<rect x="0" y="' + (VPY - 40) + '" width="540" height="70" fill="url(#gMist)"/>';
     $('world').innerHTML = h;
     S('vig', { background: 'radial-gradient(95% 75% at 50% 50%,rgba(0,0,0,0) 64%,' + rgba(SH, .2) + ' 100%)' });
@@ -3626,7 +3627,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.rw0 = Math.max(T.skid + 1.0, T.l4 - .65); T.rw1 = T.rw0 + .55;
     T.gas = at('gas', 1, T.l4 + .75); T.slowly = at('slowly', 1, T.l4 + 1.3); T.brake = at('brake', 1, T.l4 + 3.0);
     T.settle = T.slowly - .05; T.draw = T.settle + .3;
-    T.fw = [at('tires', 2, T.l5), at('on', 2, T.l5 + .3), at('water', 3, T.l5 + .6), at('ease', 2, T.l6), at('off', 2, T.l6 + .35), at("don't", 2, T.l6 + .7), at('brake', 2, T.l6 + 1.0)];
+    T.fw = [at('hydroplaning', 1, T.l5), at('ease', 2, T.l6), at('off', 2, T.l6 + .35), at("don't", 2, T.l6 + .7), at('brake', 2, T.l6 + 1.0)];
     T.send = T.l5 + .3; T.src0 = T.l3 + 3.6; T.src1 = T.l5 - .3;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';
@@ -3702,6 +3703,13 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       var amt = 1.3 * (.35 + .65 * spd) * (.4 + .6 * p.water) + .6 * Math.sin(Math.PI * seg(t, T.skid, T.skid + .7));
       for (var i = 0; i < 26; i++){ var ag = ((t * (1.6 + spd) + hash(i + s * 50)) % 1), dirx = s * (30 + 34 * CS + 110 * hash(i * 3 + s)) * ag, up = (26 + 40 * hash(i * 7)) * amt, yy = BY - 4 - up * Math.sin(Math.PI * ag) + 40 * ag * ag, rr = 2.5 + 6 * ag;
         fx += '<circle cx="' + (tx + dirx).toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + rgba(WHITE, (.6 * (1 - ag) * cl(amt)).toFixed(3)) + '"/>'; } });
+    [T.water1, T.sliding, T.skid].forEach(function(bt0, bi){ var bk = seg(t, bt0 - .05, bt0 + .55); if (bk <= 0 || bk >= 1) return;
+      [-1, 1].forEach(function(s3){ var bx = cx + s3 * (half + 40 * CS), br = 30 + 70 * eo(bk);
+        fx += '<ellipse cx="' + (bx + s3 * 30 * eo(bk)).toFixed(1) + '" cy="' + (BY - 20 - 30 * eo(bk)).toFixed(1) + '" rx="' + br.toFixed(1) + '" ry="' + (br * .55).toFixed(1) + '" fill="' + rgba(WHITE, (.8 * (1 - bk)).toFixed(3)) + '"/>'; }); });
+    var oc = seg(t, T.l5 + .5, T.l5 + 2.6); if (oc > 0 && oc < 1) { var zc = lerp(9, .9, eio(oc)), yc = zy(zc), sc2 = (yc - VPY) / 630, xc = sx(-2.3, yc);
+      fx += '<g opacity="' + cl((1 - oc) * 6).toFixed(3) + '"><rect x="' + (xc - 150 * sc2).toFixed(1) + '" y="' + (yc - 210 * sc2).toFixed(1) + '" width="' + (300 * sc2).toFixed(1) + '" height="' + (200 * sc2).toFixed(1) + '" rx="' + (30 * sc2).toFixed(1) + '" fill="' + mix(G2, SOFT, .35) + '"/><rect x="' + (xc - 110 * sc2).toFixed(1) + '" y="' + (yc - 190 * sc2).toFixed(1) + '" width="' + (220 * sc2).toFixed(1) + '" height="' + (60 * sc2).toFixed(1) + '" rx="' + (10 * sc2).toFixed(1) + '" fill="' + mix(TXT, SOFT, .4) + '"/>' +
+        '<ellipse cx="' + (xc - 105 * sc2).toFixed(1) + '" cy="' + (yc - 90 * sc2).toFixed(1) + '" rx="' + (28 * sc2).toFixed(1) + '" ry="' + (14 * sc2).toFixed(1) + '" fill="' + WHITE + '"/><ellipse cx="' + (xc + 105 * sc2).toFixed(1) + '" cy="' + (yc - 90 * sc2).toFixed(1) + '" rx="' + (28 * sc2).toFixed(1) + '" ry="' + (14 * sc2).toFixed(1) + '" fill="' + WHITE + '"/>' +
+        '<ellipse cx="' + xc.toFixed(1) + '" cy="' + (yc - 4 * sc2).toFixed(1) + '" rx="' + (190 * sc2).toFixed(1) + '" ry="' + (24 * sc2).toFixed(1) + '" fill="' + rgba(WHITE, .5) + '"/></g>'; }
     $('fx').innerHTML = fx;
     // rain: constant-speed streaks over everything
     var rp = ''; for (var k = 0; k < 90; k++){ var hx0 = hash(k) * 600 - 30, ph = (t * (1.9 + hash(k + 9) * .6) + hash(k + 3)) % 1, y0 = ph * 1060 - 60, len = 22 + 18 * hash(k + 5); rp += 'M' + (hx0 - y0 * .18).toFixed(1) + ' ' + y0.toFixed(1) + ' l' + (-len * .25).toFixed(1) + ' ' + len.toFixed(1) + ' '; }
@@ -3713,15 +3721,15 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var lk = seg(t, T.water + .15, T.water + .45);
     S('wlab', { left: Math.max(12, tx0 - 30).toFixed(1) + 'px', top: (BY + 12).toFixed(1) + 'px', opacity: (lk * to).toFixed(3), transform: 'scale(' + (.7 + .3 * cl(back(lk), 0, 1.1)).toFixed(3) + ')' });
     // the hook card becomes the fixed title in the gap before line 2
-    var tc = eio(seg(t, T.title, T.title + .35));
-    S('hk', { opacity: (1 - tc).toFixed(3) }); S('tt', { opacity: tc.toFixed(3) });
-    if (!T.ttw) { var cv = document.createElement('canvas').getContext('2d'); cv.font = "700 26px 'Inter Tight'"; T.ttw = cv.measureText($('tt').textContent).width + 48; } var tw = lerp($('hk').offsetWidth + 44, T.ttw, tc); $('titleC').style.width = tw.toFixed(1) + 'px';
+    var tc = eio(seg(t, T.title, T.title + .4)), ho = 1 - seg(t, T.title, T.title + .18), to2 = seg(t, T.title + .2, T.title + .4);
+    S('hk', { opacity: ho.toFixed(3), visibility: ho <= 0 ? 'hidden' : 'visible' }); S('tt', { opacity: to2.toFixed(3) });
+    if (!T.ttw) { var cv = document.createElement('canvas').getContext('2d'); cv.font = "700 25px 'Inter Tight'"; T.ttw = cv.measureText($('tt').textContent).width + 48; } var tw = lerp($('hk').offsetWidth + 44, T.ttw, tc); $('titleC').style.width = tw.toFixed(1) + 'px';
     $('title').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3).toFixed(2) + 'px)';
     $('offWrap').style.visibility = t >= T.brake - .05 ? 'visible' : 'hidden';
     // the source pill (after the turn), the send pill, the formula with each word lighting as it is spoken
     var so = seg(t, T.src0, T.src0 + .3) * (1 - seg(t, T.src1 - .3, T.src1)); $('src').style.opacity = so.toFixed(3);
     var fo = eo(seg(t, T.l5 - .15, T.l5 + .2)); $('form').style.opacity = fo.toFixed(3); $('form').style.transform = 'translateY(' + ((1 - fo) * 10).toFixed(1) + 'px)';
-    T.fw.forEach(function(w, i){ var k = eo(seg(t, w - .06, w + .2)); S('fw' + i, { color: k > .5 ? (i < 3 ? TXT : ACC) : mix(TXT, WHITE, .55 * (1 - k)) }); });
+    T.fw.forEach(function(w, i){ var k = eo(seg(t, w - .06, w + .2)); S('fw' + i, { color: k > .5 ? (i < 1 ? TXT : ACC) : mix(TXT, WHITE, .55 * (1 - k)) }); });
   }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); draw(t); PK.apply(t); }
   window.DUR = DUR; window.PL_END_CARD = END_HOLD; window.seek = seek; window.render = seek; window.DURATION = DUR;

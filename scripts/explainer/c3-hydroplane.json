@@ -18,20 +18,20 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 20.3,
+ "dur": 20.0,
  "max_len": 22,
  "voice": {
-  "text": "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Tires on water? Ease off, don't brake.",
+  "text": "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off, don't brake.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
    4.05,
-   8.05,
-   12.05,
-   16.1,
-   17.25
+   7.55,
+   11.65,
+   15.75,
+   16.95
   ]
  },
  "qa": {
