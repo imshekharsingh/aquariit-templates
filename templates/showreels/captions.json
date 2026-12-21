@@ -7160,7 +7160,7 @@
    "HTML tips",
    "web design"
   ],
-  "style": "ink"
+  "style": {"firstSecondTension": "yes", "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are", "hookType": "contrast", "lengthS": 22.0, "look": "dark", "payoff": "tip", "shotChanges": 0, "source": "plan", "wordsPerS": 2.4}
  },
  "showreel-tech-5g-auto": {
   "channel": "tech",
