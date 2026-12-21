@@ -386,9 +386,14 @@ export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map
 // shown at the top of the 'Studio app' card until the key is in (it disappears by itself once GH_WAKE_TOKEN or GH_DISPATCH_TOKEN reaches the Worker)
 export const WAKE_ASK = { id: 'wake-key', sev: 'critical', state: 'needs-you', date: '2026-12-20', title: 'Your Good / Not yet taps do not reach the builders by themselves yet',
   note: 'They are saved, but the app needs one GitHub key to pass them on at once. Add it as the GitHub secret GH_WAKE_TOKEN (a fine-grained token for this repo only with Actions: read and write). Until then the builders check for your answers every 15 minutes.' };
+// 21 Dec 2026 (client: "a morning routine in app where you ask me on the limit"): "USAGE <n>%" from the morning card goes to the Weekly usage issue
+export const USAGE_RX = /^USAGE (\d{1,3})%/;
 export function verdictWake(env, text, fetchFn = fetch) {
-  const m = VERDICT_RX.exec(text || ''), token = wakeToken(env);
+  const u = USAGE_RX.exec(text || ''), m = u ? [0, 0, ''] : VERDICT_RX.exec(text || ''), token = wakeToken(env);
   if (!m || !token) return null;
+  if (u) return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'usage', reel: '', text: text.slice(0, 200) } }) }).then((r) => r.status, () => 0);
   return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel: m[2], text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);

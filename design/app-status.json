@@ -3,6 +3,14 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "morning-usage",
+   "sev": "normal",
+   "state": "fixed",
+   "date": "2026-12-21",
+   "title": "Morning card asks for the weekly usage %",
+   "note": "Client 21 Dec: 'a morning routine in app where you ask me on the limit'. 05:00-11:00 IST, until answered that day, Today shows 'Weekly usage this morning?' (number + Send). The answer is commented on the GitHub issue labelled usage-log; the 09:00 audit reads it (design/runbook-daily.md 'Morning usage': Monday <=80 % all reels, >85 % pause the least engaging channel, never Web or its trial). Test: app-release-test 5, app-verdict-test."
+  },
+  {
    "id": "channel-labels",
    "sev": "high",
    "state": "fixed",

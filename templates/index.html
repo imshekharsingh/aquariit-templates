@@ -560,6 +560,13 @@
   #wf-blocks .rc.rc-held{opacity:.85}
   #wf-blocks .rcs.held{color:var(--act)}
   #wf-blocks .tcome{margin:4px 4px 8px}
+  .usage{margin:0 0 14px;padding:14px 16px;border:1.5px solid var(--act);border-radius:18px;background:var(--card)}
+  .usage h2{margin:0;font:700 1.02rem system-ui,sans-serif}
+  .usage .usn{margin:4px 0 10px;color:var(--mute);font:500 .82rem/1.4 system-ui,sans-serif}
+  .usage .usr{display:flex;align-items:center;gap:8px}
+  .usage input{flex:1;min-width:0;height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:700 1.1rem system-ui,sans-serif}
+  .usage .usp{font:700 1.05rem system-ui,sans-serif;color:var(--mute)}
+  .usage .btn{flex:none;min-height:46px;padding:0 22px}
   .chtag{display:inline-flex;align-items:center;gap:6px;flex:none;margin-right:8px;padding:2px 9px 2px 7px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 .74rem/1.4 system-ui,sans-serif;vertical-align:1px;white-space:nowrap}
   .chtag .dot{margin:0}
   .chtag.ct-web{border-color:var(--c-web)}.chtag.ct-tech{border-color:var(--c-tech)}.chtag.ct-c3{border-color:var(--c-c3)}
@@ -791,6 +798,7 @@
     <!-- 9 Dec 2026 (client screen recording): one simple Today. Three blocks, each reel once: Post now (today's reels, plus an earlier one still ready),
          Coming up, Done (collapsed). Stills, the live board, projects and the daily report sit behind "Studio" at the bottom, collapsed. -->
     <!-- 11 Dec 2026: the questions sit at the top, above the channel blocks (they were buried below three long blocks) -->
+    <section class="usage" id="usage" hidden></section>
     <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Questions for you</h2><div id="needs-list"></div></section>
     <div id="wf-blocks" class="wfb"></div>
     <!-- 11 Dec 2026: the drafts waiting on the client, directly under the channel blocks (they used to sit deep under Studio > Stills to check) -->
@@ -1821,7 +1829,19 @@
   function needsYou(st, day, today){   // a draft, look or clip to answer, or a final to post today
     return st.k === 'you' || (st.k === 'ready' && day === today); }
   function whenLbl(day, today){ return day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : wfDay(day); }
-  function wfRender(){ waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, today = j ? j.today : istToday(), g = wfBlocks(j && j.reels, today, DLATEST, DREACT); box.textContent = '';
+  // MORNING USAGE (client 21 Dec 2026: "a morning routine in app where you ask me on the limit"): from 05:00 to 11:00 IST, until answered that day,
+  // one small card asks for the weekly usage %. It is sent as "USAGE <n>%" and lands on the Weekly usage issue, which the 09:00 audit reads before
+  // the 11:00 builds (design/runbook-daily.md "Morning usage").
+  function usageRender(){ var box = document.getElementById('usage'); if (!box) return; var now = new Date(Date.now() + 5.5 * 36e5), day = now.toISOString().slice(0, 10), h = now.getUTCHours(), saved = null;
+    try { saved = JSON.parse(localStorage.getItem('studio-usage') || 'null'); } catch (e) {}
+    var show = h >= 5 && h < 11 && !(saved && saved.day === day); box.hidden = !show; if (!show || box.querySelector('input')) return; box.textContent = '';
+    box.appendChild(el('h2', null, 'Weekly usage this morning?')); box.appendChild(el('p', 'usn', 'Type the % your Claude plan shows. Builds start at 11:00 and plan around it.'));
+    var row = el('div', 'usr'), inp = document.createElement('input'), pct = el('span', 'usp', '%'), b = el('button', 'btn', 'Send'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.min = '0'; inp.max = '100'; inp.placeholder = 'e.g. 72'; inp.setAttribute('aria-label', 'Weekly usage in percent'); b.type = 'button'; b.disabled = true;
+    inp.addEventListener('input', function(){ var v = +inp.value; b.disabled = !(inp.value !== '' && v >= 0 && v <= 100); });
+    b.addEventListener('click', function(){ var v = Math.round(+inp.value); if (!(v >= 0 && v <= 100)) return; b.disabled = true;
+      tapSend({ text: 'USAGE ' + v + '% (' + nice(day) + ')' }).then(function(){ try { localStorage.setItem('studio-usage', JSON.stringify({ day: day, n: v })); } catch (e) {} box.hidden = true; box.textContent = ''; }, function(){ b.disabled = false; }); });
+    row.appendChild(inp); row.appendChild(pct); row.appendChild(b); box.appendChild(row); }
+  function wfRender(){ usageRender(); waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, today = j ? j.today : istToday(), g = wfBlocks(j && j.reels, today, DLATEST, DREACT); box.textContent = '';
     if (!j) { box.appendChild(el('p', 'tempty', 'Loading\u2026')); return; }
     var tch = (TRIALJ && TRIALJ.channel) || 'web', tonight = [], fold = [], RANK = { web: 0, c3: 1, tech: 2 };
     // 20 Dec 2026 (posting plan 2: the client opens Today at 8 PM and posts each ready reel in order: Web, Turns Out, Tech, then the web trial).
