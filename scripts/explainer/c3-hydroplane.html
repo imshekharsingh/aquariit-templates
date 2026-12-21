@@ -3601,7 +3601,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     h += '<path d="M' + (cx - wT / 2 + 6).toFixed(1) + ' ' + (tg + 2) + ' L' + (cx + wT / 2 - 6).toFixed(1) + ' ' + (tg + 2) + '" stroke="' + rgba(WHITE, .75) + '" stroke-width="2.5" stroke-linecap="round"/>';
     h += '<path d="M' + (xl + 1).toFixed(1) + ' ' + (bt - 16) + ' L' + (cx - wT / 2 + 1).toFixed(1) + ' ' + (tg + 16) + ' M' + (xr - 1).toFixed(1) + ' ' + (bt - 16) + ' L' + (cx + wT / 2 - 1).toFixed(1) + ' ' + (tg + 16) + '" stroke="' + rgba(WHITE, .5) + '" stroke-width="2" stroke-linecap="round"/>';
     // blank plate, tail lights (lens + bloom when braking)
-    h += '<rect x="' + (cx - 46).toFixed(1) + '" y="' + (bt - 70) + '" width="92" height="26" rx="5" fill="' + WHITE2 + '" stroke="' + rgba(SOFT, .45) + '" stroke-width="1.5"/>';
+    h += '<rect x="' + (cx - 40).toFixed(1) + '" y="' + (bt - 66) + '" width="80" height="22" rx="4" fill="' + mix(G2, SOFT, .25) + '" stroke="' + rgba(WHITE, .55) + '" stroke-width="1.5"/><rect x="' + (cx - 34).toFixed(1) + '" y="' + (bt - 61) + '" width="68" height="12" rx="2" fill="none" stroke="' + rgba(TXT, .25) + '" stroke-width="1"/>';
     [-1, 1].forEach(function(s){ var lx = s < 0 ? xl + 10 : xr - 74, ly = tg + 86;
       if (L > .02) h += '<ellipse cx="' + (lx + 32).toFixed(1) + '" cy="' + (ly + 12) + '" rx="' + (54 * L).toFixed(1) + '" ry="' + (26 * L).toFixed(1) + '" fill="' + rgba(HERO, .34 * cl(L)) + '" filter="url(#cBlur)"/>';
       h += '<rect x="' + lx.toFixed(1) + '" y="' + ly + '" width="64" height="24" rx="8" fill="' + lens + '" stroke="' + rgba(WHITE, .5) + '" stroke-width="1.5"/>';
