@@ -7071,5 +7071,40 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-86-jumptop": {
+  "channel": "web",
+  "postOn": "2026-12-22",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Tapped \"Show more\" and got thrown back to the top? 😤 The \"button\" is really a link to # and # means the top of the page.\n\nOne HTML change fixes it: <a href=\"#\"> becomes <button type=\"button\">. A button has nothing to follow, so the steps open right where you are.\n\nLinks go places. Buttons do things.\n\nSource: MDN, the <a> element (\"href=\\\"#\\\" links to the top of the current page\"; \"use a <button> instead\").\n\nSend this to whoever built your recipe site. Seen this happen? yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone recipe page, the 'Show all 8 steps' control is a link with href=\"#\"; tapping it follows the link to the top of the page (MDN <a>: href=\"#\" links to the top of the current page). Making it <button type=\"button\"> (MDN: use a button, not a fake link) opens the steps where you are.",
+  "concept": "In-place fix (Ref 49), house look web-ink-vermilion, ~22 s: one recipe page; tap Show all, the page flies back to the dish photo, twice; the # climbs the scroll rail to the top; the link becomes a real button in place; tap, steps 4-8 open, the page stays; marks + formula 'Links go places. Buttons do things.' + send pill.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You tapped.",
+    "Back to the top."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps to top when I tap",
+   "show more scrolls to top",
+   "href # jumps to top",
+   "link vs button",
+   "button type button",
+   "HTML tips",
+   "web design"
+  ],
+  "style": "ink"
  }
 }
