@@ -74,3 +74,8 @@ Send line: "Tell every box what it holds." (voice + fixed line on the keep frame
 
 LOCAL DRAFT: PASS d6cb7ac1 voice a8221d11a5d3 (showreel-87-autofill; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:29Z, 188 s)
 UI CLEAN: PASS (showreel-87-autofill; 2026-12-21T08:27Z)
+
+## Bar review (local3, LOCAL DRAFT d6cb7ac1), craft-review thread, 2026-12-21
+All frames 0-19 s checked at full size, judged as trial experiment 3 (plain phone screen, no world, on purpose). Real checkout page, one type scale, real keyboard and status bar, quiet button, readable code card, keep frame with two marks clear of their labels; local2 polish (mark route, hint ease-in on the second take, zoom margin) is in.
+- BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-87-autofill.bar.jpg
+CRITIC: READY (local3)
