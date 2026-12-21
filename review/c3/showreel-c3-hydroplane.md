@@ -18,7 +18,7 @@ CLIENT NOTES: 0 of 0 hold (no draft yet)
 HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "go ahead, take things up from here and I'll only go to app and see what's available to post"; "I'm good with one draft or even no draft as long as you know what to do right and where to do it" (design/posting-plan.md 1).
 
 ## SCRIPT
-SCRIPT: You hit standing water, and the car started sliding. / Your tires are riding on water, not road. / Turns out, braking here can throw you into a skid. / Ease off the gas slowly, and don't touch the brake. / Hydroplaning? Ease off, don't brake.
+SCRIPT: You hit standing water, and the car started sliding. / Your tires are riding on water, not road. / Turns out, braking here can throw you into a skid. / Ease off the gas slowly, and don't touch the brake. / Hydroplaning? Ease off gently, don't brake.
 SCRIPT: TIMED 21 Dec 2026 42 words, 18.3 s, 2.30 w/s (voice-only run 50738107044, speed .85: sentences 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s; voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25; last word ~18.9 s, dur 20.3)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 20.3 s; re-timed on the real voice by the local draft.
 
@@ -28,8 +28,8 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: FAIL 66428ad6 PREFLIGHT OQA-FILL 0.0s the picture fills a median 63% of the zone over the captions (extent across x extent down); samples under 80%: 100% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-20.5 s (+10 more)
-UI CLEAN: FAIL 
+LOCAL DRAFT: FAIL 78922482 PACE 17.5s 2 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "Ease off gently, don't brake." 4.44 words/s at 17.5 s; pause too
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:03Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -52,17 +52,16 @@ UI CLEAN: FAIL
 19. Journey: PASS: engine design, one car changed in place
 20. Depth: PASS: sky, verges and posts, road in perspective, the car with its contact shadow, water and spray, rain on top
 PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)
-PREFLIGHT-ALL: FAIL OQA-FILL 0.0s the picture fills a median 63% of the zone over the captions (extent across x extent down); samples under 80%: 100% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-20.5 s (+10 more)
 
 ## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 86 px at 1080 wide, 1.5x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.2 s - inside the rule (1.5 s); references about 2.3 s; still share 0.12
-- LAB ticks: 0.25 high-band ticks a second against 5.02 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -11 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.0 dB, mostly the voice)
+- LAB keyword jump: largest word 164 px at 1080 wide, 4.3x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.0 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
+- LAB ticks: 0.20 high-band ticks a second against 6.85 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +20 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 3 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +20 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

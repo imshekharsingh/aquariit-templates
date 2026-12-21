@@ -51,7 +51,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 <div id="title" class="a" data-hook><div id="titleC"><span id="hk">Hit a puddle. Now you're <em id="hg">sliding.</em></span><span id="tt">Tires on water, not road</span></div></div>
 <div id="src" class="a" data-px="off"><span id="srcS">Hydroplaning · California Driver Handbook</span></div>
 <div id="send" class="a" data-px="off"><span id="sendS">Send to whoever drives you home in the rain</span></div>
-<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Hydroplaning?</i><br><i id="fw1">Ease off, don't brake.</i></div></div>
+<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Hydroplaning?</i><br><i id="fw1">Ease off gently, don't brake.</i></div></div>
 <div id="subj" class="a" data-subject data-hero="1" data-form="off" style="left:60px;top:360px;width:420px;height:320px;pointer-events:none"></div>
 </div>
 <script>
@@ -3504,7 +3504,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off, don't brake.";
+  var TEXT = "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off gently, don't brake.";
   var DUR = 20.0, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',

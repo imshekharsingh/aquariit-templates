@@ -21,17 +21,17 @@
  "dur": 20.0,
  "max_len": 22,
  "voice": {
-  "text": "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off, don't brake.",
+  "text": "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning? Ease off gently, don't brake.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
-   4.05,
-   7.55,
-   11.65,
-   15.75,
-   16.95
+   3.95,
+   7.4,
+   11.45,
+   15.25,
+   16.2
   ]
  },
  "qa": {
