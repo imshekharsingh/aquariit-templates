@@ -1,0 +1,129 @@
+{
+  "name": "showreel-tech-5g-auto",
+  "seek": "scripts/explainer/tech-5g-auto.html",
+  "style": "Tech LIGHT verdict reel (posting-plan 3, 7): Is 5G On worth it? Our phone shows Voice & Data with 5G On checked and a low battery; it holds 5G even when it is not noticeably faster (the speed bars ease level); the check moves to 5G Auto in place, the status glyph rolls to LTE, the battery rim turns lime; keep frame: '5G when it helps. LTE when it doesn't.' (Apple Support 108383). One still camera, one hero; house look tech-graphite-cobalt.",
+  "dur": 17.4,
+  "fps": 60,
+  "blur": 3,
+  "shutter": 0.1,
+  "grain": 1,
+  "vignette": false,
+  "cover": 0.4,
+  "palette": "black",
+  "voice": {
+    "text": "You set 5G On for speed. Your battery can pay. It holds 5G when it's not noticeably faster. 5G Auto drops to LTE then, and saves battery. 5G when it helps. LTE when it doesn't.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "gap": 1.0,
+    "at": [
+      0.2,
+      2.35,
+      4.35,
+      8.35,
+      12.65,
+      14.45
+    ],
+    "speeds": [
+      null,
+      null,
+      null,
+      null,
+      0.85,
+      0.85
+    ]
+  },
+  "qa": {
+    "focus": {
+      "demo": [
+        120,
+        150,
+        420,
+        710
+      ],
+      "subject": [
+        141,
+        289,
+        399,
+        517
+      ],
+      "from": 0.3,
+      "to": 2.3
+    },
+    "mute": {
+      "before": {
+        "say": "pay"
+      },
+      "after": [
+        8.4,
+        9.4
+      ],
+      "span": 1.5
+    },
+    "palette": {
+      "ground": [
+        "#16171a",
+        "#101113",
+        "#08090a"
+      ],
+      "product": [
+        "#2b55ff",
+        "#1838d6",
+        "#c8d7ff",
+        "#eef2ff",
+        "#6d7078",
+        "#1f2024"
+      ],
+      "lead": "#2b55ff",
+      "support": [
+        "#c8d7ff",
+        "#efece2",
+        "#1f2024",
+        "#16171a",
+        "#6d7078",
+        "#9be15a"
+      ],
+      "alert": "#c8d7ff",
+      "ink": "#101113",
+      "look": "tech-graphite-cobalt"
+    },
+    "textclear_ok": [],
+    "flicker_ok": [
+      [
+        0.0,
+        2.4,
+        "declared: battery notch pulses, the hook settles into the title"
+      ],
+      [
+        4.0,
+        7.6,
+        "declared: the speed strip slides up, bars fill and ease level, the same tick lands"
+      ],
+      [
+        8.2,
+        11.8,
+        "declared: the check slides to Auto, the glyph rolls to LTE, the battery rim turns lime, the strip tucks"
+      ],
+      [
+        12.3,
+        15.0,
+        "declared: the glyph rolls on its words, the mark draws, the formula lines land"
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "fact": "5G Auto: when 5G speeds don't provide a noticeably better experience, iPhone switches to LTE, saving battery life; 5G On: always uses 5G when available, this might reduce battery life; LTE: uses only LTE; path Settings > Cellular > Cellular Data Options > Voice & Data",
+      "url": "https://support.apple.com/108383",
+      "read": "2026-12-21"
+    }
+  ],
+  "capture": {
+    "noGpu": true
+  },
+  "look": {
+    "on": true,
+    "kit": "scripts/kit/look.js",
+    "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+  },
+  "max_len": 25
+}
