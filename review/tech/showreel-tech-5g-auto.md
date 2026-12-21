@@ -13,7 +13,7 @@ DO NOT SAY: "5G drains your battery" as a fact (Apple: might reduce); any % save
 SCOUT: DONE 21 Dec
 
 ## CLIENT
-CURRENT DRAFT: #1 (LOCAL DRAFT PASS 698c75bc, real cloud voice; /mnt/project-files/tech-5g-auto/draft1-698c75bc.mp4)
+CURRENT DRAFT: #2 (LOCAL DRAFT PASS dfd6d71f, real cloud voice; /mnt/project-files/tech-5g-auto/draft2-dfd6d71f.mp4; full-size d2 noted send)
 CLIENT NOTES: 0 of 0 hold (draft #1) (no client notes under the posting plan)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1; coordinator relay 21 Dec 12:50 IST: light $8 verdict reel for Tue 22, no Good asked): topic is a setting the viewer owns (5G On vs 5G Auto, Apple Support 108383); opening shows 5G On checked and a low battery with the hook "5G On. Battery pays." from 0.0 s; nothing broken at phone size is judged by the critic pass and the scripted gates; send line "5G when it helps. LTE when it doesn't."
 
@@ -27,8 +27,8 @@ OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1; coordinato
 SCRIPT: You set 5G On for speed. Your battery can pay. / It holds 5G when it's not noticeably faster. / 5G Auto drops to LTE then, and saves battery. / 5G when it helps. LTE when it doesn't.
 SCRIPT: TIMED 21 Dec 2026 35 words, 17.4 s, 2.01 w/s (real voice: voice-only run 50752379547, first word 0.22 s, last word ends ~15.8 s; sample run 50750926683 at speed .9: line spans 3.72 / 3.50 / 3.94 / 3.38 s; last two sentences at speed .85); voice.at per sentence 0.2 / 2.35 / 4.35 / 8.35 / 12.65 / 14.45.
 
-LOCAL DRAFT: PASS 698c75bc voice 113e5656179d (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:04Z, 323 s)
-UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-21T08:04Z)
+LOCAL DRAFT: PASS dfd6d71f voice 4552220a564a (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:50Z, 210 s)
+UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-21T08:48Z)
 PALETTE MATCH: PASS (tech-graphite-cobalt, local draft 698c75bc)
 
 References used (design/references.md): RS-49-1
@@ -49,23 +49,10 @@ References used (design/references.md): RS-49-1
 13. After the render: PENDING
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
-16. Continuity: PASS: AUTO FLOW: continuity 66% (median step 0.7, 0 declared transitions; tech calm line 55%+)
+16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.6, 0 declared transitions; tech calm line 55%+)
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
 PREMIUM: animation 7/10 (t 8.6 s the check slides to Auto as the pill changes colour), cleanliness 7/10 (t 0.5 s one light settings card on a dark phone), premium 7/10 (t 14.5 s the formula under the held phone)
-
-## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 118 px at 1080 wide, 2.0x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.1 s - inside the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.17 high-band ticks a second against 7.18 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.2 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 222 deg, saturation 40 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 ## CRITIC (draft #1, 21 Dec 2026, independent critic)
 I built no part of this reel. Looked at: contact sheet 2 fps at 270 px wide (0-17.4 s) and full-size stills at 0.5, 6.5, 8.5, 12, 16.5 s of the copy of draft1-698c75bc.mp4 (540x960). Sound judged from the plan and lab numbers only (no listen).
@@ -129,3 +116,24 @@ CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one mo
 - Phone x1.1 (61 % of the frame width), cut by a soft mask above the caption band at the battery row; home indicator hidden; source line under the title from the turn.
 - Proof: the 5G bar eases level ending on "faster", the "same" pill lands with it.
 - Hero acts on every line (push on "holds", nod on "faster", lift on "Auto"); captions start on "for speed"; voice.at 11.85 / 13.65, dur 16.9 (formula line 2 held ~3.2 s); hit levels raised (x2) for So2/So5.
+
+## LAB lines (2026-12-21, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 90 px at 1080 wide, 1.8x the median word (51 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.09
+- LAB ticks: 0.12 high-band ticks a second against 4.52 picture actions a second; 16 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -17 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.0 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 213 deg, saturation 6 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 16 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## Draft #2 (fix round after BAR BELOW, 21 Dec ~14:25 IST)
+- Screen is one coherent LIGHT settings page (page #b3b7c1->#a9adb8, cards #c4c8d1, ink text): the dark list the bar asked for failed HARMONY H4 (0.23) / H6 (0.11) and BULK on graphite, so the slab mismatch is fixed by making the whole screen one light surface instead.
+- Picked row = one check badge that slides once (cobalt -> lime) + title weight; no fill swap, no double state (frame 8.75 s).
+- Battery card compares 5G On (cobalt, drains) vs 5G Auto (lime, fills to .74 on "saves battery"); teacher mark "Auto saves" in ink.
+- Camera journey (one world, no cuts): whole phone -> into the speed card on "holds" -> up to the list as Auto lands -> down to battery on "saves" -> back out (x.95) for the formula. VARIETY 24 % (was 76 % FAIL). Text pushed above the clip is hidden for real.
+- Gates: LOCAL DRAFT PASS dfd6d71f, UI CLEAN PASS, PALETTE MATCH PASS, HARMONY H4 0.74 / H6 0.19, FLOW continuity 73 %, ELEMENT SOUND 100 %.
+- Full-size frames: /mnt/project-files/fullsize/showreel-tech-5g-auto/d2/ (every 1 s + 8.75 swap), sheet review/tech/showreel-tech-5g-auto.fullsize-d2.jpg.
