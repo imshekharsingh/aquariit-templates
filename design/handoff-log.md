@@ -4626,3 +4626,4 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 21 Dec 2026 ~14:55 IST: trial always loads (SW v64)
 - Client 14:39 IST (recording): "Where are web trials?" The app's Trial section said "Could not load the trial reel", so today's 85-jumpbar showed as a plain Web row (no "Web trial" pill or settings line). /api/trial now never fails on the database: the plan (queue, first lines, share) always returns; a D1 fault empties rows and says why in dbError (trialRows helper). The app shows the failure reason under "Could not load". Test: trial-test "database fault".
+- 21 Dec ~15:10 IST: app-live-probe prints TRIAL API / TRIAL ON TODAY / TRIAL SECTION lines (App probe workflow) to confirm the trial loads live.

@@ -22,6 +22,12 @@ const shot = async (n) => page.screenshot({ path: `probe/${n}.png` });
 await page.waitForTimeout(25000); await shot('1-today');
 const txt = async (sel) => ((await page.$(sel)) ? (await page.textContent(sel)).replace(/\s+/g, ' ').trim().slice(0, 300) : '(missing)');
 console.log('TODAY BOARD:', await txt('#s-today'));
+// 21 Dec 2026 ("Where are web trials?"): what /api/trial answers, and how the trial shows on Today
+try { const tr = await page.evaluate(async () => { const r = await fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }); let j = null; try { j = await r.json(); } catch (e) {} return { s: r.status, j }; });
+  const q = tr.j && (tr.j.queue || []).find((x) => x.day === tr.j.today);
+  console.log('TRIAL API:', 'HTTP ' + tr.s, '| today=' + (tr.j && tr.j.today), '| reel=' + (q ? q.reel : '(none)'), '| rows=' + (tr.j && tr.j.rows ? tr.j.rows.length : '?'), '| dbError=' + ((tr.j && tr.j.dbError) || '-'), tr.j && tr.j.error ? '| error=' + tr.j.error : '');
+  console.log('TRIAL ON TODAY:', await page.evaluate(() => [...document.querySelectorAll('#tonight .rc')].map((c) => ((c.querySelector('.chtag') || {}).textContent || '?') + ' / ' + ((c.querySelector('.tmark') || {}).textContent || '-')).join(' | ')));
+  console.log('TRIAL SECTION:', await txt('#trial')); } catch (e) { console.log('TRIAL PROBE ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));
