@@ -4610,3 +4610,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 - Board v1 15/20 -> v2. Local draft PASS bdc233ea on voice pack 79396bc2d70c. Critic D1 42/50 NOT READY (button moment late, chime on "link", push-in edge, hook caption, empty footer) -> one fix round -> D2/D3 READY 42/50; BAR: HOLDS (all five Y), PALETTE MATCH PASS.
 - Lessons: voice.at values must not end in ".0" (JS vs Python hash); one voice.at per sentence; a 1-word sentence breaks the PACE pause; qa.mute sits under "qa"; PV.draw hides an element that already stands; code text inside a card's rectangle trips COVERED (put the code card inside the card); a page layer under a fixed bar needs a clip (a text row peeked on the card's top edge); a PS score "lift" signature lands a 0.5 chime: put it in a voice pause.
 - npm run check: only app-requests-test.mjs times out (same on main).
+
+## 21 Dec 2026 ~12:55 IST: usage pause undone, client's usage rule (posting-plan 9)
+- Client 12:49 IST: all reels run up to 85 % on Monday morning; over 85 %, pause the least engaging channel, never web or its trial. 79 % = all run. Tech build task back on and fired for the Tue 22 light reel; coordinator started the Tue 22 trial thread. posting-plan 3 cadence corrected to daily from Mon 21; open-items 83 closed.
