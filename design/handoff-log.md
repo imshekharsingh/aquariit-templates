@@ -4613,3 +4613,5 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 21 Dec 2026 ~13:30 IST: morning usage card in the app (SW v63)
 - Client 12:49 IST: ask him the weekly usage each morning in the app; Monday <=80 % = all reels, >85 % = pause the least engaging channel (never Web or its trial). Today shows "Weekly usage this morning?" 05:00-11:00 IST until answered (localStorage studio-usage). Feedback "USAGE <n>%" -> worker verdictWake (USAGE_RX) -> app-verdict.yml cmd=usage -> scripts/app-inbox.mjs comments on the issue labelled usage-log. Audit side: design/runbook-daily.md "Morning usage". Tests: app-verdict-test (dispatch + issue), app-release-test 5 (card at 390 px, clock 09:00 / 11:30 IST).
+## 21 Dec 2026 ~12:55 IST: usage pause undone, client's usage rule (posting-plan 9)
+- Client 12:49 IST: all reels run up to 85 % on Monday morning; over 85 %, pause the least engaging channel, never web or its trial. 79 % = all run. Tech build task back on and fired for the Tue 22 light reel; coordinator started the Tue 22 trial thread. posting-plan 3 cadence corrected to daily from Mon 21; open-items 83 closed.

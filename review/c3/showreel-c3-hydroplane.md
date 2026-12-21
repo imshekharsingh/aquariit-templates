@@ -70,3 +70,4 @@ PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the
 BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic session round 5, not the builder, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; red dashed box at 6.2-10.4 s gone in every page6 frame, nothing else changed; sheet review/c3/showreel-c3-hydroplane.bar.jpg
 
 CRITIC: READY (independent critic round 5, 43/50, review/c3/showreel-c3-hydroplane.grade-5.md; BAR: HOLDS above)
+PREFLIGHT-ALL: PASS 93ad835a (showreel-c3-hydroplane, 58 s)
