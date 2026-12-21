@@ -11,7 +11,7 @@ STEP: LOCAL DRAFT PASS 40a8e64b, UI CLEAN PASS, PALETTE MATCH PASS, full-size lo
 NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST; posted-check ~20:30 Tue.
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 run 50765940515 DRAFT: PASS d6cb7ac1 (finish draft next: Showreel finish=yes)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
 
@@ -79,3 +79,4 @@ UI CLEAN: PASS (showreel-87-autofill; 2026-12-21T08:27Z)
 All frames 0-19 s checked at full size, judged as trial experiment 3 (plain phone screen, no world, on purpose). Real checkout page, one type scale, real keyboard and status bar, quiet button, readable code card, keep frame with two marks clear of their labels; local2 polish (mark route, hint ease-in on the second take, zoom margin) is in.
 - BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-87-autofill.bar.jpg
 CRITIC: READY (local3)
+PREFLIGHT-ALL: PASS d6cb7ac1 (showreel-87-autofill, 72 s)
