@@ -20,6 +20,7 @@
  },
  "dur": 19.75,
  "max_len": 23,
+ "topic": "hydroplaning",
  "voice": {
   "text": "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not the road. Turns out, hitting the brakes can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.",
   "voice": "af_heart",
@@ -52,7 +53,7 @@
   },
   "mute": {
    "before": {
-    "say": "standing"
+    "say": "puddle"
    },
    "after": {
     "say": "sliding"
@@ -112,7 +113,7 @@
    ]
   ]
  },
- "caption": "Hit a puddle and your car starts sliding? 🌧️ That's hydroplaning: your tires are on water, not road.\n\nThat's hydroplaning: the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
+ "caption": "Hit a puddle and your car starts sliding? 🌧️ That's hydroplaning: your tires are on water, not the road.\n\nHydroplaning means the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
  "keywords": [
   "hydroplaning",
   "what to do when hydroplaning",
