@@ -89,6 +89,9 @@ reel, you can pause the least engaging channels, not web and its trial, we are g
   channel by reach trend (Tech or Turns Out, never web and never the web trial) by switching its 11:00 build task off until the reset,
   with an open-items line and a resume date; tell him the next morning to switch it back on at claude.ai.
 - Never pause on a guess or a projection: the decision uses his number, read before the builds start.
+- Near 90 % on Monday (client, 21 Dec 12:50 IST: "you should work on Wednesday reels on Wednesday morning itself as we'll have enough
+  window to cover it"): the Tuesday 11:00 builds (Wednesday's reels) do not run on Tuesday; they run Wednesday morning right after the
+  04:30 IST reset (switch the 3 build tasks off Monday night, fire them Wednesday ~05:00, switch them back on), still in time for 20:00.
 
 ## What the client does (his whole part)
 Daily at 20:00 IST: open the app, Today; for each reel marked ready: Save video, Copy post text, post it on Instagram (the trial with
