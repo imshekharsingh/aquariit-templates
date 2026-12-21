@@ -11,29 +11,27 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap. Same jump. It's a link to hash, and hash means top of the page. Make it a button. Type, button. Now the steps open where you are. Links go places. Buttons do things.",
+  "text": "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open where you are. Links go places. Buttons do things.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
-   5.0,
-   6.2,
-   6.9,
-   8.3,
-   12.8,
-   14.4,
-   15.8,
-   18.6,
-   20.0
+   4.5,
+   5.35,
+   7.6,
+   11.85,
+   13.65,
+   15.05,
+   17.85,
+   19.3
   ],
   "speeds": [
    0.9,
    0.88,
    0.88,
    0.88,
-   0.88,
-   0.88,
+   0.85,
    0.88,
    0.9,
    0.85,
@@ -59,10 +57,10 @@
   },
   "mute": {
    "before": {
-    "say": "scrolls"
+    "say": "top"
    },
    "after": {
-    "say": "stays"
+    "say": "open"
    },
    "span": 1.5
   },
@@ -165,71 +163,71 @@
  },
  "max_len": 25,
  "calm": {
-  "dur": 27.254852272727277,
+  "dur": 21.655079545454548,
   "beats": [
    [
     0,
-    14.185590909090909,
+    6.885590909090909,
     "the finger taps Show all and the page flies back to the top, twice"
    ],
    [
-    14.185590909090909,
-    17.66626136363637,
+    6.885590909090909,
+    10.416261363636364,
     "the # of the link climbs to the top and the page follows it"
    ],
    [
-    17.66626136363637,
-    27.254852272727277,
+    10.416261363636364,
+    21.655079545454548,
     "the link becomes a button; the steps open where you are"
    ]
   ],
   "steps": [
    [
     0,
-    4.55
+    2.75
    ],
    [
-    4.55,
-    14.185590909090909
+    2.75,
+    6.885590909090909
    ],
    [
-    14.185590909090909,
-    17.66626136363637
+    6.885590909090909,
+    10.416261363636364
    ],
    [
-    17.66626136363637,
-    21.167761363636373
+    10.416261363636364,
+    15.135238636363633
    ],
    [
-    21.167761363636373,
-    27.254852272727277,
+    15.135238636363633,
+    21.655079545454548,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.9103181818181825,
-    3.610318181818182,
+    2,
+    2.7,
     "the page flies to the top"
    ],
    [
-    7.749999999999999,
-    8.45,
+    5.736068181818181,
+    6.4360681818181815,
     "the page flies to the top again"
    ],
    [
-    16.766261363636367,
-    17.61626136363637,
+    9.466261363636363,
+    10.316261363636363,
     "the page follows the # to the top"
    ],
    [
-    18.91626136363637,
-    19.36626136363637,
+    12.772874999999997,
+    13.222874999999997,
     "the link becomes a button in place"
    ],
    [
-    21.84063636363637,
-    22.54063636363637,
+    15.808113636363634,
+    16.508113636363635,
     "the steps open under the button"
    ]
   ]

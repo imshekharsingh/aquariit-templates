@@ -17,26 +17,31 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:400px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:20px;top:300px;width:500px;height:340px;border-radius:50%;pointer-events:none}
-#hook{font-family:'Sora',system-ui,sans-serif;left:0;top:110px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook{font-family:'Sora',system-ui,sans-serif;left:0;top:127px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
 #hook b{color:#f0603a;font-weight:800}
 /* the page: a phone viewport card; the address bar stays, the content scrolls under it */
-#card{left:60px;top:196px;width:420px;height:452px;border-radius:30px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:visible;
+#card{left:60px;top:216px;width:420px;height:496px;border-radius:30px;background:linear-gradient(180deg,#262839,#1a1b28);overflow:visible;
   box-shadow:inset 0 1px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
-#cshad{left:90px;top:634px;width:360px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
+#cshad{left:90px;top:698px;width:360px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
 #bar{left:0;top:0;width:420px;height:50px;background:#20212f;z-index:4}
 #addr{left:110px;top:10px;width:200px;height:30px;line-height:30px;font-size:18px}
 #barf{left:0;top:50px;width:420px;height:14px;z-index:4;background:linear-gradient(180deg,rgba(32,33,47,.95),rgba(32,33,47,0))}
 #botf{display:none}
-#vp{left:0;top:0;width:420px;height:452px;border-radius:30px;overflow:hidden}
+#sheen{left:0;top:0;width:420px;height:496px;z-index:7;pointer-events:none;border-radius:30px;background:linear-gradient(115deg,rgba(255,243,236,0) 34%,rgba(255,243,236,.075) 46%,rgba(255,243,236,0) 58%);background-size:300% 100%}
+#foot{left:0;top:432px;width:420px;height:64px;z-index:6;background:#20212f;border-radius:0 0 30px 30px;box-shadow:0 -1px 0 rgba(244,242,238,.10)}
+#foot .pu-label{position:absolute;left:20px;top:20px;white-space:nowrap}
+#fplay{left:356px;top:14px;width:44px;height:36px;border-radius:12px;background:#2f3147}
+#fplay i{position:absolute;left:17px;top:11px;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #c9c8d6}
+#vp{left:0;top:0;width:420px;height:432px;border-radius:30px 30px 0 0;overflow:hidden}
 #inner{left:0;top:50px;width:420px;height:1100px}
-#photo{left:16px;top:14px;width:388px;height:196px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2e3048 0%,#22243a 55%,#1b1c2c 100%);box-shadow:0 0 0 1px rgba(244,242,238,.08)}
+#photo{left:16px;top:14px;width:388px;height:196px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#423c80 0%,#2c2a58 55%,#1d1c36 100%);box-shadow:0 0 0 1px rgba(244,242,238,.08)}
 #photo svg{position:absolute;left:0;top:0;width:388px;height:196px}
 #psw{left:0;top:0;width:388px;height:196px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,243,236,.10) 44%,rgba(255,255,255,0) 56%);background-size:260% 100%}
 #ptitle{left:16px;top:228px;white-space:nowrap;font-size:24px;line-height:29px}
 #pmeta{left:16px;top:266px;white-space:nowrap;font-size:18px;line-height:22px}
 #rule{left:16px;top:304px;width:388px;height:1px;background:rgba(244,242,238,.10)}
 .stp{left:16px;width:388px;height:40px}
-.stp i{position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:16px;background:#2f3147;color:#c9c8d6;font:600 18px/32px 'Inter',sans-serif;font-style:normal;text-align:center}
+.stp i{position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:16px;background:#4c468c;color:#f4f2ee;font:600 18px/32px 'Inter',sans-serif;font-style:normal;text-align:center}
 .stp span{position:absolute;left:46px;top:0;line-height:40px;font-size:20px;color:#f4f2ee;white-space:nowrap}
 #more{left:16px;top:472px;width:388px;height:52px;border-radius:14px;z-index:3;background-color:rgba(47,49,71,0)}
 #moreT{position:absolute;left:0;top:0;height:52px;line-height:52px;font:600 20px/52px 'Inter',sans-serif;color:#f0603a;white-space:nowrap}
@@ -44,7 +49,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #moreK{position:absolute;right:18px;top:16px;width:20px;height:20px}
 #rest{left:16px;top:536px;width:388px;height:0;overflow:hidden}
 #pin{left:18px;top:16px;height:32px;padding:0 14px;border-radius:16px;background:#c8401f;color:#ffffff;font:600 18px/32px 'Inter',sans-serif;white-space:nowrap;z-index:2}
-#rail{left:404px;top:58px;width:8px;height:384px;border-radius:4px;background:rgba(138,138,160,.10);z-index:5}
+#rail{left:404px;top:58px;width:8px;height:364px;border-radius:4px;background:rgba(138,138,160,.10);z-index:5}
 #thumb{left:0;top:0;width:8px;height:180px;border-radius:4px;background:#8a8aa0}
 /* the finger (no drawn hand) */
 .td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
@@ -55,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #hp em,#c0 em{font-style:normal}
 #hash{z-index:17;width:34px;height:34px;border-radius:17px;background:#c8401f;color:#fff;font:600 20px/34px 'JetBrains Mono','DM Mono',monospace;text-align:center;box-shadow:0 0 16px rgba(240,96,58,.55)}
 /* the code card: one line, retyped in place */
-#code{z-index:12;left:60px;top:662px;width:420px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
+#code{z-index:12;left:0;top:440px;width:420px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #ccov{position:absolute;top:6px;bottom:6px;right:14px;width:0;background:#1c1d2b;z-index:2;pointer-events:none}
 #c0,#c1{left:0;top:0;width:420px;text-align:center;font:500 19px/52px 'JetBrains Mono','DM Mono',monospace;color:#d9d8e3;white-space:pre}
@@ -81,7 +86,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="inner" class="a">
       <div id="photo" class="a"><svg viewBox="0 0 388 196">
         <defs><radialGradient id="bowl" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#3a3c56"/><stop offset=".7" stop-color="#262839"/><stop offset="1" stop-color="#161724"/></radialGradient>
-          <radialGradient id="dish" cx="42%" cy="38%" r="60%"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".75" stop-color="#d8d4cc"/><stop offset="1" stop-color="#a9a6a2"/></radialGradient>
+          <radialGradient id="dish" cx="42%" cy="38%" r="60%"><stop offset="0" stop-color="#c9c4bb"/><stop offset=".75" stop-color="#aba69e"/><stop offset="1" stop-color="#86837f"/></radialGradient>
           <radialGradient id="glow" cx="30%" cy="20%" r="70%"><stop offset="0" stop-color="#4c468c" stop-opacity=".45"/><stop offset="1" stop-color="#4c468c" stop-opacity="0"/></radialGradient></defs>
         <rect x="0" y="0" width="388" height="196" fill="url(#glow)"/>
         <ellipse cx="200" cy="170" rx="150" ry="22" fill="#08080f" opacity=".55"/>
@@ -92,7 +97,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
           <path d="M120 100 C140 78 170 120 196 96 C222 72 248 118 274 98"/><path d="M128 112 C150 92 176 128 204 108 C228 90 250 124 268 110"/>
           <path d="M140 88 C162 70 188 104 212 84 C232 70 254 96 262 88"/><path d="M150 122 C172 110 196 132 222 118 C240 110 252 122 256 120"/></g>
         <g fill="none" stroke="#fff3ec" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M138 92 C152 80 168 98 180 92"/><path d="M206 86 C220 76 236 90 246 84"/></g>
-        <path d="M262 70 C276 58 300 62 304 78 C292 88 272 86 262 70 Z" fill="#f4f2ee"/><path d="M266 72 C280 66 294 68 300 77" fill="none" stroke="#c9c8d6" stroke-width="1.5"/>
+        <path d="M262 70 C276 58 300 62 304 78 C292 88 272 86 262 70 Z" fill="#cfcac1"/><path d="M266 72 C280 66 294 68 300 77" fill="none" stroke="#c9c8d6" stroke-width="1.5"/>
         <path d="M142 70 C150 60 166 62 168 70 C158 76 148 76 142 70 Z" fill="#6f6aa8"/><path d="M226 120 C234 112 248 114 248 122 C240 126 232 126 226 120 Z" fill="#6f6aa8"/>
         <g fill="#8a8aa0"><circle cx="176" cy="104" r="1.6"/><circle cx="214" cy="100" r="1.4"/><circle cx="236" cy="108" r="1.6"/><circle cx="190" cy="116" r="1.3"/></g>
         <ellipse cx="150" cy="78" rx="44" ry="10" fill="#ffffff" opacity=".10" transform="rotate(-12 150 78)"/>
@@ -109,21 +114,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
         <div class="a stp r4" style="top:0px"><i>4</i><span class="pu-body">Drain the pasta</span></div>
         <div class="a stp r4" style="top:52px"><i>5</i><span class="pu-body">Toss with lemon</span></div>
         <div class="a stp r4" style="top:104px"><i>6</i><span class="pu-body">Loosen with water</span></div>
-        <div class="a stp r4" style="top:156px"><i>7</i><span class="pu-body">Add parmesan</span></div>
-        <div class="a stp r4" style="top:208px"><i>8</i><span class="pu-body">Serve hot</span></div>
+        <div class="a stp r4" style="top:156px;visibility:hidden"><i>7</i><span class="pu-body">Add parmesan</span></div>
+        <div class="a stp r4" style="top:208px;visibility:hidden"><i>8</i><span class="pu-body">Serve hot</span></div>
       </div>
       <div id="tail" class="a" style="left:16px;top:548px;width:388px;height:120px"><div class="pu-label a" style="left:0;top:0;white-space:nowrap">Cook's notes</div><div class="pu-line a" style="left:0;top:36px;width:340px"></div><div class="pu-line a" style="left:0;top:62px;width:270px"></div></div>
     </div>
-    <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">lumo.kitchen</div></div><div id="barf" class="a"></div><div id="botf" class="a"></div>
+    <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">lumo.kitchen</div></div><div id="barf" class="a"></div><div id="botf" class="a"></div><div id="sheen" class="a" data-px="off"></div>
     <div id="rail" class="a"><div id="thumb" class="a"></div></div>
-  </div></div>
-  <svg id="ov" viewBox="0 0 540 960"><path id="climb" fill="none" stroke="#f0603a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><rect id="lpen" fill="none" stroke="#5fd3a0" stroke-width="2.5" stroke-linecap="round" rx="14" ry="14"/><path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f4f2ee"/><circle id="mk2d" r="3" fill="#f4f2ee"/></svg><div id="ml1" class="a mlab">a real button</div><div id="ml2" class="a mlab">page stays put</div>
+  </div><div id="foot" class="a"><span class="pu-label">Cook mode · step 3 of 8</span><div id="fplay" class="a"><i></i></div></div><div id="code" class="a"><i id="ccov"></i><div id="c0" class="a"><em class="se">&lt;a</em> href=<em class="vr" id="cx">"#"</em><em class="se">&gt;</em></div><div id="c1" class="a"><em class="se">&lt;</em><em class="mt" id="cbt">button</em> type=<em class="mt">"button"</em><em class="se">&gt;</em></div></div></div>
+  <svg id="ov" viewBox="0 0 540 960"><path id="climb" fill="none" stroke="#f0603a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><rect id="lpen" fill="none" stroke="#5fd3a0" stroke-width="2.5" stroke-linecap="round" rx="14" ry="14"/><path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f4f2ee"/><circle id="mk2d" r="3" fill="#f4f2ee"/></svg><div id="ml1" class="a mlab">a real button</div><div id="ml2" class="a mlab">stays put</div>
   <div id="tapr" class="a" data-px="off"></div>
   <div id="tr2" class="a tr" data-px="off"></div><div id="tr1" class="a tr" data-px="off"></div><div id="tr0" class="a tr" data-px="off"></div><div id="dot" class="a td" data-px="off"></div>
   <div id="hash" class="a">#</div>
   </div>
   </div>
-  <div id="code" class="a"><i id="ccov"></i><div id="c0" class="a"><em class="se">&lt;a</em> href=<em class="vr" id="cx">"#"</em><em class="se">&gt;</em></div><div id="c1" class="a"><em class="se">&lt;</em><em class="mt" id="cbt">button</em> type=<em class="mt">"button"</em><em class="se">&gt;</em></div></div>
   <div id="fml" class="a">Links go places. Buttons <b>do things.</b></div>
   <div id="send" class="a">Send this to whoever built your recipe site.</div>
   <canvas id="fx" width="1080" height="1920"></canvas>
@@ -3564,14 +3568,15 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 86 (storyboard v2): the recipe page owns the spot; the finger, the scroll rail, the # and the code act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, inq = function(k){ return k * k; };
-  var TEXT = "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap. Same jump. It's a link to hash, and hash means top of the page. Make it a button. Type, button. Now the steps open where you are. Links go places. Buttons do things.";
+  var TEXT = "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open where you are. Links go places. Buttons do things.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
   var st = $('st'), V, A = {}, DUR = 22.6, SK = [];
-  var CX = 60, CY = 196, IY = 50, VH = 402, SD = 290;   // card origin, address bar, viewport height, the steps' scroll position (css px)
+  window._A = A;
+  var CX = 60, CY = 216, IY = 50, VH = 382, SD = 300;   // card origin, address bar, viewport height, the steps' scroll position (css px)
   var LX = 16 + 92, LY = 472 + 26;                        // the link's centre on the page
   function pw(px, py, s){ return { x: CX + px, y: CY + IY + py - s }; }
   function kf(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; }
@@ -3586,15 +3591,15 @@ if (typeof PL !== 'undefined') PL.install();
     A.S = S;
     // ---- beats, each on a voice word ----
     A.land0 = .85;                                              // frame 0 is mid-flight: the page lands on the photo at 0.85 s
-    A.d1 = [1.05, 1.5, 1.95];                                   // three drags back down to the steps
-    A.tap1 = Math.max(2.55, at('back', 1, 3.4) - .3); A.f1 = A.tap1 + .1;
+    A.d1 = [.95, 1.3];                                          // two drags back down to the steps
+    A.tap1 = 1.9; A.f1 = A.tap1 + .1;   // the second jump lands by 2.4 s (hook bug by 2.0 s, rules-web 20); the voice catches up on "back at the top"
     A.top1 = at('top', 1, 4.1);
     A.d2 = [Math.max(A.f1 + 1.0, S[1]), 0]; A.d2[1] = A.d2[0] + .42;
     A.tap2 = Math.max(A.d2[1] + .5, at('tap', 2, S[1] + 1.1)); A.f2 = A.tap2 + .1; A.jump = at('jump', 1, A.tap2 + .6);
     A.push = Math.max(A.f2 + 1.0, S[2] - .35); A.d3 = A.push + .15;
     A.pill = Math.max(A.d3 + .75, at('link', 1, S[2] + .5) - .05);
     A.climb = Math.max(A.pill + .55, at('hash', 2, A.pill + 1.0) - .05); A.up = Math.max(A.climb + .55, at('top', 2, A.climb + .9) - .15); A.pin = A.up + .55;
-    A.pull = Math.max(A.pin + .35, S[3] - .75); A.code = A.pull + .1; A.d4 = A.pull + .05;
+    A.pull = A.pin + .4; A.code = A.pull + .1; A.d4 = A.pull + .05;
     A.ret = Math.max(A.code + .45, S[3] - .1);                  // the line retypes: <a href="#"> -> <button type="button">
     A.fix = Math.max(A.ret + .7, at('button', 1, S[3] + .6)); A.tok = A.fix - .35;
     A.type = Math.max(A.fix + .5, at('type', 1, A.fix + .7)); A.pen = Math.max(A.type + .45, at('button', 2, A.type + .5));
@@ -3603,9 +3608,9 @@ if (typeof PL !== 'undefined') PL.install();
     DUR = Math.max(21, at('things', 1, A.end + 1.7) + .5 + 1.4); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     // ---- the page's scroll, one list of keys (pure function of t) ----
     SK = [[-.3, SD], [A.land0, -9, inq], [A.land0 + .3, 0, out]];
-    var sA = [0, 90, 175, SD]; A.d1.forEach(function(t0, i){ SK.push([t0, sA[i]]); SK.push([t0 + .4, sA[i + 1], out]); });
+    var sA = [0, 150, SD]; A.d1.forEach(function(t0, i){ SK.push([t0, sA[i]]); SK.push([t0 + .4, sA[i + 1], io]); });
     SK = SK.concat(fly(A.f1, .42));
-    SK.push([A.d2[0], 0]); SK.push([A.d2[0] + .38, 125, out]); SK.push([A.d2[1], 125]); SK.push([A.d2[1] + .38, SD, out]);
+    SK.push([A.d2[0], 0]); SK.push([A.d2[0] + .38, 125, io]); SK.push([A.d2[1], 125]); SK.push([A.d2[1] + .38, SD, io]);
     SK = SK.concat(fly(A.f2, .42));
     SK.push([A.d3, 0]); SK.push([A.d3 + .65, SD, io]);
     SK.push([A.up, SD]); SK.push([A.up + .6, -6, inq]); SK.push([A.up + .85, 0, out]);   // slower: the eye sees the # first, then the page follow it
@@ -3613,9 +3618,9 @@ if (typeof PL !== 'undefined') PL.install();
     window.COVER = 2.2;
     // ---- light and score: tense, LIFT at the turn, resolve on the fix, warm on the open ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
-    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.pill, 'lift'], [A.fix, 'resolve']] });
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.push + .1, 'lift'], [A.fix, 'resolve']] });
     // ---- captions (stop at the formula line, which then holds as a fixed line) ----
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s < A.end - .05; });
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s < A.end - .05; }); var c0i = cw.findIndex(function(w){ return /^tap/i.test(w.w); }); if (c0i > 0) cw = cw.slice(c0i);
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
     PL.captions(st, cw, { y: .795, keys: [key('top', 1, A.top1, '#f0603a'), key('jump', 1, A.jump, '#f0603a'), key('hash', 2, A.climb, '#f0603a'), key('button', 1, A.fix, MINT), key('open', 1, A.open, MINT)] });
@@ -3624,8 +3629,9 @@ if (typeof PL !== 'undefined') PL.install();
     PT.act($('c1'), { at: A.tok, target: $('more'), token: $('cbt'), effect: 'into', d: .35, stay: .5 });
     // ---- K13 in-place fix (Ref 49): one change per word on the held link ----
     if (typeof PR !== 'undefined') {
-      PR.restyle($('more'), A.fix, { to: { bg: '#2f3147' }, d: .45 });           // "button": a real button body grows round the words
-      PR.restyle($('moreT'), A.type, { to: { color: PAPER, x: 40 }, d: .42 });     // "type": the words turn to the page's text colour and sit in the button
+      PR.restyle($('more'), A.fix, { to: { bg: MINT }, d: .45 });                 // "button": a real, lit button body grows round the words (the hero)
+      PR.restyle($('moreT'), A.fix, { to: { color: '#10111d', x: 20 }, d: .45 });       // its words turn to ink on the lit body, on the same word
+      PR.restyle($('moreT'), A.type, { to: { x: 40 }, d: .42 });                    // "type": the words settle into the button
       // PR.mark not used: the link and the steps take the card's full width, so the kit's side labels would fall off the 540 frame;
       // the two marks are hand-wired in seek with the same grammar (dashed curve + small italic label, .35 s apart), as on 84 / 85
     }
@@ -3636,12 +3642,13 @@ if (typeof PL !== 'undefined') PL.install();
       /* the new button already stands on the page, so the light pen is hand-drawn round it (#lpen) instead of PV.draw, which would hide it until it draws */ }
     if (typeof PP !== 'undefined') PP.fault($('more'), A.tap1 + .02, { color: '#f0603a', until: A.f1 + .3 });
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own); thuds land >= .15 s after "top" / "jump" ----
+    KM.bugs([.3, A.tap1 + .02], { g: .3 });   // the fault on screen from frame 0, and again on the second jump
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     C(.05, 'whoosh', .05, 2); C(A.land0 + .02, 'thud', .045, 0);
     A.d1.forEach(function(t0, i){ C(t0 + .05, 'swish', .03, i % 2 ? 1 : -1); });
     C(A.tap1, 'tick', .04, -1); C(A.f1 + .05, 'whoosh', .05, 2); C(Math.max(A.f1 + .44, A.top1 + .45), 'thud', .05, 0);
     C(A.d2[0] + .05, 'swish', .03, -1); C(A.tap2, 'tick', .04, 1); C(A.f2 + .05, 'whoosh', .055, 2); C(Math.max(A.f2 + .44, A.jump + .4), 'thud', .055, 0);
-    C(A.push + .05, 'swell', .05, 0); C(A.pill + .05, 'pop', .05, 1); C(A.climb + .05, 'rewind', .05, 2); C(A.pin + .02, 'snap', .05, 2);
+    C(A.push + .05, 'swell', .035, 0); C(A.pill + .05, 'pop', .025, 1); C(A.climb + .05, 'rewind', .05, 2); C(A.pin + .02, 'snap', .05, 2);
     C(A.code + .05, 'thud', .04, -1); C(A.fix + .02, 'shimmer', .06, 1); C(A.pen + .05, 'tick', .035, 2);
     C(A.tap3 + .02, 'tick', .04, 0); C(A.open + .05, 'swish', .045, 1); C(A.end + .1, 'resolve', .07, 3);
     ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'more', 'dot', 'tr0', 'tr1', 'tr2', 'tapr', 'hp', 'hash', 'code', 'pool', 'fx', 'ov', 'thumb', 'rest', 'tail', 'pin', 'fml', 'send', 'photo'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll, the # and the fix act on the page'); });
@@ -3649,7 +3656,7 @@ if (typeof PL !== 'undefined') PL.install();
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'tapped' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.push, 'the finger taps Show all and the page flies back to the top, twice'], [A.push, A.pull, 'the # of the link climbs to the top and the page follows it'], [A.pull, DUR, 'the link becomes a button; the steps open where you are']],
-      steps: [[0, A.d2[0]], [A.d2[0], A.push], [A.push, A.pull], [A.pull, A.tap3], [A.tap3, DUR, 'loop']],
+      steps: [[0, A.f1 + .75], [A.f1 + .75, A.push], [A.push, A.pull], [A.pull, A.tap3], [A.tap3, DUR, 'loop']],
       moves: [[A.f1, A.f1 + .7, 'the page flies to the top'], [A.f2, A.f2 + .7, 'the page flies to the top again'], [A.up, A.up + .85, 'the page follows the # to the top'], [A.fix, A.fix + .45, 'the link becomes a button in place'], [A.open, A.open + .7, 'the steps open under the button']] };
     ['st:ground', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('more'));
@@ -3658,8 +3665,8 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PR !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PR.cues());
     if (typeof PP !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PP.cues());
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
-    // render N14 (82, 20 Dec): effect hits read ~45 ms early at render size; every effect cue moves 45 ms later (the voice is not a cue here)
-    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ if (c.k !== 'voice') c.t = +c.t + .045; });
+    // render N14 (82, 20 Dec): effect hits read ~45 ms early at render size; every effect cue moves 20 ms later (86: 45 ms read +49 ms at draft size after the fix round) (the voice is not a cue here)
+    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ if (c.k !== 'voice') c.t = +c.t + .02; });
   }
 
   // ===================== DRAWING: every element is a pure function of t =====================
@@ -3671,14 +3678,17 @@ if (typeof PL !== 'undefined') PL.install();
   function fingerAt(t, s){
     var L = pw(LX + 40, LY, s);
     if (t < .5) { var p0 = pw(LX + 40, LY, SD); return { x: p0.x, y: p0.y, on: 1 - P(t, .1, .45), mv: false }; }   // frame 0: the finger is still on the spot it tapped, the page leaves under it
-    for (var i = 0; i < A.d1.length; i++){ var t0 = A.d1[i]; if (t > t0 - .15 && t < t0 + .55) { var k = out(P(t, t0, t0 + .4)); return { x: 300 + 6 * i, y: mix(590, 460, k), on: P(t, t0 - .15, t0) * (1 - P(t, t0 + .4, t0 + .55)), mv: t > t0 && t < t0 + .4 }; } }
-    if (t > A.tap1 - .45 && t < A.f1 + .25) { var k1 = out(P(t, A.tap1 - .45, A.tap1 - .05)); return { x: mix(330, L.x, k1), y: mix(560, L.y, k1), on: P(t, A.tap1 - .45, A.tap1 - .3) * (1 - P(t, A.f1 + .05, A.f1 + .25)), mv: t < A.tap1 }; }
+    for (var i = 0; i < A.d1.length; i++){ var t0 = A.d1[i]; if (t > t0 - .15 && t < t0 + .46) { var k = out(P(t, t0, t0 + .4)); return { x: 300 + 6 * i, y: mix(590, 460, k), on: P(t, t0 - .15, t0) * (i === A.d1.length - 1 ? 1 : 1 - P(t, t0 + .4, t0 + .46)), mv: t > t0 && t < t0 + .4 }; } }
+    if (t > A.tap1 - .25 && t < A.f1 + .25) { var k1 = io(P(t, A.tap1 - .25, A.tap1 - .03)); return { x: mix(306, L.x, k1), y: mix(460, L.y, k1), on: 1 - P(t, A.f1 + .05, A.f1 + .25), mv: t < A.tap1 }; }
     var D2 = [[A.d2[0], 0], [A.d2[1], 1]];
     for (var j = 0; j < 2; j++){ var u0 = D2[j][0]; if (t > u0 - .12 && t < u0 + .45) { var k2 = out(P(t, u0, u0 + .38)); return { x: 296 + 8 * j, y: mix(585, 470, k2), on: P(t, u0 - .12, u0) * (1 - P(t, u0 + .38, u0 + .45)), mv: t > u0 && t < u0 + .38 }; } }
     if (t > A.tap2 - .35 && t < A.f2 + .25) { var k3 = out(P(t, A.tap2 - .35, A.tap2 - .05)); return { x: mix(320, L.x, k3), y: mix(560, L.y, k3), on: P(t, A.tap2 - .35, A.tap2 - .22) * (1 - P(t, A.f2 + .05, A.f2 + .25)), mv: t < A.tap2 }; }
     if (t > A.d3 - .1 && t < A.d3 + .8) { var k4 = io(P(t, A.d3, A.d3 + .65)); return { x: 300, y: mix(590, 470, k4), on: P(t, A.d3 - .1, A.d3 + .05) * (1 - P(t, A.d3 + .65, A.d3 + .8)), mv: t > A.d3 && t < A.d3 + .65 }; }
     if (t > A.d4 - .1 && t < A.d4 + .75) { var k5 = io(P(t, A.d4, A.d4 + .6)); return { x: 300, y: mix(590, 470, k5), on: P(t, A.d4 - .1, A.d4 + .05) * (1 - P(t, A.d4 + .6, A.d4 + .75)), mv: t > A.d4 && t < A.d4 + .6 }; }
     if (t > A.tap3 - .5 && t < A.tap3 + .55) { var k6 = out(P(t, A.tap3 - .5, A.tap3 - .05)); return { x: mix(340, L.x + 60, k6), y: mix(600, L.y, k6), on: P(t, A.tap3 - .5, A.tap3 - .35) * (1 - P(t, A.tap3 + .3, A.tap3 + .55)), mv: t < A.tap3 }; }
+    var HV = [[A.f1 + .75, A.d2[0] - .12], [A.f2 + .75, A.d3 - .1], [A.d3 + .8, A.climb - .1], [A.up + .9, A.d4 - .1], [A.fix + .3, A.tap3 - .5]];   // motion floor: between moves the finger waits over the page in small loops (82 grammar), never parked
+    for (var h = 0; h < HV.length; h++){ var w0 = HV[h][0], w1 = HV[h][1]; if (w1 - w0 > .3 && t > w0 && t < w1) { var w = 2 * Math.PI * (t - w0) / 1.15, ek = io(P(t, w1 - .35, w1));
+      return { x: mix(335 + 26 * Math.sin(w), 340, ek), y: mix(585 + 14 * Math.sin(2 * w) - 18 * Math.cos(w), 600, ek), on: P(t, w0, w0 + .2), mv: true }; } }
     return null; }
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.end == null) return;
@@ -3687,28 +3697,34 @@ if (typeof PL !== 'undefined') PL.install();
     var fk = P(t, A.fix, A.fix + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one push-in toward the link for the turn, back for the fix
-    var V0 = [1.0, 270, 480, 270, 480], VP = [1.14, 250, 500, 270, 540], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .6)));
+    var V0 = [1.0, 270, 480, 270, 480], VP = [1.03, 270, 216, 270, 216], kp = io(P(t, A.push, A.push + .8)) * (1 - io(P(t, A.pull, A.pull + .6)));
     var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
     $('cam').style.transformOrigin = '0 0'; $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     // the page: idle drift; its content scrolls under the fixed address bar
     var dx = .8 * Math.sin(t * .7), dy = .8 * Math.sin(t * .9);
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
-    $('inner').style.transform = 'translateY(' + (-s).toFixed(2) + 'px)';
+    $('inner').style.transform = 'translateY(' + (-s).toFixed(2) + 'px)'; $('inner').style.clipPath = 'inset(' + Math.max(0, s).toFixed(2) + 'px 0 0 0)';   // nothing of the page shows above the address bar (D2: a text row peeked on the card's top edge)
+    $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.2) % 1)).toFixed(1) + '% 0';   // light runs over the page all the time (core 5: the picture never stops)
     $('psw').style.backgroundPosition = (100 - 100 * ((t * .18) % 1)).toFixed(1) + '% 0';
     // the scroll rail: the thumb follows the page; it lights while the page flies, and keeps its place after the fix (it only gets shorter)
-    var H = pageH(t), th = 384 * VH / H, ty = Math.max(-6, Math.min(1, s / (H - VH))) * (384 - th), lit = Math.min(1, Math.abs(vel) / 900);
+    var H = pageH(t), th = 364 * VH / H, ty = Math.max(-6, Math.min(1, s / (H - VH))) * (364 - th), lit = Math.min(1, Math.abs(vel) / 900);
     $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)';
     $('thumb').style.background = lit > .02 ? 'rgba(244,242,238,' + (.6 + .35 * lit).toFixed(3) + ')' : 'rgba(138,138,160,.7)';
     $('thumb').style.boxShadow = lit > .02 ? '0 0 ' + (12 * lit).toFixed(1) + 'px rgba(244,242,238,' + (.55 * lit).toFixed(3) + ')' : 'none';
     // the link -> button: underline retracts on "button"; the press on the taps; the chevron once it is a button
     var uk = io(P(t, A.fix, A.fix + .4)); $('moreU').style.width = (160 * (1 - uk)).toFixed(1) + 'px'; $('moreU').style.opacity = uk >= 1 ? 0 : 1;
+    $('more').style.top = (472 - 4 * uk).toFixed(1) + 'px'; $('more').style.height = (52 + 8 * uk).toFixed(1) + 'px'; $('moreT').style.top = (4 * uk).toFixed(1) + 'px'; $('moreK').style.top = (16 + 4 * uk).toFixed(1) + 'px';
+    $('moreK').querySelector('path').setAttribute('stroke', uk > .5 ? '#10111d' : '#5fd3a0');
     var tp = Math.max(pop(t, A.tap1, .22), pop(t, A.tap2, .22), pop(t, A.tap3, .22)); $('more').style.transform = 'scale(' + (1 - .03 * tp).toFixed(3) + ')';
     var ck = out(P(t, A.pen + .3, A.pen + .65)); $('moreK').style.opacity = ck.toFixed(3); $('moreK').style.transform = 'translateY(' + (-4 * (1 - ck) + 2 * pop(t, A.open, .5)).toFixed(1) + 'px) rotate(' + (180 * openAt(t)).toFixed(1) + 'deg)';
     var gl = Math.max(pop(t, A.tap1 - .5, .5), pop(t, A.tap2 - .4, .4)) * (1 - uk); $('moreT').style.textShadow = gl > .01 ? '0 0 ' + (12 * gl).toFixed(1) + 'px rgba(' + VERR + ',' + (.7 * gl).toFixed(3) + ')' : '';
-    var rp = P(t, A.tap3, A.tap3 + .55); $('more').style.boxShadow = (ck > 0 ? 'inset 0 0 0 1.5px rgba(' + MINTR + ',' + (.55 * ck).toFixed(3) + ')' : '') + (rp > 0 && rp < 1 ? (ck > 0 ? ',' : '') + '0 0 0 ' + (2 + 22 * out(rp)).toFixed(1) + 'px rgba(' + MINTR + ',' + (.35 * (1 - rp)).toFixed(3) + ')' : '');
+    var rp = P(t, A.tap3, A.tap3 + .55); $('more').style.boxShadow = (uk > 0 ? '0 ' + (10 * uk).toFixed(1) + 'px ' + (22 * uk).toFixed(1) + 'px rgba(0,0,0,' + (.5 * uk).toFixed(3) + '),0 0 ' + (26 * uk).toFixed(1) + 'px rgba(' + MINTR + ',' + (.22 * uk).toFixed(3) + ')' : '') + (rp > 0 && rp < 1 ? (uk > 0 ? ',' : '') + '0 0 0 ' + (2 + 22 * out(rp)).toFixed(1) + 'px rgba(' + MINTR + ',' + (.35 * (1 - rp)).toFixed(3) + ')' : '');
     // the steps open IN PLACE below the button (one riffle), the notes below move down with them
     var ok = openAt(t); $('rest').style.height = (260 * ok).toFixed(1) + 'px'; $('tail').style.top = (548 + 260 * ok).toFixed(1) + 'px';
-    [].forEach.call(document.querySelectorAll('.r4'), function(r, i){ var k = out(P(t, A.open + .08 * i, A.open + .08 * i + .35)); r.style.transform = 'translateY(' + (-18 * (1 - k)).toFixed(1) + 'px)'; });
+    [].forEach.call(document.querySelectorAll('.r4'), function(r, i){ var k = out(P(t, A.open, A.open + .55)); r.style.transform = 'translateY(' + (-170 * (1 - k)).toFixed(1) + 'px)'; });   // the steps slide out from under the button as one sheet
+    // the steps you can follow now: from "where you are" a soft mint wave runs down the step numbers, 0.28 s apart, and comes round again (keep frame life)
+    [].forEach.call(document.querySelectorAll('.stp i'), function(d, i){ var k = 0; if (i < 6 && t > A.where) { var cyc = 6 * .28, u = (t - A.where - .28 * i) % cyc; if (t - A.where - .28 * i > 0) k = u < .5 ? Math.sin(Math.PI * u / .5) : 0; }
+      d.style.background = k > .01 ? 'rgb(' + Math.round(mix(76, 95, k)) + ',' + Math.round(mix(70, 211, k)) + ',' + Math.round(mix(140, 160, k)) + ')' : ''; d.style.color = k > .5 ? '#0b2a20' : ''; d.style.transform = k > .01 ? 'scale(' + (1 + .12 * k).toFixed(3) + ')' : ''; });
     // the # pin on the photo: lands with the page, leaves on "type"
     var pk = out(P(t, A.pin - .1, A.pin + .2)) * (1 - io(P(t, A.type, A.type + .3))); $('pin').style.opacity = pk.toFixed(3); $('pin').style.transform = 'scale(' + (.6 + .4 * pk + .12 * pop(t, A.pin + .1, .3)).toFixed(3) + ')';
     $('pin').style.visibility = pk > .01 ? 'visible' : 'hidden';
@@ -3718,13 +3734,14 @@ if (typeof PL !== 'undefined') PL.install();
     hp.style.opacity = (1 - hk).toFixed(3); hp.style.transform = 'translateY(' + (-12 * io(hk)).toFixed(1) + 'px)';
     $('hpx').style.textShadow = pop(t, A.climb - .2, .5) > .01 ? '0 0 10px rgba(' + VERR + ',' + (.8 * pop(t, A.climb - .2, .5)).toFixed(3) + ')' : '';
     // the #: leaves the pill on "hash means", climbs the rail to the top of the page, and the page follows it
-    var ck2 = P(t, A.climb, A.climb + .55), hs = $('hash'), rx = CX + 408 + dx, rTop = CY + 58 + dy;
-    if (ck2 > 0 && t < A.pin + .1) { var e = io(ck2), x0 = Lw.x + 150, y0 = Lw.y, hx = mix(x0, rx, Math.min(1, e * 1.6)), hy = mix(y0, rTop + 10, e);
+    var ck2 = P(t, A.climb, A.climb + .55), hs = $('hash'), rx = CX + 352 + dx, rTop = CY + 62 + dy;
+    if (ck2 > 0 && t < A.pin + .1) { var e = io(ck2), x0 = Lw.x + 150, y0 = Lw.y - 30, hx = mix(x0, rx, Math.min(1, e * 1.6)), hy = mix(y0, rTop + 10, e);
       hs.style.visibility = 'visible'; hs.style.transform = 'translate(' + (hx - 17).toFixed(1) + 'px,' + (hy - 17).toFixed(1) + 'px) scale(' + (1 - .25 * P(t, A.pin - .2, A.pin + .1)).toFixed(3) + ')'; hs.style.opacity = (1 - P(t, A.pin - .1, A.pin + .1)).toFixed(3);
       $('climb').setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Q ' + rx.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + rx.toFixed(1) + ' ' + (rTop + 10).toFixed(1));
       $('climb').style.opacity = (.8 * Math.min(1, ck2 * 3) * (1 - P(t, A.up + .3, A.up + .7))).toFixed(3); $('climb').setAttribute('stroke-dashoffset', (-t * 40).toFixed(1)); }
     else { hs.style.visibility = 'hidden'; $('climb').style.opacity = 0; }
     // the code card: the fault line types in as it lands, then retypes as the fix (cover wipe, one line at a time)
+    var fo = P(t, A.code - .1, A.code + .2); $('foot').style.visibility = fo >= 1 ? 'hidden' : ''; $('foot').style.opacity = (1 - fo).toFixed(3);
     var ty1 = P(t, A.code + .1, A.code + .6);   // the fix line types itself in as the card lands (the cause, href="#", was shown on the link at the turn)
     $('c0').style.visibility = 'hidden'; $('ccov').style.width = (392 * (1 - ty1)).toFixed(1) + 'px';
     var cdim = P(t, A.end - .2, A.end + .3); $('c1').style.opacity = (1 - .2 * cdim).toFixed(3);
@@ -3733,16 +3750,16 @@ if (typeof PL !== 'undefined') PL.install();
     var sp = out(P(t, A.send, A.send + .35)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
     // teacher marks on the held, fixed page (dashed curve + small italic label, .35 s apart): the button, then the rail thumb
     var B = pw(16, 472, s), m1 = P(t, A.m1, A.m1 + .35), m2 = P(t, A.m2, A.m2 + .35);
-    var lp = P(t, A.pen, A.pen + .5), lr = $('lpen'); lr.setAttribute('x', (B.x + dx).toFixed(1)); lr.setAttribute('y', (B.y + dy).toFixed(1)); lr.setAttribute('width', 388); lr.setAttribute('height', 52);
+    var lp = P(t, A.pen, A.pen + .5), lr = $('lpen'); lr.setAttribute('x', (B.x - 6 + dx).toFixed(1)); lr.setAttribute('y', (B.y - 10 + dy).toFixed(1)); lr.setAttribute('width', 400); lr.setAttribute('height', 72); lr.setAttribute('rx', 18); lr.setAttribute('ry', 18);
     lr.setAttribute('stroke-dasharray', (900 * out(lp)).toFixed(1) + ' 1000'); lr.style.opacity = lp > 0 ? (1 - P(t, A.pen + .5, A.pen + .9)).toFixed(3) : 0;
     lr.style.filter = 'drop-shadow(0 0 6px rgba(' + MINTR + ',.8))';
     var l1 = { x: CX + 236 + dx, y: B.y - 26 + dy }, e1 = { x: CX + 330 + dx, y: B.y + 2 + dy };
     $('ml1').style.left = l1.x + 'px'; $('ml1').style.top = (l1.y - 9) + 'px'; $('ml1').style.opacity = out(P(t, A.m1 + .15, A.m1 + .4)).toFixed(3); $('ml1').style.visibility = m1 > 0 ? 'visible' : 'hidden';
     $('mk1').setAttribute('d', 'M' + (l1.x + 120) + ' ' + (l1.y) + ' Q ' + (e1.x + 30) + ' ' + (l1.y) + ' ' + e1.x + ' ' + e1.y); $('mk1').style.clipPath = 'inset(0 0 ' + (100 - 100 * out(m1)).toFixed(1) + '% 0)'; $('mk1').style.opacity = m1 > 0 ? .85 : 0;
     $('mk1d').setAttribute('cx', e1.x); $('mk1d').setAttribute('cy', e1.y); $('mk1d').style.opacity = m1 >= 1 ? 1 : 0;
-    var thy = CY + 58 + ty + th / 2 + dy, l2 = { x: CX + 226 + dx, y: CY + IY + 536 - s + 20 + dy }, e2 = { x: CX + 400 + dx, y: thy };
+    var thy = CY + 58 + ty + th / 2 + dy, l2 = { x: CX + 262 + dx, y: CY + IY + 536 - s + 20 + dy }, e2 = { x: CX + 400 + dx, y: thy };
     $('ml2').style.left = l2.x + 'px'; $('ml2').style.top = (l2.y - 9) + 'px'; $('ml2').style.opacity = out(P(t, A.m2 + .15, A.m2 + .4)).toFixed(3); $('ml2').style.visibility = m2 > 0 ? 'visible' : 'hidden';
-    $('mk2').setAttribute('d', 'M' + (l2.x + 136) + ' ' + (l2.y) + ' Q ' + (e2.x - 6) + ' ' + (l2.y) + ' ' + (e2.x - 6) + ' ' + e2.y); $('mk2').style.clipPath = 'inset(0 ' + (100 - 100 * out(m2)).toFixed(1) + '% 0 0)'; $('mk2').style.opacity = m2 > 0 ? .85 : 0;
+    $('mk2').setAttribute('d', 'M' + (l2.x + 80) + ' ' + (l2.y) + ' Q ' + (e2.x - 6) + ' ' + (l2.y) + ' ' + (e2.x - 6) + ' ' + e2.y); $('mk2').style.clipPath = 'inset(0 ' + (100 - 100 * out(m2)).toFixed(1) + '% 0 0)'; $('mk2').style.opacity = m2 > 0 ? .85 : 0;
     $('mk2d').setAttribute('cx', e2.x - 6); $('mk2d').setAttribute('cy', e2.y); $('mk2d').style.opacity = m2 >= 1 ? 1 : 0;
     // the finger, its trail and the tap ring
     var f = fingerAt(t, s), dt = $('dot');
