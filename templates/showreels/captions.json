@@ -7211,5 +7211,50 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-87-autofill": {
+  "channel": "web",
+  "postOn": "2026-12-22",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Why do you type your address on every checkout? 🏠 Your phone has it saved. The form just never says which box is which.\n\nOne HTML attribute per box fixes it: autocomplete=\"name\", autocomplete=\"address-line1\", autocomplete=\"postal-code\". Now the keyboard offers your saved address and one tap fills the whole form.\n\nPart of the HTML standard, read by every major browser. Source: MDN, the autocomplete attribute.\n\nDoes your favourite shop fill it in for you? Yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone checkout form whose boxes say nothing about what they hold (name=\"f1\", \"f2\", \"f3\"), the browser cannot match its saved address to the boxes, so you type it by hand; autocomplete=\"name\", \"address-line1\", \"postal-code\" (MDN autocomplete: guidance to the browser as to the type of information expected in the field) lets the keyboard offer the saved address and one tap fills the form. TRIAL experiment 3 (look: plain phone screen filling the frame, no designed world) for Tue 22 Dec, posted by the client as an Instagram Trial after the main reels.",
+  "concept": "Plain phone screen (experiment 3), house look web-ink-vermilion as the page's dark mode, ~18 s: a checkout form; you type 14 Rose Lane letter by letter; the phone's saved address can't match boxes named f1/f2/f3; the keyboard drops, the code rises, each autocomplete value lands in its box's tag; one tap on the keyboard's address chip fills all three; keep frame with the code, two marks and the formula 'Tell every box what it holds.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do you type your",
+    "address every time?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "address autofill not working",
+   "autocomplete attribute",
+   "checkout form autofill",
+   "autocomplete address-line1 postal-code",
+   "HTML form tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a checkout form on a plain phone screen (whole frame): typed by hand, then one tap fills all three boxes once each box carries autocomplete",
+   "hookType": "question",
+   "lengthS": 18,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }
