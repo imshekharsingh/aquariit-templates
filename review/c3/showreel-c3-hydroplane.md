@@ -21,7 +21,7 @@ HANDOVER (client, 20 Dec 11:54 IST, other thread, relayed by the owner chat): "g
 
 ## SCRIPT
 SCRIPT: You hit a puddle, and your car starts sliding. / That's hydroplaning: your tires are on water, not road. / Turns out, braking now can throw you into a skid. / Ease off the gas slowly, until your tires find the road. / On water, ease off and don't brake. (v2 voice, 21 Dec 18:30 IST after the client's transcript note: topic named in line 2, no label line, no repeat, the fix says its result, screen words = voice words, one tense)
-SCRIPT: TIMED 21 Dec 2026 45 words, 18.3 s, 2.46 w/s (real voice pack 716aeb8a942f, voice-only run 50806144761, speed .85: sentences 2.65 / 3.73 / 3.15 / 3.72 / 2.40 s; voice.at 0.2 / 3.95 / 8.05 / 11.75 / 16.15; last word ends 18.57 s, dur 20.05)
+SCRIPT: TIMED 21 Dec 2026 45 words, 18.0 s, 2.50 w/s (real voice pack 2b746bc65925, voice-only run 50807056278, speed .85; voice.at 0.2 / 3.45 / 7.75 / 11.45 / 15.85; last word ends 18.27 s, dur 19.75; PACE PASS in LOCAL DRAFT 0ea3b264)
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 19.25 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
@@ -30,8 +30,8 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 93ad835a voice 96b46bbb178b (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T06:46Z, 146 s)
-UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:44Z)
+LOCAL DRAFT: PASS 0ea3b264 voice 2b746bc65925 (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T13:09Z, 153 s)
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:08Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -57,18 +57,14 @@ UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:44Z)
 PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)
 
 ## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 108 px at 1080 wide, 2.5x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.07
-- LAB ticks: 0.21 high-band ticks a second against 7.08 picture actions a second; 6 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -8 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.3 dB, mostly the voice)
+- LAB keyword jump: largest word 90 px at 1080 wide, 2.5x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.6 s - inside the rule (1.5 s); references about 2.3 s; still share 0.08
+- LAB ticks: 0.10 high-band ticks a second against 7.09 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +16 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.9 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 4 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 146 deg, saturation 3 %))
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 6 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic session round 5, not the builder, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; red dashed box at 6.2-10.4 s gone in every page6 frame, nothing else changed; sheet review/c3/showreel-c3-hydroplane.bar.jpg
-
-CRITIC: READY (independent critic round 5, 43/50, review/c3/showreel-c3-hydroplane.grade-5.md; BAR: HOLDS above)
-PREFLIGHT-ALL: PASS 93ad835a (showreel-c3-hydroplane, 58 s)
+- OWNERCHECK N14 PASS: median hit offset +16 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

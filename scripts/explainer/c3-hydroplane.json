@@ -18,7 +18,7 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 20.05,
+ "dur": 19.75,
  "max_len": 23,
  "voice": {
   "text": "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not road. Turns out, braking now can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.",
@@ -27,10 +27,10 @@
   "gap": 0.6,
   "at": [
    0.2,
-   3.95,
-   8.05,
-   11.75,
-   16.15
+   3.45,
+   7.75,
+   11.45,
+   15.85
   ]
  },
  "qa": {
@@ -91,7 +91,7 @@
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 20.05,
+    "to": 19.75,
     "sides": [
      "left",
      "right"
@@ -102,12 +102,12 @@
   "textclear_ok": [
    [
     13.5,
-    20.05,
+    19.75,
     "declared: the teal ring round the dark left tail light is the in-place 'brakes off' mark (a designed outline round the lens, PR.restyle on 'brake'), not text over a part"
    ],
    [
     15.5,
-    20.05,
+    19.75,
     "declared: the 'tread on road' teacher mark (PR.mark) sits beside the teal contact patch it labels, on the road under the car, on purpose"
    ]
   ]
