@@ -31,6 +31,13 @@
       "kind": "experiment",
       "first_line": "You tap a link on a shop page and the title lands under the sticky bar. 😤",
       "why": "Experiment 2: hook as statement"
+    },
+    {
+      "day": "2026-12-22",
+      "reel": "showreel-87-autofill",
+      "kind": "experiment",
+      "first_line": "Why do you type your address on every checkout? 🏠",
+      "why": "Experiment 3: plain phone-screen look (no designed world)"
     }
   ],
   "history": [
