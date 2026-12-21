@@ -30,10 +30,10 @@ const looks = [{ reel: WIP, n: 1, ch: 'web', at: new Date(NOW - 5 * 36e5).toISOS
 const mp4 = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/sample-A.mp4', import.meta.url));
 const jpg = readFileSync(new URL('../../review/c3/looks/showreel-c3-lift-buttons/board-A.jpg', import.meta.url));
 
-const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.RELEASE_SHOT ? 2 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [], asked = [];
+const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.RELEASE_SHOT ? 2 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [], asked = [], sentBodies = [];
 page.on('pageerror', (e) => errors.push(e.message));
 const json = (route, o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
-await page.route('**/*', async (route) => {
+const handler = async (route) => {
   const u = new URL(route.request().url()), p = u.pathname, m = route.request().method();
   if (p === '/' || p === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html', body: html });
   if (p === '/showreels/captions.json') return json(route, caps);
@@ -42,12 +42,13 @@ await page.route('**/*', async (route) => {
   if (p === '/api/drafts') { asked.push(p); return json(route, { drafts }); }
   if (p === '/api/looks') { asked.push(p); return json(route, { boards: looks, looks }); }
   if (p === '/api/trial') return json(route, { today, channel: 'web', clock: '20:00', queue: [], rows: [] });
-  if (m === 'POST') return json(route, { ok: true });
+  if (m === 'POST') { sentBodies.push(route.request().postData() || ''); return json(route, { ok: true }); }
   const rm = /^\/reels\/(showreel-[a-z0-9-]+)(\.json|\.mp4|-cover\.jpg)$/.exec(p);
   if (rm) return rm[2] === '.json' ? json(route, caps[rm[1]] || {}) : route.fulfill({ status: 200, contentType: rm[2] === '.mp4' ? 'video/mp4' : 'image/jpeg', body: rm[2] === '.mp4' ? mp4 : jpg });
   if (p.startsWith('/api/')) return json(route, p === '/api/stage' ? { rows: [] } : {});
   return route.fulfill({ status: 404, body: '' });
-});
+};
+await page.route('**/*', handler);
 await page.goto('https://app.test/'); await page.waitForTimeout(2500);
 const shot = async (n) => { if (process.env.RELEASE_SHOT) await page.screenshot({ path: `${process.env.RELEASE_SHOT}/${n}.png` }); };
 const WIPTXT = /Draft #|\d\d\/50|Finishing|Building|Pick a look|5 s clip|waiting for you|Setting the look|Checking the motion/;
@@ -72,6 +73,22 @@ ok('4. the ready reel page opens with one player', pg.open && pg.vids === 1);
 ok('4. no draft, look, clip or stills section on it', pg.wip === 0);
 ok(`4. no draft or grade words on it (${(WIPTXT.exec(pg.text) || [''])[0]})`, !WIPTXT.test(pg.text));
 await shot('2-ready-page');
+
+// 5. the morning usage card (client 21 Dec 2026: "a morning routine in app where you ask me on the limit"): 05:00-11:00 IST until answered that day
+const ISTAT = (hhmm) => new Date(`${today}T${hhmm}:00+05:30`);
+const p2 = await ctx.newPage(); await p2.clock.install({ time: ISTAT('09:00') }); await p2.route('**/*', handler);
+await p2.goto('https://app.test/'); await p2.waitForTimeout(2500);
+ok('5. at 09:00 IST Today shows the morning card "Weekly usage this morning?"', await p2.evaluate(() => { const u = document.getElementById('usage'); return !!u && !u.hidden && /Weekly usage this morning\?/.test(u.textContent); }));
+ok('5. Send stays off until a number 0-100 is typed', await p2.locator('#usage .btn').isDisabled());
+await p2.fill('#usage input', '82'); if (process.env.RELEASE_SHOT) await p2.screenshot({ path: `${process.env.RELEASE_SHOT}/3-usage-card.png` });
+await p2.click('#usage .btn'); await p2.waitForTimeout(1200);
+ok('5. Send posts "USAGE 82% (<day>)" once, and the card goes away', sentBodies.filter((b) => /"text":"USAGE 82% \(/.test(b)).length === 1 && await p2.evaluate(() => document.getElementById('usage').hidden));
+await p2.goto('about:blank'); await p2.goto('https://app.test/'); await p2.waitForTimeout(2000);
+ok('5. answered today: the card stays away after a reload', await p2.evaluate(() => document.getElementById('usage').hidden));
+await p2.close();
+const p3 = await ctx.newPage(); await p3.clock.install({ time: ISTAT('11:30') }); await p3.route('**/*', handler);
+await p3.addInitScript(() => { try { localStorage.removeItem('studio-usage'); } catch (e) {} }); await p3.goto('https://app.test/'); await p3.waitForTimeout(2000);
+ok('5. after 11:00 IST there is no card', await p3.evaluate(() => document.getElementById('usage').hidden)); await p3.close();
 ok('no page errors', errors.length === 0); if (errors.length) console.log('  errors:', errors.slice(0, 4).join(' | '));
 await browser.close();
 console.log(bad ? `RELEASE TEST: ${bad} FAILED` : 'RELEASE TEST: PASS'); process.exit(bad ? 1 : 0);
