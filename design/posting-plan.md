@@ -31,10 +31,10 @@ I want to try out products. Can you research and decide". Decision (studio, 20 D
   really mean?"). Data: November reels in this mould 6 of 7 over 1,000 reach (wireless charging 1,443, laptop plugged in 1,422, night mode
   1,483, 5 ATM 1,212, 120 Hz 1,018, AI memory 1,203); news and "uses" reels 54-132. This is also exactly the content gadget brands pay for
   (a verdict on a product people are about to buy). News may supply the product, never the hook. Not tricks or hacks (client 18 Dec).
-- **Cadence**: Mon 21 posts as built; Tue 22 no Tech post (weekly usage 63 % on Sun, resets Wed 04:30 IST); DAILY from Wed 23 Dec at 20:00.
+- **Cadence**: DAILY from Mon 21 Dec at 20:00 (client 20 Dec 13:00 IST "we start it all from tomorrow"; Tue 22 light reel built Mon 21).
   Mon / Wed / Fri = full reels (cap $20); Tue / Thu / Sat / Sun = LIGHT verdict reels (cap $8, 12-15 s, one product, one question, one
   verdict, in-place fix grammar, one variable changed vs the last full reel, so every light reel is an experiment). The Tech 11:00 build task
-  fires daily: the Mon 21 run (for Tue 22) stops at start; from Tue 22 (for Wed 23) every run builds.
+  fires daily and every run builds (the Mon 21 run was paused for usage at 10:40 IST and restarted 12:50 IST under section 9).
 - **Brand path (the goal)**: brands judge engagement rate first (3 %+ on Instagram; under 1 % is rejected), then niche and audience; there is
   no follower minimum, but product seeding (barter) is common for nano creators at 1K-10K followers and tech pays 1.5-2x other niches
   (identitykit.in 2026 India guide). Tech has 15 followers after 60 posts, so the gate now is followers and saves, not outreach.
@@ -80,6 +80,15 @@ Recipe for every channel, from the 21 Dec builds (review/refs/ref-49/motion-read
 ## 8b. How we judge it (~3 Jan 2027, in the morning audit)
 Web median reach back over 1,000 (Dec 571), Tech two breakouts, Turns Out shares above 0 per 1,000, spend per reel down, and zero reels that
 needed the client to flag a fault. One line per channel every Monday until then.
+
+## 9. Weekly usage: when to pause a channel (client, 21 Dec 12:49 IST)
+Client: "as long as we are at 80% on Monday, we are good to go with all reels; if it's more than 85% on Monday morning before starting any
+reel, you can pause the least engaging channels, not web and its trial, we are going good there."
+- Every morning until the Wednesday 04:30 IST reset, the 09:00 audit asks him for his usage % (an app ask is the goal, owned by the app thread).
+- Monday morning, before the 11:00 builds: up to 85 % = every build runs (today's 79 % = all run). Over 85 % = pause the least engaging
+  channel by reach trend (Tech or Turns Out, never web and never the web trial) by switching its 11:00 build task off until the reset,
+  with an open-items line and a resume date; tell him the next morning to switch it back on at claude.ai.
+- Never pause on a guess or a projection: the decision uses his number, read before the builds start.
 
 ## What the client does (his whole part)
 Daily at 20:00 IST: open the app, Today; for each reel marked ready: Save video, Copy post text, post it on Instagram (the trial with
