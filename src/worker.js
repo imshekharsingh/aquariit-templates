@@ -1776,19 +1776,25 @@ async function trialDb(env) {
 }
 const trialRow = (r) => r && ({ day: r.day, ch: r.ch, reel: r.reel, first_line: r.first_line || '', kind: r.kind || '', why: r.why || '', state: r.state, line: r.line || POST_LINE[r.state] || r.state, error: r.error || null,
   media_id: r.media_id || null, permalink: r.permalink || null, at: r.at, started: r.started, views: r.views == null ? null : r.views, reach: r.reach == null ? null : r.reach, metrics_day: r.metrics_day || null });
+async function trialRows(env, db) {
+  const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  try { await perfDb(env); return (await db.prepare(`SELECT t.*, x.views, x.reach, x.day AS metrics_day FROM ig_trial t LEFT JOIN ig_metrics x ON x.ig_id = t.media_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = t.media_id)
+      WHERE t.day >= ?1 ORDER BY t.day DESC`).bind(since).all()).results || []; }
+  catch { return (await db.prepare('SELECT * FROM ig_trial WHERE day >= ?1 ORDER BY day DESC').bind(since).all()).results || []; }
+}
 async function trialApi(request, env, p) {
-  let db;
-  try { db = await trialDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
-  if (!db) return jres({ error: 'no-db' }, 501);
+  let db = null, dbErr = '';
+  try { db = await trialDb(env); } catch (e) { dbErr = String((e && e.message) || e).slice(0, 200); }
   const plan = TRIAL_PLAN || {}, today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  // 21 Dec 2026 (client: "Where are web trials?"): the plan (today's trial reel, its first line) never depends on the database; a database fault
+  // only empties the posted rows, and says why (dbError), so the trial always shows on Today
   if (request.method === 'GET' && p === '/api/trial') {
     let rows = [];
-    try { await perfDb(env); rows = (await db.prepare(`SELECT t.*, x.views, x.reach, x.day AS metrics_day FROM ig_trial t LEFT JOIN ig_metrics x ON x.ig_id = t.media_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = t.media_id)
-      WHERE t.day >= ?1 ORDER BY t.day DESC`).bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
-    catch { rows = (await db.prepare('SELECT * FROM ig_trial WHERE day >= ?1 ORDER BY day DESC').bind(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).all()).results || []; }
+    if (db) try { rows = await trialRows(env, db); } catch (e) { dbErr = String((e && e.message) || e).slice(0, 200); }
     return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
-      history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow) });   // share: trials the studio says won (client 20 Dec 2026)
+      history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow).filter(Boolean), dbError: dbErr || (db ? undefined : 'no-db') });   // share: trials the studio says won (client 20 Dec 2026)
   }
+  if (!db) return dbErr ? jres({ error: 'db-unavailable' }, 503) : jres({ error: 'no-db' }, 501);
   if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
   const day = b && typeof b.day === 'string' && TRIAL_DAY.test(b.day) ? b.day : null, clip = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null), now = new Date().toISOString();

@@ -4627,3 +4627,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 ## 2026-12-21 ~15:05 IST, 87-autofill trial: cloud draft + render gate
 - Cloud Draft run 50765940515 PASS d6cb7ac1 (N14 -9 ms), transcribed to review/web/showreel-87-autofill.draft.md; full-size from-log record run50765940515 (19 frames, matches the local3 the reviewer passed); PREFLIGHT-ALL PASS; CURRENT DRAFT #1 line. review-gate --render --finish PASS. Next: Showreel finish=yes parts=3, item 13, unhide for Tue 22 20:00.
 - Lesson: fullsize from-log needs --file <saved log> when the run has a skipped voice job (the skipped job's log is 404).
+## 21 Dec 2026 ~14:55 IST: trial always loads (SW v64)
+- Client 14:39 IST (recording): "Where are web trials?" The app's Trial section said "Could not load the trial reel", so today's 85-jumpbar showed as a plain Web row (no "Web trial" pill or settings line). /api/trial now never fails on the database: the plan (queue, first lines, share) always returns; a D1 fault empties rows and says why in dbError (trialRows helper). The app shows the failure reason under "Could not load". Test: trial-test "database fault".
+- 21 Dec ~15:10 IST: app-live-probe prints TRIAL API / TRIAL ON TODAY / TRIAL SECTION lines (App probe workflow) to confirm the trial loads live.
