@@ -37,10 +37,10 @@ await page.route('**/*', async (route) => {
 });
 await page.goto('https://app.test/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelectorAll('#wf-blocks details.tch').forEach((x) => { x.open = true; }));
-const cards = await page.evaluate((n) => [...document.querySelectorAll(`#wf-blocks .rc[data-reel="${n}"]`)].map((c) => ({ trial: c.classList.contains('rc-trial'), top: (c.querySelector('.rct') || {}).textContent || '', st: (c.querySelector('.rch') || {}).textContent || '' })), EXP);
+const cards = await page.evaluate((n) => [...document.querySelectorAll(`#wf-blocks .rc[data-reel="${n}"]`)].map((c) => ({ trial: c.classList.contains('rc-trial'), top: (c.querySelector('.rct') || {}).textContent || '', tag: (c.querySelector('.chtag') || {}).textContent || '', st: (c.querySelector('.rch') || {}).textContent || '' })), EXP);
 if (process.env.TRIAL_SHOT) await page.screenshot({ path: process.env.TRIAL_SHOT + '/1-today.png' });
 ok('the experiment reel shows as ONE card in the Web block', cards.length === 1);
-ok('that card is the reel\u2019s own card, tagged Trial', cards.length === 1 && !cards[0].trial && /^Trial: /.test(cards[0].top));
+ok('that card is the reel\u2019s own card, tagged "Web trial" (channel pill, 21 Dec 2026)', cards.length === 1 && !cards[0].trial && cards[0].tag === 'Web trial');
 ok('the card says today 19:00 and Ready to post', cards.length === 1 && /19:00/.test(cards[0].st) && /Ready/.test(cards[0].st));
 ok('the day\u2019s main reel keeps its own card, no Trial tag', await page.evaluate((n) => { const c = document.querySelector(`#wf-blocks .rc[data-reel="${n}"] .rct`); return !!c && !/^Trial/.test(c.textContent); }, MAIN));
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, EXP); await page.waitForTimeout(2000);

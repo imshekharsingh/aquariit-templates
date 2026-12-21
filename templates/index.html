@@ -560,6 +560,10 @@
   #wf-blocks .rc.rc-held{opacity:.85}
   #wf-blocks .rcs.held{color:var(--act)}
   #wf-blocks .tcome{margin:4px 4px 8px}
+  .chtag{display:inline-flex;align-items:center;gap:6px;flex:none;margin-right:8px;padding:2px 9px 2px 7px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 .74rem/1.4 system-ui,sans-serif;vertical-align:1px;white-space:nowrap}
+  .chtag .dot{margin:0}
+  .chtag.ct-web{border-color:var(--c-web)}.chtag.ct-tech{border-color:var(--c-tech)}.chtag.ct-c3{border-color:var(--c-c3)}
+  .rhead .chtag{font-size:.86rem;padding:4px 11px 4px 9px}
   .tmark{display:block;margin:6px 0 4px;font:700 .8rem/1.4 system-ui,sans-serif;color:var(--ink)}
   .tmark::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--mute);vertical-align:1px}
   .tmark.set::before{background:var(--ink)}
@@ -1551,6 +1555,8 @@
     if (k === 'render') return pw(t);
     return pw(t.replace(/ IST$/, '')); }
   function chDot(k){ return el('i', 'dot d-' + k); }
+  // the channel, unmistakable (client 21 Dec 2026: "I don't see anything which says which channel it is for"): a coloured pill with the channel's name
+  function chTag(k, trial){ var t = el('span', 'chtag ct-' + k); t.appendChild(chDot(k)); t.appendChild(document.createTextNode(({ web: 'Web', tech: 'Tech', c3: 'Turns Out' }[k] || 'Web') + (trial ? ' trial' : ''))); t.setAttribute('data-chtag', k + (trial ? '-trial' : '')); return t; }
   function trow(r){ var stt = status(r), b = el('button', 'trow'), m = el('span', 'm'); b.type = 'button';
     b.appendChild(chDot(r.ch)); m.appendChild(el('span', 'n', headline(r.title))); m.appendChild(el('span', 's', CH[r.ch].name + (r.ver ? ' · ' + r.ver : '') + (stt.why ? ' · ' + stt.why : '')));
     if (stt.pct != null) { var pb = el('span', 'pbar2'), pi = el('i'); pi.style.width = Math.max(3, Math.min(100, stt.pct)) + '%'; pb.appendChild(pi); m.appendChild(pb); }
@@ -1860,7 +1866,8 @@
     c.classList.add('rc-trial'); return c; }
   function rcard(o){ var key = 'rc:' + (o.reel || o.title) + ':' + (o.tag || ''), c = el('details', 'rc rc-' + o.st.k), s = el('summary', 'rcb'), top = el('span', 'rct'), bot = el('span', 'rch'), x = el('div', 'rcx');
     if (o.reel) { c.setAttribute('data-reel', o.reel); s.setAttribute('data-reel', o.reel); } if (o.need) c.setAttribute('data-need', o.st.k === 'ready' ? 'post' : 'you');
-    top.textContent = (o.tag ? o.tag + ': ' : '') + o.title; s.appendChild(top);
+    top.textContent = o.title; s.appendChild(top);   // the channel pill on the line below says Trial (21 Dec 2026)
+    if (o.ch) bot.appendChild(chTag(o.ch, o.tag === 'Trial'));
     bot.appendChild(document.createTextNode((o.when || '') + (o.time ? ' ' + o.time : '') + ' \u00b7 ')); bot.appendChild(el('span', 'rcs ' + o.st.k, o.st.t)); s.appendChild(bot);
     if (o.mark) { var mk = trialMark(o.mark); mk.classList.add('rcm'); s.appendChild(mk); } c.appendChild(s);
     if (o.steps && o.steps.length) { var ol = el('ol', 'rcsteps'); o.steps.forEach(function(p){ ol.appendChild(el('li', 'st-' + p.s, p.l)); }); x.appendChild(ol); }
@@ -2381,7 +2388,7 @@
     if (NO_WIP && DATA && !released(name)) { reelName = null; go('today'); return; }
     var c = DATA ? DATA.c : {}, m = c[name] || {}, s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null;
     var r = jLast ? (jLast.reels || []).filter(function(x){ return x.name === name; })[0] : null, k = r ? r.ch : s ? chOf(s, c) : CH[m.channel] ? m.channel : 'web';
-    var hd = el('div', 'rhead'); hd.appendChild(chDot(k)); hd.appendChild(el('span', null, CH[k].name + (m.postOn ? ' · ' + nice(m.postOn) + ' · ' + slotOf(s || { name: name }, m) : m.onGo ? ' · post when you choose' : '')));
+    var hd = el('div', 'rhead'); hd.appendChild(chTag(k, !!trialFor(name))); hd.appendChild(el('span', null, CH[k].name + (m.postOn ? ' · ' + nice(m.postOn) + ' · ' + slotOf(s || { name: name }, m) : m.onGo ? ' · post when you choose' : '')));
     box.appendChild(hd); box.appendChild(rNav(name));
     var title = TITLES[name] || (r && headline(r.title)) || label({ name: name }); box.appendChild(el('h1', 'rtitle', title));
     if (!ticks[name] && !(r && r.state && r.state.k === 'posted')) box.appendChild(pdControl(name, k));

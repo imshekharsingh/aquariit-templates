@@ -3,6 +3,14 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "channel-labels",
+   "sev": "high",
+   "state": "fixed",
+   "date": "2026-12-21",
+   "title": "Every reel row and reel page says its channel",
+   "note": "Client 21 Dec 09:57 IST: 'I don't see anything which says which channel it is for'. Each row on Today (post-order list and coming-day folds) and each reel page now leads with a coloured channel pill: Web, Tech, Turns Out or Web trial. Test: scripts/qa/app-shorts-test.mjs."
+  },
+  {
    "id": "no-wip",
    "sev": "critical",
    "state": "fixed",
