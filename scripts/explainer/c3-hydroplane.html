@@ -3721,8 +3721,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('rainP').setAttribute('d', rp);
     // line 2: the water tick across the gap under the left tire, with its label, on "water"
     var tk = eo(seg(t, T.water, T.water + .3)), to = 1 - seg(t, T.l4 - .5, T.l4 - .1), tx0 = cx - half, gy0 = BY - p.lift, gy1 = BY;
-    $('tickG').innerHTML = tk > 0 ? '<path d="M' + tx0.toFixed(1) + ' ' + gy1 + ' L' + tx0.toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' M' + (tx0 - 7).toFixed(1) + ' ' + gy1 + ' L' + (tx0 + 7).toFixed(1) + ' ' + gy1 + ' M' + (tx0 - 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' L' + (tx0 + 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + '" stroke="' + ACC + '" opacity="' + to.toFixed(3) + '"/>' +
-      (t > T.notroad ? '<rect x="' + (tx0 + 10).toFixed(1) + '" y="' + (BY - 5) + '" width="68" height="12" rx="6" fill="none" stroke="' + HERO + '" stroke-width="2.5" stroke-dasharray="6 5" opacity="' + ((.55 + .45 * Math.sin(t * 9)) * to * cl((t - T.notroad) * 4)).toFixed(3) + '"/>' : '') : '';
+    $('tickG').innerHTML = tk > 0 ? '<path d="M' + tx0.toFixed(1) + ' ' + gy1 + ' L' + tx0.toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' M' + (tx0 - 7).toFixed(1) + ' ' + gy1 + ' L' + (tx0 + 7).toFixed(1) + ' ' + gy1 + ' M' + (tx0 - 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' L' + (tx0 + 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + '" stroke="' + ACC + '" opacity="' + to.toFixed(3) + '"/>' : '';
     var lk = seg(t, T.water + .15, T.water + .45);
     S('wlab', { left: Math.max(12, tx0 - 30).toFixed(1) + 'px', top: (BY + 12).toFixed(1) + 'px', opacity: (lk * to).toFixed(3), transform: 'scale(' + (.7 + .3 * cl(back(lk), 0, 1.1)).toFixed(3) + ')' });
     // the hook card becomes the fixed title in the gap before line 2
