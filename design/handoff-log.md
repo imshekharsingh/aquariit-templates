@@ -4597,3 +4597,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 21 Dec 2026 ~10:20 IST: channel pill on every reel row and reel page (SW v62)
 - Client 09:57 IST (screen recording of Today): "I don't see anything which says which channel it is for". chTag(k, trial) in templates/index.html: coloured pill "Web" / "Tech" / "Turns Out" / "Web trial" leads each rcard's second line and the reel page header; the "Trial: " title prefix is gone (the pill says it). Tests: app-shorts-test (pills on all rows + reel pages), app-trial-new-test updated.
+
+## 21 Dec 2026 ~10:45 IST: usage pause until the Wednesday reset
+- Client usage 79 % (Mon 10:09 IST; reset Wed 04:30 IST). No answer on the card by 10:40, so the stated fallback: Tech build task switched off (only the client can switch it on at claude.ai), coordinator asked to start no trial threads Mon 21 / Tue 22. Web + Turns Out continue. open-items 83 (review Wed 23 09:00).
