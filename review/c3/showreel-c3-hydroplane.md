@@ -23,13 +23,13 @@ SCRIPT: TIMED 21 Dec 2026 42 words, 18.3 s, 2.30 w/s (voice-only run 50738107044
 TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44 / 3.36 / 2.48-2.96 s, 2.4-3.0 w/s); 44 words, 6 spoken sentences, voice.at 0.2 / 4.05 / 8.05 / 12.05 / 16.1 / 17.25, dur 19.25 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
-- house look c3-mist-vermilion (client pick 19 Dec): misty daylight road, white car, ink glass and tires, vermilion only on the brake lights / hook word / skid word / empty patch, teal fix (tick, patches, off ring, mark). Every colour from the set.
+- house look c3-mist-vermilion (client pick 19 Dec): misty daylight road, a graphite car (house ink #15191c / #2b3134; changed 21 Dec from white by the builder: a white car on the light road failed HARMONY H6 hero separation, L gap 0.05; mist-vermilion lesson: the car in ink) with a white plate and rim light, vermilion only on the brake lights / hook word / skid word / empty patch, teal fix (tick, patches, off ring, mark). Every colour from the set.
 - no hand or figure drawn (client 16 Dec 21:48 IST); a real recognisable street at road level (client 18 Dec 23:45 IST).
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 745f3254 voice 96b46bbb178b (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T06:12Z, 224 s)
-UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:11Z)
+LOCAL DRAFT: PASS 12830282 voice 96b46bbb178b (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T06:14Z, 94 s)
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:13Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -54,14 +54,14 @@ UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T06:11Z)
 PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)
 
 ## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 52 px at 1080 wide, 1.4x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 0.7 s - inside the rule (1.5 s); references about 2.3 s; still share 0.15
-- LAB ticks: 0.20 high-band ticks a second against 6.20 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 78 px at 1080 wide, 2.1x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 0.6 s - inside the rule (1.5 s); references about 2.3 s; still share 0.13
+- LAB ticks: 0.21 high-band ticks a second against 6.34 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +26 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
+- LAB hits over bed: median hit -12.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 158 deg, saturation 4 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +26 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
