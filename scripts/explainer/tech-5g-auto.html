@@ -23,33 +23,32 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #far{left:-300px;top:-200px;width:1140px;height:1400px}
 #far i{position:absolute;border-radius:50%}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 470px}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 704px,transparent 720px);mask-image:linear-gradient(180deg,#000 0,#000 704px,transparent 720px)}
 #desk{left:40px;top:672px;width:460px;height:80px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
 /* the phone (our own drawing on the K12 device): thin metal edge, dark bezel, one settings screen */
-#ph{left:120px;top:228px;width:300px;height:488px;border-radius:46px;transform-origin:270px 430px}
-#scr{position:absolute;left:9px;top:9px;width:282px;height:470px;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,#121317,#0d0e11)}
+#ph{left:120px;top:216px;width:300px;height:456px;border-radius:46px;transform-origin:150px 0}
+#scr{position:absolute;left:9px;top:9px;width:282px;height:446px;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,#121317,#0d0e11)}
 #isl{position:absolute;left:101px;top:12px;width:80px;height:22px;border-radius:11px;background:#000;z-index:8}
 #back{position:absolute;left:18px;top:58px;color:var(--rim)}
 #hd{position:absolute;left:18px;top:86px}
-#opt{position:absolute;left:12px;top:130px;width:258px;height:192px}
-.row{position:absolute;left:0;width:258px;height:64px;padding:8px 0 0 18px;border-radius:14px}
-.row b{display:block;color:#101113}
-.row small{display:block;margin-top:3px;color:#1f2024;opacity:.72}
-#opt{background:#b0c2fb!important}
-#ck{position:absolute;left:222px;top:0;width:22px;height:22px;z-index:3}
+#opt{position:absolute;left:12px;top:54px;width:258px;height:168px}
+.row{position:absolute;left:0;width:258px;height:56px;padding:7px 0 0 18px}
+.row b{display:block;color:var(--txt)}
+.row small{display:block;margin-top:2px;color:#9a9ca4}
+.row + .row:before{content:'';position:absolute;left:18px;right:0;top:0;height:1px;background:rgba(239,236,226,.10)}
+#ck{position:absolute;left:224px;top:0;width:22px;height:22px;z-index:3}
 #ck svg{width:22px;height:22px}
-#spd{position:absolute;left:12px;top:442px;width:258px;height:76px;padding:12px 18px}
-#bc{position:absolute;left:12px;top:370px;width:258px;height:60px}
-#bc .lb{position:absolute;left:18px;top:18px}
-#bbar{position:absolute;left:112px;top:20px;width:124px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px rgba(239,236,226,.55)}
-#bfill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:4px}
-#bnub{position:absolute;left:238px;top:27px;width:4px;height:8px;border-radius:0 2px 2px 0;background:rgba(239,236,226,.55)}
-#spd .lb{position:absolute;left:18px;width:40px}
-.bar{position:absolute;left:66px;height:12px;border-radius:6px;background:rgba(239,236,226,.08);width:160px;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-#same{position:absolute;left:232px;top:28px;width:20px;height:20px;border-radius:50%;opacity:0}
-#net{position:absolute;right:108px;top:14px;height:22px;font:700 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:-.01em;overflow:hidden;width:44px;text-align:right;z-index:9}
-#net span{display:block;height:22px}
-#src{opacity:0;z-index:6;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+.two{position:absolute;left:12px;width:258px;padding:0}
+.two .h{position:absolute;left:18px;top:10px;color:#9a9ca4}
+.two .lb{position:absolute;left:18px;width:80px;line-height:22px}
+.bar{position:absolute;left:104px;height:18px;border-radius:9px;background:rgba(239,236,226,.10);width:138px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+#spd{height:100px}
+#bc{height:100px}
+#same{position:absolute;right:16px;top:8px;height:26px;padding:0 10px;border-radius:13px;font:600 18px/26px 'Inter',system-ui,sans-serif;opacity:0}
+#net{position:absolute;right:104px;top:14px;height:22px;font:700 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:-.01em;width:44px;text-align:right;z-index:9}
+#net span{position:absolute;right:0;top:0;height:22px}
+#src{left:34px;top:174px;opacity:0;z-index:6;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 #glw{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:38px;z-index:10}
 #glint{position:absolute;left:-200px;top:-80px;width:60px;height:700px;background:linear-gradient(90deg,transparent,rgba(238,242,255,.06),transparent)}
 #ring{left:0;top:0;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2.5px var(--fix),0 0 16px 2px var(--fix);opacity:0;z-index:13}
@@ -62,7 +61,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #title span{color:var(--fix)}
 #title em{font-style:normal;color:var(--rim)}
 #end{left:34px;top:722px;width:480px;z-index:10}
-#end b{display:block;width:fit-content;font:700 28px/1.1 var(--f);letter-spacing:-.03em;opacity:0}
+#end b{display:block;width:fit-content;font:700 26px/1.1 var(--f);letter-spacing:-.03em;opacity:0}
 #end b + b{color:var(--fix)}
 #cap2{left:34px;top:742px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -75,32 +74,37 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="bg" class="a" data-pc="ground"></div>
 <div id="farw" class="a"><div id="far" class="a"></div></div>
 <canvas id="pool" class="a" width="270" height="480"></canvas>
+<div id="vp" class="a" data-fit="free">
 <div id="world" class="a" data-fit="free" data-ui>
  <div id="desk" class="a"></div>
  <div id="ph" class="a pu-device" data-hero="1" data-form="surface">
   <div id="scr" data-ui="screen">
    <div id="net"><span id="n1">5G</span><span id="n2">LTE</span></div>
-   <div id="hd" class="pu-title">Voice &amp; Data</div>
-   <div id="opt" class="pu-card" data-subject>
+   <div id="opt" class="pu-card">
     <div class="row" id="r0" style="top:0"><b class="pu-body" style="font-weight:600">5G Auto</b><small class="pu-hint">5G when it helps</small></div>
-    <div class="row" id="r1" style="top:64px"><b class="pu-body" style="font-weight:600">5G On</b><small class="pu-hint">Always 5G</small></div>
-    <div class="row" id="r2" style="top:128px"><b class="pu-body" style="font-weight:600">LTE</b><small class="pu-hint">Never 5G</small></div>
+    <div class="row" id="r1" style="top:56px"><b class="pu-body" style="font-weight:600">5G On</b><small class="pu-hint">Always 5G</small></div>
+    <div class="row" id="r2" style="top:112px"><b class="pu-body" style="font-weight:600">LTE</b><small class="pu-hint">Never 5G</small></div>
     <div id="ck"><svg viewBox="0 0 22 22"><path d="M4 11.5l4.6 4.6L18 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    </div>
-   <div id="bc" class="pu-card"><div class="lb pu-label">Battery</div><div id="bbar"><i id="bfill"></i></div><i id="bnub"></i></div>
-   <div id="spd" class="pu-card">
-    <div class="lb pu-label" style="top:10px">5G</div><div class="bar" style="top:18px"><i id="b5"></i></div>
-    <div class="lb pu-label" style="top:40px">LTE</div><div class="bar" style="top:48px"><i id="b4"></i></div>
-    <div id="same"><svg viewBox="0 0 20 20" style="width:20px;height:20px"><path d="M5 8h10M5 12h10" stroke="#101113" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+   <div id="spd" class="pu-card two">
+    <div class="h pu-label">Speed here</div><div id="same">same</div>
+        <div class="lb pu-label" style="top:42px">5G</div><div class="bar" style="top:44px"><i id="b5"></i></div>
+    <div class="lb pu-label" style="top:68px">LTE</div><div class="bar" style="top:70px"><i id="b4"></i></div>
    </div>
-   <div id="src">Source: Apple Support</div>
+   <div id="bc" class="pu-card two" data-subject>
+    <div class="h pu-label">Battery left</div>
+    <div class="lb pu-label" style="top:42px">5G On</div><div class="bar" style="top:44px"><i id="bf1"></i></div>
+    <div class="lb pu-label" id="bl2" style="top:68px">5G Auto</div><div class="bar" id="bb2" style="top:70px"><i id="bf2"></i></div>
+   </div>
    <div id="glw"><i id="glint"></i></div>
   </div>
  </div>
  <div id="ring" class="a"></div>
 </div>
+</div>
 <div id="hook" class="a" data-hook><span class="l1">You set 5G On.</span><span class="l2">Battery pays.</span></div>
 <div id="title" class="a"><em>5G On</em> vs <span>5G Auto</span></div>
+<div id="src" class="a">Source: Apple Support</div>
 <div id="end" class="a"><b id="e1">5G when it helps.</b><b id="e2">LTE when it doesn't.</b></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
@@ -3552,7 +3556,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "You set 5G On for speed. Your battery can pay. It holds 5G when it's not noticeably faster. 5G Auto drops to LTE then, and saves battery. 5G when it helps. LTE when it doesn't.";
-  var DUR = 17.4, AT = [0.2, 2.35, 4.35, 8.35, 12.65, 14.45], LINES = [6, 4, 8, 9, 4, 4];
+  var DUR = 16.9, AT = [0.2, 2.35, 4.35, 8.35, 11.85, 13.65], LINES = [6, 4, 8, 9, 4, 4];
   var V, PH, A = {}, BK = [], ST = null, NET = document.getElementById('net'), N1 = document.getElementById('n1'), N2 = document.getElementById('n2');
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3567,79 +3571,72 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
-    // K14: the real status bar + home indicator on the phone's screen; the network glyph (5G / LTE) sits where the Wi-Fi mark would be
+    // K14: the real status bar + home indicator on the phone's screen; the network glyph (5G / LTE) sits left of the signal bars
     ST = PP.status($('scr'), { theme: 'dark', time: '9:41' }); var w0 = ST.bar.querySelector('pp-w'); if (w0) w0.style.display = 'none';
-    ST.bar.appendChild(NET); PU.stack([$('hd'), $('opt'), $('bc'), $('spd')], { x: 12, top: 54, width: 258, gap: ['base', 'base', 'base'] }); $('src').style.position = 'absolute'; $('src').style.left = '12px'; $('src').style.top = $('spd').offsetTop + 'px'; 
+    ST.bar.appendChild(NET);
+    // K12: one left edge and the 8 px rhythm: the options list, the speed card, the battery card (a dark grouped list, iOS-like, our own drawing)
+    PU.stack([$('opt'), $('spd'), $('bc')], { x: 12, top: 46, width: 258, gap: ['base', 'base'] }); if (ST.home) ST.home.style.display = 'none';
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 6) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 6); A.L = L;
     A.pays = at('pay', 1, L[1] + 1.1); A.title = Math.max(2.4, L[1] + .05); A.holds = at('holds', 1, L[2] + .2); A.faster = at('faster', 1, L[2] + 3.0);
-    A.strip = A.holds - .35; A.same = A.faster + .25; A.auto = at('auto', 1, L[3] + .3); A.lte = at('lte', 1, L[3] + 1.3); A.saves = at('saves', 1, L[3] + 2.9);
-    A.tuck = A.saves + .5; A.helps = at('helps', 1, L[4] + 1.2); A.doesnt = at("doesn't", 1, L[5] + 1.4); A.e1 = L[4] - .1; A.e2 = L[5] - .1; A.capEnd = L[4] - .25;
-    A.roll1 = L[4] + .15; A.roll2 = L[5] + .15; A.mark = A.e1 + .9;
-    // the cue plan (direction card "Sound v2"): hits <= +6 dB over the bed; key words ducked
-    KM.cue({ t: .02, k: 'hit', g: .14, p: -2 }); [1.2, 2.6, 6.2].forEach(function(t){ KM.cue({ t: t, k: 'tick', g: .06, p: -4 }); });
-    KM.cue({ t: A.title, k: 'swish', d: .3, g: .07, p: 1 }); KM.cue({ t: A.same, k: 'tick', g: .09, p: 0 });
-    KM.cue({ t: A.auto - .02, k: 'tick', g: .13, p: 5 }); KM.cue({ t: A.lte, k: 'tick', g: .08, p: 2 }); KM.cue({ t: A.saves + .2, k: 'resolve', g: .1, x: 270, r: .3, notes: [55, 62, 67] });
-    KM.cue({ t: A.roll1, k: 'tick', g: .06, p: 3 }); KM.cue({ t: A.roll2, k: 'tick', g: .06, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.doesnt + .5), k: 'resolve', g: .16, x: 270, r: .3, notes: [60, 67, 72, 79] });
-    // IN-PLACE FIX (K13, Ref 49): the rows change on their own spoken words; the battery rim and the glyph are the same object reacting
-    PR.restyle($('r1').querySelector('b'), A.auto + .05, { to: { color: SET.soft }, d: .4 });
-    PR.restyle($('r0').querySelector('b'), A.auto + .1, { to: { color: SET.accent }, d: .42 });
-    PR.restyle($('r0').querySelector('small'), A.auto + .25, { to: { color: SET.text }, d: .4 });
-    var MS = ['ph', 'world'].map(function(id){ var e = $(id); return [e, e.style.transform]; }); MS.forEach(function(q){ q[0].style.transform = 'none'; });
-    PR.mark(NET, A.mark, { label: 'Auto picks', side: 'right', gap: 70, dy: 40, root: document.body });
-    MS.forEach(function(q){ q[0].style.transform = q[1]; });
+    A.same = A.faster + .05; A.auto = at('auto', 1, L[3] + .3); A.lte = at('lte', 1, L[3] + 1.3); A.saves = at('saves', 1, L[3] + 2.9);
+    A.helps = at('helps', 1, L[4] + 1.2); A.lte2 = at('lte', 2, L[5] + .1); A.doesnt = at("doesn't", 1, L[5] + 1.4); A.e1 = L[4] - .1; A.e2 = A.lte2 - .15; A.capEnd = L[4] - .25; A.capStart = at('for', 1, 1.3) - .05;
+    A.roll1 = L[4] + .1; A.roll2 = A.lte2; A.mark = A.e1 + .7;
+    // the cue plan (direction card): hits on their picture events, a few dB over the bed, clear of the key words
+    KM.cue({ t: .02, k: 'hit', g: .3, p: -2 }); [1.2, 2.6, 5.5].forEach(function(t){ KM.cue({ t: t, k: 'tick', g: .2, p: -4 }); });
+    KM.cue({ t: A.title, k: 'swish', d: .3, g: .2, p: 1 }); KM.cue({ t: A.holds + .3, k: 'tick', g: .16, p: 1 }); KM.cue({ t: A.same + .3, k: 'tick', g: .24, p: 0 });
+    KM.cue({ t: A.auto + .05, k: 'tick', g: .3, p: 5 }); KM.cue({ t: A.lte + .25, k: 'tick', g: .2, p: 2 }); KM.cue({ t: A.saves + .45, k: 'resolve', g: .26, x: 270, r: .3, notes: [55, 62, 67] });
+    KM.cue({ t: A.roll1 + .2, k: 'tick', g: .16, p: 3 }); KM.cue({ t: A.roll2 + .3, k: 'tick', g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.doesnt + .5), k: 'resolve', g: .34, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    // IN-PLACE FIX (K13, Ref 49): the picked row shows only by the check and an accent title; the titles change on "Auto"
+    PR.restyle($('r1').querySelector('b'), A.auto + .2, { to: { color: SET.text }, d: .35 });
+    PR.restyle($('r0').querySelector('b'), A.auto + .25, { to: { color: SET.accent }, d: .35 });
+    PR.mark($('bb2'), A.mark, { label: 'Auto saves', side: 'top', gap: 54, dx: 70, root: $('bc') });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
-    ['far', 'desk', 'ph', 'scr', 'opt', 'spd', 'src', 'net'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone and its screen move with the ticks, the click and the bed'); });
-    ['ring', 'title', 'end'].forEach(function(id){ KM.mark($(id), 'tree', 'the click, the roll ticks, the resolve'); });
+    ['far', 'desk', 'ph', 'scr', 'opt', 'spd', 'bc', 'src', 'net'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone and its screen move with the ticks, the click and the bed'); });
+    ['title', 'end'].forEach(function(id){ KM.mark($(id), 'tree', 'the click, the roll ticks, the resolve'); });
     window.COVER = .4; KM.publish();
   }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
-    // ---- the hero acts on the story: settles, a small sag on "pay", a nod on "faster", a lift as Auto lands, breathes all reel ----
-    var a0 = E.out3(P(t, 0, .6)), sag = Math.sin(P(t, A.pays - .1, A.pays + .5) * Math.PI), nod = Math.sin(P(t, A.faster - .05, A.faster + .45) * Math.PI);
-    var lift = E.inOut3(P(t, A.auto - .1, A.auto + .5)), tick2 = Math.sin(P(t, A.lte - .05, A.lte + .35) * Math.PI);
-    var py = 12 * (1 - a0) + 6 * sag + 4 * nod - 6 * lift + 3 * tick2 + 2 * Math.sin(t * 1.7), rz = 0, sc = 1 + .006 * Math.sin(t * 2.1) + .012 * lift;
-    $('ph').style.transform = 'translateY(' + py.toFixed(2) + 'px) rotate(' + rz.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
+    // ---- the hero acts on every line: settles, sags on "pay", pushes in on "holds", nods on "faster", lifts as Auto lands, breathes ----
+    var a0 = E.out3(P(t, 0, .6)), sag = Math.sin(P(t, A.pays - .1, A.pays + .5) * Math.PI), push = E.inOut3(P(t, A.holds - .2, A.holds + .5)) * (1 - E.inOut3(P(t, A.auto - .3, A.auto + .3)));
+    var nod = Math.sin(P(t, A.faster - .05, A.faster + .45) * Math.PI), lift = E.inOut3(P(t, A.auto - .1, A.auto + .5)), tick2 = Math.sin(P(t, A.lte - .05, A.lte + .35) * Math.PI);
+    var py = 12 * (1 - a0) + 6 * sag + 5 * nod - 6 * lift + 3 * tick2 + 2 * Math.sin(t * 1.7) - 10 * push, sc = 1.1 * (1 + .005 * Math.sin(t * 2.1) + .015 * push + .01 * lift);
+    $('ph').style.transform = 'translateY(' + py.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
     $('world').style.transform = 'scale(' + (1 + .015 * E.inOut3(P(t, 0, DUR))).toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 12 - 300).toFixed(1) + 'px,' + (-t * 4).toFixed(1) + 'px)';
     var gq = ((t + .4) % 1.8) / 1.1; $('glint').style.transform = 'translateX(' + (gq < 1 ? gq * 560 : 700).toFixed(1) + 'px) rotate(16deg)';
-    // ---- battery: low from frame 0, a notch drops with a cobalt pulse while 5G On spends; its rim turns lime on "saves battery" ----
-    var bat = ST && ST.bar.querySelector('pp-b'), bf = bat && bat.querySelector('pp-bf'), NOT = [1.2, 2.6, A.pays + .1, 6.2], lvl = .4;
-    NOT.forEach(function(n){ lvl -= .055 * E.inOut3(P(t, n, n + .3)); });
-    var pul = 0; NOT.forEach(function(n){ pul = Math.max(pul, Math.sin(P(t, n - .05, n + .45) * Math.PI)); });
-    var gr = E.out3(P(t, A.saves - .05, A.saves + .35));
-    if (bf) { bf.style.width = (lvl * 14).toFixed(2) + 'px'; bf.style.background = gr > .5 ? SET.accent : (pul > .2 ? SET.rim : SET.hero[0]); }
-    $('bfill').style.width = (lvl * 116).toFixed(1) + 'px'; $('bfill').style.background = gr > .5 ? SET.accent : (pul > .2 ? SET.rim : SET.hero[0]); $('bbar').style.boxShadow = 'inset 0 0 0 2px ' + (gr > .5 ? SET.accent : 'rgba(239,236,226,.55)') + (pul > .01 && gr < .5 ? ',0 0 ' + (14 * pul).toFixed(1) + 'px ' + SET.hero[0] : '') + (gr > 0 ? ',0 0 ' + (16 * Math.sin(P(t, A.saves - .05, A.saves + .8) * Math.PI)).toFixed(1) + 'px ' + SET.accent : ''); $('bnub').style.background = gr > .5 ? SET.accent : 'rgba(239,236,226,.55)';
-    if (bat) { bat.style.boxShadow = 'inset 0 0 0 1px ' + (gr > .5 ? SET.accent : '#f2f2f5') + (pul > .01 && gr < .5 ? ',0 0 ' + (10 * pul).toFixed(1) + 'px ' + SET.hero[0] : '') + (gr > 0 ? ',0 0 ' + (10 * Math.sin(P(t, A.saves - .05, A.saves + .8) * Math.PI)).toFixed(1) + 'px ' + SET.accent : ''); }
-    // ---- the network glyph: 5G (cobalt) while 5G On; rolls to LTE on "LTE"; in the keep frame Auto rolls it on its words ----
+    // ---- battery: 5G On drains (a notch per pulse, cobalt light); on "saves battery" the 5G Auto row fills further, lime: more left ----
+    var NOT = [1.2, 2.6, A.pays + .1, 5.5], lvl = .5, pul = 0;
+    NOT.forEach(function(n){ lvl -= .045 * E.inOut3(P(t, n, n + .3)); pul = Math.max(pul, Math.sin(P(t, n - .05, n + .45) * Math.PI)); });
+    var gr = E.out3(P(t, A.saves - .05, A.saves + .5)), ar = E.out3(P(t, A.lte - .2, A.lte + .3));
+    $('bf1').style.width = (lvl * 100).toFixed(2) + '%'; $('bf1').style.background = gr > .5 ? '#55575e' : (pul > .25 ? SET.spec : SET.rim);
+    $('bf1').style.boxShadow = pul > .01 && gr < .5 ? '0 0 ' + (12 * pul).toFixed(1) + 'px ' + SET.hero[0] : 'none';
+    var l2 = mix(lvl, .74, gr); $('bf2').style.width = (l2 * 100 * ar).toFixed(2) + '%'; $('bf2').style.background = gr > .3 ? SET.accent : SET.rim;
+    $('bf2').style.boxShadow = gr > 0 ? '0 0 ' + (14 * Math.sin(P(t, A.saves - .05, A.saves + .9) * Math.PI)).toFixed(1) + 'px ' + SET.accent : 'none';
+    $('bl2').style.opacity = (.6 + .4 * ar).toFixed(3); $('bb2').style.opacity = (.6 + .4 * ar).toFixed(3);
+    var bat = ST && ST.bar.querySelector('pp-b'), bf = bat && bat.querySelector('pp-bf');
+    if (bf) { bf.style.width = ((gr > .5 ? l2 : lvl) * 14).toFixed(2) + 'px'; bf.style.background = gr > .5 ? SET.accent : SET.rim; }
+    // ---- the network glyph: 5G while 5G On; rolls to LTE on "LTE"; in the keep frame Auto rolls it on its words ----
     var roll = E.inOut3(P(t, A.lte - .1, A.lte + .25)) - E.inOut3(P(t, A.roll1, A.roll1 + .35)) + E.inOut3(P(t, A.roll2, A.roll2 + .35));
-    N1.style.marginTop = (-16 * cl(roll)).toFixed(2) + 'px';
+    var rr2 = cl(roll), h1 = cl(1 - rr2 * 2), h2 = cl(rr2 * 2 - 1); N1.style.opacity = h1.toFixed(3); N2.style.opacity = h2.toFixed(3); N1.style.visibility = h1 > .01 ? 'visible' : 'hidden'; N2.style.visibility = h2 > .01 ? 'visible' : 'hidden'; N1.style.transform = 'translateY(' + (-6 * (1 - h1)).toFixed(2) + 'px)'; N2.style.transform = 'translateY(' + (6 * (1 - h2)).toFixed(2) + 'px)';
     var on5 = t < A.auto; N1.style.color = on5 ? SET.rim : SET.accent; N2.style.color = SET.accent;
     NET.style.textShadow = on5 ? '0 0 ' + (6 + 6 * pul).toFixed(1) + 'px ' + SET.hero[0] : '0 0 6px color-mix(in srgb,' + SET.accent + ' 60%,transparent)';
-    // ---- the check: on 5G On from frame 0, slides up to 5G Auto on "Auto" (small overshoot) ----
-    var ckp = P(t, A.auto, A.auto + .42), cko = E.out3(ckp) + .08 * Math.sin(ckp * Math.PI) * (1 - ckp);
-    $('ck').style.top = (64 + 21 - 64 * cko).toFixed(2) + 'px'; $('ck').style.color = t < A.auto + .2 ? SET.spec : SET.accent;
-    // the selected row is a filled pill that slides with the check: cobalt on 5G On (the cost), graphite with lime text on 5G Auto (the fix)
-    var sel = E.inOut3(ckp), pulse = .9 + .1 * Math.sin(t * 3);
-    $('r1').style.background = 'color-mix(in srgb,' + SET.hero[0] + ' ' + (100 * (1 - sel) * pulse).toFixed(1) + '%,transparent)';
-    $('r0').style.background = 'color-mix(in srgb,' + SET.surface[0] + ' ' + (100 * sel).toFixed(1) + '%,transparent)';
-    $('r1').querySelector('b').style.color = sel < .5 ? SET.spec : ''; $('r1').querySelector('small').style.color = sel < .5 ? SET.rim : ''; $('r1').querySelector('small').style.opacity = sel < .5 ? '1' : '';
-    $('r0').querySelector('small').style.opacity = sel > .5 ? '1' : '';
-    // the tap ring on 5G Auto
-    var rr = P(t, A.auto - .08, A.auto + .4), rp = [120 + 9 + 12 + 60, 228 + 9 + 95 + 32];
-    $('ring').style.opacity = (rr > 0 && rr < 1 ? 1 - rr : 0).toFixed(3); $('ring').style.transform = 'translate(' + (rp[0] - 22).toFixed(1) + 'px,' + (rp[1] - 22).toFixed(1) + 'px) scale(' + mix(.5, 1.4, E.out3(rr)).toFixed(3) + ')';
-    // ---- the speed strip: slides up on "holds", bars fill (5G ahead), then 5G eases back level with LTE on "faster"; "same" lands; tucks after "saves" ----
-    var si = 1, so = E.inOut3(P(t, A.tuck, A.tuck + .4));
-    $('spd').style.opacity = (cl(si * 2) * (1 - so)).toFixed(3); $('spd').style.visibility = so > .99 ? 'hidden' : 'visible';
-    var rf = Math.sin(P(t, A.holds - .1, A.holds + .5) * Math.PI), f4 = 104 - 10 * rf, f5 = 140 + 8 * rf, lv = E.inOut3(P(t, A.faster - .2, A.faster + .3));
-    f5 = mix(f5, 104, lv); f4 += 3 * Math.sin(t * 5) * cl(f4 / 104); f5 += 3 * Math.sin(t * 5 + 1) * cl(f5 / 104);
-    $('b4').style.width = Math.max(0, f4).toFixed(1) + 'px'; $('b4').style.background = SET.soft; $('b5').style.width = Math.max(0, f5).toFixed(1) + 'px'; $('b5').style.background = SET.hero[0];
-    var sm = E.out3(P(t, A.same, A.same + .3)); $('same').style.opacity = sm.toFixed(3); $('same').style.transform = 'scale(' + (.6 + .4 * sm + .2 * Math.sin(P(t, A.same, A.same + .4) * Math.PI)).toFixed(3) + ')'; $('same').style.background = SET.rim;
-    // ---- source pill inside the screen after the strip tucks ----
-    var sr = E.out3(P(t, A.tuck + .3, A.tuck + .6)); $('src').style.opacity = sr.toFixed(3); $('src').style.transform = 'translateY(' + ((1 - sr) * 8).toFixed(1) + 'px)';
-    // ---- hook (frame 0, finished) -> fixed title from ~1.9 s; end formula ----
+    // ---- the check: on 5G On from frame 0, slides up to 5G Auto on "Auto" in one move; titles change as it lands ----
+    var ckp = P(t, A.auto, A.auto + .4), cko = E.inOut3(ckp);
+    $('ck').style.top = (56 + 17 - 56 * cko).toFixed(2) + 'px'; $('ck').style.color = ckp < .6 ? SET.rim : SET.accent;
+    $('r1').querySelector('b').style.color = t < A.auto + .2 ? SET.rim : '';
+    // ---- the speed card: 5G ahead at first; on "faster" the 5G bar eases back level with LTE and "same" lands ----
+    var lv = E.inOut3(P(t, A.faster - .45, A.faster + .05)), rf = Math.sin(P(t, A.holds - .1, A.holds + .5) * Math.PI);
+    var f5 = mix(.9, .62, lv) + .03 * rf, f4 = .62 - .02 * rf; f5 += .012 * Math.sin(t * 5); f4 += .012 * Math.sin(t * 5 + 1);
+    $('b5').style.width = (f5 * 100).toFixed(2) + '%'; $('b5').style.background = SET.rim; $('b4').style.width = (f4 * 100).toFixed(2) + '%'; $('b4').style.background = '#8a8c93';
+    var sm = E.out3(P(t, A.same, A.same + .3)); $('same').style.opacity = sm.toFixed(3); $('same').style.background = SET.surface[1]; $('same').style.color = SET.rim; $('same').style.boxShadow = 'inset 0 0 0 1px ' + SET.rim;
+    $('same').style.transform = 'scale(' + (.7 + .3 * sm + .12 * Math.sin(P(t, A.same, A.same + .4) * Math.PI)).toFixed(3) + ')';
+    // ---- source line under the battery card from the turn ----
+    var sr = E.out3(P(t, A.saves + .6, A.saves + .9)); $('src').style.opacity = sr.toFixed(3);
+    // ---- hook (frame 0, finished) -> fixed title; end formula ----
     var hk = 1 - E.inOut3(P(t, A.title - .25, A.title + .1)); $('hook').style.opacity = hk.toFixed(3); $('hook').style.transform = 'translateY(' + ((1 - hk) * -12).toFixed(1) + 'px)';
     $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .03 * Math.sin(P(t, A.pays - .1, A.pays + .4) * Math.PI)).toFixed(3) + ')';
     var ti = E.out3(P(t, A.title, A.title + .4)); $('title').style.opacity = ti.toFixed(3); $('title').style.transform = 'translateY(' + ((1 - ti) * 12).toFixed(1) + 'px)';
@@ -3649,9 +3646,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- light: cobalt from the phone while 5G On spends, lime after Auto ----
     var pc = $('pool').getContext('2d'); pc.clearRect(0, 0, 270, 480);
     function glow(x, y, r, hex, a){ var g = pc.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pc.fillStyle = g; pc.fillRect(0, 0, 270, 480); }
-    var cob = (1 - .8 * gr) * (.8 + .2 * Math.sin(t * 2)) * (1 + .5 * pul); glow(135, 210, 150, SET.lift, .24 * cob); if (gr > 0) glow(135, 230, 140, SET.accent, .1 * gr * (.85 + .15 * Math.sin(t * 2)));
+    var cob = (1 - .8 * gr) * (.8 + .2 * Math.sin(t * 2)) * (1 + .5 * pul); glow(135, 230, 150, SET.lift, .24 * cob); if (gr > 0) glow(135, 260, 140, SET.accent, .1 * gr * (.85 + .15 * Math.sin(t * 2)));
     // ---- live captions (to the keep frame; the formula takes their place) ----
-    KM.subs($('cap2'), t, V, PH, 0, A.capEnd, function(w){ return /^(5g|pay|faster|holds)/i.test(w) ? 'var(--acc)' : /^(auto|lte|saves)/i.test(w) ? 'var(--fix)' : null; });
+    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(5g|pay|faster|holds)/i.test(w) ? 'var(--acc)' : /^(auto|lte|saves)/i.test(w) ? 'var(--fix)' : null; });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
   window.__A = A;
