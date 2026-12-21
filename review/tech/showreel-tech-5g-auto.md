@@ -143,3 +143,7 @@ CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one mo
 ## Draft #3 (bar finish points, 21 Dec ~14:40 IST)
 - Phone base scale 1.0; start view x1.04 shows the WHOLE phone (bezel + bottom edge) from frame 0; keep frame 14-16.9 s = whole phone at x1.08 (~58 % width) centred, formula under it; card views x1.33 (same picture as d2). Captions hold to 0.12 s before line 5.
 - LOCAL DRAFT PASS 7e863c87, UI CLEAN PASS, PALETTE MATCH PASS; full-size d3 frames /mnt/project-files/fullsize/showreel-tech-5g-auto/d3/.
+
+## Bar re-review (draft 3, 7e863c87; frames d3), craft-review thread, 2026-12-21
+All 18 frames checked at 1080: whole phone with bezel from frame 0, one light settings page (no slab mismatch), single sliding check, battery payoff reads right, camera journey fills the frame, keep frame = whole phone ~60 % wide with the formula under it.
+- BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
