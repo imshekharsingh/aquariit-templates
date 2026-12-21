@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: verdict (the Worker), open, close, sweep
+        description: verdict or usage (the Worker), open, close, sweep
         type: choice
-        options: [verdict, open, close, sweep]
+        options: [verdict, open, close, sweep, usage]
         default: verdict
       reel:
         description: showreel-... (not for sweep)
@@ -29,7 +29,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: app-verdict-${{ inputs.reel || 'sweep' }}
+  group: app-verdict-${{ inputs.reel || inputs.cmd || 'sweep' }}
   cancel-in-progress: false
 
 jobs:
