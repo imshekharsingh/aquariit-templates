@@ -12,8 +12,8 @@ STEP: LOCAL DRAFT PASS bdc233ea, CRITIC READY 42/50 (D3), BAR: HOLDS, PALETTE MA
 NEXT: builder: cloud Draft, fullsize from-log note, finish render (parts=3, no seconds), unhide for Tue 22 Dec 20:00 IST; posted-check ~20:30 Tue.
 
 ## CLIENT
-CURRENT DRAFT: none yet
-CLIENT NOTES: 0 of 0 hold (no draft yet)
+CURRENT DRAFT: #1 run 50747691712 DRAFT: PASS bdc233ea (finish draft next: Showreel finish=yes)
+CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked
 
 ## SCOUT
