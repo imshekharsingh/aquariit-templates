@@ -3546,7 +3546,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   // the car's state at t: yaw (deg, drawn in 3D), dx (px along the lane), lift (px the tires float above the road), lights (0..1)
   // the car's state at t: yaw (deg, drawn in 3D), dx (px along the lane), lift (px the tires float above the road), lights (0..1)
   function raw(t, braked){
-    var yaw = Math.sin(t * 2.3) * 1.6 + Math.sin(t * 3.7 + 1) * .9, dx = Math.sin(t * 1.4) * 6, lights = 0;   // the floating wobble (<= 3 deg): no grip
+    var yaw = 4 + Math.sin(t * 2.3) * 1.3 + Math.sin(t * 3.7 + 1) * .7, dx = -10 + Math.sin(t * 1.4) * 5, lights = 0;   // already sliding at frame 0   // the floating wobble (<= 3 deg): no grip
     var dr = Math.sin(Math.PI * seg(t, T.sliding - .1, T.sliding + .7)); yaw += 6 * dr; dx -= 16 * dr;          // "sliding": a drift and settle
     if (braked) {
       lights = seg(t, T.brk, T.brk + .15) + .25 * Math.sin(Math.PI * seg(t, T.braking, T.braking + .35));
@@ -3563,7 +3563,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     else { var a0 = raw(T.rw0, true), b0 = raw(t, false), k = eio(seg(t, T.rw0, T.rw1));   // the rewind: the skid eases back to the pre-brake pose
       p = { yaw: lerp(a0.yaw, b0.yaw, k), dx: lerp(a0.dx, b0.dx, k), lights: a0.lights * (1 - eio(seg(t, T.rw0, T.rw0 + .3))) }; }
     var calm = eio(seg(t, T.gas, T.gas + 1.4)); p.yaw *= 1 - .85 * calm; p.dx *= 1 - .7 * calm;
-    var dn = seg(t, T.settle, T.settle + .35), lift = 28 * (1 - eio(dn)) - 2 * spring(seg(t, T.settle + .35, T.settle + .8));
+    var dn = seg(t, T.settle, T.settle + .35), lift = 18 * (1 - eio(dn)) - 2 * spring(seg(t, T.settle + .35, T.settle + .8));
     lift += (1 - dn) * 3 * Math.sin(t * 5.1);
     if (dn >= 1) { var q = eio(seg(t, T.settle + .35, T.settle + .9)); p.yaw = lerp(p.yaw, Math.sin(t * 1.3) * .25, q); p.dx = lerp(p.dx, Math.sin(t * 1.1) * 1.5, q); }
     return { yaw: p.yaw, dx: p.dx, lift: Math.max(-2, lift), lights: cl(p.lights, 0, 1.25), water: 1 - dn };
@@ -3699,12 +3699,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('car').style.transformOrigin = (270 + p.dx).toFixed(1) + 'px ' + BY + 'px'; $('car').style.transform = 'perspective(760px) rotateY(' + (-p.yaw * 1.6).toFixed(2) + 'deg)';
     // the water bands under the rear tires (the fault): bright, with an ink top edge, the tires ride on them; spray fans behind the tires
     var fx = '', W = 300 * Math.cos(p.yaw * Math.PI / 180) * CS, half = W / 2 - 46 * CS;
-    if (p.water > .01) { var lb0 = BY - p.lift, x0 = cx - W / 2 - 30 - (1 - p.water) * 60, x1 = cx + W / 2 + 30 + (1 - p.water) * 60, wv = '';
-      for (var u = 0; u <= 24; u++){ var xx2 = lerp(x0, x1, u / 24), yy2 = lb0 + 2 + Math.sin(u * 1.3 + t * 9) * 2.2 + (u === 0 || u === 24 ? (BY - lb0) : 0); wv += (u ? ' L' : 'M') + xx2.toFixed(1) + ' ' + yy2.toFixed(1); }
-      fx += '<path d="' + wv + ' L' + (x1 + 10).toFixed(1) + ' ' + (BY + 6) + ' L' + (x0 - 10).toFixed(1) + ' ' + (BY + 6) + ' Z" fill="url(#wSheet)" opacity="' + cl(p.water * 1.4).toFixed(3) + '"/>';
-      fx += '<path d="' + wv + '" fill="none" stroke="' + rgba(WHITE, .9 * p.water) + '" stroke-width="2.5"/>';
-      [-1, 1].forEach(function(s4){ var rx0 = cx + s4 * half; for (var ri = 0; ri < 2; ri++){ var rk = ((t * .9 + ri * .5 + (s4 > 0 ? .25 : 0)) % 1); fx += '<ellipse cx="' + rx0.toFixed(1) + '" cy="' + (BY + 2) + '" rx="' + (30 + 60 * rk).toFixed(1) + '" ry="' + (5 + 9 * rk).toFixed(1) + '" fill="none" stroke="' + rgba(WHITE, (.6 * (1 - rk) * p.water).toFixed(3)) + '" stroke-width="2"/>'; } }); }
-    fx = '<defs><linearGradient id="wSheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity=".95"/><stop offset="1" stop-color="' + LIFT + '" stop-opacity=".75"/></linearGradient></defs>' + fx;
+    if (p.water > .01) { var x0 = cx - W / 2 - 40 - (1 - p.water) * 60, x1 = cx + W / 2 + 40 + (1 - p.water) * 60, wv = '';
+      // a flat film lying on the road in its perspective: narrow far edge just under the tires, wider near edge, soft blurred rim
+      fx += '<path d="M' + (x0 + 26).toFixed(1) + ' ' + (BY - 5) + ' L' + (x1 - 26).toFixed(1) + ' ' + (BY - 5) + ' L' + (x1 + 22).toFixed(1) + ' ' + (BY + 24) + ' L' + (x0 - 22).toFixed(1) + ' ' + (BY + 24) + ' Z" fill="url(#wSheet)" filter="url(#wBlur)" opacity="' + (.75 * p.water).toFixed(3) + '"/>';
+      for (var u = 0; u <= 24; u++){ var xx2 = lerp(x0 + 30, x1 - 30, u / 24), yy2 = BY - 3 + Math.sin(u * 1.3 + t * 9) * 1.2; wv += (u ? ' L' : 'M') + xx2.toFixed(1) + ' ' + yy2.toFixed(1); }
+      fx += '<path d="' + wv + '" fill="none" stroke="' + rgba(WHITE, .55 * p.water) + '" stroke-width="1.5"/>';
+      if (p.lights > .02) [-1, 1].forEach(function(s5){ var rx = cx + s5 * (W / 2 - 40); fx += '<rect x="' + (rx - 6).toFixed(1) + '" y="' + (BY - 2) + '" width="12" height="24" rx="6" fill="' + rgba(HERO, .45 * cl(p.lights) * p.water) + '" filter="url(#wBlur)"/>'; });
+      [-1, 1].forEach(function(s4){ var rx0 = cx + s4 * half; for (var ri = 0; ri < 2; ri++){ var rk = ((t * .9 + ri * .5 + (s4 > 0 ? .25 : 0)) % 1); fx += '<ellipse cx="' + rx0.toFixed(1) + '" cy="' + (BY + 2) + '" rx="' + (24 + 44 * rk).toFixed(1) + '" ry="' + (4 + 7 * rk).toFixed(1) + '" fill="none" stroke="' + rgba(WHITE, (.6 * (1 - rk) * p.water).toFixed(3)) + '" stroke-width="1.6"/>'; } }); }
+    fx = '<defs><filter id="wBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="wSheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity=".8"/><stop offset="1" stop-color="' + LIFT + '" stop-opacity=".25"/></linearGradient></defs>' + fx;
     [-1, 1].forEach(function(s){ var tx = cx + s * half;
       var amt = 1.3 * (.35 + .65 * spd) * (.4 + .6 * p.water) + .6 * Math.sin(Math.PI * seg(t, T.skid, T.skid + .7));
       for (var i = 0; i < 26; i++){ var ag = ((t * (1.6 + spd) + hash(i + s * 50)) % 1), dirx = s * (30 + 34 * CS + 110 * hash(i * 3 + s)) * ag, up = (26 + 40 * hash(i * 7)) * amt, yy = BY - 4 - up * Math.sin(Math.PI * ag) + 40 * ag * ag, rr = 2.5 + 6 * ag;
@@ -3713,13 +3715,12 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       [-1, 1].forEach(function(s3){ var bx = cx + s3 * (half + 40 * CS), br = 30 + 70 * eo(bk);
         for (var di = 0; di < 12; di++){ var an = -Math.PI * (.15 + .7 * hash(di + bi * 13 + (s3 > 0 ? 50 : 0))), rd = br * (.5 + .5 * hash(di * 3 + bi)); if (s3 < 0) an = -Math.PI - an;
           fx += '<circle cx="' + (bx + Math.cos(an) * rd).toFixed(1) + '" cy="' + (BY - 10 + Math.sin(an) * rd * .8 + 40 * bk * bk).toFixed(1) + '" r="' + (2.5 + 3.5 * hash(di + 7)).toFixed(1) + '" fill="' + rgba(WHITE, (.75 * (1 - bk)).toFixed(3)) + '"/>'; } }); });
-    fx = '<clipPath id="refC"><rect x="0" y="' + BY + '" width="540" height="200"/></clipPath><g opacity="' + (.18 + .1 * p.water).toFixed(3) + '" clip-path="url(#refC)"><g transform="translate(0 ' + (2 * BY + 8) + ') scale(1 -1)"><defs><linearGradient id="refG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + TXT + '" stop-opacity="0"/><stop offset="1" stop-color="' + TXT + '" stop-opacity="1"/></linearGradient></defs><rect x="' + (cx - W / 2 + 6).toFixed(1) + '" y="' + (BY - 90).toFixed(1) + '" width="' + (W - 12).toFixed(1) + '" height="90" fill="url(#refG)"/>' + (p.lights > .02 ? '<rect x="' + (cx - W / 2 + 10).toFixed(1) + '" y="' + (BY - 60) + '" width="64" height="40" rx="20" fill="' + rgba(HERO, .5 * cl(p.lights)) + '"/><rect x="' + (cx + W / 2 - 74).toFixed(1) + '" y="' + (BY - 60) + '" width="64" height="40" rx="20" fill="' + rgba(HERO, .5 * cl(p.lights)) + '"/>' : '') + '</g></g>' + fx;
     $('fx').innerHTML = fx;
     // rain: constant-speed streaks over everything
     var rp = ''; for (var k = 0; k < 90; k++){ var hx0 = hash(k) * 600 - 30, ph = (t * (1.9 + hash(k + 9) * .6) + hash(k + 3)) % 1, y0 = ph * 1060 - 60, len = 22 + 18 * hash(k + 5); rp += 'M' + (hx0 - y0 * .18).toFixed(1) + ' ' + y0.toFixed(1) + ' l' + (-len * .25).toFixed(1) + ' ' + len.toFixed(1) + ' '; }
     $('rainP').setAttribute('d', rp);
     // line 2: the water tick across the gap under the left tire, with its label, on "water"
-    var tk = eo(seg(t, T.water, T.water + .3)), to = 1 - seg(t, T.l4 - .5, T.l4 - .1), tx0 = cx - half - 29 * CS - 12, gy0 = BY - p.lift, gy1 = BY;
+    var tk = eo(seg(t, T.water, T.water + .3)), to = 1 - seg(t, T.l4 - .5, T.l4 - .1), tx0 = cx - half, gy0 = BY - p.lift, gy1 = BY;
     $('tickG').innerHTML = tk > 0 ? '<path d="M' + tx0.toFixed(1) + ' ' + gy1 + ' L' + tx0.toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' M' + (tx0 - 7).toFixed(1) + ' ' + gy1 + ' L' + (tx0 + 7).toFixed(1) + ' ' + gy1 + ' M' + (tx0 - 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + ' L' + (tx0 + 7).toFixed(1) + ' ' + lerp(gy1, gy0, tk).toFixed(1) + '" stroke="' + ACC + '" opacity="' + to.toFixed(3) + '"/>' +
       (t > T.notroad ? '<rect x="' + (tx0 + 10).toFixed(1) + '" y="' + (BY - 5) + '" width="68" height="12" rx="6" fill="none" stroke="' + HERO + '" stroke-width="2.5" stroke-dasharray="6 5" opacity="' + ((.55 + .45 * Math.sin(t * 9)) * to * cl((t - T.notroad) * 4)).toFixed(3) + '"/>' : '') : '';
     var lk = seg(t, T.water + .15, T.water + .45);
