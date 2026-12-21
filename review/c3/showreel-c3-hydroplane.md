@@ -65,3 +65,4 @@ PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 6 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic session round 5, not the builder, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; red dashed box at 6.2-10.4 s gone in every page6 frame, nothing else changed; sheet review/c3/showreel-c3-hydroplane.bar.jpg
