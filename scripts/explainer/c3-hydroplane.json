@@ -1,0 +1,127 @@
+{
+ "name": "showreel-c3-hydroplane",
+ "seek": "scripts/explainer/c3-hydroplane.html",
+ "engine": "design",
+ "style": "Turns Out hydroplane, house look c3-mist-vermilion. Low rear chase view behind a small white car on a wet road in the rain, still camera: frame 0 the car floats on standing water (rear tires on bright water bands, spray, lane dashes rushing); the brake lights flare (the reflex) and on 'skid' the car slews 24 deg (drawn in 3D); the moment rewinds; easing off slows everything, the water slides out, the tires settle onto the road and teal contact patches are drawn on (K11); the dark tail lights get an 'off' ring on 'brake' (K13). No people, no brands.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 20.3,
+ "max_len": 22,
+ "voice": {
+  "text": "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Tires on water? Ease off, don't brake.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   4.05,
+   8.05,
+   12.05,
+   16.1,
+   17.25
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    110,
+    420,
+    430,
+    660
+   ],
+   "subject": [
+    110,
+    420,
+    430,
+    660
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "standing"
+   },
+   "after": {
+    "say": "sliding"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#f3f6f6",
+    "#e6eded",
+    "#d3dcdc"
+   ],
+   "product": [
+    "#284646",
+    "#1d3233",
+    "#15191c"
+   ],
+   "lead": "#16806f",
+   "support": [
+    "#ffffff",
+    "#f4f6f7",
+    "#82a8a0"
+   ],
+   "alert": "#ef5a32",
+   "ink": [
+    "#15191c",
+    "#ffffff",
+    "#f4f6f7"
+   ],
+   "look": "c3-mist-vermilion"
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 20.3,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "a road in perspective: the verges and road edges run to both side edges of the frame"
+   }
+  ],
+  "textclear_ok": []
+ },
+ "caption": "Hit standing water and the car started sliding? 🌧️ Turns out your tires are riding on water, not road.\n\nThat's hydroplaning: the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
+ "keywords": [
+  "hydroplaning",
+  "what to do when hydroplaning",
+  "driving in rain",
+  "car sliding on wet road",
+  "standing water driving",
+  "rain driving tips"
+ ],
+ "hashtags": [
+  "#hydroplaning",
+  "#drivingtips",
+  "#rainydays",
+  "#roadsafety",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+   "note": "\"Hydroplaning is a vehicle riding on water because the tires lose all contact with the road.\" \"A slight change of direction, applying the brakes, or a gust of wind could throw the vehicle into a skid.\" \"Slow down gradually.\" \"Do not use the brakes.\" (California Driver's Handbook, read 21 Dec 2026)"
+  }
+ ]
+}
