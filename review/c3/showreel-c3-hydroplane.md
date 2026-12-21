@@ -46,7 +46,7 @@ UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
 10. Facts: PASS: California DMV, California Driver's Handbook, "Safe driving" (Hydroplaning), read 21 Dec 2026
 11. Post data: PASS: captions.json showreel-c3-hydroplane, channel c3, postOn 2026-12-22 20:00, hidden until the finish render passes
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render #1 (run 50751013454, 19.25 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT PASS 93ad835a, PREFLIGHT-ALL PASS, BAR: HOLDS round 5, critic READY 43/50): SOUND GATE ok -14.0 LUFS, true peak -2.9 dBTP; OQA PACE PASS 43 words 2.41 w/s (pauses 1.08/1.14/1.18/1.38 payoff); OUTPUT QA: PASS. Studio call per design/posting-plan.md: unhidden for Tue 22 Dec 20:00 IST
+13. After the render: PASS: finish render #2, voice v3 after the client's transcript note (run 50821498641, 19.75 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT PASS 639ef3ac, PREFLIGHT-ALL PASS, SCRIPT CLEAR PASS, BAR: HOLDS round 8, critic READY 43/50, client yes on the overage 21 Dec 19:47 IST): SOUND GATE ok -14.0 LUFS, true peak -2.7 dBTP; OQA PACE PASS 2.69 w/s (pauses 1.08/1.00/0.88/1.02); OUTPUT QA: PASS. Replaces render #1 (run 50751013454, voice v1). Unhidden for Tue 22 Dec 20:00 IST
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one car changed in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; rain, dashes, posts and spray move every frame
 16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.9, 0 declared transitions); one world, still camera with one small push; the car stays in its spot
