@@ -148,3 +148,16 @@ CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one mo
 All 18 frames checked at 1080: whole phone with bezel from frame 0, one light settings page (no slab mismatch), single sliding check, battery payoff reads right, camera journey fills the frame, keep frame = whole phone ~60 % wide with the formula under it.
 - BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
 PREFLIGHT-ALL: PASS 7e863c87 (showreel-tech-5g-auto, 61 s)
+
+## CRITIC (draft #3, 21 Dec 2026, independent critic)
+CLIENT NOTES: 0 of 0 hold (draft #3)
+I built no part of this reel. Looked at: all 18 full-size d3 frames (sheet + 0.0 s and 16.0 s at 1080), ear.py meters on the draft MP4 (16.9 s). I did not listen; sound is meters only.
+LOCKED: 4 of 4 hold (look tech-graphite-cobalt, own card, no Apple logo, source as text; frame 0 finished: 5G On checked, low cobalt battery, hook "You set 5G On. / Battery pays." at 0.0 s; no drain fact or number, "can pay" only; end on "5G when it helps. / LTE when it doesn't." over the whole held phone with 5G Auto checked, 14-16.9 s)
+Draft #1 must-fixes: 1 hook now ~65 px at 1080 on two lines and the bottom caption starts on "On for speed" = fixed (moot for 40 css, readable). 2 "same" pill lands with the bars level on "faster" (6.5-7 s) = fixed. 3 camera journey (whole phone, into speed card, up to list, down to battery) gives the hero action on every line; the pale card is now one light page, no slab mismatch = fixed. 4 voice.at 11.85/13.65, formula line 2 held ~3.2 s = mostly fixed (just under 3.7 s, not noticeable). 5 "Source" and "Auto picks" label now inside the phone ("Auto saves") and larger = fixed. 6 sound levels raised; N5 still WARN (13 %), meters only, not a phone-size fault.
+Findings a viewer could notice: none broken. Minor: lowest ~20 % of the frame is empty on the keep frame; check badge and glyph change are clear (8.75 s, 9-10 s); loudness -14.0 LUFS, true peak -2.8 dBTP, no gaps or clipping.
+
+GRADE: STORY 8, LOOK 7, MOTION 8, SOUND 7, CLARITY 8 = 38/50 (STORY t 0.0 hook, 8.75 check slide, 14-16 formula; LOOK t 0.0 / 16.0 s one light settings page on graphite, whole phone with bezel; MOTION t 4-9 s camera journey and pill with the words; SOUND meters only, N5 WARN, not heard; CLARITY t 0.0-3 s hook, 14-16.9 s formula)
+Keeps it from 8 on LOOK: the light phone page is the brightest block, the lower fifth of the frame is empty, the small card labels are grey-on-grey. Keeps SOUND at 7: not heard, hits sparse.
+POST GATE (posting-plan): topic Y, opening Y (finished frame 0, hook from 0.0 s), nothing broken at phone size Y, send-worthy ending Y. BAR: HOLDS (craft thread).
+FIX: none required. Optional for the finish render: nudge the formula up ~4 % to use the empty lower fifth (Art director).
+CRITIC: READY (38/50; posting-plan gate passes; grade is a tracker; LOCKED: 4 of 4 hold)
