@@ -76,6 +76,8 @@ const ask = await page.evaluate(() => /waiting for you|Pick a look|Watch the dra
 ok('no Good / pick / "waiting for you" prompt anywhere on Today', !ask);
 ok('each of today\'s reels shows once on Today', await page.evaluate((ns) => ns.every((n) => document.querySelectorAll(`#wf-blocks .rc[data-reel="${n}"]`).length === 1), [WEB, C3, HELD]));
 ok('channel folds below are closed and hold no reel still being made', await page.evaluate((n) => [...document.querySelectorAll('#wf-blocks > details.tch')].every((d) => !d.open) && !document.querySelector(`#wf-blocks .rc[data-reel="${n}"]`), NEXT));
+const tags = await page.evaluate(() => [...document.querySelectorAll('#tonight .rc')].map((c) => { const t = c.querySelector('.rch .chtag'); return t && t.offsetWidth > 0 ? t.textContent : ''; }));
+ok(`every row says its channel in a pill (client 21 Dec: "which channel it is for"): ${tags.join(', ')}`, tags.join() === 'Web,Turns Out,Turns Out,Web trial');
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.evaluate(() => window.scrollBy(0, -70)); await shot('1-today');
 
@@ -85,6 +87,7 @@ const P = await page.evaluate(() => { const p = document.getElementById('reel-pa
   const vis = (s) => [...(s || p).querySelectorAll('.btn')].filter((b) => b.offsetParent !== null && !b.disabled).map((b) => b.textContent.trim());
   return p ? { videos: p.querySelectorAll('video').length, plats: [...p.querySelectorAll('.plat')].map((x) => x.textContent), sh: !!sh, title: sh ? sh.querySelector('.sh-t').textContent : '', desc: sh ? sh.querySelector('.sh-d').textContent : '', shBtns: vis(sh), all: vis() } : null; });
 ok('Turns Out reel page: one player', !!P && P.videos === 1);
+ok('Turns Out reel page: the channel pill "Turns Out" leads the page', (await page.evaluate(() => { const t = document.querySelector('#reel-page .rhead .chtag'); return t && t.offsetWidth > 0 ? t.textContent : ''; })) === 'Turns Out');
 ok('Turns Out reel page: an Instagram block then a YouTube Shorts block', !!P && P.plats.join() === 'Instagram,YouTube Shorts');
 ok('Instagram block keeps Copy post text, Save video, Save cover, I posted it', !!P && ['Copy post text', 'Save video', 'Save cover', 'I posted it'].every((t) => P.all.includes(t)));
 ok(`Shorts title: first line + #Shorts, under 100 characters ("${P && P.title}")`, !!P && P.title === 'The lift button lies to you. #Shorts' && P.title.length < 100);
@@ -106,6 +109,7 @@ ok('only the trial row carries the marker on Today', await page.evaluate(() => d
 ok('the marker line fits at 390 px (one line, no overflow)', await page.evaluate(() => { const m = document.querySelector('#tonight .tmark'); return !!m && m.getBoundingClientRect().height < 24 && document.documentElement.scrollWidth <= window.innerWidth; }));
 await page.evaluate((n) => document.querySelector('#tonight .rc[data-reel="' + n + '"]').scrollIntoView({ block: 'center' }), TRIAL); await shot('3-trial-marker');
 await page.evaluate((n) => { location.hash = '#reel=' + n; }, TRIAL); await page.waitForTimeout(1800);
+ok('trial reel page: the channel pill says "Web trial"', (await page.evaluate(() => (document.querySelector('#reel-page .rhead .chtag') || {}).textContent)) === 'Web trial');
 ok('trial reel page: the same marker under the trial line', /Instagram: Trial ON · Auto-share OFF/.test(await mk('#reel-page .tmark')));
 trial.share = [{ day: today, reel: TRIAL, why: '3x our usual reach' }];
 await page.goto('about:blank'); await page.goto('https://app.test/'); await page.waitForTimeout(2500);

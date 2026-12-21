@@ -4594,3 +4594,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 - No new reference (refs run 50720922625).
 - Monday core review (studio call under the client's 20 Dec hand-over): core.md 2 gets "at most 3 things in 0-3 s" + one fixed top title from 1.5 s; core 4 gets the in-place fix (Ref 49) as default grammar; core 9 gets the colour study C1-C7 line. Rejected "new picture every 3-5 s" (fights in-place fix); kept per-look H4/H6 bands; hero-zone motion floor accepted (critic by eye until the lab measures it); length stays on Wed 23. Statuses in core-proposals.md.
 - Kit of the day: K13 in-place fix REQUIRED (kit-upgrades.json, before-list), K13b PR.mark label stays in frame (patch from the 20 Dec K13 thread); 4 scenes re-inlined. restyle-kit-test PASS. Local npm run check: only app-requests-test.mjs times out (known, unrelated).
+
+## 21 Dec 2026 ~10:20 IST: channel pill on every reel row and reel page (SW v62)
+- Client 09:57 IST (screen recording of Today): "I don't see anything which says which channel it is for". chTag(k, trial) in templates/index.html: coloured pill "Web" / "Tech" / "Turns Out" / "Web trial" leads each rcard's second line and the reel page header; the "Trial: " title prefix is gone (the pill says it). Tests: app-shorts-test (pills on all rows + reel pages), app-trial-new-test updated.
