@@ -69,3 +69,6 @@ Any draft that fails PACE, a pause, ENDING or a "not heard" word; a line rewritt
 - v3 11 Dec 2026 (studio daily): real-voice timing is a HARD GATE (scripts/script-gate.mjs in scripts/draft.mjs, no build without `SCRIPT: TIMED`), and step 2b plans by the draft ratios (x1.25, x1.4 for questions) (fault: PACE on 10+ drafts on 11 Dec across web, c3 and tech).
 - v2 10 Dec 2026 (evening): pauses pinned at 1.0 s with the 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written before each draft (fault: PACE pause 1.24/1.30 s on c3 v2, 1.44 s on web v2, "writ." on tech v2 drafts 3-6; moves: 6 drafts lost this evening toward 0).
 - v1 10 Dec 2026: first version, from premium-standard Voice pace, runbook-studio item 7 and the 10 Dec builder lessons (tech, Turns Out, web).
+
+## Script clear (21 Dec 2026, client)
+Before any voice pack: name the topic in sentence 1 or 2 ("That's hydroplaning: ..."), never as a bare "Topic:" label; the last line adds a rule or result, never repeats the one before; use the on-screen hook's own words; one tense; the fix says its result; avoid sound-alikes (braking/breaking: say "hitting the brakes"). Set config "topic". `node scripts/qa/script-clear.mjs <reel>` must print SCRIPT CLEAR: PASS (draft-local fails it for posts from 23 Dec). Ledger F24-F28 in design/fixed-faults.md.

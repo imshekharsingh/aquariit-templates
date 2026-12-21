@@ -51,7 +51,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 <div id="title" class="a" data-hook><div id="titleC"><span id="hk">Hit a puddle. Now you're <em id="hg">sliding.</em></span><span id="tt">Tires on water, not road</span></div></div>
 <div id="src" class="a" data-px="off"><span id="srcS">Hydroplaning · California Driver Handbook</span></div>
 <div id="send" class="a" data-px="off"><span id="sendS">Send to whoever drives you home in the rain</span></div>
-<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">Hydroplaning:</i><br><i id="fw1">ease off gently, don't brake.</i></div></div>
+<div id="form" class="a" data-px="off"><div id="formC"><i id="fw0">On water:</i><br><i id="fw1">ease off and don't brake.</i></div></div>
 <div id="subj" class="a" data-subject data-hero="1" data-form="off" style="left:60px;top:360px;width:420px;height:320px;pointer-events:none"></div>
 </div>
 <script>
@@ -3504,8 +3504,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "You hit standing water, and the car started sliding. Your tires are riding on water, not road. Turns out, braking here can throw you into a skid. Ease off the gas slowly, and don't touch the brake. Hydroplaning: ease off gently, don't brake.";
-  var DUR = 19.25, END_HOLD = 1.4;
+  var TEXT = "You hit a puddle, and your car starts sliding. That's hydroplaning: your tires are on water, not the road. Turns out, hitting the brakes can throw you into a skid. Ease off the gas slowly, until your tires find the road. On water, ease off and don't brake.";
+  var DUR = 19.75, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
     paper: '#ffffff', surface: ['#ffffff', '#f4f6f7'], accent: '#16806f', text: '#15191c', soft: '#5a6366', shadow: '#284646' };
@@ -3622,14 +3622,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     PL.use('c3', { ground: G1, accent: HERO, text: TXT, font: "'Inter Tight',system-ui,sans-serif", pill: WHITE });
     // sentences: 0 You hit... 1 Your tires... 2 Turns out... 3 Ease off the gas... 4 Tires on water? 5 Ease off, don't brake.
     T.l2 = Sx[1] || 4.05; T.l3 = Sx[2] || 8.05; T.l4 = Sx[3] || 12.05; T.l5 = Sx[4] || 16.1; T.l6 = at('ease', 2, T.l5 + .8);
-    T.water1 = at('water', 1, 1.1); T.sliding = at('sliding', 1, 2.9);
-    T.tires = at('tires', 1, T.l2 + .3); T.riding = at('riding', 1, T.l2 + .9); T.water = at('water', 2, T.l2 + 1.8); T.notroad = at('road', 1, T.l2 + 2.6);
+    T.water1 = at('puddle', 1, 1.1); T.sliding = at('sliding', 1, 2.9);
+    T.tires = at('tires', 1, T.l2 + .3); T.riding = at('are', 1, T.l2 + .9); T.water = at('water', 1, T.l2 + 1.8); T.notroad = at('road', 1, T.l2 + 2.6);
     T.title = Math.max(T.sliding + .5, T.l2 - .45);
-    T.brk = T.l3 - .75; T.braking = at('braking', 1, T.l3 + .7); T.skid = at('skid', 1, T.l3 + 3.0);
+    T.braking = at('hitting', 1, T.l3 + .7); T.brk = T.braking - .3;   T.skid = at('skid', 1, T.l3 + 3.0);   // brake lights flare just before "braking"
     T.rw0 = Math.max(T.skid + 1.0, T.l4 - .65); T.rw1 = T.rw0 + .55;
-    T.gas = at('gas', 1, T.l4 + .75); T.slowly = at('slowly', 1, T.l4 + 1.3); T.brake = at('brake', 1, T.l4 + 3.0);
-    T.settle = T.slowly - .05; T.draw = T.settle + .3;
-    T.fw = [at('hydroplaning', 1, T.l5), at('ease', 2, T.l6), at('off', 2, T.l6 + .35), at("don't", 2, T.l6 + .7), at('brake', 2, T.l6 + 1.0)];
+    T.gas = at('gas', 1, T.l4 + .75); T.slowly = at('slowly', 1, T.l4 + 1.3); T.brake = at('brake', 1, T.l5 + 1.6);
+    T.road2 = at('road', 2, T.l4 + 3.0); T.settle = T.road2 - .35; T.draw = T.settle + .3;   // the tires touch down as the voice says "find the road"
+    T.fw = [at('on', 2, T.l5), at('ease', 2, T.l6)];
     T.send = T.l5 + .3; T.src0 = T.l3 + 3.6; T.src1 = T.l5 - .3;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';

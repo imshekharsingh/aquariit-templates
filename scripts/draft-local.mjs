@@ -13,6 +13,7 @@
 // 3b. UI CLEAN (20 Dec 2026, client: the hero UI read like "an unformatted document", and fixed faults came back in the next reel; scripts/qa/ui-clean.mjs,
 //    scripts/kit/ui.js audit, design/fixed-faults.md): the scene's hero cards, inputs, buttons, devices and type against every fault fixed once. A FAIL fails
 //    this step for a scene with the clean-UI kit (/*ui:begin*/) or a reel posting from 22 Dec; older reels get the line as a report.
+// 3c. SCRIPT CLEAR: see below (21 Dec 2026).
 // 4. One line "LOCAL DRAFT: PASS|FAIL <fingerprint> ..." (--write puts it in review/<channel>/<name>.md, replacing the last one). The cloud Draft stays the gate
 //    of record (full size, its own voice and recogniser on the final mix); this step only makes sure it is not spent on a known failure.
 import { spawn, spawnSync } from 'node:child_process';
@@ -56,18 +57,26 @@ if (scene && existsSync(join(root, scene))) {
     : /UI CLEAN: FAIL/.test(ui.out) ? `UI CLEAN: FAIL${uiGate ? '' : ' (report only: reel before K12)'} ${probs.map((x) => x.split(':')[0]).join('; ')}`.slice(0, 600) : '';
   if (!uiLine) uiGate = false;
 }
+// 3c. SCRIPT CLEAR (21 Dec 2026, client on the hydroplaning voiceover: "the transcripts have to be clear"; scripts/qa/script-clear.mjs, fixed-faults F24-F28):
+//    topic named in the first two sentences, no bare label lines, no repeated last line, the hook's words spoken, no sound-alike traps. FAIL fails this
+//    step for reels posting from 23 Dec; older reels get the line as a report.
+const sc = await run('node', ['scripts/qa/script-clear.mjs', cfgPath]), scProbs = sc.out.split('\n').filter((l) => /^\s+SC: /.test(l)).map((l) => l.trim().replace(/^SC: /, ''));
+const scGate = String(caps.postOn || '') >= '2026-12-23';
+const scLine = /SCRIPT CLEAR: PASS/.test(sc.out) ? `SCRIPT CLEAR: PASS (${name}; ${new Date().toISOString().slice(0, 16)}Z)`
+  : /SCRIPT CLEAR: FAIL/.test(sc.out) ? `SCRIPT CLEAR: FAIL${scGate ? '' : ' (report only: posts before 23 Dec)'} ${scProbs.map((x) => x.split(':')[0]).join('; ')}`.slice(0, 600) : '';
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
-const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk;
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
-  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
-log(''); if (uiLine) log(uiLine); log(verdict);
+  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
+log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); log(verdict);
 if (argv.includes('--write')) {
   const ch = caps.channel || kind;
   const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });
   const txt = existsSync(rf) ? readFileSync(rf, 'utf8') : '';
   let out = /^LOCAL DRAFT: .*$/m.test(txt) ? txt.replace(/^LOCAL DRAFT: .*$/m, verdict) : txt.replace(/\n*$/, '\n\n') + verdict + '\n';
   if (uiLine) out = /^UI CLEAN: .*$/m.test(out) ? out.replace(/^UI CLEAN: .*$/m, uiLine) : out.replace(/\n*$/, '\n') + uiLine + '\n';
+  if (scLine) out = /^SCRIPT CLEAR: .*$/m.test(out) ? out.replace(/^SCRIPT CLEAR: .*$/m, scLine) : out.replace(/\n*$/, '\n') + scLine + '\n';
   writeFileSync(rf, out);
   log(`written to review/${ch}/${name}.md`);
 }
