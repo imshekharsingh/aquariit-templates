@@ -19,6 +19,8 @@ await verdictWake(env, 'CLIP showreel-82-signpad #1.2: Not yet: slower', fake);
 ok('every DRAFT / LOOK / CLIP answer starts app-verdict.yml with cmd=verdict, the reel and the text', calls.length === 3 && calls.every((c) => /\/actions\/workflows\/app-verdict\.yml\/dispatches$/.test(c.url) && c.body.ref === 'main' && c.body.inputs.cmd === 'verdict' && c.auth === 'Bearer tok')
   && calls[0].body.inputs.reel === 'showreel-c3-parking-signs' && calls[0].body.inputs.text === 'DRAFT showreel-c3-parking-signs #3: Good' && calls[1].body.inputs.reel === 'showreel-82-signpad');
 ok('other Feedback (notes, NEW REEL, SCHEDULE) starts nothing; no key = nothing', verdictWake(env, 'Make the hook faster', fake) === null && verdictWake(env, 'NEW REEL web 2026-12-21 14:00: x', fake) === null && verdictWake({}, 'DRAFT showreel-x #1: Good', fake) === null && calls.length === 3);
+{ const c3 = []; await verdictWake(env, 'USAGE 82% (Mon 21 Dec)', async (u, o) => { c3.push(JSON.parse(o.body)); return { status: 204 }; });
+  ok('the morning card answer "USAGE 82%" starts app-verdict.yml with cmd=usage (21 Dec 2026)', c3.length === 1 && c3[0].inputs.cmd === 'usage' && c3[0].inputs.text === 'USAGE 82% (Mon 21 Dec)' && c3[0].inputs.reel === ''); }
 ok('a GitHub failure never fails the tap (resolves to a status)', (await verdictWake(env, 'DRAFT showreel-x #1: Good', async () => { throw new Error('down'); })) === 0);
 ok('the tap path calls it after the insert, in the background', /const wake = verdictWake\(env, text\.trim\(\)\);[^\n]*\n\s*if \(wake\) \{ if \(ctx && ctx\.waitUntil\) ctx\.waitUntil\(wake\)/.test((await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8')) && VERDICT_RX.test('LOOK showreel-a #2: B'));
 ok('the wake uses its own key GH_WAKE_TOKEN (falls back to GH_DISPATCH_TOKEN); none = off', wakeToken({ GH_WAKE_TOKEN: ' w ' }) === 'w' && wakeToken({ GH_DISPATCH_TOKEN: 'd' }) === 'd' && wakeToken({ GH_WAKE_TOKEN: 'w', GH_DISPATCH_TOKEN: 'd' }) === 'w' && wakeToken({}) === '');
@@ -41,7 +43,7 @@ const srv = createServer((req, res) => { let b = ''; req.on('data', (d) => { b +
   if (m === 'GET' && p === '/pulls') { const h = u.searchParams.get('head'); return send(200, st.pulls.filter((x) => x.state === 'open' && (!h || 'o:' + x.head.ref === h))); }
   if (m === 'POST' && p === '/pulls') { if (!st.refs.has(j.head)) return send(422, {}); const x = { number: ++st.n, html_url: 'https://gh/pr/' + st.n, state: 'open', draft: j.draft, head: { ref: j.head }, updated_at: new Date().toISOString(), title: j.title }; st.pulls.push(x); return send(201, x); }
   const pm = /^\/pulls\/(\d+)$/.exec(p); if (pm && m === 'PATCH') { st.pulls.find((x) => x.number === +pm[1]).state = j.state; return send(200, {}); }
-  if (m === 'GET' && p === '/issues') return send(200, st.issues);
+  if (m === 'GET' && p === '/issues') return send(200, st.issues.filter((x) => !u.searchParams.get('labels') || (x.labels || []).includes(u.searchParams.get('labels'))));
   if (m === 'POST' && p === '/issues') { const x = { number: ++st.n, labels: j.labels }; st.issues.push(x); return send(201, x); }
   const cm = /^\/issues\/(\d+)\/comments$/.exec(p); if (cm && m === 'POST') { st.comments.push({ on: +cm[1], body: j.body }); return send(201, {}); }
   send(404, {}); }); });
@@ -60,6 +62,13 @@ await run('verdict', 'showreel-tech-z', 'LOOK showreel-tech-z #1: A');
 ok('the issue is reused, never a second one', st.issues.length === 1 && st.comments.length === 3);
 r = await run('close', 'showreel-c3-x');
 ok('close: the PR is closed and the branch removed', r.code === 0 && st.pulls[0].state === 'closed' && !st.refs.has('inbox/showreel-c3-x'));
+r = await run('usage', '', 'USAGE 82% (Mon 21 Dec)');
+const ui = st.issues.find((x) => (x.labels || []).includes('usage-log'));
+ok('usage: the answer is commented on the "Weekly usage" issue (label usage-log), made once', r.code === 0 && !!ui && st.comments.some((c) => c.on === ui.number && /USAGE 82%/.test(c.body)));
+await run('usage', '', 'USAGE 79% (Tue 22 Dec)');
+ok('the usage issue is reused; the App verdicts issue is untouched', st.issues.filter((x) => (x.labels || []).includes('usage-log')).length === 1 && st.comments.filter((c) => c.on === ui.number).length === 2);
+r = await run('usage', '', 'hello');
+ok('a usage text without a % is refused', r.code !== 0);
 r = await run('verdict', 'not-a-reel', 'x');
 ok('a bad reel name is refused', r.code !== 0);
 srv.close();

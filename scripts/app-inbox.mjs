@@ -50,6 +50,16 @@ async function verdict(r, t) {
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
+// the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 09:00 audit reads the newest
+async function usage(t) {
+  const m = /^USAGE (\d{1,3})%/.exec(t); if (!m) throw new Error('usage needs "USAGE <n>%"');
+  const l = await gh('GET', `/repos/${REPO}/issues?state=open&labels=usage-log&per_page=5`);
+  let issue = Array.isArray(l.j) && l.j[0];
+  if (!issue) { const c = await gh('POST', `/repos/${REPO}/issues`, { title: 'Weekly usage (from the app each morning)', labels: ['usage-log'], body: 'The client types the weekly usage % on the morning card in the app; each answer is a comment here. The 09:00 audit reads the newest before the 11:00 builds (design/runbook-daily.md "Morning usage").' }); if (c.s !== 201) throw new Error('issue: HTTP ' + c.s); issue = c.j; }
+  const c = await gh('POST', `/repos/${REPO}/issues/${issue.number}/comments`, { body: `**USAGE ${m[1]}%** (the client, in the app, ${istNow()})` });
+  if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
+  console.log(`USAGE ${m[1]}% -> issue #${issue.number}`);
+}
 async function close(r) {
   const pr = await findPr(r); if (!pr) { console.log(`no open inbox for ${r}`); return; }
   await gh('PATCH', `/repos/${REPO}/pulls/${pr.number}`, { state: 'closed' }); await gh('DELETE', `/repos/${REPO}/git/refs/heads/${branch(r)}`);
@@ -62,6 +72,7 @@ async function sweep() {
 if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
   try {
     if (!TOKEN) throw new Error('GH_TOKEN is not set');
+    if (cmd === 'usage') { await usage(text || reel); process.exit(0); }
     if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
     if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
     else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);
