@@ -7078,7 +7078,7 @@
   "engine": "design",
   "postOn": "2026-12-22",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "about": "You drove into standing water and the car started sliding: the tires ride on water, not road (hydroplaning). Braking can throw the car into a skid; ease off the gas slowly and don't brake (California DMV Driver Handbook).",
   "concept": "Low rear chase view behind a small white car on a wet road in the rain: the rear tires float on a bright sheet of water, spray, lane dashes rushing; the brake lights flare (the reflex) and on 'skid' the car slews off its lane; the moment rewinds; easing off slows everything, the water slides out, the tires settle and teal contact patches are drawn on; the formula 'Tires on water? Ease off, don't brake.'",
