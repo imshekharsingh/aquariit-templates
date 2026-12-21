@@ -126,3 +126,38 @@ Sound v2 cue table (bed -6 dB under voice; hits <= +6 dB over bed measured as st
 | 11.6, 13.0 | formula lines + glyph rolls | soft ticks | +2 |
 | ~14.2 | after "doesn't" | resolve + tech signature | +5 |
 Key words kept clear (duck under): "5G On", "faster", "Auto", "LTE", "doesn't". No rising tone under line 2.
+
+## Score (critic, board v2, 21 Dec)
+Judged on the written board v2 only (LIGHT reel, posting-plan 3 and 5). Word count re-done: 10+8+9+8 = 35, header true; voice window 0.2-14.0 s = 2.54 w/s; last word 14.0 vs end 15.5 = 1.5 s.
+
+STORY 8/10
+- S1 Y (own setting, 0.0). S2 Y (finished frame 0, low battery + 5G On checked, 0.0).
+- S3 N: hook "5G On." / "Battery pays." (4 words, 0.0-1.9) is no longer second person and names no action; v1's "You chose 5G On." did. Voice line 1 carries "You set", the caption does not.
+- S4 Y (0.5 s still reads "5G On + low battery"). S5 Y (fault 0.2-3.9, why 3.9-6.5, turn 7.0, fix 7.0-10.6, send line 10.6-14.0).
+- S6 Y (0.7 s breath, 6.3-7.0). S7 Y (check ~7.4 on "Auto", glyph ~8.4 on "LTE", rim ~9.6 on "saves battery", all planned within 0.15 s).
+- S8 Y ("5G when it helps. LTE when it doesn't.", 10.6-14.0).
+- S9 Y (strip "sometimes the same", no number; only the rim turns lime; "can pay" = Apple's "might reduce"; "saves battery" = Apple's "saving battery life". Note: the 1.2 / 2.6 s battery notch steps show a drain as fact: keep them tiny).
+- S10 Y (2.54 w/s; last word 1.5 s before the end).
+
+CLARITY 8/10
+- C1 Y (one focus per beat, 0-15.5 s). C2 Y, borderline (formula 20 css = 13 px at 360 wide, 11.6-15.5 s; it is the biggest text after the title).
+- C3 Y (hook 4 words needs 1.83 s, up 1.9 s; formula line 1 3.9 s, line 2 2.5 s, each over 1.83 s).
+- C4 Y (formula 74-84 % y, clear of the title at 7-14 % y; keep frame has no captions after 10.5 s). C5 Y (check moves, glyph rolls, 7.0-10.6).
+- C6 Y (5G Auto / LTE named at the turn, glyph roll explains). C7 Y (sound off: check to Auto, glyph flips, formula on screen from 11.6).
+- C8 Y (one mark "Auto picks" at 12.2 s, label 70-90 % x, 20-24 % y; it crosses the phone edge at 78 % x, so keep the curve short).
+- C9 N: the brief says the formula is "held >= 3.2 s from its start", but line 2 starts ~13.0 and ends 15.5 = 2.5 s, less than two reads (3.7 s for 4 words); the loop to frame 0 helps a little.
+- C10 Y: "Keep 5G on Auto: it uses 5G only when it helps and saves battery."
+
+SOUND plan 8/10 (time basis: whole reel, 0.0-15.5 s)
+- So1 N (partly): key-word list is written, but the 6.3 s tick sits on the end of "faster" (said ~6.0-6.4), the 7.4 click (+5) on "Auto", the 8.4 roll tick on "LTE", the 13.0 tick on "doesn't"; no duck depth or lead time is given. The hook hit at 0.0 and the 1.2 / 2.6 ticks clear the key words except 2.6 against "battery".
+- So2 Y (bed -6 dB under voice). So3 Y (cue time vs picture event table, 9 rows); the -60 to +45 ms N14 window is not written in it.
+- So4 Y (hits +2 to +5 over the bed, <= 6 dB). So5 Y (lift 9.6, resolve 14.2); the tension under B1-B2 is not in the v2 table, carried from v1.
+- So6 Y (tech signature once, ~14.2). So7 Y (room tone carried from v1, not restated). So8 Y (-14 LUFS, TP <= -1 dBTP, mono fold-down).
+- So9 Y (never more than 2 cues in a second: 11.6 and 11.2 roll are the densest). So10 Y (tension 0-6.5, lift 9.6, resolve 14.2).
+
+Must-fix (max 3):
+1. Art director: hook back to second person, <= 6 words, e.g. "You set 5G On." / "Battery pays." (6 words), held to 2.5 s (6/3+0.5) before it settles into the title; the voice line 1 runs to 3.9 s, so nothing collides. Fixes S3.
+2. Sound designer: move the 6.3 s tick to 6.55 s or later (after "faster" ends), and for the clicks on "Auto" 7.4, "LTE" 8.4 and "doesn't" 13.0 write a voice-clear rule (bed ducks -3 dB for 150 ms before, hit lands within 40 ms after the word onset) plus the N14 window -60 / +45 ms in the table. Fixes So1.
+3. Art director: make the end readable twice: show line 2 from "LTE" (~12.4 s, not 13.0) so it holds 3.1 s or more to 15.5 s, and state 26 css (52 px at 1080) for the formula if the two lines still fit 74-84 % y. Fixes C9, helps C2.
+
+BOARD v2: STORY 8, CLARITY 8, SOUND plan 8 = 24/30
