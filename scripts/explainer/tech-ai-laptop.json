@@ -2,7 +2,7 @@
   "name": "showreel-tech-ai-laptop",
   "seek": "scripts/explainer/tech-ai-laptop.html",
   "style": "Tech FULL buyer's-question reel (posting-plan 3, 7): Is an AI laptop worth it? Our laptop runs a chatbot whose work streams to the cloud while its AI chip sits cold (any laptop can chat); the chip is drawn on, a lime packet drops into it and climbs back as the Spanish caption turns English (Live Captions translation, Copilot+ only); formula rows landed by their packets: 'Chatbots: any laptop' / 'Captions translated on it: Copilot+' (Microsoft Windows 11 specs). The laptop acts on every line. House look tech-graphite-cobalt.",
-  "dur": 19.9,
+  "dur": 21.0,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -19,7 +19,7 @@
       0.2,
       4.3,
       8.5,
-      13.4
+      13.95
     ],
     "speeds": [
       null,
