@@ -38,13 +38,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #board{position:absolute;left:20px;top:224px;width:160px;height:34px;border-radius:8px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.18)}
 #board i{position:absolute;top:10px;width:14px;height:14px;border-radius:3px;background:#6d7078}
 #cover{position:absolute;inset:0;border-radius:30px;background:linear-gradient(160deg,#a3a7b0,#9296a0 55%,#858a95)}
-#lab{position:absolute;left:14px;top:90px;padding:6px 10px 30px 10px;border-radius:14px;width:178px;color:#101113;z-index:4;white-space:nowrap}
+#lab{position:absolute;left:10px;top:90px;padding:6px 10px 30px 10px;border-radius:14px;color:#101113;z-index:4;white-space:nowrap}
 #lab b{display:block;font:700 28px/34px 'Inter',system-ui,sans-serif;letter-spacing:-.02em}
 #lab small{position:absolute;left:10px;top:42px;font:600 19px/22px 'Inter',system-ui,sans-serif;color:#3a3c42}
 #leds{position:absolute;left:20px;top:266px;width:80px;height:12px;z-index:4}
 #leds i{position:absolute;top:2px;width:10px;height:10px;border-radius:5px}
 #port{position:absolute;left:77px;top:298px;width:46px;height:8px;border-radius:4px;background:#101113;z-index:4}
-#heat{position:absolute;left:40px;top:-70px;width:120px;height:90px;z-index:5;pointer-events:none}
+#heat{position:absolute;left:40px;top:-52px;width:120px;height:90px;z-index:5;pointer-events:none}
 #heat path{fill:none;stroke:#eef2ff;stroke-width:2.4;stroke-linecap:round}
 /* the cable and the phone */
 #cab{left:0;top:0;width:540px;height:960px;overflow:visible}
@@ -101,7 +101,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="world" class="a" data-fit="free" data-ui>
  <div id="desk" class="a"></div>
  <svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M146 540 C146 610 230 618 300 606 C360 596 389 590 389 542"/><g id="dots"></g></svg>
- <div id="bank" class="a" data-hero="1" data-subject data-form="surface">
+ <div id="bank" class="a" data-hero="1" data-subject data-form="surface" data-pu="off">
   <div id="cells"><i class="cell" style="left:0;top:0"><u></u></i><i class="cell" style="left:88px;top:0"><u></u></i><i class="cell" style="left:0;top:104px"><u></u></i><i class="cell" style="left:88px;top:104px"><u></u></i></div>
   <div id="board"><i style="left:12px"></i><i style="left:34px"></i><i style="left:120px;width:14px"></i></div>
   <div id="cover"></div>
@@ -3598,7 +3598,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
-    ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
+    ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none'; Array.prototype.forEach.call(ST.bar.querySelectorAll('pp-s'), function(e){ e.style.display = 'none'; });   // a small phone: the signal bars ran into the time; wifi + battery only
     PP.pin($('src'), $('ver'), { corner: 'bl', inset: 18 });
     PU.stack([$('pct'), $('chl'), $('cnt')], { x: 16, top: 52, width: 130, gap: ['base', 'tight'] });   // the bar rides in the value block, the dots in the label block: text-to-text gaps stay small and on the 8 px rhythm at every camera zoom
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -3643,7 +3643,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var pr = 2.5 * Math.sin(P(t, A.five2 - .1, A.five2 + .5) * Math.PI), py = 12 * (1 - a0) - 9 * hop + 1.4 * Math.sin(t * 2.1 + 1) - 3 * nod;
     $('ph').style.transform = 'translate(0px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg)';
     // ---- camera: whole set -> push into the bank's cells -> back out over the cable to the phone -> pull up for the verdict ----
-    var VW = [[1.06, 270, 450], [1.45, 130, 395], [1.0, 270, 450], [1.0, 270, 450], [1.0, 270, 462]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
+    var VW = [[1.06, 270, 450], [1.6, 118, 412], [1.0, 270, 450], [1.0, 270, 450], [1.0, 270, 462]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
     if (t < KT[0]) { vi = 0; vk = 0; }
     var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9))) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR)));
@@ -3655,9 +3655,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- the shell turns to glass in place on "counted"; the box number slides down onto the cells on "cells" ----
     var gl = E.inOut3(P(t, A.counted - .1, A.counted + .45)); $('cover').style.opacity = (1 - .86 * gl).toFixed(3);
     var lm = E.inOut3(P(t, A.cells - .15, A.cells + .35)); $('lab').style.transform = 'translate(' + (-2 * lm).toFixed(2) + 'px,' + (-18 * lm).toFixed(2) + 'px)';
+    $('lab').style.color = gl > .4 ? SET.spec : '#101113';
     var s1 = 1 - E.inOut3(P(t, A.cells - .2, A.cells)), s2 = E.inOut3(P(t, A.cells + .05, A.cells + .3)); $('lb1').style.opacity = s1.toFixed(3); $('lb2').style.opacity = s2.toFixed(3); $('lb1').style.visibility = s1 > .01 ? 'visible' : 'hidden'; $('lb2').style.visibility = s2 > .01 ? 'visible' : 'hidden';
-    $('lb1').style.color = $('lb2').style.color = lm > .5 ? SET.rim : '#3a3c42';
-    $('lab').style.color = lm > .5 ? SET.spec : '#101113'; $('lab').style.background = 'rgba(16,17,19,' + (.78 * lm).toFixed(3) + ')'; $('lab').style.textShadow = lm > .5 ? '0 1px 8px rgba(0,0,0,.6)' : 'none';
+    $('lb1').style.color = $('lb2').style.color = gl > .4 ? SET.rim : '#3a3c42';
+     $('lab').style.background = 'rgba(16,17,19,' + (.78 * Math.max(lm, gl)).toFixed(3) + ')'; $('lab').style.textShadow = gl > .4 ? '0 1px 8px rgba(0,0,0,.6)' : 'none';
     var lvl = 1 - .3 * E.inOut3(P(t, A.third - .1, A.phone + .2)); [.2, .25, .25].forEach(function(d, i){ lvl -= d * E.inOut3(P(t, A.ch[i] - .1, A.ch[i] + .35)); });
     lvl = Math.max(.05, lvl); Array.prototype.forEach.call($('cells').querySelectorAll('u'), function(u, i){ var l = cl(lvl + (i < 2 ? -.08 : .08)); u.style.height = ((1 - l) * 86).toFixed(1) + 'px'; });
     // ---- charge dots on the bank: four lit while it is full, one goes out per full charge given ----
