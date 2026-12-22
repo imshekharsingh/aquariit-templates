@@ -4673,3 +4673,5 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 - This week: Thu 24 showreel-35-list, Sun 27 showreel-26-longname, fresh first lines in the plan. Instagram check (trial-daily mode=check) showed 29-flash was already posted as a trial by the client 19 Dec 22:33 IST: added to history.
 - scripts/trial-pick.mjs: `--ahead` also lists reposts in the window (prepare restores their videos + covers), `--list` prints TRIAL REPOST lines.
 - NEXT (Wed 23 morning, after the usage reset): app + Worker rows for reposts (D1 key <day>-r, own time, "Repost · Trial ON · Auto-share OFF"), posted-check for the repost, live probe before Thursday.
+## 2026-12-22 ~14:45 IST, ig-collect media check (read-only)
+- ig-collect.yml input media_check="<caption words>" (+ media_at): prints the live post's length and small frames (MEDIA FRAME t base64) so a session can tell which render is actually posted (the app's Save video used an unversioned address). Nothing posted or changed.
