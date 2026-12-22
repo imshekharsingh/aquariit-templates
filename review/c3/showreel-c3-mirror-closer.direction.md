@@ -8,7 +8,7 @@ Ref patterns: Ref 49 in-place fix (one hero, fixed on the voice, one teacher mar
 3. Camera: still (no breathe); the mirror itself moves. | Why: one hero spot
 4. Light and mood: misty daylight, roadside sliding past, graphite housing lit from the top, a light sweep on the glass. | Why: house look
 5. Type motion: hook / title Inter Tight 700 27 css; kit word captions lines 2-4 (<= 4 words, keys honks / curved / closer); etched line 18 css two lines; source pill 18 css; send pill 20 css; mark 20 css. | Why: 36 px+ at 1080
-6. Transitions: no cuts or fades; one move at the end (the mirror steps aside, the shoulder view slides in). | Why: core 6
+6. Transitions: no cuts or fades; one move at the end (the mirror steps aside, the shoulder view slides in). | Why: core 6, one world with no slideshow or cut
 7. Sound moments: rustle at 0.25, swish on "over", two-tone hit on "honks", swish on the tilt, whoosh on "shrinks", swish on "more", tick on "closer", swish on the step aside, whoosh on the travel, resolve. | Why: one cue per action
 8. Rewatch moment: the car jumps to its true size on "honks". | Why: the fault in one picture
 9. Payoff: keep frame = the small mirror (left) beside the shoulder view (right) with the real car close, mark "real distance", send pill "Send this to a new driver". | Why: keep frame + send line
