@@ -57,21 +57,21 @@ PREMIUM: animation 8/10 (four jumps with the mark hunting, rewind, room opening,
 SCRIPT: TIMED 22 Dec 55 words, 21.11 s, 2.61 w/s (voice pack 3ec4f0fdfec3, af_heart all lines .85; spoken 0.33-21.44 s, last word 1.2 s+ before the end)
 SCRIPT: Text jumps while you read? / A banner loads late above it, and every line jumps. / And you lose your place, all over again. / The page never saved room for it. / Give the banner's box a min height. / Now the banner drops in, and your line stays put. / Save the room, and the text stays still.
 
-LOCAL DRAFT: PASS 9ff02645 voice 3ec4f0fdfec3 (showreel-89-readjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T18:07Z, 395 s)
-UI CLEAN: PASS (showreel-89-readjump; 2026-12-22T18:03Z)
-SCRIPT CLEAR: PASS (showreel-89-readjump; 2026-12-22T18:03Z)
-HERO IDLE: PASS (showreel-89-readjump; 2026-12-22T18:04Z)
-HERO ACTS: PASS (showreel-89-readjump; 2026-12-22T18:05Z)
+LOCAL DRAFT: PASS 511fc038 voice 3ec4f0fdfec3 (showreel-89-readjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T18:19Z, 340 s)
+UI CLEAN: PASS (showreel-89-readjump; 2026-12-22T18:15Z)
+SCRIPT CLEAR: PASS (showreel-89-readjump; 2026-12-22T18:15Z)
+HERO IDLE: PASS (showreel-89-readjump; 2026-12-22T18:16Z)
+HERO ACTS: PASS (showreel-89-readjump; 2026-12-22T18:16Z)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 106 px at 1080 wide, 2.6x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.33
+- LAB keyword jump: largest word 92 px at 1080 wide, 2.4x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.34
 - LAB ticks: 0.22 high-band ticks a second against 2.79 picture actions a second; 23 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB sound timing: median hit offset +5 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -15.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.5 dB, mostly the voice)
 - LAB effects against voice: -1.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 34 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 39 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 23 % of actions have a hit, 0.22 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
