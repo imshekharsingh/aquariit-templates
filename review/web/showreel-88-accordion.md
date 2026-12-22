@@ -57,11 +57,17 @@ PREMIUM: animation 8/10 (rows open, push, scroll, fold in a riffle, swap; token 
 SCRIPT: TIMED 22 Dec 50 words, 19.47 s, 2.57 w/s (voice pack b3080f7ad881, voice-only run 51029566194, af_heart speeds .9/.88/.88/.88/.85/.88/.85; spoken 0.33-19.80 s, last word 1.2 s+ before the end)
 SCRIPT: Your FAQ can close itself. / Right now, every answer you open stays open, and the page keeps growing. / Most people write JavaScript for this. / Plain HTML already does this on its own. / Give every details tag the same name. / Now open one, and the last one closes by itself. / Same name, one answer open.
 
-LOCAL DRAFT: PASS 379bcd11 voice 19955db5e57b (showreel-88-accordion; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:05Z, 347 s)
-UI CLEAN: PASS (showreel-88-accordion; 2026-12-22T11:01Z)
-SCRIPT CLEAR: PASS (showreel-88-accordion; 2026-12-22T11:01Z)
-HERO IDLE: PASS (showreel-88-accordion; 2026-12-22T11:02Z)
-HERO ACTS: PASS (showreel-88-accordion; 2026-12-22T11:03Z)
+LOCAL DRAFT: PASS 379bcd11 voice 19955db5e57b (showreel-88-accordion; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:26Z, 358 s)
+UI CLEAN: PASS (showreel-88-accordion; 2026-12-22T11:22Z)
+SCRIPT CLEAR: PASS (showreel-88-accordion; 2026-12-22T11:22Z)
+HERO IDLE: PASS (showreel-88-accordion; 2026-12-22T11:23Z)
+HERO ACTS: PASS (showreel-88-accordion; 2026-12-22T11:24Z)
+
+## CRITIC + BAR, local2 469ff71 (craft thread, 22 Dec 2026 ~16:50 IST)
+Opened all 24 frames of local1 and the local2 fix frames (8-13 s at 1080). The FAQ acts on every line (answers open and push the page, the rail and open count grow, every row folds on the turn, the name tag runs down the rows, opening one closes the last); end frame "Same name. One answer open." is clean and send-worthy. Fixed on my notes: card shrinks to the closed list with the code card rising (no empty band, ground ring off), accordion.js pill straight and inside the card with one strike, "Keeps growing" label dropped.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-accordion.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, local draft 379bcd11 on 469ff71: HERO ACTS 84 %)
+PREFLIGHT-ALL: PASS 379bcd11 (showreel-88-accordion, 115 s)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 76 px at 1080 wide, 1.9x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -75,8 +81,3 @@ HERO ACTS: PASS (showreel-88-accordion; 2026-12-22T11:03Z)
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.13 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-## CRITIC + BAR, local2 469ff71 (craft thread, 22 Dec 2026 ~16:50 IST)
-Opened all 24 frames of local1 and the local2 fix frames (8-13 s at 1080). The FAQ acts on every line (answers open and push the page, the rail and open count grow, every row folds on the turn, the name tag runs down the rows, opening one closes the last); end frame "Same name. One answer open." is clean and send-worthy. Fixed on my notes: card shrinks to the closed list with the code card rising (no empty band, ground ring off), accordion.js pill straight and inside the card with one strike, "Keeps growing" label dropped.
-BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-accordion.bar.jpg
-CRITIC: READY (craft thread, 2026-12-22, local draft 379bcd11 on 469ff71: HERO ACTS 84 %)
