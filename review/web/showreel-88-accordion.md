@@ -75,3 +75,8 @@ HERO ACTS: PASS (showreel-88-accordion; 2026-12-22T11:03Z)
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.13 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, local2 469ff71 (craft thread, 22 Dec 2026 ~16:50 IST)
+Opened all 24 frames of local1 and the local2 fix frames (8-13 s at 1080). The FAQ acts on every line (answers open and push the page, the rail and open count grow, every row folds on the turn, the name tag runs down the rows, opening one closes the last); end frame "Same name. One answer open." is clean and send-worthy. Fixed on my notes: card shrinks to the closed list with the code card rising (no empty band, ground ring off), accordion.js pill straight and inside the card with one strike, "Keeps growing" label dropped.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-accordion.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, local draft 379bcd11 on 469ff71: HERO ACTS 84 %)
