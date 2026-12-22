@@ -7319,7 +7319,7 @@
   "channel": "web",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your FAQ answers pile up and the page keeps growing? 📚 Most people add JavaScript for an accordion. HTML already has one.\n\nGive every <details> the same name, e.g. <details name=\"faq\">. Open one and the last one closes by itself. No script, no library. Works in Chrome, Edge, Firefox and Safari (17.2+).\n\nSame name, one answer open.\n\nSource: MDN, the <details> element (\"name\": only one of the grouped <details> elements can be open at a time).\n\nSend this to whoever built your help page. Did you know this one? yes or no 👇",
   "aiLabel": false,
   "about": "On a shop's help page every FAQ answer you open stays open and the page keeps growing; most people add JavaScript for an accordion, but HTML already has one: give every <details> the same name (MDN <details> name: only one of the grouped elements can be open at a time; Chrome 120, Firefox 130, Safari 17.2) and opening one closes the last. TRIAL experiment 4 (topic type: a feature you didn't know, not a fault) for Wed 23 Dec, posted by the client as an Instagram Trial after the main reels.",
