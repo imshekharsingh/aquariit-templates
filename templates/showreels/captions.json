@@ -7360,5 +7360,60 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-c3-mirror-closer": {
+  "caption": "Checked your side mirror, moved over, got honked? 🚗 That mirror is curved, so cars look smaller and farther than they are.\n\nThe passenger-side mirror on many cars is convex: it shows more road by shrinking everything in it, and smaller looks farther away. That's why the glass carries the line \"Objects in mirror are closer than they appear\". The driver's side mirror must be flat (true size). Before you change lanes, glance over your shoulder.\n\nSource: US Federal Motor Vehicle Safety Standard 111, 49 CFR 571.111 (S5.2.1, S5.4.2, S5.4.3). The cars are drawn examples.\n\nSend this to a new driver. Ever been honked at changing lanes? One word: yes or no 👇",
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "about": "Your side mirror makes a close car look far away: the passenger-side mirror is curved (convex), it shrinks everything to fit more road, and smaller looks farther, which is why it says objects in mirror are closer than they appear (US FMVSS 111). Glance over your shoulder first.",
+  "concept": "The passenger-side mirror big in frame on its door: a small far car in its glass, you move over, someone honks and the car jumps to its true size; the mirror tilts and its curve is traced, the reflected road shrinks and more lanes slide in; a dashed true-size outline lands round the small car and the etched line turns teal; the car travels out of the glass into a shoulder view at its real size.",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "You checked the mirror,",
+    "got honked."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#drivingtips",
+   "#sidemirror",
+   "#newdriver",
+   "#roadsafety",
+   "#turnsout"
+  ],
+  "keywords": [
+   "objects in mirror are closer than they appear",
+   "why side mirrors are curved",
+   "convex mirror",
+   "passenger side mirror",
+   "changing lanes safely",
+   "blind spot check"
+  ],
+  "palette": "black",
+  "refs": [
+   "house look c3-mist-vermilion (picked 19 Dec)",
+   "Ref 49 in-place fix"
+  ],
+  "style": {
+   "hookType": "claim",
+   "lengthS": 21.7,
+   "wordsPerS": 2.3,
+   "shotChanges": 1,
+   "look": "light",
+   "hero": "a car's curved passenger-side mirror showing the road behind",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "sources": [
+   {
+    "url": "https://www.law.cornell.edu/cfr/text/49/571.111",
+    "note": "49 CFR 571.111 (FMVSS 111): S5.2.1 driver's outside mirror of unit magnification; S5.3 passenger-side convex mirror allowed; S5.4.2 convex mirror 'permanently and indelibly marked at the lower edge of the mirror's reflective surface' with 'Objects in Mirror Are Closer Than They Appear'; S5.4.3 radius 889-1,651 mm (read 22 Dec 2026)"
+   }
+  ]
  }
 }
