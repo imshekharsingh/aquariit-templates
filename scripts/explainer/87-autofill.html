@@ -41,6 +41,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#10111d}
 .sw{top:0;height:48px;line-height:48px;width:180px;text-align:center;color:#f2f2f5;font:500 18px/48px 'Inter',system-ui,sans-serif;white-space:nowrap}
 .sd{top:12px;width:1px;height:24px;background:rgba(242,242,245,.18)}
 #chip{left:44px;top:6px;width:452px;height:36px;border-radius:18px;line-height:36px;padding:0 16px;white-space:nowrap;font:500 18px/36px 'Inter',system-ui,sans-serif;color:#f2f2f5;background:#2a2a32;opacity:0}
+#gh{z-index:8;width:270px;height:38px;border-radius:19px;text-align:center;white-space:nowrap;font:500 18px/38px 'Inter',system-ui,sans-serif;color:#f4f2ee;background:#2a2a32;opacity:0}
 #chip i{display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border-radius:4px;border:2px solid #5fd3a0}
 #saved{left:44px;top:6px;width:452px;height:36px;border-radius:18px;padding:0 16px;white-space:nowrap;font:500 18px/36px 'Inter',system-ui,sans-serif;color:#8a8aa0;background:#2a2a32;opacity:0}
 #kbh{left:0;top:48px;width:540px;height:260px}
@@ -3543,7 +3544,7 @@ if (typeof PL !== 'undefined') PL.install();
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
-  var st = $('st'), V, A = {}, DUR = 17.5, KB = null, TY = [], TYPED = 'se Lane', PG = 92;
+  var DG = [], NUMK = { q: '1', w: '2', e: '3', r: '4', t: '5', y: '6', u: '7', i: '8', o: '9', p: '0', a: '-', s: '/', d: ':', f: ';', g: '(', h: ')', j: '\u20B9', k: '&', l: '@', z: '.', x: ',', c: '?', v: '!', b: "'", n: '"', m: '#', '123': 'ABC' }, st = $('st'), V, A = {}, DUR = 17.5, KB = null, TY = [], TYPED = 'se Lane', PG = 92;
   var VAL = ['Asha Rao', '14 Rose Lane', '411001'], TAG = ['name', 'address-line1', 'postal-code'];
   window._A = A;
   function kf(t, K){ if (t <= K[0][0]) return K[0][1]; for (var i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { var k = P(t, K[i][0], K[i + 1][0]); return mix(K[i][1], K[i + 1][1], (K[i + 1][2] || io)(k)); } return K[K.length - 1][1]; }
@@ -3557,8 +3558,8 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- beats, each on a voice word ----
     TY = TYPED.split('').map(function(c, i){ return .18 + i * .13; }); A.ret = TY[TY.length - 1] + .3;       // frame 0: the thumb is mid-word in the address box
     A.every = at('every', 1, 2.2); A.hookOut = Math.min(3.3, S[1] - .25);
-    A.knows = at('knows', 1, S[1] + .5); A.never = at('never', 1, A.knows + .8); A.which = at('which', 1, A.never + .6); A.box = at('box', 1, A.which + .3);
-    A.give = S[2]; A.kbDown = A.give - .15; A.code = A.give + .05; A.clear = A.give + .1;
+    A.knows = at('knows', 1, S[1] + .5); A.tapP = A.ret + .45; A.num = A.tapP + .2; DG = '4110'.split('').map(function(c, i){ return A.tapP + .5 + i * .17; }); A.says = at('says', 1, A.knows + 1.8); A.which2 = at('which', 2, A.knows + 2.9); A.never = at('never', 1, A.knows + .8); A.which = at('which', 1, A.never + .6); A.box = at('box', 1, A.which + .3);
+    A.give = S[2]; A.kbDown = A.give - .15; A.code = A.kbDown + .02; A.clear = A.give + .1;
     A.name = at('name', 1, A.give + 1.4); A.line = at('line', 1, A.name + .8); A.postal = at('postal', 1, A.line + .8);
     A.now = S[3]; A.kbUp = A.now - .1; A.tap = at('tap', 1, A.now + .5); A.fills = at('fills', 1, A.tap + .3); A.form = at('form', 2, A.fills + .6);
     A.tell = S[4]; A.m1 = A.tell + .25; A.m2 = A.tell + .6;
@@ -3567,9 +3568,11 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- the real phone parts (K14): status bar + home indicator, a labelled keyboard ----
     if (typeof PP !== 'undefined') { PP.status($('scr'), { theme: 'dark' }); KB = PP.keyboard($('kbh'), { theme: 'dark', bottom: 68 });
       KB.setAttribute('aria-hidden', 'true');   // the keyboard is the phone's own part, a picture behind the story: its key letters are not reel text (layout SAFE ZONE reads the reel's words only; the right-hand keys sit under Instagram's side buttons on every real screen recording)
-      TYPED.split('').forEach(function(c, i){ PP.press(KB, c === ' ' ? 'space' : c.toLowerCase(), TY[i]); }); PP.press(KB, 'return', A.ret); }
+      TYPED.split('').forEach(function(c, i){ PP.press(KB, c === ' ' ? 'space' : c.toLowerCase(), TY[i]); }); PP.press(KB, 'return', A.ret);
+      PP.press(KB, '123', A.num); ['r', 'q', 'q', 'p'].forEach(function(k, i){ PP.press(KB, k, DG[i]); }); }   // the postal box is a plain text box (no inputmode), so you switch to 123 and type the digits
     // each box's tag sits on its label's line, right after the label (left half of the screen, clear of Instagram's side buttons)
     [1, 2, 3].forEach(function(i){ var l = $('l' + i), g = $('g' + i); g.style.left = (l.offsetLeft + l.offsetWidth + 12) + 'px'; g.style.top = (l.offsetTop - 2) + 'px'; });
+    if (!$('gh')) { var gh = document.createElement('div'); gh.id = 'gh'; gh.className = 'a'; gh.textContent = 'Asha Rao, 14 Rose Lane'; $('scr').appendChild(gh); }
     window.COVER = 1.0;
     // ---- score: tense on the fault, lift at the turn, resolve on the one-tap fill (no stage light: the plain screen is the experiment) ----
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [A.give, 'lift'], [A.fills, 'resolve']] });
@@ -3581,7 +3584,7 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- code that acts (K2): each value leaves its line and lands in its box's tag ----
     PT.lines([$('cl0'), $('cl1'), $('cl2')]);
     [[A.name, 'cl0', 'k0', 'g1'], [A.line, 'cl1', 'k1', 'g2'], [A.postal, 'cl2', 'k2', 'g3']].forEach(function(r){ PT.act($(r[1]), { at: r[0], target: $(r[3]), token: $(r[2]), effect: 'into', d: .35, stay: .5 }); });
-    A.land = [A.name + .35, A.line + .35, A.postal + .35];
+    A.land = [A.name + .35, A.line + .35, A.postal + .35]; A.hunt = [A.never + .3, A.says + .3, A.which + .25];
     // ---- kit pieces: the code card rises where the keyboard was (K11b); designed faults (K14) ----
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('code'), A.code, { from: 'bottom' }); }
     if (typeof PP !== 'undefined') { PP.fault($('f2'), Math.max(.9, A.every - .1), { color: '#f0603a', until: A.ret + 1.6 }); }
@@ -3595,10 +3598,10 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- sound: hand cues on story beats (at most 3 a second with the kit's own) ----
     KM.bugs([.3, Math.max(.9, A.every - .1)], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
-    C(A.ret + .02, 'tick', .035, 1); C(A.knows + .05, 'pop', .03, 1); C(A.which + .05, 'thud', .045, 0);
+    C(A.ret + .02, 'tick', .035, 1); C(A.tapP + .02, 'tick', .03, 1); C(A.knows + .22, 'tick', .035, 1); C(A.says + .02, 'pop', .025, -1); C(A.which2 + .3, 'swish', .03, 1); C(A.knows + .05, 'pop', .03, 1); C(A.which + .05, 'thud', .045, 0);
     [0, 1, 2].forEach(function(i){ C(A.box + .1 + .12 * i, 'tick', .025, i - 1); });
     C(A.kbDown + .05, 'swish', .04, -1); C(A.code + .1, 'thud', .04, 0);
-    A.land.forEach(function(t, i){ C(t + .02, 'snap', .04, i - 1); });
+    A.land.forEach(function(t, i){ C(t + .02, 'spark', .035, i - 1); });
     C(A.kbUp + .05, 'swish', .04, 1); C(A.tap + .02, 'tick', .045, 0); [0, 1, 2].forEach(function(i){ C(A.fills + .14 * i + .03, 'pop', .04, i - 1); });
     C(A.form + .2, 'swish', .035, -1); C(A.last + .2, 'resolve', .06, 3);
     ['stack', 'cam', 'world', 'scr', 'hook', 'pg', 'form', 'kw', 'sug', 'kbh', 'code', 'dot', 'ov', 'ml1', 'ml2', 'fml', 'fx', 'chip', 'saved'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is on the one phone screen: the keyboard, the tags and the code act on the form'); });
@@ -3620,23 +3623,26 @@ if (typeof PL !== 'undefined') PL.install();
 
   // ===================== DRAWING: every element is a pure function of t =====================
   function pop(t, t0, d){ d = d || .5; var k = t - t0; return k < 0 || k > d ? 0 : Math.sin(Math.PI * k / d); }
-  function phase(t){ var B = [[A.hookOut - .6, A.hookOut + .2], [A.which - .2, A.box + .7], [A.kbDown - .2, A.code + .6], [A.name - .2, A.postal + .7], [A.kbUp - .2, A.fills + .8], [A.form, A.form + .9]], ph = 0, dt = .02;
+  function phase(t){ var B = [[A.knows + .1, A.which2 + .6], [A.hookOut - .6, A.hookOut + .2], [A.which - .2, A.box + .7], [A.kbDown - .2, A.code + .6], [A.name - .2, A.postal + .7], [A.kbUp - .2, A.fills + .8], [A.form, A.form + .9]], ph = 0, dt = .02;
     for (var u = 0; u < t; u += dt) { var g = 1; for (var i = 0; i < B.length; i++) if (u > B[i][0] && u < B[i][1]) { g = .25; break; } ph += 1.7 * g * Math.min(dt, t - u); } return ph; }
-  function focusAt(t){ if (t < A.ret) return 2; if (t < A.kbDown) return 3; if (t > A.kbUp + .1 && t < A.fills + .5) return 1; return 0; }
+  function focusAt(t){ if (t < A.tapP) return 2; if (t < A.kbDown) return 3; var c0 = A.code + .3; if (t >= c0 && t < A.name - .2) return Math.min(3, 1 + Math.floor((t - c0) / .5)); if (t >= A.name - .2 && t < A.line - .2) return 1; if (t >= A.line - .2 && t < A.postal - .2) return 2; if (t >= A.postal - .2 && t < A.postal + .9) return 3; if (t > A.kbUp + .1 && t < A.fills + .5) return 1; return 0; }
   function valAt(i, t){   // what box i (1..3) holds at t
     if (t >= A.fills + .14 * (i - 1)) return VAL[i - 1];
     if (t >= A.clear) return '';
     if (i === 1) return VAL[0];
     if (i === 2) { var n = 0; TY.forEach(function(x){ if (t >= x) n++; }); return '14 Ro' + TYPED.slice(0, n); }
+    if (i === 3) { var m = 0; DG.forEach(function(x){ if (t >= x) m++; }); return '4110'.slice(0, m); }
     return ''; }
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.tell == null) return;
     // the keyboard: up while typing, down for the code, up for the one tap, down for the held answer
     // the camera: a screen-recording zoom (plain phone grammar): in on the boxes and the keyboard's bar for the cause, out for the code, in for the one tap, out for the keep frame
     var z1 = kf(t, [[A.knows - .6, 1], [A.knows + .2, 1.12], [A.kbDown - .35, 1.12], [A.kbDown + .2, 1]]), z2 = kf(t, [[A.kbUp - .1, 1], [A.kbUp + .45, 1.12], [A.form + .05, 1.12], [A.form + .6, 1]]);
-    var ph = phase(t); $('pg').style.translate = (3.8 * Math.sin(ph)).toFixed(2) + 'px ' + (3.8 * Math.cos(ph)).toFixed(2) + 'px';   // idle life: the page breathes a hair (85 grammar), slower while a story beat moves (CALM)
-    var cz = Math.max(z1, z2), form = $('form'); form.style.transformOrigin = '270px 140px'; var fy = kf(t, [[A.kbDown, 0], [A.kbDown + .5, 36], [A.kbUp - .1, 36], [A.kbUp + .4, 0]]);   // with the keyboard down, the form settles lower, over the code that fixes it
+    var ph = phase(t); $('pg').style.translate = (3.2 * Math.sin(ph)).toFixed(2) + 'px ' + (3.2 * Math.cos(ph)).toFixed(2) + 'px';   // idle life: the page breathes a hair (85 grammar), slower while a story beat moves (CALM)
+    var z3 = kf(t, [[A.name - .45, 1], [A.name - .05, 1.08], [A.postal + .5, 1.08], [A.postal + .95, 1]]), oy = kf(t, [[A.line - .3, 152], [A.line + .05, 248], [A.postal - .3, 248], [A.postal + .05, 344]]);   // the screen-recording zoom follows the box its code line names
+    var cz = Math.max(z1, z2, z3), form = $('form'); form.style.transformOrigin = '270px ' + (z3 > 1.0005 ? oy.toFixed(1) : 140) + 'px'; var fy = kf(t, [[A.kbDown, 0], [A.kbDown + .5, 36], [A.kbUp - .1, 36], [A.kbUp + .4, 0]]) + kf(t, [[A.tapP, 0], [A.tapP + .4, -26], [A.knows - .6, -26], [A.knows - .15, 0]]);   // tapping the postal box scrolls it into view above the keyboard (the phone does this)   // with the keyboard down, the form settles lower, over the code that fixes it
     form.style.transform = (fy > .01 ? 'translateY(' + fy.toFixed(2) + 'px) ' : '') + (cz > 1.0005 ? 'scale(' + cz.toFixed(4) + ')' : '');
+    if (KB && KB.__keys) { var nm = t >= A.num && t < A.kbDown + .5; Object.keys(NUMK).forEach(function(k){ var e = KB.__keys[k]; if (e && e.key.firstChild && e.key.firstChild.nodeType === 3) e.key.firstChild.nodeValue = nm ? NUMK[k] : (k === '123' ? '123' : k); }); }
     var kd = kf(t, [[A.kbDown, 0], [A.kbDown + .45, 308], [A.kbUp, 308], [A.kbUp + .45, 0], [A.form + .15, 0], [A.form + .6, 308]]);
     $('kw').style.transform = 'translateY(' + kd.toFixed(2) + 'px)';
     // the code card: rises where the keyboard was, steps aside for the one tap, comes back for the keep frame
@@ -3652,11 +3658,13 @@ if (typeof PL !== 'undefined') PL.install();
       if (t >= A.clear && t < A.clear + .3 && v === '') { $('v' + i).textContent = valAt(i, A.clear - .01); }
       $('hn' + i).style.display = $('v' + i).textContent ? 'none' : ''; $('hn' + i).style.opacity = t >= A.clear && t < A.fills ? P(t, A.clear + .3, A.clear + .65).toFixed(3) : '';   // the empty boxes ease in: a new checkout, not a reset
       f.classList.toggle('focus', fo === i);
-      var typing = TY.some(function(x){ return t >= x && t < x + .4; }) && i === 2;
+      var typing = (TY.some(function(x){ return t >= x && t < x + .4; }) && i === 2) || (DG.some(function(x){ return t >= x && t < x + .4; }) && i === 3);
       $('c' + i).style.opacity = fo === i ? (typing || ((t * 1.9) % 1) < .55 ? 1 : 0) : 0;
       var fl = pop(t, fill, .7) * (t >= A.fills ? 1 : 0);
-      f.style.boxShadow = fl > .01 ? '0 0 0 ' + (4 * fl).toFixed(2) + 'px rgba(' + MINTR + ',' + (.45 * fl).toFixed(3) + ')' : '';
-      if (fl > .01) f.style.borderColor = 'rgba(' + MINTR + ',' + (.5 + .5 * fl).toFixed(3) + ')'; else f.style.borderColor = '';
+      var lift = i <= 3 ? pop(t, A.land[i - 1] - .05, .6) : 0; f.style.translate = lift > .01 ? '0 ' + (-6 * lift).toFixed(2) + 'px' : '';
+      var hu = pop(t, A.hunt[i - 1], .45); if (hu > .01) fl = Math.max(fl, 0);
+      f.style.boxShadow = hu > .01 ? '0 0 0 ' + (3 * hu).toFixed(2) + 'px rgba(' + VERR + ',' + (.4 * hu).toFixed(3) + ')' : fl > .01 ? '0 0 0 ' + (4 * fl).toFixed(2) + 'px rgba(' + MINTR + ',' + (.45 * fl).toFixed(3) + ')' : '';
+      if (hu > .01) f.style.borderColor = 'rgba(' + VERR + ',' + (.5 + .5 * hu).toFixed(3) + ')'; else if (fl > .01) f.style.borderColor = 'rgba(' + MINTR + ',' + (.5 + .5 * fl).toFixed(3) + ')'; else f.style.borderColor = '';
       $('v' + i).style.color = t >= fill && t < fill + .5 ? MINT : '';
       // the tag: vermilion dashed name="f#" on "which box", its job in mint once the token lands
       var g = $('g' + i), gin = out(P(t, A.box + .12 * (i - 1), A.box + .12 * (i - 1) + .3)), done = t >= A.land[i - 1];
@@ -3671,11 +3679,26 @@ if (typeof PL !== 'undefined') PL.install();
     $('saved').style.boxShadow = sr > .01 ? 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.9 * sr).toFixed(3) + ')' : ''; $('chip').style.opacity = ch.toFixed(3);
     var press = pop(t, A.tap, .3); $('chip').style.background = press > .01 ? 'rgba(' + MINTR + ',' + (.12 + .2 * press).toFixed(3) + ')' : '#2a2a32';
     $('chip').style.boxShadow = 'inset 0 0 0 1.5px rgba(' + MINTR + ',' + (.35 + .4 * press).toFixed(3) + ')';
-    // the thumb: comes in for the one tap on the chip, then leaves
-    var dk = io(P(t, A.tap - .5, A.tap - .05)), dot = $('dot');
-    var don = P(t, A.tap - .5, A.tap - .35) * (1 - P(t, A.tap + .3, A.tap + .55));
-    dot.style.opacity = don.toFixed(3); dot.style.left = (mix(400, 250, dk) - 15).toFixed(2) + 'px'; dot.style.top = (mix(820, 676, dk) - 15).toFixed(2) + 'px';
-    dot.style.transform = 'scale(' + (1 - .18 * pop(t, A.tap - .02, .25)).toFixed(3) + ')';
+    // the thumb: three taps, each a real touch on the screen (the postal box, the saved address, the one-tap chip); it comes in from the lower right, presses, leaves
+    var TP = [[A.tapP, 400, 436 - 0], [A.knows + .2, 400, 676], [A.tap, 250, 676]], dot = $('dot'), don = 0, dx = 400, dy = 820, dp = 0;
+    TP.forEach(function(q){ var o = P(t, q[0] - .5, q[0] - .35) * (1 - P(t, q[0] + .3, q[0] + .55)); if (o > don) { var k = io(P(t, q[0] - .5, q[0] - .05)); don = o; dx = mix(q[1] + 40, q[1], k); dy = mix(q[2] + 150, q[2], k); dp = pop(t, q[0] - .02, .25); } });
+    dot.style.opacity = don.toFixed(3); dot.style.left = (dx - 15).toFixed(2) + 'px'; dot.style.top = (dy - 15).toFixed(2) + 'px'; dot.style.transform = 'scale(' + (1 - .18 * dp).toFixed(3) + ')';
+    // the saved address tries the form: it lifts off the bar, hunts box to box (f1, f2, f3: no box says what it holds), finds no match and drops back
+    var gh = $('gh'), sc = $('scr'), su = sc.offsetWidth / (sc.getBoundingClientRect().width || 540), sr0 = sc.getBoundingClientRect();
+    var by = function(i){ var r = $('f' + i).getBoundingClientRect(); return (r.top - sr0.top) * su + r.height * su / 2; };
+    var hx = 390, hy = 676, ho = 0;
+    if (t > A.knows + .3 && t < A.which2 + .7) {
+      var y1 = by(1), y2 = by(2), y3 = by(3);
+      hy = kf(t, [[A.knows + .35, 676], [A.knows + .75, 560], [A.hunt[0], y1], [A.hunt[0] + .12, y1], [A.hunt[1], y2], [A.hunt[1] + .12, y2], [A.hunt[2], y3], [A.which2, y3], [A.which2 + .45, 676]]);
+      hx = kf(t, [[A.knows + .35, 330], [A.knows + .75, 300], [A.hunt[0], 360], [A.hunt[2], 360], [A.which2, 360], [A.which2 + .45, 330]]);
+      ho = P(t, A.knows + .3, A.knows + .45) * (1 - P(t, A.which2 + .3, A.which2 + .6)); }
+    gh.style.opacity = ho.toFixed(3); gh.style.left = (hx - 135).toFixed(2) + 'px'; gh.style.top = (hy - 19).toFixed(2) + 'px';
+    var miss = Math.max(pop(t, A.hunt[0] + .05, .3), pop(t, A.hunt[1] + .05, .3), pop(t, A.hunt[2] + .05, .3));
+    gh.style.boxShadow = 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.35 + .55 * miss).toFixed(3) + '), 0 6px 18px rgba(2,2,10,.55)';
+    // the code types itself in, line by line, as the box it names takes focus (monospace: one character at a time)
+    ['cl0', 'cl1', 'cl2'].forEach(function(id, i){ var e = $(id), t0 = A.code + .3 + .5 * i, k = P(t, t0, t0 + .48);
+      if (t < A.name - .25 && t < A.form) { var L = e.textContent.length, n = Math.floor(k * L + .001); e.style.clipPath = n >= L ? '' : 'inset(-6px calc(100% - ' + n + 'ch) -6px -2px)'; } else e.style.clipPath = ''; });
+    var ok = P(t, A.fills + .45, A.fills + .8); $('btn').style.boxShadow = ok > .01 ? 'inset 0 0 0 1.5px rgba(' + MINTR + ',' + (.55 * ok).toFixed(3) + ')' : '';   // the form is complete: Continue lights
     // hook, fixed title, formula
     $('hook').style.opacity = (1 - P(t, A.hookOut - .25, A.hookOut)).toFixed(3);
     var fm = out(P(t, A.tell, A.tell + .4)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(2) + 'px)';
