@@ -1435,7 +1435,7 @@
     var s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null, m = (DATA && DATA.c[name]) || {};
     if (!s || !(s.video || s.play) || m.sample) return false;
     if (m.hidden) return !!(r && r.override);
-    return !r || !r.held || !!r.override; }
+    return m.hidden === false || !r || !r.held || !!r.override; }   // 22 Dec 2026: the fresh posting list wins over a status store not yet rebuilt
   function openReel(name, flash){
     if (!DATA) { pendingReel = name; return; }
     if (NO_WIP && !released(name)) { reelName = null; go('today'); tapToast('That reel is still being made. It shows here once it is ready to post.'); return; }
@@ -1876,6 +1876,8 @@
     // 22 Dec 2026 (client: "align with what's being shown in the app"): a reel being remade carries "heldNote" in captions.json; while it is hidden it
     // shows as Held with that line (e.g. "New version coming, don't post yet"); its builder only flips hidden to false when the new final lands
     var cm = (DATA && DATA.c[r.name]) || {}; if (cm.heldNote && cm.hidden && !posted) { held = true; why = String(cm.heldNote); }
+    // 22 Dec 2026: the status store is rebuilt a minute or more after a reel is unhidden; the posting list (read fresh) wins, so a just-released final shows Ready on the first open
+    if (held && !why && r.held === true && cm.hidden === false && !(r.state && r.state.k === 'held')) held = false;
     if (NO_WIP && !posted && !held && !released(r.name)) return null;
     if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
