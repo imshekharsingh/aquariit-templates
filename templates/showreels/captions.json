@@ -7314,5 +7314,51 @@
    "source": "plan",
    "wordsPerS": 2.3
   }
+ },
+ "showreel-88-accordion": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Your FAQ answers pile up and the page keeps growing? 📚 Most people add JavaScript for an accordion. HTML already has one.\n\nGive every <details> the same name, e.g. <details name=\"faq\">. Open one and the last one closes by itself. No script, no library. Works in Chrome, Edge, Firefox and Safari (17.2+).\n\nSame name, one answer open.\n\nSource: MDN, the <details> element (\"name\": only one of the grouped <details> elements can be open at a time).\n\nSend this to whoever built your help page. Did you know this one? yes or no 👇",
+  "aiLabel": false,
+  "about": "On a shop's help page every FAQ answer you open stays open and the page keeps growing; most people add JavaScript for an accordion, but HTML already has one: give every <details> the same name (MDN <details> name: only one of the grouped elements can be open at a time; Chrome 120, Firefox 130, Safari 17.2) and opening one closes the last. TRIAL experiment 4 (topic type: a feature you didn't know, not a fault) for Wed 23 Dec, posted by the client as an Instagram Trial after the main reels.",
+  "concept": "House look web-ink-vermilion, ~21 s: a FAQ page card; answers open one after another and the page keeps growing (rail thumb shrinks, vermilion); an accordion.js pill drops and is struck out on 'You don't need it' as every row folds shut; the code card lands, the name \"faq\" flies into the first row and runs down every row; then opening one closes the last, again and again; keep frame 'Same name. One answer open.' with the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Your FAQ can",
+    "close itself."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#css",
+   "#webdesign"
+  ],
+  "keywords": [
+   "html accordion without javascript",
+   "details name attribute",
+   "exclusive accordion",
+   "faq accordion html",
+   "details summary",
+   "HTML tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a FAQ list on a phone help page: answers pile up, then one name makes opening one close the last",
+   "hookType": "claim",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }

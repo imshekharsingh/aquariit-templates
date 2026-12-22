@@ -89,6 +89,14 @@
    "ground": "#10111d",
    "date": "2026-12-22",
    "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "88-accordion.html",
+   "set": "web-ink-vermilion (PC.use set object, house look)",
+   "hero": "#f0603a",
+   "ground": "#10111d",
+   "date": "2026-12-23",
+   "house": "web-ink-vermilion"
   }
  ],
  "tech": [
