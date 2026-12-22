@@ -4654,3 +4654,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 ## 2026-12-22 ~11:40 IST, 87-autofill trial rework (client: reels mostly static)
 - Story motion added: postal tap scrolls the box into view and 4110 typed on the 123 keys; the saved address lifts off the bar, hunts box to box (vermilion miss flash) and drops back; code lines type themselves; zoom follows each box as its token lands, box lifts; code rises as the keyboard drops (SPREAD); Continue lights when filled. HERO ACTS 90 %, LOCAL DRAFT PASS 30670499.
 - Gate quirk: story-gate modeFor ranks only unhidden web reels, so redrafting a reel that is already unhidden flips N4/N5 to FAIL (N4 can never pass a plain-screen reel). Re-hid 87 during the rework; worth fixing in the gate.
+
+## 2026-12-22 ~13:40 IST, 87-autofill trial rework DONE
+- Cloud draft #3 PASS a51a9d98 (run 50998209660), finish render run 51000603139 PASS (OQA PASS, N14 +5 ms), item 13, unhidden for Tue 22 20:00. Craft BAR HOLDS acts Y + CRITIC READY (local7).
