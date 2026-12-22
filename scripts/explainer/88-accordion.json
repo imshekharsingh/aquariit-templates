@@ -1,0 +1,222 @@
+{
+ "name": "showreel-88-accordion",
+ "seek": "scripts/explainer/88-accordion.html",
+ "style": "Trial experiment 4 (topic type: a feature you didn't know). House look web-ink-vermilion: one FAQ page card on a still camera with one lean-in at the turn. The FAQ list acts on every line: answers open and push the page, it scrolls and grows, every row folds shut when the script is struck, a name tag runs down the rows, then opening one closes the last, again and again.",
+ "dur": 24.3,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "Your FAQ can close itself. Right now, every answer you open stays open, and the page keeps growing. Most people write JavaScript for this. Plain HTML already does this on its own. Give every details tag the same name. Now open one, and the last one closes by itself. Same name, one answer open.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   2.55,
+   7.55,
+   10.35,
+   13.35,
+   16.25,
+   19.75
+  ],
+  "speeds": [
+   0.9,
+   0.88,
+   0.88,
+   0.85,
+   0.85,
+   0.88,
+   0.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    56,
+    262,
+    484,
+    652
+   ],
+   "subject": [
+    56,
+    262,
+    484,
+    652
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "growing"
+   },
+   "after": {
+    "say": "closes"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   56,
+   262,
+   484,
+   652
+  ]
+ },
+ "caption": "Your FAQ answers pile up and the page keeps growing? 📚 Most people add JavaScript for an accordion. HTML already has one.\n\nGive every <details> the same name, e.g. <details name=\"faq\">. Open one and the last one closes by itself. No script, no library. Works in Chrome, Edge, Firefox and Safari (17.2+).\n\nSame name, one answer open.\n\nSource: MDN, the <details> element (\"name\": only one of the grouped <details> elements can be open at a time).\n\nSend this to whoever built your help page. Did you know this one? yes or no 👇",
+ "keywords": [
+  "html accordion without javascript",
+  "details name attribute",
+  "exclusive accordion",
+  "faq accordion html",
+  "details summary",
+  "HTML tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontend",
+  "#css",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/details",
+   "note": "MDN <details> (read 22 Dec 2026 from the mdn/content source): name \"enables multiple <details> elements to be connected, with only one open at a time ... accordions without scripting\"; opening one causes another to close. Browser support (mdn/browser-compat-data html.elements.details.name): Chrome 120, Edge 120, Firefox 130, Safari 17.2, iOS Safari 17.2"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 22.996261363636368,
+  "beats": [
+   [
+    0,
+    7.294886363636364,
+    "every answer you open stays open and the page keeps growing"
+   ],
+   [
+    7.294886363636364,
+    13.049999999999999,
+    "the script you would add is struck out; the rows fold shut"
+   ],
+   [
+    13.049999999999999,
+    22.996261363636368,
+    "one name on every row: open one and the last one closes"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.294886363636364
+   ],
+   [
+    7.294886363636364,
+    11.933034090909091
+   ],
+   [
+    11.933034090909091,
+    16.271693181818183
+   ],
+   [
+    16.271693181818183,
+    22.996261363636368,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    6.0948863636363635,
+    6.5948863636363635,
+    "answer 5 opens, the page grows"
+   ],
+   [
+    7.294886363636364,
+    7.894886363636363,
+    "the page scrolls back to the top"
+   ],
+   [
+    12.03303409090909,
+    12.833034090909091,
+    "every row folds shut"
+   ],
+   [
+    17.402363636363635,
+    17.902363636363635,
+    "one opens, the last closes"
+   ],
+   [
+    18.450829545454546,
+    18.950829545454546,
+    "one opens, the last closes"
+   ]
+  ]
+ }
+}
