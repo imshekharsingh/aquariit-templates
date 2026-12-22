@@ -7360,5 +7360,56 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-tech-ai-laptop": {
+  "channel": "tech",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is an AI laptop worth it? Only if you'll use what runs on the laptop itself. 💻\n\nChatbots like Copilot run in the cloud, so any Windows 11 laptop can use them. A Copilot+ PC adds an AI chip (an NPU of 40+ TOPS) for features that run on the device, like Live Captions translating audio from 40+ languages into English, and improved Windows search.\n\nChatting? Any laptop. Translated captions on the laptop? Copilot+.\n\nSource: Microsoft, \"Windows 11 specifications and requirements\".\n\nSend this to whoever's buying a laptop this week. Cloud or chip? One word 👇",
+  "about": "Chatbots run in the cloud, so any Windows 11 laptop can use them; Copilot+ PCs (NPU 40+ TOPS) run features on the device such as Live Captions translation into English and improved Windows search.",
+  "concept": "our laptop runs a chatbot whose work streams to the cloud while its AI chip sits cold; the chip is drawn on, a lime packet drops into it and climbs back as the caption turns from Spanish to English; each verdict row is landed by its own packet; the laptop acts on every line.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Paid for AI?",
+    "Chat skips it."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#ailaptop",
+   "#copilotpc",
+   "#laptopbuyingguide",
+   "#npu",
+   "#techtips"
+  ],
+  "keywords": [
+   "is an ai laptop worth it",
+   "copilot plus pc worth it",
+   "what does an npu do",
+   "ai laptop vs normal laptop",
+   "do i need an ai pc for chatgpt",
+   "live captions translation windows"
+  ],
+  "palette": "black",
+  "format": "showdown",
+  "device": "laptop",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)"
+  ],
+  "style": {
+   "lengthS": 19.9,
+   "wordsPerS": 2.41,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a laptop whose AI work goes to the cloud, then into its own chip",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
  }
 }
