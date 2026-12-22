@@ -83,10 +83,10 @@ if (opt('--media-check')) {
   say(`MEDIA CHECK @${A.username}: ${m.media_product_type || m.media_type} posted ${m.timestamp} ${m.permalink}`);
   if (!m.media_url) { say('MEDIA CHECK: no media_url returned'); process.exit(0); }
   const { writeFileSync: wf, readFileSync: rf } = await import('node:fs'), { spawnSync: sp } = await import('node:child_process');
-  const r = await fetch(m.media_url); const buf = Buffer.from(await r.arrayBuffer()); wf('/tmp/ig-media.mp4', buf);
-  const pr = sp('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height', '-of', 'default=nw=1', '/tmp/ig-media.mp4'], { encoding: 'utf8' });
+  const r = await fetch(m.media_url); const buf = Buffer.from(await r.arrayBuffer()); wf('/tmp/ig-media.video', buf);
+  const pr = sp('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height', '-of', 'default=nw=1', '/tmp/ig-media.video'], { encoding: 'utf8' });
   say(`MEDIA FILE: ${buf.length} bytes; ${(pr.stdout || pr.stderr || 'no ffprobe').trim().replace(/\n/g, ', ')}`);
-  for (const t of at) { const o = `/tmp/ig-f-${t}.jpg`; sp('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', '/tmp/ig-media.mp4', '-frames:v', '1', '-vf', 'scale=270:-2', '-q:v', '5', o]);
+  for (const t of at) { const o = `/tmp/ig-f-${t}.jpg`; sp('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', '/tmp/ig-media.video', '-frames:v', '1', '-vf', 'scale=270:-2', '-q:v', '5', o]);
     try { say(`MEDIA FRAME ${t} ${rf(o).toString('base64')}`); } catch { say(`MEDIA FRAME ${t} none`); } }
   process.exit(0);
 }
