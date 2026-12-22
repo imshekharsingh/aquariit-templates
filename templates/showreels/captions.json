@@ -7072,16 +7072,16 @@
    "wordsPerS": 2.5
   }
  },
- "showreel-c3-hydroplane": { "heldNote": "New version coming, don't post yet",
-  "caption": "Hit standing water and the car started sliding? 🌧️ Turns out your tires are riding on water, not road.\n\nThat's hydroplaning: the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
+ "showreel-c3-hydroplane": {
+  "caption": "Hit a puddle and your car starts sliding? 🌧️ That's hydroplaning: your tires are on water, not the road.\n\nHydroplaning means the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
   "channel": "c3",
   "engine": "design",
   "postOn": "2026-12-22",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
-  "about": "You drove into standing water and the car started sliding: the tires ride on water, not road (hydroplaning). Braking can throw the car into a skid; ease off the gas slowly and don't brake (California DMV Driver Handbook).",
-  "concept": "Low rear chase view behind a small white car on a wet road in the rain: the rear tires float on a bright sheet of water, spray, lane dashes rushing; the brake lights flare (the reflex) and on 'skid' the car slews off its lane; the moment rewinds; easing off slows everything, the water slides out, the tires settle and teal contact patches are drawn on; the formula 'Tires on water? Ease off, don't brake.'",
+  "about": "You hit a puddle and your car starts sliding: that's hydroplaning, your tires are on water, not the road. Hitting the brakes can throw you into a skid; ease off the gas slowly until your tires find the road (California DMV Driver Handbook).",
+  "concept": "Low rear chase view behind a dark car on a wet road in the rain: the car slides across its lane, the camera pushes in on a rear tyre as a wedge of water lifts it off the road, the brake lights flare and the car skids, the moment rewinds, the car straightens slowly and the tyres touch down on the road.",
   "cover": {
    "t": 0.5,
    "lines": [
@@ -7112,11 +7112,11 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 19.25,
+   "lengthS": 19.75,
    "wordsPerS": 2.2,
-   "shotChanges": 0,
+   "shotChanges": 1,
    "look": "light",
-   "hero": "the rear of a small car riding on a sheet of standing water",
+   "hero": "a dark car sliding on standing water, its tyres lifted by a wedge of water",
    "firstSecondTension": "yes",
    "payoff": "tip"
   },
@@ -7127,7 +7127,8 @@
    }
   ]
  },
- "showreel-86-jumptop": { "heldNote": "New version coming at about 4 PM",
+ "showreel-86-jumptop": {
+  "heldNote": "New version coming at about 4 PM",
   "channel": "web",
   "postOn": "2026-12-22",
   "postAt": "20:00",
@@ -7160,9 +7161,20 @@
    "HTML tips",
    "web design"
   ],
-  "style": {"firstSecondTension": "yes", "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are", "hookType": "contrast", "lengthS": 22.0, "look": "dark", "payoff": "tip", "shotChanges": 0, "source": "plan", "wordsPerS": 2.4}
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are",
+   "hookType": "contrast",
+   "lengthS": 22.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  },
- "showreel-tech-5g-auto": { "heldNote": "New version coming, don't post yet",
+ "showreel-tech-5g-auto": {
+  "heldNote": "New version coming, don't post yet",
   "channel": "tech",
   "postOn": "2026-12-22",
   "postAt": "20:00",
