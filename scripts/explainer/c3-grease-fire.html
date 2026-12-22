@@ -3610,7 +3610,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.HOLDS = [[DUR - END_HOLD, DUR], [T.stop + .1, T.stop + .8], [T.off + .4, T.off + .9]];
     window.CALM = { dur: DUR, beats: [[0, T.l2, 'the pan is on fire, the glass tips over it'], [T.l2, T.l3, 'stop: never water'], [T.l3, T.l4, 'water sinks, flashes to steam, throws the oil up'], [T.l4, T.l5, 'lid on, heat off'], [T.l5, DUR, 'send it to the cook']],
       steps: [[0, T.l2], [T.l2, T.l3], [T.l3, T.l4], [T.l4, T.l5], [T.l5, DUR]],
-      moves: [[0, T.water1, 'the glass tips over the pan'], [T.water1, T.stop, 'a drop leaves the glass'], [T.stop, T.stop + .4, 'the glass jolts and freezes'], [T.cut0, T.cut0 + .5, 'the pan wall turns see-through'], [T.sinks, T.sinks + .6, 'the drop sinks under the oil'], [T.steam, T.steam + .5, 'it flashes into steam'], [T.throws, T.throws + .45, 'the burning oil is thrown up'], [T.rw0, T.rw1, 'the what-if rewinds, the glass leaves'], [T.lid0, T.lid1, 'the lid slides on'], [T.off - .1, T.off + .35, 'the knob turns to OFF'], [T.sendW, PD.t1, 'the send pill drops']] };
+      moves: [[0, T.water1, 'the glass tips over the pan'], [T.water1, T.stop, 'a drop leaves the glass'], [T.stop, T.stop + .4, 'the glass jolts and freezes'], [T.cut0, T.cut0 + .6, 'the camera leans in, the pan wall turns see-through'], [T.sinks, T.sinks + .6, 'the drop sinks under the oil'], [T.steam, T.steam + .5, 'it flashes into steam'], [T.throws, T.throws + .45, 'the burning oil is thrown up'], [T.rw0, T.rw1, 'the what-if rewinds, the glass leaves'], [T.lid0, T.lid1, 'the lid slides on'], [T.off - .1, T.off + .35, 'the knob turns to OFF'], [T.sendW, PD.t1, 'the send pill drops']] };
     PK.publish();
     if (window.CUES && window.CUES.cues && typeof PR !== 'undefined') window.CUES.cues = window.CUES.cues.concat(PR.cues(.35));
     if (window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.35)).concat(PP.cues(.35)).sort(function(a, b){ return a.t - b.t; });
@@ -3742,7 +3742,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     // the HIGH / OFF label beside the knob
     var off = t >= T.off - .05; $('klH').style.visibility = off ? 'hidden' : 'visible'; $('klHw').style.opacity = seg(t, T.stop + .2, T.stop + .5).toFixed(3); $('klOw').style.visibility = off ? 'visible' : 'hidden';
     // a slow 2 % push
-    var z = 1 + .02 * eio(seg(t, 0, DUR - END_HOLD)); $('cam').style.transformOrigin = '270px 520px'; $('cam').style.transform = 'scale(' + z.toFixed(4) + ')';
+    var zk = eio(seg(t, T.cut0, T.cut0 + .6)) * (1 - eio(seg(t, T.rw0, T.rw0 + .6)));   // the camera leans in for the see-through turn, back out for the fix
+    var z = (1 + .02 * eio(seg(t, 0, DUR - END_HOLD))) * (1 + .2 * zk); $('cam').style.transformOrigin = '300px 684px'; $('cam').style.transform = 'scale(' + z.toFixed(4) + ')';
     // ---- the hook card becomes the fixed title in the breath
     var tc = eio(seg(t, T.title, T.title + .4)), ho = 1 - seg(t, T.title, T.title + .18), to2 = seg(t, T.title + .2, T.title + .4);
     S('hk', { opacity: ho.toFixed(3), visibility: ho <= 0 ? 'hidden' : 'visible' }); S('tt', { opacity: to2.toFixed(3) });
