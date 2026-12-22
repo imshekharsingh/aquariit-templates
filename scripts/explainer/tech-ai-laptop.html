@@ -3602,8 +3602,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop can do it. Its Copilot Plus chip works right on the laptop, translating captions in real time. Pay for that chip only if you'll use those features.";
-  var DUR = 18.3, AT = [0.2, 4.3, 8.5, 13.95], LINES = [10, 12, 14, 10];
+  var TEXT = "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop does it. Its Copilot Plus chip works on the laptop, translating captions in real time. Pay for that chip only if you'll use those features.";
+  var DUR = 18.3, AT = [0.2, 4.3, 8.5, 13.95], LINES = [10, 11, 13, 10];
   var V, PH, A = {}, BK = [], PKS = [];
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3632,7 +3632,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.r1 = A.card + .2; A.r2 = Math.max(A.r1 + .5, at('only', 1, A.r1 + .5) + .1); A.ck = A.r2 + .2; A.pills = A.plus2 + .35; A.m1 = A.plus2 + .3; A.m2 = A.m1 + .4;
     // the laptop's acts (time, tilt deg, turn deg, scale, y px, x px): every line moves the object itself (core 4 + F29 HERO ACTS)
     KEYS = [[0, -2, 0, 1, 0, 0], [A.rows[0], 3.5, 0, 1, -3, 0], [A.rows[1], -3.5, 0, 1, 0, 0], [A.rows[2], 3.5, 0, 1, -3, 0], [A.q2, -3, 0, 1.01, 0, 0], [A.an2a, 2.5, 0, 1.01, -2, 0], [L[1] - .1, 0, 0, 1, 0, 0], [L[1] + .45, -3, -7, 1.02, -5, 8], [Math.max(L[1] + .75, Math.min(L[1] + 1.0, A.cloud - .6)), 1.5, -3, 1.0, 2, 3],
-      [A.cloud - .1, 2, -24, 1, -6, 20], [A.land, 1, -22, 1.01, 2, 18], [A.any + .1, -4.5, 0, .97, 10, 0], [A.an2b + .4, 1.5, 0, 1, 0, 0], [Math.max(A.an2b + .75, at('do', 1, A.an2b + .9)), -3.5, 4, 1.02, -6, -4], [A.dip, 0, 0, .98, 8, 0], [Math.max(A.dip + .5, A.chip - .55), 2.5, 6, 1.0, 0, -6],
+      [A.cloud - .1, 2, -24, 1, -6, 20], [A.land, 1, -22, 1.01, 2, 18], [A.any + .1, -4.5, 0, .97, 10, 0], [A.an2b + .4, 1.5, 0, 1, 0, 0], [Math.max(A.an2b + .75, at('does', 1, A.an2b + .9)), -3.5, 4, 1.02, -6, -4], [A.dip, 0, 0, .98, 8, 0], [Math.max(A.dip + .5, A.chip - .55), 2.5, 6, 1.0, 0, -6],
       [A.chip - .05, 0, 0, .97, 16, 0], [A.chip + .55, -1, 0, 1, 0, 0], [A.pin - .1, 0, 0, 1, 6, 0], [A.capflip - .1, 1.5, 0, 1.02, -2, 0], [A.capflip + .45, -2, 5, 1.03, -4, -4], [A.live, 0, 0, 1.07, -10, 0],
       [A.f1, -4.5, 0, 1.02, 6, -6], [A.f2, 4.5, 0, 1.02, 6, 6], [A.plus2 - .05, 0, 0, 1.01, 4, 0], [A.m1 + .05, 0, -9, 1.01, 4, 10], [A.m2 + .05, 0, 0, 1.0, 12, 0], [A.m2 + .7, 0, 0, 1.0, 6, 0]]; KEYS.sort(function(a, b){ return a[0] - b[0]; });
     // the chip is DRAWN ON when the voice names it (K11, the reel's one draw), the badge is knocked off on "any laptop", the row-2 check drops in on "Plus"
