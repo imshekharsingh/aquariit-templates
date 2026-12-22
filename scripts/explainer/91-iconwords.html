@@ -31,9 +31,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #pg{left:0;top:50px;width:420px;height:446px}
 #ttl{left:68px;top:14px;white-space:nowrap;font-size:24px;line-height:29px}
 .sp{position:absolute;width:28px;height:28px;overflow:visible}
-.sp .w{position:absolute;left:0;top:2px;font:500 19px/24px 'Inter',sans-serif;color:#ffb39e;white-space:nowrap;transform-origin:0 50%}
+.sp .w{position:absolute;left:0;top:2px;font:500 18px/24px 'JetBrains Mono','DM Mono',monospace;color:#ffb39e;white-space:nowrap;transform-origin:0 50%}
 .sp svg{position:absolute;left:0;top:0;width:28px;height:28px;fill:none;stroke:#f4f2ee;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.sp .ph{position:absolute;left:-3px;top:-3px;width:34px;height:34px;border-radius:9px;border:1.5px dashed rgba(95,211,160,.8);opacity:0}
+.sp .ph{position:absolute;left:-3px;top:-3px;width:34px;box-sizing:border-box;height:34px;border-radius:9px;border:1.5px dashed rgba(95,211,160,.8);opacity:0}
 .sp .rg{position:absolute;left:-7px;top:-7px;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px rgba(95,211,160,.9);opacity:0}
 #img{left:20px;top:58px;width:380px;height:150px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#4c468c 0,rgba(76,70,140,0) 60%),linear-gradient(160deg,#20212f,#141524);box-shadow:inset 0 0 0 1px rgba(244,242,238,.08)}
 #mug{left:150px;top:30px;width:76px;height:92px;border-radius:10px 10px 22px 22px;background:linear-gradient(90deg,#8a8aa0,#c4c3cc 45%,#b9b8c2 70%,#a4a3ae)}
@@ -49,7 +49,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #tsel{left:40px;top:68px;width:24px;height:3px;border-radius:2px;background:#8a8aa0}
 #badge{left:0;top:0;width:20px;height:20px;border-radius:10px;background:#5fd3a0;color:#08080f;font:700 18px/20px 'Inter',sans-serif;text-align:center;opacity:0;z-index:3}
 #fp{left:34px;top:164px;height:30px;padding:0 12px;border-radius:15px;background:#262839;box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.85);color:#ffb39e;font:500 18px/30px 'Inter',sans-serif;white-space:nowrap;opacity:0;z-index:6}
-#code{z-index:12;left:40px;top:136px;width:340px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
+#code{z-index:12;left:40px;top:222px;width:340px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #ccov{position:absolute;top:6px;bottom:6px;right:14px;width:0;background:#1c1d2b;z-index:2;pointer-events:none}
 #c1{left:0;top:0;width:340px;text-align:center;font:500 19px/52px 'JetBrains Mono','DM Mono',monospace;color:#d9d8e3;white-space:pre}
@@ -3545,7 +3545,7 @@ if (typeof PL !== 'undefined') PL.install();
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
-  var st = $('st'), V, A = {}, DUR = 24, SP = [], N = 7;
+  var st = $('st'), V, A = {}, DUR = 24, SP = [], N = 7, LBW = 106, TLW = [60, 60, 60, 60];
   window._A = A;
   // spots: 0 back, 1 heart, 2 button, 3 home, 4 search, 5 cart, 6 person. APPEAR = when each raw name shows on the first load (frame 0 already has four)
   var APPEAR = [-1, .55, .95, -1, -1, -1, -1], SPILL = [5, 2, 1, 0];   // the names that spill over something, in order
@@ -3586,7 +3586,7 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PR !== 'undefined') PR.restyle($('prog'), A.tl, { to: { bg: MINT }, d: .45 });
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('code'), A.code, { from: 'top' }); }
     // ---- K14: the raw cart name is the fault (shake, ring, label) ----
-    if (typeof PP !== 'undefined' && PP.fault) PP.fault($('s5'), A.spell, { color: '#f0603a', label: 'Not an icon', until: A.spell + 1.3 });
+    if (typeof PP !== 'undefined' && PP.fault) PP.fault($('tabs'), A.spell, { color: '#f0603a', until: A.spell + 1.3 });   // ring the bar, no label: nothing covers the names
     // ---- sound: hand cues on story beats ----
     KM.bugs([.3, A.spell + .02], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -3601,6 +3601,8 @@ if (typeof PL !== 'undefined') PL.install();
     C(A.end + .1, 'resolve', .07, 3);
     ['stack', 'cam', 'world', 'hook', 'card', 'pg', 'img', 'btn', 'tabs', 'code', 'fp', 'prog', 'pool', 'fx', 'fml', 'send', 'badge', 'tsel', 'tpill'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one shop page: the icon names, the font and the code act on it'); });
     SP = []; for (var s = 0; s < N; s++){ var e = $('s' + s); SP.push({ el: e, w: e.querySelector('.w'), svg: e.querySelector('svg'), paths: [].slice.call(e.querySelectorAll('path')), ph: e.querySelector('.ph'), rg: e.querySelector('.rg') }); KM.mark(e, 'tree', 'an icon button of the page (the hero)'); }
+    SP.forEach(function(sp){ sp.w.style.transform = 'none'; sp.ww = sp.w.scrollWidth + 2; });
+    LBW = $('btn').querySelector('.bl').scrollWidth; TLW = [].map.call(document.querySelectorAll('.tl'), function(n){ var c = n.cloneNode(true); c.style.width = 'auto'; n.parentNode.appendChild(c); var w = c.scrollWidth + 16; c.remove(); return w; });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'why' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
@@ -3622,19 +3624,19 @@ if (typeof PL !== 'undefined') PL.install();
   function pop(t, t0, d){ d = d || .5; var k = t - t0; return k < 0 || k > d ? 0 : Math.sin(Math.PI * k / d); }
   // one spot: how much of its raw name and of its icon shows, the dashed "hidden" box, the mint ring, the vermilion heat
   function spot(i, t){
-    var w = APPEAR[i] < 0 ? 1 : P(t, APPEAR[i], APPEAR[i] + .2), ic = 0, draw = 0, sx = 1, ph = 0, rg = 0, hot = 0;
+    var w = APPEAR[i] < 0 ? 1 : P(t, APPEAR[i], APPEAR[i] + .2), occ = w, ic = 0, draw = 0, sx = 1, ph = 0, rg = 0, hot = 0;
     var tf = A.flip + .1 * i, f = io(P(t, tf, tf + .3));
-    w *= 1 - f; sx = 1 - .75 * f; ic = P(t, tf + .05, tf + .2); draw = out(P(t, tf + .05, tf + .4));
-    if (t >= A.back) { var r = P(t, A.back + .03 * i, A.back + .03 * i + .25); w = r; sx = .25 + .75 * r; ic = 1 - r; draw = 1; }
-    if (t >= A.tl) { var h = P(t, A.tl + .05 * i, A.tl + .05 * i + .25); w = 1 - h; ph = h; ic = 0; }
-    if (t >= A.now) { ph = 1; w = 0; ic = 0; }
+    w *= 1 - f; occ *= 1 - f; sx = 1 - .75 * f; ic = P(t, tf + .05, tf + .2); draw = out(P(t, tf + .05, tf + .4));
+    if (t >= A.back) { var r = P(t, A.back + .03 * i, A.back + .03 * i + .25); w = r; occ = r; sx = .25 + .75 * r; ic = 1 - r; draw = 1; }
+    if (t >= A.tl) { var h = P(t, A.tl + .05 * i, A.tl + .05 * i + .25); w = 1 - h; ph = h; ic = 0; occ = 1; }
+    if (t >= A.now) { ph = 1; w = 0; ic = 0; occ = 1; }
     var tl = A.land + .08 * i;
-    if (t >= tl) { var d = P(t, tl, tl + .45); ic = P(t, tl, tl + .12); draw = out(d); ph = 1 - P(t, tl + .2, tl + .45); rg = pop(t, tl + .15, .5); }
+    if (t >= tl) { var d = P(t, tl, tl + .45); ic = P(t, tl, tl + .12); draw = out(d); ph = 1 - P(t, tl + .2, tl + .45); rg = pop(t, tl + .15, .5); occ = 1 - io(P(t, tl + .1, tl + .45)); }
     if (t >= A.now && t < tl) ph = .55 + .45 * (.5 + .5 * Math.sin((t - A.now) * 6 + i));   // the empty spots wait, quietly
     if (i === 5) hot = Math.max(hot, P(t, A.spell, A.spell + .2) * (1 - P(t, A.spill - .2, A.spill)));
     var si = SPILL.indexOf(i); if (si >= 0) hot = Math.max(hot, pop(t, A.spill + .18 * si, .6));
     hot = Math.max(hot, pop(t, A.names + .04 * i, .7));
-    return { w: w, ic: ic, draw: draw, sx: sx, ph: ph, rg: rg, hot: hot };
+    return { w: w, occ: occ, ic: ic, draw: draw, sx: sx, ph: ph, rg: rg, hot: hot };
   }
   function prog(t){   // the page's loading line: [width 0-1, colour mint 0-1, opacity]
     if (t < A.flip) return [mix(.22, .92, io(P(t, 0, A.flip))), 0, 1];
@@ -3656,8 +3658,15 @@ if (typeof PL !== 'undefined') PL.install();
     var dx = .8 * Math.sin(t * .7), dy = .8 * Math.sin(t * .9);
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
     $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.2) % 1)).toFixed(1) + '% 0';
+    // the layout: a raw icon name takes its real width and pushes the label beside it (a browser lays out the fallback word); an icon takes 28 px
+    var SS = SP.map(function(sp, i){ return spot(i, t); }), WW = function(i){ return 28 + SS[i].occ * Math.max(0, SP[i].ww - 28); };
+    $('ttl').style.left = (68 + WW(0) - 28).toFixed(1) + 'px';
+    SP[1].el.style.left = (370 - (WW(1) - 28)).toFixed(1) + 'px';
+    var bw = WW(2), btot = bw + 12 + LBW, bx = 190 - btot / 2; SP[2].el.style.left = bx.toFixed(1) + 'px'; $('btn').querySelector('.bl').style.left = (bx + bw + 12).toFixed(1) + 'px';
+    var cws = [3, 4, 5, 6].map(function(i, q){ return Math.max(WW(i), TLW[q]); }), gap = (420 - cws.reduce(function(a, b){ return a + b; }, 0)) / 5, cx = gap, TLS = document.querySelectorAll('.tl');
+    cws.forEach(function(c, q){ var ctr = cx + c / 2, i = 3 + q; SP[i].el.style.left = (ctr - WW(i) / 2).toFixed(1) + 'px'; TLS[q].style.left = (ctr - 52.5).toFixed(1) + 'px'; cx += c + gap; });
     // the spots
-    for (var i = 0; i < SP.length; i++){ var s = SP[i], S = spot(i, t);
+    for (var i = 0; i < SP.length; i++){ var s = SP[i], S = SS[i];
       s.w.style.opacity = S.w.toFixed(3); s.w.style.visibility = S.w > .005 ? 'visible' : 'hidden';
       s.w.style.transform = 'translateX(' + (S.hot > .02 ? 2.5 * Math.sin(t * 26 + i) * S.hot : 0).toFixed(2) + 'px) scaleX(' + S.sx.toFixed(3) + ')';
       s.w.style.color = S.hot > .02 ? 'rgb(255,' + Math.round(mix(179, 201, S.hot)) + ',' + Math.round(mix(158, 181, S.hot)) + ')' : '#ffb39e';
@@ -3666,7 +3675,7 @@ if (typeof PL !== 'undefined') PL.install();
       s.svg.style.opacity = S.ic.toFixed(3); s.svg.style.visibility = S.ic > .005 ? 'visible' : 'hidden';
       s.svg.style.transform = 'scale(' + (S.ic > 0 && S.draw < 1 ? .7 + .3 * back(Math.min(1, S.draw)) : 1).toFixed(3) + ')';
       s.paths.forEach(function(p){ p.style.strokeDasharray = '1'; p.style.strokeDashoffset = (1 - S.draw).toFixed(3); });
-      s.ph.style.opacity = (.9 * S.ph).toFixed(3); s.rg.style.opacity = S.rg.toFixed(3); s.rg.style.transform = 'scale(' + (.8 + .3 * S.rg).toFixed(3) + ')'; }
+      s.ph.style.width = (WW(i) + 6).toFixed(1) + 'px'; s.ph.style.opacity = (.9 * S.ph).toFixed(3); s.rg.style.opacity = S.rg.toFixed(3); s.rg.style.transform = 'scale(' + (.8 + .3 * S.rg).toFixed(3) + ')'; }
     // the heart fills mint once, on the keep frame (the page works)
     var hf = A.k.length > 1 ? P(t, A.k[1] - .1, A.k[1] + .2) : 0; $('heartp').style.fill = hf > 0 ? 'rgba(' + MINTR + ',' + (.9 * hf).toFixed(3) + ')' : 'none'; $('heartp').style.stroke = hf > .5 ? MINT : PAPER;
     $('s1').style.transform = 'scale(' + (1 + .18 * (A.k.length > 1 ? pop(t, A.k[1] - .1, .35) : 0)).toFixed(3) + ')';
@@ -3684,8 +3693,8 @@ if (typeof PL !== 'undefined') PL.install();
     var ty1 = P(t, A.code + .1, A.code + .6); $('ccov').style.width = (320 * (1 - ty1)).toFixed(1) + 'px';
     if (t < A.code - .25) { $('code').style.visibility = 'hidden'; } else if (t < A.now - .3) { $('code').style.visibility = ''; $('code').style.opacity = '1'; }
     if (t >= A.now - .3) { var cg = P(t, A.now - .3, A.now + .1); $('code').style.opacity = (1 - cg).toFixed(3); $('code').style.visibility = cg >= 1 ? 'hidden' : ''; }
-    // the photo dims a little under the code card
-    $('img').style.opacity = (1 - .45 * P(t, A.code - .1, A.code + .3) * (1 - P(t, A.now - .3, A.now + .1))).toFixed(3);
+    // the name row steps back under the code card (the photo stays whole)
+    var cu = P(t, A.code - .1, A.code + .3) * (1 - P(t, A.now + .1, A.now + .4));   // the name row returns only once the code card has gone (no text on text) ['name', 'price', 'sub'].forEach(function(id){ $(id).style.filter = cu > .01 ? 'opacity(' + (1 - cu).toFixed(3) + ')' : 'none'; });
     // you scroll down a little while the slow page loads; every reload starts at the top
     var sy = t < A.back ? -24 * io(P(t, 3.2, 3.65)) - 22 * io(P(t, 5.25, 5.7)) : 0;
     if (t >= A.back && t < A.back + .3) sy = -46 * (1 - io(P(t, A.back, A.back + .3)));
@@ -3706,7 +3715,7 @@ if (typeof PL !== 'undefined') PL.install();
     $('badge').style.transform = 'scale(' + (bg < 1 ? .4 + .6 * back(bg) : 1).toFixed(3) + ')';
     // the selected tab: home until the keep frame, then each tab is tapped in turn
     var TS = [0, 1, 2, 3, 0, 1], sel = 0, sk = 1, prev = 0; A.k.forEach(function(k, i){ if (t >= k) { prev = TS[i]; sel = TS[i + 1]; sk = io(P(t, k, k + .35)); } });
-    var x0 = 40 + 105 * prev, x1 = 40 + 105 * sel; $('tsel').style.left = mix(x0, x1, sk).toFixed(1) + 'px';
+    var x0 = parseFloat(TLS[prev].style.left) + 40, x1 = parseFloat(TLS[sel].style.left) + 40; $('tsel').style.left = mix(x0, x1, sk).toFixed(1) + 'px';
     $('tpill').style.left = (mix(x0, x1, sk) - 18).toFixed(1) + 'px'; $('tpill').style.opacity = P(t, A.land + .1, A.land + .5).toFixed(3); $('tpill').style.transform = 'scaleX(' + (1 + .35 * Math.sin(Math.PI * sk) * (sk < 1 ? 1 : 0)).toFixed(3) + ')';
     var TL = document.querySelectorAll('.tl'); for (var q = 0; q < 4; q++){ var on = q === sel && t >= A.k[0]; TL[q].style.color = on ? MINT : ''; }
     if (t >= (A.k[0] || 99)) { for (var q2 = 0; q2 < 4; q2++){ var kp2 = 0; A.k.forEach(function(k, i){ if (TS[i + 1] === q2) kp2 = Math.max(kp2, pop(t, k, .35)); }); if (q2 !== 1 || !hf) SP[3 + q2].el.style.transform = 'translateY(' + (-5 * kp2).toFixed(2) + 'px) scale(' + (1 + .22 * kp2).toFixed(3) + ')'; } }
