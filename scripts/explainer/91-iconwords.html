@@ -49,10 +49,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #tsel{left:40px;top:68px;width:24px;height:3px;border-radius:2px;background:#8a8aa0}
 #badge{left:0;top:0;width:20px;height:20px;border-radius:10px;background:#5fd3a0;color:#08080f;font:700 18px/20px 'Inter',sans-serif;text-align:center;opacity:0;z-index:3}
 #fp{left:34px;top:164px;height:30px;padding:0 12px;border-radius:15px;background:#262839;box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.85);color:#ffb39e;font:500 18px/30px 'Inter',sans-serif;white-space:nowrap;opacity:0;z-index:6}
-#code{z-index:12;left:40px;top:222px;width:340px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
+#code{z-index:12;left:20px;top:222px;width:380px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
 #ccov{position:absolute;top:6px;bottom:6px;right:14px;width:0;background:#1c1d2b;z-index:2;pointer-events:none}
-#c1{left:0;top:0;width:340px;text-align:center;font:500 19px/52px 'JetBrains Mono','DM Mono',monospace;color:#d9d8e3;white-space:pre}
+#c1{left:0;top:0;width:380px;text-align:center;font:500 19px/52px 'JetBrains Mono','DM Mono',monospace;color:#d9d8e3;white-space:pre}
 .se{color:#c9c8d6}.mt{color:#5fd3a0}
 #fml{left:0;top:724px;width:540px;text-align:center;font:600 20px/26px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
 #fml b{color:#5fd3a0;font-weight:600}
@@ -3690,11 +3690,11 @@ if (typeof PL !== 'undefined') PL.install();
     $('fp').style.boxShadow = 'inset 0 0 0 1.5px ' + (late ? 'rgba(' + VERR + ',.85)' : 'rgba(' + MINTR + ',.85)'); $('fp').style.color = late ? '#ffb39e' : MINT;
     $('fp').style.transform = 'scale(' + (1 + .1 * Math.max(pop(t, A.names, .35), pop(t, A.land + .5, .35))).toFixed(3) + ')';
     // the code card types itself; it leaves the photo on the fresh load
-    var ty1 = P(t, A.code + .1, A.code + .6); $('ccov').style.width = (320 * (1 - ty1)).toFixed(1) + 'px';
+    var ty1 = P(t, A.code + .1, A.code + .6); $('ccov').style.width = (352 * (1 - ty1)).toFixed(1) + 'px';
     if (t < A.code - .25) { $('code').style.visibility = 'hidden'; } else if (t < A.now - .3) { $('code').style.visibility = ''; $('code').style.opacity = '1'; }
     if (t >= A.now - .3) { var cg = P(t, A.now - .3, A.now + .1); $('code').style.opacity = (1 - cg).toFixed(3); $('code').style.visibility = cg >= 1 ? 'hidden' : ''; }
     // the name row steps back under the code card (the photo stays whole)
-    var cu = P(t, A.code - .1, A.code + .3) * (1 - P(t, A.now + .1, A.now + .4));   // the name row returns only once the code card has gone (no text on text) ['name', 'price', 'sub'].forEach(function(id){ $(id).style.filter = cu > .01 ? 'opacity(' + (1 - cu).toFixed(3) + ')' : 'none'; });
+    var cu = P(t, A.code - .45, A.code - .1) * (1 - P(t, A.now + .1, A.now + .4));   // the name row returns only once the code card has gone (no text on text) ['name', 'price', 'sub'].forEach(function(id){ $(id).style.filter = cu > .01 ? 'opacity(' + (1 - cu).toFixed(3) + ')' : 'none'; var e = $(id), o0 = id === 'name' ? 1 : parseFloat(e.style.opacity || 1); e.style.opacity = (o0 * (1 - cu)).toFixed(3); });
     // you scroll down a little while the slow page loads; every reload starts at the top
     var sy = t < A.back ? -24 * io(P(t, 3.2, 3.65)) - 22 * io(P(t, 5.25, 5.7)) : 0;
     if (t >= A.back && t < A.back + .3) sy = -46 * (1 - io(P(t, A.back, A.back + .3)));
@@ -3704,11 +3704,11 @@ if (typeof PL !== 'undefined') PL.install();
     if (SP[5].w.textContent.length !== nl) SP[5].w.textContent = cw5.slice(0, nl);
     // the photo and the price arrive late on each load (a slow page); the photo sharpens in
     var lk = function(t0, d){ return out(P(t, t0, t0 + d)); }, pk, rk;
-    if (t < A.back) { pk = .5 + .5 * lk(1.5, .7); rk = 1; /* frame 0: a low-res photo that sharpens at 1.5 s */ } else if (t < A.now) { pk = (1 - P(t, A.back, A.back + .2)) * 0 + lk(A.back + 1.05, .7); rk = lk(A.back + 1.6, .35); } else { pk = lk(A.now + .75, .6); rk = lk(A.now + 1.15, .35); }
-    if (t >= A.back && t < A.back + 1.05) pk = 1 - P(t, A.back, A.back + .2); if (t >= A.now && t < A.now + .75) pk = 1 - P(t, A.now, A.now + .2);
+    if (t < A.back) { pk = .5 + .5 * lk(1.5, .7); rk = 1; /* frame 0: a low-res photo that sharpens at 1.5 s */ } else if (t < A.now) { pk = (1 - P(t, A.back, A.back + .2)) * 0 + lk(A.back + 1.05, .7); rk = lk(A.back + 1.6, .35); } else { pk = .55 + .45 * lk(A.now + .75, .6); rk = lk(A.now + 1.15, .35); }   // the fresh load keeps the mug (soft, then sharp): only the icon names are hidden
+    if (t >= A.back && t < A.back + 1.05) pk = 1 - P(t, A.back, A.back + .2); if (t >= A.now && t < A.now + .75) pk = 1 - .45 * P(t, A.now, A.now + .2);
     if (t >= A.back && t < A.back + 1.6) rk = 1 - P(t, A.back, A.back + .2); if (t >= A.now && t < A.now + 1.15) rk = 1 - P(t, A.now, A.now + .2);
     ['mug', 'mugh', 'mugs'].forEach(function(id){ var e = $(id); e.style.opacity = pk.toFixed(3); e.style.filter = pk < 1 ? 'blur(' + (6 * (1 - pk)).toFixed(2) + 'px)' : 'none'; e.style.transform = 'translateY(' + (10 * (1 - pk)).toFixed(1) + 'px) scale(' + (.9 + .1 * pk).toFixed(3) + ')'; });
-    ['price', 'sub'].forEach(function(id){ var e = $(id); e.style.opacity = rk.toFixed(3); e.style.transform = 'translateY(' + (6 * (1 - rk)).toFixed(1) + 'px)'; e.style.visibility = rk > .01 ? 'visible' : 'hidden'; });
+    ['price', 'sub'].forEach(function(id){ var e = $(id); e.style.opacity = (rk * (1 - cu)).toFixed(3);   /* the row steps back under the code card */ e.style.transform = 'translateY(' + (6 * (1 - rk)).toFixed(1) + 'px)'; e.style.visibility = rk > .01 ? 'visible' : 'hidden'; });
     // the button: pressed once the icons are in; the cart gets its first item
     var bp = pop(t, A.press, .3); $('btn').style.transform = 'scale(' + (1 - .035 * bp).toFixed(4) + ')';
     var bg = out(P(t, A.press + .1, A.press + .4)); $('badge').style.opacity = bg.toFixed(3); $('badge').style.left = '18px'; $('badge').style.top = '-8px';
