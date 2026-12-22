@@ -71,3 +71,8 @@ PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the
 SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-22T07:58Z)
 HERO IDLE: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
 HERO ACTS: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
+
+## BAR review, rework final candidate 7ebd7a6 (craft thread, 22 Dec 2026 ~13:35 IST)
+Client 22 Dec: reels "mostly static". Opened the voice-timed sheets v1/v2 (21 frames each), the fix stills (4.8, 6.6, 10.4, 10.8 s) and the skid-in-frame stills. Clearly livelier than the app version: slide fishtails, tyre close-up with the water wedge lifting the tread, brake lights + nose-dive, skid turns and slides with spray, slow recovery, wedge drains on "find the road". Fixed on my notes: squeezed-car skid (now an 11-degree turn, both tail lights in frame), teal slab wedge (now translucent water with a gap line), close-up crop.
+BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-hydroplane.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, final candidate 7ebd7a6, local draft a44d2626: the main object acts 97 % (was 46 %, the car standing still at 4.5-10.5 s under rain))
