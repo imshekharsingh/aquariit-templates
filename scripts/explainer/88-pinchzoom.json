@@ -2,7 +2,7 @@
  "name": "showreel-88-pinchzoom",
  "seek": "scripts/explainer/88-pinchzoom.html",
  "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one restaurant menu page (K12 card), still camera. Two finger dots pinch the menu image and it stretches then snaps back; the page's viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; on 'Delete both' the settings fly into the brackets and carry them off, and the pinch zooms the menu 2.4x and pans to the prices.",
- "dur": 21.4,
+ "dur": 20.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -164,7 +164,7 @@
  "max_len": 25,
  "topic": "zoom",
  "calm": {
-  "dur": 20.62964772727273,
+  "dur": 20.37964772727273,
   "beats": [
    [
     0,
@@ -178,7 +178,7 @@
    ],
    [
     12.800636363636361,
-    20.62964772727273,
+    20.37964772727273,
     "the settings go; the pinch zooms down to the prices"
    ]
   ],
@@ -197,7 +197,7 @@
    ],
    [
     12.800636363636361,
-    20.62964772727273,
+    20.37964772727273,
     "loop"
    ]
   ],
