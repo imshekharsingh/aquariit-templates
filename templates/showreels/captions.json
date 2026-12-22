@@ -7429,7 +7429,7 @@
    "t": 0.4,
    "lines": [
     "Paid for AI?",
-    "Chat skips it."
+    "Chat: cloud."
    ],
    "accent": 1
   },
@@ -7456,8 +7456,8 @@
    "Ref 49 in-place fix (posting-plan 7)"
   ],
   "style": {
-   "lengthS": 21.0,
-   "wordsPerS": 2.29,
+   "lengthS": 18.9,
+   "wordsPerS": 2.33,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
