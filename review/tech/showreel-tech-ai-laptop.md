@@ -124,4 +124,4 @@ HAND-OFF (critic, 22 Dec): draft #2 run 51075377951 judged READY 38/50; next: Ba
 ## BAR review, draft #2 + fix b3a6df06 (craft thread, 22 Dec 2026 ~20:25 IST)
 Opened all 19 frames of draft #2 (run 51075377951) and the bar3 page shoot of the fix (0-18 s). The laptop acts on every line (rows tilt, turns to the cloud, AI badge drops on "any laptop", flips to the live call on "chip", the chip wakes, leans in, ends on the verdict card). Fixed on my note: the laptop no longer runs edge to edge / clipped at 0-11 s (base ~40 px inside each edge, grows into its end size); source is plain grey text so the send pill is the one tap.
 BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/tech/showreel-tech-ai-laptop.bar.jpg
-PREFLIGHT-ALL: PASS 4e42cd87 (showreel-tech-ai-laptop, 97 s)
+PREFLIGHT-ALL: PASS 10d700e7 (showreel-tech-ai-laptop, 94 s)
