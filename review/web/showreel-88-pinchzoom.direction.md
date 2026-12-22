@@ -24,3 +24,4 @@ Ref patterns: RS-49-1/2/4 in place on the held page (code card retypes, title fl
 
 Pack (12 Dec 2026, design/packs/README.md; REPORT-ONLY until Mon 21 Dec 2026): ONE style pack per layer, taken completely, its targets copied into the lines above.
 Pack: none: the house look and core carry the reel
+STILLS CHECK: APPROVED (day-ahead web build thread, 22 Dec): stills of the local draft on the real voice opened 0.5-20.3 s at full size; title clear of the card, the menu readable as a menu at 0.5 s, fingers on the print, "Zoom blocked" pill on the bottom edge clear of the header (moved after this look), code card rises only after the footer is gone (fixed after this look: 8.13-8.2 s the code text crossed "Book a table"), strikes and tokens leave with the brackets, zoom to the prices with 340 underlined, formula + send pill clear of the card
