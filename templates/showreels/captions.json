@@ -7178,7 +7178,7 @@
   "channel": "tech",
   "postOn": "2026-12-22",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is 5G On worth it? For most days, no: 5G Auto is the smarter pick. 📶\n\nOn iPhone, 5G On always uses 5G when it's available, and Apple says this might reduce battery life. 5G Auto uses 5G when it gives a noticeably better experience, and switches to LTE when it doesn't, saving battery.\n\nFind it in Settings > Cellular (Mobile Data) > Cellular Data Options > Voice & Data.\n\nSource: Apple Support, \"Use 5G with your iPhone\".\n\nSend this to the friend who keeps 5G On. Auto or On? One word 👇",
   "about": "Apple's three 5G options on iPhone: 5G Auto switches to LTE when 5G isn't noticeably better (saving battery), 5G On always uses 5G and might reduce battery life, LTE never uses 5G.",
