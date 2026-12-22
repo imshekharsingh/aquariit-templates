@@ -75,3 +75,8 @@ HERO ACTS: PASS (showreel-89-readjump; 2026-12-22T18:16Z)
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 23 % of actions have a hit, 0.22 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, local3 e4e897fb (craft thread, 22 Dec 2026 ~23:55 IST)
+Opened all 23 frames of local2 and local3 5 / 14 / 22 s at half size. The article acts on every line (four jumps leave the reading mark behind, "0 px kept" becomes "120 px kept", the banner drops into the kept room, the line stays put); end "Save the room. The text stays still." + send pill. Fixed on my note: the last article line no longer sits half under the code card / foot (cut lines fade, page ends on a full line).
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-89-readjump.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, local draft 511fc038 on e4e897fb: HERO ACTS 88 %)
