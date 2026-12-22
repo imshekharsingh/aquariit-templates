@@ -4671,7 +4671,7 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - 22 Dec ~14:40 IST: cache check for remade reels (same file name): the app plays and saves `/reels/<name>.mp4?v=<upload ms>` (Worker: immutable, 1 h), the service worker never caches /reels/, the reel list is edge-cached 2 min. The trial pack's Save video and player used the bare name; now they use the versioned URL too (SW v66). App probe prints TODAY ROW lines with each row's video URL and upload time.
 
 ## 22 Dec 2026 ~15:30 IST: two winner reposts a week (trial thread)
-- Client 22 Dec (via the coordinator): yes to 2 web winner reposts a week from Thu 24, as EXTRA trial posts beside the daily experiment. Rhythm: Thu + Sun 23:00 IST (design/trial-plan.json `repostRhythm`, `reposts`; posting-plan 4; open-items 85 with the Mon 28 third-reel review, skip <= 45 % for a full week).
+- Client 22 Dec (via the coordinator): yes to 2 web winner reposts a week from Thu 24, as EXTRA trial posts beside the daily experiment. Rhythm: Thu + Sun 14:00 IST (coordinator 22 Dec: 23:00 too late for the client) (design/trial-plan.json `repostRhythm`, `reposts`; posting-plan 4; open-items 85 with the Mon 28 third-reel review, skip <= 45 % for a full week).
 - This week: Thu 24 showreel-35-list, Sun 27 showreel-26-longname, fresh first lines in the plan. Instagram check (trial-daily mode=check) showed 29-flash was already posted as a trial by the client 19 Dec 22:33 IST: added to history.
 - scripts/trial-pick.mjs: `--ahead` also lists reposts in the window (prepare restores their videos + covers), `--list` prints TRIAL REPOST lines.
 - NEXT (Wed 23 morning, after the usage reset): app + Worker rows for reposts (D1 key <day>-r, own time, "Repost · Trial ON · Auto-share OFF"), posted-check for the repost, live probe before Thursday.
@@ -4738,3 +4738,10 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - 23 Dec ~02:20 IST (studio app revamp step 4, SW v72): the "Studio app" status card moved into the bottom fold, renamed "More · app notes, studio board, tools tried" (kept, not deleted; client asked for some of these); Inbox preview asks (Like / Reject) off under NO_WIP (work in progress); channel page text no longer says "tap I posted it" (posts are marked from Instagram).
 
 23 Dec 2026 ~03:45 IST: Tech showreel-tech-power-bank draft #2 (LOCAL DRAFT PASS d3f99baa): fixes from critic r1 (33/50 NOT READY) and BAR r1 (BELOW): bigger finished bank, cable plugged and recomputed per frame, label under the cells, heat haze, phone never 0 %, end acts. Full-size d4 noted. Waiting critic r2 + BAR r2; final render waits for the Thu 24 Dec 12:00 IST numbers check (owner's call via the coordinator).
+
+## 23 Dec 2026 ~04:30 IST: winner repost rows in the app (trial thread)
+- Client 22 Dec: 2 winner reposts a week beside the daily trial, Thu + Sun 14:00 IST (coordinator moved it from 23:00: the client posts by hand). The 14:00 commit had missed the merge of #4317; it is in this change.
+- Worker: TRIAL_DAY accepts `<day>-r` (the repost's own ig_trial row), GET /api/trial returns `reposts`; postWatch watches today's repost on its own row (verify / relink / deleted as for the trial).
+- App (SW v73): Today + Web block show the repost as its own "Web trial" row at its time, title "Repost · ...", marker "Repost · Instagram: Trial ON · Auto-share OFF", Ready to post + Post it when its video is in the store; the reel page carries its fresh first line and "I posted the trial" (day <day>-r); Trial reel section lists reposts under Lined up.
+- scripts/ig-collect.mjs: the repost post is kept out of the main-reel match, marked on <day>-r, POSTED/NOT POSTED repost lines.
+- Tests: app-trial-new-test (two trial rows on one day), trial-test (<day>-r row, reposts in GET).
