@@ -3553,8 +3553,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       lights = seg(t, T.brk, T.brk + .15) + .25 * Math.sin(Math.PI * seg(t, T.braking, T.braking + .35));
       yaw += -1.2 * Math.sin(Math.PI * seg(t, T.brk + .1, T.brk + .45));                                       // the twitch
       var sk = seg(t, T.skid, T.skid + .5), skE = sk <= 0 ? 0 : cl(back(sk), 0, 1.15);
-      yaw += 24 * skE - 2 * Math.sin(Math.PI * seg(t, T.skid - .18, T.skid));                                 // anticipation, then the slew
-      dx -= 62 * skE;                                                                                          // the rear swings out left
+      yaw += 11 * skE - 2 * Math.sin(Math.PI * seg(t, T.skid - .18, T.skid));                                 // anticipation, then the slew
+      dx -= 95 * skE;                                                                                          // the rear swings out left
     }
     return { yaw: yaw, dx: dx, lights: lights, rise: braked ? 7 * Math.sin(Math.PI * seg(t, T.brk, T.brk + .7)) : 0 };
   }
@@ -3641,7 +3641,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('offRing2', { left: (restX + W0 / 2 - 80 * CS) + 'px', top: (lb - 6) + 'px', width: (76 * CS) + 'px', height: (36 * CS) + 'px' });
     S('offRing', { left: (restX - W0 / 2 + 4 * CS) + 'px', top: (lb - 6) + 'px', width: (76 * CS) + 'px', height: (36 * CS) + 'px' });
     // the contact patches, drawn on like a VFX shot as the tires come down
-    var pg = ''; [-1, 1].forEach(function(s){ var tx = restX + s * (W0 / 2 - 46 * CS); pg += '<rect x="' + (tx - 46) + '" y="' + (BY - 6) + '" width="92" height="14" rx="7" fill="' + ACC + '"/>'; });
+    var pg = ''; [-1, 1].forEach(function(s){ var tx = restX + s * (W0 / 2 - 46 * CS); pg += '<rect x="' + (tx - 46) + '" y="' + (BY - 2) + '" width="92" height="6" rx="3" fill="' + ACC + '"/>'; });
     $('pG').innerHTML = pg;
     DRAWN = PV.draw($('patches'), T.draw, { from: 'left', trace: .55, color: ACC, max: 2, dim: .95, context: [] });
     var PD = PV.drop($('send'), T.send, { from: 'top', nudge: [] });
@@ -3680,8 +3680,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var kc = eio(seg(t, T.l2 + .05, T.l2 + .85)) * (1 - eio(seg(t, T.l3 - .55, T.l3 + .05)));
     var kw = eio(seg(t, T.skid - .6, T.skid + .2)) * (1 - eio(seg(t, T.rw0, T.rw1 + .2)));
     var kr = eio(seg(t, T.gas, T.settle)) * (1 - eio(seg(t, T.l5 - .4, T.l5 + .6)));
-    var cs = 1 + 1.05 * kc + .05 * kw + .14 * kr, fX, fY, gX, gY;
-    if (kc > 0) { fX = tyX; fY = tyY; gX = lerp(tyX, 290, kc); gY = lerp(tyY, 640, kc); }
+    var cs = 1 + 1.75 * kc + .05 * kw + .14 * kr, fX, fY, gX, gY;
+    if (kc > 0) { fX = tyX; fY = tyY; gX = lerp(tyX, 340, kc); gY = lerp(tyY, 560, kc); }
     else if (kw > 0) { fX = gX = 270 + p.dx * .45; fY = gY = 560; }
     else { fX = gX = 270; fY = gY = BY; }
     var ox = Math.min(0, Math.max(540 * (1 - cs), gX - cs * fX)), oy = Math.min(0, Math.max(960 * (1 - cs), gY - cs * fY));   // never show past the stage edge
@@ -3718,7 +3718,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       [-1, 1].forEach(function(s4){ var rx0 = cx + s4 * half; for (var ri = 0; ri < 2; ri++){ var rk = ((t * .9 + ri * .5 + (s4 > 0 ? .25 : 0)) % 1); fx += '<ellipse cx="' + rx0.toFixed(1) + '" cy="' + (BY + 2) + '" rx="' + (24 + 44 * rk).toFixed(1) + '" ry="' + (4 + 7 * rk).toFixed(1) + '" fill="none" stroke="' + rgba(WHITE, (.6 * (1 - rk) * p.water).toFixed(3)) + '" stroke-width="1.6"/>'; } }); }
     fx = '<defs><filter id="wBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="wSheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity=".8"/><stop offset="1" stop-color="' + LIFT + '" stop-opacity=".25"/></linearGradient></defs>' + fx;
     [-1, 1].forEach(function(s){ var tx = cx + s * half;
-      var amt = 1.3 * (.35 + .65 * spd) * (.4 + .6 * p.water) + .6 * Math.sin(Math.PI * seg(t, T.skid, T.skid + .7));
+      var skw = Math.sin(Math.PI * seg(t, T.skid - .1, T.skid + .9)), amt = 1.3 * (.35 + .65 * spd) * (.4 + .6 * p.water) + (s > 0 ? 1.4 : .3) * skw;
       for (var i = 0; i < 26; i++){ var ag = ((t * (1.6 + spd) + hash(i + s * 50)) % 1), dirx = s * (30 + 34 * CS + 110 * hash(i * 3 + s)) * ag, up = (26 + 40 * hash(i * 7)) * amt, yy = BY - 4 - up * Math.sin(Math.PI * ag) + 40 * ag * ag, rr = 2.5 + 6 * ag;
         fx += '<circle cx="' + (tx + dirx).toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + rgba(WHITE, (.6 * (1 - ag) * cl(amt)).toFixed(3)) + '"/>'; } });
     [T.water1, T.sliding, T.skid].forEach(function(bt0, bi){ var bk = seg(t, bt0 - .05, bt0 + .55); if (bk <= 0 || bk >= 1) return;
@@ -3727,9 +3727,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
           fx += '<circle cx="' + (bx + Math.cos(an) * rd).toFixed(1) + '" cy="' + (BY - 10 + Math.sin(an) * rd * .8 + 40 * bk * bk).toFixed(1) + '" r="' + (2.5 + 3.5 * hash(di + 7)).toFixed(1) + '" fill="' + rgba(WHITE, (.75 * (1 - bk)).toFixed(3)) + '"/>'; } }); });
     if (p.wedge > .01) [-1, 1].forEach(function(s6){ var tx6 = cx + s6 * half, hw = 30 * CS, inX = tx6 - s6 * hw + s6 * 2 * hw * (1 - p.wedge), x6a = Math.min(tx6 - hw, inX), x6b = Math.max(tx6 - hw, inX);
       x6a = s6 < 0 ? tx6 - hw : tx6 + hw - 2 * hw * p.wedge; x6b = s6 < 0 ? tx6 - hw + 2 * hw * p.wedge : tx6 + hw; var top6 = BY - p.lift + 1;
-      if (x6b - x6a > 1) { fx += '<rect x="' + x6a.toFixed(1) + '" y="' + top6.toFixed(1) + '" width="' + (x6b - x6a).toFixed(1) + '" height="' + Math.max(0, BY + 3 - top6).toFixed(1) + '" fill="' + rgba(LIFT, .75) + '"/>';
-        fx += '<path d="M' + x6a.toFixed(1) + ' ' + top6.toFixed(1) + ' L' + x6b.toFixed(1) + ' ' + top6.toFixed(1) + '" stroke="' + WHITE + '" stroke-width="3"/>';
-        fx += '<path d="M' + (s6 < 0 ? x6a : x6b).toFixed(1) + ' ' + (BY + 3) + ' l' + (s6 * -14 * p.wedge).toFixed(1) + ' ' + (-(BY + 3 - top6) * .5).toFixed(1) + '" stroke="' + rgba(WHITE, .7) + '" stroke-width="2"/>'; } });
+      if (x6b - x6a > 1) { var hh6 = Math.max(0, BY + 3 - top6), tp = 10 * CS;
+        fx += '<path d="M' + (x6a - tp).toFixed(1) + ' ' + (BY + 3) + ' Q' + x6a.toFixed(1) + ' ' + (top6 + hh6 * .2).toFixed(1) + ' ' + (x6a + tp * .6).toFixed(1) + ' ' + top6.toFixed(1) + ' L' + (x6b - tp * .6).toFixed(1) + ' ' + top6.toFixed(1) + ' Q' + x6b.toFixed(1) + ' ' + (top6 + hh6 * .2).toFixed(1) + ' ' + (x6b + tp).toFixed(1) + ' ' + (BY + 3) + ' Z" fill="' + rgba(LIFT, .5) + '"/>';
+        fx += '<path d="M' + (x6a + tp * .6).toFixed(1) + ' ' + top6.toFixed(1) + ' L' + (x6b - tp * .6).toFixed(1) + ' ' + top6.toFixed(1) + '" stroke="' + rgba(WHITE, .95) + '" stroke-width="2.2" stroke-linecap="round"/>';
+        for (var rl = 1; rl <= 2; rl++){ var ry6 = top6 + hh6 * rl / 3, ph6 = (t * 1.3 + rl * .4) % 1; fx += '<path d="M' + lerp(x6a, x6b, .1 + .3 * ph6).toFixed(1) + ' ' + ry6.toFixed(1) + ' l' + ((x6b - x6a) * .35).toFixed(1) + ' 0" stroke="' + rgba(WHITE, .55) + '" stroke-width="1.2" stroke-linecap="round"/>'; } } });
+    $('pG').setAttribute('opacity', (1 - eio(seg(t, T.draw + .9, T.draw + 1.8))).toFixed(3));
     $('fx').innerHTML = fx;
     // rain: constant-speed streaks over everything
     var rp = ''; for (var k = 0; k < 90; k++){ var hx0 = hash(k) * 600 - 30, ph = (t * (1.9 + hash(k + 9) * .6) + hash(k + 3)) % 1, y0 = ph * 1060 - 60, len = 22 + 18 * hash(k + 5); rp += 'M' + (hx0 - y0 * .18).toFixed(1) + ' ' + y0.toFixed(1) + ' l' + (-len * .25).toFixed(1) + ' ' + len.toFixed(1) + ' '; }
