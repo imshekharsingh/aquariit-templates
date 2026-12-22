@@ -3663,9 +3663,9 @@ if (typeof PL !== 'undefined') PL.install();
     else fy.style.visibility = 'hidden';
     $('bar').style.background = pop(t, A.fold + .3, .5) > .01 ? 'rgb(' + Math.round(mix(32, 40, pop(t, A.fold + .3, .5))) + ',' + Math.round(mix(33, 70, pop(t, A.fold + .3, .5))) + ',' + Math.round(mix(47, 60, pop(t, A.fold + .3, .5))) + ')' : '';
     // the title says the fix as the button rides up
-    var hf = P(t, A.rides, A.rides + .18);   // a clean 0.18 s cross-fade in place, no squash (craft review 23 Dec)
-    ['h1a', 'h2a'].forEach(function(id){ $(id).style.opacity = (1 - hf).toFixed(3); $(id).style.visibility = hf < 1 ? 'visible' : 'hidden'; });
-    ['h1b', 'h2b'].forEach(function(id){ $(id).style.opacity = hf.toFixed(3); $(id).style.visibility = hf > 0 ? 'visible' : 'hidden'; });
+    var ho = P(t, A.rides, A.rides + .09), hn = P(t, A.rides + .09, A.rides + .18);   // a clean 0.18 s swap in place, no squash, the two titles never overlap (craft review 23 Dec)
+    ['h1a', 'h2a'].forEach(function(id){ $(id).style.opacity = (1 - ho).toFixed(3); $(id).style.visibility = ho < 1 ? 'visible' : 'hidden'; });
+    ['h1b', 'h2b'].forEach(function(id){ $(id).style.opacity = hn.toFixed(3); $(id).style.visibility = hn > 0 ? 'visible' : 'hidden'; });
     // keep frame: formula + send pill
     var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
     var sp = out(P(t, A.send, A.send + .35)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
