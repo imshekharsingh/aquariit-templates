@@ -11,7 +11,7 @@ STEP: LOCAL DRAFT PASS 40a8e64b, UI CLEAN PASS, PALETTE MATCH PASS, full-size lo
 NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST; posted-check ~20:30 Tue.
 
 ## CLIENT
-CURRENT DRAFT: rework 22 Dec (client "mostly static"): LOCAL DRAFT PASS 19fa8019 (craft notes: no ring, chip alone, placeholders), HERO ACTS PASS; waiting on craft BAR (acts Y), then cloud draft #2 and finish render
+CURRENT DRAFT: #3 run 50998209660 DRAFT: PASS a51a9d98 (rework 22 Dec; finish draft next: Showreel finish=yes)
 FINAL (v1, fallback): run 50771424160; hidden again 22 Dec ~11:40 IST while the rework drafts (the draft gate reads unhidden web reels as FAIL-mode for N4/N5), unhidden again with v2 or v1 by ~13:30 IST
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
