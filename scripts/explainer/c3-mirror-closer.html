@@ -21,9 +21,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #mirS{left:0;top:0;width:400px;height:290px;overflow:visible}
 #et{left:0;top:222px;width:400px;text-align:center;z-index:3;pointer-events:none}
 #et span{display:inline-block;font:500 18px/22px 'Inter Tight';letter-spacing:.1px;padding:0 8px;border-radius:8px;margin:1px 0}
-#arcW{left:-30px;top:-30px;width:460px;height:350px;z-index:5;pointer-events:none}
-#panel{left:281px;top:372px;width:227px;height:300px;z-index:5;border-radius:34px;overflow:hidden;opacity:0}
-#panS{left:0;top:0;width:227px;height:300px}
+#arcW{left:30px;top:2px;width:350px;height:66px;z-index:4;pointer-events:none}
+#panel{left:300px;top:372px;width:206px;height:292px;z-index:5;border-radius:34px;overflow:hidden;opacity:0}
+#panS{left:0;top:0;width:206px;height:292px}
 #trav{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;overflow:visible}
 #mkReal{z-index:6}
 .mk{position:absolute;pointer-events:none}
@@ -43,13 +43,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
  <svg id="world" class="a" viewBox="0 0 540 960" data-px="off" data-pc="ground"></svg>
  <div id="mir" class="a" data-hero="1" data-px="off" data-form="off"><div id="mirIn" class="a" data-px="off">
   <svg id="mirS" class="a" viewBox="0 0 400 290" data-px="off" data-form="off"></svg>
+  <div id="arcW" class="a" data-px="off"><svg width="350" height="66" viewBox="30 2 350 66" style="position:absolute;left:0;top:0;overflow:visible"><path id="arcP" fill="none" stroke-width="5" stroke-linecap="round"/></svg></div>
   <div id="carBox" class="a" data-px="off" style="left:14px;top:72px;width:206px;height:128px;border-radius:18px;pointer-events:none"></div>
   <div id="et" class="a" data-px="off"><span id="et1">Objects in mirror are</span><br><span id="et2">closer than they appear</span></div>
  </div></div>
- <div id="arcW" class="a" data-px="off"><svg width="460" height="350" viewBox="0 0 460 350" style="position:absolute;left:0;top:0;overflow:visible"><path id="arcP" fill="none" stroke-width="4" stroke-linecap="round"/></svg></div>
- <div id="panel" class="a" data-px="off" data-form="off"><svg id="panS" class="a" viewBox="0 0 227 300" data-px="off"></svg></div>
+  <div id="panel" class="a" data-px="off" data-form="off"><svg id="panS" class="a" viewBox="0 0 206 292" data-px="off"></svg></div>
  <svg id="trav" class="a" viewBox="0 0 540 960" data-px="off"></svg>
- <div id="mkReal" class="mk" data-px="off"></div>
+ <div id="mkReal" class="mk" data-px="off"></div><div id="mkMir" class="mk" data-px="off"></div>
  <div id="vig" class="a" data-px="off"></div>
 </div>
 <div id="title" class="a" data-hook><div id="titleC"><span id="hk">You checked the mirror, <em id="hg">got honked.</em></span><span id="tt">Closer than it appears</span></div></div>
@@ -3530,7 +3530,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('arcP').setAttribute('stroke', ACC);
   }
   // the follow car's true depth (it sits close behind, creeping) and the mirror's magnification at t
-  function carZ(t){ return 1.6 - .06 * Math.sin(t * .7) + .3 * eio(seg(t, T.farther - .05, T.farther + .5)); }
+  function carZ(t){ return lerp(3.6, 1.6, eio(seg(t, .3, T.honk - .05))) + .3 * eio(seg(t, T.farther - .05, T.farther + .5)); }
   function mag(t){
     var m = M0;
     m = lerp(m, 1, cl(back(seg(t, T.honk - .04, T.honk + .3)), 0, 1.08));                     // "honks": it was right there (true size)
@@ -3600,8 +3600,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';
     // the side profile of the curved glass, traced on "curved" (K11 draw)
-    $('arcP').setAttribute('d', 'M 92 392 Q 300 318 508 392');
-    DRAWN = PV.draw($('arcW'), T.curved, { from: 'left', trace: .55, color: ACC, max: 1, dim: .95, context: [] });
+    $('arcP').setAttribute('d', 'M 40 58 Q 200 8 368 58');
+    DRAWN = { t0: T.curved, t1: T.curved + .6 };   // the curve is traced by its own stroke (a PV.draw box trace read as a stray frame here)
     var PD = PV.drop($('send'), T.sendW, { from: 'top', nudge: [] });
     // the honk: the mirror shakes, its fault ring and pill (K14)
     var PF2 = PP.fault($('carBox'), T.honk, { color: HERO, label: 'Honk!', until: T.honk + 1.3 });
@@ -3611,7 +3611,9 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       PR.restyle($('et1'), T.objects - .05, { to: { color: WHITE, bg: ACC, weight: 600 }, d: .35 });
       PR.restyle($('et2'), T.closer - .05, { to: { color: WHITE, bg: ACC, weight: 700 }, d: .35 });
       T.mk1 = T.trav1 + .3;
-      S('mkReal', { left: '330px', top: '470px', width: '150px', height: '20px' });
+      S('mkReal', { left: '340px', top: '492px', width: '130px', height: '16px' });
+      S('mkMir', { left: '74px', top: '606px', width: '160px', height: '10px' });
+      PR.mark($('mkMir'), T.mk1 - .4, { label: 'in the mirror', side: 'bottom', gap: 46, color: WHITE, root: $('cam') });
       PR.mark($('mkReal'), T.mk1, { label: 'real distance', side: 'top', gap: 70, color: ACC, root: $('cam') });
       window.PR_PROBLEMS = PR.problems();
     }
@@ -3651,10 +3653,10 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('world').innerHTML = w;
     // ---- the mirror (hero): rocks on its arm with the road, shakes on the honk (PP.fault on mirIn), tilts on the turn, flexes on "closer",
     //      steps aside and swings back at the end
-    var bump = 0; [.9, 1.95, 2.85, 6.2, 9.9, 11.0, 13.6].forEach(function(b0, bi){ bump += (bi % 2 ? -1 : 1) * 1.6 * spring(seg(t, b0, b0 + .7)); });
+    var bump = .8 * spring(seg(t, .5, 1.3));
     var tilt = 16 * eio(seg(t, T.tilt0, T.tilt0 + .6)) * (1 - eio(seg(t, T.l4 - .55, T.l4 - .05)));
     var flex = 1 + .045 * Math.sin(Math.PI * seg(t, T.closer - .12, T.closer + .4)) + .035 * Math.sin(Math.PI * seg(t, T.outl - .1, T.outl + .4));
-    var ek = eio(seg(t, T.end0, T.end1)), mx = -14 * ek, ms = 1 - .5 * ek, my = 6 * ek;
+    var ek = eio(seg(t, T.end0, T.end1)), mx = -40 * ek, ms = 1 - .5 * ek, my = 6 * ek;
     var swing = -5 * spring(seg(t, T.trav0, T.trav0 + 1.0));
     S('mir', { transformOrigin: '30px 230px', transform: 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px) scale(' + (ms * flex).toFixed(4) + ') perspective(900px) rotateY(' + (-tilt).toFixed(2) + 'deg) rotate(' + (bump + swing).toFixed(2) + 'deg)' });
     // ---- the glass picture
@@ -3688,12 +3690,12 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('panel', { opacity: cl(po * 3).toFixed(3), transform: 'translateX(' + ((1 - po) * 290).toFixed(1) + 'px)' });
     $('panel').toggleAttribute('data-hero', po > .5);
     var landed = seg(t, T.trav1 - .05, T.trav1);
-    var pv = DEFS() + roadView(227, 300, 1, -.1, t, landed > 0 ? [{ X: .45, z: 1.75 - .07 * Math.sin((t - T.trav1) * 1.3), fl: 0, o: landed }] : [], 64) + '<path d="M0 0 L34 0 L22 300 L0 300 Z" fill="' + GRAPH + '"/><path d="M34 0 L22 300" stroke="' + rgba(WHITE, .3) + '" stroke-width="2"/><path d="M0 0 L227 0 L227 26 Q150 10 34 18 Z" fill="' + GRAPH + '"/>';
+    var pv = DEFS() + roadView(206, 292, 1, -.1, t, landed > 0 ? [{ X: .45, z: 1.95 - .07 * Math.sin((t - T.trav1) * 1.3), fl: 0, o: landed }] : [], 58) + '<path d="M0 0 L34 0 L22 300 L0 300 Z" fill="' + GRAPH + '"/><path d="M34 0 L22 300" stroke="' + rgba(WHITE, .3) + '" stroke-width="2"/><path d="M0 0 L206 0 L206 26 Q140 10 34 18 Z" fill="' + GRAPH + '"/>';
     $('panS').innerHTML = pv;
     // ---- the car travelling from the glass into the shoulder view (cause -> travel -> reaction)
     var tv = seg(t, T.trav0 + .05, T.trav1), tr = '';
-    if (tv > 0 && tv < 1) { var e2 = eio(tv), x0 = 70 - 118 + 30 + (GX + 150) * .58, y0 = 352 + 4 + 120, x1 = 281 + 64 + (.45 + .1) * KX / 1.75, y1 = 372 + VY0 * 300 / GH + KY / 1.75;
-      var cx = lerp(x0, x1, e2), cy = lerp(y0, y1, e2) - 60 * Math.sin(Math.PI * e2), cw2 = lerp(36, 1.7 * KX / 1.75, e2);
+    if (tv > 0 && tv < 1) { var e2 = eio(tv), x0 = 70 - 118 + 30 + (GX + 150) * .58, y0 = 352 + 4 + 120, x1 = 300 + 58 + (.45 + .1) * KX / 1.95, y1 = 372 + VY0 * 292 / GH + KY / 1.95;
+      var cx = lerp(x0, x1, e2), cy = lerp(y0, y1, e2) - 60 * Math.sin(Math.PI * e2), cw2 = lerp(36, 1.7 * KX / 1.95, e2);
       tr = DEFS() + carFront(cx, cy, cw2, 0, 1); }
     $('trav').innerHTML = tr;
     // ---- the hook card becomes the fixed title in the breath
@@ -3701,7 +3703,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('hk', { opacity: ho.toFixed(3), visibility: ho <= 0 ? 'hidden' : 'visible' }); S('tt', { opacity: to2.toFixed(3) });
     if (!T.ttw) { var cv = document.createElement('canvas').getContext('2d'); cv.font = "700 27px 'Inter Tight'"; T.ttw = cv.measureText($('tt').textContent).width + 48; } var tw = lerp($('hk').offsetWidth + 44, T.ttw, tc); $('titleC').style.width = tw.toFixed(1) + 'px';
     $('title').style.transform = 'translateY(' + (Math.sin(seg(t, 0, .5) * Math.PI) * 3).toFixed(2) + 'px)';
-    $('arcP').style.opacity = (1 - seg(t, T.l4 - .5, T.l4 - .1)).toFixed(3);
+    var ak = eio(seg(t, T.curved - .05, T.curved + .55)); $('arcP').style.strokeDasharray = '400'; $('arcP').style.strokeDashoffset = (400 * (1 - ak)).toFixed(1);
+    $('arcP').style.opacity = (ak > 0 ? 1 - seg(t, T.l4 - .5, T.l4 - .1) : 0).toFixed(3);
     var so = seg(t, T.src0, T.src0 + .3) * (1 - seg(t, T.src1 - .3, T.src1)); $('src').style.opacity = so.toFixed(3);
   }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); draw(t); PK.apply(t); }
