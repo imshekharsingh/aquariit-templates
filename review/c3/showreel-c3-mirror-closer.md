@@ -28,11 +28,11 @@ TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4
 - frame 0 finished and mid-fault (the small far car in the glass, blinker flashing); hook "You checked the mirror, got honked." from 0.0 s.
 - the mirror acts on every line (rock, pan + jump + shake, tilt + traced curve + squeeze, flex + true-size outline, step aside + the car travels to the shoulder view).
 
-LOCAL DRAFT: PASS 5f1e419c voice 0d86f6cfea68 (showreel-c3-mirror-closer; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:48Z, 430 s)
-UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:44Z)
-SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:44Z)
-HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:45Z)
-HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:45Z)
+LOCAL DRAFT: PASS 94ae0627 voice 0d86f6cfea68 (showreel-c3-mirror-closer; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:55Z, 309 s)
+UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:52Z)
+SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:52Z)
+HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:52Z)
+HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:53Z)
 
 ## REVIEW (builder, 22 Dec)
 1. Topic: PASS: a thing the viewer did on a real road (checked the mirror, moved over, got honked); the small far car in the glass in frame 0
@@ -57,14 +57,14 @@ HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:45Z)
 PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10 (t 0.5 the mirror on the door), premium 7/10 (t 19.5 keep frame) (builder)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 56 px at 1080 wide, 1.6x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
-- LAB ticks: 0.18 high-band ticks a second against 4.15 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +11 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.1 dB, mostly the voice)
+- LAB keyword jump: largest word 68 px at 1080 wide, 1.7x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
+- LAB ticks: 0.17 high-band ticks a second against 3.84 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +28 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.7 dB, mostly the voice)
 - LAB effects against voice: +2.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 140 deg, saturation 3 %))
+- LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 144 deg, saturation 2 %))
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
