@@ -68,6 +68,11 @@ one glance (design-study 20 Dec "Keep frame"), (b) a 5-8 word formula or verdict
 small"), and (c) a caption that ends with a one-word-answer question (client 17 Dec). Storyboards carry a `Send line:` row; the critic fails
 an ending with no formula.
 
+## 5b. Follow fix: series tag + follow line on every web reel (client yes, 23 Dec 2026; two weeks, judged Tue 5 Jan)
+Every web reel posting from Thu 24 Dec (main and trial) carries `"series"` in its config: the "ONE-LINE FIX · Nº <n>" tag from frame 0 that turns into
+"Follow for a one-line fix every day" for the last ~1.6 s (scripts/kit/series.js, added by seek.mjs), and a caption ending "Follow for a one-line fix
+every day." + "Tomorrow: <next topic>". Numbers, profile and the judge: design/follow-fix.md. npm run check enforces it.
+
 ## 6. YouTube Shorts: same file, no build cost
 Every posted reel also goes to YouTube Shorts from the same MP4 ("Save video" in the app), with the post text's first line as the title.
 Needs the client's YouTube channels (an account matter): until he says they exist, this step is listed in his plan as optional.

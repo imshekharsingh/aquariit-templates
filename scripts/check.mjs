@@ -135,6 +135,19 @@ if (caps) for (const [name, j] of Object.entries(caps)) {
   if (typeof j.aiLabel !== 'boolean') err(`captions.json ${name}: add "aiLabel": true or false (true when anything looks realistic enough to pass as real footage; runbook-reels.md "AI label")`);
 }
 
+// 4d3. follow fix (client yes, 23 Dec 2026; design/follow-fix.md): every visible web reel posting from 24 Dec carries the series tag + follow line
+// ("series" in its config: { "n": <next number> } for main reels, {} for trials; scripts/kit/series.js via seek.mjs) and a caption that says "one-line fix".
+if (caps) {
+  const ex = join(root, 'scripts', 'explainer'), cfgs = {};
+  for (const f of readdirSync(ex)) if (f.endsWith('.json')) { try { const c = JSON.parse(readFileSync(join(ex, f), 'utf8')); if (c && c.name) cfgs[c.name] = [f, c]; } catch {} }
+  for (const [name, j] of Object.entries(caps)) {
+    if (!j || j.hidden || j.sample || j.channel !== 'web' || !j.postOn || j.postOn < '2026-12-24') continue;
+    const [f, c] = cfgs[name] || [];
+    if (c && (!c.series || typeof c.series !== 'object')) err(`scripts/explainer/${f}: add "series": { "n": <next Nº> } (trials: "series": {}) — the follow fix, design/follow-fix.md`);
+    if (!/one-line fix/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day."), design/follow-fix.md`);
+  }
+}
+
 // 4e. tech rotation (owner, 22 Nov 2026: "every reel looks the same, no variation"; design/rules-tech.md "X" and "Rotation"): every visible tech
 // entry posting from 2026-11-22 has "format" and "device"; no two consecutive posting days share a format or a device class; at most one
 // "charging" (battery or charging) reel in any 7 days

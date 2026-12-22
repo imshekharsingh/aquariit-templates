@@ -1,0 +1,204 @@
+{
+ "name": "showreel-91-btnwiggle",
+ "seek": "scripts/explainer/91-btnwiggle.html",
+ "style": "Web trial, Thu 24 Dec (experiment: length 13-15 s, second test after 83-email). House look web-ink-vermilion: one shop page card on a still camera with one lean-in at the turn. The button row acts on every line: each label change (Add to cart, Adding…, Added) resizes the button and shoves the quantity stepper, your tap on the plus misses where it was, the labels stack in one grid cell, the button locks at its widest, your tap lands and nothing moves.",
+ "dur": 15.0,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "Tap Add to cart, and the buttons jump. Adding is shorter, so the plus runs from your thumb. Stack every label in one grid cell. Now nothing moves. The widest label sets the width.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1,
+  "at": [
+   0.3,
+   3.2,
+   7.2,
+   9.85,
+   11.5
+  ],
+  "speeds": [
+   0.9,
+   0.9,
+   0.9,
+   0.88,
+   0.88
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    80,
+    552,
+    400,
+    608
+   ],
+   "subject": [
+    80,
+    552,
+    400,
+    608
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "jump"
+   },
+   "after": {
+    "say": "moves"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   56,
+   262,
+   484,
+   652
+  ]
+ },
+ "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop. Has a button ever run from your thumb? yes or never 👇",
+ "keywords": [
+  "button jumps when tapped",
+  "button changes width",
+  "add to cart button",
+  "layout shift",
+  "css grid stack",
+  "grid-area",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#ux",
+  "#frontend",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-area",
+   "note": "MDN grid-area (read 23 Dec 2026 from the mdn/content source): specifies a grid item's size and location within a grid; grid-area: 1 / 1 puts every label in row 1, column 1, so they share one cell."
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/visibility",
+   "note": "MDN visibility (read 23 Dec 2026 from the mdn/content source): hidden: the element box is invisible (not drawn), but still affects layout as normal. The hidden labels keep the cell as wide as the widest."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 16,
+ "calm": {
+  "dur": 14.517199999999999,
+  "beats": [
+   [
+    0,
+    6.95,
+    "every label change resizes the button and shoves the stepper"
+   ],
+   [
+    6.95,
+    8.524799999999999,
+    "the labels stack in one cell"
+   ],
+   [
+    8.524799999999999,
+    14.517199999999999,
+    "the button keeps its widest size, nothing moves"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.95
+   ],
+   [
+    6.95,
+    14.517199999999999,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    5.677200000000001,
+    5.977200000000001,
+    "the label changes, the stepper jumps"
+   ],
+   [
+    6.95,
+    7.45,
+    "the cell opens to the widest label"
+   ],
+   [
+    10.450000000000001,
+    10.850000000000001,
+    "your tap lands on the plus"
+   ]
+  ]
+ }
+}
