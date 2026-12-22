@@ -7,11 +7,12 @@ CLIENT'S WORDS: 22 Dec 22:01 IST (growth audit card) replace the Wed FAQ trial w
   and build the trial reel already. We have spare limit now, which is set to expire tonight." 22 Dec 11:08 IST "mostly static" -> the article acts on every line (HERO ACTS).
 - New scene: scripts/explainer/89-readjump.html (page-card world and kit blocks from 88-accordion, re-inlined 22 Dec).
 TRIED AND REJECTED: overflow-anchor / scroll anchoring (browser support differs, harder to show); a late photo (done: 79-aspect); font swap (done: 37-fontswap).
-STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finish render, unhide.
-NEXT: if it is not ready by Wed 23 Dec 18:00 IST, release 88-accordion again (hidden false, heldNote removed).
+STEP: DONE: finish render run 51141701063 PASS, unhidden for Wed 23 Dec 20:00 IST (trial).
+NEXT: posted-check ~20:35 IST Wed 23 (bash scripts/posted-check.sh), then read 24 h / 72 h reach + skip + sends vs 83/85/87.
 
 ## CLIENT
 CURRENT DRAFT: #1 run 51135180604 DRAFT: PASS 511fc038 (finish draft next: Showreel finish=yes)
+FINAL: run 51141701063 finish render PASS, unhidden 23 Dec ~00:55 IST for Wed 23 Dec 20:00 IST (trial)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; web trial replacing 88-accordion (client 22 Dec 22:01 IST), client posts it as a Trial at 20:00 Wed 23
 
@@ -44,7 +45,7 @@ SCOUT: DONE 22 Dec
 10. Facts: PASS: MDN min-height (mdn/content, read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-89-readjump, channel web, postOn 2026-12-23 20:00, hidden true until the finish render; trial-plan queue 2026-12-23 swapped at unhide
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render
+13. After the render: PASS: finish render run 51141701063 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4395; WARN only: FOCUS, one-frame FLICKER at 13.05/13.37 s from the speed lines as the room opens), SOUND GATE -13.9 LUFS / -2.9 dBTP, N14 stems PASS, R2 v/showreel-89-readjump.mp4 (13.9 MB); unhidden for Wed 23 Dec 20:00 IST (trial), trial-plan 2026-12-23 swapped to this reel; 88-accordion stays hidden as a spare
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none; banners keep swapping and the mark keeps reading through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.0, 0 declared transitions); one page card from 0 to the end

@@ -2,7 +2,7 @@
  "name": "showreel-91-btnwiggle",
  "seek": "scripts/explainer/91-btnwiggle.html",
  "style": "Web trial, Thu 24 Dec (experiment: length 13-15 s, second test after 83-email). House look web-ink-vermilion: one shop page card on a still camera with one lean-in at the turn. The button row acts on every line: each label change (Add to cart, Adding…, Added) resizes the button and shoves the quantity stepper, your tap on the plus misses where it was, the labels stack in one grid cell, the button locks at its widest, your tap lands and nothing moves.",
- "dur": 14.5,
+ "dur": 15.0,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,7 +11,7 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "Tap Add to cart, and the buttons jump. Adding is shorter, so the plus runs from your thumb. Stack every label in one grid cell. Now nothing moves. One cell, every label.",
+  "text": "Tap Add to cart, and the buttons jump. Adding is shorter, so the plus runs from your thumb. Stack every label in one grid cell. Now nothing moves. The widest label sets the width.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1,
@@ -19,8 +19,8 @@
    0.3,
    3.2,
    7.2,
-   9.8,
-   11.2
+   9.85,
+   11.5
   ],
   "speeds": [
    0.9,
@@ -111,13 +111,13 @@
    "look": "web-ink-vermilion"
   },
   "subject": [
-   80,
-   552,
-   400,
-   608
+   56,
+   262,
+   484,
+   652
   ]
  },
- "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nOne cell. Every label.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop. Has a button ever run from your thumb? yes or never 👇",
+ "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nHas a button ever run from your thumb? yes or never 👇",
  "keywords": [
   "button jumps when tapped",
   "button changes width",
@@ -154,7 +154,7 @@
  },
  "max_len": 16,
  "calm": {
-  "dur": 12.5,
+  "dur": 14.517199999999999,
   "beats": [
    [
     0,
@@ -168,7 +168,7 @@
    ],
    [
     8.524799999999999,
-    12.5,
+    14.517199999999999,
     "the button keeps its widest size, nothing moves"
    ]
   ],
@@ -179,7 +179,7 @@
    ],
    [
     6.95,
-    12.5,
+    14.517199999999999,
     "loop"
    ]
   ],
@@ -200,5 +200,6 @@
     "your tap lands on the plus"
    ]
   ]
- }
+ },
+ "series": {}
 }

@@ -3,6 +3,22 @@
  "updated": "2026-12-20",
  "issues": [
   {
+   "id": "revamp-3",
+   "sev": "normal",
+   "state": "fixed",
+   "date": "2026-12-23",
+   "title": "Today shows how the last posts did",
+   "note": "23 Dec revamp step 3: under Today's list, each channel's last 3 posts with views and saves + shares, against that channel's usual (median of its last 20 posts); a post under a day old says 'numbers after 24 h'; each row opens the post on Instagram. SW v71. Test: app-release-test."
+  },
+  {
+   "id": "revamp-1",
+   "sev": "normal",
+   "state": "fixed",
+   "date": "2026-12-23",
+   "title": "Today shows only what you act on",
+   "note": "23 Dec: coming days grouped by day with their channels; no production steps on rows; empty boxes gone; trial note up to date (SW v70)."
+  },
+  {
    "id": "morning-usage",
    "sev": "normal",
    "state": "fixed",

@@ -30,15 +30,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #cnt{position:absolute;right:20px;top:15px;height:34px;padding:0 14px;border-radius:17px;background:rgba(240,96,58,.16);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.8);color:#ffb39e;font:600 18px/34px 'Inter',sans-serif;white-space:nowrap}
 #vp{left:0;top:0;width:420px;height:432px;border-radius:30px 30px 0 0;overflow:hidden}
 #pic{left:20px;top:66px;width:380px;height:170px;border-radius:20px;background:radial-gradient(circle at 50% 120%,rgba(76,70,140,.55),rgba(76,70,140,0) 70%),linear-gradient(180deg,#20212f,#181924);box-shadow:inset 0 0 0 1px rgba(244,242,238,.06)}
-#mug{left:140px;top:38px;width:92px;height:104px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#b9b8c2 0%,#e9e7e2 38%,#d9d8e3 62%,#adacb7 100%)}
+#mug{left:140px;top:38px;width:92px;height:104px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#8a8aa0 0%,#b9b8c1 38%,#adacb7 62%,#8a8aa0 100%)}
 #mug i{position:absolute;left:0;top:0;width:92px;height:16px;border-radius:12px 12px 46px 46px/12px 12px 8px 8px;background:linear-gradient(180deg,#4c468c,#2c2c48)}
-#hdl{left:222px;top:62px;width:42px;height:52px;border-radius:0 24px 24px 0;border:9px solid #c4c3cc;border-left:0}
+#hdl{left:222px;top:62px;width:42px;height:52px;border-radius:0 24px 24px 0;border:9px solid #a4a3ae;border-left:0}
 #msh{left:120px;top:136px;width:150px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.6),rgba(2,2,10,0))}
 #ptitle{left:20px;top:252px;white-space:nowrap;font-size:24px;line-height:29px}
 #price{left:20px;top:288px;white-space:nowrap;font-size:20px;line-height:26px;color:#d9d8e3}
 #row{left:20px;top:336px;width:380px;height:56px;display:flex;gap:12px;align-items:stretch}
 #btn{position:relative;height:56px;padding:0 24px;border-radius:14px;font-size:22px;white-space:nowrap;flex:none;transform-origin:0 50%}
-#btn.primary{background:#f4f2ee;color:#10111d}
+#btn.primary{background:#4c468c;color:#f4f2ee}
 #btn span{white-space:nowrap}
 #stp{position:relative;flex:none;height:56px;width:150px;border-radius:14px;background:#20212f;box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.16)}
 #stp b{position:absolute;top:0;width:50px;height:56px;text-align:center;font:600 24px/56px 'Inter',sans-serif;color:#f4f2ee}
@@ -47,6 +47,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #ctg{top:306px;width:44px;height:22px;pointer-events:none}
 #was{top:336px;width:50px;height:56px;border-radius:14px;border:2px dashed rgba(240,96,58,.9);opacity:0}
 #tap{left:0;top:0;width:56px;height:56px;border-radius:50%;border:3px solid #f4f2ee;opacity:0;z-index:5;pointer-events:none}
+#stk{left:20px;top:410px;width:380px;height:150px}
+.sk{position:absolute;left:0;height:44px;padding:0 24px;border-radius:12px;font-size:22px;white-space:nowrap;opacity:0}
 #note{left:20px;top:404px;white-space:nowrap;font-size:18px;line-height:22px}
 #code{z-index:12;left:0;top:414px;width:420px;height:80px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
   box-shadow:inset 0 1.5px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.06),0 20px 40px rgba(2,2,10,.55)}
@@ -69,6 +71,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
   <div id="card" class="a" data-ui="card"><div id="vp" class="a">
+    <div id="pg" class="a" style="left:0;top:0;width:420px;height:640px">
     <div id="pic" class="a"><div id="msh" class="a"></div><div id="hdl" class="a"></div><div id="mug" class="a"><i></i></div></div>
     <div id="ptitle" class="a pu-title">Stoneware mug</div>
     <div id="price" class="a pu-value">$24</div>
@@ -79,11 +82,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="was" class="a"></div><div id="cell" class="a"></div><div id="ctg" class="a"></div>
     <div id="tap" class="a"></div>
     <div id="note" class="a pu-label">Ships tomorrow · free returns</div>
+    <div id="stk" class="a"><div class="sk pu-btn ghost" id="k0">Add to cart</div><div class="sk pu-btn ghost" id="k1">Adding…</div><div class="sk pu-btn ghost" id="k2">Added</div></div>
+    </div>
     <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">lumo.shop/mug</div></div><div id="sheen" class="a" data-px="off"></div>
   </div><div id="foot" class="a"><span class="pu-label">Cart · 1 item</span><span id="cnt">Jumped 1×</span></div><div id="code" class="a"><i id="ccov"></i><div id="c1" class="a"><em class="se">.btn {</em> display: <em class="mt" id="cg">grid</em><em class="se">; }</em></div><div id="c2" class="a"><em class="se">.btn span {</em> grid-area: <em class="mt" id="cnm">1 / 1</em><em class="se">; }</em></div></div></div>
   </div>
   </div>
-  <div id="fml" class="a">One cell. <b>Every label.</b></div>
+  <div id="fml" class="a">The widest label <b>sets the width.</b></div>
   <div id="send" class="a">Send this to whoever built your shop.</div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
@@ -3524,7 +3529,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 91 (web trial, 24 Dec): the button row owns the spot and acts on every line; your taps and the code act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
-  var TEXT = "Tap Add to cart, and the buttons jump. Adding is shorter, so the plus runs from your thumb. Stack every label in one grid cell. Now nothing moves. One cell, every label.";
+  var TEXT = "Tap Add to cart, and the buttons jump. Adding is shorter, so the plus runs from your thumb. Stack every label in one grid cell. Now nothing moves. The widest label sets the width.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
@@ -3548,13 +3553,13 @@ if (typeof PL !== 'undefined') PL.install();
     A.miss = Math.max(A.t2 + .5, at('plus', 1, 4.0) - .1);            // "the PLUS runs": you aim at the plus where it was; it isn't there
     A.t3 = Math.max(A.miss + .55, at('thumb', 1, 4.8) - .05);         // "THUMB": "Added", it jumps once more
     A.turn = Math.max(A.t3 + .6, at('stack', 1, 5.8) - .1);           // "STACK": the cell outline opens to the widest label
-    A.code = A.turn + .1;
+    A.code = A.turn + .3;   // lands after the page has scrolled
     A.nm = Math.max(A.turn + .7, at('cell', 1, 7.2) - .15);           // "grid CELL": 1 / 1 flies into the cell; the button is locked at its widest
     A.now = Math.max(A.nm + .7, at('now', 1, 8.2) - .1);              // "NOW": tap, "Adding…": nothing moves
     A.n2 = A.now + .55;                                               // "Added": nothing moves
     A.hit = Math.max(A.n2 + .35, at('moves', 1, 9.0) - .05);          // "MOVES": your tap lands on the plus: 2
-    A.end = Math.max(A.hit + .5, at('one', 1, 9.8) - .05);
-    A.lastW = at('label', 1, A.end + 1.3);
+    A.end = Math.max(A.hit + .5, at('the', 3, 9.8) - .05);
+    A.lastW = at('width', 1, A.end + 1.6);
     DUR = Math.max(12.5, A.lastW + .5 + 1.5); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     // ---- the label on show: [time, label]; before the fix each label sets the width, after it the width is the widest ----
     ST = [[-9, 0], [A.s1, 1], [A.s2, 2], [A.s3, 0], [A.t2, 1], [A.t3, 2], [A.now, 1], [A.n2, 2], [A.hit + .5, 0]];
@@ -3576,11 +3581,11 @@ if (typeof PL !== 'undefined') PL.install();
     PL.captions(st, cw, { y: .795, keys: [key('jump', 1, A.s2, '#f0603a'), key('thumb', 1, A.t3, '#f0603a'), key('cell', 1, A.nm, MINT), key('moves', 1, A.hit, MINT)] });
     // ---- code that acts (K2): "grid" and "1 / 1" leave the code and melt into the cell ----
     PT.lines([$('c1'), $('c2')]);
-    PT.act($('c1'), { at: A.code + .55, target: $('ctg'), token: $('cg'), effect: 'into', d: .35, stay: .3 });
-    PT.act($('c2'), { at: A.nm - .35, target: $('ctg'), token: $('cnm'), effect: 'into', d: .35, stay: .4 });
+    A.pt1 = PT.act($('c1'), { at: A.code + .4, target: $('ctg'), token: $('cg'), effect: 'into', d: .35, stay: .3 });
+    A.pt2 = PT.act($('c2'), { at: A.nm - .35, target: $('ctg'), token: $('cnm'), effect: 'into', d: .35, stay: .4 });
     // ---- K13 in-place fix: on "cell" the button takes the fix colour ----
-    if (typeof PR !== 'undefined') PR.restyle($('btn'), A.nm, { to: { bg: MINT }, d: .45 });
-    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('code'), A.code, { from: 'top' }); }
+    if (typeof PR !== 'undefined') PR.restyle($('btn'), A.nm, { to: { bg: MINT, color: '#10111d' }, d: .45 });
+    if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('code'), A.code, { from: 'top', tilt: 1.2 }); }
     // ---- sound: hand cues on story beats ----
     KM.bugs([.3, A.s2 + .02], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -3591,7 +3596,7 @@ if (typeof PL !== 'undefined') PL.install();
     C(A.turn + .05, 'swish', .045, 0); C(A.code + .05, 'thud', .04, -1); C(A.nm + .02, 'shimmer', .06, 1);
     QT.forEach(function(q){ if (q[0] > 0) C(q[0] + .04, 'pop', .05, 1); });
     C(A.end + .1, 'resolve', .07, 3);
-    ['stack', 'cam', 'world', 'hook', 'card', 'vp', 'pic', 'mug', 'hdl', 'msh', 'row', 'btn', 'stp', 'cell', 'was', 'tap', 'code', 'pool', 'fx', 'fml', 'send', 'foot'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one shop page: your taps and the code act on the button row'); });
+    ['stack', 'cam', 'world', 'hook', 'card', 'vp', 'pg', 'stk', 'k0', 'k1', 'k2', 'pic', 'mug', 'hdl', 'msh', 'row', 'btn', 'stp', 'cell', 'was', 'tap', 'code', 'pool', 'fx', 'fml', 'send', 'foot'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one shop page: your taps and the code act on the button row'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'tap' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
@@ -3653,11 +3658,20 @@ if (typeof PL !== 'undefined') PL.install();
     var nj = 0; JU.forEach(function(j){ if (t >= j + .05) nj++; }); nj = Math.max(1, nj);
     $('cnt').textContent = 'Jumped ' + nj + '×'; $('cnt').style.transform = 'scale(' + (1 + .12 * Math.max.apply(null, JU.map(function(j){ return pop(t, j + .05, .3); }))).toFixed(3) + ')';
     var fo = P(t, A.code - .35, A.code - .05); $('foot').style.visibility = fo >= 1 ? 'hidden' : ''; $('foot').style.opacity = (1 - fo).toFixed(3);
-    $('note').style.opacity = (1 - fo).toFixed(3);
-    var ty1 = P(t, A.code + .1, A.code + .45), ty2 = P(t, A.code + .45, A.code + .85); $('ccov').style.width = (380 * (1 - Math.min(ty1, 1) * .5 - ty2 * .5)).toFixed(1) + 'px';
+    $('note').style.opacity = (1 - P(t, A.turn - .5, A.turn - .2)).toFixed(3);   // gone before the label stack drops in (no ghost text under it)
+    // line 1 arrives written; line 2 is revealed by a clip (no cover slab); a token's own word leaves a gap while it flies and fills back on landing
+    $('ccov').style.width = '0px'; var ty2 = P(t, A.code + .35, A.code + .75); $('c2').style.clipPath = 'inset(0 ' + (100 * (1 - ty2)).toFixed(1) + '% 0 0)';
+    var gap = function(el, a){ var L0 = a && a.lift != null ? a.lift : 99, L1 = a && a.land != null ? a.land : 99; el.style.opacity = (t >= L0 && t < L1 + .05) ? '0' : (t >= L1 + .05 ? P(t, L1 + .05, L1 + .3).toFixed(3) : '1'); };
+    gap($('cg'), A.pt1); gap($('cnm'), A.pt2);
     // the keep frame: the formula holds where the captions were, the send line under it
     var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
     var sp = out(P(t, A.end + .4, A.end + .75)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
+    // the turn: the page scrolls the photo away, the three labels drop out of the button as a stack (their real widths), the widest in mint; on "cell" they fold back into it
+    var sc = 196 * io(P(t, A.turn - .45, A.turn + .25)); $('pg').style.transform = 'translateY(' + (-sc).toFixed(1) + 'px)';
+    [0, 1, 2].forEach(function(i){ var e = $('k' + i), t0 = A.turn + .15 + .2 * i, k = out(P(t, t0, t0 + .35)), y = 52 * i, wide = W[i] >= WMAX - .5, cur = t >= A.nm && L.i === i;
+      e.style.width = W[i].toFixed(1) + 'px'; e.style.top = (y + 12 * (1 - k)).toFixed(1) + 'px'; e.style.opacity = k.toFixed(3);
+      e.style.boxShadow = wide ? 'inset 0 0 0 2px rgba(' + MINTR + ',.9)' : 'inset 0 0 0 1.5px rgba(244,242,238,.22)';
+      e.style.color = cur ? PAPER : wide ? MINT : '#c9c8d6'; e.style.background = cur ? 'rgba(' + MINTR + ',.16)' : 'transparent'; });   // after the lock, the label on show lights in the stack
     $('row').style.boxShadow = 'none'; $('ctg').style.left = (RX + WMAX - 30).toFixed(1) + 'px';
     draw(t, dx, dy, w);
   }

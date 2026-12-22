@@ -545,6 +545,10 @@
   .tchs::after,#wf-blocks .rcb::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s ease}
   .tch[open]>.tchs::after,#wf-blocks .rc[open]>.rcb::after{transform:rotate(225deg)}
   .tchn{flex:none}
+  .tperf .tpch{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.tpchh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.tpu{color:var(--mute);font:500 .78rem system-ui,sans-serif}
+  .tprow{display:block;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}.tprow:first-of-type{border-top:0}.tpt{display:block;font:600 .92rem/1.3 system-ui,sans-serif}.tpn{display:block;margin-top:2px;color:var(--mute);font:500 .8rem/1.4 system-ui,sans-serif}.tpn b{color:var(--ink,inherit)}
+  .tpv{font-weight:700}.tpv.up{color:#1a7f37}.tpv.dn{color:#b4570f}.tpw{font-style:italic}
+  .tchs{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.tchs::after{order:2}.tchl{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.tchi.hold{opacity:.5}.tchi.hold .chtag::after{content:" \00b7 held";font-weight:500}
   .tchc{margin-left:6px;font:600 .8rem system-ui,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tchc.you{padding:3px 10px;border-radius:999px;background:var(--actbg);color:var(--act)}
   .tchb{padding:0 10px 10px}
@@ -657,7 +661,7 @@
   .pdform .pdrow{grid-column:1/-1;display:flex;gap:10px}.pdform .pdrow .btn{flex:1;min-height:48px}
   .pdmsg{grid-column:1/-1;margin:0;font-size:.85rem;color:var(--mute)}.pdmsg.bad{color:var(--bad)}.pdmsg.ok{color:var(--ok)}
   .wfs i.you b{background:#e8a317;border-color:#e8a317;color:#1a1a1a;box-shadow:0 0 0 3px rgba(232,163,23,.35)}.wfs i.you{color:var(--ink);font-weight:800}.wfs i.you em{font-style:normal;background:#e8a317;color:#1a1a1a;border-radius:6px;padding:1px 3px;font-weight:800}
-  .waitbar{margin:6px 0 14px;padding:10px 12px;border-radius:14px;border:2px solid #e8a317;background:var(--actbg)}.waitbar.none{border-color:var(--line);background:var(--soft);color:var(--mute);font:600 .9rem/1.4 system-ui,sans-serif}
+  .waitbar{margin:6px 0 14px;padding:10px 12px;border-radius:14px;border:2px solid #e8a317;background:var(--actbg)}.waitbar.none{display:none;border-color:var(--line);background:var(--soft);color:var(--mute);font:600 .9rem/1.4 system-ui,sans-serif}
   .waitbar h2{margin:0 0 6px;font:800 .95rem/1.3 system-ui,sans-serif;color:var(--ink)}.waitbar button{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;border:0;border-radius:10px;background:#e8a317;color:#1a1a1a;font:700 .9rem/1.3 system-ui,sans-serif;text-align:left;cursor:pointer}.waitbar button small{display:block;font-weight:500;font-size:.76rem}
   .dstat.waiting,.dstat.notyet{background:var(--actbg);color:var(--act)}.dstat.good,.dstat.replaced{background:var(--okbg);color:var(--ok)}.dstat.sent-back{background:var(--badbg);color:var(--bad)}
   li .dstat.replaced{display:inline;margin:0;padding:0;background:none}
@@ -801,12 +805,13 @@
     <section class="usage" id="usage" hidden></section>
     <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Questions for you</h2><div id="needs-list"></div></section>
     <div id="wf-blocks" class="wfb"></div>
+    <!-- 23 Dec 2026 (client: "revamp app with more organised approach"): post it, then see how it did. The last posts per channel with their Instagram numbers -->
+    <section class="tsec tperf" id="t-perf" hidden><h2 class="lbl">How the last posts did</h2><p class="tsub" id="t-perf-s"></p><div id="t-perf-list"></div></section>
     <!-- 11 Dec 2026: the drafts waiting on the client, directly under the channel blocks (they used to sit deep under Studio > Stills to check) -->
     <!-- 16 Dec 2026: look boards (A/B/C) and 5 s clips waiting on the client come before drafts (design/storyboard-first.md rule 6) -->
     <section class="tsec needs" id="l-for" data-dup="1" hidden><h2 class="lbl" id="l-for-h">Looks for you</h2><div class="tlist" id="l-for-list"></div></section>
     <section class="tsec needs" id="d-for" data-dup="1" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
     <!-- 18 Dec 2026 (client: "flag any limitation or critical bug that needs my go-ahead in the app"; "the app looks the same"): bugs, limits, go-aheads and the 30-day plan; data design/app-status.json via /api/app-status -->
-    <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
     <section class="tsec" id="t-post" data-dup="1"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" data-dup="1" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
     <!-- 19 Dec 2026 (client: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and put a section in the app"):
@@ -814,7 +819,9 @@
     <section class="tsec trial" id="trial" hidden><h2 class="lbl">Trial reel <span id="trial-s"></span></h2><p class="tsub" id="trial-sub"></p><div id="trial-list"></div></section>
     <details class="tsec tfold" id="t-done" hidden><summary class="lbl">Done <span id="done-n"></span></summary><div class="tlist" id="done-list"></div></details>
     <div class="tlist tlinks"><button type="button" class="trow" id="t-all"><span class="m"><span class="n">All reels and posted</span><span class="s">Every reel by channel, post text, channel profiles</span></span><span class="chev" aria-hidden="true">›</span></button></div>
-    <details class="tfold studio" id="studio"><summary class="lbl">Studio <span>how the reels are being made</span></summary>
+    <!-- 23 Dec 2026 revamp: everything that is not "post it, see how it did" sits in this one closed fold (kept, not deleted) -->
+    <details class="tfold studio" id="studio"><summary class="lbl">More <span>app notes, studio board, tools tried</span></summary>
+      <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
       <section class="tsec" id="stills" hidden><h2 class="lbl">Stills to check <span id="stills-n"></span></h2><div id="stills-list"></div></section>
       <section class="board" id="board" aria-label="Studio board">
         <h2 class="lbl">Being made today</h2>
@@ -838,7 +845,7 @@
     </div>
     <details class="prof" id="prof" hidden><summary>Profile</summary></details>
     <h1 id="title">Showreels</h1>
-    <div class="lede" id="lede"><p>Tap a cover to play. Copy the post text, save the video, post it, then tap <b>I posted it</b>.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (on each reel). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll.</p></details></div>
+    <div class="lede" id="lede"><p>Tap a cover to play. Save the video, copy the post text and post it. It is marked Posted by itself once it is on Instagram.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (on each reel). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll.</p></details></div>
     <section class="tsec" id="r-ready"><h2 class="lbl">Ready to post</h2><div id="t-ready"></div></section>
     <div id="list"><p class="empty">Loading…</p></div>
   </section>
@@ -1094,6 +1101,29 @@
       (media || []).forEach(function(m){ var g = Math.abs(Date.parse(m.posted_at) - t); if (!used[m.ig_id] && g < gap) { gap = g; best = m; } });
       if (best) { used[best.ig_id] = 1; out[s.name] = best; } });
     return out; }
+  // 23 Dec 2026: Today's "How the last posts did": each channel's last 3 posts (views, saves + shares) against that channel's usual (median of its
+  // last 20 posts). Numbers come from the Instagram collector (nightly + 12:30 IST), so a post under a day old says so instead of showing zeros.
+  function perfMed(a){ a = a.filter(function(x){ return x != null; }).sort(function(x, y){ return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; }
+  function perfToday(){ var box = document.getElementById('t-perf'), list = document.getElementById('t-perf-list'); if (!box || !list) return;
+    profP.then(function(){ return Promise.all(['web', 'c3', 'tech'].map(function(k){ return perfOf(k) || Promise.resolve(null); })); }).then(function(all){
+      var frag = document.createDocumentFragment(), any = 0, upd = '';
+      ['web', 'c3', 'tech'].forEach(function(k, i){ var pj = all[i], media = ((pj && pj.media) || []).filter(function(m){ return m.posted_at; }); if (!media.length) return; any++;
+        if (pj.updated && pj.updated > upd) upd = pj.updated;
+        var past = media.slice(0, 20), usualV = perfMed(past.map(function(m){ return m.views; })), usualA = perfMed(past.map(function(m){ return m.saves == null && m.shares == null ? null : (m.saves || 0) + (m.shares || 0); }));
+        var g = el('div', 'tpch'), h = el('div', 'tpchh'); h.appendChild(chTag(k)); h.appendChild(el('span', 'tpu', usualV != null ? 'usual: ' + short(usualV) + ' views' + (usualA != null ? ', ' + short(usualA) + ' saves + shares' : '') : '')); g.appendChild(h);
+        media.slice(0, 3).forEach(function(m){ var row = el('a', 'tprow'), cap = String(m.caption || '').split('\n')[0].trim() || 'Reel';
+          if (m.permalink) { row.href = m.permalink; row.target = '_blank'; row.rel = 'noopener'; }
+          var age = Date.now() - Date.parse(m.posted_at), d = istDay(m.posted_at);
+          row.appendChild(el('span', 'tpt', cap.length > 70 ? cap.slice(0, 68) + '\u2026' : cap));
+          var line = el('span', 'tpn'); line.appendChild(document.createTextNode(whenLbl(d, istToday()) + ' \u00b7 '));
+          if (m.views == null || age < 20 * 36e5 && !m.views) line.appendChild(el('span', 'tpw', 'numbers after 24 h'));
+          else { var act = (m.saves || 0) + (m.shares || 0), up = usualV != null && m.views >= usualV * 1.2, dn = usualV != null && m.views < usualV * 0.8;
+            line.appendChild(el('b', null, short(m.views) + ' views')); line.appendChild(document.createTextNode(' \u00b7 ' + short(act) + ' saves + shares '));
+            line.appendChild(el('span', 'tpv ' + (up ? 'up' : dn ? 'dn' : 'eq'), up ? '\u2191 above usual' : dn ? '\u2193 below usual' : 'about usual')); }
+          row.appendChild(line); g.appendChild(row); });
+        frag.appendChild(g); });
+      list.textContent = ''; list.appendChild(frag); box.hidden = !any;
+      document.getElementById('t-perf-s').textContent = any ? 'From Instagram' + (upd ? ', numbers as of ' + nice(upd) : '') + '. Tap a post to open it.' : ''; }).catch(function(){}); }
   function short(n){ return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
   function numbers(m){ var a = [];
     if (m.views != null) a.push(short(m.views) + ' views'); if (m.reach != null) a.push(short(m.reach) + ' reached');
@@ -1828,7 +1858,7 @@
   function foldKeep(d, key){ d.addEventListener('toggle', function(){ FOLD[key] = d.open; }); }
   function needsYou(st, day, today){   // a draft, look or clip to answer, or a final to post today
     return st.k === 'you' || (st.k === 'ready' && day === today); }
-  function whenLbl(day, today){ return day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : wfDay(day); }
+  function whenLbl(day, today){ return day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : day === rqAdd(today, -1) ? 'Yesterday' : wfDay(day); }
   // MORNING USAGE (client 21 Dec 2026: "a morning routine in app where you ask me on the limit"): from 05:00 to 11:00 IST, until answered that day,
   // one small card asks for the weekly usage %. It is sent as "USAGE <n>%" and lands on the Weekly usage issue, which the 06:00 audit and each 11:00 build read before
   // the 11:00 builds (design/runbook-daily.md "Morning usage").
@@ -1843,7 +1873,7 @@
     row.appendChild(inp); row.appendChild(pct); row.appendChild(b); box.appendChild(row); }
   function wfRender(){ usageRender(); waitBar(); lForRender(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box || box.querySelector('.pdform')) return; var j = jLast, today = j ? j.today : istToday(), g = wfBlocks(j && j.reels, today, DLATEST, DREACT); box.textContent = '';
     if (!j) { box.appendChild(el('p', 'tempty', 'Loading\u2026')); return; }
-    var tch = (TRIALJ && TRIALJ.channel) || 'web', tonight = [], fold = [], RANK = { web: 0, c3: 1, tech: 2 };
+    var tch = (TRIALJ && TRIALJ.channel) || 'web', tonight = [], fold = [], coming = [], RANK = { web: 0, c3: 1, tech: 2 };
     // 20 Dec 2026 (posting plan 2: the client opens Today at 8 PM and posts each ready reel in order: Web, Turns Out, Tech, then the web trial).
     // Today's reels are ONE numbered list at the top; the channel folds below hold only the coming days, closed.
     ['web', 'tech', 'c3'].forEach(function(c){ var items = [], names = {};
@@ -1854,13 +1884,7 @@
       trs.filter(function(x){ return !x.merged && (!NO_WIP || (x.trial.reel && released(x.trial.reel))); }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
       items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : a.o - b.o; });   // same slot: posting order (web, then its trial)
       items.filter(function(x){ return x.day <= today; }).forEach(function(x){ tonight.push(x); }); items = items.filter(function(x){ return x.day > today; });
-      var isReady = function(x){ return x.o !== 1 && /\brc-(ready|you|plan)\b/.test(x.node.className); };   // 22 Dec 2026: a Held row is not counted as ready
-      var reels = items.filter(isReady).length, nx = items.filter(isReady)[0] || items[0];
-      var d = el('details', 'tch'), s = el('summary', 'tchs'), b = el('div', 'tchb'), key = 'ch:' + c; d.setAttribute('data-ch', c);
-      s.appendChild(chDot(c)); s.appendChild(el('span', 'tchn', CHN[c]));
-      s.appendChild(el('span', 'tchc', reels ? reels + (reels === 1 ? ' reel' : ' reels') + ' ready \u00b7 next ' + whenLbl(nx.day, today) : 'Nothing ready yet'));
-      d.appendChild(s); items.forEach(function(x){ b.appendChild(x.node); }); if (!items.length) b.appendChild(el('p', 'tempty', 'No reel planned yet.'));
-      d.appendChild(b); d.open = foldOpen(key, false); foldKeep(d, key); fold.push(d); });
+      items.forEach(function(x){ x.ch = c; coming.push(x); }); });
     var held = function(x){ return /\brc-held\b/.test(x.node.className) ? 1 : 0; };   // a held reel goes after its channel's live one
     tonight.sort(function(a, b){ return a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : held(a) - held(b); });
     var sec = el('section', 'tnight'), kinds = { ready: 0, work: 0, held: 0, done: 0 }; sec.id = 'tonight';
@@ -1869,7 +1893,17 @@
     sec.appendChild(el('p', 'tnl', tonight.length ? [kinds.ready ? kinds.ready + ' ready' : '', kinds.work ? kinds.work + ' finishing' : '', kinds.held ? kinds.held + ' held' : '', kinds.done ? kinds.done + ' posted' : ''].filter(Boolean).join(' \u00b7 ') + '. Open each ready reel, save the video, copy the text, post it, then the next.' : 'Nothing to post today.'));
     TPOST = kinds.ready; try { syncNeeds(); } catch (e) {}   // 22 Dec 2026: the top line, the badge and this card count the same reels
     var ol = el('div', 'tnlist'); tonight.forEach(function(x){ ol.appendChild(x.node); }); sec.appendChild(ol); box.appendChild(sec);
-    box.appendChild(el('h2', 'lbl tcome', 'Coming days')); fold.forEach(function(d){ box.appendChild(d); }); }
+    // 23 Dec 2026 (client: "revamp app with more organised approach"): coming days are grouped by DAY, in posting order, each day one line that says
+    // what is ready or held per channel (only released or held reels: nothing being made shows); tap a day to open its rows
+    var isReady = function(x){ return /\brc-(ready|you|plan)\b/.test(x.node.className); }, days = {};
+    coming.filter(function(x){ return x.o !== 1; }).forEach(function(x){ (days[x.day] = days[x.day] || []).push(x); });
+    Object.keys(days).sort().forEach(function(day){ var xs = days[day].sort(function(a, b){ return a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : held(a) - held(b); });
+      var d = el('details', 'tch'), sm = el('summary', 'tchs'), b = el('div', 'tchb'), key = 'day:' + day, line = el('span', 'tchl'); d.setAttribute('data-day', day);
+      sm.appendChild(el('span', 'tchn', whenLbl(day, today) + (day === rqAdd(today, 1) ? ' \u00b7 ' + wfDay(day) : '')));
+      var nr = xs.filter(isReady).length; sm.appendChild(el('span', 'tchc', nr ? nr + ' ready' + (xs.length > nr ? ' \u00b7 ' + (xs.length - nr) + ' held' : '') : (xs.length + ' held')));
+      xs.forEach(function(x){ var k = el('span', 'tchi ' + (isReady(x) ? 'ok' : 'hold')); k.appendChild(chTag(x.ch, x.rk === 3)); line.appendChild(k); }); sm.appendChild(line);
+      d.appendChild(sm); xs.forEach(function(x){ b.appendChild(x.node); }); d.appendChild(b); d.open = foldOpen(key, false); foldKeep(d, key); fold.push(d); });
+    box.appendChild(el('h2', 'lbl tcome', 'Coming days')); if (!fold.length) box.appendChild(el('p', 'tempty', 'Nothing ready for the coming days yet.')); fold.forEach(function(d){ box.appendChild(d); }); }
   function reelCardToday(it, ch, today, trial){ var r = it.r, lb = LLATEST.filter(function(x){ return x.reel === r.name; })[0] || null, fin = finalOf(r.name);
     var posted = !!(ticks[r.name] || (r.state && r.state.k === 'posted') || (r.stages && r.stages.posted && r.stages.posted.s === 'done'));
     var held = !!(r.held || (r.state && r.state.k === 'held')), why = (r.state && r.state.k === 'held' && ([].concat(r.state.why || []).join(' \u00b7 ') || r.state.t)) || (typeof r.held === 'string' ? r.held : '');
@@ -1899,7 +1933,7 @@
     if (o.ch) bot.appendChild(chTag(o.ch, o.tag === 'Trial'));
     bot.appendChild(document.createTextNode((o.when || '') + (o.time ? ' ' + o.time : '') + ' \u00b7 ')); bot.appendChild(el('span', 'rcs ' + o.st.k, o.st.t)); s.appendChild(bot);
     if (o.mark) { var mk = trialMark(o.mark); mk.classList.add('rcm'); s.appendChild(mk); } c.appendChild(s);
-    if (o.steps && o.steps.length) { var ol = el('ol', 'rcsteps'); o.steps.forEach(function(p){ ol.appendChild(el('li', 'st-' + p.s, p.l)); }); x.appendChild(ol); }
+    if (!NO_WIP && o.steps && o.steps.length) { var ol = el('ol', 'rcsteps'); o.steps.forEach(function(p){ ol.appendChild(el('li', 'st-' + p.s, p.l)); }); x.appendChild(ol); }
     if (o.st.act) { var a = el('button', 'btn rca', o.st.act); a.type = 'button'; a.addEventListener('click', o.onOpen); x.appendChild(a); }
     else if (o.reel && o.open !== null) { var op = el('button', 'btn g rco', o.open || 'Open the reel'); op.type = 'button'; op.addEventListener('click', o.onOpen); x.appendChild(op); }
     c.appendChild(x); c.open = foldOpen(key, !!o.need);
@@ -2216,7 +2250,7 @@
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){
     var j = a[0]; trialCaps = a[1] || {}; var was = TRIALJ ? JSON.stringify(TRIALJ) : ''; TRIALJ = j; if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } var box = document.getElementById('trial-list'), sec = document.getElementById('trial'); if (!box) return; box.textContent = ''; sec.hidden = false;
     var rows = j.rows || [], today = rows.filter(function(r){ return r.day === j.today; })[0], queue = (j.queue || []).filter(function(q){ return q.day !== j.today || !today; });
-    document.getElementById('trial-sub').textContent = 'Every day one past web reel is ready for you to post at ' + (j.clock || '19:00') + ' as an Instagram Trial: it goes to people who don\u2019t follow us yet and doesn\u2019t show on the grid. Nothing posts by itself.';
+    document.getElementById('trial-sub').textContent = 'A new web reel each day, tested on people who don\u2019t follow us yet (Instagram Trial: it doesn\u2019t show on the grid). It sits in Today\u2019s list at ' + (j.clock || '20:00') + '. Below: how the last trials did.';
     var st = today ? (TRS[today.state] || ['part', today.state]) : null;
     document.getElementById('trial-s').textContent = today ? '\u00b7 ' + st[1] : '\u00b7 today ' + (j.clock || '19:00');
     var card = function(r, isToday){ var d = el('details', 'poc' + (isToday ? (r.state === 'failed' ? ' crit' : ' now') : '')), sm = el('summary'), hd = el('div', 'ph'), s2 = TRS[r.state] || ['no', 'Planned'];
@@ -2727,7 +2761,7 @@
       it = all.filter(function(p){ var t = Date.parse((p.added || '') + 'T00:00:00+05:30'); return p.needsOwner === true && p.ask && now0 - t <= 7 * 864e5; }),
       lg = all.filter(function(p){ return it.indexOf(p) < 0; }), slog = document.getElementById('slog');
     testsPaint();   // the Tests list (task 14) uses these entries for its titles
-    var box = document.getElementById('pv-list'), n = document.getElementById('pv-n'); if (!it.length) return;
+    var box = document.getElementById('pv-list'), n = document.getElementById('pv-n'); if (!it.length || NO_WIP) return;   // 23 Dec 2026: preview asks are work in progress (release check)
     document.getElementById('pv-note').textContent = j.note || '';
     var CCV = { web: 'var(--c-web)', tech: 'var(--c-tech)', c3: 'var(--c-c3)' }, rows = {};
     function count(){ pvPending = it.filter(function(p){ return !rows[p.name].done; }).length; n.textContent = pvPending ? '(' + pvPending + ')' : ''; inboxCount(); }
@@ -2856,6 +2890,7 @@
     });
   }).catch(function(e){ nState('Notifications: ' + ((e && e.message) || 'not available here') + '.', null); });
   // Instagram collector health: an open alert per account, or no new numbers for 36+ hours (the run itself failed or stopped)
+  try { perfToday(); } catch (e) {}
   fetch('/api/perf/status', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(st){
     var ACC = { 1: '@webin20sec', 2: '@techin20sec', 3: '@itturns.out' }, box = document.getElementById('alert'), lines = [];
     (st.alerts || []).forEach(function(a){

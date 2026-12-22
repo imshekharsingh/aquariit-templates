@@ -22,12 +22,12 @@ for Thu 24 (90-iconwords: icon font names on slow load) agreed this topic, no ov
 - visibility: hidden: "The element box is invisible (not drawn), but still affects layout as normal." Hidden labels keep the cell as wide as the widest.
 - DO NOT SAY: that a fixed width in px is the fix (it breaks with translations); that browsers do this by themselves.
 
-## Script (5 lines, 33 words)
+## Script (5 lines, 35 words)
 1. "Tap Add to cart, and the buttons jump." (8) the viewer's moment
 2. "Adding is shorter, so the plus runs from your thumb." (10)
 3. "Stack every label in one grid cell." (7) the turn + fix
 4. "Now nothing moves." (3)
-5. "One cell, every label." (4) formula
+5. "The widest label sets the width." (6) formula, the reason (SCRIPT CLEAR: no repeat of line 3)
 Send line (pill, keep frame): "Send this to whoever built your shop."
 
 ## Shots (one page card, still camera, one 5 % lean-in at the turn): THE BUTTON ROW ACTS ON EVERY LINE

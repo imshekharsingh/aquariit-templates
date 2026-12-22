@@ -1,0 +1,155 @@
+{
+ "reel": "showreel-91-btnwiggle",
+ "ch": "web",
+ "tag": "local2",
+ "kind": "page",
+ "src": "91-btnwiggle.html",
+ "src_sha": "5baaff7c027f7c1756bb99353c81741c20b051629c4eb624398565cec9179956",
+ "dur": 15,
+ "dir": "/mnt/project-files/fullsize/showreel-91-btnwiggle/local2",
+ "sheet": "review/web/showreel-91-btnwiggle.fullsize-local2.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.2,
+   "file": "t002.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.7,
+   "file": "t004.70.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.7,
+   "file": "t005.70.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.8,
+   "file": "t006.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7.6,
+   "file": "t007.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.4,
+   "file": "t008.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10.6,
+   "file": "t010.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T19:46:34.103Z",
+ "notes": {
+  "feel": "fix of the bar review: 6.8 s the page is mid-scroll (motion, not a hold), 7.0 s scroll done, photo frame fully under the bar, note gone before the stack drops; 7.6 s code card lands straight with line 1 written, 'grid' leaves a gap in its line while it flies; 8.0 s it fills back, line 2 revealed by a clip, no dark slab; rest as local1",
+  "clutter": "one page card; no ghost text; at most 3 moving things",
+  "colour": "ink ground, indigo button before, mint after, vermilion only on title words, counter, missed-tap box",
+  "side": "tap ring, counter, code card, label stack"
+ },
+ "verdict": "send",
+ "spend": "~$6 of $10",
+ "noted": "2026-12-22T19:46:43.384Z"
+}

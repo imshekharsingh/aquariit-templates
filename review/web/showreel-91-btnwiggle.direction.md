@@ -11,7 +11,7 @@ Fill before the build (design/direction.md: the card, and this channel's default
 6. Transitions: label swaps resize the button and push the stepper, the tap ring lands, the cell opens, the code card drops over the foot, tokens travel to the cell, the button turns mint. | Why: every change grows out of the button row, no cuts or fades
 7. Sound moments: thud + swish per jump, tick per tap, thud on the miss, swish on the turn, thud on the code, shimmer on "cell", pop on each count up, resolve in the end hold; score tense -> lift on the turn -> resolve on "cell". | Why: hits on picture events (core 11)
 8. Rewatch moment: "Adding…" then "Added" with the button and stepper perfectly still, your tap landing on the plus (~8.5-9 s). | Why: the whole fix in one beat
-9. Payoff: "One cell. Every label." over the row with labels cycling and the count going up, nothing moving. | Why: the rule in one glance, sendable
+9. Payoff: "The widest label sets the width." over the row with labels cycling and the count going up, nothing moving. | Why: the rule in one glance, sendable
 
 Kit PL: word captions (PL.captions y .795), ground pool; not card helper: the page card is K12 surfaces; not arrival ring: the code drops via PV.drop
 Kit SC: none: one page card, still camera

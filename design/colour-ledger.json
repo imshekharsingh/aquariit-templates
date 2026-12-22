@@ -113,6 +113,14 @@
    "ground": "#10111d",
    "date": "2026-12-24",
    "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "92-kbcover.html",
+   "set": "web-ink-vermilion (PC.use set object, house look)",
+   "hero": "#f0603a",
+   "ground": "#10111d",
+   "date": "2026-12-25",
+   "house": "web-ink-vermilion"
   }
  ],
  "tech": [
@@ -184,6 +192,15 @@
    "hero": "#2b55ff",
    "ground": "#101113",
    "date": "2026-12-22",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-power-bank.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
    "note": "house look, no board wait (core 9)",
    "house": "tech-graphite-cobalt"
   }
