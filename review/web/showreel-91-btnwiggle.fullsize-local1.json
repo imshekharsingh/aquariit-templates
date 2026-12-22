@@ -1,0 +1,149 @@
+{
+ "reel": "showreel-91-btnwiggle",
+ "ch": "web",
+ "tag": "local1",
+ "kind": "page",
+ "src": "91-btnwiggle.html",
+ "src_sha": "29a4b0df30696e491ecc8d93222039e05cbb5bd9bbd4bfe3d442dd11718f88b7",
+ "dur": 15,
+ "dir": "/mnt/project-files/fullsize/showreel-91-btnwiggle/local1",
+ "sheet": "review/web/showreel-91-btnwiggle.fullsize-local1.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.2,
+   "file": "t002.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.7,
+   "file": "t004.70.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.7,
+   "file": "t005.70.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7.6,
+   "file": "t007.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.4,
+   "file": "t008.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10.6,
+   "file": "t010.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T19:43:04.893Z",
+ "notes": {
+  "feel": "0 s the fault is already happening: Adding… just shrank, tap ring on it, Jumped 1x; 1-6 s the stepper visibly slides with every label and the dashed box at 4.7 s shows where the plus was; 7-8.4 s the photo scrolls away, the three labels drop out as a stack with their real widths, widest in mint, code lands; 10-14 s labels cycle, the mint button and the stepper never move, count goes 2-3-4",
+  "clutter": "one page card, title above, captions or formula below; at most 3 things move at once; 8.4 s the 1 / 1 token sits on its code line as it lifts (0.3 s)",
+  "colour": "ink ground, indigo button before the fix, mint after (dark label on mint reads clean at 14 s), vermilion only on title words, counter and the missed-tap box",
+  "side": "tap ring = your thumb (no hand), counter, code card, label stack; nothing decorative"
+ },
+ "verdict": "send",
+ "spend": "~$5 of $10",
+ "noted": "2026-12-22T19:43:21.737Z"
+}

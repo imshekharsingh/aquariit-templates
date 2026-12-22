@@ -61,9 +61,22 @@ PREMIUM: animation 8/10 (five real re-layouts, missed tap, cell opens, token tra
 SCRIPT: TIMED 23 Dec 34 words, 13.07 s, 2.60 w/s (voice pack 1e2fe2682741, af_heart .9/.88; spoken 0.34-13.41 s, line 5 then moved +0.1 s to 11.5; last word 1.5 s before the end)
 SCRIPT: Tap Add to cart, and the buttons jump. / Adding is shorter, so the plus runs from your thumb. / Stack every label in one grid cell. / Now nothing moves. / The widest label sets the width.
 
-LOCAL DRAFT: FAIL bcaf8ab5 PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 2.6 %, H4 0.39, H5 0.029, H6 0.01; H7 WARN 0.027 at 288 deg / 0.032 at 269 deg (C 0.010+ each, 120+ deg apart; report only); 29 samples: H6 hero not separated: L gap 0.01 (at least 0.05 (+2 more)
-UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:25Z)
-SCRIPT CLEAR: PASS (showreel-91-btnwiggle; 2026-12-22T19:25Z)
-HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:26Z)
-HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:26Z)
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 2.6 %, H4 0.39, H5 0.029, H6 0.01; H7 WARN 0.027 at 288 deg / 0.032 at 269 deg (C 0.010+ each, 120+ deg apart; report only); 29 samples: H6 hero not separated: L gap 0.01 (at least 0.05 (+2 more)
+LOCAL DRAFT: PASS 0219fa8c voice 01c08a5b5b40 (showreel-91-btnwiggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T19:41Z, 505 s)
+UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:39Z)
+SCRIPT CLEAR: PASS (showreel-91-btnwiggle; 2026-12-22T19:39Z)
+HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:39Z)
+HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:39Z)
+PREFLIGHT-ALL: PASS 0219fa8c (showreel-91-btnwiggle, 58 s)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 84 px at 1080 wide, 2.3x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.34
+- LAB ticks: 0.20 high-band ticks a second against 3.63 picture actions a second; 43 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +27 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.0 dB, mostly the voice)
+- LAB effects against voice: -0.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 50 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +27 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 43 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
