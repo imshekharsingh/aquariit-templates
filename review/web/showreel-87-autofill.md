@@ -83,3 +83,8 @@ UI CLEAN: PASS (showreel-87-autofill; 2026-12-22T06:10Z)
 SCRIPT CLEAR: PASS (showreel-87-autofill; 2026-12-22T06:10Z)
 HERO IDLE: PASS (showreel-87-autofill; 2026-12-22T06:10Z)
 HERO ACTS: PASS (showreel-87-autofill; 2026-12-22T06:10Z)
+
+## BAR review, rework local7 (craft thread, 22 Dec 2026 ~11:50 IST)
+Opened every frame of local6 (29) and the local7 fix sheet (8.0-12.6 s). Client 22 Dec: reels "mostly static". The rework is clearly livelier than the version in the app: the form acts on every voice line (typing, saved-address chip hunting f1/f2/f3 with a red miss, code lines typing in, zoom following each token, one-tap fill, Continue lights). HERO ACTS 90 % (was 82 % on label swaps only). Fixed on my notes: keyboard word guesses no longer cross-fade over the autofill chip (12.4 s), placeholders at full grey by 8.4 s, ground ring off.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-87-autofill.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, rework local7 c5636f9)
