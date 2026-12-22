@@ -75,12 +75,23 @@ if (scene && existsSync(join(root, scene))) {
     : /HERO IDLE: FAIL/.test(hi.out) ? `HERO IDLE: FAIL${String(caps.postOn || '') >= '2026-12-23' ? '' : ' (report only: posts before 23 Dec)'} ${hiProbs.join('; ')}`.slice(0, 400) : '';
 }
 const hiGate = String(caps.postOn || '') >= '2026-12-23';
+// 3e. HERO ACTS (22 Dec 2026, client 11:08 IST "it seems mostly static now", 11:10 IST "make the main object act through the whole story"; F29):
+//    scripts/qa/hero-acts.mjs compares the main object's SHAPES with one second later and leaves out drift, rain, glow and wobble (each spot's own
+//    usual change is its floor). FAIL (acting under 75 % of the story, or a still stretch over 2.5 s before the send line) fails this step for reels
+//    posting from 22 Dec (today's reworks included); nothing older is re-checked.
+let haLine = '';
+if (scene && existsSync(join(root, scene))) {
+  const ha = await run('node', ['scripts/qa/hero-acts.mjs', scene]), haProbs = ha.out.split('\n').filter((l) => /^\s+HERO (ACTS \d|STANDS)/.test(l)).map((l) => l.trim().split(':')[0]);
+  haLine = /HERO ACTS: PASS/.test(ha.out) ? `HERO ACTS: PASS (${name}; ${new Date().toISOString().slice(0, 16)}Z)`
+    : /HERO ACTS: FAIL/.test(ha.out) ? `HERO ACTS: FAIL${String(caps.postOn || '') >= '2026-12-22' ? '' : ' (report only: posts before 22 Dec)'} ${haProbs.join('; ')}`.slice(0, 400) : '';
+}
+const haGate = String(caps.postOn || '') >= '2026-12-22';
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
-const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(hiGate && /^HERO IDLE: FAIL/.test(hiLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk;
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(hiGate && /^HERO IDLE: FAIL/.test(hiLine)), haOk = !(haGate && /^HERO ACTS: FAIL/.test(haLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk && haOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
-  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : !hiOk ? hiLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
-log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); log(verdict);
+  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : !hiOk ? hiLine : !haOk ? haLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
+log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); if (haLine) log(haLine); log(verdict);
 if (argv.includes('--write')) {
   const ch = caps.channel || kind;
   const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });
@@ -89,6 +100,7 @@ if (argv.includes('--write')) {
   if (uiLine) out = /^UI CLEAN: .*$/m.test(out) ? out.replace(/^UI CLEAN: .*$/m, uiLine) : out.replace(/\n*$/, '\n') + uiLine + '\n';
   if (scLine) out = /^SCRIPT CLEAR: .*$/m.test(out) ? out.replace(/^SCRIPT CLEAR: .*$/m, scLine) : out.replace(/\n*$/, '\n') + scLine + '\n';
   if (hiLine) out = /^HERO IDLE: .*$/m.test(out) ? out.replace(/^HERO IDLE: .*$/m, hiLine) : out.replace(/\n*$/, '\n') + hiLine + '\n';
+  if (haLine) out = /^HERO ACTS: .*$/m.test(out) ? out.replace(/^HERO ACTS: .*$/m, haLine) : out.replace(/\n*$/, '\n') + haLine + '\n';
   writeFileSync(rf, out);
   log(`written to review/${ch}/${name}.md`);
 }
