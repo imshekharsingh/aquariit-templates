@@ -53,19 +53,19 @@ PREMIUM: animation 7/10 (t 11.8 the oil thrown up), cleanliness 7/10 (t 0.5 the 
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 84 px at 1080 wide, 2.2x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.06
-- LAB ticks: 0.29 high-band ticks a second against 2.79 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -46 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB still gap: longest stretch with no new action in the picture 3.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.05
+- LAB ticks: 0.29 high-band ticks a second against 2.69 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -49 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 40 deg, saturation 3 %))
-- OWNERCHECK N7 PASS: median move 0.52 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -46 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 10 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -49 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 0ff44191 voice e20701799f06 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:37Z, 185 s)
-UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:34Z)
-SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:34Z)
-HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:35Z)
-HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:35Z)
+LOCAL DRAFT: PASS b2942b55 voice e20701799f06 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:40Z, 191 s)
+UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:38Z)
+SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:38Z)
+HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:38Z)
+HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:38Z)
