@@ -25,25 +25,35 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 
 ## SCRIPT
 SCRIPT: Twenty thousand on the box. Five phone charges, right? / That number is counted at the cells inside. / About a third turns to heat on the way to your phone. / So expect about three charges, not five. / Worth it if you're away from a plug all day. / Send this to whoever just got one for Christmas.
+SCRIPT: TIMED 23 Dec 2026 55 words, 22.4 s, 2.46 w/s (real voice: voice-only run 51155733916, first word 0.21 s, last word ends 20.41 s at the first at[]; sample run 51151883212 at speed .9; at[] moved to 0.2 / 2.3 / 4.4 / 7.3 / 10.8 / 13.9 / 17.3 to close the 1.6 s pause before "So expect" and the 1.3 s before "Send"; lines 5 and 7 at speed .85)
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51151883212 at speed .9, every line heard as written ("20 000 on the box 5 phone charges right" ... "Send this to whoever just got one for Christmas"); no heteronyms (live/read/lead/close/wind). 55 words, 7 sentences, voice.at per sentence 0.2 / 2.3 / 4.4 / 7.3 / 11.2 / 14.0 / 17.6 (planned; re-time on the real voice).
 
 References used (design/references.md): RS-49-1
 
 ## GATE (design/mandatory.md; builder, 23 Dec 2026)
 1. Topic: PASS: a gadget the viewer owns or just got (20,000 mAh power bank), a buyer's question with one verdict (posting-plan 3)
-2. Frame 0: PASS: the bank charging the phone, five empty slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s
+2. Frame 0: PASS: the bank charging the phone, five empty slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s; AUTO SUBJECT FILL: 53% at frame 0
 3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec)
 4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
 5. Motion: PASS: one camera journey; the bank acts on every line (settle, jolt on "Five", glass + lean, heat shiver + tip toward the phone, a dip per charge, cells empty, "no" shake, rise with the verdict)
 6. Subtitles: PASS: kit word captions, 30 css, key words in the two accents
-7. Voice: PASS: 7 timed sentences, 55 words, voice sample run 51151883212 heard as written
+7. Voice: PASS: 7 timed sentences, 55 words, real voice (voice-only run 51155733916) ends ~20.0 s (reel 22.4 s): fits
 8. Sound: PASS: one cue per event (see direction card 7); bed ducked under the voice
 9. Payoff: PASS: verdict card keep frame + send pill
 10. Facts: PASS: Anker Support rated-capacity article, Anker 20,000 mAh guide, FAA PackSafe (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-power-bank, channel tech, postOn 2026-12-25 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
 13. After the render: PENDING
-14. Cuts: PASS: AUTO FLOW (stills.mjs 23 Dec)
+14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
-16. Continuity: PASS: AUTO FLOW
+16. Continuity: PASS: AUTO FLOW: continuity 57% (median step 0.6, 4 declared transitions; tech calm line 55%+)
 17. Strobes: PASS: AUTO FLOW: strobes 0
+
+PREMIUM: animation 7/10 (t 9.5 s the meter's last third greys as heat rises off the tipping bank), cleanliness 7/10 (t 0.5 s bank, phone and one meter card, one left edge), premium 7/10 (t 20.5 s the verdict card under the held set)
+PREFLIGHT-ALL: FAIL RENDER-SIZE-BULK 5.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s (largest 918 px at 5.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them (+14 more)
+
+LOCAL DRAFT: FAIL 7828347b PREFLIGHT RENDER-SIZE-BULK 5.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s (largest 918 px at 5.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them (+14 more)
+UI CLEAN: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
+SCRIPT CLEAR: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
+HERO IDLE: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
+HERO ACTS: PASS (showreel-tech-power-bank; 2026-12-22T20:04Z)

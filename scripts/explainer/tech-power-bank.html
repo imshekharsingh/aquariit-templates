@@ -30,17 +30,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .camhide{visibility:hidden!important}
 #desk{left:30px;top:540px;width:480px;height:70px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
 /* the power bank (our own drawing): mist-grey shell, rounded, a port at the foot, four charge dots; inside: four cells and a small board */
-#bank{left:46px;top:238px;width:200px;height:304px;border-radius:30px;transform-origin:100px 304px;background:linear-gradient(160deg,#d2d5dc,#b9bdc7 55%,#a9adb8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px rgba(0,0,0,.55)}
+#bank{left:46px;top:238px;width:200px;height:304px;border-radius:30px;transform-origin:100px 304px;background:linear-gradient(160deg,#b4b8c1,#a1a5b0 55%,#9296a2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px rgba(0,0,0,.55)}
 #cells{position:absolute;left:20px;top:18px;width:160px;height:196px}
 .cell{position:absolute;width:72px;height:92px;border-radius:12px;background:linear-gradient(90deg,#1838d6,#2b55ff 40%,#c8d7ff 52%,#2b55ff 64%,#1838d6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .cell u{position:absolute;left:3px;right:3px;top:3px;border-radius:9px;background:linear-gradient(180deg,#16171a,#1f2024);display:block}
 .cell:before{content:'';position:absolute;left:23px;top:-5px;width:20px;height:7px;border-radius:3px;background:#6d7078}
 #board{position:absolute;left:20px;top:224px;width:160px;height:34px;border-radius:8px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.18)}
 #board i{position:absolute;top:10px;width:14px;height:14px;border-radius:3px;background:#6d7078}
-#cover{position:absolute;inset:0;border-radius:30px;background:linear-gradient(160deg,#d2d5dc,#b9bdc7 55%,#a9adb8)}
+#cover{position:absolute;inset:0;border-radius:30px;background:linear-gradient(160deg,#b4b8c1,#a1a5b0 55%,#9296a2)}
 #lab{position:absolute;left:14px;top:90px;padding:6px 10px 30px 10px;border-radius:14px;width:172px;color:#101113;z-index:4;white-space:nowrap}
-#lab b{display:block;font:700 30px/34px 'Inter',system-ui,sans-serif;letter-spacing:-.02em}
-#lab small{position:absolute;left:10px;top:42px;font:600 18px/22px 'Inter',system-ui,sans-serif;color:#3a3c42}
+#lab b{display:block;font:700 28px/34px 'Inter',system-ui,sans-serif;letter-spacing:-.02em}
+#lab small{position:absolute;left:10px;top:42px;font:600 19px/22px 'Inter',system-ui,sans-serif;color:#3a3c42}
 #leds{position:absolute;left:20px;top:266px;width:80px;height:12px;z-index:4}
 #leds i{position:absolute;top:2px;width:10px;height:10px;border-radius:5px}
 #port{position:absolute;left:77px;top:298px;width:46px;height:8px;border-radius:4px;background:#101113;z-index:4}
@@ -51,7 +51,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #cab path{fill:none;stroke:#d2d5dc;stroke-width:7;stroke-linecap:round}
 #cab circle{fill:#c8d7ff}
 #ph{left:304px;top:250px;width:170px;height:292px;border-radius:32px;transform-origin:85px 292px}
-#scr{position:absolute;left:7px;top:7px;width:156px;height:278px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#c4c8d1,#b3b7c1)}
+#scr{position:absolute;left:7px;top:7px;width:156px;height:278px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#b3b7c1,#a4a8b3)}
 #isl{position:absolute;left:54px;top:9px;width:48px;height:14px;border-radius:7px;background:#000;z-index:8}
 #pct{position:absolute;left:16px;top:52px;color:#101113;font:600 28px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em}
 #bolt{position:absolute;left:16px;top:88px;width:124px;height:14px;border-radius:7px;background:rgba(16,17,19,.13);overflow:hidden}
@@ -83,7 +83,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #ver .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px}
 #ver .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
-#send{left:34px;top:180px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap;width:fit-content}
+#send{left:34px;top:176px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap;width:fit-content}
 #send em{font-style:normal;color:var(--fix)}
 #cap2{left:34px;top:742px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -3623,6 +3623,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
     ['far', 'desk', 'bank', 'ph', 'scr', 'cab', 'meter'].forEach(function(id){ KM.mark($(id), 'tree', 'the bank, the cable and the phone move with the ticks and the bed'); });
     ['title', 'ver', 'send'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
+    [[A.counted - .45, .6, 'pushIn'], [A.third - .35, .7, 'pullOut'], [A.three - .9, .6, 'pan'], [A.ver - .25, .6, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
     window.COVER = .4; KM.publish();
   }
   var CAMT = null;
@@ -3643,15 +3644,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var pr = 2.5 * Math.sin(P(t, A.five2 - .1, A.five2 + .5) * Math.PI), py = 12 * (1 - a0) - 9 * hop + 1.4 * Math.sin(t * 2.1 + 1) - 3 * nod;
     $('ph').style.transform = 'translate(0px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg)';
     // ---- camera: whole set -> push into the bank's cells -> back out over the cable to the phone -> pull up for the verdict ----
-    var VW = [[1.06, 270, 450], [1.45, 130, 395], [1.04, 270, 455], [1.04, 270, 455], [.86, 270, 510]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
+    var VW = [[1.06, 270, 450], [1.45, 130, 395], [1.0, 270, 450], [1.0, 270, 450], [1.0, 270, 462]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
     if (t < KT[0]) { vi = 0; vk = 0; }
-    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .01 * Math.sin(t * .9)) * (1 + .05 * E.inOut3(P(t, A.ver + .6, DUR)));
+    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * Math.sin(t * .9)) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR)));
     vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
     if (!CAMT) CAMT = Array.prototype.filter.call($('world').querySelectorAll('*'), function(e){ for (var i = 0; i < e.childNodes.length; i++) if (e.childNodes[i].nodeType === 3 && e.childNodes[i].textContent.trim()) return true; return false; });
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 211 || r.bottom > 712)) e.classList.add('camhide'); });
-    $('far').style.transform = 'translate(' + (t * 12 - 300).toFixed(1) + 'px,' + (-t * 4).toFixed(1) + 'px)';
+    $('far').style.transform = 'translate(' + (t * 20 - 300).toFixed(1) + 'px,' + (-t * 7).toFixed(1) + 'px)';
     // ---- the shell turns to glass in place on "counted"; the box number slides down onto the cells on "cells" ----
     var gl = E.inOut3(P(t, A.counted - .1, A.counted + .45)); $('cover').style.opacity = (1 - .86 * gl).toFixed(3);
     var lm = E.inOut3(P(t, A.cells - .15, A.cells + .35)); $('lab').style.transform = 'translate(' + (-2 * lm).toFixed(2) + 'px,' + (-18 * lm).toFixed(2) + 'px)';
@@ -3676,7 +3677,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('mcut').style.opacity = mc.toFixed(3); $('mcut').style.background = lift > .5 ? SET.soft : SET.rim; $('mcut').style.transform = 'translateY(' + (-5 * Math.sin(P(t, A.heat - .05, A.heat + .5) * Math.PI)).toFixed(1) + 'px)';
     var ml = E.out3(P(t, A.heat + .1, A.heat + .45)); $('mlab').style.left = (18 + .65 * 436 + 8).toFixed(1) + 'px'; $('mlab').style.opacity = ml.toFixed(3); $('mlab').style.transform = 'translateY(' + (6 * (1 - ml)).toFixed(1) + 'px)';
     $('mv').textContent = mc < .02 ? '100%' : mc > .98 ? 'about 65%' : Math.round(100 - 35 * mc) + '%';
-    var mo = E.out3(P(t, A.L[3] - .5, A.L[3] - .1)) * (1 - E.inOut3(P(t, A.ver - .3, A.ver + .1))); $('meter').style.opacity = mo.toFixed(3); $('meter').style.visibility = mo > .01 ? 'visible' : 'hidden';
+    var mo = 1 - E.inOut3(P(t, A.ver - .3, A.ver + .1)); $('meter').style.opacity = mo.toFixed(3); $('meter').style.visibility = mo > .01 ? 'visible' : 'hidden';
     $('meter').style.transform = 'translateY(' + (-6 * Math.sin(P(t, A.third - .1, A.third + .5) * Math.PI)).toFixed(2) + 'px)';
     // ---- the phone: charging from frame 0 (38 % -> 100 %, slot 1 fills at 1.9 s), five dashed slots pop on "Five",
     //      on "three" slots 2 and 3 fill lime, on "five" slots 4 and 5 go quiet ----
