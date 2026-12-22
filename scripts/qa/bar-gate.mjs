@@ -1,13 +1,16 @@
 // BAR GATE (client, 20 Dec 2026: 84-growbox was "way below the level of reels we are posting today" and every check passed it; "You become poor at
 // everything soon as I ask you to do any decision making"). A reel is not rendered for posting or unhidden until a reviewer who did not build it has
 // put it side by side at full size with its channel's bar reels (design/bar-reels.json) and written, in review/<ch>/<reel>.md:
-//   BAR: HOLDS vs <bar ids> (reviewer: <session or thread, not the builder>, <YYYY-MM-DD>): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/<ch>/<reel>.bar.jpg
+//   BAR: HOLDS vs <bar ids> (reviewer: <session or thread, not the builder>, <YYYY-MM-DD>): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/<ch>/<reel>.bar.jpg
 // or BAR: BELOW ... with the N items and what is weaker (then it goes back to the builder). All five must be Y. The last BAR line counts.
 //   picture   = the hero is a picture that does something, as big and alive as the bar's, not a box of small text
 //   hierarchy = one focus; the hottest colour sits on what the voice names; nothing on the side louder than the hero
 //   finish    = type, inputs, edges, objects at the bar's grade: no placeholder parts, nothing cut or half-hidden, nothing that reads as a glitch
 //   start     = the 0.5 s frame is as clear and inviting as the bar's
 //   end       = the last frame is as readable and send-worthy as the bar's
+//   acts      = (posts from 23 Dec; client 22 Dec "mostly static now") watched at normal speed, the main object keeps acting through the story: every voice
+//               line changes it (a part moves, a state changes, something travels to it), not drift, rain, glow or label swaps; and for a rework, it is clearly
+//               livelier than the version it replaces. scripts/qa/hero-acts.mjs gives the numbers; the reviewer's eye decides.
 // Usage: node scripts/qa/bar-gate.mjs side <reel> <frames dir of tNNN.NN.jpg> [--at start,hero,end]   (writes the sheet: the reel's 3 frames over the bar stills)
 //        node scripts/qa/bar-gate.mjs check <reel>                                                    (prints BAR GATE: PASS | FAIL <why>)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -17,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const BAR = JSON.parse(readFileSync(join(root, 'design/bar-reels.json'), 'utf8'));
 export const BAR_FROM = BAR.from;
-const KEYS = ['picture', 'hierarchy', 'finish', 'start', 'end'];
+const KEYS = ['picture', 'hierarchy', 'finish', 'start', 'end'], ACTS_FROM = '2026-12-23';
 export const barLine = (text) => (String(text || '').match(/^\s*[-*]?\s*BAR: (HOLDS|BELOW)\b.*$/gm) || []).pop() || '';
 // problems for one reel; e = its captions.json entry (channel, postOn), text = its review file
 export const barProblems = (name, e, text, rt = root) => {
@@ -25,7 +28,8 @@ export const barProblems = (name, e, text, rt = root) => {
   const p = `review/${e.channel}/${name}.md`, l = barLine(text).trim();
   if (!l) return [`${p}: no BAR line: a reviewer who did not build it compares it side by side with the ${e.channel} bar (${(BAR[e.channel] || []).map((b) => b.id).join(' + ')}) and writes "BAR: HOLDS vs ... (reviewer: ..., date): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/${e.channel}/${name}.bar.jpg" (design/bar-gate.md)`];
   if (/^\s*[-*]?\s*BAR: BELOW/.test(l)) return [`${p}: ${l.slice(0, 160)}: below the bar, back to the builder`];
-  const out = [], miss = KEYS.filter((k) => !new RegExp('\\b' + k + ' Y\\b', 'i').test(l));
+  const keys = e.postOn >= ACTS_FROM ? [...KEYS, 'acts'] : KEYS;
+  const out = [], miss = keys.filter((k) => !new RegExp('\\b' + k + ' Y\\b', 'i').test(l));
   if (miss.length) out.push(`${p}: BAR line lacks ${miss.map((k) => k + ' Y').join(', ')}`);
   if (!/reviewer: *[^,)]{3,}/i.test(l)) out.push(`${p}: BAR line names no reviewer (a session that did not build the reel)`);
   const sh = (l.match(/sheet (review\/\S+\.jpg)/) || [])[1]; if (!sh || !existsSync(join(rt, sh))) out.push(`${p}: BAR line's side-by-side sheet ${sh || '(none)'} is not in the repo (node scripts/qa/bar-gate.mjs side)`);
