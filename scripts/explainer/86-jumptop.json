@@ -11,7 +11,7 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open where you are. Links go places. Buttons do things.",
+  "text": "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open, where you are. Links go places. Buttons do things.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
@@ -33,7 +33,7 @@
    0.88,
    0.85,
    0.88,
-   0.9,
+   0.85,
    0.85,
    0.85
   ]
@@ -172,11 +172,11 @@
    ],
    [
     6.885590909090909,
-    10.416261363636364,
+    10.37134090909091,
     "the # of the link climbs to the top and the page follows it"
    ],
    [
-    10.416261363636364,
+    10.37134090909091,
     21.655079545454548,
     "the link becomes a button; the steps open where you are"
    ]
@@ -192,10 +192,10 @@
    ],
    [
     6.885590909090909,
-    10.416261363636364
+    10.37134090909091
    ],
    [
-    10.416261363636364,
+    10.37134090909091,
     15.135238636363633
    ],
    [
@@ -216,8 +216,8 @@
     "the page flies to the top again"
    ],
    [
-    9.466261363636363,
-    10.316261363636363,
+    9.421340909090908,
+    10.271340909090908,
     "the page follows the # to the top"
    ],
    [

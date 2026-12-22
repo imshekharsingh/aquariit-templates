@@ -1435,7 +1435,7 @@
     var s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null, m = (DATA && DATA.c[name]) || {};
     if (!s || !(s.video || s.play) || m.sample) return false;
     if (m.hidden) return !!(r && r.override);
-    return !r || !r.held || !!r.override; }
+    return m.hidden === false || !r || !r.held || !!r.override; }   // 22 Dec 2026: the fresh posting list wins over a status store not yet rebuilt
   function openReel(name, flash){
     if (!DATA) { pendingReel = name; return; }
     if (NO_WIP && !released(name)) { reelName = null; go('today'); tapToast('That reel is still being made. It shows here once it is ready to post.'); return; }
@@ -1667,7 +1667,7 @@
     if (o.posted) return { k: 'done', t: 'Posted' };
     if (o.fin) return o.day === o.today ? { k: 'ready', t: o.due ? 'Due now: post it' : 'Ready to post at ' + sl, act: 'Post it' } : { k: 'ready', t: 'Ready \u00b7 posts ' + (o.dayName || '') + ' ' + sl };
     // 20 Dec 2026 (posting plan: the studio decides): a look, clip or draft is the studio's own step now, never a prompt for the client
-    if (o.held) return { k: 'held', t: 'Held' + (o.why ? ': ' + o.why : '') + ' \u00b7 nothing posts for this channel today' };
+    if (o.held) return { k: 'held', t: o.why ? 'Held: ' + o.why : 'Held \u00b7 nothing posts for this channel today' };
     if (lk && lk.wait) return { k: 'work', t: lk.k === 'clip' ? 'Checking the motion' : 'Setting the look' };
     if (ds && (ds.k === 'waiting' || ds.k === 'grading')) return { k: 'work', t: 'Finishing: draft #' + dr.n + ' in final checks' };
     if (g('render') === 'fail') return { k: 'work', t: 'Final video failed, being fixed' };
@@ -1793,7 +1793,7 @@
     b.appendChild(m); b.appendChild(el('span', 'chev', '›'));
     b.addEventListener('click', function(){ openReel(r.name); }); return b; }
   function tdRender(){ var j = jLast, now = Date.now(), g = j ? tdGroups(j.reels, j.today, ticks, now, SROWS) : { post: [], next: [], done: [] }, old = jOld(j);
-    QORDER = tdOrder(g); TPOST = old ? 0 : g.post.filter(function(it){ return it.st.k === 'ready' && (!NO_WIP || released(it.r.name)); }).length;
+    QORDER = tdOrder(g);
     var pl = document.getElementById('post-list'), nl = document.getElementById('next-list'), dl = document.getElementById('done-list'); pl.textContent = nl.textContent = dl.textContent = '';
     g.post.forEach(function(it){ pl.appendChild(tdRow(it, true)); });
     if (!g.post.length) pl.appendChild(el('p', 'tempty', j ? 'Nothing to post today.' : 'Loading…'));
@@ -1866,13 +1866,20 @@
     tonight.forEach(function(x){ var k = (/\brc-(\w+)/.exec(x.node.className) || [])[1]; if (k === 'you' || k === 'plan') k = 'ready'; /* a trial waiting for its time is ready to post */ if (k in kinds) kinds[k]++; });
     sec.appendChild(el('h2', null, 'Today \u00b7 post in this order'));
     sec.appendChild(el('p', 'tnl', tonight.length ? [kinds.ready ? kinds.ready + ' ready' : '', kinds.work ? kinds.work + ' finishing' : '', kinds.held ? kinds.held + ' held' : '', kinds.done ? kinds.done + ' posted' : ''].filter(Boolean).join(' \u00b7 ') + '. Open each ready reel, save the video, copy the text, post it, then the next.' : 'Nothing to post today.'));
+    TPOST = kinds.ready; try { syncNeeds(); } catch (e) {}   // 22 Dec 2026: the top line, the badge and this card count the same reels
     var ol = el('div', 'tnlist'); tonight.forEach(function(x){ ol.appendChild(x.node); }); sec.appendChild(ol); box.appendChild(sec);
     box.appendChild(el('h2', 'lbl tcome', 'Coming days')); fold.forEach(function(d){ box.appendChild(d); }); }
   function reelCardToday(it, ch, today, trial){ var r = it.r, lb = LLATEST.filter(function(x){ return x.reel === r.name; })[0] || null, fin = finalOf(r.name);
     var posted = !!(ticks[r.name] || (r.state && r.state.k === 'posted') || (r.stages && r.stages.posted && r.stages.posted.s === 'done'));
     var held = !!(r.held || (r.state && r.state.k === 'held')), why = (r.state && r.state.k === 'held' && ([].concat(r.state.why || []).join(' \u00b7 ') || r.state.t)) || (typeof r.held === 'string' ? r.held : '');
     if (/^held$/i.test(why)) why = '';
-    if (NO_WIP && !posted && !held && !released(r.name)) return null;   // still being made: not shown at all (client 20 Dec 2026)
+    // 22 Dec 2026 (client: "align with what's being shown in the app"): a reel being remade carries "heldNote" in captions.json; while it is hidden it
+    // shows as Held with that line (e.g. "New version coming, don't post yet"); its builder only flips hidden to false when the new final lands
+    var cm = (DATA && DATA.c[r.name]) || {}; if (cm.heldNote && cm.hidden && !posted) { held = true; why = String(cm.heldNote); }
+    // 22 Dec 2026: the status store is rebuilt a minute or more after a reel is unhidden; the posting list (read fresh) wins, so a just-released final shows Ready on the first open
+    if (held && !why && r.held === true && cm.hidden === false && !(r.state && r.state.k === 'held')) held = false;
+    if (NO_WIP && !posted && !held && !released(r.name)) return null;
+    if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
     var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
     // the steps agree with the status: a final ready to post has every step before Post done; a posted reel has all of them done
@@ -2190,7 +2197,7 @@
   // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
   function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', r.kind === 'experiment' ? 'A new reel made for this trial: it changes one thing from our usual reels' + (r.why ? ' (' + r.why.replace(/^Experiment \d+:\s*/, '') + ')' : '') + ', so we learn what works. It goes out as an Instagram trial: non-followers only, not on the grid.' : 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
     box.appendChild(trialVideo(r.reel));
-    var sr = el('div', 'row'), sv = el('a', 'btn g', 'Save video'), sc = el('a', 'btn g', 'Save cover'); sv.href = '/reels/' + r.reel + '.mp4'; sv.setAttribute('download', r.reel + '.mp4'); sc.href = '/reels/' + r.reel + '-cover.jpg'; sc.setAttribute('download', r.reel + '-cover.jpg'); sr.appendChild(sv); sr.appendChild(sc); box.appendChild(sr);   // 19 Dec 2026: every ready row can save its video and cover
+    var sr = el('div', 'row'), sv = el('a', 'btn g', 'Save video'), sc = el('a', 'btn g', 'Save cover'); var srx = DATA && ((DATA.d && DATA.d.showreels) || []).filter(function(y){ return y.name === r.reel; })[0]; sv.href = (srx && srx.video) || '/reels/' + r.reel + '.mp4';   /* 22 Dec 2026: the versioned file, never a cached older cut */ sv.setAttribute('download', r.reel + '.mp4'); sc.href = '/reels/' + r.reel + '-cover.jpg'; sc.setAttribute('download', r.reel + '-cover.jpg'); sr.appendChild(sv); sr.appendChild(sc); box.appendChild(sr);   // 19 Dec 2026: every ready row can save its video and cover
     var cv = document.createElement('img'), cw = el('div', 'tcov'); cv.src = '/reels/' + r.reel + '-cover.jpg'; cv.alt = 'Cover'; cv.loading = 'lazy'; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(cv);
     cv.addEventListener('error', function(){ cw.textContent = ''; cw.appendChild(el('b', null, 'Cover')); cw.appendChild(el('p', 'tnote', 'No separate cover saved for this reel: Instagram uses its first frame.')); }); box.appendChild(cw);
     var txt = trialText(r.reel, r.first_line), pt = el('div', 'tcap'); pt.appendChild(el('b', null, 'Post text, exactly as it goes out')); pt.appendChild(el('pre', null, txt || 'No post text found.'));
@@ -2201,7 +2208,7 @@
     if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
   // the reel's own title (its caption's first line, e.g. "Why does your list feel so flat?"), never the file nickname (client 19 Dec: "you simply told me staggered")
   function trialName(reel){ var m = trialCaps && trialCaps[reel]; if (m && m.caption) return firstLine(m.caption); return String(reel || '').replace(/^showreel-(\d+-)?/, '').replace(/-/g, ' '); }
-  function trialVideo(reel){ var w = el('div', 'tvid'), v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = '/reels/' + reel + '.mp4';
+  function trialVideo(reel){ var w = el('div', 'tvid'), v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; var srv = DATA && ((DATA.d && DATA.d.showreels) || []).filter(function(y){ return y.name === reel; })[0]; v.src = (srv && (srv.play || srv.video)) || '/reels/' + reel + '.mp4';
     v.poster = '/reels/' + reel + '-cover.jpg'; v.addEventListener('error', function(){ w.textContent = ''; w.appendChild(el('p', 'pd', 'The video is fetched back from Instagram by 09:30 IST on the day before it goes out, and plays here from then.')); }); w.appendChild(v); return w; }
   function trialLoad(){ Promise.all([fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       trialCaps ? Promise.resolve(trialCaps) : fetch('/showreels/captions.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })]).then(function(a){

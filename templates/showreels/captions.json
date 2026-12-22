@@ -7073,15 +7073,15 @@
   }
  },
  "showreel-c3-hydroplane": {
-  "caption": "Hit standing water and the car started sliding? 🌧️ Turns out your tires are riding on water, not road.\n\nThat's hydroplaning: the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
+  "caption": "Hit a puddle and your car starts sliding? 🌧️ That's hydroplaning: your tires are on water, not the road.\n\nHydroplaning means the tires lose all contact with the road. The reflex is to brake, but braking (or a sudden turn) can throw the car into a skid. Ease off the gas slowly and don't use the brakes until the tires grip again. Better still: slow down in the rain and steer around standing water.\n\nSource: California DMV, California Driver's Handbook, \"Safe driving\" (Hydroplaning). The car is a drawn example.\n\nSend this to whoever drives you home in the rain. Ever felt a car slide on a wet road? One word: yes or no 👇",
   "channel": "c3",
   "engine": "design",
   "postOn": "2026-12-22",
   "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
-  "about": "You drove into standing water and the car started sliding: the tires ride on water, not road (hydroplaning). Braking can throw the car into a skid; ease off the gas slowly and don't brake (California DMV Driver Handbook).",
-  "concept": "Low rear chase view behind a small white car on a wet road in the rain: the rear tires float on a bright sheet of water, spray, lane dashes rushing; the brake lights flare (the reflex) and on 'skid' the car slews off its lane; the moment rewinds; easing off slows everything, the water slides out, the tires settle and teal contact patches are drawn on; the formula 'Tires on water? Ease off, don't brake.'",
+  "about": "You hit a puddle and your car starts sliding: that's hydroplaning, your tires are on water, not the road. Hitting the brakes can throw you into a skid; ease off the gas slowly until your tires find the road (California DMV Driver Handbook).",
+  "concept": "Low rear chase view behind a dark car on a wet road in the rain: the car slides across its lane, the camera pushes in on a rear tyre as a wedge of water lifts it off the road, the brake lights flare and the car skids, the moment rewinds, the car straightens slowly and the tyres touch down on the road.",
   "cover": {
    "t": 0.5,
    "lines": [
@@ -7112,11 +7112,11 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 19.25,
+   "lengthS": 19.75,
    "wordsPerS": 2.2,
-   "shotChanges": 0,
+   "shotChanges": 1,
    "look": "light",
-   "hero": "the rear of a small car riding on a sheet of standing water",
+   "hero": "a dark car sliding on standing water, its tyres lifted by a wedge of water",
    "firstSecondTension": "yes",
    "payoff": "tip"
   },
@@ -7128,6 +7128,7 @@
   ]
  },
  "showreel-86-jumptop": {
+  "heldNote": "New version coming at about 4 PM",
   "channel": "web",
   "postOn": "2026-12-22",
   "postAt": "20:00",
@@ -7160,9 +7161,20 @@
    "HTML tips",
    "web design"
   ],
-  "style": {"firstSecondTension": "yes", "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are", "hookType": "contrast", "lengthS": 22.0, "look": "dark", "payoff": "tip", "shotChanges": 0, "source": "plan", "wordsPerS": 2.4}
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are",
+   "hookType": "contrast",
+   "lengthS": 22.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  },
  "showreel-tech-5g-auto": {
+  "heldNote": "New version coming, don't post yet",
   "channel": "tech",
   "postOn": "2026-12-22",
   "postAt": "20:00",
@@ -7256,6 +7268,97 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
+  }
+ },
+ "showreel-88-pinchzoom": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Can't pinch-zoom a menu on your phone? 🔍 The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site.\nSeen this? yes or no 👇",
+  "aiLabel": false,
+  "about": "On a restaurant's menu page, pinch-to-zoom snaps back because the page's viewport tag says user-scalable=no and maximum-scale=1 (MDN meta name=viewport: user-scalable says whether the user can zoom; maximum-scale is the maximum amount to zoom in). Deleting both lets the pinch zoom the menu down to the prices.",
+  "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~21 s: one menu page; the pinch stretches it and it snaps back, twice; the viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; 'Delete both' sends the settings into the brackets and carries them off; the pinch zooms 2.4x and pans to the prices; marks + formula 'Let people pinch. Leave zoom alone.' + send pill.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "You pinched.",
+    "It won't zoom."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#webdesign",
+   "#accessibility"
+  ],
+  "keywords": [
+   "can't zoom website on phone",
+   "pinch to zoom not working",
+   "user-scalable=no",
+   "maximum-scale=1",
+   "viewport meta tag",
+   "HTML tips",
+   "web design"
+  ],
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a restaurant menu page that stretches and snaps back under a pinch, is clamped by its viewport tag, then zooms down to the prices once the two settings are deleted",
+   "hookType": "contrast",
+   "lengthS": 21.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
+ "showreel-88-accordion": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Your FAQ answers pile up and the page keeps growing? 📚 Most people add JavaScript for an accordion. HTML already has one.\n\nGive every <details> the same name, e.g. <details name=\"faq\">. Open one and the last one closes by itself. No script, no library. Works in Chrome, Edge, Firefox and Safari (17.2+).\n\nSame name, one answer open.\n\nSource: MDN, the <details> element (\"name\": only one of the grouped <details> elements can be open at a time).\n\nSend this to whoever built your help page. Did you know this one? yes or no 👇",
+  "aiLabel": false,
+  "about": "On a shop's help page every FAQ answer you open stays open and the page keeps growing; most people add JavaScript for an accordion, but HTML already has one: give every <details> the same name (MDN <details> name: only one of the grouped elements can be open at a time; Chrome 120, Firefox 130, Safari 17.2) and opening one closes the last. TRIAL experiment 4 (topic type: a feature you didn't know, not a fault) for Wed 23 Dec, posted by the client as an Instagram Trial after the main reels.",
+  "concept": "House look web-ink-vermilion, ~21 s: a FAQ page card; answers open one after another and the page keeps growing (rail thumb shrinks, vermilion); an accordion.js pill drops and is struck out on 'You don't need it' as every row folds shut; the code card lands, the name \"faq\" flies into the first row and runs down every row; then opening one closes the last, again and again; keep frame 'Same name. One answer open.' with the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Your FAQ can",
+    "close itself."
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#css",
+   "#webdesign"
+  ],
+  "keywords": [
+   "html accordion without javascript",
+   "details name attribute",
+   "exclusive accordion",
+   "faq accordion html",
+   "details summary",
+   "HTML tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a FAQ list on a phone help page: answers pile up, then one name makes opening one close the last",
+   "hookType": "claim",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
   }
  }
 }

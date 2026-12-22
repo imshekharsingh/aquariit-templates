@@ -1,0 +1,232 @@
+{
+ "name": "showreel-88-pinchzoom",
+ "seek": "scripts/explainer/88-pinchzoom.html",
+ "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one restaurant menu page (K12 card), still camera. Two finger dots pinch the menu image and it stretches then snaps back; the page's viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; on 'Delete both' the settings fly into the brackets and carry them off, and the pinch zooms the menu 2.4x and pans to the prices.",
+ "dur": 20.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You pinch to read the menu, and it won't zoom. It just snaps back, still too tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   3.35,
+   6.35,
+   8.95,
+   12.35,
+   16.75,
+   17.95
+  ],
+  "speeds": [
+   0.9,
+   0.85,
+   0.88,
+   0.85,
+   0.88,
+   0.88,
+   0.88
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    45,
+    195,
+    495,
+    715
+   ],
+   "subject": [
+    45,
+    195,
+    495,
+    715
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "tiny"
+   },
+   "after": {
+    "say": "works"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae",
+    "#fbfaf7",
+    "#2f3147",
+    "#cbbfa9",
+    "#bcae96",
+    "#e9e1d2",
+    "#8f8576",
+    "#5f5a68",
+    "#6f6a78"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   45,
+   195,
+   495,
+   715
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Can't pinch-zoom a menu on your phone? 🔍 The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site.\nSeen this? yes / no",
+ "keywords": [
+  "can't zoom website on phone",
+  "pinch to zoom not working",
+  "user-scalable=no",
+  "maximum-scale=1",
+  "viewport meta tag",
+  "HTML tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontend",
+  "#webdesign",
+  "#accessibility"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meta/name/viewport",
+   "note": "MDN <meta name=\"viewport\"> (read 22 Dec 2026 from the mdn/content source): user-scalable \"A boolean indicating if the user can zoom the web page\"; maximum-scale \"Defines the maximum amount to zoom in\"; warning: disabling zooming with user-scalable=no \"prevents people experiencing low vision conditions from being able to read and understand page content\"."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "topic": "zoom",
+ "calm": {
+  "dur": 20.37964772727273,
+  "beats": [
+   [
+    0,
+    6.421693181818181,
+    "you pinch the menu and it snaps back, three times"
+   ],
+   [
+    6.421693181818181,
+    12.800636363636361,
+    "the page clamps the menu; the two settings hold it"
+   ],
+   [
+    12.800636363636361,
+    20.37964772727273,
+    "the settings go; the pinch zooms down to the prices"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.996931818181818
+   ],
+   [
+    2.996931818181818,
+    8.745750000000001
+   ],
+   [
+    8.745750000000001,
+    12.800636363636361
+   ],
+   [
+    12.800636363636361,
+    20.37964772727273,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.596931818181818,
+    2.946931818181818,
+    "the menu snaps back"
+   ],
+   [
+    7.74575,
+    8.09575,
+    "the clamp pulls the menu in"
+   ],
+   [
+    9.445909090909089,
+    9.895909090909088,
+    "the menu fights the clamp"
+   ],
+   [
+    13.700636363636361,
+    14.100636363636362,
+    "the menu springs free"
+   ],
+   [
+    14.050636363636361,
+    16.057056818181817,
+    "the menu zooms in and pans to the prices"
+   ]
+  ]
+ }
+}

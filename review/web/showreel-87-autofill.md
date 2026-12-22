@@ -11,8 +11,9 @@ STEP: LOCAL DRAFT PASS 40a8e64b, UI CLEAN PASS, PALETTE MATCH PASS, full-size lo
 NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST; posted-check ~20:30 Tue.
 
 ## CLIENT
-CURRENT DRAFT: #1 run 50765940515 DRAFT: PASS d6cb7ac1 (finish draft next: Showreel finish=yes)
-FINAL: run 50771424160 finish render PASS, unhidden for Tue 22 Dec 20:00 IST (trial)
+CURRENT DRAFT: #3 run 50998209660 DRAFT: PASS a51a9d98 (rework 22 Dec; finish draft next: Showreel finish=yes)
+FINAL: v2 rework run 51000603139 finish render PASS, unhidden 22 Dec ~13:40 IST for Tue 22 Dec 20:00 IST (trial); v1 run 50771424160 replaced
+POSTED: 22 Dec 13:58 IST as trial (experiment 3), the v2 rework (posted-check run 51011739428, marked). An earlier post of v1 at 07:12 IST was deleted by the client within hours for low traction; experiment 3 is judged on the 13:58 post only.
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
 
@@ -45,7 +46,7 @@ SCOUT: DONE 21 Dec
 10. Facts: PASS: MDN autocomplete (mdn/content, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-87-autofill, channel web, postOn 2026-12-22 20:00, hidden true until the finish render; trial-plan queue 2026-12-22 experiment
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 50771424160 (finish=yes, parts=3), Output QA PASS, OWNERCHECK N7/N14 PASS (N14 +16 ms; N5 WARN), R2 v/showreel-87-autofill.mp4 (8.4 MB), 20 full-size frames noted send (review/web/showreel-87-autofill.fullsize-run50771424160.json), same scene as CRITIC READY (local3) and BAR: HOLDS
+13. After the render: PASS: rework finish render run 51000603139 (finish=yes, parts=3, 22 Dec), Output QA PASS, OWNERCHECK N14 PASS (+5 ms), R2 v/showreel-87-autofill.mp4 (8.3 MB), 20 full-size frames noted send (review/web/showreel-87-autofill.fullsize-run51000603139.json), same scene as BAR: HOLDS acts Y + CRITIC: READY (local7) and cloud draft #3
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one screen, still camera with two screen-recording zooms
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the caret, the page's 3 px breath and the keyboard keep every hold alive; the keep frame is a declared HOLD
 16. Continuity: PASS: AUTO FLOW: continuity 90% (median step 0.8, 0 declared transitions); one screen from 0 to the end; the code card takes the keyboard's slot
@@ -60,24 +61,32 @@ SCRIPT: TIMED 21 Dec 44 words, 16.96 s, 2.59 w/s (voice pack f5503616a494, voice
 SCRIPT: Why do you type your address every time? / Your phone knows it, but the form never says which box is which. / Give each box autocomplete: name, address line one, postal code. / Now one tap fills the whole form. / Tell every box what it holds.
 Send line: "Tell every box what it holds." (voice + fixed line on the keep frame)
 
-## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 166 px at 1080 wide, 4.4x the median word (35 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.1 s - inside the rule (1.5 s); references about 2.3 s; still share 0.08
-- LAB ticks: 0.10 high-band ticks a second against 4.53 picture actions a second; 26 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +28 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.6 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 79 %))
-- OWNERCHECK N7 PASS: median move 0.58 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-LOCAL DRAFT: PASS d6cb7ac1 voice a8221d11a5d3 (showreel-87-autofill; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T08:29Z, 188 s)
-UI CLEAN: PASS (showreel-87-autofill; 2026-12-21T08:27Z)
-
 ## Bar review (local3, LOCAL DRAFT d6cb7ac1), craft-review thread, 2026-12-21
 All frames 0-19 s checked at full size, judged as trial experiment 3 (plain phone screen, no world, on purpose). Real checkout page, one type scale, real keyboard and status bar, quiet button, readable code card, keep frame with two marks clear of their labels; local2 polish (mark route, hint ease-in on the second take, zoom margin) is in.
 - BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-87-autofill.bar.jpg
 CRITIC: READY (local3)
-PREFLIGHT-ALL: PASS d6cb7ac1 (showreel-87-autofill, 72 s)
+
+## BAR review, rework local7 (craft thread, 22 Dec 2026 ~11:50 IST)
+Opened every frame of local6 (29) and the local7 fix sheet (8.0-12.6 s). Client 22 Dec: reels "mostly static". The rework is clearly livelier than the version in the app: the form acts on every voice line (typing, saved-address chip hunting f1/f2/f3 with a red miss, code lines typing in, zoom following each token, one-tap fill, Continue lights). HERO ACTS 90 % (was 82 % on label swaps only). Fixed on my notes: keyboard word guesses no longer cross-fade over the autofill chip (12.4 s), placeholders at full grey by 8.4 s, ground ring off.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-87-autofill.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, rework local7 c5636f9)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 156 px at 1080 wide, 4.1x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.08
+- LAB ticks: 0.10 high-band ticks a second against 3.53 picture actions a second; 24 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -17 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -14.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.5 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 231 deg, saturation 74 %))
+- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS a51a9d98 voice a8221d11a5d3 (showreel-87-autofill; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T07:09Z, 320 s)
+UI CLEAN: PASS (showreel-87-autofill; 2026-12-22T07:05Z)
+SCRIPT CLEAR: PASS (showreel-87-autofill; 2026-12-22T07:05Z)
+HERO IDLE: PASS (showreel-87-autofill; 2026-12-22T07:06Z)
+HERO ACTS: PASS (showreel-87-autofill; 2026-12-22T07:06Z)
+PREFLIGHT-ALL: PASS a51a9d98 (showreel-87-autofill, 90 s)

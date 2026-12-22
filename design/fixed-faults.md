@@ -59,6 +59,7 @@ everything matters ... you are handling my whole design studio ... I do not real
 | F26 | the screen and the voice name one thing two ways (hook "Hit a puddle", voice "standing water") | client 21 Dec (hydroplaning) | SCRIPT CLEAR SCREEN |
 | F27 | a sound-alike that reads two ways when heard ("braking now" = "breaking now") | critic round 7, 21 Dec (hydroplaning) | SCRIPT CLEAR SOUND |
 | F28 | the fix never says its result, the tense switches mid-story, vague "here" ("Ease off the gas slowly" with no "until your tires find the road"; "started sliding" then "are riding") | client 21 Dec (hydroplaning) | critic reads it: design/critic.md "Script clear" (not machine-checkable) |
+| F29 | the main object stands still and only restyles or swaps small labels while rain, drift or glow keep the frame busy, so every motion check passes (Tue 22: hydroplaning car the same rear view 3 s to the end, 5G a settings list with one tick, 86 steps list still 15-19 s); the Ref 49 in-place fix was copied as stillness without its finish | client 22 Dec 11:08 IST "mostly static now", 11:10 IST | HERO ACTS (scripts/qa/hero-acts.mjs, draft-local 3e, fails posts from 22 Dec: acting < 75 % or a still stretch > 2.5 s; drift floor per spot) + bar review key `acts Y` (posts from 23 Dec) |
 
 Why 84 passed (20 Dec): it used the K12 type kit correctly, so UI CLEAN passed, but UI CLEAN only judged type and boxes; the critic gave LOOK 7 and
 READY at 35/50. A clean font does not make a premium frame: what the client saw was a small all-text hero, a loud side button, glitch-like ghost

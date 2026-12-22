@@ -13,8 +13,8 @@ DO NOT SAY: "5G drains your battery" as a fact (Apple: might reduce); any % save
 SCOUT: DONE 21 Dec
 
 ## CLIENT
-CURRENT DRAFT: #3 (LOCAL DRAFT PASS 7e863c87, real cloud voice; /mnt/project-files/tech-5g-auto/draft3-7e863c87.mp4; full-size d3 noted send)
-CLIENT NOTES: 0 of 0 hold (draft #3) (no client notes under the posting plan)
+CURRENT DRAFT: #4 (LOCAL DRAFT PASS 20f4aa16, real cloud voice; reviewer's two tweaks on f9ef4102: action from frame 0, no half-cut text at the crop; full-size d5 noted send)
+CLIENT NOTES: 0 of 0 hold (draft #4) (no client notes under the posting plan)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1; coordinator relay 21 Dec 12:50 IST: light $8 verdict reel for Tue 22, no Good asked): topic is a setting the viewer owns (5G On vs 5G Auto, Apple Support 108383); opening shows 5G On checked and a low battery with the hook "5G On. Battery pays." from 0.0 s; nothing broken at phone size is judged by the critic pass and the scripted gates; send line "5G when it helps. LTE when it doesn't."
 
 ## LOCKED
@@ -27,8 +27,8 @@ OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1; coordinato
 SCRIPT: You set 5G On for speed. Your battery can pay. / It holds 5G when it's not noticeably faster. / 5G Auto drops to LTE then, and saves battery. / 5G when it helps. LTE when it doesn't.
 SCRIPT: TIMED 21 Dec 2026 35 words, 17.4 s, 2.01 w/s (real voice: voice-only run 50752379547, first word 0.22 s, last word ends ~15.8 s; sample run 50750926683 at speed .9: line spans 3.72 / 3.50 / 3.94 / 3.38 s; last two sentences at speed .85); voice.at per sentence 0.2 / 2.35 / 4.35 / 8.35 / 12.65 / 14.45.
 
-LOCAL DRAFT: PASS 7e863c87 voice 4552220a564a (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T09:05Z, 225 s)
-UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-21T09:03Z)
+LOCAL DRAFT: PASS da2408b2 voice 4552220a564a (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T09:52Z, 303 s)
+UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-22T09:48Z)
 PALETTE MATCH: PASS (tech-graphite-cobalt, local draft 698c75bc)
 
 References used (design/references.md): RS-49-1
@@ -46,7 +46,7 @@ References used (design/references.md): RS-49-1
 10. Facts: PASS: Apple Support "Use 5G with your iPhone" (support.apple.com/108383, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-5g-auto, channel tech, postOn 2026-12-22 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render #1 (run 50769890680, 16.9 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT + PREFLIGHT-ALL PASS 7e863c87, BAR: HOLDS on d3, CRITIC: READY 38/50, studio call under the posting plan, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA LOUD PASS; OUTPUT QA: PASS; issue #4266. Unhidden for Tue 22 Dec 20:00 IST.
+13. After the render: PASS: finish render #3 of the 22 Dec rework (run 51031872153, 16.9 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT + PREFLIGHT-ALL PASS da2408b2, BAR: HOLDS acts Y, CRITIC: READY draft 4, studio call under the posting plan, client ok on the re-render 22 Dec 15:46 IST): SOUND GATE ok -14.0 LUFS, true peak -2.9 dBTP; OQA LOUD PASS; OQA FLICKER PASS (1011 frames at 60 fps); OUTPUT QA: PASS; issue #4326. Earlier final (run 50769890680, issue #4266) replaced. Unhidden for Tue 22 Dec 20:00 IST.
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.6, 0 declared transitions; tech calm line 55%+)
@@ -125,21 +125,6 @@ CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one mo
 - Gates: LOCAL DRAFT PASS dfd6d71f, UI CLEAN PASS, PALETTE MATCH PASS, HARMONY H4 0.74 / H6 0.19, FLOW continuity 73 %, ELEMENT SOUND 100 %.
 - Full-size frames: /mnt/project-files/fullsize/showreel-tech-5g-auto/d2/ (every 1 s + 8.75 swap), sheet review/tech/showreel-tech-5g-auto.fullsize-d2.jpg.
 
-## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 90 px at 1080 wide, 1.8x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.12 high-band ticks a second against 3.51 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -15.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.0 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 6 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-- BAR: BELOW vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish N, start Y, end N; sheet review/tech/showreel-tech-5g-auto.bar.jpg; phone sliced flat at frame 0-2 s (no bezel or home bar, card cut), small phone on the keep frame
-
 ## Draft #3 (bar finish points, 21 Dec ~14:40 IST)
 - Phone base scale 1.0; start view x1.04 shows the WHOLE phone (bezel + bottom edge) from frame 0; keep frame 14-16.9 s = whole phone at x1.08 (~58 % width) centred, formula under it; card views x1.33 (same picture as d2). Captions hold to 0.12 s before line 5.
 - LOCAL DRAFT PASS 7e863c87, UI CLEAN PASS, PALETTE MATCH PASS; full-size d3 frames /mnt/project-files/fullsize/showreel-tech-5g-auto/d3/.
@@ -147,7 +132,6 @@ CRITIC: NOT READY (37/50; no layer under 7, but under 40: fix list above, one mo
 ## Bar re-review (draft 3, 7e863c87; frames d3), craft-review thread, 2026-12-21
 All 18 frames checked at 1080: whole phone with bezel from frame 0, one light settings page (no slab mismatch), single sliding check, battery payoff reads right, camera journey fills the frame, keep frame = whole phone ~60 % wide with the formula under it.
 - BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft-review thread, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
-PREFLIGHT-ALL: PASS 7e863c87 (showreel-tech-5g-auto, 61 s)
 
 ## CRITIC (draft #3, 21 Dec 2026, independent critic)
 CLIENT NOTES: 0 of 0 hold (draft #3)
@@ -161,3 +145,33 @@ Keeps it from 8 on LOOK: the light phone page is the brightest block, the lower 
 POST GATE (posting-plan): topic Y, opening Y (finished frame 0, hook from 0.0 s), nothing broken at phone size Y, send-worthy ending Y. BAR: HOLDS (craft thread).
 FIX: none required. Optional for the finish render: nudge the formula up ~4 % to use the empty lower fifth (Art director).
 CRITIC: READY (38/50; posting-plan gate passes; grade is a tracker; LOCKED: 4 of 4 hold)
+
+## Draft #4 (rework: the phone acts through the story, client 22 Dec 11:08-11:13 IST, "Yes, all four")
+- Tap ring on 5G On from frame 0 (mid-press) and on 5G Auto on "Auto"; the selected-row band slides from 5G On (cobalt) to 5G Auto (lime).
+- Cards lift out of the page when the voice names them: speed on "speed", "holds" and "helps"; battery on "battery" and "saves" (translate + shadow, no scale: keeps one left edge).
+- Battery drains live from 0.1 s to "holds" (plus notches); phone tilts and slides on "pay", swings with a spring as Auto is tapped.
+- Bars: 5G sprints on "speed", both restart and race on "holds", level on "faster"; 5G jumps ahead on "helps", levels on "LTE".
+- HERO ACTS: PASS 83 % (was 72 %, still 0-3.8 s); LOCAL DRAFT PASS f9ef4102, UI CLEAN PASS, PALETTE MATCH PASS. Bars: /mnt/project-files/tech-5g-auto/hero-acts-d4.txt.
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (51 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 3.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.08
+- LAB ticks: 0.12 high-band ticks a second against 3.10 picture actions a second; 14 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +15 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.0 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 210 deg, saturation 6 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +15 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+SCRIPT CLEAR: PASS (showreel-tech-5g-auto; 2026-12-22T09:48Z)
+HERO IDLE: PASS (showreel-tech-5g-auto; 2026-12-22T09:49Z)
+HERO ACTS: PASS (showreel-tech-5g-auto; 2026-12-22T09:49Z)
+PREFLIGHT-ALL: PASS da2408b2 (showreel-tech-5g-auto, 67 s)
+- Reviewer tweaks (22 Dec ~13:15 IST): battery card lifts from frame 0 while the tap lands and the 5G bar sprints from 0 s; text pushed past the top crop is hidden as soon as its top touches the clip (no half lines). HERO ACTS PASS 89 %, LOCAL DRAFT PASS 20f4aa16.
+- Render fix (22 Dec ~15:25 IST): finish renders 51006432380 and 51016795398 failed OQA FLICKER on one 60 fps frame at 7.55 s. Cause, reproduced locally at 60 fps with the real voice words (python3 scripts/qa/output-qa.py <capture> <config> --only flicker): the speed card dropped its transform/shadow when its lift settled, and the card re-rasterised in one frame. The speed card now keeps its layer (transform + shadow always set). Local 60 fps capture of the whole reel: OQA FLICKER PASS (no declared window needed). LOCAL DRAFT + PREFLIGHT-ALL PASS da2408b2.
+
+BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
+CLIENT NOTES: 0 of 0 hold (draft #4)
+CRITIC: READY (craft thread, 2026-12-22, draft 4 f9ef4102: the main object acts 83 % (was 67-72 %, still for 0-3.8 s); cards lift, bars race and end level, the battery drains live, the tap moves to Auto with the LTE flip, and the end flips on the verdict words)
