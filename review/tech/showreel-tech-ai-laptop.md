@@ -26,34 +26,46 @@ OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1; coordinato
 ## SCRIPT
 SCRIPT: You paid extra for AI, then used a chatbot online. / That chat runs in the cloud, so any laptop can do it. / Its Copilot Plus chip works right on the laptop, translating captions live. / Pay for that chip only if you'll use those features.
 (22 Dec: the spoken formula became a rule (SCRIPT CLEAR REPEAT: the last line repeated lines 2-3); the two-row formula stays on the verdict card.)
-SCRIPT: TIMED 22 Dec 2026 (sample runs 51043068668 / 51043460882 at speed .9: S1 3.7 s, S2 3.7 s, S3 ~4.5 s; voice-only run pending)
+SCRIPT: TIMED 22 Dec 2026 44 words, 18.9 s, 2.33 w/s (real voice: voice-only run 51053572356, first word 0.23 s, last word ends 16.89 s; sample runs 51043068668 / 51043460882 at speed .9: S1 3.7 s, S2 3.7 s; voice.at 0.2 / 4.3 / 8.5 / 13.95, breaths .56 / .76 / .63 s)
 
 References used (design/references.md): RS-49-1
 
 ## GATE (design/mandatory.md; builder, 22 Dec 2026)
 1. Topic: PASS: a laptop the viewer is about to buy (Copilot+ vs any laptop, Microsoft Windows 11 specs), a buyer's question with one verdict (posting-plan 3)
 2. Frame 0: PASS: the chat mid-answer with cobalt packets streaming to the cloud pill, the AI chip cold and labelled "AI chip: idle", hook "Paid for AI? / Chat: cloud." from 0.0 s
-3. Safe zone: PASS: hook/title y 104-190 css, cloud y 118-164 css, laptop y 249-656 css (big) then 200-534, card y 556-722 css, captions y 742 css
-4. No overlap: PASS: card 22 px+ below the chip label at the card's time; marks outside the card; captions band clear (#vp mask 728-736)
+3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 22 Dec; hook/title y 130 css, cloud x 306-470 y 134-180 css, card y 566-726 css, captions y 742 css)
+4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
 5. Motion: PASS: still camera with a 2 % push; the laptop acts on every line (tilts per answer row, turns to the cloud, knocks its badge off, nods to the chip, leans in to the call, steps up for the card, swings per clause, turns and nods on the marks); HERO ACTS PASS
 6. Subtitles: PASS: kit word captions, 30 css, cloud words cobalt, chip words lime
-7. Voice: PASS: 4 timed sentences, 44 words, real voice (voice-only run), last word ~1.5 s before the end
+7. Voice: PASS: 4 timed sentences, 44 words, real voice (voice-only run 51053572356) ends 16.89 s (reel 18.9 s): fits
 8. Sound: PASS: one cue per event (opening hit, row ticks, packet swish + pop, badge tock, flip swish, chip whoosh + draw shimmer, packet tick, caption tick, card and row ticks, resolve after the check); bed ducked under the voice
 9. Payoff: PASS: keep frame: the held laptop on the translated call, the chip working, card rows "Chatbots: any laptop" / "Captions translated on it: Copilot+", marks "cloud" / "on-device", send pill
 10. Facts: PASS: Microsoft "Windows 11 specifications and requirements" (read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-ai-laptop, channel tech, postOn 2026-12-23 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
 13. After the render: PENDING: finish render not run yet
-14. Cuts: PASS: one laptop, no cuts (window flips in place)
-15. Dead runs: PASS: none (HERO ACTS longest still stretch under 2.5 s)
-16. Continuity: PASS: one world, one hero in its spot; the card rises into the lower third as the laptop steps up
-17. Strobes: PASS: none (packets 0.75 s each, no flashes)
+14. Cuts: PASS: AUTO FLOW: cuts 0 (the laptop's step up for the card declared in window.TRANSITIONS)
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.3)
+17. Strobes: PASS: AUTO FLOW: strobes 0
 
 PREMIUM: animation 7/10 (t 10.6 s the lime packet drops into the chip and climbs back as the caption turns English), cleanliness 7/10 (t 3.0 s one light chat window on the graphite laptop), premium 7/10 (t 17.5 s the held laptop over the two-row verdict card)
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.20 / 0.0 %, H3 2.1 %, H4 0.33, H5 0.011, H6 0.07; H7 WARN 0.033 at 261 deg / 0.014 at 251 deg (C 0.010+ each, 120+ deg apart; report only); 42 samples: H4 flat values: L p95-p5 0.33 (at least 0.6); H6 (+22 more)
 
-LOCAL DRAFT: FAIL b526d970 PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.20 / 0.0 %, H3 2.1 %, H4 0.33, H5 0.011, H6 0.07; H7 WARN 0.033 at 261 deg / 0.014 at 251 deg (C 0.010+ each, 120+ deg apart; report only); 42 samples: H4 flat values: L p95-p5 0.33 (at least 0.6); H6 (+22 more)
-UI CLEAN: FAIL EDGES #an1 pieces start 25 / 29 px in; COVERED 1 text(s) of #an1 ("Day 2; GAPS #an1 gaps 0 / 0 / 0 / 0 px@1080; COVERED 1 text(s) of #an1 ("Day 3; COVERED 1 text(s) of #lid ("Add a museum?") sit under another card at rest; EDGES #an1 pieces start 22 / 26 / 31 / 35 / 39 px in
-SCRIPT CLEAR: FAIL REPEAT; REPEAT; SCREEN
-HERO IDLE: PASS (showreel-tech-ai-laptop; 2026-12-22T11:57Z)
-HERO ACTS: PASS (showreel-tech-ai-laptop; 2026-12-22T11:57Z)
+LOCAL DRAFT: PASS 49b9eb13 voice 42d0c22d0dda (showreel-tech-ai-laptop; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T13:00Z, 304 s)
+UI CLEAN: PASS (showreel-tech-ai-laptop; 2026-12-22T12:57Z)
+SCRIPT CLEAR: PASS (showreel-tech-ai-laptop; 2026-12-22T12:57Z)
+HERO IDLE: PASS (showreel-tech-ai-laptop; 2026-12-22T12:58Z)
+HERO ACTS: PASS (showreel-tech-ai-laptop; 2026-12-22T12:58Z)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 90 px at 1080 wide, 2.1x the median word (43 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.12
+- LAB ticks: 0.16 high-band ticks a second against 3.09 picture actions a second; 6 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -53 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: not measured (no audio hits)
+- LAB effects against voice: -7.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 213 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -53 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 6 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
