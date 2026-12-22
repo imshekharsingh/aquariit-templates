@@ -68,3 +68,8 @@ PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10
 - OWNERCHECK N7 PASS: median move 0.48 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, local draft 3 c6312358 on b98e80d (craft thread, 22 Dec 2026 ~17:45 IST)
+Draft 2 was BELOW (still 0-5 s in the eye, stray curve line outside the mirror, unclear keep frame). Draft 3 frames 0-6, 11-14, 19-22.8 s: the glass swings onto the next lane and the car cuts in and closes from 0.3 s until "honked" jumps it to true size; the curve is traced along the glass's own top edge inside the mirror; the keep frame puts the mirror ("in the mirror") and the window view ("real distance") side by side inside the margins. Phone-speed note (not blocking): the car's growth in 1-4 s is gentle; it could close faster.
+BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-mirror-closer.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, local draft 3 c6312358: HERO ACTS 86 %)
