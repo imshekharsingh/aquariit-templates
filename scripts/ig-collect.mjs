@@ -72,6 +72,25 @@ if (!me.ok) {
 const A = me.json;
 say(`Account: @${A.username} (${A.account_type}), ${A.followers_count} followers, ${A.follows_count} following, ${A.media_count} posts`);
 
+// MEDIA CHECK (22 Dec 2026, read-only): which video is actually live? --media-check "<caption words>" [--at 4,5.5,8.5] finds the newest post whose caption
+// has the words, downloads its video, prints its length and small frames (MEDIA FRAME <t> <base64 jpg>) so a session can compare it with our renders. Nothing is posted or changed.
+if (opt('--media-check')) {
+  const want = opt('--media-check').toLowerCase(), at = String(opt('--at', '2,4,5.5,8.5,13.5')).split(',').map(Number).filter((x) => x >= 0);
+  const ml = await ig('/me/media', { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,media_url', limit: '10' });
+  if (!ml.ok) { say(`MEDIA CHECK: could not list posts: ${errText(ml.error)}`); process.exit(0); }
+  const m = (ml.json.data || []).find((x) => (x.caption || '').toLowerCase().includes(want));
+  if (!m) { say(`MEDIA CHECK @${A.username}: no recent post has "${want}"`); process.exit(0); }
+  say(`MEDIA CHECK @${A.username}: ${m.media_product_type || m.media_type} posted ${m.timestamp} ${m.permalink}`);
+  if (!m.media_url) { say('MEDIA CHECK: no media_url returned'); process.exit(0); }
+  const { writeFileSync: wf, readFileSync: rf } = await import('node:fs'), { spawnSync: sp } = await import('node:child_process');
+  const r = await fetch(m.media_url); const buf = Buffer.from(await r.arrayBuffer()); wf('/tmp/ig-media.mp4', buf);
+  const pr = sp('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height', '-of', 'default=nw=1', '/tmp/ig-media.mp4'], { encoding: 'utf8' });
+  say(`MEDIA FILE: ${buf.length} bytes; ${(pr.stdout || pr.stderr || 'no ffprobe').trim().replace(/\n/g, ', ')}`);
+  for (const t of at) { const o = `/tmp/ig-f-${t}.jpg`; sp('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', '/tmp/ig-media.mp4', '-frames:v', '1', '-vf', 'scale=270:-2', '-q:v', '5', o]);
+    try { say(`MEDIA FRAME ${t} ${rf(o).toString('base64')}`); } catch { say(`MEDIA FRAME ${t} none`); } }
+  process.exit(0);
+}
+
 // 2. recent media
 const list = await ig('/me/media', { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', limit: String(POST_CHECK ? 5 : LIMIT) });
 if (!list.ok) await die(`Could not list posts: ${errText(list.error)}`);
