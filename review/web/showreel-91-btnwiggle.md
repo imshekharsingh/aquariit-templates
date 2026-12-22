@@ -58,4 +58,11 @@ STILLS CHECK: APPROVED (web Thu 24 trial thread, 23 Dec): stills 0-12 s opened a
 PREMIUM: animation 8/10 (five real re-layouts, missed tap, cell opens, token travel, lock, count up), cleanliness 8/10 (UI CLEAN PASS, K12 type, one left edge), premium 7/10 (house look, one hot / one cool colour)
 
 ## SCRIPT
-SCRIPT: Tap Add to cart, and the buttons jump. / Adding is shorter, so the plus runs from your thumb. / Stack every label in one grid cell. / Now nothing moves. / One cell, every label.
+SCRIPT: Tap Add to cart, and the buttons jump. / Adding is shorter, so the plus runs from your thumb. / Stack every label in one grid cell. / Now nothing moves. / The widest label sets the width.
+PREFLIGHT-ALL: FAIL OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 2091 px at 7.5 s) (+4 more)
+
+LOCAL DRAFT: FAIL e5900248 PREFLIGHT OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 2091 px at 7.5 s) (+4 more)
+UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:15Z)
+SCRIPT CLEAR: FAIL REPEAT
+HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:16Z)
+HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:16Z)
