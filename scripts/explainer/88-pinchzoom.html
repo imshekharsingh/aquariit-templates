@@ -18,7 +18,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .a{position:absolute}
 #hero{left:250px;top:420px;width:40px;height:40px}
 #pool{position:absolute;filter:blur(34px);left:20px;top:300px;width:500px;height:360px;border-radius:50%;pointer-events:none}
-#hook{font-family:'Sora',system-ui,sans-serif;left:0;top:122px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
+#hook{font-family:'Sora',system-ui,sans-serif;left:0;top:128px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
 #hook b{color:#f0603a;font-weight:800}
 #h2w{display:inline-grid;justify-items:center}#h2a,#h2b{grid-area:1/1;display:inline-block;white-space:nowrap}#h2b{visibility:hidden}#h2b b{color:#5fd3a0}
 #card{left:50px;top:216px;width:440px;height:496px;border-radius:30px;background:linear-gradient(180deg,#262839,#1a1b28);
@@ -30,10 +30,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #ptitle{left:20px;top:64px;white-space:nowrap;font-size:24px;line-height:29px}
 #pmeta{left:20px;top:98px;white-space:nowrap;font-size:18px;line-height:22px}
 /* the menu image: the thing you pinch; its paper scales as one object, its print zooms inside it */
-#menu{left:20px;top:132px;width:400px;height:240px;border-radius:14px;overflow:hidden;background:#f4f2ee;transform-origin:50% 50%;
+#menu{left:20px;top:132px;width:400px;height:240px;border-radius:14px;overflow:hidden;background:#cbbfa9;transform-origin:50% 50%;
   box-shadow:0 0 0 1px rgba(244,242,238,.10),0 14px 26px rgba(2,2,10,.45)}
-#mz{left:0;top:0;width:400px;height:240px;transform-origin:0 0}
-#mz svg{position:absolute;left:0;top:0;width:400px;height:240px}
+#mz{left:0;top:0;width:960px;height:576px;transform-origin:0 0}
+#mimg{position:absolute;left:0;top:0;width:960px;height:576px;display:block}
 #msw{left:0;top:0;width:400px;height:240px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.35) 44%,rgba(255,255,255,0) 56%);background-size:260% 100%;mix-blend-mode:soft-light}
 /* the page's bottom band: "Book a table" first, the viewport tag card from the turn */
 #foot{left:20px;top:388px;width:400px;height:92px}
@@ -52,9 +52,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 /* the fingers (no drawn hands) */
 .td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 .tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
-#fml{left:0;top:728px;width:540px;text-align:center;font:600 22px/28px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
+#fml{left:0;top:720px;width:540px;text-align:center;font:600 22px/28px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
 #fml b{color:#5fd3a0;font-weight:600}
-#send{left:50px;top:770px;width:440px;height:32px;border-radius:16px;background:rgba(38,40,57,.92);box-shadow:inset 0 0 0 1px rgba(244,242,238,.16);color:#c9c8d6;font:500 18px/32px 'Inter',sans-serif;text-align:center;white-space:nowrap;z-index:18}
+#send{left:50px;top:752px;width:440px;height:32px;border-radius:16px;background:rgba(38,40,57,.92);box-shadow:inset 0 0 0 1px rgba(244,242,238,.16);color:#c9c8d6;font:500 18px/32px 'Inter',sans-serif;text-align:center;white-space:nowrap;z-index:18}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 .mk{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.85}
@@ -67,7 +67,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
   <div id="pool"></div>
-  <div id="hook" class="a" data-hook><span id="h1">You pinched.</span><br><span id="h2w"><span id="h2a">It won't <b>zoom.</b></span><span id="h2b">Now it <b>zooms.</b></span></span></div>
+  <div id="hook" data-hook="1" class="a" data-hook><span id="h1">You pinched.</span><br><span id="h2w"><span id="h2a">It won't <b>zoom.</b></span><span id="h2b">Now it <b>zooms.</b></span></span></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
@@ -75,14 +75,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">saffronlane.in</div></div>
     <div id="ptitle" class="a pu-title">Saffron Lane</div>
     <div id="pmeta" class="a pu-label">Dinner menu · 7 to 11 pm</div>
-    <div id="menu" class="a" data-hero="1" data-form="off" data-pu="off"><div id="mz" class="a"><svg viewBox="0 0 400 240" font-family="Inter, system-ui, sans-serif">
-      <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset="1" stop-color="#e9e7e2"/></linearGradient></defs>
-      <rect x="0" y="0" width="400" height="240" fill="url(#pg)"/>
-      <rect x="8" y="8" width="384" height="224" rx="8" fill="none" stroke="#c9c8d6" stroke-width="1"/>
-      <text x="200" y="27" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2.4" fill="#262839">SAFFRON LANE</text>
-      <line x1="150" y1="34" x2="250" y2="34" stroke="#4c468c" stroke-width="1"/>
-      <g font-size="8.5" fill="#262839" id="mtext"></g>
-    </svg><div id="msw" class="a"></div></div></div>
+    <div id="menu" class="a" data-hero="1" data-form="off" data-pu="off"><div id="mz" class="a"><img id="mimg" alt=""><div id="msw" class="a"></div></div></div>
     <div id="foot" class="a"><span class="pu-label">Tables for 2 to 8</span><div id="book" class="a">Book a table</div></div>
     <div id="code" class="a" data-hero="1"><span class="pu-label">viewport tag</span>
       <div id="k1" class="a cl"><em>user-scalable=no</em>,<i class="sk" id="s1"></i></div>
@@ -92,7 +85,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   </div>
   <svg id="ov" viewBox="0 0 540 960">
     <path id="b0" class="br"/><path id="b1" class="br"/><path id="b2" class="br"/><path id="b3" class="br"/>
-    <path id="th1" class="th"/><path id="th2" class="th"/>
+    <rect id="trace" fill="none" stroke="#f0603a" stroke-width="2.5" stroke-linecap="round" rx="16" ry="16"/><path id="th1" class="th"/><path id="th2" class="th"/>
     <path id="ul" fill="none" stroke="#5fd3a0" stroke-width="3" stroke-linecap="round"/>
     <path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f4f2ee"/><circle id="mk2d" r="3" fill="#f4f2ee"/>
   </svg>
@@ -3544,7 +3537,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 88 (storyboard v2): the menu page owns the spot and acts on every line; fingers, the clamp and the viewport tag act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, inq = function(k){ return k * k; };
-  var TEXT = "You pinch to read the menu, and it won't zoom. It just snaps back. Still tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.";
+  var TEXT = "You pinch to read the menu, and it won't zoom. It just snaps back, still too tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.";
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
@@ -3554,18 +3547,25 @@ if (typeof PL !== 'undefined') PL.install();
   var CX = 50, CY = 216, MX = CX + 20, MY = CY + 132, MW = 400, MH = 240, MCX = MX + MW / 2, MCY = MY + MH / 2;
   var UX = .62, UY = -.78;   // the pinch axis (up-right)
   // the menu's print (svg, 8.5 css: unreadable at phone size, readable at 2.4x)
-  var MENU = [[22, 54, 'STARTERS', [['Paneer tikka', 280], ['Masala papad', 90], ['Chilli mushroom', 240], ['Corn chaat', 180]]],
-    [22, 128, 'BREADS', [['Butter naan', 60], ['Garlic naan', 80], ['Laccha paratha', 70]]],
-    [212, 54, 'MAINS', [['Butter paneer', 340], ['Dal makhani', 290], ['Kadai veg', 310], ['Malai kofta', 330], ['Jeera rice', 160]]],
-    [212, 140, 'DESSERTS', [['Gulab jamun', 120], ['Kulfi', 140]]]];
-  function menuPrint(){ var g = $('mtext'); if (g.childNodes.length) return; var ns = 'http://www.w3.org/2000/svg', h = '';
+  var MENU = [[22, 60, 'STARTERS', [['Paneer tikka', 280], ['Masala papad', 90], ['Chilli mushroom', 240], ['Corn chaat', 180]]],
+    [22, 132, 'BREADS', [['Butter naan', 60], ['Garlic naan', 80], ['Laccha paratha', 70]]],
+    [212, 60, 'MAINS', [['Butter paneer', 340], ['Dal makhani', 290], ['Kadai veg', 310], ['Malai kofta', 330], ['Jeera rice', 160]]],
+    [212, 142, 'DESSERTS', [['Gulab jamun', 120], ['Kulfi', 140]]]];
+  // the menu is a PICTURE of a printed menu (an svg image drawn 2.4x large, so it stays sharp when the pinch zooms it): its print is the fault
+  // (too small to read at phone size) until the zoom, so it is not page text; paper toned down (x0.8) so it never reads as a white slab
+  function menuPrint(){ var im = $('mimg'); if (im.getAttribute('src')) return; var h = '';
     MENU.forEach(function(s){ var x = s[0], y = s[1];
       h += '<text x="' + x + '" y="' + y + '" font-size="8" font-weight="700" letter-spacing="1.2" fill="#4c468c">' + s[2] + '</text>';
       s[3].forEach(function(it, i){ var yy = y + 14 + 12 * i, nw = it[0].length * 4.4;
         h += '<text x="' + x + '" y="' + yy + '">' + it[0] + '</text><text x="' + (x + 166) + '" y="' + yy + '" text-anchor="end" font-weight="600">' + it[1] + '</text>' +
-          '<line x1="' + (x + nw + 4).toFixed(1) + '" y1="' + (yy - 1) + '" x2="' + (x + 150) + '" y2="' + (yy - 1) + '" stroke="#8a8aa0" stroke-width=".8" stroke-dasharray=".8 2.2"/>'; }); });
-    h += '<text x="200" y="212" text-anchor="middle" font-size="7" fill="#8a8aa0">All prices in rupees. Ask us about allergies.</text>';
-    g.innerHTML = h; }
+          '<line x1="' + (x + nw + 4).toFixed(1) + '" y1="' + (yy - 1) + '" x2="' + (x + 150) + '" y2="' + (yy - 1) + '" stroke="#6f6a78" stroke-width=".8" stroke-dasharray=".8 2.2"/>'; }); });
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 400 240" font-family="Inter, Helvetica, Arial, sans-serif">' +
+      '<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbbfa9"/><stop offset="1" stop-color="#bcae96"/></linearGradient></defs>' +
+      '<rect width="400" height="240" fill="url(#pg)"/><rect x="0" y="0" width="400" height="38" fill="#4c468c"/>' +
+      '<text x="200" y="24" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2.4" fill="#e9e1d2">SAFFRON LANE</text>' +
+      '<rect x="8" y="44" width="384" height="188" rx="6" fill="none" stroke="#8f8576" stroke-width="1"/>' +
+      '<g font-size="8.5" fill="#262839">' + h + '<text x="200" y="222" text-anchor="middle" font-size="7" fill="#5f5a68">All prices in rupees. Ask us about allergies.</text></g></svg>';
+    im.setAttribute('src', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -3576,12 +3576,12 @@ if (typeof PL !== 'undefined') PL.install();
     A.r = [[-.62, .42, .072], [1.05, A.s1, .062]];
     A.s2 = at('back', 1, 4.4) + .02; A.r.push([A.s2 - .62, A.s2, .052]);   // "It just snaps back"
     A.tiny = at('tiny', 1, 5.3);
-    A.bar = at('page', 1, 6.5); A.pill = A.bar + .1; A.clamp = at('block', 1, 7.9); A.code = A.clamp + .55;
+    A.bar = at('page', 1, 6.5); A.pill = A.bar + .1; A.r.push([A.bar - .45, A.bar + .3, .045]); A.clamp = at('block', 1, 7.9); A.code = A.clamp + .55;   // one more try as the voice names the page: it snaps as the tag drops out of the bar
     A.tk1 = at('user', 1, 9.4); A.tk2 = at('maximum', 1, 10.6);
     A.del = at('delete', 1, 12.3); A.del2 = A.del + .45; A.free = A.del + .9;
     A.zoom = Math.max(A.free + .35, at('pinch', 2, A.free + .9) - .15); A.pan = Math.max(A.zoom + 1.0, at('prices', 1, A.zoom + 1.4) - .45);
     A.ul = A.pan + .75; A.end = at('let', 1, A.ul + 1.0); A.m1 = A.end + .2; A.m2 = A.end + .55; A.send = A.end + .4;
-    DUR = Math.max(19.5, at('alone', 1, A.end + 1.8) + .5 + 1.35); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
+    DUR = Math.max(19.5, at('alone', 1, A.end + 1.8) + 2.0); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     window.COVER = 2.2;
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.bar - .2, 'lift'], [A.zoom, 'resolve']] });
@@ -3599,9 +3599,9 @@ if (typeof PL !== 'undefined') PL.install();
       PR.restyle($('pmeta'), A.end, { to: { color: '#c9c8d6' }, d: .4 });
     }
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('hp'), A.pill, { from: 'left' }); }
-    if (typeof PP !== 'undefined') PP.fault($('menu'), A.tiny, { color: '#f0603a', label: 'Zoom blocked', until: A.tiny + 1.1 });
+    if (typeof PP !== 'undefined') PP.fault($('menu'), A.tiny, { color: '#f0603a', label: 'Zoom blocked', until: A.tiny + 1.1, side: 'bottom' });
     // ---- sound: hand cues on story beats ----
-    KM.bugs([.3, A.tiny], { g: .3 });
+    KM.bugs([.3, 1.9], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     C(.05, 'swish', .035, 1); C(.44, 'thud', .045, 0);
     C(A.r[1][0] + .1, 'swish', .035, -1); C(A.s1 + .02, 'thud', .05, 0);
@@ -3635,18 +3635,22 @@ if (typeof PL !== 'undefined') PL.install();
       if (t > t0 && t < ts) s += pk * out(P(t, t0, ts));
       else if (t >= ts && t < ts + .55) s += pk * (1 - out(P(t, ts, ts + .28))) - .025 * pop(t, ts + .18, .34); }); return s; }
   function fight(t, t0, amp){ if (t < t0 || t > t0 + .6) return 0; if (t < t0 + .25) return amp * out((t - t0) / .25); if (t < t0 + .45) return amp * (1 - inq((t - t0 - .25) / .2)); return -.012 * pop(t, t0 + .45, .15); }
-  function clampK(t){ return io(P(t, A.clamp, A.clamp + .3)) * (1 - P(t, A.free, A.free + .01)); }
-  function frameScale(t){ var c = clampK(t), s = 1 + stretch(t) - .06 * c + fight(t, A.tk1, .1) + fight(t, A.tk2, .12);
-    s -= .015 * pop(t, A.tiny, .3);
-    if (t >= A.free) { var k = P(t, A.free, A.free + .5); s = mix(.94, 1, out(k)) + .03 * pop(t, A.free + .2, .4); }
+  // between the second setting and Delete: the fingers keep pushing and the print strains against the clamp in small slow pulses
+  function strain(t){ var a = A.tk2 + .65, b = A.del - .05; if (t <= a || t >= b) return 0; var env = P(t, a, a + .25) * (1 - P(t, b - .25, b)); return .14 * env * (.5 - .5 * Math.cos(2 * Math.PI * (t - a) / .8)); }
+  function clampK(t){ return io(P(t, A.clamp, A.clamp + .22)) * (1 - P(t, A.free, A.free + .01)); }
+  function frameScale(t){ var c = clampK(t), s = 1 + stretch(t) - .08 * c + fight(t, A.tk1, .1) + fight(t, A.tk2, .12);
+    s -= .015 * pop(t, A.tiny, .3) + .04 * io(P(t, A.bar + .15, A.clamp)) * (1 - clampK(t));   // the block closes in as the line runs round it
+    if (t >= A.free) { var k = P(t, A.free, A.free + .5); s = mix(.92, 1, out(k)) + .03 * pop(t, A.free + .2, .4); }
     return s; }
   // the zoom inside the menu: content scale z and the top-left of what shows (svg units)
-  function zoomAt(t){ var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), z = mix(1, 2.4, kz) + .04 * P(t, A.end, DUR);
-    var x0 = mix(0, 196, kz) + mix(0, 34, kp), y0 = mix(0, 44, kz) + mix(0, 4, kp); return { z: z, x0: x0, y0: y0 }; }
+  function zoomAt(t){ if (t < A.zoom) { var zr = 1 + 5 * Math.max(0, stretch(t)) + 3 * Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + strain(t); return { z: zr, x0: 205 * (1 - 1 / zr), y0: 120 * (1 - 1 / zr) }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
+    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), z = mix(1, 2.4, kz) + .2 * io(P(t, A.ul, DUR));
+    var x0 = mix(0, 196, kz) + mix(0, 34, kp) + 16 * io(P(t, A.ul, DUR)), y0 = mix(0, 50, kz) + mix(0, 4, kp) + 14 * io(P(t, A.ul, DUR));   // keep frame: the zoomed page keeps drifting under the fingers' last move
+    return { z: z, x0: x0, y0: y0 }; }
   function local(t, x, y, fs, zm){ return { x: MCX + ((x - zm.x0) * zm.z - MW / 2) * fs, y: MCY + ((y - zm.y0) * zm.z - MH / 2) * fs }; }
   // the fingers: spread d along the pinch axis round the menu centre
   function fingers(t){ var c = { x: MCX + 10, y: MCY + 6 };
-    var tries = [[-.62, .42, .7], [.85, A.s1, .45], [A.s2 - .75, A.s2, .4]];
+    var tries = [[-.62, .42, .7], [.85, A.s1, .45], [A.s2 - .75, A.s2, .4], [A.bar - .6, A.bar + .3, .35]];
     for (var i = 0; i < tries.length; i++){ var a = tries[i][0], b = tries[i][1], tail = tries[i][2];
       if (t > a && t < b + tail) { var k = io(P(t, a + .15, b + .05)), d = mix(34, 160, k), on = Math.min(P(t, a, a + .15), 1 - P(t, b + tail - .2, b + tail));
         return { c: c, d: d, on: i === 0 ? 1 - P(t, .45, .7) : on, mv: t < b + .05 }; } }
@@ -3659,24 +3663,31 @@ if (typeof PL !== 'undefined') PL.install();
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.end == null) return;
     var fs = frameScale(t), zm = zoomAt(t);
+    // the camera: still, except ONE push toward the page for the cause (the clamp and the two settings), back out as the menu springs free
+    // the cause gets the room: the page reflows while the viewport tag is read: the header slides up out of view, the menu rides up under the
+    // address bar and the tag card grows into a big source panel; it all settles back as the menu springs free (one page, no cut)
+    var kc = io(P(t, A.code - .1, A.code + .55)) * (1 - io(P(t, A.free + .05, A.free + .5)));
+    A.kc = kc; var MCYk = MCY - 62 * kc, ct = 384 - 76 * kc, lk1 = CY + ct + 36 + 15 + 34 * kc, lk2 = CY + ct + 66 + 15 + 46 * kc; $('ptitle').style.transform = $('pmeta').style.transform = 'translateY(' + (-70 * kc).toFixed(1) + 'px)'; $('ptitle').style.opacity = $('pmeta').style.opacity = (1 - Math.min(1, 2.5 * kc)).toFixed(3);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .05 * P(t, A.zoom, A.zoom + .8)).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     var dx = .7 * Math.sin(t * .7), dy = .7 * Math.sin(t * .9), shake = 3 * Math.sin(t * 60) * pop(t, A.tiny, .3);
     $('card').style.transform = 'translate(' + (dx + shake).toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
     $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.4) % 1)).toFixed(1) + '% 0';
     // the menu: the paper scales as one object; the print zooms inside it
-    $('menu').style.transform = 'scale(' + fs.toFixed(4) + ')';
-    $('mz').style.transform = 'translate(' + (-zm.x0 * zm.z).toFixed(2) + 'px,' + (-zm.y0 * zm.z).toFixed(2) + 'px) scale(' + zm.z.toFixed(4) + ')';
+    $('menu').style.transform = 'translateY(' + (-62 * (A.kc || 0)).toFixed(1) + 'px) scale(' + fs.toFixed(4) + ')';
+    $('mz').style.transform = 'translate(' + (-zm.x0 * zm.z).toFixed(2) + 'px,' + (-zm.y0 * zm.z).toFixed(2) + 'px) scale(' + (zm.z / 2.4).toFixed(4) + ')';
     var cl = clampK(t); $('menu').style.boxShadow = '0 0 0 1px rgba(244,242,238,.10),0 14px 26px rgba(2,2,10,.45)' + (cl > .01 ? ',0 0 0 ' + (2 * cl).toFixed(1) + 'px rgba(' + VERR + ',' + (.55 * cl).toFixed(3) + ')' : '');
     $('msw').style.backgroundPosition = (100 - 100 * P(t, A.tiny + .9, A.bar)).toFixed(1) + '% 0';
     // the page's bottom band: "Book a table" until the viewport tag card rises into it
-    var ck = io(P(t, A.code, A.code + .4)); $('foot').style.opacity = (1 - P(t, A.code - .1, A.code + .2)).toFixed(3); $('foot').style.visibility = ck >= 1 ? 'hidden' : '';
+    var ck = io(P(t, A.code, A.code + .4)); $('foot').style.opacity = (1 - io(P(t, A.code - .4, A.code - .05))).toFixed(3);   // the footer is gone before the code card rises into its place $('foot').style.visibility = ck >= 1 ? 'hidden' : '';
     $('code').style.visibility = ck > .01 ? 'visible' : 'hidden'; $('code').style.opacity = ck.toFixed(3); $('code').style.transform = 'translateY(' + (24 * (1 - ck)).toFixed(1) + 'px)';
+    var big = A.kc || 0; $('code').style.top = (384 - 76 * big).toFixed(1) + 'px'; $('code').style.height = (100 + 76 * big).toFixed(1) + 'px';
+    ['k1', 'k2', 'k3'].forEach(function(id, i){ $(id).style.transform = 'translateY(' + ((i === 0 ? 34 : i === 1 ? 46 : 40) * big).toFixed(1) + 'px) scale(' + (1 + .25 * big).toFixed(3) + ')'; $(id).style.transformOrigin = '0 50%'; });
     // the two settings: light on their word, struck and flown off on "Delete both"
     [['k1', 's1', 'f1', A.tk1, A.del, 0], ['k2', 's2', 'f2', A.tk2, A.del2, 1]].forEach(function(r){ var lt = pop(t, r[3] - .05, .7), em = $(r[0]).querySelector('em');
       em.style.textShadow = lt > .01 ? '0 0 ' + (12 * lt).toFixed(1) + 'px rgba(' + VERR + ',' + (.85 * lt).toFixed(3) + ')' : '';
       $(r[1]).style.width = (230 * out(P(t, r[4], r[4] + .2))).toFixed(1) + 'px';
       var lk = P(t, r[4] + .2, r[4] + .3); $(r[0]).style.opacity = (1 - lk).toFixed(3);
-      var fk = P(t, r[4] + .2, r[4] + .6), fe = $(r[2]); if (fk > 0 && fk < 1) { var sx = CX + 40, sy = CY + 384 + (r[5] ? 66 : 36), tx = r[5] ? MCX + 200 * .94 - 60 : MX - 10, ty = r[5] ? MCY + 120 * .94 - 20 : MY - 18;
+      var fk = P(t, r[4] + .2, r[4] + .6), fe = $(r[2]); if (fk > 0 && fk < 1) { var sx = CX + 40, sy = (r[5] ? lk2 : lk1) - 15, tx = r[5] ? MCX + 200 * .92 - 60 : MX - 10, ty = r[5] ? MCYk + 120 * .92 - 20 : MCYk - 120 * .92 - 18;
         var e = io(fk), x = mix(sx, tx, e) + (r[5] ? 40 : -30) * Math.sin(Math.PI * e), y = mix(sy, ty, e) - 90 * Math.sin(Math.PI * e);
         fe.style.visibility = 'visible'; fe.style.opacity = (1 - P(t, r[4] + .5, r[4] + .6)).toFixed(3); fe.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 - .4 * e).toFixed(3) + ')'; }
       else fe.style.visibility = 'hidden'; });
@@ -3687,24 +3698,30 @@ if (typeof PL !== 'undefined') PL.install();
       if (bi <= 0 || t > off + .7) { b.style.opacity = 0; continue; }
       var sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1, inn = 30 * (1 - out(bi)), fo = P(t, off, off + .7), gx = sx * 60 * fo, gy = sy * 20 * fo + 260 * fo * fo;
       var tight = 4 * (pop(t, (i < 2 ? A.tk1 : A.tk2) + .2, .35));
-      b.setAttribute('d', bracketPath(MCX + gx, MCY + gy, hw + inn - tight, hh + inn - tight, i, 26));
+      b.setAttribute('d', bracketPath(MCX + gx, MCYk + gy, hw + inn - tight, hh + inn - tight, i, 26));
       b.style.opacity = (Math.min(1, bi * 3) * (1 - fo)).toFixed(3); b.style.filter = 'drop-shadow(0 0 ' + (5 + 6 * pop(t, A.clamp + .06 * i, .4)).toFixed(1) + 'px rgba(' + VERR + ',.6))'; }
+    // "The page told your phone": a vermilion line runs round the menu from the address bar side, the block closing in; it hands over to the brackets
+    var trk = P(t, A.bar + .15, A.clamp), trf = 1 - P(t, A.clamp + .1, A.clamp + .4), tr = $('trace');
+    if (trk > 0 && trf > 0) { tr.setAttribute('x', (MCX - hw + 2).toFixed(1)); tr.setAttribute('y', (MCYk - hh + 2).toFixed(1)); tr.setAttribute('width', (2 * hw - 4).toFixed(1)); tr.setAttribute('height', (2 * hh - 4).toFixed(1));
+      tr.setAttribute('stroke-dasharray', (1330 * io(trk)).toFixed(1) + ' 2000'); tr.style.opacity = (.9 * trf).toFixed(3); tr.style.filter = 'drop-shadow(0 0 5px rgba(' + VERR + ',.7))'; }
+    else tr.style.opacity = 0;
     // threads: each setting pulls its pair of brackets
     [['th1', A.tk1, 0, 1], ['th2', A.tk2, 1, 3]].forEach(function(r){ var k = P(t, r[1] - .05, r[1] + .25), f = 1 - P(t, r[1] + .7, r[1] + 1.0), p = $(r[0]);
       if (k <= 0 || f <= 0) { p.style.opacity = 0; return; }
-      var sx = CX + 20 + 20 + (r[2] ? 200 : 220), sy = CY + 384 + (r[2] ? 81 : 51), ex = MCX + hw - 6, ey = r[2] ? MCY + hh - 6 : MCY - hh + 6;
+      var sx = CX + 20 + 20 + (r[2] ? 200 : 220), sy = r[2] ? lk2 : lk1, ex = MCX + hw - 6, ey = r[2] ? MCYk + hh - 6 : MCYk - hh + 6;
       var mx = sx + 60, my = (sy + ey) / 2; p.setAttribute('d', 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + (ex + 30).toFixed(1) + ' ' + my.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
       p.style.opacity = (.9 * f).toFixed(3); p.style.strokeDashoffset = (-t * 40).toFixed(1); p.style.clipPath = 'inset(' + (100 - 100 * out(k)).toFixed(1) + '% 0 0 0)'; });
     // the tag pill: out of the address bar, it settles beside the page title and stays until the settings are deleted
-    var hp = $('hp'), hk = P(t, A.pill, A.pill + .5), hg = P(t, A.del, A.del + .4);
-    hp.style.left = '300px'; hp.style.top = (CY + 58) + 'px'; hp.style.visibility = hk > 0 && hg < 1 ? 'visible' : 'hidden'; hp.style.opacity = (1 - hg).toFixed(3);
+    var hp = $('hp'), hk = P(t, A.pill, A.pill + .5), hg = P(t, A.code - .15, A.code + .3);   // the tag travels down into the page's band and becomes the source card
+    hp.style.left = '300px'; hp.style.top = (CY + 58) + 'px'; hp.style.visibility = hk > 0 && hg < 1 ? 'visible' : 'hidden'; hp.style.opacity = (1 - P(t, A.code + .1, A.code + .3)).toFixed(3);
+    hp.style.transform = 'translate(' + (-200 * io(hg)).toFixed(1) + 'px,' + (250 * io(hg)).toFixed(1) + 'px) scale(' + (1 - .2 * hg).toFixed(3) + ')';
     hp.style.boxShadow = 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.45 + .4 * pop(t, A.clamp - .1, .5)).toFixed(3) + '),0 10px 22px rgba(2,2,10,.5)';
     $('bar').style.background = pop(t, A.bar - .1, .5) > .01 ? 'rgb(' + Math.round(mix(32, 58, pop(t, A.bar - .1, .5))) + ',33,47)' : '';
     // the title says the fix when the menu springs free
     var hf = io(P(t, A.free, A.free + .45)); $('h2a').style.transform = 'scaleY(' + (1 - Math.min(1, hf * 2)).toFixed(3) + ')'; $('h2a').style.opacity = (1 - Math.min(1, hf * 2)).toFixed(3);
     var hb = Math.max(0, hf * 2 - 1); $('h2b').style.visibility = hb > .01 ? 'visible' : 'hidden'; $('h2b').style.transform = 'scaleY(' + hb.toFixed(3) + ')'; $('h2b').style.opacity = hb.toFixed(3);
     // the price you came for: a mint underline under "Butter paneer ... 340" once the pan lands
-    var u = P(t, A.ul, A.ul + .35), p0 = local(t, 338, 70.5, fs, zm), p1 = local(t, 379, 70.5, fs, zm);
+    var u = P(t, A.ul, A.ul + .35), p0 = local(t, 338, 76.5, fs, zm), p1 = local(t, 379, 76.5, fs, zm);
     $('ul').setAttribute('d', 'M' + p0.x.toFixed(1) + ' ' + p0.y.toFixed(1) + ' L' + mix(p0.x, p1.x, out(u)).toFixed(1) + ' ' + p1.y.toFixed(1)); $('ul').style.opacity = u > 0 ? 1 : 0;
     // keep frame: formula + send pill; teacher marks .35 s apart
     var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
