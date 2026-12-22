@@ -1,0 +1,134 @@
+{
+ "name": "showreel-c3-mirror-closer",
+ "seek": "scripts/explainer/c3-mirror-closer.html",
+ "engine": "design",
+ "style": "Turns Out mirror-closer, house look c3-mist-vermilion. The passenger-side mirror big in frame on its door, the roadside sliding past behind it, still camera: in its glass a live road behind with a small far car; you move over (the glass view slides, our blinker flashes) and on 'honks' the car jumps to its true size and the mirror shakes; on the turn the mirror tilts, its curved profile is traced (K11) and the reflected road shrinks, two more lanes slide in; on 'closer' a dashed true-size outline lands round the small car and the etched line turns teal (K13); at the end the mirror steps aside and the car travels out of the glass into a shoulder view at its real size. No people, no brands.",
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.5,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "dur": 22.05,
+ "max_len": 24,
+ "topic": "objects in mirror are closer than they appear",
+ "voice": {
+  "text": "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a new driver.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": 0.6,
+  "at": [
+   0.2,
+   3.95,
+   9.15,
+   14.65,
+   18.55
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    70,
+    352,
+    470,
+    642
+   ],
+   "subject": [
+    70,
+    352,
+    470,
+    642
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "mirror"
+   },
+   "after": {
+    "say": "honked"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#f3f6f6",
+    "#e6eded",
+    "#d3dcdc"
+   ],
+   "product": [
+    "#284646",
+    "#1d3233",
+    "#15191c"
+   ],
+   "lead": "#16806f",
+   "support": [
+    "#ffffff",
+    "#f4f6f7",
+    "#82a8a0"
+   ],
+   "alert": "#ef5a32",
+   "ink": [
+    "#15191c",
+    "#ffffff",
+    "#f4f6f7"
+   ],
+   "look": "c3-mist-vermilion"
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 21.7,
+    "sides": [
+     "left",
+     "right",
+     "bottom"
+    ],
+    "why": "the roadside, the window pillar and the door panel run to the frame edges (a real car door seen from inside)"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0.0,
+    22.05,
+    "declared: the etched line sits on the mirror glass on purpose (FMVSS 111 S5.4.2 marks it at the glass's lower edge), over the reflected road and the car in it"
+   ]
+  ]
+ },
+ "caption": "Checked your side mirror, moved over, got honked? 🚗 That mirror is curved, so cars look smaller and farther than they are.\n\nThe passenger-side mirror on many cars is convex: it shows more road by shrinking everything in it, and smaller looks farther away. That's why the glass carries the line \"Objects in mirror are closer than they appear\". The driver's side mirror must be flat (true size). Before you change lanes, glance over your shoulder.\n\nSource: US Federal Motor Vehicle Safety Standard 111, 49 CFR 571.111 (S5.2.1, S5.4.2, S5.4.3). The cars are drawn examples.\n\nSend this to a new driver. Ever been honked at changing lanes? One word: yes or no 👇",
+ "keywords": [
+  "objects in mirror are closer than they appear",
+  "why side mirrors are curved",
+  "convex mirror",
+  "passenger side mirror",
+  "changing lanes safely",
+  "blind spot check"
+ ],
+ "hashtags": [
+  "#drivingtips",
+  "#sidemirror",
+  "#newdriver",
+  "#roadsafety",
+  "#turnsout"
+ ],
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/49/571.111",
+   "note": "49 CFR 571.111 (FMVSS 111): S5.2.1 driver's outside mirror of unit magnification; S5.3 passenger-side convex mirror allowed; S5.4.2 convex mirror 'permanently and indelibly marked at the lower edge of the mirror's reflective surface' with 'Objects in Mirror Are Closer Than They Appear'; S5.4.3 radius 889-1,651 mm (read 22 Dec 2026)"
+  }
+ ]
+}
