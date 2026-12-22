@@ -4641,3 +4641,6 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 22 Dec 2026 ~11:05 IST: app-requests-test fixed for the release check
 - npm run check failed in sessions (playwright present) at app-requests-test: it waited for requested-reel rows ([data-req]) that the release check (PR 4186, NO_WIP) hides on purpose. The test now asserts none show. Missed on 20 Dec because the local loop grepped FAIL lines and the test crashed with a timeout instead: check exit codes too. The pipeline's check has no playwright, so it skipped this test.
+## 22 Dec 2026 ~11:00 IST: Tech 11:00 build stopped at start (usage 87 %)
+- Client USAGE 87 % (app, Tue 09:20 IST, issue 4276) is over 85 %; the morning audit's build-inputs line named Tech to pause. The Tech build for Wed 23 Dec stopped at start (runbook-daily "Morning usage"); open-items 84. Option for the coordinator: build the Wed 23 Tech reel Wednesday ~05:00 IST after the reset (posting-plan 9). Nothing else changed.
+- Update ~11:05 IST (coordinator, per the client's 21 Dec rule): not paused but MOVED: the Wed 23 Tech reel is built Wednesday ~05:15 IST after the reset; open-items 84 rewritten.
