@@ -3612,7 +3612,7 @@ if (typeof PL !== 'undefined') PL.install();
       steps: [[0, A.knows - .1], [A.knows - .1, A.kbDown], [A.kbDown, A.kbUp], [A.kbUp, DUR, 'loop']],
       moves: [[0, A.ret, 'the keys light as the address is typed by hand'], [A.which, A.box + .4, 'the boxes show their names: f1, f2, f3'], [A.kbDown, A.kbDown + .45, 'the keyboard drops, the code rises in its place'], [A.fills, A.fills + .6, 'one tap fills all three boxes']] };
     ['st:ground', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
-    if (typeof PX !== 'undefined' && PX.hero) PX.hero($('form'));
+    if (typeof PX !== 'undefined' && PX.hero) { if (PX.on) PX.on({ ring: false }); PX.hero($('form')); }   // no ground ring: on a plain screen it reads as a stray mark (craft review 22 Dec)
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
     if (typeof PR !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PR.cues());
@@ -3656,7 +3656,7 @@ if (typeof PL !== 'undefined') PL.install();
       var v = valAt(i, t), f = $('f' + i), cl = P(t, A.clear, A.clear + .3), fill = A.fills + .14 * (i - 1);
       $('v' + i).textContent = v; $('v' + i).style.opacity = (t >= A.clear && t < fill ? 1 - cl : 1).toFixed(3);
       if (t >= A.clear && t < A.clear + .3 && v === '') { $('v' + i).textContent = valAt(i, A.clear - .01); }
-      $('hn' + i).style.display = $('v' + i).textContent ? 'none' : ''; $('hn' + i).style.opacity = t >= A.clear && t < A.fills ? P(t, A.clear + .3, A.clear + .65).toFixed(3) : '';   // the empty boxes ease in: a new checkout, not a reset
+      $('hn' + i).style.display = $('v' + i).textContent ? 'none' : ''; $('hn' + i).style.opacity = t >= A.clear && t < A.fills ? P(t, A.clear + .12, A.clear + .34).toFixed(3) : '';   // the empty boxes ease in: a new checkout, not a reset
       f.classList.toggle('focus', fo === i);
       var typing = (TY.some(function(x){ return t >= x && t < x + .4; }) && i === 2) || (DG.some(function(x){ return t >= x && t < x + .4; }) && i === 3);
       $('c' + i).style.opacity = fo === i ? (typing || ((t * 1.9) % 1) < .55 ? 1 : 0) : 0;
@@ -3673,8 +3673,9 @@ if (typeof PL !== 'undefined') PL.install();
       g.style.transform = 'scale(' + (1 + .08 * pop(t, A.land[i - 1], .4)).toFixed(3) + ')'; }
     // the suggestion bar: word guesses while you type; the saved address that matches no box; the one-tap address chip
     var sv = P(t, A.knows, A.knows + .3) * (1 - P(t, A.kbDown, A.kbDown + .2)), ch = P(t, A.kbUp + .2, A.kbUp + .5);
-    ['w0', 'w1', 'w2'].forEach(function(w){ $(w).style.opacity = (1 - Math.max(sv, ch)).toFixed(3); });
-    [].forEach.call(document.querySelectorAll('.sd'), function(d){ d.style.opacity = (1 - Math.max(sv, ch)).toFixed(3); });
+    var wo = t >= A.kbUp - .05 ? 0 : 1 - sv;   // the word guesses switch off hard before the chip arrives (no cross-fade of two texts)
+    ['w0', 'w1', 'w2'].forEach(function(w){ $(w).style.opacity = wo.toFixed(3); });
+    [].forEach.call(document.querySelectorAll('.sd'), function(d){ d.style.opacity = wo.toFixed(3); });
     $('saved').style.opacity = sv.toFixed(3); var sr = P(t, A.which, A.which + .3) * (1 - P(t, A.box + 1.1, A.box + 1.4));   // no box matches: a still vermilion ring (no shake: CALM)
     $('saved').style.boxShadow = sr > .01 ? 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.9 * sr).toFixed(3) + ')' : ''; $('chip').style.opacity = ch.toFixed(3);
     var press = pop(t, A.tap, .3); $('chip').style.background = press > .01 ? 'rgba(' + MINTR + ',' + (.12 + .2 * press).toFixed(3) + ')' : '#2a2a32';
