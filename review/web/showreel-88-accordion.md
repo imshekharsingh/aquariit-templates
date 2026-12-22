@@ -11,6 +11,7 @@ STEP: bar round 1 fixes in (card shrinks with the list, straight strike, no faul
 NEXT: draft-local --write, full-size look, BAR review (craft thread), finish render, unhide for Wed 23 Dec 20:00 IST; posted-check ~20:30 Wed.
 
 ## CLIENT
+CURRENT DRAFT: #1 run 51047959539 DRAFT: PASS 379bcd11 (finish draft next: Showreel finish=yes)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 4, client posts it as a Trial at 20:00 Wed 23
 
