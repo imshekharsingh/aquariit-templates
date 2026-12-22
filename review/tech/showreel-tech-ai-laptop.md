@@ -120,3 +120,7 @@ HAND-OFF (critic, 22 Dec): draft #2 run 51075377951 judged READY 38/50; next: Ba
 - OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -32 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## BAR review, draft #2 + fix b3a6df06 (craft thread, 22 Dec 2026 ~20:25 IST)
+Opened all 19 frames of draft #2 (run 51075377951) and the bar3 page shoot of the fix (0-18 s). The laptop acts on every line (rows tilt, turns to the cloud, AI badge drops on "any laptop", flips to the live call on "chip", the chip wakes, leans in, ends on the verdict card). Fixed on my note: the laptop no longer runs edge to edge / clipped at 0-11 s (base ~40 px inside each edge, grows into its end size); source is plain grey text so the send pill is the one tap.
+BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/tech/showreel-tech-ai-laptop.bar.jpg
