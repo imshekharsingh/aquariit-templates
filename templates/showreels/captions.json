@@ -7513,5 +7513,51 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-91-iconwords": {
+  "channel": "web",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
+  "aiLabel": false,
+  "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
+  "concept": "House look web-ink-vermilion, ~24 s: a shop page card whose icon buttons read as raw vermilion names that spill and shake, flip to icons, come back on a reload with the font late; the code card lands, 'block' flies into the tab bar, the names go invisible, the icons draw in mint, the cart fills; keep frame 'Say block. Your buttons stop spelling.' with the tabs tapped and the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do your buttons",
+    "show words?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#ux",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "icons showing as text",
+   "material symbols not loading",
+   "icon font flash",
+   "font-display block",
+   "google fonts icons",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page on a phone: icon buttons show raw icon names until font-display: block hides them",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }
