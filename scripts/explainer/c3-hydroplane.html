@@ -3554,7 +3554,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       yaw += -1.2 * Math.sin(Math.PI * seg(t, T.brk + .1, T.brk + .45));                                       // the twitch
       var sk = seg(t, T.skid, T.skid + .5), skE = sk <= 0 ? 0 : cl(back(sk), 0, 1.15);
       yaw += 11 * skE - 2 * Math.sin(Math.PI * seg(t, T.skid - .18, T.skid));                                 // anticipation, then the slew
-      dx -= 95 * skE;                                                                                          // the rear swings out left
+      dx -= 75 * skE;                                                                                          // the rear swings out left
     }
     return { yaw: yaw, dx: dx, lights: lights, rise: braked ? 7 * Math.sin(Math.PI * seg(t, T.brk, T.brk + .7)) : 0 };
   }
