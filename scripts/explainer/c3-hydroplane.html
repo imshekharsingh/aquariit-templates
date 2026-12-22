@@ -3554,7 +3554,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       yaw += -1.2 * Math.sin(Math.PI * seg(t, T.brk + .1, T.brk + .45));                                       // the twitch
       var sk = seg(t, T.skid, T.skid + .5), skE = sk <= 0 ? 0 : cl(back(sk), 0, 1.15);
       yaw += 11 * skE - 2 * Math.sin(Math.PI * seg(t, T.skid - .18, T.skid));                                 // anticipation, then the slew
-      dx -= 75 * skE;                                                                                          // the rear swings out left
+      dx -= 50 * skE;                                                                                          // the rear swings out left
     }
     return { yaw: yaw, dx: dx, lights: lights, rise: braked ? 7 * Math.sin(Math.PI * seg(t, T.brk, T.brk + .7)) : 0 };
   }
@@ -3680,7 +3680,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var kc = eio(seg(t, T.l2 + .05, T.l2 + .85)) * (1 - eio(seg(t, T.l3 - .55, T.l3 + .05)));
     var kw = eio(seg(t, T.skid - .6, T.skid + .2)) * (1 - eio(seg(t, T.rw0, T.rw1 + .2)));
     var kr = eio(seg(t, T.gas, T.settle)) * (1 - eio(seg(t, T.l5 - .4, T.l5 + .6)));
-    var cs = 1 + 1.75 * kc + .05 * kw + .14 * kr, fX, fY, gX, gY;
+    var cs = 1 + 1.75 * kc + .14 * kr, fX, fY, gX, gY;
     if (kc > 0) { fX = tyX; fY = tyY; gX = lerp(tyX, 340, kc); gY = lerp(tyY, 560, kc); }
     else if (kw > 0) { fX = gX = 270 + p.dx * .45; fY = gY = 560; }
     else { fX = gX = 270; fY = gY = BY; }
