@@ -7518,7 +7518,7 @@
   "channel": "web",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nHas a button ever run from your thumb? yes or never 👇",
   "aiLabel": false,
   "about": "You tap Add to cart on your phone; the label turns Adding…, then Added, and each label resizes the button, so the quantity buttons beside it slide away from your thumb. Fix: stack every label in one grid cell (MDN grid-area 1 / 1; visibility: hidden keeps the hidden ones in the layout), so the button is always as wide as its widest label. Web TRIAL for Thu 24 Dec 20:00 IST (experiment: length 13-15 s, second test after 83-email); posted by the client as an Instagram Trial.",
