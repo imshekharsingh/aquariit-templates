@@ -23,7 +23,7 @@ SCRIPT: TIMED 22 Dec 2026 55 words, 21.3 s, 2.58 w/s (real voice pack 0d86f6cfea
 TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4.60 / 3.66 / 3.44 s, 2.7-3.5 w/s); v2 script (SCRIPT CLEAR: topic named in sentence 2, the hook's words spoken) 52 words, speed .85, voice.at 0.2 / 3.95 / 9.15 / 14.65 / 18.55, dur 22.05 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
-- house look c3-mist-vermilion (client pick 19 Dec): mist daylight roadside, graphite mirror housing and cars (ink #15191c / #2b3134), vermilion only on the blinker, the honk ring and the hook word, teal for the truth (outline, etched line, real distance).
+- house look c3-mist-vermilion (client pick 19 Dec): mist daylight roadside, graphite mirror housing (ink #15191c / #2b3134), the asphalt in the glass graphite; vermilion on the danger: the follow car, the blinker, the honk ring and the hook word; teal for the truth (outline, etched line, real distance). (Builder amendment 22 Dec, before any draft went out: a graphite car on graphite asphalt failed HARMONY H3/H6 (colour 0.4 %, hero L gap 0.01); the vermilion car is the fault object, the house look's hot-colour role, and passes H3 2.5 %.)
 - no hand or figure drawn (client 16 Dec 21:48 IST).
 - frame 0 finished and mid-fault (the small far car in the glass, blinker flashing); hook "You checked the mirror, got honked." from 0.0 s.
 - the mirror acts on every line (rock, pan + jump + shake, tilt + traced curve + squeeze, flex + true-size outline, step aside + the car travels to the shoulder view).
