@@ -52,9 +52,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 /* the fingers (no drawn hands) */
 .td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
 .tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
-#fml{left:0;top:720px;width:540px;text-align:center;font:600 22px/28px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
+#fml{left:0;top:720px;width:540px;text-align:center;font:700 23px/30px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
 #fml b{color:#5fd3a0;font-weight:600}
-#send{left:50px;top:752px;width:440px;height:32px;border-radius:16px;background:rgba(38,40,57,.92);box-shadow:inset 0 0 0 1px rgba(244,242,238,.16);color:#c9c8d6;font:500 18px/32px 'Inter',sans-serif;text-align:center;white-space:nowrap;z-index:18}
+#send{left:50px;top:756px;width:440px;height:32px;border-radius:16px;background:rgba(38,40,57,.92);box-shadow:inset 0 0 0 1px rgba(244,242,238,.16);color:#c9c8d6;font:500 18px/32px 'Inter',sans-serif;text-align:center;white-space:nowrap;z-index:18}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 .mk{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.85}
@@ -3581,7 +3581,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.del = at('delete', 1, 12.3); A.del2 = A.del + .45; A.free = A.del + .9;
     A.zoom = Math.max(A.free + .35, at('pinch', 2, A.free + .9) - .15); A.pan = Math.max(A.zoom + 1.0, at('prices', 1, A.zoom + 1.4) - .45);
     A.ul = A.pan + .75; A.end = at('let', 1, A.ul + 1.0); A.m1 = A.end + .2; A.m2 = A.end + .55; A.send = A.end + .4;
-    DUR = Math.max(19.5, at('alone', 1, A.end + 1.8) + 2.0); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
+    DUR = Math.max(19.5, at('alone', 1, A.end + 1.8) + 1.75); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     window.COVER = 2.2;
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.bar - .2, 'lift'], [A.zoom, 'resolve']] });
@@ -3595,7 +3595,7 @@ if (typeof PL !== 'undefined') PL.install();
     PT.act($('k3'), { at: A.free + .1, target: $('menu'), token: $('k3'), effect: 'into', d: .35, stay: .2 });
     // ---- K13 in-place: the page's own pieces restyle on the word ----
     if (typeof PR !== 'undefined') {
-      PR.restyle($('pmeta'), A.zoom, { to: { color: MINT }, d: .4 });            // "the pinch works": the page's meta line warms to the fix colour
+      PR.restyle($('pmeta'), A.zoom, { to: { color: '#f4f2ee' }, d: .4 });            // "the pinch works": the page's meta line warms to the fix colour
       PR.restyle($('pmeta'), A.end, { to: { color: '#c9c8d6' }, d: .4 });
     }
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('hp'), A.pill, { from: 'left' }); }
@@ -3643,9 +3643,9 @@ if (typeof PL !== 'undefined') PL.install();
     if (t >= A.free) { var k = P(t, A.free, A.free + .5); s = mix(.92, 1, out(k)) + .03 * pop(t, A.free + .2, .4); }
     return s; }
   // the zoom inside the menu: content scale z and the top-left of what shows (svg units)
-  function zoomAt(t){ if (t < A.zoom) { var zr = 1 + 5 * Math.max(0, stretch(t)) + 3 * Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + strain(t); return { z: zr, x0: 205 * (1 - 1 / zr), y0: 120 * (1 - 1 / zr) }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
-    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), z = mix(1, 2.4, kz) + .2 * io(P(t, A.ul, DUR));
-    var x0 = mix(0, 196, kz) + mix(0, 34, kp) + 16 * io(P(t, A.ul, DUR)), y0 = mix(0, 50, kz) + mix(0, 4, kp) + 14 * io(P(t, A.ul, DUR));   // keep frame: the zoomed page keeps drifting under the fingers' last move
+  function zoomAt(t){ if (t < A.zoom) { var st = Math.max(0, stretch(t)), zr = 1 + 2.8 * st + Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + .5 * strain(t); return { z: zr, x0: 205 * (1 - 1 / zr) + 120 * st, y0: 120 * (1 - 1 / zr) + 40 * st }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
+    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = io(P(t, A.ul + .3, A.ul + 2.9)), z = mix(1, 2.4, kz) - .5 * ko;
+    var x0 = mix(0, 196, kz) + mix(0, 34, kp) - 32 * ko, y0 = mix(0, 50, kz) + mix(0, 4, kp) - 12 * ko;   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
     return { z: z, x0: x0, y0: y0 }; }
   function local(t, x, y, fs, zm){ return { x: MCX + ((x - zm.x0) * zm.z - MW / 2) * fs, y: MCY + ((y - zm.y0) * zm.z - MH / 2) * fs }; }
   // the fingers: spread d along the pinch axis round the menu centre
@@ -3691,7 +3691,7 @@ if (typeof PL !== 'undefined') PL.install();
         var e = io(fk), x = mix(sx, tx, e) + (r[5] ? 40 : -30) * Math.sin(Math.PI * e), y = mix(sy, ty, e) - 90 * Math.sin(Math.PI * e);
         fe.style.visibility = 'visible'; fe.style.opacity = (1 - P(t, r[4] + .5, r[4] + .6)).toFixed(3); fe.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 - .4 * e).toFixed(3) + ')'; }
       else fe.style.visibility = 'hidden'; });
-    var k3 = P(t, A.free - .05, A.free + .35); $('k3').style.visibility = k3 > 0 ? 'visible' : 'hidden'; $('k3').style.clipPath = 'inset(0 ' + (100 - 100 * k3).toFixed(1) + '% 0 0)';
+    var k3 = P(t, A.free + .7, A.free + 1.05); $('k3').style.visibility = k3 > 0 ? 'visible' : 'hidden'; $('k3').style.clipPath = 'inset(0 ' + (100 - 100 * k3).toFixed(1) + '% 0 0)';
     // the clamp: 4 brackets bite onto the menu's corners on "block zooming", tighten on each setting, spring off when each setting hits them
     var hw = MW / 2 * fs + 8, hh = MH / 2 * fs + 8;
     for (var i = 0; i < 4; i++){ var b = $('b' + i), bi = P(t, A.clamp + .06 * i, A.clamp + .06 * i + .16), off = i < 2 ? A.del + .5 : A.del2 + .5;
