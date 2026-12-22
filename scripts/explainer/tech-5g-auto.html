@@ -3676,6 +3676,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('hl').style.background = hlk > .5 ? 'rgba(155,225,90,.30)' : 'rgba(43,85,255,.24)';
     // ---- cards lift out of the page when the voice names them: speed on "speed" and "holds", battery on "battery" and "saves" ----
     function liftCard(el, ws){ var v = 0; ws.forEach(function(w){ v = Math.max(v, E.out3(P(t, w[0], w[0] + .3)) * (1 - E.inOut3(P(t, w[1], w[1] + .35)))); });
+      // always set (never '' on rest): dropping the transform/shadow changes the layer and the whole card re-rasterises in one frame (render FLICKER 7.55 s, 22 Dec)
+      if (el.id === 'spd') { el.style.transform = 'translateY(' + (-9 * v).toFixed(2) + 'px)'; el.style.boxShadow = '0 ' + (10 * v).toFixed(1) + 'px ' + (24 * v).toFixed(1) + 'px rgba(0,0,0,' + (.35 * v).toFixed(3) + ')'; el.style.zIndex = 5; return; }
       el.style.transform = v > .001 ? 'translateY(' + (-9 * v).toFixed(2) + 'px)' : ''; el.style.boxShadow = v > .001 ? '0 ' + (10 * v).toFixed(1) + 'px ' + (24 * v).toFixed(1) + 'px rgba(0,0,0,' + (.35 * v).toFixed(3) + ')' : ''; el.style.zIndex = v > .001 ? 5 : ''; }
     liftCard($('spd'), [[A.speed - .1, A.speed + .9], [A.holds - .1, A.faster + .5], [A.helps - .1, A.helps + .8]]);
     liftCard($('bc'), [[.02, .75], [A.batt - .1, A.pays + .6], [A.saves - .1, A.helps - .3]]);
