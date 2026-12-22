@@ -155,5 +155,62 @@
  "max_len": 26,
  "series": {
   "n": 82
+ },
+ "calm": {
+  "dur": 24.05134090909091,
+  "beats": [
+   [
+    0,
+    9.747284090909089,
+    "the icon buttons spell out their names, spill, then flip to icons"
+   ],
+   [
+    9.747284090909089,
+    14.985749999999998,
+    "the icon font came late"
+   ],
+   [
+    14.985749999999998,
+    24.05134090909091,
+    "font-display block: the names stay hidden, the icons land clean"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.747284090909089
+   ],
+   [
+    9.747284090909089,
+    14.985749999999998
+   ],
+   [
+    14.985749999999998,
+    24.05134090909091,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    7.621852272727272,
+    8.321852272727272,
+    "the names flip to icons"
+   ],
+   [
+    9.747284090909089,
+    10.197284090909088,
+    "the page reloads, the names are back"
+   ],
+   [
+    14.985749999999998,
+    15.435749999999997,
+    "the names go invisible"
+   ],
+   [
+    18.444727272727274,
+    19.044727272727275,
+    "the icons draw in"
+   ]
+  ]
  }
 }
