@@ -3676,7 +3676,7 @@ if (typeof PL !== 'undefined') PL.install();
     var wo = t >= A.kbUp - .05 ? 0 : 1 - sv;   // the word guesses switch off hard before the chip arrives (no cross-fade of two texts)
     ['w0', 'w1', 'w2'].forEach(function(w){ $(w).style.opacity = wo.toFixed(3); });
     [].forEach.call(document.querySelectorAll('.sd'), function(d){ d.style.opacity = wo.toFixed(3); });
-    $('saved').style.opacity = sv.toFixed(3); var sr = P(t, A.which, A.which + .3) * (1 - P(t, A.box + 1.1, A.box + 1.4));   // no box matches: a still vermilion ring (no shake: CALM)
+    $('saved').style.opacity = sv.toFixed(3); var se = P(t, A.knows + .3, A.knows + .45) * (1 - P(t, A.which2 + .35, A.which2 + .6)); $('saved').style.color = se > .001 ? 'rgba(138,138,160,' + (1 - se).toFixed(3) + ')' : '';   /* the bar empties while its address is lifted off it */ var sr = P(t, A.which, A.which + .3) * (1 - P(t, A.box + 1.1, A.box + 1.4));   // no box matches: a still vermilion ring (no shake: CALM)
     $('saved').style.boxShadow = sr > .01 ? 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.9 * sr).toFixed(3) + ')' : ''; $('chip').style.opacity = ch.toFixed(3);
     var press = pop(t, A.tap, .3); $('chip').style.background = press > .01 ? 'rgba(' + MINTR + ',' + (.12 + .2 * press).toFixed(3) + ')' : '#2a2a32';
     $('chip').style.boxShadow = 'inset 0 0 0 1.5px rgba(' + MINTR + ',' + (.35 + .4 * press).toFixed(3) + ')';
