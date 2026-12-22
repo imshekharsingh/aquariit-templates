@@ -35,6 +35,11 @@ try { const why = await page.evaluate(async () => { const g = async (u) => { con
     return { today, uploaded: Object.entries((up && (up.ids || up)) || {}).filter(([k]) => names.includes(k) || /87|86|5g|hydro/.test(k)), trialRow: (tr.rows || []).filter((r) => r.day === today),
       journey: (jr.reels || []).filter((x) => x.day === today).map((x) => ({ n: x.name, state: x.state && x.state.k, held: x.held, posted: x.stages && x.stages.posted })) }; });
   console.log('POSTED WHY:', JSON.stringify(why)); } catch (e) { console.log('POSTED WHY ERROR', e.message); }
+// 22 Dec 2026: each of today's rows as the client sees it, with the video file the app would play (its upload time is in ?v=)
+try { const rows = await page.evaluate(async () => { const sr = await (await fetch('/api/showreels', { credentials: 'same-origin', cache: 'no-store' })).json();
+    return [...document.querySelectorAll('#tonight .rc')].map((c) => { const n = c.dataset.reel, x = (sr.showreels || []).find((y) => y.name === n) || {};
+      return (c.querySelector('.rct') || {}).textContent + ' | ' + (c.querySelector('.rch') || {}).textContent + ' | ' + n + ' | video ' + (x.video || '-') + ' | uploaded ' + (x.uploaded || '-'); }); });
+  rows.forEach((r, i) => console.log(`TODAY ROW ${i + 1}: ${r}`)); } catch (e) { console.log('TODAY ROWS ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));
