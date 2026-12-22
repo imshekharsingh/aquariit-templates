@@ -18,20 +18,20 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 21.7,
+ "dur": 22.05,
  "max_len": 24,
  "topic": "objects in mirror are closer than they appear",
  "voice": {
-  "text": "Your side mirror says that car is far away. You move over, and someone honks. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so objects are closer than they appear. Glance over your shoulder first, and send this to a new driver.",
+  "text": "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a new driver.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
-   3.65,
-   6.65,
-   12.15,
-   16.65
+   3.95,
+   9.15,
+   14.65,
+   18.55
   ]
  },
  "qa": {
@@ -56,7 +56,7 @@
     "say": "mirror"
    },
    "after": {
-    "say": "honks"
+    "say": "honked"
    },
    "span": 1.5
   },
@@ -103,9 +103,9 @@
   ],
   "textclear_ok": [
    [
-    13.0,
-    21.7,
-    "declared: the etched line sits on the mirror glass on purpose (FMVSS 111 S5.4.2 marks it at the glass's lower edge), over the reflected road"
+    0.0,
+    22.05,
+    "declared: the etched line sits on the mirror glass on purpose (FMVSS 111 S5.4.2 marks it at the glass's lower edge), over the reflected road and the car in it"
    ]
   ]
  },

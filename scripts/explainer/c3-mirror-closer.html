@@ -16,7 +16,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 .a{position:absolute}
 #cam{position:absolute;inset:0;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px}
-#mir{left:70px;top:352px;width:400px;height:290px;z-index:4}
+#mir{left:70px;top:352px;width:400px;height:290px;z-index:4;scale:1.12}
 #mirIn{left:0;top:0;width:400px;height:290px}
 #mirS{left:0;top:0;width:400px;height:290px;overflow:visible}
 #et{left:0;top:222px;width:400px;text-align:center;z-index:3;pointer-events:none}
@@ -3504,8 +3504,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "Your side mirror says that car is far away. You move over, and someone honks. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so objects are closer than they appear. Glance over your shoulder first, and send this to a new driver.";
-  var DUR = 21.7, END_HOLD = 1.4;
+  var TEXT = "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a new driver.";
+  var DUR = 22.05, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
     paper: '#ffffff', surface: ['#ffffff', '#f4f6f7'], accent: '#16806f', text: '#15191c', soft: '#5a6366', shadow: '#284646' };
@@ -3529,7 +3529,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('arcP').setAttribute('stroke', ACC);
   }
   // the follow car's true depth (it sits close behind, creeping) and the mirror's magnification at t
-  function carZ(t){ return 1.6 - .06 * Math.sin(t * .7) + .32 * eio(seg(t, T.farther - .05, T.farther + .5)) * (1 - eio(seg(t, T.closer - .1, T.closer + .3))); }
+  function carZ(t){ return 1.6 - .06 * Math.sin(t * .7) + .3 * eio(seg(t, T.farther - .05, T.farther + .5)); }
   function mag(t){
     var m = M0;
     m = lerp(m, 1, cl(back(seg(t, T.honk - .04, T.honk + .3)), 0, 1.08));                     // "honks": it was right there (true size)
@@ -3557,11 +3557,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     b += '<path d="M' + (x - w * .48) + ' ' + (y - h * .6) + ' L' + (x + w * .48) + ' ' + (y - h * .6) + '" stroke="' + rgba(WHITE, .35) + '" stroke-width="' + Math.max(1, w * .012).toFixed(1) + '"/>';
     return '<g opacity="' + o.toFixed(3) + '">' + b + '</g>';
   }
-  var DEFS = function(){ return '<defs><linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(TXT, SOFT, .7) + '"/><stop offset=".5" stop-color="' + INK2 + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient>' +
+  var DEFS = function(){ return '<defs><linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(HERO, WHITE, .25) + '"/><stop offset=".5" stop-color="' + HERO + '"/><stop offset="1" stop-color="' + HERO2 + '"/></linearGradient>' +
     '<linearGradient id="cGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(G2, SOFT, .55) + '"/><stop offset="1" stop-color="' + INK2 + '"/></linearGradient>' +
     '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + G0 + '"/><stop offset="1" stop-color="' + G1 + '"/></linearGradient>' +
     '<linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ROAD0 + '"/><stop offset="1" stop-color="' + ROAD1 + '"/></linearGradient>' +
-    '<linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(GRAPH, SOFT, .55) + '"/><stop offset=".35" stop-color="' + GRAPH + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient>' +
+    '<linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(GRAPH, SOFT, .45) + '"/><stop offset=".25" stop-color="' + GRAPH + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient>' +
     '<linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity=".0"/><stop offset=".5" stop-color="' + WHITE + '" stop-opacity=".28"/><stop offset="1" stop-color="' + WHITE + '" stop-opacity="0"/></linearGradient>' +
     '<linearGradient id="gEt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity="0"/><stop offset=".45" stop-color="' + WHITE + '" stop-opacity=".42"/><stop offset="1" stop-color="' + WHITE + '" stop-opacity=".5"/></linearGradient><filter id="gBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'; };
   // the road behind, as the glass shows it: (w, h) box, m magnification, p lane offset (you moving over), cars [{ X, z, fl }], drawn at (ox, oy)
@@ -3586,16 +3586,16 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     [].forEach.call(document.querySelectorAll('[data-pv]'), function(n){ n.remove(); });
     PC.use(SET, { polish: false, pool: false });
     PL.use('c3', { ground: G1, accent: HERO, text: TXT, font: "'Inter Tight',system-ui,sans-serif", pill: WHITE });
-    T.l2 = Sx[1] || 3.65; T.l3 = Sx[2] || 6.65; T.l4 = Sx[3] || 12.15; T.l5 = Sx[4] || 16.65;
+    T.l2 = Sx[1] || 3.95; T.l3 = Sx[2] || 9.15; T.l4 = Sx[3] || 14.65; T.l5 = Sx[4] || 18.55;
     T.that = at('that', 1, 1.5); T.far = at('far', 1, 2.3);
-    T.over = at('over', 1, T.l2 + .5); T.honk = at('honks', 1, T.l2 + 1.6);
-    T.title = Math.max(T.honk + .8, T.l3 - .5);
+    T.over = at('over', 1, T.l2 + .5); T.honk = at('honked', 1, T.l2 + 1.3); T.objects = at('objects', 1, T.l2 + 1.9); T.closer = at('closer', 1, T.l2 + 2.9); T.appear = at('appear', 1, T.l2 + 3.6);
+    T.title = Math.max(T.appear + .5, T.l3 - .5);
     T.curved = at('curved', 1, T.l3 + 1.6); T.shrinks = at('shrinks', 1, T.l3 + 2.4); T.more = at('more', 1, T.l3 + 3.9);
-    T.smaller = at('smaller', 1, T.l4 + .05); T.farther = at('farther', 1, T.l4 + .8); T.closer = at('closer', 1, T.l4 + 2.2); T.appear = at('appear', 1, T.l4 + 3.2);
-    T.glance = at('glance', 1, T.l5 + .05); T.shoulder = at('shoulder', 1, T.l5 + .9); T.sendW = at('send', 1, T.l5 + 2.0);
-    T.end0 = T.l5 - .5; T.end1 = T.l5 + .1;                                   // the mirror steps left, the shoulder view comes in
-    T.trav0 = T.glance; T.trav1 = T.glance + .75;                              // the car travels out of the glass into the shoulder view
-    T.tilt0 = at('turns', 1, T.l3 + .05); T.src0 = T.curved + .3; T.src1 = T.l4 + 3.6;
+    T.smaller = at('smaller', 1, T.l4 + .05); T.farther = at('farther', 1, T.l4 + .8); T.outl = T.farther + .45;
+    T.glance = at('glance', 1, T.l4 + 1.5); T.shoulder = at('shoulder', 1, T.l4 + 2.3); T.sendW = at('send', 1, T.l5 + .05);
+    T.end0 = T.glance - .25; T.end1 = T.glance + .35;                                   // the mirror steps left, the shoulder view comes in
+    T.trav0 = T.shoulder - .15; T.trav1 = T.shoulder + .6;                              // the car travels out of the glass into the shoulder view
+    T.tilt0 = at('turns', 1, T.l3 + .05); T.src0 = T.curved + .3; T.src1 = T.l4 + .2;
     window.COVER = 0.5; window.__T = T;
     $('cam').style.transform = 'none';
     // the side profile of the curved glass, traced on "curved" (K11 draw)
@@ -3606,8 +3606,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var PF2 = PP.fault($('mirIn'), T.honk, { color: HERO, label: 'Honk!', until: T.honk + 1.1 });
     // K13 in-place fix: the etched line turns teal and firm word by word; the teacher mark on the real car at the end
     if (typeof PR !== 'undefined') {
-      PR.restyle($('et1'), T.closer - .35, { to: { color: ACC, weight: 600 }, d: .35 });
-      PR.restyle($('et2'), T.appear - .2, { to: { color: ACC, weight: 700 }, d: .35 });
+      PR.restyle($('et1'), T.objects - .05, { to: { color: ACC, weight: 600 }, d: .35 });
+      PR.restyle($('et2'), T.closer - .05, { to: { color: ACC, weight: 700 }, d: .35 });
       T.mk1 = T.trav1 + .3;
       S('mkReal', { left: '320px', top: '500px', width: '170px', height: '110px' });
       PR.mark($('mkReal'), T.mk1, { label: 'real distance', side: 'top', gap: 70, color: ACC, root: $('cam') });
@@ -3616,17 +3616,17 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     if (typeof PS !== 'undefined') PS.on({ g: .3, lightAlpha: .12, score: [[0, 'tense'], [T.shrinks, 'lift'], [T.l5, 'resolve']] });
     var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .005), k: k, g: g * .5, p: p || 0 }); };
     C(.25, 'rustle', .03, -2); C(T.over - .1, 'swish', .03, -3); C(T.honk - .01, 'hit', .05, 5); C(T.honk + .14, 'hit', .035, 7);
-    C(T.tilt0, 'swish', .025, -2); C(T.shrinks, 'whoosh', .03, -5); C(T.more, 'swish', .025, 2); C(T.closer, 'tick', .03, 4);
+    C(T.tilt0, 'swish', .025, -2); C(T.shrinks, 'whoosh', .03, -5); C(T.more, 'swish', .025, 2); C(T.closer, 'tick', .03, 4); C(T.outl, 'tick', .025, 6);
     C(T.end0, 'swish', .03, -3); C(T.trav0, 'whoosh', .03, 0); C(DUR - 1.05, 'resolve', .04, 0);
     ['st', 'cam', 'mir', 'title', 'send', 'src', 'panel', 'trav'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s >= T.l2 - .05 && w.s < T.l5 - .1; });
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z0-9']/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, color){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb, color: color }; };
-    PL.captions($('st'), cw, { y: .77, maxWords: 4, max: .78, keys: [key('honks', 1, T.honk, HERO), key('curved', 1, T.curved, ACC), key('closer', 1, T.closer, ACC)].filter(function(k){ return k.i >= 0; }) });
+    PL.captions($('st'), cw, { y: .77, maxWords: 4, max: .78, keys: [key('honked', 1, T.honk, HERO), key('curved', 1, T.curved, ACC), key('closer', 1, T.closer, ACC)].filter(function(k){ return k.i >= 0; }) });
     window.HOLDS = [[DUR - END_HOLD, DUR], [T.honk + .3, T.honk + 1.0], [DRAWN.t1, DRAWN.t1 + .5]];
     window.CALM = { dur: DUR, beats: [[0, T.l2, 'the car looks far in the mirror'], [T.l2, T.l3, 'you move over: honk, it was right there'], [T.l3, T.l4, 'the curved glass shrinks the road'], [T.l4, T.l5, 'smaller looks farther: closer than they appear'], [T.l5, DUR, 'glance over your shoulder']],
       steps: [[0, T.l2], [T.l2, T.l3], [T.l3, T.l4], [T.l4, T.l5], [T.l5, DUR]],
-      moves: [[T.that - .1, T.that + .5, 'the car changes lane in the glass'], [T.over - .1, T.over + .9, 'the view slides: you move over'], [T.honk, T.honk + .3, 'the car jumps to true size'], [T.tilt0, T.tilt0 + .6, 'the mirror tilts'], [T.shrinks, T.shrinks + .55, 'the road shrinks'], [T.more, T.more + .6, 'more road slides in'], [T.closer - .1, T.closer + .4, 'the true-size outline'], [T.end0, T.end1, 'the mirror steps aside'], [T.trav0, T.trav1, 'the car travels to the shoulder view'], [T.sendW, PD.t1, 'the send pill drops']] };
+      moves: [[T.that - .1, T.that + .5, 'the car changes lane in the glass'], [T.over - .1, T.over + .9, 'the view slides: you move over'], [T.honk, T.honk + .3, 'the car jumps to true size'], [T.tilt0, T.tilt0 + .6, 'the mirror tilts'], [T.shrinks, T.shrinks + .55, 'the road shrinks'], [T.more, T.more + .6, 'more road slides in'], [T.outl - .1, T.outl + .4, 'the true-size outline'], [T.end0, T.end1, 'the mirror steps aside'], [T.trav0, T.trav1, 'the car travels to the shoulder view'], [T.sendW, PD.t1, 'the send pill drops']] };
     PK.publish();
     if (window.CUES && window.CUES.cues && typeof PR !== 'undefined') window.CUES.cues = window.CUES.cues.concat(PR.cues(.35));
     if (window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.35)).concat(PP.cues(.35)).sort(function(a, b){ return a.t - b.t; });
@@ -3636,9 +3636,11 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var w = DEFS();
     w += '<rect x="0" y="0" width="540" height="960" fill="url(#gSky)"/>';
     w += '<rect x="0" y="560" width="540" height="160" fill="' + mix(G1, G2, .5) + '"/>';
-    for (var i = 0; i < 12; i++){ var x = ((i * 97 + t * 150) % 1164) - 120, hh = 120 + 90 * hash(i + 4), ww = 70 + 50 * hash(i + 9);
-      w += '<ellipse cx="' + x.toFixed(1) + '" cy="' + (600 - hh * .45).toFixed(1) + '" rx="' + ww.toFixed(1) + '" ry="' + (hh * .55).toFixed(1) + '" fill="' + rgba(LIFT, .28 + .14 * hash(i + 2)) + '"/>'; }
-    for (var k2 = 0; k2 < 7; k2++){ var xp = ((k2 * 173 + t * 260) % 1211) - 60; w += '<rect x="' + xp.toFixed(1) + '" y="420" width="7" height="200" fill="' + rgba(SOFT, .35) + '"/>'; }
+    w += '<path d="M0 330 Q120 270 240 300 T540 282 L540 620 L0 620 Z" fill="' + rgba(LIFT, .35) + '"/>';
+    for (var i2 = 0; i2 < 9; i2++){ var xh = ((i2 * 131 + t * 60) % 1179) - 160; w += '<ellipse cx="' + xh.toFixed(1) + '" cy="330" rx="' + (90 + 40 * hash(i2 + 21)).toFixed(1) + '" ry="' + (60 + 30 * hash(i2 + 5)).toFixed(1) + '" fill="' + rgba(LIFT, .3) + '"/>'; }
+    for (var i = 0; i < 12; i++){ var x = ((i * 97 + t * 150) % 1164) - 120, hh = 220 + 140 * hash(i + 4), ww = 70 + 50 * hash(i + 9);
+      w += '<ellipse cx="' + x.toFixed(1) + '" cy="' + (600 - hh * .45).toFixed(1) + '" rx="' + ww.toFixed(1) + '" ry="' + (hh * .55).toFixed(1) + '" fill="' + rgba(LIFT, .36 + .14 * hash(i + 2)) + '"/>'; }
+    for (var k2 = 0; k2 < 7; k2++){ var xp = ((k2 * 173 + t * 260) % 1211) - 60; w += '<rect x="' + xp.toFixed(1) + '" y="300" width="8" height="320" fill="' + rgba(SOFT, .55) + '"/><rect x="' + (xp - 22).toFixed(1) + '" y="298" width="30" height="7" rx="3" fill="' + rgba(SOFT, .55) + '"/>'; }
     w += '<rect x="0" y="618" width="540" height="10" fill="' + rgba(WHITE, .6) + '"/>';
     w += '<path d="M0 700 L540 676 L540 960 L0 960 Z" fill="url(#hBody)"/><path d="M0 700 L540 676" stroke="' + rgba(WHITE, .55) + '" stroke-width="3"/>';
     w += '<path d="M0 760 L540 742" stroke="' + rgba(WHITE, .12) + '" stroke-width="2"/>';
@@ -3648,8 +3650,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     //      steps aside and swings back at the end
     var bump = 0; [.9, 1.95, 2.85, 6.2, 9.9, 11.0, 13.6].forEach(function(b0, bi){ bump += (bi % 2 ? -1 : 1) * 1.6 * spring(seg(t, b0, b0 + .7)); });
     var tilt = 16 * eio(seg(t, T.tilt0, T.tilt0 + .6)) * (1 - eio(seg(t, T.l4 - .55, T.l4 - .05)));
-    var flex = 1 + .045 * Math.sin(Math.PI * seg(t, T.closer - .12, T.closer + .4));
-    var ek = eio(seg(t, T.end0, T.end1)), mx = -118 * ek, ms = 1 - .42 * ek, my = 4 * ek;
+    var flex = 1 + .045 * Math.sin(Math.PI * seg(t, T.closer - .12, T.closer + .4)) + .035 * Math.sin(Math.PI * seg(t, T.outl - .1, T.outl + .4));
+    var ek = eio(seg(t, T.end0, T.end1)), mx = -96 * ek, ms = 1 - .42 * ek, my = 4 * ek;
     var swing = -5 * spring(seg(t, T.trav0, T.trav0 + 1.0));
     S('mir', { transformOrigin: '30px 230px', transform: 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px) scale(' + (ms * flex).toFixed(4) + ') perspective(900px) rotateY(' + (-tilt).toFixed(2) + 'deg) rotate(' + (bump + swing).toFixed(2) + 'deg)' });
     // ---- the glass picture
@@ -3659,8 +3661,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var gone = eio(seg(t, T.trav0, T.trav0 + .3));                                                  // "glance": it leaves the glass
     var cars = [{ X: cX + 1.0 * gone * 3, z: z, fl: fl, s: sm, o: 1 - gone }];
     var tk = seg(t, T.more - .05, T.more + .6); if (tk > 0) cars.push({ X: 2.55 + .5 * (1 - eo(tk)), z: 5.5 - 1.2 * tk, o: eo(tk), s: 1.1 });   // the far lane's van appears with "more road"
-    var ok = eio(seg(t, T.closer - .1, T.closer + .3)) * (1 - gone);
-    if (ok > 0) cars.push({ X: cX, z: carZ(T.honk) * M0, o: ok, stroke: 1 });                 // the true-size outline: where it really is
+    var ok = eio(seg(t, T.outl - .1, T.outl + .3)) * (1 - gone);
+    if (ok > 0) cars.push({ X: cX, z: z * m, o: ok, stroke: 1 });                 // the true-size outline: where it really is
     var vx = 150 + 18 * Math.sin(t * .5) * 0;
     var g = DEFS() + '<clipPath id="gClip"><path d="' + shape(GX, GY, GW, GH, 44, 92) + '"/></clipPath>';
     g += '<path d="M8 210 Q-30 250 -26 300 L18 300 Q20 262 46 236 Z" fill="url(#hBody)"/>';                     // the arm, down to the door
@@ -3676,7 +3678,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     g += '<path d="' + shape(GX, GY, GW, GH, 44, 92) + '" fill="none" stroke="' + rgba(WHITE, .7) + '" stroke-width="2"/>';
     $('mirS').innerHTML = g;
     $('et').style.opacity = (1 - seg(t, T.end0 - .05, T.end0 + .2)).toFixed(3);
-    S('et', { top: (GY + GH - 56 - 4 * eio(seg(t, T.appear - .2, T.appear + .2))) + 'px' });
+    S('et', { top: (GY + GH - 56 - 4 * eio(seg(t, T.closer - .2, T.closer + .2))) + 'px' });
     // ---- the shoulder view (end): a side window with the real car close, at its true size
     var po = eio(seg(t, T.end0 + .1, T.end1 + .1));
     S('panel', { opacity: cl(po * 3).toFixed(3), transform: 'translateX(' + ((1 - po) * 290).toFixed(1) + 'px)' });
