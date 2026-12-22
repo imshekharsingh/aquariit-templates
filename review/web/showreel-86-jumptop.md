@@ -44,7 +44,7 @@ SCOUT: DONE 21 Dec
 10. Facts: PASS: MDN <a> + <button> (mdn/content, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-86-jumptop, channel web, postOn 2026-12-22 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING (rework finish render)
+13. After the render: PASS (rework finish render run 51012501171: OUTPUT QA PASS, OWNERCHECK N14 PASS -37 ms, R2 v/showreel-86-jumptop.mp4 = v2, full-size frames noted send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one push-in for the turn and back
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the finger waits over the page in small loops between moves; the step numbers carry a mint wave on the keep frame
 16. Continuity: PASS: AUTO FLOW: continuity 90% (median step 1.2, 0 declared transitions); one page, one camera from 0 to the end; the code card takes the cook-mode footer's slot
