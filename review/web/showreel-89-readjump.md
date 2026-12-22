@@ -11,6 +11,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: if it is not ready by Wed 23 Dec 18:00 IST, release 88-accordion again (hidden false, heldNote removed).
 
 ## CLIENT
+CURRENT DRAFT: #1 run 51135180604 DRAFT: PASS 511fc038 (finish draft next: Showreel finish=yes)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; web trial replacing 88-accordion (client 22 Dec 22:01 IST), client posts it as a Trial at 20:00 Wed 23
 
@@ -80,3 +81,4 @@ HERO ACTS: PASS (showreel-89-readjump; 2026-12-22T18:16Z)
 Opened all 23 frames of local2 and local3 5 / 14 / 22 s at half size. The article acts on every line (four jumps leave the reading mark behind, "0 px kept" becomes "120 px kept", the banner drops into the kept room, the line stays put); end "Save the room. The text stays still." + send pill. Fixed on my note: the last article line no longer sits half under the code card / foot (cut lines fade, page ends on a full line).
 BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-89-readjump.bar.jpg
 CRITIC: READY (craft thread, 2026-12-22, local draft 511fc038 on e4e897fb: HERO ACTS 88 %)
+PREFLIGHT-ALL: PASS 511fc038 (showreel-89-readjump, local draft-local preflight-all with the real voice pack)
