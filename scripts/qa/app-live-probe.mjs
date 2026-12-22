@@ -48,6 +48,7 @@ try { const rows = await page.evaluate(async () => { const sr = await (await fet
   rows.forEach((r, i) => console.log(`COMING ROW ${i + 1}: ${r}`)); if (!rows.length) console.log('COMING ROW: none'); } catch (e) { console.log('COMING ROWS ERROR', e.message); }
 // 23 Dec 2026 (client: "revamp app with more organised approach"; the repeated fault was rows whose status did not match reality): every row the app
 // shows is compared with the sources: the posting list (captions.json, read fresh), the status store (journey) and the posted marks. A mismatch fails the probe.
+try { console.log('LAST POSTS:', await txt('#t-perf')); } catch (e) { console.log('LAST POSTS ERROR', e.message); }
 let mism = 0;
 try { const res = await page.evaluate(async () => { const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); return r.ok ? r.json() : null; };
     const caps = (await g('/showreels/captions.json')) || {}, j = (await g('/api/journey')) || {}, sr = ((await g('/api/showreels')) || {}).showreels || [], out = [];
