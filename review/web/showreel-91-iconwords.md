@@ -13,7 +13,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: if not ready by Thu 24 Dec 18:00 IST, hold with a heldNote and report.
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 run 51163350833 DRAFT: PASS 36b86e31 (finish draft next: Showreel finish=yes)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Thu 24 20:00 IST
 
@@ -60,6 +60,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (builder)
 SCRIPT: TIMED 23 Dec 56 words, 22.32 s, 2.51 w/s (voice pack 77b0fd4b5718, af_heart all lines .85; spoken 0.35-22.67 s, last word 1.5 s+ before the end)
 SCRIPT: Why do your buttons show words? / On a slow page, it spells out shopping cart. / The words spill over, then flip to icons. / The icon font came late, so you saw its names. / Load the font with display block. / Now the names stay hidden, and the icons land clean. / Say block, and your buttons stop spelling.
 
+PREFLIGHT-ALL: PASS 36b86e31 (showreel-91-iconwords, local draft-local preflight-all with the real voice pack)
 LOCAL DRAFT: PASS 36b86e31 voice 77b0fd4b5718 (showreel-91-iconwords; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:34Z, 303 s)
 UI CLEAN: PASS (showreel-91-iconwords; 2026-12-22T20:30Z)
 SCRIPT CLEAR: PASS (showreel-91-iconwords; 2026-12-22T20:30Z)
