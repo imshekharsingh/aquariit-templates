@@ -3578,7 +3578,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 86 (storyboard v2): the recipe page owns the spot; the finger, the scroll rail, the # and the code act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, inq = function(k){ return k * k; };
-  var TEXT = "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open where you are. Links go places. Buttons do things.";
+  var TEXT = "You scroll down, tap Show all steps, and you're back at the top. Scroll down. Tap, same jump. It's a link to hash, and hash means top of the page. Make it, a real button. Type, button. Now the steps open, where you are. Links go places. Buttons do things.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
@@ -3616,7 +3616,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.tap3 = Math.max(A.pen + .9, at('now', 1, S[4]) + .1); A.open = Math.max(A.tap3 + .3, at('open', 1, A.tap3 + .6)); A.where = at('where', 1, A.open + .4);
     A.end = S[5]; A.send = A.end + .4;
     // after the open the page keeps working (client 22 Dec: no still stretch): you tick step 4 and 5 where you are, the old link flies off "places", the button does its thing
-    A.k4 = A.open + 1.1; A.k5 = A.k4 + .6; A.ghost = A.end + .02; A.bt = at('buttons', 1, A.end + 1.6); A.m1 = A.bt + .35; A.m2 = A.bt + .7;
+    A.k4 = A.open + 1.1; A.k5 = A.k4 + .6; A.ghost = A.end + .02; A.bt = at('buttons', 1, A.end + 1.6); A.m1 = A.bt + .35; A.m2 = A.bt + .7; A.k6 = A.bt + 1.15;
     DUR = Math.max(21, at('things', 1, A.end + 1.7) + .5 + 1.4); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     // ---- the page's scroll, one list of keys (pure function of t) ----
     SK = [[-.3, SD], [A.land0, -9, inq], [A.land0 + .3, 0, out]];
@@ -3662,7 +3662,7 @@ if (typeof PL !== 'undefined') PL.install();
     C(A.d2[0] + .05, 'swish', .03, -1); C(A.tap2, 'tick', .04, 1); C(A.f2 + .05, 'whoosh', .055, 2); C(Math.max(A.f2 + .44, A.jump + .4), 'thud', .055, 0);
     C(A.push + .05, 'swell', .035, 0); C(A.pill + .05, 'pop', .025, 1); C(A.climb + .05, 'rewind', .05, 2); C(A.pin + .02, 'snap', .05, 2);
     C(A.code + .05, 'thud', .04, -1); C(A.fix + .02, 'shimmer', .06, 1); C(A.pen + .05, 'tick', .035, 2);
-    C(A.tap3 + .02, 'tick', .04, 0); C(A.open + .05, 'swish', .045, 1); C(A.open + .32, 'tick', .03, 2); C(A.open + .62, 'tick', .03, 3); C(A.end + .1, 'resolve', .07, 3); C(A.k4 + .02, 'pop', .04, 2); C(A.k5 + .02, 'pop', .04, 3); C(A.ghost + .05, 'whoosh', .045, 3); C(A.bt + .02, 'tick', .045, 1);
+    C(A.tap3 + .02, 'tick', .04, 0); C(A.open + .05, 'swish', .045, 1); C(A.open + .32, 'tick', .03, 2); C(A.open + .62, 'tick', .03, 3); C(A.end + .1, 'resolve', .07, 3); C(A.k4 + .02, 'pop', .04, 2); C(A.k5 + .02, 'pop', .04, 3); C(A.ghost + .05, 'whoosh', .045, 3); C(A.bt + .02, 'tick', .045, 1); C(A.k6 + .02, 'pop', .04, 4);
     ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'more', 'dot', 'tr0', 'tr1', 'tr2', 'tapr', 'hp', 'hash', 'code', 'pool', 'fx', 'ov', 'thumb', 'rest', 'tail', 'pin', 'fml', 'send', 'photo', 'ghost', 'here'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll, the # and the fix act on the page'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'tapped' }], { dur: DUR, endCard: 1.4, draw: false });
@@ -3745,7 +3745,7 @@ if (typeof PL !== 'undefined') PL.install();
     var hf = io(P(t, A.where, A.where + .45)); $('h2a').style.transform = 'scaleY(' + (1 - Math.min(1, hf * 2)).toFixed(3) + ')'; $('h2a').style.opacity = (1 - Math.min(1, hf * 2)).toFixed(3);   // the fixed title says the fix: "Back to the top." turns into "Now it stays put."
     var hb = Math.max(0, hf * 2 - 1); $('h2b').style.visibility = hb > .01 ? 'visible' : 'hidden'; $('h2b').style.transform = 'scaleY(' + hb.toFixed(3) + ')'; $('h2b').style.opacity = hb.toFixed(3);
     // you keep cooking where you are: step 4 then 5 tick done (disc fills mint, the line dims and strikes), each on its own finger tap
-    [].forEach.call(document.querySelectorAll('.stp i'), function(d, i){ var tk = i === 3 ? A.k4 : i === 4 ? A.k5 : null, k = tk == null ? 0 : out(P(t, tk, tk + .3)), b = tk == null ? 0 : pop(t, tk, .35);
+    [].forEach.call(document.querySelectorAll('.stp i'), function(d, i){ var tk = i === 3 ? A.k4 : i === 4 ? A.k5 : i === 5 ? A.k6 : null, k = tk == null ? 0 : out(P(t, tk, tk + .3)), b = tk == null ? 0 : pop(t, tk, .35);
       d.style.background = k > .01 ? 'rgb(' + Math.round(mix(76, 95, k)) + ',' + Math.round(mix(70, 211, k)) + ',' + Math.round(mix(140, 160, k)) + ')' : ''; d.style.color = k > .5 ? '#0b2a20' : ''; d.style.transform = (k > .01 || b > .01) ? 'scale(' + (1 + .18 * b).toFixed(3) + ')' : '';
       var sp = d.parentNode.querySelector('span'); if (sp) { sp.style.color = k > .01 ? 'rgb(' + Math.round(mix(244, 150, k)) + ',' + Math.round(mix(242, 150, k)) + ',' + Math.round(mix(238, 168, k)) + ')' : ''; sp.style.textDecoration = ''; }
       if (tk != null) { if (!d.__n) { d.__n = d.textContent; } var want = k > .5 ? 'tick' : 'num'; if (d.__s !== want) { d.__s = want; d.innerHTML = want === 'tick' ? '<svg viewBox="0 0 32 32" width="32" height="32" style="position:absolute;left:0;top:0"><path d="M9 16.5 L14 21 L23 11" fill="none" stroke="#0b2a20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : d.__n; } } });
