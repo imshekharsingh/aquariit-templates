@@ -41,10 +41,10 @@
     },
     {
       "day": "2026-12-23",
-      "reel": "showreel-88-accordion",
+      "reel": "showreel-89-readjump",
       "kind": "experiment",
-      "first_line": "Your FAQ answers pile up and the page keeps growing? 📚",
-      "why": "Experiment 4: topic type (a feature you didn't know, not a fault)"
+      "first_line": "Text jumps while you're reading? 📰",
+      "why": "Replaces 88-accordion (client 22 Dec 22:01 IST): back to a November winner family (layout jumps, a fault you felt); 88-accordion stays hidden as a spare"
     }
   ],
   "history": [
