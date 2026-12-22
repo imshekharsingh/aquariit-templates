@@ -1,0 +1,150 @@
+{
+ "reel": "showreel-88-pinchzoom",
+ "ch": "web",
+ "tag": "run51045235539",
+ "kind": "video",
+ "src": "showreel-88-pinchzoom.mp4",
+ "src_sha": "e281dcce0eebe29ff8cfaa6ea2ae718adca443d561cd068921f67d492e5f3c35",
+ "dur": 20.54,
+ "dir": "/mnt/project-files/fullsize/showreel-88-pinchzoom/run51045235539",
+ "sheet": "review/web/showreel-88-pinchzoom.fullsize-run51045235539.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T11:38:49.066Z",
+ "notes": {
+  "feel": "one restaurant page that fights back: the menu stretches and snaps at 0-6 s, the clamp and the two settings at 8-13 s, the tag drops into the menu at 14 s, zoom to the prices at 15-17 s, and the pinch-out keep frame at 18-20 s reads the whole MAINS list",
+  "clutter": "0 s: the print is caught mid-stretch, so the left column and header band are cropped (this is the pinch); 14 s: the fix token sits over the menu for about 0.4 s; 20 s: the Kulfi row is half under the viewport card. Nothing overlaps text in the held frames",
+  "colour": "ink ground, vermilion only on the block (zoom word, settings, brackets), mint only on the fix (zooms, width=device-width, underline, formula); violet band on the paper menu",
+  "side": "frames 0/20 hold up beside 82-signpad + Ref 49 (BAR HOLDS, craft thread); type is clean K12, the send pill sits under the formula"
+ },
+ "verdict": "send",
+ "from_run": 51045235539,
+ "spend": "~$17-19 of $20",
+ "noted": "2026-12-22T11:39:01.905Z"
+}

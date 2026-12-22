@@ -8,8 +8,9 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - New scene (storyboard-first rule 2), kit shell from the 86 rework head: scripts/explainer/88-pinchzoom.html. Board v1 14/20 -> v2 18/20.
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
-STEP: scene built, UI CLEAN PASS, HERO ACTS 89 % (no voice yet).
-NEXT: voice pack, local draft, critic, BAR, cloud draft, finish render, unhide for Wed 23 Dec 20:00 IST.
+STEP: cloud draft #2 PASS 4da3a149; CRITIC READY + BAR HOLDS (craft thread); HERO ACTS 100 %.
+CURRENT DRAFT: #2 run 51045235539 DRAFT: PASS 4da3a149 (finish render next)
+NEXT: builder: finish render (parts=3, finish=yes), item 13, unhide for Wed 23 Dec 20:00 IST; posted-check ~20:35 Wed.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
@@ -102,3 +103,4 @@ Watched the real-voice local draft 97ab7747 (one frame a second, all 21, plus 2,
 BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-pinchzoom.bar.jpg
 CRITIC: READY (craft thread, 2026-12-22, local draft 97ab7747: HERO ACTS 100 %; D1 34/50 faults fixed)
 BUILDER NOTE after BAR (22 Dec ~17:00 IST): cloud Draft 51041358627 failed only DEAD 18.9-20.5 s (keep frame settled); the keep frame now keeps easing out to the last frame (LOCAL DRAFT PASS 4da3a149, visual change 85 % of steps); nothing else changed since the BAR look. BAR + CRITIC lines copied from claude/bar-review-88-pinchzoom (a903912), whose merge failed.
+PREFLIGHT-ALL: PASS 4da3a149 (showreel-88-pinchzoom, 45 s)
