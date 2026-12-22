@@ -31,10 +31,10 @@ I want to try out products. Can you research and decide". Decision (studio, 20 D
   really mean?"). Data: November reels in this mould 6 of 7 over 1,000 reach (wireless charging 1,443, laptop plugged in 1,422, night mode
   1,483, 5 ATM 1,212, 120 Hz 1,018, AI memory 1,203); news and "uses" reels 54-132. This is also exactly the content gadget brands pay for
   (a verdict on a product people are about to buy). News may supply the product, never the hook. Not tricks or hacks (client 18 Dec).
-- **Cadence**: DAILY from Mon 21 Dec at 20:00 (client 20 Dec 13:00 IST "we start it all from tomorrow"; Tue 22 light reel built Mon 21).
-  Mon / Wed / Fri = full reels (cap $20); Tue / Thu / Sat / Sun = LIGHT verdict reels (cap $8, 12-15 s, one product, one question, one
-  verdict, in-place fix grammar, one variable changed vs the last full reel, so every light reel is an experiment). The Tech 11:00 build task
-  fires daily and every run builds (the Mon 21 run was paused for usage at 10:40 IST and restarted 12:50 IST under section 9).
+- **Cadence (client 22 Dec 21:18 IST: "Tech also goes three a week. Let's go all in on Web")**: THREE a week from Wed 23 Dec, Mon / Wed / Fri
+  at 20:00, each a buyer's-question verdict reel (cap $20). The Tech 11:00 build task runs Sun / Tue / Thu only. Why: Tech has 15 followers
+  after 63 posts and news / how-it-works reels sit at ~110 reach; the spend moves to web (growth audit 22 Dec, project memory
+  growth-audit-22dec.md). Light daily reels are dropped.
 - **Brand path (the goal)**: brands judge engagement rate first (3 %+ on Instagram; under 1 % is rejected), then niche and audience; there is
   no follower minimum, but product seeding (barter) is common for nano creators at 1K-10K followers and tech pays 1.5-2x other niches
   (identitykit.in 2026 India guide). Tech has 15 followers after 60 posts, so the gate now is followers and saves, not outreach.
@@ -42,8 +42,13 @@ I want to try out products. Can you research and decide". Decision (studio, 20 D
   first barter pitches to small D2C electronics brands (5K-100K followers) plus registration on Winkl / Qoruz / Chtrbox (the client's
   account matter); (2) first product in hand -> a "worth it?" reel on that product. Real product footage needs either the brand's press
   assets (permitted in a collab) or a few phone clips the client takes: asked only when a product actually arrives.
-- **Judge**: Wed 30 Dec: Tech median reach of the week's 7 reels vs 115 now, follower gain, saves per 1,000. If light reels do as well as
-  full ones, more days go light; if Tech stays at ~120, back to 3 a week and move the spend to web.
+- **Judge**: Wed 30 Dec: Tech median reach of the week's 3 reels vs 115 now, follower gain, saves per 1,000. If Tech stays at ~120 with
+  buyer questions only, the studio proposes pausing it and moving the spend to web.
+
+## 3b. Turns Out: three a week from Wed 23 Dec (client 22 Dec 21:18 IST)
+Wed / Fri / Sun at 20:00; the Turns Out 11:00 build task runs Tue / Thu / Sat only. Why: ~1,050 reach a reel but 12 followers and 0 shares a
+week, so daily posts build nothing toward collabs; the spend moves to web. The phenomenon test (judge Tue 29 Dec) still gets its reels:
+hydroplane Tue 22, mirror-closer Wed 23, Fri 25, Sun 27. Back to daily only if shares per 1,000 rise above 0 and followers grow.
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
