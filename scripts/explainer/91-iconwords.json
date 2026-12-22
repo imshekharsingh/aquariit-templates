@@ -1,0 +1,216 @@
+{
+ "name": "showreel-91-iconwords",
+ "seek": "scripts/explainer/91-iconwords.html",
+ "style": "Main web reel Thu 24 Dec. House look web-ink-vermilion: one shop page card on a still camera with two small lean-ins. The page acts on every line: its icon buttons spell out raw icon names that spill over the labels, flip to icons, the page reloads with the font late, font-display: block hides the names, the icons draw in, the cart gets an item and the tabs are tapped.",
+ "dur": 24.5,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "Why do your buttons show words? On a slow page, it spells out shopping cart. The words spill over, then flip to icons. The icon font came late, so you saw its names. Load the font with display block. Now the names stay hidden, and the icons land clean. Say block, and your buttons stop spelling.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   2.7,
+   6.2,
+   9.7,
+   13.4,
+   16.3,
+   20.2
+  ],
+  "speeds": [
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    266,
+    480,
+    712
+   ],
+   "subject": [
+    60,
+    266,
+    480,
+    712
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "spill"
+   },
+   "after": {
+    "say": "clean"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   60,
+   266,
+   480,
+   712
+  ]
+ },
+ "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
+ "keywords": [
+  "icons showing as text",
+  "material symbols not loading",
+  "icon font flash",
+  "font-display block",
+  "google fonts icons",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#ux",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developers.google.com/fonts/docs/material_symbols",
+   "note": "Google Fonts Material Symbols guide (read 23 Dec 2026): ensure the CSS request includes &display=block to prevent a flash of unstyled text; without it the ligature names show as text until the font loads. font-display: block gives the font a short block period (invisible text), then falls back."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 26,
+ "series": {
+  "n": 82
+ },
+ "calm": {
+  "dur": 24.05134090909091,
+  "beats": [
+   [
+    0,
+    9.747284090909089,
+    "the icon buttons spell out their names, spill, then flip to icons"
+   ],
+   [
+    9.747284090909089,
+    14.985749999999998,
+    "the icon font came late"
+   ],
+   [
+    14.985749999999998,
+    24.05134090909091,
+    "font-display block: the names stay hidden, the icons land clean"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.747284090909089
+   ],
+   [
+    9.747284090909089,
+    14.985749999999998
+   ],
+   [
+    14.985749999999998,
+    24.05134090909091,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    7.621852272727272,
+    8.321852272727272,
+    "the names flip to icons"
+   ],
+   [
+    9.747284090909089,
+    10.197284090909088,
+    "the page reloads, the names are back"
+   ],
+   [
+    14.985749999999998,
+    15.435749999999997,
+    "the names go invisible"
+   ],
+   [
+    18.444727272727274,
+    19.044727272727275,
+    "the icons draw in"
+   ]
+  ]
+ }
+}
