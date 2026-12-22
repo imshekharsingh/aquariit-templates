@@ -58,6 +58,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 /* the cause: the href pill out of the link, and the # that climbs the rail */
 #hp{z-index:16;height:36px;padding:0 14px;border-radius:18px;background:#262839;color:#f4f2ee;font:500 18px/36px 'JetBrains Mono','DM Mono',monospace;white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.30),0 10px 22px rgba(2,2,10,.5)}
 #hp em,#c0 em{font-style:normal}
+#ghost{z-index:16;font:600 20px/26px 'Inter',sans-serif;color:#f0603a;white-space:nowrap;visibility:hidden}#ghost i{position:absolute;left:0;top:26px;width:160px;height:2px;border-radius:1px;background:#f0603a}
 #hash{z-index:17;width:34px;height:34px;border-radius:17px;background:#c8401f;color:#fff;font:600 20px/34px 'JetBrains Mono','DM Mono',monospace;text-align:center;box-shadow:0 0 16px rgba(240,96,58,.55)}
 /* the code card: one line, retyped in place */
 #code{z-index:12;left:0;top:440px;width:420px;height:52px;border-radius:18px;background:linear-gradient(180deg,#1f2030,#181924);
@@ -125,7 +126,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <svg id="ov" viewBox="0 0 540 960"><path id="climb" fill="none" stroke="#f0603a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><rect id="lpen" fill="none" stroke="#5fd3a0" stroke-width="2.5" stroke-linecap="round" rx="14" ry="14"/><path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f4f2ee"/><circle id="mk2d" r="3" fill="#f4f2ee"/></svg><div id="ml1" class="a mlab">a real button</div><div id="ml2" class="a mlab">stays put</div>
   <div id="tapr" class="a" data-px="off"></div>
   <div id="tr2" class="a tr" data-px="off"></div><div id="tr1" class="a tr" data-px="off"></div><div id="tr0" class="a tr" data-px="off"></div><div id="dot" class="a td" data-px="off"></div>
-  <div id="hash" class="a">#</div>
+  <div id="hash" class="a">#</div><div id="ghost" class="a" data-px="off">Show all 8 steps<i></i></div>
   </div>
   </div>
   <div id="fml" class="a">Links go places. Buttons <b>do things.</b></div>
@@ -3604,7 +3605,9 @@ if (typeof PL !== 'undefined') PL.install();
     A.fix = Math.max(A.ret + .7, at('button', 1, S[3] + .6)); A.tok = A.fix - .35;
     A.type = Math.max(A.fix + .5, at('type', 1, A.fix + .7)); A.pen = Math.max(A.type + .45, at('button', 2, A.type + .5));
     A.tap3 = Math.max(A.pen + .9, at('now', 1, S[4]) + .1); A.open = Math.max(A.tap3 + .3, at('open', 1, A.tap3 + .6)); A.where = at('where', 1, A.open + .4);
-    A.end = S[5]; A.m1 = A.end + .2; A.m2 = A.end + .55; A.send = A.end + .4;
+    A.end = S[5]; A.send = A.end + .4;
+    // after the open the page keeps working (client 22 Dec: no still stretch): you tick step 4 and 5 where you are, the old link flies off "places", the button does its thing
+    A.k4 = A.where + .45; A.k5 = A.k4 + .75; A.ghost = A.end + .02; A.bt = at('buttons', 1, A.end + 1.6); A.m1 = A.bt + .35; A.m2 = A.bt + .7;
     DUR = Math.max(21, at('things', 1, A.end + 1.7) + .5 + 1.4); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     // ---- the page's scroll, one list of keys (pure function of t) ----
     SK = [[-.3, SD], [A.land0, -9, inq], [A.land0 + .3, 0, out]];
@@ -3650,8 +3653,8 @@ if (typeof PL !== 'undefined') PL.install();
     C(A.d2[0] + .05, 'swish', .03, -1); C(A.tap2, 'tick', .04, 1); C(A.f2 + .05, 'whoosh', .055, 2); C(Math.max(A.f2 + .44, A.jump + .4), 'thud', .055, 0);
     C(A.push + .05, 'swell', .035, 0); C(A.pill + .05, 'pop', .025, 1); C(A.climb + .05, 'rewind', .05, 2); C(A.pin + .02, 'snap', .05, 2);
     C(A.code + .05, 'thud', .04, -1); C(A.fix + .02, 'shimmer', .06, 1); C(A.pen + .05, 'tick', .035, 2);
-    C(A.tap3 + .02, 'tick', .04, 0); C(A.open + .05, 'swish', .045, 1); C(A.end + .1, 'resolve', .07, 3);
-    ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'more', 'dot', 'tr0', 'tr1', 'tr2', 'tapr', 'hp', 'hash', 'code', 'pool', 'fx', 'ov', 'thumb', 'rest', 'tail', 'pin', 'fml', 'send', 'photo'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll, the # and the fix act on the page'); });
+    C(A.tap3 + .02, 'tick', .04, 0); C(A.open + .05, 'swish', .045, 1); C(A.end + .1, 'resolve', .07, 3); C(A.k4 + .02, 'pop', .04, 2); C(A.k5 + .02, 'pop', .04, 3); C(A.ghost + .05, 'whoosh', .045, 3); C(A.bt + .02, 'tick', .045, 1);
+    ['stack', 'cam', 'world', 'hook', 'card', 'inner', 'more', 'dot', 'tr0', 'tr1', 'tr2', 'tapr', 'hp', 'hash', 'code', 'pool', 'fx', 'ov', 'thumb', 'rest', 'tail', 'pin', 'fml', 'send', 'photo', 'ghost'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one page world: the finger, the scroll, the # and the fix act on the page'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'tapped' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
@@ -3686,7 +3689,11 @@ if (typeof PL !== 'undefined') PL.install();
     if (t > A.d3 - .1 && t < A.d3 + .8) { var k4 = io(P(t, A.d3, A.d3 + .65)); return { x: 300, y: mix(590, 470, k4), on: P(t, A.d3 - .1, A.d3 + .05) * (1 - P(t, A.d3 + .65, A.d3 + .8)), mv: t > A.d3 && t < A.d3 + .65 }; }
     if (t > A.d4 - .1 && t < A.d4 + .75) { var k5 = io(P(t, A.d4, A.d4 + .6)); return { x: 300, y: mix(590, 470, k5), on: P(t, A.d4 - .1, A.d4 + .05) * (1 - P(t, A.d4 + .6, A.d4 + .75)), mv: t > A.d4 && t < A.d4 + .6 }; }
     if (t > A.tap3 - .5 && t < A.tap3 + .55) { var k6 = out(P(t, A.tap3 - .5, A.tap3 - .05)); return { x: mix(340, L.x + 60, k6), y: mix(600, L.y, k6), on: P(t, A.tap3 - .5, A.tap3 - .35) * (1 - P(t, A.tap3 + .3, A.tap3 + .55)), mv: t < A.tap3 }; }
-    var HV = [[A.f1 + .75, A.d2[0] - .12], [A.f2 + .75, A.d3 - .1], [A.d3 + .8, A.climb - .1], [A.up + .9, A.d4 - .1], [A.fix + .3, A.tap3 - .5]];   // motion floor: between moves the finger waits over the page in small loops (82 grammar), never parked
+    if (t > A.tap3 + .55 - .001 && t < A.k5 + .55) { var q4 = pw(32, 556, s), q5 = pw(32, 608, s), a0 = { x: L.x + 60, y: L.y + 30 };
+      var g = t < A.k4 ? { x: mix(a0.x, q4.x + 8, io(P(t, A.tap3 + .55, A.k4 - .05))), y: mix(a0.y, q4.y, io(P(t, A.tap3 + .55, A.k4 - .05))) } : { x: mix(q4.x + 8, q5.x + 8, io(P(t, A.k4 + .2, A.k5 - .05))), y: mix(q4.y, q5.y, io(P(t, A.k4 + .2, A.k5 - .05))) };
+      return { x: g.x, y: g.y, on: P(t, A.tap3 + .55, A.tap3 + .7) * (1 - P(t, A.k5 + .3, A.k5 + .55)), mv: true }; }
+    if (t > A.bt - .5 && t < A.bt + .6) { var k7 = out(P(t, A.bt - .5, A.bt - .05)); return { x: mix(380, L.x + 150, k7), y: mix(640, L.y, k7), on: P(t, A.bt - .5, A.bt - .35) * (1 - P(t, A.bt + .3, A.bt + .6)), mv: t < A.bt }; }
+    var HV = [[A.f1 + .75, A.d2[0] - .12], [A.f2 + .75, A.d3 - .1], [A.d3 + .8, A.climb - .1], [A.up + .9, A.d4 - .1], [A.fix + .3, A.tap3 - .5], [A.k5 + .55, A.bt - .5]];   // motion floor: between moves the finger waits over the page in small loops (82 grammar), never parked
     for (var h = 0; h < HV.length; h++){ var w0 = HV[h][0], w1 = HV[h][1]; if (w1 - w0 > .3 && t > w0 && t < w1) { var w = 2 * Math.PI * (t - w0) / 1.15, ek = io(P(t, w1 - .35, w1));
       return { x: mix(335 + 26 * Math.sin(w), 340, ek), y: mix(585 + 14 * Math.sin(2 * w) - 18 * Math.cos(w), 600, ek), on: P(t, w0, w0 + .2), mv: true }; } }
     return null; }
@@ -3715,16 +3722,22 @@ if (typeof PL !== 'undefined') PL.install();
     var uk = io(P(t, A.fix, A.fix + .4)); $('moreU').style.width = (160 * (1 - uk)).toFixed(1) + 'px'; $('moreU').style.opacity = uk >= 1 ? 0 : 1;
     $('more').style.top = (472 - 4 * uk).toFixed(1) + 'px'; $('more').style.height = (52 + 8 * uk).toFixed(1) + 'px'; $('moreT').style.top = (4 * uk).toFixed(1) + 'px'; $('moreK').style.top = (16 + 4 * uk).toFixed(1) + 'px';
     $('moreK').querySelector('path').setAttribute('stroke', uk > .5 ? '#10111d' : '#5fd3a0');
-    var tp = Math.max(pop(t, A.tap1, .22), pop(t, A.tap2, .22), pop(t, A.tap3, .22)); $('more').style.transform = 'scale(' + (1 - .03 * tp).toFixed(3) + ')';
+    var tp = Math.max(pop(t, A.tap1, .22), pop(t, A.tap2, .22), pop(t, A.tap3, .22), 1.6 * pop(t, A.bt, .3)); $('more').style.transform = 'scale(' + (1 - .03 * tp).toFixed(3) + ')';
     var ck = out(P(t, A.pen + .3, A.pen + .65)); $('moreK').style.opacity = ck.toFixed(3); $('moreK').style.transform = 'translateY(' + (-4 * (1 - ck) + 2 * pop(t, A.open, .5)).toFixed(1) + 'px) rotate(' + (180 * openAt(t)).toFixed(1) + 'deg)';
     var gl = Math.max(pop(t, A.tap1 - .5, .5), pop(t, A.tap2 - .4, .4)) * (1 - uk); $('moreT').style.textShadow = gl > .01 ? '0 0 ' + (12 * gl).toFixed(1) + 'px rgba(' + VERR + ',' + (.7 * gl).toFixed(3) + ')' : '';
-    var rp = P(t, A.tap3, A.tap3 + .55); $('more').style.boxShadow = (uk > 0 ? '0 ' + (10 * uk).toFixed(1) + 'px ' + (22 * uk).toFixed(1) + 'px rgba(0,0,0,' + (.5 * uk).toFixed(3) + '),0 0 ' + (26 * uk).toFixed(1) + 'px rgba(' + MINTR + ',' + (.22 * uk).toFixed(3) + ')' : '') + (rp > 0 && rp < 1 ? (uk > 0 ? ',' : '') + '0 0 0 ' + (2 + 22 * out(rp)).toFixed(1) + 'px rgba(' + MINTR + ',' + (.35 * (1 - rp)).toFixed(3) + ')' : '');
+    var rp = t > A.bt ? P(t, A.bt, A.bt + .55) : P(t, A.tap3, A.tap3 + .55); $('more').style.boxShadow = (uk > 0 ? '0 ' + (10 * uk).toFixed(1) + 'px ' + (22 * uk).toFixed(1) + 'px rgba(0,0,0,' + (.5 * uk).toFixed(3) + '),0 0 ' + (26 * uk).toFixed(1) + 'px rgba(' + MINTR + ',' + (.22 * uk).toFixed(3) + ')' : '') + (rp > 0 && rp < 1 ? (uk > 0 ? ',' : '') + '0 0 0 ' + (2 + 22 * out(rp)).toFixed(1) + 'px rgba(' + MINTR + ',' + (.35 * (1 - rp)).toFixed(3) + ')' : '');
     // the steps open IN PLACE below the button (one riffle), the notes below move down with them
     var ok = openAt(t); $('rest').style.height = (260 * ok).toFixed(1) + 'px'; $('tail').style.top = (548 + 260 * ok).toFixed(1) + 'px';
     [].forEach.call(document.querySelectorAll('.r4'), function(r, i){ var k = out(P(t, A.open, A.open + .55)); r.style.transform = 'translateY(' + (-170 * (1 - k)).toFixed(1) + 'px)'; });   // the steps slide out from under the button as one sheet
-    // the steps you can follow now: from "where you are" a soft mint wave runs down the step numbers, 0.28 s apart, and comes round again (keep frame life)
-    [].forEach.call(document.querySelectorAll('.stp i'), function(d, i){ var k = 0; if (i < 6 && t > A.where) { var cyc = 6 * .28, u = (t - A.where - .28 * i) % cyc; if (t - A.where - .28 * i > 0) k = u < .5 ? Math.sin(Math.PI * u / .5) : 0; }
-      d.style.background = k > .01 ? 'rgb(' + Math.round(mix(76, 95, k)) + ',' + Math.round(mix(70, 211, k)) + ',' + Math.round(mix(140, 160, k)) + ')' : ''; d.style.color = k > .5 ? '#0b2a20' : ''; d.style.transform = k > .01 ? 'scale(' + (1 + .12 * k).toFixed(3) + ')' : ''; });
+    // you keep cooking where you are: step 4 then 5 tick done (disc fills mint, the line dims and strikes), each on its own finger tap
+    [].forEach.call(document.querySelectorAll('.stp i'), function(d, i){ var tk = i === 3 ? A.k4 : i === 4 ? A.k5 : null, k = tk == null ? 0 : out(P(t, tk, tk + .3)), b = tk == null ? 0 : pop(t, tk, .35);
+      d.style.background = k > .01 ? 'rgb(' + Math.round(mix(76, 95, k)) + ',' + Math.round(mix(70, 211, k)) + ',' + Math.round(mix(140, 160, k)) + ')' : ''; d.style.color = k > .5 ? '#0b2a20' : ''; d.style.transform = (k > .01 || b > .01) ? 'scale(' + (1 + .18 * b).toFixed(3) + ')' : '';
+      var sp = d.parentNode.querySelector('span'); if (sp) { sp.style.opacity = (1 - .45 * k).toFixed(3); sp.style.textDecoration = k > .5 ? 'line-through' : ''; sp.style.textDecorationColor = 'rgba(244,242,238,.6)'; } });
+    // "Links go places": a vermilion ghost of the old link peels off the button and flies up and away (the jump it used to make); the button stays
+    var gk = P(t, A.ghost - .15, A.ghost + .85), gh = $('ghost');
+    if (gk > 0 && gk < 1) { var G0 = pw(16 + 20, 472 + 17, s), ge = inq(gk), gx = G0.x + 185 * out(P(gk, 0, .6)), gy = mix(G0.y - 14, CY + 60, io(P(gk, .15, 1)));   // right first (clear of the step text), then up and away past the address bar
+      gh.style.visibility = 'visible'; gh.style.opacity = (P(gk, .2, .34) * (1 - P(gk, .6, 1))).toFixed(3); gh.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + (gy - 13).toFixed(1) + 'px) rotate(' + (-6 * ge).toFixed(1) + 'deg) scale(' + (1 - .15 * ge).toFixed(3) + ')';
+      gh.style.filter = 'blur(' + (1.2 * ge).toFixed(2) + 'px)'; } else gh.style.visibility = 'hidden';
     // the # pin on the photo: lands with the page, leaves on "type"
     var pk = out(P(t, A.pin - .1, A.pin + .2)) * (1 - io(P(t, A.type, A.type + .3))); $('pin').style.opacity = pk.toFixed(3); $('pin').style.transform = 'scale(' + (.6 + .4 * pk + .12 * pop(t, A.pin + .1, .3)).toFixed(3) + ')';
     $('pin').style.visibility = pk > .01 ? 'visible' : 'hidden';
@@ -3767,7 +3780,7 @@ if (typeof PL !== 'undefined') PL.install();
       [0, 1, 2].forEach(function(i){ var g = fingerAt(t - .05 * (i + 1), scrollAt(Math.max(0, t - .05 * (i + 1)))), e = $('tr' + i), on = f.mv && g;
         e.style.visibility = on ? 'visible' : 'hidden'; if (on) { e.style.opacity = ((.45 - .12 * i) * f.on).toFixed(3); e.style.transform = 'translate(' + (g.x - 7).toFixed(1) + 'px,' + (g.y - 7).toFixed(1) + 'px)'; } }); }
     else { dt.style.visibility = 'hidden'; [0, 1, 2].forEach(function(i){ $('tr' + i).style.visibility = 'hidden'; }); }
-    var rings = [[-.25, pw(LX + 40, LY, SD)], [A.tap1, pw(LX + 40, LY, SD)], [A.tap2, pw(LX + 40, LY, SD)], [A.tap3, pw(LX + 100, LY, SD)]], rr = null;
+    var rings = [[-.25, pw(LX + 40, LY, SD)], [A.tap1, pw(LX + 40, LY, SD)], [A.tap2, pw(LX + 40, LY, SD)], [A.tap3, pw(LX + 100, LY, SD)], [A.bt, pw(LX + 210, LY, SD)]], rr = null;
     rings.forEach(function(r){ var k = P(t, r[0], r[0] + .6); if (k > 0 && k < 1) rr = [k, r[1]]; });
     if (rr) { var rk = out(rr[0]), rs = 18 + 26 * rk; $('tapr').style.visibility = 'visible'; $('tapr').style.opacity = (.85 * (1 - rr[0])).toFixed(3);
       $('tapr').style.transform = 'translate(' + (rr[1].x - 30).toFixed(1) + 'px,' + (rr[1].y - 30).toFixed(1) + 'px) scale(' + (rs / 30).toFixed(3) + ')'; } else $('tapr').style.visibility = 'hidden';
