@@ -3532,7 +3532,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 89 (web trial, 23 Dec): the article owns the spot and acts on every line; the banner, your eyes and the code act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
-  var TEXT = "Text jumps while you read? A banner loads late above it, and every line jumps down. And you lose your place again. The page never saved room for it. Give the banner's box a min height. Now the room waits, the banner drops in, and your line stays put. Save the room, and the text stays still.";
+  var TEXT = "Text jumps while you read? A banner loads late above it, and every line jumps. And you lose your place, all over again. The page never saved room for it. Give the banner's box a min height. Now the banner drops in, and your line stays put. Save the room, and the text stays still.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
@@ -3548,7 +3548,7 @@ if (typeof PL !== 'undefined') PL.install();
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK); PB.install(); PL.install();
     PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER });
     // ---- beats, each on a voice word ----
-    A.j1 = -.2;                                                      // frame 0: the banner is mid-load, the text mid-shove
+    A.j1 = -.3;                                                      // frame 0: the banner is mid-load, the text mid-shove
     A.h1 = 1.05;                                                     // your eyes find the line again
     A.j2 = 1.85;                                                     // before line 2: the banner's picture arrives, it grows, the text drops again
     A.h2 = A.j2 + .9;
@@ -3573,7 +3573,7 @@ if (typeof PL !== 'undefined') PL.install();
     [A.k1, A.k2, A.k3, A.k4].forEach(function(k, i){ if (k < DUR - .6) BN.push([k, [1, 2, 0, 1][i], BH[[1, 2, 0, 1][i]]]); });
     JU = [A.j1, A.j2, A.j3, A.j4];
     // ---- what you read: [time, line]; your eyes stay put when the text jumps and hunt for the line after ----
-    RD = [[-9, 1], [A.h2 + .5, 2], [A.h2 + 1.4, 3], [A.h3 + .55, 4], [A.now, 1], [A.now + .9, 2], [A.put, 3], [A.k1 + .6, 4], [A.k2 + .6, 5], [A.k3 + .6, 6]].filter(function(r){ return r[0] < DUR - .5; });
+    RD = [[-9, 1], [A.h2 + .5, 2], [A.h2 + 1.4, 3], [A.h3 + .55, 4], [A.now, 1], [A.now + .9, 2], [A.put, 3], [A.k1 + .6, 4], [A.k2 + .6, 5]].filter(function(r){ return r[0] < DUR - .5; });
     A.hunts = [[A.j1, A.h1], [A.j2, A.h2], [A.j3, A.h3], [A.j4, A.back]];
     window.COVER = 2.2;
     // ---- light and score: tense, LIFT at the turn, resolve on the kept room ----
@@ -3637,8 +3637,9 @@ if (typeof PL !== 'undefined') PL.install();
     var fixed = t >= A.nm, h = slotH(t), fk = P(t, A.nm, A.nm + .6);
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .04 * fk).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     // the camera: still; one small lean-in toward the slot at the turn, back as the room opens
-    var V0 = [1.0, 270, 480, 270, 480], VP = [1.04, 270, 330, 270, 340], kp = io(P(t, A.back, A.back + .8)) * (1 - io(P(t, A.nm + .2, A.nm + .9)));
-    var cv = V0.map(function(v, j){ return mix(v, VP[j], kp); });
+    var V0 = [1.0, 270, 480, 270, 480], VP = [1.06, 270, 330, 270, 339], VD = [1.05, 270, 400, 270, 410];   // both keep the card clear of the title and the captions
+    var kp = io(P(t, A.back, A.back + .8)) * (1 - io(P(t, A.nm + .2, A.nm + .9))), kd = io(P(t, A.drop - .4, A.drop + .4)) * (1 - io(P(t, A.end - .2, A.end + .5)));
+    var cv = V0.map(function(v, j){ return mix(mix(v, VP[j], kp), VD[j], kd); });   // a lean-in on the empty slot at the turn, a second on the drop (VARIETY)
     $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = .8 * Math.sin(t * .7), dy = .8 * Math.sin(t * .9);
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
@@ -3649,11 +3650,12 @@ if (typeof PL !== 'undefined') PL.install();
     ['b0', 'b1', 'b2'].forEach(function(id, i){ var e = $(id), on = b && b.i === i, pv = b && b.prev && b.prev[1] === i && t < b.t0 + .12 && b.prev[1] !== b.i;
       if (!on && !pv) { e.style.visibility = 'hidden'; return; }
       e.style.visibility = 'visible';
-      if (!fixed || t < A.drop) { e.style.height = (on ? Math.max(0, Math.min(h, BH[i])) : h).toFixed(1) + 'px'; e.style.opacity = on ? (Math.min(1, h / 30) * (b.prev && b.prev[1] >= 0 && b.prev[1] !== i ? P(t, b.t0 + .1, b.t0 + .3) : 1)).toFixed(3) : (1 - P(t, b.t0, b.t0 + .1)).toFixed(3); e.style.transform = 'none'; }
-      else { var dk = on ? out(P(t, b.t0, b.t0 + .45)) : 0, top = (120 - BH[i]) / 2;   // drops in from above, settles centred in the kept room
-        e.style.height = BH[i] + 'px';
-        e.style.opacity = on ? (dk * P(t, b.t0 + .1, b.t0 + .25)).toFixed(3) : (1 - P(t, b.t0, b.t0 + .1)).toFixed(3);
-        e.style.transform = 'translateY(' + (on ? top - 26 * (1 - dk) + 4 * pop(t, b.t0 + .35, .3) : top).toFixed(1) + 'px) scale(' + (on ? .96 + .04 * dk : 1).toFixed(3) + ')'; }
+      if (!fixed || t < A.drop) { e.style.height = (on ? Math.max(0, Math.min(h, BH[i])) : h).toFixed(1) + 'px'; e.style.opacity = on ? (Math.min(1, h / 30) * (b.prev && b.prev[1] >= 0 && b.prev[1] !== i ? P(t, b.t0 + .1, b.t0 + .3) : 1)).toFixed(3) : (1 - P(t, b.t0, b.t0 + .1)).toFixed(3); e.style.transform = 'none'; e.style.clipPath = 'none'; }
+      else { var dk = on ? out(P(t, b.t0, b.t0 + .45)) : 0;   // fills the kept room exactly: it unrolls from the top edge, nothing under it moves (EDGE STACK: one edge per object)
+        e.style.height = '120px'; e.style.transform = 'none';
+        e.style.opacity = on ? Math.min(1, 1.6 * dk * P(t, b.t0 + .1, b.t0 + .25)).toFixed(3) : (1 - P(t, b.t0, b.t0 + .1)).toFixed(3);
+        e.style.clipPath = on && dk < 1 ? 'inset(0 0 ' + (100 * (1 - dk)).toFixed(1) + '% 0 round 16px)' : 'none'; }
+      var pic = e.querySelector('.pic'); if (pic) pic.style.opacity = (!fixed || t < A.drop ? P(on ? Math.min(h, BH[i]) : h, 72, 92) : 1).toFixed(3);   // the picture arrives with the banner's full height, never peeking over its top
       e.querySelector('.bt').style.transform = 'translateY(' + (-6 * (1 - Math.min(1, (on ? P(t, b.t0, b.t0 + .4) : 1)))).toFixed(1) + 'px)'; });
     // the kept-room outline: a vermilion 0 px line at the turn, a ghost of the banner on "room", then mint, opening to 120 on "height"
     var oo = P(t, A.back + .35, A.back + .7) * (t < A.end + .4 ? 1 : 1 - P(t, A.end + .4, A.end + .9)), gh = pop(t, A.ghost, .7);
@@ -3685,6 +3687,7 @@ if (typeof PL !== 'undefined') PL.install();
     // the keep frame: the formula holds where the captions were, the send line under it
     var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
     var sp = out(P(t, A.end + .4, A.end + .75)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
+    $('art').style.boxShadow = 'none';   // the article is page text, not a card: no rim box round it (full-size look 22 Dec)
     draw(t, dx, dy);
   }
   // ===================== the light layer (canvas, 2x): soft speed lines down the article while it jumps =====================

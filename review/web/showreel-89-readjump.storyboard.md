@@ -19,13 +19,13 @@ rewraps; this one = a late BANNER (ad/promo slot) shoves the TEXT you are READIN
   So an empty slot with min-height: 120px is 120 px tall before its banner arrives; a banner up to 120 px tall drops in without moving the text.
 - DO NOT SAY: that it stops every layout shift (a taller banner still grows the box; the caption says "keep the room"); that browsers fix it by themselves.
 
-## Script (7 lines, 57 words; real timing from the voice pack)
+## Script (7 lines, 55 words; real timing from the voice pack)
 1. "Text jumps while you read?" (5) hook in their words, mirrors the fixed title
-2. "A banner loads late above it, and every line jumps down." (11)
-3. "And you lose your place again." (6)
+2. "A banner loads late above it, and every line jumps." (10)
+3. "And you lose your place, all over again." (8)
 4. "The page never saved room for it." (7)  the turn
 5. "Give the banner's box a min height." (7)
-6. "Now the room waits, the banner drops in, and your line stays put." (13)
+6. "Now the banner drops in, and your line stays put." (10)
 7. "Save the room, and the text stays still." (8) formula
 Send line (pill, keep frame): "Send this to whoever runs your blog."
 

@@ -2,7 +2,7 @@
  "name": "showreel-89-readjump",
  "seek": "scripts/explainer/89-readjump.html",
  "style": "Web trial (replaces the 88 FAQ trial). House look web-ink-vermilion: one article page card on a still camera with one lean-in at the turn. The article acts on every line: a late banner shoves it down and up four times while your reading mark loses the line, the page reloads with a 0 px slot, min-height opens the room, the banner drops in and you keep reading while banners swap inside their room.",
- "dur": 24,
+ "dur": 24.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,42 +11,42 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "Text jumps while you read? A banner loads late above it, and every line jumps down. And you lose your place again. The page never saved room for it. Give the banner's box a min height. Now the room waits, the banner drops in, and your line stays put. Save the room, and the text stays still.",
+  "text": "Text jumps while you read? A banner loads late above it, and every line jumps. And you lose your place, all over again. The page never saved room for it. Give the banner's box a min height. Now the banner drops in, and your line stays put. Save the room, and the text stays still.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
    2.5,
-   6.5,
-   8.8,
-   11.2,
-   14,
-   18.4
+   6.4,
+   9.4,
+   11.9,
+   14.6,
+   19
   ],
   "speeds": [
    0.85,
-   0.88,
    0.85,
    0.85,
    0.85,
-   0.88,
+   0.85,
+   0.85,
    0.85
   ]
  },
  "qa": {
   "focus": {
    "demo": [
-    80,
-    316,
-    460,
-    646
+    56,
+    262,
+    484,
+    652
    ],
    "subject": [
-    80,
-    316,
-    460,
-    646
+    56,
+    262,
+    484,
+    652
    ],
    "from": 0.3,
    "to": 2.9
@@ -115,10 +115,10 @@
    "look": "web-ink-vermilion"
   },
   "subject": [
-   80,
-   316,
-   460,
-   646
+   56,
+   262,
+   484,
+   652
   ]
  },
  "caption": "Text jumps while you're reading? 📰 A banner loads late above it and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no room for it. When it arrives (or swaps for a taller one), everything under it moves, and you lose your line.\n\nKeep the room before it loads:\n.banner { min-height: 120px; }\n\nThe box holds its height while it's empty, the banner drops into it, and the text stays still. (This kind of jump is what browsers measure as layout shift, CLS.)\n\nSave the room. The text stays still.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
@@ -154,58 +154,58 @@
  },
  "max_len": 25,
  "calm": {
-  "dur": 22.35622727272727,
+  "dur": 22.91134090909091,
   "beats": [
    [
     0,
-    8.99728409090909,
+    9.59728409090909,
     "a late banner keeps shoving the text you are reading"
    ],
    [
-    8.99728409090909,
-    12.441852272727273,
+    9.59728409090909,
+    13.141852272727272,
     "the page never kept room for it"
    ],
    [
-    12.441852272727273,
-    22.35622727272727,
+    13.141852272727272,
+    22.91134090909091,
     "min-height keeps the room: the banner drops in, the text stays"
    ]
   ],
   "steps": [
    [
     0,
-    8.99728409090909
+    9.59728409090909
    ],
    [
-    8.99728409090909,
-    12.441852272727273
+    9.59728409090909,
+    13.141852272727272
    ],
    [
-    12.441852272727273,
-    22.35622727272727,
+    13.141852272727272,
+    22.91134090909091,
     "loop"
    ]
   ],
   "moves": [
    [
-    6.743386363636364,
-    7.193386363636364,
+    6.643386363636364,
+    7.093386363636364,
     "the banner swaps, the text jumps"
    ],
    [
-    8.99728409090909,
-    9.44728409090909,
+    9.59728409090909,
+    10.04728409090909,
     "the page reloads with no room kept"
    ],
    [
-    12.441852272727273,
-    12.891852272727272,
+    13.141852272727272,
+    13.591852272727271,
     "the slot opens to 120 px"
    ],
    [
-    15.643545454545455,
-    16.143545454545453,
+    15.176772727272727,
+    15.676772727272727,
     "the banner drops into its room"
    ]
   ]
