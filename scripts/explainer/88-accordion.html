@@ -3652,8 +3652,9 @@ if (typeof PL !== 'undefined') PL.install();
     $('inner').style.transform = 'translateY(' + (-s).toFixed(2) + 'px)'; $('inner').style.clipPath = 'inset(' + Math.max(0, s).toFixed(2) + 'px 0 0 0)';
     $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.2) % 1)).toFixed(1) + '% 0';
     // the rows: each answer opens under its question and pushes the rows below; the chevron turns; the tag lands on "name"
+    $('faq').style.top = '44px'; $('faq').style.height = (T.H - 44).toFixed(1) + 'px';   // the hero mark is the list itself (HERO-WIDE)
     for (var i = 0; i < N; i++){ var r = $('r' + i), k = T[i].k, ans = r.querySelector('.ans'), tg = r.querySelector('.tag');
-      r.style.top = T[i].y.toFixed(1) + 'px'; r.style.height = (RH + AH * k).toFixed(1) + 'px';
+      r.style.top = (T[i].y - 44).toFixed(1) + 'px'; r.style.height = (RH + AH * k).toFixed(1) + 'px';
       ans.style.height = (AH * k).toFixed(1) + 'px'; ans.style.opacity = Math.min(1, k * 1.6).toFixed(3); ans.firstChild.style.transform = ans.lastChild.style.transform = 'translateY(' + (-10 * (1 - k)).toFixed(1) + 'px)';
       r.querySelector('.rl').style.top = (RH - 1 + AH * k).toFixed(1) + 'px';
       r.querySelector('.ch').style.transform = 'rotate(' + (180 * k).toFixed(1) + 'deg)';
