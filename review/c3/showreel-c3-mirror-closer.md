@@ -19,6 +19,7 @@ CLIENT NOTES: 0 of 0 hold (no draft yet)
 
 ## SCRIPT
 SCRIPT: You checked the mirror, and that car looked far away. / You moved over and got honked: objects in mirror are closer than they appear. / Turns out, that mirror is curved: it shrinks everything to fit more road. / Smaller looks farther, so glance over your shoulder first. / Send this to a new driver.
+SCRIPT: TIMED 22 Dec 2026 52 words, 20.1 s, 2.59 w/s (real voice pack cfc323782844, voice-only run 51045397238, speed .85; voice.at 0.2 / 3.95 / 9.15 / 14.65 / 18.55; last word ends 20.34 s, dur 21.75)
 TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4.60 / 3.66 / 3.44 s, 2.7-3.5 w/s); v2 script (SCRIPT CLEAR: topic named in sentence 2, the hook's words spoken) 52 words, speed .85, voice.at 0.2 / 3.95 / 9.15 / 14.65 / 18.55, dur 22.05 s; re-timed on the real voice by the local draft.
 
 ## LOCKED
@@ -27,11 +28,11 @@ TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4
 - frame 0 finished and mid-fault (the small far car in the glass, blinker flashing); hook "You checked the mirror, got honked." from 0.0 s.
 - the mirror acts on every line (rock, pan + jump + shake, tilt + traced curve + squeeze, flex + true-size outline, step aside + the car travels to the shoulder view).
 
-LOCAL DRAFT: FAIL e9754069 PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.19 / 0.1 %, H3 2.0 %, H4 0.79, H5 0.012, H6 0.01; H7 WARN 0.004 at 137 deg / 0.012 at 232 deg (C 0.010+ each, 120+ deg apart; report only); 45 samples: H6 hero not separated: L gap 0.01 (at least 0.15 (+10 more)
-UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
-SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
-HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
-HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:30Z)
+LOCAL DRAFT: FAIL 7b487226 PREFLIGHT OQA-FILL 0.0s the picture fills a median 83% of the zone over the captions (extent across x extent down); samples under 80%: 31% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-1.5 s, 2.0-3.5 s, 4.0-5.5 s, 6.0-7.0 s, 8
+UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
+SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
+HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
+HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:35Z)
 
 ## REVIEW (builder, 22 Dec)
 1. Topic: PASS: a thing the viewer did on a real road (checked the mirror, moved over, got honked); the small far car in the glass in frame 0
@@ -54,4 +55,4 @@ HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:30Z)
 19. Journey: PASS: engine design, one mirror changed in place
 20. Depth: PASS: sky, hills, trees and posts, the door, the mirror with its contact shadow, the road in perspective inside the glass
 PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10 (t 0.5 the mirror on the door), premium 7/10 (t 19.5 keep frame) (builder)
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.19 / 0.1 %, H3 2.0 %, H4 0.79, H5 0.012, H6 0.01; H7 WARN 0.004 at 137 deg / 0.012 at 232 deg (C 0.010+ each, 120+ deg apart; report only); 45 samples: H6 hero not separated: L gap 0.01 (at least 0.15 (+10 more)
+PREFLIGHT-ALL: FAIL OQA-FILL 0.0s the picture fills a median 83% of the zone over the captions (extent across x extent down); samples under 80%: 31% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-1.5 s, 2.0-3.5 s, 4.0-5.5 s, 6.0-7.0 s, 8
