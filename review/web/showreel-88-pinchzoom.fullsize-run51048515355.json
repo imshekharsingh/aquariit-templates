@@ -1,0 +1,150 @@
+{
+ "reel": "showreel-88-pinchzoom",
+ "ch": "web",
+ "tag": "run51048515355",
+ "kind": "video",
+ "src": "showreel-88-pinchzoom.mp4",
+ "src_sha": "07223142510894dd6038b245c9eac1e1ccc26675e136bf70b176f84da34f0d6f",
+ "dur": 20.53,
+ "dir": "/mnt/project-files/fullsize/showreel-88-pinchzoom/run51048515355",
+ "sheet": "review/web/showreel-88-pinchzoom.fullsize-run51048515355.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T12:08:33.565Z",
+ "notes": {
+  "feel": "same reel as cloud draft #2 at full finish: the menu refuses and snaps 0-6 s, clamp and settings 8-13 s, the tag drops in at 14 s, zoom to the prices 15-17 s, pinch-out keep frame 18-20 s with the whole MAINS list readable",
+  "clutter": "0 s print caught mid-stretch (the pinch, cropped on purpose); 14 s the fix token over the menu for ~0.4 s; 20 s Kulfi row half under the viewport card; no text on text in held frames",
+  "colour": "ink ground, vermilion only on the block, mint only on the fix, violet band on the paper menu; matches the house look",
+  "side": "holds beside 82-signpad + Ref 49 as at the BAR look; K12 type, send pill under the formula"
+ },
+ "verdict": "send",
+ "from_run": 51048515355,
+ "spend": "~$19 of $20",
+ "noted": "2026-12-22T12:08:46.772Z"
+}
