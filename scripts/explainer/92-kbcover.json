@@ -1,0 +1,222 @@
+{
+ "name": "showreel-92-kbcover",
+ "seek": "scripts/explainer/92-kbcover.html",
+ "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one checkout page on a phone card (K12), still camera. You type your address and the keyboard (PP.keyboard) slides over the fixed Continue bar (PP.fault 'Button hidden'); you close it to tap, it comes back; the page edge (vermilion dashes) tries to rise to the keyboard and springs back; the viewport tag card drops in, 'resizes-content' flies to the page edge, which turns mint; the page shrinks in place, the address scrolls into view and Continue rides up above the keyboard; your tap lands, the button turns mint.",
+ "dur": 20,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.45,
+ "palette": "black",
+ "voice": {
+  "text": "You type your address, and the keyboard covers Continue. So you close it, just to tap the button. Chrome on Android stopped shrinking the page for it. Add interactive widget, resizes content, to your viewport tag. Now the button rides above the keyboard. Let the keyboard resize the page.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.3,
+   3.6,
+   6.7,
+   10.05,
+   13.6,
+   16.4
+  ],
+  "speeds": [
+   0.9,
+   0.88,
+   0.88,
+   0.85,
+   0.88,
+   0.88
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    45,
+    195,
+    495,
+    715
+   ],
+   "subject": [
+    45,
+    195,
+    495,
+    715
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "covers"
+   },
+   "after": {
+    "say": "rides"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#191a2e",
+    "#10111d",
+    "#08080f",
+    "#141524",
+    "#0c0d17"
+   ],
+   "lead": "#5fd3a0",
+   "support": [
+    "#262839",
+    "#1a1b28",
+    "#20212f",
+    "#1c1d2a",
+    "#1f2030",
+    "#181924",
+    "#232535",
+    "#4c468c",
+    "#8a8aa0",
+    "#c9c8d6",
+    "#d9d8e3",
+    "#f4f2ee",
+    "#ffffff",
+    "#e9e7e2",
+    "#ffb39e",
+    "#f0603a",
+    "#c8401f",
+    "#ffc9b5",
+    "#0b3a2c",
+    "#02020a",
+    "#d9d8dc",
+    "#cfcdd0",
+    "#c3c1c5",
+    "#d9573a",
+    "#b84a30",
+    "#d8684a",
+    "#b9553a",
+    "#b4553b",
+    "#c4c3cc",
+    "#b9b8c2",
+    "#adacb7",
+    "#dedde4",
+    "#b9b8c1",
+    "#afaeb8",
+    "#a4a3ae",
+    "#fbfaf7",
+    "#2f3147",
+    "#1c1c22",
+    "#3a3a44",
+    "#2a2a32",
+    "#f2f2f5"
+   ],
+   "alert": "#f0603a",
+   "ink": [
+    "#f4f2ee",
+    "#ffffff",
+    "#d9d8e3"
+   ],
+   "look": "web-ink-vermilion"
+  },
+  "subject": [
+   45,
+   195,
+   495,
+   715
+  ],
+  "calm_open": 1.8
+ },
+ "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: TBD\nSeen this? yes or no 👇",
+ "keywords": [
+  "keyboard covers button",
+  "keyboard hides input on android",
+  "interactive-widget",
+  "resizes-content",
+  "viewport meta tag",
+  "position fixed keyboard",
+  "web design"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontend",
+  "#webdesign",
+  "#android"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.chrome.com/blog/viewport-resize-behavior",
+   "note": "Chrome for Developers, 'Prepare for viewport resize behavior changes coming to Chrome on Android' (read 23 Dec 2026): from Chrome 108 the on-screen keyboard resizes only the visual viewport by default (resizes-visual); 'Elements that use position: fixed remain in place and can be obscured by the OSK'; resizes-content resizes both the visual and layout viewport; example <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, interactive-widget=resizes-content\">; not in Chrome on iOS (WebKit)."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "topic": "keyboard",
+ "series": {
+  "n": 83
+ },
+ "calm": {
+  "dur": 20.370886363636366,
+  "beats": [
+   [
+    0,
+    6.4362272727272725,
+    "you type, the keyboard covers Continue; you close it to tap"
+   ],
+   [
+    6.4362272727272725,
+    10.033829545454545,
+    "the keyboard comes back; the page edge will not move up"
+   ],
+   [
+    10.033829545454545,
+    20.370886363636366,
+    "the tag goes in; the page shrinks and the button rides above the keyboard"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.788784090909091
+   ],
+   [
+    4.788784090909091,
+    10.033829545454545
+   ],
+   [
+    10.033829545454545,
+    20.370886363636366,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    4.288784090909091,
+    4.738784090909091,
+    "the keyboard slides down"
+   ],
+   [
+    8.211977272727273,
+    8.711977272727273,
+    "the page edge tries to rise and springs back"
+   ],
+   [
+    12.331784090909089,
+    12.831784090909089,
+    "the tag value flies to the page edge"
+   ],
+   [
+    15.219386363636362,
+    15.769386363636363,
+    "the page shrinks and the button rides up"
+   ]
+  ]
+ }
+}
