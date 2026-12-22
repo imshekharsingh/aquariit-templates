@@ -13,7 +13,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: on pass: hidden false, trial-plan.json queue entry 2026-12-24 (first line "Button jumps when you tap it? 🛒").
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 run 51156764374 DRAFT: PASS 8032cba6 (finish draft next: Showreel finish=yes)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; web trial for Thu 24 (client 22 Dec: all in on web), client posts it as a Trial at 20:00 Thu 24
 
