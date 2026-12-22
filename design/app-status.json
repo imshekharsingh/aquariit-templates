@@ -4,9 +4,11 @@
   "issues": [
     {
       "id": "revamp-1",
+      "sev": "normal",
       "state": "fixed",
+      "date": "2026-12-23",
       "title": "Today shows only what you act on",
-      "detail": "23 Dec: coming days grouped by day with their channels; no production steps on rows; empty boxes gone; trial note up to date (SW v70)."
+      "note": "23 Dec: coming days grouped by day with their channels; no production steps on rows; empty boxes gone; trial note up to date (SW v70)."
     },
     {
       "id": "morning-usage",
