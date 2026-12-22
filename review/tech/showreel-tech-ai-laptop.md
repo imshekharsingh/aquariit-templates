@@ -24,7 +24,7 @@ OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1; coordinato
 - the laptop acts on every line (HERO ACTS); end on the two verdict rows over the held laptop.
 
 ## SCRIPT
-SCRIPT: You paid extra for AI, then used a chatbot online. / That chat runs in the cloud, so any laptop can do it. / Its Copilot Plus chip works right on the laptop, translating captions live. / Pay for that chip only if you'll use those features.
+SCRIPT: You paid extra for AI, then used a chatbot online. / That chat runs in the cloud, so any laptop can do it. / Its Copilot Plus chip works right on the laptop, translating captions in real time. / Pay for that chip only if you'll use those features.
 (22 Dec: the spoken formula became a rule (SCRIPT CLEAR REPEAT: the last line repeated lines 2-3); the two-row formula stays on the verdict card.)
 SCRIPT: TIMED 22 Dec 2026 44 words, 18.9 s, 2.33 w/s (real voice: voice-only run 51053572356, first word 0.23 s, last word ends 16.89 s; sample runs 51043068668 / 51043460882 at speed .9: S1 3.7 s, S2 3.7 s; voice.at 0.2 / 4.3 / 8.5 / 13.95, breaths .56 / .76 / .63 s)
 
