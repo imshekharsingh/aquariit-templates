@@ -173,4 +173,4 @@ HERO ACTS: PASS (showreel-tech-5g-auto; 2026-12-22T07:44Z)
 BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
 CLIENT NOTES: 0 of 0 hold (draft #4)
 CRITIC: READY (craft thread, 2026-12-22, draft 4 f9ef4102: the main object acts 83 % (was 67-72 %, still for 0-3.8 s); cards lift, bars race and end level, the battery drains live, the tap moves to Auto with the LTE flip, and the end flips on the verdict words)
-PREFLIGHT-ALL: PASS 20f4aa16 (showreel-tech-5g-auto, 68 s)
+PREFLIGHT-ALL: PASS 8c7831b6 (showreel-tech-5g-auto, 71 s)
