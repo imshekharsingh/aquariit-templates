@@ -30,5 +30,49 @@ SCOUT: DONE 22 Dec
 - no drawn hands: the finger is a ringed dot (client 16 Dec).
 - topic type = a feature you didn't know (trial experiment 4).
 
+## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
+1. Topic: PASS: trial experiment 4 (a feature you didn't know): a FAQ that piles up on a help page you scrolled; one fix; real HTML (MDN details name)
+2. Frame 0: PASS: AUTO SUBJECT FILL: 45% at frame 0; HOOK BUG: first at 0.30 s, second at 1.57 s: ok; frame 0 = the FAQ mid-action (answer 2 opening under the finger's tap ring, page scrolled); fixed title from 0.0 s, voice at 0.33 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; title above the card, captions at y .795 under it, the card (x 60-480) clear of the side buttons; the swap arc stays inside x 500
+4. No overlap: PASS: AUTO OVERLAP: none; UI CLEAN PASS (FRAME codes none); the code card sits over the foot only, the script pill over the title row's empty right side
+5. Motion: PASS: HERO ACTS 90 % acting (the list opens, pushes, scrolls, folds, swaps on every line), HERO IDLE PASS; one 3 % lean-in at the turn
+6. Subtitles: PASS: live captions word by word (PL.captions) from line 2, text 36 px+ as drawn
+7. Voice: PASS: AUTO voice fits (preflight: 52 words, ends ~20.7 s of 23.4 s); real voice pack on the local draft; ENDING 1.2 s+ after the last word
+8. Sound: PASS: tick per tap, swish per opening and swap, pop, snap, thud, shimmer, resolve; effect cues +20 ms for N14
+9. Payoff: PASS: the name runs down the rows, opening one closes the last three times, keep frame with the code, five tags, the formula and the send line
+10. Facts: PASS: MDN details + browser-compat-data (mdn/content, read 22 Dec 2026)
+11. Post data: PASS: captions.json showreel-88-accordion, channel web, postOn 2026-12-23 20:00, hidden true until the finish render; trial-plan queue 2026-12-23 experiment
+12. Review file: PASS: this file, reel card at the top
+13. After the render: PENDING: finish render, Output QA, full-size frames, unhide
+14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
+15. Dead runs: PASS: AUTO FLOW: dead runs none; the rows keep swapping through the keep frame (declared HOLD only in the last 1.3 s)
+16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.1, 0 declared transitions); one page card from 0 to the end; the code card takes the foot's slot
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 94 of 95 animated elements have a cue (99%): ok
+
+STILLS CHECK: APPROVED (trial experiment 4 thread, 22 Dec): stills 0-20 s opened at 540x960: frame 0 rows open under the tap ring, title clear of the card, open count and rail thumb vermilion while growing, pill drop and strike readable, code card over the foot, tags in every row, the swap readable, keep frame formula + send pill under the card
+PREMIUM: animation 8/10 (rows open, push, scroll, fold in a riffle, swap; token travel; tag run), cleanliness 8/10 (UI CLEAN PASS, K12 type, one left edge), premium 7/10 (house look, one hot / one cool colour)
+
 ## SCRIPT
-SCRIPT: Your FAQ can close itself. / Right now, every answer you open stays open, and the page keeps growing. / Most people write JavaScript for this. / You don't need it. / Give every details tag the same name. / Now open one, and the last one closes by itself. / Same name, one answer open.
+SCRIPT: TIMED 22 Dec 50 words, 19.47 s, 2.57 w/s (voice pack b3080f7ad881, voice-only run 51029566194, af_heart speeds .9/.88/.88/.88/.85/.88/.85; spoken 0.33-19.80 s, last word 1.2 s+ before the end)
+SCRIPT: Your FAQ can close itself. / Right now, every answer you open stays open, and the page keeps growing. / Most people write JavaScript for this. / HTML does this on its own. / Give every details tag the same name. / Now open one, and the last one closes by itself. / Same name, one answer open.
+
+LOCAL DRAFT: FAIL 427fbc4e PREFLIGHT REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+8 more)
+UI CLEAN: PASS (showreel-88-accordion; 2026-12-22T10:13Z)
+SCRIPT CLEAR: PASS (showreel-88-accordion; 2026-12-22T10:13Z)
+HERO IDLE: PASS (showreel-88-accordion; 2026-12-22T10:14Z)
+HERO ACTS: PASS (showreel-88-accordion; 2026-12-22T10:14Z)
+PREFLIGHT-ALL: FAIL REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+8 more)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 76 px at 1080 wide, 1.9x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.19
+- LAB ticks: 0.00 high-band ticks a second against 2.74 picture actions a second; 23 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -23 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -16.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.4 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -11 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 227 deg, saturation 39 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: 0.00 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

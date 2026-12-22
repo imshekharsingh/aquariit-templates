@@ -37,6 +37,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .row .ch{position:absolute;right:2px;top:16px;width:20px;height:20px}
 .row .ans{position:absolute;left:0;top:50px;width:360px;height:60px;overflow:hidden}
 .row .ans span{display:block;font-size:18px;line-height:24px;color:#c9c8d6;white-space:nowrap}
+.row .ab{position:absolute;left:-10px;top:8px;width:4px;height:36px;border-radius:2px;background:#f0603a;opacity:0}
+#cnt{position:absolute;right:20px;top:15px;height:34px;padding:0 14px;border-radius:17px;background:rgba(240,96,58,.16);box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.8);color:#ffb39e;font:600 18px/34px 'Inter',sans-serif;white-space:nowrap}
 .row .rl{position:absolute;left:0;top:51px;width:380px;height:1px;background:rgba(244,242,238,.10)}
 .row .tag{position:absolute;right:34px;top:13px;height:26px;padding:0 9px;border-radius:13px;background:rgba(95,211,160,.14);box-shadow:inset 0 0 0 1.5px rgba(95,211,160,.75);color:#5fd3a0;font:500 18px/26px 'JetBrains Mono','DM Mono',monospace;white-space:nowrap;opacity:0}
 #js{z-index:9;left:226px;top:60px;height:36px;padding:0 14px;border-radius:18px;background:#262839;color:#f4f2ee;font:500 18px/36px 'JetBrains Mono','DM Mono',monospace;white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.7),0 10px 22px rgba(2,2,10,.5)}
@@ -73,17 +75,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
     <div id="inner" class="a">
       <div id="ptitle" class="a pu-title" style="top:10px">Questions</div>
       <div id="faq" class="a" data-hero="1" data-form="off">
-        <div class="a row" id="r0"><div class="q pu-body">When will my order ship?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Within 2 working days,</span><span class="pu-label">with a tracking link.</span></div><i class="rl"></i></div>
-        <div class="a row" id="r1"><div class="q pu-body">Can I return it?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Yes, free for 30 days,</span><span class="pu-label">right from your account.</span></div><i class="rl"></i></div>
-        <div class="a row" id="r2"><div class="q pu-body">Do you ship abroad?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">To 40 countries. Duties</span><span class="pu-label">show up at checkout.</span></div><i class="rl"></i></div>
-        <div class="a row" id="r3"><div class="q pu-body">How do I track it?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Open our email and</span><span class="pu-label">tap Track order.</span></div><i class="rl"></i></div>
-        <div class="a row" id="r4"><div class="q pu-body">Can I change my order?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Within one hour,</span><span class="pu-label">from your account.</span></div><i class="rl"></i></div>
+        <div class="a row" id="r0"><div class="q pu-body">When will my order ship?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Within 2 working days,</span><span class="pu-label">with a tracking link.</span></div><i class="rl"></i><i class="ab"></i></div>
+        <div class="a row" id="r1"><div class="q pu-body">Can I return it?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Yes, free for 30 days,</span><span class="pu-label">right from your account.</span></div><i class="rl"></i><i class="ab"></i></div>
+        <div class="a row" id="r2"><div class="q pu-body">Do you ship abroad?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">To 40 countries. Duties</span><span class="pu-label">show up at checkout.</span></div><i class="rl"></i><i class="ab"></i></div>
+        <div class="a row" id="r3"><div class="q pu-body">How do I track it?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Open our email and</span><span class="pu-label">tap Track order.</span></div><i class="rl"></i><i class="ab"></i></div>
+        <div class="a row" id="r4"><div class="q pu-body">Can I change my order?</div><i class="tag">"faq"</i><svg class="ch" viewBox="0 0 20 20"><path d="M5 8 L10 13 L15 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ans"><span class="pu-label">Within one hour,</span><span class="pu-label">from your account.</span></div><i class="rl"></i><i class="ab"></i></div>
       </div>
     </div>
     <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">lumo.shop/help</div></div><div id="barf" class="a"></div><div id="sheen" class="a" data-px="off"></div>
     <div id="rail" class="a"><div id="thumb" class="a"></div></div>
     <div id="js" class="a"><i id="jsx"></i><b>accordion</b>.js</div>
-  </div><div id="foot" class="a"><span class="pu-label">Help centre · 5 questions</span></div><div id="code" class="a"><i id="ccov"></i><div id="c1" class="a"><em class="se">&lt;details</em> name=<em class="mt" id="cnm">"faq"</em><em class="se">&gt;</em></div></div></div>
+  </div><div id="foot" class="a"><span class="pu-label">Help centre · 5 questions</span><span id="cnt">1 open</span></div><div id="code" class="a"><i id="ccov"></i><div id="c1" class="a"><em class="se">&lt;details</em> name=<em class="mt" id="cnm">"faq"</em><em class="se">&gt;</em></div></div></div>
   <svg id="ov" viewBox="0 0 540 960"><path id="link" fill="none" stroke="#5fd3a0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/></svg>
   <div id="tapr" class="a" data-px="off"></div>
   <div id="tr2" class="a tr" data-px="off"></div><div id="tr1" class="a tr" data-px="off"></div><div id="tr0" class="a tr" data-px="off"></div><div id="dot" class="a td" data-px="off"></div>
@@ -3529,7 +3531,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 88 (trial experiment 4): the FAQ list owns the spot and acts on every line; the finger, the script pill and the code act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
-  var TEXT = "Your FAQ can close itself. Right now, every answer you open stays open, and the page keeps growing. Most people write JavaScript for this. You don't need it. Give every details tag the same name. Now open one, and the last one closes by itself. Same name, one answer open.";
+  var TEXT = "Your FAQ can close itself. Right now, every answer you open stays open, and the page keeps growing. Most people write JavaScript for this. HTML does this on its own. Give every details tag the same name. Now open one, and the last one closes by itself. Same name, one answer open.";
   // the house look web-ink-vermilion (design/house-looks.json, client pick B 19 Dec 09:06 IST)
   var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
@@ -3551,7 +3553,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.grow = A.t4 + .3;
     A.back = Math.max(A.t4 + 1.2, at('most', 1, 7.4) - .15); // the finger drags back to the top; the camera leans in
     A.js = Math.max(A.back + .7, at('javascript', 1, 8.4) - .1);
-    A.need = Math.max(A.js + .9, at('need', 1, 10.0));      // "you don't NEED it": the script is struck, every row folds shut
+    A.need = Math.max(A.js + .9, at('own', 1, 10.6) - .25);  // "HTML does this on its OWN": the script is struck, every row folds shut
     A.code = Math.max(A.need + .8, at('give', 1, 11.0) - .15);
     A.same = Math.max(A.code + .5, at('same', 1, 12.4));
     A.nm = Math.max(A.same + .35, at('name', 1, 12.8));
@@ -3572,9 +3574,10 @@ if (typeof PL !== 'undefined') PL.install();
     EV[2].push([A.k1, 1]); EV[0].push([A.k1, 0]);
     if (A.k2 < DUR - .7) { EV[4].push([A.k2, 1]); EV[2].push([A.k2, 0]); }
     if (A.k3 < DUR - .7) { EV[1].push([A.k3, 1]); EV[4].push([A.k3, 0]); }
+    A.k4 = A.k3 + 1.25; if (A.k4 < DUR - .7) { EV[3].push([A.k4, 1]); EV[1].push([A.k4, 0]); }
     EV.forEach(function(l){ l.sort(function(a, b){ return a[0] - b[0]; }); });
-    A.swaps = [[A.o2, 1, 3], [A.o3, 3, 0], [A.k1, 0, 2], [A.k2, 2, 4], [A.k3, 4, 1]].filter(function(w){ return w[0] < DUR - .7; });
-    TP = [[-.27, 1], [A.t2, 2], [A.t3, 3], [A.t4, 4], [A.o1, 1], [A.o2, 3], [A.o3, 0], [A.k1, 2], [A.k2, 4], [A.k3, 1]].filter(function(p){ return p[0] < DUR - .7; });
+    A.swaps = [[A.o2, 1, 3], [A.o3, 3, 0], [A.k1, 0, 2], [A.k2, 2, 4], [A.k3, 4, 1], [A.k4, 1, 3]].filter(function(w){ return w[0] < DUR - .7; });
+    TP = [[-.27, 1], [A.t2, 2], [A.t3, 3], [A.t4, 4], [A.o1, 1], [A.o2, 3], [A.o3, 0], [A.k1, 2], [A.k2, 4], [A.k3, 1], [A.k4, 3]].filter(function(p){ return p[0] < DUR - .7; });
     window.COVER = 2.2;
     // ---- light and score: tense, LIFT at the turn ("need"), resolve on the name ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
@@ -3593,7 +3596,7 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('js'), A.js, { from: 'top' }); PV.drop($('code'), A.code, { from: 'top' }); }
     if (typeof PP !== 'undefined') PP.fault($('faq'), A.grow, { color: '#f0603a', label: 'Keeps growing', until: A.grow + 1.3 });
     // ---- sound: hand cues on story beats (<= 3 a second with the kit's own) ----
-    KM.bugs([.3, A.grow], { g: .3 });
+    KM.bugs([.3, A.t2 + .02], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     C(.05, 'swish', .035, 1);
     TP.forEach(function(p, i){ if (p[0] > .2) C(p[0], 'tick', .04, i % 2 ? 1 : -1); });
@@ -3664,7 +3667,10 @@ if (typeof PL !== 'undefined') PL.install();
       tg.style.boxShadow = 'inset 0 0 0 1.5px rgba(' + MINTR + ',.75)' + (wave > .01 ? ',0 0 ' + (14 * wave).toFixed(1) + 'px rgba(' + MINTR + ',' + (.6 * wave).toFixed(3) + ')' : '');
       var q = r.querySelector('.q'), tapped = 0; TP.forEach(function(p){ if (p[1] === i) tapped = Math.max(tapped, pop(t, p[0], .3)); });
       q.style.transform = 'scale(' + (1 - .025 * tapped).toFixed(3) + ')'; q.style.transformOrigin = '0 50%';
+      var ab = r.querySelector('.ab'), mk = P(t, A.same, A.same + .45); ab.style.opacity = Math.min(1, k * 1.4).toFixed(3); ab.style.height = (36 + AH * k).toFixed(1) + 'px';
+      ab.style.background = 'rgb(' + Math.round(mix(240, 95, mk)) + ',' + Math.round(mix(96, 211, mk)) + ',' + Math.round(mix(58, 160, mk)) + ')';
       r.style.background = k > .02 ? 'rgba(244,242,238,' + (.035 * k).toFixed(3) + ')' : ''; r.style.borderRadius = '12px'; }
+    var nOpen = 0; for (var c = 0; c < N; c++) if (T[c].k > .5) nOpen++; $('cnt').textContent = nOpen + ' open'; $('cnt').style.transform = 'scale(' + (1 + .12 * Math.max(pop(t, A.t2 + .22, .3), pop(t, A.t3 + .22, .3), pop(t, A.t4 + .22, .3))).toFixed(3) + ')';
     // the scroll rail: the thumb shrinks as the page grows (the fault), and stays long once one answer is open at a time
     var H = Math.max(VH, T.H), th = 364 * VH / H, ty = H > VH ? Math.max(0, Math.min(1, s / (H - VH))) * (364 - th) : 0, grow = t < A.back + .6 ? P(H, VH, VH + 120) : 0;
     $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)';

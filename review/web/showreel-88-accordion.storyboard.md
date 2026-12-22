@@ -20,11 +20,11 @@ javascript", "details name attribute", "exclusive accordion". Not a reel before 
 - DO NOT SAY: "every browser" without the versions (caption names them); that it animates (the opening is instant in browsers; our smooth open is the
   picture's own motion, as on every reel).
 
-## Script (7 lines, 50 words; real timing from the voice pack)
+## Script (7 lines, 52 words; real timing from the voice pack)
 1. "Your FAQ can close itself." (5) hook, mirrors the fixed title
 2. "Right now, every answer you open stays open, and the page keeps growing." (13)
 3. "Most people write JavaScript for this." (6)
-4. "You don't need it." (4)  the turn
+4. "HTML does this on its own." (6)  the turn
 5. "Give every details tag the same name." (7)
 6. "Now open one, and the last one closes by itself." (10)
 7. "Same name, one answer open." (5) formula

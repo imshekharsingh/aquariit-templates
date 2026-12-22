@@ -2,7 +2,7 @@
  "name": "showreel-88-accordion",
  "seek": "scripts/explainer/88-accordion.html",
  "style": "Trial experiment 4 (topic type: a feature you didn't know). House look web-ink-vermilion: one FAQ page card on a still camera with one lean-in at the turn. The FAQ list acts on every line: answers open and push the page, it scrolls and grows, every row folds shut when the script is struck, a name tag runs down the rows, then opening one closes the last, again and again.",
- "dur": 23.0,
+ "dur": 23.4,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,18 +11,18 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "Your FAQ can close itself. Right now, every answer you open stays open, and the page keeps growing. Most people write JavaScript for this. You don't need it. Give every details tag the same name. Now open one, and the last one closes by itself. Same name, one answer open.",
+  "text": "Your FAQ can close itself. Right now, every answer you open stays open, and the page keeps growing. Most people write JavaScript for this. HTML does this on its own. Give every details tag the same name. Now open one, and the last one closes by itself. Same name, one answer open.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
-   2.15,
-   6.85,
-   9.25,
-   10.85,
-   13.35,
-   16.75
+   2.55,
+   7.55,
+   10.35,
+   12.45,
+   15.35,
+   18.85
   ],
   "speeds": [
    0.9,
