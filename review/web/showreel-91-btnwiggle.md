@@ -80,3 +80,8 @@ PREFLIGHT-ALL: PASS 0219fa8c (showreel-91-btnwiggle, 58 s)
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +27 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 43 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, local2 59386736 (craft thread, 23 Dec 2026 ~01:20 IST)
+Opened all 21 frames of local1 (4.7 / 7.0 / 7.6 / 8.0 s at full size) and local2 6.8 / 7.0 / 7.6 / 8.0 s. The button acts on every line (labels shove the stepper, the tap misses the plus, labels stack in one cell, the button locks mint at its widest, the count ticks on the keep frame). Fixed on my notes: tilted empty code card + cut photo frame at ~7 s (scroll ends first, card lands straight with line 1 written); the grid token's doubled word and the dark type-in slab at ~7.6 s (source word leaves a gap, line 2 revealed by a clip).
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-91-btnwiggle.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, local2 59386736: HERO ACTS 100 % on local1)
