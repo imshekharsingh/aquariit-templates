@@ -27,7 +27,7 @@ line on a reel posting from 22 Dec: LOOK is 6 at most and the draft cannot be gr
 Then the eye test at full size: put the hero's card or screen beside the colour-study proof page the client liked (review/web/looks/
 showreel-colour-study/proof.html, sample B) at the same size. If ours reads heavier, busier or less aligned, L1 is N. Clean UI never makes up for
 missing motion, and motion never makes up for unformatted UI.
-F14 (the hero idles while the room moves) is read by eye until the lab measures the hero zone: count the hero's OWN actions per voice line for M4;
+F14 (the hero idles while the room moves) is measured from 22 Dec: `node scripts/qa/hero-idle.mjs <scene>` prints HERO IDLE: PASS | FAIL (a FAIL = MOTION 6, the 21 Dec core review rule; draft-local fails it for posts from 23 Dec); the critic still counts the hero's OWN actions per voice line for M4;
 dust, bokeh or side drift do not count for it.
 
 ## STORY
