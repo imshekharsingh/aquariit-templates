@@ -74,10 +74,12 @@
         "#16171a",
         "#1f2024",
         "#6d7078",
-        "#8ea4e6",
+        "#7f95d6",
+        "#8399dc",
+        "#93a8e4",
         "#9be15a",
-        "#a9bdf5",
-        "#b3c3f0",
+        "#a4b6ea",
+        "#b4c4f2",
         "#c8d7ff",
         "#efece2"
       ],
@@ -85,7 +87,40 @@
       "ink": "#101113",
       "look": "tech-graphite-cobalt"
     },
-    "textclear_ok": []
+    "textclear_ok": [
+      [
+        0.9,
+        1.9,
+        "A/B dump differs by a 1 px row on the chip label (scene's own text, kept in B), so its own glyphs read as a thing under it; label clear at full size"
+      ],
+      [
+        13.1,
+        14.2,
+        "same 1 px A/B row on the chip label during the laptop's step up; label clear at full size"
+      ]
+    ],
+    "flicker_ok": [
+      [
+        4.7,
+        6.1,
+        "declared: typing dots bounce, the laptop turns to the cloud and the reply packet leaves"
+      ],
+      [
+        9.8,
+        10.9,
+        "declared: the window flips chat -> call in place on 'chip'"
+      ],
+      [
+        11.8,
+        12.4,
+        "declared: the caption flips Spanish -> English"
+      ],
+      [
+        13.7,
+        16.2,
+        "declared: the window flips to the chat and back to the call on the two clauses while the laptop steps up for the verdict card"
+      ]
+    ]
   },
   "sources": [
     {
