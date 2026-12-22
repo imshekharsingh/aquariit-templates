@@ -13,7 +13,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: if not ready by Thu 24 Dec 18:00 IST, hold with a heldNote and report.
 
 ## CLIENT
-CURRENT DRAFT: #1 run 51163350833 DRAFT: PASS 36b86e31 (finish draft next: Showreel finish=yes)
+CURRENT DRAFT: #1 run 51163350833 DRAFT: PASS 36b86e31; finish render run 51167234771 PASS (the posted file)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Thu 24 20:00 IST
 
@@ -46,7 +46,7 @@ SCOUT: DONE 23 Dec
 10. Facts: PASS: MDN min-height (mdn/content, read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-89-readjump, channel web, postOn 2026-12-23 20:00, hidden true until the finish render; trial-plan queue 2026-12-23 swapped at unhide
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render
+13. After the render: PASS: finish render run 51167234771 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4444; WARN only: FOCUS, ALIVE HOLD LIFE in the keep frame, ALIVE REACT, one-frame FLICKER), OQA LOUD -14.0 LUFS / -2.4 dBTP, N14 PASS (+12 ms), R2 v/showreel-91-iconwords.mp4 (12.8 MB); unhidden for Thu 24 Dec 20:00 IST (main web reel, Nº 82)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none; banners keep swapping and the mark keeps reading through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.0, 0 declared transitions); one page card from 0 to the end
