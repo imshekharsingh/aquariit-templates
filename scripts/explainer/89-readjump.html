@@ -3669,7 +3669,8 @@ if (typeof PL !== 'undefined') PL.install();
     // the lines: they follow the slot; the one you are reading is bright, the ones you read are dimmer
     var R = readAt(t), E = eyeY(t), ly = lineY(0, t) - LY;
     $('lines').style.top = (LY + ly).toFixed(1) + 'px';
-    LN.forEach(function(n, i){ n.style.top = (i * LH).toFixed(1) + 'px'; var cur = i === R.r, k = cur ? 1 : 0;
+    LN.forEach(function(n, i){ n.style.top = (i * LH).toFixed(1) + 'px'; var cur = i === R.r, k = cur ? 1 : 0, bot = IY + AY + LY + ly + i * LH + 26;
+      n.style.opacity = P(IY + 382 - 4 - bot, -22, 0).toFixed(3);   // a line the foot or code card would cut fades out: the page ends on a full line (bar review 22 Dec)
       n.style.color = t >= A.back + .2 && t < A.now ? '#c9c8d6' : cur ? PAPER : i < R.r ? '#8a8aa0' : '#c9c8d6'; });   // a fresh load: no line is being read until "Now"
     // your reading mark (your eyes): stays where it was when the text jumps (vermilion: lost), then hunts for the line
     var bv = t < A.back ? 1 : t < A.now ? 1 - P(t, A.back, A.back + .25) : P(t, A.now - .2, A.now + .15);
