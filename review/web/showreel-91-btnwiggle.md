@@ -41,7 +41,7 @@ SCOUT: DONE 23 Dec
 4. No overlap: PASS: AUTO OVERLAP: none; UI CLEAN PASS; the code card takes the foot's place; code tokens land above the cell, never on the label
 5. Motion: PASS: HERO ACTS 100 % acting (label swaps resize the button and push the stepper, missed tap, cell opens, lock, taps land, count goes up), a 5 % lean-in at the turn
 6. Subtitles: PASS: live captions word by word (PL.captions), text 36 px+ as drawn
-7. Voice: PASS: 5 timed sentences, 33 words, ~13 s; real voice pack on the local draft; ENDING 1.2 s+ after the last word
+7. Voice: PASS: AUTO PREFLIGHT voice: 5 timed sentences, 34 words, voice ends about 13.7 s (reel 15 s, must end by 14.4 s), 3.0 words/s while speaking, 2.5 overall: fits; real voice pack on the local draft
 8. Sound: PASS: thud + swish per jump, tick per tap, thud on the miss, swish on the turn, thud on the code, shimmer on "cell", pop on each count, resolve; effect cues +20 ms for N14
 9. Payoff: PASS: labels change with the button and stepper perfectly still, the tap lands on the plus; keep frame with the formula and the send line
 10. Facts: PASS: MDN grid-area, visibility (mdn/content, read 23 Dec 2026)
@@ -52,17 +52,18 @@ SCOUT: DONE 23 Dec
 15. Dead runs: PASS: AUTO FLOW: dead runs none; labels keep cycling and the count keeps going up through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 78%; one page card from 0 to the end
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 96 % of animated elements have a cue
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 56 of 58 animated elements have a cue (97%): ok
 
 STILLS CHECK: APPROVED (web Thu 24 trial thread, 23 Dec): stills 0-12 s opened at 540x960: frame 0 "Adding…" mid-shove, every jump readable, missed-tap box at the old plus, cell opens mint, code card over the foot, button mint and locked, tap lands on the plus (2), keep frame formula + send pill under the card
 PREMIUM: animation 8/10 (five real re-layouts, missed tap, cell opens, token travel, lock, count up), cleanliness 8/10 (UI CLEAN PASS, K12 type, one left edge), premium 7/10 (house look, one hot / one cool colour)
 
 ## SCRIPT
+SCRIPT: TIMED 23 Dec 34 words, 13.07 s, 2.60 w/s (voice pack 1e2fe2682741, af_heart .9/.88; spoken 0.34-13.41 s, line 5 then moved +0.1 s to 11.5; last word 1.5 s before the end)
 SCRIPT: Tap Add to cart, and the buttons jump. / Adding is shorter, so the plus runs from your thumb. / Stack every label in one grid cell. / Now nothing moves. / The widest label sets the width.
-PREFLIGHT-ALL: FAIL OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 2091 px at 7.5 s) (+4 more)
 
-LOCAL DRAFT: FAIL e5900248 PREFLIGHT OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 2091 px at 7.5 s) (+4 more)
-UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:15Z)
-SCRIPT CLEAR: FAIL REPEAT
-HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:16Z)
-HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:16Z)
+LOCAL DRAFT: FAIL bcaf8ab5 PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 2.6 %, H4 0.39, H5 0.029, H6 0.01; H7 WARN 0.027 at 288 deg / 0.032 at 269 deg (C 0.010+ each, 120+ deg apart; report only); 29 samples: H6 hero not separated: L gap 0.01 (at least 0.05 (+2 more)
+UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:25Z)
+SCRIPT CLEAR: PASS (showreel-91-btnwiggle; 2026-12-22T19:25Z)
+HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:26Z)
+HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:26Z)
+PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 2.6 %, H4 0.39, H5 0.029, H6 0.01; H7 WARN 0.027 at 288 deg / 0.032 at 269 deg (C 0.010+ each, 120+ deg apart; report only); 29 samples: H6 hero not separated: L gap 0.01 (at least 0.05 (+2 more)
