@@ -38,6 +38,13 @@
       "kind": "experiment",
       "first_line": "Why do you type your address on every checkout? 🏠",
       "why": "Experiment 3: plain phone-screen look (no designed world)"
+    },
+    {
+      "day": "2026-12-23",
+      "reel": "showreel-88-accordion",
+      "kind": "experiment",
+      "first_line": "Your FAQ answers pile up and the page keeps growing? 📚",
+      "why": "Experiment 4: topic type (a feature you didn't know, not a fault)"
     }
   ],
   "history": [
