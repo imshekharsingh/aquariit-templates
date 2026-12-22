@@ -3690,8 +3690,8 @@ if (typeof PL !== 'undefined') PL.install();
     var hx = 390, hy = 676, ho = 0;
     if (t > A.knows + .3 && t < A.which2 + .7) {
       var y1 = by(1), y2 = by(2), y3 = by(3);
-      hy = kf(t, [[A.knows + .35, 676], [A.knows + .75, 560], [A.hunt[0], y1], [A.hunt[0] + .12, y1], [A.hunt[1], y2], [A.hunt[1] + .12, y2], [A.hunt[2], y3], [A.which2, y3], [A.which2 + .45, 676]]);
-      hx = kf(t, [[A.knows + .35, 330], [A.knows + .75, 300], [A.hunt[0], 360], [A.hunt[2], 360], [A.which2, 360], [A.which2 + .45, 330]]);
+      hy = kf(t, [[A.knows + .35, 676], [A.knows + .6, 664], [A.never - .25, 664], [A.hunt[0], y1], [A.hunt[0] + .12, y1], [A.hunt[1], y2], [A.hunt[1] + .12, y2], [A.hunt[2], y3], [A.which2, y3], [A.which2 + .45, 676]]);
+      hx = kf(t, [[A.knows + .35, 330], [A.never - .25, 330], [A.hunt[0], 360], [A.hunt[2], 360], [A.which2, 360], [A.which2 + .45, 330]]);
       ho = P(t, A.knows + .3, A.knows + .45) * (1 - P(t, A.which2 + .3, A.which2 + .6)); }
     gh.style.opacity = ho.toFixed(3); gh.style.left = (hx - 135).toFixed(2) + 'px'; gh.style.top = (hy - 19).toFixed(2) + 'px';
     var miss = Math.max(pop(t, A.hunt[0] + .05, .3), pop(t, A.hunt[1] + .05, .3), pop(t, A.hunt[2] + .05, .3));
