@@ -45,6 +45,10 @@ const handler = async (route) => {
   if (p === '/api/journey') return json(route, journey);
   if (p === '/api/drafts') { asked.push(p); return json(route, { drafts }); }
   if (p === '/api/looks') { asked.push(p); return json(route, { boards: looks, looks }); }
+  if (p === '/channels/channels.json') return json(route, { web: { username: '@webin20sec' }, tech: { username: '@techin20sec' }, c3: { username: '@itturns.out' } });
+  if (p === '/api/perf') { const acc = u.searchParams.get('account'); const H = 36e5, med = (i, v, sv, sh, cap) => ({ ig_id: acc + i, username: acc, permalink: 'https://www.instagram.com/reel/x' + i + '/', posted_at: new Date(NOW - (i * 24 + 2) * H).toISOString(), caption: cap + '\nmore', views: v, saves: sv, shares: sh });
+    if (acc === 'webin20sec') return json(route, { media: [{ ...med(0, 0, 0, 0, 'Posted two hours ago'), views: null }, med(1, 3000, 40, 12, 'Yesterday did well'), med(2, 900, 5, 1, 'Two days ago, weak'), med(3, 1500, 10, 3, 'Older'), med(4, 1400, 9, 2, 'Older 2')], updated: today });
+    return json(route, { media: [], updated: null }); }
   if (p === '/api/trial') return json(route, { today, channel: 'web', clock: '20:00', queue: [], rows: [] });
   if (m === 'POST') { sentBodies.push(route.request().postData() || ''); return json(route, { ok: true }); }
   const rm = /^\/reels\/(showreel-[a-z0-9-]+)(\.json|\.mp4|-cover\.jpg)$/.exec(p);
@@ -67,6 +71,10 @@ ok('2. the held reel shows one Held line with its reason', /Held: facts not conf
 ok('a reel unhidden a minute ago shows Ready with Post it, though the status store still says hidden (22 Dec 2026)', (await page.locator(`#tonight .rc[data-reel="${UNHID}"] .rca`).textContent().catch(() => '')) === 'Post it');
 ok('a coming day\'s reel still being made (hidden) is not shown, and its fold does not call it ready (22 Dec 2026)', await page.evaluate((n) => !document.querySelector(`#wf-blocks [data-reel="${n}"]`) && !/reel ready/.test((document.querySelector('#wf-blocks .tch[data-ch="c3"] .tchs') || {}).textContent || ''), NEXTHELD));
 ok('a reel for today still being made (hidden, no reason, no video) is not shown (23 Dec 2026)', await page.locator('#wf-blocks [data-reel="showreel-89-today-making"]').count() === 0);
+const tp = await page.evaluate(() => { const b = document.getElementById('t-perf'); return { shown: !!b && !b.hidden, text: b ? b.innerText : '', rows: b ? b.querySelectorAll('.tprow').length : 0, links: b ? [...b.querySelectorAll('a.tprow')].filter((a) => /instagram\.com/.test(a.href)).length : 0 }; });
+ok('How the last posts did: web\'s last 3 posts with views and saves + shares, each a link to the post; channels with no posts are left out (23 Dec 2026 revamp)', tp.shown && tp.rows === 3 && tp.links === 3 && !/Tech|Turns Out/.test(tp.text));
+ok('a post under a day old says "numbers after 24 h", not zeros', /numbers after 24 h/.test(tp.text));
+ok('a post well above the channel\'s usual says so, one well below says so', /above usual/.test(tp.text) && /below usual/.test(tp.text));
 ok('the Today badge and top line count only released reels (2 ready)', (await page.textContent('#today-n')).trim() === '2' && /2 reels ready to post/.test(await page.textContent('#t-sub')));
 ok('a reel being remade (hidden + heldNote) shows Held with that line, no Post it (22 Dec 2026)', await page.evaluate((n) => { const c = document.querySelector(`#tonight .rc[data-reel="${n}"]`); return !!c && /Held: New version coming, don't post yet/.test(c.textContent) && !c.querySelector('.rca'); }, REMADE));
 ok('the top line, the badge and the card count the same ready reels', await page.evaluate(() => { const m = /^(\d+) ready/.exec(document.querySelector('#tonight .tnl').textContent), n = +document.getElementById('today-n').textContent || 0, t = /(\d+) reels? ready to post/.exec(document.getElementById('t-sub').textContent); return !!m && +m[1] === n && !!t && +t[1] === n; }));
