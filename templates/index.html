@@ -1880,7 +1880,7 @@
     // 22 Dec 2026: the status store is rebuilt a minute or more after a reel is unhidden; the posting list (read fresh) wins, so a just-released final shows Ready on the first open
     if (held && !why && r.held === true && cm.hidden === false && !(r.state && r.state.k === 'held')) held = false;
     if (NO_WIP && !posted && !held && !released(r.name)) return null;
-    if (NO_WIP && !posted && held && !why && r.day > today && cm.hidden !== false) return null;   // 22 Dec 2026: a coming day's reel still being made is not shown (release check), not "Held today"
+    if (NO_WIP && !posted && held && !why && cm.hidden !== false) return null;   // 22-23 Dec 2026: a reel still being made (hidden, no reason) is not shown on any day (release check), never "Held · nothing posts today"
     if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
     var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
