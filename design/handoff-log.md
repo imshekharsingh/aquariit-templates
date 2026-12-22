@@ -4665,3 +4665,4 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 2026-12-22 ~14:05 IST, 87-autofill trial posted
 - Posted 13:58 IST (v2 rework), marked by posted-check run 51011739428. A v1 post at 07:12 IST was deleted by the client (low traction); judge experiment 3 on the 13:58 post only.
+- 22 Dec ~14:20 IST: the client had posted the 87-autofill trial at 07:12, deleted it (no traction), and posted it again ~14:00. postWatch now re-checks a posted trial on its day ("verify"): same post = fine; a newer post of it = relink ig_trial media_id/permalink/at (+ reel_uploaded, ig_media); no post = state failed, line "Deleted on Instagram". Main reels: deletion not yet noticed (open: needs a per-reel media id). posted-watch-test covers both.
