@@ -51,11 +51,11 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 10.6 s the lime packet drops into the chip and climbs back as the caption turns English), cleanliness 7/10 (t 3.0 s one light chat window on the graphite laptop), premium 7/10 (t 17.5 s the held laptop over the two-row verdict card)
 
-LOCAL DRAFT: PASS 86b41542 voice 42d0c22d0dda (showreel-tech-ai-laptop; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T13:49Z, 290 s)
-UI CLEAN: PASS (showreel-tech-ai-laptop; 2026-12-22T13:46Z)
-SCRIPT CLEAR: PASS (showreel-tech-ai-laptop; 2026-12-22T13:46Z)
-HERO IDLE: PASS (showreel-tech-ai-laptop; 2026-12-22T13:46Z)
-HERO ACTS: PASS (showreel-tech-ai-laptop; 2026-12-22T13:47Z)
+LOCAL DRAFT: PASS af728e25 voice 42d0c22d0dda (showreel-tech-ai-laptop; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T14:46Z, 250 s)
+UI CLEAN: PASS (showreel-tech-ai-laptop; 2026-12-22T14:43Z)
+SCRIPT CLEAR: PASS (showreel-tech-ai-laptop; 2026-12-22T14:43Z)
+HERO IDLE: PASS (showreel-tech-ai-laptop; 2026-12-22T14:44Z)
+HERO ACTS: PASS (showreel-tech-ai-laptop; 2026-12-22T14:44Z)
 
 ## DRAFT REVIEW 1 (critic, 22 Dec)
 Judged: cloud Draft run 51065520065 (PASS 49b9eb13), full-size frames t000-t018 plus the 540x960 local MP4 stepped at 10 fps over 0-2.4, 4.2-9.0, 9.4-11.8, 12.4-18.9 s. Sound judged from the meters only (OQA, lab); no ear.py report was found for this draft. Note: no Gatekeeper hand-off line in this file; the run id and fingerprint came from the launch brief and the LOCAL DRAFT line.
@@ -79,19 +79,6 @@ FIX (9 items):
 Owner chat: the LOCKED hook "Paid for AI? Chat: cloud." does not say what went wrong for the viewer (S3/S4 N); keeping it is the client's or owner's call, not a fix here.
 CRITIC: NOT READY (32/50; LOOK 6, MOTION 6, SOUND 6; fixes 1-5 must land in draft #2)
 
-## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 70 px at 1080 wide, 1.7x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.08
-- LAB ticks: 0.05 high-band ticks a second against 2.95 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -48 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.4 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 46 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -48 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
 ## DRAFT #2 FIXES (builder, 22 Dec ~19:20 IST)
 1. Caption bar opaque and above the room (lamp/pot no longer show through), 10.4 s to end.
 2. The call stays on screen from the chip to the end (no flips back to the chat); the laptop still swings on each clause.
@@ -101,3 +88,35 @@ CRITIC: NOT READY (32/50; LOOK 6, MOTION 6, SOUND 6; fixes 1-5 must land in draf
 8. Verdict rows 21 px (from 19); send pill shortened to "Send to a laptop buyer" so the two pills no longer touch; cloud teacher mark removed (crowded the title).
 9. Soft touch hits on the nod, both clause swings and the final settle.
 Not done: 6 (caption gap; the card can't move up without hitting the chip), 7 (sheen/edge light: the lid already has rim + glint; left for the bar review).
+
+## DRAFT REVIEW 2 (critic, 22 Dec)
+Judged: cloud Draft run 51075377951 (PASS 86b41542), full-size frames t000-t018 plus the 540x960 local MP4 (18.3 s, real voice) stepped at 5-10 fps over 0-2.4, 5.8-11.0, 13.2-18.3 s; ear.py run by the critic on the local MP4 (meters only, I cannot hear). Note: this working tree does not hold DRAFT REVIEW 1 or the builder's "DRAFT #2 FIXES" list; both were read from origin/claude/tech-ai-laptop-d5 (a7c0ce46). No Gatekeeper hand-off line again; run id and fingerprint came from the launch brief.
+CLIENT NOTES: 0 of 0 hold (draft #2) (posting plan: no client notes)
+ROUND-1 MUSTS: 1 FIXED (caption bar opaque above the room from 10.4 s; lamp pole and pot no longer cross the text; two leaf tips still peek over the bar top 10.4-13.3, x ~32 %, phone-invisible); 2 FIXED (no flips; the call holds 10.4-18.3); 3 FIXED (row 1 ~14.5, row 2 + check on "only" 15.1, pills on "features" 16.2; card's lower half empty only 14.2-15.1, 0.9 s); 4 PARTLY (the AI badge is knocked off and falls past the lip 6.0-7.0 with a nod, readable at phone size, but it is still a small pill at x ~73 % and "any laptop" is not shown as any laptop); 5 FIXED (last word 16.89, end 18.30 = 1.41 s tail; "Great, starting now." types 17.1-17.5). Not done: 6 (caption 25 px under the card), 7 (screen finish), 8 only 19->21 css.
+DRAFT REVIEW 2 (critic, 22 Dec): GRADE: STORY 8, LOOK 7, MOTION 8, SOUND 7, CLARITY 8 = 38/50 (sheet 18 Dec; weakest: LOOK and SOUND, 16.1-18.3 s caption "those features." 25 px under the verdict card, and the sound is judged on meters only); PREMIUM 7/7/7 /10; REF PATTERNS: 4 of 4 on screen (in-place flip 10.4, verdict card 14.2-16.2, send pill 16.2, keep frame 17.1-18.3); LOCKED: 4 of 4 hold
+- STORY 8: S1 Y (buyer's question), S2 Y (t0 chat mid-answer, chip idle), S3 N (LOCKED hook "Paid for AI? Chat: cloud." names no wrong result), S4 N (0.5 s still reads "laptop chatting"), S5 Y, S6 Y (7.7-8.5), S7 Y (chip turns working on "chip" 9.5; English caption on "captions" 12.2), S8 Y, S9 Y (Microsoft specs), S10 Y (2.33 w/s; tail 1.41 s).
+- LOOK 7 (UI CLEAN PASS): L1 Y, L2 Y, L3 Y, L4 N (screen still a flat lavender fill, deck shadow faint), L5 Y, L6 Y, L7 Y (pole fixed), L8 Y, L9 N (16.1-18.3 caption 25 px under the card), L10 Y (t017 holds next to Ref 49's keep frame at 360 px; weaker: no glass/grade on our screen).
+- MOTION 8 (floor met: still share 0.08, median move 0.40 s, 2.95 actions/s; HERO ACTS PASS): M1 N (7.0-8.5 "can do it." only a cloud packet travels, the laptop sits: it reads as waiting), M2 Y, M3 Y, M4 Y, M5 Y, M6 N (7.0-8.5 and 17.5-18.3 nothing new moves), M7 Y (flips gone; the 10.4 flip is one intended move), M8 Y, M9 Y, M10 Y.
+- SOUND 7 (meters): So1 Y (stems: effects median -17.3 dB under the voice, loudest -3.6 dB over the bed; ear.py mask hits on AI/cloud/chip/captions are voice formants counted as effects (no stem split), not confirmed by ear), So2 Y (bed -16.5 dB), So3 Y (median -6 ms, ref-lab -11 ms), So4 Y, So5 N (score in one part, unheard), So6 N (no channel signature named), So7 Y, So8 Y (-14.0 LUFS, -2.6 dBTP, mono keeps all), So9 Y (max 2 in 1 s), So10 N (unheard).
+- CLARITY 8: C1 Y, C2 N (verdict "Copilot+" ~44 px at 1080, keyword jump 1.7x), C3 Y, C4 Y, C5 Y, C6 Y, C7 Y, C8 Y, C9 N (pills complete 16.2, end 18.3: 2.1 s), C10 Y: "Chatbots run in the cloud on any laptop; pay for a Copilot+ chip only for on-laptop features like translated captions."
+Gate (posting plan): topic Y, opening Y (finished frame 0, hook from 0.0 s), nothing broken at phone size Y, send-worthy ending Y (two-row verdict + send pill over the held laptop).
+FIX for the finish draft (3 items, none blocks):
+1. 16.1-18.3 s: open the gap between the verdict card bottom and "those features." from 25 to 48 px (drop the caption 24 px; it stays inside the caption band). -> Art director
+2. 7.0-8.5 s ("can do it."): give the laptop one act on "do" 7.09 (settle nod or lid glint sweep) so the hold is not waiting. -> Motion designer
+3. 15.1-18.3 s: "any laptop" and "Copilot+" to 26 css (~52 px) as the keywords of the rows. -> Art director
+What keeps it from 8 per layer: the locked hook (S3/S4, owner's call), the flat screen fill (L4), sound unheard by a person (So5/So10).
+CRITIC: READY (38/50, no layer under 7; clears the posting-plan gate; fixes 1-3 are polish for the finish draft, not blocking)
+HAND-OFF (critic, 22 Dec): draft #2 run 51075377951 judged READY 38/50; next: Bar review by a non-builder, then the finish draft. LOCKED: 4 of 4 hold
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 80 px at 1080 wide, 1.9x the median word (43 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.07
+- LAB ticks: 0.05 high-band ticks a second against 3.72 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -32 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.4 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 38 %))
+- OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -32 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
