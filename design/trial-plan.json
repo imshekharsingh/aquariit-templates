@@ -48,6 +48,14 @@
       "by": "hand",
       "first_line": "",
       "why": "The 31 Oct number-wiggle reel, the client's first trial: 2,888 at ~9 h, skip 41 %"
+    },
+    {
+      "day": "2026-12-19",
+      "reel": "showreel-29-flash",
+      "kind": "winner",
+      "by": "hand",
+      "first_line": "Dark mode on, tap a link, and the screen flashes white. Why? 🌙",
+      "why": "Posted by the client as a trial at 22:33 IST 19 Dec (Instagram check 22 Dec)"
     }
   ],
   "unavailable": {
@@ -97,8 +105,37 @@
         "test": "the same day's main reel with a second opening (cheapest test: only the first 3 s change)"
       }
     ],
-    "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = 5 one-variable experiments (this ladder) + 2 reposts of past winners (Sat and Wed; 10k+ kept masters first, then 2,000+ reach), each repost with a fresh first line. The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel. Posted by the client at 20:00 IST after the main reels."
+    "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."
   },
   "shareNote": "Client 20 Dec 2026: the app shows each trial's Instagram settings as one marker line: 'Trial ON · Auto-share OFF' (auto-share off keeps each test clean). When the studio decides a posted trial won (24 h / 72 h numbers vs our usual reels), add {day, reel, why} here: the app then shows 'Share to followers' on that trial (Instagram: the reel's Insights > Share to followers). Set done: true once it shows on the grid.",
-  "share": []
+  "share": [],
+  "repostRhythm": {
+    "from": "2026-12-24",
+    "days": [
+      "Thu",
+      "Sun"
+    ],
+    "at": "23:00",
+    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 23:00 IST keeps 3 h from the 20:00 posts; our two best reposts went out late (number-wiggle 23:59 IST, 6,012; dark-flash 22:33 IST) and it is US daytime.",
+    "pick": "Best web reels by reach not trialled in repeatAfterDays (node scripts/trial-pick.mjs --list): 10k+ kept masters first, then 2,000+ reach. Each with a fresh first line. The morning audit adds next week's two by Sunday.",
+    "app": "Each repost is its own row on its day (D1 key <day>-r), marked Repost · Trial ON · Auto-share OFF, at 'at'. The client posts it himself; nothing posts by itself."
+  },
+  "reposts": [
+    {
+      "day": "2026-12-24",
+      "at": "23:00",
+      "reel": "showreel-35-list",
+      "kind": "winner",
+      "first_line": "You delete one message and the whole list jumps under your thumb. Why? 🗑️",
+      "why": "Repost 1 of week 52: 13 Nov reel, 3,870 views / 2,796 reach (best free web reel after 19-numbers, 18-overscroll, 29-flash; 14-stagger has no file)"
+    },
+    {
+      "day": "2026-12-27",
+      "at": "23:00",
+      "reel": "showreel-26-longname",
+      "kind": "winner",
+      "first_line": "One long name, and the button gets shoved right out of the card. Why? 💳",
+      "why": "Repost 2 of week 52: 7 Nov reel, 3,805 views / 2,776 reach"
+    }
+  ]
 }

@@ -58,13 +58,16 @@ const queue = (PLAN.queue || []).filter((q) => q && q.day >= DAY);
 // (trial-daily.yml mode=prepare) puts their videos back in the store and the client can watch each one in the app before it goes out
 if (has('--ahead')) {
   const n = Math.max(0, Math.min(7, +opt('--ahead', '2') || 2)), last = new Date(Date.parse(DAY + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-  for (const q of queue.filter((x) => x.day <= last)) { const b = best.get(q.reel); console.log(`AHEAD ${q.reel} ${(b && b.id) || '-'} ${b && b.first ? String(b.first).slice(0, 10) : '-'}`); }
+  // 22 Dec 2026 (client: two winner reposts a week from Thu 24, beside the daily trial): the reposts lined up in the window get their videos too
+  const reposts = (PLAN.reposts || []).filter((q) => q && q.reel && q.day >= DAY && q.day <= last);
+  for (const q of [...queue.filter((x) => x.day <= last), ...reposts]) { const b = best.get(q.reel); console.log(`AHEAD ${q.reel} ${(b && b.id) || '-'} ${b && b.first ? String(b.first).slice(0, 10) : '-'}`); }
   process.exit(0);
 }
 if (has('--list')) {
   console.log(`APP /api/trial: ${appSays}`);
   console.log(`TRIAL DAY ${DAY} · channel ${CH} · ${best.size} reels with numbers · min age ${MIN_AGE} d · no repeat within ${REPEAT} d`);
   for (const q of queue) console.log(`TRIAL QUEUE ${q.day} | ${q.reel} | ${q.kind || ''} | ${q.first_line || '(own caption)'}`);
+  for (const q of (PLAN.reposts || []).filter((x) => x && x.day >= DAY)) console.log(`TRIAL REPOST ${q.day} ${q.at || ''} | ${q.reel} | ${q.first_line || '(own caption)'}`);
   ranked.slice(0, 30).forEach((b, i) => console.log(`TRIAL CANDIDATE ${i + 1} | ${b.reel} | views ${b.views} | reach ${b.reach} | watch ${b.watch ? (b.watch / 1000).toFixed(1) + ' s' : '?'} of ${b.dur ? (+b.dur).toFixed(1) + ' s' : '?'} | first ${String(b.first).slice(0, 10)} id ${b.id} | ${recentlyTried(b.reel) ? 'TRIED LATELY' : 'free'} | ${String(CAPS[b.reel].caption).split('\n')[0].slice(0, 90)}`));
   process.exit(0);
 }
