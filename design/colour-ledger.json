@@ -161,6 +161,15 @@
    "date": "2026-12-22",
    "note": "house look, no board wait (core 9)",
    "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-ai-laptop.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-22",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
   }
  ],
  "c3": [
@@ -208,6 +217,14 @@
   },
   {
    "scene": "c3-hydroplane.html",
+   "set": "own: house look c3-mist-vermilion (PC.use set object, client pick 19 Dec)",
+   "hero": "#ef5a32",
+   "ground": "#e6eded",
+   "date": "2026-12-22",
+   "house": "c3-mist-vermilion"
+  },
+  {
+   "scene": "c3-mirror-closer.html",
    "set": "own: house look c3-mist-vermilion (PC.use set object, client pick 19 Dec)",
    "hero": "#ef5a32",
    "ground": "#e6eded",
