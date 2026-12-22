@@ -135,22 +135,26 @@ const NOW = Date.parse(process.env.POSTED_CHECK_NOW || '') || Date.now();   // '
 // the daily trial reel (client, 19 Dec 2026): a past reel the client posts himself with a new first line (design/trial-plan.json). It is found by that
 // first line and kept out of the reel match (else the day fallback could mark today's main reel posted), and marked on the app's trial row (/api/trial/hand)
 // with its Instagram id and time, so its numbers show there.
-let trialId = null, trialToday = null;
+let trialId = null, trialToday = null, repostId = null, repostToday = null;   // repost: client 22 Dec 2026, a winner reposted as an extra trial (row <day>-r)
 try {
   const plan = JSON.parse(readFileSync(process.env.TRIAL_PLAN_FILE || new URL('../design/trial-plan.json', import.meta.url), 'utf8')), today = istDay(new Date(NOW).toISOString());
   trialToday = CHANNEL === (plan.channel || 'web') ? (plan.queue || []).find((q) => q && q.day === today) || null : null;
   if (trialToday) trialToday.clock = plan.clock || '19:00';
   const key = trialToday ? norm(trialToday.first_line) : '';
   if (key.length >= 12) trialId = (items.find((m) => m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(key)) || {}).id || null;
+  repostToday = CHANNEL === (plan.channel || 'web') ? (plan.reposts || []).find((q) => q && q.day === today && q.reel) || null : null;
+  if (repostToday) repostToday.clock = repostToday.at || '14:00';
+  const rkey = repostToday ? norm(repostToday.first_line) : '';
+  if (rkey.length >= 12) repostId = (items.find((m) => m.id !== trialId && m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(rkey)) || {}).id || null;
 } catch (e) { say('⚠ Trial plan not read: ' + String(e.message || e).slice(0, 120)); }
-const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
+const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId && m.id !== repostId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
 const templateFor = (m) => byPost[m.id] || null;
 
 const media = [];
 for (const m of POST_CHECK ? items.slice().reverse() : items) {   // post check: probe on the oldest post, a minutes-old reel may not have insights yet
   const x = await insightsFor(m);
   media.push({
-    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
+    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, repost: m.id === repostId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
     metrics: { views: x.views ?? null, reach: x.reach ?? null, likes: x.likes ?? m.like_count ?? null, comments: x.comments ?? m.comments_count ?? null, saves: x.saved ?? null, shares: x.shares ?? null,
       watch_avg_ms: x.ig_reels_avg_watch_time ?? null, watch_total_ms: x.ig_reels_video_view_total_time ?? null,
       follows: x.follows ?? null, profile_visits: x.profile_visits ?? null, profile_activity: x.profile_activity ?? null,
@@ -311,6 +315,15 @@ if (trialHit && cookie) {
   trialMarked = !!(r && r.ok);
   if (!trialMarked) say(`⚠ Marking the trial reel posted failed (HTTP ${r ? r.status : 'network'})`);
 }
+const repostHit = media.find((m) => m.repost) || null;
+let repostMarked = false;
+if (repostHit && cookie) {
+  const r = await fetch(SITE + '/api/trial/hand', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie },
+    body: JSON.stringify({ day: istDay(repostHit.posted_at) + '-r', reel: repostToday.reel, ch: CHANNEL, first_line: repostToday.first_line, kind: repostToday.kind || 'winner', why: repostToday.why,
+      permalink: repostHit.permalink, media_id: String(repostHit.ig_id), posted_at: repostHit.posted_at }) }).catch(() => null);
+  repostMarked = !!(r && r.ok);
+  if (!repostMarked) say(`⚠ Marking the repost posted failed (HTTP ${r ? r.status : 'network'})`);
+}
 // 8. today's posting state for this channel (owner, 7 Nov 2026): sessions read these lines instead of asking the owner
 if (POST_CHECK) {
   const IST = 5.5 * 3600e3, today = istDay(new Date(NOW).toISOString()), hm = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(11, 16);
@@ -319,6 +332,7 @@ if (POST_CHECK) {
     if (m.template_id) seen.add(m.template_id);
     if (m.trial) { seen.add(trialToday.reel);   // a new reel made for the trial (kind experiment) is not also listed as NOT POSTED
       lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
+    if (m.repost) { lines.push(`POSTED repost: ${repostToday.reel} at ${hm(m.posted_at)} IST (${repostMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
   for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {
@@ -327,6 +341,8 @@ if (POST_CHECK) {
   }
   if (trialToday && !trialHit) { const late = NOW > Date.parse(`${today}T${trialToday.clock}:00+05:30`) + 30 * 60e3;
     lines.push(`NOT POSTED trial ${trialToday.clock}: ${trialToday.reel}${late ? ' (overdue)' : ' (not due yet)'}`); }
+  if (repostToday && !repostHit) { const late = NOW > Date.parse(`${today}T${repostToday.clock}:00+05:30`) + 30 * 60e3;
+    lines.push(`NOT POSTED repost ${repostToday.clock}: ${repostToday.reel}${late ? ' (overdue)' : ' (not due yet)'}`); }
   if (!lines.length) lines.push(`POSTED ${CHANNEL}: nothing planned or posted today (${today})`);
   for (const l of lines) say(l);
 }

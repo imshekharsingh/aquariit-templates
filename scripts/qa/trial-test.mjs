@@ -42,6 +42,10 @@ ok('no links when the video is not in the store', r.s === 409 && r.j.error === '
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-20' } }); ok('"I posted it" marks the day posted by hand', r.s === 200 && r.j.row.state === 'posted' && r.j.row.line === 'Posted by hand');
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21', reel: 'showreel-19-numbers', first_line: 'New words' } }); ok('"I posted the trial" before the run creates a posted day', r.s === 200 && r.j.row.state === 'posted' && r.j.row.reel === 'showreel-19-numbers');
 r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-21', state: 'queued', reel: 'showreel-19-numbers' } }); ok('...and that day\'s 19:00 run is cancelled (claim refused)', r.s === 409 && r.j.error === 'posted');
+// 22 Dec 2026 (client: two winner reposts a week beside the daily trial): the repost is its own row, <day>-r, and never touches the day's trial
+r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21-r', reel: 'showreel-35-list', first_line: 'Repost words', kind: 'winner' } }); ok('a repost posted by hand gets its own row (<day>-r)', r.s === 200 && r.j.row.day === '2026-12-21-r' && r.j.row.reel === 'showreel-35-list');
+r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21x', reel: 'showreel-35-list' } }); ok('any other day key is refused', r.s === 400);
+r = await call('/api/trial'); ok('GET /api/trial: both rows of that day, and the plan\'s reposts list', r.s === 200 && ['2026-12-21', '2026-12-21-r'].every((d) => r.j.rows.some((x) => x.day === d)) && Array.isArray(r.j.reposts));
 
 // ---------- part 2: the picker and the publisher against a mock site + mock Instagram ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });

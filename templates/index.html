@@ -1143,8 +1143,8 @@
     if (s.cover) { var cv = el('button', 'btn g', 'Save cover'); cv.type = 'button'; cv.lab = 'Save cover'; cv.addEventListener('click', function(){ save(s, cv, true); }); row.appendChild(cv); }
     // a posted reel lined up as a trial: the post text is the trial's (fresh first line), and once the trial day has a row, "I posted the trial" records a hand post
     var tr = trialFor(s.name);
-    if (tr) { var tday = tr.day === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tr.day);
-      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted ' + tday : 'Trial reel \u00b7 post it ' + tday + ' at ' + ((TRIALJ && TRIALJ.clock) || '19:00') + ' with the post text below, then tap I posted the trial.')); d.appendChild(trialMark(tr));
+    if (tr) { var tday = tDay(tr) === ((TRIALJ && TRIALJ.today) || istToday()) ? 'today' : nice(tDay(tr)), tw = isRepost(tr) ? 'Repost as a trial' : 'Trial reel';
+      d.appendChild(el('div', 'ai on', tr.state === 'posted' ? tw + ' \u00b7 posted ' + tday : tw + ' \u00b7 post it ' + tday + ' at ' + trialAt(tr) + ' with the post text below, then tap I posted the trial.')); d.appendChild(trialMark(tr));
       row.appendChild(trialPostedBtn(tr)); }
     var sh = shortsOn(s, meta) ? shortsBlock(s) : null; if (sh) d.appendChild(el('h3', 'plat', 'Instagram'));
     d.appendChild(cap); d.appendChild(row); d.appendChild(src); if (sh) d.appendChild(sh);
@@ -1445,7 +1445,7 @@
       var tr = trialFor(s.name), orig = m.caption;   // a reel lined up as today's or a coming trial: the post text is the one the trial goes out with (its fresh first line)
       if (m.caption && tr && tr.first_line) m = Object.assign({}, m, { caption: [tr.first_line].concat(String(m.caption).split('\n').slice(1)).join('\n') });
       if (tr && !compact) row.appendChild(trialPostedBtn(tr));
-      if (tr && !compact) { b.insertBefore(el('div', 'ai on', tr.state === 'posted' ? 'Trial reel \u00b7 posted' : 'Trial reel \u00b7 post it ' + (tr.day === (TRIALJ.today || istToday()) ? 'today' : nice(tr.day)) + ' at ' + (TRIALJ.clock || '19:00') + ' with the post text below, then tap I posted the trial.'), cap); b.insertBefore(trialMark(tr), cap); }
+      if (tr && !compact) { b.insertBefore(el('div', 'ai on', tr.state === 'posted' ? (isRepost(tr) ? 'Repost as a trial' : 'Trial reel') + ' \u00b7 posted' : (isRepost(tr) ? 'Repost as a trial' : 'Trial reel') + ' \u00b7 post it ' + (tDay(tr) === (TRIALJ.today || istToday()) ? 'today' : nice(tDay(tr))) + ' at ' + trialAt(tr) + ' with the post text below, then tap I posted the trial.'), cap); b.insertBefore(trialMark(tr), cap); }
       if (m.caption) { cap.textContent = postText(m); cap.classList.remove('wait'); copy.disabled = false; if (pn) pn.disabled = false;
         TITLES[s.name] = firstLine(orig || m.caption); nm.textContent = TITLES[s.name]; }
       else { cap.textContent = 'No post text for this reel yet.'; }
@@ -1881,7 +1881,7 @@
       var trs = c === tch ? trialItems(today).filter(function(x){ return x.day >= today; }) : [], trOf = {}; trs.forEach(function(x){ if (x.trial.reel) trOf[x.trial.reel + '@' + x.day] = x; });
       g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; var nd = reelCardToday(it, c, today, tx ? tx.trial : null); if (nd) items.push({ day: it.r.day, t: it.r.slot || '', o: 0, rk: tx ? 3 : RANK[c], node: nd }); });
       if (!NO_WIP) (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ items.push({ day: q.postOn, t: q.postAt || '', o: 1, rk: RANK[c], node: rqRow(q) }); });
-      trs.filter(function(x){ return !x.merged && (!NO_WIP || (x.trial.reel && released(x.trial.reel))); }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
+      trs.filter(function(x){ return !x.merged && (!NO_WIP || (x.trial.reel && released(x.trial.reel))); }).forEach(function(x){ items.push({ day: x.day, t: trialAt(x.trial), o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
       items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : a.o - b.o; });   // same slot: posting order (web, then its trial)
       items.filter(function(x){ return x.day <= today; }).forEach(function(x){ tonight.push(x); }); items = items.filter(function(x){ return x.day > today; });
       items.forEach(function(x){ x.ch = c; coming.push(x); }); });
@@ -1922,9 +1922,9 @@
     var steps = it.wf && it.wf.steps && it.wf.steps.map(function(p){ var q = { k: p.k, l: p.l, s: p.s }; if ((cs.k === 'ready' && p.k !== 'posted') || cs.k === 'done') q.s = 'done'; return q; });
     if (cs.k === 'ready' && /^Ready \u00b7 posts /.test(cs.t)) cs = { k: cs.k, t: 'Ready', act: cs.act };   // the day and time already lead the line
     return rcard({ ch: ch, mark: trial || null, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : '', title: r.title || label(r), st: cs, reel: r.name, steps: steps, need: needsYou(cs, r.day, today), onOpen: function(){ openReel(r.name); } }); }
-  function trialCard(t, ch, today){ var clock = (TRIALJ && TRIALJ.clock) || '19:00', cs = trialState(t, clock), has = t.reel && DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === t.reel && x.video; });
-    if (cs.k === 'plan') cs = { k: 'plan', t: 'Goes out to non-followers' };   // the time already leads the line
-    var c = rcard({ ch: ch, mark: t, when: whenLbl(t.day || today, today), time: clock, tag: 'Trial', title: t.reel ? trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', need: cs.k === 'you', open: has ? 'Open the reel' : null,
+  function trialCard(t, ch, today){ var clock = trialAt(t), cs = trialState(t, clock), has = t.reel && DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === t.reel && x.video; });
+    if (cs.k === 'plan') cs = isRepost(t) && has ? { k: 'ready', t: 'Ready to post at ' + clock, act: 'Post it' } : { k: 'plan', t: 'Goes out to non-followers' };   // the time already leads the line; a repost with its video is ready like any reel (22 Dec 2026)
+    var c = rcard({ ch: ch, mark: t, when: whenLbl(tDay(t) || today, today), time: clock, tag: 'Trial', title: t.reel ? (isRepost(t) ? 'Repost \u00b7 ' : '') + trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', need: cs.k === 'you' || cs.k === 'ready', open: has ? 'Open the reel' : null,
       onOpen: function(){ if (has) { openReel(t.reel); return; } c.open = true; var pk = c.querySelector('.tpack'); if (pk) pk.scrollIntoView({ block: 'nearest' }); }, body: !has && t.reel ? function(){ return trialPack(t); } : null });
     c.classList.add('rc-trial'); return c; }
   function rcard(o){ var key = 'rc:' + (o.reel || o.title) + ':' + (o.tag || ''), c = el('details', 'rc rc-' + o.st.k), s = el('summary', 'rcb'), top = el('span', 'rct'), bot = el('span', 'rch'), x = el('div', 'rcx');
@@ -2202,10 +2202,17 @@
   function trialItems(today){ var j = TRIALJ; if (!j) return [{ day: today, trial: { day: today, reel: '', state: 'wait' } }]; var out = [], rows = j.rows || [], q = j.queue || [];
     var tom = new Date(Date.parse(today + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
     [today, tom].forEach(function(d){ var r = rows.filter(function(x){ return x.day === d; })[0], p = q.filter(function(x){ return x.day === d; })[0];
-      if (r) out.push({ day: d, trial: r }); else if (p) out.push({ day: d, trial: { day: d, reel: p.reel, first_line: p.first_line, kind: p.kind || '', why: p.why || '', state: 'planned' } }); else if (d === today) out.push({ day: d, trial: { day: d, reel: '', state: 'planned' } }); });
+      if (r) out.push({ day: d, trial: r }); else if (p) out.push({ day: d, trial: { day: d, reel: p.reel, first_line: p.first_line, kind: p.kind || '', why: p.why || '', state: 'planned' } }); else if (d === today) out.push({ day: d, trial: { day: d, reel: '', state: 'planned' } });
+      // REPOST (client 22 Dec 2026: two winner reposts a week beside the daily trial): its own row on its day, key <day>-r, at its own time
+      var rp = (j.reposts || []).filter(function(x){ return x.day === d; })[0], rr = rows.filter(function(x){ return x.day === d + '-r'; })[0];
+      if (rr || rp) out.push({ day: d, trial: trialRepost(rr, rp, d) }); });
     return out; }
-  function trialRow(x){ var r = x.trial, clock = (TRIALJ && TRIALJ.clock) || '19:00', wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
-    t.appendChild(el('span', 'wd', wfDay(r.day) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', 'Trial reel \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
+  function trialRepost(rr, rp, d){ var t = rr ? Object.assign({}, rr) : { day: d + '-r', reel: rp.reel, first_line: rp.first_line, kind: rp.kind || 'winner', why: rp.why || '', state: 'planned' }; t.repost = true; t.at = (rp && rp.at) || t.at || '14:00'; return t; }
+  function isRepost(t){ return !!t && (t.repost || /-r$/.test(t.day || '')); }
+  function trialAt(t){ if (!isRepost(t)) return (TRIALJ && TRIALJ.clock) || '19:00'; var p = ((TRIALJ && TRIALJ.reposts) || []).filter(function(x){ return x.day === tDay(t); })[0]; return t.at || (p && p.at) || '14:00'; }
+  function tDay(t){ return String((t && t.day) || '').slice(0, 10); }
+  function trialRow(x){ var r = x.trial, clock = trialAt(r), wrap = el('div', 'wfitem'), b = el('button', 'wfrow'), t = el('span', 'wt'); b.type = 'button';
+    t.appendChild(el('span', 'wd', wfDay(tDay(r)) + ' \u00b7 ' + clock)); t.appendChild(el('span', 'wn twrap', (isRepost(r) ? 'Repost' : 'Trial reel') + ' \u00b7 ' + (r.reel ? trialName(r.reel) : 'best past reel'))); b.appendChild(t);
     var st = r.state === 'posted' ? ['good', (r.line === 'Posted by hand' ? 'Trial posted by you' : 'Trial posted') + (r.views != null ? ' \u00b7 ' + (+r.views).toLocaleString('en-GB') + ' views' : '')] : r.state === 'failed' ? ['waiting', 'Did not post: post it by hand'] : (TRS || {})[r.state] ? ['grading', 'Trial: ' + TRS[r.state][1]] : ['none', 'Ready for you to post at ' + clock + ' as a Trial' + (r.first_line ? ' \u00b7 \u201c' + r.first_line + '\u201d' : '')];
     b.appendChild(el('div', 'dstat ' + st[0], st[1])); b.appendChild(trialMark(r));
     if (r.reel) b.appendChild(el('div', 'wx', 'Tap to open the reel: video, cover, post text'));
@@ -2217,7 +2224,7 @@
   function trialWin(t){ var l = (TRIALJ && TRIALJ.share) || []; return t ? l.filter(function(x){ return x && (x.day === t.day || (!x.day && x.reel === t.reel)); })[0] || null : null; }
   function trialMarkText(t){ var w = trialWin(t);
     if (w) return w.done ? { k: 'shared', t: 'Shared to followers \u2713' } : { k: 'win', t: 'Won: share to followers \u00b7 Instagram: open the reel \u203a Insights \u203a Share to followers' + (w.why ? ' (' + w.why + ')' : '') };
-    return { k: 'set', t: 'Instagram: Trial ON \u00b7 Auto-share OFF' }; }
+    return { k: 'set', t: (isRepost(t) ? 'Repost \u00b7 ' : '') + 'Instagram: Trial ON \u00b7 Auto-share OFF' }; }
   function trialMark(t){ var m = trialMarkText(t), d = el('div', 'tmark ' + m.k, m.t); d.setAttribute('data-tmark', m.k); return d; }
   // "I posted the trial" (client 19 Dec 2026: "I don't see a way to tell you that it's posted"): marks the day posted, which also cancels that day's 19:00 post
   function trialPostedBtn(tr){ if (!tr || tr.state === 'posted') return el('div', 'ai on', tr && tr.state === 'posted' ? 'Trial posted \u2713' + (tr.line === 'Posted by hand' ? ' (by you)' : '') : '');
@@ -2229,7 +2236,8 @@
   // a trial day of this reel that did not go out (failed, today or later): the client posts it by hand from the reel page (19 Dec 2026)
   function trialHand(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(); return (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t && x.state === 'failed'; })[0] || null; }
   function trialFor(name){ var j = TRIALJ; if (!j) return null; var t = j.today || istToday(), r = (j.rows || []).filter(function(x){ return x.reel === name && x.day >= t; })[0]; if (r) return r;
-    return (j.queue || []).filter(function(x){ return x.reel === name && x.day >= t; })[0] || null; }
+    var q = (j.queue || []).filter(function(x){ return x.reel === name && x.day >= t; })[0]; if (q) return q;
+    var rp = (j.reposts || []).filter(function(x){ return x.reel === name && x.day >= t; })[0]; return rp ? trialRepost(null, rp, rp.day) : null; }
   // everything that goes out with the trial (client 19 Dec 2026: "I don't see caption, cover, anything alongside"): the video, the cover, and the exact post text
   function trialPack(r){ var box = el('div', 'tpack'); box.appendChild(el('p', 'tnote', r.kind === 'experiment' ? 'A new reel made for this trial: it changes one thing from our usual reels' + (r.why ? ' (' + r.why.replace(/^Experiment \d+:\s*/, '') + ')' : '') + ', so we learn what works. It goes out as an Instagram trial: non-followers only, not on the grid.' : 'The same reel we posted before, not remade. Only the first line of the caption is new, so strangers see fresh words. It goes out as an Instagram trial: non-followers only, not on the grid.'));
     box.appendChild(trialVideo(r.reel));
@@ -2255,7 +2263,7 @@
     document.getElementById('trial-s').textContent = today ? '\u00b7 ' + st[1] : '\u00b7 today ' + (j.clock || '19:00');
     var card = function(r, isToday){ var d = el('details', 'poc' + (isToday ? (r.state === 'failed' ? ' crit' : ' now') : '')), sm = el('summary'), hd = el('div', 'ph'), s2 = TRS[r.state] || ['no', 'Planned'];
       if (isToday && r.state === 'failed') d.open = true;
-      hd.appendChild(el('span', 'pn', (isToday ? 'Today \u00b7 ' : nice(r.day) + ' \u00b7 ') + trialName(r.reel))); hd.appendChild(el('span', 'ppill ' + s2[0], s2[1])); sm.appendChild(hd);
+      hd.appendChild(el('span', 'pn', (isToday ? 'Today \u00b7 ' : nice(tDay(r)) + ' \u00b7 ') + (isRepost(r) ? 'Repost \u00b7 ' : '') + trialName(r.reel))); hd.appendChild(el('span', 'ppill ' + s2[0], s2[1])); sm.appendChild(hd);
       var bits = [r.first_line ? 'New first line: \u201c' + r.first_line + '\u201d' : 'Its own caption']; if (r.views != null) bits.push((+r.views).toLocaleString('en-GB') + ' views'); if (r.reach != null) bits.push((+r.reach).toLocaleString('en-GB') + ' reached');
       sm.appendChild(el('p', 'pd tnum', bits.join(' \u00b7 '))); sm.appendChild(trialMark(r)); d.appendChild(sm);
       if (r.reel) { var vb = null; d.addEventListener('toggle', function(){ if (d.open && !vb) { vb = trialPack(r); d.insertBefore(vb, d.children[1] || null); } }); if (d.open) { vb = trialPack(r); d.appendChild(vb); } }
@@ -2274,8 +2282,10 @@
       h0.appendChild(el('span', 'pn', 'Today \u00b7 ' + (pl ? trialName(pl.reel) : 'best free web reel'))); h0.appendChild(el('span', 'ppill no', 'At ' + (j.clock || '19:00'))); d0.appendChild(h0);
       d0.appendChild(el('p', 'pd', pl ? (pl.first_line ? '\u201c' + pl.first_line + '\u201d' : 'Its own caption') : 'Picked at ' + (j.clock || '19:00') + ' from our best web reels by views')); box.appendChild(d0); }
     if (NO_WIP) queue = queue.filter(function(q){ return q.reel && released(q.reel); });   // a trial still being made is not shown (client 20 Dec 2026)
+    // 22 Dec 2026: the winner reposts (their own rows, own time) are lined up too, unless already posted
+    queue = queue.concat((j.reposts || []).filter(function(q){ return !rows.some(function(r){ return r.day === q.day + '-r' && r.state === 'posted'; }); }).map(function(q){ return trialRepost(null, q, q.day); })).sort(function(x, y){ return tDay(x) < tDay(y) ? -1 : tDay(x) > tDay(y) ? 1 : 0; });
     if (queue.length) { box.appendChild(el('h3', 'lbl', 'Lined up'));
-      queue.slice(0, 7).forEach(function(q){ var d = el('div', 'poc'), h = el('div', 'ph'); h.appendChild(el('span', 'pn', nice(q.day) + ' \u00b7 ' + trialName(q.reel))); h.appendChild(el('span', 'ppill no', (j.kinds && q.kind === 'hook') ? 'New opening' : 'Past winner')); d.appendChild(h);
+      queue.slice(0, 7).forEach(function(q){ var d = el('div', 'poc'), h = el('div', 'ph'); h.appendChild(el('span', 'pn', nice(tDay(q)) + ' \u00b7 ' + (isRepost(q) ? trialAt(q) + ' \u00b7 Repost \u00b7 ' : '') + trialName(q.reel))); h.appendChild(el('span', 'ppill no', isRepost(q) ? 'Repost' : (j.kinds && q.kind === 'hook') ? 'New opening' : q.kind === 'experiment' ? 'Experiment' : 'Past winner')); d.appendChild(h);
         d.appendChild(el('p', 'pd', q.first_line ? '\u201c' + q.first_line + '\u201d' : 'Its own caption')); box.appendChild(d); }); }
     var past = rows.filter(function(r){ return r.day !== j.today; }).concat((j.history || []).map(function(h){ return { day: h.day, reel: h.reel, first_line: h.first_line, why: (h.why || '') + (h.by === 'hand' ? ' (posted by hand)' : ''), state: 'posted' }; }))
       .sort(function(x, y){ return x.day < y.day ? 1 : -1; });
