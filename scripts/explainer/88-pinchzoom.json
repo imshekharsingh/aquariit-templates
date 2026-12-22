@@ -2,7 +2,7 @@
  "name": "showreel-88-pinchzoom",
  "seek": "scripts/explainer/88-pinchzoom.html",
  "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one restaurant menu page (K12 card), still camera. Two finger dots pinch the menu image and it stretches then snaps back; the page's viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; on 'Delete both' the settings fly into the brackets and carry them off, and the pinch zooms the menu 2.4x and pans to the prices.",
- "dur": 21,
+ "dur": 20.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,24 +11,22 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "You pinch to read the menu, and it won't zoom. It just snaps back. Still tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.",
+  "text": "You pinch to read the menu, and it won't zoom. It just snaps back, still too tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
    3.35,
-   4.65,
    6.35,
    8.95,
    12.35,
-   17.25,
-   18.45
+   16.75,
+   17.95
   ],
   "speeds": [
    0.9,
-   0.9,
-   0.9,
+   0.85,
    0.88,
    0.85,
    0.88,
@@ -108,7 +106,13 @@
     "#afaeb8",
     "#a4a3ae",
     "#fbfaf7",
-    "#2f3147"
+    "#2f3147",
+    "#cbbfa9",
+    "#bcae96",
+    "#e9e1d2",
+    "#8f8576",
+    "#5f5a68",
+    "#6f6a78"
    ],
    "alert": "#f0603a",
    "ink": [
@@ -160,7 +164,7 @@
  "max_len": 25,
  "topic": "zoom",
  "calm": {
-  "dur": 20.97964772727273,
+  "dur": 20.37964772727273,
   "beats": [
    [
     0,
@@ -174,7 +178,7 @@
    ],
    [
     12.800636363636361,
-    20.97964772727273,
+    20.37964772727273,
     "the settings go; the pinch zooms down to the prices"
    ]
   ],
@@ -193,7 +197,7 @@
    ],
    [
     12.800636363636361,
-    20.97964772727273,
+    20.37964772727273,
     "loop"
    ]
   ],
