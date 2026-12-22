@@ -69,3 +69,8 @@ UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
 SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
 HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
 HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
+
+## CRITIC + BAR, local draft 64d7da13 on c0ea440 (craft thread, 23 Dec 2026 ~02:40 IST)
+Round 1 (b2942b55) BELOW: flat red fireball with a slab mound, dashed debug outline and clipped pan on the lean-in, tiny drop, red teacher box round the glass, weak keep frame. Round 2 checked on all 21 one-second frames + full size at 4, 9, 11, 11.5, 18 s: the fireball now has a white-hot core, a plume, oil drops on arcs and warms the room; the lean-in keeps the pan whole with no outline; the stop badge sits on the glass; HIGH lands in one step; the keep frame reads "lid on" / "heat off" with the crossed-out glass as the before. The pan acts on every line (flare on "grease fire", drop sinks, steam, burst, lid slides, flames die, knob to OFF). Note for later, not blocking: the steam flash at ~10 s still reads a little like a white dish in the pan.
+BAR: HOLDS vs parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-grease-fire.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, local draft 64d7da13 on c0ea440)
