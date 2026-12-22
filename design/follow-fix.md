@@ -19,7 +19,9 @@ channel. Viewers get no reason to follow. Instagram gives no follows per reel, s
 
 ## Numbers
 Main web reels count on from the ~81 posts on the grid: the first main reel posting on Thu 24 Dec is **Nº 82**, then +1 per main reel posted.
-A held reel keeps its number for when it posts. Trials and winner reposts carry no number.
+Next number = the highest `series.n` in scripts/explainer/*.json + 1 (`node scripts/starter.mjs web <slug>` fills it). Thu 24 main = 82, Fri 25 main = 83.
+A held reel keeps its number for when it posts. Trials carry `"series": {}` (no number). Winner reposts are old videos without the tag and keep their old
+captions.json postOn, so the check skips them.
 
 ## Profile (the client changes it himself)
 - Name field: `One-line web fixes` (searchable)

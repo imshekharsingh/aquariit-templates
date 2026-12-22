@@ -19,7 +19,7 @@
 // The look kit (scripts/kit/look.js) is ON in every new scene and config ("look": { "on": true }); see design/gold.md "Look kit".
 // Then: the captions.json entry, the review file, stills (tech: KIT_Q=0.5 python3 techkit/make.py <slug> --fake-vo --stills ...; web and
 // Turns Out: node scripts/showreel/stills.mjs <config>), ONE render, Output QA (LOOK vs gold), python3 scripts/qa/side-by-side.py for the critic.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -188,7 +188,11 @@ if (ch === 'web' && !args.includes('--gold46')) {
       change: ['name (next Nº)', 'style (one line: this reel)', 'voice.text (= TEXT in the scene)', 'qa.focus boxes if the hero moved', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene', 'design/colour-ledger.json line'],
       keep: 'the bar frame (hook, one big hero card, code card ending, keep frame), the house look, every kit block; UI CLEAN: PASS (hero UI from pu-* and PP parts) and a BAR: HOLDS line before render (design/bar-gate.md)' },
     style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
-  out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
+  out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}\n\nFollow for a one-line fix every day.\nTomorrow: <next web topic>`;
+  // follow fix (client yes, 23 Dec 2026; design/follow-fix.md): the series tag + follow line. Next Nº = highest "series.n" in scripts/explainer + 1 (82 first).
+  // A TRIAL sets "series": {} (no number); a held reel keeps its number.
+  { let hi = 81; for (const f of readdirSync(join(root, 'scripts/explainer'))) if (f.endsWith('.json')) { try { const n = JSON.parse(rd('scripts/explainer/' + f)).series?.n; if (n > hi) hi = n; } catch {} }
+    out.series = { n: hi + 1 }; console.log(`series: Nº ${hi + 1} (a trial: set "series": {})`); }
   put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 } else
 if (ch === 'web') {
