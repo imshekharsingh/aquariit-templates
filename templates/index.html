@@ -1667,7 +1667,7 @@
     if (o.posted) return { k: 'done', t: 'Posted' };
     if (o.fin) return o.day === o.today ? { k: 'ready', t: o.due ? 'Due now: post it' : 'Ready to post at ' + sl, act: 'Post it' } : { k: 'ready', t: 'Ready \u00b7 posts ' + (o.dayName || '') + ' ' + sl };
     // 20 Dec 2026 (posting plan: the studio decides): a look, clip or draft is the studio's own step now, never a prompt for the client
-    if (o.held) return { k: 'held', t: 'Held' + (o.why ? ': ' + o.why : '') + ' \u00b7 nothing posts for this channel today' };
+    if (o.held) return { k: 'held', t: o.why ? 'Held: ' + o.why : 'Held \u00b7 nothing posts for this channel today' };
     if (lk && lk.wait) return { k: 'work', t: lk.k === 'clip' ? 'Checking the motion' : 'Setting the look' };
     if (ds && (ds.k === 'waiting' || ds.k === 'grading')) return { k: 'work', t: 'Finishing: draft #' + dr.n + ' in final checks' };
     if (g('render') === 'fail') return { k: 'work', t: 'Final video failed, being fixed' };
@@ -1793,7 +1793,7 @@
     b.appendChild(m); b.appendChild(el('span', 'chev', '›'));
     b.addEventListener('click', function(){ openReel(r.name); }); return b; }
   function tdRender(){ var j = jLast, now = Date.now(), g = j ? tdGroups(j.reels, j.today, ticks, now, SROWS) : { post: [], next: [], done: [] }, old = jOld(j);
-    QORDER = tdOrder(g); TPOST = old ? 0 : g.post.filter(function(it){ return it.st.k === 'ready' && (!NO_WIP || released(it.r.name)); }).length;
+    QORDER = tdOrder(g);
     var pl = document.getElementById('post-list'), nl = document.getElementById('next-list'), dl = document.getElementById('done-list'); pl.textContent = nl.textContent = dl.textContent = '';
     g.post.forEach(function(it){ pl.appendChild(tdRow(it, true)); });
     if (!g.post.length) pl.appendChild(el('p', 'tempty', j ? 'Nothing to post today.' : 'Loading…'));
@@ -1866,13 +1866,18 @@
     tonight.forEach(function(x){ var k = (/\brc-(\w+)/.exec(x.node.className) || [])[1]; if (k === 'you' || k === 'plan') k = 'ready'; /* a trial waiting for its time is ready to post */ if (k in kinds) kinds[k]++; });
     sec.appendChild(el('h2', null, 'Today \u00b7 post in this order'));
     sec.appendChild(el('p', 'tnl', tonight.length ? [kinds.ready ? kinds.ready + ' ready' : '', kinds.work ? kinds.work + ' finishing' : '', kinds.held ? kinds.held + ' held' : '', kinds.done ? kinds.done + ' posted' : ''].filter(Boolean).join(' \u00b7 ') + '. Open each ready reel, save the video, copy the text, post it, then the next.' : 'Nothing to post today.'));
+    TPOST = kinds.ready; try { syncNeeds(); } catch (e) {}   // 22 Dec 2026: the top line, the badge and this card count the same reels
     var ol = el('div', 'tnlist'); tonight.forEach(function(x){ ol.appendChild(x.node); }); sec.appendChild(ol); box.appendChild(sec);
     box.appendChild(el('h2', 'lbl tcome', 'Coming days')); fold.forEach(function(d){ box.appendChild(d); }); }
   function reelCardToday(it, ch, today, trial){ var r = it.r, lb = LLATEST.filter(function(x){ return x.reel === r.name; })[0] || null, fin = finalOf(r.name);
     var posted = !!(ticks[r.name] || (r.state && r.state.k === 'posted') || (r.stages && r.stages.posted && r.stages.posted.s === 'done'));
     var held = !!(r.held || (r.state && r.state.k === 'held')), why = (r.state && r.state.k === 'held' && ([].concat(r.state.why || []).join(' \u00b7 ') || r.state.t)) || (typeof r.held === 'string' ? r.held : '');
     if (/^held$/i.test(why)) why = '';
-    if (NO_WIP && !posted && !held && !released(r.name)) return null;   // still being made: not shown at all (client 20 Dec 2026)
+    // 22 Dec 2026 (client: "align with what's being shown in the app"): a reel being remade carries "heldNote" in captions.json; while it is hidden it
+    // shows as Held with that line (e.g. "New version coming, don't post yet"); its builder only flips hidden to false when the new final lands
+    var cm = (DATA && DATA.c[r.name]) || {}; if (cm.heldNote && cm.hidden && !posted) { held = true; why = String(cm.heldNote); }
+    if (NO_WIP && !posted && !held && !released(r.name)) return null;
+    if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
     var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
     // the steps agree with the status: a final ready to post has every step before Post done; a posted reel has all of them done
