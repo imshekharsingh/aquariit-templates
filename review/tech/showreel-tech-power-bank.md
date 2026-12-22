@@ -1,0 +1,49 @@
+# showreel-tech-power-bank (tech)
+
+## REEL CARD
+IDEA: Is a 20,000 mAh power bank worth it? The 20,000 is counted at its cells (about 3.7 V); about a third is lost as heat on the way into the phone, so you get about three full charges, not five (Anker: 60-70 % delivered; 3-4 charges for 3,500-4,000 mAh phones, 2-3 for 4,500-5,000 mAh). Verdict: worth it if you're away from a plug all day; skip it for one top-up a day.
+CLIENT: 20 Dec posting plan 3: Tech = buyer's questions with one verdict; 22 Dec 21:18 IST: Tech three a week (Mon/Wed/Fri), buyer questions only. 18 Dec "enlighten, not tricks". 23 Dec 01:10 IST (Prashant via coordinator): build Fri 25 now with spare usage; unsure about building far ahead: take it to a reviewed draft, then on Thu 24 Dec 12:00 IST check Wednesday's numbers and change what they support before the final render.
+STEP: topic + facts (Anker Support, Anker guide, FAA) 23 Dec; voice sample run 51151883212 (all 6 lines heard as written, speed .9); scene built on the house look; UI CLEAN PASS, HERO ACTS PASS 87 % (local).
+NEXT: voice-only run on main, LOCAL DRAFT, critic on the draft, BAR from the craft thread. STOP before the finish render until the Thu 24 Dec 12:00 IST numbers check.
+TRIED AND REJECTED: "Is a 100 W charger worth it?" (charger myth reel Sun 15 Nov in topics.md); Wi-Fi 7 router (no primary-source line on both ends); 5G and AI laptop (posted 22 / 23 Dec).
+
+## SCOUT
+FACTS: Anker Support "Why Is the Rated Capacity Marked on a Power Bank Lower Than Expected?" (service.anker.com, read 23 Dec 2026): mAh rating = total capacity of the internal cells, cells around 3.7 V, output rated at 5 V, boost circuit typically ~82 % efficient (10,000 mAh -> ~6,000 mAh rated). Anker "Is a 20000mAh power bank too much" (anker.com/uk blog, read 23 Dec 2026): delivers about 55-70 % (FAQ 60-70 %) of rated mAh in use; 3-4 full charges for 3,500-4,000 mAh phones, 2-3 for 4,500-5,000 mAh; 350-530 g; ~74 Wh, under the common 100 Wh airline limit. FAA PackSafe "Airline Passengers and Batteries" (faa.gov, updated 2 Oct 2026): power banks must be carried on, never checked; up to 100 Wh without approval.
+DO NOT SAY: an exact number of charges for a named phone; "the voltage conversion alone loses a third" (the loss is heat in conversion and charging; the 3.7 V point explains where the number is counted); brand names on screen other than the source pill; a real product's look.
+SCOUT: DONE 23 Dec
+
+## CLIENT
+CURRENT DRAFT: #0 (scene built, local checks only)
+CLIENT NOTES: 0 of 0 hold (draft #0) (no client notes under the posting plan)
+OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinator relay 23 Dec 01:09 IST: no Good or pick needed): topic is a gadget the viewer owns or just got (20,000 mAh power bank, Anker sources); opening shows the bank charging the phone with "20,000 mAh on the box. / Five phone charges?"; nothing broken at phone size checked by the critic and BAR; ending names who to send it to. Final render waits for the Thu 24 Dec 12:00 IST numbers check (coordinator relay 23 Dec 01:10 IST, Prashant unsure about building far ahead).
+
+## LOCKED
+- house look tech-graphite-cobalt; our own power bank and phone (K12 / K14), invented brand, no logos.
+- frame 0 finished: bank charging the phone, five empty charge slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s.
+- the number is "counted at the cells"; about a third "lost as heat"; "about three charges, not five": never more exact than the Anker ranges.
+- end on the verdict card (Worth it if / Skip it if) with the source pill inside and the send pill under the title.
+
+## SCRIPT
+SCRIPT: Twenty thousand on the box. Five phone charges, right? / That number is counted at the cells inside. / About a third turns to heat on the way to your phone. / So expect about three charges, not five. / Worth it if you're away from a plug all day. / Send this to whoever just got one for Christmas.
+SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51151883212 at speed .9, every line heard as written ("20 000 on the box 5 phone charges right" ... "Send this to whoever just got one for Christmas"); no heteronyms (live/read/lead/close/wind). 55 words, 7 sentences, voice.at per sentence 0.2 / 2.3 / 4.4 / 7.3 / 11.2 / 14.0 / 17.6 (planned; re-time on the real voice).
+
+References used (design/references.md): RS-49-1
+
+## GATE (design/mandatory.md; builder, 23 Dec 2026)
+1. Topic: PASS: a gadget the viewer owns or just got (20,000 mAh power bank), a buyer's question with one verdict (posting-plan 3)
+2. Frame 0: PASS: the bank charging the phone, five empty slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec)
+4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
+5. Motion: PASS: one camera journey; the bank acts on every line (settle, jolt on "Five", glass + lean, heat shiver + tip toward the phone, a dip per charge, cells empty, "no" shake, rise with the verdict)
+6. Subtitles: PASS: kit word captions, 30 css, key words in the two accents
+7. Voice: PASS: 7 timed sentences, 55 words, voice sample run 51151883212 heard as written
+8. Sound: PASS: one cue per event (see direction card 7); bed ducked under the voice
+9. Payoff: PASS: verdict card keep frame + send pill
+10. Facts: PASS: Anker Support rated-capacity article, Anker 20,000 mAh guide, FAA PackSafe (read 23 Dec 2026)
+11. Post data: PASS: captions.json showreel-tech-power-bank, channel tech, postOn 2026-12-25 20:00, hidden true until the finish render
+12. Review file: PASS: this file, reel card at the top
+13. After the render: PENDING
+14. Cuts: PASS: AUTO FLOW (stills.mjs 23 Dec)
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW
+17. Strobes: PASS: AUTO FLOW: strobes 0
