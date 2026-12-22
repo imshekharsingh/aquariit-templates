@@ -7467,5 +7467,51 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-89-readjump": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Text jumps while you're reading? 📰 A banner loads late above it and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no room for it. When it arrives (or swaps for a taller one), everything under it moves, and you lose your line.\n\nKeep the room before it loads:\n.banner { min-height: 120px; }\n\nThe box holds its height while it's empty, the banner drops into it, and the text stays still. (This kind of jump is what browsers measure as layout shift, CLS.)\n\nSave the room. The text stays still.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
+  "aiLabel": false,
+  "about": "You're reading an article on your phone; a banner loads late above it, grows and swaps, and every line you're reading jumps. The page kept no room for it. Fix: give the banner's box a min-height (MDN min-height: the box is never shorter than that, so the room is kept before the banner arrives). Web TRIAL for Wed 23 Dec 20:00 IST, replacing the 88 FAQ trial (client 22 Dec 22:01 IST: a November winner-family fault reel); posted by the client as an Instagram Trial.",
+  "concept": "House look web-ink-vermilion, ~23 s: an article page card; a late banner shoves the text down and up four times while your reading mark is left on the wrong line (vermilion, 'Jumped 4×'); the page rewinds to a 0 px slot; the code card lands, '120px' flies into the slot and the room opens (mint); the banner drops in and nothing moves; keep frame 'Save the room. The text stays still.' with banners swapping inside the kept room and the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does the text",
+    "jump while you read?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#ux",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "text jumps while reading",
+   "page jumps when loading",
+   "layout shift",
+   "cls fix",
+   "min-height",
+   "reserve space for ads",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an article on a phone page: a late banner shoves the line you are reading, then min-height keeps its room",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }
