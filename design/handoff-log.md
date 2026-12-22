@@ -4654,3 +4654,11 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 ## 2026-12-22 ~11:40 IST, 87-autofill trial rework (client: reels mostly static)
 - Story motion added: postal tap scrolls the box into view and 4110 typed on the 123 keys; the saved address lifts off the bar, hunts box to box (vermilion miss flash) and drops back; code lines type themselves; zoom follows each box as its token lands, box lifts; code rises as the keyboard drops (SPREAD); Continue lights when filled. HERO ACTS 90 %, LOCAL DRAFT PASS 30670499.
 - Gate quirk: story-gate modeFor ranks only unhidden web reels, so redrafting a reel that is already unhidden flips N4/N5 to FAIL (N4 can never pass a plain-screen reel). Re-hid 87 during the rework; worth fixing in the gate.
+
+## 2026-12-22 ~13:40 IST, 87-autofill trial rework DONE
+- Cloud draft #3 PASS a51a9d98 (run 50998209660), finish render run 51000603139 PASS (OQA PASS, N14 +5 ms), item 13, unhidden for Tue 22 20:00. Craft BAR HOLDS acts Y + CRITIC READY (local7).
+
+## 22 Dec 2026 ~14:30 IST: Today matches what is really ready (SW v65)
+- Client 13:54 IST screenshot: Tech 5G and Turns Out hydroplaning showed Ready (old cuts being remade), 86-jumptop "Held · nothing posts", top line "1 reel ready" vs card "2 ready", web trial 87-autofill "Posted" though he says he did nothing.
+- captions.json `heldNote` (shown only while `hidden` is true): tech-5g-auto + c3-hydroplane hidden with "New version coming, don't post yet"; 86-jumptop "New version coming at about 4 PM". Builders: when the new final passes, set hidden false (the note then stops showing; delete it at leisure). App: reelCardToday reads heldNote; the post-order card sets TPOST so badge, top line and card count the same.
+- 87-autofill Posted: the live probe (App probe on claude/today-truth) shows the app's timer found a real post on @webin20sec at 07:12 IST (01:42Z), media 18108183764532391, https://www.instagram.com/reel/DhO5cg8ARFy/, caption starting with the trial's first line. No studio workflow ran between 00:27Z and 02:04Z. Not reset: needs the client to check that link.

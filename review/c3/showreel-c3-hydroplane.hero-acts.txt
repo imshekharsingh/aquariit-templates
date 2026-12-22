@@ -1,0 +1,22 @@
+scripts/explainer/c3-hydroplane.html
+   0 s  acts ####
+   1 s  acts ####
+   2 s  acts ####
+   3 s  acts ####
+   4 s  acts ####
+   5 s  acts ####
+   6 s  acts ####
+   7 s  acts ####
+   8 s  acts ####
+   9 s  acts ####
+  10 s  acts ..##
+  11 s  acts ####
+  12 s  acts ####
+  13 s  acts ####
+  14 s  acts ####
+  15 s  acts ####
+  16 s  acts ####
+  17 s  acts #...
+  18 s  acts ....
+  19 s  acts ...
+HERO ACTS: PASS 97 % acting

@@ -12,7 +12,7 @@ NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST;
 
 ## CLIENT
 CURRENT DRAFT: #3 run 50998209660 DRAFT: PASS a51a9d98 (rework 22 Dec; finish draft next: Showreel finish=yes)
-FINAL (v1, fallback): run 50771424160; hidden again 22 Dec ~11:40 IST while the rework drafts (the draft gate reads unhidden web reels as FAIL-mode for N4/N5), unhidden again with v2 or v1 by ~13:30 IST
+FINAL: v2 rework run 51000603139 finish render PASS, unhidden 22 Dec ~13:40 IST for Tue 22 Dec 20:00 IST (trial); v1 run 50771424160 replaced
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
 
@@ -45,7 +45,7 @@ SCOUT: DONE 21 Dec
 10. Facts: PASS: MDN autocomplete (mdn/content, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-87-autofill, channel web, postOn 2026-12-22 20:00, hidden true until the finish render; trial-plan queue 2026-12-22 experiment
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 50771424160 (finish=yes, parts=3), Output QA PASS, OWNERCHECK N7/N14 PASS (N14 +16 ms; N5 WARN), R2 v/showreel-87-autofill.mp4 (8.4 MB), 20 full-size frames noted send (review/web/showreel-87-autofill.fullsize-run50771424160.json), same scene as CRITIC READY (local3) and BAR: HOLDS
+13. After the render: PASS: rework finish render run 51000603139 (finish=yes, parts=3, 22 Dec), Output QA PASS, OWNERCHECK N14 PASS (+5 ms), R2 v/showreel-87-autofill.mp4 (8.3 MB), 20 full-size frames noted send (review/web/showreel-87-autofill.fullsize-run51000603139.json), same scene as BAR: HOLDS acts Y + CRITIC: READY (local7) and cloud draft #3
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one screen, still camera with two screen-recording zooms
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the caret, the page's 3 px breath and the keyboard keep every hold alive; the keep frame is a declared HOLD
 16. Continuity: PASS: AUTO FLOW: continuity 90% (median step 0.8, 0 declared transitions); one screen from 0 to the end; the code card takes the keyboard's slot

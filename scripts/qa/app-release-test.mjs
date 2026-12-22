@@ -13,16 +13,17 @@ let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : '
 let chromium; try { ({ chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright')); } catch { console.log('RELEASE TEST: skipped (no playwright)'); process.exit(0); }
 
 const NOW = Date.now(), IST = 5.5 * 3600e3, d = (n) => new Date(NOW + IST + n * 864e5).toISOString().slice(0, 10), today = d(0);
-const WIP = 'showreel-84-growbox', READY = 'showreel-c3-lift-buttons', HELD = 'showreel-tech-held-one', HIDDEN = 'showreel-85-rendered-hidden';
+const REMADE = 'showreel-c3-remade', WIP = 'showreel-84-growbox', READY = 'showreel-c3-lift-buttons', HELD = 'showreel-tech-held-one', HIDDEN = 'showreel-85-rendered-hidden';
 const stages = (o) => ({ planned: { s: 'done' }, built: { s: 'done' }, render: { s: 'done' }, checks: { s: 'done' }, critic: { s: 'done', t: 'READY' }, ready: { s: 'done' }, posted: { s: 'wait', t: 'Not yet' }, ...o });
 const early = { planned: { s: 'done' }, built: { s: 'done' }, render: { s: 'wait' }, checks: { s: 'wait' }, critic: { s: 'wait' }, ready: { s: 'wait' }, posted: { s: 'wait' } };
 const reels = [
+  { name: REMADE, ch: 'c3', day: today, slot: '20:00', title: 'Old cut being remade', stage: null, stages: stages(), state: { k: 'ready', t: 'Ready to post' } },
   { name: WIP, ch: 'web', day: d(1), slot: '20:00', title: 'The review box that grows', stage: 'draft', stages: early, state: null },
   { name: HIDDEN, ch: 'web', day: today, slot: '20:00', title: 'Rendered but not released', stage: 'render', stages: stages(), state: null },
   { name: READY, ch: 'c3', day: today, slot: '20:00', title: 'The lift button that lies', stage: null, stages: stages(), state: { k: 'ready', t: 'Ready to post' } },
   { name: HELD, ch: 'tech', day: today, slot: '20:00', title: 'A held tech reel', stage: null, stages: early, held: true, state: { k: 'held', t: 'Held', why: ['facts not confirmed yet'] } }];
 const journey = { now: new Date(NOW).toISOString(), today, github: 'ok', reels };
-const caps = { [WIP]: { channel: 'web', postOn: d(1), postAt: '20:00', hidden: true }, [HIDDEN]: { channel: 'web', postOn: today, postAt: '20:00', hidden: true, caption: 'Hidden one\nNot yet.' },
+const caps = { [REMADE]: { channel: 'c3', postOn: today, postAt: '20:00', hidden: true, heldNote: "New version coming, don't post yet", caption: 'Old cut\nx' }, [WIP]: { channel: 'web', postOn: d(1), postAt: '20:00', hidden: true }, [HIDDEN]: { channel: 'web', postOn: today, postAt: '20:00', hidden: true, caption: 'Hidden one\nNot yet.' },
   [READY]: { channel: 'c3', postOn: today, postAt: '20:00', hidden: false, caption: 'The lift button lies to you.\nPressing it again does nothing.' }, [HELD]: { channel: 'tech', postOn: today, postAt: '20:00', hidden: true } };
 const sr = (n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, play: `/reels/${n}.mp4?v=1`, info: `/reels/${n}.json`, uploaded: new Date(NOW - 36e5).toISOString() });
 const drafts = [{ reel: WIP, n: 2, at: new Date(NOW - 20 * 60e3).toISOString(), video: `/drafts/${WIP}-2.mp4`, grade: { score: '41/50', gut: 8, status: 'waiting' } }, { reel: WIP, n: 1, at: new Date(NOW - 3 * 36e5).toISOString(), grade: { score: '38/50' } }];
@@ -37,7 +38,7 @@ const handler = async (route) => {
   const u = new URL(route.request().url()), p = u.pathname, m = route.request().method();
   if (p === '/' || p === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html', body: html });
   if (p === '/showreels/captions.json') return json(route, caps);
-  if (p === '/api/showreels') return json(route, { showreels: [sr(READY), sr(HIDDEN)] });
+  if (p === '/api/showreels') return json(route, { showreels: [sr(READY), sr(HIDDEN), sr(REMADE)] });
   if (p === '/api/journey') return json(route, journey);
   if (p === '/api/drafts') { asked.push(p); return json(route, { drafts }); }
   if (p === '/api/looks') { asked.push(p); return json(route, { boards: looks, looks }); }
@@ -61,6 +62,8 @@ ok('2. a rendered reel still hidden is not shown', await page.locator(`#wf-block
 ok('2. the ready reel is listed with Post it', (await page.locator(`#tonight .rc[data-reel="${READY}"] .rca`).textContent().catch(() => '')) === 'Post it');
 ok('2. the held reel shows one Held line with its reason', /Held: facts not confirmed yet/.test(await page.locator(`#tonight .rc[data-reel="${HELD}"]`).textContent().catch(() => '')));
 ok('the Today badge and top line count only released reels (1 ready)', (await page.textContent('#today-n')).trim() === '1' && /1 reel ready to post/.test(await page.textContent('#t-sub')));
+ok('a reel being remade (hidden + heldNote) shows Held with that line, no Post it (22 Dec 2026)', await page.evaluate((n) => { const c = document.querySelector(`#tonight .rc[data-reel="${n}"]`); return !!c && /Held: New version coming, don't post yet/.test(c.textContent) && !c.querySelector('.rca'); }, REMADE));
+ok('the top line, the badge and the card count the same ready reels', await page.evaluate(() => { const m = /^(\d+) ready/.exec(document.querySelector('#tonight .tnl').textContent), n = +document.getElementById('today-n').textContent || 0, t = /(\d+) reels? ready to post/.exec(document.getElementById('t-sub').textContent); return !!m && +m[1] === n && !!t && +t[1] === n; }));
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.evaluate(() => window.scrollBy(0, -70)); await shot('1-today');
 
