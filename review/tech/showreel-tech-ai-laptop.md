@@ -43,7 +43,7 @@ References used (design/references.md): RS-49-1
 10. Facts: PASS: Microsoft "Windows 11 specifications and requirements" (read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-ai-laptop, channel tech, postOn 2026-12-23 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render not run yet
+13. After the render: PASS: finish render run 51102555901 (parts 3, finish draft): OUTPUT QA PASS, -14.0 LUFS, true peak -3.0 dBTP, issue #4375; render 1 (51091520709) failed one 60 fps step at 2.43 s, declared and re-rendered
 14. Cuts: PASS: AUTO FLOW: cuts 0 (the laptop's step up for the card declared in window.TRANSITIONS)
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.3)

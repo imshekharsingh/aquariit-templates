@@ -4699,3 +4699,6 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 
 ## 22 Dec 2026 ~21:30 IST: Tech and Turns Out go three a week (client)
 - Client 21:18 IST after the growth audit: "Tech also goes three a week. Let's go all in on Web." posting-plan 3 (Tech Mon/Wed/Fri, buyer verdicts only, light reels dropped) and new 3b (Turns Out Wed/Fri/Sun). Build tasks: Tech 10:55 IST Sun/Tue/Thu, Turns Out 10:59 IST Tue/Thu/Sat. Audit numbers: project memory growth-audit-22dec.md.
+
+## 22 Dec 2026 ~22:05 IST: Tech showreel-tech-ai-laptop READY for Wed 23 Dec 20:00
+- Finish render 51102555901 PASS (OQA PASS, -14.0 LUFS, issue #4375) after render 1 failed one 60 fps step (2.43 s, declared). Critic READY 38/50, BAR HOLDS (acts Y). Unhidden: postOn 2026-12-23 postAt 20:00. Next: posted-check ~20:30 IST Wed, mark, resolve. Spend ~$22-24 (over the $20 cap by the extra render).
