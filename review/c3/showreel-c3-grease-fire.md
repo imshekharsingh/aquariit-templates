@@ -1,0 +1,71 @@
+# showreel-c3-grease-fire (c3; Turns Out build thread, 23 Dec 2026; posts Fri 25 Dec 20:00 IST, studio decides per design/posting-plan.md)
+WAIVED: LOOK (builder, 23 Dec 2026: house look c3-mist-vermilion (client pick 19 Dec ~12:30 IST, colour study Turns Out board), design/house-looks.json and design/core.md 9; the light house look differs from the dark gold reel by design, as waived by the client for lift-buttons 17 Dec 09:46 IST)
+
+The reel card (studio-handover skill):
+IDEA: your pan of oil catches fire and you grab water: never. Water sinks under the hot oil, flashes into steam and throws the burning oil up. Slide a lid on and turn the heat off. Posts on Christmas Day, so the send line names whoever is cooking Christmas dinner.
+CLIENT'S WORDS: none on this reel. 23 Dec 01:10 IST (coordinator relay): unsure about building this far ahead; build to a reviewed draft tonight, finish on Thu 24 after Wednesday's numbers. Standing: house look = no wait for a pick; no drawn hands; motion floor; posting plan (studio decides, 20:00 IST); 22 Dec "mostly static": the main object acts through the whole story (HERO ACTS, F29).
+STEP: draft build (storyboard v1).
+NEXT: local draft, critic + BAR by the craft thread, then STOP (no finish render) until Thu 24 Dec 12:00 IST: read Wednesday's numbers, change what they support, then finish render and unhide for Fri 25 20:00 IST.
+TRIED AND REJECTED: a solid white lid (read as a bowl; a glass lid shows the flames dying under it); flames as a regular crown of spikes (cartoon; now varied, softer outer layer).
+
+## SCOUT
+FACTS: CONFIRMED (read 23 Dec 2026 via WebFetch) US Fire Administration (FEMA) cooking safety flyer, usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer.pdf: "Never try to stop a grease or oil fire with water." "Slide the pan lid or a baking sheet on top of the pan." "Turn the burner off. Keep the lid on the pan until it is cool." USFA pictograph 34 (cooktop fire): "slide the pan lid over the pan. Turn off the burner. Do not move the pan." University of Illinois Extension, kitchen fires: water next to hot oil turns into superheated steam almost instantly; never pour water on a grease fire. Water (about 1.0 g/ml) is denser than cooking oil (about 0.92 g/ml), so it sinks.
+DO NOT SAY: statistics or day rankings (NFPA's holiday ranking page was not readable), any brand, extinguisher advice.
+SCOUT: DONE 23 Dec
+
+## CLIENT
+CURRENT DRAFT: none yet
+CLIENT NOTES: 0 of 0 hold (no draft yet)
+
+## SCRIPT
+SCRIPT: Your pan of oil catches fire, so you grab some water. / Never put water on a grease fire. / Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. / Instead, slide a lid over the pan, and turn off the heat. / Send this to whoever's cooking Christmas dinner.
+SCRIPT: TIMED 23 Dec 2026 52 words, 19.3 s, 2.69 w/s (real voice pack 99fc5b4c4418 for v1 sentence times, speed .85; voice.at 0.2 / 4.25 / 7.15 / 13.2 / 17.15; re-timed on the real voice by the local draft)
+TIMING: planned from the mirror-closer and hydroplane packs (speed .85, about 2.6-3.4 w/s a line); re-timed on the real voice pack by the local draft.
+
+## LOCKED
+- house look c3-mist-vermilion (client pick 19 Dec): mist tiled wall, graphite hob and pan (ink #15191c / #2b3134), steel oven front from the set greys; vermilion on the danger: the fire, the fireball, the burner ring, the HIGH label, the hook words; teal for the fix (OFF label, the mark); the water a teal tint.
+- no hand or figure drawn (client 16 Dec 21:48 IST): the glass and the lid move by themselves.
+- frame 0 finished and mid-fault (the pan burning, the glass tipping over it); hook "Pan on fire? Never water." from 0.0 s.
+- the pan acts on every line (flames + tipping glass, freeze + flare, see-through wall + sink + steam + fireball, rewind + lid + flames die + knob OFF, smoke + rattle).
+
+## REVIEW (builder, 23 Dec)
+1. Topic: PASS: a thing people do in a real kitchen (oil catches fire, the reflex is water); the burning pan with the glass tipping over it in frame 0
+2. Frame 0: PASS: AUTO SUBJECT FILL: 98% at frame 0; frame 0 finished: the pan big in frame on the hob, flames up, the glass already tipping, the hook from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; no text below y 787 or past x 500 (css); title band y 130-184, captions y 749, send pill y 212, HIGH/OFF label y 664-692
+4. No overlap: PASS: AUTO OVERLAP: none; the caption pill sits on the oven front between the knob row and the door handle; the mark sits above the lid on purpose; nothing else touches at rest
+5. Motion: PASS: the flames move every frame until the lid, the glass tips and freezes, the drop falls, sinks and bursts into steam, the fireball rises and rewinds, the lid slides on, the flames die under it, the knob turns, smoke wisps rise, a 2 % push
+6. Subtitles: PASS: kit word captions for lines 2-4 (<= 4 words, keys never / steam / lid); line 1 is the hook, line 5 the send pill
+7. Voice: PASS: AUTO PREFLIGHT voice: fits on the real voice; 5 timed sentences, 52 words at speed 0.85 (re-timed by the local draft on the real voice)
+8. Sound: PASS: one cue per event (swish as the glass tips, tick on the drop, hit on "never", tick on "sinks", whoosh on "steam", hit + whoosh on "throws", swish on the rewind, swish + hit on the lid, tick on "off", tick on the mark), score tense -> lift on "slide" -> resolve on the send line
+9. Payoff: PASS: the lid lands on "lid" and the flames die under it, the knob turns to OFF (teal) on "off", mark "lid on" on the keep frame
+10. Facts: PASS: US Fire Administration cooking safety flyer + pictograph 34, University of Illinois Extension kitchen fires, read 23 Dec 2026
+11. Post data: PASS: captions.json showreel-c3-grease-fire, channel c3, postOn 2026-12-25 20:00, hidden until the finish render passes
+12. Review file: PASS: this file, reel card at the top
+13. After the render: pending: no finish render until Thu 24 Dec (coordinator 23 Dec 01:10 IST)
+14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one pan changed in place
+15. Dead runs: PASS: AUTO FLOW: dead runs none; the flames, the wall glow and later the smoke move every frame
+16. Continuity: PASS: AUTO FLOW: continuity 87% (median step 1.1, 0 declared transitions); one world, still camera with a 2 % push; the pan never leaves its spot
+17. Strobes: PASS: AUTO FLOW: strobes 0; no blinking; the flames flicker at about 1 Hz
+18. Element sound: PASS: every moving element has a cue or is ambient (flames, smoke)
+19. Journey: PASS: engine design, one pan changed in place
+20. Depth: PASS: tiled wall, hob glass top, the pan with its contact shadow and burner glow, the oven front below
+PREMIUM: animation 7/10 (t 11.8 the oil thrown up), cleanliness 7/10 (t 0.5 the burning pan), premium 7/10 (t 20 keep frame) (builder)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 132 px at 1080 wide, 2.6x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 6.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.04
+- LAB ticks: 0.24 high-band ticks a second against 2.55 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -68 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -14.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.1 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 37 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -68 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS 64d7da13 voice e20701799f06 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:55Z, 182 s)
+UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
+SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
+HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
+HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
