@@ -7217,7 +7217,7 @@
   "channel": "web",
   "postOn": "2026-12-22",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why do you type your address on every checkout? 🏠 Your phone has it saved. The form just never says which box is which.\n\nOne HTML attribute per box fixes it: autocomplete=\"name\", autocomplete=\"address-line1\", autocomplete=\"postal-code\". Now the keyboard offers your saved address and one tap fills the whole form.\n\nPart of the HTML standard, read by every major browser. Source: MDN, the autocomplete attribute.\n\nDoes your favourite shop fill it in for you? Yes or no 👇",
   "aiLabel": false,
   "about": "On a phone checkout form whose boxes say nothing about what they hold (name=\"f1\", \"f2\", \"f3\"), the browser cannot match its saved address to the boxes, so you type it by hand; autocomplete=\"name\", \"address-line1\", \"postal-code\" (MDN autocomplete: guidance to the browser as to the type of information expected in the field) lets the keyboard offer the saved address and one tap fills the form. TRIAL experiment 3 (look: plain phone screen filling the frame, no designed world) for Tue 22 Dec, posted by the client as an Instagram Trial after the main reels.",

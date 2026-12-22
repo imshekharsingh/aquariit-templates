@@ -1,0 +1,144 @@
+{
+ "reel": "showreel-87-autofill",
+ "ch": "web",
+ "tag": "run51000603139",
+ "kind": "video",
+ "src": "showreel-87-autofill.mp4",
+ "src_sha": "2ad2d8be14f02286855684dd88be9911f9604d4d5c53aa49087cfd957d495ae3",
+ "dur": 19.07,
+ "dir": "/mnt/project-files/fullsize/showreel-87-autofill/run51000603139",
+ "sheet": "review/web/showreel-87-autofill.fullsize-run51000603139.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T08:05:50.581Z",
+ "notes": {
+  "feel": "final rework render, same frames as cloud draft #3: postal tap and typing, saved address lifts and hunts the boxes, code types in, zoom follows each box, one-tap fill, keep frame",
+  "clutter": "one hero form; keyboard and code card take turns; chip never sits on Continue",
+  "colour": "ink ground, vermilion fault and miss flashes, mint tokens, rust tile; house look",
+  "side": "status bar, url pill and keyboard steady; no ground ring; marks clear their labels"
+ },
+ "verdict": "send",
+ "from_run": 51000603139,
+ "spend": "~$10 of $10 plus the $3-4 extra the client approved",
+ "noted": "2026-12-22T08:06:04.470Z"
+}
