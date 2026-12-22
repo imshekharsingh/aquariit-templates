@@ -13,6 +13,7 @@ NEXT: bar review (craft thread), finish render, unhide for Tue 22 Dec 20:00 IST;
 ## CLIENT
 CURRENT DRAFT: #3 run 50998209660 DRAFT: PASS a51a9d98 (rework 22 Dec; finish draft next: Showreel finish=yes)
 FINAL: v2 rework run 51000603139 finish render PASS, unhidden 22 Dec ~13:40 IST for Tue 22 Dec 20:00 IST (trial); v1 run 50771424160 replaced
+POSTED: 22 Dec 13:58 IST as trial (experiment 3), the v2 rework (posted-check run 51011739428, marked). An earlier post of v1 at 07:12 IST was deleted by the client within hours for low traction; experiment 3 is judged on the 13:58 post only.
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 3, client posts it as a Trial at 20:00 Tue 22
 
