@@ -4706,3 +4706,8 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - 22 Dec 22:35 IST: Tech showreel-tech-ai-laptop HELD (heldNote) while the "live" line is reworded to "in real time" and re-rendered (client chose the rework); release the new version when it passes, or the current one by 18:00 IST Wed.
 - 22 Dec ~00:00 IST: Tech showreel-tech-ai-laptop RELEASED with the "in real time" voice (finish render 51127360802 PASS, issue #4385); heldNote removed, postOn 2026-12-23 postAt 20:00.
 - 23 Dec ~00:15 IST (studio app, SW v69): the replacement trial 89-readjump (hidden, no video yet) showed on Today as "Web · Held · nothing posts for this channel today", although web posts. A hidden reel with no reason is now never shown, on any day (release check); a reel held with a reason or heldNote still shows its Held line.
+
+## 23 Dec 2026 ~01:30 IST: follow fix on web (series tag + follow line), client yes
+- Growth audit: web follows stay ~1 per 1,000 reached (even the 107k numbers reel). Client approved a two-week follow fix (thread "Turn web viewers into followers").
+- New scripts/kit/series.js, added by seek.mjs to every capture of a config with "series" (preview, draft, render): "ONE-LINE FIX · Nº n" pill above the hook from frame 0, turning into "Follow for a one-line fix every day" in the last ~1.6 s. Checked full size on 88-pinchzoom and 91-btnwiggle (preview through seek.mjs).
+- npm run check (4d3): visible web reels posting from 24 Dec need "series" in the config and "one-line fix" in the caption. Rules, numbers (first main reel Thu 24 = Nº 82), profile text and the 5 Jan judge: design/follow-fix.md; posting-plan 5b.
