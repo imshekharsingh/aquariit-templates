@@ -53,7 +53,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 </div>
 <div id="title" class="a" data-hook><div id="titleC"><span id="hk">You checked the mirror, <em id="hg">got honked.</em></span><span id="tt">Closer than it appears</span></div></div>
 <div id="src" class="a" data-px="off"><span id="srcS">US mirror rule FMVSS 111</span></div>
-<div id="send" class="a" data-px="off"><span id="sendS">Send this to a new driver</span></div>
+<div id="send" class="a" data-px="off"><span id="sendS">Send to a friend who just started driving</span></div>
 </div>
 <script>
 (function(){
@@ -3504,8 +3504,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var mix = function(a, b, k){ var A0 = hx(a), B0 = hx(b); return '#' + A0.map(function(v, i){ var c = Math.round(lerp(v, B0[i], cl(k))); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); };
   var rgba = function(h, a){ var c = hx(h); return 'rgba(' + c.join(',') + ',' + a + ')'; };
   var hash = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  var TEXT = "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a new driver.";
-  var DUR = 21.75, END_HOLD = 1.4;
+  var TEXT = "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a friend who just started driving.";
+  var DUR = 22.4, END_HOLD = 1.4;
   var HOUSE = { from: 'House look c3-mist-vermilion (client pick 19 Dec, colour study Turns Out board 1 B)', hue: 36, light: true,
     ground: ['#f3f6f6', '#e6eded', '#d3dcdc'], lift: '#82a8a0', hero: ['#ef5a32', '#d0401c'], rim: '#ffffff', spec: '#ffffff', ink: '#ffffff',
     paper: '#ffffff', surface: ['#ffffff', '#f4f6f7'], accent: '#16806f', text: '#15191c', soft: '#5a6366', shadow: '#284646' };

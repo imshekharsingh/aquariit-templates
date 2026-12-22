@@ -18,11 +18,11 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 21.75,
+ "dur": 22.4,
  "max_len": 24,
  "topic": "objects in mirror are closer than they appear",
  "voice": {
-  "text": "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a new driver.",
+  "text": "You checked the mirror, and that car looked far away. You moved over and got honked: objects in mirror are closer than they appear. Turns out, that mirror is curved: it shrinks everything to fit more road. Smaller looks farther, so glance over your shoulder first. Send this to a friend who just started driving.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
@@ -92,7 +92,7 @@
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 21.75,
+    "to": 22.4,
     "sides": [
      "left",
      "right",
@@ -104,7 +104,7 @@
   "textclear_ok": [
    [
     0.0,
-    21.75,
+    22.4,
     "declared: the etched line sits on the mirror glass on purpose (FMVSS 111 S5.4.2 marks it at the glass's lower edge), over the reflected road and the car in it"
    ]
   ],
@@ -115,7 +115,7 @@
    659
   ]
  },
- "caption": "Checked your side mirror, moved over, got honked? 🚗 That mirror is curved, so cars look smaller and farther than they are.\n\nThe passenger-side mirror on many cars is convex: it shows more road by shrinking everything in it, and smaller looks farther away. That's why the glass carries the line \"Objects in mirror are closer than they appear\". The driver's side mirror must be flat (true size). Before you change lanes, glance over your shoulder.\n\nSource: US Federal Motor Vehicle Safety Standard 111, 49 CFR 571.111 (S5.2.1, S5.4.2, S5.4.3). The cars are drawn examples.\n\nSend this to a new driver. Ever been honked at changing lanes? One word: yes or no 👇",
+ "caption": "Checked your side mirror, moved over, got honked? 🚗 That mirror is curved, so cars look smaller and farther than they are.\n\nThe passenger-side mirror on many cars is convex: it shows more road by shrinking everything in it, and smaller looks farther away. That's why the glass carries the line \"Objects in mirror are closer than they appear\". The driver's side mirror must be flat (true size). Before you change lanes, glance over your shoulder.\n\nSource: US Federal Motor Vehicle Safety Standard 111, 49 CFR 571.111 (S5.2.1, S5.4.2, S5.4.3). The cars are drawn examples.\n\nSend this to a friend who just started driving. Ever been honked at changing lanes? One word: yes or no 👇",
  "keywords": [
   "objects in mirror are closer than they appear",
   "why side mirrors are curved",

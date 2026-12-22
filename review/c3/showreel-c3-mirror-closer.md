@@ -18,7 +18,7 @@ CURRENT DRAFT: none yet
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 
 ## SCRIPT
-SCRIPT: You checked the mirror, and that car looked far away. / You moved over and got honked: objects in mirror are closer than they appear. / Turns out, that mirror is curved: it shrinks everything to fit more road. / Smaller looks farther, so glance over your shoulder first. / Send this to a new driver.
+SCRIPT: You checked the mirror, and that car looked far away. / You moved over and got honked: objects in mirror are closer than they appear. / Turns out, that mirror is curved: it shrinks everything to fit more road. / Smaller looks farther, so glance over your shoulder first. / Send this to a friend who just started driving.
 SCRIPT: TIMED 22 Dec 2026 52 words, 20.1 s, 2.59 w/s (real voice pack cfc323782844, voice-only run 51045397238, speed .85; voice.at 0.2 / 3.95 / 9.15 / 14.65 / 18.55; last word ends 20.34 s, dur 21.75)
 TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4.60 / 3.66 / 3.44 s, 2.7-3.5 w/s); v2 script (SCRIPT CLEAR: topic named in sentence 2, the hook's words spoken) 52 words, speed .85, voice.at 0.2 / 3.95 / 9.15 / 14.65 / 18.55, dur 22.05 s; re-timed on the real voice by the local draft.
 
@@ -28,11 +28,11 @@ TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4
 - frame 0 finished and mid-fault (the small far car in the glass, blinker flashing); hook "You checked the mirror, got honked." from 0.0 s.
 - the mirror acts on every line (rock, pan + jump + shake, tilt + traced curve + squeeze, flex + true-size outline, step aside + the car travels to the shoulder view).
 
-LOCAL DRAFT: FAIL 7b487226 PREFLIGHT OQA-FILL 0.0s the picture fills a median 83% of the zone over the captions (extent across x extent down); samples under 80%: 31% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-1.5 s, 2.0-3.5 s, 4.0-5.5 s, 6.0-7.0 s, 8
-UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
-SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
-HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:34Z)
-HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:35Z)
+LOCAL DRAFT: FAIL 220dfc38 PACE 18.6s 1 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "Send this to a friend who just started driving." 4.76 words/s at 18.6 s | 52 wo
+UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:37Z)
+SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:37Z)
+HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:38Z)
+HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:38Z)
 
 ## REVIEW (builder, 22 Dec)
 1. Topic: PASS: a thing the viewer did on a real road (checked the mirror, moved over, got honked); the small far car in the glass in frame 0
@@ -55,4 +55,17 @@ HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:35Z)
 19. Journey: PASS: engine design, one mirror changed in place
 20. Depth: PASS: sky, hills, trees and posts, the door, the mirror with its contact shadow, the road in perspective inside the glass
 PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10 (t 0.5 the mirror on the door), premium 7/10 (t 19.5 keep frame) (builder)
-PREFLIGHT-ALL: FAIL OQA-FILL 0.0s the picture fills a median 83% of the zone over the captions (extent across x extent down); samples under 80%: 31% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-1.5 s, 2.0-3.5 s, 4.0-5.5 s, 6.0-7.0 s, 8
+PREFLIGHT-ALL: PASS 220dfc38 (showreel-c3-mirror-closer, 87 s)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 54 px at 1080 wide, 1.5x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
+- LAB ticks: 0.18 high-band ticks a second against 4.33 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.0 dB, mostly the voice)
+- LAB effects against voice: +3.0 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 144 deg, saturation 2 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
