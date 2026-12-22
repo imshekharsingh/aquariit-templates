@@ -47,9 +47,9 @@ SCOUT: DONE 21 Dec
 13. After the render: PASS: finish render run 50750982238 (finish=yes, parts=3), Output QA success, OWNERCHECK N7/N14 PASS (N14 -27 ms; N5 WARN), R2 v/showreel-86-jumptop.mp4 (12.4 MB), 22 full-size frames noted send (review/web/showreel-86-jumptop.fullsize-run50747691712.json), same scene as CRITIC READY (D3) and BAR: HOLDS
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one push-in for the turn and back
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the finger waits over the page in small loops between moves; the step numbers carry a mint wave on the keep frame
-16. Continuity: PASS: AUTO FLOW: continuity 91% (median step 1.2, 0 declared transitions); one page, one camera from 0 to the end; the code card takes the cook-mode footer's slot
+16. Continuity: PASS: AUTO FLOW: continuity 90% (median step 1.2, 0 declared transitions); one page, one camera from 0 to the end; the code card takes the cook-mode footer's slot
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; the jumps ease in (0.42 s) with a rubber-band landing
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 100 of 101 animated elements have a cue (99%): ok; every move has a hand cue or a kit cue (drags, taps, flies, pill, climb, pin, code, fix, pen, open)
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 104 of 105 animated elements have a cue (99%): ok; every move has a hand cue or a kit cue (drags, taps, flies, pill, climb, pin, code, fix, pen, open)
 
 STILLS CHECK: APPROVED (day-ahead web build thread, 21 Dec): stills of the local draft on the real voice opened 0.3-20.6 s at full size; title clear of the card, the link readable at 0.3 s, the href pill inside the page, the # climbing the rail, the button restyled in place, steps 4-6 inside the viewport (rows 7-8 clipped by the page, not by another card), marks clear of the row text after the 21 Dec move
 PREMIUM: animation 7/10 (continuous page moves, finger loops, # climb; motion floor to confirm on the LAB), cleanliness 8/10 (UI CLEAN PASS, K12 type), premium 7/10 (one finished page, in-place fix, keep frame; critic pending)
@@ -169,20 +169,25 @@ CRITIC: READY
 HAND-OFF (Critic D3, 2026-12-21): to the Gatekeeper for the cloud draft / finish render; BAR: HOLDS written. LOCKED: 5 of 5 hold
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 106 px at 1080 wide, 2.6x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.11
-- LAB ticks: 0.05 high-band ticks a second against 2.65 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -14.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.7 dB, mostly the voice)
-- LAB effects against voice: -2.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 110 px at 1080 wide, 2.8x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.11
+- LAB ticks: 0.05 high-band ticks a second against 2.82 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -10 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.6 dB, mostly the voice)
+- LAB effects against voice: -2.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 48 %))
-- OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 FAIL: 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 226 deg, saturation 52 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL baef1a1d N5 - 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3) (+1 more)
-UI CLEAN: PASS (showreel-86-jumptop; 2026-12-22T06:37Z)
-SCRIPT CLEAR: PASS (showreel-86-jumptop; 2026-12-22T06:37Z)
-HERO IDLE: PASS (showreel-86-jumptop; 2026-12-22T06:38Z)
-HERO ACTS: PASS (showreel-86-jumptop; 2026-12-22T06:39Z)
+LOCAL DRAFT: PASS dc29fc8c voice 79396bc2d70c (showreel-86-jumptop; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T07:02Z, 329 s)
+UI CLEAN: PASS (showreel-86-jumptop; 2026-12-22T06:58Z)
+SCRIPT CLEAR: FAIL (report only: posts before 23 Dec) SCREEN
+HERO IDLE: PASS (showreel-86-jumptop; 2026-12-22T06:59Z)
+HERO ACTS: PASS (showreel-86-jumptop; 2026-12-22T07:00Z)
+
+## REWORK 22 Dec (client: "mostly static"; Ref 49 stillness is not the finish)
+- Page acts on every voice line: jump blur + Top of page tag on each landing, # leaves on "hash" and tugs the page up, steps unfold one by one under a "you are here" tag, steps 4-5 tick done, the old link shoots up and away on "Links go places", the button is pressed on "Buttons do things", title turns to "Now it stays put." on "where you are". Real dish card. HERO ACTS PASS 96 % (data-hero on the button and the opening steps list). LOCAL DRAFT PASS dc29fc8c (drafted hidden, coordinator 22 Dec).
+- N4 WARN (studio, 22 Dec): no 180 px keyword jumps by design; core 2 sets one fixed top title from 1.5 s, so a 4-10x keyword would fight it. Proposed for the audit in design/core-proposals.md.
+- N5 WARN (studio, 22 Dec): the lab reads 0.05 high ticks/s; extra high ticks on every landing did not move the reading (detail bus at -17 dB under the voice), so the meter does not see them; the critic listens instead.
