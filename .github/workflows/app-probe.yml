@@ -3,6 +3,8 @@ name: App probe
 # Signs in to the live app at phone size and reports what loads, what hangs and any page errors (owner, 27 Nov 2026: posts did not load).
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '15 13 * * *'   # 18:45 IST daily: every row's status checked before the 20:00 posts (23 Dec 2026)
 
 permissions:
   contents: read

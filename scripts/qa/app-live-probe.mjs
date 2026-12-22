@@ -46,6 +46,24 @@ try { const rows = await page.evaluate(async () => { const sr = await (await fet
       return [...f.querySelectorAll('.rc')].map((c) => { const n = c.dataset.reel, x = (sr.showreels || []).find((y) => y.name === n) || {};
         return lab + ' | ' + ((c.querySelector('.rct') || {}).textContent || '').slice(0, 60) + ' | ' + ((c.querySelector('.rch') || {}).textContent || '') + ' | ' + n + ' | video ' + (x.video || '-') + ' | uploaded ' + (x.uploaded || '-'); }); }); });
   rows.forEach((r, i) => console.log(`COMING ROW ${i + 1}: ${r}`)); if (!rows.length) console.log('COMING ROW: none'); } catch (e) { console.log('COMING ROWS ERROR', e.message); }
+// 23 Dec 2026 (client: "revamp app with more organised approach"; the repeated fault was rows whose status did not match reality): every row the app
+// shows is compared with the sources: the posting list (captions.json, read fresh), the status store (journey) and the posted marks. A mismatch fails the probe.
+let mism = 0;
+try { const res = await page.evaluate(async () => { const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); return r.ok ? r.json() : null; };
+    const caps = (await g('/showreels/captions.json')) || {}, j = (await g('/api/journey')) || {}, sr = ((await g('/api/showreels')) || {}).showreels || [], out = [];
+    const shown = new Set();
+    for (const c of document.querySelectorAll('#wf-blocks .rc[data-reel]')) { const n = c.dataset.reel; shown.add(n);
+      const k = (/\brc-(\w+)/.exec(c.className) || [])[1], st = k === 'you' || k === 'plan' ? 'ready' : k, trial = /trial/i.test((c.querySelector('.chtag') || {}).textContent || '');
+      const m = caps[n] || {}, r = (j.reels || []).find((x) => x.name === n), posted = !!(r && (r.state && r.state.k === 'posted' || r.stages && r.stages.posted && r.stages.posted.s === 'done'));
+      const vid = sr.some((x) => x.name === n && (x.video || x.play));
+      let want = posted ? 'done' : m.hidden ? 'held' : vid ? 'ready' : 'held';
+      if (trial && st === 'done') want = 'done';   // a trial's post mark lives in the trial store, not the journey
+      out.push({ n, st, want, ok: st === want || (st === 'work' && want === 'ready') }); }
+    for (const [n, m] of Object.entries(caps)) { if (!m || m.hidden || m.sample || !m.postOn || m.postOn < (j.today || '') || shown.has(n)) continue;
+      if (sr.some((x) => x.name === n && (x.video || x.play))) out.push({ n, st: 'missing', want: 'ready', ok: false }); }
+    return out; });
+  for (const x of res) { if (!x.ok) mism++; console.log(`STATUS ${x.ok ? 'OK' : 'MISMATCH'}: ${x.n} shows ${x.st}, sources say ${x.want}`); }
+  console.log(`STATUS CHECK: ${res.length} rows, ${mism} mismatch`); } catch (e) { mism++; console.log('STATUS CHECK ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));
@@ -85,7 +103,8 @@ for (const ch of ['tech', 'web', 'c3']) {
 }
 const perr = log.filter((l) => l.startsWith('PAGE ERROR')).length;
 console.log(`VIDEO REQUESTS WITHOUT A TAP: ${heavy} (want 0)`);
-console.log(heavy ? 'APP PROBE: FAIL (videos load on open)' : perr ? `APP PROBE: FAIL (${perr} page error)` : 'APP PROBE: PASS');   // one verdict, after every step
+console.log(heavy ? 'APP PROBE: FAIL (videos load on open)' : perr ? `APP PROBE: FAIL (${perr} page error)` : mism ? `APP PROBE: FAIL (${mism} row status mismatch)` : 'APP PROBE: PASS');
+if (mism) process.exitCode = 1;   // a red run in Actions when a row's status is wrong   // one verdict, after every step
 console.log('STILL OPEN after the run:'); for (const [r, s] of open) console.log(`  ${Date.now() - s} ms  ${r.method()} ${new URL(r.url()).pathname}`);
 console.log('REQUESTS AND ERRORS:'); for (const l of log) console.log('  ' + l);
 await b.close();
