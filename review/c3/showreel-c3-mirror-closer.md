@@ -14,8 +14,9 @@ DO NOT SAY: that every car's passenger mirror is convex everywhere; distances, s
 SCOUT: DONE 22 Dec
 
 ## CLIENT
-CURRENT DRAFT: none yet
-CLIENT NOTES: 0 of 0 hold (no draft yet)
+CURRENT DRAFT: #1 (cloud Draft run 51053790832, 22 Dec ~17:40 IST, c6312358)
+CLIENT NOTES: 0 of 0 hold (draft #1)
+OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1, client handover 20 Dec 11:54 IST): topic is a road moment the viewer has caused (checked the mirror, moved over, got honked; phenomenon test reel 2, c3-topic-widening); opening shows the small far car in the mirror with the blinker on at frame 0 and the hook on screen from 0.0 s, 3 things in 0-3 s; nothing broken at phone size (CRITIC: READY, BAR: HOLDS with acts Y, UI CLEAN PASS, HERO ACTS PASS 86 %, LOCAL DRAFT PASS); send line 'Send to a friend who just started driving' over the keep frame (mirror beside the real view) held 3+ s
 
 ## SCRIPT
 SCRIPT: You checked the mirror, and that car looked far away. / You moved over and got honked: objects in mirror are closer than they appear. / Turns out, that mirror is curved: it shrinks everything to fit more road. / Smaller looks farther, so glance over your shoulder first. / Send this to a friend who just started driving.
@@ -73,3 +74,4 @@ PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10
 Draft 2 was BELOW (still 0-5 s in the eye, stray curve line outside the mirror, unclear keep frame). Draft 3 frames 0-6, 11-14, 19-22.8 s: the glass swings onto the next lane and the car cuts in and closes from 0.3 s until "honked" jumps it to true size; the curve is traced along the glass's own top edge inside the mirror; the keep frame puts the mirror ("in the mirror") and the window view ("real distance") side by side inside the margins. Phone-speed note (not blocking): the car's growth in 1-4 s is gentle; it could close faster.
 BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-mirror-closer.bar.jpg
 CRITIC: READY (craft thread, 2026-12-22, local draft 3 c6312358: HERO ACTS 86 %)
+PREFLIGHT-ALL: PASS c6312358 (showreel-c3-mirror-closer, 76 s)
