@@ -50,23 +50,22 @@ TIMING: planned from the mirror-closer and hydroplane packs (speed .85, about 2.
 19. Journey: PASS: engine design, one pan changed in place
 20. Depth: PASS: tiled wall, hob glass top, the pan with its contact shadow and burner glow, the oven front below
 PREMIUM: animation 7/10 (t 11.8 the oil thrown up), cleanliness 7/10 (t 0.5 the burning pan), premium 7/10 (t 20 keep frame) (builder)
-PREFLIGHT-ALL: FAIL OQA-FILL 0.0s the picture fills a median 75% of the zone over the captions (extent across x extent down); samples under 80%: 88% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-9.0 s, 11.5-21.0 s
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 92 px at 1080 wide, 1.4x the median word (64 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
-- LAB ticks: 0.19 high-band ticks a second against 2.15 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -12 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.0 dB, mostly the voice)
+- LAB keyword jump: largest word 166 px at 1080 wide, 2.8x the median word (59 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.03
+- LAB ticks: 0.29 high-band ticks a second against 2.25 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -59 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 48 deg, saturation 2 %))
-- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -12 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -59 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL 371710e4 PREFLIGHT OQA-FILL 0.0s the picture fills a median 75% of the zone over the captions (extent across x extent down); samples under 80%: 88% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-9.0 s, 11.5-21.0 s
-UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:08Z)
-SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:08Z)
-HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:08Z)
-HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:08Z)
+LOCAL DRAFT: FAIL a9bd9366 PREFLIGHT OQA-GRADE 0.5s cover 0.5 s: subject vs its surroundings 0.19 (at least 0.2; the fogged Taj 0.03); washed-out frames (black point over 0.3) 0 of 42 (0%, at most 20%) (+1 more)
+UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:21Z)
+SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:21Z)
+HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:21Z)
+HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:21Z)

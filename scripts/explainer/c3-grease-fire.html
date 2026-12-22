@@ -3507,7 +3507,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var SET = (window.__LOOK && window.__LOOK.set && typeof window.__LOOK.set === 'object') ? window.__LOOK.set : HOUSE;
   var G0 = SET.ground[0], G1 = SET.ground[1], G2 = SET.ground[2], LIFT = SET.lift, HERO = SET.hero[0], HERO2 = SET.hero[1], ACC = SET.accent,
     TXT = SET.text, SOFT = SET.soft, WHITE = SET.surface[0], WHITE2 = SET.surface[1], SH = SET.shadow;
-  var GRAPH = '#2b3134', OIL = mix(HERO, WHITE, .58), OIL2 = mix(HERO, WHITE, .36), WATER = mix(ACC, WHITE, .72);
+  var GRAPH = '#2b3134', OIL = mix(HERO2, TXT, .42), OIL2 = mix(HERO2, TXT, .62), OILB = mix(HERO, WHITE, .58), WATER = mix(ACC, WHITE, .72);
   var V, T = {}, built = false;
   var PX = 270, PY = 520, RX = 175, RY = 44, BY = 592, BRX = 156, BRY = 30, OY = 530;   // the pan: rim ellipse, bottom ellipse, oil level
   var KX = 440, KY = 680;                                                               // the knob on the hob's front
@@ -3664,9 +3664,9 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var cx0 = 22, cb = 560;                                                                                                  // the utensil crock (left)
     w += '<path d="M' + (cx0 + 26) + ' ' + (cb - 92) + ' L' + (cx0 + 20) + ' ' + (cb - 210) + '" stroke="' + SOFT + '" stroke-width="6" stroke-linecap="round"/><ellipse cx="' + (cx0 + 19) + '" cy="' + (cb - 222) + '" rx="13" ry="20" fill="' + GRAPH + '"/>';
     w += '<path d="M' + (cx0 + 44) + ' ' + (cb - 92) + ' L' + (cx0 + 52) + ' ' + (cb - 180) + '" stroke="' + GRAPH + '" stroke-width="6" stroke-linecap="round"/><rect x="' + (cx0 + 40) + '" y="' + (cb - 222) + '" width="26" height="44" rx="6" fill="' + SOFT + '" transform="rotate(5 ' + (cx0 + 52) + ' ' + (cb - 200) + ')"/>';
-    w += '<path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + ' L' + (cx0 + 64) + ' ' + cb + ' L' + (cx0 + 6) + ' ' + cb + ' Z" fill="' + mix(LIFT, SOFT, .35) + '"/><path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + '" stroke="' + rgba(WHITE, .6) + '" stroke-width="3"/>';
+    w += '<path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + ' L' + (cx0 + 64) + ' ' + cb + ' L' + (cx0 + 6) + ' ' + cb + ' Z" fill="' + mix(LIFT, WHITE, .35) + '"/><path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + '" stroke="' + rgba(WHITE, .6) + '" stroke-width="3"/>';
     var bx0 = 486;                                                                                                            // the bottle of cooking oil (right)
-    w += '<path d="M' + (bx0 + 12) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 140) + ' Q' + (bx0 + 40) + ' ' + (cb - 124) + ' ' + (bx0 + 40) + ' ' + (cb - 104) + ' L' + (bx0 + 40) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + (cb - 104) + ' Q' + (bx0 - 2) + ' ' + (cb - 124) + ' ' + (bx0 + 12) + ' ' + (cb - 140) + ' Z" fill="' + rgba(OIL, .9) + '" stroke="' + rgba(SOFT, .5) + '" stroke-width="2"/>';
+    w += '<path d="M' + (bx0 + 12) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 140) + ' Q' + (bx0 + 40) + ' ' + (cb - 124) + ' ' + (bx0 + 40) + ' ' + (cb - 104) + ' L' + (bx0 + 40) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + (cb - 104) + ' Q' + (bx0 - 2) + ' ' + (cb - 124) + ' ' + (bx0 + 12) + ' ' + (cb - 140) + ' Z" fill="' + rgba(OILB, .9) + '" stroke="' + rgba(SOFT, .5) + '" stroke-width="2"/>';
     w += '<rect x="' + (bx0 + 10) + '" y="' + (cb - 186) + '" width="18" height="18" rx="4" fill="' + GRAPH + '"/><rect x="' + (bx0 + 2) + '" y="' + (cb - 84) + '" width="34" height="44" rx="5" fill="' + WHITE + '"/><path d="M' + (bx0 + 4) + ' ' + (cb - 110) + ' L' + (bx0 + 4) + ' ' + (cb - 6) + '" stroke="' + rgba(WHITE, .7) + '" stroke-width="3" stroke-linecap="round"/>';
     $('world').innerHTML = w;
     // ---- the hero: the pan on the hob, its fire, the glass, the lid, the knob
