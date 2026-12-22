@@ -54,10 +54,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #scr{position:absolute;left:7px;top:7px;width:156px;height:278px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#b3b7c1,#a4a8b3)}
 #isl{position:absolute;left:54px;top:9px;width:48px;height:14px;border-radius:7px;background:#000;z-index:8}
 #pct{position:absolute;left:16px;top:52px;color:#101113;font:600 28px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em}
-#bolt{position:absolute;left:16px;top:88px;width:124px;height:14px;border-radius:7px;background:rgba(16,17,19,.13);overflow:hidden}
+#pct span{display:block}
+#bolt{position:relative;margin-top:8px;width:110px;height:14px;border-radius:7px;background:rgba(16,17,19,.13);overflow:hidden}
 #bolt i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#2b55ff}
 #chl{position:absolute;left:16px;top:122px;color:#3a3c42}
-#slots{position:absolute;left:16px;top:154px;width:130px;height:26px}
+#slots{position:relative;margin-top:10px;width:130px;height:26px}
 #slots i{position:absolute;width:22px;height:22px;border-radius:11px;box-shadow:inset 0 0 0 2px rgba(16,17,19,.35)}
 #cnt{position:absolute;left:16px;top:216px;color:#101113;white-space:nowrap}
 /* meter: what reaches the phone */
@@ -66,7 +67,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #meter .h{position:absolute;left:18px;top:10px}
 #mv{position:absolute;right:18px;top:10px;color:var(--ink)}
 #mbar{position:absolute;left:18px;top:46px;width:436px;height:20px;border-radius:10px;background:rgba(239,236,226,.12)}
-#mfill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:#2b55ff}
+#mfill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:#c8d7ff}
 #mcut{position:absolute;top:0;height:20px;border-radius:10px;background:#c8d7ff}
 /* screen space */
 #hook{left:34px;top:134px;font-weight:700;letter-spacing:-.035em;line-height:1;z-index:10}
@@ -76,7 +77,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #title{left:34px;top:134px;font:700 32px/1 var(--f);letter-spacing:-.03em;opacity:0;z-index:10;white-space:nowrap}
 #title span{color:var(--fix)}
 #title em{font-style:normal;color:var(--rim)}
-#ver{left:34px;top:556px;width:472px;height:186px;z-index:10;opacity:0;padding:0}
+#ver{left:34px;top:588px;width:472px;height:186px;z-index:10;opacity:0;padding:0}
 #ver .r{position:absolute;left:18px;width:436px;height:52px}
 #ver .r b{position:absolute;left:44px;top:4px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #ver .r small{position:absolute;left:44px;top:28px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
@@ -111,10 +112,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  </div>
  <div id="ph" class="a pu-device">
   <div id="scr" data-ui="screen">
-   <div id="pct">38%</div>
-   <div id="bolt"><i id="bf"></i></div>
-   <div id="chl" class="pu-label">Full charges</div>
-   <div id="slots"><i style="left:0"></i><i style="left:27px"></i><i style="left:54px"></i><i style="left:81px"></i><i style="left:108px"></i></div>
+   <div id="pct"><span id="pv">38%</span><div id="bolt"><i id="bf"></i></div></div>
+   <div id="chl" class="pu-label">Full charges<div id="slots"><i style="left:0"></i><i style="left:27px"></i><i style="left:54px"></i><i style="left:81px"></i><i style="left:108px"></i></div></div>
    <div id="cnt" class="pu-label">0 of 5</div>
   </div>
  </div>
@@ -3581,7 +3580,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Twenty thousand on the box. Five phone charges, right? That number is counted at the cells inside. About a third turns to heat on the way to your phone. So expect about three charges, not five. Worth it if you're away from a plug all day. Send this to whoever just got one for Christmas.";
+  var TEXT = "Twenty thousand on the box. Five phone charges, right? That number is counted at the cells inside. About a third turns to heat, on the way to your phone. So expect about three charges, not five. Worth it, if you're away from a plug all day. Send this to whoever just got one for Christmas.";
   var DUR = 22.4, AT = [0.2, 2.3, 4.4, 7.3, 11.2, 14.0, 17.6], LINES = [5, 4, 8, 12, 7, 10, 9];
   var V, PH, A = {}, BK = [], ST = null, DOTS = [], CP = $('cp'), CPL = 0, SL = [], LED = [];
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
@@ -3601,14 +3600,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
     ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
     PP.pin($('src'), $('ver'), { corner: 'bl', inset: 18 });
-    PU.stack([$('pct'), $('bolt'), $('chl'), $('slots'), $('cnt')], { x: 16, top: 50, width: 124, gap: ['tight', 'loose', 'tight', 'tight'] });
+    PU.stack([$('pct'), $('chl'), $('cnt')], { x: 16, top: 52, width: 130, gap: ['base', 'tight'] });   // the bar rides in the value block, the dots in the label block: text-to-text gaps stay small and on the 8 px rhythm at every camera zoom
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 7) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 7); A.L = L;
     A.five = at('five', 1, L[1]); A.right = at('right', 1, L[1] + 1.2); A.title = Math.max(2.4, L[2] - .1); A.counted = at('counted', 1, L[2] + .7); A.cells = at('cells', 1, L[2] + 1.6);
     A.third = at('third', 1, L[3] + .4); A.heat = at('heat', 1, L[3] + 1.0); A.phone = at('phone', 2, L[3] + 2.3);
     A.three = at('three', 1, L[4] + .6); A.five2 = at('five', 2, L[4] + 1.9); A.worth = at('worth', 1, L[5]); A.plug = at('plug', 1, L[5] + 1.6);
-    A.send = L[6]; A.xmas = at('christmas', 1, L[6] + 2.0); A.capEnd = L[5] - .15; A.capStart = at('on', 1, .8) - .05; A.ver = L[5] - .1;
+    A.send = L[6]; A.xmas = at('christmas', 1, L[6] + 2.0); A.capEnd = L[5] - .15; A.capStart = .15; A.ver = L[5] - .1;
     A.fills = [A.three - .45, A.three + .05, A.three + .55]; A.ch = [1.9, A.three - .45, A.three + .05];
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
     KM.cue({ t: .02, k: 'hit', g: .3, p: -2 }); KM.cue({ t: 1.4, k: 'tick', g: .2, p: 2 });
@@ -3647,8 +3646,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var VW = [[1.06, 270, 450], [1.45, 130, 395], [1.0, 270, 450], [1.0, 270, 450], [1.0, 270, 462]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
     if (t < KT[0]) { vi = 0; vk = 0; }
-    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * Math.sin(t * .9)) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR)));
-    vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
+    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9))) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR)));
+    vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
     if (!CAMT) CAMT = Array.prototype.filter.call($('world').querySelectorAll('*'), function(e){ for (var i = 0; i < e.childNodes.length; i++) if (e.childNodes[i].nodeType === 3 && e.childNodes[i].textContent.trim()) return true; return false; });
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 211 || r.bottom > 712)) e.classList.add('camhide'); });
@@ -3683,7 +3682,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     //      on "three" slots 2 and 3 fill lime, on "five" slots 4 and 5 go quiet ----
     var pc = Math.round(mix(38, 100, E.inOut3(P(t, 0, 1.9))));
     for (var ci = 1; ci < 3; ci++) { var k0 = P(t, A.ch[ci] - .45, A.ch[ci]); if (k0 > 0 && k0 < 1) pc = Math.round(100 * E.inOut3(k0)); }
-    $('pct').textContent = pc + '%'; $('bf').style.width = (pc * 1.24).toFixed(1) + 'px'; $('bf').style.background = pc >= 100 ? SET.accent : SET.hero[0];
+    $('pv').textContent = pc + '%'; $('bf').style.width = (pc * 1.1).toFixed(1) + 'px'; $('bf').style.background = pc >= 100 ? SET.accent : SET.hero[0];
     var pop = E.out3(P(t, A.five - .05, A.five + .4)), quiet = E.inOut3(P(t, A.five2 - .05, A.five2 + .4));
     var nfill = t < A.ch[0] + .1 ? 0 : t < A.ch[1] + .1 ? 1 : t < A.ch[2] + .1 ? 2 : 3;
     SL.forEach(function(e, i){ var on = i < nfill, sp = i < 3 ? Math.sin(P(t, A.ch[i] + .05, A.ch[i] + .45) * Math.PI) : 0;

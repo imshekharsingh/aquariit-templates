@@ -24,15 +24,15 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 - end on the verdict card (Worth it if / Skip it if) with the source pill inside and the send pill under the title.
 
 ## SCRIPT
-SCRIPT: Twenty thousand on the box. Five phone charges, right? / That number is counted at the cells inside. / About a third turns to heat on the way to your phone. / So expect about three charges, not five. / Worth it if you're away from a plug all day. / Send this to whoever just got one for Christmas.
-SCRIPT: TIMED 23 Dec 2026 55 words, 22.4 s, 2.46 w/s (real voice: voice-only run 51155733916, first word 0.21 s, last word ends 20.41 s at the first at[]; sample run 51151883212 at speed .9; at[] moved to 0.2 / 2.3 / 4.4 / 7.3 / 10.8 / 13.9 / 17.3 to close the 1.6 s pause before "So expect" and the 1.3 s before "Send"; lines 5 and 7 at speed .85)
+SCRIPT: Twenty thousand on the box. Five phone charges, right? / That number is counted at the cells inside. / About a third turns to heat, on the way to your phone. / So expect about three charges, not five. / Worth it, if you're away from a plug all day. / Send this to whoever just got one for Christmas.
+SCRIPT: TIMED 23 Dec 2026 55 words, 22.4 s, 2.46 w/s (real voice: voice-only run 51155733916, first word 0.21 s, last word ends 20.41 s at the first at[]; sample run 51151883212 at speed .9; at[] moved to 0.2 / 2.3 / 4.4 / 7.3 / 10.8 / 13.9 / 17.3 to close the 1.6 s pause before "So expect" and the 1.3 s before "Send"; lines 4-7 at speed .85; commas after "heat" and "Worth it" after PACE flagged 4.96 / 5.21 w/s on those two sentences)
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51151883212 at speed .9, every line heard as written ("20 000 on the box 5 phone charges right" ... "Send this to whoever just got one for Christmas"); no heteronyms (live/read/lead/close/wind). 55 words, 7 sentences, voice.at per sentence 0.2 / 2.3 / 4.4 / 7.3 / 11.2 / 14.0 / 17.6 (planned; re-time on the real voice).
 
 References used (design/references.md): RS-49-1
 
 ## GATE (design/mandatory.md; builder, 23 Dec 2026)
 1. Topic: PASS: a gadget the viewer owns or just got (20,000 mAh power bank), a buyer's question with one verdict (posting-plan 3)
-2. Frame 0: PASS: the bank charging the phone, five empty slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s; AUTO SUBJECT FILL: 53% at frame 0
+2. Frame 0: PASS: the bank charging the phone, five empty slots, hook "20,000 mAh on the box. / Five phone charges?" from 0.0 s; AUTO SUBJECT FILL: 54% at frame 0
 3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec)
 4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
 5. Motion: PASS: one camera journey; the bank acts on every line (settle, jolt on "Five", glass + lean, heat shiver + tip toward the phone, a dip per charge, cells empty, "no" shake, rise with the verdict)
@@ -46,14 +46,27 @@ References used (design/references.md): RS-49-1
 13. After the render: PENDING
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
-16. Continuity: PASS: AUTO FLOW: continuity 57% (median step 0.6, 4 declared transitions; tech calm line 55%+)
+16. Continuity: PASS: AUTO FLOW: continuity 65% (median step 0.7, 4 declared transitions; tech calm line 55%+)
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
 PREMIUM: animation 7/10 (t 9.5 s the meter's last third greys as heat rises off the tipping bank), cleanliness 7/10 (t 0.5 s bank, phone and one meter card, one left edge), premium 7/10 (t 20.5 s the verdict card under the held set)
-PREFLIGHT-ALL: FAIL RENDER-SIZE-BULK 5.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s (largest 918 px at 5.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them (+14 more)
 
-LOCAL DRAFT: FAIL 7828347b PREFLIGHT RENDER-SIZE-BULK 5.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 0.0-8.0 s (largest 918 px at 5.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them (+14 more)
-UI CLEAN: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
-SCRIPT CLEAR: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
-HERO IDLE: PASS (showreel-tech-power-bank; 2026-12-22T20:03Z)
-HERO ACTS: PASS (showreel-tech-power-bank; 2026-12-22T20:04Z)
+LOCAL DRAFT: FAIL 8583842f PREFLIGHT RENDER-SIZE-SPREAD 0.0s lower third (y 59%-82%) 13.1% empty on average at render size (at most 9.0% here; Output QA 10 %, CI reads ~1 % higher), worst 38% at 0.0 s; fix: fill y 59-82 % with text or parts, not a bigger plain card (+2 more)
+UI CLEAN: FAIL GAPS #scr gaps 84 / 84 px@1080
+SCRIPT CLEAR: PASS (showreel-tech-power-bank; 2026-12-22T20:17Z)
+HERO IDLE: PASS (showreel-tech-power-bank; 2026-12-22T20:18Z)
+HERO ACTS: PASS (showreel-tech-power-bank; 2026-12-22T20:18Z)
+PREFLIGHT-ALL: FAIL RENDER-SIZE-SPREAD 0.0s lower third (y 59%-82%) 13.1% empty on average at render size (at most 9.0% here; Output QA 10 %, CI reads ~1 % higher), worst 38% at 0.0 s; fix: fill y 59-82 % with text or parts, not a bigger plain card (+2 more)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 74 px at 1080 wide, 1.7x the median word (34 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.27
+- LAB ticks: 0.18 high-band ticks a second against 3.53 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.2 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 38 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

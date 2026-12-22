@@ -11,7 +11,7 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Twenty thousand on the box. Five phone charges, right? That number is counted at the cells inside. About a third turns to heat on the way to your phone. So expect about three charges, not five. Worth it if you're away from a plug all day. Send this to whoever just got one for Christmas.",
+    "text": "Twenty thousand on the box. Five phone charges, right? That number is counted at the cells inside. About a third turns to heat, on the way to your phone. So expect about three charges, not five. Worth it, if you're away from a plug all day. Send this to whoever just got one for Christmas.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
@@ -28,9 +28,9 @@
       null,
       null,
       null,
-      null,
       0.85,
-      null,
+      0.85,
+      0.85,
       0.85
     ]
   },
