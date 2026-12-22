@@ -9,8 +9,8 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
 STEP: cloud draft #2 PASS 4da3a149; CRITIC READY + BAR HOLDS (craft thread); HERO ACTS 100 %.
-CURRENT DRAFT: #2 run 51045235539 DRAFT: PASS 4da3a149 (finish render next)
-NEXT: builder: finish render (parts=3, finish=yes), item 13, unhide for Wed 23 Dec 20:00 IST; posted-check ~20:35 Wed.
+CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1), unhidden for Wed 23 Dec 20:00 IST
+NEXT: posted-check ~20:35 IST Wed 23 Dec, then resolve.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
@@ -40,7 +40,7 @@ SCRIPT: TIMED 22 Dec 50 words, 19.35 s, 2.58 w/s (voice pack 30d39d6b6c29, voice
 10. Facts: PASS: MDN meta name=viewport (mdn/content, read 22 Dec 2026): user-scalable, maximum-scale, the low-vision warning; no browser named
 11. Post data: PASS: captions.json showreel-88-pinchzoom, channel web, postOn 2026-12-23 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS (finish render run 51048515355: OUTPUT QA PASS, OWNERCHECK N14 PASS +37 ms, R2 v/showreel-88-pinchzoom.mp4 = v1, full-size frames noted send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page, still camera; the zoom happens inside the page
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the menu acts on every voice line (HERO ACTS); fingers, trace, clamp, strain and threads between
 16. Continuity: PASS: AUTO FLOW: continuity 87% (median step 1.0, 0 declared transitions); one page from 0 to the end; the code card rises into the page's own bottom band in place of "Book a table"
