@@ -57,21 +57,21 @@ PREMIUM: animation 8/10 (the page acts on every line: typing, keyboard down/up, 
 - the keyboard is the real part (PP.keyboard, K14); no drawn hands, taps are dots (client 16 Dec).
 - text measured as drawn stays 36 px+ at 1080 (K12 type classes).
 
-LOCAL DRAFT: PASS d651df45 voice fa17de8cd2cf (showreel-92-kbcover; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:17Z, 190 s)
-UI CLEAN: PASS (showreel-92-kbcover; 2026-12-22T20:15Z)
-SCRIPT CLEAR: PASS (showreel-92-kbcover; 2026-12-22T20:15Z)
-HERO IDLE: PASS (showreel-92-kbcover; 2026-12-22T20:15Z)
-HERO ACTS: PASS (showreel-92-kbcover; 2026-12-22T20:15Z)
+LOCAL DRAFT: PASS ae35956e voice fa17de8cd2cf (showreel-92-kbcover; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:25Z, 196 s)
+UI CLEAN: PASS (showreel-92-kbcover; 2026-12-22T20:23Z)
+SCRIPT CLEAR: PASS (showreel-92-kbcover; 2026-12-22T20:23Z)
+HERO IDLE: PASS (showreel-92-kbcover; 2026-12-22T20:23Z)
+HERO ACTS: PASS (showreel-92-kbcover; 2026-12-22T20:24Z)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 108 px at 1080 wide, 2.3x the median word (49 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
-- LAB ticks: 0.10 high-band ticks a second against 3.38 picture actions a second; 37 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +0 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 110 px at 1080 wide, 2.3x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.38
+- LAB ticks: 0.10 high-band ticks a second against 3.18 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -15.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 227 deg, saturation 54 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 235 deg, saturation 41 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +0 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
