@@ -1,0 +1,156 @@
+{
+ "reel": "showreel-86-jumptop",
+ "ch": "web",
+ "tag": "run51006776881",
+ "kind": "video",
+ "src": "showreel-86-jumptop.mp4",
+ "src_sha": "e0facb2db675bda127e513a231364b4c893f21d5c41454b8c986067e16d6ccb3",
+ "dur": 21.99,
+ "dir": "/mnt/project-files/fullsize/showreel-86-jumptop/run51006776881",
+ "sheet": "review/web/showreel-86-jumptop.fullsize-run51006776881.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T08:33:14.062Z",
+ "notes": {
+  "feel": "page acts on every line: whip jumps, # drags the page, steps unfold under you-are-here, ticks, ghost link leaves, last press; title flips to Now it stays put",
+  "clutter": "at most 3 things in 0-3 s; tag and marks small, inside the card",
+  "colour": "ink + vermilion for the fault, mint for the fix; dish in palette neutrals",
+  "side": "ghost link clear of step text, gone by 18.3 s; send pill under the end line"
+ },
+ "verdict": "send",
+ "from_run": 51006776881,
+ "spend": "~$27 of $28 (client yes 22 Dec)",
+ "noted": "2026-12-22T08:33:22.727Z"
+}
