@@ -34,7 +34,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #base{left:36px;top:450px;width:468px;height:20px;clip-path:polygon(4% 0,96% 0,100% 64%,98% 100%,2% 100%,0 64%);background:linear-gradient(180deg,#6d7078,#3a3c42 30%,#24252a 70%,#141518)}
 #lip{left:230px;top:450px;width:80px;height:6px;border-radius:0 0 6px 6px;background:#101113}
 #foot{left:50px;top:462px;width:440px;height:28px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
-#badge{left:384px;top:449px;height:20px;padding:0 8px;border-radius:10px;background:var(--hero);color:var(--spec);font:700 18px/20px var(--u);letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:6}
+#badge{left:372px;top:442px;height:30px;padding:0 12px;border-radius:15px;background:var(--hero);color:var(--spec);font:700 22px/30px var(--u);letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:6}
 #glw{left:80px;top:210px;width:380px;height:232px;border-radius:9px;overflow:hidden;pointer-events:none}
 #glint{position:absolute;left:-200px;top:-80px;width:70px;height:420px;background:linear-gradient(90deg,transparent,rgba(238,242,255,.06),transparent)}
 /* the window on the screen: chat and call, flip and split in place */
@@ -53,12 +53,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #room{position:absolute;left:0;top:24px;width:364px;height:192px}
 #room svg{position:absolute;left:0;top:0;width:364px;height:192px}
 #av{position:absolute;left:146px;top:58px;width:72px;height:72px;border-radius:50%;background:linear-gradient(160deg,#3a4a8c,#1838d6);box-shadow:0 0 0 3px rgba(238,242,255,.18);font:700 26px/72px var(--u);text-align:center;color:var(--spec)}
-#capb{position:absolute;left:14px;right:14px;bottom:10px;min-height:30px;padding:3px 10px;border-radius:8px;background:rgba(16,17,19,.86);font:600 20px/26px var(--u);color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden}
+#capb{position:absolute;left:14px;right:14px;bottom:10px;min-height:30px;padding:3px 10px;border-radius:8px;background:#101113;z-index:4;font:600 20px/26px var(--u);color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden}
 #capb span{display:block}
 #lv{position:absolute;left:10px;top:32px;height:22px;padding:0 7px;border-radius:11px;background:rgba(8,9,10,.7);font:600 20px/22px var(--u);color:var(--soft);letter-spacing:.02em}
 /* the chip under the laptop, its trace, its label */
-#trace{left:269px;top:468px;width:2px;height:22px;background:#2a2c33}
-#chip{left:240px;top:488px;width:60px;height:46px;z-index:5}
+#trace{left:277px;top:468px;width:2px;height:22px;background:#2a2c33}
+#chip{left:248px;top:488px;width:60px;height:46px;z-index:5}
 #chip svg{position:absolute;left:0;top:0;width:60px;height:46px;overflow:visible}
 #chipl{left:76px;width:152px;text-align:right;top:497px;font:600 20px/1 var(--u);color:var(--soft);white-space:nowrap;z-index:5}
 #chipl em{font-style:normal}
@@ -71,7 +71,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .pk.l{background:#e9ffd6;box-shadow:0 0 10px 4px color-mix(in srgb,var(--fix) 85%,transparent)}
 /* the verdict card */
 #card{left:40px;top:574px;width:460px;height:152px;border-radius:20px;background:linear-gradient(180deg,#24252a,var(--surf) 40%,var(--surf2));box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 32px -12px #000;opacity:0;z-index:6}
-.vr{position:absolute;left:20px;width:420px;height:46px;padding-left:34px;font:600 19px/46px var(--u);letter-spacing:-.01em;white-space:nowrap;color:var(--ink);opacity:0}
+.vr{position:absolute;left:20px;width:420px;height:46px;padding-left:34px;font:600 21px/46px var(--u);letter-spacing:-.01em;white-space:nowrap;color:var(--ink);opacity:0}
 .vr i{position:absolute;left:4px;top:15px;width:16px;height:16px;border-radius:50%}
 #vr1{top:14px;border-bottom:1px solid rgba(255,255,255,.07)}
 #vr1 i{background:var(--hero)}
@@ -131,7 +131,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     <div id="glw" class="a"><i id="glint"></i></div>
     <div id="badge" class="a">AI</div>
     <div id="trace" class="a"></div>
-    <div id="chipg" class="a" style="left:240px;top:488px;width:60px;height:46px;z-index:6"><svg viewBox="0 0 60 46" style="position:absolute;left:0;top:0;width:60px;height:46px;overflow:visible" aria-hidden="true"><rect x="6" y="6" width="48" height="34" rx="5" fill="none" stroke="#9be15a" stroke-width="2"/><rect x="18" y="13" width="24" height="20" rx="3" fill="#9be15a" opacity=".55"/></svg></div>
+    <div id="chipg" class="a" style="left:248px;top:488px;width:60px;height:46px;z-index:6"><svg viewBox="0 0 60 46" style="position:absolute;left:0;top:0;width:60px;height:46px;overflow:visible" aria-hidden="true"><rect x="6" y="6" width="48" height="34" rx="5" fill="none" stroke="#9be15a" stroke-width="2"/><rect x="18" y="13" width="24" height="20" rx="3" fill="#9be15a" opacity=".55"/></svg></div>
     <div id="chip" class="a" data-pc="accent"><svg viewBox="0 0 60 46" aria-hidden="true">
      <g id="pins" stroke="#6d7078" stroke-width="2" stroke-linecap="round"><path d="M14 0v6M24 0v6M36 0v6M46 0v6M14 40v6M24 40v6M36 40v6M46 40v6M0 13h6M0 23h6M0 33h6M54 13h6M54 23h6M54 33h6"/></g>
      <rect x="6" y="6" width="48" height="34" rx="5" fill="#1f2024" stroke="#3a3c42" stroke-width="1.5"/>
@@ -144,7 +144,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="card" class="a pu-card" data-form="surface">
    <div id="vr1" class="vr"><i></i>Chatbots: <span>any laptop</span></div>
    <div id="vr2" class="vr"><i></i><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5 7.5-8" fill="none" stroke="#101113" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Captions translated on it: <span id="cp">Copilot+</span></div>
-   <div id="sendp" class="a">Send to a laptop shopper</div>
+   <div id="sendp" class="a">Send to a laptop buyer</div>
    <div id="src" class="a">Source: Microsoft</div>
   </div>
  </div>
@@ -3603,7 +3603,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop can do it. Its Copilot Plus chip works right on the laptop, translating captions live. Pay for that chip only if you'll use those features.";
-  var DUR = 18.9, AT = [0.2, 4.3, 8.5, 13.95], LINES = [10, 12, 12, 10];
+  var DUR = 18.3, AT = [0.2, 4.3, 8.5, 13.95], LINES = [10, 12, 12, 10];
   var V, PH, A = {}, BK = [], PKS = [];
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3629,10 +3629,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.trans = at('translating', 1, L[2] + 3.2); A.pdown = A.trans - .95; A.pin = A.pdown + .5; A.pup = A.pin + .55; A.capflip = A.pup + .45; A.live = at('live', 1, A.trans + .7); A.cs2 = A.live + .35;
     A.chats = at('pay', 1, L[3] + .1); A.card = A.chats + .45; A.f1 = A.chats - .05;
     A.trans2 = at('use', 1, L[3] + 1.6); A.f2 = A.trans2 - .05; A.plus2 = at('features', 1, L[3] + 2.4);
-    A.r1 = A.chats + .8; A.r2 = A.trans2 + .55; A.ck = Math.max(A.plus2, A.r2 + .15); A.pills = A.plus2 + .35; A.m1 = A.plus2 + .3; A.m2 = A.m1 + .4;
+    A.r1 = A.card + .2; A.r2 = Math.max(A.r1 + .5, at('only', 1, A.r1 + .5) + .1); A.ck = A.r2 + .2; A.pills = A.plus2 + .35; A.m1 = A.plus2 + .3; A.m2 = A.m1 + .4;
     // the laptop's acts (time, tilt deg, turn deg, scale, y px, x px): every line moves the object itself (core 4 + F29 HERO ACTS)
     KEYS = [[0, -2, 0, 1, 0, 0], [A.rows[0], 3.5, 0, 1, -3, 0], [A.rows[1], -3.5, 0, 1, 0, 0], [A.rows[2], 3.5, 0, 1, -3, 0], [A.q2, -3, 0, 1.01, 0, 0], [A.an2a, 2.5, 0, 1.01, -2, 0], [L[1] - .1, 0, 0, 1, 0, 0], [L[1] + .45, -3, -7, 1.02, -5, 8], [Math.max(L[1] + .75, Math.min(L[1] + 1.0, A.cloud - .6)), 1.5, -3, 1.0, 2, 3],
-      [A.cloud - .1, 2, -24, 1, -6, 20], [A.land, 1, -22, 1.01, 2, 18], [A.any + .1, -2, 0, 1, 0, 0], [A.an2b + .4, 1.5, 0, 1, 0, 0], [A.dip, 0, 0, .98, 8, 0], [Math.max(A.dip + .5, A.chip - .55), 2.5, 6, 1.0, 0, -6],
+      [A.cloud - .1, 2, -24, 1, -6, 20], [A.land, 1, -22, 1.01, 2, 18], [A.any + .1, -4.5, 0, .97, 10, 0], [A.an2b + .4, 1.5, 0, 1, 0, 0], [A.dip, 0, 0, .98, 8, 0], [Math.max(A.dip + .5, A.chip - .55), 2.5, 6, 1.0, 0, -6],
       [A.chip - .05, 0, 0, .97, 16, 0], [A.chip + .55, -1, 0, 1, 0, 0], [A.pin - .1, 0, 0, 1, 6, 0], [A.capflip - .1, 1.5, 0, 1.02, -2, 0], [A.capflip + .45, -2, 5, 1.03, -4, -4], [A.live, 0, 0, 1.07, -10, 0],
       [A.f1, -4.5, 0, 1.02, 6, -6], [A.f2, 4.5, 0, 1.02, 6, 6], [A.plus2 - .05, 0, 0, 1.01, 4, 0], [A.m1 + .05, 0, -9, 1.01, 4, 10], [A.m2 + .05, 0, 0, 1.0, 12, 0], [A.m2 + .7, 0, 0, 1.0, 6, 0]]; KEYS.sort(function(a, b){ return a[0] - b[0]; });
     // the chip is DRAWN ON when the voice names it (K11, the reel's one draw), the badge is knocked off on "any laptop", the row-2 check drops in on "Plus"
@@ -3646,11 +3646,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.reply, k: 'swish', d: .6, g: .07, p: 4 }); KM.cue({ t: A.land, k: 'pop', g: .06, p: 2 });
     KM.cue({ t: A.any + .05, k: 'tick', g: .09, p: -2 }); KM.cue({ t: A.flip, k: 'swish', d: .35, g: .07, p: 1 });
     KM.cue({ t: A.chip, k: 'whoosh', d: .6, g: .11, p: .2 }); KM.cue({ t: A.pin, k: 'tick', g: .08, p: 5 }); KM.cue({ t: A.capflip, k: 'tick', g: .09, p: 2 });
-    KM.cue({ t: A.card, k: 'tick', g: .1, p: -1 }); KM.cue({ t: A.r1, k: 'tick', g: .1, p: 1 }); KM.cue({ t: A.r2, k: 'tick', g: .1, p: 3 });
+    [A.any + .1, A.f1, A.f2, A.m2 + .05].forEach(function(x, j){ KM.cue({ t: x, k: 'touch', g: .07, p: j - 1 }); }); KM.cue({ t: A.card, k: 'tick', g: .1, p: -1 }); KM.cue({ t: A.r1, k: 'tick', g: .1, p: 1 }); KM.cue({ t: A.r2, k: 'tick', g: .1, p: 3 });
     KM.cue({ t: A.ck + .1, k: 'resolve', g: .15, x: 270, r: .3, notes: [55, 62, 67, 74] });
     if (PV.cues) PV.cues(.5).forEach(function(c){ KM.cue(c); });
     var MS = ['lap', 'lapw', 'world'].map(function(id){ var e = $(id); return [e, e.style.transform]; }); MS.forEach(function(q){ q[0].style.transform = 'none'; });
-    PR.mark($('cloud'), A.m1, { label: 'cloud', side: 'left', gap: 30, root: document.body });
     PR.mark($('chip'), A.m2, { label: 'on-device', side: 'right', gap: 40, root: document.body });
     MS.forEach(function(q){ q[0].style.transform = q[1]; });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
@@ -3688,7 +3687,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var pl = E.inOut3(P(t, A.any + .1, A.any + .5)); ['q1', 'q2'].forEach(function(id){ $(id).style.background = pl > .5 ? '#3a3c42' : SET.hero[1]; $(id).style.opacity = id === 'q2' ? $('q2').style.opacity : 1; });
     // ---- window flips: chat -> call on "chip"; in the formula chat on "chats", call on "translate" ----
     function fl(t0){ return P(t, t0, t0 + .75); }
-    var seq = [[A.flip, 1], [A.f1, 0], [A.f2, 1]], show = 0, sf = 1;
+    var seq = [[A.flip, 1]], show = 0, sf = 1;
     seq.forEach(function(q){ var f = fl(q[0]); if (f <= 0) return; if (f < .5) sf = 1 - f * 2; else { show = q[1]; sf = Math.min(1, (f - .5) * 2); } });
     var sfe = E.out3(cl(sf)); $('chat').style.display = show ? 'none' : ''; $('call').style.display = show ? '' : 'none';
     var wv = show ? $('call') : $('chat'); wv.style.transform = 'perspective(600px) rotateX(' + ((1 - sfe) * 80).toFixed(2) + 'deg)'; wv.style.opacity = cl(sfe * 1.5).toFixed(3);
@@ -3702,10 +3701,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var spk = Math.sin(P(t, A.esp, A.capflip + 2) * Math.PI * 6); $('av').style.boxShadow = '0 0 0 ' + (3 + 3 * Math.max(0, spk) * (t > A.esp && t < A.capflip + 2 ? 1 : 0)).toFixed(1) + 'px rgba(238,242,255,.22)';
     $('lv').style.color = t > A.capflip ? SET.accent : SET.soft;
     // ---- the badge: knocked off on "any laptop", falls off the lip to the desk ----
-    var bd = P(t, A.any, A.any + .55), bdy = bd <= 0 ? 0 : (bd < 1 ? (-14 * Math.sin(bd * Math.PI * .5) + 60 * bd * bd) : 46), bdr = 40 * E.out3(bd);
+    var bd = P(t, A.any, A.any + .55), bdy = bd <= 0 ? 0 : (bd < 1 ? (-14 * Math.sin(bd * Math.PI * .5) + 80 * bd * bd) : 66), bdr = 40 * E.out3(bd);
     $('badge').style.transform = 'translate(' + (24 * E.out3(bd)).toFixed(1) + 'px,' + bdy.toFixed(1) + 'px) rotate(' + bdr.toFixed(1) + 'deg)'; $('badge').style.opacity = (1 - P(t, A.any + .6, A.any + 1.0)).toFixed(3);
     // ---- the chip: cold until it is named, then drawn on, its core spins while it works ----
-    var lit = P(t, A.chip, A.chip + .6), work = (t > A.pdown && t < A.capflip) || (t > A.f2 - .2 && t < A.r2) || t > A.m2;
+    var lit = P(t, A.chip, A.chip + .6), work = (t > A.pdown && t < A.capflip) || (t > A.r2 - .75 && t < A.r2) || t > A.m2;
     $('trace').style.background = lit > .5 ? SET.accent : '#2a2c33'; $('trace').style.boxShadow = lit > .5 ? '0 0 8px 1px color-mix(in srgb,' + SET.accent + ' 70%,transparent)' : 'none';
     $('core').setAttribute('fill', lit > .5 ? '#3d5a2a' : '#2a2c33'); $('pins').setAttribute('stroke', lit > .5 ? '#7fb84a' : SET.soft);
     var sp = $('spin'); sp.firstChild.setAttribute('opacity', work ? '1' : (lit > .5 ? '.45' : '0')); sp.setAttribute('transform', 'translate(30 23) rotate(' + ((t * (work ? 540 : 120)) % 360).toFixed(1) + ')');
@@ -3725,7 +3724,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var R1 = [r1.left + 12, r1.top + 23], R2 = [r2r.left + 12, r2r.top + 23];
     var g1 = P(t, A.f1 + .1, A.f1 + .6), g2 = P(t, A.f1 + .6, A.r1); if (g1 > 0 && g1 < 1) { var p1 = qpt(SP, CP, CC, E.inOut3(g1)); put(p1[0], p1[1], 0, Math.min(1, g1 * 6, (1 - g1) * 6 + .6)); }
     if (g2 > 0 && g2 < 1) { var p2 = qpt(CP, R1, [CP[0] + 60, (CP[1] + R1[1]) / 2], E.inOut3(g2)); put(p2[0], p2[1], 0, Math.min(1, g2 * 6 + .6, (1 - g2) * 6)); }
-    var g3 = P(t, A.f2 + .05, A.r2); if (g3 > 0 && g3 < 1) { var p3 = qpt(CH, R2, [CH[0] - 140, CH[1] + 10], E.inOut3(g3)); put(p3[0], p3[1], 1, Math.min(1, g3 * 6, (1 - g3) * 6)); }
+    var g3 = P(t, A.r2 - .55, A.r2); if (g3 > 0 && g3 < 1) { var p3 = qpt(CH, R2, [CH[0] - 140, CH[1] + 10], E.inOut3(g3)); put(p3[0], p3[1], 1, Math.min(1, g3 * 6, (1 - g3) * 6)); }
     for (; used < PKS.length; used++) PKS[used].style.opacity = '0';
     $('cloud').style.boxShadow = '0 0 0 1px rgba(200,215,255,' + (t < A.chip ? .3 : .14).toFixed(2) + '),0 0 ' + (t < A.chip ? 10 + 6 * Math.sin(t * 12.5) : 0).toFixed(1) + 'px ' + (t < A.chip ? 'color-mix(in srgb,' + SET.hero[0] + ' 45%,transparent)' : 'transparent') + ',0 10px 24px -10px #000';
     $('cloud').style.opacity = (t < A.chip ? 1 : mix(1, .55, P(t, A.chip, A.chip + .6)) + .45 * (Math.sin(P(t, A.f1, A.r1) * Math.PI))).toFixed(3);
