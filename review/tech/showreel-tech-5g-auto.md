@@ -27,8 +27,8 @@ OWNER CHAT CALL 2026-12-21: studio decides (design/posting-plan.md 1; coordinato
 SCRIPT: You set 5G On for speed. Your battery can pay. / It holds 5G when it's not noticeably faster. / 5G Auto drops to LTE then, and saves battery. / 5G when it helps. LTE when it doesn't.
 SCRIPT: TIMED 21 Dec 2026 35 words, 17.4 s, 2.01 w/s (real voice: voice-only run 50752379547, first word 0.22 s, last word ends ~15.8 s; sample run 50750926683 at speed .9: line spans 3.72 / 3.50 / 3.94 / 3.38 s; last two sentences at speed .85); voice.at per sentence 0.2 / 2.35 / 4.35 / 8.35 / 12.65 / 14.45.
 
-LOCAL DRAFT: PASS 20f4aa16 voice 4552220a564a (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T07:47Z, 298 s)
-UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-22T07:43Z)
+LOCAL DRAFT: PASS f856e921 voice 4552220a564a (showreel-tech-5g-auto; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T08:50Z, 338 s)
+UI CLEAN: PASS (showreel-tech-5g-auto; 2026-12-22T08:45Z)
 PALETTE MATCH: PASS (tech-graphite-cobalt, local draft 698c75bc)
 
 References used (design/references.md): RS-49-1
@@ -156,21 +156,22 @@ CRITIC: READY (38/50; posting-plan gate passes; grade is a tracker; LOCKED: 4 of
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 86 px at 1080 wide, 1.8x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 3.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.08
-- LAB ticks: 0.12 high-band ticks a second against 3.55 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB ticks: 0.12 high-band ticks a second against 3.31 picture actions a second; 14 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +15 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -15.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.0 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 216 deg, saturation 8 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +15 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-SCRIPT CLEAR: PASS (showreel-tech-5g-auto; 2026-12-22T07:43Z)
-HERO IDLE: PASS (showreel-tech-5g-auto; 2026-12-22T07:44Z)
-HERO ACTS: PASS (showreel-tech-5g-auto; 2026-12-22T07:44Z)
+- OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+SCRIPT CLEAR: PASS (showreel-tech-5g-auto; 2026-12-22T08:45Z)
+HERO IDLE: PASS (showreel-tech-5g-auto; 2026-12-22T08:46Z)
+HERO ACTS: PASS (showreel-tech-5g-auto; 2026-12-22T08:46Z)
+PREFLIGHT-ALL: PASS f856e921 (showreel-tech-5g-auto, 72 s)
 - Reviewer tweaks (22 Dec ~13:15 IST): battery card lifts from frame 0 while the tap lands and the 5G bar sprints from 0 s; text pushed past the top crop is hidden as soon as its top touches the clip (no half lines). HERO ACTS PASS 89 %, LOCAL DRAFT PASS 20f4aa16.
+- Render fix (22 Dec ~14:20 IST): finish render 51006432380 failed OQA FLICKER on one 60 fps frame at 7.55 s: the 5G On battery bar snapped between two cobalt shades on a drain pulse; the bar now keeps one colour (the glow carries the pulse). LOCAL DRAFT + PREFLIGHT-ALL PASS f856e921.
 
 BAR: HOLDS vs tech-skydive-mac + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/tech/showreel-tech-5g-auto.bar.jpg
 CLIENT NOTES: 0 of 0 hold (draft #4)
 CRITIC: READY (craft thread, 2026-12-22, draft 4 f9ef4102: the main object acts 83 % (was 67-72 %, still for 0-3.8 s); cards lift, bars race and end level, the battery drains live, the tap moves to Auto with the LTE flip, and the end flips on the verdict words)
-PREFLIGHT-ALL: PASS 20f4aa16 (showreel-tech-5g-auto, 68 s)

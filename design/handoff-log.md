@@ -4665,3 +4665,15 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 2026-12-22 web 86-jumptop rework (thread "Web · Tue 22 recipe steps reel")
 Hero-acts rework after Prashant's "mostly static": page acts on every line (whip jumps, # tug, steps unfold under "you are here", ticks, ghost link leaves, end press, title flips "Now it stays put."). BAR HOLDS acts Y (craft thread), cloud draft #2 run 51006776881 PASS, finish render run 51012501171 PASS (N14 -37 ms), unhidden for 20:00 IST. N4/N5 WARN with reasons; core-proposals row on N4/N5.
+## 2026-12-22 ~14:05 IST, 87-autofill trial posted
+- Posted 13:58 IST (v2 rework), marked by posted-check run 51011739428. A v1 post at 07:12 IST was deleted by the client (low traction); judge experiment 3 on the 13:58 post only.
+- 22 Dec ~14:20 IST: the client had posted the 87-autofill trial at 07:12, deleted it (no traction), and posted it again ~14:00. postWatch now re-checks a posted trial on its day ("verify"): same post = fine; a newer post of it = relink ig_trial media_id/permalink/at (+ reel_uploaded, ig_media); no post = state failed, line "Deleted on Instagram". Main reels: deletion not yet noticed (open: needs a per-reel media id). posted-watch-test covers both.
+- 22 Dec ~14:40 IST: cache check for remade reels (same file name): the app plays and saves `/reels/<name>.mp4?v=<upload ms>` (Worker: immutable, 1 h), the service worker never caches /reels/, the reel list is edge-cached 2 min. The trial pack's Save video and player used the bare name; now they use the versioned URL too (SW v66). App probe prints TODAY ROW lines with each row's video URL and upload time.
+
+## 22 Dec 2026 ~15:30 IST: two winner reposts a week (trial thread)
+- Client 22 Dec (via the coordinator): yes to 2 web winner reposts a week from Thu 24, as EXTRA trial posts beside the daily experiment. Rhythm: Thu + Sun 23:00 IST (design/trial-plan.json `repostRhythm`, `reposts`; posting-plan 4; open-items 85 with the Mon 28 third-reel review, skip <= 45 % for a full week).
+- This week: Thu 24 showreel-35-list, Sun 27 showreel-26-longname, fresh first lines in the plan. Instagram check (trial-daily mode=check) showed 29-flash was already posted as a trial by the client 19 Dec 22:33 IST: added to history.
+- scripts/trial-pick.mjs: `--ahead` also lists reposts in the window (prepare restores their videos + covers), `--list` prints TRIAL REPOST lines.
+- NEXT (Wed 23 morning, after the usage reset): app + Worker rows for reposts (D1 key <day>-r, own time, "Repost · Trial ON · Auto-share OFF"), posted-check for the repost, live probe before Thursday.
+## 2026-12-22 ~14:45 IST, ig-collect media check (read-only)
+- ig-collect.yml input media_check="<caption words>" (+ media_at): prints the live post's length and small frames (MEDIA FRAME t base64) so a session can tell which render is actually posted (the app's Save video used an unversioned address). Nothing posted or changed.
