@@ -45,6 +45,13 @@
       "kind": "experiment",
       "first_line": "Text jumps while you're reading? 📰",
       "why": "Replaces 88-accordion (client 22 Dec 22:01 IST): back to a November winner family (layout jumps, a fault you felt); 88-accordion stays hidden as a spare"
+    },
+    {
+      "day": "2026-12-24",
+      "reel": "showreel-91-btnwiggle",
+      "kind": "experiment",
+      "first_line": "Button jumps when you tap it? 🛒",
+      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s)"
     }
   ],
   "history": [

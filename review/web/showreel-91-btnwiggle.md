@@ -13,7 +13,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: on pass: hidden false, trial-plan.json queue entry 2026-12-24 (first line "Button jumps when you tap it? 🛒").
 
 ## CLIENT
-CURRENT DRAFT: #1 run 51156764374 DRAFT: PASS 8032cba6 (finish draft next: Showreel finish=yes)
+CURRENT DRAFT: finish render run 51161201063 (after Draft #1 run 51156764374 PASS 8032cba6)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; web trial for Thu 24 (client 22 Dec: all in on web), client posts it as a Trial at 20:00 Thu 24
 
@@ -47,7 +47,7 @@ SCOUT: DONE 23 Dec
 10. Facts: PASS: MDN grid-area, visibility (mdn/content, read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-91-btnwiggle, channel web, postOn 2026-12-24 20:00, hidden true until the finish render; trial-plan queue 2026-12-24 added at unhide
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render
+13. After the render: PASS: finish render run 51161201063 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4435; WARN only: one-frame FLICKER around 8.5 s as tokens land), SOUND GATE -14.0 LUFS / -2.8 dBTP, R2 v/showreel-91-btnwiggle.mp4; full-size run51161201063 noted send; captions hidden false for Thu 24 Dec 20:00 IST (trial)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none; labels keep cycling and the count keeps going up through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 78%; one page card from 0 to the end
