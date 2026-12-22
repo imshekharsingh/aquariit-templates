@@ -28,6 +28,13 @@ try { const tr = await page.evaluate(async () => { const r = await fetch('/api/t
   console.log('TRIAL API:', 'HTTP ' + tr.s, '| today=' + (tr.j && tr.j.today), '| reel=' + (q ? q.reel : '(none)'), '| rows=' + (tr.j && tr.j.rows ? tr.j.rows.length : '?'), '| dbError=' + ((tr.j && tr.j.dbError) || '-'), tr.j && tr.j.error ? '| error=' + tr.j.error : '');
   console.log('TRIAL ON TODAY:', await page.evaluate(() => [...document.querySelectorAll('#tonight .rc')].map((c) => ((c.querySelector('.chtag') || {}).textContent || '?') + ' / ' + ((c.querySelector('.tmark') || {}).textContent || '-')).join(' | ')));
   console.log('TRIAL SECTION:', await txt('#trial')); } catch (e) { console.log('TRIAL PROBE ERROR', e.message); }
+// 22 Dec 2026 (client: "I have done nothing yet" but the trial showed Posted): where a Posted mark for today's reels comes from
+try { const why = await page.evaluate(async () => { const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); return r.ok ? r.json() : { error: r.status }; };
+    const [up, tr, jr] = await Promise.all([g('/api/uploaded'), g('/api/trial'), g('/api/journey')]); const today = tr.today || jr.today;
+    const names = (jr.reels || []).filter((x) => x.day === today).map((x) => x.name);
+    return { today, uploaded: Object.entries((up && (up.ids || up)) || {}).filter(([k]) => names.includes(k) || /87|86|5g|hydro/.test(k)), trialRow: (tr.rows || []).filter((r) => r.day === today),
+      journey: (jr.reels || []).filter((x) => x.day === today).map((x) => ({ n: x.name, state: x.state && x.state.k, held: x.held, posted: x.stages && x.stages.posted })) }; });
+  console.log('POSTED WHY:', JSON.stringify(why)); } catch (e) { console.log('POSTED WHY ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));
