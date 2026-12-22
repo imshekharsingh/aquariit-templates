@@ -812,7 +812,6 @@
     <section class="tsec needs" id="l-for" data-dup="1" hidden><h2 class="lbl" id="l-for-h">Looks for you</h2><div class="tlist" id="l-for-list"></div></section>
     <section class="tsec needs" id="d-for" data-dup="1" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
     <!-- 18 Dec 2026 (client: "flag any limitation or critical bug that needs my go-ahead in the app"; "the app looks the same"): bugs, limits, go-aheads and the 30-day plan; data design/app-status.json via /api/app-status -->
-    <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
     <section class="tsec" id="t-post" data-dup="1"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" data-dup="1" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
     <!-- 19 Dec 2026 (client: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and put a section in the app"):
@@ -820,7 +819,9 @@
     <section class="tsec trial" id="trial" hidden><h2 class="lbl">Trial reel <span id="trial-s"></span></h2><p class="tsub" id="trial-sub"></p><div id="trial-list"></div></section>
     <details class="tsec tfold" id="t-done" hidden><summary class="lbl">Done <span id="done-n"></span></summary><div class="tlist" id="done-list"></div></details>
     <div class="tlist tlinks"><button type="button" class="trow" id="t-all"><span class="m"><span class="n">All reels and posted</span><span class="s">Every reel by channel, post text, channel profiles</span></span><span class="chev" aria-hidden="true">›</span></button></div>
-    <details class="tfold studio" id="studio"><summary class="lbl">Studio <span>how the reels are being made</span></summary>
+    <!-- 23 Dec 2026 revamp: everything that is not "post it, see how it did" sits in this one closed fold (kept, not deleted) -->
+    <details class="tfold studio" id="studio"><summary class="lbl">More <span>app notes, studio board, tools tried</span></summary>
+      <details class="tsec appst" id="appst" hidden><summary class="lbl">Studio app <span id="appst-s"></span></summary><div id="appst-list"></div></details>
       <section class="tsec" id="stills" hidden><h2 class="lbl">Stills to check <span id="stills-n"></span></h2><div id="stills-list"></div></section>
       <section class="board" id="board" aria-label="Studio board">
         <h2 class="lbl">Being made today</h2>
@@ -844,7 +845,7 @@
     </div>
     <details class="prof" id="prof" hidden><summary>Profile</summary></details>
     <h1 id="title">Showreels</h1>
-    <div class="lede" id="lede"><p>Tap a cover to play. Copy the post text, save the video, post it, then tap <b>I posted it</b>.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (on each reel). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll.</p></details></div>
+    <div class="lede" id="lede"><p>Tap a cover to play. Save the video, copy the post text and post it. It is marked Posted by itself once it is on Instagram.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (on each reel). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll.</p></details></div>
     <section class="tsec" id="r-ready"><h2 class="lbl">Ready to post</h2><div id="t-ready"></div></section>
     <div id="list"><p class="empty">Loading…</p></div>
   </section>
@@ -2760,7 +2761,7 @@
       it = all.filter(function(p){ var t = Date.parse((p.added || '') + 'T00:00:00+05:30'); return p.needsOwner === true && p.ask && now0 - t <= 7 * 864e5; }),
       lg = all.filter(function(p){ return it.indexOf(p) < 0; }), slog = document.getElementById('slog');
     testsPaint();   // the Tests list (task 14) uses these entries for its titles
-    var box = document.getElementById('pv-list'), n = document.getElementById('pv-n'); if (!it.length) return;
+    var box = document.getElementById('pv-list'), n = document.getElementById('pv-n'); if (!it.length || NO_WIP) return;   // 23 Dec 2026: preview asks are work in progress (release check)
     document.getElementById('pv-note').textContent = j.note || '';
     var CCV = { web: 'var(--c-web)', tech: 'var(--c-tech)', c3: 'var(--c-c3)' }, rows = {};
     function count(){ pvPending = it.filter(function(p){ return !rows[p.name].done; }).length; n.textContent = pvPending ? '(' + pvPending + ')' : ''; inboxCount(); }
