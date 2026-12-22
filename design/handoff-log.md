@@ -4633,3 +4633,8 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 2026-12-21 ~15:50 IST, 87-autofill trial: final render + unhide
 - Showreel finish render run 50771424160 PASS (OQA PASS, N14 +16 ms), R2 v/showreel-87-autofill.mp4; item 13 PASS, 20 full-size frames noted; captions hidden false (Tue 22 20:00 trial). Posted-check Tue ~20:35 IST.
+
+## 22 Dec 2026 ~08:30 IST: morning audit (run by hand on the client's ask) + audit moved to 06:00 IST
+- Client 07:38 IST: "run it earlier like around 6am going forward, for today run it now". Task "Morning audit and study (06:00)" now CRON_TZ=Asia/Kolkata 53 5 * * * (first run Wed 23 05:53 IST; today's 08:53 run did not fire); its prompt now dispatches a fresh Instagram collect first (the nightly run lands 01:45-07:30 IST) and writes "PAUSE IF OVER 85 %: <channel>" on the build-inputs line; each 11:00 build reads the client's usage answer itself (runbook-daily "Morning usage"), because the app's card is answered between 05:00 and 11:00. Times corrected in CLAUDE.md, runbook-studio, runbook-daily, kit-upgrades, posting-plan, fixed-faults, app comments.
+- Numbers (collect 50950477999): ALARM+ESCALATE web (median 1,314) and Tech (123), both with their change live and being judged (no flip). 84-growbox 532 at 13 h with 3.8 shares/1k; a second 84 row at 22:11 is likely the 85 trial mis-matched; Tech photoshop skip 34 % (best ever); Turns Out vending 4 at 13 h (looks held back by Instagram). No new reference.
+- Kit piece: K0 (d) HERO IDLE (scripts/qa/hero-idle.mjs, test, draft-local step 3d, fails posts from 23 Dec), fixed-faults F14 and grade sheet updated.

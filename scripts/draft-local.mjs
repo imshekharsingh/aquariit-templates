@@ -14,6 +14,7 @@
 //    scripts/kit/ui.js audit, design/fixed-faults.md): the scene's hero cards, inputs, buttons, devices and type against every fault fixed once. A FAIL fails
 //    this step for a scene with the clean-UI kit (/*ui:begin*/) or a reel posting from 22 Dec; older reels get the line as a report.
 // 3c. SCRIPT CLEAR: see below (21 Dec 2026).
+// 3d. HERO IDLE: see below (22 Dec 2026).
 // 4. One line "LOCAL DRAFT: PASS|FAIL <fingerprint> ..." (--write puts it in review/<channel>/<name>.md, replacing the last one). The cloud Draft stays the gate
 //    of record (full size, its own voice and recogniser on the final mix); this step only makes sure it is not spent on a known failure.
 import { spawn, spawnSync } from 'node:child_process';
@@ -64,12 +65,22 @@ const sc = await run('node', ['scripts/qa/script-clear.mjs', cfgPath]), scProbs 
 const scGate = String(caps.postOn || '') >= '2026-12-23';
 const scLine = /SCRIPT CLEAR: PASS/.test(sc.out) ? `SCRIPT CLEAR: PASS (${name}; ${new Date().toISOString().slice(0, 16)}Z)`
   : /SCRIPT CLEAR: FAIL/.test(sc.out) ? `SCRIPT CLEAR: FAIL${scGate ? '' : ' (report only: posts before 23 Dec)'} ${scProbs.map((x) => x.split(':')[0]).join('; ')}`.slice(0, 600) : '';
+// 3d. HERO IDLE (22 Dec 2026, morning audit kit piece; fixed-faults F14, the hero-zone motion floor the 21 Dec core review accepted; client 19 Dec "keep the
+//    motion", 20 Dec "doesn't do much ... around 10 seconds"): scripts/qa/hero-idle.mjs steps the scene every 0.1 s and fails a hero that sits 3 s+ while
+//    the room moves (or 4 s+ with nothing moving) before the send line. FAIL fails this step for reels posting from 23 Dec; older reels get a report.
+let hiLine = '';
+if (scene && existsSync(join(root, scene))) {
+  const hi = await run('node', ['scripts/qa/hero-idle.mjs', scene]), hiProbs = hi.out.split('\n').filter((l) => /^\s+HERO (IDLE|STILL) \d/.test(l)).map((l) => l.trim().split(':')[0]);
+  hiLine = /HERO IDLE: PASS/.test(hi.out) ? `HERO IDLE: PASS (${name}; ${new Date().toISOString().slice(0, 16)}Z)`
+    : /HERO IDLE: FAIL/.test(hi.out) ? `HERO IDLE: FAIL${String(caps.postOn || '') >= '2026-12-23' ? '' : ' (report only: posts before 23 Dec)'} ${hiProbs.join('; ')}`.slice(0, 400) : '';
+}
+const hiGate = String(caps.postOn || '') >= '2026-12-23';
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
-const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk;
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(hiGate && /^HERO IDLE: FAIL/.test(hiLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
-  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
-log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); log(verdict);
+  : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : !hiOk ? hiLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
+log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); log(verdict);
 if (argv.includes('--write')) {
   const ch = caps.channel || kind;
   const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });
@@ -77,6 +88,7 @@ if (argv.includes('--write')) {
   let out = /^LOCAL DRAFT: .*$/m.test(txt) ? txt.replace(/^LOCAL DRAFT: .*$/m, verdict) : txt.replace(/\n*$/, '\n\n') + verdict + '\n';
   if (uiLine) out = /^UI CLEAN: .*$/m.test(out) ? out.replace(/^UI CLEAN: .*$/m, uiLine) : out.replace(/\n*$/, '\n') + uiLine + '\n';
   if (scLine) out = /^SCRIPT CLEAR: .*$/m.test(out) ? out.replace(/^SCRIPT CLEAR: .*$/m, scLine) : out.replace(/\n*$/, '\n') + scLine + '\n';
+  if (hiLine) out = /^HERO IDLE: .*$/m.test(out) ? out.replace(/^HERO IDLE: .*$/m, hiLine) : out.replace(/\n*$/, '\n') + hiLine + '\n';
   writeFileSync(rf, out);
   log(`written to review/${ch}/${name}.md`);
 }

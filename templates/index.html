@@ -1830,7 +1830,7 @@
     return st.k === 'you' || (st.k === 'ready' && day === today); }
   function whenLbl(day, today){ return day === today ? 'Today' : day === rqAdd(today, 1) ? 'Tomorrow' : wfDay(day); }
   // MORNING USAGE (client 21 Dec 2026: "a morning routine in app where you ask me on the limit"): from 05:00 to 11:00 IST, until answered that day,
-  // one small card asks for the weekly usage %. It is sent as "USAGE <n>%" and lands on the Weekly usage issue, which the 09:00 audit reads before
+  // one small card asks for the weekly usage %. It is sent as "USAGE <n>%" and lands on the Weekly usage issue, which the 06:00 audit and each 11:00 build read before
   // the 11:00 builds (design/runbook-daily.md "Morning usage").
   function usageRender(){ var box = document.getElementById('usage'); if (!box) return; var now = new Date(Date.now() + 5.5 * 36e5), day = now.toISOString().slice(0, 10), h = now.getUTCHours(), saved = null;
     try { saved = JSON.parse(localStorage.getItem('studio-usage') || 'null'); } catch (e) {}

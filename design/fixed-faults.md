@@ -18,7 +18,7 @@ everything matters ... you are handling my whole design studio ... I do not real
 5. A gate pushed a fault in: render-size BULK forbids a near-white panel on dark looks, so the 82 signature pad became a warm grey slab (beige paper
    on a dark card), which is the "unformatted document" look.
 
-## The rule from now on (owners: the builder of the reel, the 09:00 audit for the kit)
+## The rule from now on (owners: the builder of the reel, the 06:00 morning audit for the kit)
 - A fix is made in the KIT (scripts/kit/*.js) or in the starter, never only in one scene. A fix that had to be made in a scene's CSS gets a line in
   the table below and a probe in the audit the same day, by the session that made it.
 - Every hero UI piece is built from the clean-UI kit (scripts/kit/ui.js, K12): type classes, card, address bar, input, button, device, quiet lines,
@@ -44,7 +44,7 @@ everything matters ... you are handling my whole design studio ... I do not real
 | F11 | mono used for prose and meta lines ("Safari · iOS 27.3") | craft review 20 Dec | MONO |
 | F12 | saturated skeleton bars standing in for words (wireframe look) | craft review 20 Dec (safari-dark blue lines) | BARS |
 | F13 | black-weight world text everywhere (Turns Out signs at 800-900) | craft review 20 Dec (parking-signs) | HEAVY world, WEIGHTS 900 |
-| F14 | the hero idles while the room moves (motion floor met by background drift) | client 20 Dec 08:27 IST (Tech: "doesn't do much ... around 10 seconds") | NOT AUTOMATED YET: critic M4 counts the hero's own actions per voice line; a hero-zone motion floor goes to the Mon 21 audit (design/core-proposals.md) |
+| F14 | the hero idles while the room moves (motion floor met by background drift) | client 20 Dec 08:27 IST (Tech: "doesn't do much ... around 10 seconds") | HERO IDLE / HERO STILL (scripts/qa/hero-idle.mjs, 22 Dec morning audit: the hero box stepped every 0.1 s; 3 s+ still while the room moves, or 4 s+ with nothing moving, before the send line; draft-local fails it for posts from 23 Dec) |
 | F15 | the VFX hero draw never shows: the scene uses PV.draw / PV.drop but never calls PK.reset / PK.apply (tech-safari-dark, and scenes copied from it) | Tech Mon 21 builder, 20 Dec | npm run check 5c2 fails the scene. Also: PV.draw measures the hero when called, so call it while a scaled parent is at rest |
 | F16 | a side control is the hottest shape for most of the reel (84: a full-width vermilion "Post review" while the hero was the text box) | client 20 Dec 15:06 IST ("way below the level"), craft review; K12 itself made buttons accent-filled by default | LOUD (pu-btn is quiet by default since 20 Dec; .pu-btn.primary only for the subject) |
 | F17 | rows of the hero card half-hidden under the keyboard / code card, or sliced by the card edge (84 "Show my name", "Add photos") | same | COVERED, CUT |

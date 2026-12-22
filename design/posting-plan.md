@@ -84,7 +84,7 @@ needed the client to flag a fault. One line per channel every Monday until then.
 ## 9. Weekly usage: when to pause a channel (client, 21 Dec 12:49 IST)
 Client: "as long as we are at 80% on Monday, we are good to go with all reels; if it's more than 85% on Monday morning before starting any
 reel, you can pause the least engaging channels, not web and its trial, we are going good there."
-- Every morning until the Wednesday 04:30 IST reset, the 09:00 audit asks him for his usage % (an app ask is the goal, owned by the app thread).
+- Every morning until the Wednesday 04:30 IST reset, the app asks him for his usage % (05:00-11:00 IST card); the 06:00 audit (09:00 until 21 Dec) and each 11:00 build read his answer (design/runbook-daily.md "Morning usage").
 - Monday morning, before the 11:00 builds: up to 85 % = every build runs (today's 79 % = all run). Over 85 % = pause the least engaging
   channel by reach trend (Tech or Turns Out, never web and never the web trial) by switching its 11:00 build task off until the reset,
   with an open-items line and a resume date; tell him the next morning to switch it back on at claude.ai.

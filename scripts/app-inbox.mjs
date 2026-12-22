@@ -50,7 +50,7 @@ async function verdict(r, t) {
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
-// the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 09:00 audit reads the newest
+// the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
 async function usage(t) {
   const m = /^USAGE (\d{1,3})%/.exec(t); if (!m) throw new Error('usage needs "USAGE <n>%"');
   const l = await gh('GET', `/repos/${REPO}/issues?state=open&labels=usage-log&per_page=5`);

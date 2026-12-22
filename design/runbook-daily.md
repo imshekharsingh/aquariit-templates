@@ -168,7 +168,7 @@ research are all Claude's to improve every day without waiting to be asked. The 
   (format in scripts/asks.mjs).
 - The "Instagram collect" workflow reads all three accounts nightly and at about 10:53 IST.
 
-## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 09:00 morning audit (09:41 until 18 Dec), every day, merged by 10:30 for the 11:00 builds
+## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 06:00 morning audit (09:00 until 21 Dec, 09:41 until 18 Dec), every day, merged by 10:30 for the 11:00 builds
 1. Take the next open piece in design/kit-upgrades.md section 3 (re-rank first if the day's numbers or the critic's market caps point elsewhere).
 2. Build it as its own kit file or block, ON by default: add it to scripts/channel3/kit-inline.mjs, the starter head (scripts/starter.mjs) and
    design/kit-upgrades.json "required" (list the scenes already in flight under "before"), with a qa test in npm run check.
@@ -177,7 +177,8 @@ research are all Claude's to improve every day without waiting to be asked. The 
 5. Mark the piece SHIPPED with the clip path; the owner chat shows the clip to the client. No piece shipped = say so to the client, with the reason.
 Cost: inside the audit's cap; a piece that needs more than about $5 is asked first (CLAUDE.md Money).
 
-## Morning usage (client, 21 Dec 2026: "a morning routine in app where you ask me on the limit"): the 09:00 morning audit, before the 11:00 builds
+## Morning usage (client, 21 Dec 2026: "a morning routine in app where you ask me on the limit"): the 06:00 morning audit AND each 11:00 build
+- From 22 Dec the audit runs at 06:00 IST (client), often before the client has answered. So: the audit reads the answer if it is there; either way it writes on the TODAY'S BUILD INPUTS line which channel would pause if the answer is over 85 % ("PAUSE IF OVER 85 %: tech | c3", the least engaging by last 7 days' reach and engagement; never web or the trial). Each 11:00 build (web, Tech, Turns Out, trial) reads today's answer itself as its FIRST step (the two gh api calls below, only a comment dated today in IST): none yet or 85 % and below = build as normal; over 85 % and its channel is the one named = stop at start, write the pause in design/open-items.md and tell the coordinator. Only a Monday or Tuesday answer can pause (the reset is Wednesday 04:30 IST).
 - From 05:00 to 11:00 IST the app's Today shows one small card, "Weekly usage this morning?", until the client answers that day. His answer goes to the open GitHub issue labelled `usage-log` ("Weekly usage (from the app each morning)") as a comment `USAGE <n>%`.
 - Read it first: `gh api "repos/imshekharsingh/aquariit-templates/issues?state=open&labels=usage-log&per_page=1" --jq '.[0].number'`, then the newest comment on that issue (`/issues/<n>/comments?per_page=100`, last one). Use only today's answer; with none by 10:30 IST, go ahead with all reels and say so in the round-up (never ask in chat).
 - The client's rule (Monday morning, before any reel starts; the weekly limit resets Wednesday 04:30 IST): **80 % or below = all reels go ahead. Over 85 % = pause the least engaging channel for the rest of the week until the reset, judged on the last 7 days' reach and engagement. Web and the web trial are never paused** (they are doing well), so the choice is Tech or Turns Out. Between 80 % and 85 %: all reels go ahead, light versions where the plan has them. Write the pause (channel, until when, why) in design/open-items.md and tell the coordinator; the 11:00 build of a paused channel stops at start.
