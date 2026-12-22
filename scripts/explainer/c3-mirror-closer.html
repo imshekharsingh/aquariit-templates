@@ -3530,7 +3530,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('arcP').setAttribute('stroke', ACC);
   }
   // the follow car's true depth (it sits close behind, creeping) and the mirror's magnification at t
-  function carZ(t){ return lerp(3.6, 1.6, eio(seg(t, .3, T.honk - .05))) + .3 * eio(seg(t, T.farther - .05, T.farther + .5)); }
+  function carZ(t){ var k = seg(t, .3, T.honk - .05); return 1.6 / (.4 + .6 * k * k) + .3 * eio(seg(t, T.farther - .05, T.farther + .5)); }
   function mag(t){
     var m = M0;
     m = lerp(m, 1, cl(back(seg(t, T.honk - .04, T.honk + .3)), 0, 1.08));                     // "honks": it was right there (true size)
@@ -3539,7 +3539,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     m = lerp(m, M0, eio(seg(t, T.l4 - .55, T.l4 - .05)));                                     // back to the everyday mirror
     return m;
   }
-  function pan(t){ return .95 * eio(seg(t, T.over - .1, T.over + .9)) * (1 - eio(seg(t, T.honk + .7, T.honk + 1.5))); }   // you move over, then swerve back
+  function pan(t){ return .95 * eio(seg(t, T.l2 - .7, T.over + .6)) * (1 - eio(seg(t, T.honk + .7, T.honk + 1.5))); }   // you move over, then swerve back
   // a car seen from the front at ground point (x, y) and width w (glass px): body, windscreen, lights (flash on the honk)
   function carFront(x, y, w, fl, op, stroke){
     var h = w * .56, b = '', o = op == null ? 1 : op;
@@ -3661,14 +3661,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('mir', { transformOrigin: '30px 230px', transform: 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px) scale(' + (ms * flex).toFixed(4) + ') perspective(900px) rotateY(' + (-tilt).toFixed(2) + 'deg) rotate(' + (bump + swing).toFixed(2) + 'deg)' });
     // ---- the glass picture
     var m = mag(t), p = pan(t), z = carZ(t), fl = Math.sin(Math.PI * seg(t, T.honk - .05, T.honk + .45)) + .6 * Math.sin(Math.PI * seg(t, T.honk + .5, T.honk + .8));
-    var cX = .5 - .9 * (1 - eio(seg(t, T.that - .15, T.that + .55)));                              // L1 "that car": it pulls into the lane behind you
+    var cX = .5 + 1.15 * (1 - eio(seg(t, T.that - .3, T.far + .7)));   // "that car": it cuts in from the far lane behind you                              // L1 "that car": it pulls into the lane behind you
     var sm = 1 - .12 * Math.sin(Math.PI * seg(t, T.smaller - .05, T.smaller + .45));             // "smaller": a pulse down
     var gone = eio(seg(t, T.trav0, T.trav0 + .3));                                                  // "glance": it leaves the glass
     var cars = [{ X: cX + 1.0 * gone * 3, z: z, fl: fl, s: sm, o: 1 - gone }];
     var tk = seg(t, T.more - .05, T.more + .6); if (tk > 0) cars.push({ X: 2.55 + .5 * (1 - eo(tk)), z: 5.5 - 1.2 * tk, o: eo(tk), s: 1.1 });   // the far lane's van appears with "more road"
     var ok = eio(seg(t, T.outl - .1, T.outl + .3)) * (1 - gone);
     if (ok > 0) cars.push({ X: cX, z: z * m, o: ok, stroke: 1 });                 // the true-size outline: where it really is
-    var vx = 150 + 18 * Math.sin(t * .5) * 0;
+    var vx = 150 - 80 * (1 - eio(seg(t, .35, 1.3)));   // "you checked the mirror": the glass swings onto the lane beside you
     var g = DEFS() + '<clipPath id="gClip"><path d="' + shape(GX, GY, GW, GH, 44, 92) + '"/></clipPath>';
     g += '<path d="M8 210 Q-30 250 -26 300 L18 300 Q20 262 46 236 Z" fill="url(#hBody)"/>';                     // the arm, down to the door
     g += '<ellipse cx="206" cy="292" rx="170" ry="12" fill="' + rgba(SH, .25) + '" filter="url(#gBlur)"/>';
