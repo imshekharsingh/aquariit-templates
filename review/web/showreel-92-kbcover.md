@@ -75,3 +75,8 @@ HERO ACTS: PASS (showreel-92-kbcover; 2026-12-22T20:27Z)
 - OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, draft 826e4fac on 9077cb36 (craft thread, 23 Dec 2026 ~02:05 IST)
+Watched draft d651df45 (20 frames + 2 / 12.2 / 15.4 s / last) and the fix strip 13.0-16.0 s. The form acts on every line (typing, the bar hidden under the keyboard, the close-and-tap detour, "hidden again", the page shrinks to the keyboard's top edge, the button rides above). Fixed on my notes: the title squash on the flip (now a 0.18 s in-place swap), the mint dashed edge crossing the keys (now stops on the keyboard's top edge), "Delivery address" half cut under the URL bar (fades out). Keep frame without teacher marks is right.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-92-kbcover.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, local draft 826e4fac on 9077cb36)
