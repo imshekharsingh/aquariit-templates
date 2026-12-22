@@ -7274,7 +7274,7 @@
   "channel": "web",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Can't pinch-zoom a menu on your phone? 🔍 The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site.\nSeen this? yes or no 👇",
   "aiLabel": false,
   "about": "On a restaurant's menu page, pinch-to-zoom snaps back because the page's viewport tag says user-scalable=no and maximum-scale=1 (MDN meta name=viewport: user-scalable says whether the user can zoom; maximum-scale is the maximum amount to zoom in). Deleting both lets the pinch zoom the menu down to the prices.",
@@ -7415,5 +7415,56 @@
     "note": "49 CFR 571.111 (FMVSS 111): S5.2.1 driver's outside mirror of unit magnification; S5.3 passenger-side convex mirror allowed; S5.4.2 convex mirror 'permanently and indelibly marked at the lower edge of the mirror's reflective surface' with 'Objects in Mirror Are Closer Than They Appear'; S5.4.3 radius 889-1,651 mm (read 22 Dec 2026)"
    }
   ]
+ },
+ "showreel-tech-ai-laptop": {
+  "channel": "tech",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is an AI laptop worth it? Only if you'll use what runs on the laptop itself. 💻\n\nChatbots like Copilot run in the cloud, so any Windows 11 laptop can use them. A Copilot+ PC adds an AI chip (an NPU of 40+ TOPS) for features that run on the device, like Live Captions translating audio from 40+ languages into English, and improved Windows search.\n\nChatting? Any laptop. Translated captions on the laptop? Copilot+.\n\nSource: Microsoft, \"Windows 11 specifications and requirements\".\n\nSend this to whoever's buying a laptop this week. Cloud or chip? One word 👇",
+  "about": "Chatbots run in the cloud, so any Windows 11 laptop can use them; Copilot+ PCs (NPU 40+ TOPS) run features on the device such as Live Captions translation into English and improved Windows search.",
+  "concept": "our laptop runs a chatbot whose work streams to the cloud while its AI chip sits cold; the chip is drawn on, a lime packet drops into it and climbs back as the caption turns from Spanish to English; each verdict row is landed by its own packet; the laptop acts on every line.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Paid for AI?",
+    "Chat: cloud."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#ailaptop",
+   "#copilotpc",
+   "#laptopbuyingguide",
+   "#npu",
+   "#techtips"
+  ],
+  "keywords": [
+   "is an ai laptop worth it",
+   "copilot plus pc worth it",
+   "what does an npu do",
+   "ai laptop vs normal laptop",
+   "do i need an ai pc for chatgpt",
+   "live captions translation windows"
+  ],
+  "palette": "black",
+  "format": "showdown",
+  "device": "laptop",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)"
+  ],
+  "style": {
+   "lengthS": 18.9,
+   "wordsPerS": 2.33,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a laptop whose AI work goes to the cloud, then into its own chip",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
  }
 }

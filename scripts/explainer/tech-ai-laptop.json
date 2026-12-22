@@ -1,0 +1,106 @@
+{
+  "name": "showreel-tech-ai-laptop",
+  "seek": "scripts/explainer/tech-ai-laptop.html",
+  "style": "Tech FULL buyer's-question reel (posting-plan 3, 7): Is an AI laptop worth it? Our laptop runs a chatbot whose work streams to the cloud while its AI chip sits cold (any laptop can chat); the chip is drawn on, a lime packet drops into it and climbs back as the Spanish caption turns English (Live Captions translation, Copilot+ only); formula rows landed by their packets: 'Chatbots: any laptop' / 'Captions translated on it: Copilot+' (Microsoft Windows 11 specs). The laptop acts on every line. House look tech-graphite-cobalt.",
+  "dur": 18.9,
+  "fps": 60,
+  "blur": 3,
+  "shutter": 0.1,
+  "grain": 1,
+  "vignette": false,
+  "cover": 0.4,
+  "palette": "black",
+  "voice": {
+    "text": "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop can do it. Its Copilot Plus chip works right on the laptop, translating captions live. Pay for that chip only if you'll use those features.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "gap": 1.0,
+    "at": [
+      0.2,
+      4.3,
+      8.5,
+      13.95
+    ],
+    "speeds": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "qa": {
+    "focus": {
+      "demo": [
+        70,
+        200,
+        470,
+        470
+      ],
+      "subject": [
+        80,
+        210,
+        460,
+        442
+      ],
+      "from": 0.3,
+      "to": 2.3
+    },
+    "mute": {
+      "before": {
+        "say": "online"
+      },
+      "after": [
+        8.0,
+        8.6
+      ],
+      "span": 1.5
+    },
+    "palette": {
+      "ground": [
+        "#16171a",
+        "#101113",
+        "#08090a"
+      ],
+      "product": [
+        "#2b55ff",
+        "#1838d6",
+        "#c8d7ff",
+        "#eef2ff",
+        "#6d7078",
+        "#1f2024"
+      ],
+      "lead": "#2b55ff",
+      "support": [
+        "#16171a",
+        "#1f2024",
+        "#6d7078",
+        "#8ea4e6",
+        "#9be15a",
+        "#a9bdf5",
+        "#b3c3f0",
+        "#c8d7ff",
+        "#efece2"
+      ],
+      "alert": "#c8d7ff",
+      "ink": "#101113",
+      "look": "tech-graphite-cobalt"
+    },
+    "textclear_ok": []
+  },
+  "sources": [
+    {
+      "fact": "Copilot+ PC: a compatible processor or SoC with an NPU capable of 40+ TOPS, 16 GB RAM, 256 GB storage; Copilot+ features include Live Captions translation (into English from 40+ languages) and improved Windows search; Windows 11 supports cloud-based AI through apps like Microsoft Copilot and any Windows 11 PC is already compatible with Copilot",
+      "url": "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+      "read": "2026-12-22"
+    }
+  ],
+  "capture": {
+    "noGpu": true
+  },
+  "look": {
+    "on": true,
+    "kit": "scripts/kit/look.js",
+    "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+  },
+  "max_len": 25
+}

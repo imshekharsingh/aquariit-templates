@@ -3644,7 +3644,7 @@ if (typeof PL !== 'undefined') PL.install();
     return s; }
   // the zoom inside the menu: content scale z and the top-left of what shows (svg units)
   function zoomAt(t){ if (t < A.zoom) { var st = Math.max(0, stretch(t)), zr = 1 + 2.8 * st + Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + .5 * strain(t); return { z: zr, x0: 205 * (1 - 1 / zr) + 120 * st, y0: 120 * (1 - 1 / zr) + 40 * st }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
-    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = io(P(t, A.ul + .3, A.ul + 2.9)), z = mix(1, 2.4, kz) - .5 * ko;
+    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = .7 * io(P(t, A.ul + .3, A.ul + 2.6)) + .3 * P(t, A.ul + 1.6, DUR), z = mix(1, 2.4, kz) - .5 * ko;
     var x0 = mix(0, 196, kz) + mix(0, 34, kp) - 32 * ko, y0 = mix(0, 50, kz) + mix(0, 4, kp) - 12 * ko;   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
     return { z: z, x0: x0, y0: y0 }; }
   function local(t, x, y, fs, zm){ return { x: MCX + ((x - zm.x0) * zm.z - MW / 2) * fs, y: MCY + ((y - zm.y0) * zm.z - MH / 2) * fs }; }

@@ -8,8 +8,9 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - New scene (storyboard-first rule 2), kit shell from the 86 rework head: scripts/explainer/88-pinchzoom.html. Board v1 14/20 -> v2 18/20.
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
-STEP: scene built, UI CLEAN PASS, HERO ACTS 89 % (no voice yet).
-NEXT: voice pack, local draft, critic, BAR, cloud draft, finish render, unhide for Wed 23 Dec 20:00 IST.
+STEP: cloud draft #2 PASS 4da3a149; CRITIC READY + BAR HOLDS (craft thread); HERO ACTS 100 %.
+CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1), unhidden for Wed 23 Dec 20:00 IST
+NEXT: posted-check ~20:35 IST Wed 23 Dec, then resolve.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
@@ -39,7 +40,7 @@ SCRIPT: TIMED 22 Dec 50 words, 19.35 s, 2.58 w/s (voice pack 30d39d6b6c29, voice
 10. Facts: PASS: MDN meta name=viewport (mdn/content, read 22 Dec 2026): user-scalable, maximum-scale, the low-vision warning; no browser named
 11. Post data: PASS: captions.json showreel-88-pinchzoom, channel web, postOn 2026-12-23 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS (finish render run 51048515355: OUTPUT QA PASS, OWNERCHECK N14 PASS +37 ms, R2 v/showreel-88-pinchzoom.mp4 = v1, full-size frames noted send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page, still camera; the zoom happens inside the page
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the menu acts on every voice line (HERO ACTS); fingers, trace, clamp, strain and threads between
 16. Continuity: PASS: AUTO FLOW: continuity 87% (median step 1.0, 0 declared transitions); one page from 0 to the end; the code card rises into the page's own bottom band in place of "Book a table"
@@ -54,11 +55,11 @@ SCRIPT: TIMED 22 Dec 50 words, 19.35 s, 2.58 w/s (voice pack 30d39d6b6c29, voice
 
 STILLS CHECK: APPROVED (day-ahead web build thread, 22 Dec): stills of the local draft on the real voice opened 0.5-20.3 s at full size; title clear of the card, the menu readable as a menu at 0.5 s, fingers on the print, "Zoom blocked" pill on the bottom edge clear of the header (moved after this look), code card rises only after the footer is gone (fixed after this look: 8.13-8.2 s the code text crossed "Book a table"), strikes and tokens leave with the brackets, zoom to the prices with 340 underlined, formula + send pill clear of the card
 PREMIUM: animation 8/10 (the menu acts on every line: rubber-band refusals, clamp, strain, spring free, zoom + pan, keep drift), cleanliness 7/10 (UI CLEAN PASS; the zoomed keep frame crops item names at the left edge, real zoom), premium 7/10 (one finished page, in-place fix, keep frame; critic pending)
-LOCAL DRAFT: PASS 97ab7747 voice 30d39d6b6c29 (showreel-88-pinchzoom; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:04Z, 143 s)
-UI CLEAN: PASS (showreel-88-pinchzoom; 2026-12-22T11:02Z)
-SCRIPT CLEAR: PASS (showreel-88-pinchzoom; 2026-12-22T11:02Z)
-HERO IDLE: PASS (showreel-88-pinchzoom; 2026-12-22T11:02Z)
-HERO ACTS: PASS (showreel-88-pinchzoom; 2026-12-22T11:02Z)
+LOCAL DRAFT: PASS 4da3a149 voice 30d39d6b6c29 (showreel-88-pinchzoom; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T11:24Z, 166 s)
+UI CLEAN: PASS (showreel-88-pinchzoom; 2026-12-22T11:22Z)
+SCRIPT CLEAR: PASS (showreel-88-pinchzoom; 2026-12-22T11:22Z)
+HERO IDLE: PASS (showreel-88-pinchzoom; 2026-12-22T11:23Z)
+HERO ACTS: PASS (showreel-88-pinchzoom; 2026-12-22T11:23Z)
 
 ## CRITIC ROUND D1 (22 Dec, local draft 37256807)
 Independent critic session (built no part of this reel). Hand-off read: LOCAL DRAFT: PASS 37256807 (no separate GATE line; the local draft line stands in for it).
@@ -83,19 +84,23 @@ FIX (6 items):
 6. 14.1-~17 s: "Dinner menu · 7 to 11 pm" turns mint -> leave it #c9c8d6 (LOCKED: mint only for the fix); also hold the flying "user-scalable=no" token 13.2-13.4 s off the clamp's top edge by 8 px. -> Art director
 POSTING-PLAN GATE: topic PASS; opening PASS with fix 2 (fault in frame 0, title by 0.0 s, 3 things); nothing broken at phone size FAIL (fix 3 doubled text on the hero, fix 1 cropped names on the answer frame); ending PASS with fix 5 (formula + send pill on the held hero).
 CRITIC: NOT READY 34/50
-PREFLIGHT-ALL: PASS 97ab7747 (showreel-88-pinchzoom, 44 s)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 80 px at 1080 wide, 3.0x the median word (33 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.23
-- LAB ticks: 0.05 high-band ticks a second against 2.49 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +13 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 90 px at 1080 wide, 3.0x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.22
+- LAB ticks: 0.05 high-band ticks a second against 2.93 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +22 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.4 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 232 deg, saturation 44 %))
-- OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +13 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 231 deg, saturation 48 %))
+- OWNERCHECK N7 PASS: median move 0.32 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +22 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.05 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-BUILDER FIXES after D1 (22 Dec, local draft 97ab7747): 1 keep frame pinches out 2.4x -> 1.9x over ul+.3..ul+2.9 until the whole "Butter paneer .... 340" row (and MAINS/DESSERTS) reads, end hold ~1.3 s after "alone"; 2 opening print follows the fingers only to ~1.2x and drags sideways (prices stay small while "won't zoom" is said); the frame stretch stays 1.07; 3 "width=device-width" types into the card only after its token has gone into the menu (one copy at a time); 4 fight yanks inside the print 1.1/1.12 (was 1.3/1.36); 5 formula 23 px bold (send pill 18 px 500; 27 px broke the safe zone); 6 "Dinner menu" brightens to #f4f2ee on the zoom, no mint. Not changed: the flying user-scalable token near the clamp edge at 13.2 s (in motion it leaves with the bracket). HERO ACTS 100 %, FLOW continuity 87 %.
+## CRITIC + BAR, fixed draft 97ab7747 (craft thread, 22 Dec 2026 ~16:45 IST)
+Watched the real-voice local draft 97ab7747 (one frame a second, all 21, plus 2, 9, 16, 20 s at half size and 0.5 / 9 / 20 s on the bar sheet). D1 fixes are in: the keep frame pinches out until MAINS/DESSERTS and the 340 row read at phone size; the opening pinch drags and snaps back. The menu acts on every line (pinch tries and snaps back, red brackets lock it on "phone to block", the two values strike and leave, the pinch zooms to the prices, "both deleted" lands on the keep frame); the title flips "It won't zoom." to "Now it zooms." in place. Beside 82-signpad and Ref 49: same page-card craft, one hero, one hot colour on the fault, clean end. Phone-speed note only (not blocking): the Kulfi row is half under the viewport card on the keep frame; it reads as more menu below.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-pinchzoom.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, local draft 97ab7747: HERO ACTS 100 %; D1 34/50 faults fixed)
+BUILDER NOTE after BAR (22 Dec ~17:00 IST): cloud Draft 51041358627 failed only DEAD 18.9-20.5 s (keep frame settled); the keep frame now keeps easing out to the last frame (LOCAL DRAFT PASS 4da3a149, visual change 85 % of steps); nothing else changed since the BAR look. BAR + CRITIC lines copied from claude/bar-review-88-pinchzoom (a903912), whose merge failed.
+PREFLIGHT-ALL: PASS 4da3a149 (showreel-88-pinchzoom, 45 s)

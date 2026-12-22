@@ -3594,7 +3594,7 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PR !== 'undefined') PR.restyle($('faq'), A.same, { to: { color: MINT }, d: .45 });
     // ---- kit pieces: drops (K11b), a designed fault on the growing page (K14) ----
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('js'), A.js, { from: 'top' }); PV.drop($('code'), A.code, { from: 'top' }); }
-    if (typeof PP !== 'undefined') PP.fault($('faq'), A.grow, { color: '#f0603a', label: 'Keeps growing', until: A.grow + 1.3 });
+    // no PP.fault label here (bar review 22 Dec: the vermilion rail and the open count already say the page keeps growing)
     // ---- sound: hand cues on story beats (<= 3 a second with the kit's own) ----
     KM.bugs([.3, A.t2 + .02], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -3616,6 +3616,7 @@ if (typeof PL !== 'undefined') PL.install();
       moves: [[A.t4, A.t4 + .5, 'answer 5 opens, the page grows'], [A.back, A.back + .6, 'the page scrolls back to the top'], [A.need + .1, A.need + .9, 'every row folds shut'], [A.o2, A.o2 + .5, 'one opens, the last closes'], [A.o3, A.o3 + .5, 'one opens, the last closes']] };
     ['st:ground', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('faq'));
+    if (typeof PX !== 'undefined' && PX.on) PX.on({ ring: false });   // no faint ground ring arcing under the card (bar review 22 Dec)
     PK.publish(); window.__A = A;
     if (typeof PV !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PV.cues(.8));
     if (typeof PR !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PR.cues());
@@ -3652,6 +3653,10 @@ if (typeof PL !== 'undefined') PL.install();
     $('cam').style.transform = 'translate(' + cv[3].toFixed(2) + 'px,' + cv[4].toFixed(2) + 'px) scale(' + cv[0].toFixed(4) + ') translate(' + (-cv[1]).toFixed(2) + 'px,' + (-cv[2]).toFixed(2) + 'px)';
     var dx = .8 * Math.sin(t * .7), dy = .8 * Math.sin(t * .9);
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
+    var vh = t < A.need ? VH : Math.min(VH, T.H + 6), CH = IY + vh + 64;   // after the fold the page is only as tall as its list (bar review 22 Dec)
+    $('card').style.height = CH.toFixed(1) + 'px'; $('vp').style.height = (IY + vh).toFixed(1) + 'px'; $('sheen').style.height = CH.toFixed(1) + 'px';
+    $('foot').style.top = (IY + vh).toFixed(1) + 'px'; $('code').style.top = (IY + vh + 8).toFixed(1) + 'px'; $('rail').style.height = (vh - 18).toFixed(1) + 'px';
+    $('cshad').style.top = (CY + CH - 14).toFixed(1) + 'px';
     $('inner').style.transform = 'translateY(' + (-s).toFixed(2) + 'px)'; $('inner').style.clipPath = 'inset(' + Math.max(0, s).toFixed(2) + 'px 0 0 0)';
     $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.2) % 1)).toFixed(1) + '% 0';
     // the rows: each answer opens under its question and pushes the rows below; the chevron turns; the tag lands on "name"
@@ -3672,13 +3677,13 @@ if (typeof PL !== 'undefined') PL.install();
       r.style.background = k > .02 ? 'rgba(244,242,238,' + (.035 * k).toFixed(3) + ')' : ''; r.style.borderRadius = '12px'; }
     var nOpen = 0; for (var c = 0; c < N; c++) if (T[c].k > .5) nOpen++; $('cnt').textContent = nOpen + ' open'; $('cnt').style.transform = 'scale(' + (1 + .12 * Math.max(pop(t, A.t2 + .22, .3), pop(t, A.t3 + .22, .3), pop(t, A.t4 + .22, .3))).toFixed(3) + ')';
     // the scroll rail: the thumb shrinks as the page grows (the fault), and stays long once one answer is open at a time
-    var H = Math.max(VH, T.H), th = 364 * VH / H, ty = H > VH ? Math.max(0, Math.min(1, s / (H - VH))) * (364 - th) : 0, grow = t < A.back + .6 ? P(H, VH, VH + 120) : 0;
+    var H = Math.max(vh, T.H), RL = vh - 18, th = RL * vh / H, ty = H > vh ? Math.max(0, Math.min(1, s / (H - vh))) * (RL - th) : 0, grow = t < A.back + .6 ? P(H, VH, VH + 120) : 0;
     $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.transform = 'translateY(' + ty.toFixed(1) + 'px)';
     $('thumb').style.background = grow > .02 ? 'rgba(' + VERR + ',' + (.45 + .45 * grow).toFixed(3) + ')' : 'rgba(138,138,160,.7)';
     // the script pill: lands on "JavaScript", is struck out on "need" and falls away
     var jk = P(t, A.need - .25, A.need + .05), jf = io(P(t, A.need + .15, A.need + .65)); $('jsx').style.width = (134 * out(jk)).toFixed(1) + 'px';
     $('js').style.visibility = t >= A.js && jf < 1 ? 'visible' : 'hidden';
-    if (t >= A.need + .15) { $('js').style.opacity = (1 - jf).toFixed(3); $('js').style.transform = 'translate(' + (10 * jf).toFixed(1) + 'px,' + (90 * jf * jf).toFixed(1) + 'px) rotate(' + (10 * jf).toFixed(1) + 'deg)'; }
+    if (t >= A.need + .15) { $('js').style.opacity = (1 - jf).toFixed(3); $('js').style.transform = 'none'; }   // straight, inside the card: the strike draws once, then the pill fades where it is
     // the code card: lands on "Give", its line types in; the foot fades under it
     var fo = P(t, A.code - .1, A.code + .2); $('foot').style.visibility = fo >= 1 ? 'hidden' : ''; $('foot').style.opacity = (1 - fo).toFixed(3);
     var ty1 = P(t, A.code + .1, A.code + .6); $('ccov').style.width = (392 * (1 - ty1)).toFixed(1) + 'px';
