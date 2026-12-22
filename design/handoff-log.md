@@ -4693,3 +4693,6 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 
 ## 2026-12-22 ~18:45 IST, Turns Out Wed 23 mirror-closer ready
 - showreel-c3-mirror-closer ("objects in mirror are closer than they appear", FMVSS 111 S5.3): the mirror acts on every line (car cuts in and closes in, true-size jump on the honk, curve traced, squeeze, side-by-side keep frame). HERO ACTS 86 %, LOCAL DRAFT PASS c6312358, cloud draft run 51053790832, BAR: HOLDS acts Y + CRITIC: READY (craft thread). Finish render run 51057490123 OUTPUT QA PASS -13.9 LUFS; unhidden for Wed 23 20:00 IST. Spend ~$17 of $20.
+
+## 22 Dec 2026 ~20:20 IST: Tech showreel-tech-ai-laptop bar fix after draft #2 (critic READY 38/50)
+- Craft reviewer: laptop cut by the frame 0-11 s. Fixed: start scale 1.0 (was 1.16), laptop lower (ty 196) to keep SPREAD, chip label 21 px (TEXT SIZE in the cloud turn), packets travel 1.2 s (flicker), source pill plain text, one more act on "do". LOCAL DRAFT PASS af728e25. Page shoot bar3 for the reviewer. Next: BAR line, 60 fps check, finish render parts=3, unhide for Wed 23 20:00.
