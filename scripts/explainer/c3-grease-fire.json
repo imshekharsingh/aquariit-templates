@@ -22,7 +22,7 @@
  "max_len": 24,
  "topic": "grease fire",
  "voice": {
-  "text": "Your pan of oil catches fire, so you grab some water. Never put water on a grease fire. Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. Slide a lid over the pan, and turn off the heat. Send this to whoever's cooking Christmas dinner.",
+  "text": "Your pan of oil catches fire, so you grab some water. Never put water on a grease fire. Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. Instead, slide a lid over the pan, and turn off the heat. Send this to whoever's cooking Christmas dinner.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,

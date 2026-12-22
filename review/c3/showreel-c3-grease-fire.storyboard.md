@@ -14,7 +14,7 @@ Send line: "Send this to whoever's cooking Christmas dinner." (voice) / pill "Se
 | L1 0.2 | Your pan of oil catches fire, so you grab some water. | flames leap, the wall glows | the glass tips in, a drop leaves its lip | the burner ring glows |
 | L2 | Never put water on a grease fire. | the flames flare as the glass jolts | the drop hangs in the air | fault ring "No water!" on the glass, HIGH label |
 | L3 | Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. | the front wall turns see-through | the drop falls and sinks to the bottom | a steam bubble bursts, the oil is thrown up as a fireball |
-| L4 | Slide a lid over the pan, and turn off the heat. | the what-if rewinds, a glass lid slides on | the lid travels in from the left | the flames die under the lid, the knob turns to OFF (teal) |
+| L4 | Instead, slide a lid over the pan, and turn off the heat. | the what-if rewinds, a glass lid slides on | the lid travels in from the left | the flames die under the lid, the knob turns to OFF (teal) |
 | L5 | Send this to whoever's cooking Christmas dinner. | smoke wisps rise, the lid rattles once | send pill drops | mark "lid on" |
 
 Facts: US Fire Administration cooking safety flyer ("Never try to stop a grease or oil fire with water." "Slide the pan lid or a baking
