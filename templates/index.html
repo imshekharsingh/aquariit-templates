@@ -1852,9 +1852,10 @@
       g[c].forEach(function(it){ names[it.r.name] = 1; var tx = trOf[it.r.name + '@' + it.r.day]; if (tx) tx.merged = 1; var nd = reelCardToday(it, c, today, tx ? tx.trial : null); if (nd) items.push({ day: it.r.day, t: it.r.slot || '', o: 0, rk: tx ? 3 : RANK[c], node: nd }); });
       if (!NO_WIP) (REQS || []).filter(function(q){ return q && q.channel === c && q.state !== 'done' && !(q.reel && names[q.reel]) && q.postOn >= today; }).forEach(function(q){ items.push({ day: q.postOn, t: q.postAt || '', o: 1, rk: RANK[c], node: rqRow(q) }); });
       trs.filter(function(x){ return !x.merged && (!NO_WIP || (x.trial.reel && released(x.trial.reel))); }).forEach(function(x){ items.push({ day: x.day, t: (TRIALJ && TRIALJ.clock) || '19:00', o: 2, rk: 3, node: trialCard(x.trial, c, today) }); });
-      items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.o - b.o; });
+      items.sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.t !== b.t ? (a.t < b.t ? -1 : 1) : a.rk !== b.rk ? a.rk - b.rk : a.o - b.o; });   // same slot: posting order (web, then its trial)
       items.filter(function(x){ return x.day <= today; }).forEach(function(x){ tonight.push(x); }); items = items.filter(function(x){ return x.day > today; });
-      var reels = items.filter(function(x){ return x.o !== 1; }).length, nx = items[0];
+      var isReady = function(x){ return x.o !== 1 && /\brc-(ready|you|plan)\b/.test(x.node.className); };   // 22 Dec 2026: a Held row is not counted as ready
+      var reels = items.filter(isReady).length, nx = items.filter(isReady)[0] || items[0];
       var d = el('details', 'tch'), s = el('summary', 'tchs'), b = el('div', 'tchb'), key = 'ch:' + c; d.setAttribute('data-ch', c);
       s.appendChild(chDot(c)); s.appendChild(el('span', 'tchn', CHN[c]));
       s.appendChild(el('span', 'tchc', reels ? reels + (reels === 1 ? ' reel' : ' reels') + ' ready \u00b7 next ' + whenLbl(nx.day, today) : 'Nothing ready yet'));
@@ -1879,6 +1880,7 @@
     // 22 Dec 2026: the status store is rebuilt a minute or more after a reel is unhidden; the posting list (read fresh) wins, so a just-released final shows Ready on the first open
     if (held && !why && r.held === true && cm.hidden === false && !(r.state && r.state.k === 'held')) held = false;
     if (NO_WIP && !posted && !held && !released(r.name)) return null;
+    if (NO_WIP && !posted && held && !why && r.day > today && cm.hidden !== false) return null;   // 22 Dec 2026: a coming day's reel still being made is not shown (release check), not "Held today"
     if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
     var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });
