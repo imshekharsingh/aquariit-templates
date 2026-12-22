@@ -2,7 +2,7 @@
   "name": "showreel-tech-ai-laptop",
   "seek": "scripts/explainer/tech-ai-laptop.html",
   "style": "Tech FULL buyer's-question reel (posting-plan 3, 7): Is an AI laptop worth it? Our laptop runs a chatbot whose work streams to the cloud while its AI chip sits cold (any laptop can chat); the chip is drawn on, a lime packet drops into it and climbs back as the Spanish caption turns English (Live Captions translation, Copilot+ only); formula rows landed by their packets: 'Chatbots: any laptop' / 'Captions translated on it: Copilot+' (Microsoft Windows 11 specs). The laptop acts on every line. House look tech-graphite-cobalt.",
-  "dur": 18.9,
+  "dur": 18.3,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -94,6 +94,11 @@
         "A/B dump differs by a 1 px row on the chip label (scene's own text, kept in B), so its own glyphs read as a thing under it; label clear at full size"
       ],
       [
+        7.1,
+        7.9,
+        "same 1 px A/B row on the chip label as the laptop nods; label 20+ px clear of the pins at full size"
+      ],
+      [
         13.1,
         14.2,
         "same 1 px A/B row on the chip label during the laptop's step up; label clear at full size"
@@ -102,8 +107,8 @@
     "flicker_ok": [
       [
         4.7,
-        6.1,
-        "declared: typing dots bounce, the laptop turns to the cloud and the reply packet leaves"
+        7.3,
+        "declared: typing dots bounce, the laptop turns to the cloud, the reply packet leaves, the badge is knocked off on 'any laptop' and the laptop nods"
       ],
       [
         9.8,
