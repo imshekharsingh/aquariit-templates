@@ -1,203 +1,209 @@
 {
- "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
- "updated": "2026-12-20",
- "issues": [
-  {
-   "id": "morning-usage",
-   "sev": "normal",
-   "state": "fixed",
-   "date": "2026-12-21",
-   "title": "Morning card asks for the weekly usage %",
-   "note": "Client 21 Dec: 'a morning routine in app where you ask me on the limit'. 05:00-11:00 IST, until answered that day, Today shows 'Weekly usage this morning?' (number + Send). The answer is commented on the GitHub issue labelled usage-log; the 09:00 audit reads it (design/runbook-daily.md 'Morning usage': Monday <=80 % all reels, >85 % pause the least engaging channel, never Web or its trial). Test: app-release-test 5, app-verdict-test."
-  },
-  {
-   "id": "channel-labels",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-21",
-   "title": "Every reel row and reel page says its channel",
-   "note": "Client 21 Dec 09:57 IST: 'I don't see anything which says which channel it is for'. Each row on Today (post-order list and coming-day folds) and each reel page now leads with a coloured channel pill: Web, Tech, Turns Out or Web trial. Test: scripts/qa/app-shorts-test.mjs."
-  },
-  {
-   "id": "no-wip",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-20",
-   "title": "Nothing still being made shows in the app",
-   "note": "Client 20 Dec 15:08 IST: 'if something is being made it shouldn't be available in app at all'. The app no longer loads drafts or look boards; Today, the Trial section and reel pages show only released reels (final render passed and unhidden, or posted) plus one Held line with its reason; a link to a reel still being made opens Today; draft, look and clip pushes are off. 84-growbox drafts #1 and #2 no longer show. Release check: scripts/qa/app-release-test.mjs (in npm run check)."
-  },
-  {
-   "id": "trial-marker",
-   "sev": "normal",
-   "state": "fixed",
-   "date": "2026-12-20",
-   "title": "Trial reels show their Instagram settings as one marker line",
-   "note": "Client 20 Dec: 'can we make this switch a marker in app too?'. Every trial row (Today, Trial section) and trial reel page shows 'Instagram: Trial ON · Auto-share OFF'. When the studio lists a trial in design/trial-plan.json share (it won on 24/72 h numbers), the line turns green: 'Won: share to followers · Instagram: open the reel › Insights › Share to followers'; done: true shows 'Shared to followers'."
-  },
-  {
-   "id": "posting-routine",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-20",
-   "title": "Today ordered for the 8 PM posting routine; YouTube Shorts copy for Turns Out",
-   "note": "Client 20 Dec: keep the app organised, give Shorts copy. Today opens with one numbered list 'Today · post in this order' (Web, Turns Out, Tech, then the web trial) with Ready / Finishing / Held / Posted; no Good, pick or draft prompts (the studio decides, design/posting-plan.md); channel folds below hold coming days, closed. Draft and look 'waiting' pushes start off. Turns Out reel pages: Instagram block, then YouTube Shorts (Save video, title = first line + #Shorts, description, Copy title, Copy description). Web and Tech get Shorts when their channels exist (SHORTS in templates/index.html). Test: scripts/qa/app-shorts-test.mjs at 390 px."
-  },
-  {
-   "id": "colour-cards-again",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-20",
-   "title": "Colour pick cards kept showing after the pick",
-   "note": "The app reopens on the last page you looked at. Yesterday's colour boards were opened from their notifications, so the app kept opening on them, with all the colour cards, even though the picks were saved. Now a colour board that is already decided never shows its cards: the app goes straight to Today with one line saying the colour is picked. A release check fails if a decided colour board shows cards or pick buttons, including when the app reopens on that page."
-  },
-  {
-   "id": "verdict-missed",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-20",
-   "title": "A Good you tapped at night was not seen until morning",
-   "note": "Your Good on the Turns Out draft (00:24) was saved, but the reel's builder only checked on a timer and had stopped. Now every Good, Not yet and look pick you tap is passed to the reel's builder within a minute or two, which wakes it to act. If a reel has no builder watching, the answer goes to a list the coordinator reads."
-  },
-  {
-   "id": "look-push-stale",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "Old 'looks to pick' notifications kept asking after the pick",
-   "note": "Every look board on the server is decided (all three colour picks are B), but the notifications sent when the boards came in stayed on the phone, and a decided colour board still read like an open pick. Now the app closes a board's notification as soon as the board is decided, and a decided colour pick folds away as done, with one line saying it is now the channel's house colours."
-  },
-  {
-   "id": "look-asked-again",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "A look you had picked asked you to pick again",
-   "note": "When a pick could not reach the server at once (weak connection), the phone kept it to send later, but the board still showed the Pick buttons until the server caught up, so it looked unsaved. Now a pick counts on the phone the moment you tap Send, survives a reload, and the board heading says 'you picked B' instead of 'Pick a look'. Colour picks say they are now the house colours instead of promising a draft. A release check fails if any of this comes back."
-  },
-  {
-   "id": "today-folds",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "Today: each channel and each reel folds away",
-   "note": "Today is now three folds: Web (with the trial), Tech and Turns Out. Each channel header says what it holds: '1 needs you', '1 to post today', or '3 reels, nothing for you'. Inside, each reel is its own fold: closed it is two lines (title; day, time and status). Open it shows its steps and one button (Watch the draft, Pick a look, Post it, or Open the reel). Only what needs you opens by itself; a fold you open or close stays that way when the app refreshes. The separate Post now list under it was a second copy and is gone."
-  },
-  {
-   "id": "today-clutter",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "Today was cluttered: hard to see what is being worked on",
-   "note": "Today now lists the days (Today, Tomorrow, then each day) with one compact card per reel: Web, Tech, Turns Out, then the trial. Each card has the title in plain words, one status (Planned, Building, Pick a look, Draft waiting for you, Fixing draft, Making the final video, Ready to post at 14:00, Posted) and one button only when you are needed. The step dots, draft lines, sample lines, the post date and the separate Looks / Drafts / Coming up lists moved behind a tap, onto the reel's own page."
-  },
-  {
-   "id": "ready-rows",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "A reel page had no Save video (trial reels, posted reels)",
-   "note": "A reel that was already posted (as every trial reel is) opened without Save video, and the trial's fresh first line and 'I posted the trial' were missing. Reels with a video but no older versions also showed their card twice. Now every ready reel page has the video, Save video, Save cover, Copy post text and I posted it (or I posted the trial), and a failed trial says plainly what to do. An automated check now fails the build if any ready row lacks one of these."
-  },
-  {
-   "id": "posted-too-early",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-19",
-   "title": "A reel showed \"Posted\" before it went out",
-   "note": "Once the reviewer passed a reel, the step bar lit its last step, \"Posted\", as the current step, so the pull-to-refresh reel looked posted while it was still being recoloured. Now the last step reads \"Posts 14:00\" (or \"Due now\" after the slot) and only says Posted after a real post (Instagram or Mark posted). A step set by hand can no longer reach Posted either."
-  },
-  {
-   "id": "tap-try-again",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-18",
-   "title": "Taps said \"Try again\" and some were lost",
-   "note": "Your Good on the Siri draft 4 never reached the studio. A tap made one try only, and a phone that has just woken often fails its first request. Now each tap tries 3 times; if the network is still down it is saved on the phone and sent by itself when the app is back online, so nothing is lost. The same tap is never stored twice, and every tap ends with a short \"Saved\" note. If you are signed out the app says so with a Sign in link. The app's server logs are now on, so any further failure can be traced."
-  },
-  {
-   "id": "fullscreen-stop",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-18",
-   "title": "A video stopped and left full screen while you watched it",
-   "note": "The app refreshed its lists in the background (every minute, on resume, and after each new app version) and redrew the page under the playing video. Now nothing is redrawn or reloaded while any video plays or is full screen; the refresh waits until you pause."
-  },
-  {
-   "id": "draft-number",
-   "sev": "critical",
-   "state": "fixed",
-   "date": "2026-12-18",
-   "title": "Draft numbers in the app did not match the studio's",
-   "note": "The app numbered drafts itself (1, 2, ...) while the studio counted every attempt, so its draft 3 showed as draft 1. From now on the app shows the studio's own number, when the draft was made (IST) and which one is newest. Drafts already in the app keep their old number but now show the time they were made."
-  },
-  {
-   "id": "final-vs-draft",
-   "sev": "high",
-   "state": "fixed",
-   "date": "2026-12-18",
-   "title": "After the final render the reel still said \"Draft #5\"",
-   "note": "The reel page put the newest draft on top even when the final video was already made. Now, once the final is newer than the last draft, the page leads with \"Final video · posts <day>, <time> IST\" and the final player; the drafts fold below as \"Drafts before the final\", and the reel row and Waiting on you stop asking about them."
-  },
-  {
-   "id": "no-direct-reach",
-   "sev": "normal",
-   "state": "limit",
-   "date": "2026-12-18",
-   "title": "Studio sessions cannot reach the app directly",
-   "note": "Samples, clips, drafts and answers said in chat go to the app through a GitHub job, so they land a few minutes after a thread says 'sent'. No go-ahead needed."
-  }
- ],
- "plan": [
-  {
-   "week": "Week 1 · 17-23 Dec",
-   "state": "doing",
-   "title": "One track per reel",
-   "done": [
-    "Look boards and 5 s clips in the app",
-    "Samples line on every reel row",
-    "Good / Not yet on every draft",
-    "Fresh data on every open (no stale views)",
-    "Tools we tried",
-    "New reel button removed",
-    "Full-screen video no longer stops",
-    "True draft numbers and times",
-    "Final video clearly marked, drafts folded",
-    "Taps always land, with a Saved note",
-    "Look boards: palette card beside each 5 s sample",
-    "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)",
-    "Today: one clear card per reel per day"
-   ],
-   "next": [
-    "One plain line per stage saying what it is doing or waiting for"
-   ]
-  },
-  {
-   "week": "Week 2 · 24-30 Dec",
-   "state": "next",
-   "title": "What improved",
-   "next": [
-    "A 'What improved' panel: each kit upgrade, where it shows up, before and after",
-    "Tools tried shown beside it"
-   ]
-  },
-  {
-   "week": "Week 3 · 31 Dec-6 Jan",
-   "state": "next",
-   "title": "Stage cards",
-   "next": [
-    "A card per stage saying what it is expected to do",
-    "Reference vs ours side by side"
-   ]
-  },
-  {
-   "week": "Week 4 · 7-16 Jan",
-   "state": "next",
-   "title": "Channel view and to-do list",
-   "next": [
-    "A view per channel",
-    "The prioritised to-do list",
-    "Regular actions, audit view and GitHub numbers"
-   ]
-  }
- ]
+  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
+  "updated": "2026-12-20",
+  "issues": [
+    {
+      "id": "revamp-1",
+      "state": "fixed",
+      "title": "Today shows only what you act on",
+      "detail": "23 Dec: coming days grouped by day with their channels; no production steps on rows; empty boxes gone; trial note up to date (SW v70)."
+    },
+    {
+      "id": "morning-usage",
+      "sev": "normal",
+      "state": "fixed",
+      "date": "2026-12-21",
+      "title": "Morning card asks for the weekly usage %",
+      "note": "Client 21 Dec: 'a morning routine in app where you ask me on the limit'. 05:00-11:00 IST, until answered that day, Today shows 'Weekly usage this morning?' (number + Send). The answer is commented on the GitHub issue labelled usage-log; the 09:00 audit reads it (design/runbook-daily.md 'Morning usage': Monday <=80 % all reels, >85 % pause the least engaging channel, never Web or its trial). Test: app-release-test 5, app-verdict-test."
+    },
+    {
+      "id": "channel-labels",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-21",
+      "title": "Every reel row and reel page says its channel",
+      "note": "Client 21 Dec 09:57 IST: 'I don't see anything which says which channel it is for'. Each row on Today (post-order list and coming-day folds) and each reel page now leads with a coloured channel pill: Web, Tech, Turns Out or Web trial. Test: scripts/qa/app-shorts-test.mjs."
+    },
+    {
+      "id": "no-wip",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-20",
+      "title": "Nothing still being made shows in the app",
+      "note": "Client 20 Dec 15:08 IST: 'if something is being made it shouldn't be available in app at all'. The app no longer loads drafts or look boards; Today, the Trial section and reel pages show only released reels (final render passed and unhidden, or posted) plus one Held line with its reason; a link to a reel still being made opens Today; draft, look and clip pushes are off. 84-growbox drafts #1 and #2 no longer show. Release check: scripts/qa/app-release-test.mjs (in npm run check)."
+    },
+    {
+      "id": "trial-marker",
+      "sev": "normal",
+      "state": "fixed",
+      "date": "2026-12-20",
+      "title": "Trial reels show their Instagram settings as one marker line",
+      "note": "Client 20 Dec: 'can we make this switch a marker in app too?'. Every trial row (Today, Trial section) and trial reel page shows 'Instagram: Trial ON · Auto-share OFF'. When the studio lists a trial in design/trial-plan.json share (it won on 24/72 h numbers), the line turns green: 'Won: share to followers · Instagram: open the reel › Insights › Share to followers'; done: true shows 'Shared to followers'."
+    },
+    {
+      "id": "posting-routine",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-20",
+      "title": "Today ordered for the 8 PM posting routine; YouTube Shorts copy for Turns Out",
+      "note": "Client 20 Dec: keep the app organised, give Shorts copy. Today opens with one numbered list 'Today · post in this order' (Web, Turns Out, Tech, then the web trial) with Ready / Finishing / Held / Posted; no Good, pick or draft prompts (the studio decides, design/posting-plan.md); channel folds below hold coming days, closed. Draft and look 'waiting' pushes start off. Turns Out reel pages: Instagram block, then YouTube Shorts (Save video, title = first line + #Shorts, description, Copy title, Copy description). Web and Tech get Shorts when their channels exist (SHORTS in templates/index.html). Test: scripts/qa/app-shorts-test.mjs at 390 px."
+    },
+    {
+      "id": "colour-cards-again",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-20",
+      "title": "Colour pick cards kept showing after the pick",
+      "note": "The app reopens on the last page you looked at. Yesterday's colour boards were opened from their notifications, so the app kept opening on them, with all the colour cards, even though the picks were saved. Now a colour board that is already decided never shows its cards: the app goes straight to Today with one line saying the colour is picked. A release check fails if a decided colour board shows cards or pick buttons, including when the app reopens on that page."
+    },
+    {
+      "id": "verdict-missed",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-20",
+      "title": "A Good you tapped at night was not seen until morning",
+      "note": "Your Good on the Turns Out draft (00:24) was saved, but the reel's builder only checked on a timer and had stopped. Now every Good, Not yet and look pick you tap is passed to the reel's builder within a minute or two, which wakes it to act. If a reel has no builder watching, the answer goes to a list the coordinator reads."
+    },
+    {
+      "id": "look-push-stale",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "Old 'looks to pick' notifications kept asking after the pick",
+      "note": "Every look board on the server is decided (all three colour picks are B), but the notifications sent when the boards came in stayed on the phone, and a decided colour board still read like an open pick. Now the app closes a board's notification as soon as the board is decided, and a decided colour pick folds away as done, with one line saying it is now the channel's house colours."
+    },
+    {
+      "id": "look-asked-again",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "A look you had picked asked you to pick again",
+      "note": "When a pick could not reach the server at once (weak connection), the phone kept it to send later, but the board still showed the Pick buttons until the server caught up, so it looked unsaved. Now a pick counts on the phone the moment you tap Send, survives a reload, and the board heading says 'you picked B' instead of 'Pick a look'. Colour picks say they are now the house colours instead of promising a draft. A release check fails if any of this comes back."
+    },
+    {
+      "id": "today-folds",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "Today: each channel and each reel folds away",
+      "note": "Today is now three folds: Web (with the trial), Tech and Turns Out. Each channel header says what it holds: '1 needs you', '1 to post today', or '3 reels, nothing for you'. Inside, each reel is its own fold: closed it is two lines (title; day, time and status). Open it shows its steps and one button (Watch the draft, Pick a look, Post it, or Open the reel). Only what needs you opens by itself; a fold you open or close stays that way when the app refreshes. The separate Post now list under it was a second copy and is gone."
+    },
+    {
+      "id": "today-clutter",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "Today was cluttered: hard to see what is being worked on",
+      "note": "Today now lists the days (Today, Tomorrow, then each day) with one compact card per reel: Web, Tech, Turns Out, then the trial. Each card has the title in plain words, one status (Planned, Building, Pick a look, Draft waiting for you, Fixing draft, Making the final video, Ready to post at 14:00, Posted) and one button only when you are needed. The step dots, draft lines, sample lines, the post date and the separate Looks / Drafts / Coming up lists moved behind a tap, onto the reel's own page."
+    },
+    {
+      "id": "ready-rows",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "A reel page had no Save video (trial reels, posted reels)",
+      "note": "A reel that was already posted (as every trial reel is) opened without Save video, and the trial's fresh first line and 'I posted the trial' were missing. Reels with a video but no older versions also showed their card twice. Now every ready reel page has the video, Save video, Save cover, Copy post text and I posted it (or I posted the trial), and a failed trial says plainly what to do. An automated check now fails the build if any ready row lacks one of these."
+    },
+    {
+      "id": "posted-too-early",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-19",
+      "title": "A reel showed \"Posted\" before it went out",
+      "note": "Once the reviewer passed a reel, the step bar lit its last step, \"Posted\", as the current step, so the pull-to-refresh reel looked posted while it was still being recoloured. Now the last step reads \"Posts 14:00\" (or \"Due now\" after the slot) and only says Posted after a real post (Instagram or Mark posted). A step set by hand can no longer reach Posted either."
+    },
+    {
+      "id": "tap-try-again",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-18",
+      "title": "Taps said \"Try again\" and some were lost",
+      "note": "Your Good on the Siri draft 4 never reached the studio. A tap made one try only, and a phone that has just woken often fails its first request. Now each tap tries 3 times; if the network is still down it is saved on the phone and sent by itself when the app is back online, so nothing is lost. The same tap is never stored twice, and every tap ends with a short \"Saved\" note. If you are signed out the app says so with a Sign in link. The app's server logs are now on, so any further failure can be traced."
+    },
+    {
+      "id": "fullscreen-stop",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-18",
+      "title": "A video stopped and left full screen while you watched it",
+      "note": "The app refreshed its lists in the background (every minute, on resume, and after each new app version) and redrew the page under the playing video. Now nothing is redrawn or reloaded while any video plays or is full screen; the refresh waits until you pause."
+    },
+    {
+      "id": "draft-number",
+      "sev": "critical",
+      "state": "fixed",
+      "date": "2026-12-18",
+      "title": "Draft numbers in the app did not match the studio's",
+      "note": "The app numbered drafts itself (1, 2, ...) while the studio counted every attempt, so its draft 3 showed as draft 1. From now on the app shows the studio's own number, when the draft was made (IST) and which one is newest. Drafts already in the app keep their old number but now show the time they were made."
+    },
+    {
+      "id": "final-vs-draft",
+      "sev": "high",
+      "state": "fixed",
+      "date": "2026-12-18",
+      "title": "After the final render the reel still said \"Draft #5\"",
+      "note": "The reel page put the newest draft on top even when the final video was already made. Now, once the final is newer than the last draft, the page leads with \"Final video · posts <day>, <time> IST\" and the final player; the drafts fold below as \"Drafts before the final\", and the reel row and Waiting on you stop asking about them."
+    },
+    {
+      "id": "no-direct-reach",
+      "sev": "normal",
+      "state": "limit",
+      "date": "2026-12-18",
+      "title": "Studio sessions cannot reach the app directly",
+      "note": "Samples, clips, drafts and answers said in chat go to the app through a GitHub job, so they land a few minutes after a thread says 'sent'. No go-ahead needed."
+    }
+  ],
+  "plan": [
+    {
+      "week": "Week 1 · 17-23 Dec",
+      "state": "doing",
+      "title": "One track per reel",
+      "done": [
+        "Look boards and 5 s clips in the app",
+        "Samples line on every reel row",
+        "Good / Not yet on every draft",
+        "Fresh data on every open (no stale views)",
+        "Tools we tried",
+        "New reel button removed",
+        "Full-screen video no longer stops",
+        "True draft numbers and times",
+        "Final video clearly marked, drafts folded",
+        "Taps always land, with a Saved note",
+        "Look boards: palette card beside each 5 s sample",
+        "Every ready reel: video, Save video, Save cover, Copy post text, I posted it (checked automatically)",
+        "Today: one clear card per reel per day"
+      ],
+      "next": [
+        "One plain line per stage saying what it is doing or waiting for"
+      ]
+    },
+    {
+      "week": "Week 2 · 24-30 Dec",
+      "state": "next",
+      "title": "What improved",
+      "next": [
+        "A 'What improved' panel: each kit upgrade, where it shows up, before and after",
+        "Tools tried shown beside it"
+      ]
+    },
+    {
+      "week": "Week 3 · 31 Dec-6 Jan",
+      "state": "next",
+      "title": "Stage cards",
+      "next": [
+        "A card per stage saying what it is expected to do",
+        "Reference vs ours side by side"
+      ]
+    },
+    {
+      "week": "Week 4 · 7-16 Jan",
+      "state": "next",
+      "title": "Channel view and to-do list",
+      "next": [
+        "A view per channel",
+        "The prioritised to-do list",
+        "Regular actions, audit view and GitHub numbers"
+      ]
+    }
+  ]
 }

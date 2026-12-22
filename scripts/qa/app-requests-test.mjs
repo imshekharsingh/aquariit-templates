@@ -153,13 +153,13 @@ if (chromium) {
   ok('the override shows on the card (tap-pay at 16:30, not 14:00)', (await page.textContent('#wf-blocks .rc[data-reel="showreel-tech-tap-pay"]')).includes('16:30'));
   ok('requested reels not built yet are not shown on Today (release check, client 20 Dec 2026: nothing still being made shows)', await q('[data-req]') === 0);
   ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  ok('Today: one fold per channel, Web, Tech, Turns Out (client, 19 Dec: "make each channel section collapsible")', (await page.evaluate(() => [...document.querySelectorAll('#wf-blocks > details.tch')].map((d) => d.dataset.ch).join(','))) === 'web,tech,c3');
+  ok('Coming days: one fold per day, in date order, each naming its channels (23 Dec 2026 revamp; was one fold per channel)', await page.evaluate(() => { const d = [...document.querySelectorAll('#wf-blocks > details.tch')].map((x) => x.dataset.day); return d.length > 0 && d.every((x, i) => !i || d[i - 1] < x) && [...document.querySelectorAll('#wf-blocks > details.tch')].every((x) => x.querySelectorAll('.tchl .chtag').length === x.querySelectorAll('.rc').length); }));
   ok('every reel is its own fold; only folds that need the client start open', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.rc')].every((d) => d.open === !!d.dataset.need)));
   ok('a channel fold starts open only when something inside needs the client', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.tch')].every((d) => d.open === !!d.querySelector('[data-need]'))));
   if (process.env.REQ_SHOT) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-top.png') }); await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT }); }
   await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = true; }));
   ok('Today\'s reels sit in ONE ordered list at the top (posting plan 20 Dec): phone-tilt is there, numbered, and not repeated in a fold', await page.evaluate(() => { const t = document.querySelector('#wf-blocks > #tonight'); return !!t && t.querySelectorAll('.rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && document.querySelectorAll('#wf-blocks .rc[data-reel="showreel-tech-phone-tilt"]').length === 1 && /Today · post in this order/.test(t.textContent) && /1 ready/.test(t.textContent); }));
-  ok('the Tech fold says what is ready next, never asks: "1 reel ready · next …"', /^1 reel ready · next /.test((await page.textContent('#wf-blocks details.tch[data-ch="tech"] .tchc')).trim()));
+  ok('each day fold says how many are ready, never asks', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.tch .tchc')].every((x) => /^\d+ (ready|held)/.test(x.textContent.trim()))));
   ok('tap targets are at least 44 px', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks .tchs, #wf-blocks .rcb, #wf-blocks .rca, #wf-blocks .rco')].every((b) => b.getBoundingClientRect().height >= 43.5)));
   ok('no horizontal scroll with every fold open', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   // change a post date (on the reel page since 19 Dec 2026)
@@ -171,10 +171,11 @@ if (chromium) {
     await page.goto('https://app.test/'); await page.waitForTimeout(1500);
   }
   await page.evaluate(() => document.querySelectorAll('#wf-blocks details').forEach((d) => { d.open = false; }));
-  await page.click('#wf-blocks details.tch[data-ch="web"] > .tchs'); await page.waitForTimeout(200);
-  ok('tapping a channel header opens it', await page.evaluate(() => document.querySelector('#wf-blocks details.tch[data-ch="web"]').open));
+  await page.click('#wf-blocks details.tch > .tchs'); await page.waitForTimeout(200);
+  ok('tapping a day header opens it', await page.evaluate(() => document.querySelector('#wf-blocks details.tch').open));
+  await page.evaluate(() => document.querySelectorAll('#wf-blocks details.tch').forEach((d) => { d.open = true; }));
   await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] > .rcb'); await page.waitForTimeout(200);
-  ok('tapping a reel line opens it: its steps and one button show', await page.evaluate(() => { const d = document.querySelector('#wf-blocks .rc[data-reel="showreel-68-next"]'); return d.open && d.querySelectorAll('.rcsteps li').length >= 6 && d.querySelectorAll('.rca, .rco').length === 1; }));
+  ok('tapping a reel line opens it: one button, no production steps (23 Dec 2026: the client sees finished reels only)', await page.evaluate(() => { const d = document.querySelector('#wf-blocks .rc[data-reel="showreel-68-next"]'); return d.open && d.querySelectorAll('.rcsteps li').length === 0 && d.querySelectorAll('.rca, .rco').length === 1; }));
   if (process.env.REQ_SHOT) { await page.evaluate(() => document.getElementById('wf-blocks').scrollIntoView()); await page.screenshot({ path: process.env.REQ_SHOT.replace(/\.png$/, '-open.png') }); }
   await page.click('#wf-blocks .rc[data-reel="showreel-68-next"] :is(.rca, .rco)'); await page.waitForTimeout(800);
   await page.click('#reel-page [data-pd="showreel-68-next"] .pdb'); await page.waitForSelector('.pdform');
