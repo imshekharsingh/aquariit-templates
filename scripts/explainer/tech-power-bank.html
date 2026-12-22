@@ -30,9 +30,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .camhide{visibility:hidden!important}
 #desk{left:20px;top:572px;width:480px;height:70px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
 /* the power bank (our own drawing): mist-grey shell with edge light, a power key, USB-C on the right side, four charge dots in a recessed strip; inside: four cells */
-#bank{left:58px;top:294px;width:200px;height:304px;border-radius:30px;transform-origin:100px 304px;background:linear-gradient(160deg,#a3a7b0,#9296a0 55%,#858a95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 1.5px 1.5px 0 rgba(255,255,255,.55),inset -2px -3px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.55)}
+#bank{left:58px;top:294px;width:200px;height:304px;border-radius:30px;transform-origin:100px 304px;background:linear-gradient(160deg,#a3a7b0,#9296a0 55%,#858a95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 2px 2px 0 rgba(255,255,255,.7),inset 0 4px 10px rgba(255,255,255,.18),inset -2px -3px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.55)}
 #bank:before{content:'';position:absolute;left:-3px;top:62px;width:3px;height:34px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#6f737c,#9a9ea7)}
-#sheen{position:absolute;inset:0;border-radius:30px;z-index:3;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+#sheen{position:absolute;inset:0;border-radius:30px;z-index:3;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.06) 24%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 68%,rgba(255,255,255,.14) 100%)}
 #seam{position:absolute;left:14px;right:14px;top:272px;height:1px;background:rgba(16,17,19,.22);box-shadow:0 1px 0 rgba(255,255,255,.3);z-index:4}
 #cells{position:absolute;left:20px;top:18px;width:160px;height:196px}
 .cell{position:absolute;width:72px;height:92px;border-radius:12px;background:linear-gradient(90deg,#1838d6,#2b55ff 40%,#c8d7ff 52%,#2b55ff 64%,#1838d6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #lab small{position:absolute;left:10px;top:42px;font:600 21px/24px 'Inter',system-ui,sans-serif;color:#3a3c42}
 #leds{position:absolute;left:20px;top:282px;width:70px;height:14px;border-radius:7px;z-index:4;background:rgba(16,17,19,.28);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.3)}
 #leds i{position:absolute;top:4px;width:6px;height:6px;border-radius:3px}
-#port{position:absolute;left:195px;top:262px;width:5px;height:30px;border-radius:3px 0 0 3px;background:#101113;z-index:4;box-shadow:inset 1px 0 0 rgba(255,255,255,.2)}
+#port{position:absolute;left:195px;top:262px;width:5px;height:30px;border-radius:3px 0 0 3px;background:#4a4d55;z-index:4;box-shadow:inset 1px 0 0 rgba(255,255,255,.2)}
 #heat{position:absolute;left:4px;top:-30px;width:192px;height:250px;z-index:2;pointer-events:none;opacity:0}
 #heat i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(239,236,226,.55) 0,rgba(239,236,226,.18) 40%,rgba(239,236,226,0) 70%);filter:blur(4px)}
 /* the cable and the phone */
@@ -102,7 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="vp" class="a" data-fit="free">
 <div id="world" class="a" data-fit="free" data-ui>
  <div id="desk" class="a"></div>
- <svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M300 566 C320 566 320 614 350 614 C390 614 409 614 409 604"/><g id="dots"></g><rect id="plg1" width="18" height="14" rx="3"/><rect id="plg2" width="14" height="12" rx="3"/></svg>
+ <svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M300 566 C320 566 320 614 350 614 C390 614 409 614 409 604"/><g id="dots"></g><rect id="plg1" width="22" height="14" rx="5"/><rect id="plg2" width="14" height="12" rx="3"/></svg>
  <div id="bank" class="a" data-hero="1" data-subject data-form="surface" data-pu="off">
   <div id="cells"><i class="cell" style="left:0;top:0"><u></u></i><i class="cell" style="left:88px;top:0"><u></u></i><i class="cell" style="left:0;top:104px"><u></u></i><i class="cell" style="left:88px;top:104px"><u></u></i></div>
   <div id="cover"></div><div id="sheen"></div><div id="seam"></div>
@@ -3637,13 +3637,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.fills.forEach(function(f){ dip = Math.max(dip, Math.sin(P(t, f, f + .4) * Math.PI)); });
     var rise = E.inOut3(P(t, A.ver - .1, A.ver + .5)), nod = Math.sin(P(t, A.send + .1, A.send + .6) * Math.PI) + .7 * Math.sin(P(t, A.xmas - .1, A.xmas + .4) * Math.PI);
     var bob = 1.6 * Math.sin(t * 2.3), tip = Math.sin(P(t, A.phone - .35, A.phone + .5) * Math.PI), sh5 = P(t, A.five2 - .1, A.five2 + .7), no5 = sh5 > 0 && sh5 < 1 ? 4 * Math.sin(sh5 * Math.PI * 4) * (1 - sh5) : 0;
-    var plg = Math.sin(P(t, A.plug - .15, A.plug + .45) * Math.PI), dayh = Math.sin(P(t, A.day - .1, A.day + .4) * Math.PI);
-    var by = 14 * (1 - a0) - 10 * jolt + 7 * dip + bob - 8 * tip - 9 * plg - 5 * dayh, bx = shake + 14 * tip, brot = 7 * tip + no5 + 2.2 * plg - 1.6 * jolt - 1.4 * dayh, bsc = 1.26 * (1 + .025 * jolt + .02 * lean + .02 * plg);
+    var plg = Math.sin(P(t, A.plug - .15, A.plug + .45) * Math.PI), dayh = Math.sin(P(t, A.day - .1, A.day + .4) * Math.PI), sndk = P(t, A.send, A.send + 1.5), snd = Math.sin(P(t, A.send - .05, A.send + .55) * Math.PI), sp3 = sndk > 0 && sndk < 1 ? Math.max(0, Math.sin(sndk * Math.PI * 3)) : 0;
+    var by = 14 * (1 - a0) - 10 * jolt + 7 * dip + bob - 8 * tip - 9 * plg - 5 * dayh - 8 * snd, bx = shake + 14 * tip + 4 * snd, brot = 7 * tip + no5 + 2.2 * plg - 1.6 * jolt - 1.4 * dayh, bsc = 1.26 * (1 + .025 * jolt + .02 * lean + .02 * plg);
     $('bank').style.transform = 'translate(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px) rotate(' + brot.toFixed(3) + 'deg) scale(' + bsc.toFixed(4) + ')';
     // the phone answers: a hop per charge, a lean back on "five" (not five)
     var hop = 0; A.ch.forEach(function(f){ hop = Math.max(hop, Math.sin(P(t, f + .1, f + .5) * Math.PI)); });
     var pr = 2.5 * Math.sin(P(t, A.five2 - .1, A.five2 + .5) * Math.PI), py = 12 * (1 - a0) - 9 * hop + 1.4 * Math.sin(t * 2.1 + 1) - 3 * nod - 6 * dayh;
-    $('ph').style.transform = 'translate(0px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg)';
+    var pnx = -10 * snd;
+    $('ph').style.transform = 'translate(' + pnx.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg)';
     // ---- camera: whole set -> push into the bank's cells -> back out over the cable to the phone -> pull up for the verdict ----
     var VW = [[1.0, 266, 458], [1.35, 124, 398], [1.0, 266, 468], [1.03, 284, 462], [1.0, 266, 452]], KT = [A.counted - .45, A.third - .35, A.three - .9, A.ver - .25], KD = [.6, .7, .6, .6], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
@@ -3665,19 +3666,21 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     lvl = Math.max(.05, lvl); Array.prototype.forEach.call($('cells').querySelectorAll('u'), function(u, i){ var l = cl(lvl + (i < 2 ? -.08 : .08)); u.style.height = ((1 - l) * 86).toFixed(1) + 'px'; });
     // ---- charge dots on the bank: four lit while it is full, one goes out per full charge given ----
     var gone = 0; [1, 2, 1].forEach(function(n, i){ gone += n * E.inOut3(P(t, A.ch[i] + .1, A.ch[i] + .35)); });
-    LED.forEach(function(e, i){ var on = cl(4 - gone - i); var pl = .75 + .25 * Math.sin(t * 4 + i); e.style.background = on > .5 ? SET.hero[0] : 'rgba(16,17,19,.25)'; e.style.boxShadow = on > .5 ? '0 0 ' + (6 * pl).toFixed(1) + 'px ' + SET.hero[0] : 'none'; });
+    LED.forEach(function(e, i){ var on = cl(4 - gone - i); var pl = .75 + .25 * Math.sin(t * 4 + i), ps = sp3 * (i < 3 ? 1 : 0); e.style.background = on > .5 ? SET.hero[0] : ps > .2 ? SET.accent : 'rgba(16,17,19,.25)'; e.style.boxShadow = on > .5 ? '0 0 ' + (6 * pl).toFixed(1) + 'px ' + SET.hero[0] : ps > .2 ? '0 0 ' + (8 * ps).toFixed(1) + 'px ' + SET.accent : 'none'; });
     // ---- the cable: charge flows bank -> phone all the time; after "heat" a third of the dots never arrive (they lift off at the bank as shimmer) ----
     var br = brot * Math.PI / 180, bk = bsc, ox = 100 * bk, oy = -15 * bk, pxa = 158 + bx + ox * Math.cos(br) - oy * Math.sin(br), pya = 598 + by + ox * Math.sin(br) + oy * Math.cos(br), phy = 598 + py;
     $('plg1').setAttribute('x', (pxa - 1).toFixed(1)); $('plg1').setAttribute('y', (pya - 7).toFixed(1)); $('plg2').setAttribute('x', '402'); $('plg2').setAttribute('y', (phy - 1).toFixed(1));
-    var cx0 = pxa + 17, cyb = Math.min(618, Math.max(pya, phy) + 18);
+    var cx0 = pxa + 21, cyb = Math.min(618, Math.max(pya, phy) + 18);
     CP.setAttribute('d', 'M' + cx0.toFixed(1) + ' ' + pya.toFixed(1) + ' C' + (cx0 + 22).toFixed(1) + ' ' + pya.toFixed(1) + ' ' + (cx0 + 14).toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + (cx0 + 46).toFixed(1) + ' ' + cyb.toFixed(1) + ' C392 ' + cyb.toFixed(1) + ' 409 ' + cyb.toFixed(1) + ' 409 ' + (phy + 10).toFixed(1)); CPL = CP.getTotalLength();
     var lost = E.inOut3(P(t, A.heat - .1, A.heat + .4)), pk = Math.min(1, 1 + .4 * jolt);
     DOTS.forEach(function(c, i){ var u = ((t * .45 + i / DOTS.length) % 1), p = CP.getPointAtLength(u * CPL); var drop = (i % 3 === 0) ? lost : 0;
       c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('opacity', ((Math.sin(u * Math.PI) * .9) * (1 - drop) * pk).toFixed(3)); c.setAttribute('fill', SET.rim); });
-    var hp = Math.sin(P(t, A.heat - .2, A.plug) * Math.PI) * .85 + .15 * lost * (1 - rise);
+    var hp = Math.sin(P(t, A.heat - .2, A.three - .2) * Math.PI) * .8;
     $('heat').style.opacity = cl(hp * gl).toFixed(3); $('cells').style.transform = 'skewX(' + (.9 * hp * Math.sin(t * 9)).toFixed(3) + 'deg)';
     ['h1', 'h2', 'h3'].forEach(function(id, i){ var e = $(id); var k = (t * .55 + i * .33) % 1, d = 70 + 50 * k; e.style.width = e.style.height = d.toFixed(1) + 'px';
-      e.style.left = (30 + i * 46 - d / 2 + 30 + 6 * Math.sin(t * 2 + i)).toFixed(1) + 'px'; e.style.top = (190 - 190 * k - d / 2 + 30).toFixed(1) + 'px'; e.style.opacity = Math.sin(k * Math.PI).toFixed(3); });
+      e.style.left = (30 + i * 46 - d / 2 + 30 + 6 * Math.sin(t * 2 + i)).toFixed(1) + 'px'; e.style.top = (190 - 190 * k - d / 2 + 30).toFixed(1) + 'px'; e.style.opacity = (.7 * Math.sin(k * Math.PI)).toFixed(3); });
+    // a light runs down the four cells, one after another, on "the cells inside"
+    Array.prototype.forEach.call($('cells').children, function(c, i){ var sh = Math.sin(P(t, A.cells + .05 + i * .3, A.cells + .55 + i * .3) * Math.PI); c.style.filter = sh > .01 ? 'brightness(' + (1 + .35 * sh).toFixed(3) + ')' : 'none'; });
     // ---- the meter: what reaches the phone. 100 % at frame 0; the top third peels off on "third" and floats up with the heat ----
     var mc = E.inOut3(P(t, A.third - .05, A.third + .5)), mf = mix(1, .65, mc), lift = E.out3(P(t, A.heat - .05, A.heat + .7));
     $('mfill').style.width = (mf * 436).toFixed(1) + 'px';

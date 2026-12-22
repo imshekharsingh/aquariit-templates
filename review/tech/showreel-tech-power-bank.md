@@ -51,26 +51,28 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 9.5 s the meter's last third greys as heat rises off the tipping bank), cleanliness 7/10 (t 0.5 s bank, phone and one meter card, one left edge), premium 7/10 (t 20.5 s the verdict card under the held set)
 
-LOCAL DRAFT: PASS d3f99baa voice ae057e67495e (showreel-tech-power-bank; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T22:05Z, 344 s)
-UI CLEAN: PASS (showreel-tech-power-bank; 2026-12-22T22:01Z)
-SCRIPT CLEAR: PASS (showreel-tech-power-bank; 2026-12-22T22:01Z)
-HERO IDLE: PASS (showreel-tech-power-bank; 2026-12-22T22:01Z)
-HERO ACTS: PASS (showreel-tech-power-bank; 2026-12-22T22:02Z)
+LOCAL DRAFT: PASS a33b6d7c voice ae057e67495e (showreel-tech-power-bank; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T22:23Z, 325 s)
+UI CLEAN: PASS (showreel-tech-power-bank; 2026-12-22T22:19Z)
+SCRIPT CLEAR: PASS (showreel-tech-power-bank; 2026-12-22T22:19Z)
+HERO IDLE: PASS (showreel-tech-power-bank; 2026-12-22T22:19Z)
+HERO ACTS: PASS (showreel-tech-power-bank; 2026-12-22T22:19Z)
+
+## Review round 1 (draft #1 a5b7fe96, 23 Dec 2026)
+Critic round 1 (independent critic), not ready (draft #1, 2026-12-23, 33/50): cable crossed the meter label and verdict card 14.4-14.9 s; phone flashed 0 % at 11.3/11.6 s; ending held ~2 s with little acting before the send line (send pill itself lands on "Send", checked at 18.8 s).
+Bar round 1 (craft thread), below vs tech-skydive-mac + Ref 49, acts Y: flat slab bank at 0-5 s, label skewed and late at 5-7 s, bank not dominant + empty lower band, hairline heat, label over the draining cells.
+Draft #2 d3f99baa fixes: bank 1.26x and finished (edge light, sheen, seam, power key, recessed LED strip, side USB-C), cable recomputed each frame from the bank's port to the phone's foot and kept above the meter, label switches on "counted" and slides level onto the panel under the cells, no tilt during the push, cream heat haze inside the cells, phone eases to 20 % between charges, bank + phone lift on "plug" and "all day", tick on each slot fill, hits 50 ms earlier. Full-size d4 noted (send).
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 240 px at 1080 wide, 7.4x the median word (33 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 4.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.21
-- LAB ticks: 0.18 high-band ticks a second against 2.37 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 240 px at 1080 wide, 7.4x the median word (34 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.21
+- LAB ticks: 0.18 high-band ticks a second against 2.28 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +45 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.8 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 223 deg, saturation 35 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 31 %))
+- OWNERCHECK N7 PASS: median move 0.42 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hit offset +45 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-## Review round 1 (draft #1 a5b7fe96, 23 Dec 2026)
-CRITIC r1 (independent critic): NOT READY (draft #1, 2026-12-23, 33/50): cable crossed the meter label and verdict card 14.4-14.9 s; phone flashed 0 % at 11.3/11.6 s; ending held ~2 s with little acting before the send line (send pill itself lands on "Send", checked at 18.8 s).
-BAR r1 (craft thread): BELOW vs tech-skydive-mac + Ref 49, acts Y: flat slab bank at 0-5 s, label skewed and late at 5-7 s, bank not dominant + empty lower band, hairline heat, label over the draining cells.
-Draft #2 d3f99baa fixes: bank 1.26x and finished (edge light, sheen, seam, power key, recessed LED strip, side USB-C), cable recomputed each frame from the bank's port to the phone's foot and kept above the meter, label switches on "counted" and slides level onto the panel under the cells, no tilt during the push, cream heat haze inside the cells, phone eases to 20 % between charges, bank + phone lift on "plug" and "all day", tick on each slot fill, hits 50 ms earlier. Full-size d4 noted (send).
+- OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+Critic round 2 (independent critic, draft #2 d3f99baa), not ready at 35/50: round-1 fixes landed; asked for a hero act on the send line, clean empty cells after the heat, a shimmer on the 5.6-7.5 s hold, a brighter case at 0-4.6 s. Bar round 2 (craft thread): holds, all six Y incl. acts (lines on claude/bar-review-power-bank).
+Draft #3 a33b6d7c (local, LOCAL DRAFT PASS): all four critic asks in (lime LED pulses x3 + bank lift + phone nudge on "Send this", haze fades before "three", staggered light down the cells, stronger edge light and sheen); full-size d5 noted. Critic re-check of this exact file goes with the Thu 24 Dec finish draft.
