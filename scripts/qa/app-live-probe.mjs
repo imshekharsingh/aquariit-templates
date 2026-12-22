@@ -28,6 +28,13 @@ try { const tr = await page.evaluate(async () => { const r = await fetch('/api/t
   console.log('TRIAL API:', 'HTTP ' + tr.s, '| today=' + (tr.j && tr.j.today), '| reel=' + (q ? q.reel : '(none)'), '| rows=' + (tr.j && tr.j.rows ? tr.j.rows.length : '?'), '| dbError=' + ((tr.j && tr.j.dbError) || '-'), tr.j && tr.j.error ? '| error=' + tr.j.error : '');
   console.log('TRIAL ON TODAY:', await page.evaluate(() => [...document.querySelectorAll('#tonight .rc')].map((c) => ((c.querySelector('.chtag') || {}).textContent || '?') + ' / ' + ((c.querySelector('.tmark') || {}).textContent || '-')).join(' | ')));
   console.log('TRIAL SECTION:', await txt('#trial')); } catch (e) { console.log('TRIAL PROBE ERROR', e.message); }
+// 23 Dec 2026 (client 22 Dec: two winner reposts a week beside the daily trial): the plan's reposts and every Repost row the app draws (Today + coming days)
+try { const rp = await page.evaluate(async () => { const j = await (await fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' })).json();
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const rows = [...document.querySelectorAll('.rc')].filter((c) => /^Repost/.test(((c.querySelector('.rct') || {}).textContent || ''))).map((c) => [(c.querySelector('.rct') || {}).textContent, (c.querySelector('.rch') || {}).textContent, (c.querySelector('.tmark') || {}).textContent, c.closest('#tonight') ? 'in Today list' : 'in coming days'].join(' / '));
+    return { plan: (j.reposts || []).map((q) => q.day + ' ' + q.at + ' ' + q.reel).join(' | '), rows: rows.join(' | ') || '(none)' }; });
+  console.log('REPOSTS PLAN:', rp.plan || '(none)'); console.log('REPOSTS ROWS:', rp.rows);
+  const el = await page.$('.rc.rc-trial'); if (el) await page.screenshot({ path: 'probe/repost-rows.png', fullPage: true }); } catch (e) { console.log('REPOST PROBE ERROR', e.message); }
 // 22 Dec 2026 (client: "I have done nothing yet" but the trial showed Posted): where a Posted mark for today's reels comes from
 try { const why = await page.evaluate(async () => { const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); return r.ok ? r.json() : { error: r.status }; };
     const [up, tr, jr] = await Promise.all([g('/api/uploaded'), g('/api/trial'), g('/api/journey')]); const today = tr.today || jr.today;

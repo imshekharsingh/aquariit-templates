@@ -4745,3 +4745,4 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - App (SW v73): Today + Web block show the repost as its own "Web trial" row at its time, title "Repost · ...", marker "Repost · Instagram: Trial ON · Auto-share OFF", Ready to post + Post it when its video is in the store; the reel page carries its fresh first line and "I posted the trial" (day <day>-r); Trial reel section lists reposts under Lined up.
 - scripts/ig-collect.mjs: the repost post is kept out of the main-reel match, marked on <day>-r, POSTED/NOT POSTED repost lines.
 - Tests: app-trial-new-test (two trial rows on one day), trial-test (<day>-r row, reposts in GET).
+- 23 Dec ~05:00 IST: App probe prints REPOSTS PLAN / REPOSTS ROWS (every Repost row the app draws, Today list or coming days) and saves probe/repost-rows.png.
