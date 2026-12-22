@@ -11,7 +11,7 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop can do it. Its Copilot Plus chip works right on the laptop, translating captions in real time. Pay for that chip only if you'll use those features.",
+    "text": "You paid extra for AI, then used a chatbot online. That chat runs in the cloud, so any laptop does it. Its Copilot Plus chip works on the laptop, translating captions in real time. Pay for that chip only if you'll use those features.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
