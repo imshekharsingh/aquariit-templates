@@ -26,32 +26,32 @@ TIMING: Voice check sample run 50981617014 (v1 lines, speed 0.9: 2.62 / 2.18 / 4
 - no hand or figure drawn (client 16 Dec 21:48 IST).
 - frame 0 finished and mid-fault (the small far car in the glass, blinker flashing); hook "You checked the mirror, got honked." from 0.0 s.
 - the mirror acts on every line (rock, pan + jump + shake, tilt + traced curve + squeeze, flex + true-size outline, step aside + the car travels to the shoulder view).
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.04 / 0.0 %, H3 0.4 %, H4 0.79, H5 0.012, H6 0.11; H7 WARN 0.005 at 140 deg / 0.012 at 231 deg (C 0.010+ each, 120+ deg apart; report only); 44 samples: H3 drained: colour (C 0.06+) on 0.4% of the fram (+21 more)
 
-LOCAL DRAFT: FAIL 1d17dc0b PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.04 / 0.0 %, H3 0.4 %, H4 0.79, H5 0.012, H6 0.11; H7 WARN 0.005 at 140 deg / 0.012 at 231 deg (C 0.010+ each, 120+ deg apart; report only); 44 samples: H3 drained: colour (C 0.06+) on 0.4% of the fram (+21 more)
-UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:22Z)
-SCRIPT CLEAR: FAIL TOPIC; SCREEN
-HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:23Z)
-HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:23Z)
+LOCAL DRAFT: FAIL e9754069 PREFLIGHT OQA-HARMONY - (H1 100 %, H2 p99 0.19 / 0.1 %, H3 2.0 %, H4 0.79, H5 0.012, H6 0.01; H7 WARN 0.004 at 137 deg / 0.012 at 232 deg (C 0.010+ each, 120+ deg apart; report only); 45 samples: H6 hero not separated: L gap 0.01 (at least 0.15 (+10 more)
+UI CLEAN: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
+SCRIPT CLEAR: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
+HERO IDLE: PASS (showreel-c3-mirror-closer; 2026-12-22T11:29Z)
+HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T11:30Z)
 
 ## REVIEW (builder, 22 Dec)
 1. Topic: PASS: a thing the viewer did on a real road (checked the mirror, moved over, got honked); the small far car in the glass in frame 0
-2. Frame 0: PASS: frame 0 finished: the mirror big in frame, a small far car in its glass, the blinker lit, the hook from 0.0 s
-3. Safe zone: PASS: no text below y 787 or past x 500 (css); title band y 130-184, captions y 740, send pill y 212
-4. No overlap: PASS: the etched line on the glass is declared (FMVSS 111 puts it on the glass); the end mark sits on the real car on purpose; nothing else touches at rest
+2. Frame 0: PASS: AUTO SUBJECT FILL: 80% at frame 0; frame 0 finished: the mirror big in frame, a small far car in its glass, the blinker lit, the hook from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; no text below y 787 or past x 500 (css); title band y 130-184, captions y 740, send pill y 212
+4. No overlap: PASS: AUTO OVERLAP: none; the etched line on the glass is declared (FMVSS 111 puts it on the glass); the end mark sits on the real car on purpose; nothing else touches at rest
 5. Motion: PASS: roadside, posts and hills slide past at constant speed, lane dashes run away in the glass, the mirror rocks on its arm, the view slides, the car jumps to true size, the mirror shakes, tilts, the curve is traced, the road squeezes, lanes slide in, the outline lands, the mirror steps aside and the car travels to the shoulder view
 6. Subtitles: PASS: kit word captions for lines 2-4 (<= 4 words, keys honked / curved / closer); line 1 is the hook, line 5 the send pill
-7. Voice: PASS: 5 timed sentences, 52 words at speed 0.85 on the real voice (re-timed by the local draft)
+7. Voice: PASS: AUTO PREFLIGHT voice: fits on the real voice; 5 timed sentences, 52 words at speed 0.85 on the real voice (re-timed by the local draft)
 8. Sound: PASS: one cue per event (rustle, swish on "over", two-tone hit on "honked", swish on the tilt, whoosh on "shrinks", swish on "more", ticks on "closer" and the outline, swish on the step aside, whoosh on the travel), score tense -> lift on "shrinks" -> resolve on the send line
-9. Payoff: PASS: the etched line turns teal on "objects ... closer", the true-size outline lands after "farther", the car travels into the shoulder view on "shoulder"
+9. Payoff: PASS: the etched line turns teal on "objects" and "closer", the true-size outline lands after "farther", the car travels into the shoulder view on "shoulder"
 10. Facts: PASS: 49 CFR 571.111 (FMVSS 111) S5.2.1, S5.3, S5.4.2, S5.4.3, read 22 Dec 2026 (law.cornell.edu)
 11. Post data: PASS: captions.json showreel-c3-mirror-closer, channel c3, postOn 2026-12-23 20:00, hidden until the finish render passes
 12. Review file: PASS: this file, reel card at the top
-14. Cuts: PASS: no cuts or fades; one mirror changed in place, one step aside at the end
-15. Dead runs: PASS: the roadside and the glass road move every frame
-16. Continuity: PASS: one world, still camera; the mirror stays in its spot until the one step aside
-17. Strobes: PASS: the blinker flashes at 1 Hz only while you move over (0-6 s), no other blinking
-18. Element sound: PASS: every moving element has a cue or is ambient (roadside, dashes)
+14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one mirror changed in place, one step aside at the end
+15. Dead runs: PASS: AUTO FLOW: dead runs none; the roadside and the glass road move every frame
+16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.3, 0 declared transitions); one world, still camera; the mirror stays in its spot until the one step aside
+17. Strobes: PASS: AUTO FLOW: strobes 0; the blinker flashes at 1 Hz only while you move over (0-6 s), no other blinking
+18. Element sound: PASS: AUTO ELEMENT SOUND: 194 of 194 animated elements have a cue (100%): ok; every moving element has a cue or is ambient (roadside, dashes)
 19. Journey: PASS: engine design, one mirror changed in place
 20. Depth: PASS: sky, hills, trees and posts, the door, the mirror with its contact shadow, the road in perspective inside the glass
 PREMIUM: animation 8/10 (t 5.4 the true-size jump on "honked"), cleanliness 7/10 (t 0.5 the mirror on the door), premium 7/10 (t 19.5 keep frame) (builder)
+PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.19 / 0.1 %, H3 2.0 %, H4 0.79, H5 0.012, H6 0.01; H7 WARN 0.004 at 137 deg / 0.012 at 232 deg (C 0.010+ each, 120+ deg apart; report only); 45 samples: H6 hero not separated: L gap 0.01 (at least 0.15 (+10 more)

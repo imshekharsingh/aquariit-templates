@@ -16,11 +16,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 .a{position:absolute}
 #cam{position:absolute;inset:0;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px}
-#mir{left:70px;top:352px;width:400px;height:290px;z-index:4;scale:1.12}
+#mir{left:70px;top:352px;width:400px;height:290px;z-index:4;scale:1.06}
 #mirIn{left:0;top:0;width:400px;height:290px}
 #mirS{left:0;top:0;width:400px;height:290px;overflow:visible}
 #et{left:0;top:222px;width:400px;text-align:center;z-index:3;pointer-events:none}
-#et span{display:block;font:500 18px/22px 'Inter Tight';letter-spacing:.1px}
+#et span{display:inline-block;font:500 18px/22px 'Inter Tight';letter-spacing:.1px;padding:0 8px;border-radius:8px;margin:1px 0}
 #arcW{left:-30px;top:-30px;width:460px;height:350px;z-index:5;pointer-events:none}
 #panel{left:262px;top:372px;width:262px;height:300px;z-index:5;border-radius:34px;overflow:hidden;opacity:0}
 #panS{left:0;top:0;width:262px;height:300px}
@@ -28,8 +28,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 #mkReal{z-index:6}
 .mk{position:absolute;pointer-events:none}
 #title{left:0;top:130px;width:540px;text-align:center;z-index:10}
-#titleC{display:inline-block;position:relative;padding:8px 22px 10px;border-radius:22px;font-family:'Inter Tight';white-space:nowrap}
-#hk{font:700 27px/36px 'Inter Tight';letter-spacing:-.2px}#hk em{font-style:normal}
+#titleC{display:inline-block;position:relative;padding:8px 18px 10px;border-radius:22px;font-family:'Inter Tight';white-space:nowrap}
+#hk{font:700 24px/34px 'Inter Tight';letter-spacing:-.2px}#hk em{font-style:normal}
 #tt{position:absolute;left:0;right:0;top:0;bottom:0;font:700 27px/54px 'Inter Tight';letter-spacing:-.2px;text-align:center;opacity:0}
 #src{left:0;top:200px;width:540px;text-align:center;z-index:10;opacity:0}#src span{display:inline-block;font:600 18px/24px 'Inter Tight';padding:3px 12px;border-radius:12px}
 #send{left:0;top:212px;width:540px;text-align:center;z-index:10}#send span{display:inline-block;font:600 20px/26px 'Inter Tight';padding:6px 16px;border-radius:18px;white-space:nowrap}
@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
  <svg id="world" class="a" viewBox="0 0 540 960" data-px="off" data-pc="ground"></svg>
  <div id="mir" class="a" data-hero="1" data-px="off" data-form="off"><div id="mirIn" class="a" data-px="off">
   <svg id="mirS" class="a" viewBox="0 0 400 290" data-px="off" data-form="off"></svg>
-  <div id="et" class="a" data-px="off"><span id="et1">Objects in mirror are</span><span id="et2">closer than they appear</span></div>
+  <div id="et" class="a" data-px="off"><span id="et1">Objects in mirror are</span><br><span id="et2">closer than they appear</span></div>
  </div></div>
  <div id="arcW" class="a" data-px="off"><svg width="460" height="350" viewBox="0 0 460 350" style="position:absolute;left:0;top:0;overflow:visible"><path id="arcP" fill="none" stroke-width="4" stroke-linecap="round"/></svg></div>
  <div id="panel" class="a" data-px="off" data-form="off"><svg id="panS" class="a" viewBox="0 0 262 300" data-px="off"></svg></div>
@@ -3512,7 +3512,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var SET = (window.__LOOK && window.__LOOK.set && typeof window.__LOOK.set === 'object') ? window.__LOOK.set : HOUSE;
   var G0 = SET.ground[0], G1 = SET.ground[1], G2 = SET.ground[2], LIFT = SET.lift, HERO = SET.hero[0], HERO2 = SET.hero[1], ACC = SET.accent,
     TXT = SET.text, SOFT = SET.soft, WHITE = SET.surface[0], WHITE2 = SET.surface[1], SH = SET.shadow;
-  var GRAPH = '#2b3134', INK2 = mix(TXT, SOFT, .28), ROAD0 = mix(G2, SOFT, .3), ROAD1 = mix(G2, SOFT, .5);
+  var GRAPH = '#2b3134', INK2 = mix(TXT, SOFT, .28), ROAD0 = mix(GRAPH, SOFT, .45), ROAD1 = GRAPH;
   var V, T = {}, built = false, DRAWN = null;
   var M0 = .3, M1 = .22, GW = 368, GH = 250, GX = 16, GY = 16, KX = 190, KY = 132, VY0 = 96;   // glass box inside the housing; projection constants
   function S(id, css){ var e = typeof id === 'string' ? $(id) : id; if (e) for (var k in css) e.style[k] = css[k]; }
@@ -3524,7 +3524,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     S('titleC', { background: rgba(WHITE, .96), color: TXT, boxShadow: '0 10px 26px ' + rgba(SH, .22) }); S('hg', { color: HERO });
     S('srcS', { background: WHITE, color: SOFT, boxShadow: '0 4px 10px ' + rgba(SH, .16) });
     S('sendS', { background: rgba(WHITE, .96), color: TXT, boxShadow: '0 8px 20px ' + rgba(SH, .2) });
-    S('et1', { color: rgba(TXT, .72) }); S('et2', { color: rgba(TXT, .72) });
+    S('et1', { color: rgba(WHITE, .86) }); S('et2', { color: rgba(WHITE, .86) });
     S('panel', { background: G1, boxShadow: '0 0 0 7px ' + GRAPH + ',0 18px 36px ' + rgba(SH, .3) });
     $('arcP').setAttribute('stroke', ACC);
   }
@@ -3563,7 +3563,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     '<linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ROAD0 + '"/><stop offset="1" stop-color="' + ROAD1 + '"/></linearGradient>' +
     '<linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mix(GRAPH, SOFT, .45) + '"/><stop offset=".25" stop-color="' + GRAPH + '"/><stop offset="1" stop-color="' + TXT + '"/></linearGradient>' +
     '<linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity=".0"/><stop offset=".5" stop-color="' + WHITE + '" stop-opacity=".28"/><stop offset="1" stop-color="' + WHITE + '" stop-opacity="0"/></linearGradient>' +
-    '<linearGradient id="gEt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity="0"/><stop offset=".45" stop-color="' + WHITE + '" stop-opacity=".42"/><stop offset="1" stop-color="' + WHITE + '" stop-opacity=".5"/></linearGradient><filter id="gBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'; };
+    '<linearGradient id="gEt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + WHITE + '" stop-opacity="0"/><stop offset=".45" stop-color="' + TXT + '" stop-opacity=".25"/><stop offset="1" stop-color="' + TXT + '" stop-opacity=".4"/></linearGradient><filter id="gBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'; };
   // the road behind, as the glass shows it: (w, h) box, m magnification, p lane offset (you moving over), cars [{ X, z, fl }], drawn at (ox, oy)
   function roadView(w, h, m, p, t, cars, vx){
     var VX = vx, VY = VY0 * h / GH, P = function(X, z){ return [VX + (X - p) * KX * m / z, VY + KY * m / z]; }, r = '';
@@ -3606,8 +3606,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var PF2 = PP.fault($('mirIn'), T.honk, { color: HERO, label: 'Honk!', until: T.honk + 1.1 });
     // K13 in-place fix: the etched line turns teal and firm word by word; the teacher mark on the real car at the end
     if (typeof PR !== 'undefined') {
-      PR.restyle($('et1'), T.objects - .05, { to: { color: ACC, weight: 600 }, d: .35 });
-      PR.restyle($('et2'), T.closer - .05, { to: { color: ACC, weight: 700 }, d: .35 });
+      PR.restyle($('et1'), T.objects - .05, { to: { color: WHITE, bg: ACC, weight: 600 }, d: .35 });
+      PR.restyle($('et2'), T.closer - .05, { to: { color: WHITE, bg: ACC, weight: 700 }, d: .35 });
       T.mk1 = T.trav1 + .3;
       S('mkReal', { left: '320px', top: '500px', width: '170px', height: '110px' });
       PR.mark($('mkReal'), T.mk1, { label: 'real distance', side: 'top', gap: 70, color: ACC, root: $('cam') });

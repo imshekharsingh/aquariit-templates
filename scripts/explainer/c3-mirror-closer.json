@@ -37,16 +37,16 @@
  "qa": {
   "focus": {
    "demo": [
-    70,
-    352,
-    470,
-    642
+    58,
+    343,
+    482,
+    651
    ],
    "subject": [
-    70,
-    352,
-    470,
-    642
+    58,
+    343,
+    482,
+    651
    ],
    "from": 0.0,
    "to": 1.5
@@ -107,6 +107,12 @@
     22.05,
     "declared: the etched line sits on the mirror glass on purpose (FMVSS 111 S5.4.2 marks it at the glass's lower edge), over the reflected road and the car in it"
    ]
+  ],
+  "subject": [
+   58,
+   343,
+   482,
+   651
   ]
  },
  "caption": "Checked your side mirror, moved over, got honked? 🚗 That mirror is curved, so cars look smaller and farther than they are.\n\nThe passenger-side mirror on many cars is convex: it shows more road by shrinking everything in it, and smaller looks farther away. That's why the glass carries the line \"Objects in mirror are closer than they appear\". The driver's side mirror must be flat (true size). Before you change lanes, glance over your shoulder.\n\nSource: US Federal Motor Vehicle Safety Standard 111, 49 CFR 571.111 (S5.2.1, S5.4.2, S5.4.3). The cars are drawn examples.\n\nSend this to a new driver. Ever been honked at changing lanes? One word: yes or no 👇",
