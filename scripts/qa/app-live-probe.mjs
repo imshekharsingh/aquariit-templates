@@ -40,6 +40,12 @@ try { const rows = await page.evaluate(async () => { const sr = await (await fet
     return [...document.querySelectorAll('#tonight .rc')].map((c) => { const n = c.dataset.reel, x = (sr.showreels || []).find((y) => y.name === n) || {};
       return (c.querySelector('.rct') || {}).textContent + ' | ' + (c.querySelector('.rch') || {}).textContent + ' | ' + n + ' | video ' + (x.video || '-') + ' | uploaded ' + (x.uploaded || '-'); }); });
   rows.forEach((r, i) => console.log(`TODAY ROW ${i + 1}: ${r}`)); } catch (e) { console.log('TODAY ROWS ERROR', e.message); }
+// 22 Dec 2026: the coming-days folds too (each channel fold, each reel row with its day line and video)
+try { const rows = await page.evaluate(async () => { const sr = await (await fetch('/api/showreels', { credentials: 'same-origin', cache: 'no-store' })).json();
+    return [...document.querySelectorAll('#wf-blocks .tch')].flatMap((f) => { const lab = ((f.querySelector('.tchs') || {}).textContent || '').trim();
+      return [...f.querySelectorAll('.rc')].map((c) => { const n = c.dataset.reel, x = (sr.showreels || []).find((y) => y.name === n) || {};
+        return lab + ' | ' + ((c.querySelector('.rct') || {}).textContent || '').slice(0, 60) + ' | ' + ((c.querySelector('.rch') || {}).textContent || '') + ' | ' + n + ' | video ' + (x.video || '-') + ' | uploaded ' + (x.uploaded || '-'); }); }); });
+  rows.forEach((r, i) => console.log(`COMING ROW ${i + 1}: ${r}`)); if (!rows.length) console.log('COMING ROW: none'); } catch (e) { console.log('COMING ROWS ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));

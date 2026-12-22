@@ -48,6 +48,7 @@ HERO ACTS: PASS (showreel-c3-mirror-closer; 2026-12-22T12:06Z)
 10. Facts: PASS: 49 CFR 571.111 (FMVSS 111) S5.2.1, S5.3, S5.4.2, S5.4.3, read 22 Dec 2026 (law.cornell.edu)
 11. Post data: PASS: captions.json showreel-c3-mirror-closer, channel c3, postOn 2026-12-23 20:00, hidden until the finish render passes
 12. Review file: PASS: this file, reel card at the top
+13. After the render: PASS: finish render #1 (run 51057490123, 22.9 s, 1080x1920, parts=3, finish=yes, local draft PASS c6312358, cloud draft run 51053790832, BAR: HOLDS acts Y): SOUND GATE ok -13.9 LUFS, true peak -2.7 dBTP; OQA PACE PASS 55 words 2.61 w/s (pauses 0.68-1.28); HARMONY, FILL pass; OUTPUT QA: PASS; LAB still share 0.00, longest still 1.2 s.
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts or fades; one mirror changed in place, one step aside at the end
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the roadside and the glass road move every frame
 16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.3, 0 declared transitions); one world, still camera; the mirror stays in its spot until the one step aside
