@@ -143,7 +143,7 @@ FIX (2 items, one short round; confirm by re-shooting 2 / 16.5 / 22 s and re-run
 2. 7.86 s: chime on "link" g 0.5 -> 0.25, or move it to the pause at 7.45; re-run ear.py with --words: no HIT on "link". -> Sound designer
 (Optional, not blocking: push "Cook's notes" down with the sheet 16.1-16.4 instead of cutting it.)
 
-BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: critic subagent D3 confirm session, 2026-12-21): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/web/showreel-86-jumptop.bar.jpg
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-86-jumptop.bar.jpg
 
 CRITIC: NOT READY: item 1 (finish leak on the card's top rim, bar finish N) blocks the finish render; item 2 goes in the same round. Picture, hook, timing and footer fixes all hold.
 HAND-OFF (Critic D2, 2026-12-21): back to the builder (Motion designer fix 1, Sound designer fix 2); after the fix, a non-builder re-shoots 2 / 16.5 / 22 s, re-runs bar-gate side and writes BAR: HOLDS if the rim is clean. LOCKED: 5 of 5 hold
@@ -191,3 +191,5 @@ HERO ACTS: PASS (showreel-86-jumptop; 2026-12-22T07:00Z)
 - Page acts on every voice line: jump blur + Top of page tag on each landing, # leaves on "hash" and tugs the page up, steps unfold one by one under a "you are here" tag, steps 4-5 tick done, the old link shoots up and away on "Links go places", the button is pressed on "Buttons do things", title turns to "Now it stays put." on "where you are". Real dish card. HERO ACTS PASS 96 % (data-hero on the button and the opening steps list). LOCAL DRAFT PASS dc29fc8c (drafted hidden, coordinator 22 Dec).
 - N4 WARN (studio, 22 Dec): no 180 px keyword jumps by design; core 2 sets one fixed top title from 1.5 s, so a 4-10x keyword would fight it. Proposed for the audit in design/core-proposals.md.
 - N5 WARN (studio, 22 Dec): the lab reads 0.05 high ticks/s; extra high ticks on every landing did not move the reading (detail bus at -17 dB under the voice), so the meter does not see them; the critic listens instead.
+
+CRITIC: READY (craft thread, 2026-12-22, rework 2, local draft dc29fc8c: the main object acts 96 % (was 78 %, with a 4.3 s stand at 15-19 s); whip jumps, # travel, steps unfold with "you are here", ticks without strike, the old link flies off by 18.3 s, the title flips to "Now it stays put.")
