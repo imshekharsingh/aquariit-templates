@@ -7559,5 +7559,56 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-tech-power-bank": {
+  "channel": "tech",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is a 20,000 mAh power bank worth it? Only if you're away from a plug all day. 🔋\n\nThe 20,000 on the box is counted at the cells inside, at about 3.7 V. Stepping that up for your phone and charging it loses energy as heat, so in real use you get about 60-70% of it: around 3-4 full charges for most phones, 2-3 for the biggest ones. Not five.\n\nWorth it if: you're away from a plug all day, or charge two phones.\nSkip it if: you need one top-up a day. A 10,000 mAh bank is lighter (a 20,000 mAh one weighs about 350-530 g).\n\nFlying? Power banks go in your cabin bag, never in checked luggage. A 20,000 mAh bank is about 74 Wh, under the usual 100 Wh limit.\n\nSources: Anker Support (rated capacity) and Anker's power bank guide; FAA PackSafe, read 23 Dec 2026. The power bank and phone in the video are our own drawings.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
+  "about": "Why a 20,000 mAh power bank gives about three phone charges, not five: the number is counted at its 3.7 V cells, and about a third is lost as heat on the way to the phone (Anker: 60-70% delivered).",
+  "concept": "our own power bank charging our own phone that expects five full charges; the shell turns to glass and the box number moves onto the cells; a third of the charge peels off as heat; three slots fill, two go quiet; keep frame: verdict card + send line.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "20,000 mAh on the box.",
+    "Five phone charges?"
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#powerbank",
+   "#batterylife",
+   "#techtips",
+   "#gadgets",
+   "#smartphone"
+  ],
+  "keywords": [
+   "is a 20000mah power bank worth it",
+   "how many charges 20000mah power bank",
+   "power bank rated capacity",
+   "why power bank gives less mah",
+   "power bank on a plane",
+   "20000 vs 10000 mah power bank"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "charging",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict card recipe (design study 22 Dec)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "number",
+   "look": "dark",
+   "hero": "a power bank whose shell turns to glass and whose charge loses a third as heat",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
