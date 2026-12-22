@@ -115,15 +115,15 @@
       "Thu",
       "Sun"
     ],
-    "at": "23:00",
-    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 23:00 IST keeps 3 h from the 20:00 posts; our two best reposts went out late (number-wiggle 23:59 IST, 6,012; dark-flash 22:33 IST) and it is US daytime.",
+    "at": "14:00",
+    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts.",
     "pick": "Best web reels by reach not trialled in repeatAfterDays (node scripts/trial-pick.mjs --list): 10k+ kept masters first, then 2,000+ reach. Each with a fresh first line. The morning audit adds next week's two by Sunday.",
     "app": "Each repost is its own row on its day (D1 key <day>-r), marked Repost · Trial ON · Auto-share OFF, at 'at'. The client posts it himself; nothing posts by itself."
   },
   "reposts": [
     {
       "day": "2026-12-24",
-      "at": "23:00",
+      "at": "14:00",
       "reel": "showreel-35-list",
       "kind": "winner",
       "first_line": "You delete one message and the whole list jumps under your thumb. Why? 🗑️",
@@ -131,7 +131,7 @@
     },
     {
       "day": "2026-12-27",
-      "at": "23:00",
+      "at": "14:00",
       "reel": "showreel-26-longname",
       "kind": "winner",
       "first_line": "One long name, and the button gets shoved right out of the card. Why? 💳",
