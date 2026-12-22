@@ -7559,5 +7559,50 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-92-kbcover": {
+  "channel": "web",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: TBD\nSeen this? yes or no 👇",
+  "aiLabel": false,
+  "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
+  "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~20 s: one checkout page; you type, the keyboard covers Continue; you close it to tap; it comes back; the page edge tries to rise and is pulled back; the viewport tag card drops in, 'resizes-content' flies to the page edge; the page shrinks in place and the button rides above the keyboard; formula 'Let the keyboard resize the page.' + send pill.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Keyboard covers",
+    "your button?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontend",
+   "#webdesign",
+   "#android"
+  ],
+  "keywords": [
+   "keyboard covers button",
+   "keyboard hides input on android",
+   "interactive-widget",
+   "resizes-content",
+   "viewport meta tag",
+   "position fixed keyboard",
+   "web design"
+  ],
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone checkout page whose Continue button hides under the keyboard until the page is told to shrink for it",
+   "hookType": "question",
+   "lengthS": 20.0,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
