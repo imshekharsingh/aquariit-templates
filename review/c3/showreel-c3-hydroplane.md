@@ -30,8 +30,8 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 629b128c voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T07:56Z, 259 s)
-UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-22T07:54Z)
+LOCAL DRAFT: PASS a44d2626 voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T08:01Z, 246 s)
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-22T07:58Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -57,17 +57,17 @@ UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-22T07:54Z)
 PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)
 
 ## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 62 px at 1080 wide, 1.3x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 76 px at 1080 wide, 2.1x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
-- LAB ticks: 0.15 high-band ticks a second against 4.72 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB ticks: 0.15 high-band ticks a second against 4.77 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +24 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -12.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 202 deg, saturation 17 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +24 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-22T07:54Z)
-HERO IDLE: PASS (showreel-c3-hydroplane; 2026-12-22T07:54Z)
-HERO ACTS: PASS (showreel-c3-hydroplane; 2026-12-22T07:54Z)
+SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-22T07:58Z)
+HERO IDLE: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
+HERO ACTS: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
