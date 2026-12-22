@@ -151,7 +151,7 @@ if (chromium) {
   ok('no "+ New reel" button (client, 17 Dec: not used)', await q('#wf-blocks [data-new], .wfnew') === 0);
   ok('Today: one compact card per reel (19 Dec 2026), the Post date lives on the reel page', await q('#wf-blocks .rc[data-reel]') === 5 && await q('#wf-blocks [data-pd]') === 0);
   ok('the override shows on the card (tap-pay at 16:30, not 14:00)', (await page.textContent('#wf-blocks .rc[data-reel="showreel-tech-tap-pay"]')).includes('16:30'));
-  ok('requested reels show as "Requested · date · starting|started"', /Requested · .* · starting/.test(await page.textContent('[data-req="7"]')) && /started/.test(await page.textContent('[data-req="8"]')));
+  ok('requested reels not built yet are not shown on Today (release check, client 20 Dec 2026: nothing still being made shows)', await q('[data-req]') === 0);
   ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   ok('Today: one fold per channel, Web, Tech, Turns Out (client, 19 Dec: "make each channel section collapsible")', (await page.evaluate(() => [...document.querySelectorAll('#wf-blocks > details.tch')].map((d) => d.dataset.ch).join(','))) === 'web,tech,c3');
   ok('every reel is its own fold; only folds that need the client start open', await page.evaluate(() => [...document.querySelectorAll('#wf-blocks details.rc')].every((d) => d.open === !!d.dataset.need)));
