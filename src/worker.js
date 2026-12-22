@@ -1151,8 +1151,11 @@ async function postWatch(env, now = Date.now()) {
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
   const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n))
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
-  if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
-    items.push({ name: 'trial:' + tq.reel, trial: tq, ch: TRIAL_PLAN.channel || 'web', key: capKey(tq.first_line), due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') }); }
+  if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
+    // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
+    // so a deleted post is noticed and a new post of it takes its place
+    const verify = tr && tr.state === 'posted' && tr.media_id ? String(tr.media_id) : '';
+    items.push({ name: 'trial:' + tq.reel, trial: tq, verify, ch: TRIAL_PLAN.channel || 'web', key: capKey(tq.first_line), due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') && !verify }); }
   await db.prepare('CREATE TABLE IF NOT EXISTS post_watch (day TEXT PRIMARY KEY, last TEXT NOT NULL, n INTEGER NOT NULL)').run();
   const row = await db.prepare('SELECT last, n FROM post_watch WHERE day = ?1').bind(day).first();
   const d = postWatchDue(now, items, row ? Date.parse(row.last) : 0, row ? row.n : 0);
@@ -1174,6 +1177,18 @@ async function postWatch(env, now = Date.now()) {
     for (const x of open.filter((q) => q.ch === ch).sort((a, b) => (b.trial ? 1 : 0) - (a.trial ? 1 : 0))) {   // the trial first: its post is never a main reel's
       if (!x.key || x.key.length < 12) continue;
       const p = posts.find((m) => !taken.has(m.id) && (x.trial ? capKey(m.caption).startsWith(x.key) : (capKey(m.caption) === x.key || capKey(m.caption).startsWith(x.key) || x.key.startsWith(capKey(m.caption)) && capKey(m.caption).length >= 12)));
+      if (x.verify) {   // the trial was marked posted: same post still there = nothing to do; a newer post of it = relink; none = it was deleted
+        if (p && String(p.id) === x.verify) { taken.add(p.id); continue; }
+        if (!p && posts.some((m) => String(m.id) === x.verify)) continue;
+        if (!p) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Deleted on Instagram', error = 'The post was deleted on Instagram. Post it again when you are ready.', media_id = NULL, permalink = NULL WHERE day = ?1").bind(day).run();
+          if (x.trial.kind === 'experiment') await db.prepare('DELETE FROM reel_uploaded WHERE id = ?1').bind(x.trial.reel).run();
+          marked.push(`${x.name} deleted`); continue; }
+        taken.add(p.id);
+        const at2 = new Date(p.timestamp).toISOString(), link2 = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
+        await db.prepare("UPDATE ig_trial SET media_id = ?2, permalink = ?3, at = ?4, line = 'Posted by hand' WHERE day = ?1").bind(day, String(p.id), link2, at2).run();
+        if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(x.trial.reel, at2).run();
+        await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING').bind(String(p.id), x.trial.kind === 'experiment' ? x.trial.reel : null, link2, at2, String(p.caption || '').slice(0, 2000)).run().catch(() => {});
+        marked.push(`${x.name} relinked ${new Date(Date.parse(at2) + IST_MS).toISOString().slice(11, 16)}`); continue; }
       if (!p) continue;
       taken.add(p.id);
       const at = new Date(p.timestamp).toISOString(), link = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
