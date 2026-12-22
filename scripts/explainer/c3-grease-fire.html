@@ -3671,7 +3671,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('world').innerHTML = w;
     // ---- the hero: the pan on the hob, its fire, the glass, the lid, the knob
     var die = 1 - eio(seg(t, T.lid1, T.lid1 + .9));
-    var amt = function(i, x){ var under = lx + RX - 20; return landed >= 1 ? .55 * die : (lk > 0 ? Math.max(cl((x - under) / 50), .55 * cl((under - x) / 50)) : 1); };
+    var amt = function(i, x){ var under = lx + RX - 20; return (lk > 0 ? Math.max(cl((x - under) / 50), .55 * cl((under - x) / 50)) : 1) * (landed >= 1 ? die : 1); };
     var F = fire(t, amt, .25 * fbk + .15 * spring(seg(t, T.stop, T.stop + 1)));
     glow = F.level / 160 + .9 * fbk;
     var lick = (1 - seg(t, T.lid1, T.lid1 + .35)) * landed;   // the last flames lick out under the lid's edge
