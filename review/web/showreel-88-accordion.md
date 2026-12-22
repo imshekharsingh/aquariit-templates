@@ -7,11 +7,12 @@ IDEA: on a shop's help page every FAQ answer you open stays open and the page ke
 CLIENT'S WORDS: 22 Dec 11:08 IST "it seems mostly static now" -> the FAQ list acts on every line (HERO ACTS); posting plan 20 Dec: the studio decides, no Good asked.
 - New scene: scripts/explainer/88-accordion.html (page-card world and kit blocks from 86-jumptop, re-inlined 22 Dec).
 TRIED AND REJECTED: accent-color (less motion on the hero); enterkeyhint (too close to the posted keyboard / autofill reels).
-STEP: bar round 1 fixes in (card shrinks with the list, straight strike, no fault label, no ground ring): LOCAL DRAFT PASS 379bcd11 (voice 19955db5e57b), full-size local2 noted send; BAR review asked of the craft thread.
-NEXT: draft-local --write, full-size look, BAR review (craft thread), finish render, unhide for Wed 23 Dec 20:00 IST; posted-check ~20:30 Wed.
+STEP: DONE: finish render run 51051848923 PASS, unhidden for Wed 23 Dec 20:00 IST (trial).
+NEXT: posted-check ~20:35 IST Wed 23 (bash scripts/posted-check.sh), then read 24 h / 72 h reach + skip vs 83/85/87 to judge experiment 4.
 
 ## CLIENT
 CURRENT DRAFT: #1 run 51047959539 DRAFT: PASS 379bcd11 (finish draft next: Showreel finish=yes)
+FINAL: run 51051848923 finish render PASS, unhidden 22 Dec ~18:15 IST for Wed 23 Dec 20:00 IST (trial)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-22: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; trial experiment 4, client posts it as a Trial at 20:00 Wed 23
 
@@ -44,7 +45,7 @@ SCOUT: DONE 22 Dec
 10. Facts: PASS: MDN details + browser-compat-data (mdn/content, read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-88-accordion, channel web, postOn 2026-12-23 20:00, hidden true until the finish render; trial-plan queue 2026-12-23 experiment
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render, Output QA, full-size frames, unhide
+13. After the render: PASS: finish render run 51051848923 (finish=yes, parts=3, 22 Dec), Output QA PASS (issue #4357), SOUND GATE -14.0 LUFS / -3.0 dBTP, N14 stems PASS, R2 v/showreel-88-accordion.mp4 (14.2 MB), 24 full-size frames noted send (review/web/showreel-88-accordion.fullsize-run51051848923.json); unhidden for Wed 23 Dec 20:00 IST (trial)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the rows keep swapping through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.1, 0 declared transitions); one page card from 0 to the end; the code card takes the foot's slot
