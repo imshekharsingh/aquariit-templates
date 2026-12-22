@@ -30,8 +30,8 @@ TIMING: Voice check sample run 50736497962 (speed 0.85: lines 3.22 / 3.10 / 3.44
 - frame 0 finished and mid-fault; hook "Hit a puddle. Now you're sliding." from 0.0 s.
 - text measured as drawn stays 36 px+ at 1080; no text below y 787 or past x 500 (css 540 x 960).
 
-LOCAL DRAFT: PASS 639ef3ac voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-21T13:32Z, 151 s)
-UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
+LOCAL DRAFT: PASS a44d2626 voice 214fd9303ecc (showreel-c3-hydroplane; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T08:01Z, 246 s)
+UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-22T07:58Z)
 
 ## REVIEW
 1. Topic: PASS: a thing the viewer did on a real street (drove into standing water, reached for the brake); the car floating on the water sheet in frame 0
@@ -56,21 +56,23 @@ UI CLEAN: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
 20. Depth: PASS: sky, verges and posts, road in perspective, the car with its contact shadow, water and spray, rain on top
 PREMIUM: animation 8/10 (t 10.5 the slew on "skid"), cleanliness 7/10 (t 0.5 the car on the water), premium 7/10 (t 19.5 keep frame) (builder)
 
-## LAB lines (2026-12-21, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 64 px at 1080 wide, 1.8x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 0.6 s - inside the rule (1.5 s); references about 2.3 s; still share 0.06
-- LAB ticks: 0.15 high-band ticks a second against 6.53 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +29 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 76 px at 1080 wide, 2.1x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
+- LAB ticks: 0.15 high-band ticks a second against 4.77 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +24 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -12.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.5 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 150 deg, saturation 4 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +29 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-21T13:30Z)
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +24 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+SCRIPT CLEAR: PASS (showreel-c3-hydroplane; 2026-12-22T07:58Z)
+HERO IDLE: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
+HERO ACTS: PASS (showreel-c3-hydroplane; 2026-12-22T07:59Z)
 
-BAR: HOLDS vs c3-parking-signs, ref-49 (reviewer: independent critic round 8, 2026-12-21, voice v3): picture Y, hierarchy Y, finish Y, start Y, end Y; start 0.5 s hook "Hit a puddle. Now you're sliding." over the ink car on standing water, hero 10.5 s car slewing into the skid with lights lit, end 19.4 s "On water: ease off and don't brake." with the brakes-off mark; captions now read "water, not the road." and "hitting the brakes can"; sheet review/c3/showreel-c3-hydroplane.bar.jpg
-CRITIC: READY (independent critic round 8, 43/50, review/c3/showreel-c3-hydroplane.grade-8.md; voice v3)
-(builder note 21 Dec ~19:05 IST: the two reviewer lines above are restored unchanged from round 8 after a draft-local re-run removed them; between round 8 and this run only the config's topic field, qa.mute anchor word and the post caption text changed, the picture and voice pack 214fd9303ecc are identical)
-PREFLIGHT-ALL: PASS 639ef3ac (showreel-c3-hydroplane, 56 s)
+## BAR review, rework final candidate 7ebd7a6 (craft thread, 22 Dec 2026 ~13:35 IST)
+Client 22 Dec: reels "mostly static". Opened the voice-timed sheets v1/v2 (21 frames each), the fix stills (4.8, 6.6, 10.4, 10.8 s) and the skid-in-frame stills. Clearly livelier than the app version: slide fishtails, tyre close-up with the water wedge lifting the tread, brake lights + nose-dive, skid turns and slides with spray, slow recovery, wedge drains on "find the road". Fixed on my notes: squeezed-car skid (now an 11-degree turn, both tail lights in frame), teal slab wedge (now translucent water with a gap line), close-up crop.
+BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-22): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-hydroplane.bar.jpg
+CRITIC: READY (craft thread, 2026-12-22, final candidate 7ebd7a6, local draft a44d2626: the main object acts 97 % (was 46 %, the car standing still at 4.5-10.5 s under rain))
