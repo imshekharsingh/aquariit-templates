@@ -7655,5 +7655,68 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-c3-grease-fire": {
+  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. Don't move the pan.\n\nSource: US Fire Administration, cooking safety flyer. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "about": "Never put water on a burning pan of oil: water sinks under the hot oil, flashes into steam and throws the burning oil up. Slide a lid (or a baking sheet) over the pan and turn the burner off, and leave the lid on until it cools (US Fire Administration).",
+  "concept": "A pan of oil on fire on a hob, a glass of water already tipping over it; on 'never' the glass freezes with a drop in the air; the pan's front wall turns see-through: the drop sinks under the oil, flashes into steam and throws the burning oil up as a fireball, which rewinds; a glass lid slides on, the flames die under it, the knob turns from HIGH to OFF.",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "Pan on fire?",
+    "Never water."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#kitchensafety",
+   "#cookingtips",
+   "#firesafety",
+   "#christmasdinner",
+   "#turnsout"
+  ],
+  "keywords": [
+   "grease fire",
+   "never put water on a grease fire",
+   "oil fire",
+   "pan on fire",
+   "kitchen fire safety",
+   "how to put out a grease fire"
+  ],
+  "palette": "black",
+  "refs": [
+   "house look c3-mist-vermilion (picked 19 Dec)",
+   "Ref 49 in-place fix"
+  ],
+  "style": {
+   "hookType": "claim",
+   "lengthS": 21.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 1,
+   "look": "light",
+   "hero": "a pan of oil on fire on a hob",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "sources": [
+   {
+    "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer.pdf",
+    "note": "US Fire Administration (FEMA) cooking safety flyer: 'Never try to stop a grease or oil fire with water.' 'Slide the pan lid or a baking sheet on top of the pan.' 'Turn the burner off. Keep the lid on the pan until it is cool.' (read 23 Dec 2026)"
+   },
+   {
+    "url": "https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html",
+    "note": "USFA cooktop fire pictograph: 'If a small grease fire starts in a pan, slide the pan lid over the pan. Turn off the burner. Do not move the pan.' (read 23 Dec 2026)"
+   },
+   {
+    "url": "https://extension.illinois.edu/food-safety/kitchen-fires",
+    "note": "University of Illinois Extension, kitchen fires: do not pour water on a grease fire; water turns into superheated steam almost instantly next to hot oil (read 23 Dec 2026). Water sinks under oil because it is denser (about 1.0 vs 0.92 g/ml)."
+   }
+  ]
  }
 }
