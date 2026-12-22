@@ -46,7 +46,7 @@ References used (design/references.md): RS-49-1
 10. Facts: PASS: Apple Support "Use 5G with your iPhone" (support.apple.com/108383, read 21 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-5g-auto, channel tech, postOn 2026-12-22 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render #1 (run 50769890680, 16.9 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT + PREFLIGHT-ALL PASS 7e863c87, BAR: HOLDS on d3, CRITIC: READY 38/50, studio call under the posting plan, no Good asked): SOUND GATE ok -14.0 LUFS, true peak -2.8 dBTP; OQA LOUD PASS; OUTPUT QA: PASS; issue #4266. Unhidden for Tue 22 Dec 20:00 IST.
+13. After the render: PASS: finish render #3 of the 22 Dec rework (run 51031872153, 16.9 s, 1080x1920, parts=3, finish=yes, LOCAL DRAFT + PREFLIGHT-ALL PASS da2408b2, BAR: HOLDS acts Y, CRITIC: READY draft 4, studio call under the posting plan, client ok on the re-render 22 Dec 15:46 IST): SOUND GATE ok -14.0 LUFS, true peak -2.9 dBTP; OQA LOUD PASS; OQA FLICKER PASS (1011 frames at 60 fps); OUTPUT QA: PASS; issue #4326. Earlier final (run 50769890680, issue #4266) replaced. Unhidden for Tue 22 Dec 20:00 IST.
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.6, 0 declared transitions; tech calm line 55%+)
