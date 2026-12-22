@@ -47,6 +47,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
 #spd{height:92px}
 #bc{height:92px}
+#hl{position:absolute;left:0;right:0;top:4px;height:50px;border-radius:0;background:rgba(43,85,255,.24);z-index:0}
+#tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid #2b55ff;background:rgba(43,85,255,.18);z-index:4;opacity:0}
+.row{z-index:1}
 #same{position:absolute;right:16px;top:8px;height:26px;padding:0 10px;border-radius:13px;font:600 18px/26px 'Inter',system-ui,sans-serif;opacity:0}
 #net{position:absolute;right:104px;top:14px;height:22px;font:700 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:-.01em;width:44px;text-align:right;z-index:9}
 #net span{position:absolute;right:0;top:0;height:22px}
@@ -83,6 +86,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="scr" data-ui="screen">
    <div id="net"><span id="n1">5G</span><span id="n2">LTE</span></div>
    <div id="opt" class="pu-card" style="background:#c4c8d1">
+    <div id="hl"></div><i id="tap"></i>
     <div class="row" id="r0" style="top:0"><b class="pu-body" style="font-weight:600">5G Auto</b><small class="pu-hint">5G when it helps</small></div>
     <div class="row" id="r1" style="top:56px"><b class="pu-body" style="font-weight:600">5G On</b><small class="pu-hint">Always 5G</small></div>
     <div class="row" id="r2" style="top:112px"><b class="pu-body" style="font-weight:600">LTE</b><small class="pu-hint">Never 5G</small></div>
@@ -3581,7 +3585,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 6) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 6); A.L = L;
-    A.pays = at('pay', 1, L[1] + 1.1); A.title = Math.max(2.4, L[1] + .05); A.holds = at('holds', 1, L[2] + .2); A.faster = at('faster', 1, L[2] + 3.0);
+    A.speed = at('speed', 1, L[0] + 1.2); A.batt = at('battery', 1, L[1] + .4); A.pays = at('pay', 1, L[1] + 1.1); A.title = Math.max(2.4, L[1] + .05); A.holds = at('holds', 1, L[2] + .2); A.faster = at('faster', 1, L[2] + 3.0);
     A.same = A.faster + .05; A.auto = at('auto', 1, L[3] + .3); A.lte = at('lte', 1, L[3] + 1.3); A.saves = at('saves', 1, L[3] + 2.9);
     A.helps = at('helps', 1, L[4] + 1.2); A.lte2 = at('lte', 2, L[5] + .1); A.doesnt = at("doesn't", 1, L[5] + 1.4); A.e1 = L[4] - .1; A.e2 = A.lte2 - .15; A.capEnd = L[4] - .12; A.capStart = at('for', 1, 1.3) - .05;
     A.roll1 = L[4] + .1; A.roll2 = A.lte2; A.mark = A.e1 + .7;
@@ -3607,7 +3611,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var a0 = E.out3(P(t, 0, .6)), sag = Math.sin(P(t, A.pays - .1, A.pays + .5) * Math.PI), push = E.inOut3(P(t, A.holds - .2, A.holds + .5)) * (1 - E.inOut3(P(t, A.auto - .3, A.auto + .3)));
     var nod = Math.sin(P(t, A.faster - .05, A.faster + .45) * Math.PI), lift = E.inOut3(P(t, A.auto - .1, A.auto + .5)), tick2 = Math.sin(P(t, A.lte - .05, A.lte + .35) * Math.PI);
     var py = 12 * (1 - a0) + 6 * sag + 5 * nod - 6 * lift + 3 * tick2 + 2 * Math.sin(t * 1.7) - 10 * push, sc = 1 * (1 + .005 * Math.sin(t * 2.1) + .015 * push + .01 * lift);
-    $('ph').style.transform = 'translateY(' + py.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+    // story acts on the phone itself: it tilts under the drain on "pay", swings as Auto is tapped (spring), settles for the verdict
+    var tilt = -3.2 * Math.sin(P(t, A.pays - .15, A.pays + .75) * Math.PI), sw = P(t, A.auto, A.auto + .9), swing = sw > 0 && sw < 1 ? 4 * Math.sin(sw * Math.PI * 2) * (1 - sw) : 0;
+    var px = -14 * Math.sin(P(t, A.pays - .15, A.pays + .75) * Math.PI) + 10 * Math.sin(P(t, A.auto - .05, A.auto + .7) * Math.PI);
+    $('ph').style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + (tilt + swing).toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
     // ---- camera: one continuous journey over the phone: whole phone -> into the speed card ("holds") -> up to the list (Auto lands, LTE) -> down to the battery ("saves") -> back out for the formula ----
     var VW = [[1.04, 470, 486], [1.33, 497, 476], [1.33, 350, 448], [1.33, 602, 566], [1.08, 470, 471]], KT = [A.holds - .15, A.auto - .55, A.lte + .35, A.lte2 - .7], KD = [.65, .6, .65, .75], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
@@ -3621,8 +3628,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('far').style.transform = 'translate(' + (t * 12 - 300).toFixed(1) + 'px,' + (-t * 4).toFixed(1) + 'px)';
     var gq = ((t + .4) % 1.8) / 1.1; $('glint').style.transform = 'translateX(' + (gq < 1 ? gq * 560 : 700).toFixed(1) + 'px) rotate(16deg)';
     // ---- battery: 5G On drains (a notch per pulse, cobalt light); on "saves battery" the 5G Auto row fills further, lime: more left ----
-    var NOT = [1.2, 2.6, A.pays + .1, 5.5], lvl = .5, pul = 0;
-    NOT.forEach(function(n){ lvl -= .045 * E.inOut3(P(t, n, n + .3)); pul = Math.max(pul, Math.sin(P(t, n - .05, n + .45) * Math.PI)); });
+    var NOT = [A.batt, A.pays + .1, 5.5, 7.2], lvl = .72 - .14 * P(t, .1, A.holds) * (1 - .0 * t), pul = 0;
+    NOT.forEach(function(n){ lvl -= .05 * E.inOut3(P(t, n, n + .3)); pul = Math.max(pul, Math.sin(P(t, n - .05, n + .45) * Math.PI)); });
+    lvl = Math.max(lvl, .36);
     var gr = E.out3(P(t, A.saves - .05, A.saves + .5)), ar = E.out3(P(t, A.lte - .2, A.lte + .3));
     $('bf1').style.width = (lvl * 100).toFixed(2) + '%'; $('bf1').style.background = gr > .5 ? '#6d7078' : (pul > .25 ? SET.hero[1] : SET.hero[0]);
     $('bf1').style.boxShadow = pul > .01 && gr < .5 ? '0 0 ' + (10 * pul).toFixed(1) + 'px ' + SET.hero[0] : 'none';
@@ -3660,6 +3668,22 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cob = (1 - .8 * gr) * (.8 + .2 * Math.sin(t * 2)) * (1 + .5 * pul); glow(135, 230, 150, SET.lift, .24 * cob); if (gr > 0) glow(135, 260, 140, SET.accent, .1 * gr * (.85 + .15 * Math.sin(t * 2)));
     // ---- live captions (to the keep frame; the formula takes their place) ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(5g|pay|faster|holds)/i.test(w) ? 'var(--acc)' : /^(auto|lte|saves)/i.test(w) ? 'var(--fix)' : null; });
+    // ---- taps: the finger lands on 5G On from frame 0 (mid-press), and on 5G Auto on "Auto"; the selected-row band slides with the tap ----
+    function tapAt(t0, y){ var k = P(t, t0, t0 + .55); return k > 0 && k < 1 ? { k: k, y: y } : null; }
+    var tp = tapAt(-.15, 84) || tapAt(A.auto - .25, 28), TP = $('tap');
+    if (tp) { TP.style.opacity = (1 - tp.k).toFixed(3); TP.style.left = '200px'; TP.style.top = tp.y + 'px'; TP.style.transform = 'scale(' + (.55 + .9 * E.out3(tp.k)).toFixed(3) + ')'; } else TP.style.opacity = 0;
+    var hlk = E.inOut3(P(t, A.auto - .15, A.auto + .35)); $('hl').style.top = (60 - 56 * hlk).toFixed(2) + 'px';
+    $('hl').style.background = hlk > .5 ? 'rgba(155,225,90,.30)' : 'rgba(43,85,255,.24)';
+    // ---- cards lift out of the page when the voice names them: speed on "speed" and "holds", battery on "battery" and "saves" ----
+    function liftCard(el, ws){ var v = 0; ws.forEach(function(w){ v = Math.max(v, E.out3(P(t, w[0], w[0] + .3)) * (1 - E.inOut3(P(t, w[1], w[1] + .35)))); });
+      el.style.transform = v > .001 ? 'translateY(' + (-9 * v).toFixed(2) + 'px)' : ''; el.style.boxShadow = v > .001 ? '0 ' + (10 * v).toFixed(1) + 'px ' + (24 * v).toFixed(1) + 'px rgba(0,0,0,' + (.35 * v).toFixed(3) + ')' : ''; el.style.zIndex = v > .001 ? 5 : ''; }
+    liftCard($('spd'), [[A.speed - .1, A.speed + .9], [A.holds - .1, A.faster + .5], [A.helps - .1, A.helps + .8]]);
+    liftCard($('bc'), [[A.batt - .1, A.pays + .6], [A.saves - .1, A.helps - .3]]);
+    // ---- the 5G bar sprints on "speed", restarts and races LTE on "holds", jumps ahead again on "helps", levels on "doesn't" ----
+    var race = P(t, A.holds, A.faster), sp = E.out3(P(t, A.speed - .1, A.speed + .5));
+    if (t < A.holds) { $('b5').style.width = ((.5 + .4 * sp) * 100 + 1.2 * Math.sin(t * 5)).toFixed(2) + '%'; }
+    else if (t < A.faster + .05) { var r5 = .15 + .75 * E.out3(Math.min(1, race * 1.6)) - .28 * E.inOut3(P(t, A.faster - .5, A.faster)), r4 = .15 + .47 * E.inOut3(race); $('b5').style.width = (r5 * 100).toFixed(2) + '%'; $('b4').style.width = (r4 * 100).toFixed(2) + '%'; }
+    else { var hp = E.out3(P(t, A.helps - .1, A.helps + .4)) * (1 - E.inOut3(P(t, A.lte2, A.lte2 + .4))); $('b5').style.width = ((.62 + .28 * hp) * 100).toFixed(2) + '%'; }
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
   window.__A = A;
