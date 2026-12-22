@@ -7131,7 +7131,7 @@
   "channel": "web",
   "postOn": "2026-12-22",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Tapped \"Show more\" and got thrown back to the top? 😤 The \"button\" is really a link to # and # means the top of the page.\n\nOne HTML change fixes it: <a href=\"#\"> becomes <button type=\"button\">. A button has nothing to follow, so the steps open right where you are.\n\nLinks go places. Buttons do things.\n\nSource: MDN, the <a> element (\"href=\\\"#\\\" links to the top of the current page\"; \"use a <button> instead\").\n\nSend this to whoever built your recipe site. Seen this happen? yes or no 👇",
   "aiLabel": false,
   "about": "On a phone recipe page, the 'Show all 8 steps' control is a link with href=\"#\"; tapping it follows the link to the top of the page (MDN <a>: href=\"#\" links to the top of the current page). Making it <button type=\"button\"> (MDN: use a button, not a fake link) opens the steps where you are.",
