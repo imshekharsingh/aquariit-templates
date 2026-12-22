@@ -56,7 +56,7 @@ The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 
 of 10k+ or 2,000+ winners a week, with a fresh first line. Cheapest experiment to add: the same day's main reel with a second
 opening, as the trial.
 Weekly rhythm (client 22 Dec, yes to "two reposts, starting Thursday"): the 2 reposts are EXTRA trial posts on top of the daily experiment, from
-Thu 24 Dec, every Thursday and Sunday at 23:00 IST (3 h after the 20:00 posts; our best reposts went out 22:30-00:00 IST). Each is its own row
+Thu 24 Dec, every Thursday and Sunday at 14:00 IST (6 h before the 20:00 posts; the post hour made almost no difference to reach, and 23:00 was too late to ask of the client). Each is its own row
 in the app on its day, marked "Repost · Trial ON · Auto-share OFF"; the client posts it himself. Picks and first lines live in
 design/trial-plan.json `reposts` (rhythm in `repostRhythm`); the morning audit adds the next week's two by Sunday from
 `node scripts/trial-pick.mjs --list` (skip anything trialled in the last 45 days). Review Mon 28 Dec: a third new web reel a day only if early
