@@ -73,6 +73,16 @@ const last = () => { const r = sql.prepare('SELECT result FROM cron_log ORDER BY
     const tr = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(tq.day);
     ok("the trial is found by its first line on the web account and its row marked posted with id and link", tr && tr.state === 'posted' && tr.reel === tq.reel && tr.media_id === '17900000000000950' && tr.permalink === 'https://www.instagram.com/reel/TRI/');
     ok('the trial post marks no main reel', !sql.prepare("SELECT 1 FROM reel_uploaded WHERE id <> 'showreel-tech-9-demo'").get());
+    // 22 Dec 2026: the client deleted the 07:12 trial post and posted it again at ~14:00; then (separately) a deleted post with no repost
+    sql.exec('DELETE FROM post_watch');
+    igPosts = [{ id: '17900000000000977', caption: tq.first_line + '\nmore', permalink: 'https://www.instagram.com/reel/NEW/', timestamp: new Date(tnow - 5 * 60e3).toISOString() }];
+    await tick(tnow + 31 * 60e3);
+    const t2 = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(tq.day);
+    ok('deleted and posted again: the trial row now points at the new post (id, link, time), still posted', t2 && t2.state === 'posted' && t2.media_id === '17900000000000977' && t2.permalink === 'https://www.instagram.com/reel/NEW/');
+    sql.exec('DELETE FROM post_watch'); igPosts = [];
+    await tick(tnow + 62 * 60e3);
+    const t3 = sql.prepare('SELECT * FROM ig_trial WHERE day = ?').get(tq.day);
+    ok('deleted with no new post: the trial is no longer Posted; it says "Deleted on Instagram" so it can be posted again', t3 && t3.state === 'failed' && t3.line === 'Deleted on Instagram' && !t3.media_id);
   }
 }
 globalThis.fetch = realFetch;

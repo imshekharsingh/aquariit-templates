@@ -3632,7 +3632,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     NOT.forEach(function(n){ lvl -= .05 * E.inOut3(P(t, n, n + .3)); pul = Math.max(pul, Math.sin(P(t, n - .05, n + .45) * Math.PI)); });
     lvl = Math.max(lvl, .36);
     var gr = E.out3(P(t, A.saves - .05, A.saves + .5)), ar = E.out3(P(t, A.lte - .2, A.lte + .3));
-    $('bf1').style.width = (lvl * 100).toFixed(2) + '%'; $('bf1').style.background = gr > .5 ? '#6d7078' : (pul > .25 ? SET.hero[1] : SET.hero[0]);
+    $('bf1').style.width = (lvl * 100).toFixed(2) + '%'; $('bf1').style.background = gr > .5 ? '#6d7078' : SET.hero[0];
     $('bf1').style.boxShadow = pul > .01 && gr < .5 ? '0 0 ' + (10 * pul).toFixed(1) + 'px ' + SET.hero[0] : 'none';
     var l2 = mix(lvl, .74, gr); $('bf2').style.width = (l2 * 100 * ar).toFixed(2) + '%'; $('bf2').style.background = gr > .3 ? SET.accent : SET.hero[0]; $('bf2').style.outline = 'none';
     $('bf2').style.boxShadow = gr > 0 ? '0 0 ' + (14 * Math.sin(P(t, A.saves - .05, A.saves + .9) * Math.PI)).toFixed(1) + 'px ' + SET.accent : 'none';
