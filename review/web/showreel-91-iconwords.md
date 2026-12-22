@@ -78,3 +78,8 @@ HERO ACTS: PASS (showreel-91-iconwords; 2026-12-22T20:32Z)
 - OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.08 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, local draft 36b86e31 on 703ed32 (craft thread, 23 Dec 2026 ~02:10 IST)
+Round 1 BELOW (icon names drawn over the labels read as glitch; code card over the mug). Fix 1 (e69a70c) cleared both; round 2 cleared the last two: the name row fades out fully before the full-width code card lands (nothing peeks around it at 13.6-14 s), and the fresh load at "Now" keeps the mug (soft, then sharp) with only the icon names hidden (16.4-17 s). The page acts on every line: the names spill and push the labels aside, the one line types, the fresh load hides the names, then they flip to icons.
+BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-91-iconwords.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, local draft 36b86e31 on 703ed32)
