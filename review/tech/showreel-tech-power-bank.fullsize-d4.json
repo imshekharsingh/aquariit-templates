@@ -1,0 +1,203 @@
+{
+ "reel": "showreel-tech-power-bank",
+ "ch": "tech",
+ "tag": "d4",
+ "kind": "page",
+ "src": "tech-power-bank.html",
+ "src_sha": "af90fe61d5e58e1ec49bd3fe71dd8156cf1445522bbefdbecd57bb52a4ed6cdb",
+ "dur": 22.8,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-power-bank/d4",
+ "sheet": "review/tech/showreel-tech-power-bank.fullsize-d4.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.5,
+   "file": "t005.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6.2,
+   "file": "t006.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11.6,
+   "file": "t011.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.6,
+   "file": "t014.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16.4,
+   "file": "t016.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19.8,
+   "file": "t019.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-22T22:06:22.230Z",
+ "notes": {
+  "feel": "bank is now the clear hero (~47 % wide, finished case: edge light, sheen, seam, power key, recessed LEDs, side USB-C with a plugged cable), push to the glass cells reads, label lands level under the cells, phone dips to 20 % between charges, verdict card holds",
+  "clutter": "3 things at 0-3 s; label mid-switch at 5.5 s reads faint for ~0.3 s; thin phone edge sliver at the right during the push",
+  "colour": "graphite + cobalt cells, lime only for charges and the check, cream heat haze inside the cells",
+  "side": "meter sits under the pair to 14.6 s, card replaces it; cable never crosses text, it ends behind the card top at the verdict; bottom band under captions is the Instagram overlay zone"
+ },
+ "verdict": "send",
+ "spend": "~$13 of $20",
+ "noted": "2026-12-22T22:06:37.961Z"
+}
