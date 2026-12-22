@@ -4702,3 +4702,4 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 
 ## 22 Dec 2026 ~22:05 IST: Tech showreel-tech-ai-laptop READY for Wed 23 Dec 20:00
 - Finish render 51102555901 PASS (OQA PASS, -14.0 LUFS, issue #4375) after render 1 failed one 60 fps step (2.43 s, declared). Critic READY 38/50, BAR HOLDS (acts Y). Unhidden: postOn 2026-12-23 postAt 20:00. Next: posted-check ~20:30 IST Wed, mark, resolve. Spend ~$22-24 (over the $20 cap by the extra render).
+- 22 Dec ~22:20 IST: Wed 23 web trial 88-accordion set hidden true + heldNote "New version coming, don't post yet" (client chose a replacement trial, built from 05:00 IST, due 18:00). If the new one is not ready by 18:00 IST Wed, set 88-accordion back to hidden false and drop the heldNote.
