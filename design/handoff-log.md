@@ -4970,3 +4970,6 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
+
+## 23 Dec 2026 ~22:05 IST · Day view pass 2 (coordinator review)
+Compact rows: cover thumbnail, channel, 2-line title, one line each "Instagram <state> <time>" / "Shorts <state>"; posted rows smaller; each day in upload-time order, empty lanes last; day headings "Fri 25 Dec"; "How the last posts did" says "No numbers yet" for fresh or zero-view posts; To set up skips Lab reel-post tasks; review sheet video fits above the bar, time picker readable; Mac needs box full width. Trials say "Uploads at <time> as a trial" when /api/auto trials is true and web is on. A failed Approve says "Not saved ... Nothing changed" and keeps the sheet; an unreadable review store shows a red line at the top.
