@@ -20,6 +20,7 @@ const g = async (u) => page.evaluate(async (x) => { const r = await fetch(x, { c
 const cfg = (await g('/studio/studio.json')) || {}, PATH = process.env.APP_PATH || (cfg.live === true ? '/' : '/studio/');
 console.log(`STUDIO APP: ${cfg.live === true ? 'live at /' : 'preview at /studio/ (switch off)'}; probing ${PATH}`);
 await page.goto(B + PATH); await page.waitForTimeout(12000);
+await page.waitForFunction(() => window.__studio && window.__studio.S && Object.keys(window.__studio.S.perf || {}).length > 0, null, { timeout: 20000 }).catch(() => console.log('STUDIO APP: Instagram numbers did not load in 20 s'));
 await page.screenshot({ path: 'probe/s1-today.png' });
 const fails = [];
 
@@ -62,7 +63,8 @@ const n = want.length, istMin = (Date.now() + 5.5 * 36e5) % 864e5 / 6e4;
 for (let i = 0; i < n; i++) { const w = want[i], s = shown.find((x) => x.reel === w.n && (w.kind === 'trial') === /^web-trial/.test(x.lane));
   const key = w.kind === 'trial' ? `trial:${today}${tq.find((t) => t.q.reel === w.n && t.repost) ? '-r' : ''}` : w.n, r = rv[key];
   const line = `${s ? `${s.lane} · ${s.title} · IG ${s.ig}` : '(no row)'} | sources: ${w.n} ${w.at} ${w.st}${r ? ` review ${r.state}${r.time ? ' ' + r.time : ''}` : ' no review'}${w.n && R[w.n] ? ` video ${R[w.n].video || R[w.n].play} uploaded ${R[w.n].uploaded || '-'}` : ''}`;
-  const okIg = !s ? false : w.st === 'ready' ? (r && r.state === 'approved' && r.valid ? s.ig === 'ready' : ['review', 'checking', 'rework'].includes(s.ig)) : s.ig === w.st;
+  // the app also counts a post it matched on Instagram (no mark yet in /api/uploaded), so Posted is right for a reel the sources call ready
+  const okIg = !s ? false : w.st === 'ready' && s.ig === 'posted' ? true : w.st === 'ready' ? (r && r.state === 'approved' && r.valid ? s.ig === 'ready' : ['review', 'checking', 'rework'].includes(s.ig)) : s.ig === w.st;
   let ok = okIg && (w.st === 'remake' || s.title === w.title);
   if (ok && w.st === 'remake' && istMin >= 18.5 * 60) { ok = false; console.log(`STATUS LATE: ${w.n} is still waiting for its new version after 18:30 IST (land it, or unhide the old one before 20:00)`); }
   if (!ok) fails.push(`row ${i + 1}`);

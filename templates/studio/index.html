@@ -578,7 +578,7 @@ function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st
 // the items of one lane on one day (a trial lane also holds a winner repost)
 function laneItems(L, d){ return dayItems(d).filter(function(x){ return x.ch === L.ch && x.kind === L.kind; }); }
 // Instagram cell: [state word, detail, tone]
-var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'] };
+var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
   if (L.instagram && !setupOf('setup-ig-' + L.ch)) return { st: 'setup', line: L.instagram, add: { id: 'setup-ig-' + L.ch, ask: 'Paste the new Instagram account (@handle)' } };
   if (!x) { var fin = Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.status === 'finishing' && m.postOn === d && chOf(n) === L.ch && L.kind === 'main'; })[0];
@@ -592,7 +592,7 @@ function shortsCell(L, x, ig){ var yt = ((S.cfg && S.cfg.youtube) || {})[L.ch] |
   if (yt === 'missing' && !add) return { st: 'setup', line: ig.st === 'posted' ? 'To upload once the channel exists (Prashant is creating it)' : 'Channel: Prashant is creating it', add: { id: 'setup-yt-' + L.ch, ask: 'Paste the new YouTube channel link' } };
   if (yt === 'missing') return { st: 'setup', line: 'Added: ' + add + ' \u00b7 the studio connects it' };
   if (!x || ig.st === 'none' || ig.st === 'finishing' || ig.st === 'setup') return { st: 'none', line: '\u2013' };
-  if (ig.st === 'posted') return { st: yt === 'on' ? 'coming' : 'work', line: yt === 'on' ? 'Uploading next' : 'To upload' + (yt === 'test' ? ' after one test upload' : '') };
+  if (ig.st === 'posted') return { st: 'todo', line: yt === 'on' ? 'Uploading next' : yt === 'test' ? 'After one test upload' : '' };
   if (ig.st === 'ready') return { st: 'ready', line: 'Goes up with Instagram' };
   return { st: 'wait', line: '' }; }
 function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[1])); w.setAttribute('data-st', c.st); var h = el('small', null, label); w.appendChild(h);
