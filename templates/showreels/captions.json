@@ -7282,7 +7282,10 @@
   "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~21 s: one menu page; the pinch stretches it and it snaps back, twice; the viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; 'Delete both' sends the settings into the brackets and carries them off; the pinch zooms 2.4x and pans to the prices; marks + formula 'Let people pinch. Leave zoom alone.' + send pill.",
   "cover": {
    "accent": 1,
-   "lines": ["Why won't the menu", "zoom when you pinch?"],
+   "lines": [
+    "Why won't the menu",
+    "zoom when you pinch?"
+   ],
    "t": 2.6
   },
   "hashtags": [
@@ -7668,8 +7671,8 @@
   "cover": {
    "t": 0.4,
    "lines": [
-    "12 %, leaving in 20 min.",
-    "Faster charger?"
+    "You leave in 20 min.",
+    "12 %. Faster charger?"
    ],
    "accent": 1
   },
