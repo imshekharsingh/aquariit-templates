@@ -179,6 +179,7 @@ main { position: relative; }
 /* horizontal strips */
 .strip { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
+.strip { align-items: flex-start; } .strip.stories { margin-bottom: 20px; }
 .mini { width: 132px; flex: none; scroll-snap-align: start; }
 .mini .cover { width: 100%; }
 .mini p { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
