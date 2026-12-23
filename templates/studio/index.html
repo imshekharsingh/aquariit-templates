@@ -35,6 +35,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--tx); font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
 body { min-height: 100vh; padding-bottom: calc(84px + var(--bot)); overscroll-behavior-y: none; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -307,7 +308,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-h { font: 650 20px/1.15 var(--disp); margin: 4px 0 12px; }
 .lab-ready { margin: 6px 0 22px; }
 .mini.big { width: 150px; }
-.lab-card { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; display: grid; gap: 16px; margin-top: 8px;
+.lab-card { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; display: grid; gap: 16px; margin-top: 8px; min-height: calc(100svh - 250px); display: flex; flex-direction: column;
   background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c, #888) 30%, transparent), transparent 65%), linear-gradient(180deg, color-mix(in srgb, var(--c, #888) 8%, var(--s1)), var(--s1)); border: 1px solid color-mix(in srgb, var(--c, #888) 22%, transparent);
   transition: transform .42s cubic-bezier(.5,0,.2,1), opacity .35s ease; }
 .lab-card.leaving { transform: translateX(-40%) rotate(-3deg) scale(.94); opacity: 0; }
@@ -318,6 +319,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-prog { display: flex; gap: 4px; }
 .lab-prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); }
 .lab-prog i.on { background: var(--c, var(--good)); } .lab-prog i.cur { background: var(--tx); }
+.lab-card > .btn.go { margin-top: auto; }
 .lab-card h3 { margin: 2px 0 0; font: 650 30px/1.08 var(--disp); letter-spacing: -.02em; }
 .lab-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lab-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 16px; color: var(--tx); line-height: 1.4; }
@@ -328,6 +330,10 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-copy.done svg { color: var(--good); }
 .lab-file { display: grid; gap: 8px; } .lab-file img { width: 100%; border-radius: 14px; }
 .lab-ask { display: grid; gap: 8px; } .lab-ask b { font-size: 15px; } .lab-ask textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; }
+.lab-more { margin: 14px 4px 0; color: var(--mut); font-size: 14px; text-align: center; }
+.lab-reel-body { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: end; }
+.lab-reel-body .cover { width: 132px; }
+.lab-reel h3 { font-size: 24px; }
 .lab-next { margin: 18px 4px 0; display: grid; gap: 8px; }
 .lab-next small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mut); }
 .lab-next p { margin: 0; color: var(--dim); font-size: 15px; padding-left: 14px; border-left: 2px solid var(--s3); }
@@ -597,10 +603,14 @@ function drawLab(box){
   var all = labTasks(), open = labOpen(), done = all.filter(function(x){ return x.done; }), cur = open[0], t = cur && cur.t;
   var chs = []; all.forEach(function(x){ if (x.t.channel && chs.indexOf(x.t.channel) < 0) chs.push(x.t.channel); }); ORDER.forEach(function(k){ if (CH[k].home === 'lab' && chs.indexOf(k) < 0) chs.push(k); });
   box.appendChild(el('div', 'kicker', 'Lab \u00b7 ' + chs.map(labChName).join(' \u00b7 ')));
-  // finished reels of the Lab channels, ready to post (today first)
-  var rdy = []; for (var dd = 0; dd < 3; dd++) { var day = addDays(today(), dd); rdy = rdy.concat(dayItems(day).filter(function(x){ return CH[x.ch] && CH[x.ch].home === 'lab' && x.st === 'ready'; })); }
-  if (rdy.length) { var rs = el('div', 'lab-ready'); rs.appendChild(el('h2', 'lab-h', rdy.length === 1 ? 'A reel is ready to post' : rdy.length + ' reels ready to post')); var st = el('div', 'strip');
-    rdy.forEach(function(x){ var w = el('button', 'mini big'); w.type = 'button'; var c = cover(x.name, { ch: x.ch, stripe: true }); badge(c, 'clock', relDay(x.day) + ' ' + clock(x.at)); w.appendChild(c); w.appendChild(pill(x)); w.appendChild(el('p', null, itemTitle(x))); w.addEventListener('click', function(){ openPost(x); }); st.appendChild(w); }); rs.appendChild(st); box.appendChild(rs); }
+  // one thing at a time: a finished Lab reel due today or tomorrow comes first (a full card with its Post button), then the current step
+  var rdy = []; for (var dd = 0; dd < 2; dd++) { var day = addDays(today(), dd); rdy = rdy.concat(dayItems(day).filter(function(x){ return CH[x.ch] && CH[x.ch].home === 'lab' && x.st === 'ready'; })); }
+  if (rdy.length) { var x0 = rdy[0], rc = el('div', 'lab-card lab-reel'); rc.setAttribute('data-ch', x0.ch);
+    var rh = el('div', 'lab-head'), lg0 = labLogo(x0.ch); if (lg0) { var i0 = new Image(); i0.src = lg0; i0.alt = ''; rh.appendChild(i0); } var rn = el('div'); rn.appendChild(el('span', 'lab-ch', labChName(x0.ch))); rn.appendChild(el('span', 'lab-step', 'Ready to post \u00b7 ' + relDay(x0.day) + ' ' + clock(x0.at))); rh.appendChild(rn); rc.appendChild(rh);
+    var rb = el('div', 'lab-reel-body'), th = el('button', 'thumb'); th.type = 'button'; th.appendChild(cover(x0.name, { ch: x0.ch, eager: true })); var pl = el('span', 'play'); pl.appendChild(svg(I.play)); th.appendChild(pl); th.addEventListener('click', function(){ viewer(x0.name); }); rb.appendChild(th); rb.appendChild(el('h3', null, itemTitle(x0))); rc.appendChild(rb);
+    var pb = el('button', 'btn go big', 'Post'); pb.type = 'button'; pb.addEventListener('click', function(){ openPost(x0); }); rc.appendChild(pb); box.appendChild(rc);
+    var mo = []; if (rdy.length > 1) mo.push((rdy.length - 1) + ' more reel' + (rdy.length > 2 ? 's' : '')); if (open.length) mo.push(open.length + ' step' + (open.length === 1 ? '' : 's')); if (mo.length) box.appendChild(el('p', 'lab-more', 'Then ' + mo.join(' and '))); 
+    if (done.length) labDoneRow(box, done); return; }
   if (S.lab.error) box.appendChild(el('p', 'err', 'The Lab steps could not load right now.'));
   if (!t) { var e = el('div', 'lab-empty'); e.appendChild(el('b', null, all.length ? 'All ' + all.length + ' steps done' : 'No steps yet')); e.appendChild(el('span', null, all.length ? 'The next one shows here as soon as the studio has it ready.' : 'The studio is lining up the first step.')); box.appendChild(e); }
   else { var idx = all.map(function(x){ return x.t.id; }).indexOf(t.id), c = el('div', 'lab-card'); c.setAttribute('data-ch', t.channel || '');
@@ -618,8 +628,9 @@ function drawLab(box){
       fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ if (!r.ok) throw 0;
         celebrate(); c.classList.add('leaving'); S.lab.state[t.id] = { done_at: new Date().toISOString(), answer: body.answer || null }; setTimeout(function(){ ENTER = 'enter from-r'; draw(); labLoad().then(draw); }, 420); }, function(){ dn.disabled = false; toast('Not saved. Tap again in a moment.', true); }); });
     c.appendChild(dn); box.appendChild(c);
-    var after = open.slice(1, 4); if (after.length) { var nx = el('div', 'lab-next'); nx.appendChild(el('small', null, 'After this')); after.forEach(function(x){ nx.appendChild(el('p', null, labFill(x.t.title))); }); if (open.length > 4) nx.appendChild(el('p', 'more', '+' + (open.length - 4) + ' more')); box.appendChild(nx); } }
-  if (done.length) { var db = el('button', 'lab-donebtn'); db.type = 'button'; db.appendChild(svg(I.check, '2.4')); db.appendChild(el('span', null, done.length + ' done')); db.appendChild(svg(I.chev)); db.addEventListener('click', function(){ openLabDone(); }); box.appendChild(db); } }
+    if (open.length > 1) box.appendChild(el('p', 'lab-more', (open.length - 1) + ' more after this')); }
+  if (done.length) labDoneRow(box, done); }
+function labDoneRow(box, done){ var db = el('button', 'lab-donebtn'); db.type = 'button'; db.appendChild(svg(I.check, '2.4')); db.appendChild(el('span', null, done.length + ' done')); db.appendChild(svg(I.chev)); db.addEventListener('click', function(){ openLabDone(); }); box.appendChild(db); }
 function openLabDone(){ var l = el('div', 'lab-done'); labTasks().filter(function(x){ return x.done; }).reverse().forEach(function(x){ var r = el('div'); r.appendChild(svg(I.check, '2.4')); var tt = el('span', null, labFill(x.t.title) || x.t.id); if (x.answer) tt.appendChild(el('em', null, ' \u00b7 ' + x.answer)); r.appendChild(tt);
     var u = el('button', 'lab-undo', 'Undo'); u.type = 'button'; u.addEventListener('click', function(){ labPost({ id: x.t.id, undo: true }, u, 'Undone').then(function(){ closeSheet(); }); }); r.appendChild(u); l.appendChild(r); });
   var hd = el('div'); hd.appendChild(el('span', 'pill', 'Lab')); hd.appendChild(el('h2', null, 'Done steps')); openSheet(hd, l); }
@@ -643,7 +654,8 @@ function drawCalendar(box){
     if (!past) { var want = []; CHLIST.forEach(function(c){ if (!cadence(c, d)) return; var have = items.filter(function(y){ return y.ch === c.key && y.kind === 'main' && (y.st === 'ready' || y.st === 'posted'); }).length; if (have < (c.perDay || 1)) want.push(c.name); if (c.trial && !items.some(function(y){ return y.ch === c.key && y.kind === 'trial' && (y.st === 'ready' || y.st === 'posted'); })) want.push(c.name + ' trial'); });
       if (want.length) row.appendChild(el('p', 'cal-quiet', (shown.length ? 'Still being made: ' : 'Being made: ') + want.join(', '))); }
     else if (!shown.length) row.appendChild(el('p', 'cal-quiet', 'Nothing posted'));
-    box.appendChild(row); } }
+    box.appendChild(row); }
+  if (WEEK === 0 && box.classList.contains('enter')) { var td = box.querySelector('.cal-day.today'); if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
 
 // LIBRARY: every post as a wall of covers with its numbers
 function drawLibrary(box){

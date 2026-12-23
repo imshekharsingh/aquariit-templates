@@ -96,7 +96,9 @@ await page.click('#sh-x'); await page.waitForTimeout(400);
 ok(/All posted tonight/.test(await page.textContent('.hero')), 'Today after both posted: All posted tonight');
 // Lab
 await page.click('.tab[data-s=lab]'); await page.waitForTimeout(300);
-ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: first step shows'); ok(/ready to post/.test(await page.textContent('main')), 'Lab: Turns Out reel ready to post shows in the Lab'); ok(await page.$eval('.lab-card .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
+ok(/Ready to post/.test(await page.textContent('.lab-card')) && (await page.$$('.lab-card')).length === 1, 'Lab: one thing at a time, the ready Turns Out reel first'); ok(/Then 2 steps/.test(await page.textContent('main')), 'Lab: says what comes after'); await shot('5a-lab-reel');
+await page.click('.lab-reel .btn.go'); await page.waitForTimeout(450); await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.includes('/api/uploaded/showreel-c3-mirror-closer')), 'Lab reel: I posted it marks it'); await page.click('#sh-x'); await page.waitForTimeout(500);
+ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: after the reel, the first step shows'); ok(await page.$eval('.lab-card .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
 await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-card .btn.go'); await page.waitForTimeout(1000);
 ok(/Rename the account to Is It Worth It\?/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step with the answer filled in'); ok(/Step 2 of 2/.test(await page.textContent('main')), 'Lab: says Step 2 of 2'); ok(calls.some((c) => c.includes('/api/lab') && c.includes('Is It Worth It')), 'Lab: Done posts /api/lab with the answer'); await shot('5b-lab-next', true);
 await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
@@ -104,11 +106,12 @@ await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.cli
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok((await page.$$('.cal-day')).length === 7, 'Calendar: 7 days'); await shot('6-calendar'); await shot('6-calendar-full', true);
 await page.click('.tab[data-s=library]'); await page.waitForTimeout(400);
-ok((await page.$$('.wall button')).length >= 40, 'Library: wall of posts'); await shot('7-library');
+ok((await page.$$('.wall button')).length >= 40, 'Library: wall of posts'); { const w = await page.evaluate(() => [document.documentElement.scrollWidth, [].concat([...document.querySelectorAll('body *')].filter((e) => e.scrollWidth > 392 || (e.offsetLeft + e.offsetWidth) > 392).slice(0, 8).map((e) => e.tagName + '.' + e.className + ':' + (e.offsetLeft + e.offsetWidth) + '/' + e.scrollWidth).concat([...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > 391 && !e.closest('.tabs') && !(e.parentNode.closest && e.parentNode.closest('.chips, .strip, .cal-row'))).slice(0, 5).map((e) => e.className + ':' + Math.round(e.getBoundingClientRect().right))))]); ok(w[0] <= 390, 'Library: no sideways overflow (scrollWidth ' + w[0] + ' ' + w[1].join(',') + ')'); } await shot('7-library');
 await page.click('.wall button'); await page.waitForTimeout(450); ok(/views/.test(await page.textContent('#sheet')), 'Library: post detail with numbers'); await shot('7b-post-detail'); await page.click('#sh-x'); await page.waitForTimeout(350);
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(300);
 ok((await page.$$('.gcard')).length === 3, 'Growth: one card per channel'); await shot('8-growth'); await shot('8-growth-full', true);
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
+for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(120); const sw = await page.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 390, t + ': no sideways overflow mid-transition (' + sw + ')'); }
 ok(!errors.length, 'page errors: ' + errors.join(' | '));
 await b.close();
 console.log(fails.length ? 'STUDIO APP: FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP: PASS');
