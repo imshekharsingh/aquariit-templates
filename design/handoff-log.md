@@ -4971,6 +4971,8 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
 
+## 23 Dec 2026 ~21:45 IST · Studio looked verdicts Fri 25 to Tue 29 (coordinator, from frames; client 23 Dec 20:33 IST: every reel looked at by us before it reaches him)
+OK: 96-ticker, 97-toggle, 93-tabmono, 97-listsort. Being reworked: 98-photoflash, 95-spinwobble, 96-popjump. 92-kbcover stays finishing.
 ## 23 Dec 2026 ~21:45 IST · Review store answered db-unavailable live
 The live check (review-live-check.mjs) got 503 db-unavailable from /api/review: the app showed every reel as waiting and Approve would have failed. reviewDb now creates its two tables one statement at a time (exec, as every other table here) and the 503 carries the error text.
 ## 23 Dec 2026 ~22:00 IST · Live check of the approval path without a real decision
