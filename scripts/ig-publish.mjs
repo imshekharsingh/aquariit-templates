@@ -1,7 +1,7 @@
 // Instagram publisher (owner, 24 Nov 2026): posts ONE reel to its channel's Instagram account when the owner taps "Post now" in the app. Nothing posts by itself.
 // Started by the workflow ig-publish.yml (dispatched by the Worker, POST /api/post). Instagram API with Instagram Login (graph.instagram.com),
 // permission instagram_business_content_publish: create a REELS container (video_url, caption, cover_url, share_to_feed) -> wait for status FINISHED -> media_publish.
-// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out), like scripts/ig-collect.mjs, which
+// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out, INSTAGRAM_TOKEN_4 One Last Thing), like scripts/ig-collect.mjs, which
 // also keeps a refreshed copy on the site (preferred first). The reel's video and cover reach Instagram through 1-hour signed links from the Worker
 // (POST /api/post/sign). Each stage is reported to the app (POST /api/post/status); the Worker marks the reel Posted when "posted" arrives.
 //   env: REEL, CHANNEL (or --reel / --channel), INSTAGRAM_TOKEN[_2|_3], BASIC_AUTH_USER / BASIC_AUTH_PASS,
@@ -90,7 +90,7 @@ async function ig(path, { method = 'GET', params = {} } = {}) {
   return { ok: true, json: j };
 }
 
-if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech or c3).'); process.exit(1); }
+if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech, c3 or story).'); process.exit(1); }
 // the release again at post time, on main's files plus his approval as the app holds it now (read right after sign-in below)
 const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null, REVIEW_KEY = TRIAL ? 'trial:' + TRIAL_DAY : REEL;
 
@@ -120,6 +120,8 @@ let me = null;
 for (const c of candidates) { TOKEN = c; me = await ig('/me', { params: { fields: 'user_id,username' } }); if (me.ok) break; if (!(me.error.code === 190 || me.error.status === 401)) break; }
 if (!me.ok) await fail(plain(me.error));
 console.log(`Account: @${me.json.username}`);
+// the token must open the channel's own account (24 Dec 2026, fourth account): a token pasted in the wrong secret would post a reel on another channel
+if ((AUTO || CHECK) && String(me.json.username || '').toLowerCase() !== ACCOUNT.slice(1).toLowerCase()) await fail(`The key in ${SECRET} opens @${me.json.username}, not ${ACCOUNT}, so nothing was posted. Make a new key while signed in as ${ACCOUNT}.`);
 if (CHECK) {
   const lim = await ig('/me/content_publishing_limit', { params: { fields: 'quota_usage,config' } });
   if (!lim.ok) await fail(plain(lim.error));

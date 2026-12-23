@@ -33,7 +33,7 @@ const hm = (iso) => new Date(Date.parse(iso) + 5.5 * 3600e3).toISOString().slice
 const yn = (b) => (b ? 'yes' : 'NO');
 const problems = [];
 say(`Posting state ${today} IST (reels due ${from} .. ${to}; Instagram data ${FRESH ? 'fresh' : 'as of ' + (updated || '?')})`);
-for (const ch of ['web', 'tech', 'c3']) {
+for (const ch of Object.keys(CHANNEL_ACCOUNT)) {
   const rows = Object.values(cat).filter((r) => r.channel === ch && r.postOn && r.postOn >= from && r.postOn <= to && (!r.hidden || posted[r.name] || marks[r.name]))
     .sort((a, b) => (a.postOn + a.postAt).localeCompare(b.postOn + b.postAt));
   say(`\n${ch} (@${CHANNEL_ACCOUNT[ch]}): postOn | postAt | reel | on Instagram | marked | video | post text`);
