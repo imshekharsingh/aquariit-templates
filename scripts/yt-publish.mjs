@@ -8,6 +8,8 @@
 //              title in the channel's last 50 uploads, or the app already marks the key uploaded. After the upload it marks the key in the app (/api/shorts).
 //   MODE=dress REEL=<reel> [VIDEO=<id>]      no upload: puts the reel's cover on a Short already up (VIDEO, else the link the app keeps) and adds it to the
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
+//   MODE=check REEL=<web|tech|c3|story>     no upload, no change: names the connected channel, its newest uploads, and whether its playlist exists. For a new channel
+//              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
 //   DRY=1: everything up to the upload (sign-in, access, words, the double check), then stops.
@@ -18,16 +20,17 @@ import { ytWords, sameShort } from './yt-words.mjs';
 const MODE = String(process.env.MODE || '').trim(), REEL = String(process.env.REEL || '').trim(), DRY = process.env.DRY === '1', CHAIN = process.env.CHAIN === '1', VIDEO = String(process.env.VIDEO || '').trim();
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = (process.env.YT_API || 'https://www.googleapis.com').replace(/\/$/, '');
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
-if (!['test', 'post', 'dress'].includes(MODE)) die('MODE is test, post or dress.');
+const CHECK = MODE === 'check';
+if (!['test', 'post', 'dress', 'check'].includes(MODE)) die('MODE is test, post, dress or check.');
 if (VIDEO && !/^[\w-]{11}$/.test(VIDEO)) die('VIDEO is an 11-letter YouTube id.');
-if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL)) die('REEL is a showreel name. Nothing was uploaded.');
-const cfg = loadCfg(), yt = cfg.youtube || {}, caps = loadCaps(), m = caps[REEL];
+if (!CHECK && !/^showreel-[a-z0-9-]{1,60}$/.test(REEL)) die('REEL is a showreel name. Nothing was uploaded.');
+const cfg = loadCfg(), yt = cfg.youtube || {}, caps = loadCaps(), m = CHECK ? { channel: REEL } : caps[REEL];
 const SH = existsSync(new URL('../templates/studio/shorts.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../templates/studio/shorts.json', import.meta.url), 'utf8')).reels || {} : {};
 const words = SH[REEL] || {}, KEY = String(process.env.KEY || '').trim() || words.key || REEL;
 if (!m) die(`${REEL} is not in captions.json. Nothing was uploaded.`);
 const CH = m.channel, ycfg = (yt.channels || {})[CH];
 if (!ycfg) die(`Channel "${CH}" has no Shorts channel in design/auto-post.json (youtube.channels). Nothing was uploaded.`);
-if (!/^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/.test(KEY)) die(`KEY "${KEY}" is not an app key. Nothing was uploaded.`);
+if (!CHECK && !/^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/.test(KEY)) die(`KEY "${KEY}" is not an app key. Nothing was uploaded.`);
 if (/^trial:/.test(KEY) && CH !== 'web') die('Trial keys are web only. Nothing was uploaded.');
 if (MODE === 'post' && !ycfg.on && CHAIN) { console.log(`SKIP: Shorts for ${CH} are not switched on yet. ${KEY} needs a catch-up once they are.`); process.exit(0); }
 if (MODE === 'post' && !ycfg.on) die(`Shorts uploads for ${CH} are switched off in design/auto-post.json (youtube.channels.${CH}.on). Nothing was uploaded.`);
@@ -35,7 +38,7 @@ if (MODE === 'post' && m.hidden && !/^trial:/.test(KEY)) die('This reel is not r
 
 // words: scripts/yt-words.mjs (templates/studio/shorts.json first, else the caption)
 const base = ytWords(m, words), title = (MODE === 'test' ? '[test] ' : '') + base.title, description = base.description;
-if (!base.title) die('No caption, so no title. Nothing was uploaded.');
+if (!CHECK && !base.title) die('No caption, so no title. Nothing was uploaded.');
 
 const U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
 if (!U || !P) die('BASIC_AUTH_USER / BASIC_AUTH_PASS are missing.');
@@ -91,6 +94,15 @@ const dress = async (id) => {
     console.log(add.ok ? `PLAYLIST: added to "${hit.snippet.title}".` : add.status === 403 ? 'PLAYLIST: not allowed yet; the channel must be connected again (the first connect did not ask for playlists).' : `PLAYLIST: YouTube refused it (HTTP ${add.status}).`);
   } catch (e) { console.log('PLAYLIST: ' + String(e.message || e).slice(0, 160)); }
 };
+if (CHECK) {
+  const c = await api('/youtube/v3/channels?part=contentDetails&mine=true'), u = c.ok && c.j.items && c.j.items[0] ? c.j.items[0].contentDetails.relatedPlaylists.uploads : null;
+  if (!u) die(`Could not read the channel (HTTP ${c.status}).`);
+  const l5 = await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=5&playlistId=${u}`);
+  console.log(`On the channel: ${((l5.ok && l5.j.items) || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || (l5.ok || l5.status === 404 ? 'nothing yet' : `could not read (HTTP ${l5.status})`)}`);
+  const pls = await api('/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50');
+  console.log(`PLAYLIST: ${pls.ok ? (pls.j.items || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'none' : `could not read the playlists (HTTP ${pls.status})`}. Set for uploads: ${ycfg.playlist ? `"${ycfg.playlist}"` : 'none'}.`);
+  process.exit(0);
+}
 if (MODE === 'dress') {
   const sh = await read('/api/shorts'), rec = sh.posted && sh.posted[KEY], id = VIDEO || (/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec((rec && rec.url) || '') || [])[1];
   if (!id) die(`No Short on record for ${KEY}; give VIDEO.`);
@@ -124,7 +136,7 @@ if (!v.ok) die(`The video is not in the store (HTTP ${v.status}). Nothing was up
 const bytes = new Uint8Array(await v.arrayBuffer());
 console.log(`Video: ${(bytes.length / 1e6).toFixed(1)} MB`);
 const privacy = MODE === 'test' ? 'unlisted' : 'public';
-const meta = { snippet: { title, description, categoryId: CH === 'c3' ? '27' : '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
+const meta = { snippet: { title, description, categoryId: { c3: '27', story: '24' }[CH] || '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
 const start = await fetch(`${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify(meta) });
 const loc = start.headers.get('location');
 if (!start.ok || !loc) { const j = await start.json().catch(() => ({})); die(`YouTube would not start the upload: ${String((j.error && j.error.message) || start.status).slice(0, 200)}`); }
