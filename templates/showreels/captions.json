@@ -7822,7 +7822,7 @@
  },
  "showreel-tech-airpods-pro3": {
   "channel": "tech",
-  "postOn": "2026-12-24",
+  "postOn": "2026-12-31",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
@@ -8167,8 +8167,6 @@
  "showreel-tech-night-stack": {
   "channel": "tech",
   "hidden": true,
-  "postOn": "2026-12-25",
-  "postAt": "20:00",
   "aiLabel": false,
   "caption": "Is night mode real, or faked? 🌙\nSkip paying more just for night mode: even the budget Pixel 10a has it.\n\nNight mode doesn't take one photo. Google says Night Sight on Pixel takes up to 15 quick shots (about a third of a second each), lines them up, drops the pieces that moved, and stacks the rest. Grain is different in every shot and the scene isn't, so stacking fades the grain. What the phone does decide is the look: how bright, and what colour.\n\nYour part is free: hold still until it finishes.\n\nSources: Google Research, \"Night Sight: Seeing in the Dark on Pixel Phones\" (2018); Google Store, Pixel 10a specs; read 23 Dec 2026. Not sponsored, not tested by us. The phone and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
   "about": "How phone night mode works (up to 15 quick shots, aligned, moved pieces dropped, stacked so random grain fades; the phone picks brightness and colour) and the buyer's verdict: skip paying more just for night mode, the budget Pixel 10a has Night Sight.",
@@ -8536,7 +8534,7 @@
    }
   ],
   "style": {
-   "lengthS": 29.6,
+   "lengthS": 30.4,
    "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"

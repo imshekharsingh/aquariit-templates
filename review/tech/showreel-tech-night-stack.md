@@ -43,7 +43,7 @@ References used (design/references.md): RS-49-1
 8. Sound: PASS: one cue per event (direction card 7); bed ducked under the voice
 9. Payoff: PASS: keep frame: SKIP stamp on the phone, Pixel 10a chip, source, send pill; end card over the dimmed phone
 10. Facts: PASS: Google Research Night Sight (2018) and Google Store Pixel 10a specs (read 23 Dec 2026)
-11. Post data: PASS: captions.json showreel-tech-night-stack, channel tech, postOn 2026-12-25 postAt 20:00, hidden true until LEARNING PASS + final render
+11. Post data: PASS: captions.json showreel-tech-night-stack, channel tech, hidden true, NO post date: HELD 23 Dec 20:05 IST (Prashant called the one-object-on-black template "pathetic animation"; rethink thread makes a new motion proof first). Not for automatic posting.
 12. Review file: PASS: this file, reel card at the top
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
@@ -51,6 +51,7 @@ References used (design/references.md): RS-49-1
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
 LEARNING PASS: YES (reviewer: Rethink the Tech channel thread, not the builder; 23 Dec 2026 19:25 IST; retellable, sourced, one-stamp verdict, second-half hero action added)
+HELD 23 Dec 2026 20:05 IST (coordinator relay of Prashant 20:04 IST): no render, no post date, not armed for automatic posting until the new Tech motion proof lands.
 Tests: question opener + late reveal
 
 PREMIUM: animation 7/10 (t 18.5 s the 15 shots stack into the screen and the grain melts away), cleanliness 7/10 (t 0.0 s one phone on a dark street under one question), premium 7/10 (t 29 s the phone with the SKIP stamp and the Pixel 10a chip)
