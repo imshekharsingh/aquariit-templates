@@ -1,7 +1,15 @@
 {
  "_doc": "The 'Studio app' card on Today (client 18 Dec 2026: 'if there are any limitations, flag it in the app, like a critical bug or something which needs my go-ahead'). Kept by the app thread ('Grow the app into a studio view'); any session may add an issue. state: fixed | fixing | needs-you | limit. sev: critical | high | normal. Plan weeks: state done | doing | next.",
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "issues": [
+  {
+   "id": "ig-comments-token",
+   "sev": "high",
+   "state": "needs-you",
+   "date": "2026-12-23",
+   "title": "Let the studio read Instagram comments (web token)",
+   "note": "Client, 23 Dec: priority, today or tomorrow. Our token reads comment counts but not the text (the 31 Oct number-wiggle reel has 11, incl. one about fonts). 1) developers.facebook.com > your app > Use cases > Instagram API > Customize: add instagram_business_manage_comments. 2) API setup with Instagram business login > Generate token for @webin20sec. 3) Paste it into the GitHub secret INSTAGRAM_TOKEN (Settings > Secrets and variables > Actions), never in chat. Then say done; the studio runs Instagram collect with comments on (read-only)."
+  },
   {
    "id": "revamp-3",
    "sev": "normal",
