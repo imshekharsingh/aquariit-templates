@@ -35,7 +35,7 @@ SOURCE PILL (in the verdict card): "Apple, Google, Xiaomi pages".
 3. "Blood soaks up green. Each beat pushes more blood through, so less light comes back. [0.4 s breath] The sensor counts the dips: seventy-two."
 4. "So, a pricey watch just for heart rate? A budget band measures it the same way, with light."
 5. "For heart rate alone, skip the upgrade."   [formula; SKIP stamp lands on "skip"]
-6. "Send this to someone buying a watch just for heart rate."
+6. "Send this to someone buying a watch for heart rate."
 Hook text (0.0-2.8 s, word for word what the voice says, one idea): "Why does your watch" / "flash green?" (second line in the lime accent).
 Fixed title from 2.8 s: "How your watch reads heart rate"
 Voice watch-outs: "seventy-two" spelled out; "reading" is fine (not the past-tense heteronym); "dips" not "drops".
@@ -71,7 +71,7 @@ buying a watch just for heart rate. / Pay or skip? Comment one word." (no medica
 | 3 | 10.0-20.6 | S3 | GRASP 1 (10.0-12.4, "Blood soaks up green"): beams reach the vessel and END dark in it. FLOW (12.4-16.2): on "Each beat" the vessel SWELLS and the returning glow DIMS to .45, 0.83 s per beat; the watch BOBS 4 px on each beat; the meter drops with each one. Breath 0.4 s. GRASP 2 (16.6-20.6, "counts the dips"): the trace draws beside the section, dots 1-2-3 stamp on the dips in 2.5 s; the camera RISES 19.0-19.8 (PB.travel) to a top view of the watch face (no flip: the profile watch turns face-up inside the rise), then 19.8-20.4 the trace folds into the face as "72", landing on "seventy-two", and the watch PULSES with it. | section, beats, meter, trace. Brightest spot: beam into the vessel (3a), dimming glow + meter (3b), the trace then "72" (3c). | band enters from the right |
 | 4 | 20.8-26.0 | S4 | HAND-OVER: on "pricey watch" the watch STEPS FORWARD (1.06); on "budget band" it STEPS ASIDE (x -60 px, scale .92) and turns to the band as the band slides in; on "same way" both TILT up 25 deg together so their lit undersides show at the edge (0.5 s), both lights pulse (no traces); GRASP 3 (24.6-26.0): "same method: light" chip lands between them. | band, chip, traces. | card rises under both |
 | 5 | 26.2-28.6 | S5 | FORMULA: the verdict card rises; rows land on their device (PR.restyle); on "skip" the SKIP stamp lands (0.2 s, soft thud) and the watch gives a small "no" sway while the band BOBS once. | card, stamp. | keep frame |
-| 6 | 28.8-34.0 | S6 | KEEP FRAME: watch + band alive (slow sway, both lights pulsing, "72" steady on the watch face; no extra mark: the chip already says "same method"). Send pill "Send this to someone buying a watch just for heart rate." lands on the voice. End card starts 0.3 s after the last spoken word (~34.0 s, real voice timing), reel ~35.5 s. Nothing else enters after 30 s except the end card. | card, mark, send pill, end card. | loops to frame 0 |
+| 6 | 28.8-34.0 | S6 | KEEP FRAME: watch + band alive (slow sway, both lights pulsing, "72" steady on the watch face; no extra mark: the chip already says "same method"). Send pill "Send this to someone buying a watch for heart rate." lands on the voice. End card starts 0.3 s after the last spoken word (~34.0 s, real voice timing), reel ~35.5 s. Nothing else enters after 30 s except the end card. | card, mark, send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5)
 | beat | time | GRASP/FLOW | eye takes in | hero | moves / around the hero | voice |
@@ -135,3 +135,7 @@ check); caption fit tip credits Google only for "a finger's width". Nice-to-have
 without the extra mark or the ticking 72. Projection sits 1 under 40: the motion proof (beat 3) must earn LOOK/MOTION 8+ at full size, or the
 board goes back, before the rest is built.
 STATE 23 Dec ~11:30 IST: board done, animation HELD until episode 1 (fast charging) passes review and scripts/kit/payorskip.js is on main.
+
+## Series review (Tech rethink thread, 23 Dec ~10:44 IST): BUILD (~39-40), same condition (beat 3 motion proof LOOK/MOTION 8+ at full size first).
+Applied: send line "Send this to someone buying a watch for heart rate." Rules for the build: if the voice check runs past ~35 s, cut "Through
+your skin." from S1 (the dive shows it) rather than speeding up; S4 keeps "the same way", never "just as well".
