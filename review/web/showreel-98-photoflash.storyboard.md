@@ -12,9 +12,9 @@ Flash family (4,017; the web study's Thu 7 Jan slot): a feed every viewer scroll
 ## Script (6 lines, ~53 words)
 1. "Why do your photos flash white as they load?"
 2. "Each one starts blank, flashes, then pops in."
-3. "On a dark page, that hurts."
+3. "On a dark page, every flash hurts your eyes."
 4. "Here's the fix: give each image its shape with aspect ratio, and a background in its own colour."
-5. "Now they fade in calmly."
+5. "Now each photo fades in, calm and quiet."
 6. "Works on feeds, galleries and shops."
 Send line (mono label, keep frame): "Send this to whoever built your feed."
 

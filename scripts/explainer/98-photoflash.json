@@ -7,7 +7,7 @@
  "vignette": true,
  "cover": 3,
  "voice": {
-  "text": "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, that hurts. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now they fade in calmly. Works on feeds, galleries and shops.",
+  "text": "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm and quiet. Works on feeds, galleries and shops.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": 0.55
@@ -68,16 +68,16 @@
   "beats": [
    [
     0,
-    8.844813953488371,
+    9.796930232558138,
     "every photo flashes a pale blank before it shows"
    ],
    [
-    8.844813953488371,
-    14.369941860465113,
+    9.796930232558138,
+    14.832058139534878,
     "here's the fix: shape and colour first"
    ],
    [
-    14.369941860465113,
+    14.832058139534878,
     23.5,
     "the photos fade in on their own colour"
    ]
@@ -85,14 +85,14 @@
   "steps": [
    [
     0,
-    8.844813953488371
+    9.796930232558138
    ],
    [
-    8.844813953488371,
-    14.369941860465113
+    9.796930232558138,
+    14.832058139534878
    ],
    [
-    14.369941860465113,
+    14.832058139534878,
     23.5,
     "loop"
    ]
@@ -104,13 +104,13 @@
     "the feed reloads and the photos flash in turn"
    ],
    [
-    8.844813953488371,
-    9.344813953488371,
+    9.796930232558138,
+    10.296930232558138,
     "the card steps back for the code"
    ],
    [
-    14.369941860465113,
-    14.819941860465113,
+    14.832058139534878,
+    15.282058139534877,
     "the card comes back full size"
    ]
   ]

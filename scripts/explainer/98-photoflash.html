@@ -84,7 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, that hurts. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now they fade in calmly. Works on feeds, galleries and shops.";
+  var TEXT = "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm and quiet. Works on feeds, galleries and shops.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -96,8 +96,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function anchors(){
     align();
     A = { load: at('load'), blank: at('blank'), flashes: at('flashes'), pops: at('pops'), dark: at('dark'), hurts: at('hurts'), fix: at('fix'), give: at('give'),
-      shape: at('shape'), aspect: at('aspect'), ratio: at('ratio'), background: at('background'), colour: at('colour'), now: at('now'), fade: at('fade'),
-      calmly: at('calmly'), works: at('works'), feeds: at('feeds'), galleries: at('galleries'), shops: at('shops') };
+      shape: at('shape'), aspect: at('aspect'), ratio: at('ratio'), background: at('background'), colour: at('colour'), now: at('now'), fade: at('fades'),
+      calmly: at('calm'), works: at('works'), feeds: at('feeds'), galleries: at('galleries'), shops: at('shops') };
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.blank - .5, A.hookIn + .05);
     A.codeEnd = Math.min(A.colour - .2, A.now - .6); A.on = A.now - .2;
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.5, lastW.e + 1.5); window.DURATION = DUR;
@@ -197,7 +197,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var html = '';
     if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
       ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
-        var col = /^(shape|aspect|ratio|colour|calmly)/i.test(w.d) ? 'var(--acc)' : /^(flashes|blank|hurts)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        var col = /^(shape|aspect|ratio|colour|calm)/i.test(w.d) ? 'var(--acc)' : /^(flashes|blank|hurts)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
         html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
     $('cap').innerHTML = html; $('cap').style.top = (686 - 18 * io(P(t, A.feeds - .35, A.feeds - .05))) + 'px';
     var sk = out(P(t, A.works + .3, A.works + .7)); $('send').style.opacity = sk; $('send').style.transform = 'translateY(' + (1 - sk) * 8 + 'px)';

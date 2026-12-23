@@ -9,7 +9,7 @@ Fill before the build (design/direction.md: the card, and this channel's default
 4. Light and mood: web-nov-classic: flat #121110 ground, surface #1c1a1f, paper #f2efe8; amber #ffb547 the one accent; red #ff5a4a only on the fault rings; drawn duotone photos in amber-browns; the flash a pale #cfcac1 (kept under the BULK white line). | Why: the winners' colour; the photos belong to the palette
 5. Type motion: hook words rise; mono labels top-left/top-right (#lbl, HUD FLASHES n / CSS 2 LINES / ASPECT RATIO / TINT ITS COLOUR / 2 LINES OF CSS); left captions 34 px at y 686; deck label under the deck. | Why: the winners' type system
 6. Transitions: the card rises at the hook's exit, shrinks for the code, returns; the deck swaps 4 flashes -> code -> 0 flashes -> uses chips. | Why: every change grows from the one screen
-7. Sound moments (experiment 7): no music bed; a click on every flash, a softer click as each fixed photo lands, ticks while the code types, taps on the chips | Why: the one variable this trial tests
+7. Sound moments: experiment 7, no music bed; a click on every flash, a softer click as each fixed photo lands, ticks while the code types, taps on the chips | Why: the one variable this trial tests
 8. Rewatch moment: the first calm reload: four boxes already in their colours, the photos fading in with an amber ring. | Why: the whole fix in one beat
 9. Payoff: "Works on feeds, galleries and shops." with chips, the photos swapping places, prices dropping in, "SEND THIS TO WHOEVER BUILT YOUR FEED". | Why: the rule spreads, sendable
 
