@@ -101,7 +101,7 @@ r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
 ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
 r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
 ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
-const SHJ = JSON.parse(readFileSync('design/shorts.json', 'utf8')).reels;
+const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
 ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');

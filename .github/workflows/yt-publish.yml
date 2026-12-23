@@ -2,7 +2,7 @@ name: YouTube Short
 
 # YouTube Shorts for every channel (client 23 Dec 2026 20:36 IST: every reel goes to Instagram and its channel's Shorts channel; web main + trials share
 # one). By hand for now: mode=test uploads one reel UNLISTED and reads back whether Google locks it to private; mode=post uploads a public Short, released
-# only by his approval in the app or a catch-up "ok" line in design/shorts.json, and only when design/auto-post.json youtube.channels.<ch>.on. dry=1 stops
+# only by his approval in the app or a catch-up "ok" line in templates/studio/shorts.json, and only when design/auto-post.json youtube.channels.<ch>.on. dry=1 stops
 # before the upload. The YouTube key stays in the app (scripts/yt-publish.mjs asks it for a 1-hour access token and never prints it).
 run-name: "YouTube Short · ${{ inputs.mode }} ${{ inputs.reel }}"
 on:
@@ -18,7 +18,7 @@ on:
         required: true
         type: string
       key:
-        description: "App key if not the reel name (trial:YYYY-MM-DD for a web trial); empty = design/shorts.json or the reel name"
+        description: "App key if not the reel name (trial:YYYY-MM-DD for a web trial); empty = templates/studio/shorts.json or the reel name"
         required: false
         default: ""
         type: string

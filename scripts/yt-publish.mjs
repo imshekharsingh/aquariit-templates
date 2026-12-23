@@ -4,9 +4,9 @@
 //   MODE=test  REEL=<a reel of that channel>  uploads it UNLISTED, then reads back its status: if Google forced it to private (the lock on uploads from
 //              unaudited API projects), prints YT LOCKED, else YT OPEN. The test video stays unlisted (delete it in YouTube Studio if you like).
 //   MODE=post  REEL=<reel>                    a public Short, released ONLY by his approval in the app (GET /api/review/<key>, valid) or by an "ok" line
-//              in design/shorts.json (catch-ups he asked for by name), and only when design/auto-post.json youtube.channels.<ch>.on. Never twice: same
+//              in templates/studio/shorts.json (catch-ups he asked for by name), and only when design/auto-post.json youtube.channels.<ch>.on. Never twice: same
 //              title in the channel's last 50 uploads, or the app already marks the key uploaded. After the upload it marks the key in the app (/api/shorts).
-//   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = design/shorts.json reels.<reel>.key, else the reel name.
+//   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   DRY=1: everything up to the upload (sign-in, access, words, the double check), then stops.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE (default https://templates.aquariit.com), YT_API (default https://www.googleapis.com)
 import { readFileSync, existsSync } from 'node:fs';
@@ -17,7 +17,7 @@ const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 if (!['test', 'post'].includes(MODE)) die('MODE is test or post.');
 if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL)) die('REEL is a showreel name. Nothing was uploaded.');
 const cfg = loadCfg(), yt = cfg.youtube || {}, caps = loadCaps(), m = caps[REEL];
-const SH = existsSync(new URL('../design/shorts.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../design/shorts.json', import.meta.url), 'utf8')).reels || {} : {};
+const SH = existsSync(new URL('../templates/studio/shorts.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../templates/studio/shorts.json', import.meta.url), 'utf8')).reels || {} : {};
 const words = SH[REEL] || {}, KEY = String(process.env.KEY || '').trim() || words.key || REEL;
 if (!m) die(`${REEL} is not in captions.json. Nothing was uploaded.`);
 const CH = m.channel, ycfg = (yt.channels || {})[CH];
@@ -27,7 +27,7 @@ if (/^trial:/.test(KEY) && CH !== 'web') die('Trial keys are web only. Nothing w
 if (MODE === 'post' && !ycfg.on) die(`Shorts uploads for ${CH} are switched off in design/auto-post.json (youtube.channels.${CH}.on). Nothing was uploaded.`);
 if (MODE === 'post' && m.hidden && !/^trial:/.test(KEY)) die('This reel is not released (hidden). Nothing was uploaded.');
 
-// words: design/shorts.json first; else the caption's first line as title and the caption as description, "Follow" -> "Subscribe"
+// words: templates/studio/shorts.json first; else the caption's first line as title and the caption as description, "Follow" -> "Subscribe"
 const ytWords = (m, w = {}) => {
   const sub = (t) => String(t || '').replace(/\bFollow\b/g, 'Subscribe').replace(/\bfollow\b/g, 'subscribe');
   const first = String(m.caption || '').split('\n')[0].replace(/\s+#\S+/g, '').trim();
@@ -51,7 +51,7 @@ const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { Cooki
 if (MODE === 'post') {
   const rv = await site('/api/review/' + encodeURIComponent(KEY)).then((r) => r.json()).catch(() => ({}));
   const approved = rv.state === 'approved' && rv.valid === true;
-  if (!approved && !words.ok) die(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in design/shorts.json. Nothing was uploaded.`);
+  if (!approved && !words.ok) die(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in templates/studio/shorts.json. Nothing was uploaded.`);
   console.log(`Released by: ${approved ? `his approval in the app (${rv.day} ${rv.time})` : words.ok}`);
   const sh = await site('/api/shorts').then((r) => r.json()).catch(() => ({}));
   const done = sh.posted && sh.posted[KEY];
