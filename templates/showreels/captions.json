@@ -8024,6 +8024,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-sheet-01-trim": {
@@ -8046,7 +8051,8 @@
   "channel": "web",
   "postOn": "2026-12-27",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
+  "heldNote": "New version coming by 6:30 PM Saturday",
   "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
   "aiLabel": false,
   "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
@@ -8086,6 +8092,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-97-listsort": {
@@ -8132,6 +8143,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-96-popjump": {
@@ -8178,6 +8194,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.3
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-tech-night-stack": {
@@ -8372,6 +8393,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-97-toggle": {
@@ -8418,6 +8444,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-98-photoflash": {
@@ -8464,6 +8495,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-tech-200mp": {
