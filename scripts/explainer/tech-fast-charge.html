@@ -38,7 +38,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #pct span{display:block}
 #bolt{position:relative;margin-top:8px;width:184px;height:12px;border-radius:6px;background:rgba(16,17,19,.13);overflow:hidden}
 #bolt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#2b55ff}
-#rate{position:relative;margin-top:12px;color:#3a3c42;white-space:nowrap;font:600 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:0}
+#rate{position:relative;margin-top:12px;color:#3a3c42;white-space:nowrap;font:600 19px/22px 'Inter',system-ui,sans-serif;letter-spacing:0}
 #chart{position:absolute;left:8px;top:176px;width:200px;height:150px;overflow:visible}
 #chart text{font-family:'Inter',system-ui,sans-serif}
 #chart .ax{stroke:rgba(16,17,19,.25);stroke-width:1.5;fill:none}
@@ -69,27 +69,39 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #cb1{background:#a9bdf5}
 #cb2{background:#6d7078}
 /* screen space */
-#hook{left:34px;top:134px;font-weight:700;letter-spacing:-.035em;line-height:1;z-index:10}
+#hook{left:34px;top:150px;font-weight:700;letter-spacing:-.035em;line-height:1;z-index:10}
 #hook span{display:block;transform-origin:0 80%}
-#hook .l1{font-size:30px;color:var(--txt)}
-#hook .l2{font-size:36px;color:var(--rim);margin-top:4px;text-shadow:0 0 18px color-mix(in srgb,var(--hero) 80%,transparent)}
+#hook .l1{font-size:26px;color:var(--txt)}
+#hook .l2{font-size:30px;color:var(--fix);margin-top:3px;text-shadow:0 0 18px color-mix(in srgb,var(--hero) 80%,transparent)}
 #title{left:34px;top:134px;font:700 32px/1 var(--f);letter-spacing:-.03em;opacity:0;z-index:10;white-space:nowrap}
 #title span{color:var(--fix)}
 #title em{font-style:normal;color:var(--rim)}
-#ver{left:34px;top:648px;width:472px;height:150px;z-index:10;opacity:0;padding:0}
-#ver .r{position:absolute;left:18px;width:436px;height:52px}
+#ver{left:34px;top:636px;width:472px;height:152px;z-index:10;opacity:0;padding:0}
+#ver .r{position:absolute;left:144px;width:310px;height:52px}
 #ver .r b{position:absolute;left:44px;top:4px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #ver .r small{position:absolute;left:44px;top:28px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
 #ver .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px}
 #ver .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
-#send{left:34px;top:176px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap;width:fit-content}
-#send em{font-style:normal;color:var(--fix)}
+/*payorskip:begin*/
+/* PAY OR SKIP series pieces (Tech, 23 Dec 2026; format: thread "Rethink the Tech channel"). One place to rename: SERIES in the scene script.
+   #pstag  series tag, top-left, the whole reel. #pstamp  verdict stamp: .pay (cobalt fill, white word) / .skip (graphite fill, light outline) / .dep (split cobalt/graphite); lands in ~0.2 s, one soft thud, no wobble.
+   #psend  the closing line, on the end card. #psend + #psnext = the end card (~last 3.5 s): the send line, then "PAY OR SKIP · Nº n+1 next: <product>". */
+#pstag{left:34px;top:126px;z-index:11;font:600 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:.14em;color:var(--rim);white-space:nowrap;font-variant:small-caps}
+#pstamp{position:absolute;left:18px;top:14px;width:92px;height:92px;border-radius:46px;display:flex;align-items:center;justify-content:center;font:800 18px/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;color:#fff;transform-origin:46px 46px}
+#pstamp.pay{background:#2b55ff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+#pstamp.skip{background:#26282d;box-shadow:inset 0 0 0 2px rgba(239,236,226,.55);color:var(--ink)}
+#pstamp.dep{background:linear-gradient(90deg,#2b55ff 50%,#26282d 50%);box-shadow:inset 0 0 0 2px rgba(239,236,226,.5)}
+#psend{left:34px;top:154px;width:472px;height:98px;z-index:12;opacity:0;padding:0}
+#psend .t{position:absolute;left:22px;top:16px;width:430px;white-space:nowrap;font:700 26px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+#psnext{position:absolute;left:22px;bottom:16px;font:600 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:.06em;color:var(--rim);white-space:nowrap}
+#psnext b{font-weight:600;color:var(--ink);letter-spacing:0}
+/*payorskip:end*/
 #cap2{left:34px;top:740px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
-.pu-card,.pu-card *,#scr *,#src,#send,#brick *{font-family:'Inter',system-ui,sans-serif}
+.pu-card,.pu-card *,#scr *,#src,#pstag,#brick *{font-family:'Inter',system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -105,25 +117,27 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="ph" class="a pu-device" data-hero="1" data-subject data-form="surface">
   <div id="scr" data-ui="screen">
    <div id="sui" style="position:absolute;left:0;top:0;width:100%;height:100%">
-   <div id="pct"><span id="pv">12%</span><div id="bolt"><i id="bf"></i></div><div id="rate" class="pu-label">Charging</div></div>
-   <svg id="chart" data-pu="off" viewBox="0 0 200 150"><path class="ax" d="M8 142 H196"/><path id="g50" class="gd" d="M8 75 H196"/><path id="g80" class="gd" d="M8 35 H196"/><path id="l20" d=""/><path id="l40" d=""/><circle id="d20" r="5" fill="#5c606a"/><circle id="d40" r="5.5" fill="#2b55ff"/><text id="tka" y="166" font-size="18" font-weight="600" fill="#1838d6">20 min</text><text id="tkb" y="166" font-size="18" font-weight="600" fill="#3a3c42">30 min</text></svg>
+   <div id="pct"><span id="pv">80%</span><div id="bolt"><i id="bf"></i></div><div id="rate" class="pu-label">Charging</div></div>
+   <svg id="chart" data-pu="off" viewBox="0 0 200 150"><path class="ax" d="M8 142 H196"/><path id="g50" class="gd" d="M8 75 H196"/><path id="g80" class="gd" d="M8 35 H196"/><path id="l20" d=""/><path id="l40" d=""/><circle id="d20" r="5" fill="#5c606a"/><circle id="d40" r="5.5" fill="#2b55ff"/><text id="tka" y="166" font-size="19" font-weight="600" fill="#1838d6">20 min</text><text id="tkb" y="166" font-size="19" font-weight="600" fill="#3a3c42">30 min</text></svg>
    </div>
-     </div>
+   <svg id="bat" data-pu="off" viewBox="0 0 226 390" style="position:absolute;left:0;top:0;width:226px;height:390px;opacity:0;visibility:hidden"><rect id="cell" x="10" y="56" width="206" height="318" rx="20" fill="#1d1f24" stroke="rgba(200,215,255,.35)" stroke-width="2"/><text x="24" y="90" font-size="18" font-weight="600" fill="#efece2" font-family="Inter,system-ui,sans-serif">Inside the battery</text><path d="M96 106 V350" stroke="rgba(239,236,226,.35)" stroke-width="2" stroke-dasharray="5 6"/><g id="slots"></g><g id="ions"></g></svg>
+   </div>
  </div>
  <div id="card" class="a pu-card" style="background:#1f2024">
-  <div class="h pu-label" id="ch">Leave in</div><div id="cv" class="pu-label">20 min</div>
+  <div class="h pu-label" id="ch">Charging</div><div id="cv" class="pu-label">racing to 80 %</div>
   <div id="cbar"><i id="cb2"></i><i id="cb1"></i></div>
  </div>
 </div>
 </div>
-<div id="hook" class="a" data-hook><span class="l1">You leave in 20 min.</span><span class="l2">12 %. Faster charger?</span></div>
-<div id="title" class="a" data-hook>Is <em>fast charging</em> <span>worth it?</span></div>
+<div id="pstag" class="a" data-hook>Pay or skip · Nº 1</div>
+<div id="hook" class="a" data-hook><span class="l1">Why does the last 20 %</span><span class="l2">take forever?</span></div>
 <div id="ver" class="a pu-card" style="background:#1f2024">
- <div class="r" id="v1" style="top:14px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Worth it if</b><small>you top up in a hurry</small></div>
- <div class="r" id="v2" style="top:66px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip it if</b><small>you charge overnight</small></div>
- <div id="src" class="a" data-hook>Source: Apple Support</div>
+ <div id="pstamp" class="dep">DEPENDS</div>
+ <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Pay if</b><small>you top up in a hurry</small></div>
+ <div class="r" id="v2" style="top:62px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip it if</b><small>you charge overnight</small></div>
+ <div id="src" class="a" data-hook>Source: Apple</div>
 </div>
-<div id="send" class="a" data-hook>Send to <em>whoever's buying a charger</em></div>
+<div id="psend" class="a pu-card" style="background:#1f2024"><div class="t" id="pst">Send this to someone buying one.</div><div id="psnext">PAY OR SKIP · Nº 2 next: <b>AirPods Pro 3</b></div></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
@@ -3573,144 +3587,170 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Twenty minutes till you leave. Your phone's at twelve percent. Will a faster charger save you? Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. Your old one? About thirty. But past eighty percent, charging slows to a trickle, whatever the charger. And if it's hot, the phone slows down on its own. So overnight, a faster charger buys you nothing. Worth it, if you top up in a hurry. Send this to whoever's buying a charger for Christmas.";
-  var DUR = 36.7, AT = [0.2, 2.25, 4.6, 7.4, 13.1, 14.3, 16.2, 21.2, 25.1, 29.1, 32.1], LINES = [5, 5, 6, 14, 3, 2, 12, 11, 8, 9, 9];
-  var V, PH, A = {}, BK = [], ST = null, DOTS = [], CP = $('cp'), CPL = 0;
+  var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay, if you top up in a hurry. Send this to someone buying one.";
+  var DUR = 37.2, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 19.15, 24.75, 29.1, 33.0], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 8, 6];
+  var SERIES = { name: 'Pay or skip', n: 1, next: 'AirPods Pro 3', verdict: 'dep', word: 'DEPENDS' };   // the series pieces read only this: rename here
+  var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 1400).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,transparent 70%);opacity:' + (.05 + s3 * .07).toFixed(3);
       $('far').appendChild(e); BK.push(e); }
     var gc = $('grain').getContext('2d'), im = gc.createImageData(270, 480); for (i = 0; i < im.data.length; i += 4) { var q = i >> 2, v = (((q * 2654435761) ^ (q >>> 7) * 40503) >>> 0) % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
     gc.putImageData(im, 0, 0); $('grain').style.width = '540px'; $('grain').style.height = '960px'; $('pool').style.width = '540px'; $('pool').style.height = '960px';
-    for (i = 0; i < 6; i++) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 4.5); $('dots').appendChild(c); DOTS.push(c); }
+    for (i = 0; i < 6; i++) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 4.5); $('dots').appendChild(c); DOTS.push(c); }
+    // the battery cutaway: 30 slots (6 rows x 5) on the right, 30 ions waiting on the left; ion i goes to slot (i * 7) % 30 so the rows fill scattered
+    for (i = 0; i < 30; i++) { var r = Math.floor(i / 5), k = i % 5, sl = document.createElementNS(NS, 'rect');
+      sl.setAttribute('x', 110 + k * 20); sl.setAttribute('y', 108 + r * 42); sl.setAttribute('width', 16); sl.setAttribute('height', 16); sl.setAttribute('rx', 5);
+      $('slots').appendChild(sl); SLOT.push({ el: sl, x: 118 + k * 20, y: 116 + r * 42 }); }
+    for (i = 0; i < 30; i++) { var c2 = document.createElementNS(NS, 'circle'); c2.setAttribute('r', 5); $('ions').appendChild(c2);
+      var hr = Math.floor(i / 5), hk = i % 5; ION.push({ el: c2, hx: 28 + hk * 12 + (hr % 2) * 5, hy: 116 + hr * 42, s: (i * 7) % 30 }); }
   })();
   function plan(){ var T = TEXT.split(/\s+/), W = [], k = 0; LINES.forEach(function(n, li){ var t = AT[li]; for (var j = 0; j < n; j++, k++) { var w = T[k], d = .2 + w.length * .028; W.push({ w: w, s: t, e: t + d }); t += d + .07; } }); return W; }
-  // ---- the charge curve: % after m minutes on a charger that reaches 50 % at m50; fast to 80 %, then a trickle; heat flattens it ----
-  function curve(m, m50, hot){ var p = 12; var k = 38 / m50; var to80 = m50 + 30 / k; if (m <= to80) p = 12 + k * m; else p = 80 + 20 * (1 - Math.exp(-(m - to80) / (28 + 14 * hot))); return Math.min(100, p); }
+  // ---- the charge curve (chart beat): % after m minutes on a charger that reaches 50 % at m50; fast to 80 %, then the same trickle on any charger ----
+  function curve(m, m50){ var p = 12, k = 38 / m50, to80 = m50 + 30 / k; if (m <= to80) p = 12 + k * m; else p = 80 + 20 * (1 - Math.exp(-(m - to80) / 30)); return Math.min(100, p); }
+  function cpath(m50, upto, mMax){ var d = '', n = 40; for (var i = 0; i <= n; i++) { var m = upto * i / n, p = curve(m, m50), x = 8 + 188 * m / mMax, y = 142 - 134 * p / 100; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
+  // ---- ion timing: 24 fly fast (to 80 %), 4 jam at the separator, then 6 pass one at a time (the trickle) ----
+  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .85, d: 1.0 }; }
   function anchors(words){ CAMT = null;
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(3); KM.reset(DUR); if (typeof PK !== 'undefined') PK.reset(DUR);
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
-    ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
-    PP.pin($('src'), $('ver'), { corner: 'bl', inset: 18 });
-    
+    var ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
+    PP.pin($('src'), $('ver'), { corner: 'bl', inset: 12 });
+    $('pstag').textContent = SERIES.name + ' · Nº ' + SERIES.n; $('pstamp').className = SERIES.verdict; $('pstamp').textContent = SERIES.word;
+    $('psnext').innerHTML = SERIES.name.toUpperCase() + ' · Nº ' + (SERIES.n + 1) + ' next: <b>' + SERIES.next + '</b>';
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    while (S.length < 11) S.push(S[S.length - 1] + 2);
-    var L = S.slice(0, 11); A.L = L;
-    A.twelve = at('twelve', 1, L[1] + .9); A.faster = at('faster', 1, L[2] + .4); A.title = Math.max(3.2, L[2] - .2);
-    A.fifty = at('fifty', 1, L[3] + 1.2); A.twenty = at('twenty', 2, L[3] + 2.4); A.forty = at('forty', 1, L[3] + 4.4); A.thirty = at('thirty', 1, L[5] + .5);
-    A.eighty = at('eighty', 1, L[6] + .5); A.trickle = at('trickle', 1, L[6] + 2.6); A.hot = at("hot", 1, L[7] + .6); A.own = at('own', 1, L[7] + 2.6);
-    A.night = at('overnight', 1, L[8] + .3); A.nothing = at('nothing', 1, L[8] + 2.6); A.worth = at('worth', 1, L[9]); A.hurry = at('hurry', 1, L[9] + 1.8);
-    A.send = at('send', 1, L[10]); A.keys = [at('twenty', 1, .3), at('leave', 1, 1.2), at('percent', 1, 3.3), at('save', 1, 5.7), at('says', 1, 7.7), at('watts', 1, 11.8), at('old', 1, 13.3), at('percent', 3, 16.8), at('charger', 3, 19.6), at('slows', 2, 22.5), at('buys', 1, 27.0), at('worth', 1, 29.0), at('hurry', 1, 30.4), at('buying', 1, 33.2)]; A.xmas = at('christmas', 1, L[10] + 2.4); A.capStart = .15; A.capEnd = L[9] - .15; A.ver = L[9] - .1;
+    while (S.length < 10) S.push(S[S.length - 1] + 2);
+    var L = S.slice(0, 10); A.L = L;
+    A.e80 = at('eighty', 1, L[0] + 1.4); A.last = at('last', 1, L[1] + .5); A.forever = at('forever', 1, L[1] + 1.7); A.inside = at('inside', 1, L[2] + 1.4);
+    A.push = at('pushes', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
+    A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
+    A.e80b = at('eighty', 2, L[6] + .6); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
+    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('pay', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
+    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
+    A.bin = L[2] + .2; A.bout = L[7] - .3;
+    A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.inside, A.push, A.slots, A.fast, A.full, A.wear, A.e80b, A.trickle, A.purpose, A.faster, A.first, A.worth, A.hurry, at('buying', 1, L[9] + 1.2)];
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
-    KM.cue({ t: .02, k: 'hit', g: .3, p: -2 }); KM.cue({ t: A.twelve + .02, k: 'tick', g: .2, p: 1 });
-    KM.cue({ t: A.faster - .03, k: 'swish', d: .3, g: .2, p: 2 }); KM.cue({ t: A.faster + .25, k: 'tick', g: .24, p: 5 }); KM.cue({ t: A.title, k: 'swish', d: .3, g: .16, p: 1 });
-    KM.cue({ t: A.fifty + .02, k: 'tick', g: .24, p: 4 }); KM.cue({ t: A.forty + .02, k: 'tick', g: .22, p: 6 }); KM.cue({ t: A.thirty + .02, k: 'tick', g: .2, p: 1 });
-    KM.cue({ t: A.eighty, k: 'tick', g: .18, p: -1 }); KM.cue({ t: A.trickle + .05, k: 'swish', d: .4, g: .14, p: -4 }); KM.cue({ t: A.hot + .02, k: 'tick', g: .18, p: -5 });
-    KM.cue({ t: A.night + .05, k: 'swish', d: .4, g: .16, p: -2 }); KM.cue({ t: A.nothing - .02, k: 'tick', g: .16, p: -6 });
+    KM.cue({ t: .02, k: 'hit', g: .3, p: -2 }); KM.cue({ t: A.e80 + .02, k: 'tick', g: .22, p: 4 }); KM.cue({ t: A.forever + .05, k: 'swish', d: .5, g: .14, p: -5 });
+    KM.cue({ t: A.bin - .1, k: 'swish', d: .4, g: .2, p: 1 });
+    for (var ii = 0; ii < 24; ii += 3) KM.cue({ t: ionT(ii).t0 + ionT(ii).d, k: 'tick', g: .12, p: 6 + ii % 4 });
+    KM.cue({ t: A.wear + .02, k: 'hit', g: .2, p: -8 });
+    for (var jj = 24; jj < 30; jj++) KM.cue({ t: ionT(jj).t0 + ionT(jj).d, k: 'tick', g: .14, p: 2 });
+    KM.cue({ t: A.bout, k: 'swish', d: .4, g: .16, p: -2 }); KM.cue({ t: A.faster + .05, k: 'tick', g: .22, p: 5 });
     KM.cue({ t: A.ver + .1, k: 'swish', d: .3, g: .18, p: 2 }); KM.cue({ t: A.hurry + .1, k: 'resolve', g: .26, x: 270, r: .3, notes: [55, 62, 67] });
-    KM.cue({ t: A.send + .05, k: 'tick', g: .18, p: 3 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    KM.cue({ t: A.worth + .02, k: 'hit', g: .24, p: -6 }); KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
-    ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the charger and the card move with the ticks and the bed'); });
-    ['title', 'ver', 'send'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
-    [[A.fifty - 1.0, .7, 'pushIn'], [A.eighty - .6, .7, 'pullOut'], [A.night - .5, .7, 'pan'], [A.ver - .3, .6, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
-    window.HOLDS = [[A.eighty - .2, A.hot + .1], [DUR - 2.6, DUR]];   // the trickle is the deliberate slow beat (the lines creep, the bar pulses); the keep frame
+    ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the battery, the charger and the card move with the ticks and the bed'); });
+    ['hook', 'ver', 'psend', 'pstag'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
+    [[A.bin - .3, .8, 'pushIn'], [A.bout - .3, .8, 'pullOut'], [A.ver - .3, .6, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
+    window.HOLDS = [[A.trick0, A.bout - .4], [A.endc + .5, DUR]];   // the trickle is the deliberate slow beat (one ion at a time); the keep frame
     window.COVER = .4; KM.publish();
   }
   var CAMT = null;
-  function cpath(m50, upto, mMax, hot, x0, x1){ var d = '', n = 40; for (var i = 0; i <= n; i++) { var m = upto * i / n, p = curve(m, m50, hot), x = 8 + 188 * m / mMax, y = 142 - 134 * (p - 0) / 100; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
-    // ---- story clock: minutes shown on the chart. 40 W line draws on "fifty", 20 W on "thirty"; past 80 % both run on; overnight the axis widens to 8 h ----
-    var g40 = E.inOut3(P(t, A.fifty - .3, A.forty + .2)), g20 = E.inOut3(P(t, A.thirty - .4, A.thirty + .5)), run = E.inOut3(P(t, A.eighty - .2, A.hot - .2));   // the lines keep creeping through the trickle line
-    var hot = E.inOut3(P(t, A.hot - .1, A.hot + .5)) * (1 - E.inOut3(P(t, A.night - .3, A.night + .3))), ngt = E.inOut3(P(t, A.night - .1, A.night + .9));
-    var mMax = mix(mix(40, 110, run), 480, ngt);
-    var u40 = mix(mix(20 * g40, 110, run), 480, ngt), u20 = mix(mix(30 * g20, 110, run), 480, ngt) * (g20 > 0 || run > 0 ? 1 : 0);
-    $('l40').setAttribute('d', u40 > .2 ? cpath(20, u40, mMax, hot) : ''); $('l20').setAttribute('d', u20 > .2 ? cpath(30, u20, mMax, hot) : '');
-    function dot(id, m50, u){ var e = $(id); if (u <= .2) { if (id === 'd40') { e.setAttribute('cx', 8); e.setAttribute('cy', (142 - 134 * .12).toFixed(1)); e.setAttribute('opacity', 1); } else e.setAttribute('opacity', 0); return; } var p = curve(u, m50, hot); e.setAttribute('cx', (8 + 188 * u / mMax).toFixed(1)); e.setAttribute('cy', (142 - 134 * p / 100).toFixed(1)); e.setAttribute('opacity', 1); }
-    dot('d40', 20, u40); dot('d20', 30, u20);
-    $('g50').style.opacity = (1 - .6 * run).toFixed(3); $('g80').style.opacity = (.25 + .75 * E.inOut3(P(t, A.eighty - .2, A.eighty + .3))).toFixed(3);
-    // tick labels under the chart: where each line crosses 50 %; overnight they become the clock
-    var ta = E.out3(P(t, A.forty - .3, A.forty + .1)), tb = E.out3(P(t, A.thirty - .1, A.thirty + .3)), tf = 1 - run;
-    $('tka').setAttribute('x', (8 + 188 * 20 / mMax - 10).toFixed(1)); $('tkb').setAttribute('x', (8 + 188 * 30 / mMax - 22).toFixed(1));
-    $('tka').textContent = ngt > .5 ? '11 PM' : '20'; $('tkb').textContent = ngt > .5 ? '7 AM' : '30 min';
-    if (ngt > .5) { $('tka').setAttribute('x', 8); $('tkb').setAttribute('x', 146); }
-    $('tka').style.opacity = (ngt > .5 ? ngt : ta * tf).toFixed(3); $('tkb').style.opacity = (ngt > .5 ? ngt : tb * tf).toFixed(3);
-    $('tka').setAttribute('fill', ngt > .5 ? '#3a3c42' : SET.hero[1]);
-    // ---- the phone's own numbers: 12 % at frame 0, follows the 40 W line; trickles past 80; overnight 100 % ----
-    var pc = 12 + 38 * g40; if (run > 0) pc = mix(50, 87, run); if (hot > 0) pc -= 2 * hot; if (ngt > 0) pc = mix(pc, 100, ngt);
-    pc = Math.round(pc); $('pv').textContent = pc + '%'; $('bf').style.width = (pc * 1.84).toFixed(1) + 'px'; $('bf').style.background = pc >= 100 ? SET.accent : SET.hero[0];
-    $('bf').style.opacity = (run > .5 && ngt < .5 ? .7 + .3 * Math.sin(t * 3) : 1).toFixed(3);
-    var watts = t < A.faster + .12 ? '20 W' : '40 W';
-    $('rate').textContent = ngt > .5 ? 'Charged by 2 AM' : hot > .5 ? 'Hot: charging slowed' : run > .5 ? 'Past 80 %: trickle' : 'Charging · ' + watts;
+    var a0 = E.out3(P(t, 0, .6));
+    // ---- the phone's own screen (opening): the bar races to 80 % on "eighty", then crawls; "80%" appears with the word ----
+    var race = E.out3(P(t, 0, A.e80)), crawl = P(t, A.e80, A.bin + 1);
+    var pc = 40 + 40 * race + 4 * crawl; $('bf').style.width = (pc * 1.84).toFixed(1) + 'px'; $('bf').style.background = SET.hero[0];
+    $('bf').style.opacity = (t > A.last - .2 ? .75 + .25 * Math.sin(t * 3) : 1).toFixed(3);
+    var shw = t >= A.e80 - .05; if ($('pv').dataset.s !== String(shw)) { $('pv').dataset.s = String(shw); $('pv').innerHTML = shw ? '80%' : '<svg viewBox="0 0 24 24" width="44" height="44" style="display:block;margin:3px 0"><path d="M13.5 2 5 13.5h6L9.8 22 19 10h-6.2z" fill="' + SET.hero[0] + '"/></svg>'; }
+    $('pv').style.transform = 'scale(' + (1 + .08 * Math.sin(P(t, A.e80 - .05, A.e80 + .35) * Math.PI)).toFixed(3) + ')'; $('pv').style.transformOrigin = '0 50%';
+    $('rate').textContent = t < A.last - .2 ? 'Charging fast' : 'Slowing down';
+    // ---- inside the battery (from "inside" to "a faster charger") ----
+    var bi = E.inOut3(P(t, A.bin, A.bin + .6)) * (1 - E.inOut3(P(t, A.bout, A.bout + .5)));
+    var ch = E.inOut3(P(t, A.bout + .2, A.bout + .7));
+    $('bat').style.opacity = bi.toFixed(3); $('bat').style.visibility = bi > .01 ? 'visible' : 'hidden';
+    $('pct').style.opacity = (1 - Math.max(bi, ch)).toFixed(3); $('pct').style.visibility = bi > .99 || ch > .99 ? 'hidden' : 'visible';
+    var filled = 0, wearF = Math.sin(P(t, A.wear - .1, A.wear + .7) * Math.PI), jam = E.inOut3(P(t, A.full - .3, A.full + .4));
+    SLOT.forEach(function(sl){ sl.el.setAttribute('fill', 'rgba(239,236,226,.06)'); sl.el.setAttribute('stroke', 'rgba(239,236,226,.3)'); sl.el.setAttribute('stroke-width', 1.5); });
+    ION.forEach(function(io, i){ var T = ionT(i), u = P(t, T.t0, T.t0 + T.d), sl = SLOT[io.s], x, y, e = E.inOut3(u);
+      var qx = 84 - (i - 24) * 3, qy = sl.y + (i >= 24 ? 0 : 0);
+      if (i >= 24 && u <= 0) {   // waits, then crowds the separator when the battery is nearly full
+        var jx = 1.6 * Math.sin(t * 13 + i * 2) * jam; x = mix(io.hx, qx, jam) + jx; y = mix(io.hy, sl.y, jam) + jx * .6;
+      } else { var sx = i >= 24 ? qx : io.hx, sy = i >= 24 ? sl.y : io.hy; x = mix(sx, sl.x, e); y = mix(sy, sl.y, e) - 14 * Math.sin(u * Math.PI) * (i % 2 ? 1 : -1); }
+      io.el.setAttribute('cx', x.toFixed(2)); io.el.setAttribute('cy', y.toFixed(2));
+      var hot = i >= 24 && u <= 0 ? wearF : 0;
+      io.el.setAttribute('fill', hot > .05 ? '#efece2' : '#8fa6ff'); io.el.setAttribute('r', (5 + 1.5 * hot + 1.2 * Math.sin(u * Math.PI)).toFixed(2));
+      if (u >= 1) { filled++; sl.el.setAttribute('fill', SET.hero[0]); sl.el.setAttribute('stroke', 'rgba(200,215,255,.7)'); var pop = Math.sin(P(t, T.t0 + T.d, T.t0 + T.d + .3) * Math.PI); io.el.setAttribute('r', (5 + 2 * pop).toFixed(2)); io.el.setAttribute('fill', '#eef2ff'); }
+    });
+    $('cell').setAttribute('stroke', wearF > .05 ? 'rgba(239,236,226,' + (.35 + .55 * wearF).toFixed(3) + ')' : 'rgba(200,215,255,.35)');
+    // ---- the chart (from "a faster charger"): 20 W draws, then 40 W climbs faster to 80 % and joins the same trickle ----
+    $('chart').style.opacity = ch.toFixed(3); $('chart').style.visibility = ch > .01 ? 'visible' : 'hidden'; $('chart').style.transform = 'translateY(-96px)';
+    var g20 = E.inOut3(P(t, A.bout + .3, A.faster + .2)), g40 = E.inOut3(P(t, A.faster + .1, A.first + .4)), mMax = 110;
+    $('l20').setAttribute('d', g20 > .01 ? cpath(30, 110 * g20, mMax) : ''); $('l40').setAttribute('d', g40 > .01 ? cpath(20, 110 * g40, mMax) : '');
+    function dot(id, m50, g){ var e = $(id); if (g <= .01) { e.setAttribute('opacity', 0); return; } var m = 110 * g, p = curve(m, m50); e.setAttribute('cx', (8 + 188 * m / mMax).toFixed(1)); e.setAttribute('cy', (142 - 134 * p / 100).toFixed(1)); e.setAttribute('opacity', 1); }
+    dot('d40', 20, g40); dot('d20', 30, g20);
+    $('g50').style.opacity = 0; $('g80').style.opacity = 1;
+    var tl = E.out3(P(t, A.first - .1, A.first + .3));
+    $('tka').textContent = 'Fast part'; $('tkb').textContent = 'Trickle'; $('tka').setAttribute('x', 8); $('tkb').setAttribute('x', 128);
+    $('tka').setAttribute('y', 166); $('tkb').setAttribute('y', 64); $('tka').style.opacity = tl.toFixed(3); $('tkb').style.opacity = tl.toFixed(3); $('tka').setAttribute('fill', SET.hero[1]);
     // ---- the hero acts on every line ----
-    var a0 = E.out3(P(t, 0, .6)), j0 = Math.sin(P(t, A.twelve - .05, A.twelve + .4) * Math.PI), hopB = Math.sin(P(t, A.faster + .1, A.faster + .6) * Math.PI);
-    var rise50 = Math.sin(P(t, A.fifty - .1, A.fifty + .5) * Math.PI), d30 = Math.sin(P(t, A.thirty - .1, A.thirty + .4) * Math.PI), sag = E.inOut3(P(t, A.trickle - .2, A.trickle + .6)) * (1 - ngt);
-    var shv = P(t, A.hot - .05, A.own + .4), shake = shv > 0 && shv < 1 ? 1.8 * Math.sin(shv * 46) * Math.sin(shv * Math.PI) : 0, own = Math.sin(P(t, A.own - .1, A.own + .4) * Math.PI);
-    var tiltN = Math.sin(P(t, A.night - .1, A.nothing + .3) * Math.PI), noth = P(t, A.nothing - .1, A.nothing + .6), no = noth > 0 && noth < 1 ? 3 * Math.sin(noth * Math.PI * 4) * (1 - noth) : 0;
-    var vrise = Math.sin(P(t, A.hurry - .15, A.hurry + .45) * Math.PI), snd = Math.sin(P(t, A.send - .05, A.send + .55) * Math.PI), xm = Math.sin(P(t, A.xmas - .1, A.xmas + .4) * Math.PI);
     var bob = 1.5 * Math.sin(t * 2.2), kh = 0, kr = 0;
     A.keys.forEach(function(k, i){ var h = Math.sin(P(t, k - .08, k + .62) * Math.PI); if (h > 0) { kh = Math.max(kh, h); kr += (i % 2 ? 1 : -1) * h; } });
-    var py = 14 * (1 - a0) - 10 * kh - 8 * j0 - 12 * rise50 + 6 * d30 + 4 * sag - 3 * own - 8 * vrise - 7 * snd - 4 * xm + bob, px = shake + 8 * hopB + 4 * snd;
-    var pr = 2.4 * hopB + no - 3 * tiltN + 1.2 * own + 2.2 * kr, psc = 1 + .02 * j0 + .025 * rise50 + .015 * vrise;
+    var sag = E.inOut3(P(t, A.forever - .2, A.forever + .8)) * (1 - E.inOut3(P(t, A.bin, A.bin + .5)));
+    var wshake = wearF > 0 ? 2.2 * Math.sin(t * 40) * wearF : 0, vrise = Math.sin(P(t, A.hurry - .15, A.hurry + .45) * Math.PI), snd = Math.sin(P(t, A.send - .05, A.send + .55) * Math.PI);
+    var ecd = E.inOut3(P(t, A.endc, A.endc + .5)), py = 14 * (1 - a0) - 9 * kh * (1 - ecd) + 8 * sag - 8 * vrise * (1 - ecd) + bob * (1 - ecd), px = wshake + 4 * snd;
+    var pr = 2.0 * kr - 2.5 * sag, psc = (1 + .015 * vrise) * (1 - .11 * ecd);
     $('ph').style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg) scale(' + psc.toFixed(4) + ')';
-    $('warm').style.opacity = (hot * (.75 + .25 * Math.sin(t * 5))).toFixed(3); $('warm').style.transform = $('ph').style.transform;
-    // the charger: hums, flips its number in place on "faster" (20 W -> 40 W), leans in on "forty", rests overnight
-    var fl = P(t, A.faster - .1, A.faster + .3), flip = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0, lean40 = Math.sin(P(t, A.forty - .15, A.forty + .45) * Math.PI);
-    var by = 10 * (1 - a0) - 10 * flip - 6 * lean40 + 1.2 * Math.sin(t * 2.6 + 1) + 3 * ngt * (1 - E.inOut3(P(t, A.ver, A.ver + .5)));
-    $('brick').style.transform = 'translate(' + (-4 * lean40).toFixed(2) + 'px,' + by.toFixed(2) + 'px) rotate(' + (-2.5 * lean40 + 3 * flip).toFixed(3) + 'deg) scale(' + (1 + .05 * flip).toFixed(4) + ')';
-    $('watt').textContent = watts; $('watt').style.transform = 'scaleY(' + (1 - .85 * flip).toFixed(3) + ')';
+    $('warm').style.opacity = (.8 * wearF).toFixed(3); $('warm').style.transform = $('ph').style.transform;
+    // the charger: hums, flips its number in place on "faster" (20 W -> 40 W)
+    var fl = P(t, A.faster - .1, A.faster + .3), flip = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0;
+    var by = 10 * (1 - a0) - 10 * flip + 1.2 * Math.sin(t * 2.6 + 1);
+    $('brick').style.transform = 'translate(0px,' + by.toFixed(2) + 'px) rotate(' + (3 * flip).toFixed(3) + 'deg) scale(' + (1 + .05 * flip).toFixed(4) + ')';
+    var watts = t < A.faster + .12 ? '20 W' : '40 W'; $('watt').textContent = watts; $('watt').style.transform = 'scaleY(' + (1 - .85 * flip).toFixed(3) + ')';
     $('watt').style.color = t > A.faster + .12 ? SET.hero[1] : '#101113';
-    // ---- camera: whole set -> push onto the phone's chart -> back out for the trickle and the heat -> onto the chart overnight -> pull up for the verdict ----
-    var VW = [[1.0, 266, 458], [1.3, 132, 420], [1.0, 266, 458], [1.05, 250, 452], [1.0, 266, 452]], KT = [A.fifty - 1.0, A.eighty - .6, A.night - .5, A.ver - .3], KD = [.7, .7, .7, .6], vi = 0, vk = 0;
+    // ---- camera: whole set -> into the phone (the battery) -> a touch closer as it jams -> back out for the charger -> pull up for the verdict ----
+    var VW = [[1.0, 266, 458], [1.3, 132, 400], [1.36, 128, 404], [1.0, 266, 458], [1.0, 266, 452]], KT = [A.bin - .3, A.full - .3, A.bout - .3, A.ver - .3], KD = [.8, 1.2, .8, .6], vi = 0, vk = 0;
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
     if (t < KT[0]) { vi = 0; vk = 0; }
-    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9))) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR))) * (1 + .06 * Math.sin(P(t, A.eighty, A.night - .5) * Math.PI));
+    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9))) * (1 + .02 * E.inOut3(P(t, A.ver + .6, DUR))) * (1 + .03 * E.inOut3(P(t, 0, A.last)) * (1 - E.inOut3(P(t, A.bin - .3, A.bin + .5))));
     vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
     if (!CAMT) CAMT = Array.prototype.filter.call($('world').querySelectorAll('*'), function(e){ for (var i = 0; i < e.childNodes.length; i++) if (e.childNodes[i].nodeType === 3 && e.childNodes[i].textContent.trim()) return true; return false; });
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 210 || r.bottom > 730 || r.left < 0 || r.right > 540)) e.classList.add('camhide'); });
     $('far').style.transform = 'translate(' + (t * 20 - 300).toFixed(1) + 'px,' + (-t * 7).toFixed(1) + 'px)';
-    // ---- the cable: from the charger's side port to the phone's foot, follows both every frame; charge dots run faster on 40 W ----
-    var bxp = 340 - 4 * lean40, byp = 440 + by + 130, phx = 168 + px, phy = 622 + py;
+    // ---- the cable: from the charger's side port to the phone's foot; dots race, then crawl, then trickle ----
+    var bxp = 340, byp = 440 + by + 130, phx = 168 + px, phy = 622 + py;
     $('plg1').setAttribute('x', (bxp - 21).toFixed(1)); $('plg1').setAttribute('y', (byp - 7).toFixed(1)); $('plg2').setAttribute('x', (phx - 8).toFixed(1)); $('plg2').setAttribute('y', (phy - 1).toFixed(1));
     var cyb = Math.min(640, Math.max(byp, phy) + 16), cx0 = bxp - 21;
     CP.setAttribute('d', 'M' + cx0.toFixed(1) + ' ' + byp.toFixed(1) + ' C' + (cx0 - 26).toFixed(1) + ' ' + byp.toFixed(1) + ' ' + (cx0 - 18).toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + (cx0 - 56).toFixed(1) + ' ' + cyb.toFixed(1) + ' C' + (phx + 30).toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + phx.toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + phx.toFixed(1) + ' ' + (phy + 10).toFixed(1)); CPL = CP.getTotalLength();
-    var spd = t < A.faster ? .35 : .6, slow = 1 - .3 * run * (1 - ngt);
-    DOTS.forEach(function(c, i){ var uu = ((t * spd * slow + i / DOTS.length) % 1), p = CP.getPointAtLength(uu * CPL);
-      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('opacity', (Math.sin(uu * Math.PI) * .85 * (1 - .7 * ngt)).toFixed(3)); c.setAttribute('fill', SET.rim); });
-    // ---- the story card restyles in place, one line per beat ----
-    var beat = t < A.fifty - .3 ? 0 : t < A.thirty - .3 ? 1 : t < A.eighty - .2 ? 2 : t < A.hot - .1 ? 3 : t < A.night - .1 ? 4 : 5;
-    var CH = [['Leave in', Math.max(0, Math.round(20 - 3.2 * P(t, 0, A.fifty - .3) * 1)) + ' min'], ['To 50 % on 40 W', '20 min'], ['To 50 % on 20 W', '30 min'], ['Past 80 %', 'a trickle, on any charger'], ['Running hot', 'the phone slows it'], ['Overnight', 'full by morning, either way']];
+    var spd = t < A.last - .2 ? .7 : t < A.faster ? .22 : .5;
+    DOTS.forEach(function(c, i){ var uu = ((t * spd + i / DOTS.length) % 1), p = CP.getPointAtLength(uu * CPL);
+      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('opacity', (Math.sin(uu * Math.PI) * .85).toFixed(3)); c.setAttribute('fill', SET.rim); });
+    // ---- the story card restyles in place, one line per beat; its bar is the battery's fill ----
+    var Lx = A.L, beat = t < Lx[1] - .2 ? 0 : t < Lx[2] ? 1 : t < Lx[5] - .1 ? 2 : t < Lx[6] - .1 ? 3 : t < Lx[7] - .2 ? 4 : 5;
+    var CH = [['Charging', 'racing to 80 %'], ['The last 20 %', 'crawls'], ['Inside the battery', 'ions fill empty slots'], ['Near full', 'pushing hard wears it'], ['Past 80 %', 'a trickle, on purpose'], ['Faster charger', 'only the first part']];
     $('ch').textContent = CH[beat][0]; $('cv').textContent = CH[beat][1];
-    var b1 = beat === 0 ? 1 - .16 * P(t, 0, A.fifty - .3) : beat === 1 ? 20 / 30 * E.out3(P(t, A.fifty - .3, A.forty)) : beat === 2 ? 20 / 30 : beat === 5 ? 1 : 20 / 30;
-    var b2 = beat >= 2 && beat < 5 ? E.out3(P(t, A.thirty - .3, A.thirty + .3)) : beat === 5 ? 1 : 0;
-    $('cb1').style.width = (436 * b1).toFixed(1) + 'px'; $('cb2').style.width = (436 * b2).toFixed(1) + 'px';
-    $('cb1').style.background = beat === 0 ? SET.soft : '#a9bdf5'; $('cb2').style.opacity = beat === 5 ? .0 : 1;
-    var bp = 0; [A.fifty - .3, A.thirty - .3, A.eighty - .2, A.hot - .1, A.night - .1].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
+    var fillF = beat <= 1 ? pc / 100 : beat === 5 ? 1 : filled / 30;
+    $('cb1').style.width = (436 * fillF).toFixed(1) + 'px'; $('cb1').style.background = beat === 3 && wearF > .05 ? '#efece2' : '#a9bdf5'; $('cb2').style.width = '0px';
+    var bp = 0; [Lx[1] - .2, Lx[2], Lx[5] - .1, Lx[6] - .1, Lx[7] - .2].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
     var co = 1 - E.inOut3(P(t, A.ver - .3, A.ver + .1)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
     $('card').style.transform = 'translateY(' + (-5 * bp).toFixed(2) + 'px)';
-    // ---- hook (frame 0, finished) -> fixed title ----
-    var hk = 1 - E.inOut3(P(t, A.title - .25, A.title + .1)); $('hook').style.opacity = hk.toFixed(3); $('hook').style.transform = 'translateY(' + ((1 - hk) * -12).toFixed(1) + 'px)';
-    $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.faster - .1, A.faster + .4) * Math.PI)).toFixed(3) + ')';
-    var ti = E.out3(P(t, A.title, A.title + .4)); $('title').style.opacity = ti.toFixed(3); $('title').style.transform = 'translateY(' + ((1 - ti) * 12).toFixed(1) + 'px)';
-    var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('title').querySelector('span').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
-    // ---- verdict card (keep frame) where the story card was; row 1 on "worth", row 2 on "hurry"; source pill inside; send line ----
+    // ---- the fixed title (frame 0 to the end): "take forever?" leans on its word, glows on the verdict ----
+    $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.forever - .1, A.forever + .4) * Math.PI)).toFixed(3) + ')';
+    var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('hook').querySelector('.l2').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
+    /*payorskip:begin*/
+    // ---- verdict card (keep frame) where the story card was: the stamp lands on "pay" in 0.2 s, no wobble; row 1 on "pay", row 2 on "hurry"; source pill; end card with the send line, then the next episode ----
     var vr = E.out3(P(t, A.ver, A.ver + .45)); $('ver').style.opacity = vr.toFixed(3); $('ver').style.transform = 'translateY(' + ((1 - vr) * 16).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
     var r1 = E.out3(P(t, A.worth, A.worth + .4)), r2 = E.out3(P(t, A.hurry + .3, A.hurry + .7));
     $('v1').style.opacity = (.25 + .75 * r1).toFixed(3); $('v2').style.opacity = (.25 + .75 * r2).toFixed(3);
     $('v1').querySelector('i').style.transform = 'scale(' + (1 + .25 * vrise).toFixed(3) + ')';
     var sr = E.out3(P(t, A.hurry + .6, A.hurry + .9)); $('src').style.opacity = sr.toFixed(3);
-    var sd = E.out3(P(t, A.send, A.send + .4)); $('send').style.opacity = sd.toFixed(3); $('send').style.transform = 'translateY(' + ((1 - sd) * 12).toFixed(1) + 'px)';
-    // ---- light: cobalt from the phone while it charges, a soft cream flush when hot, lime once the verdict lands ----
+    var stp = E.out3(P(t, A.worth - .1, A.worth + .1)); $('pstamp').style.opacity = stp.toFixed(3); $('pstamp').style.transform = 'scale(' + (1.3 - .3 * stp).toFixed(4) + ')';
+    var ec = E.out3(P(t, A.endc, A.endc + .35)); $('psend').style.opacity = ec.toFixed(3); $('psend').style.visibility = ec > .01 ? 'visible' : 'hidden'; $('psend').style.transform = 'translateY(' + ((1 - ec) * 14).toFixed(1) + 'px)';
+    $('hook').style.opacity = (1 - ec).toFixed(3); var scrf = 1; $('sui').style.opacity = scrf.toFixed(3); $('chart').style.opacity = (ch * scrf).toFixed(3); 
+    $('psnext').style.opacity = E.out3(P(t, A.xmas + .1, A.xmas + .5)).toFixed(3);
+    /*payorskip:end*/
+    // ---- light: cobalt from the phone while it charges, a cream flush on "wear", lime once the verdict lands ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
     function glow(x, y, r, hex, a){ var g = pcx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pcx.fillStyle = g; pcx.fillRect(0, 0, 270, 480); }
     var rise = E.inOut3(P(t, A.ver - .1, A.ver + .5));
-    glow(84, 210, 140, SET.lift, .22 * (.85 + .15 * Math.sin(t * 2)) * (1 - .6 * rise) * (1 - .5 * ngt)); if (hot > .05) glow(84, 220, 110, SET.ink, .07 * hot); if (rise > 0) glow(135, 300, 150, SET.accent, .07 * rise);
+    glow(84, 210, 140, SET.lift, .22 * (.85 + .15 * Math.sin(t * 2)) * (1 - .6 * rise) * (1 + .3 * bi)); if (wearF > .05) glow(84, 220, 110, SET.ink, .07 * wearF); if (rise > 0) glow(135, 300, 150, SET.accent, .07 * rise);
     // ---- live captions (to the verdict; the card takes their place) ----
-    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(twelve|faster|fifty|forty|thirty|eighty|trickle|hot|overnight|nothing)/i.test(w) ? 'var(--acc)' : null; });
+    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(eighty|twenty|forever|inside|ions|slots|fast|full|wear|trickle|purpose|faster|first)/i.test(w) ? 'var(--acc)' : null; });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects last in seek
   }
   window.__A = A; window.HOLDS = [[DUR - 2.6, DUR]];
