@@ -11,6 +11,7 @@ import os, fnmatch, wave
 import numpy as np
 
 SR = 48000
+OWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sound', 'cc0')   # recorded CC0 takes kept in the repo (SOURCE.md there); a cue asks for one by name: "take": "knock/knock-1"
 DIR = os.environ.get('SFX_SAMPLES', '')
 # kind -> file patterns (<pack>/<name>.wav), most fitting first; the first 4 matches are the kind's set
 MAP = {
@@ -60,7 +61,7 @@ def _index():
 
 def _load(f):
     if f not in _cache:
-        with wave.open(os.path.join(DIR, f)) as w:
+        with wave.open(os.path.join(OWN, f[4:]) if f.startswith('own/') else os.path.join(DIR, f)) as w:
             a = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32767
             if w.getnchannels() > 1: a = a.reshape(-1, w.getnchannels()).mean(1)
         e = np.abs(a); thr = .02 * (e.max() + 1e-9)
@@ -75,9 +76,9 @@ def has(kind):
     return kind in _index()
 
 
-def swap(kind, s, t=0.0, p=0, tuned=False):
+def swap(kind, s, t=0.0, p=0, tuned=False, take=None):
     """The recorded version of a synthesized sound s (mono or (2, n)): same peak level per channel, its peak at the same place."""
-    fl = _index().get(kind)
+    fl = ['own/' + take + '.wav'] if take else _index().get(kind)   # a named take must exist: a missing file stops the mix
     if not fl: return s
     r = np.random.default_rng(abs(int(round(t * 1000))) * 7919 + sum(map(ord, kind)))
     fi = fl[int(r.integers(len(fl)))]; TAKES.append((t, kind, fi)); a = _load(fi)
@@ -107,7 +108,7 @@ def report():
     if not USED:
         line = f'SOUND SOURCE: synthesized (fallback: {WHY or "no cue used a recorded kind"})'
     else:
-        packs = sorted({f.split('/')[0] for k in USED for f in fl[k]})
+        packs = sorted({'scripts/sound/cc0' if f.startswith('own/') else f.split('/')[0] for _, _, f in TAKES})   # the packs that really played
         miss = sorted(k for k in MAP if k not in fl)
         line = (f'SOUND SOURCE: recorded CC0 samples ({", ".join(packs)}): ' + ', '.join(f'{k} {USED[k]}x' for k in sorted(USED))
                 + (f'; no sample for {", ".join(miss)} (synthesized)' if miss else ''))
