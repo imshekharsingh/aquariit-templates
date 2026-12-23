@@ -1,6 +1,6 @@
 # Storyboard v2: showreel-tech-200mp (Tech, series Nº 4, "Your 200 MP camera? 12.5 at night."; board 23 Dec 2026, no post date, hidden)
 
-STATE (v2.1 overrides the script, times and end below where they differ; see "v2.1" section): script + storyboard + fact check only. Animation HELD until Nº 1 (showreel-tech-fast-charge, "last 20%") passes review and the shared
+STATE (v3 script and v2.1 times/end override older lines below where they differ): script + storyboard + fact check only. Animation HELD until Nº 1 (showreel-tech-fast-charge, "last 20%") passes review and the shared
 series pieces (tag, stamp, end card, closing line) are in the kit; this scene uses that kit piece, never a hand-drawn copy. Cap $20.
 v2 = board critic round 1 (18/30 REVISE, section at the end) applied; every must-fix answered in "v2 changes".
 
@@ -136,6 +136,23 @@ Beat times shift with the voice: beat 1 0.0-6.2 (dive ~2.0, 48 tile ~3.6), beat 
 crops ~22-23.4), beat 5 27.0-32.0 (stamp ~28.6), beat 6 32.4-37.0: send line on screen >= 2.5 s, last word lands 1.2-1.5 s before the end
 card, end card the last >= 1.9 s. Source pill "Samsung" from ~3.8 s (line 1 is Samsung's low-light claim). Exact times are re-pinned on the
 real voice (voice check) before any code; read-time rule (words/3 + 0.5 s) on every caption.
+
+
+## v3 script (23 Dec ~12:50 IST; WINS over every script above). Plain-words rule (client on narrated samples: "robotic", words not simple,
+"each statement feels like a puzzle"): everyday words, each sentence follows the one before and makes sense on first hearing, no "it" pointing
+back past one sentence, no stacked facts, both halves of the verdict. "Megapixels" is explained once as "tiny dots"; "binning" never said.
+Read aloud before any voice run; voice choice is owned by another thread (don't change it here).
+1. "Two hundred megapixels means two hundred million tiny dots."                               (9)
+2. "But at night, your photo has just twelve and a half million."                               (11)
+3. "Each dot is tiny and catches little light. So in the dark, sixteen dots join into one big dot."   (19)
+4. "A forty-eight megapixel phone joins four, and also lands near twelve million."                 (12)
+5. "But zoom into a bright photo, and the two hundred keeps far more dots."                       (14)
+6. "So buy it if you zoom a lot. Skip it if you just point and shoot."                            (16)
+7. "Send this to someone buying one."                                                              (6)
+87 words, ~36 s at ~2.4 w/s; re-pin on the voice check; if over 35 s cut "and also" (S4) then "Each dot is tiny and catches little light."
+-> "Tiny dots catch little light." (S3), never the breath. On screen: stamp SKIP with line "Buy if you zoom a lot"; source pill "Samsung" on
+S2-S3 and S5 (the 4x claim lives on screen: counters "12.5 MP at 4x" / "3 MP at 4x"); caption keeps "Samsung says ... up to 4x".
+Hook text unchanged ("Your 200 MP camera? / 12.5 at night."); captions say "12.5 million" where the voice does.
 
 ## Board critic round 1 (23 Dec ~10:40 IST, independent critic, grade sheet): STORY 5, CLARITY 5, SOUND 8 = 18/30 -> REVISE
 Scored from the board text (LOOK, MOTION: proof pending). I built no part of this reel. CLIENT NOTES: 0 of 0 hold (no draft).
