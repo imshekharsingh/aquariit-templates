@@ -1,7 +1,7 @@
 # Direction card: showreel-93-tabmono
 GO: builder, thread "Web · Sat 26 reel", 2026-12-23 10:35 IST (coordinator: Sat 26 entry of the web growth study, November look); house look web-nov-classic (design/nov-look.md: no look board); posting-plan 1: studio decides
 
-1. Hook: frame 0 = the run-timer card already wiggling under the hook (red trail of the right edge, HUD "EDGE MOVES" red); "Monospace stops / the wiggle. / Why not use it?" types in word by word with the voice (66 css Bricolage 800, "wiggle." mint), complete ~2.7 s (cover), leaves ~3.3 s. | Why: the Nº 09 opening: the fault you have seen, moving, under a line in your words
+1. Hook: frame 0 = the run-timer card already wiggling under the hook (red trail of the right edge, HUD "EDGE MOVES" red); "Monospace stops / the wiggle. / So why not just use it?" types in word by word with the voice (66 css Bricolage 800, "wiggle." mint), complete ~2.7 s (cover), leaves ~3.3 s. | Why: the Nº 09 opening: the fault you have seen, moving, under a line in your words
 2. Pacing curve: hook 0-3.3 s, rise 3.5 s, mono swap ~3.5 s, red underlines ~4 s, push-in on "code" ~7.6 s, font back + code types ~8.6-11 s, token flies ~11 s, font kept ~12.3 s, digit boxes ~14.5 s, push-in on "now" ~15 s, "yours" ~18 s, keep frame ~18.8 s. | Why: one change per voice line
 3. Camera: still; the card rises and pushes in 7 % twice (on "code", on "now"). | Why: Nov grammar
 4. Light and mood: flat #111214, card/deck #222329, paper #f2efe8, dim #8a8780; red #ff5a4a only on the wiggle and the swapped letters; mint #7cf0b6 on the hook key word and the fix. | Why: the November colours

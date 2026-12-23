@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>Monospace stops the wiggle. Why not use it?</title>
+<title>Monospace stops the wiggle. So why not just use it?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 84 (Sat 26 Dec 2026, main web reel), the November look (design/nov-look.md, house look web-nov-classic).
-   Sequel to Nº 09 (number wiggle, ~105k reach), answering its top comment ("Monospace font", 161 likes): "Monospace stops the wiggle. Why not use it?"
+   Sequel to Nº 09 (number wiggle, ~105k reach), answering its top comment ("Monospace font", 161 likes): "Monospace stops the wiggle. So why not just use it?"
    A run timer in the app's own font wiggles (each digit its own width: the right edge jumps every tick). Monospace stops the wiggle, but it swaps every
    letter on the card, so the timer reads like code. Fix: font-variant-numeric: tabular-nums keeps the font and gives only the digits one width.
    Every width on screen is measured from the real fonts in this page (proportional, tabular, monospace). Pure function of t. */
@@ -20,7 +20,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:60px;top:134px;font:700 19px/1 var(--m);letter-spacing:.04em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:40px;top:174px;font:700 18px/1 var(--m);letter-spacing:.1em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:66px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 88,'opsz' 96;color:var(--paper);z-index:20}
+#hook{left:34px;top:226px;font-weight:800;font-size:60px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 88,'opsz' 96;color:var(--paper);z-index:20}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -31,7 +31,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #ttl{left:26px;top:20px;white-space:nowrap;font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.01em;color:var(--paper)}
 #lapP{right:26px;top:18px;height:34px;padding:0 14px;border-radius:17px;background:var(--row);white-space:nowrap;font-weight:600;font-size:18px;line-height:34px;color:var(--paper)}
 #row{left:26px;top:70px;height:104px;line-height:104px;white-space:nowrap}
-#num{display:inline-block;font-weight:600;font-size:112px;line-height:104px;letter-spacing:0;color:var(--paper)}
+#num{display:inline-block;font-weight:500;font-size:112px;line-height:104px;letter-spacing:0;color:var(--paper)}
 #unit{display:inline-block;font-weight:600;font-size:18px;line-height:18px;color:var(--dim);margin-left:10px;vertical-align:10px}
 #trail i{position:absolute;top:80px;width:3px;height:86px;border-radius:2px}
 #cells i{position:absolute;top:76px;height:94px;border:2px solid var(--acc);border-radius:8px}
@@ -69,7 +69,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="hero" class="a"></div>
   <div id="hud" class="a"></div>
   <div id="tag" class="a"></div>
-  <div id="hook" class="a" data-hook><span class="ln"><span>Monospace</span> <span>stops</span></span><span class="ln"><span>the</span> <span class="acc">wiggle.</span></span><span class="ln"><span>Why</span> <span>not</span> <span>use</span> <span>it?</span></span></div>
+  <div id="hook" class="a" data-hook><span class="ln"><span>Monospace</span> <span>stops</span></span><span class="ln"><span>the</span> <span class="acc">wiggle.</span></span><span class="ln"><span>So</span> <span>why</span> <span>not</span></span><span class="ln"><span>just</span> <span>use</span> <span>it?</span></span></div>
   <div id="deck" class="a" data-pu="off" data-form="off">
     <div id="fw" class="lay">
       <div class="ft" id="fA" style="left:24px"><div class="g">Ag 10</div><div class="w2">YOUR FONT</div></div>
@@ -3539,13 +3539,13 @@ if (typeof PL !== 'undefined') PL.install();
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; }, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
+  var TEXT = "Monospace stops the wiggle. So why not just use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
   var LOOK = { id: 'web-nov-classic', from: 'Nov winners Nº 04 / 08 / 09 (client 23 Dec 09:00 IST)', hue: 152, ground: ['#111214', '#111214', '#111214'], lift: '#111214',
     hero: ['#1b1c21', '#1b1c21'], rim: '#33343c', spec: '#f2efe8', ink: '#111214', paper: '#f2efe8', surface: ['#1b1c21', '#1b1c21'], accent: '#7cf0b6',
     text: '#f2efe8', soft: '#8a8780', shadow: '#000000' };
   var ACC = '#7cf0b6', ACCR = '124,240,182', RED = '#ff5a4a', REDR = '255,90,74', PAPER = '#f2efe8', DIM = '#8a8780';
   var FONT_F = "'Inter'", FONT_M = "'JetBrains Mono'";
-  var V, A = {}, DUR = 24, PH = [], CW = [], HOOK_N = 8, CF = [];
+  var V, A = {}, DUR = 24, PH = [], CW = [], HOOK_N = 10, CF = [];
   window._A = A;
   var CODE = [['.timer {', 'dim'], ['  font-variant-numeric:', 'b'], ['    tabular-nums;', 'b'], ['}', 'dim']];
   // ---- the timer: ten ticks a second, digits picked so narrow 1s come and go (as Nº 09) ----
@@ -3555,14 +3555,14 @@ if (typeof PL !== 'undefined') PL.install();
   // widths from the real fonts in this page: 'p' your font (proportional digits), 't' your font + tabular-nums, 'm' monospace
   var WC = {};
   function width(s, mode, size){ var k = s + mode + size; if (WC[k] === undefined) { var ms = $('ms');
-    ms.style.font = '600 ' + size + 'px/1 ' + (mode === 'm' ? FONT_M : FONT_F); ms.style.fontVariantNumeric = mode === 't' ? 'tabular-nums' : 'normal';
+    ms.style.font = (size === 112 ? '500 ' : '600 ') + size + 'px/1 ' + (mode === 'm' ? FONT_M : FONT_F); ms.style.fontVariantNumeric = mode === 't' ? 'tabular-nums' : 'normal';
     ms.textContent = s; WC[k] = ms.getBoundingClientRect().width; } return WC[k]; }
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK, { polish: false, pool: false, spec: 0 });
     // ---- beats, each on a voice word ----
-    A.lap1 = 1.1;                                                              // a lap ends while the hook types: the pill ticks on, the lap row slides in
+    A.lap1 = 1.3;                                                              // a lap ends while the hook types: the pill ticks on, the lap row slides in
     A.hookIn = Math.max(1.8, at('it', 1, 2.4) + .3);
     A.swaps = at('swaps', 1, 3.3);
     A.leave = Math.max(A.hookIn + .2, A.swaps - .75);                           // the question leaves, the card rises
@@ -3626,7 +3626,7 @@ if (typeof PL !== 'undefined') PL.install();
     if (typeof PR !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PR.cues());
     if (typeof PP !== 'undefined' && window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.concat(PP.cues());
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .55;
-    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ if (c.k !== 'voice') c.t = +c.t + .02; });
+    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ if (c.k !== 'voice') c.t = Math.max(0, +c.t - .04); });
   }
 
   // ===================== DRAWING: every element is a pure function of t =====================
@@ -3645,7 +3645,7 @@ if (typeof PL !== 'undefined') PL.install();
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.still2, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
-    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 260 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
+    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 296 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
     var v = lap(t), num = $('num'), x0 = 26;
     num.style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal'; if (num.textContent !== v) num.textContent = v;
@@ -3669,7 +3669,7 @@ if (typeof PL !== 'undefined') PL.install();
     var s3 = P(t, A.lap1 - .1, A.lap1 + .35), n3 = s3 >= .5, m3k = $('m3').querySelector('.k'), m3v = $('m3').querySelector('.v');
     if (m3k.textContent !== (n3 ? 'Lap 2' : 'Lap 1')) { m3k.textContent = n3 ? 'Lap 2' : 'Lap 1'; m3v.textContent = n3 ? '36.21 sec' : '35.88 sec'; }
     $('m3').style.transform = 'translateY(' + (n3 ? 22 * (1 - out((s3 - .5) * 2)) : -22 * io(s3 * 2)).toFixed(1) + 'px)';
-    m3k.style.opacity = m3v.style.opacity = (n3 ? out((s3 - .5) * 2) : 1 - s3 * 2).toFixed(3);
+    m3k.style.opacity = m3v.style.opacity = ((n3 ? out((s3 - .5) * 2) : 1 - s3 * 2) * (1 - P(t, A.leave - .1, A.leave + .2))).toFixed(3); $('m3').style.visibility = t > A.leave + .2 ? 'hidden' : 'visible';
     var sw = P(t, A.still2 - .1, A.still2 + .35), nw = sw >= .5, m2k = $('m2').querySelector('.k'), m2v = $('m2').querySelector('.v');
     if (m2k.textContent !== (nw ? 'Last lap' : 'Pace')) m2k.textContent = nw ? 'Last lap' : 'Pace';
     var lv = nw ? lap0(A.holds - .05) + ' sec' : '5:12 /km'; if (m2v.textContent !== lv) m2v.textContent = lv;

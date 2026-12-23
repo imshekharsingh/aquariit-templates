@@ -1,7 +1,7 @@
 {
  "name": "showreel-93-tabmono",
  "seek": "scripts/explainer/93-tabmono.html",
- "style": "Main web reel Sat 26 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #111214, Bricolage Grotesque + JetBrains Mono, one mint accent, red only on the wiggle and the swapped letters. Sequel to Nº 09 answering its top comment (monospace): a run-timer card wiggles under \"Monospace stops the wiggle. Why not use it?\"; monospace stops it but swaps every letter on the card; tabular-nums keeps the font and gives only the digits one width, in place on the same card.",
+ "style": "Main web reel Sat 26 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #111214, Bricolage Grotesque + JetBrains Mono, one mint accent, red only on the wiggle and the swapped letters. Sequel to Nº 09 answering its top comment (monospace): a run-timer card wiggles under \"Monospace stops the wiggle. So why not just use it?\"; monospace stops it but swaps every letter on the card; tabular-nums keeps the font and gives only the digits one width, in place on the same card.",
  "dur": 25,
  "fps": 60,
  "blur": 3,
@@ -11,23 +11,23 @@
  "cover": 2.6,
  "palette": "black",
  "voice": {
-  "text": "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.",
+  "text": "Monospace stops the wiggle. So why not just use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
    2.45,
-   4,
-   7.2,
-   9.3,
-   13.2,
-   16.75,
-   20.1
+   4.15,
+   7.3,
+   9.4,
+   13.3,
+   16.8,
+   20.15
   ],
   "speeds": [
    0.85,
-   0.7,
+   0.85,
    0.85,
    0.85,
    0.85,
@@ -130,58 +130,58 @@
   "n": 84
  },
  "calm": {
-  "dur": 24.91913636363637,
+  "dur": 24.969136363636366,
   "beats": [
    [
     0,
-    9.60118181818182,
+    9.70118181818182,
     "the timer wiggles; monospace stops it but swaps every letter"
    ],
    [
-    9.60118181818182,
-    11.700318181818181,
+    9.70118181818182,
+    11.800318181818183,
     "the rule types in"
    ],
    [
-    11.700318181818181,
-    24.91913636363637,
+    11.800318181818183,
+    24.969136363636366,
     "tabular-nums: the digits hold still in your own font"
    ]
   ],
   "steps": [
    [
     0,
-    9.60118181818182
+    9.70118181818182
    ],
    [
-    9.60118181818182,
-    11.700318181818181
+    9.70118181818182,
+    11.800318181818183
    ],
    [
-    11.700318181818181,
-    24.91913636363637,
+    11.800318181818183,
+    24.969136363636366,
     "loop"
    ]
   ],
   "moves": [
    [
-    3.9677954545454543,
-    4.467795454545454,
+    4.184056818181818,
+    4.684056818181818,
     "the card turns monospace"
    ],
    [
-    9.60118181818182,
-    10.10118181818182,
+    9.70118181818182,
+    10.20118181818182,
     "your font comes back"
    ],
    [
-    11.700318181818181,
-    12.15031818181818,
+    11.800318181818183,
+    12.250318181818182,
     "the digits take one width"
    ],
    [
-    15.452522727272726,
-    15.952522727272726,
+    15.552522727272727,
+    16.052522727272727,
     "a box per digit"
    ]
   ]
