@@ -47,7 +47,17 @@ web-ink-vermilion until the numbers say otherwise (read: 3 s skip under 50 % and
 - Colour ledger 5d: give the scene's line `"house": "web-nov-classic"`.
 - Bar gate: still required (acts Y included), but the reviewer compares against `web-19-numbers` (review/bar/web-19-numbers.jpg) as well as
   82-signpad: write `BAR: HOLDS vs web-19-numbers + web-82-signpad ...`. "finish" = as clean as Nº 09, not as dense as 82.
-- Everything else stays: K-kit blocks the starter puts in (npm run check 5c), UI CLEAN, HERO ACTS, LOCAL DRAFT, follow fix (series tag: let
+- HARMONY (never waivable): calibrated instead. scripts/qa/harmony.py LOOKS has `web-nov-classic` with bands measured on Nº 09 (H3 .008,
+  H4 .12, H5 0-.012, H6 .04). Put `"qa": { "palette": { "look": "web-nov-classic", ... } }` in the reel's config.
+- HUE: skipped by itself once the colour ledger (design/colour-ledger.json, web) has a line `{ "scene": "<file>.html", "house": "web-nov-classic", ... }`.
+- LENGTH: `"max_len": 22.5` in the config (the winners ran 20-21 s; preflight-all allows up to 25).
+- TEXT-SIZE, SPREAD, RENDER-SIZE-SPREAD, DEMO (flat card contrast), and LOOK on the final if it trips on the dark share (use the names your log prints): the winners' own grammar fails them (card at scale .62 under the hook
+  and while the code types; empty lower third). Waive with ONE line in review/web/<reel>.md:
+  `WAIVED: TEXT-SIZE SPREAD <exact check names> (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)`.
+  Raise mono labels to 18 px anyway; every word the voice says (hook, caption line, code) must read at phone size: the bar reviewer checks it.
+- Kit blocks: a scene built from numbers.html without the kit head is outside check 5c; that is fine for these reels. Do NOT inline the scene
+  light / form light / colour pieces (PX/PO/PC): they would restyle the look we are bringing back.
+- Everything else stays: UI CLEAN, HERO ACTS, LOCAL DRAFT, follow fix (series tag: let
   the series tag take the top-left label slot), send line, 20:00 post.
 
 ## What the data says the look can and cannot do (honest read, 23 Dec)
