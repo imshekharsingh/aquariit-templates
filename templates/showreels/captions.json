@@ -7990,12 +7990,7 @@
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Monospace stops",
-    "the wiggle."
-   ],
-   "t": 1.6
+   "image": "scripts/cover/art/showreel-93-tabmono.jpg"
   },
   "hashtags": [
    "#css",
@@ -8057,12 +8052,7 @@
   "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your",
-    "spinner wobble?"
-   ],
-   "t": 2.6
+   "image": "scripts/cover/art/showreel-95-spinwobble.jpg"
   },
   "hashtags": [
    "#css",
@@ -8108,12 +8098,7 @@
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your list",
-    "teleport when you sort?"
-   ],
-   "t": 2.6
+   "image": "scripts/cover/art/showreel-97-listsort.jpg"
   },
   "hashtags": [
    "#css",
@@ -8301,7 +8286,7 @@
   "engine": "c3-3d",
   "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
   "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': night rework (cut 4 + framing fixes) after the coordinator sent build 3 back; tests a silent 2.6 s action opening before the question. Uploads only on the client's approval in the app; suggested Thu 24 Dec 20:00.",
-  "postOn": "2026-12-24",
+  "postOn": "2026-12-25",
   "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
@@ -8346,9 +8331,9 @@
    "payoff": "fact"
   },
   "looked": {
-   "ok": true,
-   "line": "Night rework in Inter: the square lid drops, the round one can't",
-   "by": "coordinator 23 Dec 23:49 IST for this version (stored v3, run 51411084391, matched to the local final frame by frame, font and cover included; pictures only)"
+   "ok": false,
+   "line": "Being remade in 3D",
+   "by": "client 24 Dec 01:40 IST"
   }
  },
  "showreel-96-ticker": {
@@ -8412,12 +8397,7 @@
   "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
   "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your toggle",
-    "switch feel so cheap?"
-   ],
-   "t": 2.1
+   "image": "scripts/cover/art/showreel-97-toggle.jpg"
   },
   "hashtags": [
    "#css",
@@ -8561,7 +8541,7 @@
   "engine": "c3-3d",
   "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? One camera move at a snowy junction: a truck shakes the snow off a buried stop sign (you knew it before you could read it); round the post, the other road only sees its blank back; US rules let no other road sign have eight sides; a car stops behind it and the truck crosses.",
   "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-25",
+  "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
@@ -8600,6 +8580,38 @@
    "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"
-  }
+  },
+  "status": "finishing"
+ },
+ "showreel-story-1-dad-texts": {
+  "channel": "story",
+  "title": "Dad learns to text",
+  "concept": "One Last Thing Nº 1: a year of texts between a father and a daughter who moved away, told in one chat; the last message turns it.",
+  "note": "23 Dec 2026, thread 'Launch a storytelling channel'. The 55.0 s cut the client called beautiful: do not change its picture or timing.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "He asked how to send a photo. He sent his thumb.\nHe asked what LOL means.\nHe asked a lot of questions that year. 🤍\n\nSend this to the one who still texts in full sentences.",
+  "hashtags": [
+   "#shortstory",
+   "#storytime",
+   "#dad",
+   "#animation",
+   "#storytelling"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-1-dad-texts.jpg"
+  },
+  "keywords": [
+   "chat story",
+   "text message story",
+   "dad",
+   "family",
+   "living abroad",
+   "short story"
+  ],
+  "status": "finishing",
+  "changed": "The message bar sits higher so Instagram's caption doesn't cover “Coming!!”, and her bubbles are slightly wider. Words, timing and sound are the same."
  }
 }
