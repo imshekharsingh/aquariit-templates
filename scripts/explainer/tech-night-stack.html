@@ -41,27 +41,34 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #body{position:absolute;inset:0;border-radius:40px;background:linear-gradient(150deg,#3a3c42,#1f2024 40%,#16171a);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.32),0 24px 50px rgba(0,0,0,.6)}
 #layers{position:absolute;left:9px;top:9px;width:212px;height:430px}
 #layers i{position:absolute;inset:0;border-radius:31px;box-shadow:0 0 0 1px rgba(200,215,255,.45);background:linear-gradient(180deg,rgba(42,55,112,.55),rgba(22,23,26,.35));opacity:0}
+#back{position:absolute;inset:0;border-radius:40px;background:linear-gradient(160deg,#3d4354,#2a2e3a 55%,#1e2129);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.36),0 24px 50px rgba(0,0,0,.6);visibility:hidden;font-family:'Inter',system-ui,sans-serif;text-align:center}
+#back .vis{position:absolute;left:18px;right:18px;top:40px;height:50px;border-radius:25px;background:#111216;box-shadow:inset 0 0 0 1px rgba(200,215,255,.22)}
+#back .vis i{position:absolute;top:9px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#3a4a7a,#07080a 62%);box-shadow:0 0 0 2px #3a3f4e}
+#back .nm{position:absolute;left:0;right:0;top:168px;font:700 40px/44px 'Inter',system-ui,sans-serif;color:#efece2;letter-spacing:-.02em}
+#back .pr{position:absolute;left:0;right:0;top:220px;font:800 46px/50px 'Inter',system-ui,sans-serif;color:#9fb2ff}
+#back .ns{position:absolute;left:0;right:0;top:300px;font:600 24px/28px 'Inter',system-ui,sans-serif;color:#c8d7ff}
+#back .ns em{font-style:normal;color:#9be15a}
 #scr{position:absolute;left:9px;top:9px;width:212px;height:430px;border-radius:31px;overflow:hidden;background:#08090a}
 #photo{position:absolute;left:0;top:0;width:212px;height:430px}
 #hold{position:absolute;left:50%;top:84px;height:34px;padding:0 14px;border-radius:17px;background:rgba(16,17,19,.72);box-shadow:inset 0 0 0 1px rgba(239,236,226,.2);font:600 21px/34px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;transform:translateX(-50%)}
 #shots{position:absolute;left:50%;top:84px;height:34px;padding:0 14px;border-radius:17px;background:#c8d7ff;color:#101113;font:600 21px/34px 'Inter',system-ui,sans-serif;white-space:nowrap;transform:translateX(-50%);opacity:0}
 #shut{position:absolute;left:78px;top:350px;width:56px;height:56px}
 #shut svg{position:absolute;left:0;top:0;width:56px;height:56px;overflow:visible}
-#dials{position:absolute;left:14px;top:252px;width:184px;height:84px;opacity:0}
-.dl{position:absolute;top:0;width:84px;height:84px}
-.dl svg{position:absolute;left:21px;top:0;width:42px;height:42px;overflow:visible}
-.dl b{position:absolute;left:-14px;right:-14px;top:48px;text-align:center;font:600 20px/24px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap}
+#dials{position:absolute;left:0;top:0;width:540px;height:960px;opacity:0}
+.dl{position:absolute;top:392px;width:130px;height:130px}
+.dl svg{position:absolute;left:23px;top:0;width:84px;height:84px;overflow:visible}
+.dl b{position:absolute;left:-12px;right:-12px;top:94px;text-align:center;font:600 21px/28px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap}
 #mode{position:absolute;left:0;right:0;top:318px;text-align:center;font:700 20px/24px 'Inter',system-ui,sans-serif;letter-spacing:.12em;color:#c8d7ff;opacity:0}
 #flash{position:absolute;inset:0;background:#eef2ff;opacity:0}
 #chip10{left:120px;top:742px;width:300px;height:40px;opacity:0;padding:0;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.3);font:600 18px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;text-align:center}
 #chip10 em{font-style:normal;color:#9be15a}
 /* the stamp's line sits on the photo: give it a soft dark backing */
-.pos-line{padding:6px 0;border-radius:12px;background:rgba(16,17,19,.86);box-shadow:0 0 0 1px rgba(200,215,255,.18)}
-#src{left:34px;top:852px;opacity:0;height:28px;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+.pos-line{font-size:28px!important;line-height:1.2!important;padding:6px 0;border-radius:12px;background:rgba(16,17,19,.86);box-shadow:0 0 0 1px rgba(200,215,255,.18)}
+#src{left:34px;top:742px;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.22);font:500 22px/40px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* screen space */
 #title{left:34px;top:156px;font:700 26px/1.12 var(--f);letter-spacing:-.03em;z-index:10;white-space:nowrap}
 #title span{color:var(--rim)}
-#send{left:34px;top:800px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#send{left:34px;top:800px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 24px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #send em{font-style:normal;color:var(--rim)}
 #cap2{left:34px;top:742px;width:470px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -79,18 +86,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="ph" class="a pu-device" data-hero="1" data-subject data-form="off" data-pu="off">
   <div id="body"></div>
   <div id="layers"></div>
+  <div id="back"><div class="vis"><i style="left:16px"></i><i style="left:56px"></i></div><div class="nm">Pixel 10a</div><div class="pr">$549</div><div class="ns">Night Sight <em>✓</em></div></div>
   <div id="scr"><canvas id="photo" width="424" height="860"></canvas>
    <div id="hold">Hold still</div><div id="shots"><span id="sh1">1 shot</span></div>
-   <div id="dials"><div class="dl" style="left:0"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n1" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Brightness</b></div><div class="dl" style="left:100px"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n2" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Colour</b></div></div>
    <div id="shut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="rgba(239,236,226,.3)" stroke-width="3"/><circle id="ring" cx="28" cy="28" r="26" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" transform="rotate(-90 28 28)"/><circle id="btn" cx="28" cy="28" r="20" fill="#c9c7c0"/></svg></div>
    <div id="mode">NIGHT SIGHT</div>
    <div id="flash"></div>
   </div>
  </div>
+ <div id="dials"><div class="dl" style="left:6px"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n1" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Brightness</b></div><div class="dl" style="left:400px"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n2" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Colour</b></div></div>
  <div id="refl" class="a"><canvas id="rcv" width="212" height="120"></canvas></div>
  <div id="cut" class="a"><canvas width="60" height="60"></canvas></div>
 </div>
-<div id="chip10" class="a pu-card">Pixel 10a · Night Sight <em>✓</em> · $549</div>
 <div id="src" class="a">Sources: Google Research, Google Store</div>
 <div id="title" class="a" data-hook>Is night mode real, or <span>faked?</span></div>
 <div id="send" class="a" data-hook>Send this to <em>someone buying a phone</em></div>
@@ -3668,7 +3675,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "Your phone says hold still. Is it photographing the dark, or faking it? Google says Pixel phones can take up to fifteen quick, grainy photos. The phone lines them up, and drops any part that moved. The grain changes in every photo. The street doesn't. So stacking them fades the grain. It isn't one photo. It's many, stacked together. Then the phone picks the brightness and colour. Even the budget Pixel does this. So skip paying more just for night mode. Send this to someone who's buying a phone.";
-  var DUR = 36.8, AT = [0.2, 2.25, 5.3, 10.1, 13.8, 16.25, 17.85, 20.3, 22.05, 24.25, 27.3, 29.65, 32.4], LINES = [5, 8, 12, 11, 6, 3, 6, 4, 4, 8, 6, 8, 7];
+  var DUR = 37.6, AT = [0.2, 2.25, 5.3, 10.1, 13.8, 16.25, 17.85, 20.3, 22.05, 24.25, 27.3, 29.95, 32.75], LINES = [5, 8, 12, 11, 6, 3, 6, 4, 4, 8, 6, 8, 7];
   var V, PH, A = {}, BK = [], SL = [], LY = [], NZC = [], CLEAN, CTX, N = 15;
   // phone geometry (css px): #ph at (155, 214), 230 x 448; screen at +9, 212 x 430
   var PX0 = 155, PY0 = 250, PW = 230, PHh = 448, CX = PX0 + PW / 2, CY = PY0 + PHh / 2;
@@ -3737,14 +3744,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.grain = at('grain', 1, L[3] + .2); A.street = at('street', 1, L[3] + 2.4); A.stacking = at('stacking', 1, L[3] + 3.6); A.fades = at('fades', 1, L[3] + 4.6);
     A.one = at('one', 1, L[4] + .6); A.many = at('many', 1, L[4] + 1.6); A.picks = at('picks', 1, L[4] + 3.6); A.bright = at('brightness', 1, L[4] + 4.2); A.colour = at('colour', 1, L[4] + 5.0);
     A.budget = at('budget', 1, 27.9); A.skip = at('skip', 1, 30.0); A.send = at('send', 1, 32.4);
-    A.endc = Math.min(Math.max(A.send + 2.4, DUR - 1.95), DUR - 1.9);
+    A.endc = Math.min(A.send + 2.8, DUR - 1.9);   // NEXT after the last word ends
     A.fire = A.take - .1; A.fireStep = Math.max(.1, Math.min(.18, (A.grainy + .5 - A.fire) / N));
     A.capStart = 0; A.capEnd = A.budget - .15;
     // IN-PLACE FIX (K13, Ref 49): the shots pill restyles on its words, the source line in the verdict
     PR.restyle($('sh1'), A.many + .1, { to: { color: SET.hero[1] }, d: .4 });
     // the verdict: one SKIP stamp on the phone itself, its line under it (series kit)
     POS.reset();
-    POS.stamp('skip', { at: A.skip + .05, x: CX + 46, y: PY0 + 150, size: 112, line: 'Paying more just<br>for night mode', lineW: 200, z: 16 });
+    POS.stamp('skip', { at: A.skip + .05, x: CX + 46, y: PY0 + 150, size: 112, line: 'Paying more just<br>for night mode', lineW: 260, z: 16, out: A.endc - .2 });
     POS.end(A.endc, .35, { over: true, row: false });   // the phone and the answer stay dimmed under NEXT; one verdict stamp only, no BUY/SKIP/DEPENDS legend
     POS.cues().forEach(function(c){ KM.cue(c); });
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
@@ -3763,7 +3770,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('title'), 'tree', 'the opening hit');
     ['far', 'floor', 'deck', 'ph', 'cut'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the shots and the cut piece move with the ticks and the bed'); });
-    ['title', 'chip10', 'send', 'src'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
+    ['title', 'send', 'src'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
     window.COVER = .6; KM.publish({ bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, soft: true, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });   // soft pad bed: no hats (the scratchy-sound fix, 23 Dec)
   }
   function sn(t, a, b){ return Math.sin(P(t, a, b) * Math.PI); }
@@ -3790,7 +3797,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var ptx = -10 * lgr + 10 * rst + 3 * kick * Math.sin(t * 40) + trem * .6 + 12 * sweep + 10 * follow * Math.sin(t * 2.4) - 8 * lineup, pty = -10 * lean - 6 * pulse15 + 10 * dip - 14 * pull - 8 * lift + 5 * jolt - 12 * rise + 2.2 * Math.sin(t * 1.7) + trem - 6 * bump - 10 * frame * (1 - frame) * 4 + 4 * after * Math.sin((t - A.send) * 3.4),
         prt = -5 * lean + 8 * nod - 5 * dip - 4 * lgr + 4 * rst + 6 * turn + 3 * shw - 2 * jolt + 1.4 * Math.sin(t * 1.1) + 4 * sweep + 4 * follow * Math.sin(t * 1.9) + 3 * lineup + 2.5 * bump + 2 * after * Math.sin((t - A.send) * 2.2),
         psc = 1 + .05 * lean + .04 * pulse15 + .03 * kick + .04 * pull + .05 * step + .03 * bri + .03 * lift + .03 * rise + br;
-    $('ph').style.transform = 'translate(' + ptx.toFixed(2) + 'px,' + pty.toFixed(2) + 'px) rotate(' + prt.toFixed(3) + 'deg) scale(' + (psc * (1 - .1 * turn)).toFixed(4) + ',' + psc.toFixed(4) + ')';
+    var fl = (.5 - .5 * Math.cos(Math.PI * P(t, A.budget - .15, A.budget + .75))) + (.5 - .5 * Math.cos(Math.PI * P(t, A.skip - .95, A.skip - .12))), onBack = fl > .5 && fl < 1.5, fsx = Math.max(.03, Math.abs(Math.cos(Math.PI * fl)));
+    $('back').style.visibility = onBack ? 'visible' : 'hidden'; $('scr').style.visibility = onBack ? 'hidden' : ''; $('layers').style.visibility = onBack ? 'hidden' : '';
+    var fpop = onBack ? .06 * Math.sin(Math.PI * Math.min(1, fl)) : 0;
+    $('ph').style.transform = 'translate(' + ptx.toFixed(2) + 'px,' + pty.toFixed(2) + 'px) rotate(' + prt.toFixed(3) + 'deg) scale(' + (psc * (1 - .1 * turn) * fsx * (1 + fpop)).toFixed(4) + ',' + (psc * (1 + fpop)).toFixed(4) + ')';
     // ---- the 15 shots ----
     var deckX = 462, deckY = 466, leftX = 78;
     SL.forEach(function(s, i){
@@ -3820,7 +3830,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var b = mix(.8, .92, merge) + .55 * bri * E.inOut3(P(t, A.bright - .1, A.bright + .2)) * (1 - E.inOut3(P(t, A.bright + .4, A.bright + 1.0)));
     b = b + .1 * E.inOut3(P(t, A.bright + .3, A.bright + 1.0));
     var shotLife = E.out3(P(t, .0, .3)) * (1 - E.inOut3(P(t, A.fire - .1, A.fire + .1)) * .4);   // frame 0: a dark live view
-    var sig = .85 / Math.sqrt(1 + 14 * merge), tint = .22 * (1 - E.inOut3(P(t, A.colour - .1, A.colour + .6))), warm = .1 * E.inOut3(P(t, A.colour, A.colour + .6));
+    var sig = .85 / Math.sqrt(1 + 14 * merge), tint = .22 * (1 - E.inOut3(P(t, A.colour - .1, A.colour + .6))), warm = .26 * E.inOut3(P(t, A.colour, A.colour + .6));
     CTX.globalCompositeOperation = 'source-over'; CTX.globalAlpha = 1; CTX.filter = 'brightness(' + b.toFixed(3) + ')'; CTX.drawImage(CLEAN, 0, 0); CTX.filter = 'none';
     CTX.globalAlpha = tint; CTX.fillStyle = SET.lift; CTX.globalCompositeOperation = 'color'; CTX.fillRect(0, 0, 424, 860);
     CTX.globalAlpha = warm; CTX.fillStyle = SET.ink; CTX.globalCompositeOperation = 'soft-light'; CTX.fillRect(0, 0, 424, 860);
@@ -3851,8 +3861,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- title (fixed from frame 0) ----
     var tpu = Math.max(lean, sn(t, A.many - .05, A.many + .45)); $('title').querySelector('span').style.textShadow = tpu > .01 ? '0 0 ' + (12 * tpu).toFixed(1) + 'px ' + SET.hero[0] : 'none';
     // ---- the verdict: the Pixel 10a chip slides out of the phone's bottom edge on "budget" ----
-    var c10 = E.out3(P(t, A.budget - .1, A.budget + .4)); vis($('chip10'), c10); $('chip10').style.transform = 'translateY(' + (-36 * (1 - c10)).toFixed(1) + 'px) scale(' + (.9 + .1 * c10).toFixed(3) + ')';
-    vis($('src'), E.out3(P(t, A.skip + .6, A.skip + 1.0)));
+    vis($('src'), E.out3(P(t, A.budget + .2, A.budget + .6)));
     var sd = E.out3(P(t, A.send - .1, A.send + .3)); vis($('send'), sd); $('send').style.transform = 'translateY(' + ((1 - sd) * 12).toFixed(1) + 'px)';
     // ---- light: cobalt behind the phone, the lamp's pale light on its screen ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
