@@ -8332,6 +8332,9 @@
     "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
    }
   ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-manhole.jpg"
+  },
   "style": {
    "lengthS": 24.2,
    "wordsPerS": 2.4,
@@ -8589,6 +8592,9 @@
     "url": "https://en.wikipedia.org/wiki/Stop_sign"
    }
   ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-stop-sign.jpg"
+  },
   "style": {
    "lengthS": 29.2,
    "hookType": "question",
