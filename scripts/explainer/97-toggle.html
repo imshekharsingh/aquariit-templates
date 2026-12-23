@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #br{position:absolute;left:28px;top:94px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
 #bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
 #cd{padding:16px 22px;font:500 20px/1.4 var(--m);white-space:pre;color:var(--paper)}
-#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#cd b{font-weight:500;color:var(--acc)}#cd .crt{display:inline-block;width:12px;height:24px;margin-left:2px;vertical-align:-5px;background:var(--acc)}#cd .dim{color:var(--dim)}
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #cdh{left:64px;top:99px;height:30px;border-radius:6px;background:rgba(255,181,71,.16);opacity:0}
@@ -107,17 +107,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       fix: at('fix'), slide: at('slide'), third: at('third'), second: at('second'), spring: at('spring'), curve: at('curve'), overshoots: at('overshoots'), touch: at('touch'),
       travels: at('travels'), lands: at('lands'), settles: at('settles'), works: at('works'), switches: at('switches'), tabs: at('tabs'), sliders: at('sliders') };
     A.now = A.travels - .45;
-    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .6, A.hookIn + .2);
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .9, A.hookIn + .05);
     A.codeEnd = Math.min(A.overshoots - .3, A.now - .6);
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.7, lastW.e + 1.5); window.DURATION = DUR;
     window.COVER = +(A.hookIn + .1).toFixed(2);
     // result first: the fixed switch springs on at 0.25 s and holds; the screen rewinds from 1.1 s; the broken switch from R.mid
     R = { t0: 1.1, t1: 1.65, mid: 1.375 };
     // every flip: [time, fixed?, duration]; the fault flips in one frame, the fix flips on the spring (0.3 s; one slowed to 1.1 s on "travels, lands, settles")
-    FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.across + .45, 0, 0], [A.across + 1.05, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0],
+    FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.across + .45, 0, 0], [A.across + 1.05, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0], [A.broken + .6, 0, 0], [A.broken + 1.15, 0, 0],
       [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.touch, 1, .3], [A.travels + .15, 1, 1.45], [A.settles + .75, 1, .3], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
     // the keep frame stays alive: the switch keeps flipping on the spring until the end
-    for (var e = A.sliders + 1.2; e < DUR - 1.1; e += 1.2) FL.push([e, 1, .3]);
+    for (var e = A.sliders + .9; e < DUR - 1.1; e += .9) FL.push([e, 1, .3]);
+    // the reel ends with the switch ON (the payoff state): drop a last flip that would turn it off
+    var onN = FL.filter(function(f){ return f[0] >= R.t1; }).length; if (onN % 2 === 0) FL.pop();
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
       if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
@@ -144,6 +146,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function typed(src, n){ var o = '', k = 0, open = [];
     for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
       if (k >= n) break; o += src[i]; k++; }
+    if (n > 0 && n < CODE_TXT.length) o += '<i class="crt"></i>';   // the caret rides the typing
     while (open.length) o += '</' + open.pop() + '>'; return o; }
   // the knob's path for one flip: x = time (tap at 64), y = position (off 86, on 30); a step for the teleport, the spring curve for the fix
   function pathFor(fx, prog, down){ var r = pathUp(fx, prog); if (!down) return r;
@@ -190,7 +193,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the knob's path: drawn for the last flip; slowed so the eye can follow ----
     var gp = $('pth'), dt = $('dot'), fx = L ? !!L.fx : 1, pe0 = L ? L.t + (L.d > .5 ? L.d + .1 : .75) : 0, prog = L ? P(t, L.t - .1, pe0) : 0;
     // between flips the graph replays the last path every 1.2 s (drawn over .95 s), so the eye can read it again
-    if (L && t > pe0 + .4) { var rp = ((t - pe0 - .4) % 1.2); prog = cl(rp / .95); }
+    if (L && t > pe0 + .4) { var rp = (((t - DUR + 1.0) % 1.2) + 1.2) % 1.2; prog = cl(rp / .95); }   // phased so the last frame shows the whole path
     if (inR) { fx = 1; prog = 1 - io(P(t, R.t0, R.t1)); }
     else if (t >= R.t1 && (!L || L.t < A.tap)) { fx = 0; prog = 0; }
     if (t < .25) { fx = 1; prog = 0; }
@@ -204,7 +207,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
     var fa = (t >= R.t1 ? 1 : 0) * (1 - P(t, A.fix - .5, A.fix - .2)), aT = fa * out(P(t, A.travel - .1, A.travel + .3)), aG = fa * out(P(t, A.give - .1, A.give + .3)), aB = fa * out(P(t, A.broken - .1, A.broken + .35));
     $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
-    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
+    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('cur').setAttribute('opacity', (+$('cur').getAttribute('opacity') * (1 - aT)).toFixed(2));   // no cursor through the label $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
     $('ov').style.opacity = fx && !inR && !dn ? P(prog, .5, .6).toFixed(3) : 0;
     $('hd').style.color = rr > .5 ? 'var(--red)' : pr > .5 && fx ? 'var(--acc)' : 'var(--dim)';
     // ---- the deck: travel (top 510) → code (396) → travel (510) → uses ----
