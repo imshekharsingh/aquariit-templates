@@ -1,11 +1,11 @@
 # showreel-tech-fast-charge (tech)
 
 ## REEL CARD
-IDEA: Is fast charging worth it? A faster charger only wins the first half: Apple says the newest iPhones reach 50 % in about 20 min on 40 W vs about 30 min on 20 W; past 80 % every charger trickles, and heat slows it more; overnight it buys you nothing.
+IDEA: PAY OR SKIP Nº 1, "Why does the last 20 % take forever?" (rebuilt 23 Dec ~10:40 IST after Prashant found the spec-led charger story boring): the phone races to 80 % then crawls; inside the battery ions fill empty slots fast, then near full the phone slows on purpose so it doesn't wear the battery (Apple: fast to 80 %, then trickle to extend lifespan); a faster charger only speeds up the first part. DEPENDS: pay if you top up in a hurry, skip if you charge overnight.
 CLIENT: 23 Dec 09:05-09:11 IST (Prashant via the coordinator): Tech goes longer so the story has room, starting today; he dislikes power bank content, so the topic switched (coordinator pick); "what's worth it, what's not, who it suits", shown cleanly. 20 Dec posting plan 3: buyer's questions with one verdict.
 STEP: facts (Apple Support 102574, Apple "Why lithium-ion", read 23 Dec); voice sample run 51239511839 (every line heard as written, speed .9); scene built on the house look.
-NEXT: voice-only run on main, LOCAL DRAFT, full-size look, critic, BAR (craft thread), finish render, unhide for 20:00 IST today. Fallback: showreel-tech-ai-laptop (hidden while this is made; unhide by 18:30 IST if this misses).
-TRIED AND REJECTED: power bank (reviewed cut a33b6d7c kept unposted; client doesn't like the topic); "Is a 100 W charger worth it?" (the charger-myth angle stays for later).
+NEXT: config merged -> voice-only run -> LOCAL DRAFT -> full-size look -> critic (plus the coordinator's question: would someone who doesn't care about chargers keep watching? if no, not tonight) -> BAR -> finish render -> Lab section. Cap $20 incl. ~$10 spent before the rebuild. No filler if it misses tonight.
+TRIED AND REJECTED: power bank (reviewed cut a33b6d7c kept unposted; client doesn't like the topic); "Is a 100 W charger worth it?" (the charger-myth angle stays for later).; 23 Dec spec-led fast-charging story (20 W vs 40 W, 12 %, leave in 20 min, heat, overnight): Prashant: boring topic framing, local draft d61a0645 never shown.
 
 ## SCOUT
 FACTS: Apple Support "Fast charge your iPhone" (support.apple.com/102574, read 23 Dec 2026): iPhone 17 / 17 Pro / 17 Pro Max up to 50 % in about 20 min with a 40 W adapter or higher; iPhone 17e and iPhone Air about 30 min with a 20 W adapter or higher; fast charging might not work when too cold or too hot. Apple "Why lithium-ion?" (apple.com/batteries/why-lithium-ion, read 23 Dec 2026): fast charging to 80 %, then slower trickle charging, which extends battery lifespan; software may limit charging above 80 % when battery temperature is exceeded.
@@ -19,24 +19,24 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 
 ## LOCKED
 - house look tech-graphite-cobalt; our own phone and charger (K12 / K14), no logos.
-- frame 0 finished: phone at 12 % on the 20 W charger, the chart dot at 12 %, "Leave in 20 min", hook from 0.0 s.
-- the numbers are Apple's: 50 % in about 20 min on 40 W (newest iPhones), about 30 on 20 W; past 80 % a trickle; heat slows it.
-- end on the verdict card (Worth it if / Skip it if) with the source pill inside and the send pill under the title.
+- frame 0 finished: the phone's bar racing on the 20 W charger (bolt icon), card "Charging / racing to 80 %", fixed title + series tag from 0.0 s.
+- the facts are Apple's (apple.com/batteries): fast charge to about 80 %, then a slower trickle that extends battery lifespan; no minute or watt claims beyond the 20 W / 40 W charger faces.
+- Pay or Skip pieces: series tag top-left all reel, DEPENDS stamp on "Pay" (0.2 s, no wobble), Pay if / Skip it if rows, source pill, end card "Send this to someone buying one." + "PAY OR SKIP · Nº 2 next: AirPods Pro 3"; no handle.
 
 ## SCRIPT
-SCRIPT: Twenty minutes till you leave. Your phone's at twelve percent. / Will a faster charger save you? / Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. / Your old one? About thirty. / But past eighty percent, charging slows to a trickle, whatever the charger. / And if it's hot, the phone slows down on its own. / So overnight, a faster charger buys you nothing. / Worth it, if you top up in a hurry. / Send this to whoever's buying a charger for Christmas.
+SCRIPT: Your phone races to eighty percent. / Then the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past eighty percent, your phone slows to a trickle on purpose. / A faster charger only speeds up the first part. / Pay, if you top up in a hurry. / Send this to someone buying one.
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51239511839 at speed .9, every line heard as written ("20 minutes till you leave your phone's at 12 percent" ... "Send this to whoever's buying a charger for Christmas"); no heteronyms misread ("minutes" read as time). 23 Dec ~10:10 IST: line 5 reworded from "On twenty watts, about thirty." to "Your old one? About thirty." (SCRIPT CLEAR REPEAT: it echoed line 4); heard in the voice-only run below. Line spans 3.74 / 2.14 / 5.26 / 2.12 / 4.48 / 3.20 / 3.22 / 2.22 / 3.08 s; "Worth it" line 4.05 w/s at .9, so the last four lines run at .85.
 
-SCRIPT: TIMED 23 Dec 2026 85 words, 36.7 s, 2.32 w/s (voice-only runs on main; at[] 0.2 / 2.25 / 4.6 / 7.4 / 13.1 / 14.3 / 16.2 / 21.2 / 25.1 / 29.1 / 32.1; last four sentences at speed .85; last word ends ~35.2 s)
+SCRIPT: TIMED 23 Dec 2026 78 words, 37.2 s, 2.1 w/s (planned at[] 0.2 / 2.75 / 5.4 / 7.7 / 11.6 / 13.75 / 19.15 / 24.75 / 29.1 / 33.0; lines 5 and 7-10 at speed .85; to be re-timed on the voice-only run)
 
 References used (design/references.md): RS-49-1
 
 ## GATE (design/mandatory.md; builder, 23 Dec 2026)
 1. Topic: PASS: a feature the viewer uses daily (fast charging), a buyer's question with one verdict (posting-plan 3)
-2. Frame 0: PASS: the phone at 12 % on the 20 W charger, the story card "Leave in 20 min", hook from 0.0 s
+2. Frame 0: PASS: the phone's bar already racing on the 20 W charger (bolt icon), card "Charging / racing to 80 %", fixed title "Why does the last 20 % take forever?" + series tag from 0.0 s
 3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec)
 4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
-5. Motion: PASS: one camera journey; the phone acts on every line (jolt on "twelve", hop toward the charger on "faster", rise on "fifty", dip on "thirty", sag on "trickle", shiver hot, "no" shake on "nothing", rise on "hurry", lift on "Send"); the charger flips 20 W -> 40 W in place
+5. Motion: PASS: one camera journey (whole set -> into the phone and the battery -> a touch closer as it jams -> out for the charger -> verdict); the phone acts on every line (key-word hops and tilts, sag on "forever", shiver on "wear", rise on "hurry"); inside, ions fly fast, crowd the separator, then pass one at a time; the charger flips 20 W -> 40 W in place; HERO ACTS 95 %
 6. Subtitles: PASS: kit word captions, 30 css, key words in the rim accent
 7. Voice: PASS: 11 timed sentences, 85 words, real voice ends ~35.2 s (reel 36.7 s): fits (Tech up to 40 s, client 23 Dec)
 8. Sound: PASS: one cue per event (direction card 7); bed ducked under the voice
