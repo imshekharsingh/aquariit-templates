@@ -28,6 +28,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #scr{left:36px;top:206px;width:468px;height:298px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
 #scr .hd{position:absolute;left:28px;top:20px;font:600 18px/1 var(--u);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
 #lab{left:28px;top:78px;font:600 30px/1.12 var(--u);letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+#brk{left:28px;top:118px;height:4px;width:0;border-radius:2px;background:var(--red)}
 #tw{left:300px;top:54px;width:140px;height:80px}
 #trk{position:absolute;left:0;top:0;width:140px;height:80px;border-radius:40px;background:var(--rule)}
 #knob{position:absolute;left:8px;top:8px;width:64px;height:64px;border-radius:50%;background:#c4beb3;box-shadow:0 4px 10px rgba(0,0,0,.35)}
@@ -59,11 +60,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="scr" class="a" data-subject data-hero>
   <div class="hd" id="hd">SETTINGS</div>
   <div id="lab" class="a">Dark mode</div>
+  <div id="brk" class="a"></div>
   <div id="tw" class="a"><div id="trk"></div><div id="knob"></div><div id="press"></div></div>
   <div id="gr" class="a"><svg width="412" height="112" viewBox="0 0 412 112">
     <line x1="64" y1="16" x2="64" y2="96" stroke="#34303c" stroke-width="2" stroke-dasharray="4 5"/>
     <line x1="20" y1="36" x2="392" y2="36" stroke="#34303c" stroke-width="2"/>
     <path id="pth" d="" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="anT" opacity="0"><text x="112" y="70" fill="#ff5a4a" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5">0 MS OF TRAVEL</text></g>
+    <circle id="anG" cx="64" cy="64" r="34" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
     <circle id="dot" r="7" cx="20" cy="92"/>
     <text id="ov" x="226" y="18" fill="#ffb547" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5" opacity="0">+15%</text>
   </svg></div>
@@ -180,6 +184,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // while the rule is typed the path morphs from the step to the spring curve, on "spring curve that overshoots"
     var pp = pathFor(fx, prog), col = fx ? 'var(--acc)' : 'var(--red)';
     gp.setAttribute('d', pp.d); gp.style.stroke = col; dt.setAttribute('cx', pp.dot[0].toFixed(1)); dt.setAttribute('cy', pp.dot[1].toFixed(1)); dt.style.fill = col;
+    // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
+    var fa = t < A.fix - .2 && t >= R.t1, aT = fa ? out(P(t, A.travel - .1, A.travel + .3)) : 0, aG = fa ? out(P(t, A.give - .1, A.give + .3)) : 0, aB = fa ? out(P(t, A.broken - .1, A.broken + .35)) : 0;
+    $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
+    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('lab').style.color = aB > .5 ? 'var(--red)' : 'var(--paper)';
     $('ov').style.opacity = fx && !inR ? P(prog, .5, .6).toFixed(3) : 0;
     $('hd').style.color = rr > .5 ? 'var(--red)' : pr > .5 && fx ? 'var(--acc)' : 'var(--dim)';
     // ---- the deck: travel (top 510) → code (396) → travel (510) → uses ----
