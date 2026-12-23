@@ -1,0 +1,118 @@
+{
+ "name": "showreel-98-photoflash",
+ "seek": "scripts/explainer/98-photoflash.html",
+ "dur": 23.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 3,
+ "voice": {
+  "text": "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, that hurts. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now they fade in calmly. Works on feeds, galleries and shops.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so the photo fades in with no flash and no jump.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+ "keywords": [
+  "images flash white loading",
+  "aspect-ratio css",
+  "image placeholder colour",
+  "lazy loading images",
+  "dark mode images",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#darkmode",
+  "#uxdesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio",
+   "note": "MDN aspect-ratio: sets a preferred width-to-height ratio for the box, so an image's box has its size before the file loads."
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-color",
+   "note": "MDN background-color: painted behind the element's content; on an img it shows until the image is drawn over it."
+  }
+ ],
+ "series": {},
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 24.5,
+ "calm": {
+  "dur": 23.5,
+  "beats": [
+   [
+    0,
+    8.844813953488371,
+    "every photo flashes a pale blank before it shows"
+   ],
+   [
+    8.844813953488371,
+    14.369941860465113,
+    "here's the fix: shape and colour first"
+   ],
+   [
+    14.369941860465113,
+    23.5,
+    "the photos fade in on their own colour"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.844813953488371
+   ],
+   [
+    8.844813953488371,
+    14.369941860465113
+   ],
+   [
+    14.369941860465113,
+    23.5,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    3.5572558139534887,
+    4.707255813953489,
+    "the feed reloads and the photos flash in turn"
+   ],
+   [
+    8.844813953488371,
+    9.344813953488371,
+    "the card steps back for the code"
+   ],
+   [
+    14.369941860465113,
+    14.819941860465113,
+    "the card comes back full size"
+   ]
+  ]
+ }
+}

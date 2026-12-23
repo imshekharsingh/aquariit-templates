@@ -91,7 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
   var bell = function(t, a, b){ var k = P(t, a, b); return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k); };
-  var TEXT = "Why does your toggle switch feel so cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix. Slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.";
+  var TEXT = "Why does your toggle switch feel so cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
