@@ -7368,7 +7368,7 @@
   "engine": "design",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "about": "Your side mirror makes a close car look far away: the passenger-side mirror is curved (convex), it shrinks everything to fit more road, and smaller looks farther, which is why it says objects in mirror are closer than they appear (US FMVSS 111). Glance over your shoulder first.",
   "concept": "The passenger-side mirror big in frame on its door: a small far car in its glass, you move over, someone honks and the car jumps to its true size; the mirror tilts and its curve is traced, the reflected road shrinks and more lanes slide in; a dashed true-size outline lands round the small car and the etched line turns teal; the car travels out of the glass into a shoulder view at its real size.",
@@ -7467,8 +7467,7 @@
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
-  },
-  "heldNote": "New version coming by 6:30 PM"
+  }
  },
  "showreel-89-readjump": {
   "channel": "web",
