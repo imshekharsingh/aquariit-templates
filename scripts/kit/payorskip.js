@@ -80,7 +80,7 @@
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     // the three verdicts in a row under the next question (fills the lower third, lands one by one, keeps the hold alive)
-    END.row = ['pay', 'skip', 'depends'].map(function (st, i) {
+    END.row = (o.row === false ? [] : ['pay', 'skip', 'depends']).map(function (st, i) {   // o.row false: no legend (one-stamp rule, series review 23 Dec)
       var f = fill(st), d = div(e, null, null);
       css(d, { position: 'absolute', left: (270 + (i - 1) * 124 - 52) + 'px', top: '600px', width: '104px', height: '104px', borderRadius: '50%', background: f.bg,
         boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', opacity: 0 });

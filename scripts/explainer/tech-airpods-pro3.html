@@ -35,13 +35,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #old{left:22px;top:256px;transform-origin:95px 150px}
 #oldb{position:absolute;inset:0}
 #tag,#otag{position:absolute;top:238px;height:32px;padding:0 12px;border-radius:16px;font:600 20px/32px 'Inter',system-ui,sans-serif;white-space:nowrap;width:fit-content;transform-origin:50% 0}
-#tag{left:122px;background:#c8d7ff;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#tag{left:40px;background:#c8d7ff;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #otag{left:127px;background:#2a2b30;color:#c9cad0;box-shadow:inset 0 0 0 1px rgba(239,236,226,.18)}
 #thr,#othr{position:absolute;width:2px;height:14px;background:rgba(239,236,226,.5);transform-origin:50% 0}
 #thr{left:157px;top:236px}#othr{left:157px;top:236px}
 /* noise rings, calm ring, pulse line, chip */
 #fx{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none}
 #fx .nz{fill:none;stroke:#8b8e97;stroke-width:2.2;stroke-linejoin:round}
+#anti{fill:none;stroke:#2b55ff;stroke-width:4}#hear{fill:none;stroke:#c8d7ff;stroke-width:3}
 #calm{fill:none;stroke:#9be15a;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(155,225,90,.55))}
 #pen{fill:#eef2ff}
 #pulse{fill:none;stroke:#c8d7ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -64,15 +65,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #wv .wh i{position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:13px;background:rgba(239,236,226,.12)}
 #wv .wh b{position:absolute;left:40px;top:3px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #wv .wh em{position:absolute;right:10px;top:3px;font-style:normal}
-#wv .wl{position:absolute;left:22px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#wv .wl{position:absolute;left:22px;font:500 20px/22px 'Inter',system-ui,sans-serif;color:#b4b6bd;white-space:nowrap}
 #card .r{position:absolute;left:22px;width:430px;height:52px}
 #card #v1,#card #v2{width:270px}
 #card .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px;background:rgba(239,236,226,.12)}
 #card .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
-#card .r b{position:absolute;left:44px;top:2px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
-#card .r em.vw{position:absolute;right:10px;top:2px;font-style:normal}
-#card .r small{position:absolute;left:44px;top:27px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
-#src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+#card .r b{position:absolute;left:44px;top:8px;font:600 22px/28px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#card .r em.vw{position:absolute;right:10px;top:10px;font-style:normal}
+#card .r small{display:none;position:absolute;left:44px;top:27px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#srcbox{left:34px;top:122px;width:472px;height:30px;pointer-events:none}
+#src{opacity:0;height:28px;padding:0;font:600 20px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* screen space */
 #title{left:34px;top:156px;font:700 24px/1.12 var(--f);letter-spacing:-.03em;z-index:10;white-space:nowrap}
 #title span{color:#7d95ff}#title .tq{color:var(--fix);font-style:normal}
@@ -91,9 +93,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="world" class="a" data-fit="free">
  <div id="floor" class="a"></div>
  <div id="refl" class="a"><div id="rold" class="a bud"></div><div id="rnew" class="a bud"></div></div>
- <svg id="fx" class="a" viewBox="0 0 540 960"><g id="nzg"></g><circle id="calm" cx="385" cy="335" r="118"/><circle id="pen" r="4.5" cx="-20" cy="-20"/><polyline id="pulse" points=""/></svg>
+ <svg id="fx" class="a" viewBox="0 0 540 960"><g id="nzg"></g><circle id="calm" cx="385" cy="335" r="118"/><circle id="anti" cx="385" cy="335" r="80"/><circle id="hear" cx="385" cy="335" r="80"/><circle id="pen" r="4.5" cx="-20" cy="-20"/><polyline id="pulse" points=""/></svg>
  <div id="old" class="a bud" data-form="off"><div id="oldb"></div><i id="othr"></i><div id="otag">Pro 2</div></div>
- <div id="bud" class="a bud" data-hero="1" data-subject data-form="off" data-pu="off"><i id="thr"></i><div id="tag">$249</div></div>
+ <div id="bud" class="a bud" data-hero="1" data-subject data-form="off" data-pu="off"><i id="thr"></i><div id="tag">Pro 3 · $249</div></div>
  <div id="watch" class="a"><i id="wband1"></i><i id="wband2"></i><div id="wcase"><div id="wscr"><svg viewBox="0 0 88 40"><polyline id="wline" points="" fill="none" stroke="#9be15a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="wbpm">128 bpm</div></div></div><i id="wcrown"></i></div>
  <div id="chip" class="a"><svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 10.5z" fill="#c8d7ff"/><path d="M11 15.5h4.5l3.5 3v-3a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-1" fill="none" stroke="#9be15a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Translation</div>
  <div id="two" class="a">2x</div>
@@ -104,13 +106,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div class="r" id="r3" style="top:112px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w3"></em><b id="b3">Pro 3 vs Pro 2</b><small id="s3">Up to 2x, in Apple's own test</small></div>
  <div class="r" id="v1" style="top:12px"><i id="vi1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if you fly a lot</b><small>Engine roar is steady</small></div>
  <div class="r" id="v2" style="top:62px"><i id="vi2"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Skip if voices bug you</b><small>Cries and chatter get in</small></div>
- <div id="src" class="a">Sources: Apple, Sonos</div>
 </div>
+<div id="srcbox" class="a"><div id="src" class="a">Sources: Apple, Sonos</div></div>
 <div id="title" class="a" data-hook>Why can earbuds erase <em class="tq">a plane's roar</em>,<br>but not <span>a crying baby?</span></div>
 <div id="wv" class="a pu-card" style="background:#1f2024">
  <div class="wh" id="wh1"><i id="wi1"></i><b>Plane roar</b><em class="vw" id="ww1"></em></div>
  <div class="wh" id="wh2"><i id="wi2"></i><b>Baby crying</b><em class="vw" id="ww2"></em></div>
- <small class="wl" style="top:53px">Outside mic</small><small class="wl" style="top:91px">Anti-noise</small><small class="wl" style="top:129px">You hear</small>
+ <small class="wl" style="top:53px">Outside mic</small><small class="wl" style="top:91px">Opposite</small><small class="wl" style="top:129px">You hear</small>
  <svg viewBox="0 0 472 164"><polyline id="wn" fill="none" stroke="#c8d7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wa" fill="none" stroke="#2b55ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wy" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 <div id="send" class="a" data-hook>Send this to <em>someone buying one</em></div>
@@ -201,7 +203,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     // the three verdicts in a row under the next question (fills the lower third, lands one by one, keeps the hold alive)
-    END.row = ['pay', 'skip', 'depends'].map(function (st, i) {
+    END.row = (o.row === false ? [] : ['pay', 'skip', 'depends']).map(function (st, i) {   // o.row false: no legend (one-stamp rule, series review 23 Dec)
       var f = fill(st), d = div(e, null, null);
       css(d, { position: 'absolute', left: (270 + (i - 1) * 124 - 52) + 'px', top: '600px', width: '104px', height: '104px', borderRadius: '50%', background: f.bg,
         boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', opacity: 0 });
@@ -3717,7 +3719,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
-    PP.pin($('src'), $('card'), { corner: 'bl', inset: 44 });
+    PP.pin($('src'), $('srcbox'), { corner: 'tr', inset: 0 });   // the source line sits up by the episode tag, readable for the whole explanation (series review 23 Dec)
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 8) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 8); A.L = L;
@@ -3741,7 +3743,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [['ww1', 'MOSTLY GONE'], ['w1', 'MOSTLY GONE'], ['ww2', 'STILL THERE'], ['w2', 'STILL THERE'], ['w3', 'QUIETER']].forEach(function(x){ $(x[0]).textContent = x[1]; });   // plain words in the story; BUY / SKIP / DEPENDS only at the verdict (series rule 23 Dec)
     POS.mark($('vi1'), null, 'pay', A.need + .1); POS.mark($('vi2'), null, 'skip', A.skip + .1);
     A.big = A.skip + .9; POS.stamp('depends', { at: A.big, x: 444, y: 392, size: 132, id: 'bigst', z: 15 });   // the verdict lands on the earbuds themselves
-    POS.end(A.endc, .35, { over: true });
+    POS.end(A.endc, .35, { over: true, row: false });   // one verdict stamp only (series rule): no BUY/SKIP/DEPENDS legend on the end card
     POS.cues().forEach(function(c){ KM.cue(c); });
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
     KM.cue({ t: .02, k: 'hit', g: .22, p: -2 }); KM.cue({ t: A.baby + .05, k: 'tick', g: .1, p: 6 });
@@ -3812,6 +3814,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var amp = isNew ? (vr > .05 ? 4.5 : fr > .05 ? 7 * (1 - E.inOut3(P(t, A.fly + .1, A.fly + .8))) + .4 : cr > nz * roll ? 4.5 + 3 * cjolt : 7) : 7 - 3.5 * settle, r = ((isNew ? 70 : 62) + k * 14) * (cr > nz * roll ? .78 + .06 * k : .8 + .2 * roll);
       pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, (cr > nz * roll || vr > .05) ? t * 1.6 : t, i * 1.7); });
     var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? (1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3) * (1 - .55 * cryN) : 0, RC = 76 * bsc;
+    // the earbud acts on line 2: a ring of the roar pulls IN to its mic on "hears", then a cobalt ring of the opposite sound pushes OUT on "opposite"
+    [['hear', A.mic + .05, -1], ['anti', A.anti + .05, 1]].forEach(function(q){ var e = $(q[0]), p = P(t, q[1], q[1] + .75), on = p > 0 && p < 1;
+      e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; var r = q[2] > 0 ? RC * (.8 + .9 * E.out3(p)) : RC * (1.7 - .9 * E.inOut3(p));
+      e.setAttribute('cx', nc.x.toFixed(1)); e.setAttribute('cy', nc.y.toFixed(1)); e.setAttribute('r', r.toFixed(1)); e.style.opacity = (Math.sin(p * Math.PI) * .9).toFixed(3); });
     var C = 2 * Math.PI * RC, calm = $('calm'); calm.setAttribute('cx', nc.x.toFixed(1)); calm.setAttribute('cy', nc.y.toFixed(1)); calm.setAttribute('r', RC.toFixed(1));
     calm.style.strokeDasharray = C.toFixed(1); calm.style.strokeDashoffset = (C * (1 - E.inOut3(cd))).toFixed(1); calm.style.opacity = (calmO * (.85 + .15 * Math.sin(t * 2.4))).toFixed(3);
     calm.style.strokeWidth = (3.2 + 1.6 * sn(t, A.quiet2 - .1, A.quiet2 + .5)).toFixed(2);
@@ -3852,7 +3858,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var spk = function(x){ return .55 * Math.sin(x * .16 - t * 4) + .3 * Math.sin(x * .41 - t * 5 + 1) + .45 * Math.max(0, Math.sin(x * .07 - t * 2)) * Math.sin(x * .55 - t * 6); };
       var roar = function(x){ return Math.sin(x * .045 - t * 2.4); };
       var pn = [], pa = [], py = [], cut = .55 + .45 * cc;   // how much of the roar the anti-noise matches
-      for (var wx = 140; wx <= 450; wx += 3) {
+      for (var wx = 152; wx <= 450; wx += 3) {
         var nzv = (1 - cm) * roar(wx) + cm * spk(wx), slow = (1 - cm) * roar(wx) + cm * .55 * Math.sin(wx * .16 - t * 4 - .9);   // the anti-noise follows the steady part only, a beat late
         var av = -slow * an * (cm > 0 ? 1 : cut), yv = nzv + av;
         pn.push(wx + ',' + (64 + 13 * nzv).toFixed(1)); pa.push(wx + ',' + (102 + 13 * av).toFixed(1)); py.push(wx + ',' + (140 + 13 * yv).toFixed(1)); }
@@ -3861,14 +3867,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     }
     // ---- the card: one row per beat, then the verdict in place ----
     var ci = E.out3(P(t, A.card + .05, A.card + .45)); $('card').style.opacity = ci.toFixed(3); $('card').style.visibility = ci > .01 ? 'visible' : 'hidden'; $('card').style.transform = 'translateY(' + ((1 - ci) * 18).toFixed(1) + 'px)';
-    var vf = E.inOut3(P(t, A.ver, A.ver + .4));
+    var vf = E.inOut3(P(t, A.ver - .4, A.ver + .02));   // the list leaves before the verdict rows come in: never two rows in one place
     [['r1', A.card + .1], ['r2', A.card + .25], ['r3', A.twice - .15]].forEach(function(r, i){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), o = k * (1 - vf);
       e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden'; e.style.transform = 'translate(' + (12 * (1 - k)).toFixed(1) + 'px,' + (-14 * vf).toFixed(1) + 'px)'; });
     
-    [['v1', A.ver + .15, A.upgrade], ['v2', A.skip - .15, A.keep + .2]].forEach(function(r){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), ck = sn(t, r[2] - .05, r[2] + .4);
+    [['v1', A.ver + .1, A.upgrade], ['v2', A.skip - .15, A.keep + .2]].forEach(function(r){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), ck = sn(t, r[2] - .05, r[2] + .4);
       e.style.opacity = k.toFixed(3); e.style.visibility = k > .01 ? 'visible' : 'hidden'; e.style.transform = 'translateY(' + (14 * (1 - k)).toFixed(1) + 'px)';
       });
-    var sr = E.out3(P(t, A.ver + .5, A.ver + .9)); $('src').style.opacity = sr.toFixed(3); $('src').style.visibility = sr > .01 ? 'visible' : 'hidden';
+    var sr = E.out3(P(t, 2.6, 3.1)) * (1 - E.inOut3(P(t, A.endc - .05, A.endc + .35))); $('src').style.opacity = sr.toFixed(3); $('src').style.visibility = sr > .01 ? 'visible' : 'hidden';
         var sd = E.out3(P(t, A.send - .1, A.send + .3)); $('send').style.opacity = sd.toFixed(3); $('send').style.transform = 'translateY(' + ((1 - sd) * 12).toFixed(1) + 'px)'; $('send').style.visibility = sd > .01 ? 'visible' : 'hidden';
     // ---- light: cobalt behind the new bud, lime once it goes quiet, pale cobalt on the old bud when it lights ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
@@ -3876,11 +3882,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     glow(nc.x / 2, nc.y / 2, 120, SET.lift, .26 * (.85 + .15 * Math.sin(t * 2))); if (settle > 0) glow(nc.x / 2, nc.y / 2, 90, SET.accent, .07 * settle * calmO); if (lit > 0) glow(oc.x / 2, oc.y / 2, 80, SET.rim, .08 * lit);
     // ---- live captions (from the title to the verdict; the card takes their place) ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(roar|cancels|twice)/i.test(w) ? 'var(--fix)' : /^(cry|baby|sudden|through)/i.test(w) ? 'var(--acc)' : null; });
-    var endUp = t >= A.endc + .1, eo = 1 - E.inOut3(P(t, A.endc - .05, A.endc + .35)); ['card', 'wv', 'tag', 'otag'].forEach(function(id){ if (t >= A.endc - .05) { var e = $(id), o0 = parseFloat(e.style.opacity); e.style.opacity = ((isNaN(o0) ? 1 : o0) * eo).toFixed(3); if (eo < .01) e.style.visibility = 'hidden'; } });   // the send line and the dimmed earbuds stay under the end card $('cap2').style.visibility = endUp ? 'hidden' : '';
+    var endUp = t >= A.endc + .1, eo = 1 - E.inOut3(P(t, A.endc - .05, A.endc + .35)); ['wv', 'tag', 'otag'].forEach(function(id){ if (t >= A.endc - .05) { var e = $(id), o0 = parseFloat(e.style.opacity); e.style.opacity = ((isNaN(o0) ? 1 : o0) * eo).toFixed(3); if (eo < .01) e.style.visibility = 'hidden'; } });   // the send line and the dimmed earbuds stay under the end card $('cap2').style.visibility = endUp ? 'hidden' : '';
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
-  POS.install({ n: 2, next: 'night mode, real or invented?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
+  POS.install({ n: 1, next: 'is night mode one photo?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
   window.__A = A; window.HOLDS = [[DUR - 2.4, DUR]];
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
