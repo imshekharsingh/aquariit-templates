@@ -1,22 +1,22 @@
-# Direction card: showreel-tech-airpods-pro3 (tech; first SINGLE-PRODUCT storyline reel, built 23 Dec 2026 for Fri 25 Dec 20:00 IST, posting plan)
-GO: owner, 2026-12-23 (client 09:10 IST: one product, its features as one storyline; coordinator relay 09:12 IST: Fri 25 Dec 20:00 IST, cap $20); house look tech-graphite-cobalt, no board wait (design/core.md 9).
+# Direction card: showreel-tech-airpods-pro3 (tech; buyer's-question episode Nº 2, noise cancelling, rebuilt 23 Dec 2026)
+GO: owner, 2026-12-23 (client 09:10 IST: one product as a storyline; 12:02 IST rebuild approved; rethink thread: noise cancelling as the hero, opening on the viewer's moment); house look tech-graphite-cobalt, no board wait (design/core.md 9).
 
-1. Hook: frame 0 finished: two look-alike earbuds already swaying, the new one (right, 45-85 % x, 22-56 % y) with a $249 tag, the old one tagged "Pro 2"; hook "Your Pro 2, / or $249 new?" top-left from 0.0 s, held to ~2.6 s, then the fixed title "AirPods Pro 3: what's new?". | Why: core 2, 3 things in 0-3 s (new bud, old bud, hook).
-2. Pacing curve: GRASP 0-1 (the look-alike pair), FLOW compare-tilt + tag pulse, noise rolls in and shakes both, GRASP lime ring drawn on the new bud only, FLOW 2x chip into row 1, turn to the sensor + pulse, GRASP pulse jumps onto the watch + dip, FLOW translation chip pushed over, GRASP old bud lights, FLOW verdict rows, keep frame. | Why: core 5 pace map.
-3. Camera: still; 3 % push; the new bud acts on every line (sway, compare tilt, pulse, shake, settle, nod, turn, bob, dip, push, hop, step forward). | Why: client 22 Dec "make the main object act through the whole story"; F29.
-4. Light and mood: graphite ground, quiet bokeh, cobalt pool behind the new bud, lime only on the calm ring and the checks, pale cobalt on the old bud when it lights; one hottest colour at a time. | Why: core 8, house look.
-5. Type motion: hook 32/38 css Sora 700; title 32 css; UI type Inter 18-20 css in the card, tags and chip; captions 30 css at y 742. | Why: 36 px+ at 1080.
-6. Transitions: none: one pair of buds; rows land and restyle in place; the card folds into the verdict in place. | Why: core 6 continuity.
-7. Sound moments: opening hit at 0.0, compare swish on "get", tag tick on "dollars", title swish, 3 soft ring thuds, a two-note lift on "quiet" (the noise stops), card swish, 2x tick, 4 heartbeat ticks, watch swish, repeat tick, chip tick + arc swish + land tick, verdict swish, two check ticks, resolve chord after "Pro 2". Hits <= +6 dB over the bed. | Why: core 11.
-8. Rewatch moment: the jagged noise rings smoothing into one lime ring on the new bud while the old bud keeps wobbling. | Why: "twice the quiet" in one move.
-9. Payoff: keep frame: both buds held and breathing, card rows "Need more quiet: Upgrade to Pro 3" / "Otherwise: Keep your Pro 2", source pill, send pill under the card. | Why: posting-plan 5, 22 Dec verdict card recipe.
-10. Lab: (a) facts only from Apple's specs, support page and newsroom; (b) no hearing aid, no Android claim, no number of our own; (c) no logos, our own drawn earbuds and watch; (d) text 36 px+ as drawn.
+1. Hook: frame 0 finished: tag "Nº 2" top-left (128 css), title "Why can earbuds erase a plane's roar, / but not a crying baby?" (156 css), both buds already shaking inside jagged noise rings (new bud right 45-85 % x, 24-56 % y). | Why: the viewer's own moment, a question, 3 things in 0-3 s (core 2).
+2. Pacing curve: FLOW rings shake both buds, GRASP the bud turns to its mic, FLOW the inside-view card draws the noise, GRASP anti-noise flips under it, GRASP "You hear" flattens to lime + BUY, FLOW the cry's spikes, GRASP they get through + SKIP, FLOW card becomes the list, price pulse, 2x + BUY, GRASP verdict + DEPENDS, send line, NEXT end card. | Why: one grasp per idea, flow between (core 5).
+3. Camera: still; 3 % push; the new bud acts on every line (shake, turn, settle, jolt, pulse, push, step, nod). | Why: client 22 Dec "the main object acts through the whole story"; F29.
+4. Light and mood: graphite ground, quiet bokeh, cobalt pool behind the new bud, lime only for "cancelled" (calm ring, flat line), pale cobalt on the old bud when it lights. | Why: core 8, house look.
+5. Type motion: title 27 css Sora 700, tag 18 css Inter 700; UI type Inter 18-20 css in the cards; captions 30 css at y 742. | Why: 36 px+ at 1080.
+6. Transitions: none: one pair of buds; the inside-view card becomes the list, the list becomes the verdict, in the same slot. | Why: core 6 continuity.
+7. Sound moments: opening hit, a two-note lift on "cancels" as the line goes flat, one soft thud per stamp, a resolve under the verdict. | Why: the sound tells the cancel and each verdict.
+8. Rewatch moment: the roar wave and its anti-noise adding up to a flat lime line, then the cry's spikes getting through the same card. | Why: the whole answer in one card.
+9. Payoff: keep frame: both buds held, rows "Buy if you fly a lot" / "Skip if voices bug you", big DEPENDS stamp, source pill, send pill under the card. | Why: posting-plan 5, verdict card recipe.
+10. Lab: (a) facts only from Apple Support, Apple Newsroom and the Sonos explainer; (b) never "deletes" a cry; (c) no logos, our own drawn earbuds; (d) text 36 px+ as drawn. | Why: safety and trust.
 
 Kit PL: ground (grain + pool + bokeh + floor reflection), word captions, idle (bud sway, tag swing, ring breath).
 Kit SC: none: one pair of buds.
-Kit PB: beats hook @0, title @so, rings @dollars, ring draw @quiet, 2x @twice, sensor @heart, watch @watch, chip @translation, verdict @need, checks @upgrade/@keep; quiet bands: caption y 742-900 css.
-Kit cast: style calm-crisp; holds: bud sway, tag swing, ring breath, pulse line.
-Ref patterns: RS-49-1 (in-place fix WITH the object acting); 22 Dec verdict card; 21 Dec name who to send it to (pill + caption); 20 Dec keep frame; 19 Dec uses-not-news (brand after the hook).
+Kit PB: beats rings @0, turn @mic, card @mic, anti-noise @anti-noise, flat @cancels, spikes @cry, list @AirPods, 2x @twice, verdict @buy, DEPENDS @fly; quiet bands: caption y 742-900 css.
+Kit cast: style calm-crisp; holds: bud sway, tag swing, ring breath, live waves.
+Ref patterns: RS-49-1 (in-place fix WITH the object acting); 22 Dec verdict card; 21 Dec name who to send it to; 20 Dec keep frame; 19 Dec uses-not-news (brand after the hook).
 Pack: none: house look tech-graphite-cobalt.
 
-STILLS CHECK: APPROVED (builder, 23 Dec 2026): local stills 0/4.9/6.4/8/9.6/13.4/15.8/18.4/21.6/23.6/25.8/27.6 s match lines 1-9; world kept above the caption band.
+STILLS CHECK: APPROVED (builder, 23 Dec 2026): local stills 0/2.5/6/8.5/12.8/14.6/17/19/21/23/25/27.5/29.5/31.5/33.5 s match lines 1-9; world kept above the caption band.
