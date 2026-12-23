@@ -82,7 +82,7 @@ async function scenario(name, { channel = 'web', secrets = {}, ig: igBehaviour =
     log.calls.push({ m: q.method, p: u.pathname, tok }); const send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
     if (u.pathname === '/me' && !igBehaviour.badToken) return send({ user_id: '1', username: 'acct' });
     if (u.pathname === '/me') return send({ error: { message: 'Invalid OAuth access token', code: 190 } }, 400);
-    if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: existing });
+    if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.published ? [{ id: 'M1', permalink: 'https://www.instagram.com/reel/M1/', timestamp: new Date().toISOString(), media_product_type: 'REELS', caption: 'x' }, ...existing] : existing });   // a published post shows on the account (the live check, 23 Dec 2026)
     if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); if (igBehaviour.noPermission) return send({ error: { message: '(#10) Application does not have permission for this action', code: 10 } }, 403); return send({ id: 'C1' }); }
     if (u.pathname === '/C1') { log.polls = (log.polls || 0) + 1; return send({ status_code: igBehaviour.processError ? 'ERROR' : log.polls < 2 ? 'IN_PROGRESS' : 'FINISHED', status: igBehaviour.processError ? 'Video is too long' : '' }); }
     if (u.pathname === '/me/media_publish') { log.published = (log.published || 0) + 1; return send({ id: 'M1' }); }

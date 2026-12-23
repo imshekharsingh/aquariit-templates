@@ -1,0 +1,12 @@
+{
+  "note": "Studio auto-posting (client, 23 Dec 2026 15:29 IST: \"I'll also give you permission to upload so that it becomes a learning ground for you and to flag anything before we allow upload for web as well\"). Covers Tech, Turns Out and the storytelling channel ONLY. Web (@webin20sec) and every web trial stay manual: 'web' can never be posted by this path (src/worker.js AUTO_NEVER, scripts/ig-publish.mjs AUTO=1, ig-publish.yml, scripts/check.mjs). A reel posts only when it is listed in 'armed' below, its channel is on here AND in the app, it is unhidden in captions.json with the same postOn/postAt, its video is in the store, its review file passes (CRITIC: READY + BAR: HOLDS, or LEARNING PASS: YES from a non-builder), it is not held in the app, and Instagram does not already show it. Runbook: design/auto-post.md. Learning log: design/auto-post-log.md.",
+  "never": ["web"],
+  "channels": {
+    "tech": { "on": false, "slot": 2, "account": "techin20sec", "secret": "INSTAGRAM_TOKEN_2" },
+    "c3": { "on": false, "slot": 3, "account": "itturns.out", "secret": "INSTAGRAM_TOKEN_3" },
+    "story": { "on": false, "slot": 4, "account": null, "secret": "INSTAGRAM_TOKEN_4", "why": "the storytelling channel has no Instagram account yet (23 Dec)" }
+  },
+  "window_min": 45,
+  "max_attempts": 2,
+  "armed": []
+}
