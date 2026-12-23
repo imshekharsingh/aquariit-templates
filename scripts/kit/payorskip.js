@@ -4,7 +4,7 @@
 //   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
 //        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
 //   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
-//   POS.end(at, d)   end card (~1.5 s): "<name>" + "Nº <n+1> next: <next>"
+//   POS.end(at, d)   end card, held at least 1.9 s (moved earlier if needed): "<name>" + "Nº <n+1>: <next>" (6 words at most)
 //   POS.reset()      in anchors() before placing stamps (anchors can run twice)
 //   POS.draw(t)      call at the end of the scene's seek(t); everything is a pure function of t
 //   POS.cues(g)      one soft thud ('hit') per stamp + a swish into the end card: CUES.cues = CUES.cues.concat(POS.cues())
@@ -61,14 +61,17 @@
     if (word) { word.textContent = WORD[state]; css(word, { font: '800 18px/24px ' + FONT, letterSpacing: '.08em', color: state === 'pay' ? C.rim : C.ink, whiteSpace: 'nowrap' }); }
     var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
   }
+  var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
   function end(at, d) {
+    var dur = +(window.DUR || window.DURATION || 0);
+    if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
     css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
     var b = div(e, null, null); b.textContent = CFG.name;
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
-    var sm = div(e, null, null), longQ = String(CFG.next).length > 16;   // a named next question teases better than "tomorrow": it wraps under "Nº x next:"
-    sm.innerHTML = 'Nº ' + (CFG.n + 1) + ' next:' + (longQ ? '<br><span style="color:' + C.ink + '">' + CFG.next + '</span>' : ' ' + CFG.next);
+    var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
+    sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     END.el = e; END.b = b; return e;
