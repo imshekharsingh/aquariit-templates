@@ -1,0 +1,233 @@
+{
+ "reel": "showreel-93-tabmono",
+ "ch": "web",
+ "tag": "local1",
+ "kind": "page",
+ "src": "93-tabmono.html",
+ "src_sha": "07932904fda0d579392011b9542d3bdfb95c2d1eb857a340e6b1e5d0a11c286c",
+ "dur": 25,
+ "dir": "/mnt/project-files/fullsize/showreel-93-tabmono/local1",
+ "sheet": "review/web/showreel-93-tabmono.fullsize-local1.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.4,
+   "file": "t001.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3.6,
+   "file": "t003.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.3,
+   "file": "t008.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12.3,
+   "file": "t012.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.3,
+   "file": "t014.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15.6,
+   "file": "t015.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17.4,
+   "file": "t017.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18.5,
+   "file": "t018.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21.5,
+   "file": "t021.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24,
+   "file": "t024.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T05:48:35.553Z",
+ "notes": {
+  "feel": "calm Nov look; the timer visibly wiggles 0-3.5 s (edge trail 34-76 px), the monospace swap at 4-5 s reads at once (every card word changes shape, rows flip), the fix lands in place 12-13 s, digit boxes 14.5-17 s, new lap at 16 s proves it holds still",
+  "clutter": "one card + one deck + one caption line at a time; deck layers swap cleanly (8.3, 12.3 s)",
+  "colour": "flat #111214, card #222329, paper type; red only on the wiggle trail and the swapped words (5-8 s); mint on the hook word, the fix, the kept title",
+  "side": "HUD readout and step tag top; lap pill and rows tick (lap row at 1.4 s, last-lap row at 17.4 s); send pill small but readable at 21.5 s"
+ },
+ "verdict": "send",
+ "spend": "~$9 of $20",
+ "noted": "2026-12-23T05:48:51.781Z"
+}
