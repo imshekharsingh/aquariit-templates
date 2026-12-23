@@ -4944,3 +4944,6 @@ Client 20:27 IST: he reviews every reel, approves it and sets its post time in t
 ## 23 Dec 2026 ~21:15 IST · claude/approval-poster-link · the uploader reads his approvals
 - autoApprovals now calls listApprovals (the app's approval store, PR 4720), so an approval he gives in the app is what the Worker posts at his time.
 - Turns Out is the only channel switched on; web and Tech stay off. auto-post-test part 2b: a stored approval posts, a changed file stops it.
+
+## 23 Dec 2026 ~21:10 IST · Studio shots read the day view
+studio-live-shots.mjs: screens list the day view (.needs, .lane), a review-sheet shot (opened only, nothing tapped), and a Mac-size Today shot.
