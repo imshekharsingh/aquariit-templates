@@ -1347,7 +1347,7 @@
   "about": "Result first: a heart already popped to 129 likes under the hook, then three small app motions, one calm beat of ~5.9 s each: the tap at real speed, the same tap in slow motion with its live easing curve and a speed chip, a settle hold, and its one CSS line typed (linear(), cubic-bezier overshoot, stroke-dashoffset); a recap grid of all three that plays once and holds. Reworked 8 Nov after the owner said the 4-detail 20 s cut felt rushed.",
   "note": "13:00 IST, experiment details-format (the slow-mo details compilation in look C)",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.46,
    "shotChanges": null,
    "hookType": "question",
@@ -1385,7 +1385,7 @@
   "about": "Result first: the tab line already on \"Live\" under the hook, then three menu motions, one calm beat of ~5.8 s each (real speed, slow motion with its live curve, a settle hold), its CSS typed; a recap grid that plays once and holds. Every element has a size-matched sound (the kit's element sound, 8 Nov).",
   "note": "13:00 IST, experiment details-format (try 2) with element sound",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.54,
    "shotChanges": null,
    "hookType": "question",
@@ -7711,7 +7711,7 @@
   }
  },
  "showreel-c3-grease-fire": {
-  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. Don't move the pan.\n\nSource: US Fire Administration, cooking safety flyer. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
+  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. And don't carry the pan to the sink: fire services say leave it where it is.\n\nSources: US Fire Administration cooking safety flyer; London Fire Brigade, pan fires. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
   "channel": "c3",
   "engine": "design",
   "postOn": "2026-12-25",
@@ -7750,7 +7750,7 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 21.4,
+   "lengthS": 24.2,
    "wordsPerS": 2.3,
    "shotChanges": 1,
    "look": "light",
