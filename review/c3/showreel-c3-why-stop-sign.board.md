@@ -11,7 +11,7 @@ Fresh-viewer tests (23 Dec): question UNSURE, 4/5 want to watch. Answer: knew it
 ## Script (af_heart 0.85; each line 8+ words)
 1. 0.25 Why does every stop sign have exactly eight sides?
 2. ~2.8 From the other road, all you see is its plain grey back.
-3. ~6.6 No word, no red. So how would you know what it says?
+3. ~6.6 No word, no red, so how would you know what it says?
 4. ~11.0 Lots of other signs are circles, triangles, diamonds or squares. (not "every": school pentagons, pennants etc. exist)
 5. ~15.2 Turns out, only a stop sign is allowed to have eight sides.
 6. ~19.6 So even from behind, its outline tells you that road has to stop.
