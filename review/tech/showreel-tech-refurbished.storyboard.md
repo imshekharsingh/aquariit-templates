@@ -1,4 +1,4 @@
-# Storyboard v2: showreel-tech-refurbished (Tech, PAY OR SKIP · Nº 6 (was Nº 4; order changed 23 Dec); script, board and facts 23 Dec 2026; animation HELD until Nº 1 passes review and its series pieces are in the kit)
+# Storyboard v2: showreel-tech-refurbished (Tech in 20 Sec series Nº 6 (was Nº 4; order changed 23 Dec); script, board and facts 23 Dec 2026; animation HELD until Nº 1 passes review and its series pieces are in the kit)
 
 STATUS: script + board + fact check only. No scene file, no config, no post date (stays hidden in the app). Cap $20 for the reel.
 Format owner and draft reviewer: thread "Rethink the Tech channel". Series pieces (tag, stamp, verdict card, end card) come from the kit
@@ -6,7 +6,7 @@ Format owner and draft reviewer: thread "Rethink the Tech channel". Series piece
 
 IDEA (v2): "Refurbished" is not one thing. Apple's own store fits a new battery and shell; a marketplace may promise as little as 80 %
 battery (2 s proof), and the catch you can't see is a part swapped for one that isn't genuine. Your iPhone tells you: Settings > General >
-About > Parts and Service History ("Unknown part"). Formula: "New battery, genuine parts? Pay. Unknown parts? Skip."
+About > Parts and Service History ("Unknown part"). Formula: "New battery, genuine parts? Buy. Unknown parts? Skip."
 CLIENT (23 Dec 10:33 IST): topics felt boring and too premium; any topic is fine if the story is real, the inside detail is there and the
 animation is strong; he lives "sub-premium", not extreme premium. This episode is the one in the queue that is ABOUT saving money.
 WHY THIS ANGLE, NOT THE BRIEF'S: the brief's surprise ("Apple fits a new battery and shell") is true but lands only where Apple sells
@@ -50,7 +50,7 @@ History / Battery: Unknown part), not an iOS replica. Our own drawn phone, no lo
 3. "Marketplace sellers may promise as little as eighty percent battery."
 4. "And the catch you can't see: a part swapped for one that isn't genuine."
 5. "Your iPhone can tell you. Settings, About, Parts and Service History."
-6. "New battery, genuine parts? Pay. Unknown parts? Skip."
+6. "New battery, genuine parts? Buy. Unknown parts? Skip."
 7. "Send this to whoever's buying refurbished."
 planned voice.at 0.2 / 3.4 / 7.2 / 10.6 / 15.0 / 19.4 / 24.0; dur ~30 s. Hook, fixed title, verdict DEPENDS unchanged.
 Wording notes: no brand in the voice (Back Market sells in the US, UK and Europe, not India: name only in the source pill "Back Market Quality
@@ -76,7 +76,7 @@ followers), so this is not pitched as India-first; "Not sold in India" stays as 
 | 3 | 7.2-10.4 | S3 | BATTERY PROOF (~2 s): the right phone's back LIFTS the same way, its battery STAYS, its gauge fills and STOPS at 80 % amber (end value on "eighty" only); a small pill pins to it "Older iPhones: ~80 % after ~500 full charges · Apple". The phone DIPS (-4 deg). No cycle ring. | row 2 lands amber "Marketplace  As little as 80 % battery". | the eye drops to the part beside the battery |
 | 4 | 10.6-14.8 | S4 | THE REVEAL (GRASP 2, 12.2-13.4): inside the open phone the camera pushes 6 % toward one part (the rear camera module, drawn beside the battery): it is a slightly different grey, matte where the others are satin, with NO mark where the others carry a small engraved part mark (our own mark, not Apple's logo). On "isn't genuine" an amber "Unknown part" label PINS to it (PP.pin, 0.25 s, one soft click) and the module gives a small wrong-fit jiggle. The lid closes over it. | row 3 lands "Hidden swap  Unknown part" (amber). | the right phone turns its screen to us |
 | 5 | 15.0-19.2 | S5 | THE PHONE CONFIRMS IT: the right phone TURNS to face us (0.4 s), screen lights; a path chip types "Settings > General > About" on "Settings, About"; the Parts and Service History card (our own K12 card, not iOS) rises in the screen: "Rear camera  Unknown part" lands amber on "History" and the phone NODS. The left phone turns too: its screen shows "Battery  New" and "Genuine" (lime). Side by side = the check in one frame. One small grey line "iPhone shown". | path chip, both screens. | the screens fold into the verdict card |
-| 6 | 19.4-23.8 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Pay" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: PAY" checks; on "Skip" the right phone steps back, row 2 "Unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
+| 6 | 19.4-23.8 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Buy" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: BUY" checks; on "Skip" the right phone steps back, row 2 "Unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
 | 7 | 24.0-30.0 | S7 | KEEP FRAME 25.6-30.0: both phones alive (left breathes in its ring, right bobs once at 27.5), PR.mark "check this screen" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("Nº 7: do AI phones do more?", series rule: end cards <= 6 words). Nothing new enters after 26.5 s except the end card. | send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5, v2)
@@ -90,7 +90,7 @@ followers), so this is not pitched as India-first; "Not sold in India" stays as 
 | 4 | 10.6-12.2 | FLOW | push toward the odd part | camera push | none | talking |
 | 4 | 12.2-13.4 | GRASP | Unknown part | label pins, jiggle | row 3 | talking |
 | 5 | 15.0-19.2 | FLOW + GRASP on "History" | the phone says it | turn, nod | path chip, screens | talking |
-| 6 | 19.4-23.8 | GRASP | pay vs skip | step forward / back | stamp DEPENDS | formula |
+| 6 | 19.4-23.8 | GRASP | buy vs skip | step forward / back | stamp DEPENDS | formula |
 | 7 | 24.0-30.0 | keep | the answer | breathe | send pill, end card | send line + tail |
 No FLOW stretch over ~4 s without a landing. HERO ACTS target >= 85 %.
 
@@ -122,7 +122,7 @@ NUMBERS (gauge and cycle counts show end values on the spoken word only: lesson 
 text: lesson from Nº 1's chart touching the rate line).
 
 ## Open questions for the reviewer (Rethink the Tech channel)
-- Verdict stamp: DEPENDS (split) fits the formula; the brief said PAY for Apple-certified. My call: DEPENDS, because most of our viewers can't
+- Verdict stamp: DEPENDS (split) fits the formula; the brief said PAY (now BUY) for Apple-certified. My call: DEPENDS, because most of our viewers can't
   buy from Apple's store.
 - Real brand "Back Market" in voice and on screen: allowed on Tech as text (safety.md). Alternative if the reviewer prefers: "big marketplaces
   only promise eighty percent" with Back Market in the source pill only.
@@ -140,3 +140,7 @@ Reveal moved from battery to the swapped part (Prashant is tired of battery reel
 Back Market name only in the source pill; not India-first (no Tech country data); renumbered Nº 6 (order: Nº 3 night mode, Nº 4 200 MP,
 Nº 5 watch heartbeat), end card "Nº 7: do AI phones do more?". Builder wording: "may promise as little as" instead of the
 reviewer's "Big marketplaces only promise" (the source is one marketplace's floor; "big marketplaces only" generalises past it).
+
+## 23 Dec ~11:55 IST: series name dropped (Prashant)
+Channel stays Tech in 20 Sec; no "Pay or Skip" anywhere. Kit SERIES block (payorskip.js fcabcd9): tag "Nº 6" only (do NOT pass `name` to
+POS.install), stamps BUY / SKIP / DEPENDS, end card heading "NEXT", caption CTA "Buy or skip? Comment one word." Formula line now "...? Buy."
