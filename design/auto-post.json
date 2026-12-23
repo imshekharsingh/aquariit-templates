@@ -41,6 +41,6 @@
       "c3": { "on": false, "why": "channel exists; on after the connect and a test upload shows no private lock." },
       "story": { "on": false, "why": "storytelling channel (name pick One Last Thing, not confirmed); Prashant is creating it." }
     },
-    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: design/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   }
 }
