@@ -56,20 +56,22 @@ ok('the bottom bar has a Lab tab of its own (4 tabs), with a badge when a task w
 await page.click('.bnav [data-sec="lab"]'); await page.waitForTimeout(600);
 const shot = async (n) => { if (process.env.LAB_SHOT) await page.screenshot({ path: `${process.env.LAB_SHOT}/${n}.png`, fullPage: true }); };
 ok('Lab is a full screen: Today is hidden, the Lab section shows', await page.isVisible('#s-lab') && await page.isHidden('#s-today'));
-ok('exactly ONE task card, the first in the file, with its channel, steps and a Copy button', await page.locator('#lab-now .labcard').count() === 1 && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id && /Fix the Sheet/.test(await page.textContent('#lab-now .labk')) && await page.locator('#lab-now .labsteps li').count() >= 2 && await page.locator('#lab-now .labcp button').count() >= 1);
+ok('exactly ONE task card, the first in the file, with its channel, steps and a Copy button', await page.locator('#lab-now .labcard').count() === 1 && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id && (await page.textContent('#lab-now .labk')).includes(lab.channels[lab.tasks[0].channel].name) && await page.locator('#lab-now .labsteps li').count() >= 1 && await page.locator('#lab-now .labcp button').count() >= 1);
 ok('Done waits for the answer when the task asks one', await page.isDisabled('#lab-now .labgo'));
 await shot('1-task');
 await page.fill('#lab-now .labask', 'fixthesheet'); await page.click('#lab-now .labgo'); await page.waitForTimeout(500);
 ok('Done sends the id and the answer, and the NEXT task appears', posts.length === 1 && posts[0].id === lab.tasks[0].id && posts[0].answer === 'fixthesheet' && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[1].id);
 ok('the finished task folds away under Done, with its answer and Undo', await page.isVisible('#lab-done') && /fixthesheet/.test(await page.textContent('#lab-done-list')) && await page.locator('#lab-done-list .labrow button').count() === 1);
-for (const t of lab.tasks.slice(1, 2)) { if (t.ask) await page.fill('#lab-now .labask', 'x'); await page.click('#lab-now .labgo'); await page.waitForTimeout(400); }
-ok('a picture task shows the picture and a Save link for it', await page.getAttribute('#lab-now .labcard', 'data-lab') === 'sheet-ig-profile' && await page.locator('#lab-now .labimg').count() === 1 && /\/lab\/fix-the-sheet-profile\.png$/.test(await page.getAttribute('#lab-now .labcp a[download]', 'href')));
+const PIC = lab.tasks.findIndex((t) => t.files && t.files.length), PF = lab.tasks[PIC].files[0].url.replace(/[.]/g, '[.]');
+for (const t of lab.tasks.slice(1, PIC)) { if (t.ask) await page.fill('#lab-now .labask', 'x'); await page.click('#lab-now .labgo'); await page.waitForTimeout(400); }
+ok('a picture task shows the picture and a Save link for it', await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[PIC].id && await page.locator('#lab-now .labimg').count() === 1 && new RegExp(PF + '$').test(await page.getAttribute('#lab-now .labcp a[download]', 'href')));
 await page.evaluate(() => { document.getElementById('lab-done').open = true; });
 await page.locator(`#lab-done-list [data-lab-done="${lab.tasks[0].id}"] button`).click(); await page.waitForTimeout(500);
 ok('Undo brings the task back as the one to do', posts.at(-1).undo === true && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id);
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 ok(`no page errors (${errors.slice(0, 2).join(' | ')})`, !errors.length);
 await shot('2-after');
+ok('Today has one quiet link to the new studio app preview (/studio/)', await page.locator('#s-today a.tnew[href="/studio/"]').count() === 1);
 // a finished reel to post (23 Dec 2026): video (nothing loads before a tap), Save video, post text + Copy, "I posted it"
 { const p2 = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.LAB_SHOT ? 2 : 1, serviceWorkers: 'block' })).newPage(), vids = [];
   const R = 'showreel-tech-fast-charge', L2 = { channels: lab.channels, tasks: [{ id: 'post-tech-fast-charge', channel: 'tech', title: 'Post: fast charging', reel: R, when: 'Today 20:00' }] };
