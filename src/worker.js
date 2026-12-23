@@ -1327,7 +1327,7 @@ export function postWatchDue(now, items, last, count) {
   return { due: true, why: near ? 'near a slot' : 'window' };
 }
 export const capKey = (c) => String(c || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();   // = norm in scripts/reel-match.mjs
-const WATCH_SLOT = { web: 1, tech: 2, c3: 3 }, IG_API = 'https://graph.instagram.com';
+const WATCH_SLOT = { web: 1, tech: 2, c3: 3, story: 4 }, IG_API = 'https://graph.instagram.com';
 async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };

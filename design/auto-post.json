@@ -27,9 +27,9 @@
     "story": {
       "on": false,
       "slot": 4,
-      "account": null,
+      "account": "onelastthing.stories",
       "secret": "INSTAGRAM_TOKEN_4",
-      "why": "the storytelling channel has no Instagram account yet (23 Dec)"
+      "why": "account + token 24 Dec 00:26 IST (client); switched on after the token check, a dry run of a story reel, and its approval row in the app"
     }
   },
   "window_min": 45,
