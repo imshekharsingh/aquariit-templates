@@ -35,3 +35,6 @@ Dropped checks still print in the preflight as `DROPPED ...`, so nothing is hidd
 
 ## Sound (23 Dec 2026)
 A 3D episode can bring its own physical effects (iron, snow, a passing truck): `window.CUES.fx3d = { gap, bedFrom, cues }`, mixed by scripts/showreel/sound3d.py inside sound.py, so the render sounds like the reviewed cut. The kit's cue kinds have no iron clang, and an unknown kind stops the render. The mix prints VOICE CLEAR (effects and bed 12 dB+ under every spoken 0.1 s, also through a phone speaker) and stops if it fails; Output QA SOUND passes this mix only with that line. Set blur-heavy canvas textures once per map, not per stamp: the manhole page took 28 s to open and timed out the checks.
+
+## Type (23 Dec 2026)
+Render machines have no Inter: the first manhole render came out in an Arial-style font. A 3D page carries its own type as a base64 @font-face (InterReel, Inter variable, OFL) and sets `data-ready` only after `document.fonts.load` and `document.fonts.check` say it loaded; otherwise it never gets ready and the render stops.

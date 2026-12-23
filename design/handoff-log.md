@@ -5062,6 +5062,7 @@ Coordinator verdict OK on final v3 (run 51392153440, pictures only): the reel no
 - Nº 3 (showreel-c3-why-stop-sign): rebuilt as one camera move at a snowy junction, 29.2 s, "US rules" (MUTCD 2A.09); hidden until its render passes; aimed at Fri 25 Dec 20:00.
 - Shared code: scripts/showreel/sound3d.py (3D-lane effects via CUES.fx3d) + a branch for it in sound.py, and Output QA SOUND accepts that mix only with its VOICE CLEAR: PASS line (design/c3-3d-lane.md "Sound").
 - Lesson: the page took 28 s to open because every stud on the lid had its own canvas blur; blur the finished map once (now 3 s).
+- Fix (~23:55 IST): the render machine has no Inter, so render v2 of Nº 2 came out in Arial-style type; both pages now carry the font and refuse to render without it. Both reels have a picture cover (new `cover.image` in scripts/cover.mjs).
 
 ## 23 Dec 2026 ~23:35 IST · Stories play from the previews path
 studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `cover` (/lab/...). They stay watch-only: no date, approval or post button. showreel-story-N files are left out of the classic Tests list. Live shots print STORY lines (video, cover, length).
