@@ -18,6 +18,7 @@ if (!a[0]) { console.error('usage: node scripts/qa/colour-roles.mjs <config.json
 const cfg = JSON.parse(readFileSync(a[0], 'utf8')), step = +at('--step', .5);
 const scene = resolve(cfg.seek || ''), dur = +(cfg.dur || cfg.duration || 20);
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540, height: 960 } });
+await p.addInitScript(() => { window.__still = true; });   // a 3D page leaves its motion blur out for this check
 await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { state: 'attached' });
 const D = await p.evaluate(() => window.DUR || null), end = Math.min(dur, D || dur);
 const fam = [], acc = [];

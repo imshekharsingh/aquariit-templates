@@ -42,7 +42,8 @@ async function measure(file) {
   const cfgF = file.replace(/\.html$/, '.json'), cfg = existsSync(cfgF) ? JSON.parse(readFileSync(cfgF, 'utf8')) : {};
   const subj = (cfg.qa && (cfg.qa.subject || cfg.qa.demo)) || null;
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540, height: 960 } });
-  await p.goto('file://' + resolve(file)); await p.waitForSelector('html[data-ready]', { state: 'attached', timeout: 60000 }).catch(() => {});
+  await p.addInitScript(() => { window.__still = true; });   // a 3D page leaves its motion blur out for this check (it draws each frame up to 8 times for it)
+  await p.goto('file://' + resolve(file)); await p.waitForSelector('html[data-ready]', { state: 'attached', timeout: 300000 }).catch(() => {});
   const dur = cfg.dur || await p.evaluate(() => window.DUR || window.DURATION || (window.CUES && window.CUES.dur) || 15);
   const dir = mkdtempSync(join(tmpdir(), 'heroacts-')), boxes = [];
   for (let k = 0; k * STEP < dur - 1e-6; k++) {

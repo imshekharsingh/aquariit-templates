@@ -5,6 +5,7 @@ A web reel also has {"from": s, "to": s, "pill": "ONE-LINE FIX"} cues: the small
 Needs ffmpeg, Pillow and the Inter Display font (Ubuntu package fonts-inter)."""
 import json, re, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from c3_titles import Titles
 
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 COLOURS = {'b': '#8fb4ff', 'o': '#ffa06a'}
@@ -61,6 +62,9 @@ def main(video, captions, sound, out):
     if abs(seconds - sound_seconds) > .1:
         sys.exit(f'picture is {seconds:.2f} s but sound is {sound_seconds:.2f} s')
     rows = json.load(open(captions))
+    titles = Titles(rows, w, h) if isinstance(rows, dict) and rows.get('series') == 'c3' else None      # the Turns Out series has its own type (c3_titles.py)
+    if titles:
+        rows = []
     tracks = [[(c['from'], c['to'], pill(c['pill'], w, h) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'))) for c in rows if ('pill' in c) == p] for p in (False, True)]
     src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     dst = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-', '-i', sound,
@@ -69,6 +73,8 @@ def main(video, captions, sound, out):
     n = 0
     while len(raw := src.stdout.read(w * h * 3)) == w * h * 3:
         t = n * den / num
+        if titles:
+            raw = titles.draw(Image.frombytes('RGB', (w, h), raw), t).tobytes()
         cues = [c for track in tracks for c in track if c[0] <= t < c[1]]
         if cues:
             frame = Image.frombytes('RGB', (w, h), raw)

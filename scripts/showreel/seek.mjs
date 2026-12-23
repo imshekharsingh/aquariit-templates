@@ -39,7 +39,7 @@ const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disab
 const CHECK = DRAFT && process.argv.includes('--check');
 const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : CHECK ? 540 : 1080) / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
+await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 if (process.env.VOICE_WORDS) {   // narrated reels: the scene times its beats and captions to the real voice (scripts/showreel/voice.py)
   const vw = JSON.parse(readFileSync(process.env.VOICE_WORDS, 'utf8'));
   await p.evaluate((vw) => window.setVoice && window.setVoice(vw), vw);

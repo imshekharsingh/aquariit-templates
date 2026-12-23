@@ -20,17 +20,21 @@ mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1080 / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
+await p.addInitScript(() => { window.__still = true; });   // a 3D page leaves its motion blur out for this check
+await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 if (process.env.VOICE_WORDS) { const vw = JSON.parse(readFileSync(process.env.VOICE_WORDS, 'utf8')); await p.evaluate((vw) => window.setVoice && window.setVoice(vw), vw); }
 const paint = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-const stills = [];
+const stills = []; let seen = 0;   // seen = cards found in the page at any still
 for (let t = 0; t <= DUR - 0.05 + 1e-9; t += STEP) {
   const tt = +t.toFixed(3); await p.evaluate((t) => window.seek(t), tt); await paint();
   const f = `s${String(Math.round(tt * 1000)).padStart(6, '0')}.jpg`; writeFileSync(join(out, f), await p.screenshot({ type: 'jpeg', quality: 95 })); stills.push([tt, f]);
+  seen += await p.evaluate((q) => document.querySelectorAll(q).length, sels);
 }
 const cards = [];
 for (let i = 0; i <= Math.floor(DUR * CF); i++) {
-  const t = +(i / CF).toFixed(4); await p.evaluate((t) => window.seek(t), t);
+  const t = +(i / CF).toFixed(4);
+  if (!seen) { cards.push([t, []]); continue; }   // 23 Dec 2026: a 3D page has no cards at all; drawing its 700-900 frames only to list none took 40 minutes
+  await p.evaluate((t) => window.seek(t), t);
   cards.push([t, await p.evaluate((sels) => [...new Set(document.querySelectorAll(sels))].map((e, k) => {
     const r = e.getBoundingClientRect(); let o = 1;
     for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); o *= +cs.opacity; if (cs.display === 'none' || cs.visibility === 'hidden') o = 0; }

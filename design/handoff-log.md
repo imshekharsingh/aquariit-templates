@@ -14,6 +14,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 ## 2026-12-24 · claude/flash-cover-shorts · Older web reels checked against the posted versions
 - All seven re-renders say the same words. Four (sideways, transform, tabs, flash) have pauses 0.5-1.1 s longer in total, same length; tabs' panel is violet-blue where the posted one was grey-blue. Nothing points to Instagram. Cover for 29-flash added.
 - The backlog switch stays OFF until the client's yes.
+## 2026-12-24 · claude/project-thread-rc961b · Stop sign (Turns Out Nº 2) opens faster; motion-blurred 3D pages check in half the time
+- why-stop-sign: 29.2 s, starts on "You already know this sign." with the truck passing at once; brighter snow on the cover; item 17 measured again. The manhole becomes Nº 3 and is being remade in Blender.
+- 3D pages may leave motion blur out while a check looks at them: checks set window.__still = true (textclear, render-size, edge-stack, colour-roles, hero-idle, hero-acts); the draft and the render keep it. Page-ready waits are 300 s (a loaded machine needs more than 60 s; the failure read "the pictures did not build").
+- scripts/blender/c3_titles.py: the series' header, question, captions and end card for a Blender film (finish.py uses it when the captions file says "series": "c3").
 
 ## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
 - Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 12:00 IST.
