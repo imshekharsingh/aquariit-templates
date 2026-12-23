@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does it say #N/A when the name is right there?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Fix the Sheet Nº 01 (23 Dec 2026; experimental channel, design: November look, design/nov-look.md, mint accent):
+   "Why does it say #N/A when the name is right there?" A lookup scans the Name column for "Priya " (typed with a trailing space), never
+   matches, and shows #N/A. Cause: the typed name is 6 characters, the table's is 5. Fix: VLOOKUP(TRIM(C2), ...): TRIM drops the space
+   inside the formula, the scan stops on Priya and the result cell turns "Design". Checked in LibreOffice 23 Dec (#N/A -> Design);
+   TRIM and VLOOKUP exist in Excel and Google Sheets. A neutral sheet drawn in code: no app logo, colours or screenshot.
+   Every frame a pure function of t. */
+:root{--ink:#111214;--paper:#f2efe8;--dim:#8a8780;--surface:#1e1f25;--rule:#33343c;--row:#24222a;--acc:#7cf0b6;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .bad{color:var(--red)}
+/* the sheet: formula bar, column letters, rows */
+#scr{left:36px;top:206px;width:468px;height:282px;border-radius:26px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#fb{position:absolute;left:14px;top:14px;right:14px;height:40px;border-radius:12px;background:#0d0e10}
+#fb .fx{position:absolute;left:14px;top:11px;font:italic 700 18px/1 var(--u);color:var(--dim)}
+#fb .ft{position:absolute;left:52px;top:11px;font:500 17px/1 var(--m);white-space:nowrap;color:var(--paper)}
+#fb .ft b{font-weight:700;color:var(--acc)}
+#grid{position:absolute;left:14px;top:64px;width:440px}
+.gr{position:absolute;left:0;height:44px;width:440px}
+.gc{position:absolute;top:0;height:44px;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);font:600 20px/44px var(--u);padding-left:12px;white-space:nowrap;color:var(--paper)}
+.gr.hd{background:#30323b;border-radius:8px 8px 0 0;height:28px;width:420px}
+.hd .gc{height:28px;line-height:28px;font:700 16px/28px var(--m);letter-spacing:.1em;color:var(--dim);padding-left:0;text-align:center}
+.gc.rn{font:700 16px/44px var(--m);color:var(--dim);padding-left:0;text-align:center}
+.gc.th{font:600 16px/44px var(--m);letter-spacing:.08em;color:var(--dim)}
+#beam{position:absolute;border-radius:6px;pointer-events:none}
+#sel{position:absolute;border-radius:4px;border:2.5px solid var(--red);pointer-events:none}
+#res{position:absolute;font:700 19px/44px var(--u);padding-left:12px;white-space:nowrap}
+#sp{display:inline-block;width:12px;height:26px;border-radius:4px;border:2.5px solid var(--red);vertical-align:-7px;margin-left:2px}
+#car{position:absolute;height:3px;border-radius:2px;background:var(--red)}
+#cnt{position:absolute;height:30px;min-width:30px;padding:0 8px;border-radius:15px;background:var(--red);color:#111214;font:700 17px/30px var(--m);text-align:center}
+#grid,#fb{transform-origin:0 0}
+#link{position:absolute;height:2.5px;border-radius:2px;background:var(--acc);transform-origin:0 50%}
+/* the deck under the card */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+.cmp{position:absolute;left:22px;right:22px;height:46px}
+.cmp .k{position:absolute;left:0;top:14px;font:700 15px/1 var(--m);letter-spacing:.12em;color:var(--dim)}
+.cmp .w{position:absolute;left:96px;top:4px;font:700 30px/38px var(--u);letter-spacing:-.01em;white-space:nowrap}
+.cmp .w i{display:inline-block;width:14px;height:28px;margin-left:4px;vertical-align:-4px;border-radius:4px;border:2.5px solid var(--red)}
+.cmp .n{position:absolute;right:28px;top:4px;font:800 30px/38px var(--f);font-variation-settings:'opsz' 96;white-space:nowrap}
+.cmp .n small{font:700 14px/1 var(--m);letter-spacing:.1em;color:var(--dim);margin-left:8px}
+#cd{padding:18px 22px;font:500 19px/1.45 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:700;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:42px;padding:0 18px;border-radius:21px;background:rgba(124,240,182,.12);color:var(--acc);font:600 19px/42px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:36px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:700px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+#follow{left:36px;top:740px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em;color:var(--acc);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">Nº 01 · LOOKUP</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span data-w="0">Why</span> <span data-w="1">does</span> <span data-w="2">it</span></span><span class="ln"><span data-w="3">say</span> <span data-w="4" class="bad">#N/A</span></span><span class="ln"><span data-w="6">when</span> <span data-w="7">the</span> <span data-w="8">name</span></span><span class="ln"><span data-w="9">is</span> <span data-w="10">right</span> <span data-w="11">there?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+  <div id="fb"><span class="fx">fx</span><span class="ft" id="ft"></span></div>
+  <div id="grid"></div>
+</div>
+<div id="deck" class="a">
+  <div id="cmpL" class="lay">
+    <div class="cmp" style="top:16px"><span class="k">TABLE</span><span class="w">Priya</span><span class="n" id="n1">5<small>CHARS</small></span></div>
+    <div class="cmp" style="top:70px"><span class="k" id="k2">TYPED</span><span class="w" id="w2">Priya<i></i></span><span class="n" id="n2">6<small>CHARS</small></span></div>
+  </div>
+  <div id="cd" class="lay"></div>
+  <div id="uses" class="lay"><span>Excel</span><span>Google Sheets</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="send" class="a">SEND THIS TO YOUR TEAM</div>
+<div id="follow" class="a">One sheet fix a day. Follow.</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does it say N A, when the name is right there? Look closer: the name you typed ends in a space. To the sheet, that's a different name. Here's the fix: wrap it in TRIM. The space is gone, and the lookup finds her. Works in Excel and Google Sheets.";
+  var WORDS = [], DUR = 21, LEAD = .15, HOOK_N = 12;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // ---- the sheet ----
+  var COLS = [['', 32], ['A', 112], ['B', 96], ['C', 92], ['D', 88]], X = [], RH = 44, HD = 28;
+  (function(){ var x = 0; COLS.forEach(function(c){ X.push(x); x += c[1]; }); })();
+  var ROWS = [['Name', 'Team', 'Find', 'Team'], ['Arjun', 'Sales', '', ''], ['Priya', 'Design', '', ''], ['Meera', 'Ops', '', '']];
+  (function(){ var g = $('grid'), h = '<div class="gr hd" style="top:0">';
+    COLS.forEach(function(c, i){ h += '<div class="gc" style="left:' + X[i] + 'px;width:' + c[1] + 'px">' + c[0] + '</div>'; }); h += '</div>';
+    ROWS.forEach(function(r, ri){ h += '<div class="gr" style="top:' + (HD + ri * RH) + 'px"><div class="gc rn" style="left:0;width:34px">' + (ri + 1) + '</div>';
+      r.forEach(function(v, ci){ var cls = ri === 0 ? 'gc th' : 'gc'; h += '<div class="' + cls + '" style="left:' + X[ci + 1] + 'px;width:' + COLS[ci + 1][1] + 'px">' + (ri === 0 ? v.toUpperCase() : v) + '</div>'; });
+      h += '</div>'; });
+    h += '<div id="beam"></div><div id="link"></div><div id="sel"></div><div id="res"></div>';
+    g.innerHTML = h;
+    // the typed name in C2, with its trailing space marked
+    var c2 = g.children[2].children[3]; c2.innerHTML = '<span id="c2t">Priya</span><span id="sp"></span>'; c2.style.position = 'absolute'; c2.id = 'c2';
+    g.insertAdjacentHTML('beforeend', '<div id="car"></div><div id="cnt"></div>');
+  })();
+  var rowY = function(r){ return HD + r * RH; };   // r = 0 header row ("Name"), 1..4 data
+  var A = {}, PH = [];
+  function anchors(){
+    align();
+    A = { closer: at('closer'), typed: at('typed'), space: at('space', 1), sheet: at('sheet'), different: at('different'), fix: at('fix'), wrap: at('wrap'), trim: at('trim'),
+      gone: at('gone'), lookup: at('lookup'), finds: at('finds'), her: at('her'), works: at('works'), excel: at('excel'), google: at('google') };
+    A.now = A.gone - .55;   // "The space is ..."
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.closer - .35, A.hookIn + .35);
+    A.codeEnd = Math.min(A.trim + .5, A.now - .45);
+    LK = [{ t0: A.lookup - .1, t1: A.finds + .05, name: 'Priya', row: 2, team: 'Design' }, { t0: A.excel - .05, t1: A.excel + .45, name: 'Meera', row: 3, team: 'Ops' }];
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(19, lastW.e + 2.1); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    for (var q = 1, tq = A.excel + 1.45; tq + 2.2 < DUR - 1.4; q++, tq += 1.1) LK.push(q % 2 ? { t0: tq, t1: tq + .3, name: 'Arjun', row: 1, team: 'Sales' } : { t0: tq, t1: tq + .4, name: 'Meera', row: 3, team: 'Ops' });
+    if (LK[LK.length - 1].name !== 'Meera') { var tl = LK[LK.length - 1].t0 + 1.1; LK.push({ t0: tl, t1: tl + .4, name: 'Meera', row: 3, team: 'Ops' }); }   // ends found on Meera -> Ops and holds
+    window.HOLDS = [[DUR - 2.2, 60]];   // the keep frame: send + follow lines, Meera found
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the lookup scans every name and never matches: #N/A'], [A.fix - .2, A.now - .35, "here's the fix: TRIM around the typed name"], [A.now - .35, DUR, 'the scan stops on Priya: Design']],
+      steps: [[0, A.fix - .2], [A.fix - .2, A.now - .35], [A.now - .35, DUR, 'loop']],
+      moves: [[A.closer - .1, A.closer + .4, 'the hidden space lights up'], [A.fix - .2, A.fix + .3, 'the card steps back for the formula'], [A.now - .35, A.now + .1, 'the space is dropped'], [A.finds - .1, A.finds + .4, 'the scan stops on Priya']] };
+    buildCues();
+  }
+  var fixed = function(t){ return t >= A.now - .35; };
+  // the scan: before the fix it sweeps rows 1..4 every SCAN s and fails at the end; after the fix one sweep stops on row 2 (Priya)
+  var SCAN = 1.7;
+  var LK = [];
+  function lk(t){ var L = LK[0]; LK.forEach(function(e){ if (t >= e.t0) L = e; }); return L; }
+  function scan(t){
+    if (!fixed(t)) { var c = Math.max(0, t + .4) % SCAN, k = c / (SCAN * .72);
+      if (k <= 1) return { y: rowY(1) + k * 2 * RH, hit: 0, fail: 0, on: win(c, .05, SCAN * .72, .08) };
+      return { y: rowY(3), hit: 0, fail: 1 - P(c, SCAN * .72, SCAN), on: 1 - P(c, SCAN * .72 + .1, SCAN * .9) }; }
+    var L = lk(t), k2 = io(P(t, L.t0, L.t1));
+    return { y: rowY(1) + k2 * (L.row - 1) * RH, hit: k2 >= 1 ? out(P(t, L.t1, L.t1 + .3)) : 0, fail: 0, on: P(t, LK[0].t0 - .1, LK[0].t0), L: L };
+  }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var F0 = '=VLOOKUP(C2,A:B,2,FALSE)', F1 = '=VLOOKUP(<b>TRIM(</b>C2<b>)</b>,A:B,2,FALSE)';
+  var CODE = '<span class="dim">D2</span>\n' + F1, CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the title ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp){
+      var wi = +sp.dataset.w, s = WORDS[wi] ? WORDS[wi].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the card: small under the title, full for the problem, smaller while the formula types, full again ----
+    var rise = io(P(t, A.leave + .2, A.leave + .65)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), m0 = io(P(t, A.sheet - .45, A.sheet - .05)), shrink = Math.max(m0, m1) * (1 - m2), big = m0 * (1 - m1);   // the card steps back twice: for the two names side by side, then for the formula
+    var drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 330 + drift, mix(.8, 1, rise) * mix(1, .62, shrink));
+    // formula bar: the old formula, then the new one typing in with the deck
+    var fx = fixed(t), nT = 9 + Math.floor((F1.replace(/<[^>]+>/g, '').length - 9) * P(t, A.fix + .2, A.codeEnd));
+    $('ft').innerHTML = t < A.fix + .2 ? F0 : typed(F1, nT);
+    // the scan beam over column A
+    var S = scan(t), beam = $('beam'), hitC = S.hit > 0, failC = S.fail > 0;
+    beam.style.left = (X[1] + 2) + 'px'; beam.style.width = (COLS[1][1] + COLS[2][1] - 4) + 'px'; beam.style.top = (S.y + 2) + 'px'; beam.style.height = (RH - 4) + 'px';
+    beam.style.background = hitC ? 'rgba(124,240,182,' + (.12 + .1 * S.hit) + ')' : failC ? 'rgba(255,90,74,' + (.16 * S.fail) + ')' : 'rgba(242,239,232,.07)';
+    beam.style.boxShadow = hitC ? 'inset 0 0 0 2.5px rgba(124,240,182,' + S.hit + ')' : failC ? 'inset 0 0 0 2px rgba(255,90,74,' + (.8 * S.fail) + ')' : 'inset 0 0 0 1.5px rgba(242,239,232,.22)';
+    beam.style.opacity = S.on;
+    // the result cell D2 and its selection
+    var sel = $('sel'), res = $('res'), ry = rowY(1);
+    sel.style.left = (X[4] + 1) + 'px'; sel.style.top = (ry + 1) + 'px'; sel.style.width = (COLS[4][1] - 1) + 'px'; sel.style.height = (RH - 1) + 'px';
+    var found = S.hit;
+    sel.style.borderColor = found > 0 ? 'var(--acc)' : fx ? 'var(--rule)' : 'var(--red)';
+    res.style.left = X[4] + 'px'; res.style.top = ry + 'px';
+    var pulse = fx ? 0 : S.fail;
+    if (found > 0) { res.textContent = S.L.team; res.style.color = 'var(--acc)'; res.style.transform = 'scale(' + (1 + .12 * Math.sin(Math.PI * found)) + ')'; res.style.opacity = found; }
+    else { res.textContent = fx ? '…' : '#N/A'; res.style.color = fx ? 'var(--dim)' : 'var(--red)'; res.style.transform = 'translateX(' + (2.5 * Math.sin(t * 40) * pulse).toFixed(1) + 'px)'; res.style.opacity = 1; }
+    res.style.transformOrigin = '20% 50%';
+    // the link from Priya's team (B3) to D2 once found
+    var ln = $('link'), lx0 = X[3] - 8, ly0 = rowY(S.L ? S.L.row : 2) + RH / 2, lx1 = X[4] + 8, ly1 = ry + RH / 2, dx = lx1 - lx0, dy = ly1 - ly0;
+    ln.style.left = lx0 + 'px'; ln.style.top = ly0 + 'px'; ln.style.width = (Math.hypot(dx, dy) * out(P(t, A.finds + .1, A.finds + .45))) + 'px';
+    ln.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)'; ln.style.opacity = found > 0 && S.L.row !== 1 ? 1 : 0;
+    // the hidden space in C2: invisible at first, lit red on "closer", dims (ignored) once TRIM is in
+    var sp = $('sp'), spOn = out(P(t, A.closer - .05, A.closer + .3));
+    sp.style.opacity = fx ? .35 * (1 - P(t, A.now, A.now + .4)) : spOn * (.75 + .25 * Math.sin(t * 7));
+    sp.style.borderColor = fx ? 'var(--dim)' : 'var(--red)'; sp.style.borderStyle = fx ? 'dashed' : 'solid';
+    sp.style.transform = 'scale(' + mix(.6, 1, spOn) + ')';
+    // push-in on C2 while the voice explains the space; out again for the fix
+    var zIn = io(P(t, A.closer - .1, A.closer + .5)) * (1 - io(P(t, A.different + .2, A.different + .7))), z = 1;
+    var ox = 220, oy = rowY(1) + RH / 2;
+    $('grid').style.transform = 'translate(' + (-(z - 1) * ox).toFixed(1) + 'px,' + (-(z - 1) * oy * .55).toFixed(1) + 'px) scale(' + z.toFixed(3) + ')';
+    $('fb').style.opacity = 1;
+    [].forEach.call($('grid').querySelectorAll('.gr:not(.hd) .gc:not(.rn)'), function(c){ c.style.opacity = c.id === 'c2' ? 1 : (1 - .2 * zIn).toFixed(2); });
+    $('beam').style.visibility = zIn > .5 ? 'hidden' : 'visible';
+    // the caret walks the typed name letter by letter and counts: 1..5, then 6 on the space
+    var c2t = $('c2t'), L2 = S.L;
+    if (fx && L2 && L2 !== LK[0]) { var tk = P(t, L2.t0 - .4, L2.t0 - .05), nm = L2.name; c2t.textContent = nm.slice(0, Math.max(1, Math.round(nm.length * tk))); }
+    else c2t.textContent = 'Priya';
+    var wk = P(t, A.typed, A.space + .25), ch = Math.min(5, Math.floor(wk * 6)), cvis = win(t, A.typed, A.sheet - .1, .15);
+    var tw = c2t.offsetWidth, cx0 = X[3] + 12, cw = ch < 5 ? tw * (ch + 1) / 5 : tw + 16;
+    var car = $('car'), cnt = $('cnt');
+    car.style.left = cx0 + 'px'; car.style.top = (rowY(1) + RH - 8) + 'px'; car.style.width = cw.toFixed(1) + 'px'; car.style.opacity = cvis;
+    cnt.textContent = (ch + 1); cnt.style.left = (cx0 + cw - 18).toFixed(1) + 'px'; cnt.style.top = (rowY(1) + RH + 6) + 'px'; cnt.style.opacity = cvis;
+    cnt.style.transform = 'scale(' + (1 + .25 * (1 - P((wk * 6) % 1, 0, .35))) + ')';
+    // ---- the deck ----
+    var dIn = out(P(t, A.closer - .25, A.closer + .05)), m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 510 + (400 - 510) * shrink, dH = 132 - 4 * shrink - 46 * m4 + 52 * big, dk = $('deck');
+    [].forEach.call($('cmpL').children, function(row, i){ row.style.top = (16 + i * (54 + 30 * big)) + 'px'; row.style.height = (46 + 22 * big) + 'px';
+      row.querySelector('.w').style.fontSize = (30 + 16 * big).toFixed(1) + 'px'; row.querySelector('.w').style.lineHeight = (38 + 20 * big).toFixed(1) + 'px';
+      row.querySelector('.n').style.fontSize = (30 + 16 * big).toFixed(1) + 'px'; row.querySelector('.n').style.lineHeight = (38 + 20 * big).toFixed(1) + 'px';
+      row.querySelector('.k').style.top = (14 + 10 * big).toFixed(1) + 'px'; });
+    [].forEach.call($('cmpL').querySelectorAll('.w i'), function(i){ i.style.height = (28 + 14 * big).toFixed(1) + 'px'; i.style.width = (14 + 6 * big).toFixed(1) + 'px'; });
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * P(rise, .75, 1); dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('cmpL').style.opacity = Math.max(win(t, A.closer - .1, A.fix - .12, .12), win(t, A.now + .12, A.works - .1, .12));
+    var kept = t >= A.now - .1, ck = out(P(t, A.typed, A.typed + .3)), nk = out(P(t, A.different - .1, A.different + .25));
+    $('k2').textContent = kept ? 'TRIM' : 'TYPED';
+    $('w2').innerHTML = kept ? 'Priya' : 'Priya<i style="opacity:' + ck.toFixed(2) + '"></i>';
+    $('w2').style.color = kept ? 'var(--acc)' : 'var(--paper)';
+    $('n2').innerHTML = (kept ? 5 : 6) + '<small>CHARS</small>'; $('n2').style.color = kept ? 'var(--acc)' : 'var(--red)'; $('n2').style.opacity = kept ? 1 : nk;
+    $('n1').style.opacity = kept ? 1 : nk;
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 3 + Math.floor((CODE_TXT.length - 3) * P(t, A.fix + .2, A.codeEnd)));
+    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
+    [A.works, A.google].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? 'A SPACE YOU CAN\u2019T SEE' : t < A.now - .15 ? 'WRAP THE NAME IN TRIM' : t < A.works - .08 ? 'SAME NAME NOW' : 'WORKS IN BOTH';
+    dl.style.color = t < A.fix - .12 ? 'var(--red)' : 'var(--acc)'; dl.style.opacity = dIn * P(rise, .75, 1);
+    // ---- readouts ----
+    var H;
+    if (t < A.leave + .2) H = 'LOOKUP · <b class="r">#N/A</b>';
+    else if (t < A.fix - .2) H = 'MATCHES <b class="r">0 OF 3</b>';
+    else if (t < A.now - .2) H = 'FORMULA <b>+ TRIM</b>';
+    else if (!(found > 0)) H = 'SCANNING <b>COLUMN A</b>';
+    else H = 'FOUND · <b class="y">ROW ' + (S.L.row + 1) + '</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .4, A.leave + .55);
+    tg.textContent = t < A.fix - .2 ? 'THE NAME HAS A SPACE' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'MATCHED' : 'EXCEL · GOOGLE SHEETS';
+    // ---- captions, send and follow lines ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(trim|gone|finds|her\.?)$/i.test(w.d) ? 'var(--acc)' : /^(space|different)/i.test(w.d) && !fixed(w.s) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+    var tEnd = WORDS[WORDS.length - 1].e, sk = out(P(t, tEnd + .15, tEnd + .5)), fk = out(P(t, tEnd + .45, tEnd + .8));
+    $('cap').style.opacity = Math.min(P(t, A.leave + .55, A.leave + .7), 1 - P(t, tEnd, tEnd + .2));   // captions wait until the card has risen
+    $('send').style.opacity = sk; $('send').style.transform = 'translateY(' + (1 - sk) * 8 + 'px)';
+    $('follow').style.opacity = fk; $('follow').style.transform = 'translateY(' + (1 - fk) * 8 + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a soft tick per row scanned, a thud on each #N/A, a tap when the space lights, keys for the formula, a tap when the scan lands on Priya
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }];
+    for (var c = -.4; c < A.now - .4; c += SCAN) { var t0 = Math.max(0, c);
+      for (var r = 0; r < 3; r++) { var tt = c + r * SCAN * .72 / 2; if (tt >= 0 && tt < A.now - .4) Q.push({ t: +tt.toFixed(3), k: 'tick', g: .08, p: r * 2 }); }
+      var tf = c + SCAN * .72; if (tf > 0 && tf < A.now - .4) Q.push({ t: +tf.toFixed(3), k: 'thud', g: .28, p: -1 }); }
+    Q.push({ t: A.closer, k: 'tap', g: .45, p: 6 });
+    Q.push({ t: A.fix - .2, k: 'swish', d: .5, g: .5, p: .2 });
+    for (var k = 0, a = A.fix + .2; a + k * .1 < A.codeEnd; k++) Q.push({ t: a + k * .1, k: 'tick', g: .1, p: (k * 5) % 7 });
+    Q.push({ t: A.now - .4, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.finds + .05, k: 'tap', g: .55, p: 7 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
+    [A.works, A.google].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .4, p: 3 + i * 2 }); });
+    Q.sort(function(x, y){ return x.t - y.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 19px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

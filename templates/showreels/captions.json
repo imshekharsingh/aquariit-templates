@@ -8010,5 +8010,13 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-sheet-01-trim": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "#N/A when the name is RIGHT THERE? 🔎 Look closer: the name you typed ends in a space.\n\nTo the sheet, \"Priya \" (6 characters) and \"Priya\" (5) are different names, so VLOOKUP finds no match.\n\nWrap the name in TRIM:\n=VLOOKUP(TRIM(C2),A:B,2,FALSE)\n\nTRIM drops the extra spaces before the lookup compares, and it finds her.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does your team's reports. Has a hidden space ever cost you an hour? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
+  "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
  }
 }
