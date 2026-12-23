@@ -105,11 +105,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // the broken loads: the feed reloads and every photo flashes in turn; one reload on "blank", one on "dark"
     CY = [-.45, 1.25, 2.45, A.blank - .25, A.flashes + .35, A.pops + .45, A.dark - .2, A.every + .05, A.hurts + .5].filter(function(c, i, a){ return c < A.fix - .6 && (i === 0 || c - a[i - 1] > 1.05); });
     // the fixed loads: one while the rule is typed (on "colour"), then a calm reload every 1.6 s
-    FX = [A.fix + .3, A.give - .15, A.shape + .05, A.ratio - .05, A.background - .1, A.colour + .05];   // fixed loads while the rule is said: no flash; from "colour" each box wears its photo's colour
+    FX = [A.fix + .45, A.give + .3, A.shape + .05, A.ratio - .05, A.background - .1, A.colour + .05];   // fixed loads while the rule is said: no flash; from "colour" each box wears its photo's colour
     FXM = {}; var half = 0;
     var lz = []; for (var e = A.on + .55; e < A.galleries - .9; e += 1.1) lz.push(e); lz.push(A.shops + .45, DUR - 1.25);
-    lz.forEach(function(e){ FX.push(e); FXM[FX.length - 1] = half ? [1, 2] : [0, 3]; half = 1 - half; });
-    // then a calm lazy load every 1.1 s, two photos at a time (a diagonal pair), so each photo rests 2.2 s; none while the cards re-deal and the prices land
+    lz.forEach(function(e){ FX.push(e); });
+    // then a calm reload every 1.1 s, one photo at a time (each fades out .2 s on its own turn, never all at once); none while the cards re-deal and the prices land
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
       if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
@@ -129,8 +129,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var fixed = lf !== null && (lb === null || lf > lb);
     var c0 = fixed ? lf : lb; if (c0 === null) return { ph: 1, fl: 0, ring: 0, tint: 0 };
     var u = t - c0 - i * ST;
-    if (!fixed) return { pop: u >= .3 && u < .65 ? 1 + .1 * (1 - (u - .3) / .35) : 1, ph: u >= .3 ? 1 : 0, fl: u >= 0 && u < .3 ? 1 : 0, ring: u >= 0 ? cl(1 - (u) / .55) : 0, tint: 0, fixed: 0, u: u };
-    var ph = u < 0 ? (u > -.3 ? -u / .3 : 1) : out(P(u, .05, .55));   // a calm reload: each photo fades out on its own turn (.3 s), never all at once
+    if (!fixed) return { pop: u >= .3 && u < .8 ? 1 + .16 * Math.pow(1 - (u - .3) / .5, 2) : 1, ph: u >= .3 ? 1 : 0, fl: u >= 0 && u < .3 ? 1 : 0, ring: u >= 0 ? cl(1 - (u) / .85) : 0, tint: 0, fixed: 0, u: u };
+    var ph = u < 0 ? (u > -.2 ? -u / .2 : 1) : out(P(u, .05, .5));   // a calm reload: each photo fades out on its own turn (.2 s), never all at once
     return { ph: ph, fl: 0, ring: u >= 0 ? .7 * Math.sin(Math.PI * P(u, .05, .75)) : 0, tint: 1, fixed: 1, u: u };   // a soft amber ring as each photo lands
   }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
