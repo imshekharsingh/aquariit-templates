@@ -1647,6 +1647,11 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "mp4"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Proven winner (3,870 views); fine to go to review",
+   "by": "coordinator 23 Dec 20:38 IST"
   }
  },
  "showreel-tech-scam-calls": {
@@ -7559,6 +7564,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
+  },
+  "looked": {
+   "ok": true,
+   "line": "The jump is obvious and quick (frames, no sound)",
+   "by": "coordinator 23 Dec 20:35 IST"
   }
  },
  "showreel-92-kbcover": {
@@ -7604,7 +7614,8 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
-  }
+  },
+  "status": "finishing"
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -7916,6 +7927,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
+  },
+  "looked": {
+   "ok": true,
+   "line": "Fault clear at once, fix easy to see (frames, no sound)",
+   "by": "coordinator 23 Dec 20:35 IST"
   }
  },
  "showreel-92-textjump": {
@@ -8305,6 +8321,11 @@
    "hero": "a square and a round iron manhole lid over their holes",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "looked": {
+   "ok": false,
+   "line": "Sent back for rework, still aiming for Thu 24 20:00 IST",
+   "by": "coordinator 23 Dec 20:35 IST"
   }
  },
  "showreel-96-ticker": {
