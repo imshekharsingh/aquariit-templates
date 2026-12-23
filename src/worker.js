@@ -1792,13 +1792,13 @@ async function listAll(bucket, prefix) {
   return out;
 }
 // Tests (task 14, owner 27 Nov 2026: test renders were invisible): every video under study/ (previews, tests, kit samples) for the app's Tests list,
-// newest first, with its date and cover (study/<name>-cover-auto.jpg when the R2 workflow made one). Never posted, never counted as a reel.
+// newest first (not the storytelling films, which play in the studio app's Stories group), with its date and cover (study/<name>-cover-auto.jpg when the R2 workflow made one). Never posted, never counted as a reel.
 async function testsList(env) {
   if (!env.REELS) return jres({ error: 'no-store' }, 503);
   const [v, c] = await Promise.all([listAll(env.REELS, 'v/study/'), listAll(env.REELS, 'c/study/')]);
   const covers = new Map(c.map((o) => [o.key.slice(8), o]));
   const url = (o) => `/reels/${o.key.slice(2)}?v=${o.uploaded.getTime()}`;
-  const tests = v.filter((o) => /^v\/study\/showreel-[a-z0-9-]{1,60}\.mp4$/.test(o.key)).map((o) => { const base = o.key.slice(8, -4), cv = covers.get(base + '-cover-auto.jpg') || covers.get(base + '-cover.jpg');
+  const tests = v.filter((o) => /^v\/study\/showreel-(?!story-\d)[a-z0-9-]{1,60}\.mp4$/.test(o.key)).map((o) => { const base = o.key.slice(8, -4), cv = covers.get(base + '-cover-auto.jpg') || covers.get(base + '-cover.jpg');
     return { name: base, video: url(o), cover: cv ? url(cv) : null, at: o.uploaded.toISOString(), mb: Math.round(o.size / 1048576 * 10) / 10 }; })
     .sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, 60);
   return jres({ tests });
