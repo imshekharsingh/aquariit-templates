@@ -3680,8 +3680,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Your phone races to eighty percent. But the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past that point, charging slows to a trickle, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry. Send this to someone buying one.";
-  var DUR = 34.8, AT = [0.2, 3.0, 5.5, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 30.2], LINES = [6, 6, 5, 9, 4, 13, 11, 9, 8, 6];
+  var TEXT = "Your phone races to eighty percent. But the last twenty takes forever. Here's what's happening inside. Charging fills tiny empty slots inside the battery. At first, they fill fast. But near full, there's little room left, and rushing would wear the battery out. So your phone slows charging down, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry, not if you charge overnight. Send this to someone buying one.";
+  var DUR = 35.4, AT = [0.2,  3.0,  5.5,  7.5,  11.0,  13.5,  19.0,  22.6,  26.6,  31.0], LINES = [6,  6,  4,  8,  5,  14,  8,  9,  14,  6];
   var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3702,7 +3702,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function curve(m, m50){ var p = 12, k = 38 / m50, to80 = m50 + 30 / k; if (m <= to80) p = 12 + k * m; else p = 80 + 20 * (1 - Math.exp(-(m - to80) / 30)); return Math.min(100, p); }
   function cpath(m50, upto, mMax){ var d = '', n = 40; for (var i = 0; i <= n; i++) { var m = upto * i / n, p = curve(m, m50), x = 8 + 188 * m / mMax, y = 142 - 134 * p / 100; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
   // ---- ion timing: 24 fly fast (to 80 %), 4 jam at the separator, then 6 pass one at a time (the trickle) ----
-  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .65, d: .8 }; }
+  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .5, d: .6 }; }
   function anchors(words){ CAMT = null;
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(3); KM.reset(DUR); if (typeof PK !== 'undefined') PK.reset(DUR);
     if (typeof PV !== 'undefined') PV.reset();
@@ -3714,9 +3714,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     while (S.length < 10) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 10); A.L = L;
     A.e80 = at('eighty', 1, L[0] + 1.4); A.last = at('last', 1, L[1] + .5); A.forever = at('forever', 1, L[1] + 1.7); A.inside = at('inside', 1, L[2] + 1.4);
-    A.push = at('pushes', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
+    A.push = at('fills', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
     A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
-    A.e80b = at('point', 1, L[6] + .9); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
+    A.e80b = at('slows', 1, L[6] + .9); A.trickle = at('down', 1, L[6] + 1.8); A.night = at('overnight', 1, L[8] + 3.0); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
     A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('worth', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
     A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 1, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
     A.bin = L[2] + .2; A.bout = L[7] - .3;
@@ -3816,7 +3816,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('opacity', (Math.sin(uu * Math.PI) * .85).toFixed(3)); c.setAttribute('fill', SET.rim); });
     // ---- the story card restyles in place, one line per beat; its bar is the battery's fill ----
     var Lx = A.L, beat = t < Lx[1] - .2 ? 0 : t < Lx[2] ? 1 : t < Lx[5] - .1 ? 2 : t < Lx[6] - .1 ? 3 : t < Lx[7] - .2 ? 4 : 5;
-    var CH = [['Charging', 'racing to 80 %'], ['The last 20 %', 'crawls'], ['Inside the battery', 'ions fill empty slots'], ['Near full', 'pushing hard wears it'], ['Past 80 %', 'a trickle, on purpose'], ['Faster charger', 'only the first part']];
+    var CH = [['Charging', 'racing to 80 %'], ['The last 20 %', 'crawls'], ['Inside the battery', 'empty slots fill'], ['Near full', 'pushing hard wears it'], ['Past 80 %', 'a trickle, on purpose'], ['Faster charger', 'only the first part']];
     $('ch').textContent = CH[beat][0]; $('cv').textContent = CH[beat][1];
     var fillF = beat <= 1 ? pc / 100 : beat === 5 ? 1 : filled / 30;
     $('cb1').style.width = (436 * fillF).toFixed(1) + 'px'; $('cb1').style.background = beat === 3 && wearF > .05 ? '#efece2' : '#a9bdf5'; $('cb2').style.width = '0px';
@@ -3828,13 +3828,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('hook').querySelector('.l2').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
     // ---- verdict card (keep frame) where the story card was: the stamp lands on "pay" in 0.2 s, no wobble; row 1 on "pay", row 2 on "hurry"; source pill; end card with the send line, then the next episode ----
     var vr = E.out3(P(t, A.ver, A.ver + .45)); $('ver').style.opacity = vr.toFixed(3); $('ver').style.transform = 'translateY(' + ((1 - vr) * 16).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
-    var r1 = E.out3(P(t, A.worth, A.worth + .4)), r2 = E.out3(P(t, A.hurry + .3, A.hurry + .7));
+    var r1 = E.out3(P(t, A.worth, A.worth + .4)), r2 = E.out3(P(t, A.night - .1, A.night + .3));
     $('v1').style.opacity = (.25 + .75 * r1).toFixed(3); $('v2').style.opacity = (.25 + .75 * r2).toFixed(3);
     $('v1').querySelector('i').style.transform = 'scale(' + (1 + .25 * vrise).toFixed(3) + ')';
-    var sr = E.out3(P(t, A.hurry + .6, A.hurry + .9)); $('src').style.opacity = sr.toFixed(3);
+    var sr = E.out3(P(t, A.night + .4, A.night + .7)); $('src').style.opacity = sr.toFixed(3);
     var ec = E.out3(P(t, A.endc, A.endc + .35)); $('psend').style.opacity = ec.toFixed(3); $('psend').style.visibility = ec > .01 ? 'visible' : 'hidden'; $('psend').style.transform = 'translateY(' + ((1 - ec) * 14).toFixed(1) + 'px)';
     $('hook').style.opacity = (1 - ec).toFixed(3); var scrf = 1; $('sui').style.opacity = scrf.toFixed(3); $('chart').style.opacity = (ch * scrf).toFixed(3); 
     POS.draw(t);
+    var pe = document.getElementById('pos-end'); if (pe && pe.children[2]) { var bw = 40 + 100 * E.inOut3(P(t, A.endcard + .2, DUR)); pe.children[2].style.width = bw.toFixed(1) + 'px'; pe.children[2].style.left = (270 - bw / 2).toFixed(1) + 'px'; pe.children[0].style.transform += ' scale(' + (1 + .05 * E.inOut3(P(t, A.endcard + .3, DUR))).toFixed(4) + ')'; }   // the end card's rule grows while it holds (no dead last 1.5 s)
     var eo = E.out3(P(t, A.endcard, A.endcard + .35)); ['vp', 'ver', 'psend', 'hook', 'cap2'].forEach(function(id){ var e = $(id); if (eo > .95) e.style.visibility = 'hidden'; else if (id === 'vp' || id === 'hook' || id === 'cap2') e.style.visibility = ''; });   // nothing sits under the end card once it is on
     // ---- light: cobalt from the phone while it charges, a cream flush on "wear", lime once the verdict lands ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
@@ -3842,7 +3843,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var rise = E.inOut3(P(t, A.ver - .1, A.ver + .5));
     glow(84, 210, 140, SET.lift, .22 * (.85 + .15 * Math.sin(t * 2)) * (1 - .6 * rise) * (1 + .3 * bi)); if (wearF > .05) glow(84, 220, 110, SET.ink, .07 * wearF); if (rise > 0) glow(135, 300, 150, SET.accent, .07 * rise);
     // ---- live captions (to the verdict; the card takes their place) ----
-    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(eighty|twenty|forever|inside|ions|slots|fast|full|wear|trickle|purpose|faster|first)/i.test(w) ? 'var(--acc)' : null; });
+    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(eighty|twenty|forever|inside|fills|slots|fast|full|room|wear|slows|purpose|faster|first|hurry|overnight)/i.test(w) ? 'var(--acc)' : null; });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects last in seek
   }
   window.__A = A; window.HOLDS = [[DUR - 2.6, DUR]];

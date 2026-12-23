@@ -8071,5 +8071,97 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-97-listsort": {
+  "channel": "web",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+  "aiLabel": false,
+  "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your list",
+    "teleport when you sort?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#javascript"
+  ],
+  "keywords": [
+   "list jumps when sorting",
+   "animate list reorder css",
+   "view transition list sort",
+   "view-transition-name match-element",
+   "startViewTransition",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a small shop list whose rows jump to their new places in one frame until a view transition makes each row slide",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-96-popjump": {
+  "channel": "web",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+  "aiLabel": false,
+  "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
+  "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your page",
+    "jump on every popup?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps when popup opens",
+   "scrollbar gutter stable",
+   "modal layout shift",
+   "scrollbar disappears overflow hidden",
+   "css scroll lock",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page that jumps right each time its popup opens until scrollbar-gutter: stable",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  }
 }
