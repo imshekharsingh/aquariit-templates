@@ -5075,3 +5075,6 @@ Prints a one-frame-a-second contact sheet of a stored MP4 in the log, so a sessi
 
 ## 24 Dec 2026 ~00:00 IST · c3-why-manhole: studio look recorded
 Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the local final at one frame a second: same scenes, words and layout. The runner draws its text in the Arial fallback, not Inter: load the font in the scene before Nº 3.
+
+## 24 Dec 2026 ~00:10 IST · Studio looks: manhole undone, photo flash recorded
+c3-why-manhole goes back to "Being reworked" until the render with Inter is stored and compared (font included). 98-photoflash: coordinator verdict OK on run 51391701784, recorded after its final caption (PR 4776).

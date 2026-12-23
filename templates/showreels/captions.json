@@ -8343,9 +8343,9 @@
    "payoff": "fact"
   },
   "looked": {
-   "ok": true,
-   "line": "Night rework: the square lid drops, the round one can't",
-   "by": "coordinator 23 Dec 23:46 IST (local final; stored v2, run 51399696381, matched to it frame by frame; pictures only)"
+   "ok": false,
+   "line": "Being rendered again with the right font, still aiming for Thu 24 20:00 IST",
+   "by": "coordinator 23 Dec 23:49 IST"
   }
  },
  "showreel-96-ticker": {
@@ -8496,9 +8496,9 @@
    "wordsPerS": 2.4
   },
   "looked": {
-   "ok": false,
-   "line": "Being reworked",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
+   "ok": true,
+   "line": "Products sit clear of their prices, the flash and the fix both read",
+   "by": "coordinator 23 Dec 23:39 IST (final frames, run 51391701784; pictures only)"
   }
  },
  "showreel-tech-200mp": {
