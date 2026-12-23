@@ -28,6 +28,48 @@ DO NOT SAY: that every spinner wobbles; that the fix is needed on plain HTML ele
 SCOUT: DONE 23 Dec
 
 ## SCRIPT
+SCRIPT: TIMED 23 Dec 57 words, 23.58 s, 2.42 w/s (voice pack 435c07890491, af_heart .86, gap .55; spoken 0.05-23.63 s, last word 1.9 s before the end)
 SCRIPT: Why does your loading spinner wobble? / It should spin in place. / Instead, the arc swings around, like a loose wheel. / The browser turns it around the whole drawing, not the arc's own middle. / Here's the fix: transform box, fill box. / Now it turns on its own centre, and spins clean. / Works on spinners, gears and fan icons.
 
+## GATE (18 items)
+1. Topic: PASS: visible moving fault family (wiggle/jump/wobble, 23 Dec web growth study Sun 27 entry): a loading spinner's arc swings off its ring; one fix; MDN transform-box (read 23 Dec 2026)
+2. Frame 0: PASS: frame 0 = the small checkout card under the question, its spinner arc already swinging off its ring (the winners' small card at .62, design/nov-look.md)
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; title, card and deck inside x 34-506, readouts at y 130-188, captions at y 706 left, send line y 792, nothing under the right-side buttons
+4. No overlap: PASS: AUTO OVERLAP: none; card words fade while the camera leans in; deck layers leave before the next arrives
+5. Motion: PASS: the arc swings off its ring every turn with a red orbit, the card knocks per turn, four lean-ins, the drawing box shrinks onto the arc, the pivot slides home, progress fills, three icons spin in place
+6. Subtitles: PASS: scene captions word by word from line 2 (the winners' own), 34 px, amber/red keywords
+7. Voice: PASS: AUTO PREFLIGHT voice: fits; 7 sentences, 57 words, af_heart .86 (the winners' voice and speed); real voice pack 435c07890491
+8. Sound: PASS: thud per loose turn, taps on the two middles, ticks while the code types, tap when the box lands, tick per clean turn, taps on the three pills; chord bed
+9. Payoff: PASS: the arc spins in place on its ring, order placed; keep frame with spinning icons, uses pills and the send line
+10. Facts: PASS: MDN transform-box (mdn/content, read 23 Dec 2026)
+11. Post data: PASS: captions.json showreel-95-spinwobble, channel web, postOn 2026-12-27 20:00, hidden true until the finish render; series Nº 85
+12. Review file: PASS: this file, reel card at the top
+14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
+15. Dead runs: PASS: AUTO FLOW: dead runs none; the spinner turns in every frame, icons spin through the keep frame
+16. Continuity: PASS: AUTO FLOW: continuity (calm web line); one card from 0 to the end
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: every animated element has a cue (buildCues)
+
+STILLS CHECK: APPROVED (builder, 23 Dec): stills 0.4-24.8 s opened at 540x960 on the real voice: question over the swinging arc, red orbit lean-in, the drawing box and both middles, code typing, the box landing on the arc, amber clean spin, order placed with icons, pills + send line
+PREMIUM: animation 8/10 (arc swing + orbit, four lean-ins, the box shrinking onto the arc), cleanliness 8/10 (one card, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
+
+LOCAL DRAFT: FAIL c3693144 PREFLIGHT REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+3 more)
+UI CLEAN: PASS (showreel-95-spinwobble; 2026-12-23T05:14Z)
+SCRIPT CLEAR: PASS (showreel-95-spinwobble; 2026-12-23T05:14Z)
+HERO IDLE: PASS (showreel-95-spinwobble; 2026-12-23T05:14Z)
+HERO ACTS: PASS (showreel-95-spinwobble; 2026-12-23T05:14Z)
+PREFLIGHT-ALL: FAIL REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+3 more)
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 230 px at 1080 wide, 6.4x the median word (36 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.01
+- LAB ticks: 0.04 high-band ticks a second against 2.95 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +8 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.8 dB, mostly the voice)
+- LAB effects against voice: -0.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -14 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 9 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 20 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
