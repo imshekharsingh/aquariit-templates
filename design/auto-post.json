@@ -25,7 +25,7 @@
       "secret": "INSTAGRAM_TOKEN_3"
     },
     "story": {
-      "on": false,
+      "on": true,
       "slot": 4,
       "account": "onelastthing.stories",
       "secret": "INSTAGRAM_TOKEN_4",
