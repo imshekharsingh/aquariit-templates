@@ -104,15 +104,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       fix: at('fix'), slide: at('slide'), third: at('third'), second: at('second'), spring: at('spring'), curve: at('curve'), overshoots: at('overshoots'), touch: at('touch'),
       travels: at('travels'), lands: at('lands'), settles: at('settles'), works: at('works'), switches: at('switches'), tabs: at('tabs'), sliders: at('sliders') };
     A.now = A.travels - .45;
-    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .3, A.hookIn + .35);
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .6, A.hookIn + .2);
     A.codeEnd = Math.min(A.overshoots - .3, A.now - .6);
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.7, lastW.e + 1.5); window.DURATION = DUR;
     window.COVER = +(A.hookIn + .1).toFixed(2);
     // result first: the fixed switch springs on at 0.25 s and holds; the screen rewinds from 1.1 s; the broken switch from R.mid
     R = { t0: 1.1, t1: 1.65, mid: 1.375 };
     // every flip: [time, fixed?, duration]; the fault flips in one frame, the fix flips on the spring (0.3 s; one slowed to 1.1 s on "travels, lands, settles")
-    FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0],
-      [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.travels - .05, 1, 1.1], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
+    FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.across + .45, 0, 0], [A.across + 1.05, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0],
+      [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.travels + .15, 1, 1.45], [A.settles + .75, 1, .3], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
     // the keep frame stays alive: the switch keeps flipping on the spring until the end
     for (var e = A.sliders + 1.2; e < DUR + 3; e += 1.2) FL.push([e, 1, .3]);
     PH = []; var cur = [];
@@ -152,6 +152,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       d += (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); dot = p; }
     return { d: d, dot: dot };
   }
+  // the step bending into the spring curve (the rule being typed): every point between the two shapes
+  function morph(m){ var d = 'M20 92L64 92', y;
+    for (var i = 0; i <= 40; i++) { var k = i / 40, x = 64 + k * 250; y = mix(36, 92 - 56 * spring(k), m); if (i === 0) y = mix(36, 92, m); d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1); }
+    d += 'L392 36'; return { d: d, dot: [392, 36] }; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // ---- the title: holds until it is complete, then leaves ----
@@ -182,19 +186,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t >= R.t1 && (!L || L.t < A.tap)) { fx = 0; prog = 0; }
     if (t < .25) { fx = 1; prog = 0; }
     // while the rule is typed the path morphs from the step to the spring curve, on "spring curve that overshoots"
-    var pp = pathFor(fx, prog), col = fx ? 'var(--acc)' : 'var(--red)';
+    var mm = 0; if (L && !L.fx && t >= A.fix - .2) { mm = io(P(t, A.fix + .3, A.slide - .1)); prog = 1; }
+    var pp = mm > 0 ? morph(mm) : pathFor(fx, prog), col = mm > 0 ? 'color-mix(in srgb, var(--acc) ' + (mm * 100).toFixed(1) + '%, var(--red))' : fx ? 'var(--acc)' : 'var(--red)';
     gp.setAttribute('d', pp.d); gp.style.stroke = col; dt.setAttribute('cx', pp.dot[0].toFixed(1)); dt.setAttribute('cy', pp.dot[1].toFixed(1)); dt.style.fill = col;
     // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
-    var fa = t < A.fix - .2 && t >= R.t1, aT = fa ? out(P(t, A.travel - .1, A.travel + .3)) : 0, aG = fa ? out(P(t, A.give - .1, A.give + .3)) : 0, aB = fa ? out(P(t, A.broken - .1, A.broken + .35)) : 0;
+    var fa = (t >= R.t1 ? 1 : 0) * (1 - P(t, A.fix - .5, A.fix - .2)), aT = fa * out(P(t, A.travel - .1, A.travel + .3)), aG = fa * out(P(t, A.give - .1, A.give + .3)), aB = fa * out(P(t, A.broken - .1, A.broken + .35));
     $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
-    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('lab').style.color = aB > .5 ? 'var(--red)' : 'var(--paper)';
+    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
     $('ov').style.opacity = fx && !inR ? P(prog, .5, .6).toFixed(3) : 0;
     $('hd').style.color = rr > .5 ? 'var(--red)' : pr > .5 && fx ? 'var(--acc)' : 'var(--dim)';
     // ---- the deck: travel (top 510) → code (396) → travel (510) → uses ----
     var dIn = out(P(t, A.leave + .7, A.leave + 1)), m4 = io(P(t, A.switches - .35, A.switches - .05));
     var dTop = 510 + (396 - 510) * shrink, dH = 132 + 30 * shrink - 40 * m4, dk = $('deck');
     dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
-    $('sp').style.opacity = Math.max(win(t, A.leave + .7, A.fix - .12, .12), win(t, A.now - .05, A.switches - .1, .12));
+    $('sp').style.opacity = Math.max(win(t, A.leave + .7, A.fix - .12, .12), win(t, A.now + .05, A.switches - .1, .12));
     var two = t >= A.now - .1, bg = $('big'), brk = $('br'), bw = $('bw');
     bg.textContent = two ? '300 ms' : '0 ms'; bg.style.color = two ? 'var(--acc)' : 'var(--paper)';
     var bk = two ? out(P(t, A.now, A.now + .4)) : out(P(t, A.travel - .05, A.travel + .3)), bwid = bg.offsetWidth;
@@ -219,12 +224,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else H = '<b class="y">LINEAR() SPRING</b>';
     $('hud').innerHTML = H;
     var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
-    tg.textContent = t < A.travel - .1 ? 'TAP THE SWITCH' : t < A.fix - .2 ? 'WATCH THE KNOB' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SLOWED DOWN 3X' : 'SWITCHES · TABS · SLIDERS';
+    tg.textContent = t < A.travel - .1 ? 'TAP THE SWITCH' : t < A.fix - .2 ? 'WATCH THE KNOB' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SLOWED DOWN 5X' : 'SWITCHES · TABS · SLIDERS';
     // ---- captions, then the send line ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
     var html = '';
-    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .7)
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
       ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
         var col = /^(spring|overshoots|settles|third|second)/i.test(w.d) ? 'var(--acc)' : /^(teleports|broken)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
         html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });

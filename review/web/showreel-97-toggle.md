@@ -55,21 +55,62 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-22.7 s opened at 540
 PREMIUM: animation 8/10 (spring vs teleport side by side on one switch, the path graph, the rewind), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS eecffdcb voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T08:05Z, 144 s)
-UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T08:04Z)
-SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T08:04Z)
-HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T08:04Z)
-HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T08:04Z)
+LOCAL DRAFT: PASS 88c6912f voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T08:21Z, 163 s)
+UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T08:19Z)
+SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T08:19Z)
+HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T08:19Z)
+HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T08:19Z)
+
+## CRITIC + BAR, local draft 2a6d0eef (independent critic, 23 Dec 2026)
+How I looked: the scene at 1080x1920 (deviceScaleFactor 2, real voice via setVoice, pack da75372856e7) at 0.3, 0.9, 1.3, 1.5, 2.9, 4.6, 6.8, 7.5, 8.6,
+10.5, 13, 15.5, 17, 19.5, 22.5, 24 s; every 1/60 s frame 0-24.2 s with a frame-difference scan for one-frame steps and still stretches; a state log
+(knob x, HUD, filter) over the rewind 1.0-1.8 s and the slowed flip 16.9-18.7 s; the MP4 (540x960, 30 fps, 24.13 s) frame by frame at 9.85-10.05 and
+16.33-16.53 s (it matches the scene). Read the LAB lines. Not heard by ear (no listening here). I built no part of this reel.
+No prior stage hand-off line in this file; LOCAL DRAFT: PASS 2a6d0eef taken as the gatekeeper's hand-off.
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+What works: the rewind reads (0.55 s, knob runs back 60 -> 0 px eased, desaturate + climbing lines, HUD AFTER -> REWIND -> BEFORE); step vs spring curve is
+clear on the full card (17-24 s, "+15%" 36 px at 1080); red stays on the fault (teleport ring 4.30/6.55/7.20/8.25, "0 MS OF TRAVEL" on "travel" 6.6,
+ring on "give" 7.2, label struck on "broken" 8.25); code fully shown 14.70-16.30 s (1.6 s); caption ends 722 css, send line 764: clear; tail 1.5 s.
+Facts: linear(0, 1.15 60%, 1) is valid per MDN (points joined by straight lines, output may exceed 1, percentage = input position): 115 % at 60 %
+then 100 %; transition on the individual `translate` property is valid CSS; caption and voice match. PASS.
+Opening at normal speed: reads as "a switch turns on, then rolls back"; "fixed result" is carried only by the amber AFTER and the 11 css px "+15%" on the
+.62 card while the eye is on the hook. Locked grammar, not a fix.
+DRAFT REVIEW round 1 (independent critic, 2026-12-23): GRADE: STORY 8, LOOK 8, MOTION 5, SOUND 7, CLARITY 8 = 36/50 (sheet 18 Dec; weakest: MOTION, still
+share 0.37 vs floor 0.15 = MOTION 6 at most, plus the one-frame pops below); PREMIUM 7/7/8; REF PATTERNS: 4 of 4 (Nov look, K15 rewind 1.1-1.65 s,
+keep frame 22.6 s, send line 20.3 s); LOCKED: 2 of 2 hold
+- STORY: S7 N (the slowed knob settles at 18.07 s, "settles" heard 18.56: 0.5 s apart; it reaches the end at 17.53 on "travels", not on "lands" 17.97);
+  S4 N (the 0.5 s still is a small switch under the question; November look, not booked).
+- MOTION: floor miss (LAB still share 0.37; scene still runs 1.67-2.57, 5.07-6.30, 9.00-9.67, 10.32-11.70, 18.57-19.72 s); M7 N (9.96, 16.43 s);
+  M9 N (3.22 s). SOUND 7 from the LAB only: hits +19 ms (inside -60/+45), bed ~15 dB under the voice (1 dB past the rule), N5 WARN.
+FIX (5 items):
+1. 9.95-9.97 s (A.fix - .2): the red label, strike line, dashed ring and "0 MS OF TRAVEL" all vanish in ONE frame on the hero as the card shrinks. Fade aT/aG/aB
+   and the label colour out over 0.3 s (A.fix - .35 to A.fix - .05) instead of the hard `fa` cut-off -> Motion designer
+2. 16.40-16.47 s (MP4: 2 frames): after "overshoots a touch" the deck brings back the old red "0 ms / NO TRAVEL, NO GIVE" over the fading code, then flips to
+   amber "300 ms" in one frame. Start #sp's second window at A.now - .1 (when `two` is true) so only "300 ms" fades in -> Motion designer
+3. 3.22 s: the first caption "You tap it," pops in as one block 0.25-0.6 s after the words (tap heard 2.97); gate captions at A.leave + .35 (2.87 s, hook
+   gone) so each word lands on its time -> Motion designer
+4. 16.97-18.07 s, slowed flip: start it at A.travels - .05 (17.12) with duration 1.45 s so the knob reaches the end on "lands" (~17.88) and settles on
+   "settles" (18.57); tag "SLOWED DOWN 3X" -> "SLOWED DOWN 5X" (1.45 / .3) -> Motion designer
+5. Motion floor (still share 0.37 -> 0.15 or less): fill the still runs with the hero: a second press that teleports back during 5.1-6.3 s (two extra
+   teleports keep the parity, e.g. A.across + .1 and +.7); morph the red step into the amber curve on the graph while the rule types 10.4-11.7 s (the
+   scene comment already promises it); one normal-speed spring flip at ~19.0 s between "settles" and "Works"; card rise starting on hook complete
+   (~2.2 s) to cover 1.67-2.57; re-run the lab and paste the new LAB lines -> Motion designer
+SEEN ONLY FRAME BY FRAME (not a fix): 1.13 s "+15%" on the small card drops 1 -> 0 in one frame at the rewind; 1.65 s the graph dot flips amber -> red
+(1 px path); deck top 510 sits 6 css px under the card bottom 504 (reads as a stack, fine).
+BAR: BELOW vs web-82-signpad + ref-49 (+ web-19-numbers for the November look) (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish N, start Y, end Y, acts Y; sheet review/web/showreel-97-toggle.bar.jpg; weaker: finish (one-frame drop of the red annotations on the hero at 9.96 s; old red "0 ms" deck flashes back 16.40-16.47 s) and the motion floor (still share 0.37)
+CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft 2a6d0eef: fixes 1-5)
+HAND-OFF (critic, 23 Dec): 5 fixes back to the Motion designer (2 one-frame pops, late first caption, slowed flip off its words, motion floor); bar sheet made (0.9 / 15.5 / 24 s); LOCKED: 2 of 2 hold.
+PREFLIGHT-ALL: PASS 88c6912f (showreel-97-toggle, 53 s)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 170 px at 1080 wide, 3.8x the median word (39 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.04 high-band ticks a second against 3.09 picture actions a second; 41 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +13 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
+- LAB keyword jump: largest word 186 px at 1080 wide, 4.9x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.0 s - inside the rule (1.5 s); references about 2.3 s; still share 0.30
+- LAB ticks: 0.04 high-band ticks a second against 3.57 picture actions a second; 37 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +23 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 260 deg, saturation 19 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +13 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
