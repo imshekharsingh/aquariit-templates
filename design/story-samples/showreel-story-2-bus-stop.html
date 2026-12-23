@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>The dog at the bus stop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Story sample 5 (23 Dec 2026): a WORDLESS story, ~55 s, original fiction, same family as the tree (story-wordless-v3): paper-cut dusk look,
+   kit figures (scripts/kit/figures.js), kit score, one end line.
+   (1) Summer dawn: a scruffy stray trots to a bus stop and sits. An old man (scarf, a folded stick under his arm) walks up and shares half his
+       sandwich. He rests a hand on the dog's back, they go to the kerb, the bus comes, the dog barks once, he gets on. Read: a kind man feeds a stray.
+   (2) Rain, autumn, snow: the same morning. Clues: a number 12 bus stops, the dog stays silent, he does not move; he holds the sandwich out to
+       where the dog was a second ago; he never looks up at the bus; his hand always finds the dog's back before the kerb.
+   (3) ~54%: a snowy morning, no dog. He holds the half out to nobody. A bus comes; he turns, uncertain, and does not get on. It leaves.
+   (4) He unfolds the stick: a WHITE CANE, red tip. It taps the kerb edge, finds the drop. Then the dog runs in through the snow, limping,
+       a bandage on one paw, presses against his leg, and walks him across. Bark. He gets on.
+   (5) Warm morning: the two at the stop, his hand on the dog's back. "He thought he was the one looking after the dog." Hold 3 s.
+   Every frame is a pure function of t. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0a1a22}
+svg{position:absolute;left:0;top:0;width:540px;height:960px}
+#paper{position:absolute;left:0;top:0;width:540px;height:960px;mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+#endl{position:absolute;left:4px;right:4px;top:701px;padding:34px 0 36px;text-align:center;color:#fff1da;opacity:0;
+  background:radial-gradient(closest-side,rgba(6,13,17,.8) 0%,rgba(6,13,17,.7) 55%,rgba(6,13,17,.35) 80%,rgba(6,13,17,0) 100%);
+  text-shadow:0 1px 2px rgba(4,9,12,.95),0 2px 12px rgba(4,9,12,.9);
+  font:500 34px/1.28 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em}
+.ink{fill:#0a171d}
+.busn{font:700 25px/1 'Cormorant Garamond',Georgia,serif;fill:#ffcf6a}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 540 960" id="sv">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".58"/><stop id="s2" offset="1"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff2d6"/><stop offset=".35" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb366" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warmG"><stop offset="0" stop-color="#ffd48a" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb35c" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="whiteG"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff4e0" stop-opacity=".22"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="beamG" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+    <filter id="cut" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#04090c" flood-opacity=".45"/></filter>
+    <filter id="cut2" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#04090c" flood-opacity=".5"/></filter>
+    <filter id="rimL" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dx="1.6" dy="1.2" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feFlood id="rimFlood" flood-color="#ffd590" flood-opacity="0"/><feComposite in2="edge" operator="in" result="lit"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lit"/></feMerge></filter>
+    <filter id="reflB" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <linearGradient id="paveG" x1="0" y1="0" x2="0" y2="1"><stop id="pv0" offset="0"/><stop id="pv1" offset=".35"/><stop id="pv2" offset="1"/></linearGradient>
+    <clipPath id="nearClip"><rect x="-1200" y="709" width="3200" height="700"/></clipPath>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect id="sky" x="-40" y="-40" width="620" height="1040" fill="url(#skyG)"/>
+  <g id="SKY"><g id="stars"></g><circle id="sunHalo" r="130" fill="url(#sunG)"/><circle id="sun" r="28" fill="#fff0d2"/></g>
+  <g id="L1" filter="url(#cut)"><path id="far"/></g>
+  <g id="L2" filter="url(#cut)"><g id="houses"></g><g id="hwin"></g><path id="hsnow" fill="#e9ede8"/></g>
+  <g id="L3">
+    <rect id="road" x="-1200" y="684" width="3200" height="60"/>
+    <path id="roadLine" fill="none" stroke-width="2" stroke-dasharray="18 16"/>
+    <path id="farKerb"/>
+    <g id="puddles"></g>
+    <ellipse id="beam" rx="130" ry="26" fill="url(#beamG)" opacity="0"/>
+    <g id="bus2" filter="url(#cut2)"></g>
+    <g id="bus1" filter="url(#cut2)"></g>
+    <path id="ground" filter="url(#cut)"/>
+    <g id="near">
+      <path id="nearPave" fill="url(#paveG)"/><path id="nearRoad"/><path id="nearSheen" fill="none" stroke-width="2"/>
+      <path id="nearJoints" fill="none" stroke-width="1"/><path id="nearKerb"/>
+      <path id="nearSnow" fill="#e8ece8"/><g id="nearDrift" fill="#f4f6f2"></g>
+      <ellipse id="lampPool" rx="240" ry="62" fill="url(#warmG)"/><ellipse id="stopPool" rx="120" ry="34" fill="url(#warmG)"/><ellipse id="sunPool" rx="330" ry="80" fill="url(#warmG)"/>
+      <g id="nearPuddles"></g><g id="nearLeaves"></g>
+      <g id="refl" clip-path="url(#nearClip)" filter="url(#reflB)"><use id="reflBus2" href="#bus2" transform="translate(0 1404) scale(1 -1)"/><use id="reflBus1" href="#bus1" transform="translate(0 1404) scale(1 -1)"/><use id="reflFigs" href="#figs" transform="translate(0 1400) scale(1 -1)"/></g>
+    </g>
+    <path id="paving"/>
+    <path id="joints" fill="none" stroke-width="1.2"/>
+    <path id="kerb"/>
+    <path id="gsnow" fill="#eef1ec"/>
+    <g id="tree" filter="url(#cut2)"></g>
+    <g id="lamp" filter="url(#cut2)"></g>
+    <circle id="lampGlow" r="80" fill="url(#warmG)"/>
+    <g id="shelter" filter="url(#cut2)"></g>
+    <circle id="adGlow" r="70" fill="url(#warmG)" opacity=".5"/>
+    <g id="pole" filter="url(#cut2)"></g>
+    <circle id="caneGlow" r="40" fill="url(#whiteG)" opacity="0"/>
+    <g id="figs"><g id="manG"></g><g id="caneG"></g><g id="dogG"></g><g id="breadG"></g></g>
+    <g id="sunWash"><ellipse id="wash" rx="420" ry="230" fill="url(#warmG)" opacity="0"/></g>
+  </g>
+  <g id="parts"></g>
+  </svg>
+<canvas id="paper" width="270" height="480"></canvas>
+<div id="endl">He thought he was the one<br>looking after the dog.</div>
+<script src="../../scripts/kit/figures.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
+  var mk = function(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var sm = function(k){ return k * k * (3 - 2 * k); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b, b + f)); };
+  var hex = function(h){ return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; };
+  var cmix = function(a, b, k){ return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)]; };
+  var css = function(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var f1 = function(v){ return v.toFixed(1); }, pt = function(x, y){ return f1(x) + ' ' + f1(y); };
+  var DUR = 41.5; window.DURATION = DUR;
+  var INK = '#0a171d', DOGC = '#33231a', DOGF = '#241810', DOGL = '#7a5c3f', DOGE = '#20150d', SCARF = '#c98a2e', SCARF_D = '#8a5a1a';
+
+  // ---------------- the world: a pavement (top GY) that ends at the kerb KX, the road one step down (RY); the bus runs on the far street ----------------
+  var GY = 700, KX = 400, RY = 713, BUSY = 702;
+  var STOPX = KX - 58, SITX = KX - 30, EDGEX = KX - 22, DOGEDGE = KX - 4, DOORX = 50;   // DOORX: door centre from the bus front
+  var BUSSTOP = KX + 12;                                                                  // bus front x when stopped
+  var MANH = 118, DOGH = 38;
+
+  // ---------------- the clock ----------------
+  var T = {
+    // day 1, summer dawn: the dog races the bus to the stop (will it make it?), then the routine, quick
+    run0: 0, run1: 1.9, step0: 1.25, step1: 1.9, bus1in: -0.9, bus1stop: 1.6,
+    sand0: 2.45, half: 3.15, give0: 3.35, eat: 3.95, give1: 4.0, back1: 4.25, edge0: 4.6, edge1: 5.2, bark1: 5.25, board1: 5.5, bus1out: 6.6,
+    // day 2, rain: the sandwich (the folded white stick under his arm, ~8 s), a number 12 stops; nobody moves; the 7 right behind it
+    d2: 7.2, give2: 7.4, bus12in: 8.8, bus12stop: 9.7, bus12out: 10.5, bus2in: 10.6, bus2stop: 11.7, back2: 11.55, edge2: 11.85, bark2: 12.3, board2: 12.55, bus2out: 13.6,
+    // day 3: snow, no dog
+    d5: 14.1, walk5: 14.2, at5: 16.6, hold5: 17.2, hold5b: 19.1, bus5in: 19.4, bus5stop: 20.6, turn0: 21.1, turn1: 22.1, step5: 22.3, bus5out: 22.9,
+    unfold0: 24.3, unfold1: 26.1, tap0: 26.4, tap1: 27.9, dogRun0: 27.9, dogRun1: 30.5, press: 30.5, handBack: 30.9,
+    bus6in: 31.2, bus6stop: 32.2, bark6: 32.5, edge6: 32.7, board6: 33.3, bus6out: 34.5,
+    // coda
+    coda: 35.3, endLine: 36.2
+  };
+  T.d3 = T.d4 = T.d5;
+  window.T = T;
+
+  // ---------------- light ----------------
+  // [skyTop, skyMid, skyBottom, sunY (999 none), night, snow, rain, leaves, warm]
+  var PAL = {
+    dawn:   ['#2b5a74', '#c69a8a', '#f7c690', 600, 0, 0, 0, 0, .35],
+    rain:   ['#33464f', '#617279', '#8d9a9a', 999, .1, 0, 1, 0, 0],
+    autumn: ['#29475a', '#a48266', '#eeb070', 570, 0, 0, 0, 1, .3],
+    snow:   ['#48636f', '#9badb3', '#dde2de', 999, 0, 1, 0, 0, 0],
+    cold:   ['#32495a', '#74889a', '#b2bec4', 999, .1, 1, 0, 0, 0],
+    thaw:   ['#3e6072', '#c79e8c', '#fbd2a0', 610, 0, .8, 0, 0, .6],
+    gold:   ['#244e66', '#dba274', '#ffd28c', 590, 0, 0, 0, 0, 1],
+    night:  ['#08141c', '#112835', '#233f4c', 999, 1, -1, 0, 0, 0]
+  };
+  // hard cuts between mornings (no dissolves): each key pair 0.01 s apart
+  var KF = [[0, 'dawn'], [T.d2 - .01, 'dawn'], [T.d2, 'rain'], [T.d5 - .01, 'rain'], [T.d5, 'cold'], [T.dogRun0 + .1, 'cold'], [T.press + .4, 'thaw'],
+    [T.coda - .01, 'thaw'], [T.coda, 'gold'], [DUR + 1, 'gold']];
+  function light(t){
+    var i = 0; while (i < KF.length - 2 && KF[i + 1][0] <= t) i++;
+    var a = PAL[KF[i][1]], b = PAL[KF[i + 1][1]], k = sm(P(t, KF[i][0], KF[i + 1][0])), L = {};
+    L.top = cmix(hex(a[0]), hex(b[0]), k); L.mid = cmix(hex(a[1]), hex(b[1]), k); L.bot = cmix(hex(a[2]), hex(b[2]), k);
+    L.sunO = mix(a[3] === 999 ? 0 : 1, b[3] === 999 ? 0 : 1, k); L.sunY = a[3] === 999 ? b[3] : b[3] === 999 ? a[3] : mix(a[3], b[3], k);
+    L.night = mix(a[4], b[4], k);
+    var sa = a[5] < 0 ? (b[5] < 0 ? 0 : b[5]) : a[5], sb = b[5] < 0 ? sa : b[5]; L.snow = mix(sa, sb, k);
+    L.rain = mix(a[6], b[6], k); L.leaves = mix(a[7], b[7], k); L.warm = mix(a[8], b[8], k);
+    return L;
+  }
+
+  // ---------------- static set: houses, road, pavement, kerb, shelter, pole, lamp, tree ----------------
+  var HOUSES = [];
+  (function(){
+    // far roofs (L1)
+    var s = 'M-600 1400'; for (var x = -600; x <= 1600; x += 6){ var b = Math.floor((x + 600) / 46), hh = 560 + rnd(b) * 50 + (rnd(b + 9) > .7 ? -26 : 0) + (rnd(b + 3) > .85 && (x + 600) % 46 < 10 ? -30 : 0); s += ' L' + x + ' ' + hh.toFixed(1); }
+    $('far').setAttribute('d', s + ' L1600 1400 Z');
+    // a terrace of houses behind the far pavement (L2): gables, chimneys, windows
+    var d = '', sn = '';
+    for (var i = 0; i < 26; i++){
+      var x0 = -560 + i * 74, w = 74, top = 590 + rnd(i + 2) * 22, gab = rnd(i + 5) > .5;
+      d += 'M' + x0 + ' 700 L' + x0 + ' ' + top + (gab ? ' L' + (x0 + w / 2) + ' ' + (top - 30) : ' L' + (x0 + 6) + ' ' + (top - 6) + ' L' + (x0 + w - 6) + ' ' + (top - 6)) + ' L' + (x0 + w) + ' ' + top + ' L' + (x0 + w) + ' 700 Z ';
+      d += 'M' + (x0 + 14) + ' ' + (top - (gab ? 12 : 6)) + ' v-22 h9 v' + (gab ? 14 : 22) + ' Z ';
+      sn += gab ? 'M' + (x0 - 1) + ' ' + (top + 1) + ' L' + (x0 + w / 2) + ' ' + (top - 31) + ' L' + (x0 + w + 1) + ' ' + (top + 1) + ' L' + (x0 + w - 6) + ' ' + (top + 2) + ' L' + (x0 + w / 2) + ' ' + (top - 26) + ' L' + (x0 + 6) + ' ' + (top + 2) + ' Z '
+        : 'M' + (x0 + 5) + ' ' + (top - 7) + ' L' + (x0 + w - 5) + ' ' + (top - 7) + ' L' + (x0 + w - 7) + ' ' + (top - 3) + ' L' + (x0 + 7) + ' ' + (top - 3) + ' Z ';
+      for (var r = 0; r < 2; r++) for (var c = 0; c < 2; c++){ var wx = x0 + 16 + c * 30, wy = top + 14 + r * 40;
+        HOUSES.push({ e: mk('rect', { x: wx, y: wy, width: 13, height: 17, rx: 1 }, $('hwin')), th: rnd(i * 7 + r * 3 + c) }); }
+    }
+    $('houses').innerHTML = '<path id="housesP" d="' + d + '"/>'; $('hsnow').setAttribute('d', sn);
+    // road line, far kerb
+    $('roadLine').setAttribute('d', 'M-1200 699 L2000 699');
+    $('farKerb').setAttribute('d', 'M-1200 684 L2000 684 L2000 688 L-1200 688 Z');
+    // ground: pavement to the kerb, then the road a step down
+    $('ground').setAttribute('d', 'M-1200 1400 L-1200 ' + GY + ' L' + KX + ' ' + GY + ' L' + KX + ' ' + RY + ' L2000 ' + RY + ' L2000 1400 Z');
+    $('paving').setAttribute('d', 'M-1200 ' + GY + ' L' + KX + ' ' + GY + ' L' + KX + ' ' + (GY + 9) + ' L-1200 ' + (GY + 9) + ' Z');
+    var j = ''; for (var x2 = KX - 34; x2 > -1200; x2 -= 34) j += 'M' + x2 + ' ' + (GY + 1) + ' L' + (x2 - 3) + ' ' + (GY + 9) + ' ';
+    $('joints').setAttribute('d', j);
+    $('kerb').setAttribute('d', 'M' + (KX - 14) + ' ' + (GY - .5) + ' L' + KX + ' ' + (GY - .5) + ' L' + KX + ' ' + (GY + 13) + ' L' + (KX - 14) + ' ' + (GY + 13) + ' Z');
+    $('gsnow').setAttribute('d', 'M-1200 ' + (GY + 1) + ' Q-400 ' + (GY - 4) + ' ' + (KX - 60) + ' ' + (GY - 3.5) + ' Q' + (KX - 10) + ' ' + (GY - 4) + ' ' + (KX + 1) + ' ' + (GY + 1) + ' Z M' + (KX - 1) + ' ' + (RY + 1) + ' Q' + (KX + 300) + ' ' + (RY - 3) + ' 2000 ' + (RY + 1) + ' Z');
+    // shelter: roof, a back pane, a lit poster panel, a bench
+    var sh = $('shelter'), sx0 = KX - 178, sx1 = KX - 96;
+    mk('path', { class: 'ink', d: 'M' + (sx0 - 6) + ' ' + (GY - 112) + ' L' + (sx1 + 8) + ' ' + (GY - 116) + ' L' + (sx1 + 8) + ' ' + (GY - 108) + ' L' + (sx0 - 6) + ' ' + (GY - 105) + ' Z' }, sh);
+    mk('path', { id: 'roofSnow', fill: '#eef1ec', d: 'M' + (sx0 - 7) + ' ' + (GY - 112) + ' Q' + ((sx0 + sx1) / 2) + ' ' + (GY - 121) + ' ' + (sx1 + 9) + ' ' + (GY - 116) + ' Z' }, sh);
+    mk('rect', { class: 'ink', x: sx0, y: GY - 108, width: 4, height: 108 }, sh);
+    mk('rect', { class: 'ink', x: sx1 - 4, y: GY - 108, width: 4, height: 108 }, sh);
+    mk('rect', { x: sx0 + 4, y: GY - 100, width: sx1 - sx0 - 8, height: 70, fill: '#9fb4b8', opacity: .16 }, sh);
+    mk('rect', { id: 'ad', x: sx1 - 34, y: GY - 96, width: 26, height: 56, rx: 1.5, fill: '#f3d8a2', opacity: .85 }, sh);
+    mk('path', { class: 'ink', d: 'M' + (sx0 + 8) + ' ' + (GY - 30) + ' h46 v4 h-46 Z M' + (sx0 + 11) + ' ' + (GY - 26) + ' v26 h3 v-26 Z M' + (sx0 + 48) + ' ' + (GY - 26) + ' v26 h3 v-26 Z' }, sh);
+    $('adGlow').setAttribute('cx', sx1 - 21); $('adGlow').setAttribute('cy', GY - 68);
+    // the stop sign: a pole and a disc with a bus pictogram
+    var pg = $('pole'), px = KX - 84;
+    mk('rect', { class: 'ink', x: px - 2, y: GY - 146, width: 4, height: 146 }, pg);
+    mk('circle', { cx: px, cy: GY - 152, r: 15, fill: '#0a171d' }, pg);
+    mk('circle', { cx: px, cy: GY - 152, r: 12, fill: '#efe6d2' }, pg);
+    mk('path', { d: 'M' + (px - 7) + ' ' + (GY - 158) + ' h14 a2 2 0 0 1 2 2 v8 h-18 v-8 a2 2 0 0 1 2 -2 Z M' + (px - 5) + ' ' + (GY - 156) + ' h10 v3 h-10 Z', fill: '#0a171d', 'fill-rule': 'evenodd' }, pg);
+    mk('circle', { cx: px - 4, cy: GY - 147, r: 1.8, fill: '#0a171d' }, pg); mk('circle', { cx: px + 4, cy: GY - 147, r: 1.8, fill: '#0a171d' }, pg);
+    mk('path', { id: 'signSnow', fill: '#eef1ec', d: 'M' + (px - 13) + ' ' + (GY - 162) + ' Q' + px + ' ' + (GY - 172) + ' ' + (px + 13) + ' ' + (GY - 162) + ' Z' }, pg);
+    // street lamp
+    var lg = $('lamp'), lx = KX - 262;
+    mk('path', { class: 'ink', d: 'M' + (lx - 3) + ' ' + GY + ' L' + (lx - 2) + ' ' + (GY - 170) + ' Q' + lx + ' ' + (GY - 186) + ' ' + (lx + 22) + ' ' + (GY - 184) + ' L' + (lx + 22) + ' ' + (GY - 181) + ' Q' + (lx + 3) + ' ' + (GY - 182) + ' ' + (lx + 2) + ' ' + (GY - 168) + ' L' + (lx + 3) + ' ' + GY + ' Z' }, lg);
+    mk('path', { class: 'ink', d: 'M' + (lx + 14) + ' ' + (GY - 182) + ' h18 l-3 8 h-12 Z' }, lg);
+    mk('rect', { id: 'lampBulb', x: lx + 18, y: GY - 175, width: 10, height: 3, fill: '#ffd790' }, lg);
+    $('lampGlow').setAttribute('cx', lx + 23); $('lampGlow').setAttribute('cy', GY - 170);
+    // a small street tree on the pavement (season clock): trunk + crown blobs
+    var tg = $('tree'), tx = KX - 360, tr = '';
+    tr += '<path class="ink" d="M' + (tx - 4) + ' ' + GY + ' Q' + (tx - 3) + ' ' + (GY - 60) + ' ' + (tx - 2) + ' ' + (GY - 110) + ' L' + (tx + 2) + ' ' + (GY - 110) + ' Q' + (tx + 3) + ' ' + (GY - 60) + ' ' + (tx + 4) + ' ' + GY + ' Z M' + tx + ' ' + (GY - 90) + ' L' + (tx - 26) + ' ' + (GY - 128) + ' M' + tx + ' ' + (GY - 100) + ' L' + (tx + 24) + ' ' + (GY - 140) + ' M' + tx + ' ' + (GY - 108) + ' L' + (tx + 3) + ' ' + (GY - 150) + '" stroke="#0a171d" stroke-width="3" stroke-linecap="round"/>';
+    tg.innerHTML = tr;
+    var crown = mk('g', { id: 'crown' }, tg);
+    for (var q = 0; q < 9; q++){ var a = q / 9 * Math.PI * 2, rr = 26 + rnd(q) * 8; mk('circle', { cx: tx + Math.cos(a) * 22, cy: GY - 132 + Math.sin(a) * 18, r: rr * .62 }, crown); }
+    mk('circle', { cx: tx, cy: GY - 134, r: 26 }, crown);
+    mk('path', { id: 'treeSnow', fill: '#eef1ec', d: 'M' + (tx - 27) + ' ' + (GY - 127) + ' L' + (tx - 4) + ' ' + (GY - 93) + ' L' + (tx - 1) + ' ' + (GY - 95) + ' Z M' + (tx + 25) + ' ' + (GY - 139) + ' L' + (tx + 3) + ' ' + (GY - 103) + ' L' + (tx + 5) + ' ' + (GY - 101) + ' Z' }, tg);
+    // foreground: a paper edge at the bottom of the screen
+    for (var st = 0; st < 70; st++) mk('circle', { cx: (rnd(st + 40) * 700 - 80).toFixed(1), cy: (rnd(st + 90) * 520).toFixed(1), r: (.6 + rnd(st + 7) * 1.1).toFixed(2), fill: '#f4ecd8' }, $('stars'));
+    // the near pavement, seen running toward us (bottom of the frame): slabs in perspective, the kerb edge, the road beyond it
+    var VX = KX - 120, VY = GY - 60, Y0 = GY + 9, YB = GY + 700, fan = function(x, y){ return VX + (x - VX) * (y - VY) / (Y0 - VY); };
+    $('nearPave').setAttribute('d', 'M-1200 ' + Y0 + ' L' + KX + ' ' + Y0 + ' L' + f1(fan(KX, YB)) + ' ' + YB + ' L-1200 ' + YB + ' Z');
+    $('nearRoad').setAttribute('d', 'M' + KX + ' ' + (GY + 13) + ' L2000 ' + (GY + 13) + ' L2000 ' + YB + ' L' + f1(fan(KX, YB)) + ' ' + YB + ' Z');
+    $('nearSheen').setAttribute('d', 'M' + f1(fan(KX + 30, GY + 40)) + ' ' + (GY + 40) + ' L' + f1(fan(KX + 30, YB)) + ' ' + YB + ' M' + f1(fan(KX + 80, GY + 30)) + ' ' + (GY + 30) + ' L' + f1(fan(KX + 80, YB)) + ' ' + YB);
+    var nj = '', rows = [6, 15, 28, 46, 72, 110, 165, 245];
+    rows.forEach(function(r){ var y = Y0 + r; nj += 'M-1200 ' + y + ' L' + f1(fan(KX - 14, y)) + ' ' + y + ' '; });
+    for (var xj = KX - 14; xj > -900; xj -= 34){ nj += 'M' + f1(fan(xj, Y0)) + ' ' + Y0 + ' L' + f1(fan(xj, YB)) + ' ' + YB + ' '; }
+    $('nearJoints').setAttribute('d', nj);
+    $('nearKerb').setAttribute('d', 'M' + (KX - 14) + ' ' + Y0 + ' L' + KX + ' ' + Y0 + ' L' + f1(fan(KX, YB)) + ' ' + YB + ' L' + f1(fan(KX - 14, YB)) + ' ' + YB + ' Z');
+    $('nearSnow').setAttribute('d', 'M-1200 ' + Y0 + ' L' + (KX + 1) + ' ' + Y0 + ' L' + f1(fan(KX + 1, YB)) + ' ' + YB + ' L-1200 ' + YB + ' Z');
+    for (var dr = 0; dr < 16; dr++){ var dy = Y0 + 8 + Math.pow(rnd(dr + 300), 1.6) * 220, ds = (dy - VY) / (Y0 - VY); mk('ellipse', { cx: f1(KX - 420 + rnd(dr + 310) * 520), cy: f1(dy), rx: f1(14 * ds), ry: f1(2.2 * ds), opacity: .7 }, $('nearDrift')); }
+    $('lampPool').setAttribute('cx', KX - 239); $('lampPool').setAttribute('cy', GY + 46);
+    $('stopPool').setAttribute('cx', KX - 117); $('stopPool').setAttribute('cy', GY + 26);
+    $('sunPool').setAttribute('cx', KX + 40); $('sunPool').setAttribute('cy', GY + 60);
+    for (var pu = 0; pu < 6; pu++){ var py = Y0 + 14 + Math.pow(rnd(pu + 200), 1.3) * 170, ps = (py - VY) / (Y0 - VY); mk('ellipse', { class: 'pud', cx: f1(KX - 380 + rnd(pu + 210) * 400), cy: f1(py), rx: f1((16 + rnd(pu + 220) * 18) * ps), ry: f1((2.4 + rnd(pu) * 1.4) * ps) }, $('nearPuddles')); }
+    for (var lv = 0; lv < 34; lv++){ var ly = Y0 + 4 + Math.pow(rnd(lv + 400), 1.4) * 230, ls = (ly - VY) / (Y0 - VY) * .55;
+      mk('path', { d: 'M-5 0 Q-1 -3.2 5 0 Q-1 3.2 -5 0Z', fill: ['#c97a38', '#a9592a', '#d99a4a'][lv % 3], transform: 'translate(' + f1(KX - 430 + rnd(lv + 410) * 560) + ' ' + f1(ly) + ') rotate(' + Math.round(rnd(lv + 420) * 180) + ') scale(' + ls.toFixed(2) + ' ' + (ls * .45).toFixed(2) + ')' }, $('nearLeaves')); }
+    for (var pd = 0; pd < 3; pd++) mk('ellipse', { cx: KX + 40 + pd * 110, cy: RY + 4, rx: 26 + pd * 6, ry: 2.2, fill: '#c7d3d4' }, $('puddles'));
+  })();
+
+  // ---------------- a bus: body, windows with passengers, number box, door that opens, wheels, headlight ----------------
+  function busSVG(fx, num, col, door, rideBob, snow){
+    var L = 262, top = BUSY - 120, bot = BUSY - 16, s = '';
+    var y = function(v){ return f1(v + rideBob); };
+    s += '<path d="M' + pt(fx + 4, bot + rideBob) + ' L' + pt(fx + 2, top + 18 + rideBob) + ' Q' + pt(fx + 3, top + rideBob) + ' ' + pt(fx + 20, top + rideBob) + ' L' + pt(fx + L - 6, top + rideBob) + ' Q' + pt(fx + L, top + rideBob) + ' ' + pt(fx + L, top + 8 + rideBob) + ' L' + pt(fx + L, bot + rideBob) + ' Z" fill="' + col + '"/>';
+    s += '<rect x="' + f1(fx + 2) + '" y="' + y(bot - 16) + '" width="' + (L - 2) + '" height="6" fill="#0a171d" opacity=".28"/>';
+    // windows (warm, lit) with a few passengers (shoulders and heads, no features)
+    for (var i = 0; i < 6; i++){ var wx = fx + 62 + i * 32; s += '<rect x="' + f1(wx) + '" y="' + y(top + 16) + '" width="26" height="34" rx="3" fill="#ffd79a" opacity=".92"/>';
+      if (rnd(i + num * 3) > .45){ var hx = wx + 9 + rnd(i + 4) * 8; s += '<path d="M' + pt(hx - 8, top + 50 + rideBob) + ' Q' + pt(hx - 8, top + 38 + rideBob) + ' ' + pt(hx, top + 37 + rideBob) + ' Q' + pt(hx + 8, top + 38 + rideBob) + ' ' + pt(hx + 8, top + 50 + rideBob) + ' Z" fill="#0a171d" opacity=".85"/><circle cx="' + f1(hx) + '" cy="' + y(top + 31) + '" r="5" fill="#0a171d" opacity=".85"/>'; } }
+    // windscreen + number box
+    s += '<path d="M' + pt(fx + 5, top + 52 + rideBob) + ' L' + pt(fx + 6, top + 24 + rideBob) + ' L' + pt(fx + 18, top + 16 + rideBob) + ' L' + pt(fx + 18, top + 52 + rideBob) + ' Z" fill="#ffd79a" opacity=".75"/>';
+    s += '<rect x="' + f1(fx + 8) + '" y="' + y(top + 2) + '" width="' + (num > 9 ? 40 : 30) + '" height="13" rx="2" fill="#141414"/>';
+    s += '<text class="busn" x="' + f1(fx + 8 + (num > 9 ? 20 : 15)) + '" y="' + y(top + 14) + '" text-anchor="middle" font-size="16">' + num + '</text>';
+    // the door: two panels slide apart over a lit interior
+    var dx0 = fx + DOORX - 15, dw = 30, dt = top + 18, db = bot;
+    s += '<rect x="' + f1(dx0) + '" y="' + y(dt) + '" width="' + dw + '" height="' + f1(db - dt) + '" fill="#ffcf86"/>';
+    var o = cl(door) * 13;
+    s += '<rect x="' + f1(dx0 - o) + '" y="' + y(dt) + '" width="15" height="' + f1(db - dt) + '" fill="' + col + '" stroke="#0a171d" stroke-opacity=".5" stroke-width="1"/>';
+    s += '<rect x="' + f1(dx0 + 15 + o) + '" y="' + y(dt) + '" width="15" height="' + f1(db - dt) + '" fill="' + col + '" stroke="#0a171d" stroke-opacity=".5" stroke-width="1"/>';
+    s += '<rect x="' + f1(dx0 + 3 - o) + '" y="' + y(dt + 5) + '" width="9" height="34" fill="#ffd79a" opacity=".7"/><rect x="' + f1(dx0 + 18 + o) + '" y="' + y(dt + 5) + '" width="9" height="34" fill="#ffd79a" opacity=".7"/>';
+    // wheels
+    [fx + 44, fx + 206].forEach(function(cx){ s += '<circle cx="' + f1(cx) + '" cy="' + f1(BUSY - 14) + '" r="17" fill="#0a171d"/><circle cx="' + f1(cx) + '" cy="' + f1(BUSY - 14) + '" r="6" fill="#56636a"/>'; });
+    s += '<circle cx="' + f1(fx + 6) + '" cy="' + y(bot - 10) + '" r="4" fill="#fff4d6"/>';
+    if (snow > 0) s += '<path d="M' + pt(fx + 8, top + 1 + rideBob) + ' Q' + pt(fx + L / 2, top - 7 + rideBob) + ' ' + pt(fx + L - 3, top + 1 + rideBob) + ' Z" fill="#eef1ec" opacity="' + snow.toFixed(2) + '"/>';
+    return s;
+  }
+  // bus front position over one visit: arrive (ease out) -> dwell -> leave (ease in) to the left
+  function busX(t, tin, tstop, tout){
+    if (t < tin) return null;
+    if (t < tstop){ var k = P(t, tin, tstop); return mix(KX + 520, BUSSTOP, 1 - Math.pow(1 - k, 2.4)); }
+    if (t < tout) return BUSSTOP;
+    var u = t - tout; var x = BUSSTOP - 60 * u * u * 1.9 - 20 * u; return x < KX - 900 ? null : x;
+  }
+
+  // ---------------- the dog: one connected paper-cut silhouette (ears, snout, scruffy tufts, tail, four legs with a real gait) ----------------
+  // o: x, y (ground), H (shoulder height), dir, gait 'walk' | 'trot' | 'run' | 'stand', ph, sit 0..1, neck (rad, + nose down), head (rad), bark 0..1,
+  //    wag (s), wagA, limp 0..1, bandage, lean (rad), col. Returns joints in world px.
+  function rotp(p, c, a){ var s = Math.sin(a), co = Math.cos(a), x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * co - y * s, c[1] + x * s + y * co]; }
+  function smooth(pts){ var n = pts.length, s = 'M' + pt(pts[0][0], pts[0][1]);
+    for (var i = 0; i < n; i++){ var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      s += ' C' + pt(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6) + ' ' + pt(p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6) + ' ' + pt(p2[0], p2[1]); }
+    return s + 'Z'; }
+  function ik2(S, Tg, a, b, fwd){
+    var dx = Tg[0] - S[0], dy = Tg[1] - S[1], D = Math.hypot(dx, dy); D = Math.max(Math.abs(a - b) + 1e-4, Math.min(a + b - 1e-4, D));
+    var ang = Math.atan2(dy, dx), A = Math.acos(Math.max(-1, Math.min(1, (a * a + D * D - b * b) / (2 * a * D))));
+    var j1 = [S[0] + a * Math.cos(ang + A), S[1] + a * Math.sin(ang + A)], j2 = [S[0] + a * Math.cos(ang - A), S[1] + a * Math.sin(ang - A)];
+    var J = fwd > 0 ? (j1[0] > j2[0] ? j1 : j2) : (j1[0] < j2[0] ? j1 : j2);
+    var ex = Tg[0] - J[0], ey = Tg[1] - J[1], el = Math.hypot(ex, ey) || 1; return [J, [J[0] + ex / el * b, J[1] + ey / el * b]];
+  }
+  function footAt(x0, phi, s, lift, duty){
+    var TAU = Math.PI * 2; phi = ((phi % TAU) + TAU) % TAU; var st = TAU * duty;
+    if (phi < st) return [x0 + s - 2 * s * (phi / st), 0, 0];
+    var u = (phi - st) / (TAU - st); return [x0 - s + 2 * s * sm(u), -lift * Math.sin(u * Math.PI), Math.sin(u * Math.PI)];
+  }
+  function dog(o){
+    var H = o.H, d = o.dir || 1, sit = cl(o.sit || 0), g = o.gait || 'stand', ph = o.ph || 0, col = o.col || DOGC;
+    var moving = g !== 'stand' ? 1 - sit : 0;
+    var GA = g === 'run' ? { s: .42, lift: .3, duty: .42, bob: .05, off: [0, Math.PI * .85, Math.PI * .15, Math.PI] } :
+             g === 'trot' ? { s: .3, lift: .2, duty: .5, bob: .025, off: [0, Math.PI, Math.PI, 0] } :
+             { s: .24, lift: .14, duty: .62, bob: .012, off: [Math.PI * .5, Math.PI * 1.5, 0, Math.PI] };   // walk: NH, FH, NF?.. (offsets: NF, FF, NH, FH)
+    var bob = moving ? -GA.bob * Math.abs(Math.sin(ph)) : 0;
+    var limpDip = 0;
+    if (o.limp && moving){ var lp = footAt(0, ph + GA.off[0], 1, 1, GA.duty); limpDip = lp[2] > 0 ? 0 : -.05 * o.limp; }   // when the sore paw carries weight, the body lifts off it (head bob)
+    var bodyA = -.7 * sit + (o.lean || 0) + (g === 'run' && moving ? Math.sin(ph * 2) * .04 : 0), piv = [-.55, -.76];
+    var bt = function(p){ var q = rotp(p, piv, bodyA); return [q[0], q[1] + .46 * sit + bob + limpDip]; };
+    // body outline: a round, well-fed barrel (withers -> back -> croup -> rump -> thigh -> belly -> brisket -> chest)
+    var BODY = [[.30, -1.03], [.04, -1.01], [-.28, -1.0], [-.56, -.97], [-.74, -.84], [-.78, -.65], [-.66, -.48], [-.42, -.44], [-.14, -.43], [.12, -.44], [.32, -.47], [.50, -.57], [.61, -.75], [.62, -.93]];
+    var NB = [.46, -.94], nA = (o.neck || 0) + .32 * sit, NP = [.66, -1.24], hA = (o.head || 0) - (o.bark || 0) * .22;
+    var nk = function(p){ return bt(rotp(p, NB, nA)); }, hd = function(p){ return bt(rotp(rotp(p, NP, hA), NB, nA)); };
+    var poly = BODY.map(bt).concat([nk([.78, -1.12]), nk([.62, -1.46]), nk([.38, -1.10])]);
+    var out = [], W = function(p){ return [o.x + d * p[0] * H, o.y + p[1] * H]; };
+    var path = function(pts, fill){ out.push('<path d="' + smooth(pts.map(W)) + '" fill="' + (fill || col) + '"/>'); };
+    var poly2 = function(pts, fill){ var s = 'M' + pts.map(function(p){ var w = W(p); return pt(w[0], w[1]); }).join(' L') + 'Z'; out.push('<path d="' + s + '" fill="' + (fill || col) + '"/>'); };
+    var line = function(a, b, w, c){ var A = W(a), B = W(b); out.push('<path d="M' + pt(A[0], A[1]) + ' L' + pt(B[0], B[1]) + '" stroke="' + (c || col) + '" stroke-width="' + f1(w * H) + '" stroke-linecap="round" fill="none"/>'); };
+    var ell = function(c, rx, ry, a, fill){ var w = W(c); out.push('<ellipse cx="' + f1(w[0]) + '" cy="' + f1(w[1]) + '" rx="' + f1(rx * H) + '" ry="' + f1(ry * H) + '" transform="rotate(' + f1(d * (a || 0) * 57.3) + ' ' + pt(w[0], w[1]) + ')" fill="' + (fill || col) + '"/>'); };
+    // legs: far legs first (a hair behind, a shade darker), then the body, then the near legs. Sturdy, round paws.
+    var FS = [.36, -.70], HH = [-.55, -.76], FAR = DOGF;
+    function frontLeg(i, far, band){
+      var sh = bt([FS[0] - (far ? .05 : 0), FS[1]]), f, c = far ? FAR : col;
+      if (moving){ f = footAt(.40 - (far ? .05 : 0), ph + GA.off[i], GA.s, GA.lift * (band && o.limp ? 1.3 : 1), GA.duty); }
+      else f = [mix(.42, .24, sit) - (far ? .07 : 0), 0, 0];
+      var tg = [f[0], f[1] - (far ? .01 : 0)], k = ik2(sh, tg, .5, .27, 1);
+      line(sh, k[0], .18, c); line(k[0], k[1], .125, c); ell([k[1][0] + .04, k[1][1] - .035], .09, .055, 0, c);
+      if (band && o.bandage){   // a wrap around the LOWER LEG only (the dark paw shows below it): one rigid shape in the leg's own frame, so it is the same in every pose
+        var A0 = k[0], A1 = k[1], ux = A1[0] - A0[0], uy = A1[1] - A0[1], ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+        var nx = -uy, ny = ux, L = function(s, w){ return [A0[0] + ux * s + nx * w, A0[1] + uy * s + ny * w]; };
+        var s0 = .04, s1 = .175, hw = .078, WR = '#ece6da', LN = '#b4aa98';
+        poly2([L(s0, -hw), L(s0, hw), L(s1, hw * 1.04), L(s1, -hw * 1.04)], WR);
+        [.075, .11, .145].forEach(function(s){ var a = L(s - .012, -hw), b = L(s + .012, hw); out.push('<path d="M' + pt(o.x + d * a[0] * H, o.y + a[1] * H) + ' L' + pt(o.x + d * b[0] * H, o.y + b[1] * H) + '" stroke="' + LN + '" stroke-width="' + f1(.014 * H) + '" fill="none"/>'); });
+        poly2([L(s0 + .012, hw * .9), L(s0 + .04, hw * .9), L(s0 + .085, hw + .065), L(s0 + .058, hw + .072)], WR);   // the small loose end, at the back of the leg
+      }
+      return k;
+    }
+    function hindLeg(i, far){
+      var hp = bt([HH[0] - (far ? .05 : 0), HH[1]]), f, lift = 0, c = far ? FAR : col;
+      if (moving){ f = footAt(-.52 - (far ? .05 : 0), ph + GA.off[i], GA.s, GA.lift, GA.duty); lift = f[2]; }
+      else f = [-.5 - (far ? .06 : 0), 0, 0];
+      var paw = [mix(f[0], -.12 - (far ? .05 : 0), sit), f[1]];
+      var hockA = -.35 - .6 * lift - .9 * sit, hock = [paw[0] + Math.sin(hockA) * .27, paw[1] - Math.cos(hockA) * .27 * (1 - .75 * sit)];
+      if (sit) hock = [mix(hock[0], -.56 - (far ? .05 : 0), sit), mix(hock[1], -.07, sit)];
+      var k = ik2(hp, hock, .4, .36, 1);
+      ell([mix(hp[0], k[0][0], .45), mix(hp[1], k[0][1], .45)], .23 + .05 * sit, .16 + .03 * sit, Math.atan2(k[0][1] - hp[1], k[0][0] - hp[0]), c);
+      line(k[0], k[1], .14, c); line(k[1], paw, .11, c); ell([paw[0] + .045, paw[1] - .035], .09, .055, 0, c);
+    }
+    hindLeg(3, true); frontLeg(1, true, false);
+    // tail: a soft plume, up and curled when happy (wags), along the ground when sitting
+    var tb = bt([-.68, -.92]), wag = Math.sin((o.wag || 0) * (o.wagF || 9)) * (o.wagA == null ? .25 : o.wagA);
+    var ta = mix(-2.0 + (g === 'run' ? .5 : 0), -3.0, sit) + wag, cu = .4 - .5 * sit;
+    var t1 = [tb[0] + Math.cos(ta) * .2, tb[1] + Math.sin(ta) * .2], t2 = [t1[0] + Math.cos(ta + cu) * .18, t1[1] + Math.sin(ta + cu) * .18], t3 = [t2[0] + Math.cos(ta + cu * 2) * .13, t2[1] + Math.sin(ta + cu * 2) * .13];
+    line(tb, t1, .15); line(t1, t2, .14); line(t2, t3, .11);
+    ell([mix(t2[0], t3[0], .6), mix(t2[1], t3[1], .6)], .12, .07, Math.atan2(t3[1] - t2[1], t3[0] - t2[0]));
+    // body + neck
+    path(poly);
+    // a pale chest blaze, then a few gentle rounded tufts (soft bumps, no spikes)
+    path([[.50, -.62], [.60, -.78], [.64, -.98], [.56, -1.06], [.46, -.86], [.40, -.62]].map(bt), DOGL);
+    [[.10, -.995, .085, .035], [-.34, -.985, .09, .035], [-.62, -.90, .07, .03]].forEach(function(q){ ell(bt([q[0], q[1]]), q[2], q[3], 0); });
+    // head: a round skull, a short soft muzzle (pale) with a dark nose, a jaw that opens on the bark, a floppy ear
+    var skull = [[.50, -1.32], [.53, -1.50], [.66, -1.58], [.81, -1.54], [.89, -1.42], [.86, -1.26], [.68, -1.17]].map(hd);
+    path(skull);
+    path([[.80, -1.46], [.92, -1.43], [.99, -1.37], [.98, -1.29], [.88, -1.25], [.78, -1.29]].map(hd), DOGL);
+    var jaw = function(p){ return hd(rotp(p, [.82, -1.26], (o.bark || 0) * .5)); };
+    path([[.80, -1.29], [.95, -1.29], [.93, -1.22], [.81, -1.20]].map(jaw), DOGL);
+    var nz = hd([.98, -1.385]); out.push('<ellipse cx="' + f1(o.x + d * nz[0] * H) + '" cy="' + f1(o.y + nz[1] * H) + '" rx="' + f1(.055 * H) + '" ry="' + f1(.04 * H) + '" fill="#0d0907"/>');
+    ell(hd([.79, -1.42]), .035, .035, 0, '#0d0907');
+    ell(hd([.64, -1.58]), .07, .04, -.3);   // a soft tuft on top of the head
+    var earK = o.earUp || 0, EP = [.62, -1.52], er = function(p){ return hd(rotp(p, EP, -.55 * earK)); };
+    path([[.56, -1.50], [.68, -1.56], [.73, -1.46], [.69, -1.30], [.60, -1.24], [.54, -1.33]].map(er), DOGE);
+    hindLeg(2, false); var NF = frontLeg(0, false, true);
+    // joints for the scene
+    var J = { withers: W(bt([.20, -1.0])), mouth: W(hd([.96, -1.30])), head: W(hd([.72, -1.40])), paw: W(NF[1]), rump: W(bt([-.6, -.9])) };
+    return { svg: out.join(''), J: J };
+  }
+
+  // the same dog seen from the front, trotting toward us (the opening only). o: x, y, H, ph, wag, sq (0..1 squash as he turns side-on), op
+  function dogFront(o){
+    var H = o.H, out = [], sq = 1 - .55 * (o.sq || 0), bob = -Math.abs(Math.sin(o.ph)) * .085;
+    var W = function(x, y){ return [o.x + x * H * sq, o.y + (y + (y < -.3 ? bob : 0)) * H]; };
+    var ell = function(x, y, rx, ry, c, a){ var w = W(x, y); out.push('<ellipse cx="' + f1(w[0]) + '" cy="' + f1(w[1]) + '" rx="' + f1(rx * H * sq) + '" ry="' + f1(ry * H) + '"' + (a ? ' transform="rotate(' + f1(a) + ' ' + pt(w[0], w[1]) + ')"' : '') + ' fill="' + c + '"/>'); };
+    var path = function(pts, c){ out.push('<path d="' + smooth(pts.map(function(p){ return W(p[0], p[1]); })) + '" fill="' + c + '"/>'); };
+    var leg = function(x, lift, c, w, top){ var a = W(x, top), b = W(x, -lift); out.push('<path d="M' + pt(a[0], a[1]) + ' L' + pt(b[0], b[1] - w * H * .4) + '" stroke="' + c + '" stroke-width="' + f1(w * H * sq) + '" stroke-linecap="round"/>'); ell(x, -lift - .04, .09, .055, c); };
+    out.push('<ellipse cx="' + f1(o.x) + '" cy="' + f1(o.y + 1) + '" rx="' + f1(.42 * H) + '" ry="' + f1(.07 * H) + '" fill="#0a0f12" opacity=".35"/>');
+    // tail plume over the back, wagging side to side
+    var wg = Math.sin((o.wag || 0) * 15) * .32;
+    path([[-.04, -.95], [wg * .6 - .06, -1.18], [wg - .07, -1.38], [wg + .07, -1.36], [wg * .6 + .07, -1.16], [.05, -.95]], DOGF);
+    // hind legs (further back, a step shorter), the round body, a pale chest, front legs in a trot
+    var l1 = Math.max(0, Math.sin(o.ph)) * .24, l2 = Math.max(0, -Math.sin(o.ph)) * .24;
+    leg(-.24, .04 + l1 * .7, DOGF, .15, -.6); leg(.24, .04 + l2 * .7, DOGF, .15, -.6);
+    ell(0, -.74, .4, .34, DOGC);
+    ell(-.31, -.98, .08, .045, DOGC, -20); ell(.31, -.98, .08, .045, DOGC, 20);
+    path([[0, -.48], [-.15, -.6], [-.17, -.85], [0, -.98], [.17, -.85], [.15, -.6]], DOGL);
+    leg(-.15, l2, DOGC, .17, -.62); leg(.15, l1, DOGC, .17, -.62);
+    // head: round, floppy ears hanging at the sides (they swing with the trot), a pale muzzle, dark nose, two small eyes
+    var es = Math.sin(o.ph) * 11;
+    ell(0, -1.24, .3, .28, DOGC);
+    ell(0, -1.5, .09, .045, DOGC);
+    path([[-.2, -1.44], [-.34, -1.38], [-.42, -1.2], [-.38, -1.04], [-.3, -1.02], [-.24, -1.2]].map(function(p){ return [p[0] + es * .004 * (p[1] + 1.44), p[1]]; }), DOGE);
+    path([[.2, -1.44], [.34, -1.38], [.42, -1.2], [.38, -1.04], [.3, -1.02], [.24, -1.2]].map(function(p){ return [p[0] + es * .004 * (p[1] + 1.44), p[1]]; }), DOGE);
+    ell(0, -1.11, .17, .12, DOGL);
+    ell(0, -1.16, .065, .045, '#0d0907');
+    ell(-.1, -1.29, .035, .035, '#0d0907'); ell(.1, -1.29, .035, .035, '#0d0907');
+    var roll = Math.sin(o.ph) * 4;   // a trot rolls the body side to side
+    return '<g opacity="' + (o.op == null ? 1 : o.op).toFixed(3) + '" transform="rotate(' + f1(roll) + ' ' + pt(o.x, o.y) + ')">' + out.join('') + '</g>';
+  }
+
+  // ---------------- particles (screen space): rain, leaves, snow ----------------
+  var PN = 70, PE = [];
+  (function(){ for (var i = 0; i < PN; i++) PE.push(mk('path', {}, $('parts'))); })();
+  var leafD = 'M-5 0 Q-1 -3.2 5 0 Q-1 3.2 -5 0Z', dotD = function(r){ return 'M' + (-r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; };
+  function particles(t, L){
+    for (var i = 0; i < PN; i++){
+      var e = PE[i], kind = i % 3, a = 0, d = '', c = '#fff', x, y, rot = 0, sc = 1, ph = rnd(i + 21) * 1000;
+      if (kind === 0){ // snow
+        var sp = 30 + rnd(i + 3) * 40; y = ((t * sp + ph) % 1060) - 60; x = rnd(i + 11) * 600 - 30 + Math.sin(t * (.6 + rnd(i) * .8) + i) * 22 - t * 6; x = ((x % 600) + 600) % 600 - 30;
+        a = L.snow * .9; c = '#f3efe6'; d = dotD((1.5 + rnd(i + 5) * 2.2).toFixed(1));
+      } else if (kind === 1){ // rain streaks
+        var sp2 = 900 + rnd(i + 3) * 300; y = ((t * sp2 + ph) % 1100) - 80; x = ((rnd(i + 13) * 600 - y * .12) % 600 + 600) % 600 - 30;
+        a = L.rain * .5; c = '#cfdde2'; d = 'M0 -14 L-1.6 14 L-.4 14 L1.2 -14Z';
+      } else { // leaves
+        var ty = 160 + rnd(i + 30) * 260; y = ty + ((t * (40 + rnd(i) * 30) + ph) % 560); x = 20 + rnd(i + 13) * 500 + Math.sin(t * 1.3 + i) * 30 - (t * 12 % 80);
+        a = L.leaves * .95; c = ['#d9853f', '#b9642c', '#e3a04f'][i % 3]; d = leafD; sc = .9 + rnd(i + 8) * .5; rot = (t * (60 + rnd(i) * 80) + i * 40) % 360;
+      }
+      if (y > 905 || y < -20) a = 0;
+      if (a < .01){ if (e.__a !== 0){ e.setAttribute('opacity', 0); e.__a = 0; } continue; }
+      e.__a = a; e.setAttribute('d', d); e.setAttribute('fill', c); e.setAttribute('opacity', a.toFixed(3));
+      e.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + rot.toFixed(0) + ') scale(' + sc.toFixed(2) + ')');
+    }
+  }
+
+  // ---------------- the story ----------------
+  // the man: o for FG.figure. Walk phase from distance so the feet do not slide.
+  var WPH = function(dist){ return dist * Math.PI / (.19 * MANH); };
+  function walkMan(t, a, b, x0, x1){ var k = P(t, a, b), e = sm(k), x = mix(x0, x1, e); return { x: x, walking: k > 0 && k < 1, ph: WPH(Math.abs(x - x0)) }; }
+  var DPH = function(dist, gait){ var G = gait === 'run' ? [.42, .42] : gait === 'trot' ? [.3, .5] : [.24, .62]; return Math.PI * G[1] * (dist / DOGH) / G[0]; };
+  function walkDog(t, a, b, x0, x1, gait, ease){ var k = P(t, a, b), e = ease ? sm(k) : k, x = mix(x0, x1, e); return { x: x, gait: k > 0 && k < 1 ? gait : 'stand', ph: DPH(Math.abs(x - x0), gait) }; }
+
+  // the opening sprint: flat out along the pavement, braking hard in the last few strides (legs cycle a little faster than the ground: urgency)
+  var RUNX0 = KX - 300;
+  function runX(t){ var k = P(t, T.run0, T.run1); return mix(RUNX0, SITX, k < .78 ? k / .78 * .9 : .9 + .1 * Math.sin((k - .78) / .22 * Math.PI / 2)); }
+  function runDog(t){ var x = runX(t), k = P(t, T.run0, T.run1); return { x: x, gait: k < 1 ? (k < .85 ? 'run' : 'trot') : 'stand', ph: DPH(x - RUNX0, 'run') * 1.45 }; }
+  // a "day" at the stop, shared by days 1-4: hold out the sandwich, bus, hand to the back, to the kerb, bark, board.
+  // D: { t0, give: [t0, t1] | null, bus: [in, stop, out], back, edge, bark, board, startAtEdge }
+  function boardBeat(t, D, M, G){
+    // hand on the dog's back, both go to the kerb, bark, step down, into the door
+    if (t > D.back){ G.sit = 1 - sm(P(t, D.back - .3, D.back + .2)); }
+    var ek = sm(P(t, D.edge, D.edge + .6));
+    if (D.edge != null && t > D.edge){ M.x = mix(M.x, EDGEX, ek); G.x = mix(G.x, DOGEDGE, ek); if (ek > 0 && ek < 1){ M.pose = 'walk'; M.ph = WPH(M.x - STOPX); G.gait = 'walk'; G.ph = DPH(G.x - SITX, 'walk'); } }
+    var hk = sm(P(t, D.back, D.back + .45)) * (1 - sm(P(t, D.board + .1, D.board + .45)));
+    if (hk > 0) M.reachF = { x: G.x - 2, y: GY - DOGH * (1 - .3 * G.sit) - 3, k: hk, dogBack: true };
+    if (t > D.bark - .3) G.earUp = sm(P(t, D.bark - .3, D.bark));
+    G.bark = win(t, D.bark, D.bark + .12, .08);
+    if (t > D.bark - .15 && t < D.bark + .3) G.head = -.15;
+    if (t > D.board){
+      var bk = P(t, D.board, D.board + 1.05), sx = M.x;
+      var x = mix(sx, BUSSTOP + DOORX, sm(bk)); M.x = x; M.pose = bk < 1 ? 'walk' : 'stand'; M.ph = WPH(x - sx);
+      M.y = x < KX ? GY : mix(RY, BUSY - 16, sm(P(x, KX + 22, BUSSTOP + DOORX)));
+      if (x < KX + 2 && x > KX - 8) M.y = mix(GY, RY, P(x, KX - 8, KX + 2));
+      M.op = 1 - sm(P(t, D.board + .75, D.board + 1.15)); M.scale = mix(1, .93, sm(P(x, KX + 22, BUSSTOP + DOORX)));
+      G.sit = sm(P(t, D.board + .5, D.board + .9)); G.head = -.1 - .15 * sm(P(t, D.board + .3, D.board + 1.0)); G.dir = 1;
+    }
+  }
+  function giveBeat(t, a, b, M, spot, G, eatAt){
+    // hand to the coat, a sandwich, halved; one half held out low at "spot"
+    var up = sm(P(t, a, a + .4)), out = sm(P(t, a + .6, a + 1.0)) * (1 - sm(P(t, b, b + .4)));
+    var bread = { show: 0, x: 0, y: 0, half: 0 };
+    if (t > a && t < b + .4){
+      M.reachF = { x: M.x + 18, y: GY - MANH * .62, k: up * (1 - out) };
+      var fs = feedSpot(); if (out > 0) M.reachF = { x: mix(M.x + 18, fs.x + 4, out), y: mix(GY - MANH * .62, fs.y + 7, out), k: Math.max(up, out) };
+      M.reachB = { x: M.x + 8, y: GY - MANH * .58, k: up * (1 - sm(P(t, b - .2, b + .3))) };
+      M.bend = (M.bend || 0) + .18 * out;
+      bread.show = t < (eatAt || 1e9) ? up : 0; bread.half = sm(P(t, a + .45, a + .65));
+    }
+    return bread;
+  }
+
+  var FEED = null, FRONT = null;
+  function feedSpot(){ if (!FEED){ var r = dog({ x: SITX, y: GY, H: DOGH, dir: 1, sit: 1, neck: .3 }); FEED = { x: r.J.mouth[0], y: r.J.mouth[1] }; } return FEED; }
+  function story(t){
+    FRONT = null; var M = null, G = null, bus1 = null, bus2 = null, bread = null, cane = null;
+    var manBase = function(x){ return { x: x, y: GY, h: MANH, pose: 'stand', dir: 1, coat: 1, grey: .95, age: .45, bend: .04, headDrop: .1, op: 1, folded: 1 }; };
+    var dogBase = function(x){ return { x: x, y: GY, H: DOGH, dir: 1, gait: 'stand', sit: 1, wag: t, wagA: .12, op: 1 }; };
+    var D;
+    if (t < T.d2){ // ---- day 1, summer dawn ----
+      // the opening: the dog sprints along the pavement as the 7 pulls in; the man is already stepping toward the kerb; the dog gets there first
+      var rr = runDog(t); G = dogBase(rr.x); G.gait = rr.gait; G.ph = rr.ph; G.sit = sm(P(t, T.run1 + .15, T.run1 + .55)); G.earUp = .7 * (1 - P(t, T.run1, T.run1 + .6));
+      G.wagA = .35; G.wagF = 14; if (t < T.run1) { G.head = .05; G.lean = .06 * (1 - P(t, T.run1 - .3, T.run1)); } else if (t < T.run1 + .4) G.lean = -.1 * win(t, T.run1, T.run1 + .3, .1);
+      var st = sm(P(t, T.step0, T.step1)); M = manBase(STOPX + 12 * st); if (st > 0 && st < 1){ M.pose = 'walk'; M.ph = WPH(12 * st); }
+      M.look = .25 * (1 - sm(P(t, T.run1 - .1, T.run1 + .4)));
+      if (t > T.run1 - .1) { M.headDrop = mix(.1, .3, sm(P(t, T.run1 - .1, T.run1 + .4))); G.head = -.3 * sm(P(t, T.run1 + .2, T.run1 + .6)); }
+      bread = giveBeat(t, T.sand0, T.give1, M, SITX + 8, G, T.eat);
+      var ek = win(t, T.give0 + .2, T.give1 + .1, .25); G.neck = (G.neck || 0) + .3 * ek; G.head = mix(G.head || 0, .05, ek);
+      D = { back: T.back1, edge: T.edge0, bark: T.bark1, board: T.board1 }; boardBeat(t, D, M, G);
+      bus1 = { x: busX(t, T.bus1in, T.bus1stop, T.bus1out), num: 7, door: win(t, T.bus1stop + .1, T.bus1out - .25, .3) };
+    } else if (t < T.d3){ // ---- day 2, rain: a number 12 stops; nobody moves; then the 7 ----
+      M = manBase(STOPX); G = dogBase(SITX); M.bend = .1; M.headDrop = .18;
+      bread = giveBeat(t, T.d2 - 1, T.give2 + .9, M, SITX + 8, G, T.give2 + .5);
+      var ek2 = win(t, T.d2, T.give2 + .5, .3); G.neck = .3 * ek2;
+      bus2 = { x: busX(t, T.bus12in, T.bus12stop, T.bus12out), num: 12, door: win(t, T.bus12stop + .15, T.bus12out - .25, .3), col: '#5d7a70' };
+      if (t > T.bus12stop - .6 && t < T.bus12out + .5){ G.head = -.2 * win(t, T.bus12stop - .3, T.bus12out, .4); G.wagA = 0; }
+      D = { back: T.back2, edge: T.edge2, bark: T.bark2, board: T.board2 }; boardBeat(t, D, M, G);
+      bus1 = { x: busX(t, T.bus2in, T.bus2stop, T.bus2out), num: 7, door: win(t, T.bus2stop + .15, T.bus2out - .25, .3) };
+    } else if (t < T.coda){ // ---- day 5: snow, no dog ----
+      var w5 = walkMan(t, T.walk5, T.at5, KX - 180, STOPX); M = manBase(w5.x); if (w5.walking){ M.pose = 'walk'; M.ph = w5.ph; }
+      M.headDrop = .1 + .2 * sm(P(t, T.at5, T.at5 + .6));
+      bread = giveBeat(t, T.hold5 - .9, T.hold5b, M, SITX + 8, null, 1e9);
+      if (t > T.hold5b) bread = null;
+      // the dog is missing: his head turns down to the empty spot beside him; the half is held out to nobody (two small offers),
+      // then his other hand goes down to where the dog's back always is, and pats the air. Nothing there.
+      var look5 = sm(P(t, T.at5 - .3, T.at5 + .4)) * (1 - sm(P(t, T.bus5in + .3, T.bus5in + .9)));
+      M.headDrop = mix(M.headDrop, .42, look5); M.bend = (M.bend || 0) + .07 * look5;
+      if (M.reachF && t > T.hold5 && t < T.hold5b){ var nud = Math.pow(Math.max(0, Math.sin((t - T.hold5 - .25) * Math.PI / .55)), 2) * (t < T.hold5 + 1.4 ? 1 : 0); M.reachF.x += 4 * nud; M.reachF.y -= 1.5 * nud; }
+      var pat = win(t, T.hold5 + 1.0, T.hold5b + .1, .35);
+      if (pat > 0){ var pz = Math.max(0, Math.sin((t - T.hold5 - 1.0) * Math.PI / .32)) * cl((t - T.hold5 - 1.2) * 4); M.reachB = { x: SITX - 4, y: GY - DOGH * .82 - 4 - 5 * pz, k: pat }; M.bend += .06 * pat; }
+      bus1 = { x: busX(t, T.bus5in, T.bus5stop, T.bus5out), num: 7, door: win(t, T.bus5stop + .15, T.bus5out - .25, .3) };
+      // he lifts his head to the sound, turns back to look for the dog, turns again, half a step, stops
+      if (t > T.bus5in + .3){ M.look = .35 * sm(P(t, T.bus5in + .3, T.bus5in + .9)); M.headDrop = mix(M.headDrop, 0, sm(P(t, T.bus5in + .3, T.bus5in + .9))); }
+      if (t > T.turn0 && t < T.turn1) M.dir = -1;
+      if (t > T.step5){ var hs = sm(P(t, T.step5, T.step5 + .5)), hb = sm(P(t, T.bus5out + .3, T.bus5out + .9)); M.x = STOPX + 10 * hs; if (hs > 0 && hs < 1){ M.pose = 'walk'; M.ph = WPH(10 * hs); } M.look = .35 * (1 - hb); M.headDrop = .3 * hb; }
+      // the stick: from under the arm, segment by segment, a white cane; then it taps the kerb and finds the drop
+      if (t > T.unfold0){
+        var take = sm(P(t, T.unfold0, T.unfold0 + .5)); M.folded = 1 - take;
+        M.reachF = { x: M.x + 22, y: GY - MANH * .46, k: take }; M.reachB = { x: M.x + 14, y: GY - MANH * .5, k: take * (1 - sm(P(t, T.unfold1 - .3, T.unfold1))) };
+        cane = { k: P(t, T.unfold0 + .6, T.unfold1), tipX: M.x + 46, tipY: GY };
+        M.headDrop = .32;
+      }
+      if (t > T.tap0){
+        var sh5 = sm(P(t, T.tap0, T.tap0 + .6)); M.x = mix(STOPX + 10, KX - 40, sh5); if (sh5 > 0 && sh5 < 1){ M.pose = 'walk'; M.ph = WPH(M.x - STOPX - 10) * .6; }
+        var u = Math.max(0, t - T.tap0 - .6), sweep = Math.sin(u * Math.PI / .55), tapUp = Math.abs(Math.sin(u * Math.PI / .55)) * 6;
+        var tx = M.x + 36 + 12 * sweep * cl(u * 3) * (1 - sm(P(t, T.tap1 + .8, T.tap1 + 1.4)));
+        cane.tipX = tx; cane.tipY = (tx > KX + 1 ? RY : GY) - tapUp * cl(u * 3) * (1 - P(t, T.tap1 - .2, T.tap1 + .3));
+        M.bend = .1 + .05 * Math.max(0, sweep); M.reachF.x = M.x + 22 + 4 * sweep;
+        if (t > T.tap1 - .6) { var stepBack = sm(P(t, T.tap1 - .6, T.tap1)); M.x -= 6 * stepBack; }
+      }
+      // the dog runs in through the snow, limping, a bandage on one paw; presses against his leg
+      if (t > T.dogRun0){
+        var rx = walkDog(t, T.dogRun0, T.dogRun1, KX - 250, M.x + 20, 'trot', false);
+        G = dogBase(rx.x); G.gait = rx.gait === 'stand' ? 'stand' : 'trot'; G.ph = rx.ph; G.sit = 0; G.limp = 1; G.bandage = 1; G.wagA = .4; G.earUp = .6;
+        if (t > T.dogRun1 - .5){ var sl = sm(P(t, T.dogRun1 - .5, T.dogRun1)); G.gait = sl < 1 ? 'walk' : 'stand'; }
+        if (t < T.dogRun1) G.head = .12;   // head low, hurrying on three good legs
+        if (t > T.press){ G.lean = -.08 * win(t, T.press, T.bus6stop, .4); G.x = M.x + 20 - 4 * win(t, T.press, T.bus6stop, .4); G.wagA = .5; G.head = -.25; }
+        if (t > T.handBack){ var hb6 = sm(P(t, T.handBack, T.handBack + .6)) * (1 - sm(P(t, T.board6 + .1, T.board6 + .45)));
+          M.reachB = { x: G.x - 4, y: GY - DOGH - 3, k: hb6 }; M.headDrop = mix(.32, 0, hb6); M.look = .15 * hb6; M.bend = mix(M.bend, .06, hb6); }
+        G.bark = win(t, T.bark6, T.bark6 + .12, .08); if (t > T.bark6 - .15 && t < T.bark6 + .3) G.head = -.15;
+        if (t > T.edge6){ var e6 = sm(P(t, T.edge6, T.edge6 + .6)), mx0 = M.x; M.x = mix(mx0, EDGEX, e6); G.x = mix(G.x, DOGEDGE + 4, e6); if (e6 > 0 && e6 < 1){ M.pose = 'walk'; M.ph = WPH(M.x - mx0); G.gait = 'walk'; G.ph = DPH(G.x - mx0, 'walk'); } G.limp = 1; }
+        if (t > T.board6){ var b6 = P(t, T.board6, T.board6 + 1.05), x6 = mix(EDGEX, BUSSTOP + DOORX, sm(b6)); M.x = x6; M.pose = b6 < 1 ? 'walk' : 'stand'; M.ph = WPH(x6 - EDGEX);
+          M.y = x6 < KX ? GY : mix(RY, BUSY - 16, sm(P(x6, KX + 22, BUSSTOP + DOORX))); if (x6 < KX + 2 && x6 > KX - 8) M.y = mix(GY, RY, P(x6, KX - 8, KX + 2));
+          M.op = 1 - sm(P(t, T.board6 + .75, T.board6 + 1.15)); M.scale = mix(1, .93, sm(P(x6, KX + 22, BUSSTOP + DOORX)));
+          // the dog steps down with him, then back up onto the kerb
+          G.x = Math.min(x6 + 18, KX + 22) ; G.y = G.x > KX ? RY : GY; G.gait = b6 < .6 ? 'walk' : 'stand'; G.ph = DPH(G.x, 'walk');
+          if (t > T.board6 + 1.1){ var gb = P(t, T.board6 + 1.1, T.board6 + 1.8); G.dir = -1; G.x = mix(KX + 22, KX - 12, sm(gb)); G.y = G.x > KX ? RY : GY; G.gait = gb < 1 ? 'walk' : 'stand'; G.ph = DPH(KX + 22 - G.x, 'walk'); }
+          if (t > T.board6 + 1.9){ G.dir = 1; G.sit = sm(P(t, T.board6 + 1.9, T.board6 + 2.3)); G.head = -.2; }
+          if (cane) cane.tipX = M.x + 36, cane.tipY = M.y; }
+        if (cane && t > T.edge6 && t < T.board6) { cane.tipX = M.x + 36; cane.tipY = GY; }
+      }
+      bus2 = { x: busX(t, T.bus6in, T.bus6stop, T.bus6out), num: 7, door: win(t, T.bus6stop + .15, T.bus6out - .25, .3), col: '#a8513a' };
+    } else { // ---- coda: warm morning, the two at the stop; his hand on the dog's back; the cane open, tip on the ground ----
+      M = manBase(STOPX + 4); M.folded = 0; M.headDrop = 0; M.look = .12; M.bend = .07;
+      G = dogBase(SITX + 4); G.sit = 1; G.bandage = 0; G.wagA = .18; G.head = -.15; G.earUp = .3;
+      M.reachB = { x: G.x - 6, y: GY - DOGH * .82 - 2, k: 1 };
+      M.reachF = { x: M.x + 20, y: GY - MANH * .46, k: 1 };
+      cane = { k: 1, tipX: M.x + 50, tipY: GY };
+    }
+    return { M: M, G: G, bus1: bus1, bus2: bus2, bread: bread, cane: cane };
+  }
+
+  // ---------------- camera: keys [t, zoom, world x at the centre, where the pavement line sits on screen] ----------------
+  // hard cuts = two keys 0.01 s apart. Opening + limp-in: the centre follows the dog (see cam()).
+  var CAMG = [[0, 2.1, KX - 230, 650], [1.9, 2.15, KX - 40, 652], [2.5, 2.35, KX - 40, 656], [4.0, 2.3, KX - 38, 652], [4.7, 1.95, KX + 8, 628], [T.d2 - .01, 1.95, KX - 2, 628],
+    [T.d2, 2.05, KX - 34, 634], [8.0, 2.5, KX - 46, 658], [8.8, 2.45, KX - 42, 655], [9.8, 1.9, KX + 4, 626], [12.2, 1.9, KX + 4, 626], [T.d5 - .01, 1.95, KX + 6, 628],
+    [T.d5, 1.6, KX - 100, 610], [16.4, 1.8, KX - 52, 620], [17.8, 2.3, KX - 42, 646], [19.2, 2.25, KX - 40, 644], [20.6, 1.85, KX + 8, 624], [22.8, 1.9, KX + 0, 626],
+    [24.2, 2.0, KX - 40, 632], [25.8, 2.7, KX - 26, 668], [26.9, 2.6, KX - 16, 664], [T.dogRun0 - .01, 2.5, KX - 20, 662],
+    [T.dogRun0, 2.3, KX - 200, 652], [T.dogRun1 - .6, 2.3, KX - 60, 652], [T.press + .6, 2.25, KX - 40, 646], [32.2, 1.9, KX + 8, 626], [T.coda - .01, 1.95, KX + 4, 628],
+    [T.coda, 2.15, KX - 34, 600], [DUR, 1.9, KX - 34, 588]];
+  var CAM = CAMG.map(function(k){ var z = k[1] * 1.32, gs = Math.min(745, k[3] + 70); return [k[0], z, k[2], GY - (gs - 480) / z]; });
+  function cam(t){ var i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; var a = CAM[i], b = CAM[i + 1];
+    var k = io(P(t, a[0], b[0])), r = [mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)];
+    // follow shots: the dog stays left of centre with room to run into; the frame catches up with the stop as he arrives
+    if (t < T.run1 + .6){ var f = Math.min(runX(t) + 45, KX - 40); r[1] = mix(f, r[1], sm(P(t, T.run1, T.run1 + .6))); }
+    if (t >= T.dogRun0 && t < T.dogRun1 + .4){ var dx = mix(KX - 250, KX - 26, P(t, T.dogRun0, T.dogRun1)), f2 = Math.min(dx + 55, KX - 40); r[1] = mix(f2, r[1], sm(P(t, T.dogRun1 - .2, T.dogRun1 + .4))); }
+    return r; }
+  function place(id, c, depth){
+    var z = 1 + (c[0] - 1) * depth, ex = 270 + (c[1] - 270) * depth, ey = 620 + (c[2] - 620) * depth;
+    $(id).setAttribute('transform', 'translate(270 480) scale(' + z.toFixed(4) + ') translate(' + (-ex).toFixed(2) + ' ' + (-ey).toFixed(2) + ')');
+  }
+
+  function drawMan(M){
+    if (!M || M.op <= .001){ $('manG').style.display = 'none'; return null; }
+    $('manG').style.display = ''; $('manG').style.opacity = M.op;
+    var sc = M.scale || 1;
+    var f = FG.figure({ x: M.x, y: M.y, h: MANH * sc, dir: M.dir, pose: M.pose, ph: M.ph, bend: M.bend, age: M.age, look: M.look, headDrop: M.headDrop, coat: 1, grey: M.grey,
+      reachF: M.reachF, reachB: M.reachB, armB: M.folded > .5 && !M.reachB ? .12 : null,
+      scarf: { k: 1, wind: .2, walk: M.pose === 'walk', t: TT, color: SCARF, shade: SCARF_D } });
+    var extra = '';
+    // the folded stick, tucked under the arm: a short dark bundle (it reads as a stick, not yet as a cane)
+    if (M.folded > .01){ var J = f.J, d = J.d, a = { x: J.shoulder.x - d * 9, y: J.shoulder.y + 14 }, b = { x: J.shoulder.x + d * 15, y: J.shoulder.y + 26 };
+      // the folded WHITE cane: a small bundle of short white sections, held against the coat (planted from the first walk-in, easy to miss)
+      a = { x: J.shoulder.x - d * 2, y: J.shoulder.y + 18 }; b = { x: J.shoulder.x + d * 8, y: J.shoulder.y + 24 };
+      var ux = b.x - a.x, uy = b.y - a.y, ul = Math.hypot(ux, uy), nx = -uy / ul, ny = ux / ul, op = M.folded.toFixed(3);
+      extra += '<g opacity="' + op + '">';
+      [-1.5, 0, 1.5].forEach(function(o){ extra += '<path d="M' + pt(a.x + nx * o, a.y + ny * o) + ' L' + pt(b.x + nx * o, b.y + ny * o) + '" stroke="#efece4" stroke-width="1.25" stroke-linecap="round"/>'; });
+      extra += '<path d="M' + pt(b.x - ux * .12 + nx * 1.9, b.y - uy * .12 + ny * 1.9) + ' L' + pt(b.x - ux * .12 - nx * 1.9, b.y - uy * .12 - ny * 1.9) + '" stroke="#1a1a1a" stroke-width="1.6"/></g>'; }
+    // both arms as one continuous sleeve each, shoulder -> elbow -> mitten, over the coat with a thin paper edge so neither reads as a stub
+    var J2 = f.J, hh = MANH * sc, au = .175 * hh, af = .165 * hh, sw = .05 * hh;
+    var sleeve = function(H, edge, edgeOp){ var S = J2.shoulder, d = J2.d, sx = 0, hx = (H.x - S.x) * d, hy = H.y - S.y;
+      var D = Math.hypot(hx, hy), Dc = Math.max(Math.abs(au - af) + .01, Math.min(au + af - .01, D)), phi = Math.atan2(hx, hy);
+      var al = Math.acos(Math.max(-1, Math.min(1, (au * au + Dc * Dc - af * af) / (2 * au * Dc)))), u = phi - al;
+      var E = { x: S.x + d * Math.sin(u) * au, y: S.y + Math.cos(u) * au };
+      var dd = 'M' + pt(S.x, S.y) + ' L' + pt(E.x, E.y) + ' L' + pt(H.x, H.y);
+      return '<path d="' + dd + '" fill="none" stroke="' + edge + '" stroke-opacity="' + edgeOp + '" stroke-width="' + f1(sw + 2.2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + f1(H.x) + '" cy="' + f1(H.y) + '" r="' + f1(sw * .6 + 1.1) + '" fill="' + edge + '" fill-opacity="' + edgeOp + '"/>' +
+        '<path d="' + dd + '" fill="none" stroke="' + INK + '" stroke-width="' + f1(sw) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + f1(H.x) + '" cy="' + f1(H.y) + '" r="' + f1(sw * .6) + '" fill="' + INK + '"/>'; };
+    var arms = sleeve(J2.handB, '#3a4c55', .55) + sleeve(J2.handF, '#4a5d66', .75);
+    $('manG').innerHTML = f.svg + arms + extra;
+    return f.J;
+  }
+  function drawCane(C, J){
+    if (!C || !J){ $('caneG').innerHTML = ''; $('caneGlow').setAttribute('opacity', 0); return; }
+    var hx = J.handF.x, hy = J.handF.y + 1, tx = C.tipX, ty = C.tipY, n = 4, s = '';
+    var dx = tx - hx, dy = ty - hy;
+    // grip (dark) then four white segments that snap out one by one; the last carries the red band
+    s += '<path d="M' + pt(hx - dx * .02, hy - dy * .02) + ' L' + pt(hx + dx * .14, hy + dy * .14) + '" stroke="#1a1a1a" stroke-width="4.6" stroke-linecap="round"/>';
+    for (var i = 0; i < n; i++){
+      var k = cl((C.k - i / n) * n * 1.25), e = 1 - Math.pow(1 - k, 3); if (k <= 0) break;
+      var a0 = .14 + (.86 / n) * i, a1 = a0 + (.86 / n) * e;
+      var A = [hx + dx * a0, hy + dy * a0], B = [hx + dx * a1, hy + dy * a1];
+      if (i === n - 1){ var mid = a0 + (a1 - a0) * .55, Mm = [hx + dx * mid, hy + dy * mid];
+        s += '<path d="M' + pt(A[0], A[1]) + ' L' + pt(Mm[0], Mm[1]) + '" stroke="#fbfaf6" stroke-width="3.6" stroke-linecap="butt"/>';
+        s += '<path d="M' + pt(Mm[0], Mm[1]) + ' L' + pt(B[0], B[1]) + '" stroke="#d2312a" stroke-width="3.8" stroke-linecap="round"/>'; }
+      else s += '<path d="M' + pt(A[0], A[1]) + ' L' + pt(B[0], B[1]) + '" stroke="#fbfaf6" stroke-width="3.6" stroke-linecap="butt"/>';
+    }
+    $('caneG').innerHTML = s;
+    $('caneGlow').setAttribute('cx', f1((hx + tx) / 2)); $('caneGlow').setAttribute('cy', f1((hy + ty) / 2)); $('caneGlow').setAttribute('r', f1(Math.hypot(dx, dy) * .7));
+    $('caneGlow').setAttribute('opacity', (cl(C.k * 1.5) * .55).toFixed(3));
+  }
+  function drawDog(G){
+    if (!G){ $('dogG').style.display = 'none'; return null; }
+    $('dogG').style.display = ''; var r = dog(G); $('dogG').innerHTML = (FRONT ? dogFront(FRONT) : '') + (G.op == null || G.op > .001 ? '<g opacity="' + (G.op == null ? 1 : G.op).toFixed(3) + '">' + r.svg + '</g>' : ''); return r.J;
+  }
+  function drawBread(B, J){
+    if (!B || !J || B.show < .01){ $('breadG').innerHTML = ''; return; }
+    var h = J.handF, s = '';
+    var w = mix(11, 6, B.half);
+    s += '<g opacity="' + B.show.toFixed(3) + '"><path d="M' + pt(h.x - 1, h.y - 4) + ' h' + f1(w) + ' a2.5 2.5 0 0 1 2.5 2.5 v4 h' + f1(-w - 2.5) + ' Z" fill="#ead6a6" stroke="#9a7240" stroke-width="1"/>';
+    s += '<path d="M' + pt(h.x - 1, h.y - .8) + ' h' + f1(w + 2) + '" stroke="#7d9a52" stroke-width="1.4"/>';
+    if (B.half > .5 && J.handB){ var hb = J.handB; s += '<path d="M' + pt(hb.x - 2, hb.y - 4) + ' h6 a2.5 2.5 0 0 1 2.5 2.5 v4 h-8.5 Z" fill="#ead6a6" stroke="#9a7240" stroke-width="1" opacity="' + cl((B.half - .5) * 2).toFixed(3) + '"/>'; }
+    s += '</g>'; $('breadG').innerHTML = s;
+  }
+
+  var TT = 0;
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t)); TT = t;
+    var L = light(t), c = cam(t);
+    $('s0').setAttribute('stop-color', css(L.top)); $('s1').setAttribute('stop-color', css(L.mid)); $('s2').setAttribute('stop-color', css(L.bot));
+    $('stars').style.opacity = L.night * .8;
+    var sx = 410 + (c[1] - KX) * .05; $('sun').setAttribute('cx', sx); $('sun').setAttribute('cy', L.sunY); $('sunHalo').setAttribute('cx', sx); $('sunHalo').setAttribute('cy', L.sunY);
+    $('sun').style.opacity = L.sunO * .9; $('sunHalo').style.opacity = L.sunO;
+    var ink = [10, 23, 29];
+    $('far').setAttribute('fill', css(cmix(L.bot, L.top, .5)));
+    $('housesP') && $('housesP').setAttribute('fill', css(cmix(cmix(L.top, L.mid, .4), ink, .45)));
+    var lit = Math.max(L.night, .35 * (1 - L.sunO) + .2);
+    HOUSES.forEach(function(w){ var on = w.th < .25 + .6 * L.night + .15 * L.rain; w.e.setAttribute('fill', on ? '#ffcf86' : css(cmix(cmix(L.top, L.mid, .4), ink, .6))); w.e.setAttribute('opacity', on ? (.55 + .4 * lit).toFixed(2) : '1'); });
+    $('hsnow').setAttribute('opacity', (L.snow * .9).toFixed(3));
+    $('road').setAttribute('fill', css(cmix(cmix(ink, L.mid, .28), [236, 238, 232], L.snow * .45)));
+    $('roadLine').setAttribute('stroke', css(cmix(L.bot, [240, 236, 220], .4))); $('roadLine').setAttribute('opacity', (.5 * (1 - L.snow * .7)).toFixed(2));
+    $('farKerb').setAttribute('fill', css(cmix(ink, L.mid, .45)));
+    $('puddles').setAttribute('opacity', (L.rain * .45).toFixed(2));
+    $('ground').setAttribute('fill', '#0d1a20');
+    $('paving').setAttribute('fill', css(cmix(cmix(ink, L.mid, .3), L.bot, .12 * L.warm))); $('joints').setAttribute('stroke', '#0a141a');
+    $('kerb').setAttribute('fill', css(cmix(cmix(ink, L.bot, .55), [230, 226, 214], .25)));
+    $('gsnow').setAttribute('opacity', (L.snow * .95).toFixed(3));
+    $('roofSnow').setAttribute('opacity', L.snow.toFixed(3)); $('signSnow').setAttribute('opacity', L.snow.toFixed(3)); $('treeSnow').setAttribute('opacity', L.snow.toFixed(3));
+    // the street tree: summer green, wet dark, autumn amber, bare in winter, green-gold at the end
+    var crownC = cmix(cmix(hex('#4c7a52'), hex('#c47a35'), L.leaves), ink, .25 + .25 * L.rain);
+    $('crown').setAttribute('fill', css(crownC)); $('crown').style.opacity = (1 - L.snow).toFixed(3);
+    var lampOn = cl(L.night * 1.2 + (1 - L.sunO) * .55 + .15 * L.rain);
+    $('lampBulb').setAttribute('opacity', lampOn.toFixed(2)); $('lampGlow').setAttribute('opacity', (lampOn * .7).toFixed(2));
+    // near pavement: lit stone fading toward us, the kerb edge, the road; a warm lamp pool; season details; a soft reflection
+    var pave = cmix(cmix(ink, L.mid, .26), L.bot, .1 + .1 * L.warm);
+    $('pv0').setAttribute('stop-color', css(cmix(pave, [230, 226, 214], .06))); $('pv1').setAttribute('stop-color', css(cmix(pave, ink, .4))); $('pv2').setAttribute('stop-color', css(cmix(pave, ink, .85)));
+    $('nearRoad').setAttribute('fill', css(cmix(cmix(ink, L.mid, .16), [236, 238, 232], L.snow * .3)));
+    $('nearSheen').setAttribute('stroke', css(cmix(L.bot, [255, 220, 160], .4))); $('nearSheen').setAttribute('opacity', (.12 + .3 * L.rain).toFixed(2));
+    $('nearJoints').setAttribute('stroke', css(cmix(ink, pave, .25))); $('nearJoints').setAttribute('opacity', (.75 * (1 - .8 * L.snow)).toFixed(2));
+    $('nearKerb').setAttribute('fill', css(cmix(cmix(ink, L.bot, .5), [230, 226, 214], .3 + .3 * L.snow)));
+    $('nearSnow').setAttribute('opacity', (L.snow * .3).toFixed(3)); $('nearDrift').setAttribute('opacity', (L.snow * .9).toFixed(3));
+    $('lampPool').setAttribute('opacity', (.25 + .55 * lampOn).toFixed(2)); $('stopPool').setAttribute('opacity', (.18 + .3 * lampOn).toFixed(2)); $('sunPool').setAttribute('opacity', (L.warm * .45).toFixed(3));
+    var pc = css(cmix(L.mid, L.bot, .5)); Array.prototype.forEach.call(document.querySelectorAll('.pud'), function(e){ e.setAttribute('fill', pc); });
+    $('nearPuddles').setAttribute('opacity', (L.rain * .7).toFixed(2)); $('nearLeaves').setAttribute('opacity', (L.leaves * .9).toFixed(2));
+    $('reflFigs').setAttribute('opacity', (.07 + .26 * L.rain).toFixed(2));
+    $('reflBus1').setAttribute('opacity', (.06 + .3 * L.rain + .05 * L.snow).toFixed(2)); $('reflBus2').setAttribute('opacity', (.06 + .3 * L.rain + .05 * L.snow).toFixed(2));
+    $('ad').setAttribute('opacity', (.55 + .35 * lampOn).toFixed(2)); $('adGlow').setAttribute('opacity', (.25 + .35 * lampOn).toFixed(2));
+    $('rimFlood').setAttribute('flood-opacity', (L.warm * .85).toFixed(3));
+    var wc = $('wash'); wc.setAttribute('cx', 410 + (c[1] - KX) * .05 + 200); wc.setAttribute('cy', 640); wc.setAttribute('opacity', (L.warm * .28).toFixed(3));
+    place('L1', c, .35); place('L2', c, .65); place('L3', c, 1); place('SKY', c, .12);
+
+    var S = story(t);
+    // buses (bus2 is the earlier / other bus, drawn behind)
+    [['bus1', S.bus1], ['bus2', S.bus2]].forEach(function(b){
+      var el = $(b[0]), B = b[1];
+      if (!B || B.x == null){ el.innerHTML = ''; return; }
+      var bob = Math.sin(t * 7.3) * .6 * (B.x === BUSSTOP ? .2 : 1);
+      el.innerHTML = busSVG(B.x, B.num, B.col || '#b4573b', B.door, bob, L.snow);
+    });
+    var beamOn = 0, bx = 0; [S.bus1, S.bus2].forEach(function(B){ if (B && B.x != null && B.x > KX - 300){ beamOn = Math.max(beamOn, (L.rain + L.snow + L.night) > .3 ? .9 : .4); bx = B.x; } });
+    $('beam').setAttribute('cx', bx - 110); $('beam').setAttribute('cy', BUSY - 8); $('beam').setAttribute('opacity', beamOn.toFixed(2));
+    var J = drawMan(S.M);
+    drawCane(S.cane, J);
+    drawDog(S.G);
+    drawBread(S.bread, J);
+    particles(t, L);
+    var eo = sm(P(t, T.endLine, T.endLine + 1.1)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
+  }
+
+  // ---------------- sound: the studio's audio kit only (scripts/showreel/sound.py), scored like the tree: bed.score 'resolve' parts only (soft pad),
+  //   a music-box theme of synth blips, soft 'move' air for footsteps and the bus at low gain, one short blip per bark (the kit has no clean bark),
+  //   a dip when the stop is empty and before the end line. No rustle, no tense, no lift. ----------------
+  function buildCues(){
+    var Q = [], TH = [-7, -3, 0, 5, 4, 0];
+    var note = function(t, p, g, r){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .24, p: p, r: r || .55, synth: true }); };
+    var bark = function(t, g){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .2, p: 9, r: .18, synth: true }); };
+    var steps = function(a, b, n, g){ for (var i = 0; i < n; i++) Q.push({ t: +(a + (b - a) * (i + .5) / n).toFixed(2), k: 'move', d: .18, g: g || .03, p: -.6, synth: true }); };
+    var busIn = function(t0, t1){ Q.push({ t: +t0.toFixed(2), k: 'move', d: Math.min(1.8, t1 - t0), g: .07, p: -1.3, synth: true }); };
+    var busOut = function(t0){ Q.push({ t: +t0.toFixed(2), k: 'move', d: 1.2, g: .06, p: -1.2, synth: true }); };
+    // day 1: the race (quick paws, the bus pulling in), the arrival, the routine
+    busIn(0, T.bus1stop); for (var r = 0; r < 9; r++) Q.push({ t: +(0.08 + r * .19).toFixed(2), k: 'move', d: .1, g: .035, p: -.2, synth: true });
+    note(T.run1 + .05, TH[0], .24); note(T.run1 + .05, TH[0] - 12, .12);
+    note(T.half, TH[1], .2); note(T.eat, TH[2], .2);
+    note(T.back1 + .15, TH[3], .2); bark(T.bark1); note(T.board1 + .9, TH[2], .16); busOut(T.bus1out);
+    // day 2 (rain): the 12 comes and goes in silence; the 7 gets the bark
+    note(T.d2 + .2, TH[0], .2); busIn(T.bus12in, T.bus12stop); busOut(T.bus12out);
+    busIn(T.bus2in, T.bus2stop); note(T.back2 + .15, TH[3], .2); bark(T.bark2); busOut(T.bus2out);
+    // day 3: the empty stop (the bed dips), the bus he does not take, the cane, the taps; the dog; the bus; the bark
+    steps(T.walk5, T.at5, 5, .028);
+    note(T.hold5 + .5, TH[0] - 12, .14);
+    busIn(T.bus5in, T.bus5stop); busOut(T.bus5out);
+    [0, 1, 2, 3].forEach(function(i){ note(T.unfold0 + .6 + (T.unfold1 - T.unfold0 - .6) * (i + .3) / 4, TH[i] + 12, .13, .22); });
+    [0, 1].forEach(function(i){ note(T.tap0 + .6 + .55 * (i + .5), -10, .09, .14); });
+    bark(T.dogRun0 + .1, .12); steps(T.dogRun0, T.dogRun1, 7, .025);
+    Q.push({ t: T.press, k: 'swell', d: 1.4, g: .12, p: 0 });
+    Q.push({ t: T.handBack + .1, k: 'resolve', g: .26, notes: [62, 66, 69, 74], r: .6 });
+    busIn(T.bus6in, T.bus6stop); bark(T.bark6); note(T.board6 + .9, TH[3], .2); busOut(T.bus6out);
+    // coda
+    note(T.coda + .3, TH[0], .2); note(T.coda + .3, TH[0] - 12, .12);
+    note(T.endLine + .3, TH[3], .22); note(T.endLine + .3, TH[0], .14);
+    Q.sort(function(a, b){ return a.t - b.t; });
+    var D = [[50, 62, 66, 69], [47, 62, 66, 71], [43, 59, 62, 67], [45, 61, 64, 69]],
+        B = [[43, 59, 62, 67], [42, 57, 62, 66], [40, 55, 59, 64], [45, 57, 61, 64]],
+        Mi = [[47, 59, 62, 66], [43, 55, 59, 62], [40, 55, 59, 64], [42, 54, 57, 61]],
+        Hh = [[50, 62, 66, 69, 74], [43, 59, 62, 67, 71], [47, 62, 66, 69, 71], [45, 61, 64, 69, 73]],
+        E = [[50, 62, 66, 69, 74], [55, 62, 67, 71, 74]];
+    window.CUES = { dur: DUR, cues: Q, mix: { tone: -42, room: .9 },
+      bed: { bpm: 60, origin: 0, gain: .55, dips: [[T.d5 + .4, T.bus5in, 12], [T.unfold0, T.dogRun0 - .2, 9], [T.coda + .2, T.endLine + .2, 8]],
+        score: [[0, 'resolve', D], [T.d2, 'resolve', B], [T.d5, 'resolve', Mi], [T.press - .2, 'resolve', Hh], [T.coda, 'resolve', E]] } };
+  }
+
+  (function(){ var c = $('paper'), x = c.getContext('2d'), im = x.createImageData(270, 480);
+    for (var i = 0; i < im.data.length; i += 4){ var v = 128 + (rnd(i * .37) - .5) * 90 + (rnd(Math.floor(i / 4 / 270) * 1.3) - .5) * 20; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); })();
+
+  window.HOLDS = [[T.endLine + 1.1, DUR]]; window.COVER = 40.7;
+  window.setVoice = function(){ /* wordless: no narration */ };
+  buildCues();
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  Promise.all([document.fonts.load("500 34px 'Cormorant Garamond'"), document.fonts.load("700 16px 'Cormorant Garamond'")]).then(function(){ return document.fonts.ready; })
+    .then(function(){ seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

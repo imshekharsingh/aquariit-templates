@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
+- Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
+- Story 1 is the 55.0 s cut the client called beautiful: do not change its picture or timing. Covers in templates/lab/story-1-cover.jpg and story-2-cover.jpg.
+- Review verdicts and what each story taught: project files story-samples/v3/reviews.md. Real posting files still need the normal render and review record.
+
 ## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
 - The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
 
