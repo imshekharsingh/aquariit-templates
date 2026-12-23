@@ -1,4 +1,4 @@
-# Storyboard v3: showreel-tech-heartbeat (Tech, PAY OR SKIP · Nº 5; board written 23 Dec 2026; no post date, captions hidden)
+# Storyboard v3: showreel-tech-heartbeat (Tech in 20 Sec, series episode Nº 5; board written 23 Dec 2026; no post date, captions hidden)
 
 IDEA: "Why does your watch flash green?" Everyone has seen that green flash under a watch. It is the watch reading your heartbeat through your
 skin: green light goes into the wrist hundreds of times a second, blood soaks up green, every beat pushes more blood through, so less light comes
@@ -8,8 +8,8 @@ CLIENT (23 Dec 10:33 IST): topics felt boring and too premium ("sub-premium" lif
 the animation is strong. Answer: an inside view (into the wrist) nobody has seen, opened from a thing everyone HAS seen (the green flash).
 TOPIC TEST: everyday device (watch or budget band), non-techie question in their words, surprise (it watches your blood dim the light), inside
 view, a money verdict for a normal buyer. Enlightens, not a trick. Global. Not power/battery. Non-AI.
-SERIES (posting order set by the Tech rethink thread, 23 Dec: this is Nº 5) (Pay or Skip spec, 23 Dec): tag "PAY OR SKIP · Nº 5" top-left all reel; SKIP stamp (graphite fill, light outline) lands ~0.2 s, one soft
-thud; send line; end card "PAY OR SKIP · Nº 6 next: is a refurbished phone a worse phone?"; caption question / verdict / send line / "Pay or skip? Comment one word.";
+SERIES (posting order set by the Tech rethink thread, 23 Dec: this is Nº 5) (series spec; the name "Pay or Skip" was dropped by Prashant 23 Dec ~11:50 IST, channel stays Tech in 20 Sec): tag "Nº 5" (no name) top-left all reel; SKIP stamp (graphite fill, light outline) lands ~0.2 s, one soft
+thud; send line; end card heading "NEXT" + "Nº 6: is refurbished a worse phone?" (series rule: end cards <= 6 words; POS.install({ next }), no `name`); caption question / verdict / send line / "Buy or skip? Comment one word.";
 no handle shown. Built ONLY from scripts/kit/payorskip.js once episode 1 is final (POS.install/stamp/mark/end), used unchanged.
 LENGTH: ~35.5 s (series 30-35 s; Tech cap 40). 15 s cut: "Your watch is watching your blood dim a light." + SKIP (for heart rate alone).
 
@@ -41,7 +41,7 @@ Fixed title from 2.8 s: "How your watch reads heart rate"
 Voice watch-outs: "seventy-two" spelled out; "reading" is fine (not the past-tense heteronym); "dips" not "drops".
 CAPTION (hidden until a post date): "Why does your watch flash green? It's measuring your heartbeat with light. / For heart rate alone, a budget band
 uses the same method: skip the upgrade. / Tip: fit matters (Apple, Google); Google says snug, a finger's width above the wrist bone. / Send this to someone
-buying a watch just for heart rate. / Pay or skip? Comment one word." (no medical words; "Apple says readings may not be reliable for everyone" if room.)
+buying a watch just for heart rate. / Buy or skip? Comment one word." (no medical words; "Apple says readings may not be reliable for everyone" if room.)
 
 ## World (540 x 960 css, one camera journey: lift, flip, dive, rise; house look tech-graphite-cobalt, no board wait)
 - Ground graphite (#16171a/#101113/#08090a), cobalt lift pool behind the hero, rim #c8d7ff, ink #efece2. The watch's LED light = house accent
@@ -61,7 +61,7 @@ buying a watch just for heart rate. / Pay or skip? Comment one word." (no medica
 - VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch just for heart rate?", SKIP stamp (series) top-right of the card, rows
   "Watch: light + sensor" / "Budget band: light + sensor too" (both checks), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
   under it. No extra-feature chips (not in our facts).
-- Series tag "PAY OR SKIP · Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6 next: is a refurbished phone a worse phone?" (POS.end).
+- Series tag "Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6: is refurbished a worse phone?" (POS.end).
 
 ## Frame table (every row names what the HERO does)
 | # | time | voice | hero acts | around it | out |
