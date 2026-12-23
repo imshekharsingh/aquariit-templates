@@ -207,7 +207,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
     var fa = (t >= R.t1 ? 1 : 0) * (1 - P(t, A.fix - .5, A.fix - .2)), aT = fa * out(P(t, A.travel - .1, A.travel + .3)), aG = fa * out(P(t, A.give - .1, A.give + .3)), aB = fa * out(P(t, A.broken - .1, A.broken + .35));
     $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
-    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('cur').setAttribute('opacity', (+$('cur').getAttribute('opacity') * (1 - aT)).toFixed(2));   // no cursor through the label $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
+    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('cur').setAttribute('opacity', (+$('cur').getAttribute('opacity') * (1 - aT)).toFixed(2));   // no cursor through the label
+    $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
     $('ov').style.opacity = fx && !inR && !dn ? P(prog, .5, .6).toFixed(3) : 0;
     $('hd').style.color = rr > .5 ? 'var(--red)' : pr > .5 && fx ? 'var(--acc)' : 'var(--dim)';
     // ---- the deck: travel (top 510) → code (396) → travel (510) → uses ----

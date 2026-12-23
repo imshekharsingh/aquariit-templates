@@ -55,11 +55,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-22.7 s opened at 540
 PREMIUM: animation 8/10 (spring vs teleport side by side on one switch, the path graph, the rewind), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 5a367b5b voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T09:00Z, 153 s)
-UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T08:59Z)
-SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T08:59Z)
-HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T08:59Z)
-HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T08:59Z)
+LOCAL DRAFT: PASS 757660a8 voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T09:05Z, 171 s)
+UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T09:03Z)
+SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T09:03Z)
+HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T09:03Z)
+HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T09:03Z)
 
 ## CRITIC + BAR, local draft 2a6d0eef (independent critic, 23 Dec 2026)
 How I looked: the scene at 1080x1920 (deviceScaleFactor 2, real voice via setVoice, pack da75372856e7) at 0.3, 0.9, 1.3, 1.5, 2.9, 4.6, 6.8, 7.5, 8.6,
@@ -197,15 +197,45 @@ BAR: BELOW vs web-82-signpad + ref-49 (reviewer: independent critic session, not
 CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft 72ca9180: end frame 24.1 s OFF with an empty graph; fixes 1-2)
 HAND-OFF (critic round 4, 23 Dec): 2 of 3 round-3 fixes held (motion floor met 2.90/s, graph direction); end frame not held; 2 fixes to the Motion designer; bar sheet regenerated (0.9 / 15.5 / 24 s); LOCKED: 2 of 2 hold.
 
+## CRITIC + BAR round 5, local draft 5a367b5b (independent critic, 23 Dec 2026)
+How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack da75372856e7; DUR 24.165 s) with a state log every 1/30 s 6.4-9.7 s and
+22.6-24.165 s; stills at 0.9, 2.0, 2.3, 4.4, 6.75, 7.4, 8.3, 8.95, 9.45, 11.0, 12.4, 15.5, 18.0, 22.6, 23.2, 23.9, 24.0, 24.165 s; the MP4 (540x960 30 fps,
+24.165 s, 724 frames) at 7.4 s and its last frame (frame 723). LAB from lab-full.txt (same run as LOCAL DRAFT: PASS 5a367b5b); heard.json and cues.json for
+8-10 s. Not heard by ear. I built no part of this reel. Hand-off taken from LOCAL DRAFT: PASS 5a367b5b (no Motion designer hand-off line after round 4).
+5th round: client 23 Dec 06:32 IST "go ahead" (no cost questions until 25 Dec).
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+Round-4 items:
+1. HELD: end frame. No flip after 21.7 s turns the switch off: knob 60 px, amber track every frame 22.6-24.165 s. The replay restarts at 23.17 s and draws the
+   amber curve over 0.95 s; "+15%" in from 23.67 s; from 24.13 s the whole curve, dot at the end, +15%, cursor 0. MP4 last frame: switch ON, full amber curve,
+   +15%, chips, caption, send line (a faint cursor column at the end of the curve, opacity ~0.2, fine). Bar sheet end (24.0 s) now matches the 22.6 s keep frame.
+2. HELD: cursor and label. Cursor opacity 0.00 every frame 6.6-9.66 s while "0 MS OF TRAVEL" shows (label 1.0 from 6.83 s); only the red line and dot run on
+   y 36/92, clear of the label's band (MP4 7.4 s: nothing through the label).
+New teleports after "broken": thuds at 8.24 s (end of "feels"), 8.84 s (just after "broken", heard 8.34-8.78 s), 9.39 s (the pause, 0.48 s before "Here's");
+gain .38; "broken" heard at 0.997. They sit on the word's tail and the pause, not on a key word: no fight. Caret rides the code typing (12.4 s, amber block, on
+its line). Hook leaves 2.07-2.42 s (locked ~2.4 s: holds); 2.3 s card rising alone for ~0.5 s, fine.
+New, minor (not blocking): scripts/explainer/97-toggle.html line 210: the round-4 edit put the label-red statement after the new "// no cursor through the
+label" comment, so "Dark mode" no longer turns red on "broken" (8.95 s: white label, red strike under it). The red strike, red caption word and red HUD still
+carry the fault; restore by moving $('lab').style.color = ... out of the comment, or delete it on purpose -> Motion designer.
+DRAFT REVIEW round 5 (independent critic, 2026-12-23): GRADE: STORY 8, LOOK 8, MOTION 7, SOUND 7, CLARITY 8 = 38/50 (sheet 18 Dec; t 0.9 result first,
+1.1-1.65 rewind, 4.4/7.4/8.95 teleports with the red step, 12.4 code + caret, 15.5 +15%, 18.0 slowed flip, 24.165 ON with the full curve; vs its card);
+what keeps MOTION and SOUND from 8: the 1.9 s gap 17.2-19.1 s is one slowed flip (knob and curve moving, nothing else acts), the cursor scan is
+decoration, sound not heard by ear; PREMIUM 8/8/8; REF PATTERNS: 4 of 4 (Nov look, K15 rewind 1.1-1.65 s, keep frame 22.6-24.165 s, send line 20.3 s);
+LOCKED: 2 of 2 hold
+FIX (0 blocking; 1 minor): 1. restore or drop the label-red line (8.4-9.6 s, line 210) -> Motion designer
+BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-97-toggle.bar.jpg
+CRITIC: READY (independent critic, 2026-12-23, November look local draft 5a367b5b)
+HAND-OFF (critic round 5, 23 Dec): both round-4 fixes held (ends ON with the full curve and +15%; no cursor through the label); BAR HOLDS, READY for the cloud draft and finish render; one minor code slip (label red, line 210) for the Motion designer; LOCKED: 2 of 2 hold.
+
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 130 px at 1080 wide, 3.6x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.10
-- LAB ticks: 0.04 high-band ticks a second against 3.40 picture actions a second; 44 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +0 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 130 px at 1080 wide, 3.6x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.09
+- LAB ticks: 0.04 high-band ticks a second against 3.53 picture actions a second; 45 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.3 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 270 deg, saturation 9 %))
 - OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +0 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+BUILDER after round 5 (23 Dec): the booked non-blocking fix applied: line 210 restored so "Dark mode" turns red on "broken" (one statement had fallen into a comment); nothing else changed. LOCAL DRAFT: PASS 757660a8.
