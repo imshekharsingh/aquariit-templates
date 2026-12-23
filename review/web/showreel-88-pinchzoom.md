@@ -9,7 +9,7 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
 STEP: REWORK 23 Dec to the November look (client 09:00 IST, design/nov-look.md): craft-thread round 1 (3 finish faults at the fix and keep frame) fixed: brackets let go in place, struck settings fold inside the deck (no flight off frame), zoomed page edges fade (no half words), no arrow across the time line. LOCAL DRAFT PASS 322b16e3.
-CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1) = FALLBACK; hidden again 23 Dec 09:05 IST for the rework to the winners look (Prashant 23 Dec 09:00 IST); unhide v1 if the rework has not passed review + final render by 18:30 IST
+CURRENT DRAFT: #5 run 51249251422 DRAFT: PASS 6421e16a (Nov-look rework; full-size frames noted send; finish render next; v1 render 51048515355 = fallback until it passes)
 NEXT: critic + BAR (acts Y, vs web-19-numbers + web-82-signpad) -> cloud Draft -> finish render -> unhide by 18:30 IST; else unhide v1. Posted-check ~20:35 IST.
 
 ## CLIENT
@@ -96,7 +96,6 @@ BUILDER NOTE after BAR (22 Dec ~17:00 IST): cloud Draft 51041358627 failed only 
 Round 1 (f4a6e259) NOT READY: deleted settings flew out of the frame and red brackets stayed after the fix (15.2 s), half-cut words and a cut starters column in the zoomed keep frame, dashed arrow through "7 TO 11 PM". Round 2 checked on all 22 one-second frames + full size at 15.2, 18, 21.4 s: the brackets let go on "delete", the struck settings fold inside the deck, the zoom peaks at ~2x with the mains column whole and soft-faded edges, the arrow is gone. Look checked by eye against web-19-numbers: flat ground, Bricolage hook left, one mint accent, red only on the fault and the counter. Every spoken word reads at phone size. Waived per spec: TEXT-SIZE, SPREAD, DEMO. The card and counter change on every voice line.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-pinchzoom.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft 322b16e3 on 3fb2304)
-PREFLIGHT-ALL: PASS 6421e16a (showreel-88-pinchzoom, 33 s)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 100 px at 1080 wide, 2.8x the median word (41 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -111,3 +110,4 @@ PREFLIGHT-ALL: PASS 6421e16a (showreel-88-pinchzoom, 33 s)
 - OWNERCHECK N14 PASS: median hit offset -36 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 BUILDER NOTE after BAR (23 Dec ~10:15 IST): the cloud draft's full-size frame 0 showed no question (words rose in on the voice), so the cover failed 'title by 0.0 s'. Now the whole question stands at frame 0 at half strength and each word lights as it is said; 'zoom' no longer scales over 'when' at frame 0. LOCAL DRAFT PASS 6421e16a; craft thread asked to confirm.
+PREFLIGHT-ALL: PASS 6421e16a (showreel-88-pinchzoom, 28 s)
