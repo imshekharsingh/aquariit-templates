@@ -242,9 +242,15 @@ main { padding: 4px 20px 24px; max-width: 560px; margin: 0 auto; }
 .lab-card ol { margin: 0; padding-left: 20px; color: var(--tx2); display: grid; gap: 6px; }
 .lab-card .caption { grid-column: auto; }
 .lab-done { display: grid; gap: 2px; }
+.lab-done em { font-style: normal; color: var(--mut); }
+.lab-undo { color: var(--mut); font-size: 13px; padding: 6px 4px; }
+.lab-copy { display: grid; gap: 8px; } .lab-copy-h { display: flex; align-items: center; justify-content: space-between; } .lab-copy-h .btn { height: 36px; font-size: 14px; }
+.lab-file { display: grid; gap: 8px; } .lab-file img { width: 100%; border-radius: 12px; }
+.lab-ask { display: grid; gap: 8px; } .lab-ask textarea { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--tx); font: inherit; padding: 10px 12px; resize: vertical; }
+.lab-count { margin: -8px 0 14px; }
 .lab-done div { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--s2); color: var(--tx2); font-size: 14px; }
 .lab-done svg { width: 16px; height: 16px; color: var(--good); }
-.lab-done small { color: var(--dim); }
+
 .archive-list { display: grid; gap: 8px; }
 .archive-list a { display: flex; justify-content: space-between; align-items: center; background: var(--s1); border-radius: 14px; padding: 15px 16px; font-weight: 500; }
 .archive-list a small { display: block; color: var(--mut); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
@@ -325,7 +331,7 @@ function load(){
     get('/api/showreels').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }),
     get('/api/uploaded').then(function(j){ S.ticks = (j && j.ids) || {}; }),
     get('/api/trial').then(function(j){ S.trial = j; }),
-    get('/api/lab').then(function(j){ S.lab = j; }, function(){ S.lab = S.lab || { error: true }; }),
+    labLoad(),
     cfgP, profP,
     Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
       return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ S.err.perf = String(e.message || e); }); })); })
@@ -475,29 +481,41 @@ function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(func
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
 function recentPosts(n){ return allPosts().slice(0, n); }
 
-// LAB (client 23 Dec 2026): every channel except web is run as a lab. One task at a time: the client does it, taps Done, the next one shows.
-// Data: GET /api/lab -> { tasks: [{ id, channel, title, body, steps[], reel, text, link, done, doneAt }] } in order; POST /api/lab/done { id }.
-function labTasks(){ var j = S.lab; return (j && Array.isArray(j.tasks) ? j.tasks : []).filter(function(t){ return t && t.id; }); }
-function labOpen(){ return labTasks().filter(function(t){ return !t.done; }); }
+// LAB (client 23 Dec 2026: "one section... you give me one thing to follow, I do that, I acknowledge, then the next piece"): every channel except web.
+// Same data as the live app's Lab: tasks in /lab/lab.json { channels: {key: {name, color}}, tasks: [{ id, channel, title, steps[], copy[{label,text}],
+// links[{label,url}], files[{label,url,save}], ask }] }; done state GET /api/lab -> { state: { id: { done_at, answer } } }; Done POST /api/lab { id, answer },
+// Undo POST /api/lab { id, undo: true }. The current task is the first one not done. {{<id>}} in any text is that task's answer.
+function labLoad(){ return Promise.all([get('/lab/lab.json'), get('/api/lab').catch(function(){ return { state: {} }; })]).then(function(a){ S.lab = { file: a[0] || {}, state: (a[1] && a[1].state) || {} };
+  var lc = (S.lab.file.channels) || {}, css = ''; Object.keys(lc).forEach(function(k){ if (!CH[k] && /^#[0-9a-f]{3,8}$/i.test(lc[k].color || '')) css += '[data-ch="' + k + '"]{--c:' + lc[k].color + '}'; });
+  var st = document.getElementById('lab-css') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'lab-css' })); st.textContent = css; }, function(){ S.lab = S.lab || { file: {}, state: {}, error: true }; }); }
+function labTasks(){ var j = S.lab; return (j && j.file && Array.isArray(j.file.tasks) ? j.file.tasks : []).filter(function(t){ return t && t.id; }).map(function(t){ var st = j.state[t.id]; return { t: t, done: !!(st && st.done_at), at: st && st.done_at, answer: st && st.answer }; }); }
+function labOpen(){ return labTasks().filter(function(x){ return !x.done; }); }
+function labFill(text){ var st = (S.lab && S.lab.state) || {}; return String(text == null ? '' : text).replace(/\{\{([\w-]+)\}\}/g, function(m, id){ return st[id] && st[id].answer ? st[id].answer : m; }); }
+function labChName(k){ var lc = (S.lab && S.lab.file && S.lab.file.channels) || {}; return (lc[k] && lc[k].name) || chName(k); }
+function labPost(body, b, ok){ if (b) b.disabled = true; return fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
+  .then(function(r){ if (!r.ok) throw 0; toast(ok); return labLoad(); }).then(draw, function(){ if (b) b.disabled = false; toast('Not saved. Tap again in a moment.', true); }); }
 function drawLab(box){
   if (!S.lab) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
-  var all = labTasks(), open = labOpen(), done = all.filter(function(t){ return t.done; }), t = open[0];
-  box.appendChild(el('div', 'kicker', 'Lab \u00b7 ' + ORDER.filter(function(k){ return CH[k].home === 'lab'; }).map(chName).join(', ')));
-  var h = el('h2', 'hero'); h.textContent = t ? 'Your next step' : 'Nothing to do right now'; box.appendChild(h);
+  var all = labTasks(), open = labOpen(), done = all.filter(function(x){ return x.done; }), cur = open[0], t = cur && cur.t;
+  var chs = []; all.forEach(function(x){ if (x.t.channel && chs.indexOf(x.t.channel) < 0) chs.push(x.t.channel); });
+  box.appendChild(el('div', 'kicker', 'Lab' + (chs.length ? ' \u00b7 ' + chs.map(labChName).join(', ') : '')));
+  box.appendChild(el('h2', 'hero', t ? 'Your next step' : 'Nothing to do right now'));
   box.appendChild(el('p', 'sub', t ? 'One thing at a time. Tap Done when it\u2019s finished and the next one appears.' : (all.length ? 'All ' + all.length + ' steps done. The next one shows here as soon as the studio has it ready.' : 'The studio is lining up the first step.')));
-  if (all.length) { var pr = el('div', 'lab-prog'); all.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : x === t ? 'cur' : '')); }); box.appendChild(pr); }
-  if (t) { var c = el('div', 'lab-card'); c.setAttribute('data-ch', t.channel || ''); if (t.channel) c.appendChild(pill({ ch: t.channel, kind: 'main' }));
-    c.appendChild(el('h3', null, t.title || 'Next step')); if (t.body) c.appendChild(el('p', null, t.body));
-    if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol'); t.steps.forEach(function(x){ ol.appendChild(el('li', null, String(x))); }); c.appendChild(ol); }
-    if (t.reel && (videoUrl(t.reel) || S.reels[t.reel])) { var it = { kind: 'main', name: t.reel, ch: t.channel || chOf(t.reel), day: capOf(t.reel).postOn || today(), at: capOf(t.reel).postAt || DEFAULT_AT, st: 'ready' }; var pb = el('button', 'btn full'); pb.appendChild(svg(I.play)); pb.appendChild(el('span', null, 'Open the reel to post')); pb.addEventListener('click', function(){ openPost(it); }); c.appendChild(pb); }
-    if (t.text) { var cp = el('div', 'caption', t.text); c.appendChild(cp); c.appendChild(mkBtn('Copy text', 'copy', function(b){ copy(t.text, b); })); }
-    if (t.link) { var a = el('a', 'btn full'); a.href = t.link; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, 'Open')); c.appendChild(a); }
-    var dn = el('button', 'btn go', 'Done'); dn.addEventListener('click', function(){ dn.disabled = true;
-      fetch('/api/lab/done', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ id: t.id }) })
-        .then(function(r){ if (!r.ok) throw 0; t.done = true; t.doneAt = new Date().toISOString(); toast('Done \u2713'); draw(); get('/api/lab').then(function(j){ S.lab = j; draw(); }, function(){}); }, function(){ dn.disabled = false; toast('Not saved. Tap again in a moment.', true); }); });
-    c.appendChild(dn); box.appendChild(c);
-    if (open.length > 1) box.appendChild(el('p', 'asof', (open.length - 1) + ' more after this one.')); }
-  if (done.length) { secH(box, 'Done', null); var l = el('div', 'lab-done'); done.slice().reverse().slice(0, 12).forEach(function(x){ var r = el('div'); r.appendChild(svg(I.check, '2.4')); r.appendChild(el('span', null, x.title || x.id)); if (x.doneAt) r.appendChild(el('small', null, relDay(istDay(x.doneAt)))); l.appendChild(r); }); box.appendChild(l); } }
+  if (S.lab.error) box.appendChild(el('p', 'err', 'The Lab list could not load right now.'));
+  if (all.length) { var pr = el('div', 'lab-prog'); all.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : cur && x.t.id === cur.t.id ? 'cur' : '')); }); box.appendChild(pr); box.appendChild(el('p', 'asof lab-count', 'Step ' + (cur ? all.map(function(x){ return x.t.id; }).indexOf(cur.t.id) + 1 : all.length) + ' of ' + all.length)); }
+  if (t) { var c = el('div', 'lab-card'); c.setAttribute('data-ch', t.channel || ''); if (t.channel) { var pl = el('span', 'pill', labChName(t.channel)); pl.setAttribute('data-ch', t.channel); c.appendChild(pl); }
+    c.appendChild(el('h3', null, labFill(t.title) || 'Next step'));
+    if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol'); t.steps.forEach(function(x){ ol.appendChild(el('li', null, labFill(x))); }); c.appendChild(ol); }
+    (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), w = el('div', 'lab-copy'), hd = el('div', 'lab-copy-h'); hd.appendChild(el('b', null, cp.label || 'Text')); hd.appendChild(mkBtn('Copy', 'copy', function(b){ copy(txt, b); })); w.appendChild(hd); w.appendChild(el('div', 'caption', txt)); c.appendChild(w); });
+    (t.files || []).forEach(function(f){ var w = el('div', 'lab-file'); if (/\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(f.url || '')) { var im = new Image(); im.src = f.url; im.alt = f.label || ''; im.loading = 'lazy'; w.appendChild(im); }
+      w.appendChild(mkBtn(f.label || 'Save file', 'down', function(b){ saveFile(f.url, f.save || String(f.url).split('/').pop().split('?')[0], /\.mp4/i.test(f.url) ? 'video/mp4' : /\.png/i.test(f.url) ? 'image/png' : 'image/jpeg', b); })); w.lastChild.classList.add('full'); c.appendChild(w); });
+    (t.links || []).forEach(function(l){ var a = el('a', 'btn full'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, l.label || 'Open')); c.appendChild(a); });
+    var ans = null; if (t.ask) { var q = el('label', 'lab-ask'); q.appendChild(el('b', null, labFill(t.ask))); ans = document.createElement('textarea'); ans.rows = 2; ans.placeholder = 'Type your answer'; q.appendChild(ans); c.appendChild(q); }
+    var dn = el('button', 'btn go', 'Done'); dn.type = 'button'; if (ans) { dn.disabled = true; ans.addEventListener('input', function(){ dn.disabled = !ans.value.trim(); }); }
+    dn.addEventListener('click', function(){ var body = { id: t.id }; if (ans) body.answer = ans.value.trim(); labPost(body, dn, 'Done \u2713'); });
+    c.appendChild(dn); box.appendChild(c); }
+  if (done.length) { secH(box, 'Done', null); var l = el('div', 'lab-done'); done.slice().reverse().slice(0, 20).forEach(function(x){ var r = el('div'); r.appendChild(svg(I.check, '2.4')); var tt = el('span', null, labFill(x.t.title) || x.t.id); if (x.answer) tt.appendChild(el('em', null, ' \u00b7 ' + x.answer)); r.appendChild(tt);
+    var u = el('button', 'lab-undo', 'Undo'); u.type = 'button'; u.addEventListener('click', function(){ labPost({ id: x.t.id, undo: true }, u, 'Undone'); }); r.appendChild(u); l.appendChild(r); }); box.appendChild(l); } }
 
 // CALENDAR: the week, one row per day; each channel's slots in posting order (perDay per channel, from studio.json), empty slots dashed
 function cadence(c, d){ if (c.pausedUntil && d < c.pausedUntil) return false; var k = c.cadence; if (!k || k === 'daily') return true; return k.indexOf(WD[dow(d)]) >= 0; }

@@ -27,8 +27,10 @@ const media = (u, list) => ({ account: Array.from({ length: 30 }, (_, i) => ({ d
 const old = (n) => Array.from({ length: n }, (_, i) => [null, new Date(Date.parse('2026-12-19T14:30:00Z') - i * 864e5).toISOString(), 300 + ((i * 397) % 2400)]);
 const perf = { webin20sec: media('webin20sec', [['showreel-87-autofill', '2026-12-22T14:35:00Z', 1210], ['showreel-86-jumptop', '2026-12-22T14:33:00Z', 980], ['showreel-85-jumpbar', '2026-12-21T14:32:00Z', 1530], ['showreel-84-growbox', '2026-12-21T14:31:00Z', 84], ...old(24)]),
   'itturns.out': media('itturns.out', [['showreel-c3-hydroplane', '2026-12-22T14:36:00Z', 1040], ...old(12)]), techin20sec: media('techin20sec', old(14)) };
-let lab = { tasks: [{ id: 'l1', channel: 'c3', title: 'Post tonight’s Turns Out reel', body: 'Open the reel, post it at 8 PM like the web reels, then tap Done.', reel: 'showreel-c3-mirror-closer', done: false },
-  { id: 'l2', channel: 'tech', title: 'Rename the Tech account', body: 'Instagram › Edit profile › Name.', steps: ['Open your Tech account', 'Edit profile › Name', 'Type: Is It Worth It?'], text: 'Is It Worth It?', done: false }] };
+const labFile = { channels: { c3: { name: 'Turns Out', color: '#f2be4a' }, tech: { name: 'Tech', color: '#6b93ff' } }, tasks: [
+  { id: 'l1', channel: 'tech', title: 'Pick the new Tech name', steps: ['Open your Tech account', 'Think of a name'], ask: 'What name did you pick?' },
+  { id: 'l2', channel: 'tech', title: 'Rename the account to {{l1}}', steps: ['Edit profile › Name'], copy: [{ label: 'Name', text: '{{l1}}' }], links: [{ label: 'Open Instagram', url: 'https://www.instagram.com/' }] }] };
+const labState = {};
 const calls = [];
 const cover = (n) => { const t = ((caps[n] || {}).caption || n).split('\n')[0].replace(/[<&>]/g, '').slice(0, 60), hue = [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="hsl(${hue},18%,11%)"/><circle cx="540" cy="760" r="300" fill="hsl(${hue},70%,55%)" opacity=".85"/><foreignObject x="90" y="1250" width="900" height="500"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 84px sans-serif;color:#fff">${t}</div></foreignObject></svg>`; };
@@ -50,8 +52,9 @@ await page.route('**/*', async (route) => {
   if (p.startsWith('/api/uploaded/')) { calls.push(m + ' ' + p + ' ' + route.request().postData()); const n = decodeURIComponent(p.split('/').pop()); if (JSON.parse(route.request().postData()).on) ticks[n] = new Date(NOW).toISOString(); else delete ticks[n]; return json({ ok: true }); }
   if (p === '/api/trial') return json(trial);
   if (p === '/api/trial/hand') { calls.push(m + ' ' + p + ' ' + route.request().postData()); trial.rows.push({ day: TODAY, reel: 'showreel-92-textjump', state: 'posted', at: new Date(NOW).toISOString() }); return json({ ok: true }); }
-  if (p === '/api/lab') return json(lab);
-  if (p === '/api/lab/done') { calls.push(m + ' ' + p + ' ' + route.request().postData()); const id = JSON.parse(route.request().postData()).id; lab.tasks.forEach((t) => { if (t.id === id) { t.done = true; t.doneAt = new Date(NOW).toISOString(); } }); return json({ ok: true }); }
+  if (p === '/lab/lab.json') return json(labFile);
+  if (p === '/api/lab' && m === 'GET') return json({ state: labState });
+  if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: new Date(NOW).toISOString(), answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/api/perf') return json(perf[u.searchParams.get('account')] || { media: [] });
   if (p === '/api/feedback') { calls.push(m + ' ' + p); return json({ ok: true }); }
   if (/^\/reels\/.*-cover\.jpg$/.test(p)) return route.fulfill({ contentType: 'image/svg+xml', body: cover(p.slice(7, -10)) });
@@ -93,9 +96,10 @@ await page.click('#sh-x'); await page.waitForTimeout(400);
 ok(/All posted tonight/.test(await page.textContent('.hero')), 'Today after both posted: All posted tonight');
 // Lab
 await page.click('.tab[data-s=lab]'); await page.waitForTimeout(300);
-ok(/Post tonight’s Turns Out reel/.test(await page.textContent('.lab-card')), 'Lab: first step shows'); await shot('5-lab');
-await page.click('.lab-card .btn.go'); await page.waitForTimeout(400);
-ok(/Rename the Tech account/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step'); ok(calls.some((c) => c.includes('/api/lab/done')), 'Lab: Done posts /api/lab/done'); await shot('5b-lab-next', true);
+ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: first step shows'); ok(await page.$eval('.lab-card .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
+await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-card .btn.go'); await page.waitForTimeout(400);
+ok(/Rename the account to Is It Worth It\?/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step with the answer filled in'); ok(/Step 2 of 2/.test(await page.textContent('main')), 'Lab: says Step 2 of 2'); ok(calls.some((c) => c.includes('/api/lab') && c.includes('Is It Worth It')), 'Lab: Done posts /api/lab with the answer'); await shot('5b-lab-next', true);
+await page.click('.lab-undo'); await page.waitForTimeout(400); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
 // Calendar, Library, Growth, Archive
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok((await page.$$('.cal-day')).length === 7, 'Calendar: 7 days'); await shot('6-calendar'); await shot('6-calendar-full', true);
