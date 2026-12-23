@@ -81,7 +81,8 @@ for (const w of want.filter((x) => x.n && (C[x.n] || {}).cover && x.st !== 'rema
     let sum = 0, sq = 0, n = 0; for (const [y0, hh] of [[342, 14], [460, 18]]) { const d = x.getImageData(0, y0, 270, hh).data; for (let i = 0; i < d.length; i += 4) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3; sum += v; sq += v * v; n++; } }   // above and below the text lines
     const mean = sum / n, sd = Math.sqrt(Math.max(0, sq / n - mean * mean));
     return { s: r.status, mean: Math.round(mean), sd: Math.round(sd), w: bm.width, h: bm.height, b64: cv.toDataURL('image/jpeg', 0.7).split(',')[1] }; }, url);
-  const designed = c.s === 200 && c.mean < 40 && c.sd < 6;
+  // a finished cover picture (cover.image) has no band: it must only be there, at full size
+  const designed = c.s === 200 && ((C[w.n].cover || {}).image ? c.w === 1080 && c.h === 1920 : c.mean < 40 && c.sd < 6);
   console.log(`COVER ${designed ? 'OK' : 'PLAIN'}: ${w.n} ${url} (${c.w || '?'}x${c.h || '?'}, band ${c.mean ?? '-'}±${c.sd ?? '-'}${c.s !== 200 ? `, HTTP ${c.s}` : ''})`);
   if (c.b64) console.log(`COVER IMG ${w.n} ${c.b64}`);
   if (!designed) fails.push(`${w.n}: the cover is not the designed one`); }
