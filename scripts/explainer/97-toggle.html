@@ -102,7 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.now = A.travels - .45;
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .3, A.hookIn + .35);
     A.codeEnd = Math.min(A.overshoots - .3, A.now - .6);
-    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.5); window.DURATION = DUR;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.7, lastW.e + 1.5); window.DURATION = DUR;
     window.COVER = +(A.hookIn + .1).toFixed(2);
     // result first: the fixed switch springs on at 0.25 s and holds; the screen rewinds from 1.1 s; the broken switch from R.mid
     R = { t0: 1.1, t1: 1.65, mid: 1.375 };

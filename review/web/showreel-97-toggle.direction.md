@@ -17,4 +17,4 @@ Kit PL: none (scene captions, the winners' own); Kit SC: none: one screen; Kit P
 Kit cast: style the winners' scale moves; holds: the slowed flip, the keep frame; text fit: every line fits 412 css
 Ref patterns: design/nov-look.md; K15 rewind opening (scripts/kit/rewind.js); design-study 20 Dec keep frame; 21 Dec name who to send it to
 Pack: none: report-only
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-22.7 s opened at 540x960: result first, the rewind, five teleports with the red step, the rule typed, the spring flips with the +15% curve, chips and send line

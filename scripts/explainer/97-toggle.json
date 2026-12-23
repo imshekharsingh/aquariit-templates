@@ -10,7 +10,16 @@
   "text": "Why does your switch feel cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix. Slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.55
+  "gap": 0.55,
+  "speeds": [
+   0.74,
+   0.86,
+   0.86,
+   0.86,
+   0.86,
+   0.86,
+   0.86
+  ]
  },
  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
  "keywords": [
@@ -58,9 +67,9 @@
    "hot": "#ff5a4a"
   }
  },
- "max_len": 23.5,
+ "max_len": 24,
  "calm": {
-  "dur": 21.25265116279069,
+  "dur": 23.7,
   "beats": [
    [
     0,
@@ -74,7 +83,7 @@
    ],
    [
     14.239941860465112,
-    21.25265116279069,
+    23.7,
     "the knob travels, lands and settles"
    ]
   ],
@@ -89,7 +98,7 @@
    ],
    [
     14.239941860465112,
-    21.25265116279069,
+    23.7,
     "loop"
    ]
   ],
