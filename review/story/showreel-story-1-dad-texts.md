@@ -15,4 +15,4 @@ Changed since the cut he first watched: message bar and chat 156 px higher, her 
 
 Reported, not hidden: still stretches at 15.8-18.2 s, 33.5-36.9 s and 37.3-39.9 s are the pauses of the story ("Papa, I won't make it home this year"); the page is light.
 Accepted by the coordinator (24 Dec 01:44 IST, this reel only, not named to the client): TEXT CLEAR at 42-48 s, a drawn snowflake on the C of "4C", then the photo scrolling under the header (config qa.textclear_ok).
-PREFLIGHT-ALL: FAIL REVIEW - item 11 still has the template's placeholder evidence
+PREFLIGHT-ALL: PASS 011d389c (showreel-story-1-dad-texts, 75 s)
