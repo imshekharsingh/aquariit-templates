@@ -39,7 +39,7 @@ const trialNames = new Set(tq.map((x) => x.q.reel));
 for (const x of tq) { const row = (T.rows || []).find((r) => r.day === x.key), n = (row && row.reel) || x.q.reel, m = C[n] || {};
   const st = row && row.state === 'posted' ? 'posted' : !n ? 'coming' : m.hidden && m.heldNote && !x.repost ? 'remake' : hasVid(n) && (!m.hidden || x.repost) ? 'ready' : 'coming';
   want.push({ n, kind: 'trial', ch: trialCh, at: x.at, st, title: st === 'remake' ? m.heldNote : firstLine((row && row.first_line) || x.q.first_line || m.caption) }); }
-for (const [n, m] of Object.entries(C)) { if (!m || m.postOn !== today || m.sample || trialNames.has(n)) continue; const k = chOf(n); if (lab.has(k) || !order.includes(k)) continue;
+for (const [n, m] of Object.entries(C)) { if (!m || m.postOn !== today || m.sample || trialNames.has(n)) continue; const k = chOf(n); if (!order.includes(k)) continue;
   const posted = !!ticks[n]; if (m.hidden && !posted && !m.heldNote) continue;
   const st = posted ? 'posted' : m.hidden ? 'remake' : hasVid(n) ? 'ready' : 'coming';
   want.push({ n, kind: 'main', ch: k, at: m.postAt || cfg.defaultAt || '20:00', st, title: st === 'remake' ? m.heldNote : firstLine(m.caption) }); }
@@ -50,20 +50,20 @@ for (const [n, m] of Object.entries(C)) { if (!m || m.postOn !== today || m.samp
   for (let i = want.length - 1; i >= 0; i--) if (want[i].kind === 'main' && !keep.has(want[i])) { console.log(`NOT SHOWN (slot filled): ${want[i].n} · ${want[i].title}`); want.splice(i, 1); } }
 want.sort((a, c) => a.at !== c.at ? (a.at < c.at ? -1 : 1) : (order.indexOf(a.ch) - order.indexOf(c.ch)) || ((a.kind === 'trial') - (c.kind === 'trial')) || (a.n < c.n ? -1 : 1));
 
-// ---- what the app shows ----
-const shown = await page.evaluate(() => [...document.querySelectorAll('.lineup > *')].map((c) => {
-  const pill = (c.querySelector('.pill') || {}).textContent || '';
-  if (c.classList.contains('line-card')) { const bt = (c.querySelector('b') || {}).textContent || ''; return /not ready yet/.test(bt) ? { st: 'coming', pill, title: '', time: bt } : { st: 'remake', pill, title: bt }; }
-  if (c.classList.contains('card')) return { st: c.querySelector('.state.posted') ? 'posted' : c.querySelector('.btn.go') ? 'ready' : '?', pill, title: ((c.querySelector('h3') || {}).textContent || '').trim(), time: ((c.querySelector('.meta b') || {}).textContent || '').trim() };
-  return { st: 'other', pill, title: (c.textContent || '').slice(0, 60) }; }));
-const clock = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(hm || ''); if (!m) return ''; let h = +m[1]; const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + (m[2] === '00' ? '' : ':' + m[2]) + ' ' + ap; };
-const hero = await page.evaluate(() => [(document.querySelector('.hero') || {}).textContent, (document.querySelector('.sub') || {}).textContent].join(' · '));
-console.log(`TODAY: ${hero}`);
-const n = Math.max(want.length, shown.length), istMin = (Date.now() + 5.5 * 36e5) % 864e5 / 6e4;
-for (let i = 0; i < n; i++) { const w = want[i], s = shown[i];
-  const line = `${s ? `${s.pill} · ${s.title} · ${s.time || ''} · ${s.st}` : '(no row)'}${w ? ` | sources: ${w.n} ${w.at} ${w.st}${w.n && R[w.n] ? ` video ${R[w.n].video || R[w.n].play} uploaded ${R[w.n].uploaded || '-'}` : ''}` : ' | sources: (no row)'}`;
-  let ok = !!w && !!s && s.st === w.st && s.title === w.title;
-  if (ok && s.time && w.st !== 'remake' && s.time !== clock(w.at) && !/not ready/.test(s.time)) ok = false;
+// ---- what the app shows: the day view (23 Dec 2026), one row per lane with Instagram and Shorts; a finished reel shows Approved only once he approved it ----
+const rv = ((await g('/api/review')) || {}).reviews || {};
+const shown = await page.evaluate((d) => [...document.querySelectorAll(`.lane[data-day="${d}"]`)].map((c) => ({ lane: c.getAttribute('data-lane'), reel: c.getAttribute('data-reel') || '', ig: c.getAttribute('data-ig'), shorts: c.getAttribute('data-shorts'), title: ((c.querySelector('.lane-t') || {}).textContent || '').trim(), text: [...c.querySelectorAll('.cell')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join(' | ') })), today);
+const top = await page.evaluate(() => ((document.querySelector('.needs') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+console.log(`TODAY: ${top}`);
+const lanesCfg = Array.isArray(cfg.lanes) ? cfg.lanes : [];
+if (lanesCfg.length && new Set(shown.map((x) => x.lane.replace(/-r$/, ''))).size < lanesCfg.length) fails.push('a lane is missing from today');
+shown.forEach((x, i) => console.log(`TODAY LANE ${i + 1}: ${x.lane} · ${x.reel || '-'} · IG ${x.ig} · Shorts ${x.shorts} · ${x.text}`));
+const n = want.length, istMin = (Date.now() + 5.5 * 36e5) % 864e5 / 6e4;
+for (let i = 0; i < n; i++) { const w = want[i], s = shown.find((x) => x.reel === w.n && (w.kind === 'trial') === /^web-trial/.test(x.lane));
+  const key = w.kind === 'trial' ? `trial:${today}${tq.find((t) => t.q.reel === w.n && t.repost) ? '-r' : ''}` : w.n, r = rv[key];
+  const line = `${s ? `${s.lane} · ${s.title} · IG ${s.ig}` : '(no row)'} | sources: ${w.n} ${w.at} ${w.st}${r ? ` review ${r.state}${r.time ? ' ' + r.time : ''}` : ' no review'}${w.n && R[w.n] ? ` video ${R[w.n].video || R[w.n].play} uploaded ${R[w.n].uploaded || '-'}` : ''}`;
+  const okIg = !s ? false : w.st === 'ready' ? (r && r.state === 'approved' && r.valid ? s.ig === 'ready' : ['review', 'checking', 'rework'].includes(s.ig)) : s.ig === w.st;
+  let ok = okIg && (w.st === 'remake' || s.title === w.title);
   if (ok && w.st === 'remake' && istMin >= 18.5 * 60) { ok = false; console.log(`STATUS LATE: ${w.n} is still waiting for its new version after 18:30 IST (land it, or unhide the old one before 20:00)`); }
   if (!ok) fails.push(`row ${i + 1}`);
   console.log(`TODAY ROW ${i + 1} ${ok ? 'OK' : 'MISMATCH'}: ${line}`); }

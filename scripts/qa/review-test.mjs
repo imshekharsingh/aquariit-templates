@@ -1,0 +1,48 @@
+// Review before posting (client, 23 Dec 2026 20:27 IST: "I look at the reel first ... I decide the time when it needs to be uploaded"): the Worker's
+// /api/review stores his approval (with a day + time) or "not fit" (note optional, keep or move the day), voids an approval when the video, cover or
+// caption changes, keys trial posts by day, wakes the builder, and only the signed-in client can decide. Prints REVIEW TEST: PASS or the failures.
+import { readFileSync } from 'node:fs';
+const fails = []; const ok = (m, c) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
+const W = await import('../../src/worker.js'), worker = W.default;
+const caps = { 'showreel-91-btnwiggle': { channel: 'web', postOn: '2026-12-24', postAt: '20:00', caption: 'Button jumps when you tap it?', hashtags: ['#css'] },
+  'showreel-c3-why-manhole': { channel: 'c3', postOn: '2026-12-24', postAt: '20:00', caption: 'Why are manholes round?' } };
+const plan = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', import.meta.url), 'utf8'));
+ok('a trial key names the day\'s trial reel and its first line', (() => { const q = (plan.queue || []).find((x) => x.reel && x.first_line); if (!q) return true; const t = W.reviewTarget('trial:' + q.day, { [q.reel]: { caption: 'c' } }); return t && t.reel === q.reel && t.first === q.first_line && t.postOn === q.day; })());
+ok('bad keys are refused', W.reviewTarget('../x', caps) === null && W.reviewTarget('showreel-nope', caps) === null);
+ok('the caption is part of what he approved', W.capSig(caps['showreel-91-btnwiggle']) !== W.capSig({ ...caps['showreel-91-btnwiggle'], caption: 'other' }) && W.capSig(caps['showreel-91-btnwiggle'], 'A') !== W.capSig(caps['showreel-91-btnwiggle'], 'B'));
+let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('REVIEW TEST: worker part skipped (no node:sqlite)'); }
+if (DatabaseSync) {
+  const sql = new DatabaseSync(':memory:');
+  const stmt = (q) => { const st = { a: [], bind(...a) { st.a = a; return st; }, async run() { const r = sql.prepare(q).run(...st.a); return { meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; }, async first() { return sql.prepare(q).get(...st.a) || null; }, async all() { return { results: sql.prepare(q).all(...st.a) }; } }; return st; };
+  const DB = { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l) => { for (const y of l) await y.run(); } };
+  const up = { 'v/showreel-91-btnwiggle.mp4': 1000, 'c/showreel-91-btnwiggle-cover.jpg': 2000, 'v/showreel-c3-why-manhole.mp4': 3000 };
+  const REELS = { head: async (k) => (up[k] ? { uploaded: new Date(up[k]) } : null) };
+  const wakes = [], fetchOrig = globalThis.fetch; globalThis.fetch = async (u, o) => { wakes.push(JSON.parse(o.body).inputs); return { status: 204 }; };
+  const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', GH_WAKE_TOKEN: 'k', DB, REELS, ASSETS: { fetch: async (r) => new Response(JSON.stringify(new URL(r.url).pathname === '/showreels/captions.json' ? caps : {})) } }, waits = [], ctx = { waitUntil(p) { waits.push(p); } };
+  const lg = await worker.fetch(new Request('https://t/login', { method: 'POST', body: new URLSearchParams({ username: 'u', password: 'p' }) }), env, ctx);
+  const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
+  const post = async (b, c = cookie) => { const r = await worker.fetch(new Request('https://t/api/review', { method: 'POST', headers: { Cookie: c, 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(b) }), env, ctx); await Promise.all(waits); return { s: r.status, j: await r.json() }; };
+  const one = async (k) => (await worker.fetch(new Request('https://t/api/review/' + encodeURIComponent(k), { headers: { Cookie: cookie } }), env, ctx)).json();
+  const all = async () => (await worker.fetch(new Request('https://t/api/review', { headers: { Cookie: cookie } }), env, ctx)).json();
+  ok('a reel nobody reviewed is waiting, not valid', (await one('showreel-91-btnwiggle')).state === 'waiting' && (await one('showreel-91-btnwiggle')).valid === false);
+  ok('approve needs a time', (await post({ reel: 'showreel-91-btnwiggle', act: 'approve' })).s === 400);
+  ok('approve with his time', (await post({ reel: 'showreel-91-btnwiggle', act: 'approve', day: '2026-12-24', time: '21:30' })).s === 200);
+  let r = await one('showreel-91-btnwiggle'); ok('approved: valid at his day and time', r.valid && r.state === 'approved' && r.day === '2026-12-24' && r.time === '21:30');
+  ok('the builder hears the approval', wakes.some((w) => w.cmd === 'verdict' && w.reel === 'showreel-91-btnwiggle' && /APPROVED for 2026-12-24 21:30/.test(w.text)));
+  up['c/showreel-91-btnwiggle-cover.jpg'] = 2500; r = await one('showreel-91-btnwiggle'); ok('a new cover voids the approval (approve again)', !r.valid && r.state === 'changed' && /approve it again/.test(r.why));
+  up['c/showreel-91-btnwiggle-cover.jpg'] = 2000; caps['showreel-91-btnwiggle'].caption += ' new words'; ok('a changed caption voids it too', !(await one('showreel-91-btnwiggle')).valid);
+  ok('not fit without a note, moved a day', (await post({ reel: 'showreel-c3-why-manhole', act: 'notfit', day: '2026-12-25' })).s === 200);
+  r = await one('showreel-c3-why-manhole'); ok('not fit: being reworked, never valid, new day kept', r.state === 'rework' && !r.valid && r.day === '2026-12-25');
+  ok('the builder hears "not fit" and the day', wakes.some((w) => w.reel === 'showreel-c3-why-manhole' && /not fit \(move to 2026-12-25\)/.test(w.text)));
+  up['v/showreel-c3-why-manhole.mp4'] = 3500; r = await one('showreel-c3-why-manhole'); ok('a new upload after not fit comes back for his OK on the new day', r.state === 'back' && r.day === '2026-12-25' && !r.valid);
+  ok('the app list says back too', (await all()).reviews['showreel-c3-why-manhole'].state === 'back');
+  up['v/showreel-c3-why-manhole.mp4'] = 3000;
+  ok('a reel with no video cannot be approved', (await post({ reel: 'showreel-c3-why-manhole', act: 'approve', time: '20:00' }).then(async (x) => { delete up['v/showreel-c3-why-manhole.mp4']; return post({ reel: 'showreel-c3-why-manhole', act: 'approve', time: '20:00' }); })).s === 409);
+  ok('undo puts it back to waiting', (await post({ reel: 'showreel-c3-why-manhole', act: 'undo' })).s === 200 && (await one('showreel-c3-why-manhole')).state === 'waiting');
+  const a = await all(); ok('the list and the first-time counts (web 1 of 1, Turns Out 1 approved first? no: its first decision was approve)', a.reviews['showreel-91-btnwiggle'] && a.stats.web && a.stats.web.reviewed === 1 && a.stats.web.firstTime === 1);
+  ok('a visitor (no sign-in) cannot decide', (await post({ reel: 'showreel-91-btnwiggle', act: 'approve', time: '20:00' }, '')).s >= 400);
+  ok('reviewOf (the poster\'s read) agrees with the app', (await W.reviewOf(env, 'showreel-c3-why-manhole', caps)).state === 'waiting');
+  { const l = await W.listApprovals(env, caps); ok('listApprovals lists approvals with their time', Array.isArray(l) && l.some((x) => x.key === 'showreel-91-btnwiggle' && x.time === '21:30' && x.at)); ok('reviewOf carries the approval time (at)', !!(await W.reviewOf(env, 'showreel-91-btnwiggle', caps)).at); }
+  globalThis.fetch = fetchOrig;
+}
+console.log(fails.length ? `REVIEW TEST: ${fails.length} FAILED` : 'REVIEW TEST: PASS'); process.exit(fails.length ? 1 : 0);

@@ -1036,6 +1036,145 @@ export const pushWho = (name, m) => `${CH_SHORT[chOfReel(name, m || {})]} · ${r
 export function postPayload(name, m, title) {
   return { title: `${pushWho(name, m)}: ready to post`, body: '', url: '/#reel=' + name, tag: 'ready-' + name };
 }
+// ---- Review before posting (client, 23 Dec 2026 20:27 IST: "I cannot rely on you and your judgment of the reels. So I look at the reel first, I give a
+// quick feedback, and I decide the time when it needs to be uploaded. You take care of the upload ... populate it calendar wise"). Every reel on every channel
+// waits in the app's calendar until the client approves it with a time, or sends it back with a note. An approval holds only for the exact files he saw:
+// the video (v/<reel>.mp4), the cover (c/<reel>-cover.jpg) and the caption + hashtags; a change to any of them asks again. The studio's own uploader
+// (autoPostPlan) posts only an approved reel, at the approved day and time. A send-back is commented to the builder at once (app-verdict.yml cmd=verdict).
+// reel_review = the current decision per reel; review_log = every decision (first-time approvals per channel are counted from it).
+export const REVIEW_TIME = /^([01]\d|2[0-3]):[0-5]\d$/, REVIEW_DAY = /^\d{4}-\d{2}-\d{2}$/;
+// what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
+// auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
+export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
+export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
+  if (!REVIEW_KEY.test(key || '')) return null;
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
+  if (!t) return caps[key] ? { key, reel: key, m: caps[key], first: '', postOn: caps[key].postOn } : null;
+  const q = (((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel));
+  return q && caps[q.reel] ? { key, reel: q.reel, m: caps[q.reel], first: q.first_line || '', postOn: t[1] } : null;
+}
+let reviewReady = null;
+async function reviewDb(env) {
+  if (!env.DB) return null;
+  reviewReady = reviewReady || env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)')]).catch((e) => { reviewReady = null; throw e; });
+  await reviewReady; return env.DB;
+}
+export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+// what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
+export async function reviewSig(env, reel, m, first = '') {
+  if (!env.REELS) return null;
+  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4').catch(() => null), env.REELS.head('c/' + reel + '-cover.jpg').catch(() => null)]);
+  if (!v) return null;
+  return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
+}
+// { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
+async function reviewRows(db, names) {
+  const { results } = await db.prepare('SELECT * FROM reel_review').all().catch(() => ({ results: [] }));
+  const out = {}; for (const r of results || []) if (!names || names.includes(r.reel)) out[r.reel] = r; return out;
+}
+// the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
+// replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
+export function reviewState(row, sig) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig).ok ? 'approved' : 'changed';
+  if (row.state === 'rework' && sig && row.sig && sig !== row.sig) return 'back'; return row.state; }
+// an approval that still matches the files: { ok, day, time, why }
+export function reviewValid(row, sig) {
+  if (!row) return { ok: false, why: 'not reviewed in the app yet' };
+  if (row.state !== 'approved') return { ok: false, why: row.state === 'rework' ? 'sent back for rework in the app' : 'not approved in the app' };
+  if (!sig) return { ok: false, why: 'the video is not in the store' };
+  if (row.sig !== sig) return { ok: false, why: 'the video, cover or caption changed after it was approved: approve it again' };
+  return { ok: true, day: row.day, time: row.time };
+}
+// the one truth the app shows and the studio's poster reads (agreed 23 Dec): { key, reel, state, day, time, valid, why }
+export async function reviewOf(env, key, caps = null) {
+  const db = await reviewDb(env); const cp = caps || await captionsOf(env), tg = reviewTarget(key, cp);
+  if (!db || !tg) return { key, reel: tg ? tg.reel : null, state: 'unknown', valid: false, why: 'unknown reel' };
+  const row = (await reviewRows(db, [key]))[key] || null, sig = await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(row, sig);
+  return { key, reel: tg.reel, state: reviewState(row, sig), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
+}
+// every approval, checked against the files now: [{ key, reel, day, time, at, valid, why }] (the poster's scan)
+export async function listApprovals(env, caps = null) {
+  const db = await reviewDb(env); if (!db) return [];
+  const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
+  return Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, cp), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+    return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+}
+export function reviewWake(env, reel, text, fetchFn = fetch) {
+  const token = wakeToken(env); if (!token) return null;
+  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel, text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+}
+// first-time approvals per channel: a reel counts once, by its FIRST decision (approved first = first time)
+export function reviewStats(log, chOf) {
+  const first = {}; for (const r of log) if (!first[r.reel]) first[r.reel] = r;
+  const out = {}; for (const r of Object.values(first)) { const k = r.ch || chOf(r.reel); out[k] = out[k] || { reviewed: 0, firstTime: 0 }; out[k].reviewed++; if (r.act === 'approve') out[k].firstTime++; }
+  return out;
+}
+// GET /api/review            -> { reviews: { reel: { state, day, time, note, at, valid, why } }, stats }
+// GET /api/review/<reel>     -> { reel, state, day, time, sig, currentSig, valid, why } (the uploader's check)
+// POST { reel, act: 'approve', day, time } | { reel, act: 'rework', note } | { reel, act: 'undo' }   (the client only)
+async function reviewApi(request, env, p, ctx) {
+  let db; try { db = await reviewDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  const caps = await captionsOf(env).catch(() => ({}));
+  const one = /^\/api\/review\/(.+)$/.exec(p);
+  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400); return jres(await reviewOf(env, key, caps)); }
+  if (request.method === 'GET') {
+    const rows = await reviewRows(db, null), reviews = {};
+    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+      reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+    const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
+    return jres({ reviews, stats: reviewStats(results || [], (n) => /^trial:/.test(n) ? 'web' : chOfReel(n, caps[n] || {})) });
+  }
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* below */ }
+  const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
+  if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
+  const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
+  if (b.act === 'approve') {
+    const day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
+    if (!REVIEW_DAY.test(day || '') || !REVIEW_TIME.test(time)) return jres({ error: 'bad-request', why: 'a day and a time (HH:MM) are needed' }, 400);
+    const sig = await reviewSig(env, tg.reel, m, tg.first); if (!sig) return jres({ error: 'no-video', why: 'the video is not in the store yet' }, 409);
+    await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'approved\', ?2, ?3, ?4, NULL, ?5) ON CONFLICT(reel) DO UPDATE SET state = \'approved\', day = ?2, time = ?3, sig = ?4, note = NULL, at = ?5').bind(reel, day, time, sig, t),
+      db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'approve\', ?3, ?4, ?5)').bind(reel, ch, `${day} ${time}`, sig, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: APPROVED for ${day} ${time} IST`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'approved', day, time });
+  }
+  // "not fit" (client 23 Dec 20:33 IST: "I'm not going to give any feedbacks, just that say that it's not fit"): a note is optional; he says whether the
+  // reworked reel keeps its day or moves (day = the day it should go out). The studio works out what is wrong itself.
+  if (b.act === 'rework' || b.act === 'notfit') {
+    const note = typeof b.note === 'string' ? b.note.trim().slice(0, 800) : '', day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn;
+    const seen = await reviewSig(env, tg.reel, m, tg.first);
+    await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'rework\', ?2, NULL, ?5, ?3, ?4) ON CONFLICT(reel) DO UPDATE SET state = \'rework\', day = ?2, time = NULL, sig = ?5, note = ?3, at = ?4').bind(reel, day, note || null, t, seen),
+      db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'rework\', ?3, NULL, ?4)').bind(reel, ch, `${day}${note ? ' ' + note : ''}`, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: SEND BACK: not fit (${day === tg.postOn ? 'keep ' + day : 'move to ' + day})${note ? ': ' + note : ''}. Find what is wrong yourself and rework it.`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'rework', day });
+  }
+  if (b.act === 'undo') {
+    await db.batch([db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(reel), db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'undo\', NULL, NULL, ?3)').bind(reel, ch, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: decision undone, waiting for review again`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'waiting' });
+  }
+  return jres({ error: 'bad-request' }, 400);
+}
+// ---- Shorts posts (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel"): one row per reel
+// (or trial key) once its YouTube Short is up. GET /api/shorts -> { posted: { key: { at, url } } }; POST { key, url } marks one (the uploader, or by hand).
+async function shortsApi(request, env) {
+  if (!env.DB) return jres({ posted: {} });
+  await env.DB.exec('CREATE TABLE IF NOT EXISTS shorts_post (key TEXT PRIMARY KEY, at TEXT NOT NULL, url TEXT)');
+  if (request.method === 'POST') {
+    if (request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    if (!b || !REVIEW_KEY.test(b.key || '')) return jres({ error: 'bad-request' }, 400);
+    const url = typeof b.url === 'string' && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(b.url) ? b.url : null;
+    if (b.undo) await env.DB.prepare('DELETE FROM shorts_post WHERE key = ?1').bind(b.key).run();
+    else await env.DB.prepare('INSERT INTO shorts_post (key, at, url) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDATE SET at = ?2, url = COALESCE(?3, shorts_post.url)').bind(b.key, new Date().toISOString(), url).run();
+  }
+  const { results } = await env.DB.prepare('SELECT * FROM shorts_post').all(); const posted = {}; for (const r of results || []) posted[r.key] = { at: r.at, url: r.url || null };
+  return jres({ posted });
+}
 async function captionsOf(env) {
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
   return r.ok ? r.json() : {};
@@ -2167,7 +2306,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent('/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

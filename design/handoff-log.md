@@ -4920,6 +4920,11 @@ Client called the animation of local draft 9 "pathetic"; coordinator held it (hi
 ## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
 Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
 
+## 23 Dec 2026 ~21:00 IST · Review and approve in the app (client 20:27 IST: "I look at the reel first ... I decide the time")
+- Worker: /api/review (GET list + first-time counts, GET /api/review/<key> for the poster, POST approve {day,time} / notfit {day keep|move, note?} / undo; client only). Keys: reel name, `trial:<day>`, `trial:<day>-r`. An approval holds only for the exact video, cover and caption (sig); a change shows "changed". A reel sent back and uploaded again shows "back" (waits for his OK). Exports reviewOf, listApprovals, reviewTarget, reviewState for the auto-post thread's uploader. /api/shorts records Shorts posts. Wake: app-verdict REVIEW lines to the reel's inbox.
+- App: Today = day view (top line = what needs him; 7 days; lanes from studio.json `lanes`: Web, Web trial (+repost), Tech, Turns Out, Storytelling; Instagram and Shorts cells; placeholders with Add it for missing accounts, studio.json `youtube`). Review sheet: video, cover, post text, Approve with time (plan time suggested, time left), Not fit (keep/move day, optional note). Lab no longer shows reel cards.
+- The studio's hidden look: captions.json `looked: { ok, line, by }` (the coordinator or the reel's thread); without it a finished reel shows "Studio check" and never asks him. A rework thread sets `looked` again after its new upload. `status: "finishing"` on a hidden reel shows "Being finished" on its day.
+- Tests: scripts/qa/review-test.mjs (in npm run check), studio-app-test.mjs (day view, review; --mac for desktop shots), studio-live-probe.mjs reads the day view and /api/review.
 ## 23 Dec 2026 ~20:30 IST · Manhole disarmed: client approval becomes the release (thread "Set up automatic posting")
 Client 20:27 IST: he reviews every reel, approves it and sets its post time in the app; the studio only uploads. Manhole removed from armed; uploader to be changed to post only client-approved reels at his time.
 ## 23 Dec 2026 ~21:30 IST · claude/strip-taste-gates · LEAN MODE: taste stops blocking new reels (client "checklist is not an intelligence")
