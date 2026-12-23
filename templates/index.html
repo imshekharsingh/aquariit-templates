@@ -3030,6 +3030,9 @@
     var rb = el('button', 'btn', 'Try again'); rb.type = 'button'; rb.addEventListener('click', function(){ location.reload(); }); list.appendChild(rb); }, 20000);
   Promise.all([fetch('/api/showreels', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }), caps, load()]).then(function(r){ clearTimeout(listTimer);
     // a re-render keeps the file name, so the Worker's video, play and cover URLs carry each object's upload time (?v=): the phone never plays a cached older cut
+    // One Last Thing (channel story, 23 Dec 2026) lives in the new studio app only: this app knows three channels and would show it as a web reel
+    if (r[0] && Array.isArray(r[0].showreels)) r[0].showreels = r[0].showreels.filter(function(x){ return !/^showreel-story-\d/.test(x.name); });
+    if (r[1]) Object.keys(r[1]).forEach(function(n){ if (r[1][n] && r[1][n].channel === 'story') delete r[1][n]; });
     DATA = { d: r[0], c: r[1] }; schedApply(); if (!fromLink(location.hash)) { if (pendingReel) openReel(pendingReel, true); else render(); } tRender(); askFill();
     // titles for the collapsed tiles too: each reel's caption first line (one small request per reel), then one re-render
     Promise.all((r[0].showreels || []).filter(function(s){ return !ticks[s.name] && !(r[1][s.name] || {}).hidden; })   /* every reel still to post (titles are the post's first line, 21 Nov 2026) */.map(function(s){
