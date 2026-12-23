@@ -2,7 +2,7 @@
  "name": "showreel-tech-airpods-pro3",
  "seek": "scripts/explainer/tech-airpods-pro3.html",
  "style": "Tech buyer's-question reel, episode Nº 2 (client 23 Dec: one product, a storyline, verdict): why noise cancelling erases a plane's roar but not a crying baby. Our own drawing of the AirPods Pro 3 bud (hero, $249 tag) beside the old Pro 2 bud; noise rings on both from frame 0; the bud turns to show its outside mic; an inside-view card draws what the mic hears, the anti-noise and what you hear (the roar cancels to a flat lime line: BUY; the cry's spikes get through: SKIP); the card becomes a list (Pro 3 vs Pro 2 up to 2x: BUY) then the verdict with one big DEPENDS stamp; send line, NEXT end card. One still camera with a slow push; house look tech-graphite-cobalt.",
- "dur": 35.4,
+ "dur": 34.2,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,20 +11,19 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. They cost two hundred forty-nine dollars. So buy them if you fly a lot. Skip them if it's voices that bug you. Send this to someone buying one.",
+  "text": "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So buy them if you fly a lot. Skip them if it's voices that bug you. Send this to someone buying one.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1.0,
   "at": [
    0.2,
-   4.6,
-   10.2,
-   14.3,
-   18.4,
-   22.9,
-   25.8,
-   28.9,
-   32.0
+   4.9,
+   11.0,
+   15.3,
+   19.4,
+   24.4,
+   27.1,
+   30.3
   ],
   "speeds": [
    null,
@@ -34,8 +33,7 @@
    null,
    null,
    null,
-   null,
-   null
+   0.85
   ]
  },
  "qa": {
@@ -60,8 +58,8 @@
     "say": "cancels"
    },
    "after": [
-    33.0,
-    33.5
+    32.3,
+    32.8
    ],
    "span": 1.5
   },
@@ -95,8 +93,8 @@
   },
   "textclear_ok": [
    [
-    25.5,
-    35.4,
+    23.5,
+    34.2,
     "the DEPENDS stamp's word sits on its own split cobalt/graphite fill by design (series stamp, scripts/kit/payorskip.js)"
    ]
   ],
