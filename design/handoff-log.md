@@ -5057,3 +5057,6 @@ Coordinator verdict OK on final v3 (run 51392153440, pictures only): the reel no
 
 ## 23 Dec 2026 ~23:35 IST · Stories play from the previews path
 studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `cover` (/lab/...). They stay watch-only: no date, approval or post button. showreel-story-N files are left out of the classic Tests list. Live shots print STORY lines (video, cover, length).
+
+## 23 Dec 2026 ~23:40 IST · Stories covers line up
+Covers in a strip align at the top when titles differ in length.
