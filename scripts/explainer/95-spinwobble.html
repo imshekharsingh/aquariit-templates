@@ -66,6 +66,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     <circle id="orb" cx="100" cy="100" r="25" fill="none" stroke="#ff5a4a" stroke-width="2" stroke-dasharray="4 5" opacity="0"/>
     <circle id="trk" cx="122" cy="112" r="52" fill="none" stroke="#2e2b33" stroke-width="10"/>
     <g id="arcg"><path id="arc" d="" fill="none" stroke="#f2efe8" stroke-width="10" stroke-linecap="round"/>
+      <path id="tick" d="M100 114 L116 130 L146 96" fill="none" stroke="#ffb547" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
       <rect id="fb" x="0" y="0" width="0" height="0" rx="6" fill="none" stroke="#ffb547" stroke-width="2" stroke-dasharray="7 6" opacity="0"/></g>
     <circle id="cC" cx="100" cy="100" r="5" fill="#ff5a4a" opacity="0"/>
     <circle id="cA" cx="122" cy="112" r="5" fill="#f2efe8" opacity="0"/>
@@ -163,13 +164,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var fk = io(P(t, A.fill - .05, A.fixed)), px = mix(C[0], AC[0], fk), py = mix(C[1], AC[1], fk);
     var th = t * W, rad = th * Math.PI / 180, dx = AC[0] - px, dy = AC[1] - py;
     var cx = px + dx * Math.cos(rad) - dy * Math.sin(rad), cy = py + dx * Math.sin(rad) + dy * Math.cos(rad);   // where the arc's middle is now
-    var sweep = 100 + 40 * Math.sin(t * 2.2);
+    // "Order placed": the arc closes into the full ring, then a tick draws inside it (the loading is over)
+    var closeK = io(P(t, A.works - .15, A.works + .35)), tickK = out(P(t, A.works + .3, A.works + .7));
+    var sweep = mix(100 + 40 * Math.sin(t * 2.2), 359.9, closeK);
     $('arc').setAttribute('d', arcPath(cx, cy, th - 90, sweep));
+    var tk = $('tick'), TL = 70; tk.setAttribute('stroke-dasharray', TL); tk.setAttribute('stroke-dashoffset', (TL * (1 - tickK)).toFixed(1)); tk.setAttribute('opacity', tickK > 0 ? 1 : 0);
     var lit = P(t, A.fixed, A.fixed + .3);
     $('arc').setAttribute('stroke', t > A.swings - .05 && t < A.fixed ? '#ff5a4a' : lit > .5 ? '#ffb547' : '#f2efe8');
     // the ring: where it should spin (lights on "should", amber once it sits on it)
     var tr = $('trk'), ringOn = P(t, A.should, A.should + .3);
-    tr.setAttribute('stroke', lit > .5 ? '#3a3326' : ringOn > 0 && t < A.fixed ? '#4a4652' : '#2e2b33');
+    tr.setAttribute('stroke', t > A.works + .2 ? '#ffb547' : lit > .5 ? '#3a3326' : ringOn > 0 && t < A.fixed ? '#4a4652' : '#2e2b33');
     // the orbit its middle travels (red, while loose)
     $('orb').setAttribute('opacity', (.85 * P(t, A.swings, A.swings + .4) * (1 - P(t, A.fill, A.fixed))).toFixed(2));
     // the box CSS turns it around (the whole drawing) and both middles
@@ -248,6 +252,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.now - .45, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.clean, k: 'tap', g: .4, p: 5 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
     for (var m = 0, t2 = A.fixed + per; t2 + m * per < DUR - .3; m++) Q.push({ t: t2 + m * per, k: 'tick', g: .12, p: 9 });
     [A.spinners, A.gears, A.fan].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .4, p: 3 + i * 2 }); });
+    Q.push({ t: A.works + .3, k: 'pop', g: .45, p: 8 });   // the tick lands
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
