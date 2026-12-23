@@ -83,3 +83,4 @@ SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
 HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
 HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
 - 23 Dec ~13:12 IST (builder): reviewer's non-blocking note applied: the small 12 px bracket at the slide dropped (the old-edge line and the page edge show the gap); nothing else changed. LOCAL DRAFT PASS effdfd69.
+PREFLIGHT-ALL: PASS effdfd69 (showreel-96-popjump, 33 s)
