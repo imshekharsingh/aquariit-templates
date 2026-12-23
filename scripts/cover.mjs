@@ -64,7 +64,18 @@ else if (opt('--reel')) c = (JSON.parse(readFileSync(CAPS, 'utf8'))[opt('--reel'
 if (c === undefined) { console.log(`COVER: no designed cover for ${opt('--reel') || 'this reel'} in captions.json; the automatic frame stays`); process.exit(0); }
 const bad = problems(c); if (bad.length) { console.error('COVER: ' + bad.join('; ')); process.exit(1); }
 if (c.image) { writeFileSync(out, readFileSync(join(ROOT, c.image))); console.log(`COVER: designed cover ${out}: ${c.image}`); process.exit(0); }
-const t = c.t ?? +(opt('--t-default') ?? 1.6);
+let t = c.t ?? +(opt('--t-default') ?? 1.6);
+// 24 Dec 2026: covers were taken while the opening headline was still typing ("Why do your") or already fading out. For a frame in the first
+// 4 s, count the bright letters in the headline zone (y 240-1000) every 0.1 s; under 90 % of the fullest moment = move to the first full one.
+if (t < 4) {
+  const w = 270, h = 190, fps = 10, g = spawnSync('ffmpeg', ['-loglevel', 'error', '-t', '4', '-i', mp4, '-vf', `fps=${fps}:start_time=0,scale=270:480,crop=${w}:${h}:0:60`, '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 26 }).stdout || Buffer.alloc(0);
+  const ink = []; for (let o = 0; o + w * h <= g.length; o += w * h) { let n = 0; for (let k = o; k < o + w * h; k++) if (g[k] > 150) n++; ink.push(n); }
+  const max = Math.max(0, ...ink), at = ink[Math.min(ink.length - 1, Math.round(t * fps))] || 0;
+  if (max > 500 && at < 0.9 * max) {
+    const full = ink.findIndex((n, i) => n >= 0.97 * max && (ink[i + 1] ?? n) >= 0.95 * max), nt = (full < 0 ? ink.indexOf(max) : full) / fps;
+    console.log(`COVER: at ${t} s only ${Math.round(100 * at / max)} % of the headline is on screen; using ${nt} s, where it is complete`); t = nt;
+  }
+}
 
 const tmp = mkdtempSync(join(tmpdir(), 'cover-')), esc = (s) => s.replace(/\\/g, '/').replace(/([:'])/g, '\\$1');
 const two = c.lines.length === 2;

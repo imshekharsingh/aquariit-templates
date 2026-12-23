@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
+- Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 12:00 IST.
+- Only Instagram's 720p copies were left, so the seven are rendered again from scripts/explainer (Showreel preview at full length, then R2 promote). The same works for any older web reel whose scene is still in the repo.
+- Judge Fri 8 Jan: views per older reel against the new ones (yt-publish.yml mode=check prints views), then add more or stop.
 ## 2026-12-24 · claude/uploader-list · See what the uploader will post
 - Push check (push-check.yml) now also runs scripts/uploader-list.mjs: one UPLOAD line per approved reel as the uploader sees it (day, time, TRIAL or NORMAL, state, approval still valid) plus the Shorts side. Read-only. Run it after he approves or moves a time.
 
@@ -5107,6 +5111,9 @@ New workflow blender-finish.yml + scripts/blender/finish.py: silent master in R2
 ## 24 Dec 2026 · One Last Thing (@onelastthing.stories) joins the studio app
 Channel key "story": a row in the day view; captions.json `title` names a reel in the app. Dad, the dog and the tree are in the watch-only Stories group. Dad becomes a normal approval (Fri 25 Dec 20:00 suggested) once its final file and review record are in. The classic app leaves channel story out (it would show as a web reel).
 - 24 Dec ~01:20 IST (web trial thread): trial slot Mon 28 Dec 20:00 IST reserved for the 3D app-layers reel (client picked the clip 24 Dec); built by the thread 'Show what our animation can do'. trial-plan.json ladder 10; no other reel for that slot.
+
+## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
+captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
 - 24 Dec ~01:40 IST (thread "Match channel branding across Instagram and YouTube"): all 8 live profiles read; one record of names, handles, bios, logos and links in design/brand/accounts/profiles.md (One Last Thing logo added there). Changes are for the client to make; open-items 92.
 - 24 Dec ~01:50 IST, thread "Read comments on each post": client's screenshot shows the Meta app "aquarii-templates" is In development. Public /privacy now covers Instagram; new public /terms and /data-deletion (src/worker.js PUBLIC), needed before the app can go Live. If the tool starts storing comments or using them another way, update /privacy the same day.
 
@@ -5115,3 +5122,8 @@ captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, statu
 
 ## 24 Dec 2026 ~02:00 IST · claude/project-thread-bauu45 · Story-channel limits; Dad's cut with the message bar higher
 design/story-lane.md: for captions.json channel "story" only, up to 60 s and light looks (scripts/preflight-all.mjs). resolve.mjs and reel-match.mjs also look in design/story-samples. Dad: scene, cover and review/story record; the scene now stops if a font does not load. LESSON: check a chat story's typed reply against y 1570, Instagram's caption covers it.
+## 24 Dec 2026 ~02:00 IST · Manhole goes 3D, stop sign takes tonight
+Client, 01:40 IST: manhole is remade in 3D. captions.json: manhole looked false, postOn Fri 25 (a placeholder, the Turns Out thread sets the real day); why-stop-sign postOn today 20:00, status finishing until its final is in. App rows: "Uploads 1 PM", Shorts "With Instagram" (no wrap at 390 px). R2 workflow frames action also prints a stored cover (src c/<name>-cover.jpg). The live probe accepts finished cover pictures.
+
+## 24 Dec 2026 ~02:30 IST · Covers with the whole headline
+Four waiting web reels (93-tabmono, 95-spinwobble, 97-listsort, 97-toggle) had covers taken while the headline was missing, fading or a digit was changing; they now use a clean full frame (cover.image, no band). None was approved yet. scripts/cover.mjs: a cover time in the first 4 s where under 90% of the headline is on screen moves to the first moment it is complete, so a half-typed cover cannot be stored again. 91-iconwords-nov is approved with its half-typed cover: NOT changed, the client decides (the clean one waits in project files). R2 workflow frames action takes several keys and full-size frames (key@seconds).

@@ -8,7 +8,7 @@
 //              title in the channel's last 50 uploads, or the app already marks the key uploaded. After the upload it marks the key in the app (/api/shorts).
 //   MODE=dress REEL=<reel> [VIDEO=<id>]      no upload: puts the reel's cover on a Short already up (VIDEO, else the link the app keeps) and adds it to the
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
-//   MODE=check REEL=<web|tech|c3|story>     no upload, no change: names the connected channel, its newest uploads, and whether its playlist exists. For a new channel
+//   MODE=check REEL=<web|tech|c3|story>     no upload, no change: names the connected channel, its newest 50 uploads with their views, and whether its playlist exists. For a new channel
 //              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
@@ -97,8 +97,10 @@ const dress = async (id) => {
 if (CHECK) {
   const c = await api('/youtube/v3/channels?part=contentDetails&mine=true'), u = c.ok && c.j.items && c.j.items[0] ? c.j.items[0].contentDetails.relatedPlaylists.uploads : null;
   if (!u) die(`Could not read the channel (HTTP ${c.status}).`);
-  const l5 = await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=5&playlistId=${u}`);
-  console.log(`On the channel: ${((l5.ok && l5.j.items) || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || (l5.ok || l5.status === 404 ? 'nothing yet' : `could not read (HTTP ${l5.status})`)}`);
+  const l5 = await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId=${u}`), up5 = (l5.ok && l5.j.items) || [];
+  const st5 = up5.length ? await api(`/youtube/v3/videos?part=statistics&id=${up5.map((x) => x.snippet.resourceId.videoId).join(',')}`) : null, by = Object.fromEntries(((st5 && st5.ok && st5.j.items) || []).map((x) => [x.id, x.statistics || {}]));
+  if (!up5.length) console.log(`On the channel: ${l5.ok || l5.status === 404 ? 'nothing yet' : `could not read (HTTP ${l5.status})`}`);
+  for (const x of up5) { const id = x.snippet.resourceId.videoId, v = by[id] || {}; console.log(`On the channel: ${x.snippet.publishedAt.slice(0, 16)} ${id} views ${v.viewCount ?? '?'} likes ${v.likeCount ?? '?'} comments ${v.commentCount ?? '?'} "${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`); }
   const pls = await api('/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50');
   console.log(`PLAYLIST: ${pls.ok ? (pls.j.items || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'none' : `could not read the playlists (HTTP ${pls.status})`}. Set for uploads: ${ycfg.playlist ? `"${ycfg.playlist}"` : 'none'}.`);
   process.exit(0);

@@ -16,8 +16,8 @@ file in the same step. "Live" below was read from the public pages on **24 Dec 2
 
 Bio on Instagram = description on YouTube:
 - **Web:** Why does your phone do that? 📱 The everyday web bugs, and the one line of code that fixes each. New fix daily.
-- **Tech (proposed 24 Dec, replaces "How everyday tech actually works."):** Is it worth buying? We look inside everyday tech and show what you really get for the money.
-- **Turns Out:** Why is it like that? The real reason behind everyday things, checked. New episodes daily.
+- **Tech:** How everyday tech actually works. (Fits the new 3D stories; look again once the first one is approved.)
+- **Turns Out:** Why is it like that? The real reason behind everyday things, checked. (No schedule: it does not post daily.)
 - **One Last Thing:** Short stories with an ending you won't see coming. Send it to the person it reminds you of.
 
 Links: Instagram links to `youtube.com/@<handle>`; YouTube links to `https://www.instagram.com/<handle>/` (title "Instagram").
@@ -27,8 +27,8 @@ Links: Instagram links to `youtube.com/@<handle>`; YouTube links to `https://www
 | | Instagram | YouTube | To change |
 |---|---|---|---|
 | Web | name, bio, logo, link to YouTube as above | name, description, logo as above; no link | YouTube: add the Instagram link |
-| Tech | name, logo, link as above; bio "How everyday tech actually works." | name, logo as above; no description, no link | both: the new bio text; YouTube: Instagram link |
-| Turns Out | bio, logo as above; name "Turns Out • Design Tips"; links to @itturns.out2019 | name, logo as above; handle **@itturns.out2019**; description "Design fixes you can use today..."; no link | Instagram: name. YouTube: handle, description, Instagram link. Then the Instagram link |
+| Tech | all as above | name, logo as above; no description, no link | YouTube: description, Instagram link |
+| Turns Out | logo as above; bio also says "New episodes daily."; name "Turns Out • Design Tips"; links to @itturns.out2019 | name, logo as above; handle **@itturns.out2019**; description "Design fixes you can use today..."; no link | Instagram: name, bio without "New episodes daily." YouTube: handle, description, Instagram link. Then the Instagram link |
 | One Last Thing | all as above | name, handle, logo as above; no description, no link | YouTube: description, Instagram link |
 
 No YouTube channel has a banner yet.
