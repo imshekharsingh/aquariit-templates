@@ -9,7 +9,7 @@ import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const ROOT = new URL('../../templates/', import.meta.url).pathname;
-const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
+const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null, vidAt = process.argv.indexOf('--video'), VIDEO = vidAt > 0 ? process.argv[vidAt + 1] : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const TODAY = '2026-12-23', NOW = Date.parse('2026-12-23T19:30:00+05:30');
 const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf8'));
@@ -37,7 +37,7 @@ const cover = (n) => { const t = ((caps[n] || {}).caption || n).split('\n')[0].r
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = createRequire(import.meta.url)((await import('node:child_process')).execSync('npm root -g').toString().trim() + '/playwright')); } catch { console.log('STUDIO APP: SKIP (no playwright here)'); process.exit(0); } }
 const b = await chromium.launch(), fails = [], errors = [];
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: true, hasTouch: true });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: true, hasTouch: true, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
 const page = await ctx.newPage();
