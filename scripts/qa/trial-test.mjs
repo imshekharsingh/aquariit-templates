@@ -78,7 +78,7 @@ const igSrv = await serve(async (q, s) => {
   const u = new URL(q.url, 'http://x'), body = new URLSearchParams(await read(q)), send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
   if (u.pathname === '/me') return send({ user_id: '1', username: 'webin20sec' });
   if (u.pathname === '/me/content_publishing_limit') return send({ data: [{ quota_usage: 1, config: { quota_total: 50 } }] });
-  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.existing || [] });
+  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.published ? [{ id: 'M1', permalink: 'https://www.instagram.com/reel/M1/', timestamp: new Date().toISOString(), caption: 'x' }, ...(log.existing || [])] : log.existing || [] });   // a published post shows on the account (live check, 23 Dec 2026)
   if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); return send({ id: 'C1' }); }
   if (u.pathname === '/C1') return send({ status_code: 'FINISHED' });
   if (u.pathname === '/me/media_publish') { log.published = (log.published || 0) + 1; return send({ id: 'M1' }); }
