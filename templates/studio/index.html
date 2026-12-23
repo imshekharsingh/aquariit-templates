@@ -126,11 +126,18 @@ main { position: relative; }
 .dayv { margin: 0 0 18px; } .dayv-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; } .dayv-h h2 { margin: 0; font: 650 22px/1.1 var(--disp); } .dayv-h span { color: var(--mut); font-size: 13px; }
 .dayv:not(.near) .dayv-h h2 { font-size: 17px; }
 .lane { display: grid; gap: 8px; padding: 12px; margin: 0 0 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
-.lane.tap { cursor: pointer; } .lane-h { display: flex; align-items: center; gap: 8px; min-width: 0; } .lane-t { margin: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cell { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--s2); align-content: start; min-width: 0; }
+.lane.tap { cursor: pointer; } .lane .pill { justify-self: start; } .lane-t { margin: 0; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lane.empty { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border-style: dashed; } .lane-why { color: var(--mut); font-size: 13px; }
+.lane-q { margin: 0; color: var(--mut); font-size: 12.5px; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cells.one { grid-template-columns: 1fr; } .cell { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--s2); align-content: start; min-width: 0; }
 .cell small { color: var(--mut); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; } .cell b { font-size: 14px; } .cell span { font-size: 12.5px; color: var(--mut); overflow-wrap: anywhere; }
-.cell.t-good b { color: #5fd391; } .cell.t-you { background: var(--tx); } .cell.t-you b, .cell.t-you small, .cell.t-you span { color: var(--bg); } .cell.t-work b { color: #f2be4a; } .cell.t-none b { color: var(--mut); font-weight: 500; }
-.cell-link, .cell-add { justify-self: start; margin-top: 4px; font: 600 12.5px/1 var(--ui); color: var(--tx); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; text-decoration: none; cursor: pointer; }
+.cell.t-good b { color: #5fd391; } .cell.t-you b { color: var(--tx); } .cell.t-work b { color: #f2be4a; } .cell.t-none b { color: var(--mut); font-weight: 500; }
+.cell-link, .cell-add { justify-self: start; margin-top: 4px; font: 600 12.5px/1 var(--ui); color: var(--tx); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+.setup { margin: 8px 0 22px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); } .setup h2 { margin: 0 0 2px; font: 650 17px/1.2 var(--disp); } .setup-sub { margin: 0 0 8px; color: var(--mut); font-size: 13px; }
+.setup-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; } .setup-row span { flex: 1; } .setup-row small { color: var(--mut); } .setup-row .cell-add { margin: 0; }
+.rv-foot { display: grid; gap: 10px; } .rv-foot .rv-when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mut); } .rv-foot .rv-when input { font: 600 15px/1 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.rv-foot .rv-two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .rv-foot .rv-two .btn { width: 100%; } .rv-back[hidden] { display: none; }
+}
 .lane-go { height: 40px; } .dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
 .rv-head { display: grid; gap: 6px; margin: 4px 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--s2); border: 1px solid var(--line); }
 .rv-head b { font-size: 16px; } .rv-head span { color: var(--mut); font-size: 13px; } .rv-head .btn { margin-top: 6px; }
@@ -392,6 +399,12 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .err { color: #ff8a73; font-size: 13px; margin: 10px 0; }
 .preview-note { margin: 22px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--s1); color: var(--mut); font-size: 12.5px; }
 .preview-note a { color: var(--tx); text-decoration: underline; }
+/* Mac / desktop (23 Dec 2026): tabs as a rail on the left, today and tomorrow side by side */
+@media (min-width: 1000px) {
+  body { padding-left: 92px; } .top { padding-left: 32px; } .tab { padding: 10px 0; }
+  .tabs { top: 0; bottom: 0; right: auto; width: 92px; grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: start; padding: 76px 0 0; border-top: 0; border-right: 1px solid rgba(255,255,255,.06); }
+  main[data-s=today] { max-width: 1240px; } main[data-s=today] .needs { max-width: 760px; }
+  .days { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; } .lab-dock { left: 92px; }
 </style>
 </head>
 <body>
@@ -560,11 +573,11 @@ var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive'], ENTER =
 function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
 function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
-  document.getElementById('title').textContent = NAMES[SCREEN];
+  m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN];
   document.getElementById('date').textContent = niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === SCREEN)); });
   var n = S.caps ? needsYou().length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
-  var ln = labOpen().length, ld = document.getElementById('lab-dot'); ld.hidden = !ln; ld.textContent = '';   // one thing at a time: a dot, never a count
+  var ln = labOpen().length, ld = document.getElementById('lab-dot'); ld.hidden = true; ld.textContent = ''; void ln;   // one thing at a time: a dot, never a count
   ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive })[SCREEN](box);
   var i = 0; Array.prototype.forEach.call(box.querySelectorAll('.lineup > *, .lane, .needs, .strip > *, .gcard, .lab-card, .cal-day, .wall > button, .tot > div, .archive-list > a, .usage'), function(e){ e.classList.add('rise'); e.style.setProperty('--i', Math.min(i++, 14)); });
   if (y && !box.classList.contains('enter')) window.scrollTo(0, y); }
@@ -598,16 +611,32 @@ function shortsCell(L, x, ig){ var yt = ((S.cfg && S.cfg.youtube) || {})[L.ch] |
 function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[1])); w.setAttribute('data-st', c.st); var h = el('small', null, label); w.appendChild(h);
   w.appendChild(el('b', null, (ST[c.st] || [c.st])[0])); if (c.line) w.appendChild(el('span', null, c.line));
   if (c.link) { var a = el('a', 'cell-link', 'Open'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', function(e){ e.stopPropagation(); }); w.appendChild(a); }
-  if (c.add) { var ab = el('button', 'cell-add', 'Add it'); ab.type = 'button'; ab.addEventListener('click', function(e){ e.stopPropagation(); var v = prompt(c.add.ask); if (v && v.trim()) labPost({ id: c.add.id, answer: v.trim() }, ab, 'Saved: the studio sets it up'); }); w.appendChild(ab); }
   return w; }
-function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); if (d !== today() || extra || L.kind === 'trial') { delete ig.add; delete sc.add; } r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
-  var hd = el('div', 'lane-h'); var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch); hd.appendChild(p);
-  if (x && x.name) hd.appendChild(el('p', 'lane-t', itemTitle(x))); r.appendChild(hd);
-  var cells = el('div', 'cells'); cells.appendChild(cellEl('Instagram', ig)); cells.appendChild(cellEl('Shorts', sc)); r.appendChild(cells);
-  if (x && x.name) { var act = x.st === 'review' ? ['Review', 'go'] : x.st === 'ready' && L.ch === 'web' && d === today() ? ['Post', 'go'] : null;
-    if (act) { var bt = el('button', 'btn ' + act[1] + ' lane-go', act[0]); bt.type = 'button'; bt.addEventListener('click', function(e){ e.stopPropagation(); act[0] === 'Post' ? openPost(x) : openReview(x); }); r.appendChild(bt); }
-    r.classList.add('tap'); r.addEventListener('click', function(){ if (x.st === 'posted') { var pp = allPosts().filter(function(q){ return q.name === x.name; })[0]; if (pp) { openPostDetail(pp); return; } } openReview(x); }); }
+// one row per lane and day. A lane with no reel is one quiet line (the channel and why), so gaps show without taking a card's room.
+// A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
+function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
+  var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch);
+  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' ? 'Being finished \u00b7 ' + ig.line : ig.line)); return r; }
+  r.appendChild(p); r.appendChild(el('p', 'lane-t', itemTitle(x)));
+  var cells = el('div', 'cells'); cells.appendChild(cellEl('Instagram', ig)); if (sc.st !== 'setup') cells.appendChild(cellEl('Shorts', sc)); else cells.classList.add('one'); r.appendChild(cells);
+  if (sc.st === 'setup') r.appendChild(el('p', 'lane-q', 'Shorts: no channel yet' + (ig.st === 'posted' ? ', uploads once it exists' : '')));
+  var act = x.st === 'review' ? 'Review' : x.st === 'ready' && L.ch === 'web' && d === today() ? 'Post' : null;
+  if (act) { var bt = el('button', 'btn go lane-go', act); bt.type = 'button'; bt.addEventListener('click', function(e){ e.stopPropagation(); act === 'Post' ? openPost(x) : openReview(x); }); r.appendChild(bt); }
+  r.classList.add('tap'); r.addEventListener('click', function(){ if (x.st === 'posted') { var pp = allPosts().filter(function(q){ return q.name === x.name; })[0]; if (pp) { openPostDetail(pp); return; } } openReview(x); });
   return r; }
+// what is missing for posting, each once with one Add button: Instagram accounts, YouTube channels, then the Lab's open step
+function setupItems(){ var out = [], yt = (S.cfg && S.cfg.youtube) || {};
+  lanes().forEach(function(L){ if (L.instagram) out.push({ id: 'setup-ig-' + L.ch, what: 'Instagram account for ' + L.name, ask: 'Paste the new Instagram account (@handle)' }); });
+  Object.keys(yt).forEach(function(k){ if (yt[k] !== 'missing') return; var L = lanes().filter(function(l){ return l.ch === k && l.kind === 'main'; })[0]; out.push({ id: 'setup-yt-' + k, what: 'YouTube channel for ' + (L ? L.name : chName(k)) + (k === 'web' ? ' (trials too)' : ''), ask: 'Paste the new YouTube channel link' }); });
+  return out; }
+function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen() : []; if (!items.length && !lab.length) return;
+  var w = el('section', 'setup'); w.appendChild(el('h2', null, 'To set up')); w.appendChild(el('p', 'setup-sub', 'You\u2019re creating these. Paste each one here when it\u2019s ready.'));
+  items.forEach(function(it){ var row = el('div', 'setup-row'), v = setupOf(it.id); row.setAttribute('data-id', it.id); row.appendChild(el('span', null, it.what));
+    if (v) row.appendChild(el('small', null, 'Added \u00b7 the studio connects it'));
+    else { var ab = el('button', 'cell-add', 'Add'); ab.type = 'button'; ab.addEventListener('click', function(){ var t = prompt(it.ask); if (t && t.trim()) labPost({ id: it.id, answer: t.trim() }, ab, 'Saved: the studio sets it up'); }); row.appendChild(ab); }
+    w.appendChild(row); });
+  if (lab.length) { var lr = el('div', 'setup-row'); lr.setAttribute('data-id', 'lab'); lr.appendChild(el('span', null, (lab[0].t && lab[0].t.title ? labFill(lab[0].t.title) : 'A step in the Lab') + (lab.length > 1 ? ' (+' + (lab.length - 1) + ' more)' : ''))); var lb = el('button', 'cell-add', 'Open'); lb.type = 'button'; lb.addEventListener('click', function(){ go('lab'); }); lr.appendChild(lb); w.appendChild(lr); }
+  box.appendChild(w); }
 function needsYou(){ var out = []; for (var k = 0; k < 7; k++) out = out.concat(dayItems(addDays(today(), k)).filter(function(x){ return x.st === 'review'; })); return out; }
 function drawToday(box){
   if (!S.caps || !S.trial) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
@@ -617,12 +646,13 @@ function drawToday(box){
   top.appendChild(el('span', null, need.length ? 'Watch it, then approve it with a time or mark it not fit.' : 'Reels appear here for your OK once the studio has checked them.'));
   if (need.length) { var rb = el('button', 'btn go', 'Review ' + (need.length === 1 ? 'it' : 'the first one')); rb.type = 'button'; rb.addEventListener('click', function(){ openReview(need[0]); }); top.appendChild(rb); }
   box.appendChild(top);
-  var t = today();
+  var t = today(), days = el('div', 'days'); box.appendChild(days);
   for (var k = 0; k < 7; k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
     var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : WD[dow(d)])); dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh);
     lanes().forEach(function(L){ var its = laneItems(L, d), main = its.filter(function(x){ return !x.repost; }), rep = its.filter(function(x){ return x.repost; });
       sec.appendChild(laneRow(L, d, main[0] || null)); main.slice(1).forEach(function(x){ sec.appendChild(laneRow(L, d, x)); }); rep.forEach(function(x){ sec.appendChild(laneRow(L, d, x, true)); }); });
-    box.appendChild(sec); }
+    days.appendChild(sec); }
+  setupBlock(box);
   var last = recentPosts(8);
   if (last.length) { secH(box, 'How the last posts did', 'Library', function(){ go('library'); }); var st2 = el('div', 'strip'); box.appendChild(st2);
     last.forEach(function(p){ var w = el('button', 'mini'), c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) }); badge(c, 'play', p.m.views == null ? 'numbers soon' : fmt(p.m.views)); w.appendChild(c); w.appendChild(pill({ ch: p.ch, kind: p.trial ? 'trial' : 'main', repost: false }));
@@ -891,18 +921,21 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   if (x.st === 'rework') { var nb = el('div', 'rv-note'); nb.appendChild(el('b', null, x.studio ? 'The studio is reworking it' : 'You marked it not fit')); if (r && r.note) nb.appendChild(el('p', null, r.note)); nb.appendChild(el('small', null, 'The new version comes back here' + (r && r.day ? ' for ' + relDay(r.day).toLowerCase() : '') + ' for your review.')); body.appendChild(nb); }
   if (x.st === 'checking') body.appendChild(el('p', 'rv-warn', 'The studio is giving it a last look before it asks you.'));
   if (r && r.state === 'changed') body.appendChild(el('p', 'rv-warn', 'The video, cover or post text changed after you approved it, so it needs your OK again.'));
+  // the two answers sit together at the bottom, always in view: the time (the plan's time suggested) + Not fit + Approve.
+  // Not fit opens its one question (keep the day or move it, note optional) above the buttons, then Send back.
   if (can) {
-    var tl = el('label', 'rv-time'); tl.appendChild(el('b', null, (appr ? 'Change the time' : 'Upload time') + ' \u00b7 ' + relDay(x.day))); var ti = document.createElement('input'); ti.type = 'time'; ti.value = (r && r.time) || x.at || DEFAULT_AT; ti.step = 300; tl.appendChild(ti);
-    tl.appendChild(el('small', null, 'Suggested ' + clock(x.at) + ' \u00b7 ' + untilTxt(x.day, x.at))); body.appendChild(tl);
-    var ap = el('button', 'btn go big', appr ? 'Save the new time' : 'Approve'); ap.type = 'button'; ap.setAttribute('data-act', 'approve');
-    ap.addEventListener('click', function(){ if (!/^\d{2}:\d{2}$/.test(ti.value)) { toast('Pick a time first', true); return; } reviewPost({ key: key, act: 'approve', day: x.day, time: ti.value }, ap).then(function(){ celebrate(); toast('Approved for ' + clock(ti.value)); closeSheet(); }); });
-    foot.appendChild(ap);
-    var nf = el('div', 'rv-back'); nf.appendChild(el('b', null, 'Not fit?')); nf.appendChild(el('small', null, untilTxt(x.day, x.at) + '. The studio finds what is wrong and reworks it.'));
+    foot.classList.add('rv-foot');
+    var tl = el('label', 'rv-when'); tl.appendChild(el('span', null, (appr ? 'Time' : 'Upload') + ' \u00b7 ' + relDay(x.day))); var ti = document.createElement('input'); ti.type = 'time'; ti.value = (r && r.time) || x.at || DEFAULT_AT; ti.step = 300; tl.appendChild(ti);
+    tl.appendChild(el('span', null, 'suggested ' + clock(x.at) + ' \u00b7 ' + untilTxt(x.day, x.at).replace(/ before .*$/, ''))); foot.appendChild(tl);
+    var nf = el('div', 'rv-back'); nf.hidden = true; nf.appendChild(el('b', null, 'Not fit')); nf.appendChild(el('small', null, 'The studio finds what is wrong and reworks it.'));
     var dsel = document.createElement('select'); dsel.className = 'rv-day'; for (var k = 0; k < 7; k++) { var dd = addDays(x.day, k), o = document.createElement('option'); o.value = dd; o.textContent = k ? 'Move it to ' + relDay(dd).toLowerCase() + (relDay(dd) === niceDay(dd) ? '' : ' (' + niceDay(dd) + ')') : 'Keep ' + relDay(dd).toLowerCase(); dsel.appendChild(o); } nf.appendChild(dsel);
-    var ta = document.createElement('textarea'); ta.rows = 2; ta.placeholder = 'A note (optional)'; nf.appendChild(ta);
-    var bk = el('button', 'btn', 'Not fit'); bk.type = 'button'; bk.setAttribute('data-act', 'notfit');
-    bk.addEventListener('click', function(){ reviewPost({ key: key, act: 'notfit', day: dsel.value, note: ta.value.trim() }, bk).then(function(){ toast('Sent back. The reworked reel comes back ' + relDay(dsel.value).toLowerCase() + '.'); closeSheet(); }); });
-    nf.appendChild(bk); body.appendChild(nf); }
+    var ta = document.createElement('textarea'); ta.rows = 2; ta.placeholder = 'A note (optional)'; nf.appendChild(ta); body.appendChild(nf);
+    var two = el('div', 'rv-two'), bk = el('button', 'btn', 'Not fit'), ap = el('button', 'btn go', appr ? 'Save the time' : 'Approve'); bk.type = ap.type = 'button'; bk.setAttribute('data-act', 'notfit'); ap.setAttribute('data-act', 'approve');
+    ap.addEventListener('click', function(){ if (!nf.hidden) { nf.hidden = true; bk.textContent = 'Not fit'; ap.textContent = appr ? 'Save the time' : 'Approve'; tl.hidden = false; return; }
+      if (!/^\d{2}:\d{2}$/.test(ti.value)) { toast('Pick a time first', true); return; } reviewPost({ key: key, act: 'approve', day: x.day, time: ti.value }, ap).then(function(){ celebrate(); toast('Approved for ' + clock(ti.value)); closeSheet(); }); });
+    bk.addEventListener('click', function(){ if (nf.hidden) { nf.hidden = false; tl.hidden = true; bk.textContent = 'Send back'; ap.textContent = 'Cancel'; nf.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      reviewPost({ key: key, act: 'notfit', day: dsel.value, note: ta.value.trim() }, bk).then(function(){ toast('Sent back. The reworked reel comes back ' + relDay(dsel.value).toLowerCase() + '.'); closeSheet(); }); });
+    two.appendChild(bk); two.appendChild(ap); foot.appendChild(two); }
   if (r && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
   if (appr && x.ch === 'web') { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : 'waiting for your review')));
