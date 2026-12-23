@@ -379,6 +379,9 @@ def sound_checks(mp4, logs):
     if not src: line('SOUND', 'FAIL', 'the render log has no SOUND SOURCE line'); return
     s = src[-1].strip()
     if 'synthesized' in s: line('SOUND', 'FAIL', s[:220])
+    elif '3D-lane effects made for this reel' in s:   # c3-3d lane (23 Dec 2026): its own designed mix (scripts/showreel/sound3d.py), not the fallback; it must have proved the voice stays clear
+        vc = re.findall(r'^.*VOICE CLEAR: .*$', txt, re.M); v = vc[-1].strip() if vc else 'VOICE CLEAR: not printed'
+        line('SOUND', 'PASS' if 'VOICE CLEAR: PASS' in v else 'FAIL', f'{s[:160]} | {v[:170]}')
     else:
         d = det[-1].strip() if det else 'SOUND DETAIL: not printed'
         m = re.search(r'DENSITY max (\d+) in 1 s', d); mx = int(m.group(1)) if m else None

@@ -8299,8 +8299,8 @@
  "showreel-c3-why-manhole": {
   "channel": "c3",
   "engine": "c3-3d",
-  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? (a square lid stands on its edge across its hole, turns onto the hole's diagonal and drops down the shaft; corner to corner the hole is wider than the lid; a circle is the same width every way; the round lid leans across the hole and can't fall; it drops back in any way round).",
-  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests a two-object contrast (square fails, circle holds) on one set. Build 3 36/50 LEARNING PASS: YES, PREMIUM 7/7/7; render 51350857098 compared; unhidden for Thu 24 Dec 20:00.",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': night rework (cut 4 + framing fixes) after the coordinator sent build 3 back; tests a silent 2.6 s action opening before the question. Uploads only on the client's approval in the app; suggested Thu 24 Dec 20:00.",
   "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": false,
@@ -8333,11 +8333,11 @@
    }
   ],
   "style": {
-   "lengthS": 31.2,
-   "wordsPerS": 2.8,
+   "lengthS": 24.2,
+   "wordsPerS": 2.4,
    "shotChanges": 0,
    "hookType": "question",
-   "look": "light",
+   "look": "dark",
    "hero": "a square and a round iron manhole lid over their holes",
    "firstSecondTension": "yes",
    "payoff": "fact"
@@ -8556,13 +8556,13 @@
  "showreel-c3-why-stop-sign": {
   "channel": "c3",
   "engine": "c3-3d",
-  "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? (from across the junction you only see the sign's plain grey back; other signs are circles, triangles, diamonds or squares; only a stop sign may have eight sides, so even its back tells you the drivers facing it have to stop).",
-  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests an answer most viewers only half know (fresh viewer: unsure, 4/5 want to watch). Board v3 (critic 16/20). Placeholder page until built.",
+  "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? One camera move at a snowy junction: a truck shakes the snow off a buried stop sign (you knew it before you could read it); round the post, the other road only sees its blank back; US rules let no other road sign have eight sides; a car stops behind it and the truck crosses.",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-25",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nFrom across a junction you often see a stop sign from behind: no word, no red. But no other sign is allowed eight sides, so even its plain back tells you the drivers facing it have to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nYou know a stop sign even when snow hides the word. And from the other road, you only see its blank back: no red, no word, just the shape. US rules don't let any other road sign have eight sides, so even from behind you know the other driver has to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
    "why are stop signs octagons",
    "stop sign shape",
@@ -8590,7 +8590,7 @@
    }
   ],
   "style": {
-   "lengthS": 30.4,
+   "lengthS": 29.2,
    "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"

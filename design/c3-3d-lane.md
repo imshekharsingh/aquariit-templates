@@ -32,3 +32,6 @@ reels are untouched.
 
 Code: scripts/review-gate.mjs (C3_3D, C3_3D_DROPPED_ITEMS), scripts/preflight-all.mjs (C3_3D_DROPPED_OQA, ELEMENTS split, LENGTH 35).
 Dropped checks still print in the preflight as `DROPPED ...`, so nothing is hidden.
+
+## Sound (23 Dec 2026)
+A 3D episode can bring its own physical effects (iron, snow, a passing truck): `window.CUES.fx3d = { gap, bedFrom, cues }`, mixed by scripts/showreel/sound3d.py inside sound.py, so the render sounds like the reviewed cut. The kit's cue kinds have no iron clang, and an unknown kind stops the render. The mix prints VOICE CLEAR (effects and bed 12 dB+ under every spoken 0.1 s, also through a phone speaker) and stops if it fails; Output QA SOUND passes this mix only with that line. Set blur-heavy canvas textures once per map, not per stamp: the manhole page took 28 s to open and timed out the checks.

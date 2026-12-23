@@ -5048,3 +5048,8 @@ Coordinator verdict OK on the final (run 51389830540, pictures only): the reel n
 
 ## 23 Dec 2026 ~23:15 IST · 95-spinwobble: studio look recorded
 Coordinator verdict OK on final v3 (run 51392153440, pictures only): the reel now asks for the client's approval.
+## 2026-12-23 ~23:20 IST, Turns Out Nº 2 manhole night rework + Nº 3 stop sign rebuild (claude/project-thread-rc961b)
+- Nº 2 (showreel-c3-why-manhole): night street cold open, new script, 24.2 s; needs render #2 and the client's approval in the app (suggested Thu 24 Dec 20:00).
+- Nº 3 (showreel-c3-why-stop-sign): rebuilt as one camera move at a snowy junction, 29.2 s, "US rules" (MUTCD 2A.09); hidden until its render passes; aimed at Fri 25 Dec 20:00.
+- Shared code: scripts/showreel/sound3d.py (3D-lane effects via CUES.fx3d) + a branch for it in sound.py, and Output QA SOUND accepts that mix only with its VOICE CLEAR: PASS line (design/c3-3d-lane.md "Sound").
+- Lesson: the page took 28 s to open because every stud on the lid had its own canvas blur; blur the finished map once (now 3 s).
