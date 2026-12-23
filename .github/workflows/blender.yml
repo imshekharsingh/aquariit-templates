@@ -2,8 +2,8 @@ name: Blender render
 
 # Renders one Blender scene script (scripts/blender/<scene>.py, bpy from PyPI, Cycles on the CPU) with its frames split across parallel jobs,
 # then joins them into a SILENT MP4 kept in the private R2 bucket as v/ver/showreel-<name>-blender.mp4 (other
-# workflows read it from there; a session gets a small preview out of the log: node scripts/blender/fetch.mjs <run id> <folder>). Standard runners are free on this public repository; at most 20 jobs run at once on the Free plan, so
-# parts stays at 16 or fewer and drafts keep a few. The log prints the seconds per frame of every part. Setup notes: scripts/blender/README.md.
+# workflows read it from there; with preview on, a session gets a small preview out of the log: node scripts/blender/fetch.mjs <run id> <folder>). Standard runners are free on this public repository; at most 20 jobs run at once on the Free plan, so
+# parts defaults to 8 so web drafts and renders keep 12 (use 16 only when nothing else is due). The log prints the seconds per frame of every part. Setup notes: scripts/blender/README.md.
 # Run by hand: Actions -> Blender render.
 run-name: "Blender render · ${{ inputs.scene }} (${{ inputs.width }}x${{ inputs.height }})"
 on:
@@ -19,7 +19,11 @@ on:
         description: Parallel jobs
         type: choice
         options: ['1', '4', '8', '12', '16']
-        default: '16'
+        default: '8'
+      preview:
+        description: 'Also print a small preview into the log. The log is PUBLIC: examples and tests only, never an unposted reel'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -102,6 +106,7 @@ jobs:
           ffmpeg -hide_banner -loglevel error -framerate 24 -i frames/f%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 -movflags +faststart "out/showreel-$NAME-blender.mp4"
           ls -l out
       - name: Small preview into the log
+        if: inputs.preview
         run: |
           ffmpeg -hide_banner -loglevel error -i "out/showreel-$NAME-blender.mp4" -vf scale=540:-2 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart preview.mp4
           base64 -w 30000 preview.mp4 | sed 's/^/B64P /'
