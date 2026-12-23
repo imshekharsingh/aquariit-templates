@@ -34,6 +34,14 @@
       "postAt": "19:50",
       "dry": "51316213283 2026-12-23 OK (processed in 31 s, cover yes, nothing published)",
       "by": "thread Set up automatic posting, 23 Dec 16:45 IST; review CRITIC READY + BAR HOLDS (critic subagent, not the builder); moved to 19:50 IST on the client's \"upload now\" (23 Dec 19:36 IST)"
+    },
+    {
+      "reel": "showreel-c3-why-manhole",
+      "ch": "c3",
+      "postOn": "2026-12-24",
+      "postAt": "20:00",
+      "dry": "51357012647 2026-12-23 OK (processed in 26 s, cover = frame at 1.6 s with full title, nothing published)",
+      "by": "thread Set up automatic posting, 23 Dec 20:05 IST; review LEARNING PASS: YES from a non-builder"
     }
   ],
   "youtube": {

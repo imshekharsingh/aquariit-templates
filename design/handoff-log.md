@@ -4911,3 +4911,6 @@ Armed line + captions postAt 20:00 -> 19:50 so the Worker posts it as soon as th
 - Render 51350857098 (R2 v/showreel-c3-why-manhole.mp4); OQA FAIL lines are the c3-3d dropped checks + PACE overall 2.78 w/s (accepted, recorded in the review file). Frames match the reviewed file. captions.json hidden false; Lab backup task c3-post-manhole.
 ## 23 Dec 2026 ~19:55 IST · First studio auto-post live (Turns Out plane window)
 Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www.instagram.com/reel/DhS1G9npePa/. Learning log updated (post-now lesson: move postAt, the direct run cannot sign).
+
+## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
+Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
