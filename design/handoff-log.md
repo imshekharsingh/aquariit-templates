@@ -4633,3 +4633,4 @@ Under the posting plan (no Good asked). Draft #1 critic 40 NOT READY -> draft #2
 
 ## 2026-12-21 ~15:50 IST, 87-autofill trial: final render + unhide
 - Showreel finish render run 50771424160 PASS (OQA PASS, N14 +16 ms), R2 v/showreel-87-autofill.mp4; item 13 PASS, 20 full-size frames noted; captions hidden false (Tue 22 20:00 trial). Posted-check Tue ~20:35 IST.
+- 23 Dec ~08:45 IST, thread "Read comments on each post": client asked if we can read comments. Added a read-only COMMENTS mode: `node scripts/ig-collect.mjs --comments [--slot N]` and ig-collect.yml input comments=true (all 3 accounts, latest 10 posts, prints COMMENT / REPLY lines; says NO PERMISSION if a token lacks instagram_business_manage_comments). Nothing is posted, hidden or deleted.
