@@ -4883,3 +4883,6 @@ Client 23 Dec 15:29 IST gave the studio permission to post Tech, Turns Out and t
 
 ## 23 Dec 2026 ~16:30 IST · Turns Out YouTube Shorts connect + uploader (thread "Set up automatic posting for Tech and Turns Out")
 Client 15:47 IST: Turns Out on Instagram AND YouTube. Built: /yt/connect + /yt/callback in the Worker (signed-in app only, one-time state in D1 + HttpOnly cookie, scopes youtube.upload + youtube.readonly, refresh token kept in D1 only if the channel is Turns Out), /api/yt (status) and /api/yt/access (1-hour access token for jobs), pipeline passes YT_CLIENT_ID / YT_CLIENT_SECRET to the Worker, scripts/yt-publish.mjs + yt-publish.yml (mode test = unlisted upload, reads back a private lock -> YT LOCKED / YT OPEN; mode post = public Short, refused unless auto-post.json youtube.on; never twice by title). Waiting on the client's Google Cloud steps.
+
+## 23 Dec 2026 ~16:45 IST · First studio auto-post armed (thread "Set up automatic posting for Tech and Turns Out")
+Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316213283 OK; review CRITIC READY + BAR HOLDS); c3 switched on in design/auto-post.json. Tech stays off. Learning log lines added.
