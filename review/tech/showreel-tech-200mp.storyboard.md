@@ -121,8 +121,9 @@ max 2 off the whoosh. Nice-to-have (48 MP mid-range maker page) is a build-day V
 
 
 ## v2.1 (23 Dec, after critic round 2 24/30 BUILD; WINS over the script, times and end in v2 above)
-Numbering (series owner, Tech rethink thread, 23 Dec): this is PAY OR SKIP Nº 4. Tag "PAY OR SKIP · Nº 4"; end card "Nº 5 next: how does a
-watch see your heartbeat?" (series owner's text; on screen >= 1.9 s; if the kit card can't hold it that long, the owner's short form).
+Numbering (series owner, Tech rethink thread, 23 Dec): this is PAY OR SKIP Nº 4. Tag "PAY OR SKIP · Nº 4"; end card "Nº 5: why your watch
+flashes green" (series rule: end card <= 6 words), on screen >= 1.9 s. Series board review (rethink thread, 23 Dec): BUILD stands; if the voice
+check runs over 35 s, cut "next to it" (S3) and the final "zoom" (S4), never the breath.
 Script v2.1 (77 words, slowed voice ~2.4 w/s, not cut; voice.at planned 0.2 / 6.4 / 12.4 / 18.6 / 27.0 / 32.4; dur ~37 s, Tech cap 40):
 1. "Your phone says two hundred megapixels. At night, it shoots twelve and a half."                         (0.2-6.0)
 2. "Its pixels are tiny. [0.4 s breath] So in the dark, sixteen join into one."                            (6.4-11.8)
