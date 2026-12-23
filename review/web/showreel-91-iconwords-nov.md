@@ -12,6 +12,8 @@ FALLBACK: showreel-91-iconwords (rendered, unhidden) posts unless this one passe
 STEP: local draft and checks, BAR (vs web-19-numbers + web-82-signpad), cloud Draft, finish render, swap.
 
 ## CLIENT
+CURRENT DRAFT: #1 run 51248150727 DRAFT: PASS 05663b5e (not sent to the app: release check, client 20 Dec)
+CLIENT NOTES: 0 of 0 hold (draft #1; no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Thu 24 20:00 IST
 
 ## SCOUT
@@ -74,3 +76,4 @@ HERO ACTS: PASS (showreel-91-iconwords-nov; 2026-12-23T04:31Z)
 Round 1 (6a921534) BELOW: "add_sho" typing behind "Add to cart" at 1 s, deck layers cross-fading on top of each other at 9 s, an empty deck plus a stray dot at 15-16 s, ghost preview of unsaid hook words. Round 2 checked on full-size frames at 0.5, 1, 9.8, 14.7, 16.6 s and the builder's 10-frame sheet: the label steps aside before the name fades in, each deck layer leaves before the next arrives, "HIDDEN · SPACE KEPT" and the 28 PX slot show on "Now", unsaid words are hidden (first line from frame 0 is fine: said by 0.6 s). The "block" token's 0.3 s flight at ~14.7 s reads as motion at normal speed, accepted. Look by eye vs web-19-numbers: flat ground, one mint accent, red only on the fault. The buttons change on every voice line.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-91-iconwords-nov.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft 05663b5e on c19be074)
+PREFLIGHT-ALL: PASS 05663b5e (showreel-91-iconwords-nov, 39 s)
