@@ -1524,29 +1524,49 @@ async function autoApi(request, env) {
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
   return jres({ release: 'approval', channels, reels });
 }
-// ---- YouTube Shorts for Turns Out (client, 23 Dec 2026 15:47 IST: "let's do it for both, Turns Out Instagram and YouTube"). Only the signed-in app can
-// start or finish the connect: GET /yt/connect makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent for two scopes
-// (upload + read-only, nothing that can delete or edit); GET /yt/callback checks the state, swaps the code, reads the channel and keeps the refresh
-// token in D1 only if the channel is Turns Out (design/auto-post.json youtube.match). The token is never shown or logged. POST /api/yt/access gives a
-// GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt says which channel is connected. Uploads: scripts/yt-publish.mjs.
+// ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
+// web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
+// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
+// for two scopes (upload + read-only, nothing that can delete or edit); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
+// keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
+// The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
+// says which channel is connected where. Uploads: scripts/yt-publish.mjs.
 const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', YT_STATE_MS = 15 * 60e3;
+export const YT_CHANNELS = ['web', 'tech', 'c3', 'story'];
+const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
 async function ytDb(env) {
   if (!env.DB) return null;
-  await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_state (state TEXT PRIMARY KEY, at TEXT NOT NULL)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_token (id INTEGER PRIMARY KEY CHECK (id = 1), refresh TEXT NOT NULL, channel_id TEXT, channel_title TEXT, channel_url TEXT, saved_at TEXT NOT NULL)')]);
+  await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_state2 (state TEXT PRIMARY KEY, ch TEXT NOT NULL, at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_token (id INTEGER PRIMARY KEY CHECK (id = 1), refresh TEXT NOT NULL, channel_id TEXT, channel_title TEXT, channel_url TEXT, saved_at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_conn (ch TEXT PRIMARY KEY, refresh TEXT NOT NULL, channel_id TEXT, channel_title TEXT, channel_url TEXT, saved_at TEXT NOT NULL)'),
+    // the Turns Out connect made before 23 Dec 21:30 IST (one row, no channel) becomes the c3 row
+    env.DB.prepare('INSERT OR IGNORE INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) SELECT \'c3\', refresh, channel_id, channel_title, channel_url, saved_at FROM yt_token WHERE id = 1')]);
   return env.DB;
 }
 const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(title)}</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.3rem">${escHtml(title)}</h1><p>${escHtml(line)}</p><p><a href="/">Back to the app</a></p></body></html>`);
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
+// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels
+export function ytPickOk(want, ch, others = {}, match) {
+  if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
+  const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
+  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  const isC3 = ytChannelOk(ch, match);
+  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
+  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  return { ok: true };
+}
 async function ytConnect(request, env, p, url) {
   const id = String(env.YT_CLIENT_ID || '').trim(), sec = String(env.YT_CLIENT_SECRET || '').trim(), redirect = url.origin + '/yt/callback';
   if (!id || !sec) return ytPage('YouTube is not set up yet', 'The secrets YT_CLIENT_ID and YT_CLIENT_SECRET are not in yet (or the app has not been deployed since). Add them in GitHub, then try again in a few minutes.');
   const db = await ytDb(env); if (!db) return ytPage('Not available', 'The app database is not connected.');
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   if (p === '/yt/connect') {
+    const want = ytCh(url.searchParams.get('ch'));
+    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech or Turns Out) to connect.');
     const state = b64u(crypto.getRandomValues(new Uint8Array(24))), now = new Date();
-    await db.batch([db.prepare('DELETE FROM yt_state WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state (state, at) VALUES (?1, ?2)').bind(state, now.toISOString())]);
+    await db.batch([db.prepare('DELETE FROM yt_state2 WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state2 (state, ch, at) VALUES (?1, ?2, ?3)').bind(state, want, now.toISOString())]);
     const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     for (const [k, v] of Object.entries({ client_id: id, redirect_uri: redirect, response_type: 'code', scope: YT_SCOPES, access_type: 'offline', prompt: 'consent select_account', include_granted_scopes: 'false', state })) u.searchParams.set(k, v);
     return go(u.toString(), { 'Set-Cookie': `yt_state=${state}; Path=/yt/; Max-Age=900; HttpOnly; SameSite=Lax${secure}` });
@@ -1554,10 +1574,10 @@ async function ytConnect(request, env, p, url) {
   // /yt/callback
   const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '', ck = (/(?:^|;\s*)yt_state=([\w-]+)/.exec(request.headers.get('Cookie') || '') || [])[1] || '';
   const clear = { 'Set-Cookie': `yt_state=; Path=/yt/; Max-Age=0; HttpOnly; SameSite=Lax${secure}` };
-  const row = state ? await db.prepare('SELECT at FROM yt_state WHERE state = ?1').bind(state).first() : null;
-  if (state) await db.prepare('DELETE FROM yt_state WHERE state = ?1').bind(state).run();   // one use only
-  const fresh = row && Date.now() - Date.parse(row.at) < YT_STATE_MS;
-  if (!fresh || !ck || !(await safeEqual(ck, state))) { const r = ytPage('Not connected', 'This sign-in link is old or was not started from the app. Open the connect link from the app again.'); r.headers.append('Set-Cookie', clear['Set-Cookie']); return r; }
+  const row = state ? await db.prepare('SELECT ch, at FROM yt_state2 WHERE state = ?1').bind(state).first() : null;
+  if (state) await db.prepare('DELETE FROM yt_state2 WHERE state = ?1').bind(state).run();   // one use only
+  const fresh = row && Date.now() - Date.parse(row.at) < YT_STATE_MS, want = row ? ytCh(row.ch) : null;
+  if (!fresh || !want || !ck || !(await safeEqual(ck, state))) { const r = ytPage('Not connected', 'This sign-in link is old or was not started from the app. Open the connect link from the app again.'); r.headers.append('Set-Cookie', clear['Set-Cookie']); return r; }
   if (!code) return ytPage('Not connected', 'Google did not give access (' + String(url.searchParams.get('error') || 'cancelled').slice(0, 60) + '). Nothing was saved.');
   let tok = null;
   try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: id, client_secret: sec, redirect_uri: redirect, grant_type: 'authorization_code' }) }); tok = await r.json().catch(() => null); } catch { /* below */ }
@@ -1567,23 +1587,31 @@ async function ytConnect(request, env, p, url) {
   if (!granted.includes('youtube.upload')) return ytPage('Not connected', 'The upload permission was not ticked. Open the link again and allow it.');
   let ch = null;
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
-  if (!ch) return ytPage('Not connected', 'That Google sign-in has no YouTube channel. Open the link again and pick the Turns Out channel.');
-  if (!ytChannelOk(ch, AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.match)) return ytPage('Not connected', `You picked "${ch.title}". Only the Turns Out channel can be connected. Open the link again and pick Turns Out.`);
-  await db.prepare('INSERT INTO yt_token (id, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (1, ?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
-    .bind(tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
-  const r = ytPage('YouTube connected', `Connected to "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''}. The studio can now upload Turns Out Shorts there. You can close this page.`);
+  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
+  const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
+  const ok = ytPickOk(want, ch, others, AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.match);
+  if (!ok.ok) return ytPage('Not connected', ok.why);
+  await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
+    .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
   r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
 }
-async function ytApi(request, env, p) {
+async function ytApi(request, env, p, url) {
   const db = await ytDb(env); if (!db) return jres({ error: 'no-db' }, 501);
-  const row = await db.prepare('SELECT * FROM yt_token WHERE id = 1').first();
-  if (request.method === 'GET') return jres({ connected: !!row, channel: row ? row.channel_title : null, url: row ? row.channel_url : null, since: row ? row.saved_at : null, setUp: !!(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET) });
+  const rows = {}; for (const r of ((await db.prepare('SELECT * FROM yt_conn').all()).results || [])) rows[r.ch] = r;
+  if (request.method === 'GET') {
+    const channels = {}; for (const c of YT_CHANNELS) { const r = rows[c]; channels[c] = { connected: !!r, channel: r ? r.channel_title : null, url: r ? r.channel_url : null, since: r ? r.saved_at : null }; }
+    const c3 = channels.c3;   // the Turns Out fields stay at the top for older readers
+    return jres({ connected: c3.connected, channel: c3.channel, url: c3.url, since: c3.since, setUp: !!(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET), channels });
+  }
   if (p === '/api/yt/access' && request.method === 'POST' && request.headers.get('X-Requested-With') === 'reel') {
-    if (!row) return jres({ error: 'not-connected', message: 'YouTube is not connected: open /yt/connect in the app.' }, 409);
+    const want = ytCh(url.searchParams.get('ch') || 'c3'), row = want ? rows[want] : null;
+    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3 or story.' }, 400);
+    if (!row) return jres({ error: 'not-connected', message: `YouTube is not connected for ${YT_NAME[want]}: open /yt/connect?ch=${want} in the app.` }, 409);
     let t = null;
     try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }); t = await r.json().catch(() => null); } catch { /* below */ }
     if (!t || !t.access_token) return jres({ error: 'refresh-failed', message: 'Google refused the saved YouTube key (' + String((t && t.error) || 'no answer').slice(0, 40) + '). Connect again from the app.' }, 502);
-    return jres({ access_token: t.access_token, expires_in: t.expires_in, channel_id: row.channel_id, channel: row.channel_title });
+    return jres({ access_token: t.access_token, expires_in: t.expires_in, ch: want, channel_id: row.channel_id, channel: row.channel_title });
   }
   return jres({ error: 'not-found' }, 404);
 }
@@ -2305,8 +2333,8 @@ export default {
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent('/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
