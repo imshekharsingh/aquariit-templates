@@ -5092,3 +5092,6 @@ Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the lo
 c3-why-manhole goes back to "Being reworked" until the render with Inter is stored and compared (font included). 98-photoflash: coordinator verdict OK on run 51391701784, recorded after its final caption (PR 4776).
 ## 24 Dec 2026 ~00:35 IST · claude/story-instagram · One Last Thing's Instagram account connected (uploads still off)
 - Account and slot maps know @onelastthing.stories (slot 4): token check, posted watch, nightly numbers, posting state. ig-publish now refuses a key that opens another channel's account.
+
+## 24 Dec 2026 ~00:50 IST · c3-why-manhole v3: studio look recorded
+Stored v3 (run 51411084391) compared with the local final: same scenes, words and Inter type; the titled cover is stored. It asks for the client's approval now.
