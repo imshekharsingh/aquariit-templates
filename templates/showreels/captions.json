@@ -8305,9 +8305,9 @@
  "showreel-c3-why-manhole": {
   "channel": "c3",
   "engine": "c3-3d",
-  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
+  "concept": "Turns Out · Why is it like that? Nº 3: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
   "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': night rework (cut 4 + framing fixes) after the coordinator sent build 3 back; tests a silent 2.6 s action opening before the question. Uploads only on the client's approval in the app; suggested Thu 24 Dec 20:00.",
-  "postOn": "2026-12-25",
+  "postOn": "2026-12-26",
   "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
@@ -8560,8 +8560,8 @@
  "showreel-c3-why-stop-sign": {
   "channel": "c3",
   "engine": "c3-3d",
-  "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? One camera move at a snowy junction: a truck shakes the snow off a buried stop sign (you knew it before you could read it); round the post, the other road only sees its blank back; US rules let no other road sign have eight sides; a car stops behind it and the truck crosses.",
-  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are stop signs eight-sided? One camera move at a snowy junction: a truck shakes the snow off a buried stop sign (you knew it before you could read it); round the post, the other road only sees its blank back; US rules let no other road sign have eight sides; a car stops behind it and the truck crosses.",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,

@@ -36,16 +36,16 @@ Render #1 below is build 3 (sent back). The night rework needs render #2.
 - Full-size compare (builder, 23 Dec ~19:55 IST): the page on main vs the reviewed file ep2-manhole-b3-finish3.mp4 at 6 times: PSNR 39-44 dB (same frames).
 - Unhidden for Thu 24 Dec 20:00 IST (studio posts: c3 armed in design/auto-post.json). Lab backup task c3-post-manhole after c3-post-plane-window.
 
-LOCAL DRAFT: FAIL 3a451fa1 SOUND - the render log has no SOUND SOURCE line
-UI CLEAN: PASS (showreel-c3-why-manhole; 2026-12-23T17:32Z)
-SCRIPT CLEAR: PASS (showreel-c3-why-manhole; 2026-12-23T17:32Z)
-HERO IDLE: PASS (showreel-c3-why-manhole; 2026-12-23T17:36Z)
-HERO ACTS: PASS (showreel-c3-why-manhole; 2026-12-23T17:37Z)
+LOCAL DRAFT: PASS 71428b3e voice ea78ad2f5aa1 (showreel-c3-why-manhole; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T18:52Z, 1611 s)
+UI CLEAN: PASS (showreel-c3-why-manhole; 2026-12-23T18:37Z)
+SCRIPT CLEAR: PASS (showreel-c3-why-manhole; 2026-12-23T18:37Z)
+HERO IDLE: PASS (showreel-c3-why-manhole; 2026-12-23T18:42Z)
+HERO ACTS: PASS (showreel-c3-why-manhole; 2026-12-23T18:43Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 80 px at 1080 wide, 2.2x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 64 px at 1080 wide, 1.8x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.24
-- LAB ticks: 0.29 high-band ticks a second against 1.74 picture actions a second; 0 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB ticks: 0.29 high-band ticks a second against 1.69 picture actions a second; 0 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset -237 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +7.0 dB over the median level - OVER the rule (at most about 6 dB)
 - LAB effects against voice: -5.0 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
@@ -54,4 +54,3 @@ HERO ACTS: PASS (showreel-c3-why-manhole; 2026-12-23T17:37Z)
 - OWNERCHECK N7 PASS: median move 0.60 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hit offset -237 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice); hits +7.0 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 0 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS 71428b3e (showreel-c3-why-manhole, 757 s)

@@ -1,0 +1,81 @@
+{
+ "series": "c3",
+ "ep": 3,
+ "hook": [
+  "You’re standing under this.",
+  0,
+  1.5
+ ],
+ "title": [
+  [
+   "Why are manhole",
+   "covers round?"
+  ],
+  2.05,
+  4.3
+ ],
+ "captions": [
+  [
+   4.45,
+   5.75,
+   "One big reason:"
+  ],
+  [
+   5.75,
+   7.6,
+   "a square one can do that."
+  ],
+  [
+   7.85,
+   9.05,
+   "Corner to corner,"
+  ],
+  [
+   9.05,
+   11.3,
+   "the hole is wider\nthan the lid."
+  ],
+  [
+   11.55,
+   12.35,
+   "Turns out,"
+  ],
+  [
+   12.35,
+   14.37,
+   "a circle is the same width"
+  ],
+  [
+   14.37,
+   15.92,
+   "whichever way you turn it."
+  ],
+  [
+   17.25,
+   19.12,
+   "So a round lid can’t fall in"
+  ],
+  [
+   19.12,
+   20.92,
+   "on the people working below."
+  ],
+  [
+   21.6,
+   25.2,
+   "Send this to the friend\nwho always asks why."
+  ]
+ ],
+ "end": [
+  [
+   "A circle",
+   "can’t fall through itself."
+  ],
+  null,
+  23.4
+ ],
+ "fade": [
+  1.98,
+  2.2
+ ]
+}

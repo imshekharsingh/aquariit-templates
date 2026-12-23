@@ -1,0 +1,61 @@
+"""Turns Out "Why is it like that?" type for a Blender film: hook line, series header and question, caption pill, end card (the same places and sizes as
+the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
+  {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
+The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
+import os
+from functools import lru_cache
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cover', 'InterDisplay-Bold.otf')
+INK, PAPER = '#15191c', '#f7f3ec'
+
+
+@lru_cache(None)
+def font(px): return ImageFont.truetype(FONT, px)
+
+
+def spaced(d, x, y, s, f, fill, gap):
+    for c in s: d.text((x, y), c, font=f, fill=fill); x += d.textlength(c, font=f) + gap
+    return x
+
+
+def shadowed(im, k):
+    a = im.getchannel('A'); halo = a.filter(ImageFilter.GaussianBlur(14 * k)).point(lambda v: int(min(255, v * 1.5) * .7)); sh = Image.new('RGBA', im.size, (6, 9, 14, 0)); sh.putalpha(halo)
+    return Image.alpha_composite(sh, im)
+
+
+class Titles:
+    def __init__(self, spec, w, h): self.s, self.w, self.h, self.k = spec, w, h, h / 1920; self.cache = {}
+
+    def layer(self, key):
+        if key in self.cache: return self.cache[key]
+        k, w = self.k, self.w; im = Image.new('RGBA', (w, self.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); px = lambda v: round(v * k); kind = key[0]
+        if kind == 'hook':
+            f = font(px(78)); s = self.s['hook'][0]; d.text(((w - d.textlength(s, font=f)) / 2, px(246)), s, font=f, fill=PAPER); im = shadowed(im, k)
+        if kind == 'head':
+            f = font(px(36)); spaced(d, px(86), px(252), 'WHY IS IT LIKE THAT?', f, PAPER, px(2)); d.text((px(880), px(252)), f"Nº {self.s['ep']}", font=f, fill='#c3ced1'); im = shadowed(im, k)
+        if kind == 'title':
+            f = font(px(82))
+            for i, s in enumerate(self.s['title'][0]): d.text((px(84), px(308 + 88 * i)), s, font=f, fill=PAPER)
+            im = shadowed(im, k)
+        if kind == 'cap':
+            f = font(px(48)); L = key[1].split('\n'); tw = max(d.textlength(s, font=f) for s in L); y0 = px(330); d.rounded_rectangle([(w - tw) / 2 - px(30), y0, (w + tw) / 2 + px(30), y0 + px(58 * len(L) + 32)], px(18), fill=INK)
+            for i, s in enumerate(L): d.text(((w - d.textlength(s, font=f)) / 2, y0 + px(12 + 58 * i)), s, font=f, fill='#ffffff')
+        if kind == 'end':
+            (a, b), src, _ = self.s['end']; f, g = font(px(42)), font(px(36)); y0 = px(1395); tw = d.textlength(a + ' ' + b, font=f); d.rounded_rectangle([px(64), y0, px(880) if src else px(132) + tw, y0 + px(156 if src else 98)], px(28), fill='#ffffff')      # one line when there is no source to name
+            d.text((px(98), y0 + px(24)), a + ' ', font=f, fill=INK); d.text((px(98) + d.textlength(a + ' ', font=f), y0 + px(24)), b, font=f, fill='#d0401c'); d.text((px(98), y0 + px(90)), src or '', font=g, fill='#5a6366')
+        self.cache[key] = im; return im
+
+    def draw(self, frame, t):
+        f = self.s.get('fade')      # out of a black beat: the next shot comes up over these seconds, so it reads as a new place
+        if f and f[0] - .05 <= t < f[1]: frame = Image.blend(Image.new('RGB', frame.size, (3, 4, 6)), frame, max(0, min(1, (t - f[0]) / (f[1] - f[0]))))
+        def put(key, a, dy=0):
+            if a <= 0: return
+            im = self.layer(key); frame.paste(im, (0, round(dy * self.k)), im.getchannel('A').point(lambda v: int(v * min(1, a))))
+        S = self.s; _, a, b = S['hook']; q, c, e = S['title']; r = lambda x: max(0, min(1, x))
+        if a <= t < b: put(('hook',), 1 if a == 0 else r((t - a) / .1))
+        if t >= c: put(('head',), r((t - c) / .15))
+        if c <= t < e: put(('title',), min(r((t - c) / .15), r((e - t) / .12)), 26 * (1 - r((t - c) / .3)) ** 2)
+        for x, y, s in S['captions']:
+            if x <= t < y: put(('cap', s), .4 + r((t - x) / .1))
+        if t >= S['end'][2]: put(('end',), r((t - S['end'][2]) / .2), 50 * (1 - r((t - S['end'][2]) / .35)) ** 2)
+        return frame
