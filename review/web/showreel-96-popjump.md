@@ -77,3 +77,8 @@ UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
 SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
 HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
 HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
+
+## CRITIC + BAR, November look, local draft 945f16ae on 51eea406 (craft thread, 23 Dec 2026 ~13:20 IST)
+Round 1 (118222fd) NOT YET on all 29 local3 frames + full size 0, 11, 18, 19 s: only "Why does your" at frame 0, a 7 px jump that does not read in the opener, a dead band and a faint slide at 10-12 s, an empty deck at 18 s, the menu fading in over the leaving popup at 19 s. Round 2 checked at full size 0, 0.35, 1, 9.6, 10, 11, 12, 18, 18.6, 19.4, 23 s: whole question at frame 0 lighting word by word, the opener jolts every 0.4 s with a red outline echo and a 2-frame smear (true 12 px kept), the page fills the card with the old and new edges marked, the Popups pill keeps the deck filled, the popup leaves before the menu opens. Desktop demo judged right (LAYOUT · DESKTOP label + caption; phones use overlay scrollbars). Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump, lock and strip. The page changes on every voice line. Note, not blocking: the 12 px bracket between the two edges at ~12 s is ~6 px tall and reads as a stray glyph; make it taller or drop it, the two dashed edges already carry the gap.
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-96-popjump.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft 945f16ae on 51eea406)
