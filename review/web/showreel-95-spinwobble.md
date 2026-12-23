@@ -17,7 +17,7 @@ NEXT: posted-check after Sun 27 20:00 IST (bash scripts/posted-check.sh), then r
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: #1 run 51257129957 DRAFT: PASS a8182a22 (not sent to the app: release check, client 20 Dec)
+CURRENT DRAFT: #2 run 51378904976 DRAFT: PASS b758dd29 (v2 ending; not sent to the app: release check)
 CLIENT NOTES: 0 of 0 hold (draft #1; no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Sun 27 Dec 20:00 IST
 
@@ -79,3 +79,6 @@ CRITIC: READY (craft thread, 2026-12-23, November look local draft a8182a22 on 1
 - OWNERCHECK N7 PASS: median move 0.42 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+RE-CHECK v2 (craft thread, 23 Dec ~21:41 IST, on bc1e625f): the new ending holds (ring closes, clean tick, Order placed reads); asked the third icon not to look like a loader -> closed dial (b758dd29). Owner chat looked at the new ending: good.
+PREFLIGHT-ALL: PASS b758dd29 (showreel-95-spinwobble, 35 s)
