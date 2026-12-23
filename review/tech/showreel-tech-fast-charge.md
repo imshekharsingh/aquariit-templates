@@ -4,7 +4,7 @@
 IDEA: Is fast charging worth it? A faster charger only wins the first half: Apple says the newest iPhones reach 50 % in about 20 min on 40 W vs about 30 min on 20 W; past 80 % every charger trickles, and heat slows it more; overnight it buys you nothing.
 CLIENT: 23 Dec 09:05-09:11 IST (Prashant via the coordinator): Tech goes longer so the story has room, starting today; he dislikes power bank content, so the topic switched (coordinator pick); "what's worth it, what's not, who it suits", shown cleanly. 20 Dec posting plan 3: buyer's questions with one verdict.
 STEP: facts (Apple Support 102574, Apple "Why lithium-ion", read 23 Dec); voice sample run 51239511839 (every line heard as written, speed .9); scene built on the house look.
-NEXT: voice-only run on main, LOCAL DRAFT, full-size look, critic, BAR (craft thread), finish render, unhide for 20:00 IST today. Fallback: showreel-tech-ai-laptop (hidden while this is made; unhide by 18:30 IST if this misses).
+NEXT: PAUSED 23 Dec ~10:20 IST: Prashant paused Tech and Turns Out while both channels are rethought; this reel is kept (possible pilot for the new direction), hidden, not posting. State: voice pack c67b9a65af25 (voice-only run 51247147365, all words heard), local draft d61a0645 FAILED on 3 small things: PACE "Your old one?" 4.17 w/s (fix: speed .85 on that sentence or "And your old one?") and one pause 1.26 s (max 1.2: pull at[6] 16.2 -> 16.0); TEXT CLEAR 18.75-19.25 s (a chart/curve piece touches the screen text at x 45-53 css, y 608-621 css: the rate line vs the chart's 80 % guide); NUMBERS OCR reads the counting percent as a counter rolling past the voice (show only end values on the spoken word, or freeze the count until "fifty"). Then full-size look, critic, BAR, finish render. The AI laptop reel stays hidden (not posting tonight either).
 TRIED AND REJECTED: power bank (reviewed cut a33b6d7c kept unposted; client doesn't like the topic); "Is a 100 W charger worth it?" (the charger-myth angle stays for later).
 
 ## SCOUT
@@ -51,10 +51,22 @@ References used (design/references.md): RS-49-1
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
 PREMIUM: animation 7/10 (t 9.5 s the 40 W line draws to 50 % on the phone's own chart as the percent counts up), cleanliness 8/10 (t 0.5 s one phone, one charger, one story card, one left edge), premium 7/10 (t 34 s the verdict card under the title with the send pill, phone and charger lit from the top-left)
-PREFLIGHT-ALL: FAIL OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 24.9-26.6 s (up to 16% of the side) (worst side share 16%) (+9 more)
 
-LOCAL DRAFT: FAIL 2a60b2b9 PREFLIGHT OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 24.9-26.6 s (up to 16% of the side) (worst side share 16%) (+9 more)
-UI CLEAN: FAIL RIM #ph light device frame 16 px at 1080; EDGES #scr pieces start 28 / 38 / 58 px in; GAPS #scr gaps 32 / 468 px@1080; COVERED 3 text(s) of #warm ("87%", "Past 80 %; COVERED 3 text(s) of #warm ("85%", "Hot; EDGES #scr pieces start 0 / 50 / 61 / 86 px in
-SCRIPT CLEAR: FAIL REPEAT; SCREEN
-HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T04:05Z)
-HERO ACTS: FAIL HERO ACTS 64 %; HERO STANDS 0.0-4.5 s
+LOCAL DRAFT: FAIL d61a0645 PREFLIGHT TEXT-CLEAR 18.75s text touches or sits over something at x 90-106, y 1216-1242
+UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T04:42Z)
+SCRIPT CLEAR: PASS (showreel-tech-fast-charge; 2026-12-23T04:42Z)
+HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T04:43Z)
+HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T04:44Z)
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 112 px at 1080 wide, 2.7x the median word (43 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.17
+- LAB ticks: 0.14 high-band ticks a second against 2.94 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +43 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.0 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 223 deg, saturation 33 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +43 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.14 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
