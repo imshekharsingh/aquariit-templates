@@ -1,12 +1,12 @@
-# Storyboard v1: showreel-tech-refurbished (Tech, PAY OR SKIP · Nº 4; script, board and facts 23 Dec 2026; animation HELD until Nº 1 passes review and its series pieces are in the kit)
+# Storyboard v2: showreel-tech-refurbished (Tech, PAY OR SKIP · Nº 6 (was Nº 4; order changed 23 Dec); script, board and facts 23 Dec 2026; animation HELD until Nº 1 passes review and its series pieces are in the kit)
 
 STATUS: script + board + fact check only. No scene file, no config, no post date (stays hidden in the app). Cap $20 for the reel.
 Format owner and draft reviewer: thread "Rethink the Tech channel". Series pieces (tag, stamp, verdict card, end card) come from the kit
 (scripts/kit/payorskip.js, POS.*) once episode 1 has passed review; nothing series-shaped is hand-built here.
 
-IDEA: "Refurbished" is not one thing. The same phone sold as refurbished can come with a brand new battery and shell (Apple's own store)
-or with a battery a marketplace only promises is at 80 %, which is where Apple expects an older iPhone battery to be after about 500 full
-charges. The phone itself tells you which one you got: two screens in Settings. Formula (10 words): "New battery, genuine parts? Pay. Eighty percent, unknown parts? Skip."
+IDEA (v2): "Refurbished" is not one thing. Apple's own store fits a new battery and shell; a marketplace may promise as little as 80 %
+battery (2 s proof), and the catch you can't see is a part swapped for one that isn't genuine. Your iPhone tells you: Settings > General >
+About > Parts and Service History ("Unknown part"). Formula: "New battery, genuine parts? Pay. Unknown parts? Skip."
 CLIENT (23 Dec 10:33 IST): topics felt boring and too premium; any topic is fine if the story is real, the inside detail is there and the
 animation is strong; he lives "sub-premium", not extreme premium. This episode is the one in the queue that is ABOUT saving money.
 WHY THIS ANGLE, NOT THE BRIEF'S: the brief's surprise ("Apple fits a new battery and shell") is true but lands only where Apple sells
@@ -44,20 +44,19 @@ Settings screens are iPhone screens; Android phones get a caption line only if a
 NO copied Apple UI: the two screens are our own K12 cards with the same words (Battery Health / Maximum Capacity 80 %; Parts and Service
 History / Battery: Unknown part), not an iOS replica. Our own drawn phone, no logo.
 
-## Script v1 (74 words, 7 lines; speed .9; voice.at planned 0.2 / 3.4 / 7.6 / 11.6 / 17.4 / 22.6 / 27.4; dur ~32 s)
+## Script v2 (23 Dec ~10:45 IST, reviewer round 2: the reveal is the SWAPPED PART, battery is a 2 s proof only; ~66 words, ~30 s)
 1. "Same phone, two refurbished prices. What did the cheap one give up?"
 2. "Apple's own refurbished store fits a new battery and shell."
-3. "Marketplaces like Back Market promise at least eighty percent battery."
-4. "That's about where Apple expects an older iPhone battery after five hundred full charges."
-5. "Before you pay, check two screens: Battery Health, and Parts History."
-6. "New battery, genuine parts? Pay. Eighty percent, unknown parts? Skip."
+3. "Marketplace sellers may promise as little as eighty percent battery."
+4. "And the catch you can't see: a part swapped for one that isn't genuine."
+5. "Your iPhone can tell you. Settings, About, Parts and Service History."
+6. "New battery, genuine parts? Pay. Unknown parts? Skip."
 7. "Send this to whoever's buying refurbished."
-Hook (on screen 0.0-2.8 s, <= 6 words, two lines): "Same phone. Two prices." / "What did you give up?"
-Fixed title from 2.8 s: "Refurbished: what's the catch?" (series tag "PAY OR SKIP · Nº 4" top-left all reel, from the kit).
-Through-line: two identical phones side by side all reel; every beat answers "what is inside the cheap one?"
-Voice watch-outs for the voice check: "refurbished" (twice, must not slur), "Back Market" (two words), "eighty percent" said once in 3 and once in
-6 on purpose (the number the viewer must remember), no heteronyms ("live", "read" avoided). "Parts History" is spoken short; the screen shows
-the full "Parts and Service History".
+planned voice.at 0.2 / 3.4 / 7.2 / 10.6 / 15.0 / 19.4 / 24.0; dur ~30 s. Hook, fixed title, verdict DEPENDS unchanged.
+Wording notes: no brand in the voice (Back Market sells in the US, UK and Europe, not India: name only in the source pill "Back Market Quality
+Charter"); "may promise as little as" = their floor, not a claim about every phone or every marketplace; the Apple 500-cycle fact is on screen
+only (pill "Older iPhones: ~80 % after ~500 full charges, Apple"), never voiced. Audience: Instagram gives no country data for Tech (too few
+followers), so this is not pitched as India-first; "Not sold in India" stays as the Apple sub-line only.
 
 ## World (540 x 960 css, still camera with a 2 % push; house look tech-graphite-cobalt; series look from the kit)
 - Ground graphite, cobalt pool behind the phones, rim #c8d7ff, ink #efece2. Good/new = lime (rings, checks, the new battery glow, <= 2 %).
@@ -67,45 +66,43 @@ the full "Parts and Service History".
 - INSIDE VIEW (the hero move): the back glass lifts and rises like a lid (exploded view, 3 layers: back glass / battery / board), so we see the
   battery as a thick rounded slab with a charge gauge drawn into it.
 - CARD (K12 pu-card, x 34-506, y 560-740, rises at 7.4 s with row 1): rows land one per beat: "Apple's store  New battery + new shell"
-  (lime) with sub-line "Not sold in India" (grey); "Back Market  At least 80 % battery" (amber); "80 %  iPhone 14 and earlier, ~500 full charges"
-  (amber). Restyles in place into the two Settings screens (beat 5), then into the verdict card (beat 6, POS.stamp DEPENDS).
+  (lime) with sub-line "Not sold in India" (grey); "Marketplace  As little as 80 % battery" (amber, Apple 500-cycle pill on it); "Hidden swap  Unknown part" (amber, the reveal). Restyles in place into the phone screens (beat 5), then into the verdict card (beat 6, POS.stamp DEPENDS).
 
 ## Frame table (every row names what the HERO does)
 | # | time | voice | hero acts | around it | out |
 |---|------|-------|-----------|-----------|-----|
 | 1 | 0.0-3.2 | S1 | FINISHED at 0.0: both phones already turning in sync (+-6 deg), tags swinging. On "two prices" the tags flip to $$$ / $$; on "cheap one" the right phone STEPS FORWARD (1.06) and its back glass shows a SUBTLE 2-4 px seam of light (the question: what's inside?; must never read as a crack/damage). | hook 0.0-2.8, title from 2.8, series tag. | the left phone opens |
 | 2 | 3.4-7.2 | S2 | INSIDE VIEW 1 (Apple branch, left phone): back glass LIFTS like a lid (0.4 s, overshoot), the old battery SLIDES OUT down and away (dull, scuffed), a new battery DROPS IN with a lime glow ring (PV.drop), a new shell SNAPS shut over it (small bounce). GRASP at "new battery". | card rises at 7.4 s with row 1 lime + "Not sold in India" sub-line. | the eye hands over to the right phone (the lime ring passes along the ground to it, then dies) |
-| 3 | 7.6-11.4 | S3 | INSIDE VIEW 2 (marketplace, right phone): its back LIFTS the same way, but the battery STAYS: its gauge fills to 80 % and stops amber (count lands only on "eighty"). The phone DIPS (-4 deg), the left phone stays bright. | row 2 lands amber: "Back Market  At least 80 % battery". | the gauge's 80 % mark grows into a ring |
-| 4 | 11.6-17.2 | S4 | THE SURPRISE (GRASP 2): a charge-cycle ring winds round the right battery, counting full charges 1 -> ~500 (fast, ticks under the voice, end value only on "five hundred") while the gauge drains 100 -> 80 alongside: the viewer SEES that 80 is where a worn battery lands. The right phone SAGS on "full charges". Back glass closes on the worn battery. | row 3 lands "80 %  iPhone 14 and earlier, ~500 full charges" (source pill Apple). | the right phone's screen lights |
-| 5 | 17.4-22.4 | S5 | HAND-OVER: the right phone TURNS to face us (0.4 s) and its screen lights; the card's rows FLY UP into the phone screen and restyle into two screens in turn (PR.restyle): "Battery Health · Maximum Capacity 80 %" (amber) on "Battery Health", then "Parts and Service History · Battery: Unknown part" (amber) on "Parts History". The phone NODS on each. The left phone turns too: its screen shows "100 %" and "Battery: Genuine" (lime). Side by side = the check in one frame. | both screens, small path chips above each ("Settings > Battery", "Settings > General > About"); one small grey line "iPhone shown" (no Android claims). | the screens shrink into the verdict card |
-| 6 | 22.6-27.2 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Pay" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: PAY" checks; on "Skip" the right phone steps back, row 2 "80 %, unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
-| 7 | 27.4-32.0 | S7 | KEEP FRAME 28.8-32.0: both phones alive (left breathes in its ring, right bobs once at 30.0), PR.mark "check these two screens" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("PAY OR SKIP · Nº 5 next: is a 200 MP camera better?"). Nothing new enters after 29.5 s except the end card. | send pill, end card. | loops to frame 0 |
+| 3 | 7.2-10.4 | S3 | BATTERY PROOF (~2 s): the right phone's back LIFTS the same way, its battery STAYS, its gauge fills and STOPS at 80 % amber (end value on "eighty" only); a small pill pins to it "Older iPhones: ~80 % after ~500 full charges · Apple". The phone DIPS (-4 deg). No cycle ring. | row 2 lands amber "Marketplace  As little as 80 % battery". | the eye drops to the part beside the battery |
+| 4 | 10.6-14.8 | S4 | THE REVEAL (GRASP 2, 12.2-13.4): inside the open phone the camera pushes 6 % toward one part (the rear camera module, drawn beside the battery): it is a slightly different grey, matte where the others are satin, with NO mark where the others carry a small engraved part mark (our own mark, not Apple's logo). On "isn't genuine" an amber "Unknown part" label PINS to it (PP.pin, 0.25 s, one soft click) and the module gives a small wrong-fit jiggle. The lid closes over it. | row 3 lands "Hidden swap  Unknown part" (amber). | the right phone turns its screen to us |
+| 5 | 15.0-19.2 | S5 | THE PHONE CONFIRMS IT: the right phone TURNS to face us (0.4 s), screen lights; a path chip types "Settings > General > About" on "Settings, About"; the Parts and Service History card (our own K12 card, not iOS) rises in the screen: "Rear camera  Unknown part" lands amber on "History" and the phone NODS. The left phone turns too: its screen shows "Battery  New" and "Genuine" (lime). Side by side = the check in one frame. One small grey line "iPhone shown". | path chip, both screens. | the screens fold into the verdict card |
+| 6 | 19.4-23.8 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Pay" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: PAY" checks; on "Skip" the right phone steps back, row 2 "Unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
+| 7 | 24.0-30.0 | S7 | KEEP FRAME 25.6-30.0: both phones alive (left breathes in its ring, right bobs once at 27.5), PR.mark "check this screen" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("PAY OR SKIP · Nº 7 next: do AI phones do anything new?"). Nothing new enters after 26.5 s except the end card. | send pill, end card. | loops to frame 0 |
 
-## Pace map (core 5)
+## Pace map (core 5, v2)
 | beat | time | GRASP/FLOW | eye takes in | hero | around | voice |
 |---|---|---|---|---|---|---|
 | 1 | 0.0-1.2 | GRASP | two same phones, two tags | sway, tags swing | hook | talking |
-| 1 | 1.2-3.2 | FLOW | cheap one has a secret | steps forward, seam of light | title 2.8 | talking |
+| 1 | 1.2-3.2 | FLOW | cheap one has a secret | steps forward, subtle seam | title 2.8 | talking |
 | 2 | 3.4-5.0 | FLOW | phone opens | lid lifts, old battery out | none | talking |
 | 2 | 5.0-6.0 | GRASP | NEW battery + shell | drop + glow, snap | lime ring | talking |
-| 3 | 7.6-9.6 | FLOW | same opening, other phone | lid lifts | card + row 2 | talking |
-| 3 | 9.6-10.6 | GRASP | 80 % stops amber | dip | gauge | talking |
-| 4 | 11.6-14.6 | FLOW | charges counting, battery wearing | sag | cycle ring | talking |
-| 4 | 14.6-15.6 | GRASP | 500 charges = 80 % | still, amber | row 3 | talking |
-| 5 | 17.4-22.4 | FLOW + 2 short GRASPs | the two screens | turn, nod x2 | rows fly into screens | talking |
-| 6 | 22.6-27.2 | GRASP | pay vs skip | step forward / back | stamp DEPENDS | formula |
-| 7 | 27.4-32.0 | keep | the answer | breathe | send pill, end card | send line + tail |
-No FLOW stretch over ~4 s without a landing. HERO ACTS target >= 85 %, no still stretch > 1.5 s before the send line.
+| 3 | 7.2-10.4 | FLOW, short GRASP at 80 | 80 % stops amber + Apple pill | lid lifts, dip | card + row 2 | talking |
+| 4 | 10.6-12.2 | FLOW | push toward the odd part | camera push | none | talking |
+| 4 | 12.2-13.4 | GRASP | Unknown part | label pins, jiggle | row 3 | talking |
+| 5 | 15.0-19.2 | FLOW + GRASP on "History" | the phone says it | turn, nod | path chip, screens | talking |
+| 6 | 19.4-23.8 | GRASP | pay vs skip | step forward / back | stamp DEPENDS | formula |
+| 7 | 24.0-30.0 | keep | the answer | breathe | send pill, end card | send line + tail |
+No FLOW stretch over ~4 s without a landing. HERO ACTS target >= 85 %.
 
 ## Colour story
 Graphite frame, two graphite phones (the same object twice); new/good = lime (new battery glow, Genuine, Pay); worn/unknown = amber (80 %
-gauge, cycle ring, Unknown, Skip); cobalt only as pool and rims. Brightest spot follows the voice: tags (S1), left battery (S2), right gauge (S3),
-cycle ring (S4), the two screens (S5), verdict rows (S6).
+gauge, Unknown part label, Skip); cobalt only as pool and rims. Brightest spot follows the voice: tags (S1), left battery (S2), right gauge (S3),
+the odd part + its label (S4), the phone screens (S5), verdict rows (S6).
 
 ## Sound plan (bed -6 dB under voice; no hit > ~6 dB over the bed; at most 3 element sounds in any second)
 S1 soft opening hit .2, tag flip ticks .06. S2 lid-lift air .07, battery slide-out scrape .05, new battery drop + soft chime .08, shell snap .09.
-S3 lid lift .07, gauge fill rising tone that STOPS short at 80 % (.06; the stop is the sound of the fact). S4 cycle ticks fast and quiet (.04),
-one low drain tone (.05), nothing over "five hundred". S5 screen-on blip .07, two row restyle ticks .08. S6 fold whoosh .08, check tick .1,
+S3 lid lift .07, gauge fill rising tone that STOPS short at 80 % (.06). S4 soft push air (.04), label pin click .08 on "genuine", one low
+wrong-fit tick .05 on the jiggle. S5 screen-on blip .07, two row restyle ticks .08. S6 fold whoosh .08, check tick .1,
 series stamp thud (kit). S7 channel signature on the keep frame; nothing on the last word.
 
 ## Kit pieces / Ref patterns
@@ -114,13 +111,14 @@ not iOS); K13 PR.restyle (rows -> screens -> verdict) + PR.mark; K11 PV.draw (ri
 light; K1 scene light; K0(d) hero idle + HERO ACTS. Ref 49 in-place fix (card restyles in place, objects keep acting); 22 Dec verdict card;
 21 Dec name who to send it to; 20 Dec keep frame.
 Roles: left phone = what good refurbished looks like (Apple's terms, true only of Apple's store); right phone = the phone most viewers will be
-offered; battery = the evidence; cycle ring = the surprise made visible; two screens = the action the viewer takes; card = the running answer.
+offered; battery = the evidence; swapped part = the surprise (the catch you can't see); battery gauge = a 2 s proof only; the phone's own screen = the
+action the viewer takes; card = the running answer.
 Opening count (1.5 s): two phones (with tags), hook = 3 things max (tags belong to the phones).
 
 ## Checks it must meet
 Frame 0 = both phones already turning with tags; hook by 0.5 s held to 2.8 s; <= 3 things 0-3 s; title from 2.8 s; text >= 36 px at 1080 as
 drawn; captions in the band; card >= 20 px under the phones; SPREAD; UI CLEAN; PALETTE MATCH; HERO IDLE; HERO ACTS; LOCAL DRAFT; BAR (acts Y);
-NUMBERS (gauge and cycle counts show end values on the spoken word only: lesson from Nº 1's NUMBERS fail); TEXT CLEAR (cycle ring clear of row
+NUMBERS (gauge and cycle counts show end values on the spoken word only: lesson from Nº 1's NUMBERS fail); TEXT CLEAR (labels and pills clear of row
 text: lesson from Nº 1's chart touching the rate line).
 
 ## Open questions for the reviewer (Rethink the Tech channel)
@@ -136,3 +134,9 @@ accusation); 15 s cut "Refurbished? Check these two screens first." on beats 5-6
 Back Market promise at least eighty percent battery."; line 4 "That's about where..." (source: "designed to retain", ideal conditions);
 "iPhone shown" line in beat 5; seam of light kept subtle (not a crack); end card "Nº 5 next: is a 200 MP camera better?".
 Animation starts only once Nº 1 has passed review and scripts/kit/payorskip.js is on main.
+
+## Board round 2 (23 Dec ~10:45 IST, same reviewer): changes accepted, board still passes (no re-send needed)
+Reveal moved from battery to the swapped part (Prashant is tired of battery reels; Nº 1 is charging); battery = ~2 s proof, cycle ring cut;
+Back Market name only in the source pill; not India-first (no Tech country data); renumbered Nº 6 (order: Nº 3 night mode, Nº 4 200 MP,
+Nº 5 watch heartbeat), end card "Nº 7 next: do AI phones do anything new?". Builder wording: "may promise as little as" instead of the
+reviewer's "Big marketplaces only promise" (the source is one marketplace's floor; "big marketplaces only" generalises past it).
