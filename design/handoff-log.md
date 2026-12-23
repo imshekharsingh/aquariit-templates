@@ -4970,3 +4970,5 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
+## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
+- Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
