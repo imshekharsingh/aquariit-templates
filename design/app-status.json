@@ -7,8 +7,8 @@
    "sev": "high",
    "state": "needs-you",
    "date": "2026-12-23",
-   "title": "Let the studio read Instagram comments (web token)",
-   "note": "Client, 23 Dec: priority, today or tomorrow. Our token reads comment counts but not the text (the 31 Oct number-wiggle reel has 11, incl. one about fonts). 1) developers.facebook.com > your app > Use cases > Instagram API > Customize: add instagram_business_manage_comments. 2) API setup with Instagram business login > Generate token for @webin20sec. 3) Paste it into the GitHub secret INSTAGRAM_TOKEN (Settings > Secrets and variables > Actions), never in chat. Then say done; the studio runs Instagram collect with comments on (read-only)."
+   "title": "Let the studio read Instagram comments (publish the Meta app)",
+   "note": "24 Dec, replaces the token steps: no new token needed for now. All tokens reach the comments, but Instagram hands back an empty list with no error. The likely cause is that the Meta app is still in Development mode, which hides comments. To check: developers.facebook.com > your app, look at the Development / Live (Publish) status at the top. If it says Development, publish it; it asks for a privacy policy link. Not urgent: do it in a quiet hour, not close to an upload. Then say done; the studio checks uploads still work and reads the comments."
   },
   {
    "id": "revamp-3",
