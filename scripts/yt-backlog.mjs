@@ -11,7 +11,7 @@ export function nextUp(sh, posted, today, hourIST) {
   const b = (sh && sh.backlog) || {};
   if (!b.on) return { reel: null, why: 'the backlog is switched off' };
   if (b.from && today < b.from) return { reel: null, why: `it starts on ${b.from}` };
-  if (hourIST >= 13) return { reel: null, why: 'too late today: the new reels go up from 14:00 IST' };   // GitHub can start a scheduled run hours late
+  if (hourIST >= 12) return { reel: null, why: 'too late today: the new reels can go up from 13:00 IST' };   // GitHub can start a scheduled run hours late
   const reel = (b.reels || []).find((r) => !posted[r]);
   if (!reel) return { reel: null, why: 'every reel in the queue is up: add more' };
   const w = (sh.reels || {})[reel];
