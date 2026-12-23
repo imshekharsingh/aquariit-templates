@@ -7765,5 +7765,51 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-92-textjump": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Text jumps while you're reading? 📰 A banner loads late above the article and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no space for it. When it arrives (or swaps for a taller one), everything under it moves and you lose your line.\n\nKeep the space before it loads:\n.banner { min-height: 80px; }\n\nThe box holds its height while it's empty, the banner drops into it, and your text stays put. (Browsers measure this kind of jump as layout shift, CLS.)\n\nWorks on ads, embeds and promo bars.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
+  "aiLabel": false,
+  "about": "You're reading an article on your phone; a banner loads late above it and rotates, and every line you're reading jumps. The page kept no space for it. Fix: min-height on the banner's box (MDN min-height). Web TRIAL for Wed 23 Dec 20:00 IST in the November winners' look (client 23 Dec 09:00 IST), replacing 89-readjump (fallback).",
+  "concept": "November look (web-nov-classic), ~21 s: the question 'Why does the text jump while you read?' over a small article card already jumping; the card rises; a banner keeps loading and swapping, your reading mark is left behind (red), the deck reads '0 px kept for the banner'; 'The fix:' types .banner { min-height: 80px; }; the space is kept (amber dashed), the banner drops in and nothing moves; 'Works on ads, embeds and promo bars.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does the text",
+    "jump while you read?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "text jumps while reading",
+   "page jumps when loading",
+   "layout shift",
+   "cls fix",
+   "min-height",
+   "reserve space for ads",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an article card: a late banner shoves the line you're reading, then min-height keeps its space",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }

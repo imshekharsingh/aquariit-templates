@@ -4762,3 +4762,9 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
 - Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.
 - 23 Dec ~09:20 IST, thread "Read comments on each post": comments read confirmed blocked (Instagram counts comments, returns none: token lacks instagram_business_manage_comments). Client will add the permission today/tomorrow: app-status.json "ig-comments-token" (needs-you, high, the 3 steps) + open-items 91 (review Thu 24 Dec). --comments now tries the GitHub secret before the stored token.
+
+## 23 Dec ~09:55 IST, thread "Web · Wed 23 trial experiment 4": trial 92-textjump in the November look
+- Client 09:00 IST: rework tonight's trial to the three November winners' pattern. New scene scripts/explainer/92-textjump.html built from numbers.html (Nº 09's own source), look web-nov-classic (design/nov-look.md), same topic as 89-readjump (late banner shoves your reading line; min-height). 89-readjump is rendered and held as the fallback (release by 18:30 IST if 92 is not through).
+- LOCAL DRAFT PASS df814f5e (voice 32a3e852b947, 52 words, 2.54 w/s, gap .55), UI CLEAN / HERO ACTS / CALM PASS, full-size local2 noted send. Captions entry hidden true until the finish render.
+- Gate fix: the WAIVED line regex in preflight-all.mjs, draft.mjs and oqa_waivers.py now accepts hyphenated names (TEXT-SIZE failed to parse, so the whole line was ignored); preflight-all also honours TEXT-SIZE and RENDER-SIZE-SPREAD waivers only when the reason cites design/nov-look.md.
+- Lesson: draft-local PACE measures the voice span; to slow a dense script without slowing the voice, raise voice.gap (pause ~= gap + .45 s).
