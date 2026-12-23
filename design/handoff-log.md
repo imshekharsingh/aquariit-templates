@@ -4923,8 +4923,10 @@ Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
 ## 23 Dec 2026 ~20:30 IST · Manhole disarmed: client approval becomes the release (thread "Set up automatic posting")
 Client 20:27 IST: he reviews every reel, approves it and sets its post time in the app; the studio only uploads. Manhole removed from armed; uploader to be changed to post only client-approved reels at his time.
 ## 23 Dec 2026 ~21:30 IST · claude/strip-taste-gates · LEAN MODE: taste stops blocking new reels (client "checklist is not an intelligence")
-- scripts/lean.mjs (+ oqa_waivers.py twin, lean-test.mjs): reels posting from Thu 24 Dec block only on broken/wrong output. That is Output QA FLICKER, LOUD, SOUND, ENDING, STRAY, SYNC, NUMBERS, LICENCE, EDGES; draft N14 + SCRIPT; preflight TEXT-CLEAR/SIZE, RENDER-SIZE, EDGE-STACK, PREVIEW; review items 3, 4, 6, 7, 8, 10, 11, 17.
+- scripts/lean.mjs (+ oqa_waivers.py twin, lean-test.mjs): reels posting from Thu 24 Dec block only on broken/wrong output. That is Output QA FLICKER, LOUD, SOUND, ENDING, PACE, STRAY, SYNC, NUMBERS, LICENCE, EDGES; draft N14 + SCRIPT; preflight TEXT-CLEAR/SIZE, RENDER-SIZE, EDGE-STACK, PREVIEW; review items 3, 4, 6, 7, 8, 10, 11, 17.
 - Report-only now: bar, client, card and story gates, the critic finish line, PREMIUM scores, UI CLEAN, SCRIPT CLEAR, HERO IDLE/ACTS, N5/N7, the kit pieces, colour repeat, tech rotation and style record.
 - Auto-post for reels from 24 Dec needs `WATCHED: OK (<who>, <date>): ...` instead of BAR/LEARNING PASS (either old line still counts). Web never posts itself. Nothing posts twice. Hold works.
 - design/BRIEF.md is the one builder page. 61 rule/study docs moved to design/archive/ (moved, not deleted). The CLAUDE.md reel section is rewritten.
 - Revert: LEAN_FROM '9999-12-31' in scripts/lean.mjs + oqa_waivers.py, or revert this PR.
+## 23 Dec 2026 ~20:40 IST · claude/lean-pace-blocks · PACE blocks again in lean mode
+- The coordinator asked for this: a voice line that is too fast to follow is a fault a viewer notices, and frames can't show it. PACE is now in BROKEN_OQA (scripts/lean.mjs + oqa_waivers.py, lean-test). SCRIPT CLEAR (word choice) stays report-only.
