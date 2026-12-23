@@ -4752,3 +4752,4 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - No new reference (asks refs: 0). Design study: Fri 25 web trial = ladder exp 6 (result first, then rewind to the fault), built in the scene, as the direct test of the opening (project memory design-study.md 23 Dec).
 - Kit piece: none shipped on purpose; reason in design/kit-upgrades.md log; pause question put to the client.
 - open-items 90: Wednesday review-date refresh.
+- 23 Dec ~07:45 IST, same audit, second change: client chose "keep one piece a day" (card 07:33 IST), so K15 rewind opening shipped: scripts/kit/rewind.js (PW.rewind / cues / problems), test scripts/qa/rewind-kit-test.mjs in npm run check, KITS entry in scripts/channel3/kit-inline.mjs, starter block + install line (optional piece, not in kit-upgrades.json), demo clip /mnt/project-files/kit-upgrades/K15-rewind/. For the Fri 25 web trial (exp 6).
