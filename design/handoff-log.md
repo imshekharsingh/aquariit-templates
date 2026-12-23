@@ -5095,3 +5095,5 @@ c3-why-manhole goes back to "Being reworked" until the render with Inter is stor
 
 ## 24 Dec 2026 ~00:50 IST · c3-why-manhole v3: studio look recorded
 Stored v3 (run 51411084391) compared with the local final: same scenes, words and Inter type; the titled cover is stored. It asks for the client's approval now.
+## 24 Dec 2026 ~00:50 IST · claude/token-from-secret · a new Instagram key in the GitHub secret is stored for the app at once
+- Web, Tech and Turns Out keys were all invalidated between 23:07 IST and 00:32 IST (password change or Meta security reset); the client was asked for three new ones. ig-collect now stores a working secret when the stored key is rejected or missing, only if it opens that slot's own account.
