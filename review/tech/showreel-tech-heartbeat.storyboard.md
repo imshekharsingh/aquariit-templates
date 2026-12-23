@@ -63,7 +63,7 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
 - BAND (beat 4): a slimmer budget band (our own pill tracker, graphite, no brand) slides in beside the watch; its underside lights pale; both
   LIGHTS pulse (no trace, meter or number on the band, never two traces side by side: that would read as "same reading"); chip
   "same method: light" between them.
-- VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch for heart rate?", DEPENDS stamp (series) top-right of the card, rows
+- VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch for heart rate?", no stamp on the card (the series DEPENDS stamp lands on the WATCH itself), rows
   "Skip if: you only want heart rate" / "Buy if: you'll use the other features" (the "same method: light" chip from beat 4 carries the how), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
   under it. No extra-feature chips (not in our facts).
 - Series tag "Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6: is refurbished a worse phone?" (POS.end).
@@ -75,8 +75,8 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
 | 2 | 4.4-9.8 | S2 | FLIP + DIVE: on "Turn it over" the watch FLIPS (rotateX 180 in 0.6 s, overshoot) to show its dome; on "green lights" the 4 LEDs FIRE (staggered 60 ms, a soft shimmer, no strobe: brightness .8-1.0, slow); on "into your wrist" the camera DIVES (PB.into, 0.8 s) and the watch turns to profile and SETTLES on the wrist section, beams going down. | section builds layer by layer, chip "hundreds a second" by the dome. | camera holds on the section |
 | 3 | 10.0-20.6 | S3 | GRASP 1 (10.0-12.4, "Blood soaks up green"): beams reach the vessel and END dark in it. FLOW (12.4-16.2): on "Each beat" the vessel SWELLS and the returning glow DIMS to .45, 0.83 s per beat; the watch BOBS 4 px on each beat; the meter drops with each one. Breath 0.4 s. GRASP 2 (16.6-20.6, "counts the dips"): the trace draws beside the section, dots 1-2-3 stamp on the dips in 2.5 s; the camera RISES 19.0-19.8 (PB.travel) to a top view of the watch face (no flip: the profile watch turns face-up inside the rise), then 19.8-20.4 the trace folds into the face as "72", landing on "seventy-two", and the watch PULSES with it. | section, beats, meter, trace. Brightest spot: beam into the vessel (3a), dimming glow + meter (3b), the trace then "72" (3c). | band enters from the right |
 | 4 | 20.8-26.0 | S4 | HAND-OVER: on "pricey watch" the watch STEPS FORWARD (1.06); on "budget band" it STEPS ASIDE (x -60 px, scale .92) and turns to the band as the band slides in; on "same way" both TILT up 25 deg together so their lit undersides show at the edge (0.5 s), both lights pulse (no traces); GRASP 3 (24.6-26.0): "same method: light" chip lands between them. | band, chip, traces. | card rises under both |
-| 5 | 26.2-28.6 | S5 | FORMULA: the verdict card rises; rows land on their device (PR.restyle); on "Skip" row 1 checks and the watch gives a small "no" sway while the band BOBS once; on "Then buy" row 2 checks, the watch STEPS FORWARD and the DEPENDS stamp lands (0.2 s, soft thud). | card, stamp. | keep frame |
-| 6 | 28.8-34.0 | S6 | KEEP FRAME: watch + band alive (slow sway, both lights pulsing, "72" steady on the watch face; no extra mark: the chip already says "same method"). Send pill "Send this to someone buying a watch for heart rate." lands on the voice. End card starts 0.3 s after the last spoken word (~34.0 s, real voice timing), reel ~35.5 s. Nothing else enters after 30 s except the end card. | card, mark, send pill, end card. | loops to frame 0 |
+| 5 | 26.2-28.6 | S5 | FORMULA: the verdict card rises; rows land on their device (PR.restyle); on "Skip" row 1 checks and the watch gives a small "no" sway while the band BOBS once; on "Then buy" row 2 checks, the watch STEPS FORWARD and the DEPENDS stamp lands ON THE WATCH (over its face, 0.2 s, soft thud; the only verdict label in the reel). | card, stamp on the watch. | send line |
+| 6 | S6 (~2.8 s) | S6 | SHORT KEEP: watch (stamped) + band alive (slow sway, both lights pulsing). Send pill "Send this to someone buying a watch for heart rate." lands on the voice. End card 0.3 s after the last spoken word, held 1.9 s (POS.end); the reel ends there (~1.5 s tail is the end card itself, no idle hold). Times re-set from the real voice; S5 is now longer (~5 s), so S5/S6 shift ~+2.5 s and the reel lands ~36 s. | send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5)
 | beat | time | GRASP/FLOW | eye takes in | hero | moves / around the hero | voice |
@@ -91,7 +91,7 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
 | 4 | 20.8-24.6 | FLOW | a band does it too | steps forward, aside, tilts | band slides in | talking |
 | 4 | 24.6-26.0 | GRASP | same method | both pulse | chip | talking |
 | 5 | 26.2-28.6 | GRASP | skip, for heart rate alone | "no" sway | card, stamp | formula |
-| 6 | 28.8-34.0 | keep | the whole answer | breathes, 72 ticks | mark, send pill, end card | send + 1.5 s tail |
+| 6 | S6 | short keep | the whole answer | stamped, breathes | send pill, end card | send line, then end card |
 HERO ACTS target >= 85 %, no still stretch > 1.5 s before the send line.
 
 ## Colour story
@@ -147,3 +147,7 @@ your skin." from S1 (the dive shows it) rather than speeding up; S4 keeps "the s
 
 ## Plain-words pass (23 Dec ~12:50 IST, rethink thread rule): script v4 above. Verdict now gives both halves (Skip if only heart rate / Buy if
 you'll use the other features) with the series DEPENDS stamp; "Through your skin." cut (the dive shows it); "sensor" -> "a light sensor".
+
+## Series rules (rethink thread, 23 Dec ~14:45 IST): (1) BUY/SKIP/DEPENDS once, at the verdict, stamped ON the product: the DEPENDS stamp now lands
+on the watch, the card keeps its two rows with no stamp; no labels mid-story (none were). (2) New things after the halfway point: passes (rise to
+72, band, shared light, verdict). Keep frame trimmed: send line, then the end card, no idle hold.
