@@ -1,4 +1,4 @@
-// The Mandatory Gate's review file (design/mandatory.md; owner, 7 Nov 2026: "you cannot leave anything unaccounted").
+// The Mandatory Gate's review file (design/archive/mandatory.md; owner, 7 Nov 2026: "you cannot leave anything unaccounted").
 // Every reel has review/<channel>/<name>.md with the 13 gate items, one line each: "N. <item>: PASS: <evidence>" (item 13 may say
 // "PENDING" until the render has been checked). The AUTO lines are pasted as evidence: item 2 "SUBJECT FILL", item 3 "SAFE ZONE: ok",
 // item 4 "OVERLAP: none", item 7 "fits"; from FLOW_FROM also the FLOW items 14-17 ("FLOW: cuts 0", "FLOW: dead runs none", "FLOW: continuity
@@ -15,6 +15,7 @@ import { resolveReel, reelHash } from './showreel/resolve.mjs';
 import { storyProblems, NEW_CHECKS_FROM } from './story-gate.mjs';
 import { clientGateRender } from './client-gate.mjs';
 import { barProblems } from './qa/bar-gate.mjs';
+import { isLean, LEAN_ITEMS, TASTE } from './lean.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const GATE_FROM = '2026-11-08', ITEMS = 13, FLOW_FROM = '2026-11-08', FLOW_ITEMS = [14, 15, 16, 17];
@@ -26,9 +27,9 @@ export const CALM_FROM = '2026-11-16';
 const CALM16 = /FLOW: continuity (3[5-9]|[4-9]\d|100)%/;
 // tech reels posting from CALM_FROM too (the same note, and "not much happening around the watch"; rules-tech.md K1): 55%+ (FLOW.tech)
 const CALM16T = /FLOW: continuity (5[5-9]|[6-9]\d|100)%/;
-// JOURNEY (owner, 8 Nov 2026, design/rules-c3.md rule 9): item 19, Turns Out reels posting from JOURNEY_FROM: "19. Journey: PASS: scenes N (...); transitions: ...", N at least 4
+// JOURNEY (owner, 8 Nov 2026, design/archive/rules-c3.md rule 9): item 19, Turns Out reels posting from JOURNEY_FROM: "19. Journey: PASS: scenes N (...); transitions: ...", N at least 4
 export const JOURNEY_FROM = '2026-11-09', JOURNEY_ITEM = 19;
-// DEPTH (owner, 8-9 Nov 2026, design/rules-c3.md rule 11): item 20, Turns Out reels posting from DEPTH_FROM: the qa.mjs DEPTH lines pasted, every world 4+ planes
+// DEPTH (owner, 8-9 Nov 2026, design/archive/rules-c3.md rule 11): item 20, Turns Out reels posting from DEPTH_FROM: the qa.mjs DEPTH lines pasted, every world 4+ planes
 export const DEPTH_FROM = '2026-11-11', DEPTH_ITEM = 20;
 // THE c3-3d LANE (client, 23 Dec 2026: the relaunched Turns Out series "Why is it like that?" gets a lighter check lane; design/c3-3d-lane.md):
 // standalone three.js scenes (captions.json "engine": "c3-3d") skip only the checks that measure the old Turns Out look. Everything a viewer
@@ -68,13 +69,16 @@ export const todayIST = () => new Date(Date.now() + 330 * 60000).toISOString().s
 // problems with one reel's review file; render = true: only what must hold before the render (items 1-12)
 export const reviewProblems = (name, e, { render = false, today = todayIST(), preflight = render, finish = false } = {}) => {
   const p = reviewPath(e.channel, name), f = join(root, p);
-  if (!existsSync(f)) return [`${p} is missing (the Mandatory Gate review: design/mandatory.md)`];
+  if (!existsSync(f)) return [`${p} is missing (the Mandatory Gate review: design/archive/mandatory.md)`];
   const got = new Map(), out = [];
   for (const line of readFileSync(f, 'utf8').split('\n')) { const m = line.match(/^\s*(\d{1,2})\.\s+(.+?):\s+(PASS|FAIL|PENDING)\b:?\s*(.*)$/); if (m && !got.has(+m[1])) got.set(+m[1], { st: m[3], ev: m[4].trim() }); }
   // item 19 (journey scenes) does not apply to "engine": "design" reels: one live artboard, no scene journey (24 Nov 2026)
   const items = [...Array(ITEMS).keys()].map((i) => i + 1).concat(e.postOn >= FLOW_FROM ? FLOW_ITEMS : []).concat(e.channel === 'web' && e.postOn >= SOUND_FROM ? [SOUND_ITEM] : []).concat(e.channel === 'c3' && e.engine !== 'design' && e.postOn >= JOURNEY_FROM ? [JOURNEY_ITEM] : []).concat(e.channel === 'c3' && e.postOn >= DEPTH_FROM ? [DEPTH_ITEM] : []);
+  // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): from LEAN_FROM only the items a viewer would call broken stay required
+  const lean = isLean(e);
   for (const i of items) {
     if (e.engine === C3_3D && C3_3D_DROPPED_ITEMS.includes(i)) continue;
+    if (lean && !LEAN_ITEMS.includes(i)) continue;
     const g = got.get(i);
     if (!g) { if (!(render && i === ITEMS)) out.push(`${p}: item ${i} is missing ("${i}. <item>: PASS: <evidence>")`); continue; }
     if (i === ITEMS && g.st === 'PENDING') { if (!render && e.postOn < today) console.warn(`REVIEW GATE warning: ${p}: item 13 is still PENDING; read reel-status and write it (owner, 20 Nov 2026: a warning, it never blocks a push)`); continue; }
@@ -94,10 +98,12 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
     else if (now && !pf.startsWith(`PREFLIGHT-ALL: PASS ${now}`)) out.push(`${p}: the PREFLIGHT-ALL: PASS is stale (the config or scene changed after it): run node scripts/preflight-all.mjs ${name} --write again`);
   }
   if (render && preflight && DRAFT_CHANNELS.includes(e.channel) && e.postOn >= DRAFT_FROM) out.push(...draftProblems(name, e));
-  // CLIENT gate (owner chat, 11 Dec 2026; scripts/client-gate.mjs, design/client-gate.md): reels whose first draft is made after the merge (postOn from design/client-gate.json, or "clientGate": true)
+  // CLIENT gate (owner chat, 11 Dec 2026; scripts/client-gate.mjs, design/archive/client-gate.md): reels whose first draft is made after the merge (postOn from design/client-gate.json, or "clientGate": true)
   // need the client's Good on the current draft (or an OWNER CHAT CALL line) and the reviewer's "CLIENT NOTES: n of n hold" before the one render
+  if (lean) { if (render) console.warn(`REVIEW GATE: lean mode (${e.postOn} >= LEAN_FROM): client gate, bar gate, critic finish line, story gate and direction card are ${TASTE}`); }
+  else {
   if (render && preflight) out.push(...clientGateRender(name, e, root, { finish }));
-  // BAR gate (client, 20 Dec 2026; design/bar-gate.md): from posts on 21 Dec, no render for posting until a reviewer who did not build it wrote BAR: HOLDS
+  // BAR gate (client, 20 Dec 2026; design/archive/bar-gate.md): from posts on 21 Dec, no render for posting until a reviewer who did not build it wrote BAR: HOLDS
   // against the channel's bar reels (design/bar-reels.json), picture / hierarchy / finish / start / end all Y, with the side-by-side sheet in the repo
   if (render && preflight) out.push(...barProblems(name, e, readFileSync(f, 'utf8')));
   // FINISH render (18 Dec 2026, client yes; design/runbook-reels.md "Finish draft"): the likely-last draft made on the render path before the client's Good.
@@ -106,11 +112,12 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
     if (!crit || /NOT READY/.test(crit)) out.push(`${reviewPath(e.channel, name)}: a finish render needs the reviewer's "CRITIC: READY" on the fixed quick draft (latest: ${crit ? crit.trim().slice(0, 80) : 'none'})`); }
   // N1, N2, N10, N11 (owner, 2 Dec 2026; scripts/story-gate.mjs): WARN for the first 3 web reels, then FAIL
   if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
-  // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
+  // the direction card (owner, 24 Nov 2026; design/archive/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
   if (e.postOn >= DIRECTION_FROM && e.engine !== C3_3D) out.push(...cardProblems(e.channel, name, { render }));
   if (e.engine === C3_3D && !existsSync(join(root, `review/${e.channel}/${name}.board.md`))) out.push(`review/${e.channel}/${name}.board.md is missing: a c3-3d reel keeps its approved board there instead of a direction card (design/c3-3d-lane.md)`);
   // KIT block (12 Dec 2026): a new reel's card names its look-kit pieces and one ShotCraft recipe; REPORT-ONLY until 21 Dec 2026 (never blocks)
   if (e.postOn >= KIT_FROM) kitWarnings(e.channel, name).forEach((w) => console.warn('KIT BLOCK warning: ' + w));
+  }
   return out;
 };
 
@@ -128,11 +135,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2), at = (k) => a[a.indexOf(k) + 1];
   const name = a.includes('--name') ? at('--name') : JSON.parse(readFileSync(at('--config'), 'utf8')).name;
   const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')), e = caps[name];
-  if (!e) { console.log(`::error::REVIEW GATE: ${name} has no entry in templates/showreels/captions.json; nothing is rendered without its schedule and review (design/mandatory.md)`); process.exit(1); }
+  if (!e) { console.log(`::error::REVIEW GATE: ${name} has no entry in templates/showreels/captions.json; nothing is rendered without its schedule and review (design/archive/mandatory.md)`); process.exit(1); }
   if (e.sample) { console.log(`REVIEW GATE: ${name} is a sample (review only, never posted): allowed`); process.exit(0); }
   if (e.postOn && e.postOn < GATE_FROM) { console.log(`REVIEW GATE: ${name} posts ${e.postOn}, before the gate (${GATE_FROM}): grandfathered`); process.exit(0); }
   const finish = a.includes('--finish'), bad = reviewProblems(name, e, { render: true, finish });
-  if (bad.length) { for (const b of bad) console.log(`::error::REVIEW GATE: ${b}`); console.log('REVIEW GATE: refused. The Mandatory Gate (design/mandatory.md) must pass, items 1-12 (and the FLOW items 14-17), before the one render.'); process.exit(1); }
+  if (bad.length) { for (const b of bad) console.log(`::error::REVIEW GATE: ${b}`); console.log('REVIEW GATE: refused. The Mandatory Gate (design/archive/mandatory.md) must pass, items 1-12 (and the FLOW items 14-17), before the one render.'); process.exit(1); }
   if (finish) console.log('REVIEW GATE: FINISH render: the client\'s Good comes on this render, shown as the next draft (CRITIC: READY, client notes hold)');
-  console.log(`REVIEW GATE: ${reviewPath(e.channel, name)}: items 1-12${e.postOn >= FLOW_FROM ? ' and 14-17' : ''} PASS`);
+  console.log(`REVIEW GATE: ${reviewPath(e.channel, name)}: ${isLean(e) ? `lean items ${LEAN_ITEMS.join(', ')}` : `items 1-12${e.postOn >= FLOW_FROM ? ' and 14-17' : ''}`} PASS`);
 }

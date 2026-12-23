@@ -40,10 +40,10 @@ Stage board (owner, 24 Nov 2026): at every stage change of a reel build (researc
    - "Turns Out: 260 saw it, about usual. Nothing to change yet, too few posts to tell."
    - "Nothing needs you today."
    The card replaces itself if the same day's id is sent again. In the repo only ONE line a day stays: the lesson in design/experiments.md "Results log".
-3. Update the rulebooks (design/rules-web.md, rules-c3.md, rules-tech.md) when the numbers say so: add, change or drop a rule, with the number.
+3. Update the rulebooks (design/archive/rules-web.md, rules-c3.md, rules-tech.md) when the numbers say so: add, change or drop a rule, with the number.
 4. Build that day's reels (learn-then-build, nothing ahead), @webin20sec and @techin20sec, one each, both for 13:00 IST, in the eight steps of "Fable decides" below. Each is scored
    against its rulebook in the stills review before its ONE render; then reel-status. Every reel passes the Mandatory Gate with its review
-   file (item 13 after reel-status), and each channel logs its one craft improvement in design/craft-log.md (design/runbook-reels.md).
+   file (item 13 after reel-status), and each channel logs its one craft improvement in design/archive/craft-log.md (design/runbook-reels.md).
    Tech (owner, 22 Nov 2026, the reset): pick the day's format (xray, showdown, quickmyth) and device class (audio, camera,
    wearables, laptop, home, car, phone, charging) so neither repeats the day before and battery / charging comes at most once a week; write
    both into the captions entry ("format", "device"; npm run check enforces it) and meet the Detail bar and audience pull (rules-tech.md D, P).
@@ -56,7 +56,7 @@ Stage board (owner, 24 Nov 2026): at every stage change of a reel build (researc
 - **Smaller morning run.** The daily studio run only (a) does Feedback first, owner answers and the audit card, (b) picks the day's topics, (c) starts one build session
   per channel (web, tech) with the full brief, and ends. It does not read whole rulebooks, build, or follow the builds (it cost $26 on 25 Nov). Each builder owns its reel to READY:
   rulebooks, direction card, stills, renders 1-2, Output QA, starting the critic, the fix.
-- **Schedule (4 Dec 2026, replaces "no skip days").** Build the evening before (early morning at the latest). Post only when the reel clears the premium bar (design/premium-standard.md). A reel not clear by 21:00 IST is held and reported to the owner chat, never posted as is. One reel per channel per day is the target. Renders 1-2 are the builder's; a 3rd needs the client's yes with a plain cost estimate.
+- **Schedule (4 Dec 2026, replaces "no skip days").** Build the evening before (early morning at the latest). Post only when the reel clears the premium bar (design/archive/premium-standard.md). A reel not clear by 21:00 IST is held and reported to the owner chat, never posted as is. One reel per channel per day is the target. Renders 1-2 are the builder's; a 3rd needs the client's yes with a plain cost estimate.
 - **No separate stills session (4 Dec 2026).** The builder checks its own stills sheet against the card's measurable targets; the independent reviewer judges the final MP4.
 - **Stage updates, unasked.** Every build session sends the owner chat session one short message at each stage: build pushed, stills approved, render started, Output QA result, critic verdict.
   If a builder cannot start the critic, the owner chat starts it at once (design/runbook-studio.md).
@@ -73,7 +73,7 @@ this run), one task, one channel, one at a time; its result comes back as the re
 - Research re-check (step 1), build (steps 3-4, 6), style record (step 7): `model: "claude-sonnet-5-5"`, tag `build`.
 - Pick (step 2), stills check (step 5), critic (step 8): `model: "claude-fable-5-2"`, tag `pick` / `stills` / `critic`.
 - If a Fable call hits a limit or fails to start, make the same call with `model: "claude-opus-5-5"` (same prompt) and say so in the review file; never skip the call.
-- The prompt names the task, the files to read (the pick sheet, the direction card, the stills sheet, the gold contact sheet, design/critic.md) and the one
+- The prompt names the task, the files to read (the pick sheet, the direction card, the stills sheet, the gold contact sheet, design/archive/critic.md) and the one
   line to write back. A child that cannot push gives its verdict in its reply; the builder copies it into the file (as the critic did on 24 Nov).
 - Nobody approves their own reel: the critic is never the builder's session.
 **25 Nov 2026 only:** tech is already built (showreel-tech-storage-gap, postOn 25 Nov 15:00). If its critic verdict is READY, build web only today. If it is NOT READY, build a fresh tech
@@ -88,7 +88,7 @@ reel today from design/topic-bank.md (steps 1-8, the first KEEP of the tech list
 3. **Build from gold (Sonnet).** `node scripts/starter.mjs <web|tech3d> <slug>` (tech builds use the 3D look from 26 Nov 2026: `tech3d`, rules-tech.md L0). It copies the gold look (light, framing, type sizes, shot rhythm, cuts, motion,
    sound) and never the hero object: the gold reel's phone, card or cable does not appear; the new topic brings its own hero, drawn new.
    The captions.json entry carries the "style" record (design/what-works.md "Style record"); the fields are planned now and re-measured from the MP4 after the render.
-4. **Direction card and stills (Sonnet).** Fill review/<channel>/<name>.direction.md (design/direction.md) before the build, then render the stills
+4. **Direction card and stills (Sonnet).** Fill review/<channel>/<name>.direction.md (design/archive/direction.md) before the build, then render the stills
    sheet (one stills sheet, one contact sheet per reel). Text checks before looking at frames.
 5. **Fable checks the stills, once.** One Fable call with the stills sheet, the direction card and the gold contact sheet; it writes the APPROVED line
    in the card file or lists what to change (one fix round at most, by Sonnet, then the render). A Fable check that finds the reel a copy of gold's hero or flatter than gold sends it back to step 3 once.
@@ -119,7 +119,7 @@ research are all Claude's to improve every day without waiting to be asked. The 
   improvement taken from what is working now on Instagram Reels or YouTube Shorts in that niche (hook pattern, motion, layout, pacing, sound,
   caption, format). Source: the next unused item for that channel in design/improvements.md (each item: date found, source link, the
   technique, why it should help reach, which kit piece). If a channel has no unused item, the run does 2-3 quick web searches for that niche
-  first and adds 3 items. The weekly research pass refills 7 items per channel. The reel's review file and design/craft-log.md name the item
+  first and adds 3 items. The weekly research pass refills 7 items per channel. The reel's review file and design/archive/craft-log.md name the item
   applied; the audit card says "Today's improvement: X (source)". Techniques only, never a copy.
 - Research what works now (owner, 11 Nov 2026): once a week (spare-usage night, design/runbook-spare.md) a research pass with web search on
   short-form video design gaining reach right now for each channel's niche. Keep only what is backed by evidence (numbers, platform
@@ -135,7 +135,7 @@ research are all Claude's to improve every day without waiting to be asked. The 
      the app's reference then links to the reel).
   2. Side by side: after the reel's final render, dispatch the "Ref compare" workflow (inputs reel, ref = the app reference number). It prints both rows
      (changes per 10 s, time between changes, longest still, words per beat, number moves, colours) and the gap in plain words; paste its "REF COMPARE:"
-     line into the review file. The critic checks the named pattern is visible (design/critic.md question 52) and reads that line.
+     line into the review file. The critic checks the named pattern is visible (design/archive/critic.md question 52) and reads that line.
   3. Numbers: the nightly "Audit numbers" prints AUDIT_REFS: per channel, reels with a reference pattern against reels without (median reach, watch,
      saves per 1,000; per pattern once it has 3+ reels). The weekly review (Sunday's daily run and the spare night) puts one plain line per channel on
      the audit card and keeps a pattern only while its reels do at least as well.
@@ -168,12 +168,12 @@ research are all Claude's to improve every day without waiting to be asked. The 
   (format in scripts/asks.mjs).
 - The "Instagram collect" workflow reads all three accounts nightly and at about 10:53 IST.
 
-## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 06:00 morning audit (09:00 until 21 Dec, 09:41 until 18 Dec), every day, merged by 10:30 for the 11:00 builds
-1. Take the next open piece in design/kit-upgrades.md section 3 (re-rank first if the day's numbers or the critic's market caps point elsewhere).
+## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/archive/kit-upgrades.md): part of the 06:00 morning audit (09:00 until 21 Dec, 09:41 until 18 Dec), every day, merged by 10:30 for the 11:00 builds
+1. Take the next open piece in design/archive/kit-upgrades.md section 3 (re-rank first if the day's numbers or the critic's market caps point elsewhere).
 2. Build it as its own kit file or block, ON by default: add it to scripts/channel3/kit-inline.mjs, the starter head (scripts/starter.mjs) and
    design/kit-upgrades.json "required" (list the scenes already in flight under "before"), with a qa test in npm run check.
 3. Film a before/after of the same moments of the newest scene (silent, 30 fps, side by side) into /mnt/project-files/kit-upgrades/<K>-<name>.mp4.
-4. Add 2 outside top pieces to design/kit-upgrades.md section 1 (the market library the critic's Market cap uses).
+4. Add 2 outside top pieces to design/archive/kit-upgrades.md section 1 (the market library the critic's Market cap uses).
 5. Mark the piece SHIPPED with the clip path; the owner chat shows the clip to the client. No piece shipped = say so to the client, with the reason.
 Cost: inside the audit's cap; a piece that needs more than about $5 is asked first (CLAUDE.md Money).
 

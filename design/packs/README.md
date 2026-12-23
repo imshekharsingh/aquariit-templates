@@ -48,7 +48,7 @@ The 16 items are the PROPOSAL of the Ref 43 study (anchors.md section 2); they a
 | C15 | no effect masks a word (apart in time OR in stereo place) | script (studio-ear MASKING, MONO FOLD-DOWN) |
 | C16 | each hero has at least 2 drawn details, counted on full-size frames | grader (detail stills) |
 
-Plus the style-neutral story layer (hook, one idea per line, payoff, callback): grader, from the script and the card. Plus the existing entry ticket (the defect bars, design/premium-bar-69.md) which this does not replace.
+Plus the style-neutral story layer (hook, one idea per line, payoff, callback): grader, from the script and the card. Plus the existing entry ticket (the defect bars, design/archive/premium-bar-69.md) which this does not replace.
 
 ## Packs in this folder
 - ref-42.json / ref-42.md: v1 12 Dec 2026, from the existing Ref 42 study numbers only.

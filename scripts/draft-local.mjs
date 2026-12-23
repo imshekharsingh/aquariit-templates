@@ -11,7 +11,7 @@
 // 3. DRAFT CHECKS (scripts/draft.mjs --local): the reel at 540x960 (the size the checks read) and 30 fps in 3 parallel parts, the real voice, the kit sound
 //    and the mixer, Output QA (PACE, ENDING, FLICKER, POP, BLACKBG, FILL, HARMONY, ...), LAB N5/N14, N4, LOOKKIT, MOTION, TEXT FIT, SOUND lines.
 // 3b. UI CLEAN (20 Dec 2026, client: the hero UI read like "an unformatted document", and fixed faults came back in the next reel; scripts/qa/ui-clean.mjs,
-//    scripts/kit/ui.js audit, design/fixed-faults.md): the scene's hero cards, inputs, buttons, devices and type against every fault fixed once. A FAIL fails
+//    scripts/kit/ui.js audit, design/archive/fixed-faults.md): the scene's hero cards, inputs, buttons, devices and type against every fault fixed once. A FAIL fails
 //    this step for a scene with the clean-UI kit (/*ui:begin*/) or a reel posting from 22 Dec; older reels get the line as a report.
 // 3c. SCRIPT CLEAR: see below (21 Dec 2026).
 // 3d. HERO IDLE: see below (22 Dec 2026).
@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
 import { getPack } from './voice-pack.mjs';
+import { isLean, TASTE } from './lean.mjs';
 
 const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
 if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: node scripts/draft-local.mjs <reel name | config> [--run <Draft run id>] [--write] [--no-dispatch]'); process.exit(2); }
@@ -88,7 +89,11 @@ if (scene && existsSync(join(root, scene))) {
 const haGate = String(caps.postOn || '') >= '2026-12-22';
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
-const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(hiGate && /^HERO IDLE: FAIL/.test(hiLine)), haOk = !(haGate && /^HERO ACTS: FAIL/.test(haLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk && haOk;
+// LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): for reels posting from LEAN_FROM, UI CLEAN, SCRIPT CLEAR, HERO IDLE and HERO ACTS are taste
+// measurements: they still run and print here, but only preflight-all and the draft's broken checks decide the verdict.
+if (isLean(caps)) { uiGate = false; for (const l of [uiLine, scLine, hiLine, haLine]) if (/: FAIL/.test(l)) console.log(`  REPORTED ${l.slice(0, 160)} (${TASTE})`); }
+const leanOff = isLean(caps);
+const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(!leanOff && scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(!leanOff && hiGate && /^HERO IDLE: FAIL/.test(hiLine)), haOk = !(!leanOff && haGate && /^HERO ACTS: FAIL/.test(haLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk && haOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
   : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : !hiOk ? hiLine : !haOk ? haLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
 log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); if (haLine) log(haLine); log(verdict);
