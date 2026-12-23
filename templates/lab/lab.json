@@ -16,56 +16,6 @@
   },
   "tasks": [
     {
-      "id": "sheet-ig-account",
-      "channel": "sheet",
-      "title": "New Instagram account",
-      "steps": [
-        "Profile > your name at the top > Add account > Create new account.",
-        "Username: the first free one below."
-      ],
-      "copy": [
-        {
-          "label": "Usernames, in order",
-          "text": "fixthesheet\nfixthesheet.daily\nsheetfix.daily\nonecellfix"
-        }
-      ],
-      "ask": "Which username did you get?"
-    },
-    {
-      "id": "sheet-ig-pro",
-      "channel": "sheet",
-      "title": "Make it professional",
-      "steps": [
-        "Settings > Account type and tools > Switch to professional.",
-        "Creator, category Education."
-      ]
-    },
-    {
-      "id": "sheet-ig-profile",
-      "channel": "sheet",
-      "title": "Name, bio, picture",
-      "steps": [
-        "Edit profile: paste the name and bio, choose the picture."
-      ],
-      "copy": [
-        {
-          "label": "Name",
-          "text": "Fix the Sheet | Excel & Sheets fixes"
-        },
-        {
-          "label": "Bio",
-          "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
-        }
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/fix-the-sheet-profile.png",
-          "save": "fix-the-sheet-profile.png"
-        }
-      ]
-    },
-    {
       "id": "tech-username",
       "channel": "tech",
       "title": "@techin20sec: new username",
@@ -120,6 +70,56 @@
           "label": "Picture",
           "url": "/lab/pay-or-skip-profile.png",
           "save": "pay-or-skip-profile.png"
+        }
+      ]
+    },
+    {
+      "id": "sheet-ig-account",
+      "channel": "sheet",
+      "title": "New Instagram account",
+      "steps": [
+        "Profile > your name at the top > Add account > Create new account.",
+        "Username: the first free one below."
+      ],
+      "copy": [
+        {
+          "label": "Usernames, in order",
+          "text": "fixthesheet\nfixthesheet.daily\nsheetfix.daily\nonecellfix"
+        }
+      ],
+      "ask": "Which username did you get?"
+    },
+    {
+      "id": "sheet-ig-pro",
+      "channel": "sheet",
+      "title": "Make it professional",
+      "steps": [
+        "Settings > Account type and tools > Switch to professional.",
+        "Creator, category Education."
+      ]
+    },
+    {
+      "id": "sheet-ig-profile",
+      "channel": "sheet",
+      "title": "Name, bio, picture",
+      "steps": [
+        "Edit profile: paste the name and bio, choose the picture."
+      ],
+      "copy": [
+        {
+          "label": "Name",
+          "text": "Fix the Sheet | Excel & Sheets fixes"
+        },
+        {
+          "label": "Bio",
+          "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
+        }
+      ],
+      "files": [
+        {
+          "label": "Picture",
+          "url": "/lab/fix-the-sheet-profile.png",
+          "save": "fix-the-sheet-profile.png"
         }
       ]
     },

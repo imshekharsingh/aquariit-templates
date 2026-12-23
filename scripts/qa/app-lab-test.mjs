@@ -56,14 +56,15 @@ ok('the bottom bar has a Lab tab of its own (4 tabs), with a badge when a task w
 await page.click('.bnav [data-sec="lab"]'); await page.waitForTimeout(600);
 const shot = async (n) => { if (process.env.LAB_SHOT) await page.screenshot({ path: `${process.env.LAB_SHOT}/${n}.png`, fullPage: true }); };
 ok('Lab is a full screen: Today is hidden, the Lab section shows', await page.isVisible('#s-lab') && await page.isHidden('#s-today'));
-ok('exactly ONE task card, the first in the file, with its channel, steps and a Copy button', await page.locator('#lab-now .labcard').count() === 1 && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id && /Fix the Sheet/.test(await page.textContent('#lab-now .labk')) && await page.locator('#lab-now .labsteps li').count() >= 2 && await page.locator('#lab-now .labcp button').count() >= 1);
+ok('exactly ONE task card, the first in the file, with its channel, steps and a Copy button', await page.locator('#lab-now .labcard').count() === 1 && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id && (await page.textContent('#lab-now .labk')).includes(lab.channels[lab.tasks[0].channel].name) && await page.locator('#lab-now .labsteps li').count() >= 1 && await page.locator('#lab-now .labcp button').count() >= 1);
 ok('Done waits for the answer when the task asks one', await page.isDisabled('#lab-now .labgo'));
 await shot('1-task');
 await page.fill('#lab-now .labask', 'fixthesheet'); await page.click('#lab-now .labgo'); await page.waitForTimeout(500);
 ok('Done sends the id and the answer, and the NEXT task appears', posts.length === 1 && posts[0].id === lab.tasks[0].id && posts[0].answer === 'fixthesheet' && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[1].id);
 ok('the finished task folds away under Done, with its answer and Undo', await page.isVisible('#lab-done') && /fixthesheet/.test(await page.textContent('#lab-done-list')) && await page.locator('#lab-done-list .labrow button').count() === 1);
-for (const t of lab.tasks.slice(1, 2)) { if (t.ask) await page.fill('#lab-now .labask', 'x'); await page.click('#lab-now .labgo'); await page.waitForTimeout(400); }
-ok('a picture task shows the picture and a Save link for it', await page.getAttribute('#lab-now .labcard', 'data-lab') === 'sheet-ig-profile' && await page.locator('#lab-now .labimg').count() === 1 && /\/lab\/fix-the-sheet-profile\.png$/.test(await page.getAttribute('#lab-now .labcp a[download]', 'href')));
+const PIC = lab.tasks.findIndex((t) => t.files && t.files.length), PF = lab.tasks[PIC].files[0].url.replace(/[.]/g, '[.]');
+for (const t of lab.tasks.slice(1, PIC)) { if (t.ask) await page.fill('#lab-now .labask', 'x'); await page.click('#lab-now .labgo'); await page.waitForTimeout(400); }
+ok('a picture task shows the picture and a Save link for it', await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[PIC].id && await page.locator('#lab-now .labimg').count() === 1 && new RegExp(PF + '$').test(await page.getAttribute('#lab-now .labcp a[download]', 'href')));
 await page.evaluate(() => { document.getElementById('lab-done').open = true; });
 await page.locator(`#lab-done-list [data-lab-done="${lab.tasks[0].id}"] button`).click(); await page.waitForTimeout(500);
 ok('Undo brings the task back as the one to do', posts.at(-1).undo === true && await page.getAttribute('#lab-now .labcard', 'data-lab') === lab.tasks[0].id);
