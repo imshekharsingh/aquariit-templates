@@ -1293,6 +1293,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-29-flash.jpg"
   }
  },
  "showreel-c3-pisa-lean": {
