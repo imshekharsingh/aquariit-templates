@@ -5057,6 +5057,7 @@ Coordinator verdict OK on final v3 (run 51392153440, pictures only): the reel no
 
 ## 23 Dec 2026 ~23:35 IST · Stories play from the previews path
 studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `cover` (/lab/...). They stay watch-only: no date, approval or post button. showreel-story-N files are left out of the classic Tests list. Live shots print STORY lines (video, cover, length).
+- 23 Dec ~23:40 IST (web trial thread): 98-photoflash finish render v2 PASS (run 51391701784, issue #4764, -14.0 LUFS), designed cover made, looked at full size; replaces v1 in the app. captions 'looked' still says Being reworked: the coordinator flips it after their own look, then Prashant approves in the app.
 
 ## 23 Dec 2026 ~23:40 IST · Stories covers line up
 Covers in a strip align at the top when titles differ in length.

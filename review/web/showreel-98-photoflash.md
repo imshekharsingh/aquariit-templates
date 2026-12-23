@@ -13,7 +13,7 @@ STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
 SCRIPT: TIMED 23 Dec 55 words, 22.76 s, 2.42 w/s (voice pack 248ebb9ac04d, af_heart .86, gap .55; spoken 0.03-22.80 s)
 
-CURRENT DRAFT: #3 run 51385882155 DRAFT: PASS 7c4b7c26 (cloud, matches LOCAL DRAFT 7c4b7c26); finish render next
+CURRENT DRAFT: #3 run 51385882155 DRAFT: PASS 7c4b7c26 (cloud, matches LOCAL DRAFT 7c4b7c26); rendered as run 51391701784
 
 ## LOCKED
 - experiment 7: no music bed at all; the voice plus a soft UI click on every change (a brighter click per flash, softer per fixed photo, ticks for the rule, taps on the chips) (design/trial-plan.json ladder; Ref 49 RS-49-7)
@@ -46,7 +46,7 @@ SCRIPT: Why do your photos flash white as they load? / Each starts blank, flashe
 10. Facts: PASS: MDN aspect-ratio + background-color (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-98-photoflash, channel web, postOn 2026-12-27 20:00, hidden true until the finish render; trial
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 51321752435 (finish=yes, 23 Dec), Output QA PASS (issue #4684), -13.9 LUFS, -2.9 dBTP; R2 v/showreel-98-photoflash.mp4 (35 MB), v/ver/showreel-98-photoflash-v1.mp4; full-size frames looked at (fullsize-run51321752435, send)
+13. After the render: PASS: finish render v2 run 51391701784 (finish=yes, 23 Dec, photos redrawn), Output QA PASS (issue #4764), -14.0 LUFS, -2.7 dBTP; R2 v/showreel-98-photoflash.mp4 (34 MB), v/ver/showreel-98-photoflash-v2.mp4, designed cover c/showreel-98-photoflash-cover.jpg; full-size frames looked at (fullsize-run51391701784, send). Replaces v1 run 51321752435 (mug fault)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one screen and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; a reload every few seconds
 16. Continuity: PASS: AUTO FLOW: continuity 65% (calm web line); one screen from 0 to the end
