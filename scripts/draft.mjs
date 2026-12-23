@@ -171,7 +171,7 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
   rows.push(m ? { check: 'BED LEVEL', st: m[1] === 'ok' ? 'PASS' : m[1] === 'skip' ? 'SKIP' : 'WARN', msg: m[2].slice(0, 240) } : { check: 'BED LEVEL', st: 'SKIP', msg: 'no bed line from the mixer' }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
-{ const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;
+{ const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 -]+?)\s*\((.+)\)\s*$/m)) : null;
   // 10 Dec 2026 (ground rule 4): HARMONY cannot be waived; a VIBRANCY waiver maps to nothing (same set as scripts/qa/oqa_waivers.py NO_WAIVER)
   if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY')); for (const x of rows) if (x.st === 'FAIL' && ws.has(x.check)) { x.st = 'WARN'; x.msg = `waived (${wl[2]}): ${x.msg}`; } } }
 const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = secs(T0);

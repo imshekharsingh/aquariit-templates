@@ -84,11 +84,11 @@
   },
   {
    "scene": "88-pinchzoom.html",
-   "set": "web-ink-vermilion (PC.use set object, house look)",
-   "hero": "#f0603a",
-   "ground": "#10111d",
-   "date": "2026-12-22",
-   "house": "web-ink-vermilion"
+   "set": "web-nov-classic (PC.use set object, Nov look rework 23 Dec, design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
   },
   {
    "scene": "88-accordion.html",
