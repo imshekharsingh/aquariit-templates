@@ -1,0 +1,69 @@
+{
+ "name": "showreel-sheet-01-trim",
+ "seek": "scripts/explainer/sheet-01-trim.html",
+ "dur": 21.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.9,
+ "voice": {
+  "text": "Why does it say N A, when the name is right there? Look closer: the name you typed ends in a space. To the sheet, that's a different name. Here's the fix: wrap it in TRIM. The space is gone, and the lookup finds her. Works in Excel and Google Sheets.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.75
+ },
+ "caption": "#N/A when the name is RIGHT THERE? 🔎 Look closer: the name you typed ends in a space.\n\nTo the sheet, \"Priya \" (6 characters) and \"Priya\" (5) are different names, so VLOOKUP finds no match.\n\nWrap the name in TRIM:\n=VLOOKUP(TRIM(C2),A:B,2,FALSE)\n\nTRIM drops the extra spaces before the lookup compares, and it finds her.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does your team's reports. Has a hidden space ever cost you an hour? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.",
+ "keywords": [
+  "vlookup n/a",
+  "vlookup not working",
+  "#n/a error",
+  "trim function",
+  "excel tips",
+  "google sheets tips",
+  "spreadsheet fix"
+ ],
+ "hashtags": [
+  "#excel",
+  "#googlesheets",
+  "#exceltips",
+  "#spreadsheet",
+  "#officehacks"
+ ],
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/trim-function-410388fa-c5df-49c6-b16c-9e5630b479f9",
+   "note": "Microsoft TRIM: removes all spaces from text except single spaces between words."
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3094140",
+   "note": "Google Sheets TRIM: removes leading, trailing and repeated spaces."
+  },
+  {
+   "url": "local",
+   "note": "Checked 23 Dec 2026 in LibreOffice: VLOOKUP(\"Priya \",...) = #N/A, VLOOKUP(TRIM(...)) = Design."
+  }
+ ],
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#111214"
+   ],
+   "lead": "#7cf0b6",
+   "support": [
+    "#1e1f25",
+    "#24222a",
+    "#33343c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 22.5
+}

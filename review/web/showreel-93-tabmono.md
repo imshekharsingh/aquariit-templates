@@ -40,7 +40,7 @@ SCRIPT: TIMED 23 Dec 55 words, 22.71 s, 2.42 w/s (voice pack 8ed73b2a7aa8, af_he
 10. Facts: PASS: MDN font-variant-numeric (tabular-nums: figures all the same size, OpenType tnum; read 23 Dec 2026), MDN BCD (Chrome 52, Firefox 34, Safari 9.1); monospace = every character one width
 11. Post data: PASS: captions.json showreel-93-tabmono, channel web, postOn 2026-12-26 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51263825157 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4558), -14.0 LUFS / -2.9 dBTP, N14 +18 ms, R2 v/showreel-93-tabmono.mp4 (35.5 MB). Unhidden for Sat 26 Dec 20:00 IST.
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card from 0 to the end
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something on the card changes on every line; the keep frame counts laps (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.6, 0 declared transitions); one card and one deck from 0 to the end

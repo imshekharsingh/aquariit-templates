@@ -1414,6 +1414,12 @@ async function testsList(env) {
 let BUILD = null;
 async function buildOf(text) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))); return [...h.slice(0, 6)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 async function appVersion(env) { if (!BUILD) { const r = await env.ASSETS.fetch(new Request('https://assets.local/')); BUILD = await buildOf(await r.text()); } return BUILD; }
+let STUDIO_LIVE = null;   // { on, at }: the studio.json switch, read at most once a minute per isolate
+async function studioLive(env) {
+  if (STUDIO_LIVE && Date.now() - STUDIO_LIVE.at < 60000) return STUDIO_LIVE.on;
+  let on = false; try { const r = await env.ASSETS.fetch(new Request('https://assets.local/studio/studio.json')); if (r.ok) on = (await r.json()).live === true; } catch { /* stay off */ }
+  STUDIO_LIVE = { on, at: Date.now() }; return on;
+}
 async function appPage(request, env) {
   const r = await env.ASSETS.fetch(request);
   if (!r.ok || !(r.headers.get('Content-Type') || '').includes('text/html')) return r;
@@ -1958,6 +1964,10 @@ export default {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);
       if (m) { try { const v = await reelFile(request, env, m[1]); if (v) return v; } catch { /* not found below */ } return new Response('Not found', { status: 404, headers: noStore }); }
     }
+    // 23 Dec 2026 (client: full studio redesign): "live": true in templates/studio/studio.json makes the new app the home page; the old app stays at
+    // /classic/. Way back = "live": false (one line, one deploy). Until then the new app is a preview at /studio/.
+    if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html') && await studioLive(env)) return env.ASSETS.fetch(new Request(new URL('/studio/', url), request));
+    if (signedIn && request.method === 'GET' && (p === '/classic' || p === '/classic/')) return appPage(new Request(new URL('/', url), request), env);
     if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html')) return appPage(request, env);   // task 19: the page carries its build, so an old copy knows it is old
     if (signedIn) {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);

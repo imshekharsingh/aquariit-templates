@@ -1,5 +1,5 @@
 {
-  "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark.",
+  "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Keep every text SHORT (client 23 Dec: too much to read on a phone): a title of a few words, at most 2 one-line steps. Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark. A finished, reviewed reel of these channels goes here as a post task: { id, channel, title: 'Post: <topic>', reel: '<showreel name>', when: 'Today 20:00' } (the card shows the video, Save video, the post text with Copy; Done = posted). 'held' = tasks kept back until the client agrees the new name or picture in chat (coordinator 23 Dec); the apps never show them. Move one back into 'tasks' only on the coordinator's word.",
   "channels": {
     "sheet": {
       "name": "Fix the Sheet",
@@ -16,16 +16,32 @@
   },
   "tasks": [
     {
-      "id": "sheet-ig-account",
-      "channel": "sheet",
-      "title": "Create the Instagram account",
+      "id": "c3-bio",
+      "channel": "c3",
+      "title": "Turns Out: new bio",
       "steps": [
-        "In Instagram, open your profile, tap your username at the top, then Add account > Create new account.",
-        "For the username, try these in order and take the first one that is free."
+        "Edit profile > Bio: paste."
       ],
       "copy": [
         {
-          "label": "Usernames to try, in order",
+          "label": "Bio",
+          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
+        }
+      ]
+    }
+  ],
+  "held": [
+    {
+      "id": "sheet-ig-account",
+      "channel": "sheet",
+      "title": "New Instagram account",
+      "steps": [
+        "Profile > your name at the top > Add account > Create new account.",
+        "Username: the first free one below."
+      ],
+      "copy": [
+        {
+          "label": "Usernames, in order",
           "text": "fixthesheet\nfixthesheet.daily\nsheetfix.daily\nonecellfix"
         }
       ],
@@ -34,26 +50,18 @@
     {
       "id": "sheet-ig-pro",
       "channel": "sheet",
-      "title": "Make it a professional account",
+      "title": "Make it professional",
       "steps": [
-        "On the new account: Settings > Account type and tools > Switch to professional account.",
-        "Pick Creator, then the category Education."
-      ],
-      "copy": [
-        {
-          "label": "Category",
-          "text": "Education"
-        }
+        "Settings > Account type and tools > Switch to professional.",
+        "Creator, category Education."
       ]
     },
     {
       "id": "sheet-ig-profile",
       "channel": "sheet",
-      "title": "Set the name, bio and picture",
+      "title": "Name, bio, picture",
       "steps": [
-        "Edit profile on the new account.",
-        "Name and bio: copy them from below.",
-        "Profile picture: save the picture below to your phone, then choose it."
+        "Edit profile: paste the name and bio, choose the picture."
       ],
       "copy": [
         {
@@ -67,87 +75,58 @@
       ],
       "files": [
         {
-          "label": "Profile picture",
+          "label": "Picture",
           "url": "/lab/fix-the-sheet-profile.png",
           "save": "fix-the-sheet-profile.png"
         }
       ]
     },
     {
-      "id": "tech-username",
-      "channel": "tech",
-      "title": "Rename @techin20sec to Pay or Skip",
-      "steps": [
-        "Switch to the @techin20sec account. Edit profile > Username.",
-        "Try these in order and keep the first one that is free."
-      ],
-      "copy": [
-        {
-          "label": "Usernames to try, in order",
-          "text": "payorskip\npayorskip.tech\npayorskipit"
-        }
-      ],
-      "ask": "Which username worked?"
+      "id": "sheet-post-01",
+      "channel": "sheet",
+      "title": "Post: #N/A fix (Nº 01)",
+      "reel": "showreel-sheet-01-trim",
+      "when": "Today 20:30",
+      "after": "sheet-ig-profile"
     },
     {
-      "id": "tech-name",
-      "channel": "tech",
-      "title": "Change the name",
+      "id": "c3-name",
+      "channel": "c3",
+      "title": "@itturns.out: new name",
       "steps": [
-        "Same account: Edit profile > Name. Paste the name below.",
-        "Instagram allows two name changes in 14 days, so paste it exactly."
+        "@itturns.out > Edit profile > Name: paste. The handle stays."
       ],
       "copy": [
         {
           "label": "Name",
-          "text": "Pay or Skip · gadget verdicts"
+          "text": "Turns Out · Why is it like that?"
         }
       ]
     },
     {
-      "id": "tech-bio",
-      "channel": "tech",
-      "title": "Change the bio",
+      "id": "c3-picture",
+      "channel": "c3",
+      "title": "Turns Out: new picture",
       "steps": [
-        "Same account: Edit profile > Bio. Paste the three lines below."
-      ],
-      "copy": [
-        {
-          "label": "Bio",
-          "text": "One gadget feature at a time: what it really does, who should pay, who should skip.\nHonest verdicts, even when a brand sends the product.\nNew episodes daily"
-        }
-      ]
-    },
-    {
-      "id": "tech-picture",
-      "channel": "tech",
-      "title": "Change the profile picture",
-      "steps": [
-        "Save the picture below to your phone.",
-        "Same account: Edit profile > Edit picture > choose it."
+        "Save it, then Edit profile > Edit picture."
       ],
       "files": [
         {
-          "label": "Profile picture",
-          "url": "/lab/pay-or-skip-profile.png",
-          "save": "pay-or-skip-profile.png"
+          "label": "Picture",
+          "url": "/lab/turns-out-profile.png",
+          "save": "turns-out-profile.png"
         }
       ]
     },
     {
       "id": "sheet-youtube",
       "channel": "sheet",
-      "title": "Create the YouTube channel",
+      "title": "Fix the Sheet on YouTube",
       "steps": [
-        "In YouTube, tap your picture > Switch account > Add account, or Your channel > Create a channel.",
-        "Name it Fix the Sheet, with the handle {{sheet-ig-account}} (the same as Instagram) if it is free.",
-        "Use the same profile picture, and paste the description."
+        "YouTube > your picture > Create a channel: Fix the Sheet.",
+        "Handle {{sheet-ig-account}} if free. Same picture, paste the description."
       ],
       "copy": [
-        {
-          "label": "Channel name",
-          "text": "Fix the Sheet"
-        },
         {
           "label": "Description",
           "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
@@ -155,7 +134,7 @@
       ],
       "files": [
         {
-          "label": "Profile picture",
+          "label": "Picture",
           "url": "/lab/fix-the-sheet-profile.png",
           "save": "fix-the-sheet-profile.png"
         }
@@ -163,13 +142,35 @@
       "ask": "Which YouTube handle did you get?"
     },
     {
+      "id": "c3-youtube",
+      "channel": "c3",
+      "title": "Turns Out on YouTube",
+      "steps": [
+        "YouTube > your picture > Create a channel: Turns Out.",
+        "Handle @itturnsout (or @turnsout.why). Same picture, paste the description."
+      ],
+      "copy": [
+        {
+          "label": "Description",
+          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
+        }
+      ],
+      "files": [
+        {
+          "label": "Picture",
+          "url": "/lab/turns-out-profile.png",
+          "save": "turns-out-profile.png"
+        }
+      ],
+      "ask": "Which YouTube handle did you get?"
+    },
+    {
       "id": "sheet-ig-token",
       "channel": "sheet",
-      "title": "Connect it so the app can read its numbers",
+      "title": "Let the app read Fix the Sheet's numbers",
       "steps": [
-        "On a computer: developers.facebook.com > your app > Use cases > Instagram API > API setup with Instagram business login.",
-        "Add account: sign in with the new account ({{sheet-ig-account}}), then Generate token for it.",
-        "Paste the token into a new GitHub secret named INSTAGRAM_TOKEN_4 (repo Settings > Secrets and variables > Actions > New repository secret). Never paste it in chat or here."
+        "On a computer: Meta for Developers > your app > Instagram API > Add account {{sheet-ig-account}} > Generate token.",
+        "Paste it as the GitHub secret INSTAGRAM_TOKEN_4. Never in chat."
       ],
       "copy": [
         {
@@ -179,11 +180,11 @@
       ],
       "links": [
         {
-          "label": "Open Meta for Developers",
+          "label": "Meta for Developers",
           "url": "https://developers.facebook.com/apps/"
         },
         {
-          "label": "Open the repo's secrets",
+          "label": "GitHub secrets",
           "url": "https://github.com/imshekharsingh/aquariit-templates/settings/secrets/actions"
         }
       ]
