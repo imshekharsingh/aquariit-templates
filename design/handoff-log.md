@@ -5019,3 +5019,6 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 - Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
 ## 23 Dec 2026 ~23:05 IST · Last posts strip
 "How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
+
+## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
+scripts/blender (lib.py helpers, two example scenes, README with setup, settings, timings and what broke) and .github/workflows/blender.yml (frames across up to 16 free jobs, silent MP4 to R2). Examples only: no reel, app or posting change.
