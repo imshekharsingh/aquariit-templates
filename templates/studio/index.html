@@ -309,7 +309,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-h { font: 650 20px/1.15 var(--disp); margin: 4px 0 12px; }
 .lab-ready { margin: 6px 0 22px; }
 .mini.big { width: 150px; }
-.lab-card { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; display: grid; gap: 16px; margin-top: 8px; min-height: calc(100svh - 250px); display: flex; flex-direction: column;
+.lab-card { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; display: grid; gap: 16px; margin-top: 8px; display: flex; flex-direction: column; gap: 13px; padding: 18px 18px 16px;
   background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c, #888) 30%, transparent), transparent 65%), linear-gradient(180deg, color-mix(in srgb, var(--c, #888) 8%, var(--s1)), var(--s1)); border: 1px solid color-mix(in srgb, var(--c, #888) 22%, transparent);
   transition: transform .42s cubic-bezier(.5,0,.2,1), opacity .35s ease; }
 .lab-card.leaving { transform: translateX(-40%) rotate(-3deg) scale(.94); opacity: 0; }
@@ -320,8 +320,12 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-prog { display: flex; gap: 4px; }
 .lab-prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); }
 .lab-prog i.on { background: var(--c, var(--good)); } .lab-prog i.cur { background: var(--tx); }
-.lab-card > .btn.go { margin-top: auto; }
-.lab-card h3 { margin: 2px 0 0; font: 650 30px/1.08 var(--disp); letter-spacing: -.02em; }
+.lab-dock { position: fixed; z-index: 25; left: 0; right: 0; bottom: calc(66px + var(--bot)); padding: 14px 20px 12px; background: linear-gradient(transparent, var(--bg) 35%); }
+.lab-dock .btn { max-width: 520px; margin: 0 auto; display: flex; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.screen.has-dock { padding-bottom: 84px; }
+.lab-copy-l { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mut); margin-bottom: -4px; }
+.lab-copy.first { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, #888) 70%, transparent); }
+.lab-card h3 { margin: 2px 0 0; font: 650 27px/1.08 var(--disp); letter-spacing: -.02em; }
 .lab-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lab-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 16px; color: var(--tx); line-height: 1.4; }
 .lab-steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--mono); background: rgba(255,255,255,.08); color: var(--tx2); }
@@ -509,7 +513,7 @@ var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Librar
 var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive'], ENTER = 'enter';
 function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
-function paint(){ MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
+function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
   document.getElementById('title').textContent = NAMES[SCREEN];
   document.getElementById('date').textContent = niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === SCREEN)); });
@@ -529,9 +533,9 @@ function drawToday(box){
   var h = el('h2', 'hero');
   if (!items.length) h.textContent = 'Nothing to post tonight';
   else if (!ready.length && !held.length) h.textContent = 'All posted tonight';
-  else { h.appendChild(document.createTextNode(ready.length + (ready.length === 1 ? ' reel' : ' reels') + ' to post ')); h.appendChild(el('em', null, 'at ' + clock(ready[0] ? ready[0].at : DEFAULT_AT))); }
+  else { var times = {}; ready.forEach(function(x){ times[x.at] = 1; }); var one = Object.keys(times).length <= 1; h.appendChild(document.createTextNode(ready.length + (ready.length === 1 ? ' reel' : ' reels') + ' to post ')); h.appendChild(el('em', null, ready.length ? (one ? 'at ' + clock(ready[0].at) : 'tonight') : 'tonight')); }
   box.appendChild(h);
-  var bits = [], first = ready[0]; if (first) { var due = Date.parse(d + 'T' + first.at + ':00+05:30') - Date.now(); if (due > 6e4) bits.push('starts in ' + (due >= 36e5 ? Math.floor(due / 36e5) + ' h ' : '') + Math.round(due % 36e5 / 6e4) + ' min'); else bits.push('time to post'); }
+  var bits = [], first = ready[0]; if (first) { var due = Date.parse(d + 'T' + first.at + ':00+05:30') - Date.now(); if (Object.keys(ready.reduce(function(o, y){ o[y.at] = 1; return o; }, {})).length > 1) bits.push('from ' + clock(first.at)); if (due > 6e4) bits.push('starts in ' + (due >= 36e5 ? Math.floor(due / 36e5) + ' h ' : '') + Math.round(due % 36e5 / 6e4) + ' min'); else bits.push('time to post'); }
   if (posted.length) bits.push(posted.length + ' posted'); if (held.length) bits.push(held.length + ' being remade'); if (ready.length) bits.push('post in this order');
   box.appendChild(el('p', 'sub', bits.join(' \u00b7 ') || 'Every reel for tonight is out.'));
   var list = el('div', 'lineup'), i = 0; box.appendChild(list);
@@ -598,6 +602,9 @@ function labFill(text){ var st = (S.lab && S.lab.state) || {}; return String(tex
 function labChName(k){ var lc = (S.lab && S.lab.file && S.lab.file.channels) || {}; return (lc[k] && lc[k].name) || chName(k); }
 function labPost(body, b, ok){ if (b) b.disabled = true; return fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
   .then(function(r){ if (!r.ok) throw 0; toast(ok); return labLoad(); }).then(draw, function(){ if (b) b.disabled = false; toast('Not saved. Tap again in a moment.', true); }); }
+// a copy block that holds a list (one per line, or several usernames/handles in a row) gets one copy button per item, first choice first
+function labSplit(label, txt){ var lines = String(txt).split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean); if (lines.length > 1) return lines;
+  var toks = String(txt).trim().split(/[\s,]+/).filter(Boolean); if (toks.length > 1 && /names|handles|options|choices/i.test(label || '') && toks.every(function(x){ return /^@?[\w.\-]+$/.test(x); })) return toks; return [String(txt)]; }
 function labLogo(k){ var p = prof(k), lc = (S.lab && S.lab.file && S.lab.file.channels || {})[k] || {}; return lc.logo || (p && p.logo) || null; }
 function drawLab(box){
   if (!S.lab) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
@@ -615,11 +622,14 @@ function drawLab(box){
   if (S.lab.error) box.appendChild(el('p', 'err', 'The Lab steps could not load right now.'));
   if (!t) { var e = el('div', 'lab-empty'); e.appendChild(el('b', null, all.length ? 'All ' + all.length + ' steps done' : 'No steps yet')); e.appendChild(el('span', null, all.length ? 'The next one shows here as soon as the studio has it ready.' : 'The studio is lining up the first step.')); box.appendChild(e); }
   else { var idx = all.map(function(x){ return x.t.id; }).indexOf(t.id), c = el('div', 'lab-card'); c.setAttribute('data-ch', t.channel || '');
-    var hd = el('div', 'lab-head'), lg = labLogo(t.channel); if (lg) { var im = new Image(); im.src = lg; im.alt = ''; hd.appendChild(im); } var hn = el('div'); hn.appendChild(el('span', 'lab-ch', labChName(t.channel))); hn.appendChild(el('span', 'lab-step', 'Step ' + (idx + 1) + ' of ' + all.length)); hd.appendChild(hn); c.appendChild(hd);
-    var pr = el('div', 'lab-prog'); all.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : x.t.id === t.id ? 'cur' : '')); }); c.appendChild(pr);
+    var hd = el('div', 'lab-head'), lg = labLogo(t.channel); if (lg) { var im = new Image(); im.src = lg; im.alt = ''; hd.appendChild(im); } var mine = all.filter(function(x){ return x.t.channel === t.channel; }), mi = mine.map(function(x){ return x.t.id; }).indexOf(t.id);
+    var hn = el('div'); hn.appendChild(el('span', 'lab-ch', labChName(t.channel))); hn.appendChild(el('span', 'lab-step', (mi + 1) + ' of ' + mine.length)); hd.appendChild(hn); c.appendChild(hd);
+    var pr = el('div', 'lab-prog'); mine.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : x.t.id === t.id ? 'cur' : '')); }); c.appendChild(pr);
     c.appendChild(el('h3', null, labFill(t.title) || 'Next step'));
     if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol', 'lab-steps'); t.steps.forEach(function(x, i){ var li = el('li'); li.appendChild(el('span', 'n', String(i + 1))); li.appendChild(el('span', null, labFill(x))); ol.appendChild(li); }); c.appendChild(ol); }
-    (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), w = el('button', 'lab-copy'); w.type = 'button'; var tx = el('span'); tx.appendChild(el('small', null, cp.label || 'Text')); tx.appendChild(el('b', null, txt)); w.appendChild(tx); w.appendChild(svg(I.copy)); w.addEventListener('click', function(){ copy(txt, w); w.classList.add('done'); }); c.appendChild(w); });
+    (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), parts = labSplit(cp.label, txt);
+      if (parts.length > 1) c.appendChild(el('small', 'lab-copy-l', cp.label || 'Text'));
+      parts.forEach(function(one, i){ var w = el('button', 'lab-copy'); w.type = 'button'; var tx = el('span'); tx.appendChild(el('small', null, parts.length > 1 ? (i === 0 ? 'First choice' : 'If taken, choice ' + (i + 1)) : (cp.label || 'Text'))); tx.appendChild(el('b', null, one)); w.appendChild(tx); w.appendChild(svg(I.copy)); if (parts.length > 1 && i === 0) w.classList.add('first'); w.addEventListener('click', function(){ copy(one, w); w.classList.add('done'); }); c.appendChild(w); }); });
     (t.files || []).forEach(function(f){ var w = el('div', 'lab-file'); if (/\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(f.url || '')) { var im2 = new Image(); im2.src = f.url; im2.alt = f.label || ''; im2.loading = 'lazy'; w.appendChild(im2); }
       w.appendChild(mkBtn(f.label || 'Save file', 'down', function(b){ saveFile(f.url, f.save || String(f.url).split('/').pop().split('?')[0], /\.mp4/i.test(f.url) ? 'video/mp4' : /\.png/i.test(f.url) ? 'image/png' : 'image/jpeg', b); })); w.lastChild.classList.add('full'); c.appendChild(w); });
     (t.links || []).forEach(function(l){ var a = el('a', 'btn full'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, l.label || 'Open')); c.appendChild(a); });
@@ -628,7 +638,7 @@ function drawLab(box){
     dn.addEventListener('click', function(){ var body = { id: t.id }; if (ans) body.answer = ans.value.trim(); dn.disabled = true;
       fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ if (!r.ok) throw 0;
         celebrate(); c.classList.add('leaving'); S.lab.state[t.id] = { done_at: new Date().toISOString(), answer: body.answer || null }; setTimeout(function(){ ENTER = 'enter from-r'; draw(); labLoad().then(draw); }, 420); }, function(){ dn.disabled = false; toast('Not saved. Tap again in a moment.', true); }); });
-    c.appendChild(dn); box.appendChild(c);
+    var dock = el('div', 'lab-dock'); dock.appendChild(dn); box.appendChild(c); document.body.appendChild(dock); box.classList.add('has-dock');
     if (open.length > 1) box.appendChild(el('p', 'lab-more', (open.length - 1) + ' more after this')); }
   if (done.length) labDoneRow(box, done); }
 function labDoneRow(box, done){ var db = el('button', 'lab-donebtn'); db.type = 'button'; db.appendChild(svg(I.check, '2.4')); db.appendChild(el('span', null, done.length + ' done')); db.appendChild(svg(I.chev)); db.addEventListener('click', function(){ openLabDone(); }); box.appendChild(db); }
@@ -756,7 +766,7 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
   top.appendChild(th); top.appendChild(saves); body.appendChild(top);
   var steps = el('div', 'steps'); body.appendChild(steps);
   var txt = postText(x), cs = step(++k, txt ? 'Post text' : 'No post text for this reel', null, txt ? mkBtn('Copy', 'copy', function(b){ copy(txt, b); }) : null);
-  if (txt) { var cap = el('button', 'caption clamp', txt); cap.type = 'button'; cap.addEventListener('click', function(){ cap.classList.toggle('clamp'); }); cs.appendChild(cap); } steps.appendChild(cs);
+  if (txt) { var cap = el('button', 'caption clamp', txt.replace(/\n\s*\n+/g, '\n')); cap.type = 'button'; cap.addEventListener('click', function(){ var op = cap.classList.toggle('clamp'); cap.textContent = op ? txt.replace(/\n\s*\n+/g, '\n') : txt; }); cs.appendChild(cap); } steps.appendChild(cs);
   if (x.kind === 'trial') { var win = ((S.trial && S.trial.share) || []).filter(function(w){ return w && (w.day === x.trialDay || (!w.day && w.reel === name)); })[0], ts = step(++k, win ? 'Won: share it to followers' : 'Instagram settings', win ? 'Reel \u203a Insights \u203a Share to followers' : null, null);
     if (!win) { var ig = el('div', 'ig-set'); ig.appendChild(el('span', 'on', 'Trial ON')); ig.appendChild(el('span', 'off', 'Auto-share OFF')); ts.appendChild(ig); } ts.classList.add('wide'); steps.appendChild(ts); }
   if (CH[x.ch] && CH[x.ch].shorts && x.kind !== 'trial') { var sh = shortsText(name); if (sh) { var ys = step(++k, 'YouTube Shorts', 'Same video, this title and description', null); ys.classList.add('wide'); var bb = el('div', 'btns'); bb.appendChild(mkBtn('Title', 'copy', function(b){ copy(sh.title, b); })); bb.appendChild(mkBtn('Description', 'copy', function(b){ copy(sh.desc, b); })); ys.appendChild(bb); steps.appendChild(ys); } }
