@@ -4998,6 +4998,8 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 - Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
 - Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
 
+## 23 Dec 2026 ~22:25 IST · 96-popjump rework, second pass
+- Full-size frames of the first rework showed red outlines cutting through the words, the page jammed on the card's left edge, a sliced lock icon and a ragged arrow. Fixed: outlines on the cards and button only, gentler lean with a margin, arrow in its own lane. Every check had passed that version; opening the frames found it.
 ## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
 /api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
 
