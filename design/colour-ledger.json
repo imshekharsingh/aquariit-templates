@@ -177,6 +177,14 @@
    "ground": "#121110",
    "date": "2026-12-25",
    "house": "web-nov-classic"
+  },
+  {
+   "scene": "97-toggle.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-26",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [

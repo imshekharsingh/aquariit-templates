@@ -1,0 +1,114 @@
+{
+ "name": "showreel-97-toggle",
+ "seek": "scripts/explainer/97-toggle.html",
+ "dur": 23,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.1,
+ "voice": {
+  "text": "Why does your switch feel cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix. Slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
+ "keywords": [
+  "toggle switch animation",
+  "css spring easing",
+  "linear() easing",
+  "switch feels cheap",
+  "micro interaction",
+  "css transition",
+  "ui design"
+ ],
+ "hashtags": [
+  "#css",
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/easing-function/linear",
+   "note": "MDN linear(): an easing function made of points joined by straight lines; a point's value may go above 1 (an overshoot), and a percentage sets where in the time it is reached. linear(0, 1.15 60%, 1) goes to 115 % at 60 % of the time, then back to 100 %."
+  }
+ ],
+ "series": {},
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 23.5,
+ "calm": {
+  "dur": 21.25265116279069,
+  "beats": [
+   [
+    0,
+    8.955116279069765,
+    "the fixed switch, a rewind, then the knob teleports"
+   ],
+   [
+    8.955116279069765,
+    14.239941860465112,
+    "here's the fix: a short slide on a spring curve"
+   ],
+   [
+    14.239941860465112,
+    21.25265116279069,
+    "the knob travels, lands and settles"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.955116279069765
+   ],
+   [
+    8.955116279069765,
+    14.239941860465112
+   ],
+   [
+    14.239941860465112,
+    21.25265116279069,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    1.1,
+    1.65,
+    "the screen rewinds to the broken switch"
+   ],
+   [
+    8.955116279069765,
+    9.455116279069765,
+    "the card steps back for the code"
+   ],
+   [
+    14.239941860465112,
+    14.689941860465112,
+    "the card comes back full size"
+   ]
+  ]
+ }
+}

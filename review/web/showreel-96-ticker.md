@@ -9,6 +9,8 @@ TRIED AND REJECTED: decimal-place number wiggle (coordinator: a wiggle the day b
 NEXT: bar review, cloud draft, finish render, unhide; posted-check ~20:30 IST Fri 25.
 STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
+CURRENT DRAFT: #1 run 51277108218 DRAFT: PASS 702bb8ac (cloud, matches the reviewed local draft); finish render next
+
 SCRIPT: TIMED 23 Dec 55 words, 21.92 s, 2.51 w/s (voice pack bd0ef961a644, af_heart .86, gap .55; spoken 0.05-21.97 s)
 
 ## LOCKED

@@ -8117,5 +8117,51 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-97-toggle": {
+  "channel": "web",
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
+  "aiLabel": false,
+  "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your switch",
+    "feel cheap?"
+   ],
+   "t": 2.1
+  },
+  "hashtags": [
+   "#css",
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#frontend"
+  ],
+  "keywords": [
+   "toggle switch animation",
+   "css spring easing",
+   "linear() easing",
+   "switch feels cheap",
+   "micro interaction",
+   "css transition",
+   "ui design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
