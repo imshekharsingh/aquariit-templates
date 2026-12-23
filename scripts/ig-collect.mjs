@@ -91,6 +91,31 @@ if (opt('--media-check')) {
   process.exit(0);
 }
 
+// COMMENTS (23 Dec 2026, client asked "can you read comments on each post?"; read-only): --comments [--limit 10] prints every comment and reply
+// on this account's latest posts, newest post first: "COMMENT <post date> | <caption start> | @user | <time> | <text>". Needs the token's
+// instagram_business_manage_comments permission; without it the line "COMMENTS: NO PERMISSION" says what to add. Nothing is posted, hidden or deleted.
+if (has('--comments')) {
+  const n = Math.max(1, Math.min(50, +opt('--limit', 10) || 10));
+  const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(n) });
+  if (!ml.ok) { say(`COMMENTS @${A.username}: could not list posts: ${errText(ml.error)}`); process.exit(0); }
+  const one = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  let total = 0, denied = null;
+  for (const m of ml.json.data || []) {
+    const head = `${String(m.timestamp || '').slice(0, 10)} | ${one(m.caption).slice(0, 48)}`;
+    say(`POST ${head} | ${m.comments_count ?? '?'} comments | ${m.permalink || ''}`);
+    if (!m.comments_count) continue;
+    const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
+    if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
+    for (const x of c.json.data || []) {
+      total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
+      for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }
+    }
+  }
+  if (denied) say(`COMMENTS: NO PERMISSION @${A.username}: the token needs instagram_business_manage_comments (Meta app -> Instagram -> API setup with Instagram Login -> add the permission, generate a new token, update ${SECRET}).`);
+  else say(`COMMENTS @${A.username}: ${total} read from the latest ${(ml.json.data || []).length} posts`);
+  process.exit(0);
+}
+
 // 2. recent media
 const list = await ig('/me/media', { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', limit: String(POST_CHECK ? 5 : LIMIT) });
 if (!list.ok) await die(`Could not list posts: ${errText(list.error)}`);

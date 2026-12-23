@@ -42,6 +42,10 @@ on:
         description: With media_check, the seconds to print frames at (comma list)
         required: false
         default: ''
+      comments:
+        description: Read-only COMMENTS, print every comment on each account's latest 10 posts (nothing is posted, hidden or deleted)
+        type: boolean
+        default: false
       state_only:
         description: Only print the posting state (scripts/post-state.mjs), no Instagram read
         type: boolean
@@ -80,6 +84,7 @@ jobs:
           DRY: ${{ inputs.dry }}
           MEDIA_CHECK: ${{ inputs.media_check }}
           MEDIA_AT: ${{ inputs.media_at }}
+          COMMENTS: ${{ inputs.comments }}
           REFRESH: ${{ inputs.refresh }}
           MIDDAY: ${{ github.event.schedule == '23 5 * * *' }}
           POST_CHECK: ${{ inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *') }}
@@ -87,6 +92,9 @@ jobs:
           flags=""
           [ "$POST_CHECK" = "true" ] && flags="$flags --post-check"
           if [ -n "$MEDIA_CHECK" ]; then node scripts/ig-collect.mjs --media-check "$MEDIA_CHECK" ${MEDIA_AT:+--at "$MEDIA_AT"} 2>&1 | tee collect.log; exit 0; fi
+          if [ "$COMMENTS" = "true" ]; then
+            for s in 1 2 3; do t=INSTAGRAM_TOKEN; [ $s -gt 1 ] && t=INSTAGRAM_TOKEN_$s; [ -z "${!t}" ] && continue
+              echo; echo "---- account $s ----"; INSTAGRAM_TOKEN="${!t}" node scripts/ig-collect.mjs --comments --slot $s --no-refresh 2>&1 | tee -a collect.log; done; exit 0; fi
           [ "$MIDDAY" = "true" ] && flags="$flags --midday"
           [ "$DRY" = "true" ] && flags="$flags --dry"
           [ "$REFRESH" = "true" ] && flags="$flags --refresh"
@@ -103,14 +111,14 @@ jobs:
           fi
           exit $ok
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)
-        if: success() && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
         continue-on-error: true
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/audit-numbers.mjs
       - name: Keep the winners (client 19 Dec 2026, scripts/keep-winners.sh) - a reel at 10,000+ views is copied to c/keep/ so it can be a trial reel months later
-        if: success() && inputs.dry != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.dry != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -119,7 +127,7 @@ jobs:
           bash scripts/keep-winners.sh list collect.log
           if [ -n "$(bash scripts/keep-winners.sh list collect.log)" ]; then npm ci --silent && bash scripts/keep-winners.sh scan collect.log; else echo "KEEP: no reel at 10,000+ views"; fi
       - name: Posting state (per channel, due -7..+2 days; PROBLEM lines; scripts/post-state.mjs)
-        if: success() && inputs.dry != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.dry != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
         continue-on-error: true
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
