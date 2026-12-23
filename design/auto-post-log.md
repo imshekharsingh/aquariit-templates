@@ -19,3 +19,4 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 | 23 Dec 20:30 | c3 | showreel-c3-why-manhole | DISARMED: client 23 Dec 20:27 IST, every reel now needs HIS approval and HIS post time in the app before the studio uploads it; a studio review line no longer releases anything. | - |
 | 23 Dec 21:00 | all | - | Release switched to HIS approval in the app (client 20:27 IST). Armed list retired. Web switch added, OFF until tested; Tech off (on hold); Turns Out on. | - |
 | 23 Dec 21:10 | web | showreel-91-iconwords-nov | Web token check 51370147288 CHECK OK; dry run 51370152175 DRY RUN OK (25 s, cover yes, nothing published). Web studio switch ON (coordinator). Trials stay by hand. | - |
+| 23 Dec 21:45 | web | trials | Trial dry runs 51375070325 (35-list, 24-r) + 51375075839 (91-btnwiggle, 24): trial_params MANUAL accepted, processed, NOT published. "trials" switched ON (coordinator). | - |
