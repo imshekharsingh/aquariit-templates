@@ -8076,7 +8076,7 @@
   "channel": "web",
   "postOn": "2026-12-29",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
