@@ -9,8 +9,8 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
 STEP: REWORK 23 Dec to the November look (client 09:00 IST, design/nov-look.md): craft-thread round 1 (3 finish faults at the fix and keep frame) fixed: brackets let go in place, struck settings fold inside the deck (no flight off frame), zoomed page edges fade (no half words), no arrow across the time line. LOCAL DRAFT PASS 322b16e3.
-CURRENT DRAFT: #5 run 51249251422 DRAFT: PASS 6421e16a (Nov-look rework; full-size frames noted send; finish render next; v1 render 51048515355 = fallback until it passes)
-NEXT: critic + BAR (acts Y, vs web-19-numbers + web-82-signpad) -> cloud Draft -> finish render -> unhide by 18:30 IST; else unhide v1. Posted-check ~20:35 IST.
+CURRENT DRAFT: finish render run 51252815388 PASS (R2 v2, Nov-look rework), unhidden for Wed 23 Dec 20:00 IST; v1 (run 51048515355) retired
+NEXT: posted-check ~20:35 IST Wed 23 Dec, then resolve.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
@@ -40,7 +40,7 @@ SCRIPT: TIMED 23 Dec 53 words, 20.62 s, 2.57 w/s (voice pack 3c11b86b359d, Nov-l
 10. Facts: PASS: MDN meta name=viewport (mdn/content, read 22 Dec 2026): user-scalable, maximum-scale, the low-vision warning; no browser named
 11. Post data: PASS: captions.json showreel-88-pinchzoom, channel web, postOn 2026-12-23 20:00, hidden true + heldNote while the rework runs (v1 fallback)
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING (rework render not run yet; v1 render 51048515355 stays the fallback)
+13. After the render: PASS (Nov-look finish render run 51252815388: OUTPUT QA PASS, OWNERCHECK N14 PASS -3 ms, R2 v/showreel-88-pinchzoom.mp4 = v2, full-size frames noted send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one world, the question leaves and the card rises in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the menu acts on every voice line (HERO ACTS)
 16. Continuity: PASS: AUTO FLOW: continuity 78% (median step 0.7, 0 declared transitions); one card from 0 to the end
