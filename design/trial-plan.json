@@ -59,6 +59,13 @@
       "kind": "experiment",
       "first_line": "Ticker jumps back on every loop? 📰",
       "why": "Experiment 9: the November look on a new topic (news ticker, web study's 31 Dec slot); judge skip < 50 % and reach > 1,140 against 92-textjump"
+    },
+    {
+      "day": "2026-12-26",
+      "reel": "showreel-97-toggle",
+      "kind": "experiment",
+      "first_line": "Switch feels cheap when you tap it? 🎚️",
+      "why": "Experiment 6: result first, then rewind (K15) in the November look on a new topic (springy toggle, web study's Fri 8 Jan slot); judge skip < 50 % and reach > 1,140 against 96-ticker"
     }
   ],
   "history": [

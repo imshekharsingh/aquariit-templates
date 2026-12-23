@@ -46,7 +46,7 @@ SCRIPT: Why does your toggle switch feel so cheap? / You tap it, and the knob ju
 10. Facts: PASS: MDN linear() (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-97-toggle, channel web, postOn 2026-12-26 20:00, hidden true until the finish render; trial
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51303146866 (finish=yes, 23 Dec), Output QA PASS (issue #4659), -14.0 LUFS, -2.7 dBTP; R2 v/showreel-97-toggle.mp4 (34 MB), v/ver/showreel-97-toggle-v1.mp4; full-size frames looked at (fullsize-run51303146866, send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one screen and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the switch keeps flipping
 16. Continuity: PASS: AUTO FLOW: continuity 43% (calm web line); one screen from 0 to the end

@@ -55,11 +55,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-23 s opened at 540x9
 PREMIUM: animation 8/10 (staggered flashes, colour-first boxes, the swap and the prices), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour; duotone drawn photos)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS b9ca0e73 voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T10:04Z, 164 s)
-UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
-SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
-HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
-HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
+LOCAL DRAFT: PASS 87972304 voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T10:28Z, 150 s)
+UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T10:26Z)
+SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T10:26Z)
+HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T10:26Z)
+HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T10:26Z)
 
 ## CRITIC + BAR, local draft ce4a2c3e (independent critic, 23 Dec 2026)
 How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack 248ebb9ac04d; DUR 24.298 s) at 0, 0.5, 1.5, 3, 3.6, 4.5, 6, 7.2, 8, 9.6, 10,
@@ -104,17 +104,47 @@ BAR: BELOW vs web-82-signpad + ref-49 (reviewer: independent critic session, not
 CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft ce4a2c3e: motion floor missed 0.22 still share; swap pile-up 21.43 s; fixes 1-5)
 HAND-OFF (critic, 23 Dec): NOT READY at 35/50; 5 fixes (1-3 Motion designer, 4 Scriptwriter/Art director, 5 Sound designer) + 1 minor; lab crash on no-bed reels for the Gatekeeper; bar sheet 0.5 / 16 / 24 s; LOCKED: 2 of 2 hold.
 
-## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 158 px at 1080 wide, 2.2x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.13
-- LAB ticks: 0.29 high-band ticks a second against 2.52 picture actions a second; 70 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +11 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -15.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.5 dB, mostly the voice)
-- LAB effects against voice: -14.4 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: not measured (no music bed found or no voice found)
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 9 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 70 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+## CRITIC + BAR round 2, local draft b9ca0e73 (independent critic, 23 Dec 2026)
+How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack 248ebb9ac04d; DUR 24.298 s) at 0, 0.5, 2.5, 3, 4.5, 6, 8.3, 10, 11.4, 12, 14, 15.3,
+16, 16.5, 17, 17.3, 18, 20, 21.4, 22, 23, 24, 24.2 s; frames every 1/60 s through a broken reload 8.2-9.0 s, the code exit + first calm reload 16.75-17.45 s, a calm
+reload 18.3-18.95 s and the re-deal 21.05-21.85 s; a per-frame log of the four photos' opacity 16.6-24.3 s. LAB from lab-full.txt; sound NOT heard by ear. I built no
+part of this reel. Hand-off taken from the BUILDER note (LOCAL DRAFT: PASS b9ca0e73).
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+Round 1 fixes: 1 HOLDS (still share 0.13, 2.52 picture actions/s, median move 0.33 s: motion floor met); 2 HOLDS (21.2-21.65 s one-slot clockwise turn at half size, no
+tile crosses another, reads as a deal); 3 HOLDS for the "}" (code gone by 16.80 s, before the deck shrinks) but see new fault B; 4 HOLDS (`background: var(--tint);`
+with the per-photo comment); 5 HOLDS on paper (LAB +11 ms, inside N14); 6 HOLDS (snow-capped peak and lit windows read as photos at 360 px). Broken reloads (8.2-9.0 s)
+are clean: staggered pale flashes, red rings, counter steps.
+New faults caused by the fixes:
+A. Calm reloads blink the hero. Each calm reload (17.30, 18.40, 19.50, 20.60, 21.70, 22.80 s) drops ALL FOUR photos from opacity 1.00 to 0.00 in one frame, to flat tint
+   boxes, then fades them back one by one 0.22 s apart. The four photos are never all up together for more than ~0.05 s until 23.9 s. At phone speed the card goes flat
+   every 1.1 s for 6 s, under "Now each photo fades in, calm" and "0 flashes": the payoff reads as the card flickering. Worst at 21.65 -> 21.68 s: the re-deal lands and
+   is wiped in the next frame, so the new order is never seen; and the shop prices (22.0 s) land on flat boxes.
+B. 16.78-17.22 s (0.44 s, centre band): the deck sits empty under the card (code gone, "0 flashes" not in until ~17.22 s), with "SHAPE AND COLOUR FIRST" then "THE PHOTO
+   FADES IN" labelling nothing.
+C. LAB longest gap 2.3 s (3.5-5.8 s) and gaps 8.5-9.7, 9.9-11.1, 11.1-12.2 s over 1.0 s (M6); the frames show staggered single-tile flashes there, so read as small but present.
+SEEN ONLY FRAME BY FRAME: 21.38-21.42 s the four half-size tiles cluster near the centre with wide empty card around them (no overlap).
+DRAFT REVIEW round 2 (independent critic, 2026-12-23): GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7, CLARITY 7 = 35/50 (sheet 18 Dec; weakest: MOTION, M7: four-photo
+hard blink on the hero every 1.1 s 17.30-22.80 s, re-deal wiped 21.68 s; M6 gaps 3.5-5.8 s; t 0.0 fault first, 8.3 flashes in turn, 16.0 code, 17.25 calm card, 21.5
+re-deal, 24.2 payoff end; vs its card); PREMIUM 7/7/7; REF PATTERNS: 4 of 4 (Nov look, Ref 49 RS-49-7 clicks with no bed, keep frame 23.9-24.3 s, send line); LOCKED: 2 of 2 hold
+FIX (3 items):
+1. 17.30-22.80 s: calm reloads must not blink. Let a reload never cut a shown photo to 0: either (a) reload ONE tile per beat in a rolling order (tile k at A.on + 0.55 k),
+   its photo fading out 0.15 s to its tint and back in 0.45 s, the other three staying up; or (b) keep all four but fade out 0.15 s and space reloads 2.2 s so all four
+   photos rest together at least 0.8 s each cycle. No reload from galleries-0.15 s to shops+0.9 s, so the new order (21.65 s) and the prices (22.0-22.6 s) sit on full photos. -> Motion designer
+2. 16.78-17.22 s: no empty deck: bring "0 flashes" in (opacity + 8 px rise, 0.3 s) starting as the code leaves (A.on-0.55), or keep the code until the deck shrinks back; the label changes with it. -> Motion designer
+3. 3.5-5.8 s: add one card action between the reloads (e.g. the "4 flashes" counter ticks with a 1.06 scale pop per flash, or the deck's red underline grows per flash) so no stretch passes 1.0 s with nothing new. -> Motion designer
+BAR: BELOW vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish N, start Y, end Y, acts Y; sheet review/web/showreel-98-photoflash.bar.jpg; weaker: finish (17.30-22.80 s all four photos blink to flat boxes every 1.1 s, the re-deal wiped at 21.68 s; 16.78-17.22 s empty deck)
+CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft b9ca0e73: calm-reload blink 17.30-22.80 s; empty deck 16.78-17.22 s; fixes 1-3)
+HAND-OFF (critic round 2, 23 Dec): NOT READY at 35/50; 3 fixes, all Motion designer (1 and 2 are new faults from the round-1 reload and code-exit fixes, not visible in round 1); round-1 fixes 6 of 6 hold; bar sheet 0.5 / 16 / 24 s; LOCKED: 2 of 2 hold.
 
-BUILDER (23 Dec, after critic round 1): fixes 1-6 in. 1 extra broken reloads at 2.45 s and on "every", fixed reloads on "fix", "give", "ratio", "background", a calm reload every 1.1 s from "now" to the end: LAB still share 0.13 (was 0.22 unmeasured-by-crash). 2 the "galleries" re-order is a one-slot clockwise turn and each card lifts to half size mid-move, so no card crosses another (frames 21.35/21.43/21.52/21.6 checked). 3 the code fades out by A.on-0.5, before the deck shrinks. 4 code reads `/* --tint: set per photo */ ... background: var(--tint);`. 5 one tick per code line; every cue 30 ms earlier (LAB +16 ms). 6 the mountain is a snow-capped peak, the skyline has lit windows. Kit: scripts/qa/ref-lab.py no longer crashes on a reel with no music bed ("no music bed"). LOCAL DRAFT: PASS b9ca0e73.
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 164 px at 1080 wide, 2.3x the median word (41 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.19
+- LAB ticks: 0.21 high-band ticks a second against 2.63 picture actions a second; 49 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +10 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.6 dB, mostly the voice)
+- LAB effects against voice: -6.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: not measured (no music bed found or no voice found)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 9 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 49 % of actions have a hit, 0.21 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
