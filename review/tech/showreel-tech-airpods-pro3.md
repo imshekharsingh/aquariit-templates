@@ -25,7 +25,7 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 - the new bud acts on every line (HERO ACTS).
 
 ## SCRIPT
-SCRIPT: Why can earbuds erase a plane's roar, but not a crying baby? / A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. / A steady roar is easy to predict, so it cancels out. / A baby's cry is sudden and high, so more gets through. / Apple says Pro 3 cancels up to twice as much as Pro 2. / So buy them if you fly a lot. / Skip them if it's voices that bug you. / Send this to someone buying one.
+SCRIPT: Why can earbuds erase a plane's roar, but not a crying baby? / A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. / A steady roar is easy to predict, so it cancels out. / A baby's cry is sudden and high, so more gets through. / Apple says Pro 3 cancels up to twice as much as Pro 2. / So if you fly often, they're worth buying. / Skip them if it's voices that bug you. / Send this to someone buying one.
 SCRIPT: TIMED 23 Dec 2026 85 words, 32.0 s, 2.66 w/s (real voice of the 9-line version, voice-only run 51276976190; the spoken price line cut after PACE: the price stays on the $249 tag and in the caption; send line at speed .85)
 
 References used (design/references.md): RS-49-1
@@ -51,20 +51,20 @@ References used (design/references.md): RS-49-1
 PREMIUM: animation 7/10 (t 14.2 s the "You hear" line flattens to lime as the roar cancels and the BUY stamp lands), cleanliness 7/10 (t 0.0 s two buds in their noise rings under one question), premium 7/10 (t 27 s the held pair over the verdict with the big DEPENDS stamp)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 162 px at 1080 wide, 3.9x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 9.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.03
-- LAB ticks: 0.11 high-band ticks a second against 1.92 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -35 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -0.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.8 dB, mostly the voice)
-- LAB effects against voice: -6.5 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 92 px at 1080 wide, 1.8x the median word (43 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 8.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.03
+- LAB ticks: 0.06 high-band ticks a second against 1.87 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -11 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -0.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.5 dB, mostly the voice)
+- LAB effects against voice: -6.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -14 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 36 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 10 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.11 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.06 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL bd9eb0c4 PACE 22.9s 3 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "They cost two hundred forty-nine dollars" 5.47 words/s at  (+1 more)
-UI CLEAN: PASS (showreel-tech-airpods-pro3; 2026-12-23T07:50Z)
-SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T07:50Z)
-HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T07:51Z)
-HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T07:52Z)
+LOCAL DRAFT: FAIL cbd4ac63 PREFLIGHT RENDER-SIZE-SPREAD 32.5s lower third (y 59%-82%) 10.0% empty on average at render size (at most 9.0% here; Output QA 10 %, CI reads ~1 % higher), worst 75% at 32.5 s; fix: fill y 59-82 % with text or parts, not a bigger plain card
+UI CLEAN: FAIL COVERED 6 text(s) of #card ("Buy if you fly a", "Engine roar is s") sit under another card at rest
+SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:16Z)
+HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:17Z)
+HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:17Z)

@@ -11,18 +11,18 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So buy them if you fly a lot. Skip them if it's voices that bug you. Send this to someone buying one.",
+  "text": "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So if you fly often, they're worth buying. Skip them if it's voices that bug you. Send this to someone buying one.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1.0,
   "at": [
    0.2,
-   4.9,
+   4.8,
    11.0,
    15.3,
-   19.4,
+   19.3,
    24.4,
-   27.1,
+   27.2,
    30.3
   ],
   "speeds": [
@@ -31,7 +31,7 @@
    null,
    null,
    null,
-   null,
+   0.85,
    null,
    0.85
   ]
