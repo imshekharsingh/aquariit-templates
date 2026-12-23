@@ -7968,7 +7968,7 @@
   "channel": "web",
   "postOn": "2026-12-26",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",

@@ -14,10 +14,10 @@ A rival fix people already argue about, so the caption asks them to pick. Honest
 "why not monospace" answer. It is a sequel, not a new fix, and the comment proves the question is real.
 
 ## Script (8 sentences, 54 words; times from the voice pack)
-1. "Monospace stops the wiggle. Why not use it?"  hook (8 words, the study's line)
+1. "Monospace stops the wiggle. So why not just use it, then?"  hook (8 words, the study's line)
 2. "It swaps every letter, not just the digits."
 3. "Your timer turns into code."
-4. "The fix: font variant numeric, tabular nums."  the turn
+4. "Here's the fix: font variant numeric, tabular nums."  the turn
 5. "Your font stays, only the digits share one width."
 6. "Now it holds still, and still looks like yours."
 7. "Send this to whoever says, just use monospace."  send line (names the person from the comment war)
