@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do your photos flash white as they load?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec Nº 98 (23 Dec 2026, web TRIAL for Sun 27 Dec 20:00 IST, experiment 7: sound = the voice plus a soft UI click on every change, NO
+   music bed; November look, design/nov-look.md): "Why do your photos flash white as they load?" A dark photo feed loads its pictures one by one:
+   each box starts blank, flashes a pale blank, then the photo pops in. Fix: give each image its shape (aspect-ratio, MDN) and a background in
+   the photo's own colour, so the box is already the right size and tone and the photo fades in on top. Built from 96-ticker.html (numbers.html
+   grammar). The photos are drawn in CSS (duotone amber, invented). Every frame is a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the screen: a photo feed card with four pictures */
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#scr .hd{position:absolute;left:28px;top:20px;font:600 18px/1 var(--u);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+#grid{left:28px;top:50px;width:412px;height:212px;clip-path:inset(0 round 14px)}
+.tl{position:absolute;width:200px;height:100px;clip-path:inset(0 round 14px);background:var(--row)}
+.tl .ph{position:absolute;left:0;top:0;width:200px;height:100px;opacity:0}
+.tl .fl{position:absolute;left:0;top:0;width:200px;height:100px;background:#cfcac1;opacity:0}
+.tl .pr{position:absolute;right:10px;bottom:10px;height:32px;padding:0 12px;border-radius:16px;background:var(--ink);color:var(--paper);font:600 18px/32px var(--u);opacity:0}
+.tl .ring{position:absolute;left:0;top:0;width:200px;height:100px;border-radius:14px;box-shadow:inset 0 0 0 3px var(--red);opacity:0}
+/* four duotone photos, drawn: a sun over hills, a mug, a mountain, a skyline */
+#p0{background:radial-gradient(circle at 68% 38%,#ffd08a 0 14px,rgba(255,208,138,0) 15px),radial-gradient(ellipse 140px 60px at 30% 112%,#3a2a19 0 99%,transparent 100%),radial-gradient(ellipse 160px 70px at 85% 118%,#4d3720 0 99%,transparent 100%),linear-gradient(#8a5a2b,#c98a45 70%,#e0a25a)}
+#p1{background:radial-gradient(ellipse 34px 10px at 50% 30%,#2a1f14 0 99%,transparent 100%),linear-gradient(90deg,transparent 0 76px,#e6b77a 76px 124px,transparent 124px),radial-gradient(ellipse 16px 18px at 66% 60%,transparent 0 9px,#e6b77a 10px 15px,transparent 16px),linear-gradient(#5b3f22 0 74%,#3d2a17 74%)}
+#p2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a8743c'/%3E%3Cstop offset='1' stop-color='%23d9a264'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='100' fill='url(%23a)'/%3E%3Cpath d='M0 100 L52 48 L78 70 L118 22 L170 76 L200 58 L200 100Z' fill='%234a331d'/%3E%3Cpath d='M118 22 L104 39 L112 36 L119 42 L126 35 L132 38Z' fill='%23f2e2c4'/%3E%3Cpath d='M0 100 L40 78 L90 92 L140 80 L200 96 L200 100Z' fill='%232c2016'/%3E%3C/svg%3E") center/cover}
+#p3{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a3520'/%3E%3Cstop offset='1' stop-color='%23926436'/%3E%3C/linearGradient%3E%3Cpattern id='w' width='9' height='11' patternUnits='userSpaceOnUse'%3E%3Crect x='2' y='3' width='4' height='5' fill='%23ffc874'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='100' fill='url(%23a)'/%3E%3Ccircle cx='166' cy='22' r='7' fill='%23ffd08a'/%3E%3Cg fill='%231e1712'%3E%3Crect x='6' y='44' width='34' height='56'/%3E%3Crect x='48' y='26' width='30' height='74'/%3E%3Crect x='86' y='52' width='40' height='48'/%3E%3Crect x='134' y='36' width='28' height='64'/%3E%3Crect x='168' y='58' width='30' height='42'/%3E%3C/g%3E%3Cg fill='url(%23w)' opacity='.85'%3E%3Crect x='10' y='50' width='26' height='46'/%3E%3Crect x='52' y='32' width='22' height='64'/%3E%3Crect x='90' y='58' width='32' height='38'/%3E%3Crect x='138' y='42' width='20' height='54'/%3E%3C/g%3E%3C/svg%3E") center/cover}
+/* the deck: copies → the rule → copies → where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:22px;font:700 64px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:94px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#cd{padding:16px 22px;font:500 20px/1.4 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#cdh{left:46px;top:99px;height:30px;border-radius:6px;background:rgba(255,181,71,.16);opacity:0}
+#cd .crt{display:inline-block;width:12px;height:24px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:764px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">Nº 98 · LOADING</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>your</span></span><span class="ln"><span>photos</span> <span class="acc">flash</span></span><span class="ln"><span class="acc">white</span> <span>as</span></span><span class="ln"><span>they</span> <span>load?</span></span></div>
+<div id="scr" class="a" data-subject data-hero>
+  <div class="hd" id="hd">TRIPS · 4 PHOTOS</div>
+  <div id="grid" class="a">
+    <div class="tl" style="left:0;top:0"><div class="ph" id="p0"></div><div class="fl"></div><div class="ring"></div><div class="pr">$24</div></div>
+    <div class="tl" style="left:212px;top:0"><div class="ph" id="p1"></div><div class="fl"></div><div class="ring"></div><div class="pr">$12</div></div>
+    <div class="tl" style="left:0;top:112px"><div class="ph" id="p2"></div><div class="fl"></div><div class="ring"></div><div class="pr">$31</div></div>
+    <div class="tl" style="left:212px;top:112px"><div class="ph" id="p3"></div><div class="fl"></div><div class="ring"></div><div class="pr">$18</div></div>
+  </div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div id="big">4 flashes</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cdh" class="a"></div>
+  <div id="cd" class="lay" data-code></div>
+  <div id="uses" class="lay"><span>Feeds</span><span>Galleries</span><span>Shops</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="send" class="a">SEND THIS TO WHOEVER BUILT YOUR FEED</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why do your photos flash white as they load? Each starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm. Works on feeds, galleries and shops.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var TINT = ['#a06a34', '#4f3720', '#8e6232', '#4a3520'];   // each photo's own colour (its average), the fix's placeholder
+  var A = {}, PH = [], CY = [], FX = [], FXM = {}, FXO = {}, SC = [];
+  function anchors(){
+    align();
+    A = { every: at('every'), load: at('load'), blank: at('blank'), flashes: at('flashes'), pops: at('pops'), dark: at('dark'), hurts: at('hurts'), fix: at('fix'), give: at('give'),
+      shape: at('shape'), aspect: at('aspect'), ratio: at('ratio'), background: at('background'), colour: at('colour'), now: at('now'), fade: at('fades'),
+      calmly: at('calm'), works: at('works'), feeds: at('feeds'), galleries: at('galleries'), shops: at('shops') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.blank - .5, A.hookIn + .05);
+    A.codeEnd = Math.min(A.colour - .2, A.now - .6); A.on = A.now - .2;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.5, lastW.e + 1.5); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    // the broken loads: the feed reloads and every photo flashes in turn; one reload on "blank", one on "dark"
+    CY = [-.45, 1.25, 2.45, A.blank - .25, A.flashes + .35, A.pops + .45, A.dark - .2, A.every + .05, A.hurts + .5].filter(function(c, i, a){ return c < A.fix - .6 && (i === 0 || c - a[i - 1] > 1.05); });
+    // the fixed loads: one while the rule is typed (on "colour"), then a calm reload every 1.6 s
+    FX = [A.fix + .45, A.give + .3, A.shape + .05, A.ratio - .05, A.background - .1, A.colour + .05];   // fixed loads while the rule is said: no flash; from "colour" each box wears its photo's colour
+    FXM = {}; FXO = {}; var half = 0;
+    // then calm: the feed scrolls a row twice; the row that leaves the top comes back in at the bottom and fades in on its colour (no flash)
+    SC = []; for (var e = A.on + .45; SC.length < 4 && e + .5 < A.galleries - .15; e += .9) SC.push(e); if (SC.length % 2) SC.pop();   // an even number of scrolls brings every photo home before the re-deal
+    SC.forEach(function(c, k){ FX.push(c + .225); FXM[FX.length - 1] = k % 2 ? [2, 3] : [0, 1]; FXO[FX.length - 1] = 0; });   // reloads as it wraps, out of sight
+    if (A.shops + .7 < DUR - 1.4) { FX.push(A.shops + .7); FXM[FX.length - 1] = [1]; }   // one last calm reload once the prices are in
+        PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; [cur.slice(0, best + 1), cur.slice(best + 1)].forEach(function(h){ if (h.length > 7) { var m = Math.ceil(h.length / 2); PH.push(h.slice(0, m)); PH.push(h.slice(m)); } else PH.push(h); }); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'every photo flashes a pale blank before it shows'], [A.fix - .2, A.on - .35, "here's the fix: shape and colour first"], [A.on - .35, DUR, 'the photos fade in on their own colour']],
+      steps: [[0, A.fix - .2], [A.fix - .2, A.on - .35], [A.on - .35, DUR, 'loop']],
+      moves: [[A.blank - .25, A.blank + .9, 'the feed reloads and the photos flash in turn'], [A.fix - .2, A.fix + .3, 'the card steps back for the code'], [A.on - .35, A.on + .1, 'the card comes back full size']] };
+    buildCues();
+  }
+  // one tile at t: the last load that touched it; broken = blank (row) -> pale flash .3 s -> photo at once; fixed = its own colour -> photo fades in .45 s
+  var ST = .22;
+  function tile(t, i){
+    var lb = null, lf = null;
+    CY.forEach(function(c){ if (t >= c) lb = c; }); var lk = -1; FX.forEach(function(c, k){ if (t >= c && (!FXM[k] || FXM[k].indexOf(i) >= 0)) { lf = c; lk = k; } });
+    var fixed = lf !== null && (lb === null || lf > lb);
+    var c0 = fixed ? lf : lb; if (c0 === null) return { ph: 1, fl: 0, ring: 0, tint: 0 };
+    var u = t - c0 - (fixed && FXM[lk] ? (FXO[lk] === 0 ? 0 : .2) : i * ST);
+    if (!fixed) return { pop: u >= .3 && u < .8 ? 1 + .16 * Math.pow(1 - (u - .3) / .5, 2) : 1, ph: u >= .3 ? 1 : 0, fl: u >= 0 && u < .3 ? 1 : 0, ring: u >= 0 ? cl(1 - (u) / .85) : 0, tint: 0, fixed: 0, u: u };
+    var ph = u < 0 ? (u > -.2 ? -u / .2 : 1) : out(P(u, .05, .5));   // a calm reload: each photo fades out on its own turn (.2 s), never all at once
+    return { ph: ph, fl: 0, ring: u >= 0 ? .7 * Math.sin(Math.PI * P(u, .05, .75)) : 0, tint: 1, fixed: 1, u: u };   // a soft amber ring as each photo lands
+  }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">/* --tint: set per photo */</span>\n<span class="dim">img {</span>\n  <b>aspect-ratio: 2 / 1;</b>\n  <b>background: var(--tint);</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    if (n > 0 && n < CODE_TXT.length) o += '<i class="crt"></i>';
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the title: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the screen: small under the title, full for the problem, smaller while the rule is typed, full again ----
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.on - .45, A.on - .1)), shrink = m1 * (1 - m2);
+    show($('scr'), 1, (1 - rise) * 340, mix(.62, 1, rise) * mix(1, .62, shrink));
+    // ---- the four photos ----
+    var fl = 0, nFl = 0;
+    [].forEach.call(document.querySelectorAll('.tl'), function(el, i){ var s = tile(t, i);
+      el.style.background = s.tint && t >= A.background - .1 ? TINT[i] : 'var(--row)';
+      el.querySelector('.ph').style.opacity = s.ph.toFixed(3); el.querySelector('.ph').style.transform = 'scale(' + (s.pop || 1).toFixed(3) + ')';   // broken: the photo pops in
+      el.querySelector('.fl').style.opacity = s.fl; el.querySelector('.ring').style.opacity = s.ring.toFixed(3); el.querySelector('.ring').style.boxShadow = 'inset 0 0 0 3px ' + (s.fixed ? 'var(--acc)' : 'var(--red)');
+      fl = Math.max(fl, s.fl);
+      // the uses, acted on the same card: on "galleries" the pictures swap places (a new order), on "shops" each wears a price
+      var gk = io(P(t, A.galleries - .1, A.galleries + .45)), home = [[0, 0], [212, 0], [0, 112], [212, 112]], to = home[[1, 3, 0, 2][i]];
+      var r0 = i < 2 ? 0 : 1, n = 0, ga = 0; SC.forEach(function(c){ var g = io(P(t, c, c + .45)); if (g >= 1) n++; else if (g > 0) ga = g; });
+      var rs = (r0 + n) % 2, sy = (ga > 0 ? (rs ? 112 - 112 * ga : ga < .5 ? -224 * ga : 336 - 224 * ga) : rs * 112) - r0 * 112;   // the leaving row runs at twice the speed, wraps out of sight and slides back in from below   // the row on top scrolls out and comes back in at the bottom
+      el.style.transform = 'translate(' + ((to[0] - home[i][0]) * gk).toFixed(1) + 'px,' + ((to[1] - home[i][1]) * gk + sy).toFixed(1) + 'px) scale(' + (1 - .5 * Math.sin(Math.PI * gk)).toFixed(3) + ')';   // each card lifts small as it moves, so none crosses another
+      var pk = out(P(t, A.shops - .05 + i * .12, A.shops + .3 + i * .12)); el.querySelector('.pr').style.opacity = pk.toFixed(3); el.querySelector('.pr').style.transform = 'translateY(' + ((1 - pk) * 10).toFixed(1) + 'px)'; });
+    $('hd').textContent = t >= A.shops - .1 ? 'SHOP · 4 ITEMS' : t >= A.galleries - .1 ? 'GALLERY · 4 PHOTOS' : 'TRIPS · 4 PHOTOS';
+    CY.forEach(function(c){ for (var i = 0; i < 4; i++) if (t >= c + i * ST && c + i * ST > 0) nFl++; });
+    $('hd').style.color = fl ? 'var(--red)' : t >= A.on - .3 ? 'var(--acc)' : 'var(--dim)';
+    // ---- the deck: flashes (top 510) -> code (396) -> flashes (510) -> uses ----
+    var dIn = out(P(t, A.leave + .7, A.leave + 1)), m4 = io(P(t, A.feeds - .35, A.feeds - .05));
+    var dTop = 510 + (396 - 510) * shrink, dH = 132 + 30 * shrink - 40 * m4, dk = $('deck');
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .7, A.fix - .12, .12), win(t, A.on - .45, A.feeds - .1, .12));
+    var two = t >= A.on - .5, bg = $('big'), brk = $('br'), bw = $('bw');
+    bg.textContent = two ? '0 flashes' : '4 flashes'; bg.style.color = two ? 'var(--acc)' : 'var(--paper)';
+    var bk = two ? out(P(t, A.on - .45, A.on - .05)) : out(P(t, A.blank - .05, A.blank + .3)), bwid = bg.offsetWidth;
+    brk.style.width = bwid + 'px'; brk.style.borderColor = two ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
+    bw.style.left = (28 + bwid + 22) + 'px'; bw.style.color = two ? 'var(--acc)' : 'var(--red)'; bw.style.opacity = bk;
+    bw.textContent = two ? 'NO BLANK,\nNO FLASH' : t < A.dark - .05 ? 'EVERY\nLOAD' : 'ON A DARK\nPAGE';
+    $('cd').style.opacity = win(t, A.fix, A.on - .5, .12);
+    $('cd').innerHTML = typed(CODE, Math.floor(CODE_TXT.length * P(t, A.fix + .2, A.codeEnd)));
+    var hl = $('cdh'), hk = out(P(t, A.colour - .1, A.colour + .3)) * (1 - P(t, A.on - .62, A.on - .5)); hl.style.opacity = hk.toFixed(3); hl.style.width = (hk * 250).toFixed(1) + 'px';
+    var uA = P(t, A.feeds - .22, A.feeds - .1); $('uses').style.opacity = uA;
+    [A.feeds - .1, A.galleries, A.shops].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? 'BLANK, FLASH, THEN THE PHOTO' : t < A.on - .15 ? 'SHAPE AND COLOUR FIRST' : t < A.works - .08 ? 'THE PHOTO FADES IN' : 'ANY IMAGE THAT LOADS LATE';
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : '#ffb547'; dl.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.leave + .2) H = 'FEED · <b>LOADING</b>';
+    else if (t < A.fix - .2) H = 'FLASHES <b class="r">' + nFl + '</b>';
+    else if (t < A.aspect - .1) H = 'CSS <b>2 LINES</b>';
+    else if (t < A.background - .1) H = 'ASPECT <b class="y">RATIO</b>';
+    else if (t < A.on - .2) H = 'TINT <b class="y">ITS COLOUR</b>';
+    else if (t < A.works - .1) H = 'FLASHES <b class="y">0</b>';
+    else H = '<b class="y">2 LINES OF CSS</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.textContent = t < A.dark - .1 ? 'WATCH EACH PHOTO' : t < A.fix - .2 ? 'ON A DARK PAGE' : t < A.on - .2 ? 'THE FIX' : t < A.works - .1 ? 'SAME PHOTOS, CALM' : 'FEEDS · GALLERIES · SHOPS';
+    // ---- captions, then the send line ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(shape|aspect|ratio|colour|calm)/i.test(w.d) ? 'var(--acc)' : /^(flashes|blank|hurts)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html; $('cap').style.top = (686 - 18 * io(P(t, A.feeds - .35, A.feeds - .05))) + 'px';
+    var sk = out(P(t, A.works + .3, A.works + .7)); $('send').style.opacity = sk; $('send').style.transform = 'translateY(' + (1 - sk) * 8 + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound (experiment 7): the voice and a soft UI click on every change, NO music bed. A brighter click on every flash, a softer one as each
+  // fixed photo lands, ticks for the rule, a tap per chip.
+  function buildCues(){
+    var Q = [];
+    CY.forEach(function(c){ for (var i = 0; i < 4; i++) { var x = c + i * ST; if (x > .05) Q.push({ t: x, k: 'tap', g: .34, p: 6 + i }); } });
+    FX.forEach(function(c, k){ for (var i = 0; i < 4; i++) if (!FXM[k] || FXM[k].indexOf(i) >= 0) Q.push({ t: c + (FXM[k] ? (FXO[k] === 0 ? .25 : .2) : i * ST) + .1, k: 'tap', g: .2, p: -2 + i }); });
+    Q.push({ t: A.leave, k: 'tick', g: .25, p: 2 }, { t: A.fix - .2, k: 'tick', g: .3, p: 0 });
+    var nl = [0]; for (var c = 0; c < CODE_TXT.length; c++) if (CODE_TXT[c] === '\n') nl.push(c + 1);
+    nl.forEach(function(k, c){ Q.push({ t: A.fix + .2 + (A.codeEnd - A.fix - .2) * k / CODE_TXT.length, k: 'tick', g: .14, p: (c * 5) % 7 }); });
+    Q.push({ t: A.on - .35, k: 'tick', g: .3, p: 3 });
+    [A.feeds, A.galleries, A.shops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .35, p: 3 + i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(.02, q.t - .06); });   // hits land a touch before the picture
+    window.CUES = { dur: DUR, cues: Q };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("600 21px 'Inter'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
