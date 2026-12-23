@@ -8024,6 +8024,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-sheet-01-trim": {
@@ -8087,6 +8092,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-97-listsort": {
@@ -8133,6 +8143,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-96-popjump": {
@@ -8179,6 +8194,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.3
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-tech-night-stack": {
@@ -8373,6 +8393,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-97-toggle": {
@@ -8419,6 +8444,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": true,
+   "line": "OK to show",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-98-photoflash": {
@@ -8465,6 +8495,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  },
+  "looked": {
+   "ok": false,
+   "line": "Being reworked",
+   "by": "coordinator 23 Dec 21:35 IST (frames)"
   }
  },
  "showreel-tech-200mp": {
