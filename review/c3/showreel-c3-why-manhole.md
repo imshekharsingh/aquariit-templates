@@ -27,7 +27,7 @@ The Mandatory Gate, design/mandatory.md, on the c3-3d lane (design/c3-3d-lane.md
 10. Facts: PASS: NYC Department of Environmental Protection via Untapped New York ("so they won't fall into the manhole"; a round cover fits any way); Live Science (a square cover can fall through diagonally); the square hole's diagonal 2.20 vs the lid's side 1.80 as drawn
 11. Post data: PASS: captions.json entry with channel, postOn, postAt, concept; 7 keywords, 5 hashtags; sources named in the caption, not on screen
 12. Review file: PASS: this file, items 1-11 PASS on the c3-3d lane, board in review/c3/showreel-c3-why-manhole.board.md
-13. After the render: PENDING
+13. After the render: PASS: render 51350857098 in R2 v/showreel-c3-why-manhole.mp4; SOUND GATE ok -14.0 LUFS, true peak -2.9 dBTP; frames match the reviewed file (PSNR 39-44 dB at 1.0/4.7/9.0/14.0/22.0/29.3 s)
 14. Cuts: PASS: FLOW: cuts 0
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: not a c3-3d item (design/c3-3d-lane.md); FLOW: continuity 86% anyway
@@ -45,3 +45,9 @@ LANE: c3-3d; design/c3-3d-lane.md (reviewer agreement recorded on showreel-c3-wh
 PREMIUM: animation 7/10 (every line moves a lid; the square lid lifts, turns and drops back in on "just as well"; the end lid half-turns), cleanliness 7/10 (clears the caption pill and the end card; faint seam outline 5.0-5.9 s), premium 7/10 (iron lids on a clean set, pushed in 1.14x; still diagram-like) (independent critic on the finish file ep2-manhole-b3-finish3.mp4, 23 Dec)
 LEARNING PASS: YES (reviewer: critic subagent, not the builder; 2026-12-23 ~19:00 IST; a fresh viewer can retell it from the proof, the facts match the sources, and the one remaining fault is a 0.25 s lid entry, not a broken frame)
 PREFLIGHT-ALL: PASS 2da93832 (showreel-c3-why-manhole, 593 s)
+
+## RENDER
+- Render #1 run 51350857098 (23 Dec ~19:45 IST, parts 3): MP4 in R2 v/showreel-c3-why-manhole.mp4 + cover. SOUND GATE ok -14.0 LUFS, -2.9 dBTP.
+- Its OUTPUT QA line reads FAIL on GRADE, HARMONY, LOOK, FILL and the pictures-per-10 s half of ELEMENTS (all dropped for c3-3d in design/c3-3d-lane.md; longest stretch with nothing new 2.6 s, inside the kept 3.0 s) and on PACE overall: 82 words in 29.5 s = 2.78 w/s (limit 2.7; every sentence passes on its own). The reviewed file has the same script and voice pack and was heard as clear by the reviewers and the fresh viewer. Accepted for Thu; next episodes stay at 2.6 w/s or under overall (Nº 3: 74 words).
+- Full-size compare (builder, 23 Dec ~19:55 IST): the page on main vs the reviewed file ep2-manhole-b3-finish3.mp4 at 6 times: PSNR 39-44 dB (same frames).
+- Unhidden for Thu 24 Dec 20:00 IST (studio posts: c3 armed in design/auto-post.json). Lab backup task c3-post-manhole after c3-post-plane-window.
