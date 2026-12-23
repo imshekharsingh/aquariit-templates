@@ -54,8 +54,9 @@
         "why": "connected 23 Dec 22:16 IST; the unlisted test upload kept its setting (no private lock)."
       },
       "story": {
-        "on": false,
-        "why": "storytelling channel (name pick One Last Thing, not confirmed); Prashant is creating it."
+        "on": true,
+        "playlist": "One Last Thing",
+        "why": "connected; the check 24 Dec 00:15 IST named the channel One Last Thing and its public playlist."
       }
     },
     "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."

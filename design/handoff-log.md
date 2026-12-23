@@ -10,7 +10,7 @@ Format (at most 6 lines):
 
 ## 2026-12-24 · claude/shorts-story-on · Shorts: check a channel that has no reel yet
 - yt-publish.yml mode=check reel=<web|tech|c3|story>: names the connected YouTube channel, its newest uploads and its playlists; uploads and changes nothing. Story Shorts go up in the Entertainment category.
-- Prashant gave the storytelling playlist: One Last Thing. The story switch goes on once the check names the right channel.
+- Prashant gave the storytelling playlist: One Last Thing. The check named the right channel (run 51408901041), so Shorts for story are on. Its reels still need the Instagram account (INSTAGRAM_TOKEN_4) and his approval.
 
 ## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
 - Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
