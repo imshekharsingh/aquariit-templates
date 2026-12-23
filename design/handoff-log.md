@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-23 · claude/project-thread-qystso · Tech: first Blender reel (plane roar vs crying baby)
+- scripts/blender/roar.py (timeline), roar_world.py (cabin, passenger, baby), roar_macro.py (earbud cut open in the ear), sdf.py (sculpting helper: shapes blended as distance fields, then meshed). 26.7 s, 640 frames; `python scripts/blender/roar.py still 3.0,9.5 40` for tests.
+- blender.yml installs scikit-image (marching cubes). Voice, sound and captions are added afterwards; sources in project files tech-roar-reel/. Not in the app until the client has seen it.
+
 ## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
 - Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
 - Story 1's config has no film grain (24 Dec): it matches the client's copy more closely and the file is far smaller than 100 MB.
