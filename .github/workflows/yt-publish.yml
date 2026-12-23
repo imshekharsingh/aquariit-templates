@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test (one unlisted upload, checks the private lock) or post (public Short)"
+        description: "test (one unlisted upload, checks the private lock), post (public Short) or dress (cover + playlist on a Short already up)"
         required: true
         default: test
         type: string
@@ -19,6 +19,11 @@ on:
         type: string
       key:
         description: "App key if not the reel name (trial:YYYY-MM-DD for a web trial); empty = templates/studio/shorts.json or the reel name"
+        required: false
+        default: ""
+        type: string
+      video:
+        description: "dress only: YouTube video id; empty = the link the app keeps for the reel"
         required: false
         default: ""
         type: string
@@ -52,6 +57,7 @@ jobs:
           REEL: ${{ inputs.reel }}
           KEY: ${{ inputs.key }}
           DRY: ${{ inputs.dry }}
+          VIDEO: ${{ inputs.video }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/yt-publish.mjs
