@@ -83,25 +83,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #ver .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px}
 #ver .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
-/*payorskip:begin*/
-/* PAY OR SKIP series pieces (Tech, 23 Dec 2026; format: thread "Rethink the Tech channel"). One place to rename: SERIES in the scene script.
-   #pstag  series tag, top-left, the whole reel. #pstamp  verdict stamp: .pay (cobalt fill, white word) / .skip (graphite fill, light outline) / .dep (split cobalt/graphite); lands in ~0.2 s, one soft thud, no wobble.
-   #psend  the closing line, on the end card. #psend + #psnext = the end card (~last 3.5 s): the send line, then "PAY OR SKIP · Nº n+1 next: <product>". */
-#pstag{left:34px;top:126px;z-index:11;font:600 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:.14em;color:var(--rim);white-space:nowrap;font-variant:small-caps}
-#pstamp{position:absolute;left:18px;top:14px;width:92px;height:92px;border-radius:46px;display:flex;align-items:center;justify-content:center;font:800 18px/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;color:#fff;transform-origin:46px 46px}
-#pstamp.pay{background:#2b55ff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
-#pstamp.skip{background:#26282d;box-shadow:inset 0 0 0 2px rgba(239,236,226,.55);color:var(--ink)}
-#pstamp.dep{background:linear-gradient(90deg,#2b55ff 50%,#26282d 50%);box-shadow:inset 0 0 0 2px rgba(239,236,226,.5)}
-#psend{left:34px;top:154px;width:472px;height:98px;z-index:12;opacity:0;padding:0}
+/* the closing line (voiced + on screen), over the title band; the series tag, stamp and end card come from scripts/kit/payorskip.js (POS) */
+#psend{left:34px;top:154px;width:472px;height:64px;z-index:12;opacity:0;padding:0}
 #psend .t{position:absolute;left:22px;top:16px;width:430px;white-space:nowrap;font:700 26px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
-#psnext{position:absolute;left:22px;bottom:16px;font:600 18px/22px 'Inter',system-ui,sans-serif;letter-spacing:.06em;color:var(--rim);white-space:nowrap}
-#psnext b{font-weight:600;color:var(--ink);letter-spacing:0}
-/*payorskip:end*/
 #cap2{left:34px;top:740px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
 #msr{position:absolute;left:-2000px;top:0;visibility:hidden}
-.pu-card,.pu-card *,#scr *,#src,#pstag,#brick *{font-family:'Inter',system-ui,sans-serif}
+.pu-card,.pu-card *,#scr *,#src,#brick *{font-family:'Inter',system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -129,18 +118,118 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  </div>
 </div>
 </div>
-<div id="pstag" class="a" data-hook>Pay or skip · Nº 1</div>
 <div id="hook" class="a" data-hook><span class="l1">Why does the last 20 %</span><span class="l2">take forever?</span></div>
 <div id="ver" class="a pu-card" style="background:#1f2024">
- <div id="pstamp" class="dep">DEPENDS</div>
- <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Pay if</b><small>you top up in a hurry</small></div>
+  <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Pay if</b><small>you top up in a hurry</small></div>
  <div class="r" id="v2" style="top:62px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip it if</b><small>you charge overnight</small></div>
  <div id="src" class="a" data-hook>Source: Apple</div>
 </div>
-<div id="psend" class="a pu-card" style="background:#1f2024"><div class="t" id="pst">Send this to someone buying one.</div><div id="psnext">PAY OR SKIP · Nº 2 next: <b>AirPods Pro 3</b></div></div>
+<div id="psend" class="a pu-card" style="background:#1f2024"><div class="t" id="pst">Send this to someone buying one.</div></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
+<script>
+// ==== PAY OR SKIP pieces (scripts/kit/payorskip.js, copied in) ====
+// PAY OR SKIP series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"; NOT agreed by the client yet: name and number are
+// one setting each, so a rename is one line in the scene). One file so every episode draws the SAME tag, stamp and end card.
+//   POS.install({ name: 'PAY OR SKIP', n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel
+//   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
+//        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
+//   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
+//   POS.end(at, d)   end card, held at least 1.9 s (moved earlier if needed): "<name>" + "Nº <n+1>: <next>" (6 words at most)
+//   POS.reset()      in anchors() before placing stamps (anchors can run twice)
+//   POS.draw(t)      call at the end of the scene's seek(t); everything is a pure function of t
+//   POS.cues(g)      one soft thud ('hit') per stamp + a swish into the end card: CUES.cues = CUES.cues.concat(POS.cues())
+// Colours: Tech house look tech-graphite-cobalt only (design/house-looks.json).
+(function () {
+  var C = { cobalt: '#2b55ff', graphite: '#24262b', ground: '#101113', rim: '#c8d7ff', ink: '#efece2', soft: '#9a9ca3' };
+  var CFG = { name: 'PAY OR SKIP', n: 1, next: 'tomorrow' }, REG = [], END = null, TAG = null, ROOT = null;
+  var FONT = "'Inter', system-ui, -apple-system, sans-serif";
+  function css(el, o) { for (var k in o) el.style[k] = o[k]; return el; }
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function out3(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
+  function div(parent, id, cls) { var d = document.createElement('div'); if (id) d.id = id; if (cls) d.className = cls; parent.appendChild(d); return d; }
+  var WORD = { pay: 'PAY', skip: 'SKIP', depends: 'DEPENDS' };
+  function fill(state) {
+    if (state === 'pay') return { bg: C.cobalt, ring: 'rgba(255,255,255,.34)', word: '#ffffff', edge: 'none' };
+    if (state === 'skip') return { bg: C.graphite, ring: 'rgba(200,215,255,.22)', word: C.ink, edge: '0 0 0 2px ' + C.rim };
+    return { bg: 'linear-gradient(135deg,' + C.cobalt + ' 0 50%,' + C.graphite + ' 50% 100%)', ring: 'rgba(255,255,255,.28)', word: '#ffffff', edge: '0 0 0 2px rgba(200,215,255,.55)' };
+  }
+  function reset() {   // anchors() can run twice (planned words, then the real voice): call POS.reset() before re-placing stamps and the end card
+    REG.forEach(function (r) { if (r.small) return; r.el.remove(); if (r.line) r.line.remove(); }); REG = [];
+    if (END) { END.el.remove(); END = null; }
+  }
+  function install(o) {
+    o = o || {}; for (var k in o) CFG[k] = o[k];
+    if (TAG) TAG.remove();
+    ROOT = CFG.root || document.body;
+    TAG = div(ROOT, 'pos-tag', 'a'); TAG.setAttribute('data-hook', '');
+    css(TAG, { position: 'absolute', left: (CFG.left == null ? 34 : CFG.left) + 'px', top: (CFG.top == null ? 128 : CFG.top) + 'px', zIndex: 12,
+      font: '700 18px/20px ' + FONT, letterSpacing: '.14em', color: C.rim, whiteSpace: 'nowrap' });
+    TAG.innerHTML = CFG.name + ' <span style="color:' + C.cobalt + '">·</span> Nº ' + CFG.n;
+    return TAG;
+  }
+  function stamp(state, o) {
+    o = o || {}; var s = o.size || 104, f = fill(state), parent = o.parent || ROOT, word = s >= 130 ? Math.round(s * .16) : 18;
+    var el = div(parent, o.id || null, 'a pos-stamp'); el.setAttribute('data-stamp', state);
+    css(el, { position: 'absolute', left: (o.x - s / 2) + 'px', top: (o.y - s / 2) + 'px', width: s + 'px', height: s + 'px', borderRadius: '50%',
+      background: f.bg, boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', zIndex: o.z || 14, opacity: 0, visibility: 'hidden' });
+    var ring = div(el, null, null); css(ring, { position: 'absolute', left: '6px', top: '6px', right: '6px', bottom: '6px', borderRadius: '50%', boxShadow: 'inset 0 0 0 1.5px ' + f.ring });
+    var w = div(el, null, null); w.textContent = WORD[state];
+    css(w, { position: 'absolute', left: '-20px', right: '-20px', top: '50%', marginTop: (-word * .55) + 'px', textAlign: 'center', font: '800 ' + word + 'px/1.1 ' + FONT,
+      letterSpacing: state === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
+    var ln = null;
+    if (o.line) {
+      ln = div(parent, null, 'a pos-line'); ln.innerHTML = o.line;
+      var lw = o.lineW || 300, la = o.lineAlign || 'center', lx = la === 'left' ? o.x - s / 2 : la === 'right' ? o.x + s / 2 - lw : o.x - lw / 2;
+      css(ln, { position: 'absolute', left: lx + 'px', top: (o.y + s / 2 + 10) + 'px', width: lw + 'px', textAlign: la, zIndex: o.z || 14,
+        font: '600 ' + (s >= 130 ? 22 : 18) + 'px/1.25 ' + FONT, color: C.ink, opacity: 0, visibility: 'hidden' });
+    }
+    var r = { el: el, line: ln, at: o.at || 0, out: o.out == null ? 1e9 : o.out, state: state };
+    REG.push(r); return el;
+  }
+  function mark(icon, word, state, at) {   // the small per-feature stamp inside a list row: the row's round icon takes the state's fill, the word lands beside it
+    var f = fill(state); icon.innerHTML = ''; css(icon, { background: f.bg, boxShadow: f.edge === 'none' ? 'none' : f.edge });
+    if (word) { word.textContent = WORD[state]; css(word, { font: '800 18px/24px ' + FONT, letterSpacing: '.08em', color: state === 'pay' ? C.rim : C.ink, whiteSpace: 'nowrap' }); }
+    var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
+  }
+  var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
+  function end(at, d) {
+    var dur = +(window.DUR || window.DURATION || 0);
+    if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
+    END = { at: at, d: d || .35 };
+    var e = div(ROOT, 'pos-end', 'a');
+    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
+    var b = div(e, null, null); b.textContent = CFG.name;
+    css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
+    var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
+    sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
+    css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
+    var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
+    END.el = e; END.b = b; return e;
+  }
+  function draw(t) {
+    REG.forEach(function (r) {
+      if (r.small) { var q = cl((t - r.at) / .2), on = t >= r.at; r.el.style.opacity = on ? '1' : '.35'; r.el.style.transform = 'scale(' + (on ? 1.3 - .3 * out3(q) : 1).toFixed(3) + ')';
+        if (r.line) { var wo = on ? cl((t - r.at) / .08) : 0; r.line.style.opacity = wo.toFixed(3); r.line.style.visibility = wo > .01 ? 'visible' : 'hidden'; } return; }
+      var k = cl((t - r.at) / .2), o = (t >= r.at ? cl((t - r.at) / .06) : 0) * (1 - cl((t - r.out) / .3));
+      r.el.style.opacity = o.toFixed(3); r.el.style.visibility = o > .01 ? 'visible' : 'hidden';
+      r.el.style.transform = 'scale(' + (1.16 - .16 * out3(k)).toFixed(3) + ')';
+      if (r.line) { var lo = out3((t - r.at - .15) / .25) * (1 - cl((t - r.out) / .3)); r.line.style.opacity = lo.toFixed(3); r.line.style.visibility = lo > .01 ? 'visible' : 'hidden'; }
+    });
+    if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
+      END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)'; }
+  }
+  function cues(g) {
+    g = g == null ? 1 : g;
+    var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
+    if (END) out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
+    return out;
+  }
+  window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, cfg: function () { return CFG; } };
+})();
+
+</script>
 <script>
 (function(){
 /*kitmotion:begin*/
@@ -3588,8 +3677,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay, if you top up in a hurry. Send this to someone buying one.";
-  var DUR = 37.2, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 19.15, 24.75, 29.1, 33.0], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 8, 6];
-  var SERIES = { name: 'Pay or skip', n: 1, next: 'AirPods Pro 3', verdict: 'dep', word: 'DEPENDS' };   // the series pieces read only this: rename here
+  var DUR = 34.5, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 29.9], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 8, 6];
   var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3610,7 +3698,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function curve(m, m50){ var p = 12, k = 38 / m50, to80 = m50 + 30 / k; if (m <= to80) p = 12 + k * m; else p = 80 + 20 * (1 - Math.exp(-(m - to80) / 30)); return Math.min(100, p); }
   function cpath(m50, upto, mMax){ var d = '', n = 40; for (var i = 0; i <= n; i++) { var m = upto * i / n, p = curve(m, m50), x = 8 + 188 * m / mMax, y = 142 - 134 * p / 100; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
   // ---- ion timing: 24 fly fast (to 80 %), 4 jam at the separator, then 6 pass one at a time (the trickle) ----
-  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .85, d: 1.0 }; }
+  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .65, d: .8 }; }
   function anchors(words){ CAMT = null;
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(3); KM.reset(DUR); if (typeof PK !== 'undefined') PK.reset(DUR);
     if (typeof PV !== 'undefined') PV.reset();
@@ -3618,8 +3706,6 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
     var ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
     PP.pin($('src'), $('ver'), { corner: 'bl', inset: 12 });
-    $('pstag').textContent = SERIES.name + ' · Nº ' + SERIES.n; $('pstamp').className = SERIES.verdict; $('pstamp').textContent = SERIES.word;
-    $('psnext').innerHTML = SERIES.name.toUpperCase() + ' · Nº ' + (SERIES.n + 1) + ' next: <b>' + SERIES.next + '</b>';
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 10) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 10); A.L = L;
@@ -3628,7 +3714,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
     A.e80b = at('eighty', 2, L[6] + .6); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
     A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('pay', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
-    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
+    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
     A.bin = L[2] + .2; A.bout = L[7] - .3;
     A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.inside, A.push, A.slots, A.fast, A.full, A.wear, A.e80b, A.trickle, A.purpose, A.faster, A.first, A.worth, A.hurry, at('buying', 1, L[9] + 1.2)];
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
@@ -3639,11 +3725,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var jj = 24; jj < 30; jj++) KM.cue({ t: ionT(jj).t0 + ionT(jj).d, k: 'tick', g: .14, p: 2 });
     KM.cue({ t: A.bout, k: 'swish', d: .4, g: .16, p: -2 }); KM.cue({ t: A.faster + .05, k: 'tick', g: .22, p: 5 });
     KM.cue({ t: A.ver + .1, k: 'swish', d: .3, g: .18, p: 2 }); KM.cue({ t: A.hurry + .1, k: 'resolve', g: .26, x: 270, r: .3, notes: [55, 62, 67] });
-    KM.cue({ t: A.worth + .02, k: 'hit', g: .24, p: -6 }); KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    // PAY OR SKIP (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Pay", the series end card after the send line
+    POS.reset(); POS.stamp('depends', { at: A.worth - .1, x: 64, y: 62, size: 96, parent: $('ver'), id: 'vstamp', z: 3 }); POS.end(A.endcard);
+    POS.cues(.8).forEach(function(c){ KM.cue(c); });
+    KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
     ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the battery, the charger and the card move with the ticks and the bed'); });
-    ['hook', 'ver', 'psend', 'pstag'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
+    ['hook', 'ver', 'psend', 'pos-tag', 'pos-end'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
     [[A.bin - .3, .8, 'pushIn'], [A.bout - .3, .8, 'pullOut'], [A.ver - .3, .6, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
     window.HOLDS = [[A.trick0, A.bout - .4], [A.endc + .5, DUR]];   // the trickle is the deliberate slow beat (one ion at a time); the keep frame
     window.COVER = .4; KM.publish();
@@ -3732,18 +3821,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- the fixed title (frame 0 to the end): "take forever?" leans on its word, glows on the verdict ----
     $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.forever - .1, A.forever + .4) * Math.PI)).toFixed(3) + ')';
     var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('hook').querySelector('.l2').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
-    /*payorskip:begin*/
     // ---- verdict card (keep frame) where the story card was: the stamp lands on "pay" in 0.2 s, no wobble; row 1 on "pay", row 2 on "hurry"; source pill; end card with the send line, then the next episode ----
     var vr = E.out3(P(t, A.ver, A.ver + .45)); $('ver').style.opacity = vr.toFixed(3); $('ver').style.transform = 'translateY(' + ((1 - vr) * 16).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
     var r1 = E.out3(P(t, A.worth, A.worth + .4)), r2 = E.out3(P(t, A.hurry + .3, A.hurry + .7));
     $('v1').style.opacity = (.25 + .75 * r1).toFixed(3); $('v2').style.opacity = (.25 + .75 * r2).toFixed(3);
     $('v1').querySelector('i').style.transform = 'scale(' + (1 + .25 * vrise).toFixed(3) + ')';
     var sr = E.out3(P(t, A.hurry + .6, A.hurry + .9)); $('src').style.opacity = sr.toFixed(3);
-    var stp = E.out3(P(t, A.worth - .1, A.worth + .1)); $('pstamp').style.opacity = stp.toFixed(3); $('pstamp').style.transform = 'scale(' + (1.3 - .3 * stp).toFixed(4) + ')';
     var ec = E.out3(P(t, A.endc, A.endc + .35)); $('psend').style.opacity = ec.toFixed(3); $('psend').style.visibility = ec > .01 ? 'visible' : 'hidden'; $('psend').style.transform = 'translateY(' + ((1 - ec) * 14).toFixed(1) + 'px)';
     $('hook').style.opacity = (1 - ec).toFixed(3); var scrf = 1; $('sui').style.opacity = scrf.toFixed(3); $('chart').style.opacity = (ch * scrf).toFixed(3); 
-    $('psnext').style.opacity = E.out3(P(t, A.xmas + .1, A.xmas + .5)).toFixed(3);
-    /*payorskip:end*/
+    POS.draw(t);
+    var eo = E.out3(P(t, A.endcard, A.endcard + .35)); ['vp', 'ver', 'psend', 'hook', 'cap2'].forEach(function(id){ var e = $(id); if (eo > .95) e.style.visibility = 'hidden'; else if (id === 'vp' || id === 'hook' || id === 'cap2') e.style.visibility = ''; });   // nothing sits under the end card once it is on
     // ---- light: cobalt from the phone while it charges, a cream flush on "wear", lime once the verdict lands ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
     function glow(x, y, r, hex, a){ var g = pcx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pcx.fillStyle = g; pcx.fillRect(0, 0, 270, 480); }
@@ -3754,6 +3841,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects last in seek
   }
   window.__A = A; window.HOLDS = [[DUR - 2.6, DUR]];
+  POS.install({ name: 'PAY OR SKIP', n: 1, next: 'AirPods Pro 3', root: document.body, top: 126 });   // series name + number: one line
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.ready; })
