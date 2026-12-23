@@ -112,7 +112,7 @@ if (has('--comments')) {
     // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
     const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
     if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
-    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); the token likely lacks instagram_business_manage_comments`);
+    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); an empty list with no error usually means the Meta app is still in Development mode (unpublished), not a missing permission, which gives an error`);
     for (const x of c.json.data || []) {
       total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
       for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }
