@@ -11,3 +11,5 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 
 | Date (IST) | Channel | Reel | What happened | Differs from a hand upload? |
 |---|---|---|---|---|
+| 23 Dec 16:08 | c3 | showreel-c3-mirror-closer | Dry run 51311315234: processed in 25 s, cover yes, not published. Web refusal proven live (run 51311562149 failed at the guard). | n/a (dry) |
+| 23 Dec 16:40 | c3 | showreel-c3-why-plane-window | Dry run 51316213283: processed in 31 s, caption 704 chars, cover yes, not published. Armed for 23 Dec 20:00 IST. | (to compare after the post) |

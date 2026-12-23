@@ -11,7 +11,7 @@
       "secret": "INSTAGRAM_TOKEN_2"
     },
     "c3": {
-      "on": false,
+      "on": true,
       "slot": 3,
       "account": "itturns.out",
       "secret": "INSTAGRAM_TOKEN_3"
@@ -26,7 +26,16 @@
   },
   "window_min": 45,
   "max_attempts": 2,
-  "armed": [],
+  "armed": [
+    {
+      "reel": "showreel-c3-why-plane-window",
+      "ch": "c3",
+      "postOn": "2026-12-23",
+      "postAt": "20:00",
+      "dry": "51316213283 2026-12-23 OK (processed in 31 s, cover yes, nothing published)",
+      "by": "thread Set up automatic posting, 23 Dec 16:45 IST; review CRITIC READY + BAR HOLDS (critic subagent, not the builder)"
+    }
+  ],
   "youtube": {
     "channel": "c3",
     "on": false,
