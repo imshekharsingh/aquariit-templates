@@ -7663,9 +7663,9 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nPay if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nPay or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Pay or Skip Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: pay if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7708,7 +7708,6 @@
    "payoff": "fact"
   },
   "series": {
-   "name": "Pay or skip",
    "n": 1
   }
  },
@@ -8018,6 +8017,14 @@
   "aiLabel": false,
   "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
   "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
+ },
+ "showreel-sheet-02-text": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
+  "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
  },
  "showreel-95-spinwobble": {
   "channel": "web",

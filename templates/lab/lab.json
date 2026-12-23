@@ -1,5 +1,5 @@
 {
-  "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Keep every text SHORT (client 23 Dec: too much to read on a phone): a title of a few words, at most 2 one-line steps. Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark. A finished, reviewed reel of these channels goes here as a post task: { id, channel, title: 'Post: <topic>', reel: '<showreel name>', when: 'Today 20:00' } (the card shows the video, Save video, the post text with Copy; Done = posted).",
+  "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Keep every text SHORT (client 23 Dec: too much to read on a phone): a title of a few words, at most 2 one-line steps. Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark. A finished, reviewed reel of these channels goes here as a post task: { id, channel, title: 'Post: <topic>', reel: '<showreel name>', when: 'Today 20:00' } (the card shows the video, Save video, the post text with Copy; Done = posted). 'held' = tasks kept back until the client agrees the new name or picture in chat (coordinator 23 Dec); the apps never show them. Move one back into 'tasks' only on the coordinator's word.",
   "channels": {
     "sheet": {
       "name": "Fix the Sheet",
@@ -15,6 +15,22 @@
     }
   },
   "tasks": [
+    {
+      "id": "c3-bio",
+      "channel": "c3",
+      "title": "Turns Out: new bio",
+      "steps": [
+        "Edit profile > Bio: paste."
+      ],
+      "copy": [
+        {
+          "label": "Bio",
+          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
+        }
+      ]
+    }
+  ],
+  "held": [
     {
       "id": "sheet-ig-account",
       "channel": "sheet",
@@ -66,6 +82,14 @@
       ]
     },
     {
+      "id": "sheet-post-01",
+      "channel": "sheet",
+      "title": "Post: #N/A fix (Nº 01)",
+      "reel": "showreel-sheet-01-trim",
+      "when": "Today 20:30",
+      "after": "sheet-ig-profile"
+    },
+    {
       "id": "c3-name",
       "channel": "c3",
       "title": "@itturns.out: new name",
@@ -76,20 +100,6 @@
         {
           "label": "Name",
           "text": "Turns Out · Why is it like that?"
-        }
-      ]
-    },
-    {
-      "id": "c3-bio",
-      "channel": "c3",
-      "title": "Turns Out: new bio",
-      "steps": [
-        "Edit profile > Bio: paste."
-      ],
-      "copy": [
-        {
-          "label": "Bio",
-          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
         }
       ]
     },
