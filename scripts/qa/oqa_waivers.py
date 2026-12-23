@@ -25,7 +25,7 @@ def waive(check, status, msg):
 # LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs is the twin, same date and set): reels posting from LEAN_FROM block only on what a
 # viewer would call broken (BROKEN_OQA); every other check still prints, as WARN "taste: reported, not blocking". Revert: LEAN_FROM = '9999-12-31'.
 LEAN_FROM = '2026-12-24'
-BROKEN_OQA = {'FLICKER', 'LOUD', 'SOUND', 'ENDING', 'STRAY', 'SYNC', 'NUMBERS', 'LICENCE', 'EDGES'}
+BROKEN_OQA = {'FLICKER', 'LOUD', 'SOUND', 'ENDING', 'PACE', 'STRAY', 'SYNC', 'NUMBERS', 'LICENCE', 'EDGES'}
 LEAN = {'on': False}
 
 
