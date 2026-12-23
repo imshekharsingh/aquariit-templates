@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
+scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
+
 ## 2026-12-24 · claude/flash-cover-shorts · Older web reels checked against the posted versions
 - All seven re-renders say the same words. Four (sideways, transform, tabs, flash) have pauses 0.5-1.1 s longer in total, same length; tabs' panel is violet-blue where the posted one was grey-blue. Nothing points to Instagram. Cover for 29-flash added.
 - The backlog switch stays OFF until the client's yes.
