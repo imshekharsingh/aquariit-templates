@@ -4955,3 +4955,6 @@ Shorts cell for a posted reel says "To upload" (was a raw state word); the live 
 
 ## 23 Dec 2026 ~21:45 IST · Day view tidy pass (coordinator review of the live screenshots)
 Empty lanes are one dashed line (channel + reason); a missing Shorts channel is one quiet line; Add buttons live once in "To set up" at the end of Today (also shows the Lab's open step, so the Lab tab has no dot); titles wrap to 2 lines under the channel; one strong element per card (the button); "you", never the client's name. Review sheet: time + Not fit + Approve together in the footer; Not fit opens keep/move day + note, then Send back. Mac (>= 1000 px): tabs as a left rail, days in two columns (today beside tomorrow).
+
+## 23 Dec 2026 ~21:55 IST · Day view: YouTube per channel, who uploads
+Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set up but channel not connected = "Connect" (/yt/connect?ch=) in To set up; else studio.json youtube. Shorts words from /studio/shorts.json (reels.<name>.title/description) win over the derived text when present. Shorts step shows for trials too. Reads /api/auto: an approved reel says "Uploads at" with no Post button when its channel's studio switch is on; trials and Tech (switch off) stay "You post at" + Post. Test: studio-app-test.mjs --web-auto.

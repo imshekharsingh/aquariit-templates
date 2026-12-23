@@ -476,6 +476,9 @@ function load(){
     get('/api/trial').then(function(j){ S.trial = j; }),
     reviewLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
+    get('/api/auto').then(function(j){ S.auto = j || null; }, function(){ S.auto = null; }),
+    get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
+    get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; }, function(){ S.ytWords = {}; }),
     labLoad(),
     cfgP, profP,
     Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
@@ -509,6 +512,9 @@ function isPosted(name){ return !!(S.ticks[name] || postOf(name)); }
 function reviewLoad(){ return get('/api/review').then(function(j){ S.review = (j && j.reviews) || {}; S.rstats = (j && j.stats) || {}; }, function(){ S.review = S.review || {}; }); }
 // a reel is reviewed under its name; a trial post under its day ("trial:<day>", a repost "trial:<day>-r"), since one reel can go out twice
 function rkey(x){ return x.kind === 'trial' ? 'trial:' + x.trialDay : x.name; }
+// who uploads an approved reel (the uploader thread, 23 Dec): the studio, when its channel switch is on (/api/auto channels.<ch>.studio and .app);
+// trials are always posted by hand. Before /api/auto loads: everything but web goes up by the studio, as before.
+function studioUploads(x){ if (x.kind === 'trial') return false; var a = S.auto && S.auto.channels; if (!a) return x.ch !== 'web' && x.ch !== 'tech'; var c = a[x.ch]; return !!(c && c.studio && c.app !== false); }
 function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x); var r = S.review[x.key], lk = capOf(x.name).looked;
   if (r && r.state === 'approved' && r.valid) { x.at = r.time || x.at; x.rv = r; return x; }
   x.rv = r || null;
@@ -550,7 +556,7 @@ function dayItems(d){ var tr = trialsOn(d), tn = {}; tr.forEach(function(x){ if 
 function postText(x){ var m = capOf(x.name), c = String(m.caption || '').trim(); if (!c) return '';
   if (x.kind === 'trial' && x.first) c = [x.first].concat(c.split('\n').slice(1)).join('\n');
   if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
-function shortsText(name){ var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
+function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title) return { title: w.title, desc: w.description || '' }; var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
   var body = lines.slice(1).join('\n').replace(/(^|\s)#\S+/g, '').replace(/\n{3,}/g, '\n\n').trim(), mm = /^([\s\S]{40,420}?[.?!])(\s|$)/.exec(body); if (body.length > 420) body = mm ? mm[1] : body.slice(0, 419).replace(/\s+\S*$/, '') + '\u2026';
   var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
 function itemTitle(x){ return titleOf(x.name, x.kind === 'trial' ? x.first : null); }
@@ -598,15 +604,20 @@ function igCell(L, x, d){
     if (fin) return { st: 'finishing', line: titleOf(fin) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
-  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (L.ch === 'web' ? 'You post at ' : 'Uploads at ') + clock(x.at) : x.st === 'review' ? 'Suggested ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
+  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads at ' : 'You post at ') + clock(x.at) : x.st === 'review' ? 'Suggested ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
   return { st: x.st, line: line, link: x.st === 'posted' && x.kind === 'main' && postOf(x.name) ? postOf(x.name).permalink : null }; }
-function shortsCell(L, x, ig){ var yt = ((S.cfg && S.cfg.youtube) || {})[L.ch] || 'missing', add = setupOf('setup-yt-' + L.ch), posted = x && x.key && (S.shorts || {})[x.key];
+// YouTube per channel (the Shorts thread's /api/yt, 23 Dec): connected = 'on' (or 'test' while studio.json says its test upload is pending);
+// sign-in set up but this channel not connected = 'connect' (a Connect link in To set up); else studio.json youtube.<ch> ('missing' = being created)
+function ytOf(ch){ var y = S.yt || {}, c = (y.channels || {})[ch], cfg = ((S.cfg && S.cfg.youtube) || {})[ch] || 'missing';
+  if (c && c.connected) return { st: cfg === 'test' ? 'test' : 'on', name: c.channel || '', url: c.url || '' };
+  if (y.setUp) return { st: 'connect', link: '/yt/connect?ch=' + encodeURIComponent(ch) };
+  return { st: cfg === 'on' || cfg === 'test' ? 'missing' : cfg }; }
+function shortsCell(L, x, ig){ var y = ytOf(L.ch), yt = y.st, add = setupOf('setup-yt-' + L.ch), key = x && (x.key || rkey(x)), posted = key && (S.shorts || {})[key];
   if (posted) return { st: 'posted', line: posted.at ? istTime(posted.at) : 'Posted', link: posted.url };
-  if (yt === 'missing' && !add) return { st: 'setup', line: ig.st === 'posted' ? 'To upload once the channel exists (Prashant is creating it)' : 'Channel: Prashant is creating it', add: { id: 'setup-yt-' + L.ch, ask: 'Paste the new YouTube channel link' } };
-  if (yt === 'missing') return { st: 'setup', line: 'Added: ' + add + ' \u00b7 the studio connects it' };
+  if (yt === 'missing' || yt === 'connect') return { st: 'setup', quiet: yt === 'connect' ? 'Shorts: channel not connected yet' : add ? 'Shorts: channel added, the studio connects it' : 'Shorts: no channel yet' };
   if (!x || ig.st === 'none' || ig.st === 'finishing' || ig.st === 'setup') return { st: 'none', line: '\u2013' };
-  if (ig.st === 'posted') return { st: 'todo', line: yt === 'on' ? 'Uploading next' : yt === 'test' ? 'After one test upload' : '' };
-  if (ig.st === 'ready') return { st: 'ready', line: 'Goes up with Instagram' };
+  if (ig.st === 'posted') return { st: 'todo', line: yt === 'on' ? 'Uploading next' : 'After one test upload' };
+  if (ig.st === 'ready') return { st: 'ready', line: 'Goes up with Instagram' + (y.name ? ' \u00b7 ' + y.name : '') };
   return { st: 'wait', line: '' }; }
 function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[1])); w.setAttribute('data-st', c.st); var h = el('small', null, label); w.appendChild(h);
   w.appendChild(el('b', null, (ST[c.st] || [c.st])[0])); if (c.line) w.appendChild(el('span', null, c.line));
@@ -619,20 +630,21 @@ function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d
   if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' ? 'Being finished \u00b7 ' + ig.line : ig.line)); return r; }
   r.appendChild(p); r.appendChild(el('p', 'lane-t', itemTitle(x)));
   var cells = el('div', 'cells'); cells.appendChild(cellEl('Instagram', ig)); if (sc.st !== 'setup') cells.appendChild(cellEl('Shorts', sc)); else cells.classList.add('one'); r.appendChild(cells);
-  if (sc.st === 'setup') r.appendChild(el('p', 'lane-q', 'Shorts: no channel yet' + (ig.st === 'posted' ? ', uploads once it exists' : '')));
-  var act = x.st === 'review' ? 'Review' : x.st === 'ready' && L.ch === 'web' && d === today() ? 'Post' : null;
+  if (sc.st === 'setup') r.appendChild(el('p', 'lane-q', sc.quiet + (ig.st === 'posted' ? ', uploads once it is' + (/no channel/.test(sc.quiet) ? ' made' : ' connected') : '')));
+  var act = x.st === 'review' ? 'Review' : x.st === 'ready' && !studioUploads(x) && d === today() ? 'Post' : null;
   if (act) { var bt = el('button', 'btn go lane-go', act); bt.type = 'button'; bt.addEventListener('click', function(e){ e.stopPropagation(); act === 'Post' ? openPost(x) : openReview(x); }); r.appendChild(bt); }
   r.classList.add('tap'); r.addEventListener('click', function(){ if (x.st === 'posted') { var pp = allPosts().filter(function(q){ return q.name === x.name; })[0]; if (pp) { openPostDetail(pp); return; } } openReview(x); });
   return r; }
 // what is missing for posting, each once with one Add button: Instagram accounts, YouTube channels, then the Lab's open step
 function setupItems(){ var out = [], yt = (S.cfg && S.cfg.youtube) || {};
   lanes().forEach(function(L){ if (L.instagram) out.push({ id: 'setup-ig-' + L.ch, what: 'Instagram account for ' + L.name, ask: 'Paste the new Instagram account (@handle)' }); });
-  Object.keys(yt).forEach(function(k){ if (yt[k] !== 'missing') return; var L = lanes().filter(function(l){ return l.ch === k && l.kind === 'main'; })[0]; out.push({ id: 'setup-yt-' + k, what: 'YouTube channel for ' + (L ? L.name : chName(k)) + (k === 'web' ? ' (trials too)' : ''), ask: 'Paste the new YouTube channel link' }); });
+  Object.keys(yt).forEach(function(k){ var y = ytOf(k); if (y.st !== 'missing' && y.st !== 'connect') return; var L = lanes().filter(function(l){ return l.ch === k && l.kind === 'main'; })[0]; out.push({ id: 'setup-yt-' + k, what: 'YouTube channel for ' + (L ? L.name : chName(k)) + (k === 'web' ? ' (trials too)' : ''), ask: 'Paste the new YouTube channel link', link: y.link }); });
   return out; }
 function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen() : []; if (!items.length && !lab.length) return;
   var w = el('section', 'setup'); w.appendChild(el('h2', null, 'To set up')); w.appendChild(el('p', 'setup-sub', 'You\u2019re creating these. Paste each one here when it\u2019s ready.'));
   items.forEach(function(it){ var row = el('div', 'setup-row'), v = setupOf(it.id); row.setAttribute('data-id', it.id); row.appendChild(el('span', null, it.what));
-    if (v) row.appendChild(el('small', null, 'Added \u00b7 the studio connects it'));
+    if (it.link) { var cn = el('a', 'cell-add', 'Connect'); cn.href = it.link; row.appendChild(cn); }
+    else if (v) row.appendChild(el('small', null, 'Added \u00b7 the studio connects it'));
     else { var ab = el('button', 'cell-add', 'Add'); ab.type = 'button'; ab.addEventListener('click', function(){ var t = prompt(it.ask); if (t && t.trim()) labPost({ id: it.id, answer: t.trim() }, ab, 'Saved: the studio sets it up'); }); row.appendChild(ab); }
     w.appendChild(row); });
   if (lab.length) { var lr = el('div', 'setup-row'); lr.setAttribute('data-id', 'lab'); lr.appendChild(el('span', null, (lab[0].t && lab[0].t.title ? labFill(lab[0].t.title) : 'A step in the Lab') + (lab.length > 1 ? ' (+' + (lab.length - 1) + ' more)' : ''))); var lb = el('button', 'cell-add', 'Open'); lb.type = 'button'; lb.addEventListener('click', function(){ go('lab'); }); lr.appendChild(lb); w.appendChild(lr); }
@@ -916,7 +928,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   body.appendChild(player(name));
   var row = el('div', 'rv-cover'), im = new Image(); im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); var ct = el('div'); ct.appendChild(el('b', null, 'Cover')); ct.appendChild(el('small', null, 'Shown on the grid')); row.appendChild(ct); body.appendChild(row);
   var txt = postText(x); if (txt) { var cp = el('div', 'rv-cap'); cp.appendChild(el('b', null, 'Post text')); cp.appendChild(el('p', null, txt)); body.appendChild(cp); }
-  var who = x.ch === 'web' ? 'You post it from Today at that time; the Short goes up with it.' : 'The studio uploads it to Instagram and Shorts at that time.';
+  var who = !studioUploads(x) ? 'You post it from Today at that time; the Short goes up with it.' : 'The studio uploads it to Instagram and Shorts at that time.';
   if (appr) { var ok = el('div', 'rv-ok'); ok.appendChild(svg(I.check, '2.6')); ok.appendChild(el('span', null, 'Approved for ' + relDay(x.day).toLowerCase() + ' at ' + clock(r.time) + '. ' + who)); body.appendChild(ok); }
   if (x.st === 'rework') { var nb = el('div', 'rv-note'); nb.appendChild(el('b', null, x.studio ? 'The studio is reworking it' : 'You marked it not fit')); if (r && r.note) nb.appendChild(el('p', null, r.note)); nb.appendChild(el('small', null, 'The new version comes back here' + (r && r.day ? ' for ' + relDay(r.day).toLowerCase() : '') + ' for your review.')); body.appendChild(nb); }
   if (x.st === 'checking') body.appendChild(el('p', 'rv-warn', 'The studio is giving it a last look before it asks you.'));
@@ -937,7 +949,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
       reviewPost({ key: key, act: 'notfit', day: dsel.value, note: ta.value.trim() }, bk).then(function(){ toast('Sent back. The reworked reel comes back ' + relDay(dsel.value).toLowerCase() + '.'); closeSheet(); }); });
     two.appendChild(bk); two.appendChild(ap); foot.appendChild(two); }
   if (r && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
-  if (appr && x.ch === 'web') { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
+  if (appr && !studioUploads(x)) { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : 'waiting for your review')));
   openSheet(hd, body, foot); }
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
@@ -953,7 +965,7 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
   if (txt) { var cap = el('button', 'caption clamp', txt.replace(/\n\s*\n+/g, '\n')); cap.type = 'button'; cap.addEventListener('click', function(){ var op = cap.classList.toggle('clamp'); cap.textContent = op ? txt.replace(/\n\s*\n+/g, '\n') : txt; }); cs.appendChild(cap); } steps.appendChild(cs);
   if (x.kind === 'trial') { var win = ((S.trial && S.trial.share) || []).filter(function(w){ return w && (w.day === x.trialDay || (!w.day && w.reel === name)); })[0], ts = step(++k, win ? 'Won: share it to followers' : 'Instagram settings', win ? 'Reel \u203a Insights \u203a Share to followers' : null, null);
     if (!win) { var ig = el('div', 'ig-set'); ig.appendChild(el('span', 'on', 'Trial ON')); ig.appendChild(el('span', 'off', 'Auto-share OFF')); ts.appendChild(ig); } ts.classList.add('wide'); steps.appendChild(ts); }
-  if (CH[x.ch] && CH[x.ch].shorts && x.kind !== 'trial') { var sh = shortsText(name); if (sh) { var ys = step(++k, 'YouTube Shorts', 'Same video, this title and description', null); ys.classList.add('wide'); var bb = el('div', 'btns'); bb.appendChild(mkBtn('Title', 'copy', function(b){ copy(sh.title, b); })); bb.appendChild(mkBtn('Description', 'copy', function(b){ copy(sh.desc, b); })); ys.appendChild(bb); steps.appendChild(ys); } }
+  if (CH[x.ch] && (CH[x.ch].shorts || /^(on|test)$/.test(ytOf(x.ch).st))) { var sh = shortsText(name); if (sh) { var ys = step(++k, 'YouTube Shorts', 'Same video, this title and description', null); ys.classList.add('wide'); var bb = el('div', 'btns'); bb.appendChild(mkBtn('Title', 'copy', function(b){ copy(sh.title, b); })); bb.appendChild(mkBtn('Description', 'copy', function(b){ copy(sh.desc, b); })); ys.appendChild(bb); steps.appendChild(ys); } }
   function paint2(){ foot.textContent = ''; var done = x.kind === 'trial' ? x.st === 'posted' : !!S.ticks[name];
     if (!done) { var go2 = el('button', 'btn go big', 'I posted it'); go2.type = 'button'; go2.addEventListener('click', function(){ x.kind === 'trial' ? markTrial(go2) : markMain(true, go2); }); foot.appendChild(go2); return; }
     var nxt = queueOf(x).filter(function(y){ return y.st === 'ready' && y.name !== name && !(y.kind === 'main' && S.ticks[y.name]); })[0];
