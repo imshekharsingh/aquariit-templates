@@ -1,7 +1,8 @@
 {
   "note": "YouTube Shorts words per reel (client 23 Dec 2026 20:36 IST: every reel from 23 Dec goes to Instagram AND its channel's Shorts channel; web main + web trials share one). Owner: thread \"Upload every reel to Shorts\". A reel without an entry gets words made from its Instagram caption by scripts/yt-publish.mjs (first line = title + #Shorts, \"Follow\" becomes \"Subscribe\", one-word comment ask kept). key = the app's review key (reel name, or trial:YYYY-MM-DD for a trial). ok = why this upload is released when it has no approval in the app (catch-ups he asked for by name); without ok, only his approval in the app releases it. backlog = older web reels, one a day (scripts/yt-backlog.mjs, .github/workflows/yt-backlog.yml): reels in upload order, on = switch, from = first day (IST). Left out on purpose: reels that already go up as a repost or a new version of the same fix.",
   "backlog": {
-    "on": true,
+    "on": false,
+    "why": "off until Prashant says yes to the list of seven (coordinator, 24 Dec)",
     "from": "2026-12-25",
     "reels": [
       "showreel-19-numbers",
