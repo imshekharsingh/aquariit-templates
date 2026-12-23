@@ -1,0 +1,44 @@
+name: YouTube Short (Turns Out)
+
+# Turns Out YouTube Shorts (client, 23 Dec 2026). By hand only for now: mode=test uploads one old Turns Out reel UNLISTED and reads back whether Google
+# locks it to private; mode=post uploads a released Turns Out reel as a public Short (refused unless design/auto-post.json youtube.on). Turns Out only;
+# the YouTube key stays in the app (scripts/yt-publish.mjs asks it for a 1-hour access token and never prints it).
+run-name: "YouTube Short · ${{ inputs.mode }} ${{ inputs.reel }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test (one unlisted upload, checks the private lock) or post (public Short)"
+        required: true
+        default: test
+        type: string
+      reel:
+        description: "Turns Out reel (showreel-c3-...)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-publish
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload
+        env:
+          MODE: ${{ inputs.mode }}
+          REEL: ${{ inputs.reel }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/yt-publish.mjs
