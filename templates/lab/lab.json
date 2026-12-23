@@ -124,14 +124,6 @@
       ]
     },
     {
-      "id": "sheet-post-01",
-      "channel": "sheet",
-      "title": "Post: #N/A fix (Nº 01)",
-      "reel": "showreel-sheet-01-trim",
-      "when": "Today 20:30",
-      "after": "sheet-ig-profile"
-    },
-    {
       "id": "c3-name",
       "channel": "c3",
       "title": "@itturns.out: new name",
