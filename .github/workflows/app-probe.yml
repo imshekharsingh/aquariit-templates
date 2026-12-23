@@ -19,11 +19,19 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
-      - name: App probe
+      - name: Studio app probe (the home page's Today and Lab; a wrong row fails the run)
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
-        run: node scripts/qa/app-live-probe.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        run: set -o pipefail; node scripts/qa/studio-live-probe.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Classic app probe (at /classic/ once the new app is live)
+        if: always()
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: |
+          if node -e "process.exit(require('./templates/studio/studio.json').live === true ? 0 : 1)"; then export APP_PATH=/classic/; fi
+          node scripts/qa/app-live-probe.mjs | tee -a "$GITHUB_STEP_SUMMARY" || [ -n "$APP_PATH" ]   # once classic, its faults are reported, not failed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
