@@ -4823,3 +4823,4 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 ## 2026-12-23 ~12:00 IST · claude/project-thread-gl8jlv · New studio app is the home page (client: "Application looks far better now")
 - templates/studio/studio.json "live": true: the worker serves templates/studio/ at / for signed-in users; the classic app stays at /classic/ (Archive links there). Way back: "live": false (one deploy).
 - Notification links /#reel=<name> (and ?reel=) open that reel's Post sheet in the new app. App probe (18:45 IST) opens /classic/ after sign-in until the Studio app thread moves it to the new screens. Lab post steps (lab.json reel field) and 'after' are in.
+- 23 Dec 2026 ~12:00 IST (thread "Tech · 200 MP camera reel"): Nº 4 board renamed off "Pay or Skip" (client dropped the name; tag "Nº 4", stamps BUY/SKIP/DEPENDS, caption CTA "Buy or skip? Comment one word."). Still board only, animation waits for Nº 1.

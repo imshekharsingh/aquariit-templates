@@ -1,4 +1,4 @@
-# Storyboard v2: showreel-tech-200mp (Tech, PAY OR SKIP Nº 4, "Your 200 MP camera? 12.5 at night."; board 23 Dec 2026, no post date, hidden)
+# Storyboard v2: showreel-tech-200mp (Tech, series Nº 4, "Your 200 MP camera? 12.5 at night."; board 23 Dec 2026, no post date, hidden)
 
 STATE (v2.1 overrides the script, times and end below where they differ; see "v2.1" section): script + storyboard + fact check only. Animation HELD until Nº 1 (showreel-tech-fast-charge, "last 20%") passes review and the shared
 series pieces (tag, stamp, end card, closing line) are in the kit; this scene uses that kit piece, never a hand-drawn copy. Cap $20.
@@ -44,7 +44,7 @@ from 2.8 s, no second text swap). Frame 0: a phone camera bump, close, "200 MP" 
   2x2, gets its own crop). COUNTERS under each tile (K12 pu-line) = what you take home; they roll on their words. PIXEL CHIPS "2.24 µm" /
   "2.44 µm" = proof the two land near each other, drawn at true scale. CROP FRAMES = the one place the extra pixels earn money. CAMERA BUMP =
   the hook object; it becomes the lens we dive through. Warm specks = light (the cause: less light per tiny pixel). Source pills = trust.
-- Series pieces (kit, from Nº 1): tag "PAY OR SKIP · Nº 4" top-left all reel; stamp SKIP lands ~0.2 s, one thud, line "Pay if you zoom a lot";
+- Series pieces (kit, from Nº 1): tag "Nº 4" top-left all reel (no series name, 23 Dec); stamp SKIP (stamps BUY / SKIP / DEPENDS) lands ~0.2 s, one thud, line "Pay if you zoom a lot";
   end card at least 3.2 s on screen OR short text "Nº 6: AI phones" (asked of the series kit owner).
 - Live key-word captions (one line, band at 742 css): "12.5 at night" / "16 into 1" / "4 into 1" / "zoom: 12.5 vs 3" / "Skip the number".
 
@@ -108,7 +108,7 @@ Your 200 MP camera shoots 12.5 MP at night.
 In the dark it joins 16 pixels into one. Skip choosing a phone by megapixels; pay for it only if you zoom a lot.
 Samsung says a 200 MP camera can save 12.5 MP photos by default; 200 MP is a setting you pick.
 Send this to someone buying one.
-Pay or skip? Comment one word.
+Buy or skip? Comment one word.
 Sources: Samsung Semiconductor, Xiaomi specs, Apple Newsroom.
 
 ## v2 changes (answers to critic round 1)
@@ -121,7 +121,7 @@ max 2 off the whoosh. Nice-to-have (48 MP mid-range maker page) is a build-day V
 
 
 ## v2.1 (23 Dec, after critic round 2 24/30 BUILD; WINS over the script, times and end in v2 above)
-Numbering (series owner, Tech rethink thread, 23 Dec): this is PAY OR SKIP Nº 4. Tag "PAY OR SKIP · Nº 4"; end card "Nº 5: why your watch
+Numbering (series owner, Tech rethink thread, 23 Dec): this is Nº 4 (series name "Pay or Skip" dropped by the client 23 Dec; channel stays Tech in 20 Sec; kit SERIES block, payorskip.js fcabcd9: no `name` to POS.install, end card heading "NEXT"). Tag "Nº 4"; end card "Nº 5: why your watch
 flashes green" (series rule: end card <= 6 words), on screen >= 1.9 s. Series board review (rethink thread, 23 Dec): BUILD stands; if the voice
 check runs over 35 s, cut "next to it" (S3) and the final "zoom" (S4), never the breath.
 Script v2.1 (77 words, slowed voice ~2.4 w/s, not cut; voice.at planned 0.2 / 6.4 / 12.4 / 18.6 / 27.0 / 32.4; dur ~37 s, Tech cap 40):
