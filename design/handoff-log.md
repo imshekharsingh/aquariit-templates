@@ -4998,3 +4998,8 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 - Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
 - Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
 - 23 Dec ~22:25 IST (web trial thread): 98-photoflash: cloud draft 51378822809 passed every gate but its full-size frames showed the $89 price covering the headphones; products moved clear of their prices, LOCAL DRAFT PASS 7c4b7c26, new cloud draft + finish render from claude/trial-98-render.
+
+## 23 Dec 2026 ~22:35 IST · claude/shorts-c3-on · Turns Out Shorts are on; an approved reel goes to Shorts right after Instagram
+- Turns Out connected 22:16 IST. Unlisted test upload (OoEBB1_AvNE) kept "unlisted": Google does not lock our uploads to private. auto-post.json youtube.channels.c3.on true, studio.json youtube.c3 "on".
+- ig-publish.yml has a second job, `short` (auto runs only, after a successful Instagram post): yt-publish.mjs MODE=post CHAIN=1. A channel whose Shorts are off is a quiet skip and needs a catch-up later. Its failure never changes the Instagram result.
+- yt-publish: app reads that fail are retried and never read as "not approved" or "not uploaded"; a hand upload with a longer title counts as the same Short; [test] uploads do not; < and > become ‹ ›; the "Tomorrow:" line is dropped.
