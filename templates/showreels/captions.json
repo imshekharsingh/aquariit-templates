@@ -7421,7 +7421,7 @@
   "postOn": "2026-12-23",
   "postAt": "20:00",
   "rotationWaived": "studio 2026-12-22: Tech buyer's-question reels are worth-it showdowns by design (posting-plan 3); the device (laptop vs phone) rotates",
-    "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Is an AI laptop worth it? Only if you'll use what runs on the laptop itself. 💻\n\nChatbots like Copilot run in the cloud, so any Windows 11 laptop can use them. A Copilot+ PC adds an AI chip (an NPU of 40+ TOPS) for features that run on the device, like Live Captions translating audio from 40+ languages into English, and improved Windows search.\n\nChatting? Any laptop. Translated captions on the laptop? Copilot+.\n\nSource: Microsoft, \"Windows 11 specifications and requirements\".\n\nSend this to whoever's buying a laptop this week. Cloud or chip? One word 👇",
   "about": "Chatbots run in the cloud, so any Windows 11 laptop can use them; Copilot+ PCs (NPU 40+ TOPS) run features on the device such as Live Captions translation into English and improved Windows search.",
@@ -7466,7 +7466,8 @@
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
-  }
+  },
+  "heldNote": "New version coming by 6:30 PM"
  },
  "showreel-89-readjump": {
   "channel": "web",
@@ -7653,6 +7654,57 @@
    "hookType": "number",
    "look": "dark",
    "hero": "a power bank whose shell turns to glass and whose charge loses a third as heat",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
+ },
+ "showreel-tech-fast-charge": {
+  "channel": "tech",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is fast charging worth it? Only when you top up in a hurry. ⚡\n\nApple says the newest iPhones reach 50% in about 20 minutes on a 40 W charger; on 20 W it's about 30 minutes. That's the whole win: about 10 minutes to half.\n\nPast 80%, charging slows to a trickle on any charger, to protect the battery. And when the phone runs hot, it slows charging down on its own.\n\nWorth it if: you top up in short bursts before you head out.\nSkip it if: you charge overnight. Both chargers have you full long before morning.\n\nSources: Apple Support (Fast charge your iPhone) and Apple's battery page (Why lithium-ion), read 23 Dec 2026. The phone and charger in the video are our own drawings.\n\nSend this to whoever's buying a charger for Christmas. Which charger do you use? 👇",
+  "about": "Why a faster charger only helps the first half: Apple's numbers show 50% in about 20 min on 40 W vs about 30 on 20 W, then every charger slows to a trickle past 80%, and heat slows it more.",
+  "concept": "our own phone at 12 % on our own charger that flips from 20 W to 40 W in place; the phone's own charge chart draws both lines to 50 %, then both bend into a trickle past 80 %; heat slows it; overnight both are full long before morning; keep frame: verdict card + send line.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "12 %, leaving in 20 min.",
+    "Faster charger?"
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#fastcharging",
+   "#iphone",
+   "#batterylife",
+   "#techtips",
+   "#gadgets"
+  ],
+  "keywords": [
+   "is fast charging worth it",
+   "40w vs 20w charger iphone",
+   "does fast charging slow down after 80",
+   "is a faster charger worth buying",
+   "iphone 17 charging speed",
+   "does heat slow phone charging"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "charging",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict card recipe (design study 22 Dec)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone whose own charge chart shows the fast charger's win stop at 80 %",
    "firstSecondTension": "yes",
    "payoff": "fact"
   }

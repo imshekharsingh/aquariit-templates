@@ -4761,3 +4761,5 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - design/house-looks.json: web-nov-classic (trial_only, not default). design/trial-plan.json: ladder exp 9 (Nov package); exp 6 rewind moved later.
 - Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
 - Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.
+
+23 Dec 2026 ~09:25 IST: Tech topic switched (client dislikes power bank content; coordinator pick): new showreel-tech-fast-charge, "Is fast charging worth it?", the first longer Tech story (~36.5 s; client 23 Dec: longer Tech from today), posts TONIGHT Wed 23 20:00 IST. Facts Apple Support 102574 + Apple "Why lithium-ion"; voice sample 51239511839 clean. showreel-tech-ai-laptop hidden with heldNote "New version coming by 6:30 PM" (fallback: unhide + clear the note if fast-charge isn't final by 18:30 IST). preflight LENGTH cap: Tech configs may carry max_len up to 40 (core 3 note). Power bank cut a33b6d7c stays unposted.

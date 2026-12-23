@@ -27,8 +27,8 @@ rate explained the difference. The client, 18 Dec 09:38 IST: references are "stu
    the hook; chips, readouts, pills and second objects arrive after the turn (>= 3 s). The hook then stays as ONE FIXED TITLE at the top that
    names the fault or the rule, from 1.5 s to the end (Ref 47, 48, 49; our skip <= 43 % reels all opened on one object).
 3. ONE TOLD STORY. You in the moment, why it is annoying, (a breath) the turn, the fix landing, one line worth sending to a friend. A calm grown-up
-   voice at about 2.3 words a second; SLOW the voice (voice.speeds 0.85-1.0) rather than cut words. About 18-25 s; the last word lands
-   1.2-1.5 s before the end.
+   voice at about 2.3 words a second; SLOW the voice (voice.speeds 0.85-1.0) rather than cut words. About 18-25 s (Tech buyer's questions: up to
+   40 s for a full buying story, client 23 Dec 2026; judged on skip in 3 s and watch time); the last word lands 1.2-1.5 s before the end.
 4. ONE HERO, ONE WORLD. One hero object, designed as a premium object (material, light, contact shadow), in one world. Side pieces (4 at most
    at once) each have a job in THIS story; none are there for decoration.
    IN-PLACE FIX (Monday audit 21 Dec; Ref 49, design/posting-plan.md 7): the default grammar is ONE finished hero shown in its wrong state
