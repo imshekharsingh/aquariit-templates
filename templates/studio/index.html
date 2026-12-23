@@ -494,10 +494,10 @@ function load(){
 }
 
 // ---------- the reel model ----------
-function prof(k){ var c = CH[k] || {}; return S.prof[c.profile || k] || (c.username ? { name: c.name, username: c.username } : null); }
+function prof(k){ var c = CH[k] || {}; return S.prof[c.profile || k] || (c.username ? { name: c.name, username: c.username, logo: c.logo } : null); }
 function capOf(name){ return (S.caps && S.caps[name]) || {}; }
 function chOf(name){ var m = capOf(name); if (m.channel) return m.channel; var p = CHLIST.filter(function(c){ return c.prefix && String(name).indexOf(c.prefix) === 0; })[0]; return p ? p.key : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web'; }
-function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
+function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.title) return m.title; if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
 function coverUrl(name){ var r = S.reels[name]; return (r && r.cover) || (name ? '/reels/' + name + '-cover.jpg' : null); }
 function videoUrl(name){ var r = S.reels[name]; return r && (r.video || r.play) || null; }
 // every Instagram post of a channel matched to our reel (the collector's template_id first, else the post closest to the "I posted it" tap, within 2 days)

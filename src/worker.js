@@ -1005,7 +1005,7 @@ async function sparePush(env) {   // the cron runs daily at 15:30 UTC (21:00 IST
 // The crons fire 10 minutes before each slot ("20 7 * * *" UTC = 12:50 IST, the one slot for every channel from 8 Nov 2026) and sends "Post now: <title>" for each
 // reel due then and not marked uploaded; the tap opens /#reel=<name> (the app scrolls to it, opens and highlights it). Each send is logged in D1.
 // The same slot rule lives in templates/index.html and scripts/check.mjs (which also checks every postAt has a cron).
-const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out' };
+const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories' };
 export function postSlot(name, m) {
   if (m && /^\d{2}:\d{2}$/.test(m.postAt || '')) return m.postAt;
   const ch = m && CH_NAME[m.channel] ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web';
@@ -1019,7 +1019,7 @@ async function reelTitle(env, name, m) {
   if (!t && m.concept) t = String(m.concept).split(' · ').pop();
   return t || name.replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' ');
 }
-const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out' };
+const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing' };
 // every push is one short line: channel and reel, then the state, "Web · Anchor flip: draft #5 waiting" (client, 18 Dec 2026: "Draft 5 is waiting"
 // did not say which reel; no caption, no instructions, less clutter)
 export const reelShort = (name) => { const t = String(name || '').replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; };

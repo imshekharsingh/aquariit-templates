@@ -25,6 +25,16 @@
       "colour": "#6b93ff",
       "perDay": 1,
       "home": "lab"
+    },
+    {
+      "key": "story",
+      "name": "One Last Thing",
+      "colour": "#b79bff",
+      "perDay": 1,
+      "shorts": true,
+      "cadence": [],
+      "username": "@onelastthing.stories",
+      "logo": "/channels/onelastthing-logo.png"
     }
   ],
   "growth": {
@@ -78,8 +88,7 @@
       "id": "story",
       "ch": "story",
       "kind": "main",
-      "name": "Storytelling",
-      "instagram": "Account: Prashant is creating it",
+      "name": "One Last Thing",
       "empty": "No reel planned"
     }
   ],
@@ -90,7 +99,7 @@
     "story": "on"
   },
   "stories": {
-    "line": "Waiting for the Instagram account.",
+    "line": "No dates yet.",
     "items": [
       {
         "reel": "showreel-story-1-dad-texts",
@@ -103,6 +112,12 @@
         "title": "The dog at the bus stop",
         "video": "/reels/study/showreel-story-2-bus-stop-preview.mp4",
         "cover": "/lab/story-2-cover.jpg"
+      },
+      {
+        "reel": "showreel-story-3-tree",
+        "title": "The tree by the gate",
+        "video": "/reels/study/showreel-story-3-tree-preview.mp4",
+        "cover": "/lab/story-3-cover.jpg"
       }
     ]
   }
