@@ -50,6 +50,10 @@ Frames are dealt out in turn (part 3 of 16 takes frames 3, 19, 35 ...), so slow 
 - The repository is public, so signed-in GitHub users can open the logs and the one-day frame artifacts. Don't put anything secret in a scene.
 - Measured 23 Dec (pen, 1080x1920, 8 samples, 140 frames, 16 parts): 24-28 s a frame on the newer machines, 43-49 s on the older ones; each part 5-8.5 min including the install. So a 27 s reel (650 frames) is about 35-40 min on 16 parts and 70-75 min on 8. Use 8 when web renders or drafts are due.
 
+## Sound and captions
+Actions -> Blender finish (.github/workflows/blender-finish.yml) takes the silent master from the private bucket, adds captions (<scene>.captions.json) and sound (finish.py) and stores the video and cover the app plays as showreel-<name>. finish.py runs the same way on a session machine.
+A session has no private way to hand a file to a GitHub job, so the sound file has to be committed: do it only after the client has approved the reel (he can watch the session's own file before that).
+
 ## Objects and rooms to reuse
 Saved scenes: /mnt/project-files/animation-examples/library/{pen,web,tech}.blend (or make one: `v/bin/python web.py save web.blend`). In a new scene:
     from lib import *
