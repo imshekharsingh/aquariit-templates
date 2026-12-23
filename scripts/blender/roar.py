@@ -39,6 +39,7 @@ def use(cab):
     for o in CAB: o.hide_render=not cab
     for v in MOUTH.values():
         for o in v: o.hide_render=True
+    for o in LIDS.values(): o.hide_render=True
     if cab: w.inputs[0].default_value=(.10,.14,.26,1); w.inputs[1].default_value=.55
     else: w.inputs[0].default_value=(.12,.18,.34,1); w.inputs[1].default_value=.6
 def strings(**k):
@@ -51,14 +52,24 @@ def crystr(t,a0=0.,a1=1.,amp=.36,laugh=False):
     if laugh: f=lambda s_,l:Zv*(.16*clampw(s_,.08,.2)*np.sin(l*4.4-t*5))[:,None]
     else: f=lambda s_,l:Zv*(amp*clampw(s_,.10,.22)*zig(l,t*1.6))[:,None]
     p,u=even(KP,f,.062,a0,a1); return p,.062
+LIDS={}
+def lidset(q,lids):
+    "an eyelid that hugs the eyeball at every angle: the shape is cut fresh for each angle and kept"
+    P[f'lid{q}'].hide_render=True; c=round(min(1.,lids)*24)/24
+    for k,o in LIDS.items():
+        if k[0]==q: o.hide_render=True
+    a=math.radians(-62+c*70); pu=P[f'pup{q}']; pu.children[0].location.z=.030 if lids<.12 else min(.030,-.125*math.tan(a)-.040-pu.location.z)      # the glint stays under the lid
+    if lids<.12: return
+    if (q,c) not in LIDS:
+        LIDS[q,c]=sculpt('lidx',inter(.012,ell((0,0,0),(.108,.160,.190)),plane((-math.sin(a),0,-math.cos(a)),0)),(-.25,)*3,(.25,)*3,.009,M['skin'],P[f'eye{q}'])
+    LIDS[q,c].hide_render=False
 def cabpose(baby_up=1.,mouth=1.,laugh=False,shake=0.,look=(0,0),lids=.5,brow=0.,pm='flat',silly=False,lean=0.,bt=0.,tears=True,fan=0.,tilt=0.,pturn=-.12,bturn=.18):
     gone=baby_up<.02; BR.location=(2.72,0,.74-3.0*(1-baby_up)); B['hands'].location=(.89,0,-.955)
     B['head'].location=(.0,0,.03*math.sin(bt*9)); B['head'].rotation_euler=(.03*math.sin(bt*7),-.10*mouth*(0 if laugh else 1)+.03*math.sin(bt*11),.03*math.sin(bt*5)+bturn); babymouth(mouth,laugh)
     for q in(-1,1):
         B[f'tear{q}'].hide_render=not tears; B[f'open{q}'].hide_render=True; B[f'shut{q}'].hide_render=False
         e=P[f'eye{q}']; pu=P[f'pup{q}']; cross=.055 if silly else 0.; yy,zz=look[0]*.036-q*cross,look[1]*.06; pu.location=(.085*math.sqrt(1-(yy/.135)**2-(zz/.165)**2)-.028,yy,zz)     # always on the front of the eye
-        P[f'lid{q}'].rotation_euler=(0,math.radians(-62+lids*70),0)
-        P[f'lid{q}'].hide_render=lids<.12
+        lidset(q,lids)
         P[f'brow{q}'].location=(.075*0+P['b0'][q][0],P['b0'][q][1],P['b0'][q][2]+brow*.10)
     for o in BABY:
         if gone or not o.name.startswith(('tear','open')): o.hide_render=gone
