@@ -3642,8 +3642,8 @@ if (typeof PL !== 'undefined') PL.install();
     return s; }
   // the zoom inside the menu: content scale z and the top-left of what shows (svg units)
   function zoomAt(t){ if (t < A.zoom) { var st = Math.max(0, stretch(t)), zr = 1 + 2.8 * st + Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + .8 * strain(t) + micro(t); return { z: zr, x0: 205 * (1 - 1 / zr) + 120 * st, y0: 120 * (1 - 1 / zr) + 40 * st }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
-    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = .6 * io(P(t, A.ul + .3, A.ul + 2.4)) + .4 * P(t, A.ul + 1.2, DUR), z = mix(1, 2.4, kz) - .5 * ko + (.12 + .08 * P(t, A.ul, A.ul + 1)) * P(t, A.zoom + .8, A.zoom + 1.3) * (.5 - .5 * Math.cos(2 * Math.PI * (t - A.zoom - .8) / 1.3));   // the fingers rest on it: small slow zoom swells while it reads on
-    var x0 = mix(0, 196, kz) + mix(0, 34, kp) - 32 * ko - 18 * io(P(t, A.ul + 1.0, DUR)), y0 = mix(0, 50, kz) + mix(0, 4, kp) - 22 * ko - 14 * P(t, A.ul + 1.0, DUR);   /* 23 Dec: drifts back up a touch so the underlined 340 row stays whole in the keep frame */   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
+    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = .6 * io(P(t, A.ul + .3, A.ul + 2.4)) + .4 * P(t, A.ul + 1.2, DUR), z = mix(1, 2.0, kz) - .25 * ko + (.12 + .08 * P(t, A.ul, A.ul + 1)) * P(t, A.zoom + .8, A.zoom + 1.3) * (.5 - .5 * Math.cos(2 * Math.PI * (t - A.zoom - .8) / 1.3));   // the fingers rest on it: small slow zoom swells while it reads on
+    var x0 = mix(0, 196, kz) + mix(0, 0, kp) - 4 * ko - 4 * io(P(t, A.ul + 1.0, DUR)), y0 = mix(0, 50, kz) + mix(0, 4, kp) - 22 * ko - 14 * P(t, A.ul + 1.0, DUR);   /* 23 Dec: drifts back up a touch so the underlined 340 row stays whole in the keep frame */   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
     return { z: z, x0: x0, y0: y0 }; }
   function local(t, x, y, fs, zm){ return { x: MCX + ((x - zm.x0) * zm.z - MW / 2) * fs, y: MCY + ((y - zm.y0) * zm.z - MH / 2) * fs }; }
   // the fingers: spread d along the pinch axis round the menu centre
@@ -3677,6 +3677,8 @@ if (typeof PL !== 'undefined') PL.install();
     $('card').style.transform = 'translate(' + (dx + shake).toFixed(2) + 'px,' + dy.toFixed(2) + 'px)';
     // the menu: the frame scales as one object; the print zooms inside it
     $('menu').style.transform = 'scale(' + fs.toFixed(4) + ')';
+    { var fz = Math.max(0, Math.min(1, (zm.z - 1.15) / .5)), mm = fz > .01 ? 'linear-gradient(90deg, transparent 0, transparent ' + (12 * fz).toFixed(1) + 'px, #000 ' + (72 * fz).toFixed(1) + 'px), linear-gradient(0deg, transparent 0, #000 ' + (36 * fz).toFixed(1) + 'px)' : 'none';   // 23 Dec: once zoomed, the cut edges of the page soften away (no half words at the card edge)
+      $('menu').style.webkitMaskImage = mm; $('menu').style.maskImage = mm; $('menu').style.webkitMaskComposite = 'source-in'; $('menu').style.maskComposite = 'intersect'; }
     $('mz').style.transform = 'translate(' + (-zm.x0 * zm.z).toFixed(2) + 'px,' + (-zm.y0 * zm.z).toFixed(2) + 'px) scale(' + (zm.z / 2.4).toFixed(4) + ')';
     var cl0 = clampK(t); $('menu').style.boxShadow = cl0 > .01 ? '0 0 0 ' + (2 * cl0).toFixed(1) + 'px rgba(' + VERR + ',' + (.55 * cl0).toFixed(3) + ')' : 'none';
     // the deck: the viewport tag rises in under the card as the voice names the page
@@ -3686,17 +3688,17 @@ if (typeof PL !== 'undefined') PL.install();
     [['k1', 's1', 'f1', A.tk1, A.del, 0], ['k2', 's2', 'f2', A.tk2, A.del2, 1]].forEach(function(r){ var lt = pop(t, r[3] - .05, .7), em = $(r[0]).querySelector('em');
       em.style.textShadow = lt > .01 ? '0 0 ' + (12 * lt).toFixed(1) + 'px rgba(' + VERR + ',' + (.85 * lt).toFixed(3) + ')' : '';
       $(r[1]).style.width = (230 * out(P(t, r[4], r[4] + .2))).toFixed(1) + 'px';
-      var lk = P(t, r[4] + .2, r[4] + .28); $(r[0]).style.opacity = (1 - lk).toFixed(3);
-      var fk = P(t, r[4] + .3, r[4] + .7), fe = $(r[2]); if (fk > 0 && fk < 1) { var sx = CX + 40, sy = (r[5] ? lk2 : lk1) - 15, tx = r[5] ? MCX + 200 * .92 - 60 : MX - 10, ty = r[5] ? MCYk + 120 * .92 - 20 : MCYk - 120 * .92 - 18;
+      var lk = io(P(t, r[4] + .2, r[4] + .5)); $(r[0]).style.opacity = (1 - lk).toFixed(3); $(r[0]).style.transformOrigin = '0 50%'; $(r[0]).style.transform = 'scale(' + (1 - .5 * lk).toFixed(3) + ',' + (1 - .8 * lk).toFixed(3) + ')';   // 23 Dec: the struck line folds away inside the deck
+      var fk = -1, fe = $(r[2]); if (fk > 0 && fk < 1) {   /* 23 Dec: no flight (it left the frame at 15.2 s) */ var sx = CX + 40, sy = (r[5] ? lk2 : lk1) - 15, tx = r[5] ? MCX + 200 * .92 - 60 : MX - 10, ty = r[5] ? MCYk + 120 * .92 - 20 : MCYk - 120 * .92 - 18;
         var e = io(fk), x = mix(sx, tx, e) + (r[5] ? 40 : -30) * Math.sin(Math.PI * e), y = mix(sy, ty, e) - 90 * Math.sin(Math.PI * e);
         fe.style.visibility = 'visible'; fe.style.opacity = (1 - P(t, r[4] + .6, r[4] + .7)).toFixed(3); fe.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 - .4 * e).toFixed(3) + ')'; }
       else fe.style.visibility = 'hidden'; });
     var k3 = P(t, A.free + .7, A.free + 1.05); $('k3').style.visibility = k3 > 0 ? 'visible' : 'hidden'; $('k3').style.clipPath = 'inset(0 ' + (100 - 100 * k3).toFixed(1) + '% 0 0)';
     // the clamp: 4 brackets bite onto the menu's corners on "block zooming", tighten on each setting, spring off when each setting hits them
     var hw = MW / 2 * fs + 8, hh = MH / 2 * fs + 8;
-    for (var i = 0; i < 4; i++){ var b = $('b' + i), bi = P(t, A.clamp + .06 * i, A.clamp + .06 * i + .16), off = i < 2 ? A.del + .5 : A.del2 + .5;
+    for (var i = 0; i < 4; i++){ var b = $('b' + i), bi = P(t, A.clamp + .06 * i, A.clamp + .06 * i + .16), off = i < 2 ? A.del + .2 : A.del2 + .2;   // 23 Dec: they let go in place as each setting is deleted (a fly-off left them outside the card)
       if (bi <= 0 || t > off + .7) { b.style.opacity = 0; continue; }
-      var sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1, inn = 30 * (1 - out(bi)), fo = P(t, off, off + .7), gx = sx * 60 * fo, gy = sy * 20 * fo + 260 * fo * fo;
+      var sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1, inn = 30 * (1 - out(bi)), fo = io(P(t, off, off + .35)), gx = sx * 10 * fo, gy = sy * 6 * fo;
       var tight = 4 * (pop(t, (i < 2 ? A.tk1 : A.tk2) + .2, .35));
       b.setAttribute('d', bracketPath(MCX + gx, MCYk + gy, hw + inn - tight, hh + inn - tight, i, 26));
       b.style.opacity = (Math.min(1, bi * 3) * (1 - fo)).toFixed(3); b.style.filter = 'drop-shadow(0 0 ' + (5 + 6 * pop(t, A.clamp + .06 * i, .4)).toFixed(1) + 'px rgba(' + VERR + ',.6))'; }
@@ -3725,8 +3727,8 @@ if (typeof PL !== 'undefined') PL.install();
     var sp = out(P(t, A.send + .4, A.send + .75)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
     var m1 = P(t, A.m1, A.m1 + .35), m2 = P(t, A.m2, A.m2 + .35), l1 = { x: 36 + dx, y: CY - 30 + dy }, e1 = { x: (p0.x + p1.x) / 2 + dx, y: p0.y - 16 + dy };
     $('ml1').style.left = l1.x + 'px'; $('ml1').style.top = (l1.y - 9) + 'px'; $('ml1').style.opacity = out(P(t, A.m1 + .15, A.m1 + .4)).toFixed(3); $('ml1').style.visibility = m1 > 0 ? 'visible' : 'hidden';
-    $('mk1').setAttribute('d', 'M' + (l1.x + 252) + ' ' + (l1.y) + ' Q ' + (e1.x - 20) + ' ' + (l1.y) + ' ' + e1.x + ' ' + e1.y); $('mk1').style.clipPath = 'inset(0 0 ' + (100 - 100 * out(m1)).toFixed(1) + '% 0)'; $('mk1').style.opacity = m1 > 0 ? .85 : 0;
-    $('mk1d').setAttribute('cx', e1.x); $('mk1d').setAttribute('cy', e1.y); $('mk1d').style.opacity = m1 >= 1 ? 1 : 0;
+    $('mk1').setAttribute('d', 'M' + (l1.x + 254) + ' ' + (l1.y + 6) + ' C ' + (l1.x + 262) + ' ' + (l1.y + 120) + ' ' + (e1.x - 70) + ' ' + (e1.y - 6) + ' ' + e1.x + ' ' + e1.y); $('mk1').style.clipPath = 'inset(0 0 ' + (100 - 100 * out(m1)).toFixed(1) + '% 0)'; $('mk1').style.opacity = 0;   /* 23 Dec: no arrow for this mark (any route crossed the card label or the time line); the label + mint underline say it */
+    $('mk1d').setAttribute('cx', e1.x); $('mk1d').setAttribute('cy', e1.y); $('mk1d').style.opacity = 0;
     var l2 = { x: 312 + dx, y: CY + 342 + 18 + dy }, e2 = { x: CX + 28 + 266 + dx, y: CY + 342 + 62 + 15 + dy };
     $('ml2').style.left = l2.x + 'px'; $('ml2').style.top = (l2.y - 9) + 'px'; $('ml2').style.opacity = out(P(t, A.m2 + .15, A.m2 + .4)).toFixed(3); $('ml2').style.visibility = m2 > 0 ? 'visible' : 'hidden';
     $('mk2').setAttribute('d', 'M' + (l2.x + 70) + ' ' + (l2.y + 12) + ' Q ' + (l2.x + 70) + ' ' + e2.y + ' ' + (e2.x + 8) + ' ' + e2.y); $('mk2').style.clipPath = 'inset(0 ' + (100 - 100 * out(m2)).toFixed(1) + '% 0 0)'; $('mk2').style.opacity = m2 > 0 ? .85 : 0;

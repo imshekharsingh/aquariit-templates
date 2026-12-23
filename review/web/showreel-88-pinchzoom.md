@@ -8,7 +8,7 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - New scene (storyboard-first rule 2), kit shell from the 86 rework head: scripts/explainer/88-pinchzoom.html. Board v1 14/20 -> v2 18/20.
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
-STEP: REWORK 23 Dec to the November look (client 09:00 IST: back to the winners' fonts, colours, simple opening, pacing; design/nov-look.md): LOCAL DRAFT PASS f4a6e259 (HERO ACTS 85 %, FLOW 86 %); critic + BAR pending.
+STEP: REWORK 23 Dec to the November look (client 09:00 IST, design/nov-look.md): craft-thread round 1 (3 finish faults at the fix and keep frame) fixed: brackets let go in place, struck settings fold inside the deck (no flight off frame), zoomed page edges fade (no half words), no arrow across the time line. LOCAL DRAFT PASS 322b16e3.
 CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1) = FALLBACK; hidden again 23 Dec 09:05 IST for the rework to the winners look (Prashant 23 Dec 09:00 IST); unhide v1 if the rework has not passed review + final render by 18:30 IST
 NEXT: critic + BAR (acts Y, vs web-19-numbers + web-82-signpad) -> cloud Draft -> finish render -> unhide by 18:30 IST; else unhide v1. Posted-check ~20:35 IST.
 
@@ -43,9 +43,9 @@ SCRIPT: TIMED 23 Dec 53 words, 20.62 s, 2.57 w/s (voice pack 3c11b86b359d, Nov-l
 13. After the render: PENDING (rework render not run yet; v1 render 51048515355 stays the fallback)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one world, the question leaves and the card rises in place
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the menu acts on every voice line (HERO ACTS)
-16. Continuity: PASS: AUTO FLOW: continuity 86% (median step 0.8, 0 declared transitions); one card from 0 to the end
+16. Continuity: PASS: AUTO FLOW: continuity 81% (median step 0.7, 0 declared transitions); one card from 0 to the end
 17. Strobes: PASS: AUTO FLOW: strobes 0
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 49 of 53 animated elements have a cue (92%): ok (no cue: #uses.a, span)
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 50 of 54 animated elements have a cue (93%): ok (no cue: #uses.a, span)
 
 ## LOCKED
 - house look web-nov-classic (client 23 Dec 09:00 IST, design/nov-look.md): flat #111214, Bricolage + JetBrains Mono, red only on the fault, mint only for the fix.
@@ -56,11 +56,11 @@ SCRIPT: TIMED 23 Dec 53 words, 20.62 s, 2.57 w/s (voice pack 3c11b86b359d, Nov-l
 STILLS CHECK: APPROVED (builder, 23 Dec rework): stills of the real-voice local draft f4a6e259 opened at full size 0-21.6 s: hook in Bricolage 72 px over the small menu card at frame 0, card rises at ~2.6 s, live PINCH ZOOM readout top right, clamp + red settings, deck tag strikes, zoom to the prices, keep frame with the underlined 340, three use pills and the send line; fixed after this look: hud inside the safe zone, the meta pill no longer crosses the card label, the keep frame drifts up so the 340 row stays whole
 PREMIUM: animation 8/10 (the menu acts on every line: refusals, clamp + strain, yanks, spring free, zoom + pan, slow pinch-out; live zoom readout), cleanliness 8/10 (UI CLEAN PASS, flat ground, one accent), premium 7/10 (November look rebuilt from the winners; lower third empty by design; critic pending)
 WAIVED: TEXT-SIZE SPREAD RENDER-SIZE-SPREAD DEMO OQA-SPREAD OQA-DEMO (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-LOCAL DRAFT: PASS f4a6e259 voice 3c11b86b359d (showreel-88-pinchzoom; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:13Z, 131 s)
-UI CLEAN: PASS (showreel-88-pinchzoom; 2026-12-23T04:12Z)
-SCRIPT CLEAR: PASS (showreel-88-pinchzoom; 2026-12-23T04:12Z)
-HERO IDLE: PASS (showreel-88-pinchzoom; 2026-12-23T04:12Z)
-HERO ACTS: PASS (showreel-88-pinchzoom; 2026-12-23T04:12Z)
+LOCAL DRAFT: PASS 322b16e3 voice 3c11b86b359d (showreel-88-pinchzoom; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:31Z, 130 s)
+UI CLEAN: PASS (showreel-88-pinchzoom; 2026-12-23T04:29Z)
+SCRIPT CLEAR: PASS (showreel-88-pinchzoom; 2026-12-23T04:29Z)
+HERO IDLE: PASS (showreel-88-pinchzoom; 2026-12-23T04:29Z)
+HERO ACTS: PASS (showreel-88-pinchzoom; 2026-12-23T04:29Z)
 
 ## CRITIC ROUND D1 (22 Dec, local draft 37256807)
 Independent critic session (built no part of this reel). Hand-off read: LOCAL DRAFT: PASS 37256807 (no separate GATE line; the local draft line stands in for it).
@@ -93,14 +93,14 @@ OLD v1 (superseded by the 23 Dec rework) CRITIC: READY (craft thread, 2026-12-22
 BUILDER NOTE after BAR (22 Dec ~17:00 IST): cloud Draft 51041358627 failed only DEAD 18.9-20.5 s (keep frame settled); the keep frame now keeps easing out to the last frame (LOCAL DRAFT PASS 4da3a149, visual change 85 % of steps); nothing else changed since the BAR look. BAR + CRITIC lines copied from claude/bar-review-88-pinchzoom (a903912), whose merge failed.
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 120 px at 1080 wide, 3.3x the median word (34 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.02
-- LAB ticks: 0.18 high-band ticks a second against 2.53 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -2 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 100 px at 1080 wide, 2.8x the median word (41 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.02
+- LAB ticks: 0.18 high-band ticks a second against 2.26 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -41 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -14.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 15 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -2 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 11 %))
+- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -41 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
