@@ -2,7 +2,7 @@
   "name": "showreel-tech-power-bank",
   "seek": "scripts/explainer/tech-power-bank.html",
   "style": "Tech buyer's-question verdict reel (posting-plan 3, 7): Is a 20,000 mAh power bank worth it? Our own power bank charges our own phone, which expects five full charges; the shell turns to glass in place and the box number moves onto the cells (counted at the cells, Anker Support); a third of the charge peels off as heat on the way (meter 100% -> about 65%, Anker blog 55-70%); three slots fill, slots 4 and 5 go quiet; keep frame: verdict card (Worth it if away from a plug all day / Skip it if one top-up a day) + send line. One camera that pushes and pulls, one hero (the bank); house look tech-graphite-cobalt.",
-  "dur": 22.4,
+  "dur": 22.8,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,26 +11,26 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Twenty thousand on the box. Five phone charges, right? That number is counted at the cells inside. About a third turns to heat on the way to your phone. So expect about three charges, not five. Worth it if you're away from a plug all day. Send this to whoever just got one for Christmas.",
+    "text": "Twenty thousand on the box. Five phone charges, right? It's counted at the cells inside. About a third turns to heat, on the way to your phone. So expect about three charges, not five. Worth it, if you're away from a plug, all day. Send this to whoever just got one for Christmas.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
     "at": [
       0.2,
-      2.3,
-      4.4,
-      7.3,
-      10.8,
-      13.9,
-      17.3
+      2.7,
+      4.9,
+      7.6,
+      11.4,
+      14.9,
+      18.4
     ],
     "speeds": [
       null,
       null,
       null,
-      null,
       0.85,
-      null,
+      0.85,
+      0.85,
       0.85
     ]
   },
@@ -56,8 +56,8 @@
         "say": "heat"
       },
       "after": [
-        17.0,
-        17.6
+        18.0,
+        18.4
       ],
       "span": 1.5
     },
@@ -112,7 +112,7 @@
       ],
       [
         13.6,
-        22.4,
+        22.8,
         "declared: the verdict card lands, row checks pop, source pill and send line"
       ]
     ]

@@ -1,0 +1,55 @@
+{
+ "name": "showreel-c3-why-manhole",
+ "seek": "scripts/channel3/why-manhole.html",
+ "dur": 31.2,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "text": "Why are manhole covers round? A square lid would fit a square hole just as well. But stand it on its edge across the hole, turn it a little, and it drops straight through. Corner to corner, the hole is wider than the lid. Turns out, a circle is the same width whichever way you turn it. So a round lid can never fall in. And it fits back on, any way round. Send this to the friend who always asks why.",
+  "at": [
+   0.25,
+   2.85,
+   6.4,
+   12.05,
+   15.8,
+   20.9,
+   23.8,
+   26.9
+  ],
+  "voice": "af_heart",
+  "speed": 0.85
+ },
+ "sources": [
+  {
+   "title": "Untapped New York: Why are manhole covers round? An official answer (NYC Department of Environmental Protection)",
+   "url": "https://untappedcities.com/2021/02/22/why-are-manhole-covers-round-an-official-answer/"
+  },
+  {
+   "title": "Live Science: Why are manhole covers round?",
+   "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+  }
+ ],
+ "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole.",
+ "keywords": [
+  "why are manhole covers round",
+  "manhole cover",
+  "round manhole cover",
+  "why manhole covers are round",
+  "square manhole cover",
+  "why is it like that",
+  "everyday design"
+ ],
+ "hashtags": [
+  "#turnsout",
+  "#whyisitlikethat",
+  "#engineering",
+  "#didyouknow",
+  "#everydaydesign"
+ ],
+ "qa": {
+  "palette": {
+   "look": "c3-mist-vermilion"
+  }
+ }
+}

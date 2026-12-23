@@ -1347,7 +1347,7 @@
   "about": "Result first: a heart already popped to 129 likes under the hook, then three small app motions, one calm beat of ~5.9 s each: the tap at real speed, the same tap in slow motion with its live easing curve and a speed chip, a settle hold, and its one CSS line typed (linear(), cubic-bezier overshoot, stroke-dashoffset); a recap grid of all three that plays once and holds. Reworked 8 Nov after the owner said the 4-detail 20 s cut felt rushed.",
   "note": "13:00 IST, experiment details-format (the slow-mo details compilation in look C)",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.46,
    "shotChanges": null,
    "hookType": "question",
@@ -1385,7 +1385,7 @@
   "about": "Result first: the tab line already on \"Live\" under the hook, then three menu motions, one calm beat of ~5.8 s each (real speed, slow motion with its live curve, a settle hold), its CSS typed; a recap grid that plays once and holds. Every element has a size-matched sound (the kit's element sound, 8 Nov).",
   "note": "13:00 IST, experiment details-format (try 2) with element sound",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.54,
    "shotChanges": null,
    "hookType": "question",
@@ -1647,6 +1647,11 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "mp4"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Proven winner (3,870 views); fine to go to review",
+   "by": "coordinator 23 Dec 20:38 IST"
   }
  },
  "showreel-tech-scam-calls": {
@@ -7282,10 +7287,10 @@
   "cover": {
    "accent": 1,
    "lines": [
-    "You pinched.",
-    "It won't zoom."
+    "Why won't the menu",
+    "zoom when you pinch?"
    ],
-   "t": 0.45
+   "t": 2.6
   },
   "hashtags": [
    "#html",
@@ -7306,8 +7311,8 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a restaurant menu page that stretches and snaps back under a pinch, is clamped by its viewport tag, then zooms down to the prices once the two settings are deleted",
-   "hookType": "contrast",
-   "lengthS": 21.0,
+   "hookType": "question",
+   "lengthS": 22.0,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -7367,7 +7372,7 @@
   "engine": "design",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "about": "Your side mirror makes a close car look far away: the passenger-side mirror is curved (convex), it shrinks everything to fit more road, and smaller looks farther, which is why it says objects in mirror are closer than they appear (US FMVSS 111). Glance over your shoulder first.",
   "concept": "The passenger-side mirror big in frame on its door: a small far car in its glass, you move over, someone honks and the car jumps to its true size; the mirror tilts and its curve is traced, the reflected road shrinks and more lanes slide in; a dashed true-size outline lands round the small car and the etched line turns teal; the car travels out of the glass into a shoulder view at its real size.",
@@ -7421,7 +7426,7 @@
   "postOn": "2026-12-23",
   "postAt": "20:00",
   "rotationWaived": "studio 2026-12-22: Tech buyer's-question reels are worth-it showdowns by design (posting-plan 3); the device (laptop vs phone) rotates",
-    "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Is an AI laptop worth it? Only if you'll use what runs on the laptop itself. 💻\n\nChatbots like Copilot run in the cloud, so any Windows 11 laptop can use them. A Copilot+ PC adds an AI chip (an NPU of 40+ TOPS) for features that run on the device, like Live Captions translating audio from 40+ languages into English, and improved Windows search.\n\nChatting? Any laptop. Translated captions on the laptop? Copilot+.\n\nSource: Microsoft, \"Windows 11 specifications and requirements\".\n\nSend this to whoever's buying a laptop this week. Cloud or chip? One word 👇",
   "about": "Chatbots run in the cloud, so any Windows 11 laptop can use them; Copilot+ PCs (NPU 40+ TOPS) run features on the device such as Live Captions translation into English and improved Windows search.",
@@ -7472,7 +7477,8 @@
   "channel": "web",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
+  "heldNote": "Spare: tonight's trial is the new November-look version",
   "caption": "Text jumps while you're reading? 📰 A banner loads late above it and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no room for it. When it arrives (or swaps for a taller one), everything under it moves, and you lose your line.\n\nKeep the room before it loads:\n.banner { min-height: 120px; }\n\nThe box holds its height while it's empty, the banner drops into it, and the text stays still. (This kind of jump is what browsers measure as layout shift, CLS.)\n\nSave the room. The text stays still.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
   "aiLabel": false,
   "about": "You're reading an article on your phone; a banner loads late above it, grows and swaps, and every line you're reading jumps. The page kept no room for it. Fix: give the banner's box a min-height (MDN min-height: the box is never shorter than that, so the room is kept before the banner arrives). Web TRIAL for Wed 23 Dec 20:00 IST, replacing the 88 FAQ trial (client 22 Dec 22:01 IST: a November winner-family fault reel); posted by the client as an Instagram Trial.",
@@ -7518,7 +7524,7 @@
   "channel": "web",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nHas a button ever run from your thumb? yes or never 👇",
   "aiLabel": false,
   "about": "You tap Add to cart on your phone; the label turns Adding…, then Added, and each label resizes the button, so the quantity buttons beside it slide away from your thumb. Fix: stack every label in one grid cell (MDN grid-area 1 / 1; visibility: hidden keeps the hidden ones in the layout), so the button is always as wide as its widest label. Web TRIAL for Thu 24 Dec 20:00 IST (experiment: length 13-15 s, second test after 83-email); posted by the client as an Instagram Trial.",
@@ -7558,6 +7564,11 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
+  },
+  "looked": {
+   "ok": true,
+   "line": "The jump is obvious and quick (frames, no sound)",
+   "by": "coordinator 23 Dec 20:35 IST"
   }
  },
  "showreel-92-kbcover": {
@@ -7603,7 +7614,8 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
-  }
+  },
+  "status": "finishing"
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -7652,6 +7664,899 @@
    "hookType": "number",
    "look": "dark",
    "hero": "a power bank whose shell turns to glass and whose charge loses a third as heat",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
+ },
+ "showreel-tech-fast-charge": {
+  "channel": "tech",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why does the last 20 % take forever?\nYour phone fills like a glass: fast to 80 %, then slowly near the top, on purpose, so the battery lasts longer. A faster charger mostly speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying a fast charger.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge to extend battery lifespan).",
+  "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls while a wall clock spins and the keys by the door jiggle; the battery becomes a glass that pours fast to the 80 % line and then fills drop by drop near the top (on purpose, so the battery lasts); the charger flips to 40 W and two glasses show the faster charger reaching 80 % first while the slow top stays; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Why does the last 20 %",
+    "take forever?"
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#batterylife",
+   "#fastcharging",
+   "#iphone",
+   "#techtips",
+   "#gadgets"
+  ],
+  "keywords": [
+   "why does the last 20 percent take so long",
+   "why does charging slow down after 80",
+   "is a faster charger worth it",
+   "trickle charging iphone",
+   "fast charging 80 percent",
+   "phone charging slow at the end"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "charging",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict card recipe (design study 22 Dec)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone whose battery becomes a glass that pours fast, then drips near the top",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "series": {
+   "n": 1
+  }
+ },
+ "showreel-c3-grease-fire": {
+  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. And don't carry the pan to the sink: fire services say leave it where it is.\n\nSources: US Fire Administration cooking safety flyer; London Fire Brigade, pan fires. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "about": "Never put water on a burning pan of oil: water sinks under the hot oil, flashes into steam and throws the burning oil up. Slide a lid (or a baking sheet) over the pan and turn the burner off, and leave the lid on until it cools (US Fire Administration).",
+  "concept": "A pan of oil on fire on a hob, a glass of water already tipping over it; on 'never' the glass freezes with a drop in the air; the pan's front wall turns see-through: the drop sinks under the oil, flashes into steam and throws the burning oil up as a fireball, which rewinds; a glass lid slides on, the flames die under it, the knob turns from HIGH to OFF.",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "Pan on fire?",
+    "Never water."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#kitchensafety",
+   "#cookingtips",
+   "#firesafety",
+   "#christmasdinner",
+   "#turnsout"
+  ],
+  "keywords": [
+   "grease fire",
+   "never put water on a grease fire",
+   "oil fire",
+   "pan on fire",
+   "kitchen fire safety",
+   "how to put out a grease fire"
+  ],
+  "palette": "black",
+  "refs": [
+   "house look c3-mist-vermilion (picked 19 Dec)",
+   "Ref 49 in-place fix"
+  ],
+  "style": {
+   "hookType": "claim",
+   "lengthS": 24.2,
+   "wordsPerS": 2.3,
+   "shotChanges": 1,
+   "look": "light",
+   "hero": "a pan of oil on fire on a hob",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "sources": [
+   {
+    "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer.pdf",
+    "note": "US Fire Administration (FEMA) cooking safety flyer: 'Never try to stop a grease or oil fire with water.' 'Slide the pan lid or a baking sheet on top of the pan.' 'Turn the burner off. Keep the lid on the pan until it is cool.' (read 23 Dec 2026)"
+   },
+   {
+    "url": "https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html",
+    "note": "USFA cooktop fire pictograph: 'If a small grease fire starts in a pan, slide the pan lid over the pan. Turn off the burner. Do not move the pan.' (read 23 Dec 2026)"
+   },
+   {
+    "url": "https://extension.illinois.edu/food-safety/kitchen-fires",
+    "note": "University of Illinois Extension, kitchen fires: do not pour water on a grease fire; water turns into superheated steam almost instantly next to hot oil (read 23 Dec 2026). Water sinks under oil because it is denser (about 1.0 vs 0.92 g/ml)."
+   }
+  ]
+ },
+ "showreel-91-iconwords": {
+  "channel": "web",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
+  "aiLabel": false,
+  "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
+  "concept": "House look web-ink-vermilion, ~24 s: a shop page card whose icon buttons read as raw vermilion names that spill and shake, flip to icons, come back on a reload with the font late; the code card lands, 'block' flies into the tab bar, the names go invisible, the icons draw in mint, the cart fills; keep frame 'Say block. Your buttons stop spelling.' with the tabs tapped and the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do your buttons",
+    "show words?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#ux",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "icons showing as text",
+   "material symbols not loading",
+   "icon font flash",
+   "font-display block",
+   "google fonts icons",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page on a phone: icon buttons show raw icon names until font-display: block hides them",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
+ },
+ "showreel-tech-airpods-pro3": {
+  "channel": "tech",
+  "postOn": "2026-12-31",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nIf a friend's buying one, send them this.\nBuy or skip? Comment one word.",
+  "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
+  "concept": "our own drawing of the AirPods Pro 3 bud (Pro 3 · $249 tag) beside the old Pro 2 bud, noise rings on both; a sound card shows the roar on the outside mic from frame 0; the bud turns to its mic, the opposite sound cancels the roar to a flat line (MOSTLY GONE) while a baby's cry spikes through (STILL THERE); Pro 3 vs Pro 2 (up to 2x, Apple's test); a two-row verdict and one DEPENDS stamp on the earbuds; NEXT over the dimmed scene.",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Plane roar: mostly gone.",
+    "Crying baby: not."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#airpodspro3",
+   "#noisecancelling",
+   "#earbuds",
+   "#techtips",
+   "#gadgets"
+  ],
+  "keywords": [
+   "how does noise cancelling work",
+   "why noise cancelling doesn't block voices",
+   "airpods pro 3 noise cancelling",
+   "is airpods pro 3 worth it",
+   "airpods pro 3 vs airpods pro 2",
+   "noise cancelling crying baby plane"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "earbuds",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict card recipe (design study 22 Dec)",
+   "single-product storyline format (client 23 Dec)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "the earbud and its inside view: what the mic hears, the anti-noise, what you hear",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-91-iconwords-nov": {
+  "channel": "web",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
+  "aiLabel": false,
+  "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: the shop card sits under the question at frame 0, already spelling icon names in red; the question leaves, the card rises; a deck under it shows how wide a name is, the late font, the code, the names hidden; the icons land in place.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do your buttons",
+    "show words?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#ux",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "icons showing as text",
+   "material symbols not loading",
+   "icon font flash",
+   "font-display block",
+   "google fonts icons",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page on a phone: icon buttons show raw icon names until font-display: block hides them",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "looked": {
+   "ok": true,
+   "line": "Fault clear at once, fix easy to see (frames, no sound)",
+   "by": "coordinator 23 Dec 20:35 IST"
+  }
+ },
+ "showreel-92-textjump": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Text jumps while you're reading? 📰 A banner loads late above the article and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no space for it. When it arrives (or swaps for a taller one), everything under it moves and you lose your line.\n\nKeep the space before it loads:\n.banner { min-height: 80px; }\n\nThe box holds its height while it's empty, the banner drops into it, and your text stays put. (Browsers measure this kind of jump as layout shift, CLS.)\n\nWorks on ads, embeds and promo bars.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
+  "aiLabel": false,
+  "about": "You're reading an article on your phone; a banner loads late above it and rotates, and every line you're reading jumps. The page kept no space for it. Fix: min-height on the banner's box (MDN min-height). Web TRIAL for Wed 23 Dec 20:00 IST in the November winners' look (client 23 Dec 09:00 IST), replacing 89-readjump (fallback).",
+  "concept": "November look (web-nov-classic), ~21 s: the question 'Why does the text jump while you read?' over a small article card already jumping; the card rises; a banner keeps loading and swapping, your reading mark is left behind (red), the deck reads '0 px kept for the banner'; 'The fix:' types .banner { min-height: 80px; }; the space is kept (amber dashed), the banner drops in and nothing moves; 'Works on ads, embeds and promo bars.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does the text",
+    "jump while you read?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "text jumps while reading",
+   "page jumps when loading",
+   "layout shift",
+   "cls fix",
+   "min-height",
+   "reserve space for ads",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an article card: a late banner shoves the line you're reading, then min-height keeps its space",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-93-tabmono": {
+  "channel": "web",
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
+  "aiLabel": false,
+  "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Monospace stops",
+    "the wiggle."
+   ],
+   "t": 1.6
+  },
+  "hashtags": [
+   "#css",
+   "#typography",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "font-variant-numeric tabular-nums",
+   "monospace vs tabular-nums",
+   "tabular numbers CSS",
+   "CSS numbers jumping",
+   "timer wiggle fix",
+   "CSS typography",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a run timer card: monospace stops the wiggle but swaps every letter; tabular-nums keeps the font",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-sheet-01-trim": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "#N/A when the name is RIGHT THERE? 🔎 Look closer: the name you typed ends in a space.\n\nTo the sheet, \"Priya \" (6 characters) and \"Priya\" (5) are different names, so VLOOKUP finds no match.\n\nWrap the name in TRIM:\n=VLOOKUP(TRIM(C2),A:B,2,FALSE)\n\nTRIM drops the extra spaces before the lookup compares, and it finds her.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does your team's reports. Has a hidden space ever cost you an hour? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
+  "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
+ },
+ "showreel-sheet-02-text": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
+  "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
+ },
+ "showreel-95-spinwobble": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
+  "aiLabel": false,
+  "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your",
+    "spinner wobble?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#svg",
+   "#webdev",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "loading spinner wobbles",
+   "svg rotate wrong center",
+   "transform-box fill-box",
+   "transform-origin svg",
+   "css spinner animation",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a checkout card whose loading spinner arc swings off its ring until transform-box: fill-box",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-97-listsort": {
+  "channel": "web",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+  "aiLabel": false,
+  "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your list",
+    "teleport when you sort?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#javascript"
+  ],
+  "keywords": [
+   "list jumps when sorting",
+   "animate list reorder css",
+   "view transition list sort",
+   "view-transition-name match-element",
+   "startViewTransition",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a small shop list whose rows jump to their new places in one frame until a view transition makes each row slide",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-96-popjump": {
+  "channel": "web",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+  "aiLabel": false,
+  "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
+  "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your page",
+    "jump on every popup?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps when popup opens",
+   "scrollbar gutter stable",
+   "modal layout shift",
+   "scrollbar disappears overflow hidden",
+   "css scroll lock",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page that jumps right each time its popup opens until scrollbar-gutter: stable",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
+ "showreel-tech-night-stack": {
+  "channel": "tech",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is night mode real, or faked? 🌙\nSkip paying more just for night mode: even the budget Pixel 10a has it.\n\nNight mode doesn't take one photo. Google says Night Sight on Pixel takes up to 15 quick shots (about a third of a second each), lines them up, drops the pieces that moved, and stacks the rest. Grain is different in every shot and the scene isn't, so stacking fades the grain. What the phone does decide is the look: how bright, and what colour.\n\nYour part is free: hold still until it finishes.\n\nSources: Google Research, \"Night Sight: Seeing in the Dark on Pixel Phones\" (2018); Google Store, Pixel 10a specs; read 23 Dec 2026. Not sponsored, not tested by us. The phone and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
+  "about": "How phone night mode works (up to 15 quick shots, aligned, moved pieces dropped, stacked so random grain fades; the phone picks brightness and colour) and the buyer's verdict: skip paying more just for night mode, the budget Pixel 10a has Night Sight.",
+  "concept": "our own phone on a dark street; 15 grainy shots fan out behind it, line up (the piece where the cat moved drops away), two shots side by side show different grain, then all stack into the screen and the grain averages out; the screen splits into its 15 layers on 'many'; two dials pick brightness and colour; one SKIP stamp on the phone, Pixel 10a chip; send pill; NEXT end card over the dimmed phone.",
+  "cover": {
+   "t": 0.6,
+   "lines": [
+    "Night mode:",
+    "15 photos, not one."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#nightmode",
+   "#phonecamera",
+   "#nightphotography",
+   "#pixel10a",
+   "#techtips"
+  ],
+  "keywords": [
+   "how does night mode work",
+   "is night mode fake",
+   "night sight explained",
+   "why does my phone say hold still",
+   "phone camera night mode",
+   "is it worth paying more for a phone camera"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "phone",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict series (rethink thread 23 Dec)",
+   "Tech best reel 15 Nov night mode (topic, retold as a question)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "the phone and its 15 stacked shots",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-c3-why-plane-window": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 1: why is there a tiny hole in a plane window? (cabin window with a pinhole circled; panes part into a side cut-through of glass slabs, cabin left, sky right; air through the middle pane's hole, the outer pane bows and holds the pressure, cracks, the middle pane bends and holds; back to the front: fog builds, damp air leaves through the hole, it clears; end card 'The middle pane is the spare.' + source + Next).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': relaunch episode Nº 1 (pen cap parked). Built as a standalone three.js page; independent review 40/50 READY TO POST on build 3 (local mix). Brands only in the caption (no brands on screen).",
+  "postOn": "2026-12-23",
+  "postAt": "19:50",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️\n\nThe window has three panes and the hole is in the middle one. Cabin air reaches the gap, so the outer pane carries the pressure and the middle pane stays ready as the spare. It also lets damp air out, so the window rarely fogs.\n\nSources: the director of technology at window maker GKN Aerospace (via Gizmodo) and KLM's blog.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why is there a hole in a plane window",
+   "airplane window hole",
+   "plane window three panes",
+   "breather hole",
+   "why airplane windows have holes",
+   "why is it like that"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#aviation",
+   "#travelfacts",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "KLM Blog: There is a hole in the window",
+    "url": "https://blog.klm.com/there-is-a-hole-in-the-window/"
+   },
+   {
+    "title": "Gizmodo: Why is there a hole in airplane windows? (GKN Aerospace director of technology)",
+    "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"
+   }
+  ],
+  "style": {
+   "lengthS": 23.9,
+   "wordsPerS": 2.7,
+   "shotChanges": 2,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a three-pane plane window whose middle pane has a pinhole",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
+ },
+ "showreel-c3-why-manhole": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? (a square lid stands on its edge across its hole, turns onto the hole's diagonal and drops down the shaft; corner to corner the hole is wider than the lid; a circle is the same width every way; the round lid leans across the hole and can't fall; it drops back in any way round).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests a two-object contrast (square fails, circle holds) on one set. Build 3 36/50 LEARNING PASS: YES, PREMIUM 7/7/7; render 51350857098 compared; unhidden for Thu 24 Dec 20:00.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole. 🕳️\n\nCorner to corner, a square hole is wider than the lid's side, so a square lid turned on its edge slips straight through. A circle is the same width whichever way you turn it, so a round lid can never fall in, and it goes back on any way round.\n\nSources: New York City's Department of Environmental Protection (via Untapped New York) and Live Science.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are manhole covers round",
+   "manhole cover",
+   "round manhole cover",
+   "why manhole covers are round",
+   "square manhole cover",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#engineering",
+   "#didyouknow",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "Untapped New York: Why are manhole covers round? An official answer (NYC Department of Environmental Protection)",
+    "url": "https://untappedcities.com/2021/02/22/why-are-manhole-covers-round-an-official-answer/"
+   },
+   {
+    "title": "Live Science: Why are manhole covers round?",
+    "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+   }
+  ],
+  "style": {
+   "lengthS": 31.2,
+   "wordsPerS": 2.8,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a square and a round iron manhole lid over their holes",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "looked": {
+   "ok": false,
+   "line": "Sent back for rework, still aiming for Thu 24 20:00 IST",
+   "by": "coordinator 23 Dec 20:35 IST"
+  }
+ },
+ "showreel-96-ticker": {
+  "channel": "web",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
+  "aiLabel": false,
+  "about": "A news ticker on a phone slides one copy of its text, runs out, and snaps back to the start on every loop. Fix: the text twice in the track, slide it -50 % (MDN translate: a percentage is of the element's own box). Web TRIAL for Fri 25 Dec 20:00 IST, experiment 9 (the November look, design/nov-look.md).",
+  "concept": "November look (web-nov-classic), ~22 s: 'Why does your ticker jump on every loop?' over a small news card whose ticker is already running out and snapping back; the card rises; the bar goes empty (red), snaps (red flash, ghost), the deck reads '1 copy · then it runs out'; 'Here's the fix:' types @keyframes tick { to { translate: -50%; } } under '/* the text, written twice */'; the second copy joins (amber), its seam passes with no snap; 'Works on tickers, logo rows and marquees.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your ticker",
+    "jump on every loop?"
+   ],
+   "t": 2.7
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "ticker jumps on loop",
+   "marquee css",
+   "infinite scroll text",
+   "seamless loop animation",
+   "translate -50%",
+   "css keyframes",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-97-toggle": {
+  "channel": "web",
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
+  "aiLabel": false,
+  "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your toggle",
+    "switch feel so cheap?"
+   ],
+   "t": 2.1
+  },
+  "hashtags": [
+   "#css",
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#frontend"
+  ],
+  "keywords": [
+   "toggle switch animation",
+   "css spring easing",
+   "linear() easing",
+   "switch feels cheap",
+   "micro interaction",
+   "css transition",
+   "ui design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-98-photoflash": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so the photo fades in with no flash and no jump.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+  "aiLabel": false,
+  "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
+  "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do photos flash",
+    "white as they load?"
+   ],
+   "t": 3.0
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#darkmode",
+   "#uxdesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "images flash white loading",
+   "aspect-ratio css",
+   "image placeholder colour",
+   "lazy loading images",
+   "dark mode images",
+   "css tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-tech-200mp": {
+  "channel": "tech",
+  "hidden": true,
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "aiLabel": false,
+  "caption": "Your 200 MP camera saves 12.5 MP at night. 📷\nDepends: buy the 200 MP phone if you zoom a lot; if you don't, skip paying for the number.\n\nThe dots on a 200 MP sensor are tiny, so each one catches little light. In the dark, Samsung (who makes these sensors) says 16 dots join into one big dot, so the photo comes out at 12.5 MP. A 48 MP camera joins 4 into one and lands at 12 MP (Apple). Where 200 MP pays: zooming into a bright photo. Samsung says it keeps 12.5 MP up to 4x; a 48 MP main camera cropped 4x keeps 3 MP. Samsung also says a 200 MP camera can save 12.5 MP photos by default; 200 MP is a setting you pick.\n\nSources: Samsung Semiconductor (200 MP sensor blog and image-sensor page), Xiaomi Redmi Note 15 Pro+ specs, Apple Newsroom (iPhone 14 Pro, 2022); read 23 Dec 2026. Not sponsored, not tested by us. The camera, sensor and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
+  "about": "Why a 200 MP phone camera saves 12.5 MP photos at night (16 tiny dots join into one; a 48 MP camera joins 4 and lands at 12 MP) and where 200 MP pays: 4x crops of bright photos (12.5 MP vs 3 MP). Verdict: depends, buy it if you zoom a lot.",
+  "concept": "our own camera bump with 200 MP on its lens ring; the camera dives into the sensor: a tile of tiny dots over a drawn café street; night: grain, 16 dots join into one, counter 200 -> 12.5; the 48 MP tile joins 4 into one, 48 -> 12; daylight: 4x crop frames, 12.5 MP vs 3 MP; one DEPENDS stamp on the 200 MP tile; send pill; NEXT end card over the dimmed tiles.",
+  "cover": {
+   "t": 0.6,
+   "lines": [
+    "200 MP camera?",
+    "12.5 MP at night."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#200mp",
+   "#phonecamera",
+   "#megapixels",
+   "#smartphonephotography",
+   "#techtips"
+  ],
+  "keywords": [
+   "is 200mp better than 48mp",
+   "200 megapixel camera worth it",
+   "why is my 200mp photo 12mp",
+   "pixel binning explained",
+   "phone camera megapixels",
+   "which phone camera to buy"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "phone",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict series (rethink thread 23 Dec)",
+   "week plan test: surprise number in frame 0"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "surprise number",
+   "look": "dark",
+   "hero": "the 200 MP sensor tile and its dots",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-c3-why-stop-sign": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? (from across the junction you only see the sign's plain grey back; other signs are circles, triangles, diamonds or squares; only a stop sign may have eight sides, so even its back tells you the drivers facing it have to stop).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests an answer most viewers only half know (fresh viewer: unsure, 4/5 want to watch). Board v3 (critic 16/20). Placeholder page until built.",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nFrom across a junction you often see a stop sign from behind: no word, no red. But no other sign is allowed eight sides, so even its plain back tells you the drivers facing it have to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are stop signs octagons",
+   "stop sign shape",
+   "why stop signs have eight sides",
+   "octagon stop sign",
+   "back of a stop sign",
+   "why is it like that",
+   "road signs"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#roadsigns",
+   "#didyouknow",
+   "#learningtodrive"
+  ],
+  "sources": [
+   {
+    "title": "US Federal Highway Administration, Manual on Uniform Traffic Control Devices (2009), Section 2A.09 and Table 2A-4: the octagon is used exclusively for STOP",
+    "url": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm"
+   },
+   {
+    "title": "Seventeenth and Eighteenth Reports of the State Highway Commission to the Governor of Virginia (1925), p. 37, via Wikipedia: Stop sign",
+    "url": "https://en.wikipedia.org/wiki/Stop_sign"
+   }
+  ],
+  "style": {
+   "lengthS": 30.4,
+   "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"
   }

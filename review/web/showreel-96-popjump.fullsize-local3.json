@@ -1,0 +1,197 @@
+{
+ "reel": "showreel-96-popjump",
+ "ch": "web",
+ "tag": "local3",
+ "kind": "page",
+ "src": "96-popjump.html",
+ "src_sha": "87dbb47b3d0adfb035860918435116c9643870ea0feeb3f2d70dd0e58c98b1f0",
+ "dur": 23.9,
+ "dir": "/mnt/project-files/fullsize/showreel-96-popjump/local3",
+ "sheet": "review/web/showreel-96-popjump.fullsize-local3.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2.4,
+   "file": "t002.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5.5,
+   "file": "t005.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.6,
+   "file": "t008.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15.6,
+   "file": "t015.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22.5,
+   "file": "t022.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T07:17:04.435Z",
+ "notes": {
+  "feel": "0 s the question's first line is up over the small shop page, popup already open and page pushed right; 5-6 s lean on the scrollbar with the lock and it sliding out; 8.6 s red strip where it was; 10 s lean on the left edge, page slides past the red guide; 15.6 s popup open with the amber strip kept, nothing moves; 22.5-23 s pills + send line over the still page",
+  "clutter": "one card, one deck, two mono labels, captions; the dim backdrop now covers the whole card on the left lean (fixed the light band seen at 10 s in local2)",
+  "colour": "flat #121110, amber only on jump word, kept strip, 0 px, code, pills; red only on lock, lost strip, guide, 12 px",
+  "side": "deck swaps 12 px -> code -> 0 px -> pills; readout top right PAGE SHIFT 12 PX red -> 0 PX amber"
+ },
+ "verdict": "send",
+ "spend": "~$7 of $20",
+ "noted": "2026-12-23T07:17:12.553Z"
+}

@@ -5,7 +5,7 @@
 
 > **20 Nov 2026: read design/c3-plan.md first** (restart plan: myth topics, one frozen 15-20 s format, keep-or-stop checkpoints); it overrides c3-strategy.md and this file where they differ.
 
-> **18 Nov 2026 (history): design/c3-strategy.md** (why new reels get no reach, the 3-a-week plan, the next 6 topics, the weekly experiments). It overrides older sections here where they differ.
+> **18 Nov 2026 (history): design/archive/c3-strategy.md** (why new reels get no reach, the 3-a-week plan, the next 6 topics, the weekly experiments). It overrides older sections here where they differ.
 
 ## The account (owner, 31 Oct 2026)
 | | |
@@ -403,11 +403,11 @@ Eiffel reel on Mon 2 Nov; the sky and the lost day follow once rebuilt in 3D.
 - Promise: "The true story behind something everyone knows." Instagram **@itturns.out**, display name **Turns Out**, bio "True stories
   behind things everyone knows. Sources in the comments." Logo: design/brand/accounts/turnsout-logo.svg. Internal ids stay `c3`
   (scripts/channel3/, `showreel-c3-*`, `"channel": "c3"`). The app's "Turns Out" tab has the profile card and the reels.
-- ONE reel DAILY at 13:00 IST (owner, 18 Nov 2026: back to daily), ready by 12:00, built by the "Turns Out daily reel" scheduled task (~09:11 IST, fresh session), following design/c3-strategy.md: reads
+- ONE reel DAILY at 13:00 IST (owner, 18 Nov 2026: back to daily), ready by 12:00, built by the "Turns Out daily reel" scheduled task (~09:11 IST, fresh session), following design/archive/c3-strategy.md: reads
   Feedback first (design/runbook-daily.md step 0; Turns Out and c3 items), new globally known true story, lean (one stills sheet, one render,
   no subagents, about $4), captions.json postOn = that day, and a "note" card in the app when it is ready.
 - Format: the GUESS format (E19, from 12 Nov 2026), 22-25 s: the viewer guesses (three options painted on the icon, a 3-2-1 countdown) before
-  the answer, and the reel loops to frame 0. Start every reel with `node scripts/channel3/new25d.mjs <slug> --guess ...`; design/rules-c3.md
+  the answer, and the reel loops to frame 0. Start every reel with `node scripts/channel3/new25d.mjs <slug> --guess ...`; design/archive/rules-c3.md
   is the gate and overrides the 25-35 s length below; topics in design/topics.md. Real free photos are the hero (rules-c3.md rule 0,
   "Photo stage" above; design/safety.md).
 - Fixed Cell and the fictional pilots (rivals, pick-one, velmora and the silent first set) are retired: hidden, scenes in attic/.

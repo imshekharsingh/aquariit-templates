@@ -123,6 +123,8 @@ jobs:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_WAKE_TOKEN: ${{ secrets.GH_WAKE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: | # the optional second account (and the Web Push keys) are published only when BOTH of their secrets exist
           {
             echo "names<<EOF"
@@ -131,6 +133,7 @@ jobs:
             if [ -n "$BASIC_AUTH_USER_2" ] && [ -n "$BASIC_AUTH_PASS_2" ]; then echo BASIC_AUTH_USER_2; echo BASIC_AUTH_PASS_2; fi
             if [ -n "$VAPID_PUBLIC_KEY" ] && [ -n "$VAPID_PRIVATE_KEY" ]; then echo VAPID_PUBLIC_KEY; echo VAPID_PRIVATE_KEY; fi   # Web Push (owner adds both)
             if [ -n "$GH_DISPATCH_TOKEN" ]; then echo GH_DISPATCH_TOKEN; fi
+            if [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ]; then echo YT_CLIENT_ID; echo YT_CLIENT_SECRET; fi   # Turns Out YouTube Shorts connect (/yt/connect), 23 Dec 2026
             if [ -n "$GH_WAKE_TOKEN" ]; then echo GH_WAKE_TOKEN; fi   # app answers wake the builder (app-verdict.yml), 20 Dec 2026   # optional: lets the Post now button start ig-publish.yml
             if [ -n "$STAGE_KEY" ]; then echo STAGE_KEY; fi   # optional key for POST /api/stage (the live studio board)
             if [ -n "$REELS_READ_KEY" ]; then echo REELS_READ_KEY; fi   # optional read-only reel key for critic and review sessions (GET/HEAD /reels/ only)
@@ -190,6 +193,8 @@ jobs:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_WAKE_TOKEN: ${{ secrets.GH_WAKE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -278,9 +283,12 @@ jobs:
           if [ "$code" = "200" ]; then command curl -sf -b "$J" "$B/api/asks" | grep -q '"asks"' || { echo "Needs-you API did not answer"; exit 1; }; echo "OK Needs-you API"; fi
           [ "$(curl -s -o /dev/null -w '%{http_code}' "$B/api/feedback")" = "401" ] || { echo "Feedback API must be closed to signed-out requests"; exit 1; }
           if [ "$code" = "200" ]; then command curl -sf -b "$J" "$B/api/feedback" | grep -q '"feedback"' || { echo "Feedback API did not answer"; exit 1; }; echo "OK Feedback API"; fi
-          command curl -sf -b "$J" "$B/" | grep -q 'id="fb-text"' || { echo "the signed-in page has no Feedback box"; exit 1; }; echo "OK Feedback box on the page"
+          command curl -sf -b "$J" "$B/classic/" | grep -q 'id="fb-text"' || { echo "the classic app (/classic/) has no Feedback box"; exit 1; }; echo "OK Feedback box on the classic app"
+          # the new studio app (23 Dec 2026): served at / when templates/studio/studio.json has "live": true, always at /studio/
+          command curl -sf -b "$J" "$B/" | grep -qE 'id="fb-text"|Bricolage' || { echo "the signed-in home page is neither app"; exit 1; }
+          command curl -sf -b "$J" "$B/studio/" | grep -q 'Bricolage' || { echo "/studio/ does not serve the new app"; exit 1; }; echo "OK home page and /studio/"
           # the app's three tabs (owner, 23 Nov 2026: Today | Growth | Inbox replaced Journey); the reel journey API stays: closed when signed out, and its answer (github: ok / no-token / error)
-          command curl -sf -b "$J" "$B/" > page.html || { echo "the signed-in page did not load"; exit 1; }
+          command curl -sf -b "$J" "$B/classic/" > page.html || { echo "the signed-in page did not load"; exit 1; }
           for s in s-today s-growth s-inbox; do grep -q "id=\"$s\"" page.html || { echo "the signed-in page has no $s section"; exit 1; }; done; echo "OK Today, Growth and Inbox sections on the page"
           [ "$(curl -s -o /dev/null -w '%{http_code}' "$B/api/journey")" = "401" ] || { echo "journey API must be closed to signed-out requests"; exit 1; }
           command curl -sf -b "$J" "$B/api/journey" > journey.json || { echo "journey API did not answer"; exit 1; }

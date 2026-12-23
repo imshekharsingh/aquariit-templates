@@ -35,7 +35,7 @@ Order: strongest first-second picture first (2 and 3 Dec), so the new 14:00 slot
 its morning: a button label that breaks into two lines (`white-space: nowrap`, MDN white-space; not fact-read today).
 
 ## Turns Out (one a day, 14:00 IST). Held list: nothing left that fits
-design/c3-research-2026-11-24.md's seven held reels and all ten of design/c3-queue.md are posted (the Posts list, 21-30 Nov). The only
+design/archive/c3-research-2026-11-24.md's seven held reels and all ten of design/c3-queue.md are posted (the Posts list, 21-30 Nov). The only
 unposted design reel is the optical centre one, and it is not an everyday before-and-after fix (rules-c3.md A5; the owner could not see the
 flaw), so it is skipped. All seven below are new, with invented names and brands, ONE fix each (A3 replaces "three fixes"), on the model of
 the two that broke out: a thing people use, a flaw that stops them doing something, the fixed version beside it from the first frame.
@@ -52,7 +52,7 @@ the two that broke out: a thing people use, a flaw that stops them doing somethi
 
 Spare (if a source does not hold): a notice with justified text and wide gaps between words, set left-aligned instead (Butterick
 "Justified text", Sources workflow). Engine: the design kit with DT.keep / DT.proof, but the before thumbnail stays beside the board from
-frame 0 (see design/gold.md "1 Dec fit").
+frame 0 (see design/archive/gold.md "1 Dec fit").
 
 ## Tech (Mon, Wed, Fri at 14:00 IST). Real-product explainers, the question-and-verdict format of laptop plugged in / wireless charging / AI memory; no map look
 
@@ -62,8 +62,8 @@ frame 0 (see design/gold.md "1 Dec fit").
 | Fri 4 Dec | showreel-tech-fast-charger | a phone on a charger with a big 50% and a clock hand at 30 minutes, the word YES | "Is a fast charger worth it? Yes. With a twenty watt adapter, Apple says an iPhone reaches about fifty percent in around thirty minutes. Some newer models do it in twenty, with forty watts." (34 words) | Apple Support "Fast charge your iPhone" (page dated 22 Oct 2026): "use a 20W adapter or higher to charge up to 50 percent battery in around 30 minutes"; "up to 50 percent battery in around 20 minutes with a 40W adapter or higher" (the models are listed on the page: name them exactly as the page does on the build day). https://support.apple.com/en-us/102574 | the same question shape as "Is wireless charging worth it?" (1,442, our best tech reel), with one number to remember |
 | Mon 7 Dec | showreel-tech-esim-safer | a stolen phone: a hand pulls the SIM tray out and the phone goes dark on the map; beside it a phone with no tray, still on the map, the word SAFER | "Is eSIM safer than a SIM card? Yes. A thief can pull a SIM card out in seconds. An eSIM is built into the phone, so, as Apple puts it, it can't be removed if the phone is lost or stolen." (40 words: trim to 36 on the build day) | Apple Support, eSIM: "eSIM is more secure than a physical SIM because it can't be removed if your iPhone or iPad is lost or stolen." https://support.apple.com/en-us/119606 (apple.com/esim leads there) · "An eSIM is an industry-standard digital SIM built into your iPhone" https://support.apple.com/en-us/118669. Do not claim the phone stays findable: the page does not say that; show only the tray | a theft in the first second is a story; the verdict is one word and the reason is one picture |
 
-Brand rule: the product is named as text and may be shown plainly to identify it (design/rules-tech.md, design/safety.md item 7); wording
-stays factual ("Apple says"). Each tech reel: 4 shots, one voice line a shot (see design/gold.md "1 Dec fit").
+Brand rule: the product is named as text and may be shown plainly to identify it (design/archive/rules-tech.md, design/safety.md item 7); wording
+stays factual ("Apple says"). Each tech reel: 4 shots, one voice line a shot (see design/archive/gold.md "1 Dec fit").
 
 # Topic bank, 25-27 Nov 2026 (researched 24 Nov night by a Sonnet session; Fable only picks)
 
@@ -76,7 +76,7 @@ and browser support in MDN's browser-compat-data (github.com/mdn/browser-compat-
 container, so the MDN page link is the public page for the same file. Tech facts were read on apple.com, support.apple.com and
 developer.android.com (the only maker hosts this container can reach). Every tech option below uses only those pages. Other maker hosts
 (samsung.com, google, usb.org, bluetooth.com) could not be opened, so no option leans on them.
-Gold look (design/gold.md): web = black look, one still phone/card, hook top-left with one accent word, a number meter that steps on each
+Gold look (design/archive/gold.md): web = black look, one still phone/card, hook top-left with one accent word, a number meter that steps on each
 event, red for the bug and mint for the fix, no frame or glow. Tech = dark room, one lit hero object, a new world every 3-5 s, one huge
 number that changes when the voice says it, amber for the problem and cyan for the payoff.
 

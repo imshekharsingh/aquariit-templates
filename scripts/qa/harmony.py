@@ -105,6 +105,11 @@ LOOKS = {
     # H4/H6 for this look go to the Monday audit (design/core-proposals.md: colour study C1-C7 vs HARMONY H4/H6).
     'web-ink-vermilion': {'h5': (.006, .035), 'h4': .22, 'h6': (.05, .05),
                           'why': 'web ink + vermilion (client pick 19 Dec, colour study B): sample B H4 0.24, H6 0.06'},
+    # client 23 Dec 2026 09:00 IST: "rework today's trial reel and regular reel to go back to same pattern" (our Nov winners, design/nov-look.md).
+    # The winners themselves measure (numbers.html / overscroll.html, 21 stills each): H3 0.9 % / 1.9 %, H4 0.13 / 0.20, H5 0.004, H6 0.05 / 0.12:
+    # a flat near-black ground with one small accent. The bands below hold those, minus a small margin; a grey-only or neon reel still fails.
+    'web-nov-classic': {'h5': (.0, .012), 'h4': .12, 'h3': .008, 'h6': (.04, .04),
+                        'why': 'web November look (client 23 Dec, design/nov-look.md): Nº 09 numbers H3 0.9 %, H4 0.13, H5 0.004, H6 0.05'},
 }
 
 
@@ -143,7 +148,7 @@ def h5_range(look=None):
 def judge(samples, look=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
     n = len(samples); h5lo, h5hi = h5_range(look)
-    lk = LOOKS.get(look) or {}; H = dict(globals()['H'], **({'h2_p99': lk['h2']} if 'h2' in lk else {}), **({'h4_min': lk['h4']} if 'h4' in lk else {}), **({'h6_dl': lk['h6'][0], 'h6_de': lk['h6'][1]} if 'h6' in lk else {}))
+    lk = LOOKS.get(look) or {}; H = dict(globals()['H'], **({'h2_p99': lk['h2']} if 'h2' in lk else {}), **({'h4_min': lk['h4']} if 'h4' in lk else {}), **({'h3_min': lk['h3']} if 'h3' in lk else {}), **({'h6_dl': lk['h6'][0], 'h6_de': lk['h6'][1]} if 'h6' in lk else {}))
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))

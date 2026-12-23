@@ -8,7 +8,7 @@ description: 'Studio ear (12 Dec 2026). Use on every draft MP4 BEFORE the grader
 **I CANNOT HEAR.** This skill reads numbers (ffmpeg ebur128 / silencedetect / showspectrumpic, numpy FFT). It can tell a pitched glide from a noise burst, a centre sound from a side sound, an effect in a gap from one under the voice. It cannot tell whether any of it sounds good. Its job is to put 3-4 moments in front of the client's ears (about 20 s) instead of the whole reel, and to catch measurable faults (masking, sync, loudness, fold-down) before the grader spends money. A reel's sound is never "approved" by this skill; the client's Good / Not yet on the flagged moments is the label (design/studio/label-ledger.md).
 
 ## When
-- Builder: after every Draft MP4, before the reviewer/grader (design/workflow.md, stage 6 "ear step"). Report-only until Mon 21 Dec: a WARN never blocks.
+- Builder: after every Draft MP4, before the reviewer/grader (design/archive/workflow.md, stage 6 "ear step"). Report-only until Mon 21 Dec: a WARN never blocks.
 - Any reference or reel with sound being studied (design/packs/intake.md).
 
 ## Run

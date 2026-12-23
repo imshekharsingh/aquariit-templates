@@ -1,0 +1,144 @@
+{
+ "name": "showreel-tech-airpods-pro3",
+ "seek": "scripts/explainer/tech-airpods-pro3.html",
+ "style": "Tech buyer's-question reel, episode Nº 2 (client 23 Dec: one product, a storyline, verdict): why noise cancelling erases a plane's roar but not a crying baby. Our own drawing of the AirPods Pro 3 bud (hero, $249 tag) beside the old Pro 2 bud; noise rings on both from frame 0; the bud turns to show its outside mic; an inside-view card draws what the mic hears, the anti-noise and what you hear (the roar cancels to a flat lime line: BUY; the cry's spikes get through: SKIP); the card becomes a list (Pro 3 vs Pro 2 up to 2x: BUY) then the verdict with one big DEPENDS stamp; send line, NEXT end card. One still camera with a slow push; house look tech-graphite-cobalt.",
+ "dur": 34.9,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So if you fly often, they're worth buying. Skip them if it's voices that bug you. If a friend's buying one, send them this.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   4.8,
+   11.0,
+   15.3,
+   19.3,
+   24.4,
+   27.2,
+   30.3
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.85,
+   null,
+   0.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    20,
+    190,
+    500,
+    540
+   ],
+   "subject": [
+    250,
+    232,
+    470,
+    520
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "cancels"
+   },
+   "after": [
+    33.0,
+    33.5
+   ],
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#16171a",
+    "#101113",
+    "#08090a"
+   ],
+   "product": [
+    "#2b55ff",
+    "#1838d6",
+    "#c8d7ff",
+    "#eef2ff",
+    "#6d7078",
+    "#1f2024"
+   ],
+   "lead": "#2b55ff",
+   "support": [
+    "#c8d7ff",
+    "#efece2",
+    "#1f2024",
+    "#16171a",
+    "#6d7078",
+    "#9be15a",
+    "#2a2b30"
+   ],
+   "alert": "#c8d7ff",
+   "ink": "#101113",
+   "look": "tech-graphite-cobalt"
+  },
+  "textclear_ok": [
+   [
+    23.5,
+    34.9,
+    "the DEPENDS stamp's word sits on its own split cobalt/graphite fill by design (series stamp, scripts/kit/payorskip.js)"
+   ]
+  ],
+  "flicker_ok": [
+   [
+    27.4,
+    28.1,
+    "declared: the DEPENDS verdict stamp lands on the earbud (0.2 s stamp, series piece)"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Active Noise Cancellation: an outward-facing microphone detects external sounds, which AirPods counter with anti-noise (the voice says: plays the opposite sound to cancel it); an inward-facing microphone listens inside the ear",
+   "source": "Apple Support 108918, Active Noise Cancellation and Transparency modes for AirPods",
+   "url": "https://support.apple.com/en-us/108918",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "ANC excels at blocking low-frequency, constant sounds like the hum of an airplane; sudden high-frequency sounds like the wail of a crying baby are more difficult for ANC to block",
+   "source": "Sonos, How do noise-canceling headphones work?",
+   "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "AirPods Pro 3 Active Noise Cancellation up to 2x more than AirPods Pro 2 (Apple's test)",
+   "source": "Apple Newsroom, AirPods Pro 3 introduce the ultimate audio experience, 9 Sep 2025",
+   "url": "https://www.apple.com/uk/newsroom/2025/09/airpods-pro-3-introduce-the-ultimate-audio-experience/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "AirPods Pro 3 price $249 (US)",
+   "source": "MacRumors AirPods Pro 3 roundup",
+   "url": "https://www.macrumors.com/roundup/airpods-pro/",
+   "read": "2026-12-23"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 36
+}

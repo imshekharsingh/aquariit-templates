@@ -40,6 +40,11 @@ async function fallbackIssue() {
   if (c.s !== 201) throw new Error('issue: HTTP ' + c.s); return c.j;
 }
 export function verdictComment(r, t, when = istNow()) {
+  // the client's review in the app's calendar (23 Dec 2026): approve with a day + time, or send back with a note
+  const rv = /^REVIEW (.+?): ((?:APPROVED|SEND BACK|decision).*)$/s.exec(t);
+  if (rv) return `**The client reviewed ${r} in the app (${when}): ${rv[2].trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: ` + (/SEND BACK/.test(rv[2])
+    ? 'he marked it not fit. Find what is wrong yourself (he gives no feedback; judge it as a viewer, not by the rules), rework it, and upload the new version under the same name for the day he chose; it then waits for his review again (a changed video, cover or caption always needs a new approval). If you miss the day, keep improving it: once he approves it, it goes out as soon as possible.'
+    : /APPROVED/.test(rv[2]) ? 'approved: nothing more to do before the post. If you change the video, cover or caption now, his approval lapses and he has to approve it again.' : 'the decision was undone; the reel waits for his review again.');
   const m = /^(DRAFT|LOOK|CLIP) \S+ #([\d.]+): (.*)$/s.exec(t) || [];
   const what = m[1] === 'DRAFT' ? `draft #${m[2]}` : m[1] === 'LOOK' ? `look board #${m[2]}` : m[1] === 'CLIP' ? `5 s clip #${m[2]}` : 'the reel';
   return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;
@@ -60,6 +65,17 @@ async function usage(t) {
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
   console.log(`USAGE ${m[1]}% -> issue #${issue.number}`);
 }
+// Lab (client 23 Dec 2026): every Done / Undo the client taps in the app's Lab tab is a comment on the open "Lab" issue (label lab-log)
+async function lab(t) {
+  const m = /^LAB (DONE|UNDO) ([a-z0-9-]+)(?:: ([\s\S]*))?$/.exec(t || ''); if (!m) throw new Error('lab needs "LAB DONE|UNDO <id>[: answer]"');
+  const l = await gh('GET', `/repos/${REPO}/issues?state=open&labels=lab-log&per_page=5`);
+  let issue = Array.isArray(l.j) && l.j[0];
+  if (!issue) { const c = await gh('POST', `/repos/${REPO}/issues`, { title: 'Lab: the client\u2019s Done taps (from the app)', labels: ['lab-log'], body: 'Each Done or Undo the client taps in the app\u2019s Lab tab is a comment here. Tasks: templates/lab/lab.json (append one to add it). Builders who give the client a Lab task watch this issue.' }); if (c.s !== 201) throw new Error('issue: HTTP ' + c.s); issue = c.j; }
+  const body = m[1] === 'DONE' ? `**Done: ${m[2]}**${m[3] ? '\n\nAnswer: ' + m[3] : ''}\n\n(the client, in the app, ${istNow()})` : `**Undone: ${m[2]}** (the client tapped Undo, ${istNow()})`;
+  const c = await gh('POST', `/repos/${REPO}/issues/${issue.number}/comments`, { body });
+  if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
+  console.log(`LAB ${m[1]} ${m[2]} -> issue #${issue.number}`);
+}
 async function close(r) {
   const pr = await findPr(r); if (!pr) { console.log(`no open inbox for ${r}`); return; }
   await gh('PATCH', `/repos/${REPO}/pulls/${pr.number}`, { state: 'closed' }); await gh('DELETE', `/repos/${REPO}/git/refs/heads/${branch(r)}`);
@@ -73,6 +89,7 @@ if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
   try {
     if (!TOKEN) throw new Error('GH_TOKEN is not set');
     if (cmd === 'usage') { await usage(text || reel); process.exit(0); }
+    if (cmd === 'lab') { await lab(text); process.exit(0); }
     if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
     if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
     else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);

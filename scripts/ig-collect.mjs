@@ -55,7 +55,8 @@ if (U && P) {
 }
 alertCookie = cookie;
 if (cookie) { try { const r = await fetch(SITE + '/api/perf/token?slot=' + SLOT, { headers: { Cookie: cookie } }); if (r.ok) { const j = await r.json(); if (j && j.token) stored = j; } } catch { /* the secret is the fallback */ } }
-const candidates = [...new Set([stored && stored.token, ENV_TOKEN].filter(Boolean))];
+// --comments tries the GitHub secret first: a token regenerated with the comments permission goes into the secret, while the stored (auto-refreshed) one keeps its old permissions
+const candidates = [...new Set((has('--comments') ? [ENV_TOKEN, stored && stored.token] : [stored && stored.token, ENV_TOKEN]).filter(Boolean))];
 
 // 1. account
 let me = null, usedStored = false;
@@ -88,6 +89,37 @@ if (opt('--media-check')) {
   say(`MEDIA FILE: ${buf.length} bytes; ${(pr.stdout || pr.stderr || 'no ffprobe').trim().replace(/\n/g, ', ')}`);
   for (const t of at) { const o = `/tmp/ig-f-${t}.jpg`; sp('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', '/tmp/ig-media.video', '-frames:v', '1', '-vf', 'scale=270:-2', '-q:v', '5', o]);
     try { say(`MEDIA FRAME ${t} ${rf(o).toString('base64')}`); } catch { say(`MEDIA FRAME ${t} none`); } }
+  process.exit(0);
+}
+
+// COMMENTS (23 Dec 2026, client asked "can you read comments on each post?"; read-only): --comments [--limit 10] prints every comment and reply
+// on this account's latest posts, newest post first: "COMMENT <post date> | <caption start> | @user | <time> | <text>". Needs the token's
+// instagram_business_manage_comments permission; without it the line "COMMENTS: NO PERMISSION" says what to add. Nothing is posted, hidden or deleted.
+if (has('--comments')) {
+  const n = Math.max(1, Math.min(150, +opt('--limit', 12) || 12));
+  const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(Math.min(n, 50)) });
+  if (!ml.ok) { say(`COMMENTS @${A.username}: could not list posts: ${errText(ml.error)}`); process.exit(0); }
+  // older posts: follow Instagram's paging cursor until n posts (the 31 Oct number-wiggle original is ~post 60 on web)
+  for (let after = ml.json.paging?.cursors?.after; after && ml.json.data.length < n && ml.json.paging?.next;) {
+    const pg = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(Math.min(n - ml.json.data.length, 50)), after });
+    if (!pg.ok || !(pg.json.data || []).length) break; ml.json.data.push(...pg.json.data); ml.json.paging = pg.json.paging; after = pg.json.paging?.cursors?.after;
+  }
+  const one = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  let total = 0, denied = null;
+  for (const m of ml.json.data || []) {
+    const head = `${String(m.timestamp || '').slice(0, 10)} | ${one(m.caption).slice(0, 48)}`;
+    say(`POST ${head} | ${m.comments_count ?? '?'} comments | ${m.permalink || ''}`);
+    // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
+    const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
+    if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
+    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); the token likely lacks instagram_business_manage_comments`);
+    for (const x of c.json.data || []) {
+      total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
+      for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }
+    }
+  }
+  if (denied) say(`COMMENTS: NO PERMISSION @${A.username}: the token needs instagram_business_manage_comments (Meta app -> Instagram -> API setup with Instagram Login -> add the permission, generate a new token, update ${SECRET}).`);
+  else say(`COMMENTS @${A.username}: ${total} read from the latest ${(ml.json.data || []).length} posts`);
   process.exit(0);
 }
 
@@ -135,22 +167,26 @@ const NOW = Date.parse(process.env.POSTED_CHECK_NOW || '') || Date.now();   // '
 // the daily trial reel (client, 19 Dec 2026): a past reel the client posts himself with a new first line (design/trial-plan.json). It is found by that
 // first line and kept out of the reel match (else the day fallback could mark today's main reel posted), and marked on the app's trial row (/api/trial/hand)
 // with its Instagram id and time, so its numbers show there.
-let trialId = null, trialToday = null;
+let trialId = null, trialToday = null, repostId = null, repostToday = null;   // repost: client 22 Dec 2026, a winner reposted as an extra trial (row <day>-r)
 try {
   const plan = JSON.parse(readFileSync(process.env.TRIAL_PLAN_FILE || new URL('../design/trial-plan.json', import.meta.url), 'utf8')), today = istDay(new Date(NOW).toISOString());
   trialToday = CHANNEL === (plan.channel || 'web') ? (plan.queue || []).find((q) => q && q.day === today) || null : null;
   if (trialToday) trialToday.clock = plan.clock || '19:00';
   const key = trialToday ? norm(trialToday.first_line) : '';
   if (key.length >= 12) trialId = (items.find((m) => m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(key)) || {}).id || null;
+  repostToday = CHANNEL === (plan.channel || 'web') ? (plan.reposts || []).find((q) => q && q.day === today && q.reel) || null : null;
+  if (repostToday) repostToday.clock = repostToday.at || '14:00';
+  const rkey = repostToday ? norm(repostToday.first_line) : '';
+  if (rkey.length >= 12) repostId = (items.find((m) => m.id !== trialId && m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(rkey)) || {}).id || null;
 } catch (e) { say('⚠ Trial plan not read: ' + String(e.message || e).slice(0, 120)); }
-const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
+const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId && m.id !== repostId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
 const templateFor = (m) => byPost[m.id] || null;
 
 const media = [];
 for (const m of POST_CHECK ? items.slice().reverse() : items) {   // post check: probe on the oldest post, a minutes-old reel may not have insights yet
   const x = await insightsFor(m);
   media.push({
-    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
+    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, repost: m.id === repostId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
     metrics: { views: x.views ?? null, reach: x.reach ?? null, likes: x.likes ?? m.like_count ?? null, comments: x.comments ?? m.comments_count ?? null, saves: x.saved ?? null, shares: x.shares ?? null,
       watch_avg_ms: x.ig_reels_avg_watch_time ?? null, watch_total_ms: x.ig_reels_video_view_total_time ?? null,
       follows: x.follows ?? null, profile_visits: x.profile_visits ?? null, profile_activity: x.profile_activity ?? null,
@@ -311,6 +347,15 @@ if (trialHit && cookie) {
   trialMarked = !!(r && r.ok);
   if (!trialMarked) say(`⚠ Marking the trial reel posted failed (HTTP ${r ? r.status : 'network'})`);
 }
+const repostHit = media.find((m) => m.repost) || null;
+let repostMarked = false;
+if (repostHit && cookie) {
+  const r = await fetch(SITE + '/api/trial/hand', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie },
+    body: JSON.stringify({ day: istDay(repostHit.posted_at) + '-r', reel: repostToday.reel, ch: CHANNEL, first_line: repostToday.first_line, kind: repostToday.kind || 'winner', why: repostToday.why,
+      permalink: repostHit.permalink, media_id: String(repostHit.ig_id), posted_at: repostHit.posted_at }) }).catch(() => null);
+  repostMarked = !!(r && r.ok);
+  if (!repostMarked) say(`⚠ Marking the repost posted failed (HTTP ${r ? r.status : 'network'})`);
+}
 // 8. today's posting state for this channel (owner, 7 Nov 2026): sessions read these lines instead of asking the owner
 if (POST_CHECK) {
   const IST = 5.5 * 3600e3, today = istDay(new Date(NOW).toISOString()), hm = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(11, 16);
@@ -319,6 +364,7 @@ if (POST_CHECK) {
     if (m.template_id) seen.add(m.template_id);
     if (m.trial) { seen.add(trialToday.reel);   // a new reel made for the trial (kind experiment) is not also listed as NOT POSTED
       lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
+    if (m.repost) { lines.push(`POSTED repost: ${repostToday.reel} at ${hm(m.posted_at)} IST (${repostMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
   for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {
@@ -327,6 +373,8 @@ if (POST_CHECK) {
   }
   if (trialToday && !trialHit) { const late = NOW > Date.parse(`${today}T${trialToday.clock}:00+05:30`) + 30 * 60e3;
     lines.push(`NOT POSTED trial ${trialToday.clock}: ${trialToday.reel}${late ? ' (overdue)' : ' (not due yet)'}`); }
+  if (repostToday && !repostHit) { const late = NOW > Date.parse(`${today}T${repostToday.clock}:00+05:30`) + 30 * 60e3;
+    lines.push(`NOT POSTED repost ${repostToday.clock}: ${repostToday.reel}${late ? ' (overdue)' : ' (not due yet)'}`); }
   if (!lines.length) lines.push(`POSTED ${CHANNEL}: nothing planned or posted today (${today})`);
   for (const l of lines) say(l);
 }

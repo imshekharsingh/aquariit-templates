@@ -7,11 +7,14 @@ import { fileURLToPath } from 'node:url';
 import { KITS, kitText, kitCopy } from './channel3/kit-inline.mjs';
 import { gateProblems } from './review-gate.mjs';
 import { cardGate } from './client-gate.mjs';
+import { isLean, LEAN_ON } from './lean.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = join(root, 'templates');
 const errors = [];
 const err = (m) => errors.push(m);
+// LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): taste checks print as notes instead of failing the push
+const notes = [], taste = (m) => (LEAN_ON ? notes.push(m) : err(m));
 const ID_RE = /^(\d{4}-\d{2}-\d{2})(?:-(\d{2})(\d{2}))?$/;
 const ALLOWED_ORIGINS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const readJSON = (p, label) => {
@@ -129,7 +132,7 @@ if (caps) {
 }
 
 // 4d2. AI label (owner, 24 Nov 2026): from 27 Nov every visible reel has "aiLabel": true or false (true when anything looks realistic enough to pass as real
-// footage); the builder sets it, the critic checks it (design/critic.md), the app shows it and Post now sends it to Instagram
+// footage); the builder sets it, the critic checks it (design/archive/critic.md), the app shows it and Post now sends it to Instagram
 if (caps) for (const [name, j] of Object.entries(caps)) {
   if (!j || j.hidden || j.sample || !j.postOn || j.postOn < '2026-11-27') continue;
   if (typeof j.aiLabel !== 'boolean') err(`captions.json ${name}: add "aiLabel": true or false (true when anything looks realistic enough to pass as real footage; runbook-reels.md "AI label")`);
@@ -148,7 +151,7 @@ if (caps) {
   }
 }
 
-// 4e. tech rotation (owner, 22 Nov 2026: "every reel looks the same, no variation"; design/rules-tech.md "X" and "Rotation"): every visible tech
+// 4e. tech rotation (owner, 22 Nov 2026: "every reel looks the same, no variation"; design/archive/rules-tech.md "X" and "Rotation"): every visible tech
 // entry posting from 2026-11-22 has "format" and "device"; no two consecutive posting days share a format or a device class; at most one
 // "charging" (battery or charging) reel in any 7 days
 if (caps) {
@@ -157,20 +160,20 @@ if (caps) {
     .sort((a, b) => a[1].postOn.localeCompare(b[1].postOn));
   const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
   for (const [n, e] of tech) {
-    if (!FORMATS.includes(e.format)) err(`captions.json ${n}: tech needs "format": one of ${FORMATS.join(', ')} (design/rules-tech.md "X")`);
-    if (!DEVICES.includes(e.device)) err(`captions.json ${n}: tech needs "device": one of ${DEVICES.join(', ')} (battery or charging topics are "charging")`);
+    if (!FORMATS.includes(e.format)) (isLean(e) ? taste : err)(`captions.json ${n}: tech needs "format": one of ${FORMATS.join(', ')} (design/archive/rules-tech.md "X")`);
+    if (!DEVICES.includes(e.device)) (isLean(e) ? taste : err)(`captions.json ${n}: tech needs "device": one of ${DEVICES.join(', ')} (battery or charging topics are "charging")`);
   }
   for (let i = 1; i < tech.length; i++) {
     const [pn, p] = tech[i - 1], [n, e] = tech[i];
     if (p.postOn === e.postOn) err(`captions.json ${n}: a second visible tech reel on ${e.postOn} (with ${pn}); one a day (hide the replaced one)`);
     else if (day(e.postOn) - day(p.postOn) === 1 && !/^(client|studio) /.test(e.rotationWaived || '')) {
       // "rotationWaived": "client <date time> ..." = the client's OK, or a studio call on our own house rule (logged),  to repeat a format or device class the day after
-      if (p.format && p.format === e.format) err(`captions.json ${n}: format "${e.format}" again the day after ${pn}; rotate formats (design/rules-tech.md "Rotation")`);
-      if (p.device && p.device === e.device) err(`captions.json ${n}: device "${e.device}" again the day after ${pn}; rotate device classes (design/rules-tech.md "Rotation")`);
+      if (p.format && p.format === e.format) (isLean(e) ? taste : err)(`captions.json ${n}: format "${e.format}" again the day after ${pn}; rotate formats (design/archive/rules-tech.md "Rotation")`);
+      if (p.device && p.device === e.device) (isLean(e) ? taste : err)(`captions.json ${n}: device "${e.device}" again the day after ${pn}; rotate device classes (design/archive/rules-tech.md "Rotation")`);
     }
   }
   const chg = tech.filter(([, e]) => e.device === 'charging');
-  for (let i = 1; i < chg.length; i++) if (day(chg[i][1].postOn) - day(chg[i - 1][1].postOn) < 7) err(`captions.json ${chg[i][0]}: a second battery / charging reel within 7 days of ${chg[i - 1][0]} (at most one a week)`);
+  for (let i = 1; i < chg.length; i++) if (day(chg[i][1].postOn) - day(chg[i - 1][1].postOn) < 7) (isLean(chg[i][1]) ? taste : err)(`captions.json ${chg[i][0]}: a second battery / charging reel within 7 days of ${chg[i - 1][0]} (at most one a week)`);
 }
 
 // 4f. style record (owner chat, 25 Nov 2026; design/what-works.md "Style record"): every visible web / tech / Turns Out entry posting from 2026-11-25
@@ -181,7 +184,7 @@ if (caps) {
   const HOOKS = ['question', 'claim', 'number', 'contrast'], LOOKS = ['dark', 'light'], YN = ['yes', 'no'], PAY = ['tip', 'fact'];
   const nowIST = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   for (const [n, e] of Object.entries(caps)) {
-    if (!e || e.hidden || e.sample || !['web', 'tech', 'c3'].includes(e.channel) || !/^\d{4}-\d{2}-\d{2}$/.test(e.postOn || '') || e.postOn < '2026-11-25') continue;
+    if (!e || e.hidden || e.sample || !['web', 'tech', 'c3'].includes(e.channel) || !/^\d{4}-\d{2}-\d{2}$/.test(e.postOn || '') || e.postOn < '2026-11-25' || isLean(e)) continue;   // lean reels: the style record is filled after posting, never a block
     const st = e.style;
     if (!st || typeof st !== 'object') { err(`captions.json ${n}: add a "style" object (lengthS, wordsPerS, shotChanges, hookType, look, hero, firstSecondTension, payoff; design/what-works.md "Style record")`); continue; }
     const num = (k) => st[k] === null || (typeof st[k] === 'number' && st[k] >= 0);
@@ -197,7 +200,7 @@ if (caps) {
   }
 }
 
-// 4d. the Mandatory Gate (owner, 7 Nov 2026; design/mandatory.md): every reel posting from 2026-11-08 on has review/<channel>/<name>.md with
+// 4d. the Mandatory Gate (owner, 7 Nov 2026; design/archive/mandatory.md): every reel posting from 2026-11-08 on has review/<channel>/<name>.md with
 // all 13 items PASS and their evidence (item 13, after the render, may be PENDING until its post day is past); scripts/review-gate.mjs
 if (caps) for (const m of gateProblems(caps)) err(m);
 // the reel card (owner chat, 11 Dec 2026; studio-handover skill): a reel with a draft in progress carries idea, client words, locked list, tried and rejected, step and next at the top of its review file
@@ -237,15 +240,15 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
   for (const f of existsSync(D) ? readdirSync(D).filter((x) => x.endsWith('.html')) : []) { const sc = readFileSync(join(D, f), 'utf8');
     for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) err(`scripts/explainer/demo/${f}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs scripts/explainer/demo/${f}`); } } }
 
-// 5c. kit upgrades are not optional (client 17 Dec 2026: "it should actually show up in the reels we are making"; ground rules 9, design/kit-upgrades.md):
+// 5c. kit upgrades are not optional (client 17 Dec 2026: "it should actually show up in the reels we are making"; ground rules 9, design/archive/kit-upgrades.md):
 // every scene with the kit head carries every required piece (design/kit-upgrades.json), unless it was built before that piece existed
 { const KU = JSON.parse(readFileSync(join(root, 'design/kit-upgrades.json'), 'utf8'));
   for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
     for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!sc.includes('/*kitsound:begin*/')) continue;
       for (const k of KU.required) { if ((KU.before[k.id] || []).includes(f)) continue;
-        if (!sc.includes(k.block) || !sc.includes(k.install) || (k.call && !sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, '').includes(k.call))) err(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install}${k.call ? ' and a ' + k.call + '...) call' : ''} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/kit-upgrades.md)`); } } } }
+        if (!sc.includes(k.block) || !sc.includes(k.install) || (k.call && !sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, '').includes(k.call))) taste(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install}${k.call ? ' and a ' + k.call + '...) call' : ''} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/archive/kit-upgrades.md)`); } } } }
 
-// 5c2. kit effects are wired (20 Dec 2026, Tech Mon 21 builder; design/fixed-faults.md F15): PV.draw / PV.drop (and every PK.fx piece) only draw if the
+// 5c2. kit effects are wired (20 Dec 2026, Tech Mon 21 builder; design/archive/fixed-faults.md F15): PV.draw / PV.drop (and every PK.fx piece) only draw if the
 // scene calls PK.reset(DUR) in anchors() and PK.apply(t) at the end of seek(t). tech-safari-dark called only KM.reset, so its VFX draws never showed
 // (overlay opacity 0 for the whole reel) and scenes copied from it inherited the silent loss. Kit blocks are left out of the search.
 { const OLD = ['tech-safari-dark.html'];   // posted 20 Dec before this check; never add a new scene here
@@ -254,16 +257,21 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
       const body = readFileSync(join(D, f), 'utf8').replace(/\/\*(\w+):begin\*\/[\s\S]*?\/\*\1:end\*\//g, '');
       if (!/\bPV\.(draw|drop)\(/.test(body)) continue;
       const miss = ['PK.reset(', 'PK.apply('].filter((k) => !body.includes(k));
-      if (miss.length) err(`${d}/${f}: calls PV.draw / PV.drop but never ${miss.join(' or ')}: the VFX draw silently never shows (PK.reset(DUR) in anchors(), PK.apply(t) at the end of seek(t); design/fixed-faults.md F15)`); } } }
+      if (miss.length) err(`${d}/${f}: calls PV.draw / PV.drop but never ${miss.join(' or ')}: the VFX draw silently never shows (PK.reset(DUR) in anchors(), PK.apply(t) at the end of seek(t); design/archive/fixed-faults.md F15)`); } } }
 
-// 5e. BAR gate (client, 20 Dec 2026: 84-growbox was below the reels we post and every check passed it; design/bar-gate.md): a reel posting from
+// 5f. studio upload (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; design/auto-post.json): the config only.
+// The release itself is his approval, checked by the Worker and again by scripts/ig-publish.mjs at post time.
+{ const { configProblems, loadCfg } = await import('./auto-post-gate.mjs');
+  for (const x of configProblems(loadCfg())) err(`design/auto-post.json: ${x}`); }
+
+// 5e. BAR gate (client, 20 Dec 2026: 84-growbox was below the reels we post and every check passed it; design/archive/bar-gate.md): a reel posting from
 // design/bar-reels.json "from" is not unhidden until its review file has BAR: HOLDS from a reviewer who did not build it (scripts/qa/bar-gate.mjs)
 if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');
   for (const [n, e] of Object.entries(caps)) { if (!e || e.hidden || e.sample) continue; const f = join(root, 'review', e.channel || 'x', `${n}.md`);
     for (const x of barProblems(n, e, existsSync(f) ? readFileSync(f, 'utf8') : '')) err(`captions.json ${n} is unhidden but ${x}`); } }
 
 // 5d. colour design per reel (client 17 Dec 2026 on 80-anchor-flip: "Hero object colour grading should be done better, it gives same feel across all
-// our reels"; scripts/kit/colour.js, design/kit-upgrades.md K3): a scene that calls PC.use has its line in design/colour-ledger.json, and its hero and
+// our reels"; scripts/kit/colour.js, design/archive/kit-upgrades.md K3): a scene that calls PC.use has its line in design/colour-ledger.json, and its hero and
 // ground are not both within 30 deg of hue of any of the 3 reels before it on its channel (a light or grey ground is its own family); a ledger line with
 // "waived": "client <date time> ..." (the client's own answer, e.g. he picked a look-board option that repeats the last approved look) skips this one test
 { const L = JSON.parse(readFileSync(join(root, 'design/colour-ledger.json'), 'utf8'));
@@ -272,7 +280,7 @@ if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');
   const fam = (h) => { const x = hsb(h); return !x ? null : x[2] > .6 && x[1] < .25 ? 'light' : x[1] < .18 ? 'grey' : x[0]; };
   const near = (a, b) => a == null || b == null ? a === b : typeof a === 'string' || typeof b === 'string' ? a === b : Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) <= 30;
   const heroNear = (a, b) => { const x = hsb(a), y = hsb(b); if (!x || !y) return true; return near(x[1] < .18 ? 'grey' : x[0], y[1] < .18 ? 'grey' : y[0]); };
-  // 18 Dec 2026 (client "go with all 5 plans"; design/core.md principle 9): a line whose "house" names one of its channel's looks in
+  // 18 Dec 2026 (client "go with all 5 plans"; design/archive/core.md principle 9): a line whose "house" names one of its channel's looks in
   // design/house-looks.json is a house look, refined reel to reel, so the 3-reel repeat test does not apply to it
   const HL = JSON.parse(readFileSync(join(root, 'design/house-looks.json'), 'utf8'));
   const isHouse = (ch, e) => !!e.house && (HL[ch] || []).some((h) => h.id === e.house);
@@ -280,11 +288,11 @@ if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');
   for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
     for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!/\bPC\.use\(/.test(sc.replace(/\/\*colour:begin\*\/[\s\S]*?\/\*colour:end\*\//, ''))) continue;
       let ch = null, i = -1; for (const c of ['web', 'tech', 'c3']) { const k = (L[c] || []).findIndex((e) => e.scene === f); if (k >= 0) { ch = c; i = k; } }
-      if (!ch) { err(`${d}/${f}: calls PC.use but has no line in design/colour-ledger.json (scene, set, hero, ground): add it (design/kit-upgrades.md K3)`); continue; }
+      if (!ch) { taste(`${d}/${f}: calls PC.use but has no line in design/colour-ledger.json (scene, set, hero, ground): add it (design/archive/kit-upgrades.md K3)`); continue; }
       const me = L[ch][i];
-      if (me.house && !isHouse(ch, me)) err(`design/colour-ledger.json: ${f} names house look "${me.house}", which is not one of the ${ch} looks in design/house-looks.json`);
+      if (me.house && !isHouse(ch, me)) taste(`design/colour-ledger.json: ${f} names house look "${me.house}", which is not one of the ${ch} looks in design/house-looks.json`);
       for (const prev of L[ch].slice(Math.max(0, i - 3), i)) if (!/^client /.test(me.waived || '') && !isHouse(ch, me) && heroNear(me.hero, prev.hero) && near(fam(me.ground), fam(prev.ground)))
-        err(`${d}/${f}: colour design "${me.set}" (hero ${me.hero}, ground ${me.ground}) repeats ${prev.scene} (hero ${prev.hero}, ground ${prev.ground}) from the channel's last 3 reels: pick another set or PC.golden main (client 17 Dec: "same feel across all our reels")`); } } }
+        taste(`${d}/${f}: colour design "${me.set}" (hero ${me.hero}, ground ${me.ground}) repeats ${prev.scene} (hero ${prev.hero}, ground ${prev.ground}) from the channel's last 3 reels: pick another set or PC.golden main (client 17 Dec: "same feel across all our reels")`); } } }
 
 // 6. every ffmpeg command that writes a delivered MP4 puts the moov atom first (owner, 6 Nov 2026: reels were slow to start in the app because
 // the sound remux dropped +faststart). A command writes an MP4 when a *.mp4 argument is not an input (-i), or when it encodes AAC (the final mux).
@@ -324,6 +332,7 @@ if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');
   if (/journey\.cache\/answer-v1/.test(wk)) err('journey store: the answer must not live only in the per-data-centre cache again');
   if (!/priority: true/.test(idx) || !/Sent to the studio/.test(idx) || !/priority IS NOT NULL/.test(wk)) err('fix button: a red board row needs Fix -> /api/feedback priority, "Sent to the studio", priority items listed first');
 }
+if (notes.length) console.log(`taste notes (lean mode, reported, not blocking; scripts/lean.mjs): ${notes.length}\n` + notes.slice(0, 20).map((e) => '  - ' + e.slice(0, 200)).join('\n'));
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => '  - ' + e).join('\n'));
   process.exit(1);

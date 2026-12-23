@@ -1,0 +1,92 @@
+{
+  "note": "Settings for the studio app (templates/studio/index.html). channels: one line per channel, in posting order. key = captions.json channel; name = shown everywhere; colour = its dot, stripe and glow; cadence = 'daily' or a list of days (Mon..Sun; a Lab channel without one has no fixed slots); perDay = reels a day; trial = has a daily trial reel; shorts = gets YouTube Shorts text; pausedUntil = no empty slots shown before that day; home = 'lab' puts the channel's work in the Lab screen instead of Today; profile = key in /channels/channels.json (defaults to key). growth: per channel a short status (one line on the card) and working / notWorking / changing, rewritten by the morning audit. live: true makes this app the home page (old app at /classic/); false = the preview at /studio/ only. lanes: the rows of the Today day view (client 23 Dec: web main, web trial, Tech, Turns Out, storytelling; Instagram and Shorts side by side); empty = what a lane with no reel says; instagram = placeholder while the account does not exist. youtube: per channel 'missing' (placeholder 'Channel: Prashant is creating it' with an Add button), 'test' (connected, uploads after one test), 'on'.",
+  "live": true,
+  "defaultAt": "20:00",
+  "channels": [
+    {
+      "key": "web",
+      "name": "Web",
+      "colour": "#ff5b3a",
+      "cadence": "daily",
+      "perDay": 1,
+      "trial": true
+    },
+    {
+      "key": "c3",
+      "name": "Turns Out",
+      "colour": "#f2be4a",
+      "perDay": 1,
+      "shorts": true,
+      "home": "lab"
+    },
+    {
+      "key": "tech",
+      "name": "Tech",
+      "colour": "#6b93ff",
+      "perDay": 1,
+      "home": "lab"
+    }
+  ],
+  "growth": {
+    "asOf": "23 Dec",
+    "web": {
+      "working": "Everyday faults on your own phone, told with a question hook. Mid-Dec reels on those topics got back to about 1,100 reach, and the cheap 13 s email trial reached 2,261.",
+      "notWorking": "Polish didn't bring reach: grades never predicted views. Re-uploads get buried, and only about 1 in 1,000 people reached follows.",
+      "changing": "Back to the November winners' look and topics, a slower voice, and a follow line with the series number on every reel.",
+      "status": "Recovering: reach back near 1,100"
+    },
+    "c3": {
+      "working": "Reach holds near 1,000 a post.",
+      "notWorking": "Almost no shares and only 12 followers, so it isn't building an audience yet.",
+      "changing": "Paused, then back on 28 Dec with a new plan from the research.",
+      "status": "In the Lab"
+    },
+    "tech": {
+      "working": "Buyer questions (\"is X worth it?\") reach 1,000-1,450, about ten times the other Tech reels.",
+      "notWorking": "Everything else stays near 110 reach, with 15 followers after 63 posts.",
+      "changing": "Paused, then back on 28 Dec with buyer questions only.",
+      "status": "In the Lab"
+    }
+  },
+  "lanes": [
+    {
+      "id": "web",
+      "ch": "web",
+      "kind": "main",
+      "name": "Web"
+    },
+    {
+      "id": "web-trial",
+      "ch": "web",
+      "kind": "trial",
+      "name": "Web trial"
+    },
+    {
+      "id": "tech",
+      "ch": "tech",
+      "kind": "main",
+      "name": "Tech",
+      "empty": "Paused while the channel is rethought"
+    },
+    {
+      "id": "c3",
+      "ch": "c3",
+      "kind": "main",
+      "name": "Turns Out"
+    },
+    {
+      "id": "story",
+      "ch": "story",
+      "kind": "main",
+      "name": "Storytelling",
+      "instagram": "Account: Prashant is creating it",
+      "empty": "No reel planned"
+    }
+  ],
+  "youtube": {
+    "web": "missing",
+    "tech": "missing",
+    "c3": "test",
+    "story": "missing"
+  }
+}

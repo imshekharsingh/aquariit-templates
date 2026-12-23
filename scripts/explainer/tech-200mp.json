@@ -1,0 +1,185 @@
+{
+ "name": "showreel-tech-200mp",
+ "seek": "scripts/explainer/tech-200mp.html",
+ "style": "Tech buyer's-question reel (verdict series): your 200 MP camera saves 12.5 MP at night. Our own phone camera bump with 200 MP on its lens ring; the camera dives into its sensor: a tile of tiny dots over the street it sees. At night each tiny dot catches little light (grain), 16 dots join into one (4x4) and the photo gets brighter; the counter lands on 12.5 MP. A 48 MP sensor beside it joins 4 into one and lands at 12. Daylight: a 4x crop of the street: the 200 keeps 12.5 MP, the 48 drops to 3 MP. One DEPENDS stamp on the 200 MP tile, send line, NEXT end card. Still camera with one push; house look tech-graphite-cobalt.",
+ "dur": 37.8,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.6,
+ "palette": "black",
+ "voice": {
+  "text": "Your camera says two hundred megapixels. That's two hundred million tiny dots. But at night, your photo has just twelve and a half million. Each dot is so small, it catches little light. So in the dark, sixteen dots join into one big dot. A forty-eight megapixel phone joins four, and lands near twelve million too. Zoom into a bright photo, and the big number finally helps. Zoom a lot? Buy it. If not, skip it. Send this to someone who's buying a phone.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   2.9,
+   5.6,
+   9.75,
+   13.4,
+   17.9,
+   23.1,
+   27.8,
+   29.2,
+   30.3,
+   32.3
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.8,
+   null,
+   0.8,
+   0.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    212,
+    286,
+    500,
+    574
+   ],
+   "subject": [
+    212,
+    286,
+    500,
+    574
+   ],
+   "from": 3.6,
+   "to": 5.6
+  },
+  "mute": {
+   "before": {
+    "say": "dots"
+   },
+   "after": [
+    23.9,
+    24.6
+   ],
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#16171a",
+    "#101113",
+    "#08090a"
+   ],
+   "product": [
+    "#08090a",
+    "#0a0f22",
+    "#131a33",
+    "#16171a",
+    "#1838d6",
+    "#1b1e26",
+    "#1f2024",
+    "#24262b",
+    "#2b55ff",
+    "#3a3c42",
+    "#6d7078",
+    "#9a9ca3",
+    "#a08a5a",
+    "#c8d7ff",
+    "#eef2ff",
+    "#efece2"
+   ],
+   "lead": "#2b55ff",
+   "support": [
+    "#c8d7ff",
+    "#efece2",
+    "#1f2024",
+    "#16171a",
+    "#6d7078",
+    "#9be15a",
+    "#2a2b30"
+   ],
+   "alert": "#c8d7ff",
+   "ink": "#101113",
+   "look": "tech-graphite-cobalt"
+  },
+  "textclear_ok": [
+   [
+    22.6,
+    28.4,
+    "the 4x crop of our drawn café sign: blocky dots by design (fewer dots in a crop), OCR reads the dots"
+   ],
+   [
+    28.4,
+    38.4,
+    "the DEPENDS stamp's word sits on its own split fill by design (series stamp, scripts/kit/payorskip.js)"
+   ]
+  ],
+  "flicker_ok": [
+   [
+    5.5,
+    17.0,
+    "grain in the dark crossfades three times a second (each tiny dot catches little light) and the sensor reads out row by row on purpose"
+   ],
+   [
+    15.4,
+    16.6,
+    "the dots join with a cobalt outline flash"
+   ],
+   [
+    17.6,
+    19.9,
+    "the 48 MP dots join (cobalt outline) and its counter rolls"
+   ],
+   [
+    2.5,
+    3.8,
+    "the dive: the camera bump opens into the sensor"
+   ],
+   [
+    28.9,
+    30.1,
+    "the DEPENDS stamp lands (real voice: ~29.6 s)"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Samsung's 200 MP sensors: smaller pixels have less area to catch light; in low light 16 pixels merge to work as a 12.5 MP sensor; full 200 MP in bright light; 12.5 MP kept up to 4x zoom",
+   "source": "Samsung Semiconductor tech blog, What defines a true 200-megapixel experience",
+   "url": "https://semiconductor.samsung.com/news-events/tech-blog/what-defines-a-true-200-megapixel-experience/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "A 200 MP image sensor's default output can be 12.5 MP; 50 MP and 200 MP are settings",
+   "source": "Samsung Semiconductor, Ultra-high resolution image sensors",
+   "url": "https://semiconductor.samsung.com/technologies/image-sensor/ultra-high-resolution/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "Redmi Note 15 Pro+ 5G: 200MP main camera, 0.56 µm pixels, 16in1 to 2.24 µm",
+   "source": "Xiaomi, Redmi Note 15 Pro+ 5G specs",
+   "url": "https://www.mi.com/uk/product/redmi-note-15-pro-plus-5g/specs/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "48MP quad-pixel sensor combines every four pixels into one large quad pixel (2.44 µm), keeping photo size at 12MP",
+   "source": "Apple Newsroom, Apple debuts iPhone 14 Pro and iPhone 14 Pro Max (7 Sep 2022)",
+   "url": "https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+   "read": "2026-12-23"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 40
+}

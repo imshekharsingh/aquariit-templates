@@ -7,7 +7,7 @@ the rule now in the kit", and the kit changed the same day (PB deal, become, tra
 
 Run inside the 09:00 IST "Morning audit and study" task (from 19 Dec 2026; before that the 18:47 "Reference study" task), so a new pattern is live by 10:30 for the 11:00 builds.
 Patterns only (layout, motion, pacing, type, sound timing). Never the reference's footage, copy, art, characters, palette pairing or a near-identical
-look (design/safety.md rule 1). A reference is never a grading anchor: the grade is the layered grade against the reel's own card (design/critic.md).
+look (design/safety.md rule 1). A reference is never a grading anchor: the grade is the layered grade against the reel's own card (design/archive/critic.md).
 
 ## Cost
 - No new reference: one "Owner answers" `refs` run and a log read, then stop. Nothing committed, nothing posted. About $0.30-0.80.
@@ -36,7 +36,7 @@ look (design/safety.md rule 1). A reference is never a grading anchor: the grade
    dated MISSING line in design/todo.md with its numbers, for the next kit session (money rule: ask the client before a kit job over ~$5).
 6. **Write it down**: review/refs/ref-<id>/motion-read.md (the table, like Ref 42's) and its strips (small JPEGs, study material only); one line
    per pattern in design/references.md "Daily reference study": `RS-<id>-<n> <pattern, measured> -> <kit piece / default / MISSING todo line>`.
-   These ids are what a direction card's `Ref patterns:` line names (design/direction.md).
+   These ids are what a direction card's `Ref patterns:` line names (design/archive/direction.md).
 7. Mark the reference studied in the app: "Owner answers" `refs-done` `{"ids":[<id>],"state":"studied","note":"RS-<id>-1..n: <the kit pieces>"}`.
 8. Fresh `claude/ref-study-<id>` branch from main, `npm run check`, push (the pipeline merges), one handoff-log entry. Reply in plain words, three
    parts: Done, In progress, Need from you.

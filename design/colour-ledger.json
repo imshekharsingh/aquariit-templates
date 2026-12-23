@@ -84,11 +84,11 @@
   },
   {
    "scene": "88-pinchzoom.html",
-   "set": "web-ink-vermilion (PC.use set object, house look)",
-   "hero": "#f0603a",
-   "ground": "#10111d",
-   "date": "2026-12-22",
-   "house": "web-ink-vermilion"
+   "set": "web-nov-classic (PC.use set object, Nov look rework 23 Dec, design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
   },
   {
    "scene": "88-accordion.html",
@@ -121,6 +121,94 @@
    "ground": "#10111d",
    "date": "2026-12-25",
    "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "91-iconwords.html",
+   "set": "web-ink-vermilion (PC.use set object, house look)",
+   "hero": "#f0603a",
+   "ground": "#10111d",
+   "date": "2026-12-24",
+   "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "91-iconwords-nov.html",
+   "set": "web-nov-classic (PC.use set object, house look; design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-24",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "92-textjump.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "93-tabmono.html",
+   "set": "web-nov-classic (PC.use set object, house look; design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-26",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "sheet-01-trim.html",
+   "set": "web-nov-classic with a mint accent (Fix the Sheet experimental channel: #111214 ground, mint #7cf0b6, fault red #ff5a4a)",
+   "hero": "#7cf0b6",
+   "ground": "#111214",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "95-spinwobble.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-27",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "97-listsort.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-29",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "96-popjump.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-28",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "96-ticker.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-25",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "97-toggle.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-26",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "98-photoflash.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-27",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [
@@ -203,6 +291,42 @@
    "date": "2026-12-23",
    "note": "house look, no board wait (core 9)",
    "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-fast-charge.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-airpods-pro3.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-night-stack.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-200mp.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
   }
  ],
  "c3": [
@@ -262,6 +386,14 @@
    "hero": "#ef5a32",
    "ground": "#e6eded",
    "date": "2026-12-22",
+   "house": "c3-mist-vermilion"
+  },
+  {
+   "scene": "c3-grease-fire.html",
+   "set": "own: house look c3-mist-vermilion (PC.use set object, client pick 19 Dec)",
+   "hero": "#ef5a32",
+   "ground": "#e6eded",
+   "date": "2026-12-23",
    "house": "c3-mist-vermilion"
   }
  ]

@@ -24,7 +24,7 @@ const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
 const call = async (path, { method = 'GET', body, hdr = {} } = {}) => { const r = await worker.fetch(new Request('https://t' + path, { method, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...hdr }, body: body ? JSON.stringify(body) : undefined }), env, { waitUntil() {} });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch { /* not json */ } return { s: r.status, j }; };
 const D = '2026-12-19', D2 = '2030-01-01';
-let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '19:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
+let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '20:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
 r = await worker.fetch(new Request('https://t/api/trial'), env, { waitUntil() {} }); ok('signed out is refused', r.status === 401);
 r = await call('/api/trial/status', { method: 'POST', body: { day: D, state: 'queued', reel: 'showreel-19-numbers' }, hdr: { 'X-Requested-With': '' } }); ok('a cross-site style call is refused', r.s === 403);
 r = await call('/api/trial/sign', { method: 'POST', body: { day: D } }); ok('no links before the day is claimed', r.s === 409);
@@ -42,6 +42,10 @@ ok('no links when the video is not in the store', r.s === 409 && r.j.error === '
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-20' } }); ok('"I posted it" marks the day posted by hand', r.s === 200 && r.j.row.state === 'posted' && r.j.row.line === 'Posted by hand');
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21', reel: 'showreel-19-numbers', first_line: 'New words' } }); ok('"I posted the trial" before the run creates a posted day', r.s === 200 && r.j.row.state === 'posted' && r.j.row.reel === 'showreel-19-numbers');
 r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-21', state: 'queued', reel: 'showreel-19-numbers' } }); ok('...and that day\'s 19:00 run is cancelled (claim refused)', r.s === 409 && r.j.error === 'posted');
+// 22 Dec 2026 (client: two winner reposts a week beside the daily trial): the repost is its own row, <day>-r, and never touches the day's trial
+r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21-r', reel: 'showreel-35-list', first_line: 'Repost words', kind: 'winner' } }); ok('a repost posted by hand gets its own row (<day>-r)', r.s === 200 && r.j.row.day === '2026-12-21-r' && r.j.row.reel === 'showreel-35-list');
+r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21x', reel: 'showreel-35-list' } }); ok('any other day key is refused', r.s === 400);
+r = await call('/api/trial'); ok('GET /api/trial: both rows of that day, and the plan\'s reposts list', r.s === 200 && ['2026-12-21', '2026-12-21-r'].every((d) => r.j.rows.some((x) => x.day === d)) && Array.isArray(r.j.reposts));
 
 // ---------- part 2: the picker and the publisher against a mock site + mock Instagram ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });
@@ -74,7 +78,7 @@ const igSrv = await serve(async (q, s) => {
   const u = new URL(q.url, 'http://x'), body = new URLSearchParams(await read(q)), send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
   if (u.pathname === '/me') return send({ user_id: '1', username: 'webin20sec' });
   if (u.pathname === '/me/content_publishing_limit') return send({ data: [{ quota_usage: 1, config: { quota_total: 50 } }] });
-  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.existing || [] });
+  if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.published ? [{ id: 'M1', permalink: 'https://www.instagram.com/reel/M1/', timestamp: new Date().toISOString(), caption: 'x' }, ...(log.existing || [])] : log.existing || [] });   // a published post shows on the account (live check, 23 Dec 2026)
   if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); return send({ id: 'C1' }); }
   if (u.pathname === '/C1') return send({ status_code: 'FINISHED' });
   if (u.pathname === '/me/media_publish') { log.published = (log.published || 0) + 1; return send({ id: 'M1' }); }

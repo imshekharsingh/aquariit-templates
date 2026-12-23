@@ -9,6 +9,7 @@ import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
 import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
 import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
+import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
@@ -397,6 +398,48 @@ export function verdictWake(env, text, fetchFn = fetch) {
   return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel: m[2], text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+}
+// ---- Lab (client 23 Dec 2026: "create one section altogether, and you can call it lab, where you give me one thing to follow. I do that, I acknowledge.
+// Then you move to the next piece"): the tasks live in templates/lab/lab.json (served at /lab/lab.json); this stores each Done (and Undo) in D1
+// lab_state and comments it on the GitHub issue labelled lab-log (app-verdict.yml cmd=lab), so a builder watching that issue hears it at once.
+export const LAB_ID = /^[a-z0-9][a-z0-9-]{1,60}$/;
+let labReady = null;
+async function labDb(env) {
+  if (!env.DB) return null;
+  labReady = labReady || env.DB.exec('CREATE TABLE IF NOT EXISTS lab_state (id TEXT PRIMARY KEY, done_at TEXT, answer TEXT, undone_at TEXT)').catch((e) => { labReady = null; throw e; });
+  await labReady; return env.DB;
+}
+export function labWake(env, text, fetchFn = fetch) {
+  const token = wakeToken(env); if (!token) return null;
+  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'lab', reel: '', text: text.slice(0, 600) } }) }).then((r) => r.status, () => 0);
+}
+async function labApi(request, env, p, ctx) {
+  if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ state: {} }) : jres({ error: 'forbidden' }, 403);
+  let db; try { db = await labDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  if (request.method === 'GET') {
+    const { results } = await db.prepare('SELECT id, done_at, answer FROM lab_state WHERE done_at IS NOT NULL').all();
+    const state = {}; for (const r of results || []) state[r.id] = { done_at: r.done_at, answer: r.answer || null };
+    return jres({ state });
+  }
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* handled below */ }
+  const id = b && typeof b.id === 'string' ? b.id.trim() : '';
+  if (!LAB_ID.test(id)) return jres({ error: 'bad-request' }, 400);
+  const now = new Date().toISOString();
+  if (b.undo) {
+    await db.prepare('INSERT INTO lab_state (id, done_at, answer, undone_at) VALUES (?1, NULL, NULL, ?2) ON CONFLICT(id) DO UPDATE SET done_at = NULL, answer = NULL, undone_at = ?2').bind(id, now).run();
+  } else {
+    const answer = typeof b.answer === 'string' ? b.answer.trim().slice(0, 300) : '';
+    const had = await db.prepare('SELECT done_at FROM lab_state WHERE id = ?1').bind(id).first().catch(() => null);
+    if (had && had.done_at) return jres({ ok: true, repeat: true });   // a retried tap is the same Done
+    await db.prepare('INSERT INTO lab_state (id, done_at, answer, undone_at) VALUES (?1, ?2, ?3, NULL) ON CONFLICT(id) DO UPDATE SET done_at = ?2, answer = ?3').bind(id, now, answer || null).run();
+  }
+  const wake = labWake(env, (b.undo ? 'LAB UNDO ' : 'LAB DONE ') + id + (b.undo || !b.answer ? '' : ': ' + String(b.answer).trim().slice(0, 300)));
+  if (wake) { if (ctx && ctx.waitUntil) ctx.waitUntil(wake); else await wake; }
+  return jres({ ok: true });
 }
 async function feedbackApi(request, env, p, url, ctx) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ feedback: [] }) : jres({ error: 'forbidden' }, 403);
@@ -993,6 +1036,145 @@ export const pushWho = (name, m) => `${CH_SHORT[chOfReel(name, m || {})]} · ${r
 export function postPayload(name, m, title) {
   return { title: `${pushWho(name, m)}: ready to post`, body: '', url: '/#reel=' + name, tag: 'ready-' + name };
 }
+// ---- Review before posting (client, 23 Dec 2026 20:27 IST: "I cannot rely on you and your judgment of the reels. So I look at the reel first, I give a
+// quick feedback, and I decide the time when it needs to be uploaded. You take care of the upload ... populate it calendar wise"). Every reel on every channel
+// waits in the app's calendar until the client approves it with a time, or sends it back with a note. An approval holds only for the exact files he saw:
+// the video (v/<reel>.mp4), the cover (c/<reel>-cover.jpg) and the caption + hashtags; a change to any of them asks again. The studio's own uploader
+// (autoPostPlan) posts only an approved reel, at the approved day and time. A send-back is commented to the builder at once (app-verdict.yml cmd=verdict).
+// reel_review = the current decision per reel; review_log = every decision (first-time approvals per channel are counted from it).
+export const REVIEW_TIME = /^([01]\d|2[0-3]):[0-5]\d$/, REVIEW_DAY = /^\d{4}-\d{2}-\d{2}$/;
+// what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
+// auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
+export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
+export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
+  if (!REVIEW_KEY.test(key || '')) return null;
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
+  if (!t) return caps[key] ? { key, reel: key, m: caps[key], first: '', postOn: caps[key].postOn } : null;
+  const q = (((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel));
+  return q && caps[q.reel] ? { key, reel: q.reel, m: caps[q.reel], first: q.first_line || '', postOn: t[1] } : null;
+}
+let reviewReady = null;
+async function reviewDb(env) {
+  if (!env.DB) return null;
+  reviewReady = reviewReady || env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)')]).catch((e) => { reviewReady = null; throw e; });
+  await reviewReady; return env.DB;
+}
+export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+// what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
+export async function reviewSig(env, reel, m, first = '') {
+  if (!env.REELS) return null;
+  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4').catch(() => null), env.REELS.head('c/' + reel + '-cover.jpg').catch(() => null)]);
+  if (!v) return null;
+  return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
+}
+// { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
+async function reviewRows(db, names) {
+  const { results } = await db.prepare('SELECT * FROM reel_review').all().catch(() => ({ results: [] }));
+  const out = {}; for (const r of results || []) if (!names || names.includes(r.reel)) out[r.reel] = r; return out;
+}
+// the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
+// replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
+export function reviewState(row, sig) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig).ok ? 'approved' : 'changed';
+  if (row.state === 'rework' && sig && row.sig && sig !== row.sig) return 'back'; return row.state; }
+// an approval that still matches the files: { ok, day, time, why }
+export function reviewValid(row, sig) {
+  if (!row) return { ok: false, why: 'not reviewed in the app yet' };
+  if (row.state !== 'approved') return { ok: false, why: row.state === 'rework' ? 'sent back for rework in the app' : 'not approved in the app' };
+  if (!sig) return { ok: false, why: 'the video is not in the store' };
+  if (row.sig !== sig) return { ok: false, why: 'the video, cover or caption changed after it was approved: approve it again' };
+  return { ok: true, day: row.day, time: row.time };
+}
+// the one truth the app shows and the studio's poster reads (agreed 23 Dec): { key, reel, state, day, time, valid, why }
+export async function reviewOf(env, key, caps = null) {
+  const db = await reviewDb(env); const cp = caps || await captionsOf(env), tg = reviewTarget(key, cp);
+  if (!db || !tg) return { key, reel: tg ? tg.reel : null, state: 'unknown', valid: false, why: 'unknown reel' };
+  const row = (await reviewRows(db, [key]))[key] || null, sig = await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(row, sig);
+  return { key, reel: tg.reel, state: reviewState(row, sig), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
+}
+// every approval, checked against the files now: [{ key, reel, day, time, at, valid, why }] (the poster's scan)
+export async function listApprovals(env, caps = null) {
+  const db = await reviewDb(env); if (!db) return [];
+  const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
+  return Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, cp), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+    return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+}
+export function reviewWake(env, reel, text, fetchFn = fetch) {
+  const token = wakeToken(env); if (!token) return null;
+  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel, text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+}
+// first-time approvals per channel: a reel counts once, by its FIRST decision (approved first = first time)
+export function reviewStats(log, chOf) {
+  const first = {}; for (const r of log) if (!first[r.reel]) first[r.reel] = r;
+  const out = {}; for (const r of Object.values(first)) { const k = r.ch || chOf(r.reel); out[k] = out[k] || { reviewed: 0, firstTime: 0 }; out[k].reviewed++; if (r.act === 'approve') out[k].firstTime++; }
+  return out;
+}
+// GET /api/review            -> { reviews: { reel: { state, day, time, note, at, valid, why } }, stats }
+// GET /api/review/<reel>     -> { reel, state, day, time, sig, currentSig, valid, why } (the uploader's check)
+// POST { reel, act: 'approve', day, time } | { reel, act: 'rework', note } | { reel, act: 'undo' }   (the client only)
+async function reviewApi(request, env, p, ctx) {
+  let db; try { db = await reviewDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  const caps = await captionsOf(env).catch(() => ({}));
+  const one = /^\/api\/review\/(.+)$/.exec(p);
+  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400); return jres(await reviewOf(env, key, caps)); }
+  if (request.method === 'GET') {
+    const rows = await reviewRows(db, null), reviews = {};
+    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+      reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+    const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
+    return jres({ reviews, stats: reviewStats(results || [], (n) => /^trial:/.test(n) ? 'web' : chOfReel(n, caps[n] || {})) });
+  }
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* below */ }
+  const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
+  if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
+  const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
+  if (b.act === 'approve') {
+    const day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
+    if (!REVIEW_DAY.test(day || '') || !REVIEW_TIME.test(time)) return jres({ error: 'bad-request', why: 'a day and a time (HH:MM) are needed' }, 400);
+    const sig = await reviewSig(env, tg.reel, m, tg.first); if (!sig) return jres({ error: 'no-video', why: 'the video is not in the store yet' }, 409);
+    await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'approved\', ?2, ?3, ?4, NULL, ?5) ON CONFLICT(reel) DO UPDATE SET state = \'approved\', day = ?2, time = ?3, sig = ?4, note = NULL, at = ?5').bind(reel, day, time, sig, t),
+      db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'approve\', ?3, ?4, ?5)').bind(reel, ch, `${day} ${time}`, sig, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: APPROVED for ${day} ${time} IST`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'approved', day, time });
+  }
+  // "not fit" (client 23 Dec 20:33 IST: "I'm not going to give any feedbacks, just that say that it's not fit"): a note is optional; he says whether the
+  // reworked reel keeps its day or moves (day = the day it should go out). The studio works out what is wrong itself.
+  if (b.act === 'rework' || b.act === 'notfit') {
+    const note = typeof b.note === 'string' ? b.note.trim().slice(0, 800) : '', day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn;
+    const seen = await reviewSig(env, tg.reel, m, tg.first);
+    await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'rework\', ?2, NULL, ?5, ?3, ?4) ON CONFLICT(reel) DO UPDATE SET state = \'rework\', day = ?2, time = NULL, sig = ?5, note = ?3, at = ?4').bind(reel, day, note || null, t, seen),
+      db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'rework\', ?3, NULL, ?4)').bind(reel, ch, `${day}${note ? ' ' + note : ''}`, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: SEND BACK: not fit (${day === tg.postOn ? 'keep ' + day : 'move to ' + day})${note ? ': ' + note : ''}. Find what is wrong yourself and rework it.`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'rework', day });
+  }
+  if (b.act === 'undo') {
+    await db.batch([db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(reel), db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'undo\', NULL, NULL, ?3)').bind(reel, ch, t)]);
+    const w = reviewWake(env, tg.reel, `REVIEW ${who}: decision undone, waiting for review again`); if (w && ctx) ctx.waitUntil(w);
+    return jres({ ok: true, reel, state: 'waiting' });
+  }
+  return jres({ error: 'bad-request' }, 400);
+}
+// ---- Shorts posts (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel"): one row per reel
+// (or trial key) once its YouTube Short is up. GET /api/shorts -> { posted: { key: { at, url } } }; POST { key, url } marks one (the uploader, or by hand).
+async function shortsApi(request, env) {
+  if (!env.DB) return jres({ posted: {} });
+  await env.DB.exec('CREATE TABLE IF NOT EXISTS shorts_post (key TEXT PRIMARY KEY, at TEXT NOT NULL, url TEXT)');
+  if (request.method === 'POST') {
+    if (request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    if (!b || !REVIEW_KEY.test(b.key || '')) return jres({ error: 'bad-request' }, 400);
+    const url = typeof b.url === 'string' && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(b.url) ? b.url : null;
+    if (b.undo) await env.DB.prepare('DELETE FROM shorts_post WHERE key = ?1').bind(b.key).run();
+    else await env.DB.prepare('INSERT INTO shorts_post (key, at, url) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDATE SET at = ?2, url = COALESCE(?3, shorts_post.url)').bind(b.key, new Date().toISOString(), url).run();
+  }
+  const { results } = await env.DB.prepare('SELECT * FROM shorts_post').all(); const posted = {}; for (const r of results || []) posted[r.key] = { at: r.at, url: r.url || null };
+  return jres({ posted });
+}
 async function captionsOf(env) {
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
   return r.ok ? r.json() : {};
@@ -1069,7 +1251,8 @@ async function notifyTick(env, now = Date.now()) {
   const caps = await captionsOf(env), up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
   for (const r of ((await db.prepare('SELECT id, at FROM reel_uploaded').all().catch(() => ({}))).results || [])) upAt[r.id] = Date.parse(r.at);
-  const base = Object.entries(caps).filter(([, m]) => m && !m.hidden && !m.sample && m.postOn === day)
+  const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
+  const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
   // the timer runs every 2 minutes: the journey (who the second look cleared) is read only when a reel push is actually due
   const pre = plan(now, base.map((r) => ({ ...r, ready: true })), tests), ready = pre.some((x) => x.reel && x.type !== 'logged') ? await readyMap(env) : {};
@@ -1119,7 +1302,9 @@ async function runCron(env, cron, scheduled) {
   if (cron === SPARE_CRON) { try { const db = await refDb(env); if (db) await purgeClosedRefs(env, db); } catch { /* the list call purges too */ } }
   try { r = cron === SPARE_CRON ? await sparePush(env) : await notifyTick(env, scheduled || Date.now()); } catch (e) { r = { error: String(e && e.message || e) }; }
   if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
-    if (w) r = { watch: w, out: r }; }
+    if (w) r = { watch: w, out: r };
+    let a; try { a = await autoPost(env, scheduled || Date.now()); } catch (e) { a = { error: String(e && e.message || e) }; }
+    if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) }; }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
 }
 // ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).
@@ -1151,11 +1336,14 @@ async function postWatch(env, now = Date.now()) {
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
   const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n))
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
-  if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
+  // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): today's repost (design/trial-plan.json reposts) is watched the same way, on its own row (<day>-r)
+  const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);
+  for (const [t, tday, clock, nm] of [[tq, day, TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
+    let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(tday).first(); } catch { /* counts as not posted */ }
     // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
     // so a deleted post is noticed and a new post of it takes its place
     const verify = tr && tr.state === 'posted' && tr.media_id ? String(tr.media_id) : '';
-    items.push({ name: 'trial:' + tq.reel, trial: tq, verify, ch: TRIAL_PLAN.channel || 'web', key: capKey(tq.first_line), due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') && !verify }); }
+    items.push({ name: nm + t.reel, trial: t, tday, verify, ch: TRIAL_PLAN.channel || 'web', key: capKey(t.first_line), due: Date.parse(`${day}T${clock}:00+05:30`), posted: !!(tr && tr.state === 'posted') && !verify }); }
   await db.prepare('CREATE TABLE IF NOT EXISTS post_watch (day TEXT PRIMARY KEY, last TEXT NOT NULL, n INTEGER NOT NULL)').run();
   const row = await db.prepare('SELECT last, n FROM post_watch WHERE day = ?1').bind(day).first();
   const d = postWatchDue(now, items, row ? Date.parse(row.last) : 0, row ? row.n : 0);
@@ -1180,12 +1368,12 @@ async function postWatch(env, now = Date.now()) {
       if (x.verify) {   // the trial was marked posted: same post still there = nothing to do; a newer post of it = relink; none = it was deleted
         if (p && String(p.id) === x.verify) { taken.add(p.id); continue; }
         if (!p && posts.some((m) => String(m.id) === x.verify)) continue;
-        if (!p) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Deleted on Instagram', error = 'The post was deleted on Instagram. Post it again when you are ready.', media_id = NULL, permalink = NULL WHERE day = ?1").bind(day).run();
+        if (!p) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Deleted on Instagram', error = 'The post was deleted on Instagram. Post it again when you are ready.', media_id = NULL, permalink = NULL WHERE day = ?1").bind(x.tday).run();
           if (x.trial.kind === 'experiment') await db.prepare('DELETE FROM reel_uploaded WHERE id = ?1').bind(x.trial.reel).run();
           marked.push(`${x.name} deleted`); continue; }
         taken.add(p.id);
         const at2 = new Date(p.timestamp).toISOString(), link2 = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
-        await db.prepare("UPDATE ig_trial SET media_id = ?2, permalink = ?3, at = ?4, line = 'Posted by hand' WHERE day = ?1").bind(day, String(p.id), link2, at2).run();
+        await db.prepare("UPDATE ig_trial SET media_id = ?2, permalink = ?3, at = ?4, line = 'Posted by hand' WHERE day = ?1").bind(x.tday, String(p.id), link2, at2).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(x.trial.reel, at2).run();
         await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING').bind(String(p.id), x.trial.kind === 'experiment' ? x.trial.reel : null, link2, at2, String(p.caption || '').slice(0, 2000)).run().catch(() => {});
         marked.push(`${x.name} relinked ${new Date(Date.parse(at2) + IST_MS).toISOString().slice(11, 16)}`); continue; }
@@ -1194,7 +1382,7 @@ async function postWatch(env, now = Date.now()) {
       const at = new Date(p.timestamp).toISOString(), link = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
       if (x.trial) {
         await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = \'Posted by hand\', error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
-          .bind(day, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
+          .bind(x.tday, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.trial.reel, at).run();
       } else await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.name, at).run();
       await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING')
@@ -1203,6 +1391,249 @@ async function postWatch(env, now = Date.now()) {
     }
   }
   return { checked: true, why: d.why, marked, waiting: open.filter((x) => !marked.some((m) => m.startsWith(x.name + ' '))).map((x) => x.name), errors };
+}
+// ---- Studio upload (client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded.
+// You take care of the upload."). The ONLY release is his approval in the app (reel_review, reviewOf / listApprovals: Approve with his day and time; any
+// change to the video, cover or caption voids it). The 2-minute cron starts ig-publish.yml (auto=1) at his time if: the approval is valid, the reel's
+// channel has its studio switch on in design/auto-post.json (web off until tested) and is not switched off in the app, the reel is not held in the app,
+// it is unhidden in captions.json, its video is in the store, it is not marked posted, no post of it is running and it has tries left. A late approval
+// (his time already passed) posts as soon as possible, for up to late_hours after he approved; an old approval never fires a day later on its own.
+// ig-publish.mjs reads his approval again, checks Instagram does not already show the reel (no double post), publishes, confirms it is live and marks it
+// Posted (or reports why not: a push at once). An hour before his time a reel that would not go out gets one push with the reason.
+// Trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet. Runbook design/auto-post.md; learning log design/auto-post-log.md.
+const AUTO_PRE_MS = 60 * 60e3, AUTO_RETRY_MS = 10 * 60e3;
+const autoDue = (e) => Date.parse(`${e.postOn}T${e.postAt}:00+05:30`);
+// his approvals -> one line per reel { reel, ch, postOn, postAt, at, key } (trials kept apart: { trial: true })
+export function autoEntries(approvals, caps) {
+  const out = [];
+  for (const a of approvals || []) {
+    if (!a || a.state !== 'approved' || !a.valid || !/^\d{4}-\d{2}-\d{2}$/.test(a.day || '') || !/^\d{2}:\d{2}$/.test(a.time || '')) continue;
+    const trial = /^trial:/.test(String(a.key || '')), reel = a.reel || (trial ? null : a.key);
+    if (!reel || !POST_REEL.test(reel)) continue;
+    const m = caps[reel] || null;
+    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null });
+  }
+  return out;
+}
+// [due - 1 h, end]: end = late_hours after his time, or after his approval when he approved after his time
+export const autoWindow = (e, cfg) => { const due = autoDue(e), at = Date.parse(e.at || '') || 0, late = (cfg.late_hours || 24) * 3600e3;
+  return { due, from: due - AUTO_PRE_MS, to: (at > due ? at : due) + late }; };
+// one decision per approved reel near its time. state: { approvals: [...], uploaded: Set, holds: Set, off: Set (channels switched off in the app),
+// rows: {reel: ig_publish row}, tries: {reel: n}, video: {reel: bool} }. -> [{ reel, ch, due, act: 'post' | 'wait' | 'skip' | 'warn', why }]
+export function autoPostPlan(now, cfg, caps, state) {
+  const out = [], max = cfg.max_attempts || 2;
+  for (const e of autoEntries(state.approvals, caps)) {
+    const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
+    // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
+    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel, row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
+    if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
+    if (!c) { say('skip', 'this channel has no studio upload'); continue; }
+    if (!c.on) { say('skip', 'studio upload is off for this channel (he posts it by hand)'); continue; }
+    if (e.trial && !cfg.trials) { say('skip', 'the studio does not upload trials yet (he posts them by hand)'); continue; }
+    if (!m || m.channel !== e.ch) { say('warn', 'its post entry is missing or on another channel'); continue; }
+    if (state.off.has(e.ch)) { say('skip', 'studio upload is switched off for this channel in the app'); continue; }
+    if (state.holds.has(id)) { say('skip', 'held in the app'); continue; }
+    if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
+    if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
+    if (pre) { say('wait', 'all set'); continue; }
+    if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
+    const n = state.tries[id] || 0;
+    if (n >= max) { say('warn', `did not post after ${n} tries`); continue; }
+    if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
+    say('post', n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
+  }
+  return out;
+}
+// his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
+async function autoApprovals(env, caps = null) { try { return await listApprovals(env, caps); } catch { return []; } }
+async function autoDb(env) {
+  const db = await postDbOf(env); if (!db) return null;
+  await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS auto_switch (ch TEXT PRIMARY KEY, off INTEGER NOT NULL, at TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS auto_try (reel TEXT PRIMARY KEY, n INTEGER NOT NULL, at TEXT NOT NULL, why TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)')]);
+  return db;
+}
+async function autoState(env, db, names, approvals = []) {
+  const all = async (q) => ((await db.prepare(q).all().catch(() => ({}))).results || []);
+  const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) if (names.includes(r.reel)) rows[r.reel] = r;
+  const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
+  const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
+  const video = {}; for (const n of names) { try { video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4'))); } catch { video[n] = false; } }
+  return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
+    off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
+}
+// reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
+async function autoOwned(env, db, caps) {
+  try { const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+    const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
+    return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
+      return c && c.on && m.channel === e.ch && !st.off.has(e.ch) && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
+  } catch { return new Set(); }
+}
+async function autoPost(env, now = Date.now()) {
+  const db = await autoDb(env); if (!db) return { error: 'no db' };
+  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
+  // a running studio post silent for 30 min is dead: failed, with a push (a retry checks Instagram first, so it never posts twice)
+  for (const r of ((await db.prepare("SELECT * FROM ig_publish WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
+    if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
+      await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(r.reel, 'The post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+      await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
+  const tdays = es.filter((e) => e.trial).map((e) => e.tday);   // the same for a studio trial post (its row is the day's ig_trial row)
+  if (tdays.length) await trialDb(env).catch(() => null);
+  if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
+    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+  if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
+  const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
+  for (const x of plan) {
+    if (x.act === 'warn') { await notifyDb(env); await sendType(env, db, 'failed', `auto-warn:${x.reel}:${x.why}`, { title: `${pushWho(x.reel, caps[x.reel])}: won't post by itself`, body: x.why[0].toUpperCase() + x.why.slice(1) + '. Post it by hand if it should go out.', url: '/#reel=' + x.reel, tag: 'auto-' + x.reel }).catch(() => {}); }
+    if (x.act !== 'post') { done.push(`${x.key} ${x.act}: ${x.why}`); continue; }
+    const token = wakeToken(env), t = new Date(now).toISOString(), stale = new Date(now - POST_STALE_MS).toISOString();
+    let inputs, claim;
+    if (x.trial) {   // a trial: claim the day's ig_trial row (the lock), then ig-publish posts it as an Instagram TRIAL reel (never a normal post)
+      const tg = reviewTarget(x.key, caps), q = ((/-r$/.test(x.tday) ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue) || []).find((y) => y && y.day === x.tday.slice(0, 10)) || {};
+      if (!tg || tg.reel !== x.reel || !tg.first) { done.push(`${x.key} warn: no first line in the trial plan`); continue; }
+      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7)')
+        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale).run();
+      inputs = { reel: x.reel, channel: 'web', auto: '1', trial: TRIAL_PLAN.graduation === 'SS_PERFORMANCE' ? 'SS_PERFORMANCE' : 'MANUAL', first_line: tg.first, trial_day: x.tday };
+    } else {
+      claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
+        .bind(x.reel, x.ch, t, stale).run();
+      inputs = { reel: x.reel, channel: x.ch, auto: '1' };
+    }
+    if (!claim || !claim.meta || claim.meta.changes !== 1) { done.push(`${x.key} busy`); continue; }
+    const id = x.trial ? x.key : x.reel;
+    await db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, 1, ?2, ?3) ON CONFLICT(reel) DO UPDATE SET n = auto_try.n + 1, at = excluded.at, why = excluded.why').bind(id, t, x.why).run();
+    let res = null;
+    if (token) { try { res = await fetch(`https://api.github.com/repos/${POST_REPO}/actions/workflows/ig-publish.yml/dispatches`, { method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs }) }); } catch { /* below */ } }
+    if (!res || res.status !== 204) {
+      const why = !token ? 'The studio has no GitHub key to start the post job.' : !res ? 'GitHub did not answer.' : 'GitHub refused to start the post job (HTTP ' + res.status + ').';
+      if (x.trial) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(x.tday, why, new Date().toISOString()).run();
+        await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + x.tday + ':' + t, { title: 'Web \u00b7 Trial reel: post it by hand', body: why, url: '/#trial', tag: 'trial-' + x.tday }).catch(() => {}); }
+      else { await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(x.reel, why, new Date().toISOString()).run();
+        await notifyPostResult(env, db, x.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(x.reel).first()); }
+      done.push(`${x.key} dispatch failed`); continue; }
+    done.push(`${x.key} started (${x.why})`);
+  }
+  return done.length ? done : null;
+}
+// GET /api/auto: switches, holds and every approved reel with what the studio will do; POST { ch, off } switches a channel off/on, { reel, hold } holds/releases a reel
+async function autoApi(request, env) {
+  let db; try { db = await autoDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  if (request.method === 'POST') {
+    if (request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    const t = new Date().toISOString();
+    if (b && typeof b.ch === 'string' && AUTO_CONFIG.channels[b.ch]) await db.prepare('INSERT INTO auto_switch (ch, off, at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET off = excluded.off, at = excluded.at').bind(b.ch, b.off ? 1 : 0, t).run();
+    else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
+    else return jres({ error: 'bad-request' }, 400);
+  }
+  const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
+  if (es.some((e) => e.trial)) await trialDb(env).catch(() => null);
+  const st = await autoState(env, db, es.map((e) => e.reel), approvals);
+  const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
+    const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
+    const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
+    const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
+    return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
+  });
+  const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
+  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
+}
+// ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
+// web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
+// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
+// for two scopes (upload + read-only, nothing that can delete or edit); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
+// keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
+// The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
+// says which channel is connected where. Uploads: scripts/yt-publish.mjs.
+const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', YT_STATE_MS = 15 * 60e3;
+export const YT_CHANNELS = ['web', 'tech', 'c3', 'story'];
+const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
+async function ytDb(env) {
+  if (!env.DB) return null;
+  await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_state2 (state TEXT PRIMARY KEY, ch TEXT NOT NULL, at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_token (id INTEGER PRIMARY KEY CHECK (id = 1), refresh TEXT NOT NULL, channel_id TEXT, channel_title TEXT, channel_url TEXT, saved_at TEXT NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_conn (ch TEXT PRIMARY KEY, refresh TEXT NOT NULL, channel_id TEXT, channel_title TEXT, channel_url TEXT, saved_at TEXT NOT NULL)'),
+    // the Turns Out connect made before 23 Dec 21:30 IST (one row, no channel) becomes the c3 row
+    env.DB.prepare('INSERT OR IGNORE INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) SELECT \'c3\', refresh, channel_id, channel_title, channel_url, saved_at FROM yt_token WHERE id = 1')]);
+  return env.DB;
+}
+const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(title)}</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.3rem">${escHtml(title)}</h1><p>${escHtml(line)}</p><p><a href="/">Back to the app</a></p></body></html>`);
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling' };
+export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
+// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels
+export function ytPickOk(want, ch, others = {}, match) {
+  if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
+  const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
+  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  const isC3 = ytChannelOk(ch, match);
+  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
+  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  return { ok: true };
+}
+async function ytConnect(request, env, p, url) {
+  const id = String(env.YT_CLIENT_ID || '').trim(), sec = String(env.YT_CLIENT_SECRET || '').trim(), redirect = url.origin + '/yt/callback';
+  if (!id || !sec) return ytPage('YouTube is not set up yet', 'The secrets YT_CLIENT_ID and YT_CLIENT_SECRET are not in yet (or the app has not been deployed since). Add them in GitHub, then try again in a few minutes.');
+  const db = await ytDb(env); if (!db) return ytPage('Not available', 'The app database is not connected.');
+  const secure = url.protocol === 'https:' ? '; Secure' : '';
+  if (p === '/yt/connect') {
+    const want = ytCh(url.searchParams.get('ch'));
+    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech or Turns Out) to connect.');
+    const state = b64u(crypto.getRandomValues(new Uint8Array(24))), now = new Date();
+    await db.batch([db.prepare('DELETE FROM yt_state2 WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state2 (state, ch, at) VALUES (?1, ?2, ?3)').bind(state, want, now.toISOString())]);
+    const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    for (const [k, v] of Object.entries({ client_id: id, redirect_uri: redirect, response_type: 'code', scope: YT_SCOPES, access_type: 'offline', prompt: 'consent select_account', include_granted_scopes: 'false', state })) u.searchParams.set(k, v);
+    return go(u.toString(), { 'Set-Cookie': `yt_state=${state}; Path=/yt/; Max-Age=900; HttpOnly; SameSite=Lax${secure}` });
+  }
+  // /yt/callback
+  const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '', ck = (/(?:^|;\s*)yt_state=([\w-]+)/.exec(request.headers.get('Cookie') || '') || [])[1] || '';
+  const clear = { 'Set-Cookie': `yt_state=; Path=/yt/; Max-Age=0; HttpOnly; SameSite=Lax${secure}` };
+  const row = state ? await db.prepare('SELECT ch, at FROM yt_state2 WHERE state = ?1').bind(state).first() : null;
+  if (state) await db.prepare('DELETE FROM yt_state2 WHERE state = ?1').bind(state).run();   // one use only
+  const fresh = row && Date.now() - Date.parse(row.at) < YT_STATE_MS, want = row ? ytCh(row.ch) : null;
+  if (!fresh || !want || !ck || !(await safeEqual(ck, state))) { const r = ytPage('Not connected', 'This sign-in link is old or was not started from the app. Open the connect link from the app again.'); r.headers.append('Set-Cookie', clear['Set-Cookie']); return r; }
+  if (!code) return ytPage('Not connected', 'Google did not give access (' + String(url.searchParams.get('error') || 'cancelled').slice(0, 60) + '). Nothing was saved.');
+  let tok = null;
+  try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: id, client_secret: sec, redirect_uri: redirect, grant_type: 'authorization_code' }) }); tok = await r.json().catch(() => null); } catch { /* below */ }
+  if (!tok || !tok.access_token) return ytPage('Not connected', 'Google would not finish the sign-in (' + String((tok && tok.error) || 'no answer').slice(0, 60) + '). Nothing was saved. Try the link again.');
+  if (!tok.refresh_token) return ytPage('Not connected', 'Google gave no lasting key. Remove "Studio uploads" at myaccount.google.com/permissions, then open the connect link again.');
+  const granted = String(tok.scope || '');
+  if (!granted.includes('youtube.upload')) return ytPage('Not connected', 'The upload permission was not ticked. Open the link again and allow it.');
+  let ch = null;
+  try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
+  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
+  const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
+  const ok = ytPickOk(want, ch, others, AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.match);
+  if (!ok.ok) return ytPage('Not connected', ok.why);
+  await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
+    .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
+  r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
+}
+async function ytApi(request, env, p, url) {
+  const db = await ytDb(env); if (!db) return jres({ error: 'no-db' }, 501);
+  const rows = {}; for (const r of ((await db.prepare('SELECT * FROM yt_conn').all()).results || [])) rows[r.ch] = r;
+  if (request.method === 'GET') {
+    const channels = {}; for (const c of YT_CHANNELS) { const r = rows[c]; channels[c] = { connected: !!r, channel: r ? r.channel_title : null, url: r ? r.channel_url : null, since: r ? r.saved_at : null }; }
+    const c3 = channels.c3;   // the Turns Out fields stay at the top for older readers
+    return jres({ connected: c3.connected, channel: c3.channel, url: c3.url, since: c3.since, setUp: !!(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET), channels });
+  }
+  if (p === '/api/yt/access' && request.method === 'POST' && request.headers.get('X-Requested-With') === 'reel') {
+    const want = ytCh(url.searchParams.get('ch') || 'c3'), row = want ? rows[want] : null;
+    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3 or story.' }, 400);
+    if (!row) return jres({ error: 'not-connected', message: `YouTube is not connected for ${YT_NAME[want]}: open /yt/connect?ch=${want} in the app.` }, 409);
+    let t = null;
+    try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }); t = await r.json().catch(() => null); } catch { /* below */ }
+    if (!t || !t.access_token) return jres({ error: 'refresh-failed', message: 'Google refused the saved YouTube key (' + String((t && t.error) || 'no answer').slice(0, 40) + '). Connect again from the app.' }, 502);
+    return jres({ access_token: t.access_token, expires_in: t.expires_in, ch: want, channel_id: row.channel_id, channel: row.channel_title });
+  }
+  return jres({ error: 'not-found' }, 404);
 }
 // GET /api/push/status (signed in, read-only): devices by push host only (never endpoints or keys), the send logs, the cron runs, and the reels due
 async function pushStatus(env, db) {
@@ -1369,6 +1800,12 @@ async function testsList(env) {
 let BUILD = null;
 async function buildOf(text) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))); return [...h.slice(0, 6)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 async function appVersion(env) { if (!BUILD) { const r = await env.ASSETS.fetch(new Request('https://assets.local/')); BUILD = await buildOf(await r.text()); } return BUILD; }
+let STUDIO_LIVE = null;   // { on, at }: the studio.json switch, read at most once a minute per isolate
+async function studioLive(env) {
+  if (STUDIO_LIVE && Date.now() - STUDIO_LIVE.at < 60000) return STUDIO_LIVE.on;
+  let on = false; try { const r = await env.ASSETS.fetch(new Request('https://assets.local/studio/studio.json')); if (r.ok) on = (await r.json()).live === true; } catch { /* stay off */ }
+  STUDIO_LIVE = { on, at: Date.now() }; return on;
+}
 async function appPage(request, env) {
   const r = await env.ASSETS.fetch(request);
   if (!r.ok || !(r.headers.get('Content-Type') || '').includes('text/html')) return r;
@@ -1749,6 +2186,16 @@ async function postApi(request, env, p) {
     return jres({ ok: true, row: postRow(await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first()) });
   }
 
+  // a studio DRY RUN (design/auto-post.md) needs the links too, without a post row: only for a reel of a channel with a studio upload, video in the store
+  if (p === '/api/post/sign' && b.dry === true) {
+    let caps = {}; try { caps = await captionsOf(env); } catch { /* below */ }
+    const m = caps[reel];
+    if (!m || !AUTO_CONFIG.channels[m.channel]) return jres({ error: 'not-auto', message: 'Dry runs are only for reels of a channel with a studio upload.' }, 403);
+    if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return jres({ error: 'no-video', message: 'The video is not in the store.' }, 404);
+    const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    const cover = await env.REELS.head('c/' + reel + '-cover.jpg') ? await link(reel + '-cover.jpg') : null;
+    return jres({ video: await link(reel + '.mp4'), cover, exp, dry: true });
+  }
   const row = await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first();
   if (!row || row.state === 'posted' || row.state === 'failed') return jres({ error: 'not-running', message: 'No post is running for this reel.' }, 409);
   if (p === '/api/post/sign') {   // links for the workflow to hand to Instagram (a reel being posted only)
@@ -1780,7 +2227,7 @@ async function trialExpPosted(db, day, at) {
 // else the best web reel by views not trialled lately) and claims the day here; scripts/ig-publish.mjs (TRIAL) gets signed links and reports each stage.
 // One row per IST day in D1 ig_trial is the lock: a day that is Posted is never posted again. If the post fails, the app shows "Post it by hand" with the
 // video and the words, and "I posted it" marks the day. GET /api/trial: the plan (clock, queue ahead, history) + the last 30 days with views.
-const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}(-r)?$/;   // <day>-r = that day's winner repost (client 22 Dec 2026: 2 a week beside the daily trial)
 let trialReady = null;
 async function trialDb(env) {
   if (!env.DB) return null;
@@ -1807,6 +2254,7 @@ async function trialApi(request, env, p) {
     let rows = [];
     if (db) try { rows = await trialRows(env, db); } catch (e) { dbErr = String((e && e.message) || e).slice(0, 200); }
     return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
+      reposts: (plan.reposts || []).filter((q) => q && q.reel && q.day >= today).slice(0, 8),   // 22 Dec 2026: winner reposts, own row <day>-r at q.at
       history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow).filter(Boolean), dbError: dbErr || (db ? undefined : 'no-db') });   // share: trials the studio says won (client 20 Dec 2026)
   }
   if (!db) return dbErr ? jres({ error: 'db-unavailable' }, 503) : jres({ error: 'no-db' }, 501);
@@ -1905,13 +2353,18 @@ export default {
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);
       if (m) { try { const v = await reelFile(request, env, m[1]); if (v) return v; } catch { /* not found below */ } return new Response('Not found', { status: 404, headers: noStore }); }
     }
+    // 23 Dec 2026 (client: full studio redesign): "live": true in templates/studio/studio.json makes the new app the home page; the old app stays at
+    // /classic/. Way back = "live": false (one line, one deploy). Until then the new app is a preview at /studio/.
+    if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html') && await studioLive(env)) return env.ASSETS.fetch(new Request(new URL('/studio/', url), request));
+    if (signedIn && request.method === 'GET' && (p === '/classic' || p === '/classic/')) return appPage(new Request(new URL('/', url), request), env);
     if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html')) return appPage(request, env);   // task 19: the page carries its build, so an old copy knows it is old
     if (signedIn) {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);

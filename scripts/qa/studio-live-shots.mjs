@@ -1,0 +1,51 @@
+// Live look at the new studio app (/studio/, client 23 Dec 2026 redesign): signs in, opens every screen at iPhone size with the real reels and
+// numbers, saves screenshots to probe-studio/ and prints what each screen shows (rows, tiles, page errors). Never prints a secret.
+// Run on GitHub: Studio shots workflow (needs BASIC_AUTH_USER / BASIC_AUTH_PASS).
+import { chromium, devices } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const B = process.env.BASE || 'https://templates.aquariit.com', U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
+if (!U || !P) { console.log('STUDIO SHOTS: no sign-in secrets'); process.exit(1); }
+mkdirSync('probe-studio', { recursive: true });
+const b = await chromium.launch(), ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = [];
+page.on('pageerror', (e) => errs.push(e.message));
+page.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).origin === B) errs.push(r.status() + ' ' + new URL(r.url()).pathname); });
+await page.goto(B + '/login?next=/studio/');
+await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
+await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
+if (!/\/studio\//.test(page.url())) await page.goto(B + '/studio/');
+await page.waitForTimeout(9000);
+const txt = async (sel) => page.$$eval(sel, (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 140)));
+for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
+  await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500);
+  await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
+  // the artifact store is not reachable from every session: each screen also goes to the log as a JPEG (read-only look, nothing tapped that writes)
+  console.log(`SHOT ${s} ` + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64'));
+  console.log(`SCREEN ${s}:`, (await txt('main .needs, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
+}
+await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
+// the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
+const rvb = await page.$('.needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+const post = await page.$('.lane .lane-go');
+if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
+await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+try { const sv = await page.evaluate(async () => { const S = window.__studio.S, n = Object.keys(S.reels).find((k) => S.reels[k].video && S.reels[k].cover); if (!n) return 'no reel with video';
+  const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin' }); const b = await r.blob(); return r.status + ' ' + b.type + ' ' + Math.round(b.size / 1024) + ' KB'; };
+  return n + ' | video ' + await g(S.reels[n].video) + ' | cover ' + await g(S.reels[n].cover); }); console.log('SAVE FILES (what Save video / Save cover fetch):', sv); } catch (e) { console.log('SAVE FILES ERROR', e.message); }
+// the switch (studio.json live: true): / is the new app, also after the service worker takes over and on a reload; a notification link opens the Post sheet
+await page.goto(B + '/'); await page.waitForTimeout(6000);
+const isNew = async () => page.evaluate(() => !!document.querySelector('.tab[data-s=lab]') && !document.getElementById('fb-text'));
+console.log('HOME PAGE is the new app:', await isNew(), '| service worker:', await page.evaluate(async () => { try { const r = await navigator.serviceWorker.getRegistration(); return r ? (r.active ? 'active' : 'installing') + (navigator.serviceWorker.controller ? ', controls the page' : '') : 'none'; } catch (e) { return 'error ' + e.message; } }));
+await page.reload(); await page.waitForTimeout(6000); console.log('HOME PAGE after reload (through the service worker):', await isNew(), '| controlled:', await page.evaluate(() => !!navigator.serviceWorker.controller));
+const want = await page.evaluate(() => { const S = window.__studio; const d = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); try { return (S.dayItems(d) || []).filter((x) => x.st === 'ready').map((x) => x.name); } catch (e) { return []; } });
+console.log('TODAY READY:', want.join(', ') || 'none');
+if (want[0]) { await page.goto(B + '/#reel=' + want[0]); await page.waitForTimeout(7000);
+  console.log('NOTIFICATION LINK /#reel=' + want[0] + ':', (await txt('#sheet.on #sh-head')).join(' | ').slice(0, 200) || 'NO SHEET OPEN');
+  console.log('SHOT reel-link ' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')); }
+const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
+console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
+// Mac size: Today on a laptop screen
+{ const mc = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: await ctx.storageState() }), mp = await mc.newPage(); await mp.goto(B + '/'); await mp.waitForTimeout(9000);
+  console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64')); await mc.close(); }
+console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
+await b.close();
