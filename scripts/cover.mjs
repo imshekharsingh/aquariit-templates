@@ -3,6 +3,8 @@
 // (scripts/cover/, OFL). The recipe comes from the reel's entry in templates/showreels/captions.json:
 //   "cover": { "t": 6.5, "lines": ["Your next phone", "may have LESS memory"], "accent": 1 }
 //   t = seconds into the MP4 (a frame where the hook number or word is complete, never mid-count; without t the automatic time is used),
+//   or "cover": { "image": "scripts/cover/art/<reel>.jpg" } = a finished 1080x1920 cover picture made from the reel's own scene, used as it is
+//   (23 Dec 2026: the band hides the lower third, where some scenes have their subject).
 //   lines = 1 or 2 lines of at most 24 letters, accent = which line is amber (0 = first, 1 = second; leave out for all white).
 // Usage:
 //   node scripts/cover.mjs <mp4> <out.jpg> --reel <showreel-name> [--t-default <s>]   recipe from captions.json; no recipe = nothing written, exit 0
@@ -22,9 +24,22 @@ const CAPS = join(ROOT, 'templates/showreels/captions.json');
 const W = 1080, H = 1920, BAND = { y: 1360, h: 560, colour: '0x0B0D12' }, WHITE = '0xFFFFFF', ACCENT = '0xFFB23A';
 const SIZE = [88, 84], Y2 = [1440, 1555], Y1 = 1490, MAXW = 960, MAXLEN = 24;   // two lines: the owner's recipe; one line sits between them
 
+const jpegSize = (b) => {   // -> [width, height] from the frame header, or null
+  if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
+  for (let i = 2; i + 9 < b.length && b[i] === 0xFF; i += 2 + b.readUInt16BE(i + 2)) { const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; }
+  return null;
+};
+
 export function problems(c) {   // -> list of what is wrong with a recipe ([] = fine)
   const p = [];
   if (!c || typeof c !== 'object' || Array.isArray(c)) return ['"cover" must be an object {"t", "lines", "accent"}'];
+  if (c.image !== undefined) {   // a finished picture: a JPEG of 1080x1920 in scripts/cover/art/, and nothing else in the recipe
+    if (Object.keys(c).length > 1) p.push('"image" stands alone: no t, lines or accent with it');
+    if (typeof c.image !== 'string' || !/^scripts\/cover\/art\/[\w-]+\.jpg$/.test(c.image)) return [...p, '"image" must be scripts/cover/art/<name>.jpg'];
+    let b; try { b = readFileSync(join(ROOT, c.image)); } catch { return [...p, `${c.image} does not exist`]; }
+    const s = jpegSize(b); if (!s || s[0] !== W || s[1] !== H) p.push(`${c.image} must be a ${W}x${H} JPEG (it is ${s ? s.join('x') : 'not a JPEG'})`);
+    return p;
+  }
   if (c.t !== undefined && !(typeof c.t === 'number' && c.t >= 0 && c.t < 600)) p.push('"t" must be seconds into the reel (a number)');
   if (!Array.isArray(c.lines) || c.lines.length < 1 || c.lines.length > 2) p.push('"lines" must be 1 or 2 lines');
   else for (const l of c.lines) if (typeof l !== 'string' || !l.trim() || l.length > MAXLEN || /[\n\r]/.test(l)) p.push(`line ${JSON.stringify(l)}: 1 to ${MAXLEN} letters on one line`);
@@ -48,6 +63,7 @@ if (opt('--cover')) { try { c = JSON.parse(opt('--cover')); } catch { console.er
 else if (opt('--reel')) c = (JSON.parse(readFileSync(CAPS, 'utf8'))[opt('--reel')] || {}).cover;
 if (c === undefined) { console.log(`COVER: no designed cover for ${opt('--reel') || 'this reel'} in captions.json; the automatic frame stays`); process.exit(0); }
 const bad = problems(c); if (bad.length) { console.error('COVER: ' + bad.join('; ')); process.exit(1); }
+if (c.image) { writeFileSync(out, readFileSync(join(ROOT, c.image))); console.log(`COVER: designed cover ${out}: ${c.image}`); process.exit(0); }
 const t = c.t ?? +(opt('--t-default') ?? 1.6);
 
 const tmp = mkdtempSync(join(tmpdir(), 'cover-')), esc = (s) => s.replace(/\\/g, '/').replace(/([:'])/g, '\\$1');

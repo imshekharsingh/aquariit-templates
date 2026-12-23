@@ -8333,9 +8333,7 @@
    }
   ],
   "cover": {
-   "t": 1.2,
-   "lines": ["Why are manhole", "covers round?"],
-   "accent": 1
+   "image": "scripts/cover/art/showreel-c3-why-manhole.jpg"
   },
   "style": {
    "lengthS": 24.2,
@@ -8594,6 +8592,9 @@
     "url": "https://en.wikipedia.org/wiki/Stop_sign"
    }
   ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-stop-sign.jpg"
+  },
   "style": {
    "lengthS": 29.2,
    "hookType": "question",
