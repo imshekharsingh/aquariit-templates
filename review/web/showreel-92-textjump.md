@@ -11,6 +11,8 @@ STEP: build, local draft, bar review, cloud draft, finish render, unhide. FALLBA
 
 SCRIPT: TIMED 23 Dec 52 words, 20.46 s, 2.54 w/s (voice pack 32a3e852b947, af_heart .86, gap .55; spoken 0.06-20.51 s, last word 1.9 s+ before the end)
 
+CURRENT DRAFT: #1 run 51249178270 DRAFT: PASS 26598f42 (finish draft next: Showreel finish=yes)
+
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1); no Good asked; web trial rework to the winners' pattern (client 23 Dec 09:00 IST)
@@ -71,3 +73,4 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 Round 1 (df814f5e) BELOW: banner's second line half-cut and over the article at 3.2 / 7 s, code wrapped on two lines, empty deck at ~17 s, faint 12 px send line. Round 2 checked on the builder's full-size frames (3.2, 7, 8, 12, 16.5, 17, 17.5, 21.5 s) and the draft at 0.2 s steps through 2.6-3.8 s: the banner line waits for its room, the code is one line, the Ads pill lands as 80 px leaves, the send line is 18 px paper. Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the fault and the counter; every spoken word reads at phone size (card at .62 waived per spec). The line and the counter move on every voice line. Note, not blocking: during the hook-to-card rise (~2.8-3.0 s) the rising card passes over the first caption word and the "0 px" deck for about 0.3 s; starting the caption and the deck 0.2 s later would make it clean.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-92-textjump.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft 26598f42 on 248244a6)
+PREFLIGHT-ALL: PASS 26598f42 (showreel-92-textjump, local draft-local preflight-all with the real voice pack)
