@@ -89,6 +89,20 @@ main { position: relative; }
 .sec-h h2 { margin: 0; font: 650 20px/1.1 var(--disp); letter-spacing: -.01em; }
 .sec-h .more { color: var(--mut); font-size: 13px; }
 
+/* Add reference (24 Dec 2026) */
+.top .date + .ref-add { margin-left: 2px; } .ref-add { flex: none; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; background: var(--s2); color: var(--tx); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; } .ref-add svg { width: 15px; height: 15px; } .ref-add:active { transform: scale(.96); }
+.ref { display: grid; gap: 14px; } .ref > label, .ref-f { display: grid; gap: 7px; } .ref label > span, .ref-f > span { font-size: 13px; color: var(--mut); }
+.ref input[type=url], .ref textarea { width: 100%; min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; } .ref input[type=url] { height: 48px; }
+.ref > .ref-file { display: flex; height: 48px; border-radius: 14px; border: 1.5px dashed var(--line); color: var(--tx2); font-weight: 600; align-items: center; justify-content: center; gap: 8px; cursor: pointer; position: relative; overflow: hidden; padding: 0 14px; } .ref-file svg { width: 18px; height: 18px; flex: none; } .ref-file input { position: absolute; inset: 0; opacity: 0; font-size: 100px; cursor: pointer; }
+.ref-file b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ref-file.has { border-style: solid; color: var(--tx); }
+.ref .chips { margin: 0; padding: 0; flex-wrap: wrap; overflow: visible; } .ref .chip { height: 38px; background: var(--s2); } .ref .chip[aria-pressed=true] { background: var(--tx); }
+.ref-bar { height: 4px; border-radius: 2px; background: var(--s3); overflow: hidden; } .ref-bar i { display: block; height: 100%; width: 0; background: var(--tx); transition: width .2s; } .ref-msg { margin: 0; font-size: 13.5px; color: var(--tx2); } .ref-msg:empty { display: none; } .ref-msg.bad { color: #ff8a8a; }
+.ref-list { display: grid; margin: 12px 0 0; } .ref-list h3 { margin: 12px 0 4px; font: 650 17px/1.2 var(--disp); } .ref-it { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ref-th { width: 44px; height: 56px; border-radius: 8px; background: var(--s2); display: grid; place-items: center; color: var(--mut); overflow: hidden; } .ref-th img { width: 100%; height: 100%; object-fit: cover; } .ref-th svg { width: 18px; height: 18px; }
+.ref-tx { min-width: 0; display: grid; gap: 3px; } .ref-tx b { font-weight: 600; font-size: 14.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .ref-tx small { color: var(--mut); font-size: 13px; } .ref-tx small em { font-style: normal; color: var(--tx); font-weight: 600; }
+.ref-tx p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--tx2); white-space: pre-line; overflow-wrap: anywhere; } .ref-tx p.cut { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .ref-lk { justify-self: start; color: var(--mut); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+@media (max-width: 350px) { .ref-add span { display: none; } .ref-add { padding: 0 10px; } }
+
 /* channel pill */
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx2); }
 .pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--mut)); }
@@ -417,6 +431,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   <div class="mark" aria-hidden="true">S</div>
   <h1 id="title">Today</h1>
   <span class="date" id="date"></span>
+  <button type="button" class="ref-add" id="ref-add" aria-label="Add a reference"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Reference</span></button>
 
 </header>
 <main id="main"></main>
@@ -888,6 +903,59 @@ function drawArchive(box){ box.appendChild(el('div', 'kicker', 'Archive'));
   var l = el('div', 'archive-list'); [['/classic/#today', 'Classic app', 'The previous app, as it was'], ['/classic/#growth', 'Detailed numbers', 'Every chart and table from the old Growth view'], ['/classic/#inbox', 'Inbox, references and tool reports', 'Reference reels, tools tried, notes'], ['/classic/#reels', 'All reels by channel', 'Every reel file, with versions']].forEach(function(a){ var x = el('a'); x.href = a[0]; var t = el('div'); t.appendChild(document.createTextNode(a[1])); t.appendChild(el('small', null, a[2])); x.appendChild(t); x.appendChild(svg(I.chev)); l.appendChild(x); });
   box.appendChild(l); }
 function previewNote(){}   // the preview line went when the new app became the home page (23 Dec 2026)
+
+// ---------- Add reference (client 24 Dec 2026: "Yes" to a button in the new app that alerts the studio and shows what was taken from each one) ----------
+// Same store as the classic Inbox (/api/refs: link, /upload under 50 MB, /mp/* in parts up to 1 GB). What is typed or uploading survives closing the sheet.
+var REF = { url: '', note: '', ch: null, file: null, busy: false, pct: 0, msg: '', bad: false, job: null, list: null, more: false }, REFUI = null;
+var REF_H = { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, REF_EXT = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', heic: 'image/heic', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
+function refType(f){ return f.type || REF_EXT[(/\.(\w+)$/.exec(f.name || '') || [])[1] ? RegExp.$1.toLowerCase() : ''] || 'application/octet-stream'; }
+function refErr(b){ b = b || {}; return b.error === 'type' ? 'That file type isn\u2019t supported. Use a photo, screenshot or video.' : b.error === 'too-big' ? 'That file is over 1 GB. Choose a shorter clip.' : 'Not sent. Check the connection and tap Send again.'; }
+function refJson(u, body){ return fetch(u, { method: 'POST', credentials: 'same-origin', headers: REF_H, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw j; return j; }); }); }
+function refXhr(u, body, type, onp){ return new Promise(function(ok, no){ var x = new XMLHttpRequest(); x.open('POST', u); x.setRequestHeader('X-Requested-With', 'reel'); x.setRequestHeader('Content-Type', type); x.upload.onprogress = function(e){ onp(e.loaded); };
+  x.onload = function(){ var j = {}; try { j = JSON.parse(x.responseText); } catch (e) {} if (x.status >= 200 && x.status < 300) ok(j); else no(j); }; x.onerror = x.ontimeout = function(){ no({}); }; x.send(body); }); }
+function refProg(n, of){ REF.pct = Math.min(100, Math.round(n * 100 / of)); REF.msg = 'Uploading ' + REF.pct + '%. Keep the app open.'; refPaint(); }
+function refParts(f, note){ var type = refType(f), jb = REF.job && REF.job.f === f ? REF.job : null;
+  return (jb ? Promise.resolve(jb) : refJson('/api/refs/mp/start', { name: f.name, type: type, size: f.size, channel: REF.ch, note: note || null }).then(function(j){ return REF.job = { f: f, id: j.id, size: j.partSize, parts: [] }; })).then(function(job){
+    var n = Math.ceil(f.size / job.size);
+    function part(k){ if (k > n) return Promise.resolve(); if (job.parts.some(function(p){ return p.partNumber === k; })) return part(k + 1); var from = (k - 1) * job.size;
+      function once(t){ refProg(from, f.size); return refXhr('/api/refs/' + job.id + '/part?n=' + k, f.slice(from, Math.min(f.size, from + job.size)), 'application/octet-stream', function(l){ refProg(from + l, f.size); }).catch(function(e){ if (t >= 3) throw e; return new Promise(function(r){ setTimeout(r, 1500 * Math.pow(2, t)); }).then(function(){ return once(t + 1); }); }); }
+      return once(0).then(function(p){ job.parts.push({ partNumber: p.partNumber, etag: p.etag }); return part(k + 1); }); }
+    return part(1).then(function(){ return refJson('/api/refs/' + job.id + '/complete', { parts: job.parts }); }).then(function(j){ REF.job = null; return j; }); }); }
+function refSend(){ if (REF.busy) return; var u = REF.url.trim(), f = REF.file, note = REF.note.trim();
+  var say = function(t){ REF.msg = t; REF.bad = true; refPaint(); };
+  if (!u && !f) return say('Paste a link or choose a file first.');
+  if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; u = u.replace(/^http:/i, 'https:'); if (u && !/^https:\/\/[^\s.]+\.\S+$/i.test(u)) return say('That doesn\u2019t look like a link.');
+  if (f && f.size > 1073741824) return say(refErr({ error: 'too-big' }));
+  REF.busy = true; REF.bad = false; REF.pct = 0; REF.msg = f ? 'Uploading\u2026' : 'Sending\u2026'; refPaint();
+  var full = f && u ? (note ? note + '\n' : '') + u : note;
+  (!f ? refJson('/api/refs', { url: u, note: note || null, channel: REF.ch }) : f.size > 50 * 1048576 ? refParts(f, full)
+    : refXhr('/api/refs/upload?' + new URLSearchParams({ channel: REF.ch || '', note: full, name: f.name || 'file' }), f, refType(f), function(l){ refProg(l, f.size); })).then(function(j){
+      REF.busy = false; REF.url = REF.note = ''; REF.file = null; REF.msg = j.woke ? 'Sent. The studio has been alerted.' : 'Saved. The alert didn\u2019t go through, so it\u2019ll be picked up at the 6 AM check.'; toast(j.woke ? 'Reference sent' : 'Reference saved'); refDraw(); refLoad(); },
+    function(e){ REF.busy = false; REF.bad = true; REF.msg = refErr(e); toast('Reference not sent', true); refPaint(); }); }
+function refPaint(){ var r = REFUI; if (!r || !r.root.isConnected) return; r.msg.textContent = REF.msg; r.msg.className = 'ref-msg' + (REF.bad ? ' bad' : ''); r.bar.hidden = !(REF.busy && REF.file); r.bar.firstChild.style.width = REF.pct + '%'; r.send.disabled = REF.busy; r.send.textContent = REF.busy ? 'Sending\u2026' : 'Send to the studio'; }
+function refLoad(){ return get('/api/refs').then(function(j){ REF.list = (j.refs || []).filter(function(r){ return !(REF.job && REF.job.id === r.id); }); refListDraw(); }, function(){ if (!REF.list) { REF.list = false; refListDraw(); } }); }
+function refListDraw(){ var r = REFUI; if (!r || !r.root.isConnected) return; var l = r.list; l.textContent = ''; if (REF.list === false) { l.appendChild(el('p', 'ref-msg', 'Couldn\u2019t load what you sent before.')); return; } if (!REF.list || !REF.list.length) return;
+  l.appendChild(el('h3', null, 'Sent so far'));
+  REF.list.slice(0, REF.more ? 60 : 5).forEach(function(x){ var it = el('div', 'ref-it'), th = el('div', 'ref-th'), tx = el('div', 'ref-tx'), img = x.file && !x.file.deleted && /^image\/(?!heic)/.test(x.file.type) ? '/api/refs/' + x.id + '/file' : (x.stills || [])[0];
+    if (img) { var im = new Image(); im.loading = 'lazy'; im.alt = ''; im.src = img; th.appendChild(im); } else th.appendChild(svg(x.file ? I.play : I.ext));
+    var host = ''; try { host = new URL(x.url).hostname.replace(/^www\./, ''); } catch (e) {}
+    tx.appendChild(el('b', null, firstLine(x.note) || host || (x.file ? (/^video/.test(x.file.type) ? 'Clip' : 'Screenshot') : 'Reference')));
+    var st = x.uploading ? 'Upload didn\u2019t finish' : x.state === 'used' ? 'Used in a reel' : x.state === 'studied' ? 'Studied' : x.reply ? 'Being studied' : 'Waiting to be studied', sm = el('small'); sm.appendChild(el('em', null, st)); sm.appendChild(document.createTextNode([niceDay(istDay(x.created)).slice(4), x.channel ? (x.channel === 'app' ? 'App' : chName(x.channel)) : ''].filter(Boolean).map(function(t){ return ' \u00b7 ' + t; }).join(''))); tx.appendChild(sm);
+    if (x.reply && x.state !== 'new') { var p = el('p', x.reply.length > 140 ? 'cut' : null, x.reply); p.addEventListener('click', function(){ p.classList.toggle('cut', !p.classList.contains('cut') && x.reply.length > 140); }); tx.appendChild(p); }
+    if (x.state === 'new' && !x.reply || x.uploading) { var rm = el('button', 'ref-lk', 'Remove'); rm.type = 'button'; rm.addEventListener('click', function(){ if (!rm._sure) { rm._sure = 1; rm.textContent = 'Tap again to remove'; return; } rm.disabled = true; refJson('/api/refs/' + x.id + (x.uploading ? '/abort' : '/delete')).then(refLoad, function(){ rm.disabled = false; toast('Not removed. Try again.', true); }); }); tx.appendChild(rm); }
+    it.appendChild(th); it.appendChild(tx); l.appendChild(it); });
+  if (!REF.more && REF.list.length > 5) { var m = el('button', 'ref-lk', 'Show older'); m.type = 'button'; m.addEventListener('click', function(){ REF.more = true; refListDraw(); }); l.appendChild(m); } }
+function refDraw(){ var r = REFUI; if (!r || !r.root.isConnected) return; r.url.value = REF.url; r.note.value = REF.note; r.pick(); refPaint(); }
+function openRef(){ var b = el('div', 'ref'), ui = REFUI = { root: b };
+  var lu = el('label'); lu.appendChild(el('span', null, 'Link')); ui.url = el('input'); ui.url.type = 'url'; ui.url.placeholder = 'Paste a reel or site link'; ui.url.autocapitalize = 'off'; ui.url.addEventListener('input', function(){ REF.url = ui.url.value; }); lu.appendChild(ui.url); b.appendChild(lu);
+  var fl = el('label', 'ref-file'), ft = el('b'), fi = el('input'); fi.type = 'file'; fi.accept = 'image/*,video/*'; fi.setAttribute('aria-label', 'Choose a screenshot or clip'); fl.appendChild(svg('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')); fl.appendChild(ft); fl.appendChild(fi); b.appendChild(fl);
+  ui.pick = function(){ var f = REF.file; fl.classList.toggle('has', !!f); ft.textContent = f ? f.name + ' \u00b7 ' + (f.size >= 1048576 ? Math.round(f.size / 1048576) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB') : 'Or choose a screenshot or clip'; if (!f) fi.value = ''; };
+  fi.addEventListener('change', function(){ if (REF.busy) return; if (fi.files && fi.files[0]) { REF.file = fi.files[0]; REF.msg = ''; REF.bad = false; } ui.pick(); refPaint(); });
+  var cf = el('div', 'ref-f'); cf.appendChild(el('span', null, 'For')); var cs = el('div', 'chips'); CHLIST.map(function(c){ return [c.key, c.name]; }).concat([['app', 'App'], [null, 'Any']]).forEach(function(o){ var c = el('button', 'chip', o[1]); c.type = 'button'; c.setAttribute('aria-pressed', String(REF.ch === o[0])); c.addEventListener('click', function(){ REF.ch = o[0]; Array.prototype.forEach.call(cs.children, function(y){ y.setAttribute('aria-pressed', String(y === c)); }); }); cs.appendChild(c); }); cf.appendChild(cs); b.appendChild(cf);
+  var ln = el('label'); ln.appendChild(el('span', null, 'Note (optional)')); ui.note = el('textarea'); ui.note.rows = 2; ui.note.maxLength = 900; ui.note.placeholder = 'What you like about it'; ui.note.addEventListener('input', function(){ REF.note = ui.note.value; }); ln.appendChild(ui.note); b.appendChild(ln);
+  ui.bar = el('div', 'ref-bar'); ui.bar.appendChild(el('i')); b.appendChild(ui.bar); ui.msg = el('p', 'ref-msg'); ui.msg.setAttribute('role', 'status'); b.appendChild(ui.msg); ui.send = el('button', 'btn go'); ui.send.type = 'button'; ui.send.addEventListener('click', refSend); b.appendChild(ui.send);
+  ui.list = el('div', 'ref-list'); b.appendChild(ui.list); if (!REF.busy) { REF.msg = ''; REF.bad = false; } var hd = el('div'); hd.appendChild(el('h2', null, 'Add a reference')); openSheet(hd, b); refDraw(); refListDraw(); refLoad(); }
+document.getElementById('ref-add').addEventListener('click', openRef);
 
 // ---------- sheets ----------
 var sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');

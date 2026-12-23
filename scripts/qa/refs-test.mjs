@@ -51,4 +51,13 @@ ok('closed 29 days ago: the video is still there', files.has(`refs/${id}.mp4`));
 sql.prepare('UPDATE owner_refs SET closed_at = ? WHERE id = ?').run(old(31), id); l = await call('/api/refs'); x = l.j.refs[0];
 ok('closed 31 days ago: the video is deleted, the row and report stay', !files.has(`refs/${id}.mp4`) && x.file && x.file.deleted && x.reply === 'Report 2' && x.checklist.length === 2);
 r = await call(`/api/refs/${id}/file`); ok('the file is 404 after the purge', r.s === 404);
+// Add reference wake (24 Dec 2026): a new reference starts app-verdict.yml cmd=ref with the number, channel and kind only (the repo is public)
+{ const real = globalThis.fetch, seen = []; let st = 204; globalThis.fetch = async (u, o) => { seen.push({ u: String(u), b: JSON.parse(o.body) }); return { status: st }; }; env.GH_WAKE_TOKEN = 'k';
+  r = await call('/api/refs', { method: 'POST', body: { url: 'https://example.com/private-link', note: 'secret note', channel: 'story' } });
+  ok('a link wakes the studio and says so', r.s === 200 && r.j.woke === true && seen.length === 1 && /app-verdict\.yml/.test(seen[0].u) && seen[0].b.inputs.cmd === 'ref' && new RegExp(`^REF ${r.j.id} story link$`).test(seen[0].b.inputs.text));
+  ok('the wake never carries the link or the note', !/private-link|secret/.test(JSON.stringify(seen)));
+  const first = r.j.id; r = await call('/api/refs', { method: 'POST', body: { url: 'https://example.com/private-link', channel: 'story' } }); ok('the same link tapped again is one reference and one wake', r.j.id === first && seen.length === 1);
+  r = await call('/api/refs/upload?channel=web&name=a.png', { method: 'POST', body: new Uint8Array(10), headers: { 'Content-Type': 'image/png', 'Content-Length': '10' } }); ok('a screenshot wakes the studio', r.j.woke === true && / web screenshot$/.test(seen[1].b.inputs.text));
+  st = 401; r = await call('/api/refs', { method: 'POST', body: { url: 'https://example.com/two' } }); ok('a refused wake still saves the reference and says woke: false', r.s === 200 && r.j.id && r.j.woke === false);
+  globalThis.fetch = real; delete env.GH_WAKE_TOKEN; }
 process.exit(bad ? 1 : 0);

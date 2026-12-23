@@ -17,7 +17,7 @@ export const resolveReel = (target) => {
   else {
     const t = target.match(/^showreel-tech-(.+)$/);
     if (t && existsSync(join(root, `techreel/topics/${t[1]}.json`))) { cfgPath = `techreel/topics/${t[1]}.json`; cfg = read(cfgPath); }
-    else for (const d of ['scripts/explainer', 'scripts/channel3']) {
+    else for (const d of ['scripts/explainer', 'scripts/channel3', 'design/story-samples']) {
       for (const f of readdirSync(join(root, d)).filter((x) => x.endsWith('.json'))) { let c; try { c = read(`${d}/${f}`); } catch { continue; } if (c.name === target) { cfgPath = `${d}/${f}`; cfg = c; break; } }
       if (cfg) break;
     }

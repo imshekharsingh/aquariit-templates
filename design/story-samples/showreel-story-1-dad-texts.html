@@ -23,13 +23,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
   box-shadow:0 6px 18px rgba(80,60,30,.06)}
 #hdr .name{position:absolute;left:132px;top:56px;font:700 31px/1 'Figtree',sans-serif;color:#1f2430;letter-spacing:-.01em}
 #hdr svg{position:absolute}
-#view{position:absolute;left:0;right:0;top:124px;height:666px;overflow:hidden}
-#zoom{position:absolute;left:0;top:0;width:540px;height:666px;transform-origin:0 0}
+#view{position:absolute;left:0;right:0;top:124px;height:588px;overflow:hidden}
+#zoom{position:absolute;left:0;top:0;width:540px;height:588px;transform-origin:0 0}
 #col{position:absolute;left:0;top:0;width:540px;height:4000px}
 .b{position:absolute;max-width:410px;padding:16px 24px 17px;border-radius:32px;font:500 30px/1.25 'Figtree',sans-serif;letter-spacing:-.003em;
   opacity:0;will-change:transform;white-space:normal}
 .P{left:30px;background:#e1d8c9;color:#1f2430;border-bottom-left-radius:9px;box-shadow:0 2px 0 rgba(120,100,70,.10)}
-.D{right:30px;background:#2c7a74;color:#f8f3e9;border-bottom-right-radius:9px;box-shadow:0 3px 10px rgba(20,70,66,.16)}
+.D{right:30px;padding-right:36px;max-width:422px;background:#2c7a74;color:#f8f3e9;border-bottom-right-radius:9px;box-shadow:0 3px 10px rgba(20,70,66,.16)}
 .ph{padding:8px;border-radius:26px}
 .ph>div{overflow:hidden;border-radius:19px}
 .ph svg{display:block;border-radius:19px}
@@ -48,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
 #ph{color:rgba(31,36,48,.38)}#txt{color:#1f2430}
 #caret{display:inline-block;width:3px;height:31px;margin-left:2px;vertical-align:-6px;border-radius:2px;background:#2c7a74}
 .emo{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-left:.12em}
-#comp{position:absolute;left:0;right:0;top:790px;height:170px;background:linear-gradient(rgba(235,224,204,0),#ebe0cc 30%)}
+#comp{position:absolute;left:0;right:0;top:712px;height:248px;background:linear-gradient(rgba(235,224,204,0),#ebe0cc 20%)}
 #field{position:absolute;left:20px;right:92px;top:26px;height:60px;border-radius:30px;background:#faf5ec;border:1.5px solid rgba(31,36,48,.12)}
 #send{position:absolute;right:20px;top:26px;width:60px;height:60px;border-radius:30px;background:#2c7a74}
 #endl{position:absolute;left:24px;right:24px;top:0;text-align:center;font:560 35px/1.22 'Fraunces',Georgia,serif;color:#1f2430;opacity:0;letter-spacing:-.005em}
@@ -58,7 +58,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
 </head>
 <body>
 <div id="bg"></div>
-<div id="cam">
+<div id="cam" data-subject data-ui>
   <div id="view"><div id="zoom"><div id="col"></div></div></div>
   <div id="hdr">
     <svg width="40" height="40" viewBox="0 0 40 40" style="left:20px;top:46px"><path d="M25 8 L13 20 L25 32" fill="none" stroke="#2c7a74" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -76,7 +76,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
     <div class="name">Papa</div>
     <svg width="40" height="40" viewBox="0 0 40 40" style="right:24px;top:46px"><circle cx="20" cy="9" r="3.4" fill="#2c7a74"/><circle cx="20" cy="20" r="3.4" fill="#2c7a74"/><circle cx="20" cy="31" r="3.4" fill="#2c7a74"/></svg>
   </div>
-  <div id="comp"><div id="field"><div id="ph">Message</div><div id="txt"><span id="tt"></span><i id="caret"></i></div></div><div id="send"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M30 41 V20 M21 28 L30 19 L39 28" fill="none" stroke="#f8f3e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div id="comp"><div id="field"><div id="ph">Message</div><div id="txt"><span id="tt" data-key="her reply"></span><i id="caret"></i></div></div><div id="send"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M30 41 V20 M21 28 L30 19 L39 28" fill="none" stroke="#f8f3e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </div>
 <div id="endl"><b></b>He learned it all<br>for one message.</div>
 <canvas id="grain" width="270" height="480"></canvas>
@@ -233,7 +233,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
     });
     NOTE.style.top = (T.last.y + 2) + 'px'; NOTE.style.transformOrigin = '50% 50%'; T.noteW = NOTE.firstChild.offsetWidth; T.noteH = NOTE.firstChild.offsetHeight;
     // scroll keyframes: every time something new lands, the column's bottom moves
-    var ANCHOR = 560, ev = [];
+    var ANCHOR = 482, ev = [];
     S.forEach(function(m){
       if (m.sep){ ev.push([m.at, m.y + m.h]); return; }
       if (m.dots.length) ev.push([m.dots[0][0], m.y + 56]);
@@ -252,7 +252,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
   // the camera (build 2): it zooms the chat only (#zoom inside the view; header and input bar never move). Wanted zoom: a close start on the
   //   first bubble easing out, and a gentle push on three key messages, released before the next message lands. Every frame the zoom is clamped so
   //   every bubble on screen stays fully inside the frame with MARG px side margin (24 px here = 48 px at full size, 4 px spare for the shakes).
-  var MARG = 24, VW = 540, VH = 666;
+  var MARG = 24, VW = 540, VH = 588;
   function popScale(m, t){ var k2 = P(t, m.pop, m.pop + .34); return k2 <= 0 ? .6 : (.6 + .4 * back(k2)); }
   function wantAt(t, sc){
     var w = 0, fx = 270, fy = 333, foc = null;
@@ -375,12 +375,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
 
   window.setVoice = function(){ /* chat story: no narration */ };
   Promise.all([document.fonts.load("500 30px 'Figtree'"), document.fonts.load("700 31px 'Figtree'"), document.fonts.load("600 24px 'Figtree'"), document.fonts.load("560 35px 'Fraunces'")])
-    .then(function(){ return document.fonts.ready; })
+    .then(function(got){ if (got.some(function(f){ return !f.length || f[0].status !== 'loaded'; })) throw new Error('a font did not load: the scene never gets ready, so the render stops'); return document.fonts.ready; })
     .then(function(){
       measure();
       // the end line sits just below the last bubble once the chat has lifted
       var nb = 124 + T.last.y + 2 + T.noteH - scrollAt(DUR) - LIFT, eh = $('endl').offsetHeight;
-      $('endl').style.top = Math.round((nb + 790) / 2 - eh / 2 - 6) + 'px';
+      $('endl').style.top = Math.round((nb + 712) / 2 - eh / 2 - 6) + 'px';
       window.HOLDS = [[T.endFull, DUR]]; window.COVER = +(T.endFull + 1).toFixed(2);
       buildCues();
       window.seek = seek; window.render = seek;

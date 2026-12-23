@@ -50,7 +50,10 @@ const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur
 const lenCap = /^showreel-tech-/.test(cfg.name || '') ? 40 : 25;
 // the c3-3d lane (client 23 Dec 2026; design/c3-3d-lane.md): the "Why is it like that?" episodes are 20-35 s by the agreed series format
 const ENGINE = (() => { try { return (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[cfg.name] || {}).engine || ''; } catch { return ''; } })();
-const maxLen = ENGINE === C3_3D ? 35 : Math.min(lenCap, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
+// the story channel (client's coordinator, 24 Dec 2026; design/story-lane.md): short stories run up to 60 s and may be light; only for captions.json "channel": "story"
+const STORY = (() => { try { return (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[cfg.name] || {}).channel === 'story'; } catch { return false; } })();
+const STORY_DROPPED = ['OQA-BULK', 'RENDER-SIZE-BULK', 'OQA-SPREAD', 'RENDER-SIZE-SPREAD'];   // near-white shapes (a light page is the look) and an emptier lower third (a chat screen)
+const maxLen = STORY ? 60 : ENGINE === C3_3D ? 35 : Math.min(lenCap, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
 if (dur && dur > maxLen) fail('LENGTH', dur, `the reel is ${dur} s; the limit is ${maxLen} s (aim 17-19 s): cut words, not pace`);
 
 // ---- 1 + 2: preview, then Output QA on it ----
@@ -179,6 +182,7 @@ const order = ['PREVIEW', 'OQA', 'RENDER-SIZE', 'TEXT-CLEAR', 'REVIEW'], rank = 
 // ELEMENTS: the c3-3d lane keeps its dead-time half (nothing new for over 3.0 s) and drops "pictures per 10 s" (the old multi-picture journey; an episode is one object)
 if (ENGINE === C3_3D) for (let i = fails.length - 1; i >= 0; i--) { const f = fails[i], g = f.check === 'OQA-ELEMENTS' && f.what.match(/longest stretch with nothing new (\d+(?:\.\d+)?) s/); if (g && +g[1] <= 3.0) { log(`  DROPPED OQA-ELEMENTS pictures per 10 s (c3-3d lane; longest stretch with nothing new ${g[1]} s, at most 3.0)`); fails.splice(i, 1); } }
 if (ENGINE === C3_3D) for (let i = fails.length - 1; i >= 0; i--) if (C3_3D_DROPPED_OQA.includes(fails[i].check)) { log(`  DROPPED ${fails[i].check} (c3-3d lane, design/c3-3d-lane.md): ${fails[i].what.slice(0, 120)}`); fails.splice(i, 1); }
+if (STORY) for (let i = fails.length - 1; i >= 0; i--) if (STORY_DROPPED.includes(fails[i].check)) { log(`  DROPPED ${fails[i].check} (story channel, design/story-lane.md): ${fails[i].what.slice(0, 120)}`); fails.splice(i, 1); }
 // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): for reels posting from LEAN_FROM only what a viewer would call broken fails; taste checks print as reported
 { let e = null; try { e = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || null; } catch { /* no entry yet */ }
   if (isLean(e)) for (let i = fails.length - 1; i >= 0; i--) if (!brokenPreflight(fails[i].check)) { log(`  REPORTED ${fails[i].check} (${TASTE}): ${fails[i].what.slice(0, 140)}`); fails.splice(i, 1); } }
