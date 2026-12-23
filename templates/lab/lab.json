@@ -32,10 +32,14 @@
   {
    "id": "c3-post-plane-window",
    "channel": "c3",
-   "title": "Post: plane window hole",
+   "title": "Plane window: backup post",
    "reel": "showreel-c3-why-plane-window",
    "when": "Today 20:00",
-   "after": "c3-bio"
+   "after": "c3-bio",
+   "steps": [
+    "Instagram posts it by itself at 8 PM. Post here by hand only if it's not on the grid by 8:15.",
+    "YouTube Short: upload by hand."
+   ]
   }
  ],
  "held": [
