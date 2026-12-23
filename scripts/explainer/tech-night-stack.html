@@ -82,7 +82,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="scr"><canvas id="photo" width="424" height="860"></canvas>
    <div id="hold">Hold still</div><div id="shots"><span id="sh1">1 shot</span></div>
    <div id="dials"><div class="dl" style="left:0"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n1" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Brightness</b></div><div class="dl" style="left:100px"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n2" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Colour</b></div></div>
-   <div id="shut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="rgba(239,236,226,.3)" stroke-width="3"/><circle id="ring" cx="28" cy="28" r="26" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" transform="rotate(-90 28 28)"/><circle id="btn" cx="28" cy="28" r="20" fill="#efece2"/></svg></div>
+   <div id="shut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="rgba(239,236,226,.3)" stroke-width="3"/><circle id="ring" cx="28" cy="28" r="26" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" transform="rotate(-90 28 28)"/><circle id="btn" cx="28" cy="28" r="20" fill="#c9c7c0"/></svg></div>
    <div id="mode">NIGHT SIGHT</div>
    <div id="flash"></div>
   </div>
@@ -3673,7 +3673,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function rnd(s){ var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   // ---- the street, our own drawing (one lamp, two buildings with lit windows, a wall with a cat, the road) ----
   function street(c, W, H, o){ o = o || {}; var g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#1a2550'); g.addColorStop(.5, '#2a3770'); g.addColorStop(1, '#16171a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g.addColorStop(0, '#aebfff'); g.addColorStop(.18, '#aebfff'); g.addColorStop(.34, '#8fa0e0'); g.addColorStop(.5, '#33428a'); g.addColorStop(.7, '#1b2240'); g.addColorStop(1, '#16171a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     var s = W / 424;
     c.fillStyle = '#1b1e26'; c.fillRect(0, 250 * s, 150 * s, 420 * s); c.fillRect(300 * s, 190 * s, 124 * s, 480 * s);
     c.fillStyle = '#16171a'; c.fillRect(150 * s, 330 * s, 70 * s, 340 * s);
@@ -3691,14 +3691,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     tail(.2, 1); if (o.ghost) { tail(1.3, .55); tail(.75, .4); }
     // the lamp post and its head (the one light in the shot)
     c.fillStyle = '#2a2b30'; c.fillRect(246 * s, 300 * s, 8 * s, 290 * s); c.fillRect(246 * s, 300 * s, 46 * s, 6 * s);
-    var hg = c.createRadialGradient(288 * s, 318 * s, 0, 288 * s, 318 * s, 120 * s); hg.addColorStop(0, 'rgba(200,215,255,.75)'); hg.addColorStop(.12, 'rgba(200,215,255,.4)'); hg.addColorStop(1, 'rgba(238,242,255,0)');
+    var hg = c.createRadialGradient(288 * s, 318 * s, 0, 288 * s, 318 * s, 120 * s); hg.addColorStop(0, 'rgba(200,215,255,.6)'); hg.addColorStop(.12, 'rgba(200,215,255,.4)'); hg.addColorStop(1, 'rgba(238,242,255,0)');
     c.fillStyle = hg; c.fillRect(160 * s, 190 * s, 260 * s, 260 * s); var sg = c.createRadialGradient(288 * s, 300 * s, 0, 288 * s, 300 * s, 360 * s); sg.addColorStop(0, 'rgba(200,215,255,.5)'); sg.addColorStop(1, 'rgba(200,215,255,0)'); c.fillStyle = sg; c.fillRect(0, 0, W, 700 * s); c.fillStyle = '#eef2ff'; c.beginPath(); c.ellipse(288 * s, 314 * s, 14 * s, 6 * s, 0, 0, 7); c.fill();
   }
   function noise(W, H, seed){ var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data;
     for (var i = 0; i < d.length; i += 4) { var q = i >> 2, v = rnd(q * .013 + seed * 7.31) * rnd(q * .029 + seed * 3.7 + 1); v = Math.pow(v, 1.6) * 255; d[i] = v * .86; d[i + 1] = v * .9; d[i + 2] = v; d[i + 3] = 255; }
     x.putImageData(im, 0, 0); return cv; }
   // fan angles: 7 on the left, 8 on the right, none straight up (the phone covers the middle)
-  var ANG = []; (function(){ for (var i = 0; i < 7; i++) ANG.push(-62 + i * 7); for (i = 0; i < 8; i++) ANG.push(20 + i * 6); })();
+  var ANG = []; (function(){ for (var i = 0; i < 7; i++) ANG.push(-56 + i * 6); for (i = 0; i < 8; i++) ANG.push(20 + i * 5.2); })();
   (function build(){
     var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3762,7 +3762,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('title'), 'tree', 'the opening hit');
     ['far', 'floor', 'deck', 'ph', 'cut'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the shots and the cut piece move with the ticks and the bed'); });
     ['title', 'chip10', 'send', 'src'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
-    window.COVER = .6; KM.publish();
+    window.COVER = .6; KM.publish({ bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, soft: true, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });   // soft pad bed: no hats (the scratchy-sound fix, 23 Dec)
   }
   function sn(t, a, b){ return Math.sin(P(t, a, b) * Math.PI); }
   function vis(el, o){ el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; }
@@ -3793,7 +3793,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var deckX = 462, deckY = 466, leftX = 78;
     SL.forEach(function(s, i){
       var f0 = A.fire + i * A.fireStep, fk = E.out3(P(t, f0, f0 + .3)), a = ANG[i] * Math.PI / 180, R = 250;
-      var fx = 270 + R * Math.sin(a) - 46, fy = 636 - R * Math.cos(a) - 88, frot = ANG[i] * .55;
+      var fx = 270 + 215 * Math.sin(a) - 46, fy = 636 - 215 * Math.cos(a) - 88, frot = ANG[i] * .55;
       var x = mix(CX - 46, fx, fk), y = mix(PY0 + 40, fy, fk), rot = frot * fk, sc = .6 + .4 * fk, o = fk;
       var ak = alignK(i), dx = deckX - 46 + (i - 7) * .8, dy = deckY - 88 - i * 1.6;
       x = mix(x, dx, ak); y = mix(y, dy, ak); rot = mix(rot, (i - 7) * .3, ak);
@@ -3804,7 +3804,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var ik = E.inOut3(P(t, A.stacking - .15 + i * .03, A.stacking + .55 + i * .03));
       x = mix(x, CX - 46, ik); y = mix(y, CY - 88, ik); sc = mix(sc, 2.2, ik); rot = mix(rot, 0, ik); o = o * (1 - ik);
       // the close: they fan out once from behind the phone, half seen, and fold back
-      if (fanOut > .01) { var fx2 = 270 + 230 * Math.sin(a) - 46, fy2 = 626 - 230 * Math.cos(a) - 88; x = mix(CX - 46, fx2, fanOut); y = mix(CY - 88, fy2, fanOut); rot = ANG[i] * .5 * fanOut; sc = .9; o = .75 * fanOut; }
+      if (fanOut > .01) { var fx2 = 270 + 200 * Math.sin(a) - 46, fy2 = 626 - 200 * Math.cos(a) - 88; x = mix(CX - 46, fx2, fanOut); y = mix(CY - 88, fy2, fanOut); rot = ANG[i] * .5 * fanOut; sc = .9; o = .75 * fanOut; }
       s.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')'; vis(s.el, o);
       s.xh.style.opacity = sn(t, A.lines + i * .05 + .3, A.lines + i * .05 + .75).toFixed(3);
       s.ring.style.opacity = ((top || sec) ? E.out3(P(t, A.street - .05, A.street + .3)) * (1 - ik) : 0).toFixed(3);
@@ -3815,7 +3815,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var bx = deckX - 46 + 22, by = deckY - 88 + 100; cut.style.transform = 'translate(' + (bx + 26 * k1 + 20 * k2).toFixed(1) + 'px,' + (by - 30 * k1 + 260 * k2).toFixed(1) + 'px) rotate(' + (14 * k1 + 60 * k2).toFixed(1) + 'deg)'; vis(cut, Math.min(1, ck * 8) * (1 - k2)); }
     else vis(cut, 0);
     // ---- the screen: the photo, its grain, the brightness and colour the phone picks ----
-    var b = mix(.6, .95, merge) + .55 * bri * E.inOut3(P(t, A.bright - .1, A.bright + .2)) * (1 - E.inOut3(P(t, A.bright + .4, A.bright + 1.0)));
+    var b = mix(.8, .92, merge) + .55 * bri * E.inOut3(P(t, A.bright - .1, A.bright + .2)) * (1 - E.inOut3(P(t, A.bright + .4, A.bright + 1.0)));
     b = b + .1 * E.inOut3(P(t, A.bright + .3, A.bright + 1.0));
     var shotLife = E.out3(P(t, .0, .3)) * (1 - E.inOut3(P(t, A.fire - .1, A.fire + .1)) * .4);   // frame 0: a dark live view
     var sig = .85 / Math.sqrt(1 + 14 * merge), tint = .22 * (1 - E.inOut3(P(t, A.colour - .1, A.colour + .6))), warm = .1 * E.inOut3(P(t, A.colour, A.colour + .6));
