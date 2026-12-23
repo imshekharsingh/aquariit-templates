@@ -70,5 +70,24 @@ ok('Undo brings the task back as the one to do', posts.at(-1).undo === true && a
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 ok(`no page errors (${errors.slice(0, 2).join(' | ')})`, !errors.length);
 await shot('2-after');
+// a finished reel to post (23 Dec 2026): video (nothing loads before a tap), Save video, post text + Copy, "I posted it"
+{ const p2 = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.LAB_SHOT ? 2 : 1, serviceWorkers: 'block' })).newPage(), vids = [];
+  const R = 'showreel-tech-fast-charge', L2 = { channels: lab.channels, tasks: [{ id: 'post-tech-fast-charge', channel: 'tech', title: 'Post: fast charging', reel: R, when: 'Today 20:00' }] };
+  await p2.route('**/*', async (route) => { const u = new URL(route.request().url()), p = u.pathname, json = (o) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
+    if (p === '/' || p === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html', body: html });
+    if (p === '/lab/lab.json') return json(L2);
+    if (p === '/api/lab') return json({ state: {} });
+    if (p === '/api/showreels') return json({ showreels: [{ name: R, video: `/reels/${R}.mp4?v=9`, play: `/reels/${R}-play.mp4?v=9`, cover: `/reels/${R}-cover.jpg?v=9` }] });
+    if (p === '/showreels/captions.json') return json({ [R]: { channel: 'tech', hidden: true, caption: 'Is fast charging worth it?\nOnly past 50%.', hashtags: ['#tech'] } });
+    if (p.endsWith('.mp4')) { vids.push(p); return route.fulfill({ status: 200, contentType: 'video/mp4', body: '' }); }
+    if (p === '/api/journey') { const t = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); return json({ now: new Date().toISOString(), today: t, github: 'ok', reels: [] }); }
+    if (p.startsWith('/api/') || p.endsWith('.json')) return json({});
+    return route.fulfill({ status: 404, body: '' }); });
+  await p2.goto('https://app.test/'); await p2.waitForTimeout(1500); await p2.click('.bnav [data-sec="lab"]'); await p2.waitForTimeout(800);
+  const t = await p2.evaluate(() => { const c = document.querySelector('#lab-now .labcard'); return c ? { vid: c.querySelectorAll('video').length, save: !!c.querySelector('a[download$=".mp4"]'), text: c.innerText, btn: (c.querySelector('.labgo') || {}).textContent } : null; });
+  ok('a finished reel task shows its video, Save video, the post text with Copy and "I posted it"', !!t && t.vid === 1 && t.save && /Is fast charging worth it\?/.test(t.text) && t.btn === 'I posted it');
+  ok('the reel is not on Today (Lab only for these channels)', await p2.locator(`#wf-blocks [data-reel="${R}"]`).count() === 0);
+  ok('no video loads before a tap', vids.length === 0);
+  if (process.env.LAB_SHOT) await p2.screenshot({ path: `${process.env.LAB_SHOT}/3-post.png`, fullPage: true }); }
 await browser.close();
 console.log(bad ? `LAB TEST: ${bad} FAILED` : 'LAB TEST: PASS'); process.exit(bad ? 1 : 0);
