@@ -34,7 +34,7 @@
     TAG = div(ROOT, 'pos-tag', 'a'); TAG.setAttribute('data-hook', '');
     css(TAG, { position: 'absolute', left: (CFG.left == null ? 34 : CFG.left) + 'px', top: (CFG.top == null ? 128 : CFG.top) + 'px', zIndex: 12,
       font: '700 18px/20px ' + FONT, letterSpacing: '.14em', color: C.rim, whiteSpace: 'nowrap' });
-    TAG.innerHTML = CFG.name + ' <span style="color:' + C.cobalt + '">·</span> Nº ' + CFG.n;
+    TAG.textContent = CFG.name + ' · Nº ' + CFG.n;   // one text run: a separate dot span measured 34 px at 1080 in TEXT SIZE (Nº 1 draft, 23 Dec)
     return TAG;
   }
   function stamp(state, o) {
