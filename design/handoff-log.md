@@ -4899,6 +4899,9 @@ Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316
 - 23 Dec ~17:45 IST (studio app): the 18:45 studio probe checks tonight's covers: each reel with a designed cover in captions.json must be served with the solid dark band (COVER OK / PLAIN lines, a 270 px copy as COVER IMG base64 in the log); a plain frame fails the run.
 - 23 Dec 2026 ~19:30 IST (thread "Tech · 200 MP camera reel"): Tech Nº 3 showreel-tech-200mp scene + config + captions (hidden, postOn 26 Dec 20:00) built from the night-stack kit head; UI CLEAN + HERO ACTS pass locally; next voice-only run and draft-local.
 
+## 23 Dec 2026 ~20:10 IST, Tech 200 MP reel (showreel-tech-200mp), local draft rounds 4-5
+- Scene: hero tile tilt toward the 48 tile eased (-1.5 deg, lifted) so it clears the 12.5 counter (TEXT CLEAR); night photo brighter (sky top, café window, lamp glow, night gain .88) for HARMONY H4. PREFLIGHT-ALL PASS aa5e8614.
+- Left on the real voice: PACE ("Zoom a lot?" / "If not, skip it." over 4 w/s) -> voice.speeds .8 on lines 8 and 10 (needs a new voice-only run once merged); FLICKER 29.63 s = the DEPENDS stamp landing on the real voice -> flicker_ok window moved to 28.9-30.1.
 ## 23 Dec 2026 ~21:30 IST · claude/project-thread-rc961b · Turns Out Nº 2 manhole cover: build 3 page + review for Thu 24 Dec 20:00
 - scripts/channel3/why-manhole.html = build 3 + finish fixes (window.CUES mapped to the sound kinds, HOLDS on the end card); review/c3/showreel-c3-why-manhole.md (LEARNING PASS: YES from an independent critic, PREMIUM 7/7/7 after three finish re-scores in motion) + .board.md. PREFLIGHT-ALL PASS 2da93832. Still hidden: unhide after the cloud render is compared with the reviewed file (/mnt/project-files/turns-out-rethink/ep2-manhole/ep2-manhole-b3-finish3.mp4).
 
@@ -4911,3 +4914,6 @@ Armed line + captions postAt 20:00 -> 19:50 so the Worker posts it as soon as th
 - Render 51350857098 (R2 v/showreel-c3-why-manhole.mp4); OQA FAIL lines are the c3-3d dropped checks + PACE overall 2.78 w/s (accepted, recorded in the review file). Frames match the reviewed file. captions.json hidden false; Lab backup task c3-post-manhole.
 ## 23 Dec 2026 ~19:55 IST · First studio auto-post live (Turns Out plane window)
 Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www.instagram.com/reel/DhS1G9npePa/. Learning log updated (post-now lesson: move postAt, the direct run cannot sign).
+
+## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
+Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.

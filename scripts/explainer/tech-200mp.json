@@ -36,9 +36,9 @@
    null,
    null,
    null,
+   0.8,
    null,
-   null,
-   null,
+   0.8,
    0.85
   ]
  },
@@ -141,9 +141,9 @@
     "the dive: the camera bump opens into the sensor"
    ],
    [
-    27.6,
-    28.4,
-    "the DEPENDS stamp lands"
+    28.9,
+    30.1,
+    "the DEPENDS stamp lands (real voice: ~29.6 s)"
    ]
   ]
  },
