@@ -23,12 +23,13 @@ if (novid) { r = await call('/api/review', { key: novid, act: 'approve', day: '2
 else console.log('SKIP no captions reel without a video found');
 r = await call('/api/review', { key: fake, act: 'approve', day: '2027-02-01', time: '23:55' }, false); ok(r.s === 403, `a request without the app header is refused (${r.s})`);
 { const v = await b.newContext(), vp = await v.newPage(); const s = await vp.request.post(B + '/api/review', { headers: { 'X-Requested-With': 'reel', 'Content-Type': 'application/json' }, data: { key: fake, act: 'approve', time: '20:00' }, maxRedirects: 0 }).then((x) => x.status()).catch(() => 0); ok(s >= 300, `a visitor without sign-in is refused (${s})`); await v.close(); }
-const after = await call('/api/review'); ok(JSON.stringify(after.j.reviews) === JSON.stringify(before.j.reviews), 'nothing was recorded by this check');
+// a store that does not answer proves nothing: every comparison below needs a real 200 on both sides
+const after = await call('/api/review'); ok(after.s === 200 && before.s === 200 && JSON.stringify(after.j.reviews) === JSON.stringify(before.j.reviews), 'nothing was recorded by this check');
 const auto = await call('/api/auto'), waiting = Object.entries(after.j.reviews || {}).filter(([, x]) => x.state !== 'approved' || !x.valid).map(([k]) => k);
 const listed = ((auto.j && auto.j.reels) || []).map((x) => x.key || x.reel);
 ok(auto.s === 200, `uploader list answers (${auto.s}; release ${auto.j && auto.j.release}; ${listed.length} reels: ${listed.join(', ') || 'none'})`);
 const tomorrow = new Date(Date.now() + 5.5 * 36e5 + 864e5).toISOString().slice(0, 10), tm = Object.keys(caps).filter((n) => caps[n] && caps[n].postOn === tomorrow);
-for (const n of tm) { const g = await call('/api/review/' + n); console.log(`TOMORROW ${n}: ${g.j && g.j.state}, valid ${g.j && g.j.valid}${listed.includes(n) ? ' · IN UPLOADER LIST' : ''}`); if (g.j && !g.j.valid) ok(!listed.includes(n), `${n} is not approved, so the uploader does not have it`); }
+for (const n of tm) { const g = await call('/api/review/' + n); console.log(`TOMORROW ${n}: ${g.j && g.j.state}, valid ${g.j && g.j.valid}${listed.includes(n) ? ' · IN UPLOADER LIST' : ''}`); if (g.s !== 200 || auto.s !== 200) ok(false, `${n}: could not be checked (review ${g.s}, uploader ${auto.s})`); else if (!g.j.valid) ok(!listed.includes(n), `${n} is not approved, so the uploader does not have it`); }
 waiting.forEach((k) => ok(!listed.includes(k), `${k} (${after.j.reviews[k].state}) is not in the uploader list`));
 // the sheet: open the first reel waiting for his OK, open Not fit and cancel it, never press Approve or Send back
 const rv = await page.$('.needs .btn.go');
@@ -38,7 +39,9 @@ if (rv) { await rv.click(); await page.waitForTimeout(2500);
   ok(!(await page.$eval('#sheet .rv-back', (x) => x.hidden)) && /Send back/.test(await page.textContent('#sheet [data-act=notfit]')), 'Not fit opens keep/move day + note, then Send back');
   console.log('SHOT notfit-open ' + (await page.screenshot({ type: 'jpeg', quality: 65 })).toString('base64'));
   await page.click('#sheet [data-act=approve]'); await page.waitForTimeout(400); ok(/Approve|Save/.test(await page.textContent('#sheet [data-act=approve]')) && await page.$eval('#sheet .rv-back', (x) => x.hidden), 'Cancel closes it without sending');
-  const end = await call('/api/review'); ok(JSON.stringify(end.j.reviews) === JSON.stringify(before.j.reviews), 'still nothing recorded after the sheet test'); }
+  const end = await call('/api/review'); ok(end.s === 200 && before.s === 200 && JSON.stringify(end.j.reviews) === JSON.stringify(before.j.reviews), 'still nothing recorded after the sheet test'); }
 else console.log('SKIP nothing waits for his OK');
+// the same request many times over: a stuck one must not block the rest
+{ const many = await Promise.all(Array.from({ length: 12 }, (_, i) => call(['/api/review', '/api/auto', '/api/uploaded', '/api/trial'][i % 4]))); const bad = many.filter((x) => x.s !== 200).length; ok(!bad, `12 requests at once all answer (${bad} failed)`); }
 await b.close();
 console.log(fails.length ? 'REVIEW LIVE: FAIL\n- ' + fails.join('\n- ') : 'REVIEW LIVE: PASS'); process.exit(fails.length ? 1 : 0);
