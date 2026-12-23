@@ -95,9 +95,14 @@ if (opt('--media-check')) {
 // on this account's latest posts, newest post first: "COMMENT <post date> | <caption start> | @user | <time> | <text>". Needs the token's
 // instagram_business_manage_comments permission; without it the line "COMMENTS: NO PERMISSION" says what to add. Nothing is posted, hidden or deleted.
 if (has('--comments')) {
-  const n = Math.max(1, Math.min(50, +opt('--limit', 12) || 12));
-  const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(n) });
+  const n = Math.max(1, Math.min(150, +opt('--limit', 12) || 12));
+  const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(Math.min(n, 50)) });
   if (!ml.ok) { say(`COMMENTS @${A.username}: could not list posts: ${errText(ml.error)}`); process.exit(0); }
+  // older posts: follow Instagram's paging cursor until n posts (the 31 Oct number-wiggle original is ~post 60 on web)
+  for (let after = ml.json.paging?.cursors?.after; after && ml.json.data.length < n && ml.json.paging?.next;) {
+    const pg = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(Math.min(n - ml.json.data.length, 50)), after });
+    if (!pg.ok || !(pg.json.data || []).length) break; ml.json.data.push(...pg.json.data); ml.json.paging = pg.json.paging; after = pg.json.paging?.cursors?.after;
+  }
   const one = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   let total = 0, denied = null;
   for (const m of ml.json.data || []) {
@@ -106,6 +111,7 @@ if (has('--comments')) {
     // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
     const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
     if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
+    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); the token likely lacks instagram_business_manage_comments`);
     for (const x of c.json.data || []) {
       total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
       for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }

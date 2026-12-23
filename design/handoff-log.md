@@ -4754,3 +4754,10 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - open-items 90: Wednesday review-date refresh.
 - 23 Dec ~07:45 IST, same audit, second change: client chose "keep one piece a day" (card 07:33 IST), so K15 rewind opening shipped: scripts/kit/rewind.js (PW.rewind / cues / problems), test scripts/qa/rewind-kit-test.mjs in npm run check, KITS entry in scripts/channel3/kit-inline.mjs, starter block + install line (optional piece, not in kit-upgrades.json), demo clip /mnt/project-files/kit-upgrades/K15-rewind/. For the Fri 25 web trial (exp 6).
 - 23 Dec ~08:45 IST, thread "Read comments on each post": client asked if we can read comments. Added a read-only COMMENTS mode: `node scripts/ig-collect.mjs --comments [--slot N]` and ig-collect.yml input comments=true (all 3 accounts, latest 10 posts, prints COMMENT / REPLY lines; says NO PERMISSION if a token lacks instagram_business_manage_comments). Nothing is posted, hidden or deleted.
+
+## 2026-12-23 · claude/project-thread-iam2jh · November look back on web (client 08:57-09:00 IST)
+- Client: our 3 top web reels (numbers 170K views, flat list 10.8K, popup 6,316) look better; rework today's web reel + trial to that pattern, Thu 24 main and Fri 25 trial too.
+- design/nov-look.md: the look read from the real scenes (numbers/stagger/overscroll.html): flat #111214, Bricolage Grotesque + JetBrains Mono, one accent, question hook over the fault moving at frame 0, ~2.3 w/s; exceptions (core 2 fixed title, look board, PALETTE MATCH) for those 4 reels only; bar compare adds web-19-numbers (review/bar/web-19-numbers.jpg).
+- design/house-looks.json: web-nov-classic (trial_only, not default). design/trial-plan.json: ladder exp 9 (Nov package); exp 6 rewind moved later.
+- Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
+- Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.

@@ -76,6 +76,43 @@
    "set": "own (79-aspect: hero #2b3a6b on ground #110e1d)",
    "from": "79-aspect cart-button reel (client Good, 17 Dec)",
    "rated_ref": "Ref 42 (client 9/10: still camera, one hero zone, glossy hero, warm light on the ground)"
+  },
+  {
+   "id": "web-nov-classic",
+   "trial_only": true,
+   "set": {
+    "from": "Our own Nov winners: Nº 09 numbers wiggle (31 Oct, ~100k reach, 170K views), Nº 04 list feels flat (5.7k), Nº 08 page scrolls behind popup (4.2k); scripts/explainer/numbers.html, stagger.html, overscroll.html",
+    "hue": 28,
+    "ground": [
+     "#111214",
+     "#111214",
+     "#0c0d0f"
+    ],
+    "lift": "#1b1c21",
+    "hero": [
+     "#ff5a4a",
+     "#e0473a"
+    ],
+    "rim": "#f2efe8",
+    "spec": "#ffffff",
+    "ink": "#111214",
+    "paper": "#f2efe8",
+    "surface": [
+     "#1b1c21",
+     "#24252b"
+    ],
+    "accent": "#7cf0b6",
+    "fault": "#ff5a4a",
+    "text": "#f2efe8",
+    "soft": "#8a8780",
+    "rule": "#33343c",
+    "shadow": "#000000",
+    "alt_accent": "#ffb547",
+    "note": "hero = the fault red (the hottest colour, on the broken thing); accent = ONE calm colour for the hook's key word, the fix and the calm end (mint #7cf0b6 as Nº 09; amber #ffb547 as Nº 04/08 is the alternative, never both)"
+   },
+   "from": "Prashant 23 Dec 08:57 IST: our three top web reels (numbers 170K views, flat list 10.8K, popup 6,316) and \"color grading has gotten poor\"; coordinator: test the Nov look on the Fri 25 web trial first. Spec: design/nov-look.md",
+   "rated_ref": "our own posted winners, not a reference",
+   "default": false
   }
  ],
  "tech": [
