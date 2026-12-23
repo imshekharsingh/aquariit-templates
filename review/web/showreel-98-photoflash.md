@@ -46,7 +46,7 @@ SCRIPT: Why do your photos flash white as they load? / Each starts blank, flashe
 10. Facts: PASS: MDN aspect-ratio + background-color (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-98-photoflash, channel web, postOn 2026-12-27 20:00, hidden true until the finish render; trial
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51321752435 (finish=yes, 23 Dec), Output QA PASS (issue #4684), -13.9 LUFS, -2.9 dBTP; R2 v/showreel-98-photoflash.mp4 (35 MB), v/ver/showreel-98-photoflash-v1.mp4; full-size frames looked at (fullsize-run51321752435, send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one screen and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; a reload every few seconds
 16. Continuity: PASS: AUTO FLOW: continuity 65% (calm web line); one screen from 0 to the end
