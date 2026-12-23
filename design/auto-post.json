@@ -1,6 +1,7 @@
 {
   "note": "Studio upload (client, 23 Dec 2026 20:27 IST: \"I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care of the upload.\"). The ONLY release is the client's approval in the app (reel_review: Approve with his day and time; any change to the video, cover or caption voids it). The Worker's 2-minute cron starts ig-publish.yml (auto=1) at his time when: the approval is valid, the channel's studio switch below is on AND not switched off in the app, the reel is not held in the app, it is unhidden in captions.json, its video is in the store, it is not marked posted and Instagram does not already show it. A late approval (his time already passed) posts as soon as possible, for up to 24 h after he approved. Web and web trials are covered too, but the web switch stays OFF until the approval check is live and tested (coordinator, 23 Dec). Trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet. Runbook: design/auto-post.md. Learning log: design/auto-post-log.md.",
   "release": "approval",
+  "trials": false,
   "channels": {
     "web": {
       "on": true,
@@ -10,11 +11,11 @@
       "why": "on 23 Dec 21:10 IST (coordinator): approval path live; web token check 51370147288 CHECK OK, dry run 51370152175 (91-iconwords-nov) DRY RUN OK. Web trials stay by hand."
     },
     "tech": {
-      "on": false,
+      "on": true,
       "slot": 2,
       "account": "techin20sec",
       "secret": "INSTAGRAM_TOKEN_2",
-      "why": "off: Tech is on hold (coordinator 23 Dec); switch on when the coordinator says Tech posts again"
+      "why": "on 23 Dec (coordinator): his approval is the guard; a held Tech reel is simply never approved"
     },
     "c3": {
       "on": true,
@@ -34,9 +35,13 @@
   "late_hours": 24,
   "max_attempts": 2,
   "youtube": {
-    "channel": "c3",
-    "on": false,
     "match": "turns ?out|itturns",
-    "why": "Turns Out Shorts only (client 23 Dec 2026). Connect: /yt/connect in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted test upload that reads back whether Google locks it to private; mode post = public Short). Stays off until the test shows no private lock."
+    "channels": {
+      "web": { "on": false, "why": "web main + web trials share this Shorts channel; Prashant is creating it (23 Dec). On after the connect and the test upload." },
+      "tech": { "on": false, "why": "Prashant is creating it (23 Dec); Tech is on hold." },
+      "c3": { "on": false, "why": "channel exists; on after the connect and a test upload shows no private lock." },
+      "story": { "on": false, "why": "storytelling channel (name pick One Last Thing, not confirmed); Prashant is creating it." }
+    },
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   }
 }

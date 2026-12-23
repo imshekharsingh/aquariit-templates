@@ -2,8 +2,10 @@
 // nothing real is called. Part 1: the gate (scripts/auto-post-gate.mjs). Part 2: the Worker's plan (autoPostPlan in src/worker.js). Part 3:
 // scripts/ig-publish.mjs refuses before it signs in anywhere. Run: node scripts/qa/auto-post-test.mjs
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
 // ---------- part 1: the gate ----------
@@ -55,7 +57,15 @@ ok('after max tries: warn, no post', act(due + 30 * 60e3, S({ tries: { [R]: 2 },
 const W = 'showreel-91-x', WM = { ...M, channel: 'web' }, WA = { ...OK, key: W, reel: W };
 ok('web approved, web switch off: skip (he posts it)', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('web approved, web switch on: post', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'post');
-ok('a trial approval, web on: warn (not uploaded by the studio yet)', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }], video: { [W]: true } }), cfg, { [W]: WM }).act === 'warn');
+const TA = { ...OK, key: 'trial:2026-12-23', reel: W }, cfgT = { ...cfg, trials: true };
+ok('a trial approval while "trials" is false: skip (he posts it)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'skip');
+ok('a trial approval with "trials" on: post, as a trial of that day', (() => { const x = act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: WM }); return x.act === 'post' && x.trial && x.tday === '2026-12-23'; })());
+ok('a repost key keeps its -r day', act(due + 60e3, S({ approvals: [{ ...TA, key: 'trial:2026-12-23-r' }], video: { [W]: true } }), cfgT, { [W]: WM }).tday === '2026-12-23-r');
+ok('a trial of a reel posted long ago as a main reel still posts', act(due + 60e3, S({ approvals: [TA], uploaded: new Set([W]), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
+ok('a trial whose day is already posted: skip', act(due + 60e3, S({ approvals: [TA], trials: { '2026-12-23': { state: 'posted', at: new Date(due).toISOString() } }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial of a hidden reel still posts (trial reels stay off the main schedule)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: { ...WM, hidden: true } }).act === 'post');
+ok('a trial held in the app (by its key): skip', act(due + 60e3, S({ approvals: [TA], holds: new Set(['trial:2026-12-23']), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial: tries are counted per day key, not per reel', act(due + 60e3, S({ approvals: [TA], tries: { [W]: 5 }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
 ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }] }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
 ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
@@ -75,18 +85,38 @@ ok('two approved reels on one channel at one time: both post (each checked again
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
-let r = run({ AUTO: '1', REEL: 'showreel-tech-x', CHANNEL: 'tech' });
-ok('ig-publish AUTO=1 on tech while its switch is off: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+let r = run({ AUTO: '1', REEL: 'showreel-story-x', CHANNEL: 'story' });
+ok('ig-publish AUTO=1 on a channel switched off (story): refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
 ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
-r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL' });
-ok('ig-publish AUTO=1 trial: refused', r.status === 1 && /trials/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial off web: refused', r.status === 1 && /web only/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial with no day: refused', r.status === 1 && /no trial day/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r' });
+ok('ig-publish AUTO=1 trial with no first line: refused', r.status === 1 && /first line/i.test(r.stderr));
+if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r', FIRST_LINE: 'x' });
+  ok('ig-publish AUTO=1 trial while "trials" is false: refused', r.status === 1 && /trials/i.test(r.stderr)); }
 
-// ---------- part 4: YouTube is Turns Out only ----------
-ok('YouTube: the Turns Out channel is accepted', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
-ok('YouTube: any other channel is refused', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
-r = spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, MODE: 'test', REEL: 'showreel-91-btnwiggle', SITE_BASE: 'http://127.0.0.1:9' }, encoding: 'utf8' });
-ok('yt-publish refuses a web reel before any network', r.status === 1 && /Turns Out reels only/.test(r.stderr));
+// ---------- part 4: YouTube Shorts, one channel per studio channel (client 23 Dec 20:36 IST) ----------
+ok('YouTube: the Turns Out channel is recognised', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
+ok('YouTube: other channels are not Turns Out', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
+const T3 = { id: 'UC3', title: 'Turns Out', customUrl: '@itturns.out' }, TW = { id: 'UCW', title: 'webin20sec', customUrl: '@webin20sec' }, TT = { id: 'UCT', title: 'techin20sec', customUrl: '' };
+ok('YouTube connect: Turns Out as c3, web as web, Tech as tech', ytPickOk('c3', T3).ok && ytPickOk('web', TW, { c3: 'UC3' }).ok && ytPickOk('tech', TT, { c3: 'UC3', web: 'UCW' }).ok);
+ok('YouTube connect: a non-Turns Out channel as c3 is refused', !ytPickOk('c3', TW).ok);
+ok('YouTube connect: Turns Out as web is refused', !ytPickOk('web', T3).ok);
+ok('YouTube connect: one YouTube channel for two studio channels is refused', !ytPickOk('tech', TW, { web: 'UCW' }).ok && ytPickOk('web', TW, { web: 'UCW' }).ok);
+ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytPickOk('story', { id: 'UCS', title: 'One Last Thing' }, { web: 'UCW' }).ok && !ytPickOk('x', TW).ok);
+ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
+r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
+ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));
+r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
+ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
+r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
+ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
+const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
+ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');
 process.exit(bad ? 1 : 0);

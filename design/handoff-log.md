@@ -4947,6 +4947,13 @@ Client 20:27 IST: he reviews every reel, approves it and sets its post time in t
 
 ## 23 Dec 2026 ~21:10 IST · Studio shots read the day view
 studio-live-shots.mjs: screens list the day view (.needs, .lane), a review-sheet shot (opened only, nothing tapped), and a Mac-size Today shot.
+
+## 23 Dec 2026 ~21:20 IST · claude/shorts-every-channel · YouTube Shorts for every channel (thread "Upload every reel to Shorts")
+- Client 20:36 IST: every reel from 23 Dec also goes to its channel's Shorts channel (web main + trials share one); his approval covers both. This thread owns YouTube; the auto-posting thread keeps Instagram.
+- Worker: one Google sign-in per studio channel (web, tech, c3, story): /yt/connect?ch=<ch>, table yt_conn (old Turns Out row yt_token id=1 copies to c3), a YouTube channel serves one studio channel only, Turns Out must match youtube.match and no other may. /api/yt lists channels; /api/yt/access?ch=<ch>.
+- scripts/yt-publish.mjs + yt-publish.yml: any channel (from captions.json), key input (trial:YYYY-MM-DD), dry=1. Post = his valid approval in /api/review/<key> or a catch-up "ok" in design/shorts.json; never twice (app /api/shorts mark + same title in the last 50 uploads); marks /api/shorts after upload.
+- design/shorts.json: titles + descriptions for the 3 catch-ups (88-pinchzoom, 92-textjump = trial:2026-12-23, plane window). auto-post.json youtube.channels.<ch>.on all false until each channel's test upload shows no private lock.
+- Risk: Google's videos.insert page says unaudited API projects' uploads are locked private; the test decides; if locked, file the free audit and upload by hand from the app meanwhile.
 ## 23 Dec 2026 ~21:10 IST · claude/web-upload-on · web studio switch on
 - Coordinator: turn web on once its test passes. Token check + dry run passed. Web main reels he approves now upload at his time; trials stay by hand.
 
@@ -4958,3 +4965,8 @@ Empty lanes are one dashed line (channel + reason); a missing Shorts channel is 
 
 ## 23 Dec 2026 ~21:55 IST · Day view: YouTube per channel, who uploads
 Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set up but channel not connected = "Connect" (/yt/connect?ch=) in To set up; else studio.json youtube. Shorts words from /studio/shorts.json (reels.<name>.title/description) win over the derived text when present. Shorts step shows for trials too. Reads /api/auto: an approved reel says "Uploads at" with no Post button when its channel's studio switch is on; trials and Tech (switch off) stay "You post at" + Post. Test: studio-app-test.mjs --web-auto.
+## 23 Dec 2026 ~21:30 IST · claude/trial-upload · approved web trials can be uploaded as Instagram trial reels
+- Coordinator: trials follow his approval like every reel; a trial must never go out as a normal post. Worker claims the day's ig_trial row and starts ig-publish (auto=1, trial=MANUAL, first_line, trial_day); ig-publish re-reads /api/review/trial:<day>. Behind "trials": false until both Thu trials dry-run clean. Tech studio switch on (his approval is the guard).
+
+## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
+The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.

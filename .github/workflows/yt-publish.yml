@@ -1,8 +1,9 @@
-name: YouTube Short (Turns Out)
+name: YouTube Short
 
-# Turns Out YouTube Shorts (client, 23 Dec 2026). By hand only for now: mode=test uploads one old Turns Out reel UNLISTED and reads back whether Google
-# locks it to private; mode=post uploads a released Turns Out reel as a public Short (refused unless design/auto-post.json youtube.on). Turns Out only;
-# the YouTube key stays in the app (scripts/yt-publish.mjs asks it for a 1-hour access token and never prints it).
+# YouTube Shorts for every channel (client 23 Dec 2026 20:36 IST: every reel goes to Instagram and its channel's Shorts channel; web main + trials share
+# one). By hand for now: mode=test uploads one reel UNLISTED and reads back whether Google locks it to private; mode=post uploads a public Short, released
+# only by his approval in the app or a catch-up "ok" line in templates/studio/shorts.json, and only when design/auto-post.json youtube.channels.<ch>.on. dry=1 stops
+# before the upload. The YouTube key stays in the app (scripts/yt-publish.mjs asks it for a 1-hour access token and never prints it).
 run-name: "YouTube Short · ${{ inputs.mode }} ${{ inputs.reel }}"
 on:
   workflow_dispatch:
@@ -13,8 +14,18 @@ on:
         default: test
         type: string
       reel:
-        description: "Turns Out reel (showreel-c3-...)"
+        description: "Reel (showreel-...); its channel picks the Shorts channel"
         required: true
+        type: string
+      key:
+        description: "App key if not the reel name (trial:YYYY-MM-DD for a web trial); empty = templates/studio/shorts.json or the reel name"
+        required: false
+        default: ""
+        type: string
+      dry:
+        description: "1 = stop before the upload"
+        required: false
+        default: "0"
         type: string
 
 permissions:
@@ -39,6 +50,8 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           REEL: ${{ inputs.reel }}
+          KEY: ${{ inputs.key }}
+          DRY: ${{ inputs.dry }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/yt-publish.mjs
