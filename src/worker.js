@@ -3,6 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
+import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
@@ -1305,7 +1306,10 @@ async function runCron(env, cron, scheduled) {
   if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
     if (w) r = { watch: w, out: r };
     let a; try { a = await autoPost(env, scheduled || Date.now()); } catch (e) { a = { error: String(e && e.message || e) }; }
-    if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) }; }
+    if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) };
+    // last, so it can never delay or stop an upload: are the Instagram and YouTube keys of the next approved reels still good? (24 Dec 2026, src/upload-watch.js)
+    let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
+    if (k) r = { access: k, ...r }; }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
 }
 // ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).
@@ -1530,6 +1534,43 @@ export async function autoPost(env, now = Date.now()) {
     done.push(`${x.key} started (${x.why})`);
   }
   return done.length ? done : null;
+}
+// ---- Upload watch (24 Dec 2026): read-only key checks from an hour before each approved reel; the rules and words are in src/upload-watch.js
+async function accessKeys(env) {
+  await perfDb(env); await ytDb(env);
+  const ig = {}, yt = {}, one = await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first(); if (one) ig.web = one.token;
+  for (const r of ((await env.DB.prepare('SELECT slot, token FROM ig_tokens').all()).results || [])) { const ch = Object.keys(WATCH_SLOT).find((c) => WATCH_SLOT[c] === r.slot); if (ch && ch !== 'web') ig[ch] = r.token; }
+  for (const r of ((await env.DB.prepare('SELECT ch, refresh, channel_id FROM yt_conn').all()).results || [])) yt[r.ch] = r;
+  return (x) => (x.site === 'ig' ? checkInstagram(ig[x.ch], ((AUTO_CONFIG.channels || {})[x.ch] || {}).account)
+    : checkYouTube(yt[x.ch] && yt[x.ch].refresh, String(env.YT_CLIENT_ID || '').trim(), String(env.YT_CLIENT_SECRET || '').trim(), yt[x.ch] && yt[x.ch].channel_id));
+}
+export async function accessWatch(env, now = Date.now()) {
+  if (!env.DB) return null;
+  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps);
+  if (!es.some((e) => { const left = autoDue(e) - now; return left > 0 && left <= AUTO_PRE_MS; })) return null;
+  const db = await autoDb(env), items = watchList(now, autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, es.map((e) => e.reel), approvals)), AUTO_CONFIG);
+  if (!items.length) return null;
+  await db.prepare('CREATE TABLE IF NOT EXISTS upload_watch (id TEXT PRIMARY KEY, state TEXT NOT NULL, why TEXT, bad INTEGER NOT NULL, last TEXT NOT NULL)').run();
+  await notifyDb(env);
+  return uploadWatch(now, items, { check: await accessKeys(env), send: (key, payload) => sendType(env, db, 'failed', key, payload), store: {
+    get: (id) => db.prepare('SELECT state, why, bad, last FROM upload_watch WHERE id = ?1').bind(id).first(),
+    put: (id, r) => db.prepare('INSERT INTO upload_watch (id, state, why, bad, last) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO UPDATE SET state = excluded.state, why = excluded.why, bad = excluded.bad, last = excluded.last').bind(id, r.state, r.why, r.bad, r.last).run() } });
+}
+// POST /api/upload-watch (the primary sign-in): { "mode": "now" } asks about every channel's real keys; { "mode": "test" } sends Instagram and Google a made-up key
+// through the same rules and returns the alert it would send. Neither saves anything or sends a push.
+async function accessApi(request, env) {
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* below */ }
+  if (!env.DB || !b || !['now', 'test'].includes(b.mode)) return jres({ error: 'bad-request' }, 400);
+  const now = Date.now(), due = now + 59 * 60e3, plan = Object.entries(AUTO_CONFIG.channels || {}).map(([ch]) => ({ ch, act: 'wait', due })), all = watchList(now, plan, AUTO_CONFIG);
+  try {
+    if (b.mode === 'now') { const check = await accessKeys(env); return jres({ mode: 'now', channels: await Promise.all(all.map(async (x) => ({ site: x.site, ch: x.ch, ...(await check(x)) }))) }); }
+    const mem = {}, alerts = [], id = String(env.YT_CLIENT_ID || '').trim(), sec = String(env.YT_CLIENT_SECRET || '').trim(), items = all.filter((x) => x.ch === 'web');
+    const io = { store: { get: async (k) => mem[k], put: async (k, r) => { mem[k] = r; } }, send: async (key, payload) => { alerts.push(payload); return 'test, not sent'; },
+      check: (x) => (x.site === 'ig' ? checkInstagram('upload-watch-test-not-a-real-key') : checkYouTube('upload-watch-test-not-a-real-key', id, sec)) };
+    const log = []; for (const t of [now, now + 120e3, now + 240e3]) log.push(await uploadWatch(t, items, io));
+    return jres({ mode: 'test', log, alerts });
+  } catch { return jres({ error: 'unavailable' }, 503); }
 }
 // GET /api/auto: switches, holds and every approved reel with what the studio will do; POST { ch, off } switches a channel off/on, { reel, hold } holds/releases a reel
 async function autoApi(request, env) {
@@ -2361,7 +2402,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
