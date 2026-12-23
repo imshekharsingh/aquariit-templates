@@ -550,6 +550,21 @@ async function purgeClosedRefs(env, db, now = Date.now()) {
 const refOut = (r) => ({ id: r.id, created: r.created, channel: r.channel, url: r.url, file: r.file_key ? { type: r.file_type, name: r.file_name, size: r.size } : r.closed_at && r.file_name ? { type: r.file_type, name: r.file_name, size: r.size, deleted: true } : null,
   note: r.note, state: r.state, reply: r.reply, done_at: r.done_at, closed: r.closed_at || null, uploading: r.state === 'uploading',
   checklist: jparse(r.checklist), stills: Array.from({ length: Math.min(8, Number(r.stills) || 0) }, (_, i) => `/api/refs/${r.id}/still/${i + 1}`) });
+// ADD REFERENCE (client 24 Dec 2026: yes to "an Add reference button in the new app that alerts me and shows what I took from each one"): every new
+// reference starts app-verdict.yml cmd=ref, which comments on the pull request inbox/references; the studio session subscribed to it wakes and studies it.
+// The repo is public, so the wake carries the number, channel and kind only, never the link, the file name or the note. The app is told whether it worked (woke).
+const REF_CH = ['web', 'tech', 'c3', 'app', 'story'];
+export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000) {
+  const token = wakeToken(env); if (!token) return false;
+  const go = async () => { for (let k = 0; k < 2; k++) {
+    const s = await fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { cmd: 'ref', reel: '', text: `REF ${id} ${ch || 'any'} ${kind}` } }) }).then((r) => r.status, () => 0);
+    if (s >= 200 && s < 300) return true; } return false; };
+  let tm; const late = new Promise((r) => { tm = setTimeout(() => r(false), waitMs); });
+  try { return await Promise.race([go(), late]); } finally { clearTimeout(tm); }
+}
+const refKind = (type) => (/^video\//.test(type || '') ? 'clip' : 'screenshot');
 async function refsApi(request, env, p, url) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ refs: [] }) : jres({ error: 'forbidden' }, 403);
   let db;
@@ -577,7 +592,7 @@ async function refsApi(request, env, p, url) {
     return new Response(o.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' } });
   }
   if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
-  const ch = (v) => (FB_CH.includes(v) ? v : null), now = new Date().toISOString();
+  const ch = (v) => (REF_CH.includes(v) ? v : null), now = new Date().toISOString();
   if (p === '/api/refs/mp/start') {   // a big file: start a multipart upload; the app sends it in parts of partSize bytes, then completes
     if (!env.REELS || !env.REELS.createMultipartUpload) return jres({ error: 'no-store' }, 503);
     let b0 = null; try { b0 = await request.json(); } catch { /* below */ }
@@ -594,7 +609,7 @@ async function refsApi(request, env, p, url) {
     return jres({ ok: true, id, partSize: REF_PART_SIZE, max: REF_PART });
   }
   if (m && (m[2] === '/part' || m[2] === '/complete' || m[2] === '/abort')) {
-    const r = await db.prepare("SELECT file_key, upload_id, size FROM owner_refs WHERE id = ?1 AND state = 'uploading'").bind(Number(m[1])).first();
+    const r = await db.prepare("SELECT file_key, upload_id, size, channel, file_type FROM owner_refs WHERE id = ?1 AND state = 'uploading'").bind(Number(m[1])).first();
     if (!r || !r.upload_id || !env.REELS) return jres({ error: 'not-found' }, 404);
     const mp = env.REELS.resumeMultipartUpload(r.file_key, r.upload_id);
     if (m[2] === '/part') {   // raw part body (at most REF_PART bytes); returns its etag for /complete
@@ -611,7 +626,7 @@ async function refsApi(request, env, p, url) {
     let obj; try { obj = await mp.complete(parts); } catch { return jres({ error: 'store-failed' }, 502); }
     if (obj.size > REF_MAX) { try { await env.REELS.delete(r.file_key); } catch { /* row goes anyway */ } await db.prepare('DELETE FROM owner_refs WHERE id = ?1').bind(Number(m[1])).run(); return jres({ error: 'too-big', max: REF_MAX }, 413); }
     await db.prepare("UPDATE owner_refs SET state = 'new', upload_id = NULL, size = ?2 WHERE id = ?1").bind(Number(m[1]), obj.size).run();
-    return jres({ ok: true, id: Number(m[1]) });
+    return jres({ ok: true, id: Number(m[1]), woke: await refWake(env, Number(m[1]), r.channel, refKind(r.file_type)) });
   }
   if (p === '/api/refs/upload') {   // raw file body; channel, note and name in the query
     if (!env.REELS) return jres({ error: 'no-store' }, 503);
@@ -629,14 +644,17 @@ async function refsApi(request, env, p, url) {
     try { await env.REELS.put(key, buf, { httpMetadata: { contentType: type } }); }
     catch { await db.prepare('DELETE FROM owner_refs WHERE id = ?1').bind(id).run(); return jres({ error: 'store-failed' }, 502); }
     await db.prepare('UPDATE owner_refs SET file_key = ?2 WHERE id = ?1').bind(id, key).run();
-    return jres({ ok: true, id });
+    return jres({ ok: true, id, woke: await refWake(env, id, ch(url.searchParams.get('channel')), refKind(type)) });
   }
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
   if (p === '/api/refs') {   // a link, with an optional note
     const link = b && nStr(b.url, 600), note = b && nStr(b.note, 1000);
     if (!link || !/^https:\/\/[^\s]+$/i.test(link.trim())) return jres({ error: 'bad-url' }, 400);
+    const same = await db.prepare('SELECT id FROM owner_refs WHERE url = ?1 AND created > ?2 AND closed_at IS NULL').bind(link.trim(), new Date(Date.now() - 15 * 6e4).toISOString()).first();
+    if (same) return jres({ ok: true, id: same.id, repeat: true, woke: true });   // a second tap on the same link within 15 min is the same reference
     const r = await db.prepare('INSERT INTO owner_refs (created, channel, url, note) VALUES (?1, ?2, ?3, ?4)').bind(now, ch(b.channel), link.trim(), note && note.trim() ? note.trim() : null).run();
-    return jres({ ok: true, id: r.meta && r.meta.last_row_id });
+    const id = r.meta && r.meta.last_row_id;
+    return jres({ ok: true, id, woke: await refWake(env, id, ch(b.channel), 'link') });
   }
   if (m && m[2] === '/report') {   // a Claude run: the report, a checklist (short lines the owner marks Keep / Skip / Ask) and up to 8 stills (base64 JPEG, 200 KB each)
     const id = Number(m[1]), st = b && REF_ST.includes(b.state) ? b.state : 'studied', note = b && nStr(b.note, 1500);
