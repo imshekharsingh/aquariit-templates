@@ -575,7 +575,7 @@ function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' re
 function pill(x){ var p = el('span', 'pill' + (x.kind === 'trial' ? ' trial' : ''), chLabel(x)); p.setAttribute('data-ch', x.ch); return p; }
 function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.setAttribute('data-ch', opts.ch || chOf(name));
   var ph = el('div', 'ph', opts.ph || ''); c.appendChild(ph);
-  if (name && !opts.noImg) { var im = new Image(); im.alt = ''; im.loading = opts.eager ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = coverUrl(name); im.addEventListener('load', function(){ im.classList.add('in'); }); im.addEventListener('error', function(){ im.remove(); }); c.appendChild(im); if (im.complete && im.naturalWidth) im.classList.add('in'); }
+  if (name && !opts.noImg) { var im = new Image(); im.alt = ''; im.loading = opts.eager ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = opts.src || coverUrl(name); im.addEventListener('load', function(){ im.classList.add('in'); }); im.addEventListener('error', function(){ im.remove(); }); c.appendChild(im); if (im.complete && im.naturalWidth) im.classList.add('in'); }
   if (opts.stripe) c.appendChild(el('div', 'stripe'));
   return c; }
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
@@ -667,10 +667,10 @@ function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filt
   if (lab.length) { var lr = el('div', 'setup-row'); lr.setAttribute('data-id', 'lab'); lr.appendChild(el('span', null, (lab[0].t && lab[0].t.title ? labFill(lab[0].t.title) : 'A step in the Lab') + (lab.length > 1 ? ' (+' + (lab.length - 1) + ' more)' : ''))); var lb = el('button', 'cell-add', 'Open'); lb.type = 'button'; lb.addEventListener('click', function(){ go('lab'); }); lr.appendChild(lb); w.appendChild(lr); }
   box.appendChild(w); }
 // Stories (23 Dec 2026): finished films of a channel whose account does not exist yet, only to watch: covers in posting order, a tap plays.
-// studio.json stories { line, items: [{ reel, title }] }; a story shows once its video is in the store; empty = no group
-function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && x.reel && videoUrl(x.reel); }); if (!l.length) return;
+// studio.json stories { line, items: [{ reel, title, video, cover }] }: video = a stored preview (/reels/study/...), else the reel's own; no video = not shown
+function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)); }); if (!l.length) return;
   secH(box, 'Stories'); if (c.line) box.appendChild(el('p', 'setup-sub', c.line)); var st = el('div', 'strip stories'); box.appendChild(st);
-  l.forEach(function(x, i){ var w = el('button', 'mini'); w.type = 'button'; w.setAttribute('data-story', x.reel); var cv = cover(x.reel, { ch: 'story' }); badge(cv, 'play', 'Play'); w.appendChild(cv); w.appendChild(el('p', null, (i + 1) + '. ' + x.title)); w.addEventListener('click', function(){ viewer(x.reel); }); st.appendChild(w); }); }
+  l.forEach(function(x, i){ var w = el('button', 'mini'); w.type = 'button'; w.setAttribute('data-story', x.reel); var cv = cover(x.reel, { ch: 'story', src: x.cover }); badge(cv, 'play', 'Play'); w.appendChild(cv); w.appendChild(el('p', null, (i + 1) + '. ' + x.title)); w.addEventListener('click', function(){ viewer(x.reel, x.video, x.cover); }); st.appendChild(w); }); }
 function needsYou(){ var out = []; for (var k = 0; k < 7; k++) out = out.concat(dayItems(addDays(today(), k)).filter(function(x){ return x.st === 'review'; })); return out; }
 function drawToday(box){
   if (!S.caps || !S.trial) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
@@ -1009,8 +1009,8 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
 function saveRow(n, title, small, fn){ var b = el('button', 'save-row'); b.type = 'button'; var nn = el('span', 'n', String(n)); b.appendChild(nn); var t = el('span', 't'); t.appendChild(el('b', null, 'Save ' + title.toLowerCase())); t.appendChild(el('small', null, small)); b.appendChild(t); b.appendChild(svg(I.down)); b.addEventListener('click', function(){ fn(b); }); return b; }
 function celebrate(){ var c = el('div', 'burst'); for (var i = 0; i < 14; i++) { var d = el('i'); d.style.setProperty('--a', (i / 14 * 360) + 'deg'); d.style.setProperty('--d', (60 + (i % 3) * 22) + 'px'); c.appendChild(d); } document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 900); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} }
 // full-screen player: tap the small cover to watch the reel
-function viewer(name){ var src = videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
-  v.src = src; v.poster = coverUrl(name); v.controls = true; v.playsInline = true; v.autoplay = true; ov.appendChild(v); ov.appendChild(x); document.body.appendChild(ov); requestAnimationFrame(function(){ ov.classList.add('on'); }); var p = v.play(); if (p && p.catch) p.catch(function(){});
+function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
+  v.src = src; v.poster = pic || coverUrl(name); v.controls = true; v.playsInline = true; v.autoplay = true; ov.appendChild(v); ov.appendChild(x); document.body.appendChild(ov); requestAnimationFrame(function(){ ov.classList.add('on'); }); var p = v.play(); if (p && p.catch) p.catch(function(){});
   function close(){ v.pause(); ov.classList.remove('on'); setTimeout(function(){ ov.remove(); }, 250); } x.addEventListener('click', close); ov.addEventListener('click', function(e){ if (e.target === ov) close(); }); }
 
 // a posted reel: its numbers against the channel's usual

@@ -94,11 +94,15 @@
     "items": [
       {
         "reel": "showreel-story-1-dad-texts",
-        "title": "Dad learns to text"
+        "title": "Dad learns to text",
+        "video": "/reels/study/showreel-story-1-dad-texts-preview.mp4",
+        "cover": "/lab/story-1-cover.jpg"
       },
       {
         "reel": "showreel-story-2-bus-stop",
-        "title": "The dog at the bus stop"
+        "title": "The dog at the bus stop",
+        "video": "/reels/study/showreel-story-2-bus-stop-preview.mp4",
+        "cover": "/lab/story-2-cover.jpg"
       }
     ]
   }
