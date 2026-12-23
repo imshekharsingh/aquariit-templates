@@ -104,3 +104,8 @@ BUILDER NOTE after BAR (22 Dec ~17:00 IST): cloud Draft 51041358627 failed only 
 - OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -41 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, November look, local draft 322b16e3 on 3fb2304 (craft thread, 23 Dec 2026 ~10:10 IST)
+Round 1 (f4a6e259) NOT READY: deleted settings flew out of the frame and red brackets stayed after the fix (15.2 s), half-cut words and a cut starters column in the zoomed keep frame, dashed arrow through "7 TO 11 PM". Round 2 checked on all 22 one-second frames + full size at 15.2, 18, 21.4 s: the brackets let go on "delete", the struck settings fold inside the deck, the zoom peaks at ~2x with the mains column whole and soft-faded edges, the arrow is gone. Look checked by eye against web-19-numbers: flat ground, Bricolage hook left, one mint accent, red only on the fault and the counter. Every spoken word reads at phone size. Waived per spec: TEXT-SIZE, SPREAD, DEMO. The card and counter change on every voice line.
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-88-pinchzoom.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft 322b16e3 on 3fb2304)
