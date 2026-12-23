@@ -7275,17 +7275,15 @@
   "postOn": "2026-12-23",
   "postAt": "20:00",
   "hidden": true,
+  "heldNote": "New version coming by 6:30 PM",
   "caption": "Can't pinch-zoom a menu on your phone? 🔍 The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site.\nSeen this? yes or no 👇",
   "aiLabel": false,
   "about": "On a restaurant's menu page, pinch-to-zoom snaps back because the page's viewport tag says user-scalable=no and maximum-scale=1 (MDN meta name=viewport: user-scalable says whether the user can zoom; maximum-scale is the maximum amount to zoom in). Deleting both lets the pinch zoom the menu down to the prices.",
   "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~21 s: one menu page; the pinch stretches it and it snaps back, twice; the viewport tag clamps it (vermilion brackets) and it fights the clamp on each setting; 'Delete both' sends the settings into the brackets and carries them off; the pinch zooms 2.4x and pans to the prices; marks + formula 'Let people pinch. Leave zoom alone.' + send pill.",
   "cover": {
    "accent": 1,
-   "lines": [
-    "You pinched.",
-    "It won't zoom."
-   ],
-   "t": 0.45
+   "lines": ["Why won't the menu", "zoom when you pinch?"],
+   "t": 2.6
   },
   "hashtags": [
    "#html",
@@ -7306,8 +7304,8 @@
   "style": {
    "firstSecondTension": "yes",
    "hero": "a restaurant menu page that stretches and snaps back under a pinch, is clamped by its viewport tag, then zooms down to the prices once the two settings are deleted",
-   "hookType": "contrast",
-   "lengthS": 21.0,
+   "hookType": "question",
+   "lengthS": 22.0,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
