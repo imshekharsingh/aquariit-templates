@@ -5012,3 +5012,8 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 - Turns Out connected 22:16 IST. Unlisted test upload (OoEBB1_AvNE) kept "unlisted": Google does not lock our uploads to private. auto-post.json youtube.channels.c3.on true, studio.json youtube.c3 "on".
 - ig-publish.yml has a second job, `short` (auto runs only, after a successful Instagram post): yt-publish.mjs MODE=post CHAIN=1. A channel whose Shorts are off is a quiet skip and needs a catch-up later. Its failure never changes the Instagram result.
 - yt-publish: app reads that fail are retried and never read as "not approved" or "not uploaded"; a hand upload with a longer title counts as the same Short; [test] uploads do not; < and > become ‹ ›; the "Tomorrow:" line is dropped.
+
+## 23 Dec 2026 ~22:40 IST · claude/shorts-retry · first studio Short live; a failed Short retries by itself
+- Turns Out plane window is public: https://youtube.com/shorts/Z1DYXbk0rEo (no hand upload was there; marked in the app).
+- ig-publish.yml `short`: 3 tries a minute apart, because nothing starts it again once the reel is marked Posted. If all fail the run is red: run yt-publish.yml mode=post for that reel.
+- Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
