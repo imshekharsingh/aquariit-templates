@@ -5020,6 +5020,9 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 ## 23 Dec 2026 ~23:05 IST · Last posts strip
 "How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
 
+## 23 Dec 2026 ~23:00 IST · claude/shorts-covers-playlist · Shorts get our cover and go in the channel's playlist
+- Client 22:31 IST asked for related video, playlist "Turns Out" and better covers. Covers: thumbnails.set takes Shorts since 3 Nov 2026 (our upload permission is enough), so each Short gets the reel's approved Instagram cover. Playlist: needs the youtube scope, so a channel connected before this must be connected once more; youtube.channels.<ch>.playlist names it. Related video: not in YouTube's API, a hand step in YouTube Studio.
+- yt-publish.yml mode=dress puts the cover + playlist on a Short already up (video = id, or the link the app keeps). A cover or playlist problem never fails an upload.
 ## 23 Dec 2026 ~22:45 IST · Lab: the two "backup post" steps are gone
 They told the client to post plane window (already posted) and manhole covers (needs his approval) by hand. Posting lives only on Today now: do not add Lab tasks with a `reel`.
 ## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
