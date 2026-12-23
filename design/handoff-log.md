@@ -5112,3 +5112,6 @@ Channel key "story": a row in the day view; captions.json `title` names a reel i
 
 ## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
 captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
+
+## 24 Dec 2026 ~02:00 IST · claude/project-thread-bauu45 · Story-channel limits; Dad's cut with the message bar higher
+design/story-lane.md: for captions.json channel "story" only, up to 60 s and light looks (scripts/preflight-all.mjs). resolve.mjs and reel-match.mjs also look in design/story-samples. Dad: scene, cover and review/story record; the scene now stops if a font does not load. LESSON: check a chat story's typed reply against y 1570, Instagram's caption covers it.
