@@ -52,21 +52,27 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 9.5 s the 40 W line draws to 50 % on the phone's own chart as the percent counts up), cleanliness 8/10 (t 0.5 s one phone, one charger, one story card, one left edge), premium 7/10 (t 34 s the verdict card under the title with the send pill, phone and charger lit from the top-left)
 
-LOCAL DRAFT: PASS 7f034cab voice d94afdb1b82d (showreel-tech-fast-charge; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:21Z, 495 s)
-UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T07:16Z)
-SCRIPT CLEAR: PASS (showreel-tech-fast-charge; 2026-12-23T07:16Z)
-HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T07:17Z)
-HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T07:18Z)
+LOCAL DRAFT: PASS 1c44ec21 voice 50c9c284ec07 (showreel-tech-fast-charge; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:39Z, 479 s)
+UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T07:34Z)
+SCRIPT CLEAR: PASS (showreel-tech-fast-charge; 2026-12-23T07:34Z)
+HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T07:35Z)
+HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T07:35Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 228 px at 1080 wide, 5.4x the median word (42 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 3.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.18
-- LAB ticks: 0.11 high-band ticks a second against 2.77 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +51 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -11.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.2 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB keyword jump: largest word 228 px at 1080 wide, 5.4x the median word (38 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 4.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.19
+- LAB ticks: 0.17 high-band ticks a second against 2.46 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +41 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.4 dB, mostly the voice)
+- LAB effects against voice: +0.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 41 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset +51 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.11 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 227 deg, saturation 41 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +41 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## DRAFT REVIEW 1 (critic subagent, 23 Dec 2026, draft 1c44ec21)
+Grade 32/50 (STORY 6, LOOK 6, MOTION 6, SOUND 7, CLARITY 7). Coordinator's question "would someone who doesn't care about chargers keep watching?": NO (15 s on one small dot grid in the middle; the ending only speaks to charger buyers). Not posting Wed 23.
+CRITIC: NOT READY
+BAR: BELOW vs tech-skydive-mac, ref-49 (reviewer: critic subagent, 2026-12-23): picture N (flat grey phone slab with a small dot grid), hierarchy Y, finish N (empty lower half 0-7 s; verdict card touches the phone and cable 29.6-33.4 s), start N (small title over a grey slab), end N (last frame NEXT on near-black, not send-worthy), acts Y; sheet review/tech/showreel-tech-fast-charge.bar.jpg
+Must-fixes: (1) chart 22.6-29 s: label 20 W / 40 W line ends, "80 %" on the dashed line, "Fast part" above the steep part, gap opens below 80 % and closes above; (2) still ending 29.5-35.4 s: Buy row pops on "hurry", Skip row lights on "overnight" with the chart stretching to a night axis, NEXT card ~1.0-1.2 s with motion, last word 1.2-1.5 s before the end, still share <=0.15, >=2.5 actions/s; (3) 32 px+ gap between phone and verdict card; (4) 0-7 s: big live % from frame 0, darker lit screen, larger title; (5) 7.5-22 s: camera closer (slots ~70 px), warm grid + ions bouncing off full rows on "wear", one-at-a-time with a visible slow tag; (6) on-screen only: verdict header "Faster charger?", send line "Send this to someone buying a fast charger." Kit: NEXT end card ends every episode on a non-send-worthy frame; tag small. Direction card is stale (old story): rewrite before the next round.
