@@ -24,7 +24,7 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 - Pay or Skip pieces: series tag top-left all reel, DEPENDS stamp on "Pay" (0.2 s, no wobble), Pay if / Skip it if rows, source pill, end card "Send this to someone buying one." + "PAY OR SKIP · Nº 2 next: AirPods Pro 3"; no handle.
 
 ## SCRIPT
-SCRIPT: Your phone races to eighty percent. / Then the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past eighty percent, your phone slows to a trickle on purpose. / A faster charger only speeds up the first part. / Pay, if you top up in a hurry. / Send this to someone buying one.
+SCRIPT: Your phone races to eighty percent. / Then the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past eighty percent, your phone slows to a trickle on purpose. / A faster charger only speeds up the first part. / Pay for one if you top up in a hurry. / Send this to someone buying one.
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51239511839 at speed .9, every line heard as written ("20 minutes till you leave your phone's at 12 percent" ... "Send this to whoever's buying a charger for Christmas"); no heteronyms misread ("minutes" read as time). 23 Dec ~10:10 IST: line 5 reworded from "On twenty watts, about thirty." to "Your old one? About thirty." (SCRIPT CLEAR REPEAT: it echoed line 4); heard in the voice-only run below. Line spans 3.74 / 2.14 / 5.26 / 2.12 / 4.48 / 3.20 / 3.22 / 2.22 / 3.08 s; "Worth it" line 4.05 w/s at .9, so the last four lines run at .85.
 
 SCRIPT: TIMED 23 Dec 2026 78 words, 34.5 s, 2.26 w/s (voice-only run 51256988616 heard every word; pauses tightened: at[] 0.2 / 2.75 / 5.4 / 7.7 / 11.6 / 13.75 / 18.6 / 23.35 / 27.2 / 29.9; lines 5 and 7-10 at speed .85)
@@ -51,10 +51,23 @@ References used (design/references.md): RS-49-1
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
 PREMIUM: animation 7/10 (t 9.5 s the 40 W line draws to 50 % on the phone's own chart as the percent counts up), cleanliness 8/10 (t 0.5 s one phone, one charger, one story card, one left edge), premium 7/10 (t 34 s the verdict card under the title with the send pill, phone and charger lit from the top-left)
-PREFLIGHT-ALL: FAIL OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 24.9-26.6 s (up to 16% of the side) (worst side share 16%) (+9 more)
 
-LOCAL DRAFT: FAIL 2a60b2b9 PREFLIGHT OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 24.9-26.6 s (up to 16% of the side) (worst side share 16%) (+9 more)
-UI CLEAN: FAIL RIM #ph light device frame 16 px at 1080; EDGES #scr pieces start 28 / 38 / 58 px in; GAPS #scr gaps 32 / 468 px@1080; COVERED 3 text(s) of #warm ("87%", "Past 80 %; COVERED 3 text(s) of #warm ("85%", "Hot; EDGES #scr pieces start 0 / 50 / 61 / 86 px in
-SCRIPT CLEAR: FAIL REPEAT; SCREEN
-HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T04:05Z)
-HERO ACTS: FAIL HERO ACTS 64 %; HERO STANDS 0.0-4.5 s
+LOCAL DRAFT: FAIL f253ef9f PREFLIGHT OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 5.7-7.4 s (up to 15% of the side) (worst side share 15%) (+9 more)
+UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T05:47Z)
+SCRIPT CLEAR: FAIL REPEAT
+HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T05:49Z)
+HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T05:49Z)
+PREFLIGHT-ALL: FAIL OQA-EDGES 0.3s big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: right 5.7-7.4 s (up to 15% of the side) (worst side share 15%) (+9 more)
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 92 px at 1080 wide, 2.6x the median word (39 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 3.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.17
+- LAB ticks: 0.12 high-band ticks a second against 2.38 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.8 dB, mostly the voice)
+- LAB effects against voice: -0.4 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 36 %))
+- OWNERCHECK N7 PASS: median move 0.48 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 10 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
