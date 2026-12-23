@@ -1,0 +1,57 @@
+name: YouTube Short
+
+# YouTube Shorts for every channel (client 23 Dec 2026 20:36 IST: every reel goes to Instagram and its channel's Shorts channel; web main + trials share
+# one). By hand for now: mode=test uploads one reel UNLISTED and reads back whether Google locks it to private; mode=post uploads a public Short, released
+# only by his approval in the app or a catch-up "ok" line in templates/studio/shorts.json, and only when design/auto-post.json youtube.channels.<ch>.on. dry=1 stops
+# before the upload. The YouTube key stays in the app (scripts/yt-publish.mjs asks it for a 1-hour access token and never prints it).
+run-name: "YouTube Short · ${{ inputs.mode }} ${{ inputs.reel }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test (one unlisted upload, checks the private lock) or post (public Short)"
+        required: true
+        default: test
+        type: string
+      reel:
+        description: "Reel (showreel-...); its channel picks the Shorts channel"
+        required: true
+        type: string
+      key:
+        description: "App key if not the reel name (trial:YYYY-MM-DD for a web trial); empty = templates/studio/shorts.json or the reel name"
+        required: false
+        default: ""
+        type: string
+      dry:
+        description: "1 = stop before the upload"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-publish
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload
+        env:
+          MODE: ${{ inputs.mode }}
+          REEL: ${{ inputs.reel }}
+          KEY: ${{ inputs.key }}
+          DRY: ${{ inputs.dry }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/yt-publish.mjs

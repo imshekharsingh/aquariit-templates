@@ -44,7 +44,7 @@ best average watch as the single Aquarii voice (pin it with a `Voice:` line or c
 ## E13 · @webin20sec two a day (owner, 5 Nov 2026; runs 5-13 Nov)
 **Hypothesis:** a second reel at 19:00 IST adds followers without eating the 13:00 reel's reach.
 **Change:** two-reel days 5 (started a day early), 6, 8, 10, 12 Nov: 13:00 + 19:00 IST; one-reel days 7, 9, 11, 13 Nov: 13:00 only.
-Both reels pass design/rules-web.md. **Decide 14 Nov:** keep two a day only if the 13:00 reel's 24 h reach on two-reel days is at least 80%
+Both reels pass design/archive/rules-web.md. **Decide 14 Nov:** keep two a day only if the 13:00 reel's 24 h reach on two-reel days is at least 80%
 of its 24 h reach on one-reel days AND followers gained per day are higher on two-reel days; otherwise back to one a day.
 
 ## E14 · Turns Out: payoff image in frame 0 (owner, 5 Nov 2026; 3 reels from 6 Nov; moved up from 8 Nov the same day: the rendered 6 and 7 Nov reels were hidden and are rebuilt fresh)
@@ -61,7 +61,7 @@ Timing cannot fix a low hold; the rulebooks' hold rules stay the main gate.
 **Hypothesis:** a second daily reel learns twice as fast and reaches more of the world without halving each reel's reach.
 **Change:** two reels a day, each built that day from the latest numbers: 13:30 IST (Europe morning, Asia afternoon; "Turns Out morning reel"
 task ~09:41 IST, ready by 12:30) and 20:00 IST (Europe afternoon, US morning; "Turns Out daily reel" ~13:39 IST, ready by 18:30). Both pass
-design/rules-c3.md and the E14 change (payoff image in frame 0, visible transformation); the 13:30 reel counts toward E14 too.
+design/archive/rules-c3.md and the E14 change (payoff image in frame 0, visible transformation); the 13:30 reel counts toward E14 too.
 **Measure:** each reel's 24 h reach and hold, followers gained per day, and per slot the reached countries (AUDIT_SIGNALS reachedTop) once available.
 **Decide 21 Nov:** keep two a day if reach per reel on two-reel days is at least 80% of the one-a-day median (157, or the latest median at the
 time) AND followers per day rise; otherwise back to one a day at whichever slot did better.
@@ -71,7 +71,7 @@ weekly usage: never run the 13:30 build alongside another heavy session.
 ## E17 · @techin20sec "3 settings to change today" (owner, 11 Nov 2026: "go all in"; 3 reels, 12-14 Nov)
 **Hypothesis:** the tech reels are stuck at 113-133 reach (median 119, 0 saves) because there is nothing to do with them; a reel of three phone
 settings you change right now, each tapped on a phone on screen with its path on iPhone and Android, is kept, saved and sent, and breaks the pool.
-**Change (one big one, the format):** design/rules-tech.md rewritten around it; engine: techreel kind `phone`, `hook_toggles`, `header`.
+**Change (one big one, the format):** design/archive/rules-tech.md rewritten around it; engine: techreel kind `phone`, `hook_toggles`, `header`.
 **Measure:** each reel's 24 h reach, watch, saves + shares (config experiment id tech-settings-list, vs the median).
 **Decide Sun 15 Nov:** a reel WINS at 150+ reach at 24 h or 3+ saves and shares; keep the format on 2 of 3 WINs, else drop it and try the next
 (queue: a "you've been doing X wrong" correction with the right way on screen; a one-feature "your phone can do this" demo).
@@ -105,7 +105,7 @@ settings you change right now, each tapped on a phone on screen with its path on
 
 ## E33 · @techin20sec: the tech test, real-product format + the full reference lab + the first-second checklist (owner, 1 Dec 2026; id `tech-lab-test`; the next 6 tech reels, Mon/Wed/Fri from Wed 2 Dec to about 14 Dec)
 Why: tech is the test channel; web and Turns Out stay on their proven formula and only take what tech proves (rules-tech.md A8).
-- Change: each of the 6 reels = the real-product explainer format (rules-tech.md A6) + the full reference-lab treatment (scripts/qa/ref-lab.py read against the references, its gaps closed before the render; the lab's sound-balance reading was fixed 1 Dec: where the voice covers the track it says n/a and the render's SOUND DETAIL line is the one to read) + the first-second checklist F1-F7 (rules A7, design/critic.md). Each reel's config carries `"experiment": {"id": "tech-lab-test", "change": "real-product format + full lab + first-second checklist", "vs": "baseline"}`.
+- Change: each of the 6 reels = the real-product explainer format (rules-tech.md A6) + the full reference-lab treatment (scripts/qa/ref-lab.py read against the references, its gaps closed before the render; the lab's sound-balance reading was fixed 1 Dec: where the voice covers the track it says n/a and the render's SOUND DETAIL line is the one to read) + the first-second checklist F1-F7 (rules A7, design/archive/critic.md). Each reel's config carries `"experiment": {"id": "tech-lab-test", "change": "real-product format + full lab + first-second checklist", "vs": "baseline"}`.
 - Baseline: tech's earlier real-product reels made WITHOUT the lab: laptop-plugged, wireless-worth and ai-memory reached 1,200-1,400; wifi-button and phone-claim stopped; about 3 of 6 reached 1,000+.
 - Measures (per reel, from the Instagram collect numbers): share of viewers past 3 s, hold, and how many of the 6 reach 1,000+.
 - Verdict: after the 6th reel only, not before. THE LAB HELPS if more than half of the 6 stay past 3 s AND 4 or more of 6 reach 1,000+ (the baseline is about 3 of 6). Otherwise: stop spending on lab work and keep only the first-second checklist. Then web and Turns Out take over only what the 6 reels showed.
@@ -389,7 +389,7 @@ drop at 2 LOSEs (back to 25-35 s journeys). Verdict Sun 15 Nov, written here and
 - Decides: median reach of the 4 vs the last 7 web reels' median, and watch vs 8.8 s, at 24 h and 72 h; win on 3 of 4 = rule.
 
 ## E24 · @techin20sec: the gadget channel (owner, 13 Nov 2026; 3 reels, Fri 13 - Sun 15 Nov)
-- Change: specs decoded / worth it or not / gadget myths (design/rules-tech.md F1-F4) in the fixed gadget layout with web-grade motion (G1-G8),
+- Change: specs decoded / worth it or not / gadget myths (design/archive/rules-tech.md F1-F4) in the fixed gadget layout with web-grade motion (G1-G8),
   replacing E17's settings lists. Config `"experiment": {"id": "tech-gadget-specs", ...}`.
 - Try 1: showreel-tech-ip68 (13 Nov, specs decoded, phone, global). Tries 2-3: the Sat 14 and Sun 15 rows of design/topics.md.
 - Decides: 150+ reach in 24 h or 3+ saves and shares per reel; 2 of 3 = the channel's format, read again by audience (india / global) after a week.

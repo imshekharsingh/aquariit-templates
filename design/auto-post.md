@@ -1,0 +1,57 @@
+# Studio upload: his approval releases every reel
+
+Client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care
+of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this repo plus a studio review line). **The only release is his approval
+in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
+covered: web, Tech, Turns Out and the storytelling channel. Each channel also has a studio switch in design/auto-post.json:
+- web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
+- tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
+- c3 (Turns Out): ON.
+- story: OFF (no Instagram account yet; slot 4, secret INSTAGRAM_TOKEN_4).
+Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
+winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
+shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
+are counted per key. If Instagram does not accept the trial setting, the container fails and NOTHING is posted: a trial never goes out as a normal post.
+A trial reel may stay hidden in captions.json. While `"trials"` is false he posts trials by hand (the app shows a Post button).
+
+## What has to be true for the studio to upload a reel
+1. The app shows his approval for it as valid (state approved; video, cover and caption unchanged since he approved).
+2. Its channel's studio switch is on here AND not switched off in the app; the reel is not held in the app (Hold).
+3. captions.json: same channel, hidden false, a caption. His day and time win over postOn/postAt.
+4. The video is in the store at v/<reel>.mp4 (cover c/<reel>-cover.jpg optional).
+5. It is not marked posted, no post of it is running, and it has not used its 2 tries.
+6. Instagram does not already show it: the same first line (or the same words below an edited first line) in the last 36 h = marked Posted, nothing sent.
+The Worker checks 1-5 (autoPostPlan in src/worker.js); scripts/ig-publish.mjs (AUTO=1) reads his approval again from /api/review/<reel> at post time,
+then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mjs configProblems).
+
+## Timeline of one post
+- His time - 60 min: the Worker's 2-minute cron looks at it. Anything that would stop it (hidden, no video, a trial) = one push
+  "won't post by itself: <reason>".
+- His time: the cron claims the post (one ig_publish row per reel = the lock) and starts ig-publish.yml (auto=1) with the GitHub key in the Worker.
+- ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
+  ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
+- A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
+- The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
+  starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
+- Late approval (he approves after his time has passed): it goes as soon as possible. The window stays open 24 h (late_hours) after his time, or after
+  his approval when that came later, so an old approval never fires days later on its own.
+- The app's own Instagram watch (posted-watch) still marks posts made by hand.
+
+## Checks the studio can run
+- Token check per channel: ig-publish.yml `reel=showreel-check channel=<ch> auto=1 dry=check` -> "CHECK OK: ... can publish".
+- Dry run: ig-publish.yml `reel=<reel> channel=<ch> auto=1 dry=1` -> "DRY RUN OK ... NOTHING WAS PUBLISHED" (no approval needed; Instagram processes
+  the real video; the container is never published and expires in 24 h).
+- After each post: read the run, look at the post on the account, write a line in design/auto-post-log.md.
+
+## Off switches
+- Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
+- Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.
+
+## Turning web on (when the coordinator confirms)
+1. Approval store live on main, a Turns Out reel posted through his approval end to end.
+2. Token check `channel=web` (dry=check) and one web dry run.
+3. Set web `"on": true`, push, write a log line, tell him web is now uploaded by the studio and how to stop it.
+
+## Storytelling channel
+Slot ready, switched off: channel key `story`, token secret `INSTAGRAM_TOKEN_4` (and the stored copy slot 4). When the account exists: add the account
+handle here, the token secret, run the token check and a dry run, then switch it on.

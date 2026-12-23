@@ -1,10 +1,10 @@
 # Turns Out design series: build queue (owner, 21 Nov 2026: "add 10 more to Turns Out upload section, I'll decide upload time")
 
-Ten reels in the format of design/c3-plan.md section 0 and design/rules-c3.md D1-D4, built from scripts/channel3/design (copy the closest
+Ten reels in the format of design/c3-plan.md section 0 and design/archive/rules-c3.md D1-D4, built from scripts/channel3/design (copy the closest
 existing scene: spacing.js, expensive.js, myth.js, fixit.js; build.mjs COPIES; a scripts/channel3/<name>.json like menu-spacing.json).
 Each lands in captions.json with "channel": "c3", "engine": "design", "onGo": true (no date; the owner picks the upload time).
 
-**Lessons from the first five (read before each build; design/owner-feedback.md 21 Nov lines):**
+**Lessons from the first five (read before each build; design/archive/owner-feedback.md 21 Nov lines):**
 - The flaw must be OBVIOUS at phone size in 1 s (the optical-centre reel failed: "it looks centred"). Test the frame-0 still first.
 - Nothing idle on screen: every visible element takes part (the 5x-pricier label B "feels useless").
 - Fill the frame by growing the subject; design-tool rulers (.rul) on both sides are part of the look.

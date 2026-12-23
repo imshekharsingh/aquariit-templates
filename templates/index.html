@@ -819,6 +819,9 @@
     <section class="tsec needs" id="l-for" data-dup="1" hidden><h2 class="lbl" id="l-for-h">Looks for you</h2><div class="tlist" id="l-for-list"></div></section>
     <section class="tsec needs" id="d-for" data-dup="1" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
     <!-- 18 Dec 2026 (client: "flag any limitation or critical bug that needs my go-ahead in the app"; "the app looks the same"): bugs, limits, go-aheads and the 30-day plan; data design/app-status.json via /api/app-status -->
+    <!-- 23 Dec 2026 20:27 IST (client: "I decide the time when it needs to be uploaded. You take care of the upload"): reels he approved, which the studio
+         uploads at his time. Each channel has an off switch, each reel a Hold (then it is his to post by hand); data /api/auto, design/auto-post.json -->
+    <section class="tsec auto" id="t-auto" hidden><h2 class="lbl">The studio uploads these</h2><p class="tsub">You approved these; the studio uploads each one at your time. Don't post these by hand; tap Hold to stop one.</p><div id="auto-list"></div></section>
     <section class="tsec" id="t-post" data-dup="1"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" data-dup="1" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
     <!-- 19 Dec 2026 (client: "a trial reel on a daily basis on the web channel so that it goes to non-followers ... schedule it and put a section in the app"):
@@ -1987,7 +1990,7 @@
     // the steps agree with the status: a final ready to post has every step before Post done; a posted reel has all of them done
     var steps = it.wf && it.wf.steps && it.wf.steps.map(function(p){ var q = { k: p.k, l: p.l, s: p.s }; if ((cs.k === 'ready' && p.k !== 'posted') || cs.k === 'done') q.s = 'done'; return q; });
     if (cs.k === 'ready' && /^Ready \u00b7 posts /.test(cs.t)) cs = { k: cs.k, t: 'Ready', act: cs.act };   // the day and time already lead the line
-    return rcard({ ch: ch, mark: trial || null, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : '', title: r.title || label(r), st: cs, reel: r.name, steps: steps, need: needsYou(cs, r.day, today), onOpen: function(){ openReel(r.name); } }); }
+    return rcard({ ch: ch, mark: trial || null, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : autoTag(r.name), title: r.title || label(r), st: cs, reel: r.name, steps: steps, need: needsYou(cs, r.day, today), onOpen: function(){ openReel(r.name); } }); }
   function trialCard(t, ch, today){ var clock = trialAt(t), cs = trialState(t, clock), has = t.reel && DATA && ((DATA.d && DATA.d.showreels) || []).some(function(x){ return x.name === t.reel && x.video; });
     if (cs.k === 'plan') cs = isRepost(t) && has ? { k: 'ready', t: 'Ready to post at ' + clock, act: 'Post it' } : { k: 'plan', t: 'Goes out to non-followers' };   // the time already leads the line; a repost with its video is ready like any reel (22 Dec 2026)
     var c = rcard({ ch: ch, mark: t, when: whenLbl(tDay(t) || today, today), time: clock, tag: 'Trial', title: t.reel ? (isRepost(t) ? 'Repost \u00b7 ' : '') + trialName(t.reel) : 'Best past reel, picked on the day', st: cs, reel: t.reel || '', need: cs.k === 'you' || cs.k === 'ready', open: has ? 'Open the reel' : null,
@@ -2358,6 +2361,30 @@
     if (past.length) { box.appendChild(el('h3', 'lbl', 'Last trials')); past.slice(0, 14).forEach(function(r){ box.appendChild(card(r, false)); }); }
   }).catch(function(e){ var sec = document.getElementById('trial'), box = document.getElementById('trial-list'); if (!sec || !box) return; sec.hidden = false; box.textContent = ''; box.appendChild(el('p', 'tempty', 'Could not load the trial reel just now. Pull down to refresh.')); box.appendChild(el('p', 'tnote', 'Reason: ' + String((e && e.message) || e || 'unknown').slice(0, 120))); }); }   // 21 Dec 2026: the reason shows, so a screenshot tells us what broke
   trialLoad(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) trialLoad(); });
+  // the studio's own posts (23 Dec 2026): channel switches and one Hold per reel; the Worker reads both before it posts (src/worker.js autoPost)
+  var AUTOJ = null, AUTO_ST = { armed: 'Posts itself at ', posting: 'Posting now', posted: 'Posted by the studio', held: 'Held: post it yourself if you want it out', off: 'Channel switched off: post it yourself', problem: 'Won\u2019t post by itself: ', failed: 'Did not post: ' };
+  function autoTag(n){ var r = AUTOJ && (AUTOJ.reels || []).filter(function(x){ return x.reel === n; })[0]; return r && (r.state === 'armed' || r.state === 'posting') ? 'Studio posts it' : ''; }
+  function autoSend(body){ return fetch('/api/auto', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
+  function autoRender(j){ AUTOJ = j; var sec = document.getElementById('t-auto'), box = document.getElementById('auto-list'); if (!sec || !box) return; box.textContent = '';
+    var chs = Object.keys(j.channels || {}).filter(function(k){ return j.channels[k].studio || (j.reels || []).some(function(r){ return r.ch === k; }); });
+    sec.hidden = !chs.length && !(j.reels || []).length; if (sec.hidden) return;
+    var NM = { tech: 'Tech', c3: 'Turns Out', story: 'Storytelling' }, sw = el('div', 'trow2');
+    chs.forEach(function(k){ var c = j.channels[k], on = c.studio && c.app, b = el('button', 'btn' + (on ? '' : ' g'), (NM[k] || k) + ': ' + (on ? 'on' : 'off')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!c.studio) { b.disabled = true; b.textContent = (NM[k] || k) + ': not switched on yet'; }
+      b.addEventListener('click', function(){ b.disabled = true; autoSend({ ch: k, off: on }).then(function(x){ tapToast((NM[k] || k) + (on ? ': switched off' : ': switched on')); autoRender(x); }, function(){ b.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); });
+      sw.appendChild(b); });
+    box.appendChild(sw);
+    (j.reels || []).forEach(function(r){ var d = el('div', 'poc' + (r.state === 'problem' || r.state === 'failed' ? ' crit' : r.state === 'armed' ? ' now' : ''));
+      d.appendChild(el('div', 'pn', (NM[r.ch] || r.ch) + ' \u00b7 ' + r.postOn.slice(5).split('-').reverse().join('/') + ' ' + r.postAt + ' \u00b7 ' + (r.title || r.reel)));
+      var t = AUTO_ST[r.state] || r.state; t += r.state === 'armed' ? r.postAt + ' IST' : r.state === 'problem' ? r.why : r.state === 'failed' ? (r.error || 'see the reel') : '';
+      d.appendChild(el('div', 'pd', t));
+      var row = el('div', 'trow2');
+      if (r.permalink) { var a = el('a', 'btn g', 'Open the post'); a.href = r.permalink; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
+      if (r.state === 'armed' || r.state === 'held' || r.state === 'problem') { var held = r.state === 'held', h = el('button', 'btn' + (held ? '' : ' g'), held ? 'Let the studio post it' : 'Hold'); h.type = 'button';
+        h.addEventListener('click', function(){ h.disabled = true; autoSend({ reel: r.reel, hold: !held }).then(function(x){ tapToast(held ? 'The studio will post it' : 'Held: it won\u2019t post by itself'); autoRender(x); }, function(){ h.disabled = false; tapToast('Not saved. Tap again in a moment.', true); }); }); row.appendChild(h); }
+      d.appendChild(row); box.appendChild(d); }); }
+  function autoLoad(){ fetch('/api/auto', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ var was = JSON.stringify(AUTOJ); autoRender(j); if (was !== JSON.stringify(j)) { try { wfRender(); } catch (e) {} } }, function(){}); }
+  autoLoad(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) autoLoad(); });
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
   // reads them back into the board, so the builder and every device see the same answer. Once a draft is made after the board, the board folds away.

@@ -38,7 +38,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .cr{display:inline-block;width:2px;height:24px;background:#f4f2ee;vertical-align:middle;margin-left:2px}
 #foot{left:0;width:440px;height:72px;background:#1f2030;box-shadow:0 -1px 0 rgba(244,242,238,.08),0 -12px 24px rgba(2,2,10,.35);z-index:3}
 #cta{left:20px;top:12px;width:400px;height:48px}
-#tick{left:358px;top:12px;width:24px;height:24px;opacity:0}
+#tick{left:330px;top:24px;width:24px;height:24px;opacity:0}   /* on the label's centre line, just after the words */
 /* the keyboard: the phone's own part (PP.keyboard), it slides up from the card's foot */
 #kbh{left:0;top:270px;width:440px;height:226px;z-index:6}
 #hole{left:20px;top:436px;width:400px;height:48px;z-index:8;border-radius:14px;pointer-events:none}
@@ -3577,7 +3577,7 @@ if (typeof PL !== 'undefined') PL.install();
       KB.setAttribute('aria-hidden', 'true');   // the keyboard is the phone's own part: its key letters are not reel text
       TY.forEach(function(p){ PP.press(KB, p[1] === ' ' ? 'space' : p[1].toLowerCase(), p[0]); });
       PP.fault($('hole'), A.cov, { color: '#f0603a', label: 'Button hidden', until: A.close - .05, side: 'top' });
-      PP.fault($('hole'), A.reopen + .5, { color: '#f0603a', label: 'Hidden again', until: A.add - .15, side: 'top' }); }
+      PP.fault($('hole'), A.reopen + .5, { color: '#f0603a', label: 'Hidden again', until: A.shr - .45, side: 'top' }); }   // gone (fade included) before the page edge starts pulling, so the dashed edge never crosses the label
     // ---- K13 in-place: the button itself takes the fix colour when your tap lands on it ----
     if (typeof PR !== 'undefined') PR.restyle($('cta'), A.tap2, { to: { bg: MINT, color: '#0b3a2c' }, d: .35 });
     // ---- sound: hand cues on story beats ----
@@ -3630,6 +3630,7 @@ if (typeof PL !== 'undefined') PL.install();
     $('kbh').style.transform = 'translateY(' + (226 * (1 - kb)).toFixed(1) + 'px)';
     var ph = mix(PGH, PGFIX, fk), sc = SC * fk; $('pg').style.height = ph.toFixed(1) + 'px'; $('pc').style.transform = 'translateY(' + (-sc).toFixed(1) + 'px)';
     $('foot').style.top = (ph - 72).toFixed(1) + 'px';
+    $('h1').style.opacity = $('l1').style.opacity = (1 - P(sc, 4, 34)).toFixed(3);   // the heading leaves as it scrolls under the address bar, never half cut
     // the address: typed letter by letter while the keyboard is up; the caret blinks while the box has focus
     var foc = kb > .1 || fk > 0; $('v2').textContent = typed(t); $('f2').classList.toggle('focus', foc);
     var typing = TY.some(function(p){ return t >= p[0] - .05 && t < p[0] + .5; }); $('c2').style.opacity = foc && (typing || (t % 1) < .55) ? 1 : 0;
@@ -3640,9 +3641,9 @@ if (typeof PL !== 'undefined') PL.install();
     else { d.style.visibility = 'hidden'; r.style.visibility = 'hidden'; }
     var sq = pop(t, A.tapb - .12, .3) + pop(t, A.tap2 - .12, .3); $('cta').style.transform = 'scale(' + (1 - .035 * sq).toFixed(4) + ')';
     var tk = out(P(t, A.tap2 + .1, A.tap2 + .4)); $('tick').style.opacity = tk.toFixed(3); $('tick').style.transform = 'scale(' + (.6 + .4 * tk).toFixed(3) + ')';
-    // the page edge (vermilion, then mint): drawn round the page on "Chrome", fights the keyboard on "shrinking", rides up with the fix
+    // the page edge (vermilion, then mint): drawn round the page on "Chrome", fights the keyboard on "shrinking"; when the value lands it turns mint and stops on the keyboard's top edge (never across the keys)
     var pe = $('pe'), pd = P(t, A.chrome - .05, A.chrome + .6), mk = io(P(t, A.mint, A.mint + .35));
-    if (pd > 0) { var lift = fight(t, A.shr) + fight(t, A.shr2), bot = mix(PGB, KBT - 4, Math.max(lift, fk)), y0 = PGT + 4;
+    if (pd > 0) { var lift = fight(t, A.shr) + fight(t, A.shr2), bot = mix(PGB, KBT - 4, Math.max(lift, mk)), y0 = PGT + 4;
       pe.setAttribute('x', (CX + 6 + dx).toFixed(1)); pe.setAttribute('y', (y0 + dy).toFixed(1)); pe.setAttribute('width', 428); pe.setAttribute('height', (bot - y0).toFixed(1));
       var col = mk > 0 ? 'rgb(' + Math.round(mix(240, 95, mk)) + ',' + Math.round(mix(96, 211, mk)) + ',' + Math.round(mix(58, 160, mk)) + ')' : '#f0603a';
       pe.style.stroke = col; pe.style.opacity = (.9 * Math.min(1, pd * 3)).toFixed(3);
@@ -3662,9 +3663,9 @@ if (typeof PL !== 'undefined') PL.install();
     else fy.style.visibility = 'hidden';
     $('bar').style.background = pop(t, A.fold + .3, .5) > .01 ? 'rgb(' + Math.round(mix(32, 40, pop(t, A.fold + .3, .5))) + ',' + Math.round(mix(33, 70, pop(t, A.fold + .3, .5))) + ',' + Math.round(mix(47, 60, pop(t, A.fold + .3, .5))) + ')' : '';
     // the title says the fix as the button rides up
-    var hf = io(P(t, A.rides, A.rides + .45)); $('h2a').style.transform = 'scaleY(' + (1 - Math.min(1, hf * 2)).toFixed(3) + ')'; $('h2a').style.opacity = (1 - Math.min(1, hf * 2)).toFixed(3);
-    $('h1a').style.transform = $('h2a').style.transform; $('h1a').style.opacity = $('h2a').style.opacity;
-    var hb = Math.max(0, hf * 2 - 1); $('h1b').style.visibility = hb > .01 ? 'visible' : 'hidden'; $('h1b').style.transform = 'scaleY(' + hb.toFixed(3) + ')'; $('h1b').style.opacity = hb.toFixed(3); $('h2b').style.visibility = hb > .01 ? 'visible' : 'hidden'; $('h2b').style.transform = 'scaleY(' + hb.toFixed(3) + ')'; $('h2b').style.opacity = hb.toFixed(3);
+    var ho = P(t, A.rides, A.rides + .09), hn = P(t, A.rides + .09, A.rides + .18);   // a clean 0.18 s swap in place, no squash, the two titles never overlap (craft review 23 Dec)
+    ['h1a', 'h2a'].forEach(function(id){ $(id).style.opacity = (1 - ho).toFixed(3); $(id).style.visibility = ho < 1 ? 'visible' : 'hidden'; });
+    ['h1b', 'h2b'].forEach(function(id){ $(id).style.opacity = hn.toFixed(3); $(id).style.visibility = hn > 0 ? 'visible' : 'hidden'; });
     // keep frame: formula + send pill
     var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
     var sp = out(P(t, A.send, A.send + .35)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';

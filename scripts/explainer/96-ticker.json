@@ -1,0 +1,114 @@
+{
+ "name": "showreel-96-ticker",
+ "seek": "scripts/explainer/96-ticker.html",
+ "dur": 23.4,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your ticker jump on every loop? It slides, then snaps back to the start. The loop restarts where the text runs out. Here's the fix: write the text twice and slide it minus fifty percent. The copy lands where the first began, so the seam never shows. Works on tickers, logo rows and marquees.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
+ "keywords": [
+  "ticker jumps on loop",
+  "marquee css",
+  "infinite scroll text",
+  "seamless loop animation",
+  "translate -50%",
+  "css keyframes",
+  "web design"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#uxdesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate",
+   "note": "MDN translate: a <length-percentage> value; a percentage is relative to the element's own reference box (its width for the x value). So translate: -50% on a track that holds the text twice moves it exactly one copy."
+  }
+ ],
+ "series": {},
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 23.5,
+ "calm": {
+  "dur": 21.375372093023252,
+  "beats": [
+   [
+    0,
+    8.810872093023256,
+    "the ticker runs out and snaps back to the start"
+   ],
+   [
+    8.810872093023256,
+    12.42843023255814,
+    "here's the fix: the text twice, slide -50%"
+   ],
+   [
+    12.42843023255814,
+    21.375372093023252,
+    "the second copy fills the gap: the loop has no seam"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.810872093023256
+   ],
+   [
+    8.810872093023256,
+    12.42843023255814
+   ],
+   [
+    12.42843023255814,
+    21.375372093023252,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    3.866651162790698,
+    4.166651162790698,
+    "the ticker snaps back to the start"
+   ],
+   [
+    8.810872093023256,
+    9.310872093023256,
+    "the card steps back for the code"
+   ],
+   [
+    12.42843023255814,
+    12.87843023255814,
+    "the second copy joins"
+   ]
+  ]
+ }
+}

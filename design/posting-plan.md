@@ -10,10 +10,10 @@ A reel is READY TO POST, and its builder renders it and unhides it in the app wi
 1. **Topic**: the viewer has done or met this themselves (web: on their phone; Tech: a thing they own or are about to buy; Turns Out: a real
    object in the street or a shop). Fails -> new topic, nothing built.
 2. **Opening**: frame 0 shows the fault already happening, the hook in their words is on screen by 1.5 s, at most 3 things on screen in 0-3 s.
-3. **Nothing broken at phone size**: one critic pass at real speed, phone size, two plays (design/critic.md). UI CLEAN: PASS (K12),
+3. **Nothing broken at phone size**: one critic pass at real speed, phone size, two plays (design/archive/critic.md). UI CLEAN: PASS (K12),
    PALETTE MATCH: PASS, the scripted gates (LOCAL DRAFT, render gate, Output QA).
 4. **Ending built for sending** (section 5).
-The 50-point grade stays as our craft tracker in design/grade-ledger.md; it is not the gate (grade did not predict reach: three 38/50 reels
+The 50-point grade stays as our craft tracker in design/archive/grade-ledger.md; it is not the gate (grade did not predict reach: three 38/50 reels
 reached 53, 327 and 1,058). At most TWO draft rounds; the second is the finish draft (design/runbook-reels.md "Turnaround"), which posts.
 If a reel fails 1-3 after two rounds, it is held, reported in one line with the reason, and the channel posts nothing that day.
 Never: auto-posting to Instagram (client 19 Dec). The client posts every reel himself from the app.

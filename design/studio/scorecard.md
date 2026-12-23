@@ -12,7 +12,7 @@ One row per reel per stage (design/studio/README.md). A fault is booked to the s
 ## Thu 10 Dec 2026
 
 All three were built before the studio existed (one builder per reel, no stage skills). At 11:25 IST the client held all three to rebuild them
-as the new baseline (design/ground-rules.md), so every stage below the Scout shares that hold.
+as the new baseline (design/archive/ground-rules.md), so every stage below the Scout shares that hold.
 
 ### web showreel-65-lazy (v1; reel about $16 builder + $2.5 reviewer)
 | stage | pass | retries | later faults | cost | evidence |

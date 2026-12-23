@@ -17,7 +17,7 @@ const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
-const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
+const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad', 'showreel-story-1-dad-texts'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
 const trial = { today: TODAY, channel: 'web', clock: '20:00', queue: [{ day: TODAY, reel: 'showreel-92-textjump', kind: 'experiment', first_line: 'Why does the line you are reading jump? 📰' }, { day: '2026-12-24', reel: 'showreel-91-btnwiggle', kind: 'experiment' }],
@@ -32,13 +32,20 @@ const labFile = { channels: { c3: { name: 'Turns Out', color: '#f2be4a' }, tech:
   { id: 'l2', channel: 'tech', title: 'Rename the account to {{l1}}', after: 'l1', steps: ['Edit profile › Name'], copy: [{ label: 'Name', text: '{{l1}}' }, { label: 'Usernames, in order', text: 'isitworth isitworth.tech isitworthit' }], links: [{ label: 'Open Instagram', url: 'https://www.instagram.com/' }] }] };
 labFile.tasks.push({ id: 'l3', channel: 'c3', title: 'Post: hydroplaning', reel: 'showreel-c3-hydroplane', when: 'Today 20:00' });
 const labState = {};
+// the client's review (23 Dec 2026): tonight's reels and the ready Turns Out reel are approved; Thursday's trial waits for review
+const reviews = { 'showreel-88-pinchzoom': { state: 'approved', day: TODAY, time: '20:00', valid: true }, 'trial:2026-12-23': { state: 'approved', day: TODAY, time: '20:00', valid: true }, 'showreel-c3-mirror-closer': { state: 'approved', day: TODAY, time: '20:00', valid: true } };
 const calls = [];
 const cover = (n) => { const t = ((caps[n] || {}).caption || n).split('\n')[0].replace(/[<&>]/g, '').slice(0, 60), hue = [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="hsl(${hue},18%,11%)"/><circle cx="540" cy="760" r="300" fill="hsl(${hue},70%,55%)" opacity=".85"/><foreignObject x="90" y="1250" width="900" height="500"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 84px sans-serif;color:#fff">${t}</div></foreignObject></svg>`; };
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = createRequire(import.meta.url)((await import('node:child_process')).execSync('npm root -g').toString().trim() + '/playwright')); } catch { console.log('STUDIO APP: SKIP (no playwright here)'); process.exit(0); } }
 const b = await chromium.launch(), fails = [], errors = [];
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: true, hasTouch: true, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
+// --mac: a quick desktop-size look (shots only; the asserts are written for the phone)
+const MAC = process.argv.includes('--mac');
+// the web studio switch: off in the main run (he posts web by hand: Post buttons), on with --web-auto
+const AUTO_WEB = process.argv.includes('--web-auto');
+let FAIL_REVIEW = false, FAIL_READ = false;
+const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
 const page = await ctx.newPage();
@@ -54,6 +61,15 @@ await page.route('**/*', async (route) => {
   if (p === '/api/trial') return json(trial);
   if (p === '/api/trial/hand') { calls.push(m + ' ' + p + ' ' + route.request().postData()); trial.rows.push({ day: TODAY, reel: 'showreel-92-textjump', state: 'posted', at: new Date(NOW).toISOString() }); return json({ ok: true }); }
   if (p === '/lab/lab.json') return json(labFile);
+  if (FAIL_READ && m === 'GET' && (p === '/api/review' || p === '/api/auto')) return json({ error: 'db-unavailable' }, 503);
+  if (p === '/api/review' && m === 'GET') return json({ reviews, stats: { web: { reviewed: 3, firstTime: 2 } } });
+  if (p === '/api/review' && FAIL_REVIEW) return json({ error: 'db-unavailable' }, 503);
+  if (p === '/api/review') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData());
+    if (bd.act === 'approve') reviews[bd.key] = { state: 'approved', day: bd.day, time: bd.time, valid: true }; else if (bd.act === 'notfit') reviews[bd.key] = { state: 'rework', day: bd.day, note: bd.note, valid: false }; else delete reviews[bd.key]; return json({ ok: true }); }
+  if (p === '/api/shorts') return json({ posted: {} });
+  if (p === '/api/auto') return json({ release: 'approval', channels: { web: { studio: AUTO_WEB, app: true }, c3: { studio: true, app: true }, tech: { studio: false, app: true } }, reels: [] });
+  if (p === '/api/yt') return json({ setUp: true, channels: { web: { connected: false }, c3: { connected: true, channel: 'Turns Out', url: 'https://youtube.com/@x' } } });
+  if (p === '/studio/shorts.json') return json({ reels: {} });
   if (p === '/api/lab' && m === 'GET') return json({ state: labState });
   if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: new Date(NOW).toISOString(), answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/api/perf') return json(perf[u.searchParams.get('account')] || { media: [] });
@@ -70,17 +86,31 @@ const ok = (c, msg) => { if (!c) fails.push(msg); };
 await page.goto('http://studio.test/studio/');
 await page.waitForFunction(() => document.querySelectorAll('.lineup .card, .lineup .line-card').length > 0, null, { timeout: 8000 }).catch(() => {});
 await page.waitForTimeout(400);
-// Today
-const today = await page.$$eval('.lineup > *', (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
-ok(today.length === 2, 'Today: 2 rows (web + trial), got ' + today.length + ': ' + today.join(' | '));
-ok(/^1/.test(today[0] || '') && /Web(?! trial)/.test(today[0] || ''), 'Today: web reel first');
-ok(/Web trial/.test(today[1] || ''), 'Today: web trial second');
-ok(!today.some((t) => /Turns Out|Tech/.test(t)), 'Today: Lab channels not on Today');
+// Today = the day view: what needs him, then each day with one row per lane, Instagram and Shorts side by side
+await page.waitForFunction(() => document.querySelectorAll('.lane').length > 0, null, { timeout: 8000 }).catch(() => {});
+const lane = async (id, d = TODAY) => page.$(`.lane[data-lane="${id}"][data-day="${d}"]`);
+const attr = async (id, a, d = TODAY) => { const e = await lane(id, d); return e ? e.getAttribute(a) : null; };
+ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 5, 'Today: a row for every lane (web, web trial, Tech, Turns Out, storytelling)');
+ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') === 'showreel-88-pinchzoom', 'Today: web main approved (' + await attr('web', 'data-ig') + ')');
+ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
+ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
+ok(await attr('story', 'data-ig') === 'setup' && /No account yet/.test(await (await lane('story')).textContent()), 'Today: storytelling row is one line (no account yet)');
+ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
+ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
+ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && await page.$('.setup-row[data-id="setup-ig-story"] .cell-add'), 'Today: To set up lists each missing channel once with Add');
+ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
+ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
+ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
-ok(await page.$('.strip .mini'), 'Today: Up next / last posts strips');
+{ const st = await page.$$('[data-story]'); ok(st.length === 1 && /1\. Dad learns to text/.test(await st[0].textContent()) && /Waiting for the Instagram account/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); }
 await shot('1-today'); await shot('1-today-full', true);
+if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
+if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');
+  ok(/Uploads at 8 PM/.test(await w.textContent()) && !(await w.$('.lane-go')), 'Web switch on: the web reel says the studio uploads it, no Post button');
+  ok(/You post at 8 PM/.test(await t.textContent()) && await t.$('.lane-go'), 'Web switch on: the trial is still posted by hand (Post button)');
+  await b.close(); console.log(fails.length ? 'STUDIO APP (web auto): FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP (web auto): PASS'); process.exit(fails.length ? 1 : 0); }
 // Post sheet: web reel
-await page.click('.lineup .card .btn.go'); await page.waitForTimeout(450);
+await page.click(`.lane[data-lane="web"][data-day="${TODAY}"] .lane-go`); await page.waitForTimeout(450);
 const sh = await page.textContent('#sheet');
 ['Save video', 'Save cover', 'Post text', 'I posted it'].forEach((w) => ok(sh.includes(w), 'Post sheet: ' + w));
 ok(/1 of 2/.test(sh), 'Post sheet: says 1 of 2');
@@ -104,17 +134,40 @@ await shot('3-after-posted');
 if (nextBtn) { await nextBtn.click(); await page.waitForTimeout(450); const t2 = await page.textContent('#sheet'); ok(/Trial ON/.test(t2) && /Auto-share OFF/.test(t2), 'Trial sheet: Trial ON / Auto-share OFF'); ok(/Why does the line you are reading jump/.test(t2), 'Trial sheet: trial first line as title'); await shot('4-trial-sheet');
   await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.startsWith('POST /api/trial/hand')), 'Trial: I posted it posts /api/trial/hand'); }
 await page.click('#sh-x'); await page.waitForTimeout(400);
-ok(/All posted tonight/.test(await page.textContent('.hero')), 'Today after both posted: All posted tonight');
+ok(await attr('web', 'data-ig') === 'posted' && await attr('web-trial', 'data-ig') === 'posted', 'Today after both posted: both rows say Posted');
 // Lab
 await page.click('.tab[data-s=lab]'); await page.waitForTimeout(300);
-ok(/Ready to post/.test(await page.textContent('.lab-card')) && (await page.$$('.lab-card')).length === 1, 'Lab: one thing at a time, the ready Turns Out reel first'); ok(/Then 3 steps/.test(await page.textContent('main')), 'Lab: says what comes after'); await shot('5a-lab-reel');
-await page.click('.lab-reel .btn.go'); await page.waitForTimeout(450); await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.includes('/api/uploaded/showreel-c3-mirror-closer')), 'Lab reel: I posted it marks it'); await page.click('#sh-x'); await page.waitForTimeout(500);
+ok(!(await page.$('.lab-reel')), 'Lab: no reel cards (reels live in the day view)');
 ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: after the reel, the first step shows'); ok(await page.$eval('.lab-dock .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
 await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-dock .btn.go'); await page.waitForTimeout(1000);
 await page.click('.lab-dock .btn.go'); await page.waitForTimeout(1000); ok(/Post: hydroplaning/.test(await page.textContent('.lab-card')) && /I posted it/.test(await page.textContent('.lab-dock')) && /Save video/.test(await page.textContent('.lab-card')), 'Lab: a reel task shows the reel, Save video and I posted it'); await shot('5c-lab-post');
 await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800);
 ok(/Rename the account to Is It Worth It\?/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step with the answer filled in'); ok(/2 of 2/.test(await page.textContent('.lab-step')), 'Lab: counts within the channel (2 of 2)'); ok((await page.$$('.lab-copy')).length === 4 && /First choice/.test(await page.textContent('.lab-card')), 'Lab: one copy button per username, first choice marked'); { const r = await page.$eval('.lab-dock .btn.go', (b) => b.getBoundingClientRect().bottom); ok(r <= 844 - 70, 'Lab: Done visible above the tab bar (' + Math.round(r) + ')'); } ok(calls.some((c) => c.includes('/api/lab') && c.includes('Is It Worth It')), 'Lab: Done posts /api/lab with the answer'); await shot('5b-lab-next', true);
 await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
+// Review (client 23 Dec 2026): Thursday's trial waits for review; nothing to post until approved; send back with a note, then approve with a time
+await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
+ok(/1 reel waits for your review/.test(await page.textContent('.rv-head')) && /Web 2 of 3/.test(await page.textContent('.rv-head')), 'Review: the calendar says what waits and the first-time count');
+const rvBtn = await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="review"]'); ok(rvBtn, 'Review: the waiting reel is on its day with a Review mark');
+await shot('6a-calendar-review');
+if (rvBtn) { await rvBtn.click(); await page.waitForTimeout(450); const rs = await page.textContent('#sheet');
+  ok(/waiting for your review/.test(rs) && /Post text/.test(rs) && await page.$('#sheet .player video') && await page.$('#sheet .rv-cover img') && await page.$('#sheet input[type=time]'), 'Review sheet: the video, cover, post text and a time');
+  ok(!/I posted it/.test(rs), 'Review sheet: no "I posted it" before approval');
+  ok(await page.$('#sheet .rv-day') && (await page.$$('#sheet .rv-day option')).length >= 2, 'Not fit: keep the day or move it');
+  await shot('6b-review-sheet', true);
+  ok(await page.$('#sheet [data-act=notfit]') && await page.$('#sheet [data-act=approve]'), 'Review: Not fit and Approve side by side');
+  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
+  ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*too slow/.test(c)), 'Send back posts the note');
+  ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="rework"]'), 'After send back: the reel shows "Sent back"');
+  await page.click('.cal-reel[data-reel="showreel-91-btnwiggle"]'); await page.waitForTimeout(450);
+  ok(/The opening is too slow/.test(await page.textContent('#sheet')), 'The sheet shows his note');
+  ok(!(await page.$('#sh-foot [data-act=approve]')), 'A reel sent back has no Approve (only Undo)');
+  await page.click('#sheet .undo'); await page.waitForTimeout(600); await page.click('.cal-reel[data-reel="showreel-91-btnwiggle"]'); await page.waitForTimeout(450);
+  await page.fill('#sheet input[type=time]', '21:30'); await page.click('#sh-foot [data-act=approve]'); await page.waitForTimeout(600);
+  ok(calls.some((c) => /POST \/api\/review .*"act":"approve".*"day":"2026-12-24".*"time":"21:30"/.test(c)), 'Approve posts the day and his time');
+  ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="ready"]') && /9:30 PM/.test(await page.textContent('.cal-reel[data-reel="showreel-91-btnwiggle"]')), 'After approval: the reel is OK at 9:30 PM'); }
+// a failed Approve: clear message, sheet stays, nothing looks saved
+FAIL_REVIEW = true; await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300); { const rb = await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"]'); if (rb) { await rb.click(); await page.waitForTimeout(450); await page.click('#sh-foot [data-act=approve]'); await page.waitForTimeout(600);
+  ok(/Not saved/.test(await page.textContent('#toast')) && await page.$('#sheet.on'), 'A failed Approve says "Not saved" and keeps the sheet open'); await page.click('#sh-x'); await page.waitForTimeout(400); } else ok(false, 'a reel to review for the failure test'); } FAIL_REVIEW = false;
 // Calendar, Library, Growth, Archive
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok((await page.$$('.cal-day')).length === 7, 'Calendar: 7 days'); await shot('6-calendar'); await shot('6-calendar-full', true);
@@ -126,6 +179,13 @@ ok((await page.$$('.gcard')).length === 3, 'Growth: one card per channel'); awai
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
 for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(120); const sw = await page.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 390, t + ': no sideways overflow mid-transition (' + sw + ')'); }
 await page.goto('http://studio.test/studio/#reel=showreel-91-btnwiggle'); await page.waitForTimeout(1500); ok(/Button jumps|btnwiggle/i.test(await page.textContent('#sheet')) && await page.$('#sheet.on'), 'Notification link #reel=<name> opens that reel');
+// The store can't be read: nothing asks for an OK, nothing offers Post; a phone that has seen the state before keeps showing it
+FAIL_READ = true;
+const readLanes = () => page.evaluate(() => [...document.querySelectorAll('.lane')].map((e) => e.textContent).join(' | '));
+await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500); { const t = await readLanes(); ok(/Approved/.test(t) && /Approvals can.t be read/.test(await page.textContent('main')), 'Store down, seen before: the last known approvals stay, with the red line'); }
+await page.evaluate(() => { localStorage.removeItem('seen-review'); localStorage.removeItem('seen-auto'); }); await page.goto('about:blank'); await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500);
+{ const t = await readLanes(); ok(/Can.t check right now/.test(t) && !/Needs your OK|You post at/.test(t) && !(await page.$('.lane-go')), 'Store down, never seen: "Can\'t check right now", no OK asked, no Post button'); }
+FAIL_READ = false;
 ok(!errors.length, 'page errors: ' + errors.join(' | '));
 await b.close();
 console.log(fails.length ? 'STUDIO APP: FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP: PASS');

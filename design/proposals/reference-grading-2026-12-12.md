@@ -4,7 +4,7 @@ Status: CLIENT AGREED the direction in the reference-and-grading discussion sess
 study session. This file is the full brief for that session; it is written to be worked from cold.
 
 ## Why (what the discussion found)
-1. Our grading ruler is wrong. The bar (design/premium-bar-69.md, 86 points) scored Ref 42 43/81 and Ref 43 34/81, and the gut grade put Ref 42 at
+1. Our grading ruler is wrong. The bar (design/archive/premium-bar-69.md, 86 points) scored Ref 42 43/81 and Ref 43 34/81, and the gut grade put Ref 42 at
    7/10 "against 65-lazy-v3". The client rates both references 9/10. The bar is almost all "don't do X": a reel that does little fails little, and a
    rich reel trips more house rules. Example: review/refs/ref-42/grade.md marks the empty dashed slots at 10-12 s as a FAIL, the same device that makes
    the 8.6-9.1 s dock landing work (an empty slot BEFORE an arrival is a promise; after a departure, as in 68-enterkey 11.4-11.6 s, it is a hole).
