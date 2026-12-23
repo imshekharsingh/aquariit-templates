@@ -7961,5 +7961,51 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-93-tabmono": {
+  "channel": "web",
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
+  "aiLabel": false,
+  "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Monospace stops",
+    "the wiggle."
+   ],
+   "t": 1.6
+  },
+  "hashtags": [
+   "#css",
+   "#typography",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "font-variant-numeric tabular-nums",
+   "monospace vs tabular-nums",
+   "tabular numbers CSS",
+   "CSS numbers jumping",
+   "timer wiggle fix",
+   "CSS typography",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a run timer card: monospace stops the wiggle but swaps every letter; tabular-nums keeps the font",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
