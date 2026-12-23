@@ -17,7 +17,7 @@ NEXT: LOCAL DRAFT PASS, then BAR review by a reviewer who did not build it, clou
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: local draft 118222fd (not sent to the app: release check, client 20 Dec)
+CURRENT DRAFT: #1 run 51279176687 DRAFT: PASS effdfd69 (not sent to the app: release check, client 20 Dec)
 CLIENT NOTES: 0 of 0 hold (no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Mon 28 Dec 20:00 IST
 
