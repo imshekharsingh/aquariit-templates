@@ -27,6 +27,10 @@ const post = await page.$('.lineup .card .btn.go');
 if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
 await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
 await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+try { const sv = await page.evaluate(async () => { const S = window.__studio.S, n = Object.keys(S.reels).find((k) => S.reels[k].video && S.reels[k].cover); if (!n) return 'no reel with video';
+  const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin' }); const b = await r.blob(); return r.status + ' ' + b.type + ' ' + Math.round(b.size / 1024) + ' KB'; };
+  return n + ' | video ' + await g(S.reels[n].video) + ' | cover ' + await g(S.reels[n].cover); }); console.log('SAVE FILES (what Save video / Save cover fetch):', sv); } catch (e) { console.log('SAVE FILES ERROR', e.message); }
+const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
 console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
 console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
 await b.close();
