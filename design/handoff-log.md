@@ -4920,6 +4920,8 @@ Client called the animation of local draft 9 "pathetic"; coordinator held it (hi
 ## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
 Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
 
+## 23 Dec 2026 ~20:30 IST · Manhole disarmed: client approval becomes the release (thread "Set up automatic posting")
+Client 20:27 IST: he reviews every reel, approves it and sets its post time in the app; the studio only uploads. Manhole removed from armed; uploader to be changed to post only client-approved reels at his time.
 ## 23 Dec 2026 ~21:30 IST · claude/strip-taste-gates · LEAN MODE: taste stops blocking new reels (client "checklist is not an intelligence")
 - scripts/lean.mjs (+ oqa_waivers.py twin, lean-test.mjs): reels posting from Thu 24 Dec block only on broken/wrong output. That is Output QA FLICKER, LOUD, SOUND, ENDING, STRAY, SYNC, NUMBERS, LICENCE, EDGES; draft N14 + SCRIPT; preflight TEXT-CLEAR/SIZE, RENDER-SIZE, EDGE-STACK, PREVIEW; review items 3, 4, 6, 7, 8, 10, 11, 17.
 - Report-only now: bar, client, card and story gates, the critic finish line, PREMIUM scores, UI CLEAN, SCRIPT CLEAR, HERO IDLE/ACTS, N5/N7, the kit pieces, colour repeat, tech rotation and style record.
