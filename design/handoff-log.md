@@ -5118,6 +5118,11 @@ captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, statu
 - 24 Dec ~01:40 IST (thread "Match channel branding across Instagram and YouTube"): all 8 live profiles read; one record of names, handles, bios, logos and links in design/brand/accounts/profiles.md (One Last Thing logo added there). Changes are for the client to make; open-items 92.
 - 24 Dec ~01:50 IST, thread "Read comments on each post": client's screenshot shows the Meta app "aquarii-templates" is In development. Public /privacy now covers Instagram; new public /terms and /data-deletion (src/worker.js PUBLIC), needed before the app can go Live. If the tool starts storing comments or using them another way, update /privacy the same day.
 
+## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
+captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
+
+## 24 Dec 2026 ~02:00 IST · claude/project-thread-bauu45 · Story-channel limits; Dad's cut with the message bar higher
+design/story-lane.md: for captions.json channel "story" only, up to 60 s and light looks (scripts/preflight-all.mjs). resolve.mjs and reel-match.mjs also look in design/story-samples. Dad: scene, cover and review/story record; the scene now stops if a font does not load. LESSON: check a chat story's typed reply against y 1570, Instagram's caption covers it.
 ## 24 Dec 2026 ~02:00 IST · Manhole goes 3D, stop sign takes tonight
 Client, 01:40 IST: manhole is remade in 3D. captions.json: manhole looked false, postOn Fri 25 (a placeholder, the Turns Out thread sets the real day); why-stop-sign postOn today 20:00, status finishing until its final is in. App rows: "Uploads 1 PM", Shorts "With Instagram" (no wrap at 390 px). R2 workflow frames action also prints a stored cover (src c/<name>-cover.jpg). The live probe accepts finished cover pictures.
 
