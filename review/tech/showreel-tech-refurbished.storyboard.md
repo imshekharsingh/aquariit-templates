@@ -47,8 +47,8 @@ History / Battery: Unknown part), not an iOS replica. Our own drawn phone, no lo
 ## Script v1 (74 words, 7 lines; speed .9; voice.at planned 0.2 / 3.4 / 7.6 / 11.6 / 17.4 / 22.6 / 27.4; dur ~32 s)
 1. "Same phone, two refurbished prices. What did the cheap one give up?"
 2. "Apple's own refurbished store fits a new battery and shell."
-3. "Big marketplaces like Back Market only promise eighty percent battery."
-4. "That's where Apple expects an older iPhone battery after about five hundred full charges."
+3. "Marketplaces like Back Market promise at least eighty percent battery."
+4. "That's about where Apple expects an older iPhone battery after five hundred full charges."
 5. "Before you pay, check two screens: Battery Health, and Parts History."
 6. "New battery, genuine parts? Pay. Eighty percent, unknown parts? Skip."
 7. "Send this to whoever's buying refurbished."
@@ -73,13 +73,13 @@ the full "Parts and Service History".
 ## Frame table (every row names what the HERO does)
 | # | time | voice | hero acts | around it | out |
 |---|------|-------|-----------|-----------|-----|
-| 1 | 0.0-3.2 | S1 | FINISHED at 0.0: both phones already turning in sync (+-6 deg), tags swinging. On "two prices" the tags flip to $$$ / $$; on "cheap one" the right phone STEPS FORWARD (1.06) and its back glass cracks open a 4 px seam of light (the question: what's inside?). | hook 0.0-2.8, title from 2.8, series tag. | the left phone opens |
+| 1 | 0.0-3.2 | S1 | FINISHED at 0.0: both phones already turning in sync (+-6 deg), tags swinging. On "two prices" the tags flip to $$$ / $$; on "cheap one" the right phone STEPS FORWARD (1.06) and its back glass shows a SUBTLE 2-4 px seam of light (the question: what's inside?; must never read as a crack/damage). | hook 0.0-2.8, title from 2.8, series tag. | the left phone opens |
 | 2 | 3.4-7.2 | S2 | INSIDE VIEW 1 (Apple branch, left phone): back glass LIFTS like a lid (0.4 s, overshoot), the old battery SLIDES OUT down and away (dull, scuffed), a new battery DROPS IN with a lime glow ring (PV.drop), a new shell SNAPS shut over it (small bounce). GRASP at "new battery". | card rises at 7.4 s with row 1 lime + "Not sold in India" sub-line. | the eye hands over to the right phone (the lime ring passes along the ground to it, then dies) |
 | 3 | 7.6-11.4 | S3 | INSIDE VIEW 2 (marketplace, right phone): its back LIFTS the same way, but the battery STAYS: its gauge fills to 80 % and stops amber (count lands only on "eighty"). The phone DIPS (-4 deg), the left phone stays bright. | row 2 lands amber: "Back Market  At least 80 % battery". | the gauge's 80 % mark grows into a ring |
 | 4 | 11.6-17.2 | S4 | THE SURPRISE (GRASP 2): a charge-cycle ring winds round the right battery, counting full charges 1 -> ~500 (fast, ticks under the voice, end value only on "five hundred") while the gauge drains 100 -> 80 alongside: the viewer SEES that 80 is where a worn battery lands. The right phone SAGS on "full charges". Back glass closes on the worn battery. | row 3 lands "80 %  iPhone 14 and earlier, ~500 full charges" (source pill Apple). | the right phone's screen lights |
-| 5 | 17.4-22.4 | S5 | HAND-OVER: the right phone TURNS to face us (0.4 s) and its screen lights; the card's rows FLY UP into the phone screen and restyle into two screens in turn (PR.restyle): "Battery Health · Maximum Capacity 80 %" (amber) on "Battery Health", then "Parts and Service History · Battery: Unknown part" (amber) on "Parts History". The phone NODS on each. The left phone turns too: its screen shows "100 %" and "Battery: Genuine" (lime). Side by side = the check in one frame. | both screens, small path chips above each ("Settings > Battery", "Settings > General > About"). | the screens shrink into the verdict card |
+| 5 | 17.4-22.4 | S5 | HAND-OVER: the right phone TURNS to face us (0.4 s) and its screen lights; the card's rows FLY UP into the phone screen and restyle into two screens in turn (PR.restyle): "Battery Health · Maximum Capacity 80 %" (amber) on "Battery Health", then "Parts and Service History · Battery: Unknown part" (amber) on "Parts History". The phone NODS on each. The left phone turns too: its screen shows "100 %" and "Battery: Genuine" (lime). Side by side = the check in one frame. | both screens, small path chips above each ("Settings > Battery", "Settings > General > About"); one small grey line "iPhone shown" (no Android claims). | the screens shrink into the verdict card |
 | 6 | 22.6-27.2 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Pay" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: PAY" checks; on "Skip" the right phone steps back, row 2 "80 %, unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
-| 7 | 27.4-32.0 | S7 | KEEP FRAME 28.8-32.0: both phones alive (left breathes in its ring, right bobs once at 30.0), PR.mark "check these two screens" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("PAY OR SKIP · Nº 5 next"). Nothing new enters after 29.5 s except the end card. | send pill, end card. | loops to frame 0 |
+| 7 | 27.4-32.0 | S7 | KEEP FRAME 28.8-32.0: both phones alive (left breathes in its ring, right bobs once at 30.0), PR.mark "check these two screens" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("PAY OR SKIP · Nº 5 next: is a 200 MP camera better?"). Nothing new enters after 29.5 s except the end card. | send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5)
 | beat | time | GRASP/FLOW | eye takes in | hero | around | voice |
@@ -130,5 +130,9 @@ text: lesson from Nº 1's chart touching the rate line).
   only promise eighty percent" with Back Market in the source pill only.
 - 15 s cut: "Refurbished? Check these two screens first." + DEPENDS stamp, using beats 5-6.
 
-## Board critic
-(pending: independent review by the Rethink thread before any code; under 40 projected = revise the board)
+## Board critic (23 Dec ~10:43 IST, Rethink the Tech channel thread, independent): 41/50 BUILD
+STORY 9, LOOK 8, MOTION 8, SOUND 8, CLARITY 8 (no layer under 7). Answers: stamp DEPENDS; keep Back Market, drop "only" (a floor is not an
+accusation); 15 s cut "Refurbished? Check these two screens first." on beats 5-6 + DEPENDS. Fixes applied in v1.1: line 3 "Marketplaces like
+Back Market promise at least eighty percent battery."; line 4 "That's about where..." (source: "designed to retain", ideal conditions);
+"iPhone shown" line in beat 5; seam of light kept subtle (not a crack); end card "Nº 5 next: is a 200 MP camera better?".
+Animation starts only once Nº 1 has passed review and scripts/kit/payorskip.js is on main.
