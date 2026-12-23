@@ -13,7 +13,7 @@ STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
 SCRIPT: TIMED 23 Dec 55 words, 22.76 s, 2.42 w/s (voice pack 248ebb9ac04d, af_heart .86, gap .55; spoken 0.03-22.80 s)
 
-CURRENT DRAFT: #1 run 51319774122 DRAFT: PASS 567e69f7 (cloud, matches LOCAL DRAFT 567e69f7); finish render next
+CURRENT DRAFT: #3 run 51385882155 DRAFT: PASS 7c4b7c26 (cloud, matches LOCAL DRAFT 7c4b7c26); finish render next
 
 ## LOCKED
 - experiment 7: no music bed at all; the voice plus a soft UI click on every change (a brighter click per flash, softer per fixed photo, ticks for the rule, taps on the chips) (design/trial-plan.json ladder; Ref 49 RS-49-7)
