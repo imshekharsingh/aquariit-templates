@@ -40,6 +40,18 @@
     "Instagram posts it by itself at 8 PM. Post here by hand only if it's not on the grid by 8:15.",
     "YouTube Short: upload by hand."
    ]
+  },
+  {
+   "id": "c3-post-manhole",
+   "channel": "c3",
+   "title": "Manhole cover: backup post",
+   "reel": "showreel-c3-why-manhole",
+   "when": "Thu 24 Dec 20:00",
+   "after": "c3-post-plane-window",
+   "steps": [
+    "Instagram posts it by itself at 8 PM on Thu 24 Dec. Post here by hand only if it's not on the grid by 8:15.",
+    "YouTube Short: upload by hand."
+   ]
   }
  ],
  "held": [
