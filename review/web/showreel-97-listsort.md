@@ -16,7 +16,7 @@ NEXT: draft-local, bar review, cloud Draft, finish render, unhide for Tue 29 20:
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 run 51274605140 DRAFT: PASS 2e2d4355 (not sent to the app: release check, client 20 Dec)
 CLIENT NOTES: 0 of 0 hold (no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Tue 29 Dec 20:00 IST
 
