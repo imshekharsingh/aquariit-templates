@@ -12,6 +12,7 @@ await page.goto(B + '/login?next=/'); await page.fill('input[name=username]', U)
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]); await page.goto(B + '/'); await page.waitForTimeout(9000);
 const call = (path, body, hdr = true) => page.evaluate(async ([u, bd, h]) => { const r = await fetch(u, bd ? { method: 'POST', credentials: 'same-origin', headers: Object.assign({ 'Content-Type': 'application/json' }, h ? { 'X-Requested-With': 'reel' } : {}), body: JSON.stringify(bd) } : { credentials: 'same-origin', cache: 'no-store' }); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; }, [path, body, hdr]);
 const before = await call('/api/review'); ok(before.s === 200 && before.j && before.j.reviews, 'GET /api/review answers (' + before.s + ', ' + Object.keys((before.j || {}).reviews || {}).length + ' decisions)');
+{ const st = await call('/api/review', { act: 'selftest' }); ok(st.s === 200 && st.j && st.j.ok, `the store saves: a test row written, read back and deleted (${st.s} ${JSON.stringify(st.j)})`); }
 const fake = 'showreel-zz-test-' + Date.now().toString(36);
 let r = await call('/api/review', { key: fake, act: 'approve', day: '2027-02-01', time: '23:55' }); ok(r.s === 400, `a made-up key is refused (${r.s} ${JSON.stringify(r.j)})`);
 r = await call('/api/review', { key: fake, act: 'notfit', day: '2027-02-01' }); ok(r.s === 400, `not fit on a made-up key is refused (${r.s})`);

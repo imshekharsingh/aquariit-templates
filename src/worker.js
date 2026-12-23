@@ -1132,6 +1132,14 @@ async function reviewApi(request, env, p, ctx) {
   }
   if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
   let b = null; try { b = await request.json(); } catch { /* below */ }
+  // { act: 'selftest' }: write, read back and delete one test row (state 'selftest', a key no reel or trial can have), so a live check proves the
+  // store saves without making a decision; the uploader reads approved rows only and never sees it; nothing goes to review_log
+  if (b && b.act === 'selftest') { const k = 'selftest:' + Date.now().toString(36), t0 = new Date().toISOString();
+    try { await db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'selftest\', NULL, NULL, NULL, NULL, ?2)').bind(k, t0).run();
+      const got = await db.prepare('SELECT state FROM reel_review WHERE reel = ?1').bind(k).first(); await db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(k).run();
+      const gone = !(await db.prepare('SELECT 1 AS x FROM reel_review WHERE reel = ?1').bind(k).first());
+      return jres({ ok: !!(got && got.state === 'selftest') && gone, wrote: !!got, deleted: gone }); }
+    catch (e) { return jres({ ok: false, why: String((e && e.message) || e).slice(0, 200) }, 500); } }
   const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
   if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
