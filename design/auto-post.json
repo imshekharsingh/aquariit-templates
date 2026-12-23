@@ -34,9 +34,13 @@
   "late_hours": 24,
   "max_attempts": 2,
   "youtube": {
-    "channel": "c3",
-    "on": false,
     "match": "turns ?out|itturns",
-    "why": "Turns Out Shorts only (client 23 Dec 2026). Connect: /yt/connect in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted test upload that reads back whether Google locks it to private; mode post = public Short). Stays off until the test shows no private lock."
+    "channels": {
+      "web": { "on": false, "why": "web main + web trials share this Shorts channel; Prashant is creating it (23 Dec). On after the connect and the test upload." },
+      "tech": { "on": false, "why": "Prashant is creating it (23 Dec); Tech is on hold." },
+      "c3": { "on": false, "why": "channel exists; on after the connect and a test upload shows no private lock." },
+      "story": { "on": false, "why": "storytelling channel (name pick One Last Thing, not confirmed); Prashant is creating it." }
+    },
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: design/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   }
 }
