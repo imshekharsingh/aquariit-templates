@@ -4821,3 +4821,8 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 ## 23 Dec ~11:55 IST, thread "Rethink the Tech channel": series name "Pay or Skip" dropped
 - Client 23 Dec 11:52 IST (decision card): keep Tech in 20 Sec, its username and logo; "Pay or Skip" goes from every tag, end card and caption. The format, topics and episode order stay (Nº 1 last 20 %, Nº 2 AirPods, Nº 3 night mode, Nº 4 200 MP, Nº 5 heartbeat, Nº 6 refurbished).
 - scripts/kit/payorskip.js: name and stamp words live only in SERIES (name '', words BUY / SKIP / DEPENDS, comment line "Buy or skip? Comment one word."); the tag reads "Nº n", the end card heading "NEXT"; a scene's own `name` is ignored with a warning. Scenes that copied the kit in (tech-fast-charge, tech-airpods-pro3) must re-copy it and drop `name` from POS.install; their threads were told.
+- 23 Dec ~12:55 IST (studio app; client 11:51 IST doesn't like the name Pay or Skip or its logo): the 4 Tech rename tasks are out of the Lab until a new name is chosen; the Lab starts with the Fix the Sheet account.
+
+## 2026-12-23 ~12:00 IST · claude/project-thread-gl8jlv · New studio app is the home page (client: "Application looks far better now")
+- templates/studio/studio.json "live": true: the worker serves templates/studio/ at / for signed-in users; the classic app stays at /classic/ (Archive links there). Way back: "live": false (one deploy).
+- Notification links /#reel=<name> (and ?reel=) open that reel's Post sheet in the new app. App probe (18:45 IST) opens /classic/ after sign-in until the Studio app thread moves it to the new screens. Lab post steps (lab.json reel field) and 'after' are in.

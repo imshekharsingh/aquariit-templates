@@ -335,6 +335,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-copy.done svg { color: var(--good); }
 .lab-file { display: grid; gap: 8px; } .lab-file img { width: 100%; border-radius: 14px; }
 .lab-ask { display: grid; gap: 8px; } .lab-ask b { font-size: 15px; } .lab-ask textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500 !important; font-size: 14px !important; white-space: pre-line; }
+.lab-card .post-top { margin: 0; grid-template-columns: 88px 1fr; } .lab-card .thumb .cover { width: 88px; } .lab-card .save-row { background: rgba(0,0,0,.28); }
 .lab-more { margin: 14px 4px 0; color: var(--mut); font-size: 14px; text-align: center; }
 .lab-reel-body { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: end; }
 .lab-reel-body .cover { width: 132px; }
@@ -438,7 +440,7 @@ function load(){
     Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
       return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ S.err.perf = String(e.message || e); }); })); })
   ];
-  jobs.forEach(function(p, i){ p.then(draw, function(e){ S.err[i] = String(e && e.message || e); draw(); }); });
+  jobs.forEach(function(p, i){ p.then(function(){ draw(); openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); draw(); }); });
   return Promise.all(jobs.map(function(p){ return p.catch(function(){}); }));
 }
 
@@ -608,7 +610,7 @@ function labSplit(label, txt){ var lines = String(txt).split(/\n+/).map(function
 function labLogo(k){ var p = prof(k), lc = (S.lab && S.lab.file && S.lab.file.channels || {})[k] || {}; return lc.logo || (p && p.logo) || null; }
 function drawLab(box){
   if (!S.lab) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
-  var all = labTasks(), open = labOpen(), done = all.filter(function(x){ return x.done; }), cur = open[0], t = cur && cur.t;
+  var all = labTasks(), open = labOpen(), done = all.filter(function(x){ return x.done; }), st0 = S.lab.state || {}, cur = open.filter(function(x){ return !x.t.after || (st0[x.t.after] && st0[x.t.after].done_at); })[0] || open[0], t = cur && cur.t;
   var chs = []; all.forEach(function(x){ if (x.t.channel && chs.indexOf(x.t.channel) < 0) chs.push(x.t.channel); }); ORDER.forEach(function(k){ if (CH[k].home === 'lab' && chs.indexOf(k) < 0) chs.push(k); });
   box.appendChild(el('div', 'kicker', 'Lab \u00b7 ' + chs.map(labChName).join(' \u00b7 ')));
   // one thing at a time: a finished Lab reel due today or tomorrow comes first (a full card with its Post button), then the current step
@@ -627,6 +629,10 @@ function drawLab(box){
     var pr = el('div', 'lab-prog'); mine.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : x.t.id === t.id ? 'cur' : '')); }); c.appendChild(pr);
     c.appendChild(el('h3', null, labFill(t.title) || 'Next step'));
     if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol', 'lab-steps'); t.steps.forEach(function(x, i){ var li = el('li'); li.appendChild(el('span', 'n', String(i + 1))); li.appendChild(el('span', null, labFill(x))); ol.appendChild(li); }); c.appendChild(ol); }
+    if (t.reel) { var rx = { kind: 'main', name: t.reel, ch: t.channel || chOf(t.reel), day: capOf(t.reel).postOn || today(), at: capOf(t.reel).postAt || DEFAULT_AT, st: 'ready' }, top = el('div', 'post-top'), th2 = el('button', 'thumb'); th2.type = 'button'; th2.appendChild(cover(t.reel, { ch: rx.ch, eager: true })); var pl2 = el('span', 'play'); pl2.appendChild(svg(I.play)); th2.appendChild(pl2); th2.addEventListener('click', function(){ viewer(t.reel); });
+      var sv2 = el('div', 'saves'); sv2.appendChild(saveRow(1, 'Video', 'Full quality', function(b){ saveFile(videoUrl(t.reel) || '/reels/' + t.reel + '.mp4', t.reel + '.mp4', 'video/mp4', b); })); sv2.appendChild(saveRow(2, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', b); })); top.appendChild(th2); top.appendChild(sv2); c.appendChild(top);
+      var ptx = postText(rx); if (ptx) { var pw = el('button', 'lab-copy'); pw.type = 'button'; var ps = el('span'); ps.appendChild(el('small', null, 'Post text')); ps.appendChild(el('b', 'clamp2', ptx.replace(/\n\s*\n+/g, '\n'))); pw.appendChild(ps); pw.appendChild(svg(I.copy)); pw.addEventListener('click', function(){ copy(ptx, pw); pw.classList.add('done'); }); c.appendChild(pw); }
+      if (t.when) c.querySelector('.lab-step').textContent += ' \u00b7 ' + t.when; }
     (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), parts = labSplit(cp.label, txt);
       if (parts.length > 1) c.appendChild(el('small', 'lab-copy-l', cp.label || 'Text'));
       parts.forEach(function(one, i){ var w = el('button', 'lab-copy'); w.type = 'button'; var tx = el('span'); tx.appendChild(el('small', null, parts.length > 1 ? (i === 0 ? 'First choice' : 'If taken, choice ' + (i + 1)) : (cp.label || 'Text'))); tx.appendChild(el('b', null, one)); w.appendChild(tx); w.appendChild(svg(I.copy)); if (parts.length > 1 && i === 0) w.classList.add('first'); w.addEventListener('click', function(){ copy(one, w); w.classList.add('done'); }); c.appendChild(w); }); });
@@ -634,8 +640,9 @@ function drawLab(box){
       w.appendChild(mkBtn(f.label || 'Save file', 'down', function(b){ saveFile(f.url, f.save || String(f.url).split('/').pop().split('?')[0], /\.mp4/i.test(f.url) ? 'video/mp4' : /\.png/i.test(f.url) ? 'image/png' : 'image/jpeg', b); })); w.lastChild.classList.add('full'); c.appendChild(w); });
     (t.links || []).forEach(function(l){ var a = el('a', 'btn full'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, l.label || 'Open')); c.appendChild(a); });
     var ans = null; if (t.ask) { var q = el('label', 'lab-ask'); q.appendChild(el('b', null, labFill(t.ask))); ans = document.createElement('textarea'); ans.rows = 2; ans.placeholder = 'Type your answer'; q.appendChild(ans); c.appendChild(q); }
-    var dn = el('button', 'btn go big', 'Done'); dn.type = 'button'; if (ans) { dn.disabled = true; ans.addEventListener('input', function(){ dn.disabled = !ans.value.trim(); }); }
+    var dn = el('button', 'btn go big', t.reel ? 'I posted it' : 'Done'); dn.type = 'button'; if (ans) { dn.disabled = true; ans.addEventListener('input', function(){ dn.disabled = !ans.value.trim(); }); }
     dn.addEventListener('click', function(){ var body = { id: t.id }; if (ans) body.answer = ans.value.trim(); dn.disabled = true;
+      if (t.reel) fetch('/api/uploaded/' + encodeURIComponent(t.reel), { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ on: true }) }).then(function(r){ if (r.ok) S.ticks[t.reel] = new Date().toISOString(); }, function(){});
       fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ if (!r.ok) throw 0;
         celebrate(); c.classList.add('leaving'); S.lab.state[t.id] = { done_at: new Date().toISOString(), answer: body.answer || null }; setTimeout(function(){ ENTER = 'enter from-r'; draw(); labLoad().then(draw); }, 420); }, function(){ dn.disabled = false; toast('Not saved. Tap again in a moment.', true); }); });
     var dock = el('div', 'lab-dock'); dock.appendChild(dn); box.appendChild(c); document.body.appendChild(dock); box.classList.add('has-dock');
@@ -728,7 +735,7 @@ function drawArchive(box){ box.appendChild(el('div', 'kicker', 'Archive'));
   box.appendChild(el('p', 'sub', 'Old notes, tool reports, references and stage records moved out of the main screens. Nothing was deleted: they open in the classic app.'));
   var l = el('div', 'archive-list'); [['/classic/#today', 'Classic app', 'The previous app, as it was'], ['/classic/#growth', 'Detailed numbers', 'Every chart and table from the old Growth view'], ['/classic/#inbox', 'Inbox, references and tool reports', 'Reference reels, tools tried, notes'], ['/classic/#reels', 'All reels by channel', 'Every reel file, with versions']].forEach(function(a){ var x = el('a'); x.href = a[0]; var t = el('div'); t.appendChild(document.createTextNode(a[1])); t.appendChild(el('small', null, a[2])); x.appendChild(t); x.appendChild(svg(I.chev)); l.appendChild(x); });
   box.appendChild(l); }
-function previewNote(box){ box.appendChild(el('p', 'preview-note', 'Preview of the new studio app. Posting still works from here or the classic app; both read the same reels.')); }
+function previewNote(){}   // the preview line went when the new app became the home page (23 Dec 2026)
 
 // ---------- sheets ----------
 var sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
@@ -805,7 +812,15 @@ function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind:
 // ---------- boot ----------
 Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.addEventListener('click', function(){ go(t.getAttribute('data-s')); }); });
 
-var h0 = (location.hash || '').slice(1); if (NAMES[h0]) SCREEN = h0;
+// a phone notification opens /#reel=<name> (or /?reel=<name>): open that reel's Post sheet once the data is in
+var h0 = (location.hash || '').slice(1), WANT = null; if (NAMES[h0]) SCREEN = h0;
+function wantReel(){ var m = /(?:^|[#&?])reel=([\w-]+)/.exec(location.hash + '&' + location.search); return m ? m[1] : null; }
+WANT = wantReel(); if (WANT) SCREEN = 'today';
+function openWanted(){ if (!WANT || !S.caps || !S.trial || !Object.keys(S.reels).length) return; var n = WANT, x = null;
+  for (var i = -2; i <= 7 && !x; i++) x = dayItems(addDays(today(), i)).filter(function(y){ return y.name === n && (y.st === 'ready' || y.st === 'posted'); })[0] || null;
+  WANT = null; try { history.replaceState(null, '', '#' + SCREEN); } catch (e) {}
+  if (x && x.st === 'ready') openPost(x); else if (x) { var p = allPosts().filter(function(q){ return q.name === n; })[0]; if (p) openPostDetail(p); else openPost(x); } else toast('That reel isn\u2019t ready to post yet.'); }
+window.addEventListener('hashchange', function(){ WANT = wantReel(); if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
 ENTER = 'enter'; paint(); load();
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
 window.__studio = { S: S, dayItems: dayItems, allPosts: allPosts, go: go };   // for scripts/qa/studio-app-test.mjs
