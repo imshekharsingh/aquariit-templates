@@ -29,15 +29,15 @@ the story is the LIGHT dimming), "trick/hack" wording.
 SOURCE PILL (in the verdict card): "Apple, Google, Xiaomi pages".
 
 
-## Script v4 (84 words, 6 sentence groups; speed .9; ~36 s; real-voice timing at the voice check)
+## Script v5 (~74 words, 6 sentence groups; speed .9; ~36 s; real-voice timing at the voice check)
 Plain-words pass (rethink thread 23 Dec, after Prashant: samples sound robotic, words not simple, "each statement feels like a puzzle"): read aloud;
 everyday words; each sentence follows from the one before; no "it" reaching back past one sentence; one fact per sentence; both halves of the
 verdict; no "photodiode" or "PPG" in the voice ("a light sensor"). Voice choice is another thread's call: not changed here.
 1. "Why does your watch flash green? It's reading your heartbeat."
 2. "Flip it over. Green lights flash into your wrist, hundreds of times a second."
 3. "Blood soaks up green light. Each heartbeat pushes more blood through, so less light comes back. [0.4 s breath] A light sensor counts those dips: seventy-two."
-4. "Need a pricey watch for this? A cheap band does it the same way, with light."
-5. "Only want your heart rate? Skip the pricey watch. Want the other features? Then buy."   [formula; DEPENDS stamp lands on "Then buy"]
+4. "A cheap band does this the same way, with light."
+5. "Heart rate only? Skip the pricey watch. Want more? Buy it."   [the one short buying line; DEPENDS stamp lands on "Buy it"]
 6. "Send this to someone buying a watch for heart rate."
 Read-aloud check (builder, 23 Dec): S1 "It's" = the watch (same pair of sentences); S3 one idea per sentence, "those dips" points to the line
 before; S4 "this" = heart rate (the 72 just said); S5 both halves, no accuracy claim ("same way" = same method, never "just as well").
@@ -64,7 +64,7 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
   LIGHTS pulse (no trace, meter or number on the band, never two traces side by side: that would read as "same reading"); chip
   "same method: light" between them.
 - VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch for heart rate?", no stamp on the card (the series DEPENDS stamp lands on the WATCH itself), rows
-  "Skip if: you only want heart rate" / "Buy if: you'll use the other features" (the "same method: light" chip from beat 4 carries the how), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
+  "Heart rate only: skip" / "Want more: buy" (the "same method: light" chip from beat 4 carries the how), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
   under it. No extra-feature chips (not in our facts).
 - Series tag "Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6: is refurbished a worse phone?" (POS.end).
 
@@ -151,3 +151,9 @@ you'll use the other features) with the series DEPENDS stamp; "Through your skin
 ## Series rules (rethink thread, 23 Dec ~14:45 IST): (1) BUY/SKIP/DEPENDS once, at the verdict, stamped ON the product: the DEPENDS stamp now lands
 on the watch, the card keeps its two rows with no stamp; no labels mid-story (none were). (2) New things after the halfway point: passes (rise to
 72, band, shared light, verdict). Keep frame trimmed: send line, then the end card, no idle hold.
+
+## Series update (rethink thread, 23 Dec ~15:15 IST): Nº 1 (charging) failed review at 35/50 (viewers leave once it turns into shopping); order will
+change, so the episode tag "Nº n" and the NEXT card text are VARIABLES (POS.install({ n, next })), set when the order is reassigned. Script v5:
+buying advice is ONE short line at the end (S5 "Heart rate only? Skip the pricey watch. Want more? Buy it."); beat 4 is only the shared-light
+reveal (band slides in, both tilt, both lights pulse, "same method: light" chip; no price talk, no feature list), ~2.5 s, then straight to the
+verdict. Card rows stay short: "Heart rate only: skip" / "Want more: buy". Reel ~33 s.
