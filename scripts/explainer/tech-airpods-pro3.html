@@ -26,7 +26,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #far i{position:absolute;border-radius:50%}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 400px}
 #refl{left:0;top:540px;width:540px;height:250px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 90%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 90%)}
-#rnew{left:244px;top:-8px;transform-origin:95px 150px;opacity:.5}#rold{left:22px;top:-28px;transform-origin:95px 150px;opacity:.42;filter:brightness(.8)}
+#rnew{left:244px;top:-8px;transform-origin:95px 150px;opacity:.3;filter:blur(6px)}#rold{left:22px;top:-28px;transform-origin:95px 150px;opacity:.25;filter:brightness(.8) blur(6px)}
 #floor{left:30px;top:478px;width:480px;height:60px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
 /* the earbuds: our own drawing (white stem bud, dark mesh, grey tip), no logo */
 .bud{width:190px;height:250px;overflow:visible}
@@ -34,15 +34,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #bud{left:244px;top:234px;transform-origin:95px 150px}
 #old{left:22px;top:256px;transform-origin:95px 150px}
 #oldb{position:absolute;inset:0}
-#tag,#otag{position:absolute;top:250px;height:32px;padding:0 12px;border-radius:16px;font:600 20px/32px 'Inter',system-ui,sans-serif;white-space:nowrap;width:fit-content;transform-origin:50% 0}
-#tag{left:122px;background:#c8d7ff;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#tag,#otag{position:absolute;top:238px;height:32px;padding:0 12px;border-radius:16px;font:600 20px/32px 'Inter',system-ui,sans-serif;white-space:nowrap;width:fit-content;transform-origin:50% 0}
+#tag{left:40px;background:#c8d7ff;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #otag{left:127px;background:#2a2b30;color:#c9cad0;box-shadow:inset 0 0 0 1px rgba(239,236,226,.18)}
 #thr,#othr{position:absolute;width:2px;height:14px;background:rgba(239,236,226,.5);transform-origin:50% 0}
 #thr{left:157px;top:236px}#othr{left:157px;top:236px}
 /* noise rings, calm ring, pulse line, chip */
 #fx{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none}
 #fx .nz{fill:none;stroke:#8b8e97;stroke-width:2.2;stroke-linejoin:round}
-#calm{fill:none;stroke:#9be15a;stroke-width:3.2;stroke-linecap:round}
+#anti{fill:none;stroke:#2b55ff;stroke-width:4}#hear{fill:none;stroke:#c8d7ff;stroke-width:3}
+#calm{fill:none;stroke:#9be15a;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(155,225,90,.55))}
 #pen{fill:#eef2ff}
 #pulse{fill:none;stroke:#c8d7ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #watch{display:none;left:368px;top:386px;width:104px;height:122px;opacity:0}
@@ -55,7 +56,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #wcrown{position:absolute;right:-6px;top:34px;width:7px;height:22px;border-radius:3px;background:#6d7078}
 #chip{display:none;left:0;top:0;height:40px;padding:0 14px 0 10px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.35),0 8px 20px rgba(0,0,0,.5);font:600 20px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;width:fit-content;opacity:0}
 #chip svg{display:inline-block;vertical-align:-6px;width:24px;height:24px;margin-right:8px}
-#two{display:none;left:0;top:0;height:32px;padding:0 10px;border-radius:16px;background:#9be15a;color:#101113;font:700 20px/32px 'Inter',system-ui,sans-serif;opacity:0;width:fit-content}
+#two{left:0;top:0;height:32px;padding:0 10px;border-radius:16px;background:#9be15a;color:#101113;font:700 20px/32px 'Inter',system-ui,sans-serif;opacity:0;width:fit-content}
 /* the card: one row per feature, restyled in place into the verdict */
 #card{left:34px;top:568px;width:472px;height:164px;padding:0;opacity:0}
 #wv{left:34px;top:568px;width:472px;height:164px;padding:0;opacity:0}
@@ -64,18 +65,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #wv .wh i{position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:13px;background:rgba(239,236,226,.12)}
 #wv .wh b{position:absolute;left:40px;top:3px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #wv .wh em{position:absolute;right:10px;top:3px;font-style:normal}
-#wv .wl{position:absolute;left:22px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#wv .wl{position:absolute;left:22px;font:500 20px/22px 'Inter',system-ui,sans-serif;color:#b4b6bd;white-space:nowrap}
 #card .r{position:absolute;left:22px;width:430px;height:52px}
 #card #v1,#card #v2{width:270px}
 #card .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px;background:rgba(239,236,226,.12)}
 #card .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
-#card .r b{position:absolute;left:44px;top:2px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
-#card .r em.vw{position:absolute;right:10px;top:2px;font-style:normal}
-#card .r small{position:absolute;left:44px;top:27px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
-#src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+#card .r b{position:absolute;left:44px;top:8px;font:600 22px/28px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#card .r em.vw{position:absolute;right:10px;top:10px;font-style:normal}
+#card .r small{display:none;position:absolute;left:44px;top:27px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#srcbox{left:34px;top:122px;width:472px;height:30px;pointer-events:none}
+#src{opacity:0;height:28px;padding:0;font:600 20px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* screen space */
 #title{left:34px;top:156px;font:700 24px/1.12 var(--f);letter-spacing:-.03em;z-index:10;white-space:nowrap}
-#title span{color:var(--fix)}
+#title span{color:#7d95ff}#title .tq{color:var(--fix);font-style:normal}
 #send{left:34px;top:744px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap;width:fit-content}
 #send em{font-style:normal;color:var(--rim)}
 #cap2{left:34px;top:742px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
@@ -91,9 +93,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="world" class="a" data-fit="free">
  <div id="floor" class="a"></div>
  <div id="refl" class="a"><div id="rold" class="a bud"></div><div id="rnew" class="a bud"></div></div>
+ <svg id="fx" class="a" viewBox="0 0 540 960"><g id="nzg"></g><circle id="calm" cx="385" cy="335" r="118"/><circle id="anti" cx="385" cy="335" r="80"/><circle id="hear" cx="385" cy="335" r="80"/><circle id="pen" r="4.5" cx="-20" cy="-20"/><polyline id="pulse" points=""/></svg>
  <div id="old" class="a bud" data-form="off"><div id="oldb"></div><i id="othr"></i><div id="otag">Pro 2</div></div>
- <div id="bud" class="a bud" data-hero="1" data-subject data-form="off" data-pu="off"><i id="thr"></i><div id="tag">$249</div></div>
- <svg id="fx" class="a" viewBox="0 0 540 960"><g id="nzg"></g><circle id="calm" cx="385" cy="335" r="118"/><circle id="pen" r="4.5" cx="-20" cy="-20"/><polyline id="pulse" points=""/></svg>
+ <div id="bud" class="a bud" data-hero="1" data-subject data-form="off" data-pu="off"><i id="thr"></i><div id="tag">Pro 3 · $249</div></div>
  <div id="watch" class="a"><i id="wband1"></i><i id="wband2"></i><div id="wcase"><div id="wscr"><svg viewBox="0 0 88 40"><polyline id="wline" points="" fill="none" stroke="#9be15a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="wbpm">128 bpm</div></div></div><i id="wcrown"></i></div>
  <div id="chip" class="a"><svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 10.5z" fill="#c8d7ff"/><path d="M11 15.5h4.5l3.5 3v-3a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-1" fill="none" stroke="#9be15a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Translation</div>
  <div id="two" class="a">2x</div>
@@ -101,17 +103,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <div id="card" class="a pu-card" style="background:#1f2024">
  <div class="r" id="r1" style="top:12px"><i id="i1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><em class="vw" id="w1"></em><b id="b1">Plane roar</b><small id="s1">Steady and low: it cancels</small></div>
  <div class="r" id="r2" style="top:62px"><i id="i2"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w2"></em><b id="b2">Baby crying</b><small id="s2">Sudden and high: more gets in</small></div>
- <div class="r" id="r3" style="top:112px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w3"></em><b id="b3">Pro 3 vs Pro 2</b><small id="s3">Up to 2x the noise cancelled</small></div>
+ <div class="r" id="r3" style="top:112px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w3"></em><b id="b3">Pro 3 vs Pro 2</b><small id="s3">Up to 2x, in Apple's own test</small></div>
  <div class="r" id="v1" style="top:12px"><i id="vi1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if you fly a lot</b><small>Engine roar is steady</small></div>
  <div class="r" id="v2" style="top:62px"><i id="vi2"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Skip if voices bug you</b><small>Cries and chatter get in</small></div>
- <div id="src" class="a">Sources: Apple, Sonos</div>
 </div>
-<div id="title" class="a" data-hook>Why can earbuds erase a plane's roar,<br>but not <span>a crying baby?</span></div>
+<div id="srcbox" class="a"><div id="src" class="a">Sources: Apple, Sonos</div></div>
+<div id="title" class="a" data-hook>Why can earbuds erase <em class="tq">a plane's roar</em>,<br>but not <span>a crying baby?</span></div>
 <div id="wv" class="a pu-card" style="background:#1f2024">
  <div class="wh" id="wh1"><i id="wi1"></i><b>Plane roar</b><em class="vw" id="ww1"></em></div>
  <div class="wh" id="wh2"><i id="wi2"></i><b>Baby crying</b><em class="vw" id="ww2"></em></div>
- <small class="wl" style="top:53px">Outside mic</small><small class="wl" style="top:91px">Anti-noise</small><small class="wl" style="top:129px">You hear</small>
- <svg viewBox="0 0 472 164"><polyline id="wn" fill="none" stroke="#c8d7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wa" fill="none" stroke="#2b55ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wy" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <small class="wl" style="top:53px">Outside mic</small><small class="wl" style="top:91px">Opposite</small><small class="wl" style="top:129px">You hear</small>
+ <svg viewBox="0 0 472 164"><polyline id="wn" fill="none" stroke="#c8d7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wa" fill="none" stroke="#2b55ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wy" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 <div id="send" class="a" data-hook>Send this to <em>someone buying one</em></div>
 <div id="cap2" class="a" data-subs data-band></div>
@@ -187,12 +189,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
   }
   var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
-  function end(at, d) {
+  function end(at, d, o) {   // o.over: the scene stays under the card, dimmed (series lesson 23 Dec: never end on NEXT over black)
+    o = o || {};
     var dur = +(window.DUR || window.DURATION || 0);
     if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
-    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
+    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: o.over ? 'linear-gradient(180deg,rgba(16,17,19,.62) 0%,rgba(16,17,19,.62) 34%,rgba(16,17,19,.93) 39%,rgba(16,17,19,.93) 58%,rgba(16,17,19,.7) 64%,rgba(16,17,19,.7) 100%)' : C.ground, opacity: 0, visibility: 'hidden' });
     var b = div(e, null, null); b.textContent = CFG.name || 'NEXT';
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
     var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
@@ -200,7 +203,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     // the three verdicts in a row under the next question (fills the lower third, lands one by one, keeps the hold alive)
-    END.row = ['pay', 'skip', 'depends'].map(function (st, i) {
+    END.row = (o.row === false ? [] : ['pay', 'skip', 'depends']).map(function (st, i) {   // o.row false: no legend (one-stamp rule, series review 23 Dec)
       var f = fill(st), d = div(e, null, null);
       css(d, { position: 'absolute', left: (270 + (i - 1) * 124 - 52) + 'px', top: '600px', width: '104px', height: '104px', borderRadius: '50%', background: f.bg,
         boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', opacity: 0 });
@@ -209,7 +212,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
         letterSpacing: st === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
       return d;
     });
-    END.bar = bar; END.el = e; END.b = b; return e;
+    END.bar = bar; END.el = e; END.b = b; END.sm = sm; return e;
   }
   function draw(t) {
     REG.forEach(function (r) {
@@ -223,6 +226,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
+      if (!END.row.length) { var sq = out3((h - .55) / .4); END.sm.style.opacity = sq.toFixed(3); END.sm.style.transform = 'translateY(' + ((1 - sq) * 22).toFixed(1) + 'px)'; }   // no legend row: the next line lands as its own beat
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
       END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
@@ -232,7 +236,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      END.row.forEach(function (_, i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
@@ -3686,7 +3690,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So if you fly often, they're worth buying. Skip them if it's voices that bug you. Send this to someone buying one.";
-  var DUR = 34.2, AT = [0.2, 4.8, 11.0, 15.3, 19.3, 24.4, 27.2, 30.3], LINES = [12, 16, 11, 11, 13, 8, 8, 6];
+  var DUR = 33.8, AT = [0.2, 4.8, 11.0, 15.3, 19.3, 24.4, 27.2, 30.3], LINES = [12, 16, 11, 11, 13, 8, 8, 6];
   var V, PH, A = {}, BK = [], NZ = [], NS = 'http://www.w3.org/2000/svg';
   // the earbud, our own drawing (190 x 250 box): grey silicone tip, glossy white head, short stem leaning right, dark mesh, IR sensor window
   function budSVG(p){ return '<svg viewBox="0 0 190 250"><defs>' +
@@ -3716,7 +3720,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
-    PP.pin($('src'), $('card'), { corner: 'bl', inset: 44 });
+    PP.pin($('src'), $('srcbox'), { corner: 'tr', inset: 0 });   // the source line sits up by the episode tag, readable for the whole explanation (series review 23 Dec)
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 8) S.push(S[S.length - 1] + 2);
     var L = S.slice(0, 8); A.L = L;
@@ -3726,7 +3730,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.cry = at('cry', 1, L[3] + .4); A.sudden = at('sudden', 1, L[3] + .9); A.through = at('through', 1, L[3] + 3.6); A.high = at('high', 1, L[3] + 1.8); A.recent = A.through;
     A.p3 = L[4]; A.twice = at('twice', 1, L[4] + 2.2); A.pro1 = at('pro', 2, L[4] + 3.4); A.dollars = at('pro', 1, L[4] + 1.0);   // the $249 tag pulses when Pro 3 is named (the price is on the tag, not voiced)
     A.so2 = at('so', 3, L[5]); A.need = L[5] + .2; A.fly = at('fly', 1, L[5] + .5); A.skip = at('skip', 1, L[6]); A.bug = at('bug', 1, L[6] + 1.6); A.voices = at('voices', 1, L[6] + .9);
-    A.quiet2 = A.fly; A.upgrade = A.need; A.keep = A.skip; A.send = L[7]; A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
+    A.quiet2 = A.fly; A.upgrade = A.need; A.keep = A.skip; A.send = L[7]; A.sendN = at('send', 1, L[7]); A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
     A.heart = A.run = A.watch = A.repeat = A.pair = A.iphone = 999; A.trans = A.pro1 - .9;
     A.nzIn = -1; A.wv = A.mic + .3; A.card = A.p3 - .1; A.ver = A.need - .3; A.capStart = .2; A.capEnd = A.ver - .1;
     // IN-PLACE FIX (K13, Ref 49): the card's rows restyle on their words; the verdict rows land on theirs
@@ -3737,16 +3741,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     POS.reset();
     POS.mark($('wi1'), $('ww1'), 'pay', A.cancels + .25); POS.mark($('wi2'), $('ww2'), 'skip', A.through + .1);
     POS.mark($('i1'), $('w1'), 'pay', A.cancels + .25); POS.mark($('i2'), $('w2'), 'skip', A.through + .1); POS.mark($('i3'), $('w3'), 'pay', A.twice + .1);
-    POS.mark($('vi1'), null, 'pay', A.ver + .3); POS.mark($('vi2'), null, 'skip', A.ver + .5);
-    A.big = A.ver + .75; POS.stamp('depends', { at: A.big, x: 380, y: 82, size: 140, parent: $('card'), id: 'bigst', z: 3 });
-    POS.end(A.endc);
+    [['ww1', 'MOSTLY GONE'], ['w1', 'MOSTLY GONE'], ['ww2', 'STILL THERE'], ['w2', 'STILL THERE'], ['w3', 'QUIETER']].forEach(function(x){ $(x[0]).textContent = x[1]; });   // plain words in the story; BUY / SKIP / DEPENDS only at the verdict (series rule 23 Dec)
+    POS.mark($('vi1'), null, 'pay', A.need + .1); POS.mark($('vi2'), null, 'skip', A.skip + .1);
+    A.big = A.skip + .9; POS.stamp('depends', { at: A.big, x: 444, y: 392, size: 132, id: 'bigst', z: 15 });   // the verdict lands on the earbuds themselves
+    POS.end(A.endc, .35, { over: true, row: false });   // one verdict stamp only (series rule): no BUY/SKIP/DEPENDS legend on the end card
     POS.cues().forEach(function(c){ KM.cue(c); });
+    KM.cue({ t: A.endc + .9, k: 'hit', g: .24, p: 2 }); KM.cue({ t: A.endc + 1.5, k: 'tick', g: .14, p: 5 });   // the end card's hold keeps a soft beat (no legend row now)
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
     KM.cue({ t: .02, k: 'hit', g: .22, p: -2 }); KM.cue({ t: A.baby + .05, k: 'tick', g: .1, p: 6 });
     [0, 1, 2].forEach(function(i){ KM.cue({ t: A.roar + .1 + i * .38, k: 'tick', g: .06, p: -6 - i }); });
     KM.cue({ t: A.mic, k: 'tick', g: .1, p: 3 }); KM.cue({ t: A.wv + .05, k: 'swish', d: .25, g: .1, p: 2 }); KM.cue({ t: A.anti + .1, k: 'swish', d: .3, g: .1, p: -2 });
     KM.cue({ t: A.cancels + .05, k: 'resolve', g: .14, x: 380, r: .25, notes: [62, 69] });
-    KM.cue({ t: A.cry, k: 'tick', g: .12, p: 9 }); KM.cue({ t: A.sudden, k: 'tick', g: .1, p: 10 });
+    [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: A.cry + i * .45, k: 'tick', g: .09, p: 9 + (i % 2) * 2 }); }); KM.cue({ t: A.fly + .1, k: 'swish', d: .5, g: .09, p: -4 }); KM.cue({ t: A.voices + .05, k: 'tick', g: .09, p: 10 }); KM.cue({ t: A.twice + .05, k: 'pop', g: .12 }); KM.cue({ t: A.sendN, k: 'tick', g: .09, p: 4 });
     KM.cue({ t: A.card + .05, k: 'swish', d: .25, g: .1, p: 2 }); KM.cue({ t: A.dollars + .15, k: 'tick', g: .1, p: 4 }); KM.cue({ t: A.twice + .1, k: 'tick', g: .14, p: 5 });
     KM.cue({ t: A.ver, k: 'swish', d: .3, g: .14, p: 2 });
     KM.cue({ t: Math.min(DUR - 2.2, A.skip + 1.1), k: 'resolve', g: .3, x: 270, r: .3, notes: [60, 67, 72, 79] });
@@ -3776,9 +3782,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var nodk = sn(t, A.upgrade - .05, A.upgrade + .4), br = P(t, A.keep + .6, DUR) > 0 ? .012 * Math.sin((t - A.keep) * 3.2) : 0;
     var says = sn(t, A.says - .05, A.says + .45), nzp = sn(t, A.noise - .05, A.noise + .4), toOld = sn(t, A.pro1 - .1, A.pro1 + .7), rec = sn(t, A.recent - .05, A.recent + .4), so = sn(t, A.so2 - .05, A.so2 + .45), lean2 = sn(t, A.need - .2, A.need + .5);
     var btx = 6 * cjolt * Math.sin(t * 8) + 14 * away - 34 * cmp - 18 * toOld - 10 * lean2 - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
-        bty = -14 * pres - 10 * cjolt + 6 * cringe - 8 * away + 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
-        brt = sway * (1 - .5 * turn) + 7 * pres - 10 * cringe + 9 * away - 9 * cmp - 8 * toOld + 4 * says + 5 * rec - 5 * so - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
-        bsc = 1.26 * (1 + .06 * pres + .05 * pul + .045 * qp + .04 * nzp + .03 * step + br) * (1 - .14 * turn);
+        bty = 10 * sn(t, A.sendN - .05, A.sendN + .5) - 12 * sn(t, A.endc + 1.0, A.endc + 1.8) + 6 * sn(t, A.voices, A.voices + .5) - 14 * pres - 10 * cjolt + 6 * cringe - 8 * away + 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
+        brt = sway * (1 - .5 * turn) - 5 * sn(t, A.sendN - .05, A.sendN + .5) + 7 * pres - 10 * cringe + 9 * away - 9 * cmp - 8 * toOld + 4 * says + 5 * rec - 5 * so - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
+        bsc = 1.26 * (1 + .04 * sn(t, A.fly - .05, A.fly + .45) + .06 * pres + .05 * pul + .045 * qp + .04 * nzp + .03 * step + br) * (1 - .14 * turn);
     var bsx = bsc * (1 - .16 * turn);   // the turn: the bud shows its inner face (narrower), its sensor window appears
     $('bud').style.transform = 'translate(' + btx.toFixed(2) + 'px,' + bty.toFixed(2) + 'px) rotate(' + brt.toFixed(3) + 'deg) scale(' + bsx.toFixed(4) + ',' + bsc.toFixed(4) + ')';
     $('rnew').style.transform = 'translate(' + btx.toFixed(2) + 'px,' + (-bty).toFixed(2) + 'px) rotate(' + (-brt).toFixed(3) + 'deg) scale(' + bsx.toFixed(4) + ',' + (-bsc).toFixed(4) + ')';
@@ -3786,6 +3792,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the price tag swings on its thread and flips to the light on "dollars"
     var sw = 9 * Math.sin(t * 2.2 + .6) * (1 - .6 * settle) + 14 * pul;
     $('thr').style.transform = 'rotate(' + (-sw * .5).toFixed(2) + 'deg)'; $('tag').style.transform = 'translateX(' + (-sw * .35).toFixed(2) + 'px) rotate(' + (sw * .6).toFixed(2) + 'deg) scale(' + (1 + .12 * pul).toFixed(3) + ')';
+    var tg = E.out3(P(t, 2.6, 3.1)); ['tag', 'otag'].forEach(function(id){ $(id).style.opacity = tg.toFixed(3); $(id).style.visibility = tg > .01 ? 'visible' : 'hidden'; });   // <= 3 things in 0-3 s: the tags arrive after the hook
     // ---- the old bud (Pro 2): answers every feature ----
     var osw = 6 * Math.sin(t * 1.4 + 2.2) * (1 - .3 * settle), oshake = (nz * 3 + .9 * Math.max(0, settle - E.inOut3(P(t, A.p3 - .5, A.p3))) + 2 * cryN) * Math.sin(t * 7.5 + 1);
     var otilt = E.inOut3(P(t, A.watch, A.watch + .4)) * (1 - E.inOut3(P(t, A.trans - .3, A.trans + .1)));
@@ -3797,7 +3804,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('othr').style.transform = 'rotate(' + (-osw * .5).toFixed(2) + 'deg)'; $('otag').style.transform = 'rotate(' + (osw * .5).toFixed(2) + 'deg)';
     var mixc = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = [16, 8, 0].map(function(sh){ return Math.round(((x >> sh) & 255) * (1 - k) + ((y >> sh) & 255) * k); }); return 'rgb(' + c.join(',') + ')'; };
     $('otag').style.background = mixc('#2a2b30', SET.rim, lit); $('otag').style.color = mixc('#c9cad0', '#101113', lit);   // eased, never a one-frame flip
-    var rf = 1 - E.inOut3(P(t, A.wv - .3, A.wv + .4)); $('rnew').style.opacity = (.5 + .42 * rf).toFixed(3); $('rold').style.opacity = (.42 + .42 * rf).toFixed(3);
+    var rf = 1 - E.inOut3(P(t, A.wv - .3, A.wv + .4)); $('rnew').style.opacity = (.3 + .3 * rf).toFixed(3); $('rold').style.opacity = (.25 + .28 * rf).toFixed(3);
     // ---- the world: a slow push ----
     var vz = 1 + .03 * E.inOut3(P(t, 0, DUR)); $('world').style.transform = 'scale(' + vz.toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 16 - 300).toFixed(1) + 'px,' + (-t * 6).toFixed(1) + 'px)';
@@ -3805,19 +3812,24 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var nc = head(btx, bty, brt, bsc, 244, 234, 100, 98), oc = head(otx, oty, ort, osc, 22, 256, 100, 98);
     var oldNz = E.inOut3(P(t, A.nzIn, A.nzIn + .5)) * (1 - E.inOut3(P(t, A.p3 - .4, A.p3 + .2)));
     NZ.forEach(function(pl, i){ var isNew = i < 3, k = i % 3, roll = E.out3(P(t, A.nzIn + k * .2, A.nzIn + .5 + k * .2));
-      var cr = isNew ? cryN * E.out3(P(t, A.cry - .1 + k * .12, A.cry + .3 + k * .12)) : 0, o = isNew ? Math.max(nz * roll, cr) : oldNz * roll * (k < 2 ? (settle > 0 ? 1 - .5 * settle : 1) : 1 - settle);
-      var amp = isNew ? (cr > nz * roll ? 4.5 + 3 * cjolt : 7) : 7 - 3.5 * settle, r = ((isNew ? 70 : 62) + k * 14) * (cr > nz * roll ? .78 + .06 * k : .8 + .2 * roll);
-      pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, cr > nz * roll ? t * 1.6 : t, i * 1.7); });
+      var cr = isNew ? cryN * E.out3(P(t, A.cry - .1 + k * .12, A.cry + .3 + k * .12)) : 0, fr = isNew ? sn(t, A.fly - .1, A.fly + 1.1) * (1 - .3 * k) : 0, vr = isNew ? sn(t, A.voices - .1, A.voices + 1.1) * (1 - .3 * k) : 0, o = isNew ? Math.max(nz * roll, cr, fr, vr) : oldNz * roll * (k < 2 ? (settle > 0 ? 1 - .5 * settle : 1) : 1 - settle);
+      var amp = isNew ? (vr > .05 ? 4.5 : fr > .05 ? 7 * (1 - E.inOut3(P(t, A.fly + .1, A.fly + .8))) + .4 : cr > nz * roll ? 4.5 + 3 * cjolt : 7) : 7 - 3.5 * settle, r = ((isNew ? 70 : 62) + k * 14) * (cr > nz * roll ? .78 + .06 * k : .8 + .2 * roll);
+      pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, (cr > nz * roll || vr > .05) ? t * 1.6 : t, i * 1.7); });
     var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? (1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3) * (1 - .55 * cryN) : 0, RC = 76 * bsc;
+    // the earbud acts on line 2: a ring of the roar pulls IN to its mic on "hears", then a cobalt ring of the opposite sound pushes OUT on "opposite"
+    [['hear', A.mic + .05, -1], ['anti', A.anti + .05, 1]].forEach(function(q){ var e = $(q[0]), p = P(t, q[1], q[1] + .75), on = p > 0 && p < 1;
+      e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; var r = q[2] > 0 ? RC * (.8 + .9 * E.out3(p)) : RC * (1.7 - .9 * E.inOut3(p));
+      e.setAttribute('cx', nc.x.toFixed(1)); e.setAttribute('cy', nc.y.toFixed(1)); e.setAttribute('r', r.toFixed(1)); e.style.opacity = (Math.sin(p * Math.PI) * .9).toFixed(3); });
     var C = 2 * Math.PI * RC, calm = $('calm'); calm.setAttribute('cx', nc.x.toFixed(1)); calm.setAttribute('cy', nc.y.toFixed(1)); calm.setAttribute('r', RC.toFixed(1));
     calm.style.strokeDasharray = C.toFixed(1); calm.style.strokeDashoffset = (C * (1 - E.inOut3(cd))).toFixed(1); calm.style.opacity = (calmO * (.85 + .15 * Math.sin(t * 2.4))).toFixed(3);
     calm.style.strokeWidth = (3.2 + 1.6 * sn(t, A.quiet2 - .1, A.quiet2 + .5)).toFixed(2);
     var pa = -Math.PI / 2 + 2 * Math.PI * E.inOut3(cd), pen = $('pen'), pv = cd > 0 && cd < 1;
     pen.setAttribute('cx', (nc.x + RC * Math.cos(pa)).toFixed(1)); pen.setAttribute('cy', (nc.y + RC * Math.sin(pa)).toFixed(1)); pen.style.opacity = pv ? '1' : '0';
     // ---- the 2x chip pops off the bud and drops into row 1 on "twice" ----
-    var tw = P(t, A.twice - .1, A.twice + .8), two = $('two');
-    if (tw > 0 && tw < 1) { var k2 = E.inOut3(tw), x0 = nc.x - 20, y0 = nc.y - 40, x1 = 34 + 18 + 44 + 330, y1 = 568 + 112 + 6; two.style.opacity = (E.inOut3(Math.min(1, tw * 3.5)) * (1 - E.inOut3(Math.max(0, (tw - .75) / .25)))).toFixed(3);
-      two.style.transform = 'translate(' + mix(x0, x1, k2).toFixed(1) + 'px,' + (mix(y0, y1, k2) - 60 * Math.sin(k2 * Math.PI)).toFixed(1) + 'px) scale(' + (1 + .2 * Math.sin(k2 * Math.PI)).toFixed(3) + ')'; two.style.visibility = 'visible'; }
+    var tw = P(t, A.twice - .1, A.twice + 1.5), two = $('two');   // the 2x badge pops on the bud's shoulder on "twice", holds, fades in place
+    if (tw > 0 && tw < 1) { var pop = E.out3(Math.min(1, tw * 4)), fo = 1 - E.inOut3(Math.max(0, (tw - .78) / .22));
+      two.style.opacity = (pop * fo).toFixed(3); two.style.visibility = 'visible';
+      two.style.transform = 'translate(' + (nc.x + 58).toFixed(1) + 'px,' + (nc.y - 96).toFixed(1) + 'px) scale(' + (.7 + .3 * pop + .05 * Math.sin(tw * Math.PI)).toFixed(3) + ')'; }
     else { two.style.opacity = '0'; two.style.visibility = 'hidden'; }
     // ---- heart rate: a pulse line beats out of the sensor; on "watch" it jumps onto the watch face ----
     var pb = turn > .5 ? 1 : 0, sp = head(btx, bty, brt, bsc * (1 - .16 * turn), 244, 234, 76, 130), jump = E.inOut3(P(t, A.watch - .1, A.watch + .35));
@@ -3838,16 +3850,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- fixed title from frame 0 (the series question) ----
     var tpu = Math.max(pul, sn(t, A.baby - .05, A.baby + .45)); $('title').querySelector('span').style.textShadow = tpu > .01 ? '0 0 ' + (12 * tpu).toFixed(1) + 'px ' + SET.hero[0] : 'none';
     // ---- the inside view: what the outside mic hears, the anti-noise, what you hear (roar cancels; the cry gets through) ----
-    var wi = E.out3(P(t, A.wv, A.wv + .45)) * (1 - E.inOut3(P(t, A.card - .2, A.card + .2))), wv = $('wv');
-    wv.style.opacity = wi.toFixed(3); wv.style.visibility = wi > .01 ? 'visible' : 'hidden'; wv.style.transform = 'translateY(' + ((1 - E.out3(P(t, A.wv, A.wv + .45))) * 18 - 12 * E.inOut3(P(t, A.card - .2, A.card + .2))).toFixed(1) + 'px)';
+    var wi = 1 - E.inOut3(P(t, A.card - .3, A.card + .02)), wv = $('wv'), wr = .38 + .62 * E.out3(P(t, A.wv, A.wv + .45));   // on screen from frame 0 (the roar is already on the mic line); the anti-noise and you-hear rows light up when the mic is named
+    [wv.querySelectorAll('.wl')[1], wv.querySelectorAll('.wl')[2], $('wa'), $('wy')].forEach(function(e){ e.style.opacity = wr.toFixed(3); });
+    wv.style.opacity = wi.toFixed(3); wv.style.visibility = wi > .01 ? 'visible' : 'hidden'; wv.style.transform = 'translateY(' + (-12 * E.inOut3(P(t, A.card - .2, A.card + .2))).toFixed(1) + 'px) scale(' + (1 + .02 * sn(t, A.wv, A.wv + .5)).toFixed(4) + ')';
     if (wi > .01) {
-      var cm = E.inOut3(P(t, A.cry - .2, A.cry + .3)), an = E.inOut3(P(t, A.anti - .1, A.anti + .5)), cc = E.inOut3(P(t, A.cancels - .5, A.cancels + .1));
-      var h1 = 1 - cm; $('wh1').style.opacity = h1.toFixed(3); $('wh1').style.visibility = h1 > .01 ? 'visible' : 'hidden'; $('wh2').style.opacity = cm.toFixed(3); $('wh2').style.visibility = cm > .01 ? 'visible' : 'hidden';
+      var cm = E.inOut3(P(t, A.cry - .2, A.cry + .3)), an = E.inOut3(P(t, A.anti - .1, A.anti + .5)), cc = E.inOut3(P(t, A.cancels - .15, A.cancels + .25));
+      var h1 = 1 - E.inOut3(P(t, A.cry - .2, A.cry + .05)), h2 = E.inOut3(P(t, A.cry + .05, A.cry + .3)); $('wh1').style.opacity = h1.toFixed(3); $('wh1').style.visibility = h1 > .01 ? 'visible' : 'hidden'; $('wh2').style.opacity = h2.toFixed(3); $('wh2').style.visibility = h2 > .01 ? 'visible' : 'hidden';
       $('wh1').style.transform = 'translateY(' + (-8 * cm).toFixed(1) + 'px)'; $('wh2').style.transform = 'translateY(' + (8 * (1 - cm)).toFixed(1) + 'px)';
       var spk = function(x){ return .55 * Math.sin(x * .16 - t * 4) + .3 * Math.sin(x * .41 - t * 5 + 1) + .45 * Math.max(0, Math.sin(x * .07 - t * 2)) * Math.sin(x * .55 - t * 6); };
       var roar = function(x){ return Math.sin(x * .045 - t * 2.4); };
       var pn = [], pa = [], py = [], cut = .55 + .45 * cc;   // how much of the roar the anti-noise matches
-      for (var wx = 140; wx <= 450; wx += 3) {
+      for (var wx = 152; wx <= 450; wx += 3) {
         var nzv = (1 - cm) * roar(wx) + cm * spk(wx), slow = (1 - cm) * roar(wx) + cm * .55 * Math.sin(wx * .16 - t * 4 - .9);   // the anti-noise follows the steady part only, a beat late
         var av = -slow * an * (cm > 0 ? 1 : cut), yv = nzv + av;
         pn.push(wx + ',' + (64 + 13 * nzv).toFixed(1)); pa.push(wx + ',' + (102 + 13 * av).toFixed(1)); py.push(wx + ',' + (140 + 13 * yv).toFixed(1)); }
@@ -3855,15 +3868,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       $('wa').style.opacity = an.toFixed(3); var hl = cc * (1 - cm); $('wy').style.stroke = hl > .5 ? '#9be15a' : '#efece2';
     }
     // ---- the card: one row per beat, then the verdict in place ----
-    var ci = E.out3(P(t, A.card, A.card + .45)); $('card').style.opacity = ci.toFixed(3); $('card').style.visibility = ci > .01 ? 'visible' : 'hidden'; $('card').style.transform = 'translateY(' + ((1 - ci) * 18).toFixed(1) + 'px)';
-    var vf = E.inOut3(P(t, A.ver, A.ver + .4));
+    var ci = E.out3(P(t, A.card + .05, A.card + .45)); $('card').style.opacity = ci.toFixed(3); $('card').style.visibility = ci > .01 ? 'visible' : 'hidden'; $('card').style.transform = 'translateY(' + ((1 - ci) * 18).toFixed(1) + 'px)';
+    var vf = E.inOut3(P(t, A.ver - .4, A.ver + .02));   // the list leaves before the verdict rows come in: never two rows in one place
     [['r1', A.card + .1], ['r2', A.card + .25], ['r3', A.twice - .15]].forEach(function(r, i){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), o = k * (1 - vf);
       e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden'; e.style.transform = 'translate(' + (12 * (1 - k)).toFixed(1) + 'px,' + (-14 * vf).toFixed(1) + 'px)'; });
     
-    [['v1', A.ver + .15, A.upgrade], ['v2', A.ver + .35, A.keep + .2]].forEach(function(r){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), ck = sn(t, r[2] - .05, r[2] + .4);
+    [['v1', A.ver + .1, A.upgrade], ['v2', A.skip - .15, A.keep + .2]].forEach(function(r){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), ck = sn(t, r[2] - .05, r[2] + .4);
       e.style.opacity = k.toFixed(3); e.style.visibility = k > .01 ? 'visible' : 'hidden'; e.style.transform = 'translateY(' + (14 * (1 - k)).toFixed(1) + 'px)';
       });
-    var sr = E.out3(P(t, A.ver + .5, A.ver + .9)); $('src').style.opacity = sr.toFixed(3); $('src').style.visibility = sr > .01 ? 'visible' : 'hidden';
+    var sr = E.out3(P(t, 2.6, 3.1)) * (1 - E.inOut3(P(t, A.endc - .05, A.endc + .35))); $('src').style.opacity = sr.toFixed(3); $('src').style.visibility = sr > .01 ? 'visible' : 'hidden';
         var sd = E.out3(P(t, A.send - .1, A.send + .3)); $('send').style.opacity = sd.toFixed(3); $('send').style.transform = 'translateY(' + ((1 - sd) * 12).toFixed(1) + 'px)'; $('send').style.visibility = sd > .01 ? 'visible' : 'hidden';
     // ---- light: cobalt behind the new bud, lime once it goes quiet, pale cobalt on the old bud when it lights ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
@@ -3871,11 +3884,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     glow(nc.x / 2, nc.y / 2, 120, SET.lift, .26 * (.85 + .15 * Math.sin(t * 2))); if (settle > 0) glow(nc.x / 2, nc.y / 2, 90, SET.accent, .07 * settle * calmO); if (lit > 0) glow(oc.x / 2, oc.y / 2, 80, SET.rim, .08 * lit);
     // ---- live captions (from the title to the verdict; the card takes their place) ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(roar|cancels|twice)/i.test(w) ? 'var(--fix)' : /^(cry|baby|sudden|through)/i.test(w) ? 'var(--acc)' : null; });
-    var endUp = t >= A.endc + .1; ['card', 'wv', 'send'].forEach(function(id){ if (endUp) $(id).style.visibility = 'hidden'; }); $('cap2').style.visibility = endUp ? 'hidden' : '';
+    var endUp = t >= A.endc + .1, eo = 1 - E.inOut3(P(t, A.endc - .05, A.endc + .35)); ['wv', 'tag', 'otag'].forEach(function(id){ if (t >= A.endc - .05) { var e = $(id), o0 = parseFloat(e.style.opacity); e.style.opacity = ((isNaN(o0) ? 1 : o0) * eo).toFixed(3); if (eo < .01) e.style.visibility = 'hidden'; } });   // the send line and the dimmed earbuds stay under the end card $('cap2').style.visibility = endUp ? 'hidden' : '';
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
-  POS.install({ n: 2, next: 'night mode, real or invented?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
+  POS.install({ n: 1, next: 'is night mode one photo?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
   window.__A = A; window.HOLDS = [[DUR - 2.4, DUR]];
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;

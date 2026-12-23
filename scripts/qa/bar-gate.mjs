@@ -22,9 +22,16 @@ export const BAR = JSON.parse(readFileSync(join(root, 'design/bar-reels.json'), 
 export const BAR_FROM = BAR.from;
 const KEYS = ['picture', 'hierarchy', 'finish', 'start', 'end'], ACTS_FROM = '2026-12-23';
 export const barLine = (text) => (String(text || '').match(/^\s*[-*]?\s*BAR: (HOLDS|BELOW)\b.*$/gm) || []).pop() || '';
+export const LEARNING = ['tech', 'c3', 'story'];
+export const learningPass = (text) => { const l = (String(text || '').match(/^\s*[-*]?\s*LEARNING PASS:\s*(YES|NO)\b.*$/gim) || []).pop() || '';
+  return /LEARNING PASS:\s*YES\b/i.test(l) && /reviewer:\s*[^;,)]{3,}/i.test(l) && /not the builder/i.test(l); };
 // problems for one reel; e = its captions.json entry (channel, postOn), text = its review file
 export const barProblems = (name, e, text, rt = root) => {
   if (!e || !e.postOn || e.postOn < BAR_FROM || (BAR.exempt || []).includes(name) || !['web', 'tech', 'c3'].includes(e.channel)) return [];
+  // LEARNING PASS (coordinator 23 Dec 2026, told to the client before his "start today" reply, cmsg ...9CTRRwuuNNiZnUjU7H9QJkT / ...9BkA2VxT5wQ8n1yvQfyFbS8):
+  // on the learning-ground channels ONLY (tech, c3, story) a reel may render and post just under the usual score when a reviewer who did not build it
+  // wrote the last "LEARNING PASS: YES (reviewer: ..., not the builder; ...)" line (same rule as scripts/auto-post-gate.mjs). Web never: the bar gate stays.
+  if (LEARNING.includes(e.channel) && learningPass(text)) return [];
   const p = `review/${e.channel}/${name}.md`, l = barLine(text).trim();
   if (!l) return [`${p}: no BAR line: a reviewer who did not build it compares it side by side with the ${e.channel} bar (${(BAR[e.channel] || []).map((b) => b.id).join(' + ')}) and writes "BAR: HOLDS vs ... (reviewer: ..., date): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/${e.channel}/${name}.bar.jpg" (design/bar-gate.md)`];
   if (/^\s*[-*]?\s*BAR: BELOW/.test(l)) return [`${p}: ${l.slice(0, 160)}: below the bar, back to the builder`];

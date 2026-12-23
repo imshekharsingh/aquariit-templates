@@ -7822,17 +7822,17 @@
  },
  "showreel-tech-airpods-pro3": {
   "channel": "tech",
-  "postOn": "2026-12-25",
+  "postOn": "2026-12-23",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
   "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
   "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
-  "concept": "our own drawing of the AirPods Pro 3 bud with a $249 tag beside the old Pro 2 bud, noise rings on both; the bud turns to show its outside mic; an inside-view card draws the noise, the anti-noise and what you hear (roar cancels flat: BUY; the cry's spikes get through: SKIP); the list adds Pro 3 vs Pro 2 (up to 2x: BUY); verdict with one big DEPENDS stamp; NEXT end card.",
+  "concept": "our own drawing of the AirPods Pro 3 bud (Pro 3 · $249 tag) beside the old Pro 2 bud, noise rings on both; a sound card shows the roar on the outside mic from frame 0; the bud turns to its mic, the opposite sound cancels the roar to a flat line (MOSTLY GONE) while a baby's cry spikes through (STILL THERE); Pro 3 vs Pro 2 (up to 2x, Apple's test); a two-row verdict and one DEPENDS stamp on the earbuds; NEXT over the dimmed scene.",
   "cover": {
    "t": 0.4,
    "lines": [
-    "Plane roar: gone.",
+    "Plane roar: mostly gone.",
     "Crying baby: not."
    ],
    "accent": 1
@@ -8256,6 +8256,53 @@
    "hookType": "question",
    "look": "light",
    "hero": "a three-pane plane window whose middle pane has a pinhole",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
+ },
+ "showreel-c3-why-manhole": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? (a square lid stands on its edge across its hole, turns onto the hole's diagonal and drops down the shaft; corner to corner the hole is wider than the lid; a circle is the same width every way; the round lid leans across the hole and can't fall; it drops back in any way round).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests a two-object contrast (square fails, circle holds) on one set. Board passed round 4 (16/20). Building.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole. 🕳️\n\nCorner to corner, a square hole is wider than the lid's side, so a square lid turned on its edge slips straight through. A circle is the same width whichever way you turn it, so a round lid can never fall in, and it goes back on any way round.\n\nSources: New York City's Department of Environmental Protection (via Untapped New York) and Live Science.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are manhole covers round",
+   "manhole cover",
+   "round manhole cover",
+   "why manhole covers are round",
+   "square manhole cover",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#engineering",
+   "#didyouknow",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "Untapped New York: Why are manhole covers round? An official answer (NYC Department of Environmental Protection)",
+    "url": "https://untappedcities.com/2021/02/22/why-are-manhole-covers-round-an-official-answer/"
+   },
+   {
+    "title": "Live Science: Why are manhole covers round?",
+    "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+   }
+  ],
+  "style": {
+   "lengthS": 29.6,
+   "wordsPerS": 2.8,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a square and a round iron manhole lid over their holes",
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
