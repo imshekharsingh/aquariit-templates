@@ -4954,3 +4954,8 @@ studio-live-shots.mjs: screens list the day view (.needs, .lane), a review-sheet
 - scripts/yt-publish.mjs + yt-publish.yml: any channel (from captions.json), key input (trial:YYYY-MM-DD), dry=1. Post = his valid approval in /api/review/<key> or a catch-up "ok" in design/shorts.json; never twice (app /api/shorts mark + same title in the last 50 uploads); marks /api/shorts after upload.
 - design/shorts.json: titles + descriptions for the 3 catch-ups (88-pinchzoom, 92-textjump = trial:2026-12-23, plane window). auto-post.json youtube.channels.<ch>.on all false until each channel's test upload shows no private lock.
 - Risk: Google's videos.insert page says unaudited API projects' uploads are locked private; the test decides; if locked, file the free audit and upload by hand from the app meanwhile.
+## 23 Dec 2026 ~21:10 IST · claude/web-upload-on · web studio switch on
+- Coordinator: turn web on once its test passes. Token check + dry run passed. Web main reels he approves now upload at his time; trials stay by hand.
+
+## 23 Dec 2026 ~21:20 IST · Day view fixes after the live look
+Shorts cell for a posted reel says "To upload" (was a raw state word); the live probe waits for the Instagram numbers and accepts Posted from an Instagram match.

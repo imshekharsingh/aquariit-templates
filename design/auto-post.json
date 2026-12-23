@@ -3,11 +3,11 @@
   "release": "approval",
   "channels": {
     "web": {
-      "on": false,
+      "on": true,
       "slot": 1,
       "account": "webin20sec",
       "secret": "INSTAGRAM_TOKEN",
-      "why": "off until the approval check is live and tested (coordinator 23 Dec); Prashant posts web by hand until then"
+      "why": "on 23 Dec 21:10 IST (coordinator): approval path live; web token check 51370147288 CHECK OK, dry run 51370152175 (91-iconwords-nov) DRY RUN OK. Web trials stay by hand."
     },
     "tech": {
       "on": false,
