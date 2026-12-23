@@ -153,6 +153,14 @@
    "ground": "#111214",
    "date": "2026-12-26",
    "house": "web-nov-classic"
+  },
+  {
+   "scene": "sheet-01-trim.html",
+   "set": "web-nov-classic with a mint accent (Fix the Sheet experimental channel: #111214 ground, mint #7cf0b6, fault red #ff5a4a)",
+   "hero": "#7cf0b6",
+   "ground": "#111214",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [
