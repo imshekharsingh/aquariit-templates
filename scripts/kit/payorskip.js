@@ -89,7 +89,7 @@
         letterSpacing: st === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
       return d;
     });
-    END.bar = bar; END.el = e; END.b = b; return e;
+    END.bar = bar; END.el = e; END.b = b; END.sm = sm; return e;
   }
   function draw(t) {
     REG.forEach(function (r) {
@@ -103,6 +103,7 @@
     if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
+      if (!END.row.length) { var sq = out3((h - .55) / .4); END.sm.style.opacity = sq.toFixed(3); END.sm.style.transform = 'translateY(' + ((1 - sq) * 22).toFixed(1) + 'px)'; }   // no legend row: the next line lands as its own beat
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
       END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';

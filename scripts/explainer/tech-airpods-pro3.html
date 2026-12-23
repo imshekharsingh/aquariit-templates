@@ -212,7 +212,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
         letterSpacing: st === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
       return d;
     });
-    END.bar = bar; END.el = e; END.b = b; return e;
+    END.bar = bar; END.el = e; END.b = b; END.sm = sm; return e;
   }
   function draw(t) {
     REG.forEach(function (r) {
@@ -226,6 +226,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
+      if (!END.row.length) { var sq = out3((h - .55) / .4); END.sm.style.opacity = sq.toFixed(3); END.sm.style.transform = 'translateY(' + ((1 - sq) * 22).toFixed(1) + 'px)'; }   // no legend row: the next line lands as its own beat
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
       END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
@@ -3745,6 +3746,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.big = A.skip + .9; POS.stamp('depends', { at: A.big, x: 444, y: 392, size: 132, id: 'bigst', z: 15 });   // the verdict lands on the earbuds themselves
     POS.end(A.endc, .35, { over: true, row: false });   // one verdict stamp only (series rule): no BUY/SKIP/DEPENDS legend on the end card
     POS.cues().forEach(function(c){ KM.cue(c); });
+    KM.cue({ t: A.endc + .9, k: 'hit', g: .24, p: 2 }); KM.cue({ t: A.endc + 1.5, k: 'tick', g: .14, p: 5 });   // the end card's hold keeps a soft beat (no legend row now)
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
     KM.cue({ t: .02, k: 'hit', g: .22, p: -2 }); KM.cue({ t: A.baby + .05, k: 'tick', g: .1, p: 6 });
     [0, 1, 2].forEach(function(i){ KM.cue({ t: A.roar + .1 + i * .38, k: 'tick', g: .06, p: -6 - i }); });
@@ -3780,7 +3782,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var nodk = sn(t, A.upgrade - .05, A.upgrade + .4), br = P(t, A.keep + .6, DUR) > 0 ? .012 * Math.sin((t - A.keep) * 3.2) : 0;
     var says = sn(t, A.says - .05, A.says + .45), nzp = sn(t, A.noise - .05, A.noise + .4), toOld = sn(t, A.pro1 - .1, A.pro1 + .7), rec = sn(t, A.recent - .05, A.recent + .4), so = sn(t, A.so2 - .05, A.so2 + .45), lean2 = sn(t, A.need - .2, A.need + .5);
     var btx = 6 * cjolt * Math.sin(t * 8) + 14 * away - 34 * cmp - 18 * toOld - 10 * lean2 - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
-        bty = 10 * sn(t, A.sendN - .05, A.sendN + .5) + 6 * sn(t, A.voices, A.voices + .5) - 14 * pres - 10 * cjolt + 6 * cringe - 8 * away + 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
+        bty = 10 * sn(t, A.sendN - .05, A.sendN + .5) - 12 * sn(t, A.endc + 1.0, A.endc + 1.8) + 6 * sn(t, A.voices, A.voices + .5) - 14 * pres - 10 * cjolt + 6 * cringe - 8 * away + 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
         brt = sway * (1 - .5 * turn) - 5 * sn(t, A.sendN - .05, A.sendN + .5) + 7 * pres - 10 * cringe + 9 * away - 9 * cmp - 8 * toOld + 4 * says + 5 * rec - 5 * so - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
         bsc = 1.26 * (1 + .04 * sn(t, A.fly - .05, A.fly + .45) + .06 * pres + .05 * pul + .045 * qp + .04 * nzp + .03 * step + br) * (1 - .14 * turn);
     var bsx = bsc * (1 - .16 * turn);   // the turn: the bud shows its inner face (narrower), its sensor window appears

@@ -55,7 +55,7 @@ Reviewer: independent critic session (stage 7), built no part of this reel. Judg
 CLIENT NOTES: 0 of 0 hold (draft #1)
 DRAFT REVIEW (critic, 23 Dec 2026): GRADE: STORY 7, LOOK 4, MOTION 4, SOUND 7, CLARITY 8 = 30/50 (sheet 18 Dec; weakest: MOTION, 19.4-32.2 s, the hero only sways inside a fixed lime ring for the last 4 lines and the motion floor fails (1.67 picture actions/s, gap 8.7 s), fix 1); PREMIUM animation 5/10, cleanliness 5/10, premium 5/10; REF PATTERNS: 4 of 5 on screen; LOCKED: 4 of 5 hold
 MOTION FLOOR: still share 0.04 ok, median move 0.47 s ok, picture actions 1.67/s FAIL (floor 2.5) -> MOTION capped at 6, no 40+.
-UI CLEAN: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:29Z)
+UI CLEAN: PASS (showreel-tech-airpods-pro3; 2026-12-23T11:07Z)
 
 STORY (7): S1 Y (buyer's question opened on the viewer's plane / baby moment); S2 Y (0.0 s finished: buds shaking in rings); S3 N (fixed title is 11 words, no "you"; live captions only start at 1.0 s and repeat the title); S4 Y (the title names it at 0.5 s); S5 Y (moment, mechanism, roar cancels, cry gets through, verdict, send); S6 Y (1.0-1.1 s breaths before each turn, 9.84-10.92, 14.14-15.24); S7 N (the "You hear" line is already flat lime at 13.0 s, "cancels" is heard at 13.50 s); S8 Y (30.3 s "Send this to someone buying one" names who); S9 Y (see Facts); S10 N (2.69 w/s; last word ends 31.90 s, reel 34.2 s = 2.3 s, rule 1.2-1.5 s).
 LOOK (4): L1 Y (at 360 px the hero bud reads first from 5 s on); L2 Y (tech-graphite-cobalt); L3 N (the title's "a crying baby?" is lime the whole reel while lime means "cancelled" on the line and the ring: two meanings for the hottest colour, and at 25-32 s lime title + lime ring + cobalt stamp compete); L4 N (flat grey clay buds, one dark shadow bar between them, no contact shadow per bud); L5 N (0-4.8 s the floor reflection is a full-size dark copy of both buds over 58-78 % y and reads as a second pair; the mic at 4.8-13 s is a black dot that reads as a hole); L6 Y; L7 N (centre ghosts at full speed: 15.3-15.6 "Plane roar" + "BUY" under "Baby crying"; 19.0-19.25 the card dissolve shows a grey bud-shaped blob behind SKIP; 32.2-32.5 NEXT card double-exposed over the buds); L8 Y; L9 N ($249 pill sits on the card's top edge 14.2-32 s and is half hidden behind the card at 27.3 s); L10 N (beside skydive-mac / Ref 49: our product drawing and the dark reflection read as a mock-up, not a product shot).
@@ -141,22 +141,27 @@ LOCKED: 4 of 5 hold (1 house look + own buds Y; 2 frame 0 tag + title + shaking 
 HAND-OFF (critic r2, 23 Dec 2026 15:54 IST): draft 6 judged 35/50 (up from 30), CRITIC: NOT READY on the grade sheet, LEARNING PASS: YES on the format owner's bar; 5 must-fixes to the builder (Motion designer A/B/C/E, Sound designer D); r1 fix 14 (full-size record of the exact MP4) still open for the Gatekeeper.
 LEARNING PASS: YES (reviewer: independent critic session, not the builder; 23 Dec 2026 15:54 IST; a stranger can retell it, the question holds to its 13-18 s answers, facts are sourced, the voice is clear and nothing looks broken at phone size; must-fix A-E would lift it)
 CRITIC: NOT READY
-PREFLIGHT-ALL: PASS 8825f89f (showreel-tech-airpods-pro3, 158 s)
+
+## SERIES REVIEW (format owner, 23 Dec 15:55 IST)
+Tests: comparison opener (two sounds, one gone)
+Fixes before the render (all applied, LOCAL DRAFT re-run): 1 tag "Pro 3 · $249"; 2 sources line no longer under the verdict rows (moved up by the episode tag); 3 no BUY/SKIP/DEPENDS legend on the end card (one DEPENDS stamp on the earbuds). Optional "Opposite" label on the sound card: done. Coordinator adds: tag Nº 1, end card "Nº 2: is night mode one photo?", no small grey sub-lines (removed; row titles 22 px), caption CTA "Buy or skip? Comment one word." (already). Critic r2 must-fix A (rings in/out on line 2) and B (25 s overlap) done; C/D/E not done (C changes the story beat, D needs a new sound bed, E would cut the 1.9 s end hold).
+LEARNING PASS: YES (reviewer: Rethink the Tech channel thread, not the builder; 23 Dec 2026 15:55 IST; retellable comparison, sourced, clear verdict, nothing broken at phone size after fixes 1-3)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 100 px at 1080 wide, 2.2x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 7.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.05
-- LAB ticks: 0.06 high-band ticks a second against 1.80 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +59 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -9.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.4 dB, mostly the voice)
+- LAB still gap: longest stretch with no new action in the picture 7.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.01
+- LAB ticks: 0.06 high-band ticks a second against 1.96 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +56 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.8 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -14 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 35 %))
-- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset +59 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.06 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.48 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset +56 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.06 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 8825f89f voice e33fb18a58e4 (showreel-tech-airpods-pro3; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T10:36Z, 554 s)
-SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:29Z)
-HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:31Z)
-HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:31Z)
+LOCAL DRAFT: PASS 45510f7c voice e33fb18a58e4 (showreel-tech-airpods-pro3; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T11:14Z, 539 s)
+SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T11:07Z)
+HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T11:08Z)
+HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T11:09Z)
+PREFLIGHT-ALL: PASS 45510f7c (showreel-tech-airpods-pro3, 137 s)
