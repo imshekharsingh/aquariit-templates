@@ -38,7 +38,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 .cr{display:inline-block;width:2px;height:24px;background:#f4f2ee;vertical-align:middle;margin-left:2px}
 #foot{left:0;width:440px;height:72px;background:#1f2030;box-shadow:0 -1px 0 rgba(244,242,238,.08),0 -12px 24px rgba(2,2,10,.35);z-index:3}
 #cta{left:20px;top:12px;width:400px;height:48px}
-#tick{left:358px;top:12px;width:24px;height:24px;opacity:0}
+#tick{left:330px;top:24px;width:24px;height:24px;opacity:0}   /* on the label's centre line, just after the words */
 /* the keyboard: the phone's own part (PP.keyboard), it slides up from the card's foot */
 #kbh{left:0;top:270px;width:440px;height:226px;z-index:6}
 #hole{left:20px;top:436px;width:400px;height:48px;z-index:8;border-radius:14px;pointer-events:none}
@@ -3577,7 +3577,7 @@ if (typeof PL !== 'undefined') PL.install();
       KB.setAttribute('aria-hidden', 'true');   // the keyboard is the phone's own part: its key letters are not reel text
       TY.forEach(function(p){ PP.press(KB, p[1] === ' ' ? 'space' : p[1].toLowerCase(), p[0]); });
       PP.fault($('hole'), A.cov, { color: '#f0603a', label: 'Button hidden', until: A.close - .05, side: 'top' });
-      PP.fault($('hole'), A.reopen + .5, { color: '#f0603a', label: 'Hidden again', until: A.add - .15, side: 'top' }); }
+      PP.fault($('hole'), A.reopen + .5, { color: '#f0603a', label: 'Hidden again', until: A.shr - .45, side: 'top' }); }   // gone (fade included) before the page edge starts pulling, so the dashed edge never crosses the label
     // ---- K13 in-place: the button itself takes the fix colour when your tap lands on it ----
     if (typeof PR !== 'undefined') PR.restyle($('cta'), A.tap2, { to: { bg: MINT, color: '#0b3a2c' }, d: .35 });
     // ---- sound: hand cues on story beats ----
