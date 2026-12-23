@@ -46,6 +46,10 @@ const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classi
 console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
 // Mac size: Today on a laptop screen
 { const mc = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: await ctx.storageState() }), mp = await mc.newPage(); await mp.goto(B + '/'); await mp.waitForTimeout(9000);
+  // covers load as they come into view: scroll through once so the full-page picture has them, then name any that is really missing
+  await mp.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 400)); } }); await mp.waitForTimeout(4000);
+  console.log('COVERS IN LAST POSTS:', await mp.evaluate(() => [...document.querySelectorAll('.strip .cover')].map((c) => { const i = c.querySelector('img'); return !i ? 'MISSING' : i.complete && i.naturalWidth ? 'ok' : 'not loaded ' + i.src.split('/').pop(); }).join(', ')));
+  await mp.evaluate(() => window.scrollTo(0, 0)); await mp.waitForTimeout(500);
   console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64')); await mc.close(); }
 console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
 await b.close();

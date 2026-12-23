@@ -480,7 +480,7 @@ function load(){
     get('/api/trial').then(function(j){ S.trial = j; }),
     reviewLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
-    get('/api/auto').then(function(j){ S.auto = j || null; }, function(){ S.auto = null; }),
+    get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
     get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
     get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; }, function(){ S.ytWords = {}; }),
     labLoad(),
@@ -513,15 +513,19 @@ function isPosted(name){ return !!(S.ticks[name] || postOf(name)); }
 // REVIEW (client 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded"):
 // a finished reel waits in the calendar until he approves it with a time or sends it back; only an approved reel gets a Post button or posts itself.
 // The approval holds for the exact video, cover and caption he saw (the server checks; a change asks again). Data: /api/review.
-function reviewLoad(){ return get('/api/review').then(function(j){ S.review = (j && j.reviews) || {}; S.rstats = (j && j.stats) || {}; S.reviewErr = null; }, function(e){ S.review = S.review || {}; S.reviewErr = String((e && e.message) || e); }); }
+// When the server can't read its store it answers 503: the app then shows the last state it saw, or "Can't check right now", never a guess.
+function keepSeen(k, v){ try { if (v) localStorage.setItem('seen-' + k, JSON.stringify(v)); } catch (e) {} }
+function lastSeen(k){ try { return JSON.parse(localStorage.getItem('seen-' + k)) || null; } catch (e) { return null; } }
+function reviewLoad(){ return get('/api/review').then(function(j){ S.review = (j && j.reviews) || {}; S.rstats = (j && j.stats) || {}; S.reviewErr = null; S.reviewSeen = true; keepSeen('review', S.review); }, function(e){ if (!S.reviewSeen) { var l = lastSeen('review'); S.review = l || {}; S.reviewSeen = !!l; } S.reviewErr = String((e && e.message) || e); }); }
 // a reel is reviewed under its name; a trial post under its day ("trial:<day>", a repost "trial:<day>-r"), since one reel can go out twice
 function rkey(x){ return x.kind === 'trial' ? 'trial:' + x.trialDay : x.name; }
 // who uploads an approved reel (the uploader thread, 23 Dec): the studio, when its channel switch is on (/api/auto channels.<ch>.studio and .app);
-// trials are always posted by hand. Before /api/auto loads: everything but web goes up by the studio, as before.
-function studioUploads(x){ var A = S.auto, a = A && A.channels; if (!a) return x.ch !== 'web' && x.ch !== 'tech'; var c = a[x.ch], on = !!(c && c.studio && c.app !== false); return x.kind === 'trial' ? on && A.trials === true : on; }
+// a trial needs the trials switch too. While /api/auto can't be read, assume the studio uploads: a Post button then could put a reel up twice.
+function studioUploads(x){ var A = S.auto, a = A && A.channels; if (!a) return true; var c = a[x.ch], on = !!(c && c.studio && c.app !== false); return x.kind === 'trial' ? on && A.trials === true : on; }
 function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x); var r = S.review[x.key], lk = capOf(x.name).looked;
   if (r && r.state === 'approved' && r.valid) { x.at = r.time || x.at; x.rv = r; return x; }
   x.rv = r || null;
+  if (!r && S.reviewErr) { x.st = 'unknown'; return x; }
   if (r && r.state === 'rework') { x.st = 'rework'; return x; }
   // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the new version
   if (r && r.state === 'back') { if (r.day) x.day = r.day; x.back = true; }
@@ -601,14 +605,17 @@ function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st
 // the items of one lane on one day (a trial lane also holds a winner repost)
 function laneItems(L, d){ return dayItems(d).filter(function(x){ return x.ch === L.ch && x.kind === L.kind; }); }
 // Instagram cell: [state word, detail, tone]
-var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
+var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], unknown: ['Can\u2019t check right now', 'none'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
   if (L.instagram && !setupOf('setup-ig-' + L.ch)) return { st: 'setup', line: L.instagram, add: { id: 'setup-ig-' + L.ch, ask: 'Paste the new Instagram account (@handle)' } };
   if (!x) { var fin = Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.status === 'finishing' && m.postOn === d && chOf(n) === L.ch && L.kind === 'main'; })[0];
     if (fin) return { st: 'finishing', line: titleOf(fin) };
+    // a planned reel the studio took back before he ever saw it (hidden, looked.ok false): its day says so instead of "No reel planned"
+    var rew = L.kind === 'main' && Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.hidden && m.looked && m.looked.ok === false && m.postOn === d && chOf(n) === L.ch; })[0];
+    if (rew) return { st: 'rework', line: titleOf(rew) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
-  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads at ' : 'You post at ') + clock(x.at) + (x.kind === 'trial' && studioUploads(x) ? ' as a trial' : '') : x.st === 'review' ? 'Suggested ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
+  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads at ' : 'You post at ') + clock(x.at) + (x.kind === 'trial' && studioUploads(x) ? ' as a trial' : '') : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
   return { st: x.st, line: line, link: x.st === 'posted' && x.kind === 'main' && postOf(x.name) ? postOf(x.name).permalink : null }; }
 // YouTube per channel (the Shorts thread's /api/yt, 23 Dec): connected = 'on' (or 'test' while studio.json says its test upload is pending);
 // sign-in set up but this channel not connected = 'connect' (a Connect link in To set up); else studio.json youtube.<ch> ('missing' = being created)
@@ -631,13 +638,13 @@ function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[
 // A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
 function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
   var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch);
-  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' ? 'Being finished \u00b7 ' + ig.line : ig.line)); return r; }
+  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' || ig.st === 'rework' ? ST[ig.st][0] + ' \u00b7 ' + ig.line : ig.line)); return r; }
   var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);
   var mid = el('div', 'lane-mid'); mid.appendChild(p); mid.appendChild(el('p', 'lane-t', itemTitle(x)));
   var word = function(c){ return (ST[c.st] || [c.st])[0]; };
   var igl = el('p', 'lane-l t-' + ((ST[ig.st] || ST.none)[1])); igl.appendChild(el('span', 'k', 'Instagram')); igl.appendChild(el('b', null, word(ig))); if (ig.line) igl.appendChild(el('span', null, ig.line)); mid.appendChild(igl);
   var shl = el('p', 'lane-l t-' + (sc.st === 'setup' ? 'none' : (ST[sc.st] || ST.none)[1])); shl.appendChild(el('span', 'k', 'Shorts'));
-  if (sc.st === 'setup') shl.appendChild(el('span', null, sc.quiet.replace(/^Shorts: /, '') + (ig.st === 'posted' ? ', uploads once it is ' + (/no channel/.test(sc.quiet) ? 'made' : 'connected') : '')));
+  if (sc.st === 'setup') shl.appendChild(el('span', null, ig.st === 'posted' ? 'Goes up once connected' : sc.quiet.replace(/^Shorts: /, '')));
   else { shl.appendChild(el('b', null, word(sc))); if (sc.line && sc.line !== '\u2013') shl.appendChild(el('span', null, sc.line)); }
   mid.appendChild(shl); r.appendChild(mid);
   if (x.st === 'posted') r.classList.add('done');
@@ -969,7 +976,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
     two.appendChild(bk); two.appendChild(ap); foot.appendChild(two); }
   if (r && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
   if (appr && !studioUploads(x)) { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
-  var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : 'waiting for your review')));
+  var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : x.st === 'unknown' ? 'can\u2019t check right now' : 'waiting for your review')));
   openSheet(hd, body, foot); }
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
   var dl = queueOf(x).filter(function(y){ return y.st === 'ready' || y.st === 'posted'; }), pos = dl.map(function(y){ return y.name + y.kind; }).indexOf(name + x.kind);
