@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your page jump on every popup?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 86 (Mon 28 Dec 2026 20:00 IST): "Why does your page jump on every popup?" in the November look
+   (design/nov-look.md, house web-nov-classic; structure learned from 95-spinwobble.html, its own scene): flat near-black ground, the big
+   left-aligned Bricolage question with one amber word, one small card that rises under it, one deck panel, mono labels, left captions.
+   The fault: a shop page on a desktop browser with a classic scrollbar. A popup locks scrolling (overflow: hidden), the scrollbar goes, its strip
+   of width goes with it, the page gets wider and everything centred jumps right. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter):
+   the strip stays reserved while the scrollbar is hidden, so nothing moves. Phones use overlay scrollbars and never had this (said in the caption).
+   Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:74px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: a shop page in a desktop browser; the classic scrollbar on the right edge */
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#zm{left:0;top:0;width:468px;height:286px;transform-origin:0 0}
+#pg{left:0;top:0;width:340px;height:286px}
+#pg .nav{position:absolute;left:0;top:22px;width:340px;height:22px}
+#pg .logo{position:absolute;left:0;top:0;font:600 18px/22px var(--u);letter-spacing:.06em;white-space:nowrap}
+#pg .logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+#pg .links{position:absolute;right:0;top:0;font:500 18px/22px var(--u);color:var(--dim);white-space:nowrap;word-spacing:6px}
+#pg h1{position:absolute;left:0;top:60px;font:700 24px/1 var(--u);letter-spacing:-.015em;white-space:nowrap}
+#pg .sub{position:absolute;left:0;top:94px;font:500 18px/1 var(--u);color:var(--dim);white-space:nowrap}
+#pg .tiles{position:absolute;left:0;top:126px;width:340px;height:80px;display:flex;gap:14px}
+#pg .tile{flex:1;border-radius:14px;background:var(--row);position:relative;overflow:hidden}
+#pg .tile b{position:absolute;left:12px;right:12px;bottom:12px;height:8px;border-radius:4px;background:var(--rule)}
+#pg .tile s{position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:9px;background:#2f2b36}
+#pg .btn{position:absolute;left:0;top:222px;height:36px;padding:0 18px;border-radius:18px;background:#3a3642;color:var(--paper);font:600 18px/36px var(--u);white-space:nowrap}
+#guide{left:44px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
+#dim{left:-80px;top:0;width:524px;height:286px;background:rgba(8,7,10,.38);opacity:0}
+#sbt{left:444px;top:0;width:24px;height:286px;background:#26232b}
+#sbt i{position:absolute;left:6px;top:34px;width:12px;height:74px;border-radius:5px;background:#6f6a74}
+#strip{left:444px;top:0;width:24px;height:286px;opacity:0;background:repeating-linear-gradient(135deg,rgba(255,90,74,.55) 0 3px,transparent 3px 8px);box-shadow:inset 0 0 0 2px var(--red)}
+#gut{left:444px;top:2px;width:24px;height:282px;border:2px dashed var(--acc);border-radius:4px;opacity:0}
+#lock{left:438px;top:132px;width:36px;height:36px;border-radius:50%;background:var(--red);opacity:0}
+#lock svg{position:absolute;left:9px;top:8px;width:18px;height:20px}
+/* the overlays: a popup, a menu, a cookie banner */
+#pop{top:118px;width:200px;height:142px;border-radius:18px;background:#2b2831;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px #3b3742;opacity:0}
+#pop .t{position:absolute;left:28px;top:16px;font:600 20px/1 var(--u);white-space:nowrap}
+#pop .f{position:absolute;left:16px;top:48px;width:168px;height:36px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px #3b3742;font:500 18px/36px var(--u);color:var(--dim);padding-left:12px;white-space:nowrap;overflow:hidden}
+#pop .b{position:absolute;left:16px;top:94px;width:168px;height:34px;border-radius:17px;background:#4a4553;color:var(--paper);font:600 18px/34px var(--u);text-align:center}
+#menu{top:50px;width:140px;height:124px;border-radius:14px;background:#2b2831;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 1px #3b3742;opacity:0;padding:10px 0}
+#menu div{font:500 18px/34px var(--u);padding-left:16px;white-space:nowrap}
+#cook{top:220px;height:56px;border-radius:14px;background:#2b2831;box-shadow:0 -8px 24px rgba(0,0,0,.35),inset 0 0 0 1px #3b3742;opacity:0}
+#cook .t{position:absolute;left:16px;top:18px;font:500 18px/20px var(--u);white-space:nowrap}
+#cook .b{position:absolute;right:12px;top:10px;height:36px;padding:0 20px;border-radius:18px;background:#4a4553;color:var(--paper);font:600 18px/36px var(--u)}
+/* the deck: how far it jumps → the rule → 0 px → where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:16px;font:700 78px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:100px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#cd{padding:22px 22px;font:500 20px/1.42 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">LAYOUT · DESKTOP</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>page</span> <span class="acc">jump</span> <span>on</span></span><span class="ln"><span>every</span> <span>popup?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+ <div id="zm" class="a">
+  <div id="pg" class="a">
+   <div class="nav"><div class="logo"><i></i>NORTHWIND</div><div class="links">Coats Boots Sale</div></div>
+   <h1>Winter coats</h1>
+   <div class="sub">Free returns · 30 days</div>
+   <div class="tiles"><div class="tile"><s></s><b></b></div><div class="tile"><s></s><b></b></div><div class="tile"><s></s><b></b></div></div>
+   <div class="btn">Add to cart</div>
+  </div>
+  <div id="guide" class="a"></div>
+  <div id="dim" class="a"></div>
+  <div id="pop" class="a"><div class="t">Get 10% off</div><div class="f">you@mail.com</div><div class="b">Sign up</div></div>
+  <div id="menu" class="a"><div>Parkas</div><div>Wool coats</div><div>Rain jackets</div></div>
+  <div id="cook" class="a"><div class="t">We use cookies</div><div class="b">OK</div></div>
+  <div id="sbt" class="a"><i></i></div>
+  <div id="strip" class="a"></div>
+  <div id="gut" class="a"></div>
+  <div id="lock" class="a"><svg viewBox="0 0 18 20"><rect x="1" y="8" width="16" height="11" rx="3" fill="#121110"/><path d="M4.5 8V6a4.5 4.5 0 0 1 9 0v2" fill="none" stroke="#121110" stroke-width="2.6"/></svg></div>
+ </div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div id="big">12 px</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="uses" class="lay"><span>Popups</span><span>Menus</span><span>Cookie banners</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your page jump, on every popup? The popup locks scrolling, so the scrollbar disappears. Its space goes with it. The page gets wider, and everything slides right. Here's the fix: scrollbar gutter, stable. Now the space stays, and nothing moves. Works on popups, menus and cookie banners.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [];
+  var PW = 444, GUT = 24, BW = 340, PER = 1.6;           // page width with the scrollbar, the scrollbar's strip, the centred content
+  function anchors(){
+    align();
+    A = { locks: at('locks'), scrolling: at('scrolling'), disappears: at('disappears'), its: at('its'), space: at('space'), wider: at('wider'), slides: at('slides'),
+      right: at('right'), fix: at('fix'), gutter: at('gutter'), stable: at('stable'), now: at('now'), stays: at('stays'), nothing: at('nothing'), moves: at('moves'),
+      works: at('works'), popups: at('popups'), menus: at('menus'), cookie: at('cookie') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(at('the') - .3, A.hookIn + .35);
+    A.open = A.locks - .25;                                 // the slow-motion popup of the explanation
+    A.codeEnd = Math.min(A.stable + .35, A.now - .5);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the popup keeps opening and the page does not move']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 6) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the page jumps right every time the popup opens'], [A.fix - .2, A.stable + .4, "here's the fix: scrollbar-gutter stable"], [A.stable + .4, DUR, 'the popup opens and the page stays still']],
+      steps: [[0, A.wider - .3], [A.wider - .3, DUR, 'loop']],
+      moves: [[A.disappears - .2, A.disappears + .25, 'lean in on the scrollbar going'], [A.slides - .2, A.slides + .3, 'the page slides right'], [A.stays - .1, A.stays + .35, 'lean in on the kept strip']] };
+    buildCues();
+  }
+  // the loose loop: the popup opens and closes every PER s, starting open at frame 0; a snap (the jump) each way
+  function loopK(t, t0){ var ph = ((t - t0) % PER + PER) % PER; return ph < .07 ? ph / .07 : ph < .85 ? 1 : ph < .92 ? 1 - (ph - .85) / .07 : 0; }
+  function loopFrom(t){ return -.35; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">html {</span>\n  <b>scrollbar-gutter: stable;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  // one frame of the page: which overlay is up, how far the scrollbar has gone, how far the page has moved
+  function state(t){
+    var s = { scroll: 0, pop: 0, menu: 0, cook: 0, sb: 1, shift: 0, lock: 0, strip: 0, gut: 0, ghost: 0, stable: false };
+    if (t < A.open) { var k = loopK(t, -.35); s.pop = k; s.sb = 1 - k; s.shift = GUT / 2 * k; s.ghost = .7 * k; }
+    else if (t < A.fix - .3) {                                            // the slow-motion explanation
+      s.pop = out(P(t, A.open, A.open + .35)); s.lock = out(P(t, A.locks + .05, A.locks + .3));
+      s.sb = 1 - io(P(t, A.disappears - .05, A.disappears + .4));
+      s.strip = P(t, A.its - .05, A.its + .2) * (1 - P(t, A.slides + .2, A.slides + .6) * .6);
+      s.shift = GUT / 2 * io(P(t, A.slides - .1, A.slides + .45)); s.ghost = .85 * P(t, A.slides - .1, A.slides + .1);
+    }
+    else if (t < A.now - .3) {                                            // the rule types; the popup closes, the page goes back
+      var c = 1 - io(P(t, A.fix - .3, A.fix + .05)); s.pop = c; s.lock = c; s.sb = 1 - c * (1 - 0); s.sb = 1 - c; s.shift = GUT / 2 * c; s.ghost = .85 * c;
+      s.gut = P(t, A.gutter, A.gutter + .3) * .9;
+    }
+    else {                                                                // stable: the strip is kept, nothing moves
+      s.stable = true; s.gut = 1;
+      if (t < A.works - .2) { var k2 = t < A.moves + .5 ? out(P(t, A.now - .3, A.now - .1)) : loopK(t, A.moves + .5 - .85); s.pop = k2; s.sb = 1 - k2; }
+      else { var kp = win(t, A.works + .05, A.menus - .15, .15), km = win(t, A.menus - .05, A.cookie - .15, .15), kc = P(t, A.cookie - .05, A.cookie + .15);
+        s.pop = kp; s.menu = km; var kl = t > A.cookie + 1.7 ? loopK(t, A.cookie + 1.7) : 0; kc *= 1 - io(P(t, A.cookie + 1.25, A.cookie + 1.6)); s.pop = Math.max(s.pop, kl); s.sb = 1 - Math.max(kp, km, kl); s.cook = kc; s.scroll = kc * (6 - 6 * Math.cos((t - A.cookie) * 1.9)); }
+      s.gut = Math.max(.35, 1 - P(t, A.moves + .6, A.works - .3) * .65);
+    }
+    return s;
+  }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0; if (i < 3) s = -.3;   // the first line is up at frame 0 (no blank opening frame)
+      var k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the card: small under the question, full for the problem, smaller while the rule types, full again ----
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), codeK = m1 * (1 - m2);
+    var drift = Math.sin(t * .9) * 3 * (1 - rise);
+    var S = state(t);
+    // the card itself feels each jump while it is loose (a 2 px knock to the right), nothing once stable
+    var kick = !S.stable && t < A.open ? (S.shift / (GUT / 2)) * 2 : 0;
+    $('scr').style.opacity = 1; $('scr').style.transform = 'translate(' + kick.toFixed(1) + 'px,' + ((1 - rise) * 340 + drift).toFixed(1) + 'px) scale(' + mix(.62, 1, rise).toFixed(3) + ')';
+    // lean-ins inside the card: the scrollbar going (right edge), the page sliding (left edge), the kept strip (right edge), the banner (bottom)
+    var zk = 0, zf = [234, 143], zg = [234, 143], zs = 1, zr = 0;
+    [[A.locks + .2, A.its + .1, 1.35, 456, 170, 400, 160, 1], [A.wider - .15, A.fix - .5, 1.45, 52, 100, 120, 120, 0], [A.stays - .15, A.moves + .4, 1.35, 456, 170, 400, 160, 1]].forEach(function(z){
+      var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; zf = [z[3], z[4]]; zg = [z[5], z[6]]; zr = z[7]; } });
+    // words that would meet the card edge step out while the camera leans in (right lean: the page's words; left lean: the links and the popup)
+    var hideR = zr ? Math.min(1, zk * 3) : 0, hideL = zr ? 0 : zk;
+    [].forEach.call(document.querySelectorAll('#pg .logo, #pg h1, #pg .sub, #pg .btn'), function(e){ e.style.opacity = (1 - hideR).toFixed(2); e.style.visibility = hideR > .5 ? 'hidden' : 'visible'; });
+    var TL = document.querySelectorAll('#pg .tile'); TL[0].style.opacity = (1 - hideR).toFixed(2); TL[2].style.opacity = (1 - hideL).toFixed(2); TL[1].style.opacity = 1;
+    [0, 2].forEach(function(i){ TL[i].style.visibility = (i ? hideL : hideR) > .5 ? 'hidden' : 'visible'; });
+    document.querySelector('#pg .links').style.opacity = (1 - Math.max(hideR, hideL)).toFixed(2); document.querySelector('#pg .links').style.visibility = Math.max(hideR, hideL) > .5 ? 'hidden' : 'visible';
+    var sc = mix(1, zs, zk), tx = mix(0, zg[0] - zf[0] * zs, zk), ty = mix(0, zg[1] - zf[1] * zs, zk);
+    $('zm').style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+    // the page: centred in what is left of the width; the overlays sit in the same box
+    var pw = S.stable ? PW : PW + GUT * (1 - S.sb), left = (pw - BW) / 2;
+    if (!S.stable) left = (PW - BW) / 2 + S.shift;
+    $('pg').style.transform = 'translate(' + left.toFixed(2) + 'px,' + (-S.scroll).toFixed(2) + 'px)';
+    $('guide').style.opacity = Math.max(S.ghost, S.stable ? .9 * (1 - P(t, A.moves + .6, A.works - .3)) : 0).toFixed(2);
+    $('guide').style.borderLeftColor = S.stable ? 'var(--acc)' : 'var(--red)';
+    $('dim').style.width = (pw + 80) + 'px'; $('dim').style.opacity = Math.max(S.pop, S.cook * .4).toFixed(2);
+    var pk = S.pop, pp = $('pop'); pp.style.left = ((pw - 200) / 2 + 50).toFixed(1) + 'px'; var hl = Math.min(1, hideL * 3); pp.style.opacity = (pk * (1 - hl)).toFixed(2); pp.style.visibility = pk * (1 - hl) < .02 ? 'hidden' : 'visible'; pp.style.transform = 'translateY(' + ((1 - pk) * 14).toFixed(1) + 'px) scale(' + mix(.94, 1, pk).toFixed(3) + ')';
+    var mn = $('menu'); mn.style.left = (left + BW - 140).toFixed(1) + 'px'; mn.style.opacity = S.menu.toFixed(2); mn.style.transform = 'translateY(' + ((1 - S.menu) * -10).toFixed(1) + 'px)';
+    var bt = document.querySelector('#pg .btn'); if (hideR < .5) { bt.style.opacity = (1 - S.cook).toFixed(2); bt.style.visibility = S.cook > .5 ? 'hidden' : 'visible'; }
+    var ck = $('cook'); ck.style.left = (left).toFixed(1) + 'px'; ck.style.width = BW + 'px'; ck.style.opacity = S.cook.toFixed(2); ck.style.transform = 'translateY(' + ((1 - S.cook) * 30).toFixed(1) + 'px)';
+    // the scrollbar: slides out to the right when it goes; the thumb creeps while the page is open
+    var sb = $('sbt'); sb.style.opacity = S.stable ? 1 : S.sb.toFixed(2); sb.style.transform = 'translateX(' + ((1 - S.sb) * (S.stable ? 0 : 20)).toFixed(1) + 'px)';
+    sb.firstElementChild.style.opacity = S.sb.toFixed(2);
+    sb.firstElementChild.style.top = (34 + 10 * Math.sin(t * .7) + S.scroll * 3).toFixed(1) + 'px';
+    $('strip').style.opacity = S.strip.toFixed(2);
+    $('gut').style.opacity = S.gut.toFixed(2);
+    $('lock').style.opacity = (S.lock * (S.stable ? 1 : S.sb)).toFixed(2); $('lock').style.transform = 'scale(' + mix(.6, 1, out(S.lock)).toFixed(3) + ')';
+    $('lock').style.background = 'var(--red)';
+    // ---- the deck: how far it jumps → the rule → 0 px → uses ----
+    var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 510, dH = 132 + 8 * codeK - 40 * m4, dk = $('deck');
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    var kept = t >= A.now - .1, bg = $('big'), brk = $('br'), bwd = $('bw');
+    bg.textContent = kept ? '0 px' : '12 px'; bg.style.color = kept ? 'var(--acc)' : 'var(--red)';
+    var bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)), bwid = bg.offsetWidth;
+    brk.style.width = bwid + 'px'; brk.style.borderColor = kept ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
+    bwd.style.left = (28 + bwid + 22) + 'px'; bwd.style.color = kept ? 'var(--acc)' : 'var(--red)'; bwd.style.opacity = bk;
+    bwd.textContent = kept ? 'NOTHING\nMOVES' : t < A.its ? 'EVERY TIME\nIT OPENS' : 'HALF THE\nSCROLLBAR';
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 6 + Math.floor((CODE_TXT.length - 6) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
+    [A.popups - .1, A.menus, A.cookie].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.its ? 'THE PAGE JUMPS RIGHT' : t < A.fix - .12 ? "THE SCROLLBAR'S STRIP, GONE" : t < A.now - .15 ? 'ONE RULE, ON THE PAGE' : t < A.works - .08 ? 'THE STRIP STAYS, PAGE STILL' : t < A.cookie + .6 ? 'ANYTHING THAT LOCKS SCROLL' : 'SEND TO WHOEVER BUILT YOUR SITE';
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.cookie + .6 ? '#ffb547' : '#f2efe8'; dl.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.leave + .2) H = 'PAGE · <b>LIVE</b>';
+    else if (t < A.fix - .2) H = 'PAGE SHIFT <b class="r">12 PX</b>';
+    else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
+    else if (t < A.works - .1) H = 'PAGE SHIFT <b class="y">0 PX</b>';
+    else H = '<b class="y">GUTTER: STABLE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
+    tg.textContent = t < A.locks - .1 ? 'WATCH THE LEFT EDGE' : t < A.fix - .2 ? 'SCROLL LOCKED' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SPACE KEPT' : 'POPUPS · MENUS · BANNERS';
+    // ---- captions (from line 2) ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(gutter|stable|stays|nothing|moves)/i.test(w.d) || (/^scrollbar/i.test(w.d) && j > 30) ? 'var(--acc)' : /^(disappears|wider|slides|right|locks)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a thud on every jump while it is loose, a click for the lock, a swish as the scrollbar goes, keys for the rule, soft taps once it is stable
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }];
+    for (var n = 0; ; n++) { var to = -.35 + n * PER; if (to > A.open - .1) break; if (to >= 0) Q.push({ t: to, k: 'thud', g: .34, p: -1 }); var tc = to + .85; if (tc > 0 && tc < A.open - .1) Q.push({ t: tc, k: 'thud', g: .26, p: 1 }); }
+    Q.push({ t: A.open, k: 'swish', d: .35, g: .4, p: .1 }, { t: A.locks + .05, k: 'tap', g: .45, p: 2 }, { t: A.disappears - .05, k: 'swish', d: .4, g: .45, p: .3 });
+    Q.push({ t: A.its, k: 'tap', g: .4, p: 4 }, { t: A.slides - .1, k: 'thud', g: .4, p: 0 }, { t: A.wider - .15, k: 'swish', d: .35, g: .35, p: -.2 });
+    Q.push({ t: A.fix - .3, k: 'swish', d: .5, g: .5, p: .2 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .08 < A.codeEnd; c++) Q.push({ t: t1 + c * .08, k: 'tick', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.gutter, k: 'tap', g: .5, p: 7 });
+    Q.push({ t: A.now - .45, k: 'swish', d: .4, g: .45, p: .3 });
+    Q.push({ t: A.now - .3, k: 'tick', g: .14, p: 9 });
+    for (var m = 0; ; m++) { var ts = A.moves + .5 + m * PER; if (ts > A.works - .3) break; Q.push({ t: ts, k: 'tick', g: .1, p: 8 }); if (ts + .75 < A.works - .3) Q.push({ t: ts + .75, k: 'tick', g: .14, p: 9 }); }
+    Q.push({ t: A.stays, k: 'tap', g: .4, p: 5 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
+    [A.popups, A.menus, A.cookie].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .4, p: 3 + i * 2 }); });
+    Q.push({ t: A.cookie + 1.2, k: 'tap', g: .35, p: 6 }, { t: A.cookie + 1.3, k: 'swish', d: .3, g: .35, p: -.3 });
+    for (var e = 0; ; e++) { var te = A.cookie + 1.7 + e * PER; if (te > DUR - .3) break; Q.push({ t: te, k: 'tick', g: .12, p: 9 }); if (te + .85 < DUR - .3) Q.push({ t: te + .85, k: 'tick', g: .1, p: 8 }); }
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 74px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

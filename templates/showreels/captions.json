@@ -7826,7 +7826,7 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nApple says an outside mic hears the noise and the earbuds counter it with anti-noise. A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
   "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
   "concept": "our own drawing of the AirPods Pro 3 bud with a $249 tag beside the old Pro 2 bud, noise rings on both; the bud turns to show its outside mic; an inside-view card draws the noise, the anti-noise and what you hear (roar cancels flat: BUY; the cry's spikes get through: SKIP); the list adds Pro 3 vs Pro 2 (up to 2x: BUY); verdict with one big DEPENDS stamp; NEXT end card.",
   "cover": {
@@ -8116,6 +8116,52 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  }
+ },
+ "showreel-96-popjump": {
+  "channel": "web",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+  "aiLabel": false,
+  "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
+  "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your page",
+    "jump on every popup?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps when popup opens",
+   "scrollbar gutter stable",
+   "modal layout shift",
+   "scrollbar disappears overflow hidden",
+   "css scroll lock",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page that jumps right each time its popup opens until scrollbar-gutter: stable",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
   }
  }
 }
