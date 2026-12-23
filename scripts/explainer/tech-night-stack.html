@@ -25,40 +25,43 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #far{left:-300px;top:-200px;width:1140px;height:1400px}
 #far i{position:absolute;border-radius:50%}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 440px}
-#floor{left:110px;top:650px;width:320px;height:50px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
+#floor{left:100px;top:688px;width:340px;height:56px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
 /* the 15 shots: thin glass slides that fan out behind the phone */
 #deck{left:0;top:0;width:540px;height:960px}
 .sl{position:absolute;left:0;top:0;width:92px;height:176px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(200,215,255,.28),0 10px 22px rgba(0,0,0,.55);background:#08090a;transform-origin:46px 88px}
 .sl canvas{position:absolute;left:0;top:0;width:92px;height:176px}
 .sl .xh{position:absolute;left:26px;top:70px;width:40px;height:40px;opacity:0}
 .sl .ring{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c8d7ff;opacity:0}
+#refl{left:164px;top:700px;width:212px;height:36px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0) 85%);mask-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0) 85%)}
+#refl canvas{position:absolute;left:0;top:0;width:212px;height:120px;border-radius:0 0 30px 30px}
 #cut{left:0;top:0;width:30px;height:30px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1.5px #c8d7ff,0 6px 14px rgba(0,0,0,.6);opacity:0}
 #cut canvas{position:absolute;left:0;top:0;width:30px;height:30px}
 /* the hero: our own phone (pu-device: thin metal edge, dark bezel), its camera screen shows the street */
-#ph{left:155px;top:214px;width:230px;height:448px;border-radius:40px;transform-origin:115px 224px}
+#ph{left:155px;top:250px;width:230px;height:448px;border-radius:40px;transform-origin:115px 224px}
 #body{position:absolute;inset:0;border-radius:40px;background:linear-gradient(150deg,#3a3c42,#1f2024 40%,#16171a);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.32),0 24px 50px rgba(0,0,0,.6)}
 #layers{position:absolute;left:9px;top:9px;width:212px;height:430px}
-#layers i{position:absolute;inset:0;border-radius:31px;box-shadow:0 0 0 1px rgba(200,215,255,.35);background:rgba(16,17,19,.5);opacity:0}
+#layers i{position:absolute;inset:0;border-radius:31px;box-shadow:0 0 0 1px rgba(200,215,255,.45);background:linear-gradient(180deg,rgba(42,55,112,.55),rgba(22,23,26,.35));opacity:0}
 #scr{position:absolute;left:9px;top:9px;width:212px;height:430px;border-radius:31px;overflow:hidden;background:#08090a}
 #photo{position:absolute;left:0;top:0;width:212px;height:430px}
-#hold{position:absolute;left:50%;top:84px;height:30px;padding:0 12px;border-radius:15px;background:rgba(16,17,19,.72);box-shadow:inset 0 0 0 1px rgba(239,236,226,.2);font:600 18px/30px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;transform:translateX(-50%)}
-#shots{position:absolute;left:50%;top:84px;height:30px;padding:0 12px;border-radius:15px;background:#c8d7ff;color:#101113;font:600 18px/30px 'Inter',system-ui,sans-serif;white-space:nowrap;transform:translateX(-50%);opacity:0}
+#hold{position:absolute;left:50%;top:84px;height:34px;padding:0 14px;border-radius:17px;background:rgba(16,17,19,.72);box-shadow:inset 0 0 0 1px rgba(239,236,226,.2);font:600 21px/34px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;transform:translateX(-50%)}
+#shots{position:absolute;left:50%;top:84px;height:34px;padding:0 14px;border-radius:17px;background:#c8d7ff;color:#101113;font:600 21px/34px 'Inter',system-ui,sans-serif;white-space:nowrap;transform:translateX(-50%);opacity:0}
 #shut{position:absolute;left:78px;top:350px;width:56px;height:56px}
 #shut svg{position:absolute;left:0;top:0;width:56px;height:56px;overflow:visible}
 #dials{position:absolute;left:14px;top:252px;width:184px;height:84px;opacity:0}
 .dl{position:absolute;top:0;width:84px;height:84px}
 .dl svg{position:absolute;left:21px;top:0;width:42px;height:42px;overflow:visible}
-.dl b{position:absolute;left:-10px;right:-10px;top:48px;text-align:center;font:600 18px/22px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap}
+.dl b{position:absolute;left:-14px;right:-14px;top:48px;text-align:center;font:600 20px/24px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap}
+#mode{position:absolute;left:0;right:0;top:318px;text-align:center;font:700 20px/24px 'Inter',system-ui,sans-serif;letter-spacing:.12em;color:#c8d7ff;opacity:0}
 #flash{position:absolute;inset:0;background:#eef2ff;opacity:0}
-#chip10{left:140px;top:676px;width:260px;height:40px;opacity:0;padding:0;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.3);font:600 18px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;text-align:center}
+#chip10{left:120px;top:742px;width:300px;height:40px;opacity:0;padding:0;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.3);font:600 18px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;text-align:center}
 #chip10 em{font-style:normal;color:#9be15a}
 /* the stamp's line sits on the photo: give it a soft dark backing */
-.pos-line{text-shadow:0 1px 3px #000,0 2px 12px rgba(0,0,0,.9)}
-#src{left:34px;top:808px;opacity:0;height:28px;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+.pos-line{padding:6px 0;border-radius:12px;background:rgba(16,17,19,.86);box-shadow:0 0 0 1px rgba(200,215,255,.18)}
+#src{left:34px;top:852px;opacity:0;height:28px;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* screen space */
 #title{left:34px;top:156px;font:700 26px/1.12 var(--f);letter-spacing:-.03em;z-index:10;white-space:nowrap}
 #title span{color:var(--rim)}
-#send{left:34px;top:744px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#send{left:34px;top:800px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #send em{font-style:normal;color:var(--rim)}
 #cap2{left:34px;top:742px;width:470px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -79,10 +82,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
   <div id="scr"><canvas id="photo" width="424" height="860"></canvas>
    <div id="hold">Hold still</div><div id="shots"><span id="sh1">1 shot</span></div>
    <div id="dials"><div class="dl" style="left:0"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n1" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Brightness</b></div><div class="dl" style="left:100px"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#16171a" stroke="#c8d7ff" stroke-width="2"/><line id="n2" x1="21" y1="21" x2="21" y2="6" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/></svg><b>Colour</b></div></div>
-   <div id="shut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="rgba(239,236,226,.3)" stroke-width="3"/><circle id="ring" cx="28" cy="28" r="26" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" transform="rotate(-90 28 28)"/><circle id="btn" cx="28" cy="28" r="20" fill="#efece2"/></svg></div>
+   <div id="shut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="rgba(239,236,226,.3)" stroke-width="3"/><circle id="ring" cx="28" cy="28" r="26" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" transform="rotate(-90 28 28)"/><circle id="btn" cx="28" cy="28" r="20" fill="#c9c7c0"/></svg></div>
+   <div id="mode">NIGHT SIGHT</div>
    <div id="flash"></div>
   </div>
  </div>
+ <div id="refl" class="a"><canvas id="rcv" width="212" height="120"></canvas></div>
  <div id="cut" class="a"><canvas width="60" height="60"></canvas></div>
 </div>
 <div id="chip10" class="a pu-card">Pixel 10a · Night Sight <em>✓</em> · $549</div>
@@ -3661,19 +3666,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "Your phone says hold still. Is it photographing the dark, or faking it? Google says Pixel phones can take up to fifteen quick, grainy photos. The phone lines them up, and drops any part that moved. The grain changes in every photo. The street doesn't. So stacking them fades the grain. It isn't one photo. It's many, stacked together. Then the phone picks the brightness and colour. Even the budget Pixel does this. So skip paying more just for night mode. Send this to someone buying a phone.";
-  var DUR = 35.6, AT = [0.2,  2.1,  5.15,  9.9,  13.55,  15.6,  16.6,  19.6,  21.0,  22.7,  25.85,  27.6,  31.0], LINES = [5,  8,  12,  11,  6,  3,  6,  4,  4,  8,  6,  8,  7];
+  var DUR = 36.8, AT = [0.2, 2.25, 5.3, 10.1, 13.8, 16.25, 17.85, 20.3, 22.05, 24.25, 27.3, 29.65, 32.4], LINES = [5, 8, 12, 11, 6, 3, 6, 4, 4, 8, 6, 8, 7];
   var V, PH, A = {}, BK = [], SL = [], LY = [], NZC = [], CLEAN, CTX, N = 15;
   // phone geometry (css px): #ph at (155, 214), 230 x 448; screen at +9, 212 x 430
-  var PX0 = 155, PY0 = 214, PW = 230, PHh = 448, CX = PX0 + PW / 2, CY = PY0 + PHh / 2;
+  var PX0 = 155, PY0 = 250, PW = 230, PHh = 448, CX = PX0 + PW / 2, CY = PY0 + PHh / 2;
   function rnd(s){ var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   // ---- the street, our own drawing (one lamp, two buildings with lit windows, a wall with a cat, the road) ----
   function street(c, W, H, o){ o = o || {}; var g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#0a0f22'); g.addColorStop(.55, '#131a33'); g.addColorStop(1, '#101113'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g.addColorStop(0, '#aebfff'); g.addColorStop(.18, '#aebfff'); g.addColorStop(.34, '#8fa0e0'); g.addColorStop(.5, '#33428a'); g.addColorStop(.7, '#1b2240'); g.addColorStop(1, '#16171a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     var s = W / 424;
     c.fillStyle = '#1b1e26'; c.fillRect(0, 250 * s, 150 * s, 420 * s); c.fillRect(300 * s, 190 * s, 124 * s, 480 * s);
     c.fillStyle = '#16171a'; c.fillRect(150 * s, 330 * s, 70 * s, 340 * s);
     for (var i = 0; i < 26; i++) { var bx = i < 12 ? 18 + (i % 3) * 42 : 316 + (i % 3) * 36, by = (i < 12 ? 280 + Math.floor(i / 3) * 70 : 220 + Math.floor((i - 12) / 3) * 62);
-      if (rnd(i + 3) < .45) continue; c.fillStyle = rnd(i + 9) < .5 ? 'rgba(200,215,255,.55)' : 'rgba(239,236,226,.5)'; c.fillRect(bx * s, by * s, 22 * s, 30 * s); }
+      if (rnd(i + 3) < (o.slide ? .75 : .45)) continue; c.fillStyle = rnd(i + 9) < .5 ? 'rgba(200,215,255,' + (o.slide ? .25 : .55) + ')' : 'rgba(239,236,226,' + (o.slide ? .22 : .5) + ')'; c.fillRect(bx * s, by * s, 22 * s, 30 * s); }
     // the road and the lamp's pool on it
     c.fillStyle = '#0e0f13'; c.fillRect(0, 670 * s, W, H - 670 * s);
     var lg = c.createRadialGradient(250 * s, 720 * s, 0, 250 * s, 720 * s, 170 * s); lg.addColorStop(0, 'rgba(239,236,226,.35)'); lg.addColorStop(1, 'rgba(239,236,226,0)'); c.fillStyle = lg; c.fillRect(0, 560 * s, W, 300 * s);
@@ -3686,14 +3691,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     tail(.2, 1); if (o.ghost) { tail(1.3, .55); tail(.75, .4); }
     // the lamp post and its head (the one light in the shot)
     c.fillStyle = '#2a2b30'; c.fillRect(246 * s, 300 * s, 8 * s, 290 * s); c.fillRect(246 * s, 300 * s, 46 * s, 6 * s);
-    var hg = c.createRadialGradient(288 * s, 318 * s, 0, 288 * s, 318 * s, 120 * s); hg.addColorStop(0, 'rgba(238,242,255,.9)'); hg.addColorStop(.12, 'rgba(238,242,255,.45)'); hg.addColorStop(1, 'rgba(238,242,255,0)');
-    c.fillStyle = hg; c.fillRect(160 * s, 190 * s, 260 * s, 260 * s); c.fillStyle = '#eef2ff'; c.beginPath(); c.ellipse(288 * s, 314 * s, 14 * s, 6 * s, 0, 0, 7); c.fill();
+    var hg = c.createRadialGradient(288 * s, 318 * s, 0, 288 * s, 318 * s, 120 * s); hg.addColorStop(0, 'rgba(200,215,255,.6)'); hg.addColorStop(.12, 'rgba(200,215,255,.4)'); hg.addColorStop(1, 'rgba(238,242,255,0)');
+    c.fillStyle = hg; c.fillRect(160 * s, 190 * s, 260 * s, 260 * s); var sg = c.createRadialGradient(288 * s, 300 * s, 0, 288 * s, 300 * s, 360 * s); sg.addColorStop(0, 'rgba(200,215,255,.5)'); sg.addColorStop(1, 'rgba(200,215,255,0)'); c.fillStyle = sg; c.fillRect(0, 0, W, 700 * s); c.fillStyle = '#eef2ff'; c.beginPath(); c.ellipse(288 * s, 314 * s, 14 * s, 6 * s, 0, 0, 7); c.fill();
   }
   function noise(W, H, seed){ var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data;
     for (var i = 0; i < d.length; i += 4) { var q = i >> 2, v = rnd(q * .013 + seed * 7.31) * rnd(q * .029 + seed * 3.7 + 1); v = Math.pow(v, 1.6) * 255; d[i] = v * .86; d[i + 1] = v * .9; d[i + 2] = v; d[i + 3] = 255; }
     x.putImageData(im, 0, 0); return cv; }
   // fan angles: 7 on the left, 8 on the right, none straight up (the phone covers the middle)
-  var ANG = []; (function(){ for (var i = 0; i < 7; i++) ANG.push(-62 + i * 7); for (i = 0; i < 8; i++) ANG.push(20 + i * 6); })();
+  var ANG = []; (function(){ for (var i = 0; i < 7; i++) ANG.push(-56 + i * 6); for (i = 0; i < 8; i++) ANG.push(20 + i * 5.2); })();
   (function build(){
     var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3706,7 +3711,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     CTX = $('photo').getContext('2d');
     // the 15 shots: each the same street, dark, with its own grain (shot 9 caught the cat's tail moving)
     for (i = 0; i < N; i++) { e = document.createElement('div'); e.className = 'sl'; var cv = document.createElement('canvas'); cv.width = 184; cv.height = 352; var c = cv.getContext('2d');
-      var src = document.createElement('canvas'); src.width = 424; src.height = 860; street(src.getContext('2d'), 424, 860, { ghost: i === 8 });
+      var src = document.createElement('canvas'); src.width = 424; src.height = 860; street(src.getContext('2d'), 424, 860, { ghost: i === 8, slide: true });
       c.filter = 'brightness(.62)'; c.drawImage(src, 0, 0, 184, 352); c.filter = 'none'; c.globalCompositeOperation = 'screen'; c.globalAlpha = .34; c.drawImage(noise(92, 176, 40 + i), 0, 0, 184, 352);
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       e.appendChild(cv); var xh = document.createElement('div'); xh.className = 'xh'; xh.innerHTML = '<svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 4v10M20 26v10M4 20h10M26 20h10" stroke="#c8d7ff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="none" stroke="#c8d7ff" stroke-width="1.5"/></svg>'; e.appendChild(xh);
@@ -3723,19 +3728,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     while (S.length < 7) S.push(S[S.length - 1] + 2);
-    var L = S.slice(0, 7); A.L = L;
+    var L = S.slice(0, 7); A.L = L; A.S = S.slice();
     A.hold = at('hold', 1, L[0] + .9); A.dark = at('dark', 1, L[0] + 2.8); A.faking = at('faking', 1, L[0] + 3.8);
-    A.take = at('take', 1, L[1] + 1.4); A.fifteen = at('fifteen', 1, L[1] + 2.4); A.grainy = at('grainy', 1, L[1] + 3.4);
+    A.google = at('google', 1, 5.2); A.take = at('take', 1, L[1] + 1.4); A.fifteen = at('fifteen', 1, L[1] + 2.4); A.grainy = at('grainy', 1, L[1] + 3.4);
     A.lines = at('lines', 1, L[2] + .4); A.moved = at('moved', 1, L[2] + 2.8);
     A.grain = at('grain', 1, L[3] + .2); A.street = at('street', 1, L[3] + 2.4); A.stacking = at('stacking', 1, L[3] + 3.6); A.fades = at('fades', 1, L[3] + 4.6);
     A.one = at('one', 1, L[4] + .6); A.many = at('many', 1, L[4] + 1.6); A.picks = at('picks', 1, L[4] + 3.6); A.bright = at('brightness', 1, L[4] + 4.2); A.colour = at('colour', 1, L[4] + 5.0);
-    A.budget = at('budget', 1, 26.4); A.skip = at('skip', 1, 28.4); A.send = at('send', 1, 31.0);
-    A.endc = Math.min(Math.max(A.send + 2.5, DUR - 1.9), DUR - 1.9);
+    A.budget = at('budget', 1, 27.9); A.skip = at('skip', 1, 30.0); A.send = at('send', 1, 32.4);
+    A.endc = Math.min(Math.max(A.send + 2.4, DUR - 1.95), DUR - 1.9);
     A.fire = A.take - .1; A.fireStep = Math.max(.1, Math.min(.18, (A.grainy + .5 - A.fire) / N));
-    A.capStart = 0; A.capEnd = A.skip + 2.6;
+    A.capStart = 0; A.capEnd = A.budget - .15;
     // IN-PLACE FIX (K13, Ref 49): the shots pill restyles on its words, the source line in the verdict
     PR.restyle($('sh1'), A.many + .1, { to: { color: SET.hero[1] }, d: .4 });
-    PR.mark($('dials'), A.bright + .5, { label: 'picked', side: 'right' });
     // the verdict: one SKIP stamp on the phone itself, its line under it (series kit)
     POS.reset();
     POS.stamp('skip', { at: A.skip + .05, x: CX + 46, y: PY0 + 150, size: 112, line: 'Paying more just<br>for night mode', lineW: 200, z: 16 });
@@ -3758,7 +3762,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('title'), 'tree', 'the opening hit');
     ['far', 'floor', 'deck', 'ph', 'cut'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the shots and the cut piece move with the ticks and the bed'); });
     ['title', 'chip10', 'send', 'src'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
-    window.COVER = .6; KM.publish();
+    window.COVER = .6; KM.publish({ bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, soft: true, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });   // soft pad bed: no hats (the scratchy-sound fix, 23 Dec)
   }
   function sn(t, a, b){ return Math.sin(P(t, a, b) * Math.PI); }
   function vis(el, o){ el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; }
@@ -3778,26 +3782,29 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var turn = sn(t, A.one - .15, A.many + 1.4), shw = sn(t, A.picks - .1, A.picks + .5), bri = sn(t, A.bright - .1, A.bright + .5);
     var lift = sn(t, A.budget - .1, A.budget + .5), jolt = sn(t, A.skip - .02, A.skip + .35), rise = sn(t, A.send - .1, A.send + .6);
     var br = t > A.skip + .6 ? .01 * Math.sin((t - A.skip) * 3) : 0;
-    var ptx = -10 * lgr + 10 * rst + 3 * kick * Math.sin(t * 40) + trem * .6, pty = -10 * lean - 6 * pulse15 + 7 * dip - 14 * pull - 8 * lift + 5 * jolt - 12 * rise + 2.2 * Math.sin(t * 1.7) + trem,
-        prt = -5 * lean + 4 * nod - 3 * dip - 4 * lgr + 4 * rst + 6 * turn + 3 * shw - 2 * jolt + 1.4 * Math.sin(t * 1.1),
+    var bump = 0; (A.S || []).forEach(function(st){ bump += sn(t, st - .05, st + .45); });   // every sentence moves the phone (ALIVE REACT)
+    var frame = E.inOut3(P(t, 0, A.fire)), sweep = Math.sin(frame * Math.PI * 1.5);        // the opening: the phone frames the street (slow sweep while the ring counts)
+    var follow = sn(t, A.fire + .3, A.lines + .2), lineup = sn(t, A.lines - .1, A.moved + .6), after = t > A.send ? 1 : 0;
+    var ptx = -10 * lgr + 10 * rst + 3 * kick * Math.sin(t * 40) + trem * .6 + 12 * sweep + 10 * follow * Math.sin(t * 2.4) - 8 * lineup, pty = -10 * lean - 6 * pulse15 + 10 * dip - 14 * pull - 8 * lift + 5 * jolt - 12 * rise + 2.2 * Math.sin(t * 1.7) + trem - 6 * bump - 10 * frame * (1 - frame) * 4 + 4 * after * Math.sin((t - A.send) * 3.4),
+        prt = -5 * lean + 8 * nod - 5 * dip - 4 * lgr + 4 * rst + 6 * turn + 3 * shw - 2 * jolt + 1.4 * Math.sin(t * 1.1) + 4 * sweep + 4 * follow * Math.sin(t * 1.9) + 3 * lineup + 2.5 * bump + 2 * after * Math.sin((t - A.send) * 2.2),
         psc = 1 + .05 * lean + .04 * pulse15 + .03 * kick + .04 * pull + .05 * step + .03 * bri + .03 * lift + .03 * rise + br;
     $('ph').style.transform = 'translate(' + ptx.toFixed(2) + 'px,' + pty.toFixed(2) + 'px) rotate(' + prt.toFixed(3) + 'deg) scale(' + (psc * (1 - .1 * turn)).toFixed(4) + ',' + psc.toFixed(4) + ')';
     // ---- the 15 shots ----
-    var deckX = 462, deckY = 430, leftX = 78;
+    var deckX = 462, deckY = 466, leftX = 78;
     SL.forEach(function(s, i){
       var f0 = A.fire + i * A.fireStep, fk = E.out3(P(t, f0, f0 + .3)), a = ANG[i] * Math.PI / 180, R = 250;
-      var fx = 270 + R * Math.sin(a) - 46, fy = 600 - R * Math.cos(a) - 88, frot = ANG[i] * .55;
+      var fx = 270 + 215 * Math.sin(a) - 46, fy = 636 - 215 * Math.cos(a) - 88, frot = ANG[i] * .55;
       var x = mix(CX - 46, fx, fk), y = mix(PY0 + 40, fy, fk), rot = frot * fk, sc = .6 + .4 * fk, o = fk;
       var ak = alignK(i), dx = deckX - 46 + (i - 7) * .8, dy = deckY - 88 - i * 1.6;
       x = mix(x, dx, ak); y = mix(y, dy, ak); rot = mix(rot, (i - 7) * .3, ak);
       // the compare: the top two shots lift out side by side, bigger, so the grain shows
       var top = i === N - 1, sec = i === N - 2;
-      if (top || sec) { var tx = top ? deckX - 46 : leftX - 46, ty = 330; x = mix(x, tx, cmpK); y = mix(y, ty, cmpK); sc = mix(sc, 1.25, cmpK); rot = mix(rot, top ? 3 : -3, cmpK); }
+      if (top || sec) { var tx = top ? deckX - 46 : leftX - 46, ty = 366; x = mix(x, tx, cmpK); y = mix(y, ty, cmpK); sc = mix(sc, 1.25, cmpK); rot = mix(rot, top ? 3 : -3, cmpK); }
       // stacking: everything flies into the screen and melts into the photo
       var ik = E.inOut3(P(t, A.stacking - .15 + i * .03, A.stacking + .55 + i * .03));
       x = mix(x, CX - 46, ik); y = mix(y, CY - 88, ik); sc = mix(sc, 2.2, ik); rot = mix(rot, 0, ik); o = o * (1 - ik);
       // the close: they fan out once from behind the phone, half seen, and fold back
-      if (fanOut > .01) { var fx2 = 270 + 230 * Math.sin(a) - 46, fy2 = 590 - 230 * Math.cos(a) - 88; x = mix(CX - 46, fx2, fanOut); y = mix(CY - 88, fy2, fanOut); rot = ANG[i] * .5 * fanOut; sc = .9; o = .75 * fanOut; }
+      if (fanOut > .01) { var fx2 = 270 + 200 * Math.sin(a) - 46, fy2 = 626 - 200 * Math.cos(a) - 88; x = mix(CX - 46, fx2, fanOut); y = mix(CY - 88, fy2, fanOut); rot = ANG[i] * .5 * fanOut; sc = .9; o = .75 * fanOut; }
       s.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')'; vis(s.el, o);
       s.xh.style.opacity = sn(t, A.lines + i * .05 + .3, A.lines + i * .05 + .75).toFixed(3);
       s.ring.style.opacity = ((top || sec) ? E.out3(P(t, A.street - .05, A.street + .3)) * (1 - ik) : 0).toFixed(3);
@@ -3808,8 +3815,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var bx = deckX - 46 + 22, by = deckY - 88 + 100; cut.style.transform = 'translate(' + (bx + 26 * k1 + 20 * k2).toFixed(1) + 'px,' + (by - 30 * k1 + 260 * k2).toFixed(1) + 'px) rotate(' + (14 * k1 + 60 * k2).toFixed(1) + 'deg)'; vis(cut, Math.min(1, ck * 8) * (1 - k2)); }
     else vis(cut, 0);
     // ---- the screen: the photo, its grain, the brightness and colour the phone picks ----
-    var b = mix(.45, 1.0, merge) + .55 * bri * E.inOut3(P(t, A.bright - .1, A.bright + .2)) * (1 - E.inOut3(P(t, A.bright + .4, A.bright + 1.0)));
-    b = b + .2 * E.inOut3(P(t, A.bright + .3, A.bright + 1.0));
+    var b = mix(.8, .92, merge) + .55 * bri * E.inOut3(P(t, A.bright - .1, A.bright + .2)) * (1 - E.inOut3(P(t, A.bright + .4, A.bright + 1.0)));
+    b = b + .1 * E.inOut3(P(t, A.bright + .3, A.bright + 1.0));
     var shotLife = E.out3(P(t, .0, .3)) * (1 - E.inOut3(P(t, A.fire - .1, A.fire + .1)) * .4);   // frame 0: a dark live view
     var sig = .85 / Math.sqrt(1 + 14 * merge), tint = .22 * (1 - E.inOut3(P(t, A.colour - .1, A.colour + .6))), warm = .1 * E.inOut3(P(t, A.colour, A.colour + .6));
     CTX.globalCompositeOperation = 'source-over'; CTX.globalAlpha = 1; CTX.filter = 'brightness(' + b.toFixed(3) + ')'; CTX.drawImage(CLEAN, 0, 0); CTX.filter = 'none';
@@ -3817,6 +3824,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     CTX.globalAlpha = warm; CTX.fillStyle = SET.ink; CTX.globalCompositeOperation = 'soft-light'; CTX.fillRect(0, 0, 424, 860);
     CTX.globalCompositeOperation = 'screen'; CTX.globalAlpha = sig * shotLife; CTX.drawImage(NZC[Math.floor(t * 10) % 6], 0, 0, 424, 860);
     CTX.globalCompositeOperation = 'source-over'; CTX.globalAlpha = 1;
+    var rc = $('rcv').getContext('2d'); rc.clearRect(0, 0, 212, 120); rc.save(); rc.translate(0, 120); rc.scale(1, -1); rc.drawImage($('photo'), 0, 560, 424, 300, 0, 0, 212, 150); rc.restore();
+    $('refl').style.transform = 'translate(' + (ptx * .9).toFixed(1) + 'px,' + (-pty * .4).toFixed(1) + 'px) scale(' + psc.toFixed(3) + ',1)';
     // the shutter: the hold-still ring counts through the question, the button presses with each shot
     var rp = E.inOut3(P(t, 0, A.fire)), ring = $('ring'), RC = 2 * Math.PI * 26; ring.style.strokeDasharray = RC.toFixed(1); ring.style.strokeDashoffset = (RC * (1 - rp)).toFixed(1);
     $('btn').setAttribute('r', (20 - 3 * Math.min(1, kick)).toFixed(2));
@@ -3824,7 +3833,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var shk = E.out3(P(t, A.fifteen - .05, A.fifteen + .3)) * (1 - E.inOut3(P(t, A.skip - .3, A.skip)));
     vis($('shots'), shk); $('shots').style.transform = 'translateX(-50%) scale(' + (1 + .12 * sn(t, A.fifteen - .05, A.fifteen + .4) + .1 * sn(t, A.many - .05, A.many + .4)) + ')';
     $('sh1').textContent = t < A.many ? (t < A.one ? '15 shots' : '1 shot?') : '15 shots, stacked';
-    vis($('flash'), .55 * Math.max(0, 1 - Math.abs(t - (A.fire + .02)) / .12) + .25 * kick * (t < fireEnd ? 1 : 0));
+    var md = E.out3(P(t, A.google - .1, A.google + .3)) * (1 - E.inOut3(P(t, A.picks - .4, A.picks - .1))); vis($('mode'), md);
+    vis($('flash'), .4 * E.out3(P(t, A.fire - .05, A.fire + .05)) * (1 - E.inOut3(P(t, A.fire + .05, A.fire + .5))));
     // the stack's depth: on "many" the screen splits into its 15 layers behind the phone, then they close up
     var ex = sn(t, A.many - .1, A.many + 1.3);
     LY.forEach(function(ly, i){ var k = (i + 1) / N; ly.style.transform = 'translate(' + (-11 * k * N * ex / 3).toFixed(1) + 'px,' + (-6 * k * N * ex / 3).toFixed(1) + 'px)'; vis(ly, ex * (.85 - .4 * k)); });
@@ -3848,11 +3858,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     glow(CX / 2, CY / 2, 130, SET.lift, .28 * (.85 + .15 * Math.sin(t * 2))); glow(CX / 2, (PY0 + 120) / 2, 70, SET.spec, .05 + .08 * merge);
     // ---- live captions from frame 0 until the verdict line ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(fifteen|stack|many)/i.test(w) ? 'var(--fix)' : /^(grain|faking|skip)/i.test(w) ? 'var(--acc)' : null; });
-    $('cap2').style.visibility = t >= A.send - .15 || t >= A.endc ? 'hidden' : '';
+    $('cap2').style.visibility = t >= A.budget - .1 || t >= A.endc ? 'hidden' : '';
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
-  POS.install({ n: 1, next: 'is 200 MP really better?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
+  POS.install({ n: 2, next: 'is 200 MP really better?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
   window.__A = A; window.HOLDS = [[DUR - 2.4, DUR]];
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;

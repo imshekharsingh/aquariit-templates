@@ -8213,5 +8213,51 @@
    "firstSecondTension": "yes",
    "payoff": "verdict"
   }
+ },
+ "showreel-c3-why-plane-window": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 1: why is there a tiny hole in a plane window? (cabin window with a pinhole circled; panes part into a side cut-through of glass slabs, cabin left, sky right; air through the middle pane's hole, the outer pane bows and holds the pressure, cracks, the middle pane bends and holds; back to the front: fog builds, damp air leaves through the hole, it clears; end card 'The middle pane is the spare.' + source + Next).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': relaunch episode Nº 1 (pen cap parked). Built as a standalone three.js page; independent review 40/50 READY TO POST on build 3 (local mix). Brands only in the caption (no brands on screen).",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️\n\nThe window has three panes and the hole is in the middle one. Cabin air reaches the gap, so the outer pane carries the pressure and the middle pane stays ready as the spare. It also lets damp air out, so the window rarely fogs.\n\nSources: the director of technology at window maker GKN Aerospace (via Gizmodo) and KLM's blog.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why is there a hole in a plane window",
+   "airplane window hole",
+   "plane window three panes",
+   "breather hole",
+   "why airplane windows have holes",
+   "why is it like that"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#aviation",
+   "#travelfacts",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "KLM Blog: There is a hole in the window",
+    "url": "https://blog.klm.com/there-is-a-hole-in-the-window/"
+   },
+   {
+    "title": "Gizmodo: Why is there a hole in airplane windows? (GKN Aerospace director of technology)",
+    "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"
+   }
+  ],
+  "style": {
+   "lengthS": 23.9,
+   "wordsPerS": 2.7,
+   "shotChanges": 2,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a three-pane plane window whose middle pane has a pinhole",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
