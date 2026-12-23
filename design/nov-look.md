@@ -55,6 +55,10 @@ web-ink-vermilion until the numbers say otherwise (read: 3 s skip under 50 % and
   and while the code types; empty lower third). Waive with ONE line in review/web/<reel>.md:
   `WAIVED: TEXT-SIZE SPREAD <exact check names> (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)`.
   Raise mono labels to 18 px anyway; every word the voice says (hook, caption line, code) must read at phone size: the bar reviewer checks it.
+- Waiver line that works (92-textjump, LOCAL DRAFT PASS 23 Dec): `WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec,
+  client 09:00 IST: November look, design/nov-look.md)`. Names are bare (SPREAD, not OQA-SPREAD); TEXT-SIZE / RENDER-SIZE-SPREAD are honoured
+  only when the reason cites design/nov-look.md (fix from branch claude/trial-winner-look-*). A scene copied from numbers.html also needs
+  window.CALM (calm check), window.ELEMENT_SOUND + data-sfx (item 18), and voice.gap ~.55 to keep PACE at 2.7 or under.
 - Kit blocks: a scene built from numbers.html without the kit head is outside check 5c; that is fine for these reels. Do NOT inline the scene
   light / form light / colour pieces (PX/PO/PC): they would restyle the look we are bringing back.
 - Everything else stays: UI CLEAN, HERO ACTS, LOCAL DRAFT, follow fix (series tag: let

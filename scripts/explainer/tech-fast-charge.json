@@ -1,0 +1,154 @@
+{
+  "name": "showreel-tech-fast-charge",
+  "seek": "scripts/explainer/tech-fast-charge.html",
+  "style": "Tech buyer's-question verdict reel, the first longer Tech story (client 23 Dec): Is fast charging worth it? Our own phone at 12 % on our own 20 W charger, you leave in 20 min; the charger flips to 40 W in place; the phone's own charge chart draws 40 W to 50 % at 20 min and 20 W at 30 min (Apple Support 102574); past 80 % both trickle (Apple batteries page); heat slows it; overnight both reach 100 % long before morning; keep frame: verdict card + send line. One camera that pushes and pulls, one hero (the phone); house look tech-graphite-cobalt.",
+  "dur": 36.7,
+  "fps": 60,
+  "blur": 3,
+  "shutter": 0.1,
+  "grain": 1,
+  "vignette": false,
+  "cover": 0.4,
+  "palette": "black",
+  "voice": {
+    "text": "Twenty minutes till you leave. Your phone's at twelve percent. Will a faster charger save you? Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. Your old one? About thirty. But past eighty percent, charging slows to a trickle, whatever the charger. And if it's hot, the phone slows down on its own. So overnight, a faster charger buys you nothing. Worth it, if you top up in a hurry. Send this to whoever's buying a charger for Christmas.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "gap": 1.0,
+    "at": [
+      0.2,
+      2.25,
+      4.6,
+      7.4,
+      13.1,
+      14.3,
+      16.2,
+      21.2,
+      25.1,
+      29.1,
+      32.1
+    ],
+    "speeds": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.85,
+      0.85,
+      0.85,
+      0.85
+    ]
+  },
+  "qa": {
+    "focus": {
+      "demo": [
+        50,
+        222,
+        286,
+        622
+      ],
+      "subject": [
+        50,
+        222,
+        286,
+        622
+      ],
+      "from": 0.3,
+      "to": 2.3
+    },
+    "mute": {
+      "before": {
+        "say": "trickle"
+      },
+      "after": [
+        31.6,
+        32.1
+      ],
+      "span": 1.5
+    },
+    "palette": {
+      "ground": [
+        "#16171a",
+        "#101113",
+        "#08090a"
+      ],
+      "product": [
+        "#2b55ff",
+        "#1838d6",
+        "#c8d7ff",
+        "#eef2ff",
+        "#6d7078",
+        "#1f2024"
+      ],
+      "lead": "#2b55ff",
+      "support": [
+        "#c8d7ff",
+        "#efece2",
+        "#1f2024",
+        "#16171a",
+        "#6d7078",
+        "#9be15a"
+      ],
+      "alert": "#c8d7ff",
+      "ink": "#101113",
+      "look": "tech-graphite-cobalt"
+    },
+    "textclear_ok": [],
+    "flicker_ok": [
+      [
+        0.0,
+        4.6,
+        "declared: the leave-in counter ticks down, the phone jolts on twelve"
+      ],
+      [
+        4.2,
+        8.0,
+        "declared: the charger flips its number from 20 W to 40 W, the title swaps in"
+      ],
+      [
+        6.0,
+        16.0,
+        "declared: the camera pushes onto the chart, the 40 W and 20 W lines draw, the percent counts 12 to 50"
+      ],
+      [
+        15.0,
+        25.0,
+        "declared: the camera pulls out, both lines run on and bend into a trickle, the card restyles, the phone shivers hot"
+      ],
+      [
+        24.0,
+        29.5,
+        "declared: the axis widens to the night, the camera pushes in and pulls out"
+      ],
+      [
+        28.0,
+        36.5,
+        "declared: the verdict card lands, row checks pop, source pill and send line"
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "fact": "iPhone 17, 17 Pro and 17 Pro Max: up to 50 % in about 20 minutes with a 40 W adapter or higher; iPhone 17e and iPhone Air: about 30 minutes with a 20 W adapter or higher; fast charging might not work when too cold or too hot",
+      "url": "https://support.apple.com/102574",
+      "read": "2026-12-23"
+    },
+    {
+      "fact": "Apple lithium-ion batteries fast charge to about 80 % of capacity, then switch to slower trickle charging, which extends battery lifespan; software may limit charging above 80 % when recommended battery temperatures are exceeded",
+      "url": "https://www.apple.com/batteries/why-lithium-ion/",
+      "read": "2026-12-23"
+    }
+  ],
+  "capture": {
+    "noGpu": true
+  },
+  "look": {
+    "on": true,
+    "kit": "scripts/kit/look.js",
+    "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+  },
+  "max_len": 37
+}

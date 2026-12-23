@@ -21,3 +21,8 @@ Facts: US Fire Administration cooking safety flyer ("Never try to stop a grease 
 sheet on top of the pan." "Turn the burner off. Keep the lid on the pan until it is cool."); USFA cooktop pictograph ("Do not move the pan.");
 University of Illinois Extension (water next to hot oil turns into superheated steam almost instantly). Water is denser than oil (sinks).
 DO NOT SAY: statistics, a ranking of Christmas Day for fires (not confirmed on a primary page), any brand, fire extinguisher advice.
+
+## v2 (23 Dec 2026 ~09:30 IST): clearer story, what doesn't work / what works
+Why: Prashant asked for a cleaner, longer storyline test (Tech-style "what's worth it, what's not"). Turns Out's own numbers (collect 50950477999) show average watch ~10-12 s at every length 17-22 s and the longest reel (parking signs 21.9 s) with the worst hold (48 %) and skip (42 %), so the length goes only as far as the new beat needs (20.9 -> 24.2 s, under the 25 s cap), not to 30 s.
+New beat (13.2-17.3 s): "Don't carry it to the sink: leave the pan where it is." The burning pan lifts toward the sink and tips, burning oil spills and flames up on the hob, then the what-if rewinds back onto the burner. Source: London Fire Brigade pan fires ("don't try to move the pan"), USFA pictograph 34 ("Do not move the pan").
+Keep frame: lid on + heat off (marks), with two crossed befores: the glass of water and the pan being carried.

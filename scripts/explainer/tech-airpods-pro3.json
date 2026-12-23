@@ -1,0 +1,132 @@
+{
+ "name": "showreel-tech-airpods-pro3",
+ "seek": "scripts/explainer/tech-airpods-pro3.html",
+ "style": "Tech single-product storyline reel (client 23 Dec; posting-plan 3, 7): AirPods Pro 3, $249: which part is new? Our own drawing of the new earbud (hero, $249 tag) beside the old Pro 2 bud; the quiet (noise rings smooth into one lime ring on the new bud only; Apple: up to 2x Pro 2), heart rate (new, but the pulse jumps onto a watch), translation (the new bud pushes the chip over to the old bud: Pro 2 gets it too, with a recent iPhone); the card restyles into the verdict (Need more quiet: upgrade / Otherwise: keep your Pro 2). One still camera with a slow push; house look tech-graphite-cobalt.",
+ "dur": 28.0,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Your Pro 2 still work. So what do you get for two hundred forty-nine dollars? The quiet: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your Pro 2 pair gets it too, with a recent iPhone. So if you need more quiet, upgrade. Otherwise, keep your Pro 2.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   2.0,
+   5.7,
+   10.8,
+   13.9,
+   17.3,
+   21.9,
+   24.6
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    20,
+    190,
+    500,
+    540
+   ],
+   "subject": [
+    250,
+    200,
+    470,
+    500
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "quiet"
+   },
+   "after": [
+    26.5,
+    27.0
+   ],
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#16171a",
+    "#101113",
+    "#08090a"
+   ],
+   "product": [
+    "#2b55ff",
+    "#1838d6",
+    "#c8d7ff",
+    "#eef2ff",
+    "#6d7078",
+    "#1f2024"
+   ],
+   "lead": "#2b55ff",
+   "support": [
+    "#c8d7ff",
+    "#efece2",
+    "#1f2024",
+    "#16171a",
+    "#6d7078",
+    "#9be15a",
+    "#2a2b30"
+   ],
+   "alert": "#c8d7ff",
+   "ink": "#101113",
+   "look": "tech-graphite-cobalt"
+  },
+  "textclear_ok": [],
+  "flicker_ok": []
+ },
+ "sources": [
+  {
+   "fact": "AirPods Pro 3: up to 8 h listening with ANC; up to 6.5 h with heart rate sensing during workouts; heart rate sensor for workouts (iPhone, iOS 26)",
+   "source": "Apple, AirPods Pro 3 Technical Specifications",
+   "url": "https://www.apple.com/airpods-pro/specs/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "Active Noise Cancellation up to 2x more effective than AirPods Pro 2 (Apple's test)",
+   "source": "Apple Newsroom, AirPods Pro 3 introduce the ultimate audio experience, 9 Sep 2025",
+   "url": "https://www.apple.com/uk/newsroom/2025/09/airpods-pro-3-introduce-the-ultimate-audio-experience/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "Live Translation (beta) works with AirPods Pro 2 or later and an Apple Intelligence-enabled iPhone on iOS 26 or later",
+   "source": "Apple Support 125135, AirPods Pro 3 Tech Specs",
+   "url": "https://support.apple.com/en-gb/125135",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "AirPods Pro 3 price $249 (US)",
+   "source": "MacRumors AirPods Pro 3 roundup",
+   "url": "https://www.macrumors.com/roundup/airpods-pro/",
+   "read": "2026-12-23"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 30
+}
