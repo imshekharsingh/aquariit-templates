@@ -8346,9 +8346,9 @@
    "payoff": "fact"
   },
   "looked": {
-   "ok": false,
-   "line": "Being rendered again with the right font, still aiming for Thu 24 20:00 IST",
-   "by": "coordinator 23 Dec 23:49 IST"
+   "ok": true,
+   "line": "Night rework in Inter: the square lid drops, the round one can't",
+   "by": "coordinator 23 Dec 23:49 IST for this version (stored v3, run 51411084391, matched to the local final frame by frame, font and cover included; pictures only)"
   }
  },
  "showreel-96-ticker": {
