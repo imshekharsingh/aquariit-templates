@@ -69,3 +69,8 @@ UI CLEAN: PASS (showreel-91-iconwords-nov; 2026-12-23T04:31Z)
 SCRIPT CLEAR: PASS (showreel-91-iconwords-nov; 2026-12-23T04:31Z)
 HERO IDLE: PASS (showreel-91-iconwords-nov; 2026-12-23T04:31Z)
 HERO ACTS: PASS (showreel-91-iconwords-nov; 2026-12-23T04:31Z)
+
+## CRITIC + BAR, November look, local draft 05663b5e on c19be074 (craft thread, 23 Dec 2026 ~10:10 IST)
+Round 1 (6a921534) BELOW: "add_sho" typing behind "Add to cart" at 1 s, deck layers cross-fading on top of each other at 9 s, an empty deck plus a stray dot at 15-16 s, ghost preview of unsaid hook words. Round 2 checked on full-size frames at 0.5, 1, 9.8, 14.7, 16.6 s and the builder's 10-frame sheet: the label steps aside before the name fades in, each deck layer leaves before the next arrives, "HIDDEN · SPACE KEPT" and the 28 PX slot show on "Now", unsaid words are hidden (first line from frame 0 is fine: said by 0.6 s). The "block" token's 0.3 s flight at ~14.7 s reads as motion at normal speed, accepted. Look by eye vs web-19-numbers: flat ground, one mint accent, red only on the fault. The buttons change on every voice line.
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-91-iconwords-nov.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft 05663b5e on c19be074)
