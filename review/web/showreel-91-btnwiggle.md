@@ -13,7 +13,7 @@ STEP: local draft and checks, then BAR from the craft thread, cloud Draft, finis
 NEXT: on pass: hidden false, trial-plan.json queue entry 2026-12-24 (first line "Button jumps when you tap it? 🛒").
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: finish render run 51161201063 (after Draft #1 run 51156764374 PASS 8032cba6)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; web trial for Thu 24 (client 22 Dec: all in on web), client posts it as a Trial at 20:00 Thu 24
 
@@ -47,7 +47,7 @@ SCOUT: DONE 23 Dec
 10. Facts: PASS: MDN grid-area, visibility (mdn/content, read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-91-btnwiggle, channel web, postOn 2026-12-24 20:00, hidden true until the finish render; trial-plan queue 2026-12-24 added at unhide
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render
+13. After the render: PASS: finish render run 51161201063 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4435; WARN only: one-frame FLICKER around 8.5 s as tokens land), SOUND GATE -14.0 LUFS / -2.8 dBTP, R2 v/showreel-91-btnwiggle.mp4; full-size run51161201063 noted send; captions hidden false for Thu 24 Dec 20:00 IST (trial)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page card, still camera with one lean-in
 15. Dead runs: PASS: AUTO FLOW: dead runs none; labels keep cycling and the count keeps going up through the keep frame (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 78%; one page card from 0 to the end
@@ -61,26 +61,27 @@ PREMIUM: animation 8/10 (five real re-layouts, missed tap, cell opens, token tra
 SCRIPT: TIMED 23 Dec 34 words, 13.07 s, 2.60 w/s (voice pack 1e2fe2682741, af_heart .9/.88; spoken 0.34-13.41 s, line 5 then moved +0.1 s to 11.5; last word 1.5 s before the end)
 SCRIPT: Tap Add to cart, and the buttons jump. / Adding is shorter, so the plus runs from your thumb. / Stack every label in one grid cell. / Now nothing moves. / The widest label sets the width.
 
-LOCAL DRAFT: PASS bb35a3ec voice 01c08a5b5b40 (showreel-91-btnwiggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T19:50Z, 190 s)
-UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T19:47Z)
-SCRIPT CLEAR: PASS (showreel-91-btnwiggle; 2026-12-22T19:47Z)
-HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T19:48Z)
-HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T19:48Z)
-
-## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 104 px at 1080 wide, 2.3x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.20 high-band ticks a second against 4.04 picture actions a second; 41 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +28 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -15.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.0 dB, mostly the voice)
-- LAB effects against voice: -0.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 229 deg, saturation 49 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 41 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+LOCAL DRAFT: PASS 8032cba6 voice 01c08a5b5b40 (showreel-91-btnwiggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:03Z, 167 s)
+UI CLEAN: PASS (showreel-91-btnwiggle; 2026-12-22T20:01Z)
+SCRIPT CLEAR: PASS (showreel-91-btnwiggle; 2026-12-22T20:01Z)
+HERO IDLE: PASS (showreel-91-btnwiggle; 2026-12-22T20:02Z)
+HERO ACTS: PASS (showreel-91-btnwiggle; 2026-12-22T20:02Z)
 
 ## CRITIC + BAR, local2 59386736 (craft thread, 23 Dec 2026 ~01:20 IST)
 Opened all 21 frames of local1 (4.7 / 7.0 / 7.6 / 8.0 s at full size) and local2 6.8 / 7.0 / 7.6 / 8.0 s. The button acts on every line (labels shove the stepper, the tap misses the plus, labels stack in one cell, the button locks mint at its widest, the count ticks on the keep frame). Fixed on my notes: tilted empty code card + cut photo frame at ~7 s (scroll ends first, card lands straight with line 1 written); the grid token's doubled word and the dark type-in slab at ~7.6 s (source word leaves a gap, line 2 revealed by a clip).
 BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-91-btnwiggle.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, local2 59386736: HERO ACTS 100 % on local1)
+PREFLIGHT-ALL: PASS 8032cba6 (showreel-91-btnwiggle, 52 s)
+
+## LAB lines (2026-12-22, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 104 px at 1080 wide, 2.3x the median word (46 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.39
+- LAB ticks: 0.20 high-band ticks a second against 3.33 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +28 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.0 dB, mostly the voice)
+- LAB effects against voice: -0.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 42 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +28 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 40 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

@@ -1151,11 +1151,14 @@ async function postWatch(env, now = Date.now()) {
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
   const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n))
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
-  if (tq) { let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(day).first(); } catch { /* counts as not posted */ }
+  // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): today's repost (design/trial-plan.json reposts) is watched the same way, on its own row (<day>-r)
+  const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);
+  for (const [t, tday, clock, nm] of [[tq, day, TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
+    let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(tday).first(); } catch { /* counts as not posted */ }
     // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
     // so a deleted post is noticed and a new post of it takes its place
     const verify = tr && tr.state === 'posted' && tr.media_id ? String(tr.media_id) : '';
-    items.push({ name: 'trial:' + tq.reel, trial: tq, verify, ch: TRIAL_PLAN.channel || 'web', key: capKey(tq.first_line), due: Date.parse(`${day}T${(TRIAL_PLAN.clock || '19:00')}:00+05:30`), posted: !!(tr && tr.state === 'posted') && !verify }); }
+    items.push({ name: nm + t.reel, trial: t, tday, verify, ch: TRIAL_PLAN.channel || 'web', key: capKey(t.first_line), due: Date.parse(`${day}T${clock}:00+05:30`), posted: !!(tr && tr.state === 'posted') && !verify }); }
   await db.prepare('CREATE TABLE IF NOT EXISTS post_watch (day TEXT PRIMARY KEY, last TEXT NOT NULL, n INTEGER NOT NULL)').run();
   const row = await db.prepare('SELECT last, n FROM post_watch WHERE day = ?1').bind(day).first();
   const d = postWatchDue(now, items, row ? Date.parse(row.last) : 0, row ? row.n : 0);
@@ -1180,12 +1183,12 @@ async function postWatch(env, now = Date.now()) {
       if (x.verify) {   // the trial was marked posted: same post still there = nothing to do; a newer post of it = relink; none = it was deleted
         if (p && String(p.id) === x.verify) { taken.add(p.id); continue; }
         if (!p && posts.some((m) => String(m.id) === x.verify)) continue;
-        if (!p) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Deleted on Instagram', error = 'The post was deleted on Instagram. Post it again when you are ready.', media_id = NULL, permalink = NULL WHERE day = ?1").bind(day).run();
+        if (!p) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Deleted on Instagram', error = 'The post was deleted on Instagram. Post it again when you are ready.', media_id = NULL, permalink = NULL WHERE day = ?1").bind(x.tday).run();
           if (x.trial.kind === 'experiment') await db.prepare('DELETE FROM reel_uploaded WHERE id = ?1').bind(x.trial.reel).run();
           marked.push(`${x.name} deleted`); continue; }
         taken.add(p.id);
         const at2 = new Date(p.timestamp).toISOString(), link2 = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
-        await db.prepare("UPDATE ig_trial SET media_id = ?2, permalink = ?3, at = ?4, line = 'Posted by hand' WHERE day = ?1").bind(day, String(p.id), link2, at2).run();
+        await db.prepare("UPDATE ig_trial SET media_id = ?2, permalink = ?3, at = ?4, line = 'Posted by hand' WHERE day = ?1").bind(x.tday, String(p.id), link2, at2).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(x.trial.reel, at2).run();
         await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING').bind(String(p.id), x.trial.kind === 'experiment' ? x.trial.reel : null, link2, at2, String(p.caption || '').slice(0, 2000)).run().catch(() => {});
         marked.push(`${x.name} relinked ${new Date(Date.parse(at2) + IST_MS).toISOString().slice(11, 16)}`); continue; }
@@ -1194,7 +1197,7 @@ async function postWatch(env, now = Date.now()) {
       const at = new Date(p.timestamp).toISOString(), link = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
       if (x.trial) {
         await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = \'Posted by hand\', error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
-          .bind(day, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
+          .bind(x.tday, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.trial.reel, at).run();
       } else await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.name, at).run();
       await db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ig_id) DO NOTHING')
@@ -1780,7 +1783,7 @@ async function trialExpPosted(db, day, at) {
 // else the best web reel by views not trialled lately) and claims the day here; scripts/ig-publish.mjs (TRIAL) gets signed links and reports each stage.
 // One row per IST day in D1 ig_trial is the lock: a day that is Posted is never posted again. If the post fails, the app shows "Post it by hand" with the
 // video and the words, and "I posted it" marks the day. GET /api/trial: the plan (clock, queue ahead, history) + the last 30 days with views.
-const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}(-r)?$/;   // <day>-r = that day's winner repost (client 22 Dec 2026: 2 a week beside the daily trial)
 let trialReady = null;
 async function trialDb(env) {
   if (!env.DB) return null;
@@ -1807,6 +1810,7 @@ async function trialApi(request, env, p) {
     let rows = [];
     if (db) try { rows = await trialRows(env, db); } catch (e) { dbErr = String((e && e.message) || e).slice(0, 200); }
     return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
+      reposts: (plan.reposts || []).filter((q) => q && q.reel && q.day >= today).slice(0, 8),   // 22 Dec 2026: winner reposts, own row <day>-r at q.at
       history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow).filter(Boolean), dbError: dbErr || (db ? undefined : 'no-db') });   // share: trials the studio says won (client 20 Dec 2026)
   }
   if (!db) return dbErr ? jres({ error: 'db-unavailable' }, 503) : jres({ error: 'no-db' }, 501);

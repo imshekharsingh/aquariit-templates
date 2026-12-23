@@ -45,6 +45,13 @@
       "kind": "experiment",
       "first_line": "Text jumps while you're reading? 📰",
       "why": "Replaces 88-accordion (client 22 Dec 22:01 IST): back to a November winner family (layout jumps, a fault you felt); 88-accordion stays hidden as a spare"
+    },
+    {
+      "day": "2026-12-24",
+      "reel": "showreel-91-btnwiggle",
+      "kind": "experiment",
+      "first_line": "Button jumps when you tap it? 🛒",
+      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s)"
     }
   ],
   "history": [
@@ -99,7 +106,8 @@
       {
         "n": 6,
         "variable": "opening",
-        "test": "fixed result first, then rewind to the fault"
+        "test": "fixed result first, then rewind to the fault",
+        "moved": "23 Dec (client): moved from the Fri 25 trial to a later trial; Fri 25 runs exp 9"
       },
       {
         "n": 7,
@@ -110,6 +118,12 @@
         "n": 8,
         "variable": "opening",
         "test": "the same day's main reel with a second opening (cheapest test: only the first 3 s change)"
+      },
+      {
+        "n": 9,
+        "variable": "look + opening",
+        "test": "the November package (design/nov-look.md, house look web-nov-classic): flat near-black, Bricolage + JetBrains Mono, one accent, question hook over the fault moving at frame 0, ~2.3 w/s. Client 23 Dec: Wed 23 main + trial, Thu 24 main, Fri 25 trial. Judge: 3 s skip < 50 % and reach > 1,140 at 24 h, confirm on the next few.",
+        "when": "from 2026-12-23"
       }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."
@@ -122,15 +136,15 @@
       "Thu",
       "Sun"
     ],
-    "at": "23:00",
-    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 23:00 IST keeps 3 h from the 20:00 posts; our two best reposts went out late (number-wiggle 23:59 IST, 6,012; dark-flash 22:33 IST) and it is US daytime.",
+    "at": "14:00",
+    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts.",
     "pick": "Best web reels by reach not trialled in repeatAfterDays (node scripts/trial-pick.mjs --list): 10k+ kept masters first, then 2,000+ reach. Each with a fresh first line. The morning audit adds next week's two by Sunday.",
     "app": "Each repost is its own row on its day (D1 key <day>-r), marked Repost · Trial ON · Auto-share OFF, at 'at'. The client posts it himself; nothing posts by itself."
   },
   "reposts": [
     {
       "day": "2026-12-24",
-      "at": "23:00",
+      "at": "14:00",
       "reel": "showreel-35-list",
       "kind": "winner",
       "first_line": "You delete one message and the whole list jumps under your thumb. Why? 🗑️",
@@ -138,7 +152,7 @@
     },
     {
       "day": "2026-12-27",
-      "at": "23:00",
+      "at": "14:00",
       "reel": "showreel-26-longname",
       "kind": "winner",
       "first_line": "One long name, and the button gets shoved right out of the card. Why? 💳",

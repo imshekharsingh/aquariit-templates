@@ -28,6 +28,13 @@ try { const tr = await page.evaluate(async () => { const r = await fetch('/api/t
   console.log('TRIAL API:', 'HTTP ' + tr.s, '| today=' + (tr.j && tr.j.today), '| reel=' + (q ? q.reel : '(none)'), '| rows=' + (tr.j && tr.j.rows ? tr.j.rows.length : '?'), '| dbError=' + ((tr.j && tr.j.dbError) || '-'), tr.j && tr.j.error ? '| error=' + tr.j.error : '');
   console.log('TRIAL ON TODAY:', await page.evaluate(() => [...document.querySelectorAll('#tonight .rc')].map((c) => ((c.querySelector('.chtag') || {}).textContent || '?') + ' / ' + ((c.querySelector('.tmark') || {}).textContent || '-')).join(' | ')));
   console.log('TRIAL SECTION:', await txt('#trial')); } catch (e) { console.log('TRIAL PROBE ERROR', e.message); }
+// 23 Dec 2026 (client 22 Dec: two winner reposts a week beside the daily trial): the plan's reposts and every Repost row the app draws (Today + coming days)
+try { const rp = await page.evaluate(async () => { const j = await (await fetch('/api/trial', { credentials: 'same-origin', cache: 'no-store' })).json();
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const rows = [...document.querySelectorAll('.rc')].filter((c) => /^Repost/.test(((c.querySelector('.rct') || {}).textContent || ''))).map((c) => [(c.querySelector('.rct') || {}).textContent, (c.querySelector('.rch') || {}).textContent, (c.querySelector('.tmark') || {}).textContent, c.closest('#tonight') ? 'in Today list' : 'in coming days'].join(' / '));
+    return { plan: (j.reposts || []).map((q) => q.day + ' ' + q.at + ' ' + q.reel).join(' | '), rows: rows.join(' | ') || '(none)' }; });
+  console.log('REPOSTS PLAN:', rp.plan || '(none)'); console.log('REPOSTS ROWS:', rp.rows);
+  const el = await page.$('.rc.rc-trial'); if (el) await page.screenshot({ path: 'probe/repost-rows.png', fullPage: true }); } catch (e) { console.log('REPOST PROBE ERROR', e.message); }
 // 22 Dec 2026 (client: "I have done nothing yet" but the trial showed Posted): where a Posted mark for today's reels comes from
 try { const why = await page.evaluate(async () => { const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); return r.ok ? r.json() : { error: r.status }; };
     const [up, tr, jr] = await Promise.all([g('/api/uploaded'), g('/api/trial'), g('/api/journey')]); const today = tr.today || jr.today;
@@ -59,12 +66,17 @@ try { const res = await page.evaluate(async () => { const g = async (u) => { con
       const vid = sr.some((x) => x.name === n && (x.video || x.play));
       let want = posted ? 'done' : m.hidden ? 'held' : vid ? 'ready' : 'held';
       if (trial && st === 'done') want = 'done';   // a trial's post mark lives in the trial store, not the journey
+      const late = Date.now() + 5.5 * 36e5 >= Date.parse((j.today || '') + 'T18:30:00Z') && r && r.day === j.today;
+      if (m.hidden && m.heldNote && late) { out.push({ n, st: 'still waiting for its new version', want: 'ready by 18:45 (new version, or unhide the old one)', ok: false }); continue; }   // 23 Dec 2026
       out.push({ n, st, want, ok: st === want || (st === 'work' && want === 'ready') }); }
     for (const [n, m] of Object.entries(caps)) { if (!m || m.hidden || m.sample || !m.postOn || m.postOn < (j.today || '') || shown.has(n)) continue;
       if (sr.some((x) => x.name === n && (x.video || x.play))) out.push({ n, st: 'missing', want: 'ready', ok: false }); }
     return out; });
   for (const x of res) { if (!x.ok) mism++; console.log(`STATUS ${x.ok ? 'OK' : 'MISMATCH'}: ${x.n} shows ${x.st}, sources say ${x.want}`); }
-  console.log(`STATUS CHECK: ${res.length} rows, ${mism} mismatch`); } catch (e) { mism++; console.log('STATUS CHECK ERROR', e.message); }
+  console.log(`STATUS CHECK: ${res.length} rows, ${mism} mismatch`);
+  const leak = await page.evaluate(async () => { const caps = await (await fetch('/showreels/captions.json', { credentials: 'same-origin', cache: 'no-store' })).json();
+    return [...document.querySelectorAll('#s-chan [data-name], #s-chan [data-reel]')].map((x) => x.dataset.name || x.dataset.reel).filter((n) => caps[n] && caps[n].hidden); });
+  for (const n of leak) { mism++; console.log(`STATUS MISMATCH: hidden reel ${n} is listed on a channel page`); } } catch (e) { mism++; console.log('STATUS CHECK ERROR', e.message); }
 // 28 Nov 2026: the journey's stages for today's reels, so a Ready box that stays empty says which stage holds it (no secrets in this output)
 try { const jr = await page.evaluate(async () => { const r = await fetch('/api/journey', { credentials: 'same-origin' }); return r.ok ? r.json() : { error: r.status }; });
   console.log('JOURNEY:', jr.error ? 'HTTP ' + jr.error : 'github=' + jr.github + ' warn=' + JSON.stringify(jr.warn || []));

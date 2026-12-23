@@ -9,7 +9,7 @@ CLIENT'S WORDS: 22 Dec 15:29 IST "You can pickup web trial and web for tomorrow"
 - House look web-ink-vermilion (design/house-looks.json; core 9: no look-board wait).
 TRIED AND REJECTED: a still in-place fix (client 22 Dec: static); naming which browsers obey the tag (no primary source read).
 STEP: cloud draft #2 PASS 4da3a149; CRITIC READY + BAR HOLDS (craft thread); HERO ACTS 100 %.
-CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1), unhidden for Wed 23 Dec 20:00 IST
+CURRENT DRAFT: finish render run 51048515355 PASS (R2 v1) = FALLBACK; hidden again 23 Dec 09:05 IST for the rework to the winners look (Prashant 23 Dec 09:00 IST); unhide v1 if the rework has not passed review + final render by 18:30 IST
 NEXT: posted-check ~20:35 IST Wed 23 Dec, then resolve.
 
 ## CLIENT
