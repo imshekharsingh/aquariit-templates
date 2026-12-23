@@ -66,12 +66,13 @@
     var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
   }
   var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
-  function end(at, d) {
+  function end(at, d, o) {   // o.over: the scene stays under the card, dimmed (series lesson 23 Dec: never end on NEXT over black)
+    o = o || {};
     var dur = +(window.DUR || window.DURATION || 0);
     if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
-    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
+    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: o.over ? 'linear-gradient(180deg,rgba(16,17,19,.62) 0%,rgba(16,17,19,.62) 34%,rgba(16,17,19,.93) 39%,rgba(16,17,19,.93) 58%,rgba(16,17,19,.7) 64%,rgba(16,17,19,.7) 100%)' : C.ground, opacity: 0, visibility: 'hidden' });
     var b = div(e, null, null); b.textContent = CFG.name || 'NEXT';
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
     var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"

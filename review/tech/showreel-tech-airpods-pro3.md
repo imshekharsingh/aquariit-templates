@@ -50,31 +50,12 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 14.2 s the "You hear" line flattens to lime as the roar cancels and the BUY stamp lands), cleanliness 7/10 (t 0.0 s two buds in their noise rings under one question), premium 7/10 (t 27 s the held pair over the verdict with the big DEPENDS stamp)
 
-## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 90 px at 1080 wide, 1.9x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 8.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.04
-- LAB ticks: 0.03 high-band ticks a second against 1.67 picture actions a second; 10 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -11 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -1.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.1 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -14 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 36 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 10 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.03 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-LOCAL DRAFT: PASS 2c79b019 voice e33fb18a58e4 (showreel-tech-airpods-pro3; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T09:01Z, 511 s)
-UI CLEAN: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:55Z)
-SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:55Z)
-HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:56Z)
-HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T08:57Z)
-
 ## CRITIC (draft, 23 Dec)
 Reviewer: independent critic session (stage 7), built no part of this reel. Judged: out/draft-local/showreel-tech-airpods-pro3/showreel-tech-airpods-pro3.mp4 (LOCAL DRAFT 2c79b019, 540x960, real voice), watched at phone size with and without sound, 4 fps strips of the whole MP4, all 40 full-size ld5 frames opened, MP4 frames pulled at 15.45 / 18.3 / 19.1 / 20.3 / 21.8 / 22.5 / 24.9 / 27.3 / 32.3 s, ear.py run (/tmp/critic/ear), facts re-read at the three sources on 23 Dec.
 CLIENT NOTES: 0 of 0 hold (draft #1)
 DRAFT REVIEW (critic, 23 Dec 2026): GRADE: STORY 7, LOOK 4, MOTION 4, SOUND 7, CLARITY 8 = 30/50 (sheet 18 Dec; weakest: MOTION, 19.4-32.2 s, the hero only sways inside a fixed lime ring for the last 4 lines and the motion floor fails (1.67 picture actions/s, gap 8.7 s), fix 1); PREMIUM animation 5/10, cleanliness 5/10, premium 5/10; REF PATTERNS: 4 of 5 on screen; LOCKED: 4 of 5 hold
 MOTION FLOOR: still share 0.04 ok, median move 0.47 s ok, picture actions 1.67/s FAIL (floor 2.5) -> MOTION capped at 6, no 40+.
-UI CLEAN: PASS (line above). HERO ACTS script PASS, but by eye at normal speed the hero stops acting after 19.4 s (see LOCKED 5 and fix 1).
+UI CLEAN: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:09Z)
 
 STORY (7): S1 Y (buyer's question opened on the viewer's plane / baby moment); S2 Y (0.0 s finished: buds shaking in rings); S3 N (fixed title is 11 words, no "you"; live captions only start at 1.0 s and repeat the title); S4 Y (the title names it at 0.5 s); S5 Y (moment, mechanism, roar cancels, cry gets through, verdict, send); S6 Y (1.0-1.1 s breaths before each turn, 9.84-10.92, 14.14-15.24); S7 N (the "You hear" line is already flat lime at 13.0 s, "cancels" is heard at 13.50 s); S8 Y (30.3 s "Send this to someone buying one" names who); S9 Y (see Facts); S10 N (2.69 w/s; last word ends 31.90 s, reel 34.2 s = 2.3 s, rule 1.2-1.5 s).
 LOOK (4): L1 Y (at 360 px the hero bud reads first from 5 s on); L2 Y (tech-graphite-cobalt); L3 N (the title's "a crying baby?" is lime the whole reel while lime means "cancelled" on the line and the ring: two meanings for the hottest colour, and at 25-32 s lime title + lime ring + cobalt stamp compete); L4 N (flat grey clay buds, one dark shadow bar between them, no contact shadow per bud); L5 N (0-4.8 s the floor reflection is a full-size dark copy of both buds over 58-78 % y and reads as a second pair; the mic at 4.8-13 s is a black dot that reads as a hole); L6 Y; L7 N (centre ghosts at full speed: 15.3-15.6 "Plane roar" + "BUY" under "Baby crying"; 19.0-19.25 the card dissolve shows a grey bud-shaped blob behind SKIP; 32.2-32.5 NEXT card double-exposed over the buds); L8 Y; L9 N ($249 pill sits on the card's top edge 14.2-32 s and is half hidden behind the card at 27.3 s); L10 N (beside skydive-mac / Ref 49: our product drawing and the dark reflection read as a mock-up, not a product shot).
@@ -108,3 +89,21 @@ FIX (14 items, by impact):
 What keeps it from 8 even after the fixes: the drawn buds are still a mock-up beside Ref 49's product finish; fixes 5-6 decide LOOK.
 CRITIC: NOT READY: LOOK 4 and MOTION 4 under 7; motion floor fails (1.67 actions/s); BAR BELOW (hierarchy, finish, start, end, acts); fixes 1-14.
 HAND-OFF (critic, 23 Dec): local draft 2c79b019 judged NOT READY 30/50, BAR: BELOW; one list of 14 fixes to the builder (Motion designer 1/3/4/9/10, Art director 2/5/6/7/8, Sound designer 12, Scriptwriter 8/11/13, Gatekeeper 14); the client is most likely to react to the second half going still and the BUY/SKIP labels on sounds. LOCKED: 4 of 5 hold (5 "the new bud acts on every line" fails at 19.4-32.2 s).
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 90 px at 1080 wide, 2.0x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 8.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.04
+- LAB ticks: 0.06 high-band ticks a second against 1.66 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +56 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -9.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.4 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -14 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset +56 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.06 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS 353f41f6 voice e33fb18a58e4 (showreel-tech-airpods-pro3; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T10:15Z, 516 s)
+SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:09Z)
+HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:11Z)
+HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T10:11Z)
