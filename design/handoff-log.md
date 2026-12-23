@@ -4783,3 +4783,8 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
   (no 0.62 card shrink), card x 40-480 for SAFE ZONE in push-ins, deck surface #222329 (+ a rule line) so SPREAD reads the lower third, a mid-grey button for
   DEMO contrast (a paper button trips BULK), the question dim at frame 0 lighting word by word (SUBJECT FILL 41 %), card marked data-ui for TEXT CLEAR.
 - 23 Dec ~10:00 IST (SW v75): trial videos (trialVideo) load nothing until a tap (preload none); the live probe had counted 6 past-trial MP4s fetched on every app open.
+
+## 2026-12-23 ~11:00 IST · claude/project-thread-gl8jlv · New studio app preview at /studio/ (client: "full revamp, looks like a studio")
+- templates/studio/index.html: new app from scratch, separate from the live one (/ untouched). Tabs Today (web + trial: covers in posting order, one Post button, Post sheet with save video/cover, copy text, trial setting line, Shorts, "I posted it" then Next), Lab (non-web channels, one step at a time, Done = next; data from the Lab the studio app thread is adding), Calendar (week, slots per channel, empty slots dashed), Library (every post as covers + numbers), Growth (per channel: followers, usual views, saves+shares/1k, working/not/changing notes). Archive links the classic app.
+- templates/studio/studio.json: channels (key, name, colour, cadence, perDay, trial, shorts, home lab, pausedUntil) = add or rename a channel in one line; growth notes rewritten by the morning audit.
+- Same data and release rules as the live app (captions hidden/heldNote, /api/uploaded, /api/trial, /api/perf). Tests: scripts/qa/studio-app-test.mjs (Playwright, mocked APIs), live screenshots: Studio shots workflow.
