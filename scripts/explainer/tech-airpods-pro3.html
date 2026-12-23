@@ -25,15 +25,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #far{left:-300px;top:-200px;width:1140px;height:1400px}
 #far i{position:absolute;border-radius:50%}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 400px}
+#refl{left:0;top:520px;width:540px;height:250px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 90%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 90%)}
+#rnew{left:244px;top:-8px;transform-origin:95px 150px;opacity:.38}#rold{left:22px;top:-28px;transform-origin:95px 150px;opacity:.3;filter:brightness(.8)}
 #floor{left:30px;top:478px;width:480px;height:60px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
 /* the earbuds: our own drawing (white stem bud, dark mesh, grey tip), no logo */
 .bud{width:190px;height:250px;overflow:visible}
 .bud svg{position:absolute;left:0;top:0;width:190px;height:250px;overflow:visible}
-#bud{left:244px;top:204px;transform-origin:95px 150px}
-#old{left:22px;top:226px;transform-origin:95px 150px}
+#bud{left:244px;top:214px;transform-origin:95px 150px}
+#old{left:22px;top:236px;transform-origin:95px 150px}
 #oldb{position:absolute;inset:0}
 #tag,#otag{position:absolute;top:262px;height:32px;padding:0 12px;border-radius:16px;font:600 20px/32px 'Inter',system-ui,sans-serif;white-space:nowrap;width:fit-content;transform-origin:50% 0}
-#tag{left:122px;background:#efece2;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#tag{left:122px;background:#c8d7ff;color:#101113;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #otag{left:127px;background:#2a2b30;color:#c9cad0;box-shadow:inset 0 0 0 1px rgba(239,236,226,.18)}
 #thr,#othr{position:absolute;width:2px;height:26px;background:rgba(239,236,226,.5);transform-origin:50% 0}
 #thr{left:157px;top:236px}#othr{left:157px;top:236px}
@@ -55,8 +57,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #chip svg{display:inline-block;vertical-align:-6px;width:24px;height:24px;margin-right:8px}
 #two{left:0;top:0;height:32px;padding:0 10px;border-radius:16px;background:#9be15a;color:#101113;font:700 20px/32px 'Inter',system-ui,sans-serif;opacity:0;width:fit-content}
 /* the card: one row per feature, restyled in place into the verdict */
-#card{left:34px;top:550px;width:472px;height:180px;padding:0;opacity:0}
-#card .r{position:absolute;left:18px;width:436px;height:52px}
+#card{left:34px;top:560px;width:472px;height:176px;padding:0;opacity:0}
+#card .r{position:absolute;left:22px;width:430px;height:52px}
 #card .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px;background:rgba(239,236,226,.12)}
 #card .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #card .r b{position:absolute;left:44px;top:2px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
@@ -83,6 +85,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <canvas id="pool" class="a" width="270" height="480"></canvas>
 <div id="world" class="a" data-fit="free">
  <div id="floor" class="a"></div>
+ <div id="refl" class="a"><div id="rold" class="a bud"></div><div id="rnew" class="a bud"></div></div>
  <div id="old" class="a bud" data-form="off"><div id="oldb"></div><i id="othr"></i><div id="otag">Pro 2</div></div>
  <div id="bud" class="a bud" data-hero="1" data-subject data-form="off" data-pu="off"><i id="thr"></i><div id="tag">$249</div></div>
  <svg id="fx" class="a" viewBox="0 0 540 960"><g id="nzg"></g><circle id="calm" cx="385" cy="335" r="118"/><circle id="pen" r="4.5" cx="-20" cy="-20"/><polyline id="pulse" points=""/></svg>
@@ -92,11 +95,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 </div>
 <div id="card" class="a pu-card" style="background:#1f2024">
  <div class="r" id="r1" style="top:12px"><i id="i1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b id="b1">Quiet</b><small id="s1">New. Up to 2x the quiet of Pro 2</small></div>
- <div class="r" id="r2" style="top:66px"><i id="i2"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b id="b2">Heart rate</b><small id="s2">New. Your watch already does it</small></div>
- <div class="r" id="r3" style="top:120px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b id="b3">Translation</b><small id="s3">Pro 2 too, with a recent iPhone</small></div>
+ <div class="r" id="r2" style="top:64px"><i id="i2"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b id="b2">Heart rate</b><small id="s2">New. Your watch already does it</small></div>
+ <div class="r" id="r3" style="top:116px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b id="b3">Translation</b><small id="s3">Pro 2 too, with a recent iPhone</small></div>
  <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Need more quiet</b><small>Upgrade to Pro 3</small></div>
- <div class="r" id="v2" style="top:66px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Otherwise</b><small>Keep your Pro 2</small></div>
- <div id="src" class="a" data-hook>Source: Apple specs and support</div>
+ <div class="r" id="v2" style="top:64px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Otherwise</b><small>Keep your Pro 2</small></div>
+ <div id="src" class="a" data-hook>Source: Apple</div>
 </div>
 <div id="hook" class="a" data-hook><span class="l1">Your Pro 2,</span><span class="l2">or $249 new?</span></div>
 <div id="title" class="a" data-hook>AirPods Pro 3: <span>what's new?</span></div>
@@ -3551,24 +3554,24 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Your Pro 2 still work. So what do you get for two hundred forty-nine dollars? The quiet: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your Pro 2 pair gets it too, with a recent iPhone. So if you need more quiet, upgrade. Otherwise, keep your Pro 2.";
-  var DUR = 28.0, AT = [0.2, 2.0, 5.7, 10.8, 13.9, 17.3, 21.9, 24.6], LINES = [5, 10, 14, 8, 9, 12, 7, 5];
+  var TEXT = "Your Pro 2 still work. So what do you get for two hundred forty-nine dollars? The new part is the quiet: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your Pro 2 pair gets it too, with a recent iPhone. So if you need more quiet, upgrade. Otherwise, keep your Pro 2.";
+  var DUR = 28.0, AT = [0.2, 2.0, 5.7, 10.8, 13.9, 17.3, 21.9, 24.6], LINES = [5, 10, 18, 8, 9, 12, 7, 5];
   var V, PH, A = {}, BK = [], NZ = [], NS = 'http://www.w3.org/2000/svg';
   // the earbud, our own drawing (190 x 250 box): grey silicone tip, glossy white head, short stem leaning right, dark mesh, IR sensor window
   function budSVG(p){ return '<svg viewBox="0 0 190 250"><defs>' +
-    '<radialGradient id="' + p + 'h" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ebe9e2"/><stop offset="1" stop-color="#b9b8b2"/></radialGradient>' +
-    '<linearGradient id="' + p + 's" x1="0" x2="1"><stop offset="0" stop-color="#c9c8c2"/><stop offset=".45" stop-color="#fbfaf6"/><stop offset="1" stop-color="#c2c1bb"/></linearGradient>' +
-    '<radialGradient id="' + p + 't" cx="60%" cy="40%" r="70%"><stop offset="0" stop-color="#d9dbe0"/><stop offset="1" stop-color="#9fa2aa"/></radialGradient>' +
+    '<radialGradient id="' + p + 'h" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#cdced1"/><stop offset=".55" stop-color="#b9babe"/><stop offset="1" stop-color="#86878c"/></radialGradient>' +
+    '<linearGradient id="' + p + 's" x1="0" x2="1"><stop offset="0" stop-color="#97989c"/><stop offset=".45" stop-color="#cbccd0"/><stop offset="1" stop-color="#909195"/></linearGradient>' +
+    '<radialGradient id="' + p + 't" cx="60%" cy="40%" r="70%"><stop offset="0" stop-color="#b4b7be"/><stop offset="1" stop-color="#80838b"/></radialGradient>' +
     '<filter id="' + p + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
     '<ellipse cx="52" cy="110" rx="34" ry="40" fill="url(#' + p + 't)"/><ellipse cx="40" cy="110" rx="11" ry="17" fill="#7e818a"/>' +
     '<g transform="rotate(-14 132 130)"><rect x="112" y="112" width="40" height="126" rx="20" fill="url(#' + p + 's)"/><rect x="117" y="172" width="30" height="28" rx="9" fill="rgba(0,0,0,.07)"/><ellipse cx="132" cy="231" rx="11" ry="3.6" fill="#3a3c42"/></g>' +
     '<ellipse cx="100" cy="98" rx="64" ry="58" fill="url(#' + p + 'h)"/>' +
     '<rect x="112" y="48" width="34" height="11" rx="5.5" fill="#2a2b30" transform="rotate(-12 129 53)"/>' +
     '<ellipse class="sens" cx="76" cy="130" rx="9" ry="7" fill="#1a1b1f" opacity="0"/>' +
-    '<ellipse cx="80" cy="70" rx="26" ry="13" fill="#ffffff" opacity=".75" filter="url(#' + p + 'b)"/>' +
+    '<ellipse cx="80" cy="70" rx="18" ry="8" fill="#ffffff" opacity=".7" filter="url(#' + p + 'b)"/>' +
     '<path d="M160 80 A64 58 0 0 1 150 140" fill="none" stroke="#c8d7ff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>'; }
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
-    $('bud').insertAdjacentHTML('afterbegin', budSVG('nb')); $('oldb').innerHTML = budSVG('ob');
+    $('bud').insertAdjacentHTML('afterbegin', budSVG('nb')); $('oldb').innerHTML = budSVG('ob'); $('rnew').innerHTML = budSVG('rn'); $('rold').innerHTML = budSVG('ro');
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 1400).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,transparent 70%);opacity:' + (.05 + s3 * .07).toFixed(3);
       $('far').appendChild(e); BK.push(e); }
@@ -3589,6 +3592,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.still = at('still', 1, L[0] + .7); A.get = at('get', 1, L[1] + 1.4); A.dollars = at('dollars', 1, L[1] + 2.8);
     A.title = Math.max(2.6, L[1] + .5);
     A.quiet = at('quiet', 1, L[2] + .2); A.twice = at('twice', 1, L[2] + 2.6); A.noise = at('noise', 1, L[2] + 3.1);
+    A.says = at('says', 1, L[2] + 1.5); A.pro1 = at('pro', 2, L[2] + 3.8); A.recent = at('recent', 1, L[5] + 2.6); A.so2 = at('so', 2, L[6]);
     A.heart = at('heart', 1, L[3]); A.run = at('run', 1, L[3] + 1.4); A.watch = at('watch', 1, L[4] + 1.3); A.repeat = at('repeat', 1, L[4] + 2.2);
     A.trans = at('translation', 1, L[5] + .3); A.pair = at('pair', 1, L[5] + 1.5); A.iphone = at('iphone', 1, L[5] + 3.2);
     A.need = at('need', 1, L[6] + .6); A.quiet2 = at('quiet', 2, L[6] + 1.2); A.upgrade = at('upgrade', 1, L[6] + 1.9); A.keep = at('keep', 1, L[7] + .8);
@@ -3634,12 +3638,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var side = E.inOut3(P(t, A.heart - .2, A.heart + .5)) * (1 - E.inOut3(P(t, A.trans + 1.2, A.trans + 1.8)));
     var push = sn(t, A.trans + .4, A.trans + .85), step = E.inOut3(P(t, A.quiet2 - .2, A.quiet2 + .3)) * (1 - .5 * E.inOut3(P(t, A.keep, A.keep + .6)));
     var nodk = sn(t, A.upgrade - .05, A.upgrade + .4), br = P(t, A.keep + .6, DUR) > 0 ? .012 * Math.sin((t - A.keep) * 3.2) : 0;
-    var btx = -34 * cmp - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
-        bty = 8 * settle - 12 * bob + 12 * dip - 10 * step - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
-        brt = sway * (1 - .5 * turn) - 9 * cmp - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
-        bsc = 1.26 * (1 + .05 * pul + .045 * qp + .06 * step + br) * (1 - .14 * turn);
+    var says = sn(t, A.says - .05, A.says + .45), nzp = sn(t, A.noise - .05, A.noise + .4), toOld = sn(t, A.pro1 - .1, A.pro1 + .7), rec = sn(t, A.recent - .05, A.recent + .4), so = sn(t, A.so2 - .05, A.so2 + .45), lean2 = sn(t, A.need - .2, A.need + .5);
+    var btx = -34 * cmp - 18 * toOld - 10 * lean2 - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
+        bty = 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 8 * step - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
+        brt = sway * (1 - .5 * turn) - 9 * cmp - 8 * toOld + 4 * says + 5 * rec - 5 * so - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
+        bsc = 1.26 * (1 + .05 * pul + .045 * qp + .04 * nzp + .03 * step + br) * (1 - .14 * turn);
     var bsx = bsc * (1 - .16 * turn);   // the turn: the bud shows its inner face (narrower), its sensor window appears
     $('bud').style.transform = 'translate(' + btx.toFixed(2) + 'px,' + bty.toFixed(2) + 'px) rotate(' + brt.toFixed(3) + 'deg) scale(' + bsx.toFixed(4) + ',' + bsc.toFixed(4) + ')';
+    $('rnew').style.transform = 'translate(' + btx.toFixed(2) + 'px,' + (-bty).toFixed(2) + 'px) rotate(' + (-brt).toFixed(3) + 'deg) scale(' + bsx.toFixed(4) + ',' + (-bsc).toFixed(4) + ')';
     var sens = $('bud').querySelector('.sens'); if (sens) sens.setAttribute('opacity', (turn * (.85 + .15 * Math.sin(t * 6.3))).toFixed(3));
     // the price tag swings on its thread and flips to the light on "dollars"
     var sw = 9 * Math.sin(t * 2.2 + .6) * (1 - .6 * settle) + 14 * pul;
@@ -3650,6 +3656,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var lit = E.out3(P(t, A.trans + .9, A.trans + 1.3)), obo = sn(t, A.trans + .9, A.trans + 1.4), onod = sn(t, A.keep + .05, A.keep + .5) + .5 * sn(t, A.keep + 1.6, A.keep + 2.0);
     var otx = oshake + 6 * obo + 10 * E.inOut3(P(t, A.keep - .1, A.keep + .4)), oty = -12 * obo - 8 * onod + 2.4 * Math.sin(t * 1.7 + 1), ort = osw + 8 * cmp + 6 * otilt + 5 * onod, osc = .92 * (1 + .04 * obo + .03 * E.inOut3(P(t, A.keep - .1, A.keep + .4)));
     $('old').style.transform = 'translate(' + otx.toFixed(2) + 'px,' + oty.toFixed(2) + 'px) rotate(' + ort.toFixed(3) + 'deg) scale(' + osc.toFixed(4) + ')';
+    $('rold').style.transform = 'translate(' + otx.toFixed(2) + 'px,' + (-oty).toFixed(2) + 'px) rotate(' + (-ort).toFixed(3) + 'deg) scale(' + osc.toFixed(4) + ',' + (-osc).toFixed(4) + ')';
     $('oldb').style.filter = 'brightness(' + (.8 + .2 * lit).toFixed(3) + ') saturate(' + (.7 + .3 * lit).toFixed(3) + ')' + (lit > .02 ? ' drop-shadow(0 0 ' + (10 * lit).toFixed(1) + 'px rgba(200,215,255,' + (.45 * lit).toFixed(3) + '))' : '');
     $('othr').style.transform = 'rotate(' + (-osw * .5).toFixed(2) + 'deg)'; $('otag').style.transform = 'rotate(' + (osw * .5).toFixed(2) + 'deg)';
     $('otag').style.background = lit > .5 ? SET.rim : '#2a2b30'; $('otag').style.color = lit > .5 ? '#101113' : '#c9cad0';
@@ -3657,13 +3664,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var vz = 1 + .03 * E.inOut3(P(t, 0, DUR)); $('world').style.transform = 'scale(' + vz.toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 16 - 300).toFixed(1) + 'px,' + (-t * 6).toFixed(1) + 'px)';
     // ---- noise rings: roll in on "dollars", shake both buds; on "quiet" the new bud's smooth into one lime ring, the old keeps two thin wobbles ----
-    var nc = head(btx, bty, brt, bsc, 244, 204, 100, 98), oc = head(otx, oty, ort, osc, 22, 226, 100, 98);
+    var nc = head(btx, bty, brt, bsc, 244, 214, 100, 98), oc = head(otx, oty, ort, osc, 22, 236, 100, 98);
     var oldNz = E.inOut3(P(t, A.nzIn, A.nzIn + .5)) * (1 - E.inOut3(P(t, A.heart - .4, A.heart + .2)));
     NZ.forEach(function(pl, i){ var isNew = i < 3, k = i % 3, roll = E.out3(P(t, A.nzIn + k * .2, A.nzIn + .5 + k * .2));
       var o = isNew ? nz * roll : oldNz * roll * (k < 2 ? (settle > 0 ? 1 - .5 * settle : 1) : 1 - settle);
-      var amp = isNew ? 7 : 7 - 3.5 * settle, r = (isNew ? 96 : 76) + k * 22 + 30 * (1 - roll);
+      var amp = isNew ? 7 : 7 - 3.5 * settle, r = ((isNew ? 86 : 70) + k * 16) * (.8 + .2 * roll);
       pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, t, i * 1.7); });
-    var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? 1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3 : 0, RC = 90 * bsc;
+    var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? 1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3 : 0, RC = 84 * bsc;
     var C = 2 * Math.PI * RC, calm = $('calm'); calm.setAttribute('cx', nc.x.toFixed(1)); calm.setAttribute('cy', nc.y.toFixed(1)); calm.setAttribute('r', RC.toFixed(1));
     calm.style.strokeDasharray = C.toFixed(1); calm.style.strokeDashoffset = (C * (1 - E.inOut3(cd))).toFixed(1); calm.style.opacity = (calmO * (.85 + .15 * Math.sin(t * 2.4))).toFixed(3);
     calm.style.strokeWidth = (3.2 + 1.6 * sn(t, A.quiet2 - .1, A.quiet2 + .5)).toFixed(2);
@@ -3671,11 +3678,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     pen.setAttribute('cx', (nc.x + RC * Math.cos(pa)).toFixed(1)); pen.setAttribute('cy', (nc.y + RC * Math.sin(pa)).toFixed(1)); pen.style.opacity = pv ? '1' : '0';
     // ---- the 2x chip pops off the bud and drops into row 1 on "twice" ----
     var tw = P(t, A.twice - .1, A.twice + .45), two = $('two');
-    if (tw > 0 && tw < 1) { var k2 = E.inOut3(tw), x0 = nc.x - 20, y0 = nc.y - 40, x1 = 34 + 18 + 44 + 330, y1 = 550 + 12 + 6; two.style.opacity = (Math.min(1, tw * 5) * (1 - Math.max(0, (tw - .85) / .15))).toFixed(3);
+    if (tw > 0 && tw < 1) { var k2 = E.inOut3(tw), x0 = nc.x - 20, y0 = nc.y - 40, x1 = 34 + 18 + 44 + 330, y1 = 560 + 12 + 6; two.style.opacity = (Math.min(1, tw * 5) * (1 - Math.max(0, (tw - .85) / .15))).toFixed(3);
       two.style.transform = 'translate(' + mix(x0, x1, k2).toFixed(1) + 'px,' + (mix(y0, y1, k2) - 60 * Math.sin(k2 * Math.PI)).toFixed(1) + 'px) scale(' + (1 + .2 * Math.sin(k2 * Math.PI)).toFixed(3) + ')'; two.style.visibility = 'visible'; }
     else { two.style.opacity = '0'; two.style.visibility = 'hidden'; }
     // ---- heart rate: a pulse line beats out of the sensor; on "watch" it jumps onto the watch face ----
-    var pb = turn > .5 ? 1 : 0, sp = head(btx, bty, brt, bsc * (1 - .16 * turn), 244, 204, 76, 130), jump = E.inOut3(P(t, A.watch - .1, A.watch + .35));
+    var pb = turn > .5 ? 1 : 0, sp = head(btx, bty, brt, bsc * (1 - .16 * turn), 244, 214, 76, 130), jump = E.inOut3(P(t, A.watch - .1, A.watch + .35));
     var pulse = $('pulse'), pts = [], hb = function(u){ var f = ((u % 1) + 1) % 1; return f < .1 ? -26 * Math.sin(f / .1 * Math.PI) : f < .17 ? 12 * Math.sin((f - .1) / .07 * Math.PI) : 0; };
     var plO = pb * (1 - jump) * E.out3(P(t, A.heart - .1, A.heart + .3));
     if (plO > .01) { for (var x = 0; x <= 90; x += 3) pts.push((sp.x + 14 + x).toFixed(1) + ',' + (sp.y + hb(x / 90 - t)).toFixed(1)); pulse.setAttribute('points', pts.join(' ')); }
