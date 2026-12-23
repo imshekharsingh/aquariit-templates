@@ -4971,6 +4971,8 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
 
+## 23 Dec 2026 ~22:05 IST · Day view pass 2 (coordinator review)
+Compact rows: cover thumbnail, channel, 2-line title, one line each "Instagram <state> <time>" / "Shorts <state>"; posted rows smaller; each day in upload-time order, empty lanes last; day headings "Fri 25 Dec"; "How the last posts did" says "No numbers yet" for fresh or zero-view posts; To set up skips Lab reel-post tasks; review sheet video fits above the bar, time picker readable; Mac needs box full width. Trials say "Uploads at <time> as a trial" when /api/auto trials is true and web is on. A failed Approve says "Not saved ... Nothing changed" and keeps the sheet; an unreadable review store shows a red line at the top.
 ## 23 Dec 2026 ~21:45 IST · Studio looked verdicts Fri 25 to Tue 29 (coordinator, from frames; client 23 Dec 20:33 IST: every reel looked at by us before it reaches him)
 OK: 96-ticker, 97-toggle, 93-tabmono, 97-listsort. Being reworked: 98-photoflash, 95-spinwobble, 96-popjump. 92-kbcover stays finishing.
 ## 23 Dec 2026 ~21:45 IST · Review store answered db-unavailable live
@@ -4982,3 +4984,4 @@ scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never block
 
 ## 23 Dec 2026 ~21:50 IST · claude/public-privacy-page · public /privacy for the YouTube sign-in app
 Google will not publish the OAuth app (7-day tokens otherwise) without a home page + privacy link on the authorised domain. templates/privacy/index.html, open without sign-in (PUBLIC in src/worker.js). Studio name only, no personal details.
+- 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
