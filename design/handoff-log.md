@@ -5065,3 +5065,6 @@ Covers in a strip align at the top when titles differ in length.
 ## 23 Dec 2026 ~23:50 IST · claude/shorts-web-tech-on · web and Tech Shorts are on
 Client connected both 23:42 IST; playlists "webin20sec" and "techin20sec". Approved web reels, web trials and Tech reels now go to Shorts right after Instagram. Only storytelling is left.
 - 23 Dec ~23:45 IST (web trial thread): 98-photoflash caption now says the fade is an optional extra (the two CSS lines stop the flash, they don't create the fade); video unchanged.
+
+## 23 Dec 2026 ~23:55 IST · claude/project-thread-xqjsh9 · Pen scene: camera follows the word, not every stroke
+scripts/blender/pen.py only. LESSON: a camera that tracks a writing or shaking object needs a smoothed target, or the whole room bobs.
