@@ -9,12 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test (one unlisted upload, checks the private lock), post (public Short) or dress (cover + playlist on a Short already up)"
+        description: "test (one unlisted upload, checks the private lock), post (public Short) dress (cover + playlist on a Short already up) or check (names the connected channel and its playlists, no upload)"
         required: true
         default: test
         type: string
       reel:
-        description: "Reel (showreel-...); its channel picks the Shorts channel"
+        description: "Reel (showreel-...); its channel picks the Shorts channel. For check: web, tech, c3 or story"
         required: true
         type: string
       key:
