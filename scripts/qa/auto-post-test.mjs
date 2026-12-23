@@ -159,7 +159,7 @@ ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe,
 
 { const { nextUp } = await import('../yt-backlog.mjs'), W = { title: 't', description: 'd', ok: 'o' }, sh = { backlog: { on: true, from: '2026-12-25', reels: ['a', 'b'] }, reels: { a: W, b: W } };
   ok('Shorts backlog: in order, one that is up is passed over, then stops', nextUp(sh, {}, '2026-12-25', 9).reel === 'a' && nextUp(sh, { a: {} }, '2026-12-26', 9).reel === 'b' && !nextUp(sh, { a: {}, b: {} }, '2026-12-27', 9).reel);
-  ok('Shorts backlog: nothing before its first day, after 13:00 IST, when switched off or without words', !nextUp(sh, {}, '2026-12-24', 9).reel && !nextUp(sh, {}, '2026-12-25', 13).reel && !nextUp({ ...sh, backlog: { ...sh.backlog, on: false } }, {}, '2026-12-25', 9).reel && nextUp({ ...sh, reels: {} }, {}, '2026-12-25', 9).bad); }
+  ok('Shorts backlog: nothing before its first day, after 12:00 IST, when switched off or without words', !nextUp(sh, {}, '2026-12-24', 9).reel && !nextUp(sh, {}, '2026-12-25', 12).reel && !nextUp({ ...sh, backlog: { ...sh.backlog, on: false } }, {}, '2026-12-25', 9).reel && nextUp({ ...sh, reels: {} }, {}, '2026-12-25', 9).bad); }
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');
 process.exit(bad ? 1 : 0);

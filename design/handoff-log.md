@@ -9,7 +9,7 @@ Format (at most 6 lines):
 
 
 ## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
-- Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 13:00 IST.
+- Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 12:00 IST.
 - Only Instagram's 720p copies were left, so the seven are rendered again from scripts/explainer (Showreel preview at full length, then R2 promote). The same works for any older web reel whose scene is still in the repo.
 - Judge Fri 8 Jan: views per older reel against the new ones (yt-publish.yml mode=check prints views), then add more or stop.
 ## 2026-12-24 · claude/uploader-list · See what the uploader will post
