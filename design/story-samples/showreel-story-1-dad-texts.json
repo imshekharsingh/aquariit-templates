@@ -1,0 +1,33 @@
+{
+ "name": "showreel-story-1-dad-texts",
+ "seek": "design/story-samples/showreel-story-1-dad-texts.html",
+ "dur": 55,
+ "fps": 30,
+ "grain": 3,
+ "vignette": true,
+ "cover": 53,
+ "voice": null,
+ "caption": "He asked what LOL means. He asked how cold it was in her city. 💬\n\nRead to the end, then send it to your dad.\n\nA whole year in one chat.",
+ "keywords": [
+  "chat story",
+  "text message story",
+  "dad",
+  "family",
+  "living abroad",
+  "short story"
+ ],
+ "hashtags": [
+  "#chatstory",
+  "#storytelling",
+  "#dad",
+  "#family",
+  "#shortstory"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction told in a chat we designed: no real people, places, apps or facts. No country named."
+  }
+ ],
+ "max_len": 57
+}

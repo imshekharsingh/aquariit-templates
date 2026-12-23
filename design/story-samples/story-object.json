@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-object",
+ "seek": "scripts/explainer/story-object.html",
+ "dur": 51.5,
+ "fps": 60,
+ "grain": 6,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "I'm a library book. In 1971, a girl took me home. She read me under her blanket. On page forty-one, she cried. She folded the corner, so she could find that page again. Then she gave me back. For fifty years, people borrowed me. Some spilled coffee on me. Some never finished me. Then the library sold me, for ten pence. Last night, an old woman opened me. She found page forty-one. The corner was still folded. She showed it to her granddaughter. \"This is where I cried,\" she said. It was her. The same girl. And I remembered her too.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.6,
+   0.6,
+   0.5,
+   0.7,
+   0.6,
+   0.9,
+   0.45,
+   0.45,
+   0.7,
+   0.9,
+   0.5,
+   0.5,
+   0.7,
+   0.5,
+   1.5,
+   0.5,
+   1.0
+  ]
+ },
+ "caption": "I'm a library book. In 1971, a girl cried on my page 41 and folded the corner.\n\nFifty years later, she found it again.\n\nSend this to someone who still keeps a book they love.\n\nFiction. Every object has a story. Follow for the next one.",
+ "keywords": [
+  "library book",
+  "short story",
+  "object story",
+  "storytelling",
+  "books"
+ ],
+ "hashtags": [
+  "#booktok",
+  "#shortstory",
+  "#library",
+  "#storytelling",
+  "#books"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Fiction: an original story. No real people, places or brands; no factual claims on screen."
+  }
+ ],
+ "max_len": 36
+}

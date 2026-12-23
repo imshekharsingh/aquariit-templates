@@ -1,0 +1,33 @@
+{
+ "name": "showreel-story-2-bus-stop",
+ "seek": "design/story-samples/showreel-story-2-bus-stop.html",
+ "dur": 41.5,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 40.7,
+ "voice": null,
+ "caption": "Every morning, the same bus stop. 🐕\n\nWatch to the end, then send it to someone who looks after you.\n\nNo words. One stop, one dog, one winter.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "dog story",
+  "paper cut animation",
+  "kindness",
+  "guide dog"
+ ],
+ "hashtags": [
+  "#shortfilm",
+  "#animation",
+  "#papercut",
+  "#storytelling",
+  "#dogs"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts. On screen only bus numbers 7 and 12 and one closing line."
+  }
+ ],
+ "max_len": 44
+}

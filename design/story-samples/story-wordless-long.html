@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>The marks on the tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* Story sample, long cut (23 Dec 2026): a WORDLESS LIFE STORY in three parts, ~60 s. Original fiction, no narration.
+   (1) The bond: 1961, an older figure measures a small child against the tree by the house and cuts a pale mark on the trunk; every year a
+       new mark, a little higher (the ritual the viewer learns; the piano climbs one note per mark).
+   (2) The turn: 1976, the grown child leaves with an amber suitcase; the older figure wraps an amber scarf round their neck and waves.
+       The older figure waits on the bench by day, the window lit by night, year after year, more bent each time. Then one winter the
+       bench is empty under snow, and that night the window stays dark. Held, near silence; the camera drifts to the marks.
+   (3) The return: 1994, the amber scarf and the amber suitcase come back up the hill with a small child. The adult touches their own
+       old mark, then measures the little one and cuts a NEW (amber) mark beside the first one. The window lights again.
+   Paper-cut layered silhouettes, dusk teal to amber. Every frame a pure function of t. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0a1a22}
+svg{position:absolute;left:0;top:0;width:540px;height:960px}
+#paper{position:absolute;left:0;top:0;width:540px;height:960px;mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.cap{position:absolute;left:0;right:0;text-align:center;color:#fbe7c6;text-shadow:0 2px 14px rgba(10,20,28,.55);opacity:0}
+#yr{top:812px;font:italic 500 40px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em}
+#yr small{display:block;margin:14px auto 0;width:46px;height:1.5px;background:#fbe7c6;opacity:.7}
+#endl{top:792px;font:italic 500 33px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
+.ink{fill:#0a171d}
+#house .ink{fill:var(--house,#13232b)}
+.lim{fill:none;stroke:#0a171d;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 540 960" id="sv">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+      <stop id="s0" offset="0"/><stop id="s1" offset=".55"/><stop id="s2" offset="1"/>
+    </linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff2d6"/><stop offset=".35" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb366" stop-opacity="0"/></radialGradient>
+    <radialGradient id="winG"><stop offset="0" stop-color="#ffd48a" stop-opacity=".85"/><stop offset=".4" stop-color="#ffb35c" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="markG"><stop offset="0" stop-color="#fff1d0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc77a" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <filter id="cut" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#04090c" flood-opacity=".45"/></filter>
+    <filter id="cut2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#04090c" flood-opacity=".5"/></filter>
+  </defs>
+  <rect id="sky" x="-40" y="-40" width="620" height="1040" fill="url(#skyG)"/>
+  <g id="stars"></g>
+  <circle id="sunHalo" r="120" fill="url(#sunG)"/>
+  <circle id="sun" r="30" fill="#fff0d2"/>
+  <g id="moonG"><circle id="moon" r="17" fill="#f4ecd8"/><circle id="moonCut" r="15" /></g>
+  <g id="L1" filter="url(#cut)"><path id="far"/><path id="far2"/></g>
+  <g id="L2" filter="url(#cut)"><path id="mid"/></g>
+  <g id="L3">
+    <path id="ground" filter="url(#cut)"/>
+    <path id="rim" fill="none" stroke-width="1.6"/>
+    <g id="house" filter="url(#cut2)" transform="translate(34 -2)">
+      <path class="ink" d="M10 712 L10 646 L-4 646 L72 590 L148 646 L134 646 L134 712 Z"/>
+      <rect class="ink" x="102" y="596" width="14" height="34"/>
+      <rect id="winDark" x="61" y="640" width="26" height="30" rx="2" fill="#16262c"/>
+      <rect id="win" x="61" y="640" width="26" height="30" rx="2" fill="#ffcf86"/>
+      <path d="M74 640 V670 M61 655 H87" stroke="#0a171d" stroke-width="2.4"/>
+    </g>
+    <circle id="winGlow" cx="108" cy="653" r="74" fill="url(#winG)"/>
+    <g id="bench"></g>
+    <g id="left"></g>
+    <g id="tree"></g>
+    <g id="marks"></g>
+    <g id="swing"><path id="ropes" fill="none" stroke="#0a171d" stroke-width="2.2"/><rect id="seat" width="30" height="5" rx="2" class="ink"/></g>
+    <g id="caseDown"></g>
+    <g id="figs"></g>
+  </g>
+  <g id="parts"></g>
+  <g id="L4" filter="url(#cut)"><path id="fg"/><path id="grass"/></g>
+</svg>
+<canvas id="paper" width="270" height="480"></canvas>
+<div id="yr" class="cap"><span id="yrT">1961</span><small></small></div>
+<div id="endl" class="cap">For the one<br>who measured you.</div>
+<script src="../../scripts/kit/figures.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
+  var mk = function(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var sm = function(k){ return k * k * (3 - 2 * k); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b, b + f)); };
+  var hex = function(h){ return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; };
+  var cmix = function(a, b, k){ return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)]; };
+  var css = function(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var DUR = 58.2; window.DURATION = DUR;
+  var AMBER = '#e3913c', AMBER_D = '#a85f22';
+
+  // ---- the light of each moment: [skyTop, skyMid, skyBottom, sunY (999 = none), night, leaf, leafColour, petals, falling leaves, snow] ----
+  var PAL = {
+    dusk:   ['#123447', '#7a6a6a', '#f2a25a', 610, 0, 1, '#3f6a58', .5, 0, 0],
+    spring: ['#2c6a80', '#8fb6b4', '#f1d7a8', 300, 0, .85, '#5a8a62', 1, 0, 0],
+    summer: ['#215e74', '#6fa3a6', '#f6cf8e', 230, 0, 1, '#2f5f50', 0, 0, 0],
+    autumn: ['#24495a', '#8a8a78', '#eaa868', 380, 0, .8, '#c97a3a', 0, 1, 0],
+    adusk:  ['#1a3a4c', '#83645c', '#ee9450', 600, 0, .7, '#b8682f', 0, .8, 0],
+    winter: ['#405f6c', '#8ea2a4', '#d5d8cf', 420, 0, 0, '#c97a3a', 0, 0, 1],
+    night:  ['#06121a', '#0d2330', '#1d3a46', 999, 1, -1, null, 0, 0, 0],
+    wnight: ['#0b1f2b', '#1f3d4c', '#4d6b76', 999, 1, 0, '#c97a3a', 0, 0, 1],
+    dawn:   ['#29506a', '#b58a8a', '#f7c08a', 560, 0, .15, '#6f9a68', 0, 0, .45],
+    thaw:   ['#2f6378', '#a3b2ac', '#f3d2a2', 470, 0, .45, '#6f9a68', .4, 0, .25]
+  };
+  var KF = [[0, 'dusk'], [8.0, 'dusk'], [8.6, 'spring'], [10.4, 'spring'], [11.0, 'summer'], [13.0, 'summer'], [13.6, 'autumn'], [15.6, 'autumn'], [16.6, 'adusk'],
+    [26.4, 'adusk'], [27.1, 'night'], [27.7, 'night'], [28.3, 'spring'], [30.9, 'spring'], [31.5, 'summer'], [32.5, 'summer'],
+    [33.1, 'autumn'], [34.1, 'autumn'], [34.8, 'winter'], [38.0, 'winter'], [38.8, 'wnight'], [39.8, 'wnight'], [40.8, 'dawn'],
+    [41.7, 'thaw'], [45.4, 'thaw'], [46.8, 'spring'], [52.2, 'spring'], [53.6, 'dusk'], [DUR + 1, 'dusk']];
+  function light(t){
+    var i = 0; while (i < KF.length - 2 && KF[i + 1][0] <= t) i++;
+    var a = PAL[KF[i][1]], b = PAL[KF[i + 1][1]], k = sm(P(t, KF[i][0], KF[i + 1][0]));
+    var L = {};
+    L.top = cmix(hex(a[0]), hex(b[0]), k); L.mid = cmix(hex(a[1]), hex(b[1]), k); L.bot = cmix(hex(a[2]), hex(b[2]), k);
+    L.sunO = mix(a[3] === 999 ? 0 : 1, b[3] === 999 ? 0 : 1, k);
+    L.sunY = a[3] === 999 ? b[3] : b[3] === 999 ? a[3] : mix(a[3], b[3], k);
+    L.night = mix(a[4], b[4], k);
+    var la = a[5] < 0 ? lastLeaf(i, 5) : a[5], lb = b[5] < 0 ? lastLeaf(i + 1, 5) : b[5]; L.leaf = mix(la, lb, k);
+    var ca = a[6] || lastLeaf(i, 6), cb = b[6] || lastLeaf(i + 1, 6); L.leafC = cmix(hex(ca), hex(cb), k);
+    L.petal = mix(a[7], b[7], k); L.fall = mix(a[8], b[8], k); L.snow = mix(a[9], b[9], k);
+    return L;
+  }
+  function lastLeaf(i, j){ for (var q = i; q >= 0; q--){ var p = PAL[KF[q][1]]; if (j === 5 ? p[5] >= 0 : p[6]) return p[j]; } return j === 5 ? 1 : '#3f6a58'; }
+
+  // ---- ground ----
+  var gy = function(x){ return 708 + 7 * Math.sin(x / 95 + .6) - 4 * Math.sin(x / 41) + (x > 400 ? Math.pow((x - 400) / 150, 2) * 46 : 0) + (x < 140 ? -(140 - x) * .05 : 0); };
+  var BX = 372, BY = gy(400);   // the bench
+  (function(){
+    var d = 'M-80 1000 L-80 ' + gy(-80).toFixed(1), r = 'M-80 ' + gy(-80).toFixed(1);
+    for (var x = -80; x <= 640; x += 8){ d += ' L' + x + ' ' + gy(x).toFixed(1); r += ' L' + x + ' ' + gy(x).toFixed(1); }
+    $('ground').setAttribute('d', d + ' L640 1000 Z'); $('rim').setAttribute('d', r);
+    var hill = function(base, amp, f1, f2, ph){ var s = 'M-120 1000'; for (var x = -120; x <= 680; x += 10) s += ' L' + x + ' ' + (base + amp * Math.sin(x / f1 + ph) + amp * .45 * Math.sin(x / f2 + ph * 2)).toFixed(1); return s + ' L680 1000 Z'; };
+    $('far').setAttribute('d', hill(612, 22, 130, 53, 1.2)); $('far2').setAttribute('d', hill(640, 16, 90, 37, 3.1)); $('mid').setAttribute('d', hill(668, 20, 110, 47, .4));
+    var f = 'M-120 1000 L-120 820', g = '';
+    for (var x = -120; x <= 680; x += 10) f += ' L' + x + ' ' + (826 + 12 * Math.sin(x / 70 + 2) + 6 * Math.sin(x / 23)).toFixed(1);
+    $('fg').setAttribute('d', f + ' L680 1000 Z');
+    for (var i = 0; i < 70; i++){ var gx = -100 + i * 11 + rnd(i) * 8, by = 826 + 12 * Math.sin(gx / 70 + 2) + 6 * Math.sin(gx / 23) + 3, hh = 10 + rnd(i + 9) * 22, lean = (rnd(i + 3) - .5) * 10;
+      g += 'M' + (gx - 2.5).toFixed(1) + ' ' + by.toFixed(1) + ' Q' + (gx + lean * .4).toFixed(1) + ' ' + (by - hh * .6).toFixed(1) + ' ' + (gx + lean).toFixed(1) + ' ' + (by - hh).toFixed(1) + ' Q' + (gx + lean * .3 + 1.5).toFixed(1) + ' ' + (by - hh * .5).toFixed(1) + ' ' + (gx + 2.5).toFixed(1) + ' ' + by.toFixed(1) + 'Z '; }
+    $('grass').setAttribute('d', g);
+    for (var s = 0; s < 70; s++) mk('circle', { cx: (rnd(s + 40) * 540).toFixed(1), cy: (rnd(s + 90) * 520).toFixed(1), r: (.6 + rnd(s + 7) * 1.1).toFixed(2), fill: '#f4ecd8' }, $('stars'));
+    var bx = BX, by2 = BY;
+    mk('path', { class: 'ink', d: 'M' + bx + ' ' + (by2 - 22) + ' h62 v4 h-62 Z M' + (bx + 4) + ' ' + (by2 - 18) + ' v18 h3 v-18 Z M' + (bx + 55) + ' ' + (by2 - 18) + ' v18 h3 v-18 Z M' + (bx + 2) + ' ' + (by2 - 40) + ' h58 v4 h-58 Z M' + (bx + 6) + ' ' + (by2 - 40) + ' v18 h3 v-18 Z M' + (bx + 52) + ' ' + (by2 - 40) + ' v18 h3 v-18 Z' }, $('bench'));
+    // what is left on the empty bench: the cane leaning on its end, one amber flower on the seat
+    mk('path', { id: 'leftCane', class: 'lim', 'stroke-width': 3, d: 'M' + (bx + 56) + ' ' + (by2 - 40) + ' q4 -7 9 -2 M' + (bx + 56) + ' ' + (by2 - 40) + ' L' + (bx + 70) + ' ' + (by2 + 1) }, $('left'));
+    var fl = mk('g', { id: 'leftFlower' }, $('left')), fx = bx + 26, fy = by2 - 25;
+    mk('path', { d: 'M' + (fx - 9) + ' ' + (fy + 1) + ' Q' + (fx - 3) + ' ' + (fy - 3) + ' ' + fx + ' ' + (fy - 2), fill: 'none', stroke: '#3c5a48', 'stroke-width': 1.6 }, fl);
+    for (var pq = 0; pq < 5; pq++){ var pa = pq / 5 * Math.PI * 2; mk('circle', { cx: (fx + 2 + Math.cos(pa) * 2.6).toFixed(1), cy: (fy - 3 + Math.sin(pa) * 2.6).toFixed(1), r: 2.2, fill: AMBER }, fl); }
+    mk('circle', { cx: fx + 2, cy: fy - 3, r: 1.3, fill: '#fff1d0' }, fl);
+    mk('path', { id: 'benchSnow', fill: '#eef0ea', d: 'M' + (bx - 1) + ' ' + (by2 - 22) + ' q31 -7 64 0 Z M' + (bx + 1) + ' ' + (by2 - 40) + ' q30 -5 60 0 Z' }, $('bench'));
+  })();
+
+  // ---- the tree: an old tree already (it does not grow, so the marks stay where they were cut). Local coords, scaled S. ----
+  var TX = 290, S = .85, TY = gy(TX) + 2, BR = [], BLOB = [], LEAVES = [], SW = { x: -66, y: -236 };
+  var trunkHW = function(hw){ return S * (17 - 11 * cl(hw / S / 170)); };   // trunk half-width at a height above the ground (world px)
+  (function(){
+    function grow(x, y, ang, len, w, d, seed){
+      var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len, bend = (rnd(seed) - .5) * len * .25;
+      var mx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend, my = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
+      BR.push({ d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1), w: w, depth: d });
+      if (d >= 3) BLOB.push({ x: x2, y: y2, r: 32 + rnd(seed + 5) * 16 - (d - 3) * 6, s: seed });
+      if (d >= 5) return;
+      var n = d < 2 ? 2 : 2 + (rnd(seed + 2) > .6 ? 1 : 0);
+      for (var i = 0; i < n; i++){ var sp = (n === 2 ? (i ? 1 : -1) : (i - 1)) * (.36 + rnd(seed + i * 7) * .22);
+        grow(x2, y2, ang + sp + (rnd(seed + i * 3) - .5) * .15, len * (.68 + rnd(seed + i) * .1), w * .64, d + 1, seed * 3 + i + 1); }
+    }
+    BR.push({ d: 'M-17 0 Q-13 -60 -6 -170 L6 -170 Q13 -60 17 0 Z', w: 0, depth: 0, fill: true });
+    grow(0, -165, -Math.PI / 2 - .78, 150, 14, 1, 11);   // the left limb (the swing's)
+    grow(0, -165, -Math.PI / 2 + .62, 145, 14, 1, 23);
+    grow(0, -165, -Math.PI / 2 - .05, 125, 16, 1, 37);
+    var g = $('tree'), mass = mk('g', { id: 'cMass' }, g), wood = mk('g', {}, g);
+    var tones = [mk('g', { id: 'cT0' }, g), mk('g', { id: 'cT1' }, g), mk('g', { id: 'cT2' }, g)];
+    BR.forEach(function(b){ b.fill ? mk('path', { d: b.d, fill: '#13242a' }, wood) : mk('path', { d: b.d, class: 'lim', stroke: '#13242a', style: 'stroke:#13242a', 'stroke-width': b.w.toFixed(1) }, wood); });
+    // a little bark: two pale seams on the trunk
+    mk('path', { d: 'M-6 -10 Q-4 -70 -2 -150 M7 -30 Q6 -90 3 -140', fill: 'none', stroke: '#1d2f36', 'stroke-width': 1.4, opacity: .8 }, wood);
+    // crown: an irregular soft mass per cluster, then many small leaves of varied shape, size, angle and tone over it (layered paper, not balls)
+    BLOB.forEach(function(b, i){
+      var pts = [], m = 11;
+      for (var q = 0; q < m; q++){ var a = q / m * Math.PI * 2, rr = b.r * (.62 + rnd(b.s * 7 + q) * .22); pts.push([b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr * .82]); }
+      var dd = 'M' + ((pts[0][0] + pts[m - 1][0]) / 2).toFixed(1) + ' ' + ((pts[0][1] + pts[m - 1][1]) / 2).toFixed(1);
+      for (var q2 = 0; q2 < m; q2++){ var p0 = pts[q2], p1 = pts[(q2 + 1) % m]; dd += ' Q' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' ' + ((p0[0] + p1[0]) / 2).toFixed(1) + ' ' + ((p0[1] + p1[1]) / 2).toFixed(1); }
+      b.mass = mk('path', { d: dd + 'Z' }, mass);
+      var nl = Math.round(b.r * .62);
+      for (var l = 0; l < nl; l++){
+        var sd = b.s * 13 + l * 7.3, ang = rnd(sd) * Math.PI * 2, rad = Math.sqrt(rnd(sd + 1)) * b.r * 1.02;
+        var lx = b.x + Math.cos(ang) * rad, ly = b.y + Math.sin(ang) * rad * .85, sz = 5.5 + rnd(sd + 2) * 6, rot = rnd(sd + 3) * 360;
+        var tone = ly < b.y - b.r * .25 ? (rnd(sd + 4) > .35 ? 2 : 1) : (rnd(sd + 4) > .55 ? 1 : 0);
+        var w = .34 + rnd(sd + 5) * .18;   // narrow or round leaves
+        var e = mk('path', { d: 'M0 0 Q' + (sz * .45).toFixed(1) + ' ' + (-sz * w).toFixed(1) + ' ' + sz.toFixed(1) + ' 0 Q' + (sz * .45).toFixed(1) + ' ' + (sz * w).toFixed(1) + ' 0 0Z',
+          transform: 'translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ') rotate(' + rot.toFixed(0) + ')' }, tones[tone]);
+        LEAVES.push({ el: e, th: rnd(sd + 6) * .9, last: -1, op: .78 + rnd(sd + 8) * .22 });
+      }
+    });
+    var lx2 = Math.cos(-Math.PI / 2 - .78) * 150, ly2 = -165 + Math.sin(-Math.PI / 2 - .78) * 150; SW = { x: lx2 * .62, y: -165 + (ly2 + 165) * .62 };
+    $('tree').setAttribute('filter', 'url(#cut2)');
+  })();
+
+  // ---- figures: the figures kit (scripts/kit/figures.js, FG): one connected paper-cut silhouette per person, no faces, mitten hands ----
+  var FIG = {};
+  function figEl(id){ if (FIG[id]) return FIG[id]; var g = mk('g', { id: 'f_' + id }, $('figs')); FIG[id] = { g: g, body: mk('g', {}, g), cs: mk('g', {}, g) }; return FIG[id]; }
+  var pt = function(x, y){ return x.toFixed(1) + ' ' + y.toFixed(1); };
+  function suitcase(x, y, h){ var w = h * .26, hh = h * .19;
+    return '<rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - hh).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="2.5" fill="' + AMBER + '"/>' +
+      '<rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - hh * .55).toFixed(1) + '" width="' + w.toFixed(1) + '" height="2" fill="' + AMBER_D + '"/>' +
+      '<path d="M' + pt(x - w * .2, y - hh) + ' v-4 h' + (w * .4).toFixed(1) + ' v4" fill="none" stroke="' + AMBER_D + '" stroke-width="2"/>'; }
+  // o: { x, h, pose: stand|walk|sit|swing, dir, ph, bend, age, look, wave {k, ph}, carry, cane, op, kid, by (seat), reach, reach2, ropes, scarf (0..1), wind, t }
+  function drawFig(id, o){
+    var F = figEl(id);
+    if (!o || o.op <= .001){ F.g.style.display = 'none'; return; }
+    F.g.style.display = ''; F.g.style.opacity = o.op;
+    var f = FG.figure({ x: o.x, y: gy(o.x), h: o.h, dir: o.dir || 1, kid: o.kid, pose: o.pose, ph: o.ph, bend: o.bend, age: o.age, look: o.look, breath: o.breath,
+      coat: o.coat, grey: o.grey, seat: o.by, armF: o.armF, armB: o.armB, reachF: o.reach, reachB: o.reach2, wave: o.wave, cane: o.cane, ropes: o.ropes,
+      scarf: o.scarf ? { k: o.scarf, wind: o.wind, walk: o.pose === 'walk', t: o.t || 0, color: AMBER, shade: AMBER_D } : null });
+    F.body.innerHTML = f.svg;
+    F.cs.innerHTML = o.carry ? suitcase(f.J.handF.x + (o.dir || 1) * 2, f.J.handF.y + o.h * .2, o.h) : '';
+  }
+
+  // ---- particles: petals, leaves (leaf shaped), snow ----
+  var PN = 54, PE = [];
+  (function(){ for (var i = 0; i < PN; i++) PE.push(mk('path', {}, $('parts'))); })();
+  var leafD = 'M-4 0 Q-1 -2.6 4 0 Q-1 2.6 -4 0Z', dotD = function(r){ return 'M' + (-r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; };
+  function particles(t, L){
+    for (var i = 0; i < PN; i++){
+      var e = PE[i], sp = 34 + rnd(i + 3) * 44, x0 = rnd(i + 11) * 600 - 30, ph = rnd(i + 21) * 1000;
+      var kind = i % 3, y = ((t * sp + ph) % 1100) - 80, x = x0 + Math.sin(t * (.6 + rnd(i) * .8) + i) * 26 + t * 8;
+      x = ((x % 600) + 600) % 600 - 30;
+      var a = 0, c = '#fff', d = '', sc = 1, rot = 0;
+      if (kind === 0){ a = L.snow * .9; c = '#f3efe6'; d = dotD((1.4 + rnd(i + 5) * 2).toFixed(1)); }
+      else {
+        var ty = 280 + rnd(i + 30) * 200; y = ty + ((t * sp * .5 + ph) % 520); x = 170 + rnd(i + 13) * 340 + Math.sin(t * 1.3 + i) * 30 + (t * 10 % 60);
+        if (kind === 1){ a = L.fall; c = ['#d9853f', '#b9642c', '#e3a04f'][i % 3]; d = leafD; sc = .9 + rnd(i + 8) * .6; }
+        else { a = L.petal * .8; c = '#f3c4b0'; d = 'M-3 0 Q0 -2 3 0 Q0 2 -3 0Z'; }
+        if (y > 840) a = 0; rot = (t * (60 + rnd(i) * 80) + i * 40) % 360;
+      }
+      if (y > 860 || y < 0) a = 0;
+      if (a < .01){ if (e.__a !== 0){ e.setAttribute('opacity', 0); e.__a = 0; } continue; }
+      e.__a = a;
+      e.setAttribute('d', d); e.setAttribute('fill', c); e.setAttribute('opacity', a.toFixed(3));
+      e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(0) + ') scale(' + sc.toFixed(2) + ' ' + (sc * (.6 + .4 * Math.abs(Math.cos(t * 3 + i)))).toFixed(2) + ')');
+    }
+  }
+
+  // ---- the story beats ----
+  var CX = TX + 23, GX = TX + 56;                     // where the measured child stands (back to the trunk) and where the measurer stands
+  var YB = [8.0, 10.6, 13.2];                          // the three later years of part 1 (each beat 2.6 s)
+  var MARKS = [   // h = height of the mark above the ground at the trunk; t = when it is cut
+    { h: 62, t: 5.0 }, { h: 78, t: YB[0] + 1.35 }, { h: 94, t: YB[1] + 1.35 }, { h: 108, t: YB[2] + 1.35 }, { h: 66, t: 50.0, amber: 1 } ];
+  var T = { leaveScarf: 18.6, leaveTurn: 20.7, leaveGo: 20.9, leaveOut: 24.6, missTouch: 25.2, inside: 26.7, waitIn: 28.0, waitEnd: 36.0, gone: 37.0, emptyDay: 36.4, emptyNight: 38.8,
+    arrive0: 41.8, arrive1: 45.8, caseDown: 46.4, touchOld: 47.0, kWalk: 48.0, newMark: 50.0, homeLight: 52.8, bench: 53.6, endLine: 55.0 };
+  var nightLit = [[26.9, 27.9]];
+  var SEASONS = [28.3, 31.2, 33.1, 34.8];   // each new season of waiting: the old figure leans to look down the road
+  var markPt = function(m){ var yy = TY - 2 - m.h; return { x: TX + trunkHW(m.h) + 6, y: yy }; };
+  function seg(t, a, b, f){ return win(t, a, b, f == null ? .3 : f); }
+  function swingAt(t){
+    var ax = TX + SW.x * S, ay = TY + SW.y * S, Ln = (gy(240) - 30) - ay, th = 0;
+    if (t > T.emptyDay && t < T.arrive0) th = Math.sin((t - T.emptyDay) * 1.6) * .07 * (.6 + .4 * Math.sin(t * .7));   // the empty swing stirs in the cold
+    if (t >= T.bench) th = Math.sin((t - T.bench - .2) * 2.4) * .34 * sm(P(t, T.bench + .2, T.bench + 1.2));
+    return { ax: ax, ay: ay, th: th, x: ax + Math.sin(th) * Ln, y: ay + Math.cos(th) * Ln };
+  }
+  // a measuring beat: child of height h stands with its back to the trunk, then steps out and turns to look; the measurer reaches over its head
+  function measure(t, s, h, m){ // s = start of the beat, m = the mark
+    var out = 1 - sm(P(t, m.t + .95, m.t + 1.6)), cx = mix(CX + 22, CX, sm(P(t, s, s + .6)));
+    if (t > m.t + .95) cx = mix(CX, CX + 26, sm(P(t, m.t + .95, m.t + 1.6)));
+    var walking = (t > s && t < s + .6) || (t > m.t + .95 && t < m.t + 1.6);
+    return { x: cx, h: h, kid: 1, pose: walking ? 'walk' : 'stand', ph: t * 11, dir: t > m.t + 1.25 ? -1 : 1 };
+  }
+  function reachTo(t, m, a, b){ var p = markPt(m); return { x: p.x + 2, y: p.y - 3, k: sm(P(t, m.t - a, m.t - a + .55)) * (1 - sm(P(t, m.t + b, m.t + b + .55))) }; }
+  function story(t, L){
+    var G = null, C = null, M = null, K = null;
+    // PART 1: the bond. 1961, then three more years, one mark each
+    if (t < 8.0){
+      var gx = mix(GX + 26, GX, sm(P(t, 3.0, 3.9)));
+      G = { x: gx, h: 120, pose: t > 3.0 && t < 3.9 ? 'walk' : 'stand', ph: t * 8, dir: -1, bend: .06, coat: 1, reach: reachTo(t, MARKS[0], .85, .7), op: seg(t, -1, 7.75, .3) };
+      G.bend += .1 * G.reach.k;
+      if (t < 3.0){ var w0 = P(t, .7, 2.8); C = { x: mix(GX + 4, CX, sm(w0)), h: 62, kid: 1, pose: w0 > 0 && w0 < 1 ? 'walk' : 'stand', ph: t * 11, dir: w0 < 1 ? -1 : 1, op: 1 }; if (t > 2.7) C.dir = 1; }
+      else { C = measure(t, 99, 62, MARKS[0]); C.x = t < MARKS[0].t + .95 ? CX : C.x; C.op = seg(t, -1, 7.75, .3); }
+    } else if (t < 15.8){
+      var bi = t < YB[1] ? 0 : t < YB[2] ? 1 : 2, s = YB[bi], m = MARKS[bi + 1], hh = [78, 94, 108][bi];
+      G = { x: GX, h: 120, pose: 'stand', dir: -1, bend: .07 + bi * .02, coat: 1, reach: reachTo(t, m, .85, .65), op: seg(t, s + .05, s + 2.45, .3) };
+      G.bend += .08 * G.reach.k;
+      C = measure(t, s, hh, m); C.op = seg(t, s + .05, s + 2.45, .3);
+    }
+    // PART 2: the leaving (1976), the waiting, the loss
+    else if (t < 27.2){
+      var tg = t >= 24.75;
+      G = { x: TX + 30, h: 118, pose: 'stand', dir: tg ? -1 : 1, bend: .12, coat: 1, op: seg(t, 16.55, 26.5, .3) * (1 - P(t, 26.5, 27.0)) };
+      if (!tg){
+        var cp = { x: 0, y: 0 };
+      } else {
+        var top = markPt(MARKS[3]); G.reach = { x: top.x + 1, y: top.y - 2, k: sm(P(t, T.missTouch, T.missTouch + .6)) * (1 - sm(P(t, 26.1, 26.5))) }; G.bend += .06;
+      }
+      var go = P(t, T.leaveGo, T.leaveOut), cxL = mix(TX + 70, 640, go);
+      C = { x: cxL, h: 120, pose: go > 0 && go < 1 ? 'walk' : 'stand', ph: (t - T.leaveGo) * 8.5, dir: t >= T.leaveTurn ? 1 : -1, carry: 1, armF: .05, scarf: sm(P(t, T.leaveScarf, T.leaveScarf + 1.1)), wind: .35, t: t, op: seg(t, 16.55, 30, .3) };
+      if (!tg){
+        // the scarf: both arms of the older figure go to the young one's neck, then a moment held
+        var nk = { x: cxL - 4, y: TY - 2 - 120 * .8 }, kk = sm(P(t, 18.1, 18.7)) * (1 - sm(P(t, 19.9, 20.5)));
+        G.reach = { x: nk.x, y: nk.y, k: kk }; G.reach2 = { x: nk.x + 2, y: nk.y + 4, k: kk }; G.bend += .1 * kk;
+        if (t > 21.3) G.wave = { k: sm(P(t, 21.3, 21.75)) * (1 - sm(P(t, 23.95, 24.5))), ph: (t - 21.3) * 6 };
+      }
+    } else if (t < T.gone + .1){
+      // the waiting years, close on the bench: grey hair, a cane, facing the road the child took; more bent and greyer each season, then gone
+      var age = sm(P(t, SEASONS[0], T.waitEnd)), look = 0;
+      SEASONS.forEach(function(s0){ look = Math.max(look, sm(P(t, s0 + .1, s0 + .7)) * (1 - sm(P(t, s0 + 1.3, s0 + 1.9)))); });
+      G = { x: BX + 24, h: mix(124, 118, age), pose: 'sit', dir: 1, bend: .08 + look * .05 * (1 - age * .5), age: mix(.2, 1, age), look: look * (1 - age * .45), breath: t * (1 - age * .4), by: BY - 21, cane: 1,
+        grey: mix(.55, .9, age), op: sm(P(t, T.waitIn, T.waitIn + .45)) * (1 - sm(P(t, T.waitEnd, T.gone))) };
+    }
+    // PART 3: the return (1994)
+    if (t >= T.arrive0 - .1){
+      var a = P(t, T.arrive0, T.arrive1), mx = mix(640, TX + 70, a);
+      M = { x: mx, h: 122, pose: a > 0 && a < 1 ? 'walk' : 'stand', ph: (t - T.arrive0) * 8.5, dir: -1, carry: t < T.caseDown ? 1 : 0, armF: .05, scarf: 1, wind: .25, t: t, op: 1 };
+      if (t >= T.caseDown){
+        var mv = sm(P(t, 48.5, 49.1));
+        M.x = mix(TX + 70, GX, mv); if (t > 48.5 && t < 49.1) { M.pose = 'walk'; M.ph = t * 8.5; }
+        var top2 = markPt(MARKS[3]);
+        var k1 = sm(P(t, T.touchOld, T.touchOld + .6)) * (1 - sm(P(t, 48.1, 48.6)));
+        M.reach = k1 > 0 ? { x: top2.x + 1, y: top2.y - 2, k: k1 } : reachTo(t, MARKS[4], .85, .7);
+        M.bend = .05 + .1 * M.reach.k;
+      }
+      M.op = 1 - P(t, T.bench - .5, T.bench);
+      var a2 = P(t, T.arrive0 + .35, T.arrive1 + .25);
+      K = { x: mix(690, TX + 92, a2), h: 60, kid: 1, pose: a2 > 0 && a2 < 1 ? 'walk' : 'stand', ph: (t - T.arrive0) * 11, dir: -1, op: 1 - P(t, T.bench - .5, T.bench) };
+      if (t >= T.kWalk){
+        var kw = P(t, T.kWalk, T.kWalk + 1.0); K.x = mix(TX + 92, CX, sm(kw)); K.pose = kw > 0 && kw < 1 ? 'walk' : 'stand'; K.dir = kw >= 1 ? 1 : -1;
+        if (t > MARKS[4].t + .95){ var ko = sm(P(t, MARKS[4].t + .95, MARKS[4].t + 1.6)); K.x = mix(CX, CX + 24, ko); K.pose = ko > 0 && ko < 1 ? 'walk' : 'stand'; K.dir = t > MARKS[4].t + 1.25 ? -1 : 1; }
+      }
+      if (t >= T.bench - .5){
+        var on = P(t, T.bench - .05, T.bench + .5);
+        if (t >= T.bench - .05){ M = { x: BX + 32, h: 120, pose: 'sit', dir: -1, bend: .06, by: BY - 21, scarf: 1, wind: .15, t: t, op: on };
+          K = { swing: 1, h: 60, kid: 1, op: on }; }
+      }
+    }
+    if (K && K.swing){ var sp = swingAt(t), rl = Math.hypot(sp.ax - sp.x, sp.ay - sp.y), fq = 22 / rl;
+      K.x = sp.x; K.by = sp.y; K.pose = 'swing'; K.dir = 1; K.ph = sp.th * 4;
+      K.ropes = { l: { x: sp.x - 12 + (sp.ax - 2 - sp.x + 13) * fq, y: sp.y + (sp.ay - sp.y) * fq }, r: { x: sp.x + 12 + (sp.ax + 2 - sp.x - 13) * fq, y: sp.y + (sp.ay - sp.y) * fq } }; }
+    drawFig('G', G); drawFig('C', C); drawFig('M', M); drawFig('K', K);
+    // swing
+    var SP = swingAt(t);
+    $('ropes').setAttribute('d', 'M' + pt(SP.ax - 2, SP.ay) + ' L' + pt(SP.x - 13, SP.y) + ' M' + pt(SP.ax + 2, SP.ay) + ' L' + pt(SP.x + 13, SP.y));
+    $('seat').setAttribute('x', (SP.x - 15).toFixed(1)); $('seat').setAttribute('y', SP.y.toFixed(1));
+    $('seat').setAttribute('transform', 'rotate(' + (-SP.th * 57).toFixed(1) + ' ' + SP.x.toFixed(1) + ' ' + SP.y.toFixed(1) + ')');
+    // the suitcase set down on the ground
+    $('caseDown').innerHTML = t >= T.caseDown ? suitcase(TX + 92, gy(TX + 92) + 1, 122) : '';
+    // marks on the trunk
+    marks(t, L);
+    // the tree's leaves
+    var lv = cl(L.leaf), lc = cmix(L.leafC, [12, 30, 40], L.night * .6);
+    var tonesC = [cmix(lc, [10, 23, 29], .38), lc, cmix(lc, L.bot, .22)];
+    for (var q = 0; q < 3; q++) $('cT' + q).setAttribute('fill', css(tonesC[q]));
+    $('cMass').setAttribute('fill', css(cmix(lc, [10, 23, 29], .55)));
+    $('cMass').style.opacity = cl(lv * 1.25 - .2);
+    BLOB.forEach(function(b){ b.mass.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') scale(' + (.5 + .5 * lv).toFixed(3) + ') translate(' + (-b.x).toFixed(1) + ' ' + (-b.y).toFixed(1) + ')'); });
+    for (var li = 0; li < LEAVES.length; li++){ var Lf = LEAVES[li], o = cl((lv - Lf.th) * 5) * Lf.op; o = Math.round(o * 50) / 50; if (o !== Lf.last){ Lf.el.style.opacity = o; Lf.last = o; } }
+    $('tree').setAttribute('transform', 'translate(' + TX + ' ' + TY + ') scale(' + S + ') rotate(' + (Math.sin(t * .9) * .45).toFixed(2) + ')');
+    // window
+    var lit = 1 - sm(P(t, 6.8, 8.4));
+    nightLit.forEach(function(n){ lit = Math.max(lit, win(t, n[0], n[1], .25)); });
+    lit = Math.max(lit, sm(P(t, T.homeLight, T.homeLight + .6)));
+    var flick = 1 - .3 * win(t, T.homeLight + .2, T.homeLight + .3, .08);
+    $('win').style.opacity = lit * flick; $('winGlow').style.opacity = lit * flick * (.6 + .4 * Math.max(L.night, 1 - L.sunO * .5));
+    // words: three years, one closing line
+    var yrs = [['1961', .5, 3.6], ['1976', 16.6, 19.6], ['1994', 42.2, 45.8]], yo = 0, yt = '1961';
+    yrs.forEach(function(y){ var v = win(t, y[1], y[2], .5); if (v > yo){ yo = v; yt = y[0]; } });
+    $('yrT').textContent = yt; $('yr').style.opacity = yo; $('yr').style.transform = 'translateY(' + ((1 - yo) * 8).toFixed(1) + 'px)';
+    var eo = sm(P(t, T.endLine, T.endLine + 1.2)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
+  }
+  // the marks: pale cut lines across the trunk; the new one in amber. Each grows across the trunk with a small warm glint as it is cut.
+  var MK = MARKS.map(function(m){ var g = mk('g', {}, $('marks')); return { m: m, glow: mk('circle', { r: 11, fill: 'url(#markG)' }, g), line: mk('path', { fill: 'none', 'stroke-linecap': 'round' }, g) }; });
+  function marks(t, L){
+    MK.forEach(function(q){ var m = q.m, k = sm(P(t, m.t, m.t + .55));
+      if (k <= 0){ q.line.setAttribute('d', ''); q.glow.style.opacity = 0; return; }
+      var hw = trunkHW(m.h), y = TY - 2 - m.h, x0 = TX - hw + 1, x1 = TX + hw + 9, xe = mix(x0, x1, k);
+      q.line.setAttribute('d', 'M' + pt(x0, y) + ' L' + pt(xe, y + .6));
+      q.line.setAttribute('stroke', m.amber ? '#ffb153' : css(cmix([243, 223, 184], [150, 160, 160], L.night * .35)));
+      q.line.setAttribute('stroke-width', m.amber ? 3.8 : 2.7);
+      var gl = win(t, m.t, m.t + .7, .5) * .9 + (m.amber ? .55 * sm(P(t, m.t + .7, m.t + 2)) : 0);
+      q.glow.setAttribute('cx', xe.toFixed(1)); q.glow.setAttribute('cy', y.toFixed(1)); q.glow.style.opacity = gl;
+    });
+  }
+
+  // ---- camera: [t, zoom, cx, cy]; layers at their own depth (paper parallax) ----
+  // camera keys [t, zoom, cx, ground-on-screen y]: the ground line sits low (~77-83 % of the frame) so the people fill the frame, closer on the
+  // first mark, the scarf, the waiting bench and the new mark (reviewer 23 Dec: the bottom third was mostly black, people small on a phone)
+  var CAMG = [[0, 1.32, 262, 735], [2.6, 1.38, 272, 740], [4.0, 2.35, CX + 12, 785], [7.6, 2.4, CX + 12, 788], [8.0, 2.25, CX + 12, 785], [15.4, 2.3, CX + 12, 788],
+    [17.0, 1.9, 338, 778], [20.6, 2.05, 340, 785], [24.4, 1.5, 356, 760], [25.0, 1.75, 318, 770], [26.4, 1.78, 316, 772], [27.3, 1.36, 262, 740], [28.5, 2.45, 390, 790], [35.8, 2.6, 394, 796],
+    [37.9, 2.5, 392, 792], [39.0, 1.36, 262, 740], [40.0, 1.35, 266, 740], [40.9, 1.34, 300, 740], [45.6, 1.45, 322, 748], [47.1, 2.25, CX + 14, 785], [52.0, 2.35, CX + 12, 788],
+    [53.8, 1.36, 262, 742], [DUR, 1.42, 262, 745]];
+  var CAM = CAMG.map(function(k){ return [k[0], k[1], k[2], gy(k[2]) - (k[3] - 620) / k[1]]; });
+  function cam(t){ var i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; var a = CAM[i], b = CAM[i + 1];
+    var k = io(P(t, a[0], b[0])); return [mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)]; }
+  function place(id, c, depth){
+    var z = 1 + (c[0] - 1) * depth, dx = (c[1] - 270) * depth, dy = (c[2] - 620) * depth;
+    $(id).setAttribute('transform', 'translate(' + (270 - dx * z).toFixed(1) + ' ' + (620 - dy * z).toFixed(1) + ') scale(' + z.toFixed(4) + ') translate(-270 -620)');
+  }
+
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    var L = light(t), c = cam(t);
+    $('s0').setAttribute('stop-color', css(L.top)); $('s1').setAttribute('stop-color', css(L.mid)); $('s2').setAttribute('stop-color', css(L.bot));
+    $('stars').style.opacity = L.night * (.75 + .1 * Math.sin(t * 3));
+    var sx = 412 - (t % 4) * 2; $('sun').setAttribute('cx', sx); $('sun').setAttribute('cy', L.sunY.toFixed(1)); $('sunHalo').setAttribute('cx', sx); $('sunHalo').setAttribute('cy', L.sunY.toFixed(1));
+    $('sun').style.opacity = L.sunO * (L.sunY > 500 ? .95 : .8); $('sunHalo').style.opacity = L.sunO * (L.sunY > 500 ? 1 : .55);
+    $('moon').setAttribute('cx', 150); $('moon').setAttribute('cy', 230); $('moonCut').setAttribute('cx', 158); $('moonCut').setAttribute('cy', 225); $('moonCut').setAttribute('fill', css(L.top));
+    $('moonG').style.opacity = L.night;
+    var ink = [10, 23, 29];
+    $('far').setAttribute('fill', css(cmix(L.bot, L.top, .42))); $('far2').setAttribute('fill', css(cmix(cmix(L.bot, L.top, .62), ink, .12)));
+    $('mid').setAttribute('fill', css(cmix(L.top, ink, .42)));
+    var snowCap = cl(L.snow);
+    $('ground').setAttribute('fill', css(cmix(ink, [52, 66, 72], snowCap * (1 - L.night * .5) * .55)));
+    $('rim').setAttribute('stroke', css(cmix(L.bot, [244, 240, 230], snowCap * .7))); $('rim').style.opacity = (.55 + snowCap * .35) * (1 - L.night * .5);
+    $('fg').setAttribute('fill', '#060f13');
+    document.documentElement.style.setProperty('--house', css(cmix(L.top, ink, .72)));
+    $('benchSnow').style.opacity = sm(P(t, T.emptyDay, T.emptyDay + .4)) * (1 - sm(P(t, 40.6, 41.6)));
+    var lo = sm(P(t, T.waitEnd + .3, T.gone + .2)); $('leftCane').style.opacity = lo; $('leftFlower').style.opacity = lo * (1 - sm(P(t, 40.6, 41.6))); $('grass').setAttribute('fill', '#060f13');
+    place('L1', c, .35); place('L2', c, .65); place('L3', c, 1); place('parts', c, 1.1); place('L4', c, 1.35);
+    ['sky', 'stars', 'sun', 'sunHalo', 'moonG'].forEach(function(id){ place(id, c, .12); });
+    story(t, L); particles(t, L);
+  }
+
+  // ---- sound: the studio's own audio kit only (scripts/showreel/sound.py, client 23 Dec: "done right using our audio kit"):
+  //      a scored bed in parts (warm -> bittersweet -> grief, nearly silent -> homecoming -> resolve), a music-box theme of kit blips that
+  //      climbs one note per height mark and comes back on the new mark, kit Foley (rustle for leaves and steps, touch for the knife,
+  //      tap for the door, chime for the lamp), a swell into the return, a resolve hit on the new mark, the kit's room tone under all ----
+  function buildCues(){
+    var Q = [], THEME = [-7, -3, 0, 5];   // D5 F#5 A5 D6 (blip p: semitones from A5)
+    MARKS.forEach(function(m, i){
+      Q.push({ t: m.t + .02, k: 'touch', g: .22, p: -2, x: 300 }, { t: m.t + .3, k: 'touch', g: .18, p: -4, x: 300 });
+      var note = m.amber ? THEME[0] : THEME[Math.min(i, 3)];
+      Q.push({ t: m.t + .45, k: 'blip', g: .34, p: note, r: .5, synth: true }, { t: m.t + .45, k: 'blip', g: .18, p: note - 12, r: .5, synth: true });
+      if (!m.amber && i < 3) Q.push({ t: m.t + 1.05, k: 'blip', g: .2, p: THEME[Math.min(i + 1, 3)], r: .5, synth: true });
+    });
+    [[.7, 2.8], [3.0, 3.9], [T.leaveGo, T.leaveOut], [T.arrive0, T.arrive1], [T.kWalk, T.kWalk + 1.0]].forEach(function(w){
+      for (var x = w[0]; x < w[1]; x += .55) Q.push({ t: +x.toFixed(2), k: 'rustle', d: .3, g: .07, p: -.6 }); });
+    Q.push({ t: T.leaveScarf, k: 'move', d: .7, g: .16, p: -.3 });                 // the scarf wraps
+    Q.push({ t: T.leaveTurn, k: 'blip', g: .24, p: THEME[2], r: .6, synth: true }, { t: T.leaveTurn + .5, k: 'blip', g: .2, p: THEME[1], r: .6, synth: true }, { t: T.leaveTurn + 1.0, k: 'blip', g: .18, p: THEME[0], r: .6, synth: true });   // the theme falls as they part
+    [T.inside, T.homeLight - .25].forEach(function(d){ Q.push({ t: d, k: 'tap', g: .3, p: -9 }); });   // the door
+    nightLit.forEach(function(n){ Q.push({ t: n[0], k: 'chime', g: .09, p: -5, r: .6 }); });             // the window lights while they wait
+    SEASONS.slice(1).forEach(function(s0){ Q.push({ t: s0, k: 'rustle', d: .5, g: .06, p: -.8 }); });   // a season turns while they wait
+    Q.push({ t: T.emptyDay + .1, k: 'rustle', d: 2.0, g: .08, p: -1 }, { t: T.emptyNight - .3, k: 'rustle', d: 2.0, g: .07, p: -1.2 });   // cold wind over the empty bench
+    Q.push({ t: T.gone + .1, k: 'blip', g: .16, p: THEME[0] - 12, r: .9, synth: true });   // the loss: one low note of the theme, alone
+    Q.push({ t: T.arrive1 - 2.6, k: 'swell', d: 2.4, g: .18, p: 0 });              // into the return: ends as they reach the tree
+    Q.push({ t: T.touchOld + .45, k: 'blip', g: .3, p: THEME[0], r: .6, synth: true }, { t: T.touchOld + .95, k: 'blip', g: .26, p: THEME[1], r: .6, synth: true });   // their own mark: the theme remembers
+    Q.push({ t: T.newMark + .45, k: 'resolve', g: .34, notes: [62, 66, 69, 74], r: .6 });                // the new mark: home
+    Q.push({ t: T.homeLight, k: 'chime', g: .16, p: -3, r: .7 });                    // the window lights again
+    Q.push({ t: T.bench + .2, k: 'rustle', d: .6, g: .08, p: -.4 });                 // the swing goes
+    Q.push({ t: T.endLine, k: 'blip', g: .26, p: THEME[3], r: .7, synth: true }, { t: T.endLine, k: 'blip', g: .16, p: THEME[0], r: .7, synth: true });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    var D = [[50, 62, 66, 69], [47, 62, 66, 71], [43, 59, 62, 67], [45, 61, 64, 69]],          // warm: D Bm G A
+        B = [[43, 59, 62, 67], [42, 57, 62, 66], [40, 55, 59, 64], [45, 57, 61, 64]],          // bittersweet: G D/F# Em A
+        M = [[47, 59, 62, 66], [43, 55, 59, 62], [40, 55, 59, 64], [42, 54, 57, 61]],          // grief: Bm G Em F#m
+        H = [[50, 62, 66, 69, 74], [43, 59, 62, 67, 71], [47, 62, 66, 69, 71], [45, 61, 64, 69, 73]],   // home: D G Bm A, brighter
+        E = [[50, 62, 66, 69, 74], [55, 62, 67, 71, 74]];                                     // the end: D, G add9
+    window.CUES = { dur: DUR, cues: Q, mix: { tone: -40, room: .9 },
+      bed: { bpm: 60, origin: 0, gain: .55, dips: [[T.emptyDay + .4, T.arrive0 - .2, 10]],
+        score: [[0, 'resolve', D], [T.leaveScarf - .6, 'resolve', B], [T.waitEnd - .4, 'resolve', M], [T.arrive0, 'resolve', H], [T.newMark + .4, 'resolve', E]] } };
+  }
+
+  (function(){ var c = $('paper'), x = c.getContext('2d'), im = x.createImageData(270, 480);
+    for (var i = 0; i < im.data.length; i += 4){ var v = 128 + (rnd(i * .37) - .5) * 90 + (rnd(Math.floor(i / 4 / 270) * 1.3) - .5) * 20; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); })();
+
+  window.HOLDS = [[55.7, DUR]]; window.COVER = 56.8;
+  window.setVoice = function(){ /* wordless: no narration */ };
+  buildCues();
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("italic 500 40px 'Cormorant Garamond'").then(function(){ return document.fonts.ready; })
+    .then(function(){ seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

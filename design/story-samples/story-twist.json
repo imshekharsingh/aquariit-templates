@@ -1,0 +1,84 @@
+{
+ "name": "showreel-story-twist",
+ "seek": "scripts/explainer/story-twist.html",
+ "dur": 61,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.2,
+ "voice": {
+  "text": "This is Violet. She worked on big passenger ships, looking after the people on board. In 1911, her ship crashed into a warship. Violet was not hurt. A few months later, she joined a brand new ship. It was called the Titanic. When it sank, Violet climbed into a lifeboat. Someone put a baby in her arms. She lived. Most people on board did not. Four years later, in the war, she was a nurse on another ship. That ship sank too. And Violet survived again. But this time, before she ran for the lifeboat, she went back to her cabin for one small thing. Her toothbrush. After the Titanic, it was the thing she had missed the most.",
+  "voice": "bm_george",
+  "lang": "b",
+  "speed": 0.96,
+  "gap": [
+   0.45,
+   0.8,
+   0.4,
+   0.8,
+   0.4,
+   0.8,
+   0.45,
+   0.85,
+   0.55,
+   0.95,
+   0.4,
+   0.55,
+   0.85,
+   1.55,
+   0.65
+  ],
+  "speeds": [
+   0.86,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.82,
+   0.88,
+   null,
+   null,
+   0.86,
+   null,
+   0.82,
+   0.9
+  ]
+ },
+ "caption": "This is Violet Jessop. She survived three ships.\n\nIn 1911 she was a stewardess on the Olympic when it collided with the warship HMS Hawke. In 1912 she sailed on the Titanic and got away in lifeboat 16, holding a baby someone handed her. In 1916 she was a nurse on the hospital ship Britannic when it hit a mine and sank.\n\nOn the Britannic, she went back to her cabin for her toothbrush: after the Titanic, it was the thing she had missed the most.\n\nWhat would you go back for? 👇",
+ "keywords": [
+  "violet jessop",
+  "titanic survivor",
+  "britannic",
+  "olympic",
+  "true story",
+  "history"
+ ],
+ "hashtags": [
+  "#history",
+  "#titanic",
+  "#truestory",
+  "#violetjessop"
+ ],
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Violet_Jessop",
+   "note": "1887-1971; Olympic aboard 20 Sep 1911 (Hawke collision); transferred to Titanic Apr 1912; lifeboat 16; VAD nurse on Britannic 21 Nov 1916; memoir Titanic Survivor (1997)."
+  },
+  {
+   "url": "https://www.nationalgeographic.com/magazine/article/titanic-woman-survivor-nurse-illness-unsinkable",
+   "note": "Ordered to the lifeboats on Britannic, she raced back to her cabin for valuables; memoir: 'much fun at my expense after the Titanic, when I complained of my inability to get a toothbrush'; friend's advice: 'Never undertake another disaster without first making sure of your toothbrush.'"
+  },
+  {
+   "url": "https://www.todayifoundout.com/index.php/2014/01/woman-survived-sinking-titanic-britannic-collision-olympic/",
+   "note": "Friends and family convinced her to join Titanic; on Britannic she remembered to grab her toothbrush, unlike on Titanic."
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/HMHS_Britannic",
+   "note": "Hospital ship, sank 21 Nov 1916 after striking a mine."
+  }
+ ],
+ "max_len": 64
+}

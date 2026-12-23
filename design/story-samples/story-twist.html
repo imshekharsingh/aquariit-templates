@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>This is Violet. She survived three ships.</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Storytelling sample "story-twist" v2 (23 Dec 2026, after the client's notes: plain words, one idea per line, one plain picture per line, room to breathe).
+   Violet Jessop (1887-1971): Olympic x HMS Hawke 1911, Titanic 1912 (lifeboat 16, a baby put in her arms), hospital ship Britannic 1916 (mine).
+   On Britannic she went back to her cabin for her toothbrush: after Titanic it was the thing she had missed most (her memoir, via National Geographic).
+   Look: cream-and-ink newsprint with one deep red, IM Fell type, Courier Prime stamps, ink silhouettes, a newspaper caption strip read word by word.
+   The narration is a timing placeholder: every beat follows the voice's word times (setVoice), so a new voice drops in. Every frame a pure function of t. */
+:root{--paper:#ece2cc;--paper2:#e2d5b8;--ink:#1d1a16;--ink2:#3a342b;--dim:#7d7262;--red:#9c1c1c;--cream:#efe4c6;--f:'IM Fell English',Georgia,serif;--sc:'IM Fell English SC',Georgia,serif;--m:'Courier Prime',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--f)}
+.a{position:absolute}
+#paper{left:0;top:0;width:540px;height:960px;background:
+  radial-gradient(120% 80% at 50% 45%, rgba(255,250,235,.55), rgba(0,0,0,0) 60%),
+  radial-gradient(140% 100% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,40,20,.28) 100%), var(--paper)}
+#dots{left:0;top:0;width:540px;height:960px;opacity:.2;background-image:radial-gradient(rgba(40,30,20,.55) .7px, transparent 1px);background-size:4px 4px;mix-blend-mode:multiply;pointer-events:none}
+#world{left:0;top:0;width:540px;height:960px}
+.sc{position:absolute;left:0;top:0;width:540px;height:960px;opacity:0;transform-origin:50% 55%}
+svg{position:absolute;overflow:visible}
+#mast{left:30px;right:30px;top:58px;height:46px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+#mast .l{position:absolute;left:0;top:14px;font:700 14px/1 var(--m);letter-spacing:.18em}
+#mast .r{position:absolute;right:0;top:14px;font:700 14px/1 var(--m);letter-spacing:.18em;color:var(--red)}
+#stamp{left:0;right:0;top:150px;text-align:center;font:700 34px/1 var(--m);letter-spacing:.22em;color:var(--ink)}
+#stamp i{font-style:normal;color:var(--red)}
+#where{left:0;right:0;top:196px;text-align:center;font:400 22px/1 var(--sc);letter-spacing:.14em;color:var(--dim)}
+#label{left:0;right:0;font:400 22px/1 var(--sc);letter-spacing:.16em;text-align:center;color:var(--ink)}
+#name{left:0;right:0;top:170px;text-align:center}
+#name .n{font:400 78px/1 var(--f);letter-spacing:-.01em}
+#name .d{margin-top:16px;font:700 18px/1 var(--m);letter-spacing:.26em;color:var(--red)}
+#name .rule{margin:18px auto 0;width:220px;border-top:1px solid var(--ink)}
+/* the caption strip: a newspaper caption, read word by word */
+#strip{left:26px;right:26px;top:770px;height:124px;background:rgba(240,231,208,.96);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);box-shadow:0 6px 18px rgba(20,15,10,.18)}
+#cap{left:40px;right:40px;top:782px;height:100px;display:flex;align-items:center;justify-content:center;font:400 40px/1.12 var(--f);text-align:center;color:var(--ink)}
+#cap .in{display:block}
+#cap span{display:inline-block;margin:0 .1em}
+#cap .k{color:var(--red);font-style:italic}
+#rev{left:0;right:0;top:150px;text-align:center}
+#rev .h{font:italic 400 84px/1 var(--f);color:var(--red)}
+#rev .u{margin:14px auto 0;height:3px;background:var(--red)}
+#end{left:0;right:0;top:906px;text-align:center;font:700 15px/1.6 var(--m);letter-spacing:.2em;color:#d9cba8}
+</style>
+</head>
+<body>
+<div id="paper" class="a"></div>
+<div id="world" class="a">
+  <div id="s1" class="sc"><svg id="v1" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s2" class="sc"><svg id="v2" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s3" class="sc"><svg id="v3" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s4" class="sc"><svg id="v4" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s5" class="sc"><svg id="v5" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s6" class="sc"><svg id="v6" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s7" class="sc"><svg id="v7" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s8" class="sc"><svg id="v8" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+  <div id="s9" class="sc"><svg id="v9" width="540" height="960" viewBox="0 0 540 960" style="left:0;top:0"></svg></div>
+</div>
+<div id="dots" class="a"></div>
+<div id="mast" class="a"><span class="l">A TRUE STORY</span><span class="r" id="mr">VIOLET JESSOP</span></div>
+<div id="stamp" class="a"></div>
+<div id="where" class="a"></div>
+<div id="label" class="a"></div>
+<div id="name" class="a"><div class="n">Violet</div><div class="d">SHIP STEWARDESS · BORN 1887</div><div class="rule"></div></div>
+<div id="rev" class="a"><div class="h">Her toothbrush.</div><div class="u" id="revu"></div></div>
+<div id="strip" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="end" class="a">VIOLET JESSOP · 1887–1971</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, sm = function(k){ return k * k * (3 - 2 * k); };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "This is Violet. She worked on big passenger ships, looking after the people on board. In 1911, her ship crashed into a warship. Violet was not hurt. A few months later, she joined a brand new ship. It was called the Titanic. When it sank, Violet climbed into a lifeboat. Someone put a baby in her arms. She lived. Most people on board did not. Four years later, in the war, she was a nurse on another ship. That ship sank too. And Violet survived again. But this time, before she ran for the lifeboat, she went back to her cabin for one small thing. Her toothbrush. After the Titanic, it was the thing she had missed the most.";
+  var GAPS = [.45, .8, .4, .8, .4, .8, .45, .85, .55, .95, .4, .55, .85, 1.55, .65];
+  var T = TEXT.split(/\s+/), TS = [], TE = [], TSN = [], NS_ = 0;
+  (function(){ var n = 0; T.forEach(function(w, i){ TSN.push(n); if (/[.?!]$/.test(w)) n++; }); NS_ = n; })();
+  var WORDS = [], DUR = 50, LEAD = .1;
+  (function(){ var t = .3, si = 0; T.forEach(function(w){ var d = (.2 + w.length * .055) / .85; WORDS.push({ w: w.replace(/[^\w']/g, ''), s: t, e: t + d }); t += d + (/[.?!]$/.test(w) ? GAPS[Math.min(si++, GAPS.length - 1)] : /,$/.test(w) ? .16 : .06); }); })();
+  var norm = function(w){ return String(w).toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  // each TEXT token gets a start and end from the voice's words (a word the voice spelled differently, e.g. a year, takes the next spoken word's times)
+  function align(){ var j = 0, last = -1; TS = []; TE = [];
+    var hit = T.map(function(){ return -1; });
+    WORDS.forEach(function(w, i){ for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { hit[k] = i; j = k + 1; break; } });
+    for (var k = 0; k < T.length; k++) { if (hit[k] >= 0) { last = hit[k]; TS[k] = WORDS[last].s; TE[k] = WORDS[last].e; }
+      else { var nx = -1; for (var k2 = k + 1; k2 < T.length; k2++) if (hit[k2] >= 0) { nx = hit[k2]; break; }
+        var a = WORDS[Math.min(WORDS.length - 1, last + 1)], b = nx >= 0 ? WORDS[nx - 1] || a : WORDS[WORDS.length - 1];
+        TS[k] = a.s; TE[k] = Math.max(a.e, b.e); if (nx > last + 1) last = nx - 1; } } }
+  var S = [], E = [], A = {}, PH = [];
+  function at(word, nth){ var n = nth || 1; for (var k = 0; k < T.length; k++) if (norm(T[k]) === word && --n === 0) return TS[k] - LEAD; return null; }
+  function anchors(){
+    align(); S = []; E = [];
+    T.forEach(function(w, k){ var n = TSN[k]; if (S[n] === undefined) S[n] = TS[k] - LEAD; E[n] = TE[k]; });
+    A.ships = at('ships'); A.people = at('people'); A.warship = at('warship'); A.titanic = at('titanic'); A.sank = at('sank'); A.lifeboat = at('lifeboat');
+    A.baby = at('baby'); A.arms = at('arms'); A.did = at('did'); A.nurse = at('nurse'); A.sank2 = at('sank', 2); A.again = at('again'); A.cabin = at('cabin'); A.thing = at('thing');
+    A.hit = E[2] + .02;          // the warship strikes as the line ends (the thud sits in the pause)
+    A.mine = E[10] + .04;        // the mine, in the pause before "That ship sank too."
+    A.twist = S[14]; A.tEnd = E[15];
+    DUR = A.tEnd + 3.2; window.DURATION = DUR;
+    window.COVER = +(Math.min(E[0] + .2, 2.5)).toFixed(2);
+    window.HOLDS = [[A.twist + .5, 60]];
+    // caption phrases: each sentence, split at commas or into lines of up to 6 words
+    PH = []; var cur = [];
+    T.forEach(function(w, k){ cur.push(k); var endS = /[.?!]$/.test(w) || k === T.length - 1;
+      if (endS || (/,$/.test(w) && cur.length >= 3 && !/[.?!]$/.test(T[k + 1] || '.'))) {
+        var nC = Math.ceil(cur.length / 7), sz = Math.ceil(cur.length / nC);
+        for (var c0 = 0; c0 < cur.length; c0 += sz) PH.push(cur.slice(c0, c0 + sz));
+        cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, S[2], 'Violet, a stewardess'], [S[2], S[4], '1911: the warship'], [S[4], S[8], '1912: Titanic, the lifeboat, the baby'], [S[8], S[10], 'most did not live'], [S[10], S[13], '1916: Britannic, she survives again'], [S[13], A.twist, 'back to her cabin'], [A.twist, DUR, 'the toothbrush']],
+      steps: [[0, S[2]], [S[2], S[4]], [S[4], S[8]], [S[8], S[10]], [S[10], S[13]], [S[13], A.twist], [A.twist, DUR, 'loop']],
+      moves: [[A.hit - .1, A.hit + .5, 'the warship strikes'], [A.sank, A.sank + 1, 'Titanic goes down'], [A.mine - .1, A.mine + .5, 'the mine'], [A.twist - .1, A.twist + .6, 'the light finds the toothbrush']] };
+    buildCues();
+  }
+  var NS = "http://www.w3.org/2000/svg", HZ = 560;
+  function liner(o){   // a four-funnel liner silhouette, bow to the right, waterline at y=0, length L
+    var L = o.L, H = L * .085, s = '';
+    var hull = 'M0,' + (-H * .95) + ' L' + (L * .97) + ',' + (-H * 1.08) + ' L' + L + ',' + (-H * 1.1) + ' L' + (L * .955) + ',0 L' + (L * .04) + ',0 Q0,0 ' + (-L * .012) + ',' + (-H * .55) + ' Z';
+    var sk = o.stroke ? ' stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"' : '';
+    s += '<path d="' + hull + '" fill="' + (o.hull || 'var(--ink)') + '"' + sk + '/>';
+    if (o.band) s += '<rect x="' + (L * .02) + '" y="' + (-H * .52) + '" width="' + (L * .93) + '" height="' + (H * .14) + '" fill="' + o.band + '"/>';
+    // superstructure
+    s += '<rect x="' + (L * .14) + '" y="' + (-H * 1.62) + '" width="' + (L * .68) + '" height="' + (H * .7) + '" fill="' + (o.sup || 'var(--ink)') + '"' + sk + '/>';
+    s += '<rect x="' + (L * .2) + '" y="' + (-H * 2.02) + '" width="' + (L * .56) + '" height="' + (H * .42) + '" fill="' + (o.sup || 'var(--ink)') + '"' + sk + '/>';
+    // portholes
+    if (o.holes) for (var i = 0; i < 26; i++) s += '<rect x="' + (L * (.08 + i * .033)) + '" y="' + (-H * .78) + '" width="' + (L * .008) + '" height="' + (H * .1) + '" fill="var(--paper)" opacity=".55"/>';
+    // four raked funnels
+    for (var f = 0; f < 4; f++) { var x = L * (.27 + f * .135), w = L * .052, h = H * 2.05, r = L * .018;
+      s += '<path d="M' + x + ',' + (-H * 1.98) + ' L' + (x - r) + ',' + (-H * 1.98 - h) + ' L' + (x - r + w) + ',' + (-H * 1.98 - h) + ' L' + (x + w) + ',' + (-H * 1.98) + ' Z" fill="' + (o.fun || 'var(--ink)') + '"/>';
+      s += '<rect x="' + (x - r + .2) + '" y="' + (-H * 1.98 - h) + '" width="' + (w - .4) + '" height="' + (h * .14) + '" fill="var(--ink)"/>'; }
+    // masts
+    s += '<line x1="' + (L * .1) + '" y1="' + (-H) + '" x2="' + (L * .085) + '" y2="' + (-H * 5.2) + '" stroke="var(--ink)" stroke-width="' + Math.max(1, L * .005) + '"/>';
+    s += '<line x1="' + (L * .9) + '" y1="' + (-H) + '" x2="' + (L * .885) + '" y2="' + (-H * 5) + '" stroke="var(--ink)" stroke-width="' + Math.max(1, L * .005) + '"/>';
+    if (o.cross) { var cx = L * .5, cy = -H * .5, c = H * .3; s += '<rect x="' + (cx - c * 1.2) + '" y="' + (cy - c * .35) + '" width="' + (c * 2.4) + '" height="' + (c * .7) + '" fill="var(--red)"/><rect x="' + (cx - c * .35) + '" y="' + (cy - c * 1.2) + '" width="' + (c * .7) + '" height="' + (c * 2.4) + '" fill="var(--red)"/>'; }
+    return s;
+  }
+  function cruiser(L){   // HMS Hawke-like protected cruiser: low hull, two funnels, two masts, ram bow to the left
+    var H = L * .09, s = '';
+    s += '<path d="M' + (-L * .02) + ',' + (-H * .2) + ' L0,' + (-H) + ' L' + L + ',' + (-H * 1.05) + ' L' + (L * .97) + ',0 L' + (L * .02) + ',0 Z" fill="var(--ink)"/>';
+    s += '<rect x="' + (L * .25) + '" y="' + (-H * 1.6) + '" width="' + (L * .45) + '" height="' + (H * .6) + '" fill="var(--ink)"/>';
+    [.38, .54].forEach(function(f){ s += '<rect x="' + (L * f) + '" y="' + (-H * 3.6) + '" width="' + (L * .06) + '" height="' + (H * 2.1) + '" fill="var(--ink)"/>'; });
+    [.18, .8].forEach(function(f){ s += '<line x1="' + (L * f) + '" y1="' + (-H) + '" x2="' + (L * f) + '" y2="' + (-H * 5.4) + '" stroke="var(--ink)" stroke-width="2"/>'; });
+    s += '<rect x="' + (L * .05) + '" y="' + (-H * 1.3) + '" width="' + (L * .08) + '" height="' + (H * .3) + '" fill="var(--ink)"/>';
+    return s;
+  }
+  function figure(h, cap, fill){ fill = fill || 'var(--ink)';   // a simple standing silhouette (no features): head, shoulders, long skirt, a cap
+    var s = '', r = h * .085;
+    s += '<circle cx="0" cy="' + (-h + r) + '" r="' + r + '" fill="' + fill + '"/>';
+    if (cap) s += '<rect x="' + (-r * 1.05) + '" y="' + (-h - r * .15) + '" width="' + (r * 2.1) + '" height="' + (r * .55) + '" rx="' + (r * .2) + '" fill="' + fill + '"/>';
+    s += '<path d="M' + (-r * .45) + ',' + (-h + r * 1.9) + ' L' + (r * .45) + ',' + (-h + r * 1.9) + ' L' + (r * 1.6) + ',' + (-h + r * 3) + ' L' + (r * 1.25) + ',' + (-h * .5) + ' L' + (r * 2.6) + ',0 L' + (-r * 2.6) + ',0 L' + (-r * 1.25) + ',' + (-h * .5) + ' L' + (-r * 1.6) + ',' + (-h + r * 3) + ' Z" fill="' + fill + '"/>';
+    return s;
+  }
+  function hatch(y0, y1, gap, op, col){ col = col || 'var(--ink)'; var s = ''; for (var y = y0, i = 0; y < y1; y += gap, i++) { var w = 1 + (y - y0) / (y1 - y0) * 1.6; s += '<line x1="-40" y1="' + y + '" x2="580" y2="' + y + '" stroke="' + col + '" stroke-width="' + w.toFixed(2) + '" opacity="' + op + '" stroke-dasharray="' + (30 + i * 7 % 40) + ' ' + (8 + i * 5 % 14) + '" class="wv" data-i="' + i + '"/>'; } return s; }
+  function bust(r, cap, fill){   // a seated person from the waist up, no features: a head and rounded shoulders
+    var s = '<circle cx="0" cy="' + (-r * 3.3) + '" r="' + r + '" fill="' + fill + '"/>';
+    if (cap) s += '<rect x="' + (-r * 1.05) + '" y="' + (-r * 4.45) + '" width="' + (r * 2.1) + '" height="' + (r * .55) + '" rx="' + (r * .2) + '" fill="' + fill + '"/>';
+    s += '<path d="M' + (-r * 2.3) + ',0 C' + (-r * 2.3) + ',' + (-r * 1.6) + ' ' + (-r * 1.6) + ',' + (-r * 2.2) + ' ' + (-r * .5) + ',' + (-r * 2.25) + ' L' + (r * .5) + ',' + (-r * 2.25) + ' C' + (r * 1.6) + ',' + (-r * 2.2) + ' ' + (r * 2.3) + ',' + (-r * 1.6) + ' ' + (r * 2.3) + ',0 Z" fill="' + fill + '"/>';
+    return s; }
+  function sea(bg, line, op){ return '<rect x="-60" y="' + HZ + '" width="660" height="460" fill="' + bg + '"/><line x1="-60" y1="' + HZ + '" x2="600" y2="' + HZ + '" stroke="' + line + '" stroke-width="1.5"/><g>' + hatch(HZ + 10, 1000, 13, op, line) + '</g>'; }
+  var NIGHT = '<defs><linearGradient id="ngt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191612"/><stop offset=".55" stop-color="#2c261e"/><stop offset="1" stop-color="#40372a"/></linearGradient></defs>';
+  function sky(){ var s = '<rect x="-60" y="-60" width="660" height="' + (HZ + 60) + '" fill="url(#ngt)"/>';
+    for (var i = 0; i < 70; i++) { var x = (i * 137.5) % 560 - 10, y = 120 + ((i * 89.3) % (HZ - 150)), r = .6 + (i % 5) * .25; s += '<circle class="st" data-i="' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="#efe4c6"/>'; }
+    return s; }
+  (function(){
+    // S1: Violet at the rail of a liner, the sea behind, a distant liner, two passengers
+    var r1 = '<rect x="-60" y="-60" width="660" height="' + (HZ + 60) + '" fill="none"/>' + sea('var(--paper2)', 'var(--ink)', .5) + '<g id="l1">' + liner({ L: 170, holes: 0 }) + '</g>';
+    r1 += '<g id="rail1"><rect x="-60" y="640" width="660" height="9" fill="var(--ink)"/><rect x="-60" y="700" width="660" height="4" fill="var(--ink)"/>';
+    for (var i = 0; i < 16; i++) r1 += '<rect x="' + (i * 42 - 40) + '" y="644" width="6" height="110" fill="var(--ink)"/>';
+    r1 += '<rect x="-60" y="748" width="660" height="260" fill="var(--ink)"/></g><g id="pa">' + figure(270, 0, 'var(--ink2)') + '</g><g id="pb">' + figure(246, 0, 'var(--ink2)') + '</g><g id="vio">' + figure(330, 1) + '</g>';
+    $('v1').innerHTML = r1;
+    // S2: 1911, Olympic and the warship Hawke
+    $('v2').innerHTML = sea('var(--paper2)', 'var(--ink)', .5) + '<g id="cam2"><g id="oly">' + liner({ L: 380, holes: 1 }) + '</g><g id="hawk">' + cruiser(230) + '</g><g id="hit2"></g><g id="vf2"></g></g>';
+    // S3: 1912, Titanic sails, sinks; the lifeboat
+    $('v3').innerHTML = '<rect id="sky3" x="-60" y="-60" width="660" height="' + (HZ + 60) + '" fill="#191612" opacity="0"/><g id="tit">' + liner({ L: 400, holes: 1 }) + '</g>' + sea('var(--paper2)', 'var(--ink)', .5) + '<rect id="sea3" x="-60" y="' + HZ + '" width="660" height="460" fill="#191612" opacity="0"/><g id="boat"></g>';
+    // S4: night, in the lifeboat; a baby passed into her arms
+    var r4 = NIGHT + sky() + sea('#221d17', '#efe4c6', .22);
+    r4 += '<g id="bt4"><path d="M-30,650 L570,650 L540,740 L0,740 Z" fill="#110e0b"/><rect x="-30" y="646" width="600" height="5" fill="#efe4c6" opacity=".35"/>';
+    r4 += '<g transform="translate(70,652)">' + bust(19, 0, '#110e0b') + '</g><g transform="translate(160,652)">' + bust(21, 0, '#110e0b') + '</g><g transform="translate(386,652)">' + bust(20, 0, '#110e0b') + '</g><g transform="translate(476,652)">' + bust(18, 0, '#110e0b') + '</g>';
+    r4 += '<g id="vb4" transform="translate(272,652)">' + bust(34, 1, '#110e0b') + '</g><g id="baby"><ellipse cx="0" cy="0" rx="25" ry="14" fill="#efe4c6" stroke="#110e0b" stroke-width="2"/><circle cx="-19" cy="-6" r="10" fill="#efe4c6" stroke="#110e0b" stroke-width="2"/><path d="M-6,-12 Q8,-4 4,12" fill="none" stroke="#c9b386" stroke-width="2"/></g></g>';
+    $('v4').innerHTML = r4;
+    // S5: ten people; she lived, most did not
+    var r5 = NIGHT.replace('ngt', 'ngt5') + '<rect x="-60" y="-60" width="660" height="1080" fill="#1c1814"/>', f5 = '';
+    for (var p = 0; p < 10; p++) f5 += '<g id="f' + p + '" transform="translate(' + (45 + p * 50) + ',' + (p % 2 ? 600 : 596) + ')">' + figure(p === 2 ? 124 : 104 + (p * 7) % 14, p === 2, p === 2 ? 'var(--cream)' : 'var(--cream)') + '</g>';
+    r5 += '<line x1="20" y1="604" x2="520" y2="604" stroke="#efe4c6" stroke-width="1" opacity=".35"/>' + f5 + '<text id="died" x="270" y="660" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="20" letter-spacing="3" fill="#efe4c6">MORE THAN 1,500 PEOPLE DIED</text>';
+    $('v5').innerHTML = r5;
+    // S6: 1916, the hospital ship Britannic, the mine
+    $('v6').innerHTML = '<g id="bri">' + liner({ L: 400, hull: '#f6efde', sup: '#f6efde', fun: '#c9b386', band: '#3f5a3a', cross: 1, stroke: 1 }) + '</g>' + sea('var(--paper2)', 'var(--ink)', .5) + '<g id="plume"></g>';
+    // S7: three ships, three times she lived
+    var r7 = '';
+    ['1911', '1912', '1916'].forEach(function(y, i){ var cx = 90 + i * 180;
+      r7 += '<g id="k' + i + '"><g transform="translate(' + (cx - 64) + ',380)">' + liner({ L: 128 }) + '</g><line x1="' + (cx - 72) + '" y1="382" x2="' + (cx + 72) + '" y2="382" stroke="var(--ink)" stroke-width="1.5"/>' +
+        '<text x="' + cx + '" y="420" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="24" letter-spacing="3" fill="var(--ink)">' + y + '</text>' +
+        '<g id="sv' + i + '" transform="translate(' + cx + ',458)"><rect x="-74" y="-20" width="148" height="34" fill="none" stroke="var(--red)" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="19" letter-spacing="3" fill="var(--red)">SURVIVED</text></g></g>'; });
+    r7 += '<g id="vio7">' + figure(250, 1) + '</g><rect x="-60" y="752" width="660" height="260" fill="var(--paper2)"/>';
+    $('v7').innerHTML = r7;
+    // S8: the corridor in one-point perspective; she runs back to her cabin
+    var c = '<rect x="-40" y="-40" width="620" height="1040" fill="#d8caa9"/>', vx = 270, vy = 500;
+    c += '<path d="M-40,-40 L' + (vx - 40) + ',' + (vy - 70) + ' L' + (vx - 40) + ',' + (vy + 70) + ' L-40,1000 Z" fill="#c9b994"/><path d="M580,-40 L' + (vx + 40) + ',' + (vy - 70) + ' L' + (vx + 40) + ',' + (vy + 70) + ' L580,1000 Z" fill="#c9b994"/>';
+    c += '<path d="M-40,1000 L' + (vx - 40) + ',' + (vy + 70) + ' L' + (vx + 40) + ',' + (vy + 70) + ' L580,1000 Z" fill="#b9a67d"/><rect x="' + (vx - 40) + '" y="' + (vy - 70) + '" width="80" height="140" fill="var(--ink)" opacity=".85"/>';
+    for (var k = 0; k < 4; k++) { var f = [.12, .35, .55, .7][k], x0 = mix(-40, vx - 40, f), x1 = mix(-40, vx - 40, f + .12), y0t = mix(-40, vy - 70, f), y1t = mix(-40, vy - 70, f + .12), y0b = mix(1000, vy + 70, f), y1b = mix(1000, vy + 70, f + .12);
+      var dt = mix(y0t, y0b, .25), db = mix(y0t, y0b, .95), dt1 = mix(y1t, y1b, .25), db1 = mix(y1t, y1b, .95);
+      c += '<path d="M' + x0 + ',' + dt + ' L' + x1 + ',' + dt1 + ' L' + x1 + ',' + db1 + ' L' + x0 + ',' + db + ' Z" fill="var(--ink2)"/>';
+      c += '<path d="M' + (540 - x0) + ',' + dt + ' L' + (540 - x1) + ',' + dt1 + ' L' + (540 - x1) + ',' + db1 + ' L' + (540 - x0) + ',' + db + ' Z" fill="var(--ink2)"/>'; }
+    for (var k2 = 0; k2 < 5; k2++) { var gg = [.05, .3, .5, .66, .78][k2]; c += '<circle cx="' + vx + '" cy="' + mix(-40, vy - 70, gg) + '" r="' + mix(14, 3, gg) + '" fill="#fff6dc" opacity=".9"/>'; }
+    c += '<g id="runner"></g>';
+    $('v8').innerHTML = c;
+    // S9: the dark cabin; the light finds the toothbrush in its cup
+    var s9 = '<rect x="-40" y="-40" width="620" height="1040" fill="#1f1b16"/><g id="lit"><rect x="-40" y="-40" width="620" height="1040" fill="#d9cba8"/>';
+    s9 += '<circle cx="110" cy="420" r="52" fill="#efe4c6" stroke="var(--ink)" stroke-width="9"/><circle cx="110" cy="420" r="32" fill="none" stroke="var(--ink2)" stroke-width="2" opacity=".5"/>';
+    s9 += '<rect x="30" y="640" width="480" height="20" fill="var(--ink)"/><rect x="50" y="660" width="440" height="320" fill="var(--ink2)"/>';
+    s9 += '<rect x="70" y="600" width="110" height="40" fill="var(--ink2)"/><rect x="70" y="592" width="110" height="10" fill="var(--ink)"/><rect x="400" y="612" width="80" height="28" rx="4" fill="var(--ink2)"/>';
+    s9 += '<g id="cup"><path d="M300,640 L292,540 L368,540 L360,640 Z" fill="var(--ink)"/><ellipse cx="330" cy="540" rx="38" ry="8" fill="var(--ink2)"/></g>';
+    s9 += '<g id="brush" transform="translate(330,540) rotate(-14)"><rect x="-7" y="-230" width="14" height="250" rx="7" fill="#f6efde" stroke="var(--ink)" stroke-width="3"/>';
+    for (var b = 0; b < 8; b++) s9 += '<rect x="7" y="' + (-226 + b * 9) + '" width="18" height="6" rx="1.5" fill="var(--ink)"/>';
+    s9 += '</g></g><rect id="dark9" x="-40" y="-40" width="620" height="1040" fill="#14110d"/>';
+    s9 += '<defs><radialGradient id="spot"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".65" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="m9"><rect x="-40" y="-40" width="620" height="1040" fill="#fff"/><circle id="spotc" cx="330" cy="470" r="0" fill="url(#spot)"/></mask></defs>';
+    $('v9').innerHTML = s9;
+    $('dark9').setAttribute('mask', 'url(#m9)');
+  })();
+  function g(el, x, y, s, r){ el.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')' + (r ? ' rotate(' + r.toFixed(2) + ')' : '') + (s && s !== 1 ? ' scale(' + s.toFixed(3) + ')' : '')); }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- scenes: one picture per line; each change sits in the pause before its line ----
+    var B = [0, S[2] - .2, S[4] - .2, S[7] - .2, S[8] - .2, S[10] - .2, S[12] - .2, S[13] - .2, A.cabin - .1, 999], X = .3, o = [];
+    for (var i = 0; i < 9; i++) o[i] = i === 0 ? 1 - P(t, B[1] - X, B[1]) : win(t, B[i], B[i + 1], X);
+    for (var j = 0; j < 9; j++) $('s' + (j + 1)).style.opacity = o[j].toFixed(3);
+    var seg = 0; for (var q = 0; q < 9; q++) if (t >= B[q]) seg = q;
+    var u = P(t, B[seg], B[seg + 1] < 900 ? B[seg + 1] : DUR);
+    [].forEach.call(document.querySelectorAll('.wv'), function(l){ var i = +l.dataset.i; l.setAttribute('stroke-dashoffset', (-(t * (10 + i * 1.5)) % 400).toFixed(1)); });
+    // S1: Violet at the rail; a liner on the horizon on "ships"; two passengers on "people"
+    var kL = out(P(t, A.ships - .3, A.ships + .9));
+    g($('l1'), 200 + t * 6, HZ + 2, 1); $('l1').style.opacity = kL;
+    var kP = out(P(t, A.people - .2, A.people + .6));
+    g($('pa'), 385, 752 + (1 - kP) * 30, 1); $('pa').style.opacity = kP; g($('pb'), 462, 752 + (1 - kP) * 30, 1); $('pb').style.opacity = kP * .9;
+    g($('vio'), 140 + u * 8, 752, 1);
+    $('s1').style.transform = 'scale(' + (1.04 + .05 * u) + ')';
+    // S2: the ships close in through the line and strike as it ends; on "Violet was not hurt" the camera finds her, safe on deck
+    var kO = io(P(t, B[1], A.hit)), kH = io(P(t, B[1] + .3, A.hit)), hit = P(t, A.hit, A.hit + .6), shake = hit > 0 && hit < 1 ? 1 - hit : 0;
+    var sx = Math.sin(t * 60) * 5 * shake, sy = Math.cos(t * 47) * 3 * shake;
+    g($('oly'), mix(-300, -40, kO) + sx, HZ + 4 + sy, 1);
+    g($('hawk'), mix(580, 300, kH) - hit * 10 + sx, HZ + 6 + sy, 1);
+    var burst = ''; if (hit > 0 && hit < 1) { for (var bb = 0; bb < 9; bb++) { var an = -Math.PI * (bb / 8), r0 = 16 + 50 * out(hit), r1 = r0 + 26 * (1 - hit); burst += '<line x1="' + (305 + Math.cos(an) * r0) + '" y1="' + (HZ - 16 + Math.sin(an) * r0) + '" x2="' + (305 + Math.cos(an) * r1) + '" y2="' + (HZ - 16 + Math.sin(an) * r1) + '" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>'; } }
+    if (t > A.hit) burst += '<path d="M300,' + (HZ - 26) + ' l6,10 l-8,6 l7,9" fill="none" stroke="var(--red)" stroke-width="3" opacity="' + P(t, A.hit, A.hit + .2) + '"/>';
+    $('hit2').innerHTML = burst;
+    var kV = io(P(t, S[3] - .1, S[3] + .9)), kR = out(P(t, S[3] + .4, S[3] + 1.0));
+    $('vf2').innerHTML = '<g transform="translate(24,' + (HZ - 52) + ')">' + figure(24, 1) + '</g><circle cx="24" cy="' + (HZ - 64) + '" r="' + (22 + 8 * (1 - kR)) + '" fill="none" stroke="var(--red)" stroke-width="2.4" opacity="' + kR + '"/>';
+    $('vf2').style.opacity = P(t, S[3] - .2, S[3]);
+    $('s2').style.transformOrigin = '5% 52%'; $('s2').style.transform = 'scale(' + (1 + 1.7 * kV) + ') translate(' + (kV * 40) + 'px,0)';
+    // S3: Titanic sails in; "When it sank": bow down under the water, the sky darkens; the lifeboat comes in on "lifeboat"
+    var kS = sm(P(t, A.sank - .1, E[6] + .6)), x3 = mix(-60, 70, io(P(t, B[2], A.titanic + .4)));
+    g($('tit'), x3 + kS * 30, HZ + 4 + kS * kS * 190, 1, kS * 14);
+    $('sky3').setAttribute('opacity', (.85 * sm(P(t, A.sank, E[6] + .8))).toFixed(3)); $('sea3').setAttribute('opacity', (.8 * sm(P(t, A.sank, E[6] + .8))).toFixed(3));
+    var kb = out(P(t, A.lifeboat - .2, A.lifeboat + 1)), bx = mix(-130, 270, kb), by = HZ + 120 + Math.sin(t * 1.6) * 4;
+    $('boat').innerHTML = '<g transform="translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ') rotate(' + (Math.sin(t * 1.3) * 2.5).toFixed(2) + ')"><path d="M-90,-22 L90,-22 L66,16 L-66,16 Z" fill="#0e0c09" stroke="#efe4c6" stroke-width="1.5"/>' +
+      [-56, -24, 8, 40].map(function(x, i){ return '<g transform="translate(' + x + ',-22)">' + figure(40, i === 1, '#0e0c09') + '</g>'; }).join('') + '</g>';
+    $('boat').style.opacity = P(t, A.lifeboat - .3, A.lifeboat);
+    $('s3').style.transform = 'scale(' + (1 + .06 * u) + ')';
+    // S4: the baby is passed from the left into her arms
+    var kB = io(P(t, A.baby - .2, A.arms + .2));
+    g($('baby'), mix(150, 276, kB), mix(596, 606, kB) - Math.sin(kB * Math.PI) * 26, 1.7, mix(-10, 8, kB));
+    $('baby').style.opacity = P(t, A.baby - .35, A.baby - .05);
+    g($('bt4'), 0, Math.sin(t * 1.2) * 3, 1, Math.sin(t * .9) * .8);
+    $('s4').style.transformOrigin = '50% 62%'; $('s4').style.transform = 'scale(' + (1.02 + .12 * io(u)) + ')';
+    [].forEach.call(document.querySelectorAll('.st'), function(s){ var i = +s.dataset.i; s.setAttribute('opacity', (.35 + .4 * (.5 + .5 * Math.sin(t * (1 + i % 3) + i))).toFixed(2)); });
+    // S5: ten people; on "She lived" she turns red; on "did not" seven of them fade
+    var kLv = out(P(t, S[8], S[8] + .5)), kD = io(P(t, A.did - .1, E[9] + .3));
+    var gone = [0, 1, 3, 4, 6, 7, 9];
+    for (var p = 0; p < 10; p++) { var el = $('f' + p); if (p === 2) { el.style.fill = ''; el.querySelectorAll('*').forEach(function(n){ n.setAttribute('fill', kLv > .5 ? 'var(--red)' : 'var(--cream)'); }); el.style.opacity = 1; }
+      else el.style.opacity = (gone.indexOf(p) >= 0 ? 1 - .88 * kD : 1).toFixed(3); }
+    $('died').setAttribute('opacity', P(t, E[9] - .1, E[9] + .4).toFixed(2));
+    $('s5').style.transform = 'scale(' + (1 + .04 * u) + ')';
+    // S6: Britannic sails; the mine in the pause; "That ship sank too": she goes down
+    var kM = P(t, A.mine, A.mine + .5), sh6 = kM > 0 && kM < 1 ? 1 - kM : 0, kS2 = sm(P(t, A.sank2 - .2, E[11] + 1.2));
+    g($('bri'), 40 + (t - B[5]) * 10 + kS2 * 30 + Math.sin(t * 70) * 4 * sh6, HZ + 4 + kS2 * kS2 * 190, 1, kS2 * 13);
+    var pl = ''; if (t > A.mine) { var pk = out(P(t, A.mine, A.mine + .5)), fall = P(t, A.mine + .5, A.mine + 1.8), px = 40 + (A.mine - B[5]) * 10 + 370;
+      for (var pp = 0; pp < 7; pp++) { var hgt = (120 + pp * 14 % 50) * pk * (1 - .8 * fall), wx = px + (pp - 3) * 12; pl += '<path d="M' + (wx - 8) + ',' + HZ + ' Q' + wx + ',' + (HZ - hgt * 1.1) + ' ' + (wx + 8) + ',' + HZ + ' Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" opacity="' + (1 - fall * .7) + '"/>'; }
+      pl += '<circle cx="' + px + '" cy="' + (HZ + 6) + '" r="' + (30 + 60 * pk) + '" fill="none" stroke="var(--red)" stroke-width="' + (6 * (1 - pk) + 1) + '" opacity="' + (1 - pk) + '"/>'; }
+    $('plume').innerHTML = pl;
+    $('s6').style.transform = 'translate(' + (-u * 10) + 'px,0) scale(' + (1 + .05 * u) + ')';
+    // S7: three ships; 1911 and 1912 already say SURVIVED; 1916 stamps on "again"
+    [S[12] - .1, S[12] + .25, A.again - .05].forEach(function(a, i){ var k = out(P(t, a, a + .3)); $('sv' + i).style.opacity = k; $('sv' + i).setAttribute('transform', 'translate(' + (90 + i * 180) + ',458) scale(' + mix(1.5, 1, k).toFixed(3) + ')'); });
+    g($('vio7'), 270, 752 + (1 - out(P(t, B[6], B[6] + .8))) * 24, 1);
+    $('s7').style.transform = 'scale(' + (1 + .04 * u) + ')';
+    // S8: the corridor; the camera follows her in as she runs back
+    var kr = P(t, B[7], B[8]);
+    $('s8').style.transformOrigin = '50% 52%'; $('s8').style.transform = 'scale(' + (1 + .3 * io(kr)) + ')';
+    var rs = mix(1, .38, out(kr)), ry = mix(860, 580, out(kr)), bob = Math.abs(Math.sin(t * 9)) * 10 * (1 - kr);
+    $('runner').innerHTML = '<g transform="translate(270,' + (ry - bob).toFixed(1) + ') scale(' + rs.toFixed(3) + ')">' + figure(260, 1) + '</g>';
+    // S9: dark cabin, a small light on the shelf through the long pause; on "Her toothbrush." the light opens and the brush lifts from the cup
+    var lp0 = out(P(t, B[8], B[8] + 1.2)), lp = out(P(t, A.twist - .05, A.twist + .8));
+    $('spotc').setAttribute('r', (lp0 * (110 + 5 * Math.sin(t * 2.2)) + lp * 560).toFixed(1)); $('spotc').setAttribute('cy', mix(560, 470, lp).toFixed(1));
+    $('dark9').setAttribute('opacity', (1 - .9 * P(t, A.twist + .5, A.twist + 1.8)).toFixed(3));
+    var bz = out(P(t, A.twist - .05, A.twist + .6));
+    $('brush').setAttribute('transform', 'translate(330,' + (540 - 60 * bz).toFixed(1) + ') rotate(' + (-14 + 14 * bz).toFixed(2) + ')');
+    $('s9').style.transformOrigin = '60% 50%'; $('s9').style.transform = 'scale(' + (1.2 - .1 * P(t, B[8], A.twist) - .06 * io(P(t, A.twist, A.twist + 1.4)) + .03 * P(t, A.tEnd, DUR)) + ')';
+    // ---- type ----
+    var dark = Math.max(o[3], o[4], o[8]);
+    show($('name'), win(t, S[0] + .05, B[1], .3), 0, (1 - out(P(t, S[0], S[0] + .5))) * 16);
+    var st = '', wh = '', so = 0;
+    if (seg === 1) { st = '<i>1911</i>'; wh = 'HER SHIP, THE OLYMPIC'; so = o[1]; }
+    else if (seg === 2 || seg === 3) { st = '<i>1912</i>'; wh = seg === 2 ? 'A BRAND NEW SHIP' : 'LIFEBOAT 16 · THE NIGHT IT SANK'; so = Math.max(o[2], o[3]) * (seg === 2 ? P(t, B[2] + .1, B[2] + .5) : 1); }
+    else if (seg === 5) { st = '<i>1916</i>'; wh = 'THE WAR · A HOSPITAL SHIP'; so = o[5]; }
+    $('stamp').innerHTML = st; $('where').textContent = wh; $('stamp').style.opacity = so; $('where').style.opacity = so * .9;
+    $('stamp').style.color = seg === 3 ? 'var(--cream)' : 'var(--ink)'; $('where').style.color = seg === 3 ? '#b9ab8c' : 'var(--dim)';
+    var lt = '', lo = 0;
+    if (seg === 1) { lt = 'THE OLYMPIC  ×  A WARSHIP'; lo = o[1] * P(t, A.hit + .2, A.hit + .6) * (1 - P(t, S[3] - .2, S[3])); }
+    else if (seg === 2) { lt = 'TITANIC'; lo = o[2] * P(t, A.titanic - .1, A.titanic + .2) * (1 - P(t, A.sank - .2, A.sank + .1)); }
+    else if (seg === 5) { lt = 'BRITANNIC'; lo = o[5] * P(t, B[5] + .4, B[5] + .8) * (1 - P(t, A.mine - .2, A.mine)); }
+    $('label').textContent = lt; $('label').style.opacity = lo; $('label').style.top = (HZ + 30) + 'px'; $('label').style.font = seg === 2 ? "400 44px/1 'IM Fell English SC', Georgia, serif" : '';
+    $('mast').style.color = dark > .5 ? 'var(--cream)' : 'var(--ink)'; $('mast').style.borderColor = dark > .5 ? 'var(--cream)' : 'var(--ink)';
+    // the caption strip: the spoken phrase, word by word; it leaves for the long pause and for "Her toothbrush."
+    var ph0 = null;
+    for (var i2 = 0; i2 < PH.length; i2++) { if (t >= TS[PH[i2][0]] - LEAD + .03 && (i2 === PH.length - 1 || t < TS[PH[i2 + 1][0]] - LEAD + .03)) ph0 = PH[i2]; }
+    var inTw = ph0 && TSN[ph0[0]] === 14;
+    if (ph0 && !inTw) { var h = ''; ph0.forEach(function(k){ var s0 = TS[k] - LEAD, kk = .35 + .65 * out(P(t, s0, s0 + .22)), on = t >= s0;
+        var key = /^(violet|titanic|1911|warship|baby|lived|did|not|nurse|again|cabin|toothbrush|missed)/.test(norm(T[k])) ? ' class="k"' : '';
+        h += '<span' + key + ' style="opacity:' + (on ? kk.toFixed(2) : 0) + ';transform:translateY(' + ((1 - kk) * 8).toFixed(1) + 'px)">' + T[k] + '</span> '; });
+      $('cap').innerHTML = '<span class="in">' + h + '</span>'; } else $('cap').innerHTML = '';
+    var stO = (1 - P(t, E[13] + .25, E[13] + .6)) + P(t, S[15] - .3, S[15]);
+    stO *= P(t, S[0] - .4, S[0] - .1);
+    $('strip').style.opacity = cl(stO); $('cap').style.opacity = cl(stO);
+    var rv = out(P(t, A.twist - .05, A.twist + .45));
+    show($('rev'), rv, 0, (1 - rv) * 14, mix(1.06, 1, rv));
+    $('revu').style.width = (360 * io(P(t, A.twist + .4, A.twist + 1))).toFixed(1) + 'px';
+    $('end').style.opacity = P(t, A.tEnd + .4, A.tEnd + 1); $('end').style.color = 'var(--ink2)';
+    $('world').style.transform = 'translate(' + (Math.sin(t * .37) * 3).toFixed(1) + 'px,' + (Math.cos(t * .29) * 3).toFixed(1) + 'px)';
+  }
+  function show(el, op, x, y, s){ el.style.opacity = op; el.style.transform = 'translate(' + (x || 0).toFixed(1) + 'px,' + (y || 0).toFixed(1) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: only the kit (scripts/showreel/sound.py): a score in parts that follows the story, room tone, sparse quiet cues; impacts in the pauses
+  function speaking(x){ for (var k = 0; k < T.length; k++) if (x >= TS[k] - .05 && x <= TE[k] + .05) return true; return false; }
+  function buildCues(){
+    var Q = [];
+    var add = function(c){ if (speaking(c.t)) c.g = Math.min(c.g, .18); c.t = +c.t.toFixed(3); Q.push(c); };
+    add({ t: .15, k: 'rustle', d: .6, g: .16, p: 0 });
+    [1, 2, 3, 4, 5, 6, 7].forEach(function(i){ var b = [0, S[2] - .2, S[4] - .2, S[7] - .2, S[8] - .2, S[10] - .2, S[12] - .2, S[13] - .2][i]; add({ t: b - .15, k: 'rustle', d: .45, g: .14, p: 0 }); });
+    add({ t: A.hit + .02, k: 'thud', g: .32, p: 0 });
+    add({ t: S[3] + .5, k: 'touch', g: .12, p: 0 });
+    add({ t: E[6] + .05, k: 'move', d: .8, g: .14, p: 0, dir: -1 });
+    add({ t: A.arms, k: 'touch', g: .14, p: 0 });
+    add({ t: S[8] + .1, k: 'touch', g: .14, p: 0 });
+    add({ t: A.mine, k: 'thud', g: .34, p: .2 });
+    add({ t: A.again, k: 'touch', g: .16, p: 0 });
+    add({ t: A.cabin - .1, k: 'move', d: .6, g: .12, p: 0 });
+    add({ t: A.twist, k: 'chime', g: .18, p: 0 });
+    Q.sort(function(x, y){ return x.t - y.t; });
+    var calm = [[45, 57, 60, 64], [41, 57, 60, 65], [43, 55, 59, 62], [45, 57, 60, 64]], warm = [[48, 60, 64, 67], [53, 60, 65, 69], [43, 59, 62, 67], [48, 60, 64, 67]], end = [[41, 57, 60, 64, 69], [48, 55, 64, 67, 72]];
+    var score = [[0, 'resolve', calm], [S[2] - .3, 'tense'], [E[3] + .3, 'resolve', warm], [S[6] - .3, 'tense'], [S[7] - .3, 'resolve', calm], [S[10] - .3, 'tense'], [S[12] - .3, 'resolve', warm], [S[13] - .3, 'resolve', calm], [A.twist - .08, 'resolve', end]];
+    score.forEach(function(x){ x[0] = +x[0].toFixed(3); });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 60, origin: 0, gain: .3, score: score, dips: [[+(E[13] + .25).toFixed(3), +(A.twist - .05).toFixed(3), 14]] }, mix: { duck: 8, tone: -40 } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("400 70px 'IM Fell English'").then(function(){ return document.fonts.load("italic 400 40px 'IM Fell English'"); }).then(function(){ return document.fonts.load("400 20px 'IM Fell English SC'"); })
+    .then(function(){ return document.fonts.load("700 20px 'Courier Prime'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

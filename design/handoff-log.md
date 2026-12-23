@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
+- Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
+- Story 1 is the 55.0 s cut the client called beautiful: do not change its picture or timing. Covers in templates/lab/story-1-cover.jpg and story-2-cover.jpg.
+- Review verdicts and what each story taught: project files story-samples/v3/reviews.md. Real posting files still need the normal render and review record.
+
 ## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
 - The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
 
@@ -4830,6 +4835,11 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - Nº 02 "numbers stored as text" (scripts/explainer/sheet-02-text.*) built in the channel's own light look "sheet-paper" (paper ground, white sheet with depth, indigo #4a3aff fix accent, highlighter on the cause, Fraunces hook): full-width sheet all reel, one live readout + captions (owner chat notes on Nº 01). LOCAL DRAFT: PASS 242cb1a7. Parked unreviewed: client 23 Dec 11:59 IST wants storytelling on the experimental channel instead; Nº 01 stays unposted.
 - Profile picture templates/lab/fix-the-sheet-profile.png replaced (dark glass cell, lit fx, gold ring, glowing fill handle; 3 independent review rounds, LOGO VERDICT: HOLDS).
 - Lessons: light grounds trip web-only BULK / BLACKBG (waived for this channel); the hero-acts check does not count a thin beam or strike as acting, flying value pills do; right-aligned totals must end by x 480 css (SAFE ZONE).
+
+## 23 Dec 2026 · Storytelling samples for the experimental channel (thread "Launch an experimental channel")
+- Client 23 Dec: storytelling instead of Fix the Sheet; four samples (wordless life story, true twist, nearly-failed company, object POV), redone with plain-word scripts and ONLY the audio kit's sound (client 12:47 IST). Sources archived in design/story-samples/ (scenes not in scripts/explainer: they are not reels and would trip npm run check); videos in /mnt/project-files/story-samples/.
+- New kit piece scripts/kit/figures.js (window.FG): connected silhouettes (standing, walking, waving, seated with age/cane, child, swing, scarf with a wind end) so story episodes don't redraw people.
+- Lessons: kit blips play a recorded sample unless the cue says synth: true (a tuned theme needs synth: true); bed.score 'resolve' parts with chord lists make a gentle story score; Kokoro voices read flat for stories (the voice thread's Chatterbox / Qwen3-TTS recordings replace them).
 ## 23 Dec ~11:55 IST, thread "Rethink the Tech channel": series name "Pay or Skip" dropped
 - Client 23 Dec 11:52 IST (decision card): keep Tech in 20 Sec, its username and logo; "Pay or Skip" goes from every tag, end card and caption. The format, topics and episode order stay (Nº 1 last 20 %, Nº 2 AirPods, Nº 3 night mode, Nº 4 200 MP, Nº 5 heartbeat, Nº 6 refurbished).
 - scripts/kit/payorskip.js: name and stamp words live only in SERIES (name '', words BUY / SKIP / DEPENDS, comment line "Buy or skip? Comment one word."); the tag reads "Nº n", the end card heading "NEXT"; a scene's own `name` is ignored with a warning. Scenes that copied the kit in (tech-fast-charge, tech-airpods-pro3) must re-copy it and drop `name` from POS.install; their threads were told.

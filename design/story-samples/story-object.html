@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>The library book</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Storytelling sample v2 (23 Dec 2026, owner: "robotic audio doesn't connect", "each statement feels like a puzzle"): plain script, one plain picture per line.
+   A library book tells its life. Look: warm flat illustration, paper grain; people are plain silhouettes. Two things carry the reveal and are
+   seen, not decoded: the SAME patchwork blanket (mustard + rust checks, teal dots) and the SAME green reading lamp, in 1971 and now; plus the fold on page 41.
+   Shots are pure functions of t, timed from the voice's sentence times (setVoice). */
+:root{--f:'Fraunces',Georgia,serif;--s:'Special Elite','Courier New',monospace;--cream:#f6ead6;--ink:#3b2a28;--violet:#4e3f94;--plum:#8a3b5c}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#20233f;font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a,.shot,.cam,.shot *{position:absolute}
+.shot{left:0;top:0;width:540px;height:960px;overflow:hidden;opacity:0}
+.cam{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+/* the patchwork blanket: the one thing that is the same in 1971 and now */
+.quilt{background-color:#d9a441;background-image:radial-gradient(circle,#2f6c66 0 4.5px,transparent 5.5px),linear-gradient(45deg,#b4513a 25%,transparent 25%,transparent 75%,#b4513a 75%),linear-gradient(45deg,#b4513a 25%,transparent 25%,transparent 75%,#b4513a 75%);background-size:28px 28px,56px 56px,56px 56px;background-position:0 0,0 0,28px 28px;overflow:hidden}
+.quilt .shade{left:0;top:0;width:100%;height:100%}
+.quilt .stitch{left:6px;top:6px;right:6px;bottom:6px;border:2px dashed rgba(250,235,200,.5);border-radius:inherit}
+/* the green reading lamp: the other thing that is the same */
+.glamp{width:96px;height:120px}
+.glamp .glow{left:-170px;top:-120px;width:436px;height:400px;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,206,130,.55) 0,rgba(255,190,110,.22) 30%,rgba(255,190,110,0) 62%)}
+.glamp .cone{left:-40px;top:44px;width:176px;height:150px;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,214,150,.35),rgba(255,214,150,0))}
+.glamp .neck{left:44px;top:44px;width:8px;height:58px;background:#b98d47;border-radius:3px}
+.glamp .base{left:20px;top:100px;width:56px;height:14px;border-radius:7px 7px 3px 3px;background:#c29a52}
+.glamp .shd{left:6px;top:0;width:84px;height:48px;border-radius:48px 48px 8px 8px;background:linear-gradient(180deg,#46a077,#226049);box-shadow:inset 0 -7px 0 #c99a4a}
+.glamp .bulb{left:36px;top:42px;width:24px;height:10px;border-radius:0 0 12px 12px;background:#fff3cf;box-shadow:0 4px 18px 6px rgba(255,220,150,.8)}
+.ring{border:3px solid rgba(255,236,190,.95);border-radius:50%;box-shadow:0 0 18px rgba(255,220,150,.8)}
+.sil{background:#17142a}
+.win{overflow:hidden;border-radius:6px}
+.win i{position:absolute;background:rgba(255,255,255,.18)}
+/* the book (page shots) */
+.pg{background:#f7efdf;overflow:hidden}
+.lines{left:26px;right:26px;top:40px}
+.lines i{position:relative;display:block;height:7px;border-radius:4px;background:#cdbfa6;margin-bottom:14px}
+.pno{left:0;right:0;bottom:20px;text-align:center;font:500 19px/1 var(--f);color:#7b6a58}
+.flap{right:0;top:0;width:0;height:0;background:linear-gradient(135deg,#e7d8bb,#d4c3a3);clip-path:polygon(0 0,0 100%,100% 100%);filter:drop-shadow(-3px 3px 3px rgba(0,0,0,.25))}
+.st{width:150px;height:44px;font:400 19px/44px var(--s);text-align:center;color:var(--violet);white-space:nowrap;letter-spacing:.02em}
+#year{left:34px;top:58px;font:400 54px/1 var(--f);font-variation-settings:'opsz' 144;letter-spacing:-.02em;white-space:nowrap}
+#yearSub{left:38px;top:120px;font:400 14px/1 var(--s);letter-spacing:.2em;white-space:nowrap}
+.era{font:400 40px/1 var(--f);font-variation-settings:'opsz' 144;color:var(--cream);white-space:nowrap;text-shadow:0 2px 14px rgba(10,8,30,.8)}
+#vig,#grain,#capbg,#year,#yearSub,#cap,#end{z-index:40}
+#capbg{left:0;top:700px;width:540px;height:260px;pointer-events:none}
+#cap{left:36px;right:36px;top:806px;font:500 33px/1.2 var(--f);font-variation-settings:'opsz' 48;letter-spacing:-.01em;text-align:center}
+#cap span{display:inline-block;margin:0 .12em}
+#cap .q{font-style:italic}
+#end{left:0;right:0;top:812px;text-align:center;white-space:nowrap;color:var(--cream)}
+#end .t{font:italic 400 32px/1 var(--f);font-variation-settings:'opsz' 72}
+#end .s{margin-top:14px;font:400 13px/1 var(--s);letter-spacing:.24em}
+#grain{position:absolute;left:-40px;top:-40px;width:620px;height:1040px;pointer-events:none;mix-blend-mode:multiply;opacity:.16}
+#vig{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(40,20,20,.28) 100%)}
+#divider{left:0;top:393px;width:540px;height:4px;background:var(--cream);box-shadow:0 0 12px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<!-- 1-2: the book on a library table, 1971 -->
+<div class="shot" id="sBook"><div class="cam">
+  <div style="left:0;top:0;width:540px;height:960px;background:linear-gradient(180deg,#f6dfc8,#f1d2b8 70%)"></div>
+  <div class="win" style="left:150px;top:120px;width:240px;height:250px;border-radius:120px 120px 6px 6px;background:linear-gradient(180deg,#f4c9a8,#fbe7c9);box-shadow:0 0 0 10px rgba(255,255,255,.35)"><div style="left:150px;top:60px;width:54px;height:54px;border-radius:50%;background:#fff4d6;box-shadow:0 0 40px 14px #fbe1c0"></div><i style="left:118px;top:0;width:4px;height:250px;background:rgba(255,255,255,.55)"></i><i style="left:0;top:140px;width:240px;height:4px;background:rgba(255,255,255,.55)"></i></div>
+  <div id="girlB" class="sil" style="left:200px;top:300px;width:150px;height:420px;background:transparent"><div style="left:48px;top:0;width:54px;height:54px;border-radius:50%;background:#a5745a"></div><div style="left:0;top:70px;width:150px;height:360px;border-radius:46% 46% 8px 8px;background:#a5745a"></div></div>
+  <div style="left:-20px;top:690px;width:580px;height:300px;background:linear-gradient(180deg,#d9ae86,#a9825f)"></div>
+  <div style="left:-20px;top:690px;width:580px;height:6px;background:#e6c4a2"></div>
+  <div id="bookB" style="left:110px;top:520px;width:320px;height:190px">
+    <div style="left:6px;top:150px;width:308px;height:40px;border-radius:50%;background:rgba(60,30,10,.3);filter:blur(8px)" id="bookBsh"></div>
+    <div id="bookBbody" style="left:0;top:0;width:320px;height:170px">
+      <div style="left:0;top:118px;width:320px;height:40px;border-radius:4px;background:#f3e8d2;box-shadow:inset 0 -3px 0 #d8c8a8"></div>
+      <div style="left:0;top:0;width:320px;height:126px;border-radius:8px;background:linear-gradient(180deg,#34716d,#285a57)"></div>
+      <div style="left:0;top:126px;width:320px;height:40px;border-radius:0 0 8px 8px;background:#244f4d;clip-path:inset(30px 0 0 0)"></div>
+      <div style="left:92px;top:28px;width:136px;height:56px;border-radius:4px;background:#f4ead4;box-shadow:0 0 0 3px #c99a4a"><div style="left:0;right:0;top:12px;text-align:center;font:400 11px/1 var(--s);letter-spacing:.2em;color:#6b5b4b">CITY LIBRARY</div><div style="left:0;right:0;top:30px;text-align:center;font:italic 500 15px/1 var(--f);color:#3b2a28">No. 823</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 3: under the blanket, 1971, night -->
+<div class="shot" id="sBed"><div class="cam">
+  <div style="left:0;top:0;width:540px;height:960px;background:linear-gradient(180deg,#1d2142,#2c2d52 75%,#241f3c)"></div>
+  <div class="win" style="left:60px;top:150px;width:150px;height:180px;background:linear-gradient(180deg,#151935,#283063)"><div style="left:90px;top:30px;width:34px;height:34px;border-radius:50%;background:#f1e9cf;box-shadow:0 0 30px 10px rgba(241,233,207,.35)"></div><i style="left:73px;top:0;width:4px;height:180px"></i><i style="left:0;top:88px;width:150px;height:4px"></i></div>
+  <div style="left:14px;top:400px;width:56px;height:350px;border-radius:12px 12px 0 0;background:#191a33"></div>
+  <div style="left:14px;top:700px;width:420px;height:70px;border-radius:6px;background:#2a2340"></div>
+  <div class="glamp" style="left:436px;top:486px"><div class="glow"></div><div class="cone"></div><div class="neck"></div><div class="base"></div><div class="shd"></div><div class="bulb"></div></div>
+  <div style="left:430px;top:604px;width:110px;height:170px;background:#2a2238;border-radius:4px"></div>
+  <div class="quilt" id="qBed" style="left:30px;top:452px;width:400px;height:260px;border-radius:58% 46% 10px 10px/90% 80% 10px 10px"><div class="stitch"></div><div class="shade" style="background:radial-gradient(ellipse 70% 80% at 85% 80%,rgba(255,190,110,.25),rgba(20,16,44,.55) 75%)"></div></div>
+  <div id="cave" style="left:278px;top:560px;width:150px;height:150px;border-radius:50% 50% 8px 8px/60% 60% 8px 8px;background:radial-gradient(circle at 60% 60%,#ffd99a 0,#e9a35c 35%,#7a4128 80%);overflow:hidden">
+    <div class="sil" style="left:22px;top:30px;width:44px;height:44px;border-radius:50%;background:#2a1a16"></div>
+    <div class="sil" style="left:6px;top:70px;width:80px;height:90px;border-radius:46% 46% 6px 6px;background:#2a1a16"></div>
+    <div id="caveBook" style="left:64px;top:88px;width:64px;height:38px;transform:rotate(-8deg);background:#fff4dc;border-radius:2px;box-shadow:0 0 22px 8px rgba(255,230,170,.7)"><div style="left:31px;top:0;width:2px;height:38px;background:#d6c4a2"></div></div>
+  </div>
+</div></div>
+
+<!-- 4-5 and 12-13: page 41 (then: fresh; now: yellowed, folded, old tear mark) -->
+<div class="shot" id="sPage"><div class="cam">
+  <div class="quilt" style="left:-40px;top:-40px;width:620px;height:1040px"><div class="shade" id="pageShade"></div></div>
+  <div style="left:30px;top:222px;width:480px;height:356px;border-radius:12px;background:#285a57;box-shadow:0 26px 40px -16px rgba(20,10,10,.6)"></div>
+  <div class="pg" id="pL" style="left:38px;top:228px;width:230px;height:344px;border-radius:6px 0 0 6px"><div class="lines"></div><div class="pno" id="pnoL">40</div></div>
+  <div class="pg" id="pR" style="left:272px;top:228px;width:230px;height:344px;border-radius:0 6px 6px 0"><div class="lines"></div><div class="pno" id="pnoR">41</div>
+    <div id="tear" style="left:96px;top:150px;width:34px;height:34px;border-radius:50%"></div>
+    <div id="crease" style="left:120px;top:-2px;width:160px;height:2px;background:rgba(120,100,80,.6);transform-origin:100% 0;transform:rotate(-45deg)"></div>
+  </div>
+  <div class="flap" id="flap" style="left:auto;right:38px;top:228px"></div>
+  <div id="fring" class="ring" style="left:400px;top:190px;width:140px;height:140px;opacity:0"></div>
+  <div style="left:266px;top:228px;width:12px;height:344px;background:linear-gradient(90deg,rgba(60,40,20,0),rgba(60,40,20,.2),rgba(60,40,20,0))"></div>
+  <div class="pg" id="flip" style="left:272px;top:228px;width:230px;height:344px;transform-origin:0 50%;border-radius:0 6px 6px 0"><div class="lines"></div></div>
+  <div id="drop" style="left:378px;top:0;width:13px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(140,180,215,.9)"></div>
+  <div id="pageLamp" style="left:-200px;top:-200px;width:940px;height:900px;pointer-events:none"></div>
+</div></div>
+
+<!-- 6: given back: onto the library shelf -->
+<div class="shot" id="sShelf"><div class="cam">
+  <div style="left:0;top:0;width:540px;height:960px;background:linear-gradient(180deg,#f3dcc2,#ecc9aa)"></div>
+  <div style="left:20px;top:250px;width:500px;height:440px;background:#8a5a3b;border-radius:6px"></div>
+  <div style="left:34px;top:262px;width:472px;height:410px;background:#6d452e"></div>
+  <div id="spines" style="left:34px;top:300px;width:472px;height:372px"></div>
+  <div style="left:20px;top:672px;width:500px;height:22px;background:#a06c47;border-radius:3px"></div>
+  <div id="mySpine" style="left:300px;top:340px;width:52px;height:332px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#2a5d5a,#34716d 40%,#285a57)"><div style="left:8px;top:40px;width:36px;height:30px;background:#f4ead4;border-radius:2px"></div><div style="left:0;right:0;top:48px;text-align:center;font:400 11px/1 var(--s);color:#3b2a28">823</div><div style="left:4px;top:250px;width:44px;height:4px;background:#c99a4a"></div></div>
+  <div id="rtn" style="left:240px;top:150px;padding:6px 12px;border:3px solid var(--violet);border-radius:4px;font:400 26px/1 var(--s);color:var(--violet);letter-spacing:.12em;white-space:nowrap">RETURNED</div>
+</div></div>
+
+<!-- 7-10: the date slip: fifty years of stamps, coffee, a forgotten ticket, withdrawn, 10p -->
+<div class="shot" id="sSlip"><div class="cam">
+  <div style="left:0;top:0;width:540px;height:960px;background:#e9dcc2"></div>
+  <div style="left:0;top:0;width:540px;height:960px;opacity:.35;background:radial-gradient(circle at 20% 30%,#b7cdbf 0 9px,transparent 10px) 0 0/40px 40px,radial-gradient(circle at 70% 70%,#d9b8a0 0 6px,transparent 7px) 0 0/32px 32px"></div>
+  <div id="slip" style="left:110px;top:180px;width:320px;height:470px;background:#fbf6ea;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.2)">
+    <div style="left:0;right:0;top:12px;text-align:center;font:400 17px/1 var(--s);letter-spacing:.2em;color:#6b5b4b">DATE DUE</div>
+    <div style="left:159px;top:42px;width:2px;height:420px;background:#c9b9a2"></div>
+    <div id="cells"></div>
+    <div id="ring" style="left:-26px;top:300px;width:130px;height:130px;border-radius:50%;border:8px solid rgba(120,74,40,.38)"></div>
+    <div id="wd" style="left:40px;top:190px;padding:6px 14px;border:4px solid var(--plum);border-radius:4px;font:400 36px/1 var(--s);color:var(--plum);letter-spacing:.12em;white-space:nowrap">WITHDRAWN</div>
+  </div>
+  <div id="cup" style="left:60px;top:460px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#5b3a2a 0 60%,#3e271c 62%);box-shadow:0 20px 30px rgba(40,20,10,.4)"></div>
+  <div id="ticket" style="left:390px;top:500px;width:160px;height:62px;background:#f2c46b;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.2);transform:rotate(-6deg)"><div style="left:12px;top:12px;font:400 15px/1 var(--s);color:#5a3f1a;letter-spacing:.1em;white-space:nowrap">BUS · 1988</div><div style="left:12px;top:36px;font:400 12px/1 var(--s);color:#5a3f1a;white-space:nowrap">page 112 of 340</div></div>
+  <div id="tenp" style="left:330px;top:120px;font:italic 500 46px/1 var(--f);color:#5d5a56;white-space:nowrap">10p</div>
+  <div id="stamp" style="left:0;top:0;width:120px;height:190px">
+    <div style="left:-6px;top:186px;width:132px;height:22px;border-radius:50%;background:rgba(40,20,10,.25);filter:blur(5px)" id="stampSh"></div>
+    <div style="left:38px;top:0;width:44px;height:44px;border-radius:50%;background:#a5683f"></div>
+    <div style="left:49px;top:36px;width:22px;height:80px;border-radius:8px;background:#8e5634"></div>
+    <div style="left:0;top:110px;width:120px;height:54px;border-radius:7px;background:#b97a4b"></div>
+    <div style="left:4px;top:164px;width:112px;height:14px;border-radius:0 0 4px 4px;background:#3c3554"></div>
+  </div>
+</div></div>
+
+<!-- 11, 14-15, 18: now, at night: the old woman in her armchair, the same blanket, the same lamp -->
+<div class="shot" id="sNight"><div class="cam">
+  <div style="left:0;top:0;width:540px;height:960px;background:linear-gradient(180deg,#221f40,#30294e 75%,#261f38)"></div>
+  <div class="win" style="left:40px;top:110px;width:170px;height:200px;background:linear-gradient(180deg,#151935,#283063)"><div style="left:30px;top:36px;width:30px;height:30px;border-radius:50%;background:#f1e9cf;box-shadow:0 0 30px 10px rgba(241,233,207,.3)"></div><i style="left:83px;top:0;width:4px;height:200px"></i></div>
+  <div style="left:20px;top:96px;width:60px;height:240px;border-radius:0 0 30px 0;background:#5a2f44"></div>
+  <div style="left:-10px;top:770px;width:560px;height:200px;background:#2b2138"></div>
+  <div class="glamp" style="left:430px;top:436px"><div class="glow"></div><div class="cone"></div><div class="neck"></div><div class="base"></div><div class="shd"></div><div class="bulb"></div></div>
+  <div style="left:426px;top:554px;width:110px;height:220px;background:#2a2238;border-radius:4px"></div>
+  <div style="left:112px;top:360px;width:300px;height:330px;border-radius:80px 80px 20px 20px;background:#55304a"></div>
+  <div id="kid" style="left:20px;top:470px;width:120px;height:300px">
+    <div class="sil" style="left:38px;top:0;width:46px;height:46px;border-radius:50%"></div>
+    <div class="sil" style="left:14px;top:52px;width:96px;height:250px;border-radius:46% 46% 8px 8px"></div>
+  </div>
+  <div style="left:80px;top:560px;width:80px;height:210px;border-radius:36px 36px 10px 10px;background:#4a2840"></div>
+  <div style="left:366px;top:560px;width:80px;height:210px;border-radius:36px 36px 10px 10px;background:#4a2840"></div>
+  <div id="gran" style="left:150px;top:392px;width:220px;height:300px">
+    <div class="sil" style="left:58px;top:2px;width:30px;height:30px;border-radius:50%"></div>
+    <div class="sil" style="left:76px;top:14px;width:62px;height:62px;border-radius:50%"></div>
+    <div class="sil" style="left:40px;top:70px;width:150px;height:230px;border-radius:58% 46% 16px 16px/50% 46% 16px 16px"></div>
+  </div>
+  <div class="quilt" id="qNow" style="left:118px;top:600px;width:304px;height:180px;border-radius:26px 26px 12px 12px"><div class="stitch"></div><div class="shade" style="background:radial-gradient(ellipse 80% 90% at 78% 10%,rgba(255,190,110,.2),rgba(20,16,44,.5) 80%)"></div></div>
+  <div id="lapBook" style="left:196px;top:566px;width:150px;height:70px">
+    <div id="lbGlow" style="left:-50px;top:-50px;width:250px;height:170px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,225,160,.55),rgba(255,225,160,0) 65%)"></div>
+    <div id="lbOpen" style="left:0;top:0;width:150px;height:70px"><div style="left:0;top:0;width:74px;height:70px;background:#efdfbd;border-radius:3px 0 0 3px"></div><div style="left:76px;top:0;width:74px;height:70px;background:#efdfbd;border-radius:0 3px 3px 0;clip-path:polygon(0 0,58px 0,74px 16px,74px 70px,0 70px)"></div><div style="left:134px;top:0;width:16px;height:16px;background:#d4c3a3;clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>
+    <div id="lbShut" style="left:38px;top:0;width:76px;height:70px;background:linear-gradient(180deg,#34716d,#285a57);border-radius:4px"><div style="left:20px;top:22px;width:36px;height:18px;background:#f4ead4;border-radius:2px"></div></div>
+  </div>
+</div></div>
+
+<div id="divider" class="a"></div>
+<div id="eraTop" class="a era" style="left:30px;top:30px">1971</div>
+<div id="eraBot" class="a era" style="left:30px;top:418px">Now</div>
+<div id="ringA" class="a ring"></div><div id="ringB" class="a ring"></div>
+<div id="vig"></div>
+<canvas id="grain" width="310" height="520"></canvas>
+<div id="topbg" class="a" style="left:0;top:0;width:540px;height:220px;z-index:39;background:linear-gradient(180deg,rgba(18,14,34,.6),rgba(18,14,34,0))"></div>
+<div id="capbg" class="a"></div>
+<div id="year" class="a"></div>
+<div id="yearSub" class="a"></div>
+<div id="cap" class="a" data-subs></div>
+<div id="end" class="a"><div class="t">The library book</div><div class="s">1971 &middot; NOW</div></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var TEXT = "I'm a library book. In 1971, a girl took me home. She read me under her blanket. On page forty-one, she cried. She folded the corner, so she could find that page again. Then she gave me back. For fifty years, people borrowed me. Some spilled coffee on me. Some never finished me. Then the library sold me, for ten pence. Last night, an old woman opened me. She found page forty-one. The corner was still folded. She showed it to her granddaughter. \"This is where I cried,\" she said. It was her. The same girl. And I remembered her too.";
+  var TOK = TEXT.split(/\s+/), SI = [], si = 0;
+  TOK.forEach(function(w){ SI.push(si); if (/[.?!]["”]?$/.test(w) && !/,["”]$/.test(w)) si++; });
+  var NS = si, WORDS = [], DUR = 51, LEAD = .1;
+  (function(){ var t = .3; TOK.forEach(function(w, i){ var d = .2 + w.length * .045; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?!]["”]?$/.test(w) ? .9 : .08); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var S = [], A = {}, PH = [];
+  function align(){   // Kokoro gives one word per text token here (101 = 101); fall back to a forward match if not
+    if (WORDS.length === TOK.length) { WORDS.forEach(function(w, i){ w.d = TOK[i]; w.si = SI[i]; }); return; }
+    var j = 0; WORDS.forEach(function(w){ w.d = w.w; w.si = SI[Math.min(j, SI.length - 1)]; for (var k = j; k < Math.min(TOK.length, j + 4); k++) { var a = norm(TOK[k]), b = norm(w.w); if (a === b || (b && a.indexOf(b) === 0)) { w.d = TOK[k]; w.si = SI[k]; j = k + 1; break; } } }); }
+  function W(si_, word){ for (var i = 0; i < WORDS.length; i++) if (WORDS[i].si === si_ && norm(WORDS[i].d).indexOf(word) === 0) return WORDS[i].s; return S[si_] ? S[si_].s : 0; }
+  // ---- slip dates: the girl's loan first, then fifty years ----
+  var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], DATES = ['4 MAR 1971'];
+  (function(){ var s = 7; for (var i = 1; i < 18; i++) { s = (s * 37 + 11) % 97; var y = Math.round(1971 + (2019 - 1971) * Math.pow(i / 17, 1.1)); DATES.push((1 + s % 27) + ' ' + MON[(s * 5) % 12] + ' ' + y); } })();
+  (function(){ var h = '', c = $('cells');
+    for (var r = 0; r < 9; r++) h += '<div style="left:6px;right:6px;top:' + (42 + r * 46) + 'px;height:1px;background:#c9b9a2"></div>';
+    DATES.forEach(function(d, i){ var col = i % 2, row = Math.floor(i / 2), rot = ((i * 53) % 9 - 4) * .9;
+      h += '<div class="st" id="st' + i + '" style="left:' + (6 + col * 158) + 'px;top:' + (43 + row * 46) + 'px;transform:rotate(' + rot + 'deg)">' + d + '</div>'; });
+    c.innerHTML = h;
+    var L = function(n, w){ var s = ''; for (var i = 0; i < n; i++) s += '<i style="width:' + w(i) + '%"></i>'; return s; };
+    [].forEach.call(document.querySelectorAll('.lines'), function(el, j){ el.innerHTML = L(13, function(i){ return i === 12 ? 55 : 84 + ((i * 7 + j * 3) % 16); }); });
+    var sp = '', x = 0, k = 0, C = ['#b0644a', '#6c7f9a', '#c9a24f', '#7b5d8c', '#5f8a70', '#a8786a', '#3f5d7a', '#c07b54'];
+    while (x < 470) { var w = 30 + (k * 17) % 26, hh = 290 + (k * 37) % 70; if (x > 250 && x < 330) { x = 330; continue; }
+      sp += '<div style="left:' + x + 'px;top:' + (372 - hh) + 'px;width:' + w + 'px;height:' + hh + 'px;background:' + C[k % C.length] + ';border-radius:3px 3px 0 0;box-shadow:inset -4px 0 0 rgba(0,0,0,.12)"><div style="left:6px;right:6px;top:30px;height:4px;background:rgba(255,240,210,.5)"></div></div>'; x += w + 3; k++; }
+    $('spines').innerHTML = sp;
+  })();
+  (function(){ var c = $('grain'), x = c.getContext('2d'), d = x.createImageData(c.width, c.height), s = 12345;
+    for (var i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; var v = 150 + (s >> 8) % 106; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); })();
+
+  var SEG = [];
+  function anchors(){
+    align();
+    S = []; for (var n = 0; n < NS; n++) S.push({ s: 99, e: 0 });
+    WORDS.forEach(function(w){ var s = S[w.si]; if (!s) return; s.s = Math.min(s.s, w.s); s.e = Math.max(s.e, w.e); });
+    A.tEnd = WORDS[WORDS.length - 1].e;
+    A.girl = W(1, 'girl'); A.home = W(1, 'home'); A.blanket = W(2, 'blanket'); A.p41a = W(3, 'forty'); A.cried1 = W(3, 'cried'); A.fold1 = W(4, 'folded');
+    A.back = W(5, 'back'); A.fifty = W(6, 'fifty'); A.coffee = W(7, 'coffee'); A.never = W(8, 'never'); A.sold = W(9, 'sold'); A.ten = W(9, 'ten');
+    A.opened = W(10, 'opened'); A.p41b = W(11, 'forty'); A.still = W(12, 'still'); A.folded2 = W(12, 'folded'); A.grand = W(13, 'granddaughter'); A.cried2 = W(14, 'cried');
+    A.her = W(15, 'her'); A.same = W(16, 'same'); A.rem = W(17, 'remembered');
+    A.split0 = S[14].e + .15; A.split1 = S[15].s - .1;   // the split opens inside the long pause before "It was her."
+    A.unsplit = S[17].s - .5;
+    DUR = A.tEnd + 2.6; window.DURATION = DUR;
+    window.COVER = +(A.blanket + .2).toFixed(2);
+    window.HOLDS = [[A.tEnd + .4, 60]];
+    SEG = [['sBook', 0], ['sBed', S[2].s - .4], ['sPage', S[3].s - .4, 'then'], ['sShelf', S[5].s - .4], ['sSlip', S[6].s - .4], ['sNight', S[10].s - .45], ['sPage', S[11].s - .4, 'now'], ['sNight', S[13].s - .4]];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); var dd = w.d || w.w, nx = WORDS[i + 1];
+      if (!nx || nx.si !== w.si || (/,$/.test(dd) && cur.length >= 3 && !/["”]/.test(dd))) { PH.push(cur); cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, S[6].s - .4, '1971: a girl takes the book home, cries on page 41, folds the corner'], [S[6].s - .4, S[10].s - .45, 'fifty years of borrowers, then sold for 10p'], [S[10].s - .45, DUR, 'now: an old woman finds the fold; the same blanket, the same lamp: it was her']] };
+    buildCues();
+  }
+  function speaking(t){ for (var i = 0; i < WORDS.length; i++) if (t >= WORDS[i].s - .08 && t <= WORDS[i].e + .08) return true; return false; }
+  // camera: put world point (cx, cy) at screen (270, oy) with zoom z
+  function cam(id, cx, cy, z, oy){ var c = $(id).firstElementChild; c.style.transform = 'translate(' + (270 - cx * z).toFixed(2) + 'px,' + ((oy || 400) - cy * z).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')'; }
+  var XF = .45;
+  function shotState(t){   // which segment is on, and each shot's opacity / z
+    var st = {}; ['sBook', 'sBed', 'sPage', 'sShelf', 'sSlip', 'sNight'].forEach(function(k){ st[k] = { o: 0, z: 0, k: -1, a: 0 }; });
+    for (var k = 0; k < SEG.length; k++) { var a = SEG[k][1], b = k + 1 < SEG.length ? SEG[k + 1][1] + XF : 1e9;
+      if (t >= a && t < b) { var o = k ? io(P(t, a, a + XF)) : 1, s = st[SEG[k][0]]; if (o >= s.o || k > s.k) { s.o = Math.max(s.o, o); s.z = k; s.k = k; s.a = a; s.era = SEG[k][2]; } } }
+    return st;
+  }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    var st = shotState(t);
+    for (var key in st) { var e = $(key); e.style.opacity = st[key].o; e.style.zIndex = st[key].z; e.style.clipPath = 'none'; }
+    // ---- split (the reveal): 1971 above, now below; same blanket, same lamp ----
+    var sp = Math.min(io(P(t, A.split0, A.split1)), 1 - io(P(t, A.unsplit, A.unsplit + .7)));
+    var night = 0;
+    // ---- shot: the book (1, 2) ----
+    if (st.sBook.o > 0) { var u = t;
+      cam('sBook', 270, mix(560, 520, io(P(t, 0, S[1].s))), mix(1.5, 1.12, io(P(t, .2, S[1].s + .3))), 420);
+      var gk = out(P(t, A.girl - .5, A.girl + .5)); $('girlB').style.opacity = gk; $('girlB').style.transform = 'translateY(' + mix(160, 0, gk) + 'px)';
+      var lk = io(P(t, A.home - .1, A.home + .7)); $('bookBbody').style.transform = 'translateY(' + (-46 * lk) + 'px) rotate(' + (-4 * lk) + 'deg)'; $('bookBsh').style.opacity = 1 - .6 * lk; }
+    // ---- shot: under the blanket (3) ----
+    if (st.sBed.o > 0) { var a = st.sBed.a;
+      if (sp > 0) { cam('sBed', 300, 600, .82, 215); }
+      else cam('sBed', mix(270, 330, io(P(t, a, S[3].s))), mix(560, 610, io(P(t, a, S[3].s))), mix(1.08, 1.4, io(P(t, a, S[3].s + .3))), 420);
+      var br = .7 + .3 * io(P(t, A.blanket - .3, A.blanket + .4)) + .04 * Math.sin(t * 2.3); $('caveBook').style.boxShadow = '0 0 ' + (22 * br).toFixed(1) + 'px ' + (8 * br).toFixed(1) + 'px rgba(255,230,170,.75)';
+      $('qBed').style.transform = 'scaleY(' + (1 + .012 * Math.sin(t * 1.6)) + ')'; $('qBed').style.transformOrigin = '50% 100%'; night = Math.max(night, st.sBed.o); }
+    // ---- shot: page 41 ----
+    if (st.sPage.o > 0) { var a = st.sPage.a, now = st.sPage.era === 'now';
+      var f0 = a + .1, f1 = now ? A.p41b + .05 : A.p41a + .05, nf = 6, fk = -1, ph = 0;
+      if (t >= f0 && t < f1) { var uu = P(t, f0, f1) * nf; fk = Math.floor(uu); ph = uu - fk; }
+      var flip = $('flip'); flip.style.opacity = fk >= 0 ? 1 : 0; flip.style.transform = 'perspective(1400px) rotateY(' + (-180 * io(ph)).toFixed(1) + 'deg)';
+      var pn = t < f0 ? (now ? 1 : 1) : t >= f1 ? 41 : Math.max(1, Math.round(41 * (fk + ph) / nf));
+      $('pnoR').textContent = pn; $('pnoL').textContent = pn > 1 ? pn - 1 : '';
+      var paper = now ? '#ecdcb6' : '#f7efdf'; ['pL', 'pR', 'flip'].forEach(function(id){ $(id).style.background = paper; });
+      // the fold: made in 1971 on "folded"; already there in the now shot once page 41 shows
+      var fo = now ? (t >= f1 ? 1 : 0) : out(P(t, A.fold1 + .05, A.fold1 + .7)), s = 70 * fo;
+      $('flap').style.width = $('flap').style.height = s.toFixed(1) + 'px'; $('flap').style.opacity = fo > 0 ? 1 : 0;
+      $('pR').style.clipPath = fo > 0 ? 'polygon(0 0,' + (230 - s).toFixed(1) + 'px 0,230px ' + s.toFixed(1) + 'px,230px 344px,0 344px)' : 'none';
+      $('crease').style.opacity = 0;
+      var rk = now ? win(t, A.still - .2, S[12].e + .6, .35) : 0; $('fring').style.opacity = rk * (.7 + .3 * Math.sin(t * 4)); $('fring').style.transform = 'scale(' + mix(1.3, 1, out(P(t, A.still - .2, A.still + .4))) + ')';
+      // the tear: falls on "cried" (1971); a faint old mark now
+      var dT = A.cried1 - .1, dk = now ? 0 : P(t, dT, dT + .5); $('drop').style.top = mix(150, 228 + 150 + 10, dk * dk) + 'px'; $('drop').style.opacity = dk > 0 && dk < 1 ? 1 : 0;
+      var wet = now ? 0 : out(P(t, dT + .5, dT + .8)), tear = $('tear');
+      tear.style.opacity = pn === 41 || now ? 1 : 0;
+      tear.style.background = now ? 'radial-gradient(circle,rgba(190,150,100,.22) 0 50%,rgba(170,120,70,.4) 58%,rgba(170,120,70,0) 66%)' : 'radial-gradient(circle,rgba(140,180,215,' + (.6 * wet) + ') 0 55%,rgba(140,180,215,0) 66%)';
+      tear.style.transform = 'scale(' + (now ? 1 : mix(.4, 1, wet)) + ')';
+      // camera: the page, then in on the corner
+      var cz = now ? mix(1.12, 1.75, io(P(t, A.still - .3, A.still + .7))) : mix(1.1, 1.3, io(P(t, A.fold1 - .4, A.fold1 + .5)));
+      var cx = now ? mix(300, 430, io(P(t, A.still - .3, A.still + .7))) : mix(280, 400, io(P(t, A.fold1 - .4, A.fold1 + .5)));
+      var cy = now ? mix(410, 300, io(P(t, A.still - .3, A.still + .7))) : mix(410, 330, io(P(t, A.fold1 - .4, A.fold1 + .5)));
+      cam('sPage', cx, cy, cz, 400);
+      $('pageShade').style.background = 'radial-gradient(ellipse 70% 60% at 70% 20%,rgba(255,200,120,.15),rgba(20,16,44,' + (now ? .62 : .5) + ') 85%)';
+      night = Math.max(night, st.sPage.o * .6); }
+    // ---- shot: the shelf (6) ----
+    if (st.sShelf.o > 0) { var a = st.sShelf.a, k = io(P(t, A.back - .45, A.back + .5));
+      $('mySpine').style.left = mix(560, 276, k) + 'px';
+      var rk = P(t, S[5].e + .2, S[5].e + .32); $('rtn').style.opacity = rk > 0 ? 1 : 0; $('rtn').style.transform = 'rotate(-8deg) scale(' + mix(1.6, 1, out(rk)) + ')';
+      cam('sShelf', 270, 470, mix(1.05, 1.15, P(t, a, a + 2.5)), 430); }
+    // ---- shot: the slip (7-10) ----
+    if (st.sSlip.o > 0) { var a = st.sSlip.a, y0 = A.fifty - .1, y1 = S[8].e - .1;
+      var stampT = function(i){ return i === 0 ? -1 : y0 + (y1 - y0) * Math.pow((i - 1) / 16, .95); };
+      var last = 0;
+      for (var i = 0; i < DATES.length; i++) { var ti = stampT(i); $('st' + i).style.opacity = t >= ti ? 1 : 0; if (t >= ti - .3 && i) last = i; }
+      var tc = stampT(Math.max(1, last)), dn = t < tc ? P(t, tc - .14, tc) : 1 - P(t, tc + .03, tc + .16), live = P(t, y0 - .4, y0) * (1 - P(t, y1, y1 + .5));
+      var col = last % 2, row = Math.floor(last / 2), sx = 110 + 6 + col * 158 + 75, sy = 180 + 43 + row * 46 + 22;
+      $('stamp').style.left = (sx - 60) + 'px'; $('stamp').style.top = (sy - 182 - (1 - io(dn)) * 90 - (1 - live) * 260) + 'px'; $('stamp').style.opacity = live;
+      $('stampSh').style.opacity = io(dn) * .9;
+      var ck = P(t, A.coffee - .3, A.coffee + .9); $('cup').style.opacity = ck > 0 && ck < 1 ? (ck < .45 ? out(ck / .2) : 1 - P(ck, .45, 1)) : 0; $('cup').style.transform = 'translateY(' + (ck < .45 ? 0 : -260 * io(P(ck, .45, 1))) + 'px) scale(' + (ck < .45 ? 1 : mix(1, 1.15, P(ck, .45, 1))) + ')';
+      $('ring').style.opacity = t > A.coffee + .1 ? 1 : 0;
+      var tk = io(P(t, A.never - .2, A.never + .5)); $('ticket').style.opacity = t > A.never - .2 ? 1 : 0; $('ticket').style.left = mix(560, 360, tk) + 'px';
+      var wk = P(t, A.sold - .05, A.sold + .12); $('wd').style.opacity = wk > 0 ? 1 : 0; $('wd').style.transform = 'rotate(-14deg) scale(' + mix(1.7, 1, out(wk)) + ')';
+      var pk = P(t, A.ten - .05, A.ten + .7); $('tenp').style.clipPath = 'inset(0 ' + (100 - 100 * pk).toFixed(1) + '% 0 0)';
+      cam('sSlip', 270, mix(430, 410, P(t, a, S[9].e)), mix(1.08, 1.0, io(P(t, a, S[9].s))), 420); }
+    // ---- shot: now, at night (11, 14-15, 18) ----
+    if (st.sNight.o > 0) { var a = st.sNight.a;
+      var ok = io(P(t, A.opened - .2, A.opened + .4)); $('lbShut').style.opacity = 1 - ok; $('lbOpen').style.opacity = ok; $('lbGlow').style.opacity = ok * (.8 + .2 * io(P(t, A.cried2 - .2, A.cried2 + .5)));
+      var kk = out(P(t, A.grand - .4, A.grand + .5)); $('kid').style.opacity = kk; $('kid').style.transform = 'translateX(' + mix(-150, 0, kk) + 'px)';
+      var endZ = io(P(t, A.unsplit + .2, A.tEnd + 1.5));
+      if (sp > 0) cam('sNight', 280, 560, .8, 690);
+      else if (t > A.unsplit) cam('sNight', mix(280, 300, endZ), mix(560, 600, endZ), mix(1.0, 1.5, endZ), 400);
+      else cam('sNight', 280, mix(540, 560, P(t, a, a + 4)), mix(1.08, 1.0, io(P(t, a, a + 3))), 420);
+      night = Math.max(night, st.sNight.o); }
+    if (sp > 0) {   // both halves on: 1971 above, now below
+      $('sBed').style.opacity = 1; $('sBed').style.zIndex = 20; $('sBed').style.clipPath = 'inset(0 0 ' + (960 - 395 * sp).toFixed(1) + 'px 0)';
+      $('sNight').style.opacity = 1; $('sNight').style.zIndex = 19; $('sPage').style.opacity = 0;
+      cam('sBed', 300, 600, .82, mix(-200, 215, sp));
+      cam('sNight', 280, 560, mix(1.0, .8, sp), mix(400, 690, sp));
+      night = 1; }
+    $('divider').style.opacity = sp; $('divider').style.zIndex = 21; $('divider').style.transform = 'scaleX(' + sp + ')';
+    $('eraTop').style.opacity = sp; $('eraBot').style.opacity = sp; $('eraTop').style.zIndex = $('eraBot').style.zIndex = 22;
+    // rings on the two lamps and the two blankets: "the same"
+    var rgk = sp * win(t, A.her - .3, S[16].e + .5, .3), rp = .75 + .25 * Math.sin(t * 4);
+    [['ringA', 436 + 48, 486 + 26, .82, 300, 600, 215], ['ringB', 430 + 48, 436 + 26, .8, 280, 560, 690]].forEach(function(r){ var e = $(r[0]), x = 270 + (r[1] - r[4]) * r[3], y = r[6] + (r[2] - r[5]) * r[3];
+      e.style.left = (x - 42) + 'px'; e.style.top = (y - 42) + 'px'; e.style.width = e.style.height = '84px'; e.style.opacity = rgk * rp; e.style.zIndex = 23; e.style.transform = 'scale(' + mix(1.4, 1, out(P(t, A.her - .3, A.her + .3))) + ')'; });
+    $('topbg').style.opacity = st.sPage.o * (1 - sp);
+    // ---- year label ----
+    var yr = $('year'), ys = $('yearSub'), y, sub;
+    if (t < S[6].s - .4) { y = '1971'; sub = t < S[2].s - .4 ? 'THE CITY LIBRARY' : t < S[5].s - .4 ? 'UNDER THE BLANKET' : 'THREE WEEKS LATER'; }
+    else if (t < S[10].s - .45) { y = '' + Math.round(mix(1971, 2021, io(P(t, A.fifty - .1, S[9].s)))); sub = t > A.sold - .1 ? 'SOLD' : 'BORROWED'; }
+    else { y = 'Last night'; sub = ''; }
+    var dark = night > .5;
+    yr.textContent = y; ys.textContent = sub; yr.style.color = ys.style.color = dark ? '#f6ead6' : '#3b2a28';
+    yr.style.fontSize = y.length > 4 ? '44px' : '54px';
+    var yIn = Math.min(P(t, .3, .8), 1 - P(t, A.tEnd + .1, A.tEnd + .5)) * (1 - P(sp, 0, .25)); yr.style.opacity = yIn; ys.style.opacity = yIn * .75;
+    yr.style.textShadow = dark ? '0 2px 14px rgba(10,8,30,.7)' : '0 1px 10px rgba(255,240,225,.6)';
+    // ---- captions ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { var s0 = WORDS[PH[i][0]].s - LEAD - .05, e0 = WORDS[PH[i][PH[i].length - 1]].e + .5, nx = i + 1 < PH.length ? WORDS[PH[i + 1][0]].s - LEAD - .05 : 1e9; if (t >= s0 && t < Math.min(nx, e0)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0) ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .25)), d = (w.d || w.w);
+      html += '<span class="' + (w.si === 14 && j <= qEnd() ? 'q' : '') + '" style="opacity:' + (on ? .35 + .65 * k : .35) + '">' + d.replace(/</g, '') + '</span>'; });
+    var cp = $('cap'); cp.innerHTML = html; cp.style.color = dark ? '#f6ead6' : '#3b2a28'; cp.style.opacity = 1 - P(t, A.tEnd + .1, A.tEnd + .4);
+    cp.style.textShadow = dark ? '0 2px 14px rgba(10,8,30,.9)' : '0 1px 12px rgba(255,240,225,.8)';
+    $('capbg').style.background = dark ? 'linear-gradient(180deg,rgba(18,14,34,0),rgba(18,14,34,.55) 45%,rgba(18,14,34,.7))' : 'linear-gradient(180deg,rgba(250,236,220,0),rgba(250,236,220,.6) 45%,rgba(250,236,220,.75))';
+    var ek = out(P(t, A.tEnd + .45, A.tEnd + 1.1)); $('end').style.opacity = ek; $('end').style.transform = 'translateY(' + (1 - ek) * 10 + 'px)';
+    var gi = Math.floor(t * 12); $('grain').style.transform = 'translate(' + ((gi * 37) % 40 - 20) + 'px,' + ((gi * 53) % 40 - 20) + 'px) scale(2)';
+  }
+  function win(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); }
+  function qEnd(){ for (var i = 0; i < WORDS.length; i++) if (WORDS[i].si === 14 && /["”]$/.test(WORDS[i].d || '')) return i; return -1; }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words.map(function(w){ return { w: w.w, s: w.s, e: w.e }; }); anchors(); } };
+  // ---- sound: kit only (scripts/showreel/sound.py). A soft score in parts, room tone, sparse cues, quiet under every word ----
+  function buildCues(){
+    var Q = [], g = function(t, loud){ return speaking(t) ? Math.min(.18, loud) : loud; }, add = function(t, k, loud, o){ var c = { t: +t.toFixed(3), k: k, g: +g(t, loud).toFixed(3) }; for (var x in (o || {})) c[x] = o[x]; Q.push(c); };
+    add(A.home + .05, 'swish', .2, { d: .6 });                             // the book is lifted
+    add(S[3].s - .35, 'rustle', .26, { d: .5, x: 380, x2: 200 });          // pages turn to 41 (1971)
+    add(A.fold1 + .05, 'rustle', .22, { d: .35, x: 420 });                 // the corner folds
+    add(S[5].e + .02, 'thud', .2, { p: -2 });                               // back on the shelf
+    add(S[5].e + .3, 'touch', .24, { x: 380 });                           // RETURNED stamp
+    var y0 = A.fifty - .1, y1 = S[8].e - .1;
+    [1, 5, 9, 13, 17].forEach(function(i){ var ti = y0 + (y1 - y0) * Math.pow((i - 1) / 16, .95); add(ti, 'touch', .2, { x: 200 + (i % 2) * 150 }); });   // a few of the fifty years of stamps
+    add(A.sold, 'thud', .22, { p: -3 });                                   // WITHDRAWN
+    add(S[11].s - .35, 'rustle', .26, { d: .55, x: 380, x2: 200 });        // pages turn to 41 (now)
+    add(A.split0 + .55, 'chime', .3, { p: 0, r: .5 });                     // once, as the two halves meet (inside the pause)
+    Q.sort(function(x, y){ return x.t - y.t; });
+    var WARM = [[50, 62, 66, 69, 74], [43, 62, 67, 71], [47, 62, 66, 71], [45, 61, 64, 69]],
+        WIST = [[47, 59, 62, 66], [43, 59, 62, 67], [40, 59, 64, 67], [42, 57, 61, 66]],
+        NIGHT = [[43, 59, 62, 67, 71], [42, 57, 62, 66], [40, 55, 59, 64], [45, 57, 61, 64]],
+        HOME = [[50, 57, 62, 66, 69], [43, 59, 62, 67, 71], [50, 57, 62, 66, 69, 74]];
+    window.CUES = { dur: DUR, cues: Q,
+      bed: { bpm: 60, origin: 0, gain: .42, soft: true, chords: WARM,
+        score: [[0, 'resolve', WARM], [+(S[6].s - .4).toFixed(3), 'resolve', WIST], [+(S[10].s - .45).toFixed(3), 'resolve', NIGHT], [+(S[15].s - .12).toFixed(3), 'resolve', HOME]],
+        dips: [[+(S[14].e - .05).toFixed(3), +(S[15].s - .12).toFixed(3), 18]] },
+      mix: { tone: -40, duck: 8 } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("400 54px 'Fraunces'").then(function(){ return document.fonts.load("italic 500 31px 'Fraunces'"); }).then(function(){ return document.fonts.load("400 12px 'Special Elite'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
