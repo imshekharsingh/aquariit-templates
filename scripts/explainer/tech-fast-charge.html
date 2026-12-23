@@ -88,7 +88,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #ver{left:34px;top:636px;width:472px;height:152px;z-index:10;opacity:0;padding:0}
 #ver .r{position:absolute;left:144px;width:310px;height:52px}
 #ver .r b{position:absolute;left:44px;top:4px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
-#ver .r small{position:absolute;left:44px;top:28px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#ver .r small{position:absolute;left:44px;top:27px;font:500 19px/22px 'Inter',system-ui,sans-serif;color:#c9c7bf;white-space:nowrap}
 #ver .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px}
 #ver .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
@@ -3710,6 +3710,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (i = 0; i < 2; i++) { var g = el('g', {}, $('gl')), cp = el('clipPath', { id: 'gcp' + i }, $('gdefs')), o = { g: g };
       o.cpp = el('path', {}, cp);
       o.body = el('path', { fill: 'rgba(255,255,255,.22)' }, g);
+      o.tap = el('path', { fill: '#3a3d45' }, g);
       o.stream = el('rect', { rx: 7 }, g);
       o.wat = el('path', { 'clip-path': 'url(#gcp' + i + ')' }, g);
       o.surf = el('path', { fill: 'none', stroke: '#c8d7ff', 'stroke-width': 2.5, 'clip-path': 'url(#gcp' + i + ')' }, g);
@@ -3720,6 +3721,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       o.notch = []; for (var n = 0; n < 6; n++) o.notch.push(el('rect', { width: 10, height: 3, rx: 1.5 }, g));
       o.ring = el('ellipse', { fill: 'none', 'stroke-width': 2 }, g);
       o.drop = el('ellipse', {}, g);
+      o.tag = el('g', {}, g); o.tagr = el('rect', { width: 50, height: 24, rx: 12, fill: SET.hero[0] }, o.tag); o.tagt = el('text', { x: 25, y: 18, 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#ffffff' }, o.tag); o.tagt.textContent = '80 %';
       o.lab = el('text', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#101113' }, g); o.lab.textContent = i ? '40 W' : '20 W';
       GL.push(o); }
   })();
@@ -3757,11 +3759,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.worth = at('worth', 1, L[6]); A.hurry = at('hurry', 1, L[6] + 1.8); A.night = at('overnight', 1, L[6] + 3.2);
     A.send = at('send', 1, L[7]); A.endc = A.send - .15; A.xmas = ae('charger', 2, L[7] + 2.2); A.endcard = Math.max(A.xmas + .45, DUR - 1.9, A.endc + 3.2);
     A.capStart = .15; A.capEnd = L[6] - .15; A.ver = L[6] - .1;
-    A.morph1 = A.glass - .4; A.pour = A.glass + .15; A.full80 = A.first + .2; A.back = L[4] - .1; A.flip = A.faster - .05; A.split = A.faster + .5;
-    A.p40 = A.split + 1.0; A.p20 = A.split + 1.8;   // 40 W reaches its 80 % line first; 20 W 0.8 s later
+    A.morph1 = A.glass - .4; A.pour = A.glass + .15; A.full80 = A.first + .2; A.back = L[4] - .1; A.flip = A.faster - .05; A.split = A.faster + .5; A.sep = A.split + .35;
+    A.p40 = A.sep + 1.0; A.p20 = A.sep + 2.2;   // 40 W reaches its 80 % line ~20 points ahead of 20 W; the gap holds 0.8 s   // 40 W reaches its 80 % line first; 20 W 0.8 s later
     // drops (one shared drip sound): single glass from "slowly" to the end of line 5; then each glass of the split from its 80 % line, 5 drops to the brim
     A.d1 = []; for (var dt = A.slowly + .1; dt < L[5] - .3; dt += .5) A.d1.push(dt);
-    A.d40 = []; A.d20 = []; for (var k = 0; k < 5; k++) { A.d40.push(A.p40 + .45 + k * .5); A.d20.push(A.p20 + .45 + k * .5); }
+    A.d40 = []; A.d20 = []; for (var k = 0; k < 3; k++) A.d40.push(A.p40 + .8 + k * .5);   // 40 W tops up to ~90 %; 20 W stops at its 80 % line: the last frame still shows 40 W ahead
     A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.purpose, A.glass, A.fast, A.slowly, A.same, A.longer, A.faster, A.mostly, A.worth, A.hurry, A.night, A.send];
     // PR (K13): "Slowing down" restyles in place to the one cobalt line on "purpose"
     PR.restyle($('rate'), A.purpose - .05, { to: { color: SET.hero[1], weight: 800 }, d: .4 });
@@ -3774,7 +3776,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     cue({ t: A.morph1, k: 'swish', d: .5, g: .18, p: 2 }); cue({ t: A.pour, k: 'swish', d: 1.0, g: .12, p: -7 });
     var last = -9; A.d1.concat(A.d40, A.d20).sort(function(a, b){ return a - b; }).forEach(function(x){ if (x - last >= .34) { cue({ t: x, k: 'tick', g: .11, p: 10 }); last = x; } });
     cue({ t: A.back, k: 'swish', d: .4, g: .14, p: -2 }); cue({ t: A.longer - .15, k: 'tick', g: .16, p: 6 });
-    cue({ t: A.flip, k: 'tick', g: .22, p: 5 }); cue({ t: A.split, k: 'swish', d: .5, g: .16, p: 1 });
+    cue({ t: A.flip, k: 'tick', g: .22, p: 5 }); cue({ t: A.split, k: 'swish', d: .5, g: .16, p: 1 }); cue({ t: A.p40, k: 'tick', g: .2, p: 9 }); cue({ t: A.p20, k: 'tick', g: .14, p: 1 });
     cue({ t: A.ver + .1, k: 'swish', d: .3, g: .16, p: 2 }); cue({ t: A.hurry - .14, k: 'tick', g: .16, p: 7 });
     KM.cue({ t: ae('overnight', 1, A.night + .8) + .05, k: 'resolve', g: .24, x: 270, r: .3, notes: [55, 62, 67] });
     // Tech series pieces (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Worth", the series end card after the send line
@@ -3785,12 +3787,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
     ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card', 'clk', 'keys', 'morn'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the glass, the charger, the clock and the keys move with the ticks and the bed'); });
     ['hook', 'ver', 'psend', 'pos-tag', 'pos-end'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
-    [[A.turn - .05, 1.4, 'pushIn'], [A.back, .9, 'pullOut'], [A.split - .15, .8, 'pushIn'], [A.ver - .3, .7, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
+    [[A.turn - .05, 1.4, 'pushIn'], [A.back, .9, 'pullOut'], [A.split - .15, .8, 'pushIn'], [A.ver - .6, .8, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
     window.HOLDS = [[A.endc + .5, DUR]];   // the keep frame
     window.COVER = .4; KM.publish();
   }
   var CAMT = null;
-  function cam(t){ var KF = [[A.turn - .05, 1.4, [1.3, 168, 437]], [A.back, .9, [1.0, 266, 458]], [A.split - .15, .8, [1.3, 168, 437]], [A.ver - .3, .7, [1.0, 266, 452]]], c = [1.0, 266, 458];
+  function cam(t){ var KF = [[A.turn - .05, 1.4, [1.25, 168, 420]], [A.back, .9, [1.0, 266, 458]], [A.split - .15, .8, [1.25, 168, 420]], [A.ver - .6, .8, [1.0, 266, 484]]], c = [1.0, 266, 458];
     for (var i = 0; i < KF.length; i++) { if (t < KF[i][0]) break; var k = E.inOut3(P(t, KF[i][0], KF[i][0] + KF[i][1])), to = KF[i][2]; c = [c[0] + (to[0] - c[0]) * k, c[1] + (to[1] - c[1]) * k, c[2] + (to[2] - c[2]) * k]; }
     return c; }
   function seek(t){
@@ -3802,16 +3804,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('pv').style.transform = 'scale(' + (1 + .08 * Math.sin(P(t, A.e80 - .05, A.e80 + .35) * Math.PI)).toFixed(3) + ')'; $('pv').style.transformOrigin = '0 50%';
     $('rate').textContent = t < A.last - .2 ? 'Charging fast' : 'Slowing down';
     // ---- the container: battery -> glass (on "glass") -> battery (line 5) -> two glasses (after the charger flips) ----
-    var m1 = E.inOut3(P(t, A.morph1, A.morph1 + .6)) * (1 - E.inOut3(P(t, A.back, A.back + .6))), sp = E.inOut3(P(t, A.split, A.split + .6)), morph = Math.max(m1, sp);
-    $('pct').style.opacity = (1 - morph).toFixed(3) * (1 - sp); $('pct').style.visibility = morph > .99 ? 'hidden' : 'visible';
+    var m1 = E.inOut3(P(t, A.morph1, A.morph1 + .6)) * (1 - E.inOut3(P(t, A.back, A.back + .6))), mg = E.inOut3(P(t, A.split, A.split + .4)), sp = E.inOut3(P(t, A.sep, A.sep + .5)), morph = Math.max(m1, mg);
+    $('pct').style.opacity = ((1 - morph) * (1 - P(t, A.split - .45, A.split - .1))).toFixed(3); $('pct').style.visibility = morph > .99 || t > A.split - .1 ? 'hidden' : 'visible';
     // the single level: race 55 -> 80, crawl to 83; in the glass it sits at 50 and pours to the 80 % line, then drops; then the battery keeps dripping to full
     var lvRace = .55 + .25 * race + .03 * crawl, pourK = E.out3(P(t, A.pour, A.full80)), lvGlass = .5 + .3 * pourK, drip = landed(A.d1, t) * .2 / Math.max(1, A.d1.length);
     var lv1 = t < A.morph1 ? lvRace : mix(lvRace, lvGlass, E.inOut3(P(t, A.morph1, A.morph1 + .5))) + drip;
-    var spl = .32, l40 = spl + .48 * E.out3(P(t, A.split + .4, A.p40)) + landed(A.d40, t) * .04, l20 = spl + .48 * E.out3(P(t, A.split + .4, A.p20)) + landed(A.d20, t) * .04;
-    var dropMix = E.inOut3(P(t, A.split - .1, A.split + .4));
+    var spl = .32, l40 = spl + .48 * E.out3(P(t, A.sep + .55, A.p40)) + landed(A.d40, t) * .035, l20 = spl + .48 * P(t, A.sep + .3, A.p20) + landed(A.d20, t) * .04;
+    var dropMix = E.inOut3(P(t, A.split - .1, A.sep + .2));
     GL.forEach(function(o, i){
-      var on = i === 0 ? 1 : sp, cx = i === 0 ? mix(113, 60, sp) : mix(113, 166, sp);
-      o.g.style.display = on > .01 ? '' : 'none'; if (on <= .01) return; o.g.setAttribute('opacity', Math.min(1, on * 1.4).toFixed(3));
+      var g2in = E.out3(P(t, A.sep + .3, A.sep + .55)), on = i === 0 ? 1 : g2in, cx = i === 0 ? mix(113, 60, sp) : 166 + 24 * (1 - g2in);
+      o.g.style.display = on > .01 ? '' : 'none'; if (on <= .01) return; o.g.setAttribute('opacity', (i === 0 ? 1 : g2in).toFixed(3));
       var top = mix(112, 132, sp), bot = mix(300, 292, sp), wt = mix(116, 86, sp), wb = mix(92, 70, sp), bw = mix(92, 70, sp);
       var B = battery(cx, mix(156, 150, sp), bot, bw), G = glass(cx, top, bot, wt, wb), pts = B.map(function(p, k){ return [p[0] + (G[k][0] - p[0]) * morph, p[1] + (G[k][1] - p[1]) * morph]; });
       // the turn: the battery is the one bright spot on "purpose" (rim blooms cobalt, then settles)
@@ -3821,35 +3823,39 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       o.out.style.filter = bloom > .02 ? 'drop-shadow(0 0 ' + (9 * bloom).toFixed(1) + 'px ' + SET.hero[0] + ')' : 'none';
       o.body.setAttribute('fill', 'rgba(255,255,255,' + (.12 + .16 * morph).toFixed(3) + ')');
       // the level, in this shape
-      var yt = mix(mix(156, 150, sp) + 6, top + 8, morph), yb = bot - 5, f = i === 0 ? (sp > 0 ? mix(lv1, l20, dropMix) : lv1) : l40; if (sp > 0 && t >= A.split + .1) f = i === 0 ? l20 : l40;
-      if (t > A.split - .1 && t < A.split + .4) f = mix(i === 0 ? Math.min(1, lv1) : spl, spl, E.inOut3(P(t, A.split - .1, A.split + .4)));
+      var yt = mix(mix(156, 150, sp) + 6, top + 8, morph), yb = bot - 5, f = i === 0 ? (sp > 0 ? mix(lv1, l20, dropMix) : lv1) : l40; if (t >= A.sep) f = i === 0 ? l20 : l40;
+      if (t > A.split - .1 && t < A.sep) f = mix(Math.min(1, lv1), spl, E.inOut3(P(t, A.split - .1, A.sep)));
       f = Math.min(1, f); var ly = yb - f * (yb - yt);
-      var list = sp > .5 ? (i === 0 ? A.d20 : A.d40) : A.d1, ld = lastDrop(list, t), hit = ld != null ? Math.sin(P(t, ld, ld + .5) * Math.PI) : 0;
-      var pouring = i === 0 && sp < .5 ? (t > A.pour - .1 && t < A.full80 + .3) : (t > A.split + .3 && t < (i === 0 ? A.p20 : A.p40) + .2);
+      var list = t >= A.sep ? (i === 0 ? A.d20 : A.d40) : A.d1, ld = lastDrop(list, t), hit = ld != null ? Math.sin(P(t, ld, ld + .5) * Math.PI) : 0;
+      var pouring = i === 0 && t < A.split ? (t > A.pour - .1 && t < A.full80 + .3) : (t > A.sep + .2 && t < (i === 0 ? A.p20 : A.p40) + .2);
       var amp = (pouring ? 2.6 : .7) + 2.2 * hit, wx0 = cx - 70, wd = 'M' + wx0 + ' ' + (bot + 10), sd = '';
       for (var x = 0; x <= 28; x++) { var xx = wx0 + x * 5, yy = ly + amp * Math.sin(xx * .09 + t * 7 + i) * Math.sin(Math.PI * x / 28); wd += ' L' + xx.toFixed(1) + ' ' + yy.toFixed(1); sd += (x ? ' L' : 'M') + xx.toFixed(1) + ' ' + yy.toFixed(1); }
       wd += ' L' + (wx0 + 140) + ' ' + (bot + 10) + 'Z'; o.wat.setAttribute('d', wd); o.surf.setAttribute('d', sd);
-      var col = i === 1 ? SET.hero[0] : sp > 0 ? (sp > .5 ? '#5c606a' : SET.hero[0]) : SET.hero[0]; o.wat.setAttribute('fill', col); o.stream.setAttribute('fill', col);
-      o.surf.setAttribute('stroke', col === '#5c606a' ? '#b9bcc4' : '#c8d7ff');
+      var col = i === 1 ? SET.hero[0] : t >= A.split + .15 ? '#3a3d45' : SET.hero[0]; o.wat.setAttribute('fill', col); o.stream.setAttribute('fill', col);
+      o.surf.setAttribute('stroke', col === '#3a3d45' ? '#d2d5dc' : '#c8d7ff');
       o.shine.setAttribute('x', (cx - wt / 2 + 12).toFixed(1)); o.shine.setAttribute('y', (top + 14).toFixed(1)); o.shine.setAttribute('height', (bot - top - 40).toFixed(1)); o.shine.setAttribute('opacity', (.8 * morph).toFixed(3));
       // the stream: thick while it pours, then its top falls down into the water (the pour stops; drops take over)
-      var sw = i === 0 && sp < .5 ? 15 : i === 1 ? 15 : 10, sOn = 0, sTop = 30;
-      if (i === 0 && sp < .5) { sOn = E.out3(P(t, A.pour - .15, A.pour + .1)); sTop = mix(30, ly, E.inOut3(P(t, A.full80 - .05, A.full80 + .3))); if (t > A.full80 + .3) sOn = 0; }
-      else { var pe = i === 0 ? A.p20 : A.p40; sOn = E.out3(P(t, A.split + .25, A.split + .45)); sTop = mix(30, ly, E.inOut3(P(t, pe - .1, pe + .2))); if (t > pe + .2) sOn = 0; }
+      var sw = i === 0 && t < A.split ? 15 : i === 1 ? 15 : 9; if (i === 1 && g2in < 1) sw = 0; var sOn = 0, sTop = 58;
+      o.tap.setAttribute('d', 'M' + (cx - 13) + ' 44 h26 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 h-7 v4 h-12 v-4 h-7 a4 4 0 0 1 -4 -4 v-4 a4 4 0 0 1 4 -4z'); o.tap.setAttribute('opacity', (i === 0 ? morph : sp).toFixed(3));
+      if (i === 0 && t < A.split) { sOn = E.out3(P(t, A.pour - .15, A.pour + .1)); sTop = mix(58, ly, E.inOut3(P(t, A.full80 - .05, A.full80 + .3))); if (t > A.full80 + .3) sOn = 0; }
+      else { var pe = i === 0 ? A.p20 : A.p40; sOn = i === 1 ? E.out3(P(t, A.sep + .5, A.sep + .62)) : E.out3(P(t, A.sep + .15, A.sep + .35)); sTop = mix(58, ly, E.inOut3(P(t, pe - .1, pe + .2))); if (t > pe + .2) sOn = 0; }
       o.stream.style.display = sOn > .01 && ly - sTop > 2 ? '' : 'none'; o.stream.setAttribute('x', (cx - sw * sOn / 2).toFixed(1)); o.stream.setAttribute('width', (sw * sOn).toFixed(1)); o.stream.setAttribute('y', sTop.toFixed(1)); o.stream.setAttribute('height', Math.max(0, ly - sTop + 4).toFixed(1));
       // the drop falling (0.34 s, gravity) and its ring on the water
       var dv = ld != null && t < ld ? P(t, ld - .34, ld) : -1; o.drop.style.display = dv >= 0 ? '' : 'none';
-      if (dv >= 0) { o.drop.setAttribute('cx', cx); o.drop.setAttribute('cy', (34 + (ly - 34) * dv * dv).toFixed(1)); o.drop.setAttribute('rx', 4.6); o.drop.setAttribute('ry', (5 + 3 * dv).toFixed(2)); o.drop.setAttribute('fill', col); }
+      if (dv >= 0) { o.drop.setAttribute('cx', cx); o.drop.setAttribute('cy', (62 + (ly - 62) * dv * dv).toFixed(1)); o.drop.setAttribute('rx', 4.6); o.drop.setAttribute('ry', (5 + 3 * dv).toFixed(2)); o.drop.setAttribute('fill', col); }
       var rv = ld != null && t >= ld ? P(t, ld, ld + .5) : -1; o.ring.style.display = rv >= 0 && rv < 1 ? '' : 'none';
       if (rv >= 0) { o.ring.setAttribute('cx', cx); o.ring.setAttribute('cy', ly.toFixed(1)); o.ring.setAttribute('rx', (5 + 26 * E.out3(rv)).toFixed(1)); o.ring.setAttribute('ry', (1.6 + 4 * E.out3(rv)).toFixed(1)); o.ring.setAttribute('stroke', '#eef2ff'); o.ring.setAttribute('opacity', (1 - rv).toFixed(3)); }
       // the 80 % line (glass only), its label (single glass), the notch scale beside it that steps up with each drop (single glass)
-      var lineY = yb - .8 * (yb - yt), lo = morph * (t < A.ver + .6 ? 1 : 1 - P(t, A.ver + .6, A.ver + 1));
+      var lineY = yb - .8 * (yb - yt), lo = morph * (t < A.ver + .6 ? 1 : 1 - .3 * P(t, A.ver + .6, A.ver + 1));
       o.line.setAttribute('x1', (cx - wt / 2 - 8).toFixed(1)); o.line.setAttribute('x2', (cx + wt / 2 + 8).toFixed(1)); o.line.setAttribute('y1', lineY.toFixed(1)); o.line.setAttribute('y2', lineY.toFixed(1)); o.line.setAttribute('opacity', lo.toFixed(3));
-      var hold80 = Math.sin(P(t, A.full80 - .1, A.full80 + .8) * Math.PI); o.line.setAttribute('stroke', hold80 > .05 && i === 0 && sp < .5 ? SET.hero[1] : '#101113'); o.line.setAttribute('stroke-width', (2 + 1.5 * hold80).toFixed(2));
+      var hit80 = t < A.split ? A.full80 : (i === 0 ? A.p20 : A.p40), reached = t >= hit80 - .05, hold80 = Math.sin(P(t, hit80 - .1, hit80 + .8) * Math.PI);
+      o.line.setAttribute('stroke', reached ? (i === 0 && t >= A.split ? '#101113' : SET.hero[1]) : '#101113'); o.line.setAttribute('stroke-width', (reached ? 3.5 : 2.5) + 1.5 * hold80);
+      var tg = i === 1 ? E.out3(P(t, A.p40 - .05, A.p40 + .2)) * (1 - P(t, A.ver - .4, A.ver)) : 0; o.tag.style.display = tg > .01 ? '' : 'none'; o.tag.setAttribute('transform', 'translate(' + (cx - 25) + ',' + (lineY - 32 - 6 * (1 - tg)).toFixed(1) + ') ');  o.tag.setAttribute('opacity', tg.toFixed(3));
+      var r80 = t >= A.split ? P(t, hit80, hit80 + .5) : -1; if (r80 >= 0 && r80 < 1 && rv < 0) { o.ring.style.display = ''; o.ring.setAttribute('cx', cx); o.ring.setAttribute('cy', ly.toFixed(1)); o.ring.setAttribute('rx', (6 + 30 * E.out3(r80)).toFixed(1)); o.ring.setAttribute('ry', (2 + 5 * E.out3(r80)).toFixed(1)); o.ring.setAttribute('stroke', '#eef2ff'); o.ring.setAttribute('opacity', (1 - r80).toFixed(3)); }
       var lo80 = i === 0 ? m1 * (1 - sp) : 0; o.l80.setAttribute('x', (cx + wt / 2 + 6).toFixed(1)); o.l80.setAttribute('y', (lineY + 6).toFixed(1)); o.l80.setAttribute('opacity', lo80.toFixed(3)); o.l80.style.display = lo80 > .01 ? '' : 'none';
       o.notch.forEach(function(nr, k){ var nf = .8 + .2 * (k + 1) / 6, ny = yb - nf * (yb - yt); nr.setAttribute('x', (cx - wt / 2 - 18).toFixed(1)); nr.setAttribute('y', (ny - 1.5).toFixed(1));
         var lit = f >= nf - .005; nr.setAttribute('fill', lit ? SET.hero[1] : 'rgba(16,17,19,.35)'); nr.setAttribute('opacity', (i === 0 ? m1 * (1 - sp) : 0).toFixed(3)); });
-      o.lab.setAttribute('x', cx); o.lab.setAttribute('y', (bot + 28).toFixed(1)); o.lab.setAttribute('opacity', sp.toFixed(3)); o.lab.style.display = sp > .01 ? '' : 'none';
+      var lb = Math.sin(P(t, hit80 - .05, hit80 + .35) * Math.PI) * (t >= A.split ? 1 : 0); o.lab.setAttribute('x', cx); o.lab.setAttribute('y', (bot + 28 - 5 * lb).toFixed(1)); var lab = P(sp, .6, 1); o.lab.setAttribute('opacity', lab.toFixed(3)); o.lab.style.display = lab > .01 ? '' : 'none';
       o.lab.setAttribute('fill', i === 1 ? SET.hero[1] : '#101113');
     });
     var llp = E.out3(P(t, A.longer - .2, A.longer + .2)) * (1 - E.inOut3(P(t, A.split - .3, A.split))); $('llp').style.opacity = llp.toFixed(3); $('llp').style.transform = 'translateY(' + (8 * (1 - E.out3(P(t, A.longer - .2, A.longer + .2)))).toFixed(1) + 'px)';
@@ -3870,7 +3876,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 210 || r.bottom > 730 || r.left < 0 || r.right > 540)) e.classList.add('camhide'); });
     $('far').style.transform = 'translate(' + (t * 20 - 300).toFixed(1) + 'px,' + (-t * 7).toFixed(1) + 'px)';
-    var room = 1 - P(vzk, 1.03, 1.12);   // the side pieces step out while the camera is inside the phone (nothing cut at the frame edge)
+    var room = 1 - P(vzk, 1.0, 1.05);   // the side pieces step out while the camera is inside the phone (nothing cut at the frame edge)
     // ---- the charger: hums, flips its number in place on "faster" (20 W -> 40 W) ----
     var fl = P(t, A.flip - .1, A.flip + .3), flip = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0;
     var by = 10 * (1 - a0) - 10 * flip + 1.2 * Math.sin(t * 2.6 + 1);
@@ -3907,13 +3913,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('ch').textContent = CH[beat][0]; $('cv').textContent = CH[beat][1];
     $('cb1').style.width = (436 * Math.min(1, beat === 2 ? .8 : lv1)).toFixed(1) + 'px'; $('cb1').style.background = '#a9bdf5'; $('cb2').style.width = '0px';
     var bp = 0; [A.forever - .1, A.L[4] + .6, A.L[5] - .1].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
-    var cin = E.out3(P(t, A.forever - .1, A.forever + .3)), co = cin * (1 - E.inOut3(P(t, A.ver - .3, A.ver + .1))) * (1 - P(vzk, 1.025, 1.06)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
+    var cin = E.out3(P(t, A.forever - .1, A.forever + .3)), co = cin * (1 - E.inOut3(P(t, A.ver - .3, A.ver + .1))) * (1 - P(vzk, 1.025, 1.06)) * (1 - P(t, A.split - .2, A.split)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
     $('card').style.transform = 'translateY(' + (-5 * bp + 10 * (1 - cin)).toFixed(2) + 'px)';
     // ---- the fixed title (frame 0 to the send card): "take forever?" leans on its word, glows on the verdict ----
     $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.forever - .1, A.forever + .4) * Math.PI)).toFixed(3) + ')';
     var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('hook').querySelector('.l2').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
     // ---- verdict card (keep frame): the stamp lands on "Worth" in 0.2 s; Buy on "hurry", Skip on "overnight"; source pill; then the send card and the series end card ----
-    var vr = E.out3(P(t, A.ver, A.ver + .45)); $('ver').style.opacity = vr.toFixed(3); $('ver').style.transform = 'translateY(' + ((1 - vr) * 16).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
+    var vr = E.out3(P(t, A.ver, A.ver + .45)), vo = t >= A.ver ? 1 : 0; vr = E.out3(P(t, A.ver, A.ver + .25)); $('ver').style.opacity = vo; $('ver').style.transform = 'translateY(' + ((1 - vr) * 40).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
     var r1 = E.out3(P(t, A.hurry - .15, A.hurry + .25)), r2 = E.out3(P(t, A.night - .1, A.night + .3));
     $('v1').style.opacity = (.25 + .75 * r1).toFixed(3); $('v2').style.opacity = (.25 + .75 * r2).toFixed(3);
     $('v1').querySelector('i').style.transform = 'scale(' + (1 + .25 * vrise).toFixed(3) + ')';
