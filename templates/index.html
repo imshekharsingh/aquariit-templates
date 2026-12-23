@@ -336,7 +336,7 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .mdot{position:absolute;top:9px;right:8px;width:9px;height:9px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px var(--bg)}
   .mdot[hidden],.badge[hidden],.ib[hidden]{display:none}
-  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));background:var(--nav);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));background:var(--nav);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--mute);font:700 .7rem system-ui,sans-serif;cursor:pointer}
   .bnav button[aria-current="page"]{color:var(--ink)}
   .bnav button[aria-current="page"] svg{color:var(--accent);stroke-width:2.2}
@@ -545,6 +545,11 @@
   .tchs::after,#wf-blocks .rcb::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s ease}
   .tch[open]>.tchs::after,#wf-blocks .rc[open]>.rcb::after{transform:rotate(225deg)}
   .tchn{flex:none}
+  #s-lab .labcard{margin:4px 0 16px;padding:16px;border:2px solid var(--act);border-radius:18px;background:var(--card)}.labk{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--mute);font:600 .8rem system-ui,sans-serif}
+  .labt{margin:0 0 10px;font:700 1.2rem/1.3 system-ui,sans-serif}.labsteps{margin:0 0 12px;padding-left:22px;font:500 .95rem/1.5 system-ui,sans-serif}.labsteps li{margin:0 0 6px}
+  .labcp{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.labcp b{display:block;margin-bottom:4px;color:var(--mute);font:600 .75rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}.labcp pre{margin:0 0 8px;white-space:pre-wrap;font:500 .95rem/1.45 system-ui,sans-serif}
+  .labimg{display:block;width:140px;height:140px;margin:0 0 8px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}.labask{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:500 1rem system-ui,sans-serif}
+  .labgo{width:100%;min-height:52px}.labvid{display:block;width:100%;max-height:60vh;margin:0 0 8px;border-radius:12px;background:#000}.labnext{color:var(--mute);font:500 .85rem system-ui,sans-serif}.labrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.labrow span{flex:1;font:500 .9rem/1.35 system-ui,sans-serif}.labrow i{display:block;color:var(--mute);font-style:normal;font-size:.8rem}.labrow .btn{min-height:44px}
   .tperf .tpch{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.tpchh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.tpu{color:var(--mute);font:500 .78rem system-ui,sans-serif}
   .tprow{display:block;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}.tprow:first-of-type{border-top:0}.tpt{display:block;font:600 .92rem/1.3 system-ui,sans-serif}.tpn{display:block;margin-top:2px;color:var(--mute);font:500 .8rem/1.4 system-ui,sans-serif}.tpn b{color:var(--ink,inherit)}
   .tpv{font-weight:700}.tpv.up{color:#1a7f37}.tpv.dn{color:#b4570f}.tpw{font-style:italic}
@@ -856,6 +861,15 @@
     <div id="g-all"></div>
     <div id="growth" hidden></div>
   </section>
+  <!-- 23 Dec 2026 (client: "create one section altogether, and you can call it lab, where you give me one thing to follow. I do that, I acknowledge.
+       Then you move to the next piece"; "Lab should be a separate section altogether"): every channel except web. Tasks: templates/lab/lab.json; Done: POST /api/lab -->
+  <section class="pg" id="s-lab" hidden>
+    <h1>Lab</h1>
+    <p class="lede">One thing at a time for Tech, Turns Out and Fix the Sheet. Do it, tap Done, and the next one appears.</p>
+    <div id="lab-now"><p class="tempty">Loading…</p></div>
+    <p class="labnext" id="lab-next" hidden></p>
+    <details class="tfold labdone" id="lab-done" hidden><summary class="lbl">Done <span id="lab-done-n"></span></summary><div id="lab-done-list"></div></details>
+  </section>
   <section class="pg" id="s-inbox" hidden>
     <h1>Inbox</h1>
     <p class="lede">Talk to Claude, keep ideas, read the daily reports.</p>
@@ -884,7 +898,7 @@
     <details class="fb" id="slog" hidden><summary>Tests <span id="slog-n"></span></summary><p class="mute" style="margin-top:8px">Test videos and kit samples. Never posted, not counted as reels. Nothing here needs you.</p><div id="slog-list"></div></details>
   </section>
 </main>
-<nav class="bnav" aria-label="Sections"><button type="button" data-sec="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Today</span><i class="badge" id="today-n" hidden></i></button><button type="button" data-sec="growth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 19.6h16.6"/><path d="M5 15.6l4.4-4.3 3.4 2.8 6.4-6.6"/><path d="M15.2 7.3l4-.1.1 3.9"/></svg><span>Growth</span></button><button type="button" data-sec="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.4l2.4-7.6c.2-.6.7-.9 1.3-.9h8.6c.6 0 1.1.3 1.3.9l2.4 7.6v4.8c0 .8-.6 1.4-1.4 1.4H5.4c-.8 0-1.4-.6-1.4-1.4z"/><path d="M4.2 13.4h4.5l1.2 2.3h4.2l1.2-2.3h4.5"/></svg><span>Inbox</span><i class="badge" id="inbox-n" hidden></i></button></nav>
+<nav class="bnav" aria-label="Sections"><button type="button" data-sec="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Today</span><i class="badge" id="today-n" hidden></i></button><button type="button" data-sec="growth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 19.6h16.6"/><path d="M5 15.6l4.4-4.3 3.4 2.8 6.4-6.6"/><path d="M15.2 7.3l4-.1.1 3.9"/></svg><span>Growth</span></button><button type="button" data-sec="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.8h5M10.4 3.8v5.6L5.2 18.2c-.6 1 .1 2.2 1.3 2.2h11c1.2 0 1.9-1.2 1.3-2.2l-5.2-8.8V3.8"/><path d="M7.6 14.6h8.8"/></svg><span>Lab</span><i class="badge" id="lab-n" hidden></i></button><button type="button" data-sec="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.4l2.4-7.6c.2-.6.7-.9 1.3-.9h8.6c.6 0 1.1.3 1.3.9l2.4 7.6v4.8c0 .8-.6 1.4-1.4 1.4H5.4c-.8 0-1.4-.6-1.4-1.4z"/><path d="M4.2 13.4h4.5l1.2 2.3h4.2l1.2-2.3h4.5"/></svg><span>Inbox</span><i class="badge" id="inbox-n" hidden></i></button></nav>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Settings">
   <div class="dh"><b>Settings</b><button class="ib" id="menu-close" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.2l11.8 11.6M17.9 6.1L6.1 17.9"/></svg></button></div>
@@ -1124,6 +1138,51 @@
         frag.appendChild(g); });
       list.textContent = ''; list.appendChild(frag); box.hidden = !any;
       document.getElementById('t-perf-s').textContent = any ? 'From Instagram' + (upd ? ', numbers as of ' + nice(upd) : '') + '. Tap a post to open it.' : ''; }).catch(function(){}); }
+  // ---- Lab (23 Dec 2026). LAB = tasks from /lab/lab.json, LABS = { id: { done_at, answer } } from /api/lab. Shows the first task not done (in file order),
+  // with its steps, copy boxes, links, files and an answer box when it asks; Done posts { id, answer } (retried), Undo posts { id, undo: true }.
+  var LAB = null, LABS = {};
+  function labSub(t){ return String(t || '').replace(/\{\{([a-z0-9-]+)\}\}/g, function(m, id){ return (LABS[id] && LABS[id].answer) || 'the same one'; }); }
+  function labPost(body){ var tries = 0; var go = function(){ return fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
+      .then(function(r){ if (r.ok) return true; if (r.status === 401 || r.status === 403) { var e = new Error('signed-out'); e.signin = true; throw e; } throw new Error('http ' + r.status); })
+      .catch(function(e){ if (e && e.signin) throw e; if (++tries < 4) return new Promise(function(res){ setTimeout(res, tries * 1500); }).then(go); throw e; }); };
+    return go(); }
+  function labTag(k){ var c = (LAB && LAB.channels && LAB.channels[k]) || {}, t = el('span', 'chtag'); var d = el('i', 'dot'); d.style.background = c.color || 'var(--mute)'; t.appendChild(d); t.appendChild(document.createTextNode(c.name || k)); t.style.borderColor = c.color || ''; return t; }
+  function labLoad(){ return Promise.all([fetch('/lab/lab.json', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+      fetch('/api/lab', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(a){
+      if (a[0]) LAB = a[0]; if (a[1] && a[1].state) LABS = a[1].state; labRender(); }); }
+  function labRender(){ var now = document.getElementById('lab-now'), nx = document.getElementById('lab-next'), df = document.getElementById('lab-done'), dl = document.getElementById('lab-done-list'), badge = document.getElementById('lab-n');
+    if (!now) return; var tasks = (LAB && LAB.tasks) || [], open = tasks.filter(function(t){ return !LABS[t.id]; }), done = tasks.filter(function(t){ return LABS[t.id]; }), cur = open[0];
+    badge.hidden = !open.length; badge.textContent = open.length ? '1' : '';
+    now.textContent = '';
+    if (!LAB) now.appendChild(el('p', 'tempty', 'Could not load the Lab list. Pull to refresh.'));
+    else if (!cur) now.appendChild(el('p', 'tempty', 'Nothing to do in the Lab right now. The next task shows here when the studio adds it.'));
+    else { var c = el('div', 'labcard'), k = el('div', 'labk'); c.setAttribute('data-lab', cur.id); k.appendChild(labTag(cur.channel)); k.appendChild(document.createTextNode('Step ' + (done.length + 1) + ' of ' + tasks.length)); c.appendChild(k);
+      c.appendChild(el('h2', 'labt', labSub(cur.title)));
+      if (cur.steps && cur.steps.length) { var ol = el('ol', 'labsteps'); cur.steps.forEach(function(x){ ol.appendChild(el('li', null, labSub(x))); }); c.appendChild(ol); }
+      (cur.copy || []).forEach(function(x){ var b = el('div', 'labcp'), t = labSub(x.text); b.appendChild(el('b', null, x.label || 'Copy')); b.appendChild(el('pre', null, t)); var cb = copyFrom('Copy', function(){ return t; }); cb.disabled = false; b.appendChild(cb); c.appendChild(b); });
+      (cur.files || []).forEach(function(x){ var b = el('div', 'labcp'); b.appendChild(el('b', null, x.label || 'File')); if (/\.(png|jpe?g|webp)$/i.test(x.url)) { var im = document.createElement('img'); im.className = 'labimg'; im.src = x.url; im.alt = x.label || ''; b.appendChild(im); }
+        var a = el('a', 'btn g', 'Save'); a.href = x.url; a.setAttribute('download', x.save || ''); b.appendChild(a); c.appendChild(b); });
+      if (cur.reel) { var srl = DATA && ((DATA.d && DATA.d.showreels) || []).filter(function(y){ return y.name === cur.reel; })[0], cm2 = (DATA && DATA.c[cur.reel]) || {}, vb = el('div', 'labcp');   // a finished reel to post (23 Dec 2026)
+        if (cur.when) vb.appendChild(el('b', null, cur.when));
+        if (srl && (srl.play || srl.video)) { var vv = document.createElement('video'); vv.controls = true; vv.playsInline = true; vv.preload = 'none'; vv.src = srl.play || srl.video; if (srl.cover) vv.poster = srl.cover; vv.className = 'labvid'; vb.appendChild(vv);
+          var sv2 = el('a', 'btn g', 'Save video'); sv2.href = srl.video || srl.play; sv2.setAttribute('download', cur.reel + '.mp4'); vb.appendChild(sv2); }
+        else vb.appendChild(el('p', 'pd', 'The video is not in the app yet.'));
+        c.appendChild(vb);
+        if (cm2.caption) { var pt = postText(cm2), pb = el('div', 'labcp'); pb.appendChild(el('b', null, 'Post text')); pb.appendChild(el('pre', null, pt)); var pc = copyFrom('Copy', function(){ return pt; }); pc.disabled = false; pb.appendChild(pc); c.appendChild(pb); } }
+      (cur.links || []).forEach(function(x){ var a = el('a', 'btn g', x.label || 'Open'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.style.marginRight = '8px'; a.style.marginBottom = '10px'; c.appendChild(a); });
+      var inp = null; if (cur.ask) { c.appendChild(el('b', 'labk', labSub(cur.ask))); inp = document.createElement('input'); inp.className = 'labask'; inp.type = 'text'; inp.setAttribute('aria-label', cur.ask); inp.autocapitalize = 'off'; c.appendChild(inp); }
+      var go = el('button', 'btn labgo', cur.reel ? 'I posted it' : 'Done'); go.type = 'button'; go.disabled = !!inp; if (inp) inp.addEventListener('input', function(){ go.disabled = !inp.value.trim(); });
+      go.addEventListener('click', function(){ var ans = inp ? inp.value.trim() : ''; if (inp && !ans) return; go.disabled = true; go.textContent = 'Saving\u2026';
+        labPost({ id: cur.id, answer: ans }).then(function(){ LABS[cur.id] = { done_at: new Date().toISOString(), answer: ans || null }; tapToast('Done \u2713 The studio has it.'); labRender(); window.scrollTo(0, 0); },
+          function(e){ go.disabled = false; go.textContent = 'Done'; tapToast(e && e.signin ? 'You are signed out, so this was not saved. Sign in again, then tap once more.' : 'Not saved: no connection. Tap Done again.', true); }); });
+      c.appendChild(go); now.appendChild(c); }
+    nx.hidden = open.length < 2; nx.textContent = open.length > 1 ? 'After this: ' + (open.length - 1) + ' more' + (open[1] ? ' (next: ' + labSub(open[1].title) + ')' : '') : '';
+    df.hidden = !done.length; document.getElementById('lab-done-n').textContent = done.length ? '(' + done.length + ')' : ''; dl.textContent = '';
+    done.slice().reverse().forEach(function(t){ var row = el('div', 'labrow'), sp = el('span'); row.setAttribute('data-lab-done', t.id); sp.appendChild(labTag(t.channel)); sp.appendChild(document.createTextNode(' ' + labSub(t.title)));
+      var st = LABS[t.id] || {}; sp.appendChild(el('i', null, (st.answer ? 'Answer: ' + st.answer + ' \u00b7 ' : '') + (st.done_at ? 'done ' + new Date(st.done_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : '')));
+      var u = el('button', 'btn g', 'Undo'); u.type = 'button'; u.addEventListener('click', function(){ u.disabled = true;
+        labPost({ id: t.id, undo: true }).then(function(){ delete LABS[t.id]; tapToast('Undone. It is back as the task to do.'); labRender(); }, function(){ u.disabled = false; tapToast('Not saved: no connection. Tap Undo again.', true); }); });
+      row.appendChild(sp); row.appendChild(u); dl.appendChild(row); }); }
   function short(n){ return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
   function numbers(m){ var a = [];
     if (m.views != null) a.push(short(m.views) + ' views'); if (m.reach != null) a.push(short(m.reach) + ' reached');
@@ -1483,17 +1542,18 @@
   paint();
   // ---- sections (owner, 22-23 Nov 2026: one home, "Today"; Growth and Inbox one tap away; settings behind the gear). "All reels" and a reel's
   // own page open from Today and come back with the back arrow. Old saved sections (Journey, Reels) open Today.
-  var SEC = { today: 'Today', growth: 'Growth', inbox: 'Inbox', reels: 'All reels', reel: 'Reel' }, MAIN = { today: 1, growth: 1, inbox: 1 }, sec = 'today', lastMain = 'today';
+  var SEC = { today: 'Today', growth: 'Growth', lab: 'Lab', inbox: 'Inbox', reels: 'All reels', reel: 'Reel' }, MAIN = { today: 1, growth: 1, lab: 1, inbox: 1 }, sec = 'today', lastMain = 'today';
   try { var ss = localStorage.getItem('studio-sec'); if (MAIN[ss]) sec = ss; } catch (e) {}
   if (CH[location.hash.slice(1)]) sec = 'reels';
   var secBtns = document.querySelectorAll('[data-sec]'), backBtn = document.getElementById('back-btn');
   function go(s){ if (!SEC[s]) return; sec = s; if (MAIN[s]) { lastMain = s; try { localStorage.setItem('studio-sec', s); } catch (e) {} }
     document.getElementById('sec-title').textContent = SEC[s];
-    ['today', 'reel', 'growth', 'inbox'].forEach(function(k){ document.getElementById('s-' + k).hidden = s !== k; });
+    ['today', 'reel', 'growth', 'lab', 'inbox'].forEach(function(k){ document.getElementById('s-' + k).hidden = s !== k; });
     document.getElementById('s-chan').hidden = s !== 'reels'; backBtn.hidden = !!MAIN[s];
     var cur = MAIN[s] ? s : lastMain;
     Array.prototype.forEach.call(secBtns, function(b){ if (b.getAttribute('data-sec') === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (s === 'growth') gShow();
+    if (s === 'lab') labLoad();
     if (s === 'reels') { if (DATA) render(); else paint(); }   // without the list yet, still show the chosen channel (owner, 27 Nov 2026: Open to post showed another channel)
     if (s === 'reel' && reelName) rPage(reelName);
     if (s === 'today') sLoad(); else clearTimeout(sTimer);
@@ -2905,6 +2965,7 @@
   }).catch(function(e){ nState('Notifications: ' + ((e && e.message) || 'not available here') + '.', null); });
   // Instagram collector health: an open alert per account, or no new numbers for 36+ hours (the run itself failed or stopped)
   try { perfToday(); } catch (e) {}
+  try { labLoad(); } catch (e) {}
   fetch('/api/perf/status', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(st){
     var ACC = { 1: '@webin20sec', 2: '@techin20sec', 3: '@itturns.out' }, box = document.getElementById('alert'), lines = [];
     (st.alerts || []).forEach(function(a){

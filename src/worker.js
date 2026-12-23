@@ -398,6 +398,48 @@ export function verdictWake(env, text, fetchFn = fetch) {
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel: m[2], text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
 }
+// ---- Lab (client 23 Dec 2026: "create one section altogether, and you can call it lab, where you give me one thing to follow. I do that, I acknowledge.
+// Then you move to the next piece"): the tasks live in templates/lab/lab.json (served at /lab/lab.json); this stores each Done (and Undo) in D1
+// lab_state and comments it on the GitHub issue labelled lab-log (app-verdict.yml cmd=lab), so a builder watching that issue hears it at once.
+export const LAB_ID = /^[a-z0-9][a-z0-9-]{1,60}$/;
+let labReady = null;
+async function labDb(env) {
+  if (!env.DB) return null;
+  labReady = labReady || env.DB.exec('CREATE TABLE IF NOT EXISTS lab_state (id TEXT PRIMARY KEY, done_at TEXT, answer TEXT, undone_at TEXT)').catch((e) => { labReady = null; throw e; });
+  await labReady; return env.DB;
+}
+export function labWake(env, text, fetchFn = fetch) {
+  const token = wakeToken(env); if (!token) return null;
+  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { cmd: 'lab', reel: '', text: text.slice(0, 600) } }) }).then((r) => r.status, () => 0);
+}
+async function labApi(request, env, p, ctx) {
+  if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ state: {} }) : jres({ error: 'forbidden' }, 403);
+  let db; try { db = await labDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  if (request.method === 'GET') {
+    const { results } = await db.prepare('SELECT id, done_at, answer FROM lab_state WHERE done_at IS NOT NULL').all();
+    const state = {}; for (const r of results || []) state[r.id] = { done_at: r.done_at, answer: r.answer || null };
+    return jres({ state });
+  }
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
+  let b = null; try { b = await request.json(); } catch { /* handled below */ }
+  const id = b && typeof b.id === 'string' ? b.id.trim() : '';
+  if (!LAB_ID.test(id)) return jres({ error: 'bad-request' }, 400);
+  const now = new Date().toISOString();
+  if (b.undo) {
+    await db.prepare('INSERT INTO lab_state (id, done_at, answer, undone_at) VALUES (?1, NULL, NULL, ?2) ON CONFLICT(id) DO UPDATE SET done_at = NULL, answer = NULL, undone_at = ?2').bind(id, now).run();
+  } else {
+    const answer = typeof b.answer === 'string' ? b.answer.trim().slice(0, 300) : '';
+    const had = await db.prepare('SELECT done_at FROM lab_state WHERE id = ?1').bind(id).first().catch(() => null);
+    if (had && had.done_at) return jres({ ok: true, repeat: true });   // a retried tap is the same Done
+    await db.prepare('INSERT INTO lab_state (id, done_at, answer, undone_at) VALUES (?1, ?2, ?3, NULL) ON CONFLICT(id) DO UPDATE SET done_at = ?2, answer = ?3').bind(id, now, answer || null).run();
+  }
+  const wake = labWake(env, (b.undo ? 'LAB UNDO ' : 'LAB DONE ') + id + (b.undo || !b.answer ? '' : ': ' + String(b.answer).trim().slice(0, 300)));
+  if (wake) { if (ctx && ctx.waitUntil) ctx.waitUntil(wake); else await wake; }
+  return jres({ ok: true });
+}
 async function feedbackApi(request, env, p, url, ctx) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ feedback: [] }) : jres({ error: 'forbidden' }, 403);
   let db;
@@ -1372,6 +1414,12 @@ async function testsList(env) {
 let BUILD = null;
 async function buildOf(text) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))); return [...h.slice(0, 6)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 async function appVersion(env) { if (!BUILD) { const r = await env.ASSETS.fetch(new Request('https://assets.local/')); BUILD = await buildOf(await r.text()); } return BUILD; }
+let STUDIO_LIVE = null;   // { on, at }: the studio.json switch, read at most once a minute per isolate
+async function studioLive(env) {
+  if (STUDIO_LIVE && Date.now() - STUDIO_LIVE.at < 60000) return STUDIO_LIVE.on;
+  let on = false; try { const r = await env.ASSETS.fetch(new Request('https://assets.local/studio/studio.json')); if (r.ok) on = (await r.json()).live === true; } catch { /* stay off */ }
+  STUDIO_LIVE = { on, at: Date.now() }; return on;
+}
 async function appPage(request, env) {
   const r = await env.ASSETS.fetch(request);
   if (!r.ok || !(r.headers.get('Content-Type') || '').includes('text/html')) return r;
@@ -1909,13 +1957,17 @@ export default {
     if (p === '/api/pocs' && request.method === 'GET') return signedIn ? jres({ pocs: (TOOL_POCS && TOOL_POCS.pocs) || [] }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);
       if (m) { try { const v = await reelFile(request, env, m[1]); if (v) return v; } catch { /* not found below */ } return new Response('Not found', { status: 404, headers: noStore }); }
     }
+    // 23 Dec 2026 (client: full studio redesign): "live": true in templates/studio/studio.json makes the new app the home page; the old app stays at
+    // /classic/. Way back = "live": false (one line, one deploy). Until then the new app is a preview at /studio/.
+    if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html') && await studioLive(env)) return env.ASSETS.fetch(new Request(new URL('/studio/', url), request));
+    if (signedIn && request.method === 'GET' && (p === '/classic' || p === '/classic/')) return appPage(new Request(new URL('/', url), request), env);
     if (signedIn && request.method === 'GET' && (p === '/' || p === '/index.html')) return appPage(request, env);   // task 19: the page carries its build, so an old copy knows it is old
     if (signedIn) {
       const m = (request.method === 'GET' || request.method === 'HEAD') && p.match(REEL);
