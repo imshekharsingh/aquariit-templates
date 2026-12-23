@@ -14,7 +14,7 @@ import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // t
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
-const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html' || p === '/privacy' || p === '/privacy/' || p === '/privacy/index.html';   // /privacy: the YouTube sign-in app's public privacy page (Google needs one to publish the app, 23 Dec 2026)
+const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html' || p === '/privacy' || p === '/privacy/' || p === '/privacy/index.html' || /^\/(terms|data-deletion)(\/|\/index\.html)?$/.test(p);   // /privacy: the YouTube sign-in app's public privacy page (Google needs one to publish the app, 23 Dec 2026); /terms and /data-deletion: Meta asks for both before the Instagram app can go Live (24 Dec 2026)
 const enc = new TextEncoder();
 
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
