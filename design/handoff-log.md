@@ -5061,3 +5061,6 @@ studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `co
 
 ## 23 Dec 2026 ~23:40 IST · Stories covers line up
 Covers in a strip align at the top when titles differ in length.
+
+## 23 Dec 2026 ~23:50 IST · claude/shorts-web-tech-on · web and Tech Shorts are on
+Client connected both 23:42 IST; playlists "webin20sec" and "techin20sec". Approved web reels, web trials and Tech reels now go to Shorts right after Instagram. Only storytelling is left.

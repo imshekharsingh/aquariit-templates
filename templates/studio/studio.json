@@ -84,8 +84,8 @@
     }
   ],
   "youtube": {
-    "web": "missing",
-    "tech": "missing",
+    "web": "on",
+    "tech": "on",
     "c3": "on",
     "story": "missing"
   },
