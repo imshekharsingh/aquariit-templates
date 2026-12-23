@@ -47,8 +47,8 @@
         "why": "Prashant is creating it (23 Dec); Tech is on hold."
       },
       "c3": {
-        "on": false,
-        "why": "channel exists; on after the connect and a test upload shows no private lock."
+        "on": true,
+        "why": "connected 23 Dec 22:16 IST; the unlisted test upload kept its setting (no private lock)."
       },
       "story": {
         "on": false,

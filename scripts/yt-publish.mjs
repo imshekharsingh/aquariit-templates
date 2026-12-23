@@ -7,11 +7,13 @@
 //              in templates/studio/shorts.json (catch-ups he asked for by name), and only when design/auto-post.json youtube.channels.<ch>.on. Never twice: same
 //              title in the channel's last 50 uploads, or the app already marks the key uploaded. After the upload it marks the key in the app (/api/shorts).
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
+//   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
 //   DRY=1: everything up to the upload (sign-in, access, words, the double check), then stops.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE (default https://templates.aquariit.com), YT_API (default https://www.googleapis.com)
 import { readFileSync, existsSync } from 'node:fs';
 import { loadCfg, loadCaps } from './auto-post-gate.mjs';
-const MODE = String(process.env.MODE || '').trim(), REEL = String(process.env.REEL || '').trim(), DRY = process.env.DRY === '1';
+import { ytWords, sameShort } from './yt-words.mjs';
+const MODE = String(process.env.MODE || '').trim(), REEL = String(process.env.REEL || '').trim(), DRY = process.env.DRY === '1', CHAIN = process.env.CHAIN === '1';
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = (process.env.YT_API || 'https://www.googleapis.com').replace(/\/$/, '');
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 if (!['test', 'post'].includes(MODE)) die('MODE is test or post.');
@@ -24,19 +26,11 @@ const CH = m.channel, ycfg = (yt.channels || {})[CH];
 if (!ycfg) die(`Channel "${CH}" has no Shorts channel in design/auto-post.json (youtube.channels). Nothing was uploaded.`);
 if (!/^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/.test(KEY)) die(`KEY "${KEY}" is not an app key. Nothing was uploaded.`);
 if (/^trial:/.test(KEY) && CH !== 'web') die('Trial keys are web only. Nothing was uploaded.');
+if (MODE === 'post' && !ycfg.on && CHAIN) { console.log(`SKIP: Shorts for ${CH} are not switched on yet. ${KEY} needs a catch-up once they are.`); process.exit(0); }
 if (MODE === 'post' && !ycfg.on) die(`Shorts uploads for ${CH} are switched off in design/auto-post.json (youtube.channels.${CH}.on). Nothing was uploaded.`);
 if (MODE === 'post' && m.hidden && !/^trial:/.test(KEY)) die('This reel is not released (hidden). Nothing was uploaded.');
 
-// words: templates/studio/shorts.json first; else the caption's first line as title and the caption as description, "Follow" -> "Subscribe"
-const ytWords = (m, w = {}) => {
-  const sub = (t) => String(t || '').replace(/\bFollow\b/g, 'Subscribe').replace(/\bfollow\b/g, 'subscribe');
-  const first = String(m.caption || '').split('\n')[0].replace(/\s+#\S+/g, '').trim();
-  let title = w.title || (first ? first + ' #Shorts' : '');
-  if (title.length > 100) title = title.slice(0, 90).replace(/\s+\S*$/, '') + '… #Shorts';
-  const tags = (m.hashtags || []).filter((x) => /^#\w+$/.test(x) && !/^#shorts$/i.test(x)).slice(0, 3).concat('#Shorts').join(' ');
-  const description = (w.description || [sub(m.caption).trim(), tags].filter(Boolean).join('\n\n')).slice(0, 4900);
-  return { title, description };
-};
+// words: scripts/yt-words.mjs (templates/studio/shorts.json first, else the caption)
 const base = ytWords(m, words), title = (MODE === 'test' ? '[test] ' : '') + base.title, description = base.description;
 if (!base.title) die('No caption, so no title. Nothing was uploaded.');
 
@@ -47,30 +41,44 @@ const cookie = (l.headers.getSetCookie ? l.headers.getSetCookie() : []).map((c) 
 if (l.status !== 303 || !cookie) die(`The site refused the sign-in (HTTP ${l.status}).`);
 const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...(init.headers || {}) } });
 
+// a read we decide on: a real 200 answer, asked up to 5 times; a fault is never read as "not approved" or "not uploaded yet"
+const read = async (path, init) => { let why = ''; for (let i = 0; i < 5; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
+  try { const r = await site(path, init); if (r.ok) return await r.json(); why = 'HTTP ' + r.status; if (r.status === 409) { const j = await r.json().catch(() => ({})); die(j.message || why); } } catch (e) { why = String(e.message || e); } }
+  die(`The app did not answer ${path.split('?')[0]} (${why}). Nothing was uploaded.`); };
+
 // release: his approval in the app, or a catch-up he asked for by name (shorts.json ok)
 if (MODE === 'post') {
-  const rv = await site('/api/review/' + encodeURIComponent(KEY)).then((r) => r.json()).catch(() => ({}));
+  const rv = await read('/api/review/' + encodeURIComponent(KEY));
   const approved = rv.state === 'approved' && rv.valid === true;
   if (!approved && !words.ok) die(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in templates/studio/shorts.json. Nothing was uploaded.`);
   console.log(`Released by: ${approved ? `his approval in the app (${rv.day} ${rv.time})` : words.ok}`);
-  const sh = await site('/api/shorts').then((r) => r.json()).catch(() => ({}));
+  const sh = await read('/api/shorts');
   const done = sh.posted && sh.posted[KEY];
   if (done) { console.log(`YT ALREADY: the app marks ${KEY} uploaded${done.url ? ' (' + done.url + ')' : ''}; nothing uploaded.`); process.exit(0); }
 }
 
-const acc = await site('/api/yt/access?ch=' + CH, { method: 'POST' }).then((r) => r.json()).catch(() => ({}));
+const acc = await read('/api/yt/access?ch=' + CH, { method: 'POST' });
 if (!acc.access_token) die(acc.message || `The app gave no YouTube access for ${CH} (is that channel connected?).`);
 const auth = { Authorization: 'Bearer ' + acc.access_token };
 console.log(`Channel: ${acc.channel} (${acc.channel_id}) for ${CH}`);
 const api = async (path, init = {}) => { const r = await fetch(API + path, { ...init, headers: { ...auth, Accept: 'application/json', ...(init.headers || {}) } }); const j = await r.json().catch(() => ({})); return { ok: r.ok && !j.error, status: r.status, j }; };
 
-// never twice: the channel's last 50 uploads, same title (with or without "[test] ") = done
+const mark = async (url) => { let st = 0; for (let i = 0; i < 5; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
+  try { const r = await site('/api/shorts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, url }) }); st = r.status; if (r.ok) { console.log(`Marked ${KEY} uploaded in the app.`); return; } } catch { /* again */ } }
+  console.log(`Could not mark ${KEY} in the app (HTTP ${st || '?'}): mark it by hand.`); };
+
+// never twice: the channel's last 50 uploads, same Short (sameShort: also a hand upload with a longer title) = done
 const chj = await api(`/youtube/v3/channels?part=contentDetails&mine=true`);
 const up = chj.ok && chj.j.items && chj.j.items[0] ? chj.j.items[0].contentDetails.relatedPlaylists.uploads : null;
-const norm = (t) => String(t || '').replace(/^\[test\]\s*/, '').replace(/\s*#Shorts\s*$/i, '').trim().toLowerCase();
-if (up) { const pl = await api(`/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${up}`);
-  const hit = pl.ok ? (pl.j.items || []).find((x) => x.snippet && (MODE === 'test' ? x.snippet.title === title : norm(x.snippet.title) === norm(title))) : null;
-  if (hit) { console.log(`YT ALREADY: "${hit.snippet.title}" is already on the channel (https://youtube.com/shorts/${hit.snippet.resourceId.videoId}); nothing uploaded.`); process.exit(0); } }
+const pl = up ? await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId=${up}`) : { ok: false };
+// a channel with no upload yet answers 404 for its uploads list: that is an empty channel, not a fault
+const items = pl.ok ? pl.j.items || [] : up && pl.status === 404 ? [] : null;
+if (items) { console.log(`On the channel (newest ${Math.min(5, items.length)}): ${items.slice(0, 5).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'nothing yet'}`);
+  const hit = items.find((x) => x.snippet && (MODE === 'test' ? x.snippet.title === title : sameShort(x.snippet.title, title)));
+  if (hit) { const url = `https://youtube.com/shorts/${hit.snippet.resourceId.videoId}`, priv = (hit.status && hit.status.privacyStatus) || '?';
+    console.log(`YT ALREADY: "${hit.snippet.title}" is already on the channel (${url}, ${priv}); nothing uploaded.`);
+    if (MODE === 'post' && !DRY && priv === 'public') await mark(url);
+    process.exit(0); } }
 else if (MODE === 'post') die('Could not read the channel\'s uploads to make sure this is not a double. Nothing was uploaded.');
 
 console.log(`Title: ${title}\nDescription (${description.length} chars): ${description.split('\n')[0]} ...`);
@@ -102,6 +110,5 @@ console.log(`STATUS: privacy=${s.privacyStatus} upload=${s.uploadStatus} rejecti
 if (s.privacyStatus && s.privacyStatus !== privacy) { console.log(`YT LOCKED: asked ${privacy}, Google set ${s.privacyStatus}. Public Shorts from the studio need Google's API audit; until then upload by hand.`); process.exit(2); }
 if (s.uploadStatus === 'rejected' || s.uploadStatus === 'failed') die(`YouTube ${s.uploadStatus} it: ${s.rejectionReason || s.failureReason}`);
 if (MODE === 'test') { console.log(`YT OPEN: the test kept "${privacy}" (no private lock).`); process.exit(0); }
-const mk = await site('/api/shorts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, url: link }) }).catch(() => null);
-console.log(mk && mk.ok ? `Marked ${KEY} uploaded in the app.` : `Could not mark ${KEY} in the app (HTTP ${mk ? mk.status : '?'}): mark it by hand.`);
+await mark(link);
 console.log(`YT POSTED: ${link}`);
