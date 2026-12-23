@@ -4762,3 +4762,8 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
 - Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.
 - 23 Dec ~09:20 IST, thread "Read comments on each post": comments read confirmed blocked (Instagram counts comments, returns none: token lacks instagram_business_manage_comments). Client will add the permission today/tomorrow: app-status.json "ig-comments-token" (needs-you, high, the 3 steps) + open-items 91 (review Thu 24 Dec). --comments now tries the GitHub secret before the stored token.
+- 23 Dec ~09:50 IST, thread "Web · Thu 24 reel": Thu 24 main web reel rebuilt in the November look (client 09:00 IST) as showreel-91-iconwords-nov
+  (scripts/explainer/91-iconwords-nov.html/.json, house web-nov-classic, same script + voice 77b0fd4b5718); LOCAL DRAFT PASS 6a921534, hidden until BAR + finish
+  render; showreel-91-iconwords stays the posted fallback unless this one is through by Thu 18:30 IST. Lessons: Nov look vs our gates = text 18 px+ as drawn
+  (no 0.62 card shrink), card x 40-480 for SAFE ZONE in push-ins, deck surface #222329 (+ a rule line) so SPREAD reads the lower third, a mid-grey button for
+  DEMO contrast (a paper button trips BULK), the question dim at frame 0 lighting word by word (SUBJECT FILL 41 %), card marked data-ui for TEXT CLEAR.
