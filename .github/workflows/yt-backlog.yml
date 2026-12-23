@@ -1,0 +1,47 @@
+name: YouTube backlog
+
+# One older web reel a day to the web Shorts channel, in the morning, away from the new reels at 14:00 and 20:00 IST (client, 24 Dec 2026: "Gradually
+# upload web reels to its YT Shorts channel"). The queue and its on/off switch: templates/studio/shorts.json "backlog" (scripts/yt-backlog.mjs).
+on:
+  schedule:
+    - cron: '37 3 * * *'   # 09:07 IST; GitHub may start it up to a few hours late, and after 13:00 IST it skips the day
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = say which reel is next and check it, upload nothing"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-publish
+  cancel-in-progress: false
+
+jobs:
+  backlog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+      BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Which reel is next
+        id: next
+        run: node scripts/yt-backlog.mjs
+      - name: Upload
+        if: steps.next.outputs.reel != ''
+        env:
+          MODE: post
+          REEL: ${{ steps.next.outputs.reel }}
+          DRY: ${{ github.event_name == 'schedule' && '0' || inputs.dry }}
+        run: |
+          for i in 1 2 3; do node scripts/yt-publish.mjs && exit 0; [ $i = 3 ] || sleep 60; done; exit 1

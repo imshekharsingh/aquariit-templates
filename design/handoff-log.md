@@ -8,6 +8,13 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
+- Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 13:00 IST.
+- Only Instagram's 720p copies were left, so the seven are rendered again from scripts/explainer (Showreel preview at full length, then R2 promote). The same works for any older web reel whose scene is still in the repo.
+- Judge Fri 8 Jan: views per older reel against the new ones (yt-publish.yml mode=check prints views), then add more or stop.
+## 2026-12-24 · claude/uploader-list · See what the uploader will post
+- Push check (push-check.yml) now also runs scripts/uploader-list.mjs: one UPLOAD line per approved reel as the uploader sees it (day, time, TRIAL or NORMAL, state, approval still valid) plus the Shorts side. Read-only. Run it after he approves or moves a time.
+
 ## 2026-12-24 · claude/shorts-story-words · Shorts words for the first three stories
 - templates/studio/shorts.json: titles and descriptions for Dad learns to text, The dog at the bus stop and The tree by the gate, from the launch copy, no ending given away. No "ok" line: only his approval in the app releases them.
 
@@ -5107,3 +5114,5 @@ Channel key "story": a row in the day view; captions.json `title` names a reel i
 
 ## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
 captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
+- 24 Dec ~01:40 IST (thread "Match channel branding across Instagram and YouTube"): all 8 live profiles read; one record of names, handles, bios, logos and links in design/brand/accounts/profiles.md (One Last Thing logo added there). Changes are for the client to make; open-items 92.
+- 24 Dec ~01:50 IST, thread "Read comments on each post": client's screenshot shows the Meta app "aquarii-templates" is In development. Public /privacy now covers Instagram; new public /terms and /data-deletion (src/worker.js PUBLIC), needed before the app can go Live. If the tool starts storing comments or using them another way, update /privacy the same day.
