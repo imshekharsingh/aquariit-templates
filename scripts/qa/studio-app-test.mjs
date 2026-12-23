@@ -59,7 +59,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/perf') return json(perf[u.searchParams.get('account')] || { media: [] });
   if (p === '/api/feedback') { calls.push(m + ' ' + p); return json({ ok: true }); }
   if (/^\/reels\/.*-cover\.jpg$/.test(p)) return route.fulfill({ contentType: 'image/svg+xml', body: cover(p.slice(7, -10)) });
-  if (/^\/reels\//.test(p)) return route.fulfill({ status: 200, contentType: 'video/mp4', body: '' });
+  if (/^\/reels\//.test(p)) { await new Promise((r) => setTimeout(r, 700)); return route.fulfill({ status: 200, contentType: 'video/mp4', body: Buffer.alloc(300000, 1) }); }   // a slow video: the row shows progress first
   let f = join(ROOT, p.endsWith('/') ? p + 'index.html' : p);
   if (!existsSync(f)) return route.fulfill({ status: 404, body: 'no' });
   const type = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' }[extname(f)] || 'application/octet-stream';
@@ -85,6 +85,16 @@ const sh = await page.textContent('#sheet');
 ['Save video', 'Save cover', 'Post text', 'I posted it'].forEach((w) => ok(sh.includes(w), 'Post sheet: ' + w));
 ok(/1 of 2/.test(sh), 'Post sheet: says 1 of 2');
 await shot('2-post-sheet');
+// Save video (iOS 23 Dec: share sheet refused after a long fetch): the file loads when the sheet opens; a tap once it's in opens the share sheet at once with the mp4
+await page.evaluate(() => { window.__shared = []; navigator.canShare = () => true; navigator.share = (d) => { window.__shared.push(d.files.map((f) => f.name + ' ' + f.type + ' ' + f.size).join()); return Promise.resolve(); }; });
+ok(/Getting it|Ready/.test(await page.textContent('#sheet .save-row')), 'Save video: the row says it is loading (' + (await page.textContent('#sheet .save-row small')) + ')');
+await page.click('#sheet .save-row'); await page.waitForTimeout(1500);
+ok(/Ready: tap to save/.test(await page.textContent('#sheet .save-row')), 'Save video: a tap while loading says "Ready: tap to save" when it is in');
+await page.click('#sheet .save-row'); await page.waitForTimeout(200);
+const shared = await page.evaluate(() => window.__shared); ok(shared.length === 1 && /\.mp4 video\/mp4 300000/.test(shared[0]), 'Save video: the share sheet gets the whole mp4 (' + shared.join() + ')');
+ok(/Saved/.test(await page.textContent('#sheet .save-row')), 'Save video: says Saved');
+await page.click('#sheet .save-row:nth-child(2)'); await page.waitForTimeout(200); ok((await page.evaluate(() => window.__shared)).length === 2, 'Save cover: one tap opens the share sheet');
+ok(await page.$('#sheet a.open-file[target=_blank]'), 'Save video: "Open the video" fallback link');
 await page.click('#sheet .steps .step:first-child .btn'); await page.waitForTimeout(100);
 ok(((await page.evaluate(() => window.__copied)) || '').length > 40, 'Copy post text copies the caption');
 await page.click('#sh-foot .btn.go'); await page.waitForTimeout(300);
