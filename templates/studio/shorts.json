@@ -1,5 +1,18 @@
 {
-  "note": "YouTube Shorts words per reel (client 23 Dec 2026 20:36 IST: every reel from 23 Dec goes to Instagram AND its channel's Shorts channel; web main + web trials share one). Owner: thread \"Upload every reel to Shorts\". A reel without an entry gets words made from its Instagram caption by scripts/yt-publish.mjs (first line = title + #Shorts, \"Follow\" becomes \"Subscribe\", one-word comment ask kept). key = the app's review key (reel name, or trial:YYYY-MM-DD for a trial). ok = why this upload is released when it has no approval in the app (catch-ups he asked for by name); without ok, only his approval in the app releases it.",
+  "note": "YouTube Shorts words per reel (client 23 Dec 2026 20:36 IST: every reel from 23 Dec goes to Instagram AND its channel's Shorts channel; web main + web trials share one). Owner: thread \"Upload every reel to Shorts\". A reel without an entry gets words made from its Instagram caption by scripts/yt-publish.mjs (first line = title + #Shorts, \"Follow\" becomes \"Subscribe\", one-word comment ask kept). key = the app's review key (reel name, or trial:YYYY-MM-DD for a trial). ok = why this upload is released when it has no approval in the app (catch-ups he asked for by name); without ok, only his approval in the app releases it. backlog = older web reels, one a day (scripts/yt-backlog.mjs, .github/workflows/yt-backlog.yml): reels in upload order, on = switch, from = first day (IST). Left out on purpose: reels that already go up as a repost or a new version of the same fix.",
+  "backlog": {
+    "on": true,
+    "from": "2026-12-25",
+    "reels": [
+      "showreel-19-numbers",
+      "showreel-18-overscroll",
+      "showreel-29-flash",
+      "showreel-23-sideways",
+      "showreel-15-transform",
+      "showreel-16-balance",
+      "showreel-36-tabs"
+    ]
+  },
   "reels": {
     "showreel-88-pinchzoom": {
       "key": "showreel-88-pinchzoom",
@@ -33,6 +46,48 @@
       "key": "showreel-story-3-tree",
       "title": "The tree by the gate. Watch till the last spring. #Shorts",
       "description": "They planted one tree together. Then he left.\n\nNo words, just the story. Send this to someone you should call today. Who did you think of? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #family #animation #Shorts"
+    },
+    "showreel-19-numbers": {
+      "key": "showreel-19-numbers",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Why numbers wiggle on a timer, and the one-line CSS fix (tabular-nums) #Shorts",
+      "description": "Watch any live timer, price or score: the text beside it shivers every time a digit changes.\n\nIn most fonts a 1 is narrower than a 0, so the whole number changes width as it counts.\n\nGive every digit the same width:\n.timer { font-variant-numeric: tabular-nums; }\n\nThe number now holds still. Your font needs tabular figures; most UI fonts have them.\n\nSource: MDN, font-variant-numeric.\n\nWhere have you seen this, a timer, a price or a score? One word in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #typography #Shorts"
+    },
+    "showreel-18-overscroll": {
+      "key": "showreel-18-overscroll",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Stop the page scrolling behind your popup: overscroll-behavior in CSS #Shorts",
+      "description": "You scroll to the end of a list in a popup, and the page behind it starts to move. That's called scroll chaining.\n\nStop it on the part of the popup that scrolls:\n.popup { overscroll-behavior: contain; }\n\nThe scroll now ends at the popup's edge and the page stays put. Good for menus, bottom sheets and chat windows.\n\nSource: MDN, overscroll-behavior.\n\nHas a page ever run away behind a popup on you? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #uidesign #Shorts"
+    },
+    "showreel-29-flash": {
+      "key": "showreel-29-flash",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Why dark mode websites flash white, and the one meta tag that fixes it #Shorts",
+      "description": "You're reading at night, you tap a link, and the screen flashes white.\n\nUntil a page's styles load, the browser shows a blank page, and its default is light.\n\nTell it early, in the head, before your CSS:\n‹meta name=\"color-scheme\" content=\"dark light\"›\n\nThe blank page is now dark from the first frame, and default form boxes and scrollbars match too.\n\nSource: MDN, meta name color-scheme.\n\nDark mode or light mode? One word in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#darkmode #html #webdev #Shorts"
+    },
+    "showreel-23-sideways": {
+      "key": "showreel-23-sideways",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Why a page slides sideways on your phone: overflow-wrap explained #Shorts",
+      "description": "The page drags left and right on your phone, and it shouldn't.\n\nThe usual cause is one long link, email address or code. Text wraps at spaces, and that string has none, so it sticks out past the screen.\n\nLet it break when it has to:\na { overflow-wrap: anywhere; }\n\nNormal words still wrap at spaces. Only a string too long for the line gets split.\n\nSource: MDN, overflow-wrap.\n\nSend this to whoever runs a site that does it. Seen one lately? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #responsivedesign #webdev #Shorts"
+    },
+    "showreel-15-transform": {
+      "key": "showreel-15-transform",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Why your CSS animation stutters: use transform, not left #Shorts",
+      "description": "The same move can stutter or glide. It depends on what you animate.\n\nWith left, the browser redoes layout and paint on every frame. Miss about 16 ms and a frame drops.\n\nMove it with transform instead:\n.box { transform: translateX(270px); }\n\nThat is handled when layers are put together, so layout and paint are skipped. Opacity works the same way.\n\nSource: MDN, animation performance and frame rate.\n\nDid you know this one? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webperformance #webdev #Shorts"
+    },
+    "showreel-16-balance": {
+      "key": "showreel-16-balance",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "One word alone on the last line? Fix headlines with text-wrap: balance #Shorts",
+      "description": "A good headline, and one lonely word on its last line.\n\nThe browser fills each line as far as it can, and whatever is left drops to the bottom.\n\nAsk it to even the lines out:\nh1, h2, h3 { text-wrap: balance; }\n\nIt works in Chrome, Edge, Firefox and Safari, on short headings: up to six lines in Chrome and ten in Firefox.\n\nSource: MDN, text-wrap.\n\nWould you have noticed it? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #typography #webdesign #Shorts"
+    },
+    "showreel-36-tabs": {
+      "key": "showreel-36-tabs",
+      "ok": "Prashant 24 Dec 01:29 IST: \"Gradually upload web reels to its YT Shorts channel as we progress\"",
+      "title": "Make your tab underline slide, not jump, with one line and transform #Shorts",
+      "description": "You tap a tab and the underline blinks to its new place. It feels cheap because nothing moves.\n\nEach tab draws its own border, so one switches off as another switches on.\n\nUse one line for the whole bar and move it:\ntransform: translateX(the tab's left) scaleX(the tab's width);\ntransition: transform .3s;\n\nWith a line 1px wide and transform-origin: left, it slides to the new tab and stretches to fit.\n\nJump or slide, which do you like more? One word in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
     }
   }
 }
