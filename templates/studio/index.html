@@ -735,7 +735,8 @@ function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(func
   var out = []; ORDER.forEach(function(k){ ((S.perf[k] && S.perf[k].media) || []).forEach(function(m){ if (!m.posted_at) return; var n = rev[m.ig_id] || (m.template_id && S.caps && S.caps[m.template_id] ? m.template_id : null);
     out.push({ ch: k, m: m, name: n, trial: !!trialIds[m.ig_id], fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
-function recentPosts(n){ return allPosts().slice(0, n); }
+// only posts matched to one of our reels: an unmatched one (a re-post, say) has no cover to show; it stays in the Library
+function recentPosts(n){ return allPosts().filter(function(p){ return p.name; }).slice(0, n); }
 
 // LAB (client 23 Dec 2026: "one section... you give me one thing to follow, I do that, I acknowledge, then the next piece"): every channel except web.
 // Same data as the live app's Lab: tasks in /lab/lab.json { channels: {key: {name, color}}, tasks: [{ id, channel, title, steps[], copy[{label,text}],
