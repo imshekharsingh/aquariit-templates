@@ -1,0 +1,41 @@
+{
+ "name": "showreel-99-paytap",
+ "engine": "blender",
+ "scene": "scripts/blender/paytap.py",
+ "dur": 16.917,
+ "fps": 24,
+ "voice": {
+  "text": "You tap Pay now. Nothing happens. The cookie banner you closed is still there. It only faded out, so it catches every tap. Here's the fix: visibility hidden. Now it's really gone, and your tap lands.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 0.4
+ },
+ "caption": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade: put visibility in the transition too, or the banner vanishes at once.\n\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nSend this to whoever built the page that ignored you.\n\nFollow for a one-line fix every day.\n\nHas a button ever ignored you like this? Yes or no 👇",
+ "keywords": [
+  "button not working on mobile",
+  "opacity 0 still clickable",
+  "visibility hidden css",
+  "cookie banner blocking clicks",
+  "invisible overlay",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity",
+   "note": "MDN: opacity (an element at 0 still registers pointer events)"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility",
+   "note": "MDN: visibility (hidden can't take focus and leaves the accessibility tree; animates as a discrete step)"
+  }
+ ],
+ "series": {}
+}
