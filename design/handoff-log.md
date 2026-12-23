@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-24 · claude/flash-cover-shorts · Older web reels checked against the posted versions
+- All seven re-renders say the same words. Four (sideways, transform, tabs, flash) have pauses 0.5-1.1 s longer in total, same length; tabs' panel is violet-blue where the posted one was grey-blue. Nothing points to Instagram. Cover for 29-flash added.
+- The backlog switch stays OFF until the client's yes.
+
 ## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
 - Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 12:00 IST.
 - Only Instagram's 720p copies were left, so the seven are rendered again from scripts/explainer (Showreel preview at full length, then R2 promote). The same works for any older web reel whose scene is still in the repo. Six are in the store; 29-flash (render 51426221360, slow) goes last, Thu 31 Dec: promote it and give it a cover first.
