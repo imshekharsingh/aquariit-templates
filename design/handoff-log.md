@@ -4930,3 +4930,9 @@ Client 20:27 IST: he reviews every reel, approves it and sets its post time in t
 - Revert: LEAN_FROM '9999-12-31' in scripts/lean.mjs + oqa_waivers.py, or revert this PR.
 ## 23 Dec 2026 ~20:40 IST · claude/lean-pace-blocks · PACE blocks again in lean mode
 - The coordinator asked for this: a voice line that is too fast to follow is a fault a viewer notices, and frames can't show it. PACE is now in BROKEN_OQA (scripts/lean.mjs + oqa_waivers.py, lean-test). SCRIPT CLEAR (word choice) stays report-only.
+## 23 Dec 2026 ~21:00 IST · claude/approval-poster · the studio uploads only what he approved, at his time
+- Client 20:27 IST: he approves every reel in the app and sets its time; the studio uploads. The armed list and the review-line gate are retired.
+- Worker autoPostPlan now reads his approvals (autoApprovals -> the app's approval store); ig-publish.mjs AUTO=1 re-reads /api/review/<reel> after sign-in.
+- Every channel has a studio switch in design/auto-post.json (web + Tech off, Turns Out on). Late approval posts as soon as possible, up to 24 h.
+- The "any post in the last 90 min" stop is replaced by a match on the words below the first line (web main + trial can share a time).
+- Tests: scripts/qa/auto-post-test.mjs rewritten. Runbook design/auto-post.md rewritten.

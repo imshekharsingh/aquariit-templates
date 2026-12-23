@@ -1,8 +1,8 @@
 name: Instagram publish
 
 # One-tap "Post now" (owner, 24 Nov 2026): started by the app's Worker (POST /api/post) when the owner taps Post now on a Ready-to-post reel.
-# Studio auto-post (client, 23 Dec 2026, Tech / Turns Out / storytelling only, web never): also started by the Worker's 2-minute cron at an ARMED reel's slot
-# (design/auto-post.json, design/auto-post.md) with auto=1. Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports
+# Studio upload (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; the studio uploads): also started by the Worker's
+# 2-minute cron at his approved time (design/auto-post.json, design/auto-post.md) with auto=1; each channel has a studio switch there (web off until tested). Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports
 # each stage back to the app. No GitHub schedule here (GitHub's crons start hours late).
 # Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), BASIC_AUTH_USER, BASIC_AUTH_PASS.
 # The token that starts it (GH_DISPATCH_TOKEN, Actions write on this repo only) lives in the Worker, never here.
@@ -29,7 +29,7 @@ on:
         default: ''
         type: string
       auto:
-        description: "Studio auto-post (client 23 Dec 2026; design/auto-post.md): '1' = started by the Worker at the slot. Tech, Turns Out, storytelling only; web is refused"
+        description: "Studio upload (client 23 Dec 2026; design/auto-post.md): '1' = started by the Worker at his approved time; needs his valid approval and the channel's studio switch on"
         required: false
         default: ''
         type: string
@@ -57,22 +57,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # web is never posted by the studio (client 23 Dec 2026: web stays manual until he allows it): refused here before any secret is touched
+      # a channel with no studio upload, or a trial, is refused here before any secret is touched (the switch and his approval are checked in the publish step)
       - name: Auto-post guard
         if: inputs.auto == '1' || inputs.dry != ''
         env:
           CHANNEL: ${{ inputs.channel }}
           TRIAL: ${{ inputs.trial }}
         run: |
-          case "$CHANNEL" in tech|c3|story) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' is never posted by the studio (web stays manual)"; exit 1;; esac
-          [ -z "$TRIAL" ] || { echo "::error::AUTO POST REFUSED: no trials"; exit 1; }
-          node scripts/auto-post-gate.mjs || echo "(armed list problems above; the reel's own gate runs in the publish step)"
+          case "$CHANNEL" in web|tech|c3|story) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' has no studio upload"; exit 1;; esac
+          [ -z "$TRIAL" ] || { echo "::error::AUTO POST REFUSED: the studio does not upload trials yet"; exit 1; }
+          node scripts/auto-post-gate.mjs
       - name: Token check (posts nothing)
         if: inputs.dry == 'check'
         env:
           CHECK: '1'
           REEL: showreel-check
           CHANNEL: ${{ inputs.channel }}
+          INSTAGRAM_TOKEN: ${{ inputs.channel == 'web' && secrets.INSTAGRAM_TOKEN || '' }}
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
@@ -88,8 +89,8 @@ jobs:
           FIRST_LINE: ${{ inputs.first_line }}
           AUTO: ${{ inputs.auto == '1' && '1' || '' }}
           DRY: ${{ inputs.dry == '1' && '1' || '' }}
-          # the web token is never handed to an auto run
-          INSTAGRAM_TOKEN: ${{ inputs.auto != '1' && secrets.INSTAGRAM_TOKEN || '' }}
+          # an auto run gets the web token only for a web reel (the script refuses it unless the web switch is on and he approved it)
+          INSTAGRAM_TOKEN: ${{ (inputs.auto != '1' || inputs.channel == 'web') && secrets.INSTAGRAM_TOKEN || '' }}
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
