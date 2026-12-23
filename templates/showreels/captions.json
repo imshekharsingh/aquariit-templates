@@ -8455,7 +8455,7 @@
   "postOn": "2026-12-27",
   "postAt": "20:00",
   "hidden": false,
-  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so the photo fades in with no flash and no jump.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
   "aiLabel": false,
   "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
