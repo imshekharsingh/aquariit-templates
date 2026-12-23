@@ -69,6 +69,21 @@ for (let i = 0; i < n; i++) { const w = want[i], s = shown[i];
   console.log(`TODAY ROW ${i + 1} ${ok ? 'OK' : 'MISMATCH'}: ${line}`); }
 console.log(`STATUS CHECK: ${n} rows, ${fails.length} mismatch`);
 
+// ---- covers (23 Dec 2026: the render's designed-cover step fell back to a plain frame for a day; "Save cover image" gave the wrong picture) ----
+// every reel tonight that has a designed cover in captions.json: the cover the app serves must have the solid dark band low in the frame
+for (const w of want.filter((x) => x.n && (C[x.n] || {}).cover && x.st !== 'remake')) {
+  const url = (R[w.n] && R[w.n].cover) || `/reels/${w.n}-cover.jpg`;
+  const c = await page.evaluate(async (u) => { const r = await fetch(u, { credentials: 'same-origin', cache: 'no-store' }); if (!r.ok) return { s: r.status };
+    const bm = await createImageBitmap(await r.blob()), cv = document.createElement('canvas'); cv.width = 270; cv.height = 480; const x = cv.getContext('2d'); x.drawImage(bm, 0, 0, 270, 480);
+    // the band (y 1360-1920 of 1920) rows 342-356 and 460-478 of 480 sit above and below the text, so they must be one dark colour
+    let sum = 0, sq = 0, n = 0; for (const [y0, hh] of [[342, 14], [460, 18]]) { const d = x.getImageData(0, y0, 270, hh).data; for (let i = 0; i < d.length; i += 4) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3; sum += v; sq += v * v; n++; } }   // above and below the text lines
+    const mean = sum / n, sd = Math.sqrt(Math.max(0, sq / n - mean * mean));
+    return { s: r.status, mean: Math.round(mean), sd: Math.round(sd), w: bm.width, h: bm.height, b64: cv.toDataURL('image/jpeg', 0.7).split(',')[1] }; }, url);
+  const designed = c.s === 200 && c.mean < 40 && c.sd < 6;
+  console.log(`COVER ${designed ? 'OK' : 'PLAIN'}: ${w.n} ${url} (${c.w || '?'}x${c.h || '?'}, band ${c.mean ?? '-'}±${c.sd ?? '-'}${c.s !== 200 ? `, HTTP ${c.s}` : ''})`);
+  if (c.b64) console.log(`COVER IMG ${w.n} ${c.b64}`);
+  if (!designed) fails.push(`${w.n}: the cover is not the designed one`); }
+
 // ---- Lab (read only) ----
 const labTab = page.locator('.tabs [data-s="lab"]');
 if (await labTab.count()) { await labTab.click(); await page.waitForTimeout(3000); await page.screenshot({ path: 'probe/s2-lab.png' });
