@@ -11,7 +11,7 @@ TRIED AND REJECTED: none yet.
 NEXT: bar review, cloud draft, finish render, unhide; posted-check ~20:30 IST Sun 27.
 STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
-SCRIPT: TIMED 23 Dec 52 words, 21.62 s, 2.41 w/s (voice pack b5f7e6c3ba2b, af_heart .86, gap .55; spoken 0.03-21.65 s)
+SCRIPT: TIMED 23 Dec 55 words, 22.76 s, 2.42 w/s (voice pack 248ebb9ac04d, af_heart .86, gap .55; spoken 0.03-22.80 s)
 
 ## LOCKED
 - experiment 7: no music bed at all; the voice plus a soft UI click on every change (a brighter click per flash, softer per fixed photo, ticks for the rule, taps on the chips) (design/trial-plan.json ladder; Ref 49 RS-49-7)
@@ -29,7 +29,7 @@ DO NOT SAY: that browsers paint images white by default (the pale flash is the e
 SCOUT: DONE 23 Dec
 
 ## SCRIPT
-SCRIPT: Why do your photos flash white as they load? / Each one starts blank, flashes, then pops in. / On a dark page, every flash hurts your eyes. / Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. / Now each photo fades in, calm and quiet. / Works on feeds, galleries and shops.
+SCRIPT: Why do your photos flash white as they load? / Each starts blank, flashes, then pops in. / On a dark page, every flash hurts your eyes. / Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. / Now each photo fades in, calm. / Works on feeds, galleries and shops.
 
 ## GATE (18 items)
 1. Topic: PASS: flash family (4,017): a feed every viewer scrolls; one fix; real CSS (MDN aspect-ratio, background-color)
@@ -55,12 +55,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-23 s opened at 540x9
 PREMIUM: animation 8/10 (staggered flashes, colour-first boxes, the swap and the prices), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour; duotone drawn photos)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: FAIL 0b49c443 PACE 7.4s 2 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "On a dark page, every flash hurts your eyes." 4.41 words/s at 7.4 s; "Now t
-UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T09:21Z)
-SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T09:21Z)
-HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T09:21Z)
-HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T09:21Z)
-PREFLIGHT-ALL: PASS 0b49c443 (showreel-98-photoflash, 45 s)
+LOCAL DRAFT: PASS ce4a2c3e voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T09:38Z, 279 s)
+UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
+SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
+HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
+HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
 - LAB all: not measured (lab failed: TypeError: unsupported format string passed to NoneType.__format__)

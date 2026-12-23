@@ -84,7 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm and quiet. Works on feeds, galleries and shops.";
+  var TEXT = "Why do your photos flash white as they load? Each starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm. Works on feeds, galleries and shops.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };

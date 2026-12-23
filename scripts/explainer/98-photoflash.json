@@ -1,13 +1,13 @@
 {
  "name": "showreel-98-photoflash",
  "seek": "scripts/explainer/98-photoflash.html",
- "dur": 23.5,
+ "dur": 24.9,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 3,
  "voice": {
-  "text": "Why do your photos flash white as they load? Each one starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm and quiet. Works on feeds, galleries and shops.",
+  "text": "Why do your photos flash white as they load? Each starts blank, flashes, then pops in. On a dark page, every flash hurts your eyes. Here's the fix: give each image its shape with aspect ratio, and a background in its own colour. Now each photo fades in, calm. Works on feeds, galleries and shops.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": 0.55
@@ -62,22 +62,22 @@
    "hot": "#ff5a4a"
   }
  },
- "max_len": 24.5,
+ "max_len": 25,
  "calm": {
   "dur": 23.5,
   "beats": [
    [
     0,
-    9.796930232558138,
+    9.571476744186045,
     "every photo flashes a pale blank before it shows"
    ],
    [
-    9.796930232558138,
-    14.832058139534878,
+    9.571476744186045,
+    14.606604651162785,
     "here's the fix: shape and colour first"
    ],
    [
-    14.832058139534878,
+    14.606604651162785,
     23.5,
     "the photos fade in on their own colour"
    ]
@@ -85,32 +85,32 @@
   "steps": [
    [
     0,
-    9.796930232558138
+    9.571476744186045
    ],
    [
-    9.796930232558138,
-    14.832058139534878
+    9.571476744186045,
+    14.606604651162785
    ],
    [
-    14.832058139534878,
+    14.606604651162785,
     23.5,
     "loop"
    ]
   ],
   "moves": [
    [
-    3.5572558139534887,
-    4.707255813953489,
+    3.3318023255813958,
+    4.481802325581396,
     "the feed reloads and the photos flash in turn"
    ],
    [
-    9.796930232558138,
-    10.296930232558138,
+    9.571476744186045,
+    10.071476744186045,
     "the card steps back for the code"
    ],
    [
-    14.832058139534878,
-    15.282058139534877,
+    14.606604651162785,
+    15.056604651162784,
     "the card comes back full size"
    ]
   ]
