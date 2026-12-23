@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your total ignore half the numbers?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Fix the Sheet Nº 02 (23 Dec 2026; experimental channel, its own look "sheet-paper": warm paper ground, a white sheet card, ink type,
+   one indigo accent for the fix, highlighter yellow for the cause, red only on the wrong total; Fraunces hook, Inter sheet, mono formula).
+   "Why does your total ignore half the numbers?" Two of four amounts were stored as text (they hug the left of the cell). =SUM(B2:B5) adds
+   only the real numbers: 120 + 30 = 150. Fix: =SUMPRODUCT(VALUE(B2:B5)) turns each entry into a number inside the formula: 275.
+   Checked in LibreOffice 23 Dec (SUM 150, SUMPRODUCT(VALUE) 275). The cells themselves stay text (they still hug the left after the fix):
+   VALUE converts inside the formula, which is what the picture shows. A neutral sheet drawn in code: no app logo, colours or screenshot.
+   Template changes from Nº 01 (owner chat 23 Dec): the sheet stays full width the whole reel, one label (the live readout) + captions,
+   its own light look. Every frame a pure function of t. */
+:root{--ground:#f1eee7;--card:#ffffff;--ink:#17171b;--dim:#77736a;--rule:#e7e3d9;--hd:#f5f3ee;--acc:#4a3aff;--hl:#ffe270;--red:#e5402a;
+  --s:'Fraunces',Georgia,serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;color:var(--ink);font-family:var(--u);-webkit-font-smoothing:antialiased}
+body{background:linear-gradient(180deg,#f4f1ea 0%,#efebe3 60%,#e9e5dc 100%)}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--ink)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:34px;top:196px;font-family:var(--s);font-weight:650;font-size:66px;line-height:1.0;letter-spacing:-.025em;font-variation-settings:'opsz' 144}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .bad{color:var(--red);font-style:italic}
+/* the sheet: formula bar, column letters, rows */
+#scr{left:36px;top:200px;width:446px;height:422px;border-radius:24px;background:var(--card);overflow:hidden;transform-origin:50% 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(40,32,14,.06),0 22px 50px -12px rgba(40,32,14,.20)}
+#fb{position:absolute;left:14px;top:14px;right:14px;height:50px;border-radius:12px;background:var(--hd);box-shadow:inset 0 0 0 1.5px var(--rule)}
+#fb .fx{position:absolute;left:14px;top:14px;font:italic 600 20px/1 var(--u);color:var(--dim)}
+#fb .ft{position:absolute;left:46px;top:15px;font:500 20px/1 var(--m);white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
+#fb .ft b{font-weight:700;color:var(--acc)}
+#fb .cur{display:inline-block;width:2px;height:22px;background:var(--acc);vertical-align:-4px;margin-left:1px}
+#grid{position:absolute;left:14px;top:76px;width:418px}
+.gr{position:absolute;left:0;height:50px;width:418px}
+.gc{position:absolute;top:0;height:50px;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);font:600 24px/50px var(--u);padding:0 16px;white-space:nowrap;color:var(--ink)}
+.gc.num{text-align:right;font-variant-numeric:tabular-nums}
+.gr.hd{background:var(--hd);border-radius:8px 8px 0 0;height:30px}
+.hd .gc{height:30px;font:700 18px/30px var(--m);letter-spacing:.1em;color:var(--dim);padding:0;text-align:center}
+.gc.rn{font:700 18px/50px var(--m);color:var(--dim);padding:0;text-align:center;background:var(--hd)}
+.gc.th{font:700 18px/50px var(--m);letter-spacing:.06em;color:var(--dim)}
+.gr.tot .gc{font-weight:800;border-bottom:0}
+.gc i{font-style:normal;display:inline-block;transform-origin:0 50%}
+.hl{position:absolute;height:34px;border-radius:5px;background:var(--hl);transform-origin:0 50%;mix-blend-mode:multiply}
+.tt{position:absolute;height:26px;padding:0 7px;border-radius:13px;font:700 18px/26px var(--m);letter-spacing:.02em!important;letter-spacing:.08em;background:rgba(229,64,42,.1);color:var(--red)}
+.st{position:absolute;height:3px;border-radius:2px;background:var(--red);transform-origin:0 50%}
+.gh{position:absolute;height:32px;padding:0 10px;border-radius:16px;font:700 20px/32px var(--u);white-space:nowrap;color:#fff;background:var(--acc);font-variant-numeric:tabular-nums}
+#beam{position:absolute;border-radius:6px;pointer-events:none}
+#rng{position:absolute;border-radius:4px;border:2.5px dashed var(--acc);background:rgba(74,58,255,.05);pointer-events:none}
+#tsel{position:absolute;border-radius:4px;border:2.5px solid var(--red);pointer-events:none}
+#tval{position:absolute;font:800 28px/50px var(--u);text-align:right;padding-right:16px;font-variant-numeric:tabular-nums;transform-origin:90% 50%}
+#cap{left:36px;right:36px;top:676px;font:700 34px/1.08 var(--u);letter-spacing:-.02em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:690px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+#follow{left:36px;top:728px;font-family:var(--s);font-weight:650;font-size:38px;line-height:1.05;letter-spacing:-.02em;font-variation-settings:'opsz' 144;color:var(--acc);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">Nº 02 · SUM</div>
+<div id="hud" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span data-w="0">Why</span> <span data-w="1">does</span> <span data-w="2">your</span></span><span class="ln"><span data-w="3">total</span> <span data-w="4">ignore</span></span><span class="ln"><span data-w="5" class="bad">half</span> <span data-w="6">the</span></span><span class="ln"><span data-w="7">numbers?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+  <div id="fb"><span class="fx">fx</span><span class="ft" id="ft"></span></div>
+  <div id="grid"></div>
+</div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="send" class="a">SEND THIS TO WHOEVER DOES THE BUDGET</div>
+<div id="follow" class="a">One sheet fix a day. Follow.</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your total ignore half the numbers? Look where they sit: hugging the left. The sheet stored them as text, and SUM skips text. Here's the fix: SUMPRODUCT of VALUE. Every number counts, and the total is right. Works in Excel and Google Sheets.";
+  var WORDS = [], DUR = 21, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // ---- the sheet: Item | Amount, four rows, a total ----
+  var COLS = [['', 40], ['A', 180], ['B', 198]], X = [], RH = 50, HD = 30;
+  (function(){ var x = 0; COLS.forEach(function(c){ X.push(x); x += c[1]; }); })();
+  var ITEMS = ['Coffee', 'Lunch', 'Taxi', 'Snacks'];
+  var BASE = [{ v: 40, text: true }, { v: 120 }, { v: 85, text: true }, { v: 30 }];
+  var rowY = function(r){ return HD + r * RH; };   // r 0 = the header row (ITEM / AMOUNT), 1..4 the items, 5 the total
+  (function(){ var g = $('grid'), h = '<div class="gr hd" style="top:0">';
+    COLS.forEach(function(c, i){ h += '<div class="gc" style="left:' + X[i] + 'px;width:' + c[1] + 'px">' + c[0] + '</div>'; }); h += '</div>';
+    var rows = [['ITEM', 'AMOUNT']].concat(ITEMS.map(function(n){ return [n, '']; })).concat([['Total', '']]);
+    rows.forEach(function(r, ri){ h += '<div class="gr' + (ri === 5 ? ' tot' : '') + '" style="top:' + rowY(ri) + 'px"><div class="gc rn" style="left:0;width:' + COLS[0][1] + 'px">' + (ri + 1) + '</div>';
+      h += '<div class="gc' + (ri === 0 ? ' th' : '') + '" style="left:' + X[1] + 'px;width:' + COLS[1][1] + 'px">' + r[0] + '</div>';
+      h += '<div class="gc' + (ri === 0 ? ' th' : '') + '" id="' + (ri >= 1 && ri <= 4 ? 'b' + ri : '') + '" style="left:' + X[2] + 'px;width:' + COLS[2][1] + 'px">' + r[1] + '</div></div>'; });
+    h += '<div id="beam"></div>';
+    for (var i = 1; i <= 4; i++) h += '<div class="hl" id="hl' + i + '"></div><div class="st" id="st' + i + '"></div><div class="tt" id="tt' + i + '">TEXT</div>';
+    h += '<div id="rng"></div><div id="tsel"></div><div id="tval"></div>';
+    for (var j = 1; j <= 4; j++) h += '<div class="gh" id="gh' + j + '"></div>';
+    g.innerHTML = h;
+  })();
+  var A = {}, PH = [], PASSES = [], EDITS = [];
+  var STEP = .3, P0 = .12;   // one pass visits B2..B5, one row every STEP s, the sum lands in B6 at s + P0 + 4 * STEP
+  function anchors(){
+    align();
+    A = { look: at('look'), left: at('left'), sheet: at('sheet'), text: at('text', 1), skips: at('skips'), fix: at('fix'), value: at('value'), every: at('every'),
+      counts: at('counts'), right: at('right'), works: at('works'), excel: at('excel'), google: at('google') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.look - .35, A.hookIn + .35);
+    A.now = A.every - .35; A.codeEnd = Math.min(A.value + .45, A.now - .3);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(19, lastW.e + 2.1); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    // the passes: before the fix SUM visits every row and skips the text ones (150); after, every row counts (275), then two live edits
+    PASSES = [];
+    for (var s = -.3; s + P0 + 4 * STEP + .2 < A.fix - .25; s += 1.9) PASSES.push({ s: s, fixed: false, vals: BASE });
+    var v1 = BASE.map(function(o, i){ return i === 2 ? { v: 95, text: true } : o; }), v2 = v1.map(function(o, i){ return i === 3 ? { v: 35 } : o; });
+    EDITS = [{ t: A.works - .35, row: 3, from: '85', to: '95' }, { t: A.google - .3, row: 4, from: '30', to: '35' }];
+    PASSES.push({ s: A.now, fixed: true, vals: BASE }, { s: A.works + .1, fixed: true, vals: v1 }, { s: A.google + .15, fixed: true, vals: v2 });
+    for (var s2 = A.google + 2.05; s2 + P0 + 4 * STEP + .3 < DUR - 2.3; s2 += 1.9) PASSES.push({ s: s2, fixed: true, vals: v2, quiet: true });
+    window.HOLDS = [[DUR - 2.2, 60]];   // the keep frame: send + follow lines over the right total
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'SUM visits every amount and skips the two stored as text: 150'], [A.fix - .2, A.now, "here's the fix: SUMPRODUCT of VALUE"], [A.now, DUR, 'every amount counts: 275, and edits keep counting']],
+      steps: [[0, A.fix - .2], [A.fix - .2, A.now], [A.now, DUR, 'loop']],
+      moves: [[A.look - .1, A.look + .5, 'the text amounts get marked'], [A.fix - .2, A.fix + .3, 'the formula retypes'], [A.now, A.now + 1.4, 'every amount flies into the total'], [A.works - .35, A.works + .1, 'an amount is edited and still counts']] };
+    buildCues();
+  }
+  var fixed = function(t){ return t >= A.now - .1; };
+  function passAt(t){ var p = null; PASSES.forEach(function(e){ if (t >= e.s) p = e; }); return p; }
+  function valsAt(t){ var v = BASE.slice(); EDITS.forEach(function(e){ if (t >= e.t + .2) v[e.row - 1] = { v: +e.to, text: BASE[e.row - 1].text }; }); return v; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var F0 = '=SUM(B2:B5)', F1 = '=<b>SUMPRODUCT(VALUE(</b>B2:B5<b>))</b>', F1T = F1.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the title ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp){
+      var wi = +sp.dataset.w, s = WORDS[wi] ? WORDS[wi].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the card: under the title at first, then full width for the whole reel; a slow lean-in while the formula types ----
+    var rise = io(P(t, A.leave + .2, A.leave + .65)), lean = io(P(t, A.fix - .3, A.fix + .3)) * (1 - io(P(t, A.now - .2, A.now + .3)));
+    var drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 290 + drift, mix(.7, 1, rise) * (1 + .035 * lean));
+    // ---- formula bar ----
+    var nT = 1 + Math.floor((F1T.length - 1) * P(t, A.fix + .15, A.codeEnd)), typing = t >= A.fix + .15 && t < A.codeEnd + .35;
+    $('ft').innerHTML = (t < A.fix + .15 ? F0 : typed(F1, nT)) + (typing && Math.floor(t * 3) % 2 === 0 ? '<span class="cur"></span>' : '');
+    // the amounts (edits retype a cell; text stays left, numbers sit right)
+    var V = valsAt(t);
+    for (var r = 1; r <= 4; r++) { var c = $('b' + r), o = V[r - 1], ed = EDITS.filter(function(e){ return e.row === r && t >= e.t && t < e.t + .5; })[0];
+      var txt = String(o.v); if (ed) txt = t < ed.t + .2 ? ed.to.slice(0, 1) : ed.to;
+      c.innerHTML = '<i>' + txt + '</i>'; c.className = 'gc' + (o.text ? '' : ' num');
+      c.style.boxShadow = ed ? 'inset 0 0 0 2.5px var(--acc)' : 'none'; }
+    // ---- the pass: SUM visits each row. Before the fix the text amounts are struck and skipped (150 stays wrong); the fix's first pass
+    //      flies the two text amounts into the total (150 -> 190 -> 275); each live edit flies its difference in ----
+    var p = passAt(t), beam = $('beam'), tv = $('tval'), tot = 150, nC = 2;
+    for (var g = 1; g <= 4; g++) { $('gh' + g).style.opacity = 0; $('st' + g).style.opacity = 0; $('b' + g).firstChild.style.transform = 'none'; }
+    function fly(row, label, tq, ink){ var gh = $('gh' + row), fe = io(P(t, tq + .05, tq + .4));
+      gh.textContent = label; gh.style.background = ink ? 'var(--ink)' : 'var(--acc)';
+      gh.style.left = mix(X[2] + 70, X[2] + 18, fe) + 'px'; gh.style.top = mix(rowY(row) + 9, rowY(5) + 9, fe) + 'px';
+      gh.style.opacity = Math.min(P(t, tq + .05, tq + .12), 1 - P(t, tq + .36, tq + .46)); gh.style.transform = 'scale(' + mix(1.08, .9, fe) + ')'; }
+    if (fixed(t)) { tot = 275; nC = 4;
+      var f0 = PASSES.filter(function(e){ return e.fixed; })[0];
+      [0, 2].forEach(function(q){ var tq = f0.s + P0 + q * STEP; if (t < tq + .4) { tot -= BASE[q].v; nC--; } if (t >= tq + .05 && t < tq + .46) fly(q + 1, '+' + BASE[q].v, tq); });
+      EDITS.forEach(function(e){ var d = +e.to - +e.from, tq = e.t + .25; if (t >= tq + .4) tot += d; if (t >= tq + .05 && t < tq + .46) fly(e.row, '+' + d, tq); }); }
+    if (p) {
+      var pv = p.vals, k = (t - p.s - P0) / STEP, land = p.s + P0 + 4 * STEP, ri = Math.max(0, Math.min(3, Math.floor(k)));
+      beam.style.left = (X[2] + 2) + 'px'; beam.style.width = (COLS[2][1] - 4) + 'px';
+      beam.style.top = (rowY(1) + mix(ri, Math.min(3, ri + 1), io(cl((k - ri - .7) / .3))) * RH + 2) + 'px'; beam.style.height = (RH - 4) + 'px';
+      var skipping = !p.fixed && pv[ri].text;
+      beam.style.background = skipping ? 'rgba(229,64,42,.08)' : 'rgba(74,58,255,.07)';
+      beam.style.boxShadow = skipping ? 'inset 0 0 0 2px rgba(229,64,42,.55)' : 'inset 0 0 0 2px rgba(74,58,255,.5)';
+      beam.style.opacity = (k >= 0 && k < 4 ? 1 : 0) * (p.quiet ? .6 : 1);
+      if (!p.fixed) { tot = 0; nC = 0; for (var q2 = 0; q2 < 4; q2++) { var tq2 = p.s + P0 + q2 * STEP; if (pv[q2].text) continue;
+        if (t >= tq2 + .4) { tot += pv[q2].v; nC++; } if (t >= tq2 + .05 && t < tq2 + .46) fly(q2 + 1, '+' + pv[q2].v, tq2, true); }
+        if (t < p.s + P0 + STEP + .4) { tot = 150; nC = 2; } }   // the total keeps its old 150 until the first counted amount lands
+      if (!p.fixed) for (var q = 0; q < 4; q++) { var tq = p.s + P0 + q * STEP; if (!pv[q].text || t < tq) continue;
+        var st = $('st' + (q + 1));
+        st.style.left = (X[2] + 10) + 'px'; st.style.top = (rowY(q + 1) + RH / 2 - 1) + 'px'; st.style.width = '52px';
+        st.style.transform = 'scaleX(' + out(P(t, tq, tq + .18)) + ')'; st.style.opacity = 1 - P(t, tq + .6, tq + .9);
+        if (t < tq + .35) $('b' + (q + 1)).firstChild.style.transform = 'translateX(' + (3 * Math.sin((t - tq) * 60) * (1 - P(t, tq, tq + .35))).toFixed(1) + 'px)'; }
+      var pulse = Math.sin(Math.PI * P(t, land + .1, land + .45));
+      tv.style.transform = 'scale(' + (1 + (p.quiet ? .04 : .1) * pulse) + ')';
+    } else { beam.style.opacity = 0; tv.style.transform = 'none'; }
+    var gotIt = fixed(t) && tot >= 275, lastFly = 0;
+    tv.textContent = tot; tv.style.color = fixed(t) ? (gotIt ? 'var(--acc)' : 'var(--ink)') : 'var(--red)';
+    if (fixed(t)) { [A.now + P0 + 2 * STEP + .4].concat(EDITS.map(function(e){ return e.t + .25 + .4; })).forEach(function(x){ if (t >= x && t < x + .35) lastFly = Math.sin(Math.PI * P(t, x, x + .35)); }); tv.style.transform = 'scale(' + (1 + .1 * lastFly) + ')'; }
+    tv.style.left = (X[2] + 96) + 'px'; tv.style.top = rowY(5) + 'px'; tv.style.width = (COLS[2][1] - 96) + 'px';
+    var ts = $('tsel'); ts.style.left = (X[2] + 1) + 'px'; ts.style.top = (rowY(5) + 1) + 'px'; ts.style.width = (COLS[2][1] - 1) + 'px'; ts.style.height = (RH - 3) + 'px';
+    ts.style.borderColor = fixed(t) ? 'var(--acc)' : 'var(--red)';
+    // ---- the cause: highlighter on the text amounts, then TEXT tags ----
+    var hlOn = out(P(t, A.look - .05, A.look + .4)), hlOff = 1 - .65 * P(t, A.fix - .2, A.fix + .2), ttOn = out(P(t, A.text - .1, A.text + .2));
+    for (var h = 1; h <= 4; h++) { var isT = BASE[h - 1].text, hl = $('hl' + h), tt = $('tt' + h);
+      hl.style.left = (X[2] + 8) + 'px'; hl.style.top = (rowY(h) + 8) + 'px'; hl.style.width = '60px';
+      hl.style.opacity = isT ? hlOff * (hlOn > 0 ? 1 : 0) * .85 : 0; hl.style.transform = 'scaleX(' + hlOn + ')';
+      tt.style.left = (X[2] + COLS[2][1] - 72) + 'px'; tt.style.top = (rowY(h) + 12) + 'px';
+      tt.style.opacity = isT ? ttOn * (fixed(t) ? .55 : 1) * (1 - win(t, A.now, A.now + 1.5, .1) * .0) : 0;
+      tt.style.transform = 'translateY(' + (1 - ttOn) * 6 + 'px)';
+      if (isT) { var pop = Math.sin(Math.PI * P(t, A.look - .05, A.look + .5)) + Math.sin(Math.PI * P(t, A.left - .1, A.left + .45)); if (pop > 0) $('b' + h).firstChild.style.transform = 'scale(' + (1 + .22 * pop).toFixed(3) + ')'; }
+      tt.style.color = fixed(t) ? 'var(--acc)' : 'var(--red)'; tt.style.background = fixed(t) ? 'rgba(74,58,255,.08)' : 'rgba(229,64,42,.1)'; }
+    // keep the TEXT tags clear of the flying sums
+    // ---- the range the formula names (B2:B5), dashed, while it types and its first pass ----
+    var rk = P(t, A.fix + .15 + (A.codeEnd - A.fix - .15) * 14 / F1T.length, A.fix + .3 + (A.codeEnd - A.fix - .15) * 14 / F1T.length), rg = $('rng');
+    rg.style.left = (X[2] + 1) + 'px'; rg.style.top = (rowY(1) + 1) + 'px'; rg.style.width = (COLS[2][1] - 2) + 'px'; rg.style.height = (4 * RH - 2) + 'px';
+    rg.style.opacity = rk * (1 - P(t, A.now + 1.3, A.now + 1.7));
+    // ---- readout ----
+    var H;
+    if (t < A.leave + .2) H = 'TOTAL · <b class="r">150</b>';
+    else if (t < A.fix - .2) H = 'COUNTED <b class="r">2 OF 4</b>';
+    else if (t < A.now) H = 'FORMULA · <b>B6</b>';
+    else H = 'COUNTED <b class="' + (nC === 4 ? 'y' : 'r') + '">' + nC + ' OF 4</b>';
+    $('hud').innerHTML = H;
+    $('hud').style.opacity = 1;
+    // ---- captions, send and follow lines ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(sumproduct|value\.?|counts,?|right\.?)$/i.test(w.d) ? 'var(--acc)' : /^(left\.?|text,?|skips)$/i.test(w.d) && !fixed(w.s) ? 'var(--red)' : 'var(--ink)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+    var tEnd = WORDS[WORDS.length - 1].e, sk2 = out(P(t, tEnd + .15, tEnd + .5)), fk = out(P(t, tEnd + .45, tEnd + .8));
+    $('cap').style.opacity = Math.min(P(t, A.leave + .55, A.leave + .7), 1 - P(t, tEnd, tEnd + .2));   // captions wait until the card has risen
+    $('send').style.opacity = sk2; $('send').style.transform = 'translateY(' + (1 - sk2) * 8 + 'px)';
+    $('follow').style.opacity = fk; $('follow').style.transform = 'translateY(' + (1 - fk) * 8 + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a soft tick per row visited, a dull knock on each skipped amount, a tap when the total lands, keys while the formula types
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }];
+    PASSES.forEach(function(p){ if (p.quiet) return;
+      for (var q = 0; q < 4; q++) { var tq = p.s + P0 + q * STEP; if (tq < 0) continue;
+        if (!p.fixed && p.vals[q].text) Q.push({ t: +tq.toFixed(3), k: 'thud', g: .22, p: -1 }); else Q.push({ t: +tq.toFixed(3), k: 'tick', g: .1, p: q * 2 }); }
+      var tl = p.s + P0 + 4 * STEP + .1; if (tl > 0) Q.push({ t: +tl.toFixed(3), k: p.fixed ? 'tap' : 'thud', g: p.fixed ? .5 : .3, p: p.fixed ? 7 : -2 }); });
+    Q.push({ t: A.look, k: 'tap', g: .4, p: 5 }, { t: A.fix - .2, k: 'swish', d: .5, g: .45, p: .2 });
+    for (var k = 0, a = A.fix + .15; a + k * .09 < A.codeEnd; k++) Q.push({ t: a + k * .09, k: 'tick', g: .09, p: (k * 5) % 7 });
+    EDITS.forEach(function(e){ Q.push({ t: e.t, k: 'tick', g: .14, p: 4 }, { t: e.t + .2, k: 'tick', g: .14, p: 6 }, { t: e.t + .65, k: 'tap', g: .45, p: 7 }); });
+    [0, 2].forEach(function(q){ Q.push({ t: A.now + P0 + q * STEP + .4, k: 'tap', g: .5, p: 5 + q }); });
+    Q.sort(function(x, y){ return x.t - y.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("650 66px 'Fraunces'").then(function(){ return document.fonts.load("500 21px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 23px 'Inter'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

@@ -36,10 +36,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #isl{position:absolute;left:84px;top:10px;width:52px;height:15px;border-radius:8px;background:#000;z-index:8}
 #pct{position:absolute;left:16px;top:52px;width:190px;color:#101113;font:600 46px/50px 'Inter',system-ui,sans-serif;letter-spacing:-.03em}
 #pct span{display:block}
-#bolt{position:relative;margin-top:8px;width:184px;height:12px;border-radius:6px;background:rgba(16,17,19,.13);overflow:hidden}
+#bolt{display:none;position:relative;margin-top:8px;width:184px;height:12px;border-radius:6px;background:rgba(16,17,19,.13);overflow:hidden}
 #bolt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#2b55ff}
 #rate{position:relative;margin-top:12px;color:#3a3c42;white-space:nowrap;font:600 19px/22px 'Inter',system-ui,sans-serif;letter-spacing:0}
-#chart{position:absolute;left:8px;top:176px;width:200px;height:150px;overflow:visible}
+#gl{position:absolute;left:0;top:0;width:226px;height:390px;overflow:visible}
+#gl text{font-family:'Inter',system-ui,sans-serif}
+#wave{position:absolute;left:0;top:0;width:226px;height:390px;opacity:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 55%,rgba(43,85,255,.55),rgba(43,85,255,0) 70%)}
+#llp{position:absolute;left:58px;top:314px;width:110px;height:32px;border-radius:16px;background:#9be15a;color:#101113;text-align:center;font:700 19px/32px 'Inter',system-ui,sans-serif;white-space:nowrap;opacity:0}
+#clk{left:372px;top:236px;width:110px;height:110px;overflow:visible;transform-origin:55px 55px}
+#keys{left:300px;top:366px;width:60px;height:82px;overflow:visible;transform-origin:30px 4px}
+#morn{left:376px;top:358px;width:102px;height:34px;opacity:0;padding:0}
+#morn .t{position:absolute;left:34px;top:0;font:600 19px/34px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#morn svg{position:absolute;left:10px;top:8px;width:18px;height:18px}
+#vh{position:absolute;left:144px;top:8px;font:700 21px/26px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #chart text{font-family:'Inter',system-ui,sans-serif}
 #chart .ax{stroke:rgba(16,17,19,.25);stroke-width:1.5;fill:none}
 #chart .gd{stroke:rgba(16,17,19,.3);stroke-width:1.5;stroke-dasharray:4 5;fill:none}
@@ -79,13 +88,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #ver{left:34px;top:636px;width:472px;height:152px;z-index:10;opacity:0;padding:0}
 #ver .r{position:absolute;left:144px;width:310px;height:52px}
 #ver .r b{position:absolute;left:44px;top:4px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
-#ver .r small{position:absolute;left:44px;top:28px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
+#ver .r small{position:absolute;left:44px;top:27px;font:500 19px/22px 'Inter',system-ui,sans-serif;color:#c9c7bf;white-space:nowrap}
 #ver .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px}
 #ver .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
 #src{opacity:0;height:28px;padding:0;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* the closing line (voiced + on screen), over the title band; the series tag, stamp and end card come from scripts/kit/payorskip.js (POS) */
-#psend{left:34px;top:152px;width:472px;height:58px;z-index:12;opacity:0;padding:0}
-#psend .t{position:absolute;left:22px;top:13px;width:430px;white-space:nowrap;font:700 26px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+#psend{left:34px;top:146px;width:472px;height:84px;z-index:12;opacity:0;padding:0}
+#psend .t{position:absolute;left:22px;top:10px;width:430px;white-space:normal;font:700 26px/32px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 #cap2{left:34px;top:740px;width:460px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
 #grain{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:.03}
@@ -103,13 +112,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M334 570 C300 570 300 636 250 636 C200 636 168 636 168 630"/><g id="dots"></g><rect id="plg1" width="22" height="14" rx="5"/><rect id="plg2" width="16" height="12" rx="3"/></svg>
  <div id="brick" class="a" data-pu="off"><div id="pins"><i style="left:6px"></i><i style="left:38px"></i></div><div id="watt">20 W</div><div id="bport"></div></div>
  <div id="warm" class="a" data-pu="off"></div>
+ <svg id="clk" class="a" viewBox="0 0 110 110" data-pu="off"><circle cx="55" cy="55" r="53" fill="#1f2024" stroke="#6d7078" stroke-width="3"/><circle cx="55" cy="55" r="46" fill="#c9c6bc"/><g id="cticks"></g><line id="chh" x1="55" y1="55" x2="55" y2="31" stroke="#101113" stroke-width="5.5" stroke-linecap="round"/><line id="cmh" x1="55" y1="55" x2="55" y2="17" stroke="#101113" stroke-width="3.5" stroke-linecap="round"/><circle cx="55" cy="55" r="4.5" fill="#2b55ff"/></svg>
+ <svg id="keys" class="a" viewBox="0 0 56 76" data-pu="off"><circle cx="28" cy="4" r="3.5" fill="#6d7078"/><circle cx="28" cy="18" r="10" fill="none" stroke="#c9ccd3" stroke-width="3"/><g transform="rotate(14 26 28)"><rect x="5" y="26" width="13" height="19" rx="4" fill="#9be15a"/></g><g transform="rotate(-6 24 30)"><rect x="16" y="27" width="17" height="17" rx="5" fill="#c9ccd3"/><rect x="21.5" y="42" width="6" height="30" rx="2" fill="#b4b8c0"/><rect x="27" y="56" width="5" height="4" fill="#b4b8c0"/><rect x="27" y="64" width="4" height="4" fill="#b4b8c0"/></g><g transform="rotate(14 38 32)"><circle cx="39" cy="35" r="8" fill="#8d919a"/><rect x="36.5" y="41" width="5" height="24" rx="2" fill="#7b7f88"/></g></svg>
+ <div id="morn" class="a pu-card" style="background:#1f2024"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="4.2" fill="#9be15a"/><g stroke="#9be15a" stroke-width="1.8" stroke-linecap="round"><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.3 3.3l1.4 1.4M13.3 13.3l1.4 1.4M3.3 14.7l1.4-1.4M13.3 4.7l1.4-1.4"/></g></svg><div class="t">Morning</div></div>
  <div id="ph" class="a pu-device" data-hero="1" data-subject data-form="surface">
   <div id="scr" data-ui="screen">
    <div id="sui" style="position:absolute;left:0;top:0;width:100%;height:100%">
    <div id="pct"><span id="pv">80%</span><div id="bolt"><i id="bf"></i></div><div id="rate" class="pu-label">Charging</div></div>
-   <svg id="chart" data-pu="off" viewBox="0 0 200 150"><path class="ax" d="M8 142 H196"/><path id="g50" class="gd" d="M8 75 H196"/><path id="g80" class="gd" d="M8 35 H196"/><path id="l20" d=""/><path id="l40" d=""/><circle id="d20" r="5" fill="#5c606a"/><circle id="d40" r="5.5" fill="#2b55ff"/><text id="tka" y="166" font-size="19" font-weight="600" fill="#1838d6">20 min</text><text id="tkb" y="166" font-size="19" font-weight="600" fill="#3a3c42">30 min</text></svg>
    </div>
-   <svg id="bat" data-pu="off" viewBox="0 0 226 390" style="position:absolute;left:0;top:0;width:226px;height:390px;opacity:0;visibility:hidden"><rect id="cell" x="10" y="56" width="206" height="318" rx="20" fill="#c3c8d2" stroke="rgba(16,17,19,.28)" stroke-width="2"/><text x="24" y="90" font-size="19" font-weight="600" fill="#101113" font-family="Inter,system-ui,sans-serif">Inside the battery</text><path d="M96 106 V350" stroke="rgba(16,17,19,.35)" stroke-width="2" stroke-dasharray="5 6"/><g id="slots"></g><g id="ions"></g></svg>
+   <svg id="gl" data-pu="off" viewBox="0 0 226 390"><defs id="gdefs"></defs></svg>
+   <div id="llp">lasts longer</div>
+   <div id="wave"></div>
    </div>
  </div>
  <div id="card" class="a pu-card" style="background:#1f2024">
@@ -120,19 +133,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 </div>
 <div id="hook" class="a" data-hook><span class="l1">Why does the last 20 %</span><span class="l2">take forever?</span></div>
 <div id="ver" class="a pu-card" style="background:#1f2024">
-  <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Pay if</b><small>you top up in a hurry</small></div>
- <div class="r" id="v2" style="top:62px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip it if</b><small>you charge overnight</small></div>
+  <div id="vh">Faster charger?</div>
+  <div class="r" id="v1" style="top:38px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if</b><small>you top up in a hurry</small></div>
+ <div class="r" id="v2" style="top:90px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip if</b><small>you charge overnight</small></div>
  <div id="src" class="a" data-hook>Source: Apple</div>
 </div>
-<div id="psend" class="a pu-card" style="background:#1f2024"><div class="t" id="pst">Send this to someone buying one.</div></div>
+<div id="psend" class="a pu-card" style="background:#1f2024"><div class="t" id="pst">Send this to someone<br>buying a fast charger.</div></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
 <script>
-// ==== PAY OR SKIP pieces (scripts/kit/payorskip.js, copied in) ====
-// PAY OR SKIP series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"; NOT agreed by the client yet: name and number are
-// one setting each, so a rename is one line in the scene). One file so every episode draws the SAME tag, stamp and end card.
-//   POS.install({ name: 'PAY OR SKIP', n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel
+// ==== Tech series pieces (scripts/kit/payorskip.js, copied in) ====
+// Tech verdict-series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"). One file so every episode draws the SAME tag,
+// stamp and end card. NO SERIES NAME (client 23 Dec 11:52 IST: "Pay or Skip" dropped, the channel stays Tech in 20 Sec with its own logo):
+// the tag reads "Nº 3", stamps say BUY / SKIP / DEPENDS. Name and words live ONLY in SERIES below; scenes must NOT pass `name` to POS.install.
+//   POS.install({ n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel (reads "Nº 2")
 //   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
 //        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
 //   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
@@ -143,13 +158,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 // Colours: Tech house look tech-graphite-cobalt only (design/house-looks.json).
 (function () {
   var C = { cobalt: '#2b55ff', graphite: '#24262b', ground: '#101113', rim: '#c8d7ff', ink: '#efece2', soft: '#9a9ca3' };
-  var CFG = { name: 'PAY OR SKIP', n: 1, next: 'tomorrow' }, REG = [], END = null, TAG = null, ROOT = null;
+  // ==== SERIES: the one place the series name and verdict words live. name '' = no name drawn anywhere (tag reads "Nº 3", end card "NEXT"). ====
+  var SERIES = { name: '', words: { pay: 'BUY', skip: 'SKIP', depends: 'DEPENDS' }, comment: 'Buy or skip? Comment one word.' };
+  var CFG = { name: SERIES.name, n: 1, next: 'tomorrow' }, REG = [], END = null, TAG = null, ROOT = null;
   var FONT = "'Inter', system-ui, -apple-system, sans-serif";
   function css(el, o) { for (var k in o) el.style[k] = o[k]; return el; }
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function out3(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
   function div(parent, id, cls) { var d = document.createElement('div'); if (id) d.id = id; if (cls) d.className = cls; parent.appendChild(d); return d; }
-  var WORD = { pay: 'PAY', skip: 'SKIP', depends: 'DEPENDS' };
+  var WORD = SERIES.words;
   function fill(state) {
     if (state === 'pay') return { bg: C.cobalt, ring: 'rgba(255,255,255,.34)', word: '#ffffff', edge: 'none' };
     if (state === 'skip') return { bg: C.graphite, ring: 'rgba(200,215,255,.22)', word: C.ink, edge: '0 0 0 2px ' + C.rim };
@@ -160,13 +177,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) { END.el.remove(); END = null; }
   }
   function install(o) {
-    o = o || {}; for (var k in o) CFG[k] = o[k];
+    o = o || {}; for (var k in o) if (k !== 'name') CFG[k] = o[k];   // the name comes from SERIES only (a scene's own name is ignored)
+    if (o.name != null && o.name !== SERIES.name) console.warn('POS.install: scene passed name "' + o.name + '"; ignored, the series name lives in SERIES');
     if (TAG) TAG.remove();
     ROOT = CFG.root || document.body;
     TAG = div(ROOT, 'pos-tag', 'a'); TAG.setAttribute('data-hook', '');
     css(TAG, { position: 'absolute', left: (CFG.left == null ? 34 : CFG.left) + 'px', top: (CFG.top == null ? 128 : CFG.top) + 'px', zIndex: 12,
       font: '700 18px/20px ' + FONT, letterSpacing: '.14em', color: C.rim, whiteSpace: 'nowrap' });
-    TAG.textContent = CFG.name + ' · Nº ' + CFG.n;   // one text run: a separate dot span measured 34 px at 1080 in TEXT SIZE (Nº 1 draft, 23 Dec)
+    TAG.textContent = (CFG.name ? CFG.name + ' · ' : '') + 'Nº ' + CFG.n;   // one text run: a separate dot span measured 34 px at 1080 in TEXT SIZE (Nº 1 draft, 23 Dec)
     return TAG;
   }
   function stamp(state, o) {
@@ -200,7 +218,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
     css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
-    var b = div(e, null, null); b.textContent = CFG.name;
+    var b = div(e, null, null); b.textContent = CFG.name || 'NEXT';
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
     var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
     sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
@@ -226,7 +244,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
     return out;
   }
-  window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, cfg: function () { return CFG; } };
+  window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
 })();
 
 </script>
@@ -3676,9 +3694,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay for one if you top up in a hurry. Send this to someone buying one.";
-  var DUR = 34.5, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 29.9], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 9, 6];
-  var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
+  var TEXT = "Your phone races to eighty percent. But the last twenty takes forever. That's on purpose. Think of filling a glass, fast at first, then slowly near the top. Your phone does the same, so the battery lasts longer. A faster charger mostly speeds up the first part. Worth it if you top up in a hurry, not if you charge overnight. Send this to someone buying a fast charger.";
+  var DUR = 28.6, AT = [0.2,  3.0,  5.5,  7.1,  11.6,  15.3,  19.0,  23.5], LINES = [6,  6,  3,  13,  10,  9,  14,  8];
+  var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, NS = 'http://www.w3.org/2000/svg', GL = [];
+  function el(n, at, par){ var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
       var d = 26 + s3 * 70; e.style.cssText = 'left:' + (s * 1140).toFixed(0) + 'px;top:' + (s2 * 1400).toFixed(0) + 'px;width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px;background:radial-gradient(circle,' + cols[i % 5] + ' 0,transparent 70%);opacity:' + (.05 + s3 * .07).toFixed(3);
@@ -3686,163 +3705,241 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var gc = $('grain').getContext('2d'), im = gc.createImageData(270, 480); for (i = 0; i < im.data.length; i += 4) { var q = i >> 2, v = (((q * 2654435761) ^ (q >>> 7) * 40503) >>> 0) % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
     gc.putImageData(im, 0, 0); $('grain').style.width = '540px'; $('grain').style.height = '960px'; $('pool').style.width = '540px'; $('pool').style.height = '960px';
     for (i = 0; i < 6; i++) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 4.5); $('dots').appendChild(c); DOTS.push(c); }
-    // the battery cutaway: 30 slots (6 rows x 5) on the right, 30 ions waiting on the left; ion i goes to slot (i * 7) % 30 so the rows fill scattered
-    for (i = 0; i < 30; i++) { var r = Math.floor(i / 5), k = i % 5, sl = document.createElementNS(NS, 'rect');
-      sl.setAttribute('x', 110 + k * 20); sl.setAttribute('y', 108 + r * 42); sl.setAttribute('width', 16); sl.setAttribute('height', 16); sl.setAttribute('rx', 5);
-      $('slots').appendChild(sl); SLOT.push({ el: sl, x: 118 + k * 20, y: 116 + r * 42 }); }
-    for (i = 0; i < 30; i++) { var c2 = document.createElementNS(NS, 'circle'); c2.setAttribute('r', 5); $('ions').appendChild(c2);
-      var hr = Math.floor(i / 5), hk = i % 5; ION.push({ el: c2, hx: 28 + hk * 12 + (hr % 2) * 5, hy: 116 + hr * 42, s: (i * 7) % 30 }); }
+    for (i = 0; i < 12; i++) { var an = i * Math.PI / 6, r0 = i % 3 ? 40 : 36; el('line', { x1: (55 + r0 * Math.sin(an)).toFixed(1), y1: (55 - r0 * Math.cos(an)).toFixed(1), x2: (55 + 44 * Math.sin(an)).toFixed(1), y2: (55 - 44 * Math.cos(an)).toFixed(1), stroke: '#6d7078', 'stroke-width': i % 3 ? 2 : 3.2, 'stroke-linecap': 'round' }, $('cticks')); }
+    // the screen's container (battery <-> glass), drawn twice for the 20 W / 40 W split: water (clipped to the outline), stream, drops, ring, 80 % line, notches, label
+    for (i = 0; i < 2; i++) { var g = el('g', {}, $('gl')), cp = el('clipPath', { id: 'gcp' + i }, $('gdefs')), o = { g: g };
+      o.cpp = el('path', {}, cp);
+      o.body = el('path', { fill: 'rgba(255,255,255,.22)' }, g);
+      o.tap = el('path', { fill: '#3a3d45' }, g);
+      o.stream = el('rect', { rx: 7 }, g);
+      o.wat = el('path', { 'clip-path': 'url(#gcp' + i + ')' }, g);
+      o.surf = el('path', { fill: 'none', stroke: '#c8d7ff', 'stroke-width': 2.5, 'clip-path': 'url(#gcp' + i + ')' }, g);
+      o.shine = el('rect', { width: 7, rx: 3.5, fill: 'rgba(255,255,255,.55)', 'clip-path': 'url(#gcp' + i + ')' }, g);
+      o.out = el('path', { fill: 'none', stroke: '#24262b', 'stroke-linejoin': 'round' }, g);
+      o.line = el('line', { stroke: '#101113', 'stroke-width': 2, 'stroke-dasharray': '5 5' }, g);
+      o.l80 = el('text', { 'font-size': 19, 'font-weight': 700, fill: '#101113' }, g); o.l80.textContent = '80 %';
+      o.notch = []; for (var n = 0; n < 6; n++) o.notch.push(el('rect', { width: 10, height: 3, rx: 1.5 }, g));
+      o.ring = el('ellipse', { fill: 'none', 'stroke-width': 2 }, g);
+      o.drop = el('ellipse', {}, g);
+      o.tag = el('g', {}, g); o.tagr = el('rect', { width: 62, height: 26, rx: 13, fill: SET.hero[0] }, o.tag); o.tagt = el('text', { x: 31, y: 19, 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#ffffff' }, o.tag); o.tagt.textContent = '80 %';
+      o.lab = el('text', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#101113' }, g); o.lab.textContent = i ? '40 W' : '20 W';
+      GL.push(o); }
   })();
   function plan(){ var T = TEXT.split(/\s+/), W = [], k = 0; LINES.forEach(function(n, li){ var t = AT[li]; for (var j = 0; j < n; j++, k++) { var w = T[k], d = .2 + w.length * .028; W.push({ w: w, s: t, e: t + d }); t += d + .07; } }); return W; }
-  // ---- the charge curve (chart beat): % after m minutes on a charger that reaches 50 % at m50; fast to 80 %, then the same trickle on any charger ----
-  function curve(m, m50){ var p = 12, k = 38 / m50, to80 = m50 + 30 / k; if (m <= to80) p = 12 + k * m; else p = 80 + 20 * (1 - Math.exp(-(m - to80) / 30)); return Math.min(100, p); }
-  function cpath(m50, upto, mMax){ var d = '', n = 40; for (var i = 0; i <= n; i++) { var m = upto * i / n, p = curve(m, m50), x = 8 + 188 * m / mMax, y = 142 - 134 * p / 100; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
-  // ---- ion timing: 24 fly fast (to 80 %), 4 jam at the separator, then 6 pass one at a time (the trickle) ----
-  function ionT(i){ if (i < 24) return { t0: A.push + (A.fullS - .4 - A.push) * i / 23, d: .55 }; var k = i - 24; return { t0: A.trick0 + k * .65, d: .8 }; }
+  // ---- the container outline: battery (with its nub) or glass (open tumbler), both resampled to the same 120 points from the top centre, so one morphs into the other ----
+  function rounded(vs){ var out = []; vs.forEach(function(v, i){ var r = v[2]; if (!r) { out.push([v[0], v[1]]); return; }
+      var a = vs[(i + vs.length - 1) % vs.length], b = vs[(i + 1) % vs.length], la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]);
+      var p0 = [v[0] + (a[0] - v[0]) * r / la, v[1] + (a[1] - v[1]) * r / la], p1 = [v[0] + (b[0] - v[0]) * r / lb, v[1] + (b[1] - v[1]) * r / lb];
+      for (var k = 0; k <= 6; k++) { var u = k / 6; out.push([(1 - u) * (1 - u) * p0[0] + 2 * u * (1 - u) * v[0] + u * u * p1[0], (1 - u) * (1 - u) * p0[1] + 2 * u * (1 - u) * v[1] + u * u * p1[1]]); } });
+    return out; }
+  function resample(pl, N){ var L = [0], i; for (i = 1; i <= pl.length; i++) { var a = pl[i - 1], b = pl[i % pl.length]; L.push(L[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    var tot = L[pl.length], out = [], j = 0; for (i = 0; i < N; i++) { var d = tot * i / N; while (L[j + 1] < d) j++; var a2 = pl[j], b2 = pl[(j + 1) % pl.length], u = (d - L[j]) / Math.max(1e-6, L[j + 1] - L[j]); out.push([a2[0] + (b2[0] - a2[0]) * u, a2[1] + (b2[1] - a2[1]) * u]); }
+    return out; }
+  function battery(cx, top, bot, w){ var nt = top - 12, h = w / 2; return resample(rounded([[cx, nt, 0], [cx + 17, nt, 4], [cx + 17, top, 0], [cx + h, top, 16], [cx + h, bot, 16], [cx - h, bot, 16], [cx - h, top, 16], [cx - 17, top, 0], [cx - 17, nt, 4]]), 120); }
+  function glass(cx, top, bot, wt, wb){ return resample(rounded([[cx, top, 0], [cx + wt / 2, top, 3], [cx + wb / 2, bot, 12], [cx - wb / 2, bot, 12], [cx - wt / 2, top, 3]]), 120); }
+  function pathOf(pts){ return 'M' + pts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + 'Z'; }
+  // drops: each lands at its time, steps the level one notch, rings the surface
+  function landed(list, t){ var n = 0; for (var i = 0; i < list.length; i++) if (t >= list[i]) n += E.out3(P(t, list[i], list[i] + .14)); return n; }
+  function lastDrop(list, t){ var b = null; for (var i = 0; i < list.length; i++) if (t >= list[i] - .34 && t < list[i] + .5) b = list[i]; return b; }
   function anchors(words){ CAMT = null;
     V = KM.voice(TEXT, .15, words && words.length ? words : plan()); PH = V.phrases(3); KM.reset(DUR); if (typeof PK !== 'undefined') PK.reset(DUR);
     if (typeof PV !== 'undefined') PV.reset();
     if (typeof PC !== 'undefined') PC.use(SET, { polish: true, pool: false });   // K3: the house look's colour set (design/colour-ledger.json, house tech-graphite-cobalt)
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
     var ST = PP.status($('scr'), { theme: 'light', time: '9:41' }); if (ST.home) ST.home.style.display = 'none';
-    PP.pin($('src'), $('ver'), { corner: 'br', inset: 12 });
+    PP.pin($('src'), $('ver'), { corner: 'tr', inset: 10 });
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    while (S.length < 10) S.push(S[S.length - 1] + 2);
-    var L = S.slice(0, 10); A.L = L;
-    A.e80 = at('eighty', 1, L[0] + 1.4); A.last = at('last', 1, L[1] + .5); A.forever = at('forever', 1, L[1] + 1.7); A.inside = at('inside', 1, L[2] + 1.4);
-    A.push = at('pushes', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
-    A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
-    A.e80b = at('eighty', 2, L[6] + .6); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
-    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('pay', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
-    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
-    A.bin = L[2] + .2; A.bout = L[7] - .3;
-    A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.inside, A.push, A.slots, A.fast, A.full, A.wear, A.e80b, A.trickle, A.purpose, A.faster, A.first, A.worth, A.hurry, at('buying', 1, L[9] + 1.2)];
-    // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
-    KM.cue({ t: .02, k: 'hit', g: .3, p: -2 }); KM.cue({ t: A.e80 + .02, k: 'tick', g: .22, p: 4 }); KM.cue({ t: A.forever + .05, k: 'swish', d: .5, g: .14, p: -5 });
-    KM.cue({ t: A.bin - .1, k: 'swish', d: .4, g: .2, p: 1 });
-    for (var ii = 0; ii < 24; ii += 3) KM.cue({ t: ionT(ii).t0 + ionT(ii).d, k: 'tick', g: .12, p: 6 + ii % 4 });
-    KM.cue({ t: A.wear + .02, k: 'hit', g: .2, p: -8 });
-    for (var jj = 24; jj < 30; jj++) KM.cue({ t: ionT(jj).t0 + ionT(jj).d, k: 'tick', g: .14, p: 2 });
-    KM.cue({ t: A.bout, k: 'swish', d: .4, g: .16, p: -2 }); KM.cue({ t: A.faster + .05, k: 'tick', g: .22, p: 5 });
-    KM.cue({ t: A.ver + .1, k: 'swish', d: .3, g: .18, p: 2 }); KM.cue({ t: A.hurry + .1, k: 'resolve', g: .26, x: 270, r: .3, notes: [55, 62, 67] });
-    // PAY OR SKIP (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Pay", the series end card after the send line
+    var ae = function(w, n, fb){ var ws = V.words || [], c = 0; for (var i = 0; i < ws.length; i++) if (String(ws[i].w).toLowerCase().replace(/[^a-z']/g, '') === w && ++c === (n || 1)) return ws[i].e; return fb; };
+    while (S.length < 8) S.push(S[S.length - 1] + 2);
+    var L = S.slice(0, 8); A.L = L;
+    A.e80 = at('eighty', 1, L[0] + 1.1); A.last = at('last', 1, L[1] + .3); A.forever = at('forever', 1, L[1] + 1.2); A.turn = L[2]; A.purpose = at('purpose', 1, L[2] + .4);
+    A.glass = at('glass', 1, L[3] + 1.2); A.fast = at('fast', 1, L[3] + 1.6); A.first = at('first', 1, L[3] + 2.1); A.slowly = at('slowly', 1, L[3] + 2.6); A.top = at('top', 1, L[3] + 3.6);
+    A.same = at('same', 1, L[4] + .9); A.longer = at('longer', 1, L[4] + 2.8);
+    A.faster = at('faster', 1, L[5] + .3); A.mostly = at('mostly', 1, L[5] + 1.2); A.first2 = at('first', 2, L[5] + 2.4);
+    A.worth = at('worth', 1, L[6]); A.hurry = at('hurry', 1, L[6] + 1.8); A.night = at('overnight', 1, L[6] + 3.2);
+    A.send = at('send', 1, L[7]); A.endc = A.send - .15; A.xmas = ae('charger', 2, L[7] + 2.2); A.endcard = Math.max(A.xmas + .45, DUR - 1.9, A.endc + 3.2);
+    A.capStart = .15; A.capEnd = L[6] - .15; A.ver = L[6] - .1;
+    A.morph1 = A.glass - .4; A.pour = A.glass + .15; A.full80 = A.first + .2; A.back = L[4] - .1; A.flip = A.faster - .05; A.split = A.faster + .5; A.sep = A.split + .35;
+    A.p40 = A.sep + 1.0; A.p20 = A.sep + 2.2;   // 40 W reaches its 80 % line ~20 points ahead of 20 W; the gap holds 0.8 s   // 40 W reaches its 80 % line first; 20 W 0.8 s later
+    // drops (one shared drip sound): single glass from "slowly" to the end of line 5; then each glass of the split from its 80 % line, 5 drops to the brim
+    A.d1 = []; for (var dt = A.slowly + .1; dt < L[5] - .3; dt += .5) A.d1.push(dt);
+    A.d40 = []; A.d20 = []; for (var k = 0; k < 3; k++) A.d40.push(A.p40 + .8 + k * .5);   // 40 W tops up to ~90 %; 20 W stops at its 80 % line: the last frame still shows 40 W ahead
+    A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.purpose, A.glass, A.fast, A.slowly, A.same, A.longer, A.faster, A.mostly, A.worth, A.hurry, A.night, A.send];
+    // PR (K13): "Slowing down" restyles in place to the one cobalt line on "purpose"
+    PR.restyle($('rate'), A.purpose - .05, { to: { color: SET.hero[1], weight: 800 }, d: .4 });
+    // the cue plan: hits on their picture events, kept 80 ms+ off the key words; one drip sound for both glasses, at most 3 a second
+    var KW = [A.e80, A.forever, A.purpose, A.hurry, A.night, at('charger', 2, 99)], clear = function(x){ return KW.every(function(k){ return Math.abs(x - k) > .08 && !(x > k && x < k + .25); }); };
+    var cue = function(c){ if (clear(c.t)) KM.cue(c); };
+    cue({ t: .02, k: 'hit', g: .3, p: -2 }); cue({ t: A.e80 - .12, k: 'tick', g: .22, p: 4 });
+    for (var ct = A.forever + .3; ct < A.turn - .2; ct += .34) cue({ t: ct, k: 'tick', g: .1, p: 8 });   // the clock spinning
+    KM.cue({ t: ae('purpose', 1, A.purpose + .5) + .05, k: 'resolve', g: .2, x: 200, r: .4, notes: [55, 62, 69] });   // the lift on the turn
+    cue({ t: A.morph1, k: 'swish', d: .5, g: .18, p: 2 }); cue({ t: A.pour, k: 'swish', d: 1.0, g: .12, p: -7 });
+    var last = -9; A.d1.concat(A.d40, A.d20).sort(function(a, b){ return a - b; }).forEach(function(x){ if (x - last >= .34) { cue({ t: x, k: 'tick', g: .11, p: 10 }); last = x; } });
+    cue({ t: A.back, k: 'swish', d: .4, g: .14, p: -2 }); cue({ t: A.longer - .15, k: 'tick', g: .16, p: 6 });
+    cue({ t: A.flip, k: 'tick', g: .22, p: 5 }); cue({ t: A.split, k: 'swish', d: .5, g: .16, p: 1 }); cue({ t: A.p40, k: 'tick', g: .2, p: 9 }); cue({ t: A.p20, k: 'tick', g: .14, p: 1 });
+    cue({ t: A.ver + .1, k: 'swish', d: .3, g: .16, p: 2 }); cue({ t: A.hurry - .14, k: 'tick', g: .16, p: 7 });
+    KM.cue({ t: ae('overnight', 1, A.night + .8) + .05, k: 'resolve', g: .24, x: 270, r: .3, notes: [55, 62, 67] });
+    // Tech series pieces (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Worth", the series end card after the send line
     POS.reset(); POS.stamp('depends', { at: A.worth - .1, x: 68, y: 76, size: 116, parent: $('ver'), id: 'vstamp', z: 3 }); POS.end(A.endcard);
-    POS.cues(.8).forEach(function(c){ KM.cue(c); });
-    KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    POS.cues(.5).forEach(function(c){ KM.cue(c); });
+    cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: A.endcard + .9, k: 'tick', g: .12, p: 3 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .3, x: 270, r: .3, notes: [60, 67, 72, 79] });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
-    ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the battery, the charger and the card move with the ticks and the bed'); });
+    ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card', 'clk', 'keys', 'morn'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the glass, the charger, the clock and the keys move with the ticks and the bed'); });
     ['hook', 'ver', 'psend', 'pos-tag', 'pos-end'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish and the resolve'); });
-    [[A.bin - .3, .8, 'pushIn'], [A.bout - .3, .8, 'pullOut'], [A.ver - .3, .6, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
-    window.HOLDS = [[A.trick0, A.bout - .4], [A.endc + .5, DUR]];   // the trickle is the deliberate slow beat (one ion at a time); the keep frame
+    [[A.turn - .05, 1.4, 'pushIn'], [A.back, .9, 'pullOut'], [A.split - .15, .8, 'pushIn'], [A.ver - .6, .8, 'pullOut']].forEach(function(m){ KM.transition(m[2], m[0], m[1], false); });
+    window.HOLDS = [[A.endc + .5, DUR]];   // the keep frame
     window.COVER = .4; KM.publish();
   }
   var CAMT = null;
+  function cam(t){ var KF = [[A.turn - .05, 1.4, [1.25, 168, 420]], [A.back, .9, [1.0, 266, 458]], [A.split - .15, .8, [1.25, 168, 420]], [A.ver - .6, .8, [1.0, 266, 484]]], c = [1.0, 266, 458];
+    for (var i = 0; i < KF.length; i++) { if (t < KF[i][0]) break; var k = E.inOut3(P(t, KF[i][0], KF[i][0] + KF[i][1])), to = KF[i][2]; c = [c[0] + (to[0] - c[0]) * k, c[1] + (to[1] - c[1]) * k, c[2] + (to[2] - c[2]) * k]; }
+    return c; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var a0 = E.out3(P(t, 0, .6));
-    // ---- the phone's own screen (opening): the bar races to 80 % on "eighty", then crawls; "80%" appears with the word ----
-    var race = E.out3(P(t, 0, A.e80)), crawl = P(t, A.e80, A.bin + 1);
-    var pc = 40 + 40 * race + 4 * crawl; $('bf').style.width = (pc * 1.84).toFixed(1) + 'px'; $('bf').style.background = SET.hero[0];
-    $('bf').style.opacity = (t > A.last - .2 ? .75 + .25 * Math.sin(t * 3) : 1).toFixed(3);
+    // ---- the screen: "80%" and the battery racing (frame 0 already mid-race), then the crawl ----
+    var race = E.out3(P(t, 0, A.e80)), crawl = E.inOut3(P(t, A.e80 + .2, A.turn));
     var shw = t >= A.e80 - .05; if ($('pv').dataset.s !== String(shw)) { $('pv').dataset.s = String(shw); $('pv').innerHTML = shw ? '80%' : '<svg viewBox="0 0 24 24" width="44" height="44" style="display:block;margin:3px 0"><path d="M13.5 2 5 13.5h6L9.8 22 19 10h-6.2z" fill="' + SET.hero[0] + '"/></svg>'; }
     $('pv').style.transform = 'scale(' + (1 + .08 * Math.sin(P(t, A.e80 - .05, A.e80 + .35) * Math.PI)).toFixed(3) + ')'; $('pv').style.transformOrigin = '0 50%';
     $('rate').textContent = t < A.last - .2 ? 'Charging fast' : 'Slowing down';
-    // ---- inside the battery (from "inside" to "a faster charger") ----
-    var bi = E.inOut3(P(t, A.bin, A.bin + .6)) * (1 - E.inOut3(P(t, A.bout, A.bout + .5)));
-    var ch = E.inOut3(P(t, A.bout + .2, A.bout + .7));
-    $('bat').style.opacity = bi.toFixed(3); $('bat').style.visibility = bi > .01 ? 'visible' : 'hidden';
-    $('pct').style.opacity = (1 - Math.max(bi, ch)).toFixed(3); $('pct').style.visibility = bi > .99 || ch > .99 ? 'hidden' : 'visible';
-    var filled = 0, wearF = Math.sin(P(t, A.wear - .1, A.wear + .7) * Math.PI), jam = E.inOut3(P(t, A.full - .3, A.full + .4));
-    SLOT.forEach(function(sl){ sl.el.setAttribute('fill', 'rgba(16,17,19,.06)'); sl.el.setAttribute('stroke', 'rgba(16,17,19,.32)'); sl.el.setAttribute('stroke-width', 1.5); });
-    ION.forEach(function(io, i){ var T = ionT(i), u = P(t, T.t0, T.t0 + T.d), sl = SLOT[io.s], x, y, e = E.inOut3(u);
-      var qx = 84 - (i - 24) * 3, qy = sl.y + (i >= 24 ? 0 : 0);
-      if (i >= 24 && u <= 0) {   // waits, then crowds the separator when the battery is nearly full
-        var jx = 1.6 * Math.sin(t * 13 + i * 2) * jam; x = mix(io.hx, qx, jam) + jx; y = mix(io.hy, sl.y, jam) + jx * .6;
-      } else { var sx = i >= 24 ? qx : io.hx, sy = i >= 24 ? sl.y : io.hy; x = mix(sx, sl.x, e); y = mix(sy, sl.y, e) - 14 * Math.sin(u * Math.PI) * (i % 2 ? 1 : -1); }
-      io.el.setAttribute('cx', x.toFixed(2)); io.el.setAttribute('cy', y.toFixed(2));
-      var hot = i >= 24 && u <= 0 ? wearF : 0;
-      io.el.setAttribute('fill', hot > .05 ? '#101113' : SET.hero[0]); io.el.setAttribute('opacity', 1); io.el.setAttribute('r', (5 + 1.5 * hot + 1.2 * Math.sin(u * Math.PI)).toFixed(2));
-      if (u >= 1) { filled++; var pop = Math.sin(P(t, T.t0 + T.d, T.t0 + T.d + .3) * Math.PI); sl.el.setAttribute('fill', SET.hero[0]); sl.el.setAttribute('stroke', pop > .02 ? 'rgba(255,255,255,' + (.9 * pop).toFixed(3) + ')' : SET.hero[1]); sl.el.setAttribute('stroke-width', (1.5 + 2 * pop).toFixed(2)); io.el.setAttribute('opacity', 0); }   // the ion becomes the slot: one solid cobalt cell, no dot left inside
+    // ---- the container: battery -> glass (on "glass") -> battery (line 5) -> two glasses (after the charger flips) ----
+    var m1 = E.inOut3(P(t, A.morph1, A.morph1 + .6)) * (1 - E.inOut3(P(t, A.back, A.back + .6))), mg = E.inOut3(P(t, A.split, A.split + .4)), sp = E.inOut3(P(t, A.sep, A.sep + .5)), morph = Math.max(m1, mg);
+    $('pct').style.opacity = ((1 - morph) * (1 - P(t, A.split - .45, A.split - .1))).toFixed(3); $('pct').style.visibility = morph > .99 || t > A.split - .1 ? 'hidden' : 'visible';
+    // the single level: race 55 -> 80, crawl to 83; in the glass it sits at 50 and pours to the 80 % line, then drops; then the battery keeps dripping to full
+    var lvRace = .55 + .25 * race + .03 * crawl, pourK = E.out3(P(t, A.pour, A.full80)), lvGlass = .5 + .3 * pourK, drip = landed(A.d1, t) * .2 / Math.max(1, A.d1.length);
+    var lv1 = t < A.morph1 ? lvRace : mix(lvRace, lvGlass, E.inOut3(P(t, A.morph1, A.morph1 + .5))) + drip;
+    var spl = .32, l40 = spl + .48 * E.out3(P(t, A.sep + .55, A.p40)) + landed(A.d40, t) * .035, l20 = spl + .48 * P(t, A.sep + .3, A.p20) + landed(A.d20, t) * .04;
+    var dropMix = E.inOut3(P(t, A.split - .1, A.sep + .2));
+    GL.forEach(function(o, i){
+      var g2in = E.out3(P(t, A.sep + .3, A.sep + .55)), on = i === 0 ? 1 : g2in, cx = i === 0 ? mix(mix(113, 100, Math.max(m1, mg)), 60, sp) : 166 + 24 * (1 - g2in);
+      o.g.style.display = on > .01 ? '' : 'none'; if (on <= .01) return; o.g.setAttribute('opacity', (i === 0 ? 1 : g2in).toFixed(3));
+      var top = mix(112, 132, sp), bot = mix(300, 292, sp), wt = mix(104, 86, sp), wb = mix(84, 70, sp), bw = mix(92, 70, sp);
+      var B = battery(cx, mix(156, 150, sp), bot, bw), G = glass(cx, top, bot, wt, wb), pts = B.map(function(p, k){ return [p[0] + (G[k][0] - p[0]) * morph, p[1] + (G[k][1] - p[1]) * morph]; });
+      // the turn: the battery is the one bright spot on "purpose" (rim blooms cobalt, then settles)
+      var bloom = Math.sin(P(t, A.purpose - .15, A.purpose + .9) * Math.PI) * (1 - morph);
+      var d = pathOf(pts); o.cpp.setAttribute('d', d); o.out.setAttribute('d', d); o.body.setAttribute('d', d);
+      o.out.setAttribute('stroke', bloom > .02 ? SET.hero[0] : '#24262b'); o.out.setAttribute('stroke-width', (4.5 - 1.5 * morph + 2 * bloom).toFixed(2));
+      o.out.style.filter = bloom > .02 ? 'drop-shadow(0 0 ' + (9 * bloom).toFixed(1) + 'px ' + SET.hero[0] + ')' : 'none';
+      o.body.setAttribute('fill', 'rgba(255,255,255,' + (.12 + .16 * morph).toFixed(3) + ')');
+      // the level, in this shape
+      var yt = mix(mix(156, 150, sp) + 6, top + 8, morph), yb = bot - 5, f = i === 0 ? (sp > 0 ? mix(lv1, l20, dropMix) : lv1) : l40; if (t >= A.sep) f = i === 0 ? l20 : l40;
+      if (t > A.split - .1 && t < A.sep) f = mix(Math.min(1, lv1), spl, E.inOut3(P(t, A.split - .1, A.sep)));
+      f = Math.min(1, f); var ly = yb - f * (yb - yt);
+      var list = t >= A.sep ? (i === 0 ? A.d20 : A.d40) : A.d1, ld = lastDrop(list, t), hit = ld != null ? Math.sin(P(t, ld, ld + .5) * Math.PI) : 0;
+      var pouring = i === 0 && t < A.split ? (t > A.pour - .1 && t < A.full80 + .3) : (t > A.sep + .2 && t < (i === 0 ? A.p20 : A.p40) + .2);
+      var amp = (pouring ? 2.6 : .7) + 2.2 * hit, wx0 = cx - 70, wd = 'M' + wx0 + ' ' + (bot + 10), sd = '';
+      for (var x = 0; x <= 28; x++) { var xx = wx0 + x * 5, yy = ly + amp * Math.sin(xx * .09 + t * 7 + i) * Math.sin(Math.PI * x / 28); wd += ' L' + xx.toFixed(1) + ' ' + yy.toFixed(1); sd += (x ? ' L' : 'M') + xx.toFixed(1) + ' ' + yy.toFixed(1); }
+      wd += ' L' + (wx0 + 140) + ' ' + (bot + 10) + 'Z'; o.wat.setAttribute('d', wd); o.surf.setAttribute('d', sd);
+      var col = i === 1 ? SET.hero[0] : t >= A.split + .15 ? '#3a3d45' : SET.hero[0]; o.wat.setAttribute('fill', col); o.stream.setAttribute('fill', col);
+      o.surf.setAttribute('stroke', col === '#3a3d45' ? '#d2d5dc' : '#c8d7ff');
+      o.shine.setAttribute('x', (cx - wt / 2 + 12).toFixed(1)); o.shine.setAttribute('y', (top + 14).toFixed(1)); o.shine.setAttribute('height', (bot - top - 40).toFixed(1)); o.shine.setAttribute('opacity', (.8 * morph).toFixed(3));
+      // the stream: thick while it pours, then its top falls down into the water (the pour stops; drops take over)
+      var sw = i === 0 && t < A.split ? 15 : i === 1 ? 15 : 9; if (i === 1 && g2in < 1) sw = 0; var sOn = 0, sTop = 58;
+      o.tap.setAttribute('d', 'M' + (cx - 13) + ' 44 h26 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 h-7 v4 h-12 v-4 h-7 a4 4 0 0 1 -4 -4 v-4 a4 4 0 0 1 4 -4z'); o.tap.setAttribute('opacity', (i === 0 ? morph : sp).toFixed(3));
+      if (i === 0 && t < A.split) { sOn = E.out3(P(t, A.pour - .15, A.pour + .1)); sTop = mix(58, ly, E.inOut3(P(t, A.full80 - .05, A.full80 + .3))); if (t > A.full80 + .3) sOn = 0; }
+      else { var pe = i === 0 ? A.p20 : A.p40; sOn = i === 1 ? E.out3(P(t, A.sep + .5, A.sep + .62)) : E.out3(P(t, A.sep + .15, A.sep + .35)); sTop = mix(58, ly, E.inOut3(P(t, pe - .1, pe + .2))); if (t > pe + .2) sOn = 0; }
+      o.stream.style.display = sOn > .01 && ly - sTop > 2 ? '' : 'none'; o.stream.setAttribute('x', (cx - sw * sOn / 2).toFixed(1)); o.stream.setAttribute('width', (sw * sOn).toFixed(1)); o.stream.setAttribute('y', sTop.toFixed(1)); o.stream.setAttribute('height', Math.max(0, ly - sTop + 4).toFixed(1));
+      // the drop falling (0.34 s, gravity) and its ring on the water
+      var dv = ld != null && t < ld ? P(t, ld - .34, ld) : -1; o.drop.style.display = dv >= 0 ? '' : 'none';
+      if (dv >= 0) { o.drop.setAttribute('cx', cx); o.drop.setAttribute('cy', (62 + (ly - 62) * dv * dv).toFixed(1)); o.drop.setAttribute('rx', 4.6); o.drop.setAttribute('ry', (5 + 3 * dv).toFixed(2)); o.drop.setAttribute('fill', col); }
+      var rv = ld != null && t >= ld ? P(t, ld, ld + .5) : -1; o.ring.style.display = rv >= 0 && rv < 1 ? '' : 'none';
+      if (rv >= 0) { o.ring.setAttribute('cx', cx); o.ring.setAttribute('cy', ly.toFixed(1)); o.ring.setAttribute('rx', (5 + 26 * E.out3(rv)).toFixed(1)); o.ring.setAttribute('ry', (1.6 + 4 * E.out3(rv)).toFixed(1)); o.ring.setAttribute('stroke', '#eef2ff'); o.ring.setAttribute('opacity', (1 - rv).toFixed(3)); }
+      // the 80 % line (glass only), its label (single glass), the notch scale beside it that steps up with each drop (single glass)
+      var lineY = yb - .8 * (yb - yt), lo = morph * (t < A.ver + .6 ? 1 : 1 - .3 * P(t, A.ver + .6, A.ver + 1));
+      o.line.setAttribute('x1', (cx - wt / 2 - 6).toFixed(1)); o.line.setAttribute('x2', (cx + wt / 2 + 3).toFixed(1)); o.line.setAttribute('y1', lineY.toFixed(1)); o.line.setAttribute('y2', lineY.toFixed(1)); o.line.setAttribute('opacity', lo.toFixed(3));
+      var hit80 = t < A.split ? A.full80 : (i === 0 ? A.p20 : A.p40), reached = t >= hit80 - .05, hold80 = Math.sin(P(t, hit80 - .1, hit80 + .8) * Math.PI);
+      o.line.setAttribute('stroke', reached ? (i === 0 && t >= A.split ? '#101113' : SET.hero[1]) : '#101113'); o.line.setAttribute('stroke-width', (reached ? 3.5 : 2.5) + 1.5 * hold80);
+      var tg = i === 1 ? E.out3(P(t, A.p40 + .22, A.p40 + .42)) * (1 - P(t, A.ver - .4, A.ver)) : 0; o.tag.style.display = tg > .01 ? '' : 'none'; o.tag.setAttribute('transform', 'translate(' + (cx - 31) + ',' + (top - 34 - 6 * (1 - tg)).toFixed(1) + ') ');  o.tag.setAttribute('opacity', tg.toFixed(3));
+      var r80 = t >= A.split ? P(t, hit80, hit80 + .5) : -1; if (r80 >= 0 && r80 < 1 && rv < 0) { o.ring.style.display = ''; o.ring.setAttribute('cx', cx); o.ring.setAttribute('cy', ly.toFixed(1)); o.ring.setAttribute('rx', (6 + 30 * E.out3(r80)).toFixed(1)); o.ring.setAttribute('ry', (2 + 5 * E.out3(r80)).toFixed(1)); o.ring.setAttribute('stroke', '#eef2ff'); o.ring.setAttribute('opacity', (1 - r80).toFixed(3)); }
+      var lo80 = i === 0 ? m1 * (1 - sp) : 0; o.l80.setAttribute('x', (cx + wt / 2 + 10).toFixed(1)); o.l80.setAttribute('y', (lineY + 6).toFixed(1)); o.l80.setAttribute('opacity', lo80.toFixed(3)); o.l80.style.display = lo80 > .01 ? '' : 'none';
+      o.notch.forEach(function(nr, k){ var nf = .8 + .2 * (k + 1) / 6, ny = yb - nf * (yb - yt); nr.setAttribute('x', (cx - wt / 2 - 18).toFixed(1)); nr.setAttribute('y', (ny - 1.5).toFixed(1));
+        var lit = f >= nf - .005; nr.setAttribute('fill', lit ? SET.hero[1] : 'rgba(16,17,19,.35)'); nr.setAttribute('opacity', (i === 0 ? m1 * (1 - sp) : 0).toFixed(3)); });
+      var lb = Math.sin(P(t, hit80 - .05, hit80 + .35) * Math.PI) * (t >= A.split ? 1 : 0); o.lab.setAttribute('x', cx); o.lab.setAttribute('y', (bot + 28 - 5 * lb).toFixed(1)); var lab = P(sp, .6, 1); o.lab.setAttribute('opacity', lab.toFixed(3)); o.lab.style.display = lab > .01 ? '' : 'none';
+      o.lab.setAttribute('fill', i === 1 ? SET.hero[1] : '#101113');
     });
-    $('cell').setAttribute('stroke', wearF > .05 ? 'rgba(16,17,19,' + (.28 + .6 * wearF).toFixed(3) + ')' : 'rgba(16,17,19,.28)'); $('cell').setAttribute('stroke-width', (2 + 2 * wearF).toFixed(2));
-    // ---- the chart (from "a faster charger"): 20 W draws, then 40 W climbs faster to 80 % and joins the same trickle ----
-    $('chart').style.opacity = ch.toFixed(3); $('chart').style.visibility = ch > .01 ? 'visible' : 'hidden'; $('chart').style.transform = 'translateY(-96px)';
-    var g20 = E.inOut3(P(t, A.bout + .3, A.faster + .2)), g40 = E.inOut3(P(t, A.faster + .1, A.first + .4)), mMax = 110;
-    $('l20').setAttribute('d', g20 > .01 ? cpath(30, 110 * g20, mMax) : ''); $('l40').setAttribute('d', g40 > .01 ? cpath(20, 110 * g40, mMax) : '');
-    function dot(id, m50, g){ var e = $(id); if (g <= .01) { e.setAttribute('opacity', 0); return; } var m = 110 * g, p = curve(m, m50); e.setAttribute('cx', (8 + 188 * m / mMax).toFixed(1)); e.setAttribute('cy', (142 - 134 * p / 100).toFixed(1)); e.setAttribute('opacity', 1); }
-    dot('d40', 20, g40); dot('d20', 30, g20);
-    $('g50').style.opacity = 0; $('g80').style.opacity = 1;
-    var tl = E.out3(P(t, A.first - .1, A.first + .3));
-    $('tka').textContent = 'Fast part'; $('tkb').textContent = 'Trickle'; $('tka').setAttribute('x', 8); $('tkb').setAttribute('x', 128);
-    $('tka').setAttribute('y', 166); $('tkb').setAttribute('y', 64); $('tka').style.opacity = tl.toFixed(3); $('tkb').style.opacity = tl.toFixed(3); $('tka').setAttribute('fill', SET.hero[1]);
+    var llp = E.out3(P(t, A.longer - .2, A.longer + .2)) * (1 - E.inOut3(P(t, A.split - .3, A.split))); $('llp').style.opacity = llp.toFixed(3); $('llp').style.transform = 'translateY(' + (8 * (1 - E.out3(P(t, A.longer - .2, A.longer + .2)))).toFixed(1) + 'px)';
+    var wv = Math.sin(P(t, A.send - .1, A.send + .9) * Math.PI); $('wave').style.opacity = (.8 * wv).toFixed(3); $('wave').style.transform = 'scale(' + (.7 + .5 * P(t, A.send - .1, A.send + .9)).toFixed(3) + ')';
     // ---- the hero acts on every line ----
     var bob = 1.5 * Math.sin(t * 2.2), kh = 0, kr = 0;
     A.keys.forEach(function(k, i){ var h = Math.sin(P(t, k - .08, k + .62) * Math.PI); if (h > 0) { kh = Math.max(kh, h); kr += (i % 2 ? 1 : -1) * h; } });
-    var sag = E.inOut3(P(t, A.forever - .2, A.forever + .8)) * (1 - E.inOut3(P(t, A.bin, A.bin + .5)));
-    var wshake = wearF > 0 ? 2.2 * Math.sin(t * 40) * wearF : 0, vrise = Math.sin(P(t, A.hurry - .15, A.hurry + .45) * Math.PI), snd = Math.sin(P(t, A.send - .05, A.send + .55) * Math.PI);
-    var ecd = E.inOut3(P(t, A.endc, A.endc + .5)), py = 14 * (1 - a0) - 9 * kh * (1 - ecd) + 8 * sag - 8 * vrise * (1 - ecd) + bob * (1 - ecd), px = wshake + 4 * snd;
+    var sag = E.inOut3(P(t, A.forever - .2, A.forever + .8)) * (1 - E.inOut3(P(t, A.turn, A.turn + .5)));
+    var vrise = Math.sin(P(t, A.hurry - .15, A.hurry + .45) * Math.PI), snd = Math.sin(P(t, A.send - .05, A.send + .55) * Math.PI);
+    var ecd = E.inOut3(P(t, A.endc, A.endc + .5)), py = 14 * (1 - a0) - 9 * kh * (1 - ecd) + 8 * sag - 8 * vrise * (1 - ecd) + bob * (1 - ecd), px = 4 * snd;
     var pr = 2.0 * kr - 2.5 * sag, psc = 1 + .015 * vrise * (1 - ecd);
     $('ph').style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + pr.toFixed(3) + 'deg) scale(' + psc.toFixed(4) + ')';
-    $('warm').style.opacity = (.8 * wearF).toFixed(3); $('warm').style.transform = $('ph').style.transform;
-    // the charger: hums, flips its number in place on "faster" (20 W -> 40 W)
-    var fl = P(t, A.faster - .1, A.faster + .3), flip = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0;
-    var by = 10 * (1 - a0) - 10 * flip + 1.2 * Math.sin(t * 2.6 + 1);
-    var bv = (1 - E.inOut3(P(t, A.bin - .35, A.bin + .05))) + E.inOut3(P(t, A.bout - .3, A.bout + .2)); $('brick').style.opacity = bv.toFixed(3); $('cab').style.opacity = bv.toFixed(3); $('brick').style.visibility = $('cab').style.visibility = bv > .01 ? 'visible' : 'hidden';
-    $('brick').style.transform = 'translate(0px,' + by.toFixed(2) + 'px) rotate(' + (3 * flip).toFixed(3) + 'deg) scale(' + (1 + .05 * flip).toFixed(4) + ')';
-    var watts = t < A.faster + .12 ? '20 W' : '40 W'; $('watt').textContent = watts; $('watt').style.transform = 'scaleY(' + (1 - .85 * flip).toFixed(3) + ')';
-    $('watt').style.color = t > A.faster + .12 ? SET.hero[1] : '#101113';
-    // ---- camera: whole set -> into the phone (the battery) -> a touch closer as it jams -> back out for the charger -> pull up for the verdict ----
-    var VW = [[1.0, 266, 458], [1.3, 132, 400], [1.36, 128, 404], [1.0, 266, 458], [1.0, 266, 452]], KT = [A.bin - .3, A.full - .3, A.bout - .3, A.ver - .3], KD = [.8, 1.2, .8, .6], vi = 0, vk = 0;
-    for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
-    if (t < KT[0]) { vi = 0; vk = 0; }
-    var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9)))  * (1 + .03 * E.inOut3(P(t, 0, A.last)) * (1 - E.inOut3(P(t, A.bin - .3, A.bin + .5))));
-    vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
+    $('warm').style.opacity = 0;
+    // ---- camera: room -> into the phone (the glass) -> back to the room -> into the two glasses -> pull back for the verdict ----
+    var C = cam(t), vzk = C[0], vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9))) * (1 + .03 * E.inOut3(P(t, 0, A.last)) * (1 - E.inOut3(P(t, A.turn - .05, A.turn + .5)))), vz = vzk * vdr;
+    $('world').style.transform = 'translate(' + (-(C[1] - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(C[2] - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
     if (!CAMT) CAMT = Array.prototype.filter.call($('world').querySelectorAll('*'), function(e){ for (var i = 0; i < e.childNodes.length; i++) if (e.childNodes[i].nodeType === 3 && e.childNodes[i].textContent.trim()) return true; return false; });
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 210 || r.bottom > 730 || r.left < 0 || r.right > 540)) e.classList.add('camhide'); });
     $('far').style.transform = 'translate(' + (t * 20 - 300).toFixed(1) + 'px,' + (-t * 7).toFixed(1) + 'px)';
-    // ---- the cable: from the charger's side port to the phone's foot; dots race, then crawl, then trickle ----
+    var room = 1 - P(vzk, 1.0, 1.05);   // the side pieces step out while the camera is inside the phone (nothing cut at the frame edge)
+    // ---- the charger: hums, flips its number in place on "faster" (20 W -> 40 W) ----
+    var fl = P(t, A.flip - .1, A.flip + .3), flip = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0;
+    var by = 10 * (1 - a0) - 10 * flip + 1.2 * Math.sin(t * 2.6 + 1);
+    $('brick').style.opacity = room.toFixed(3); $('cab').style.opacity = room.toFixed(3); $('brick').style.visibility = $('cab').style.visibility = room > .01 ? 'visible' : 'hidden';
+    $('brick').style.transform = 'translate(0px,' + by.toFixed(2) + 'px) rotate(' + (3 * flip).toFixed(3) + 'deg) scale(' + (1 + .05 * flip).toFixed(4) + ')';
+    var watts = t < A.flip + .12 ? '20 W' : '40 W'; $('watt').textContent = watts; $('watt').style.transform = 'scaleY(' + (1 - .85 * flip).toFixed(3) + ')';
+    $('watt').style.color = t > A.flip + .12 ? SET.hero[1] : '#101113';
+    // ---- the wall clock: wakes on "forever" and spins (time passing, nothing gained), steps with the drops, whirls to morning on "overnight" ----
+    var cw = E.out3(P(t, A.forever - .15, A.forever + .3)), cpop = Math.sin(P(t, A.forever - .15, A.forever + .45) * Math.PI);
+    var spin = P(t, A.forever + .1, A.turn - .1), mins = -4 * Math.sin(Math.min(1, spin * 6) * Math.PI) + 120 * E.inOut3(P(t, A.forever + .25, A.turn - .1)) + 6 * landed(A.d1, t) + 4 * (landed(A.d40, t) + landed(A.d20, t)) * .5;
+    var morn = E.inOut3(P(t, A.night - .1, A.night + 1.0)); mins = mix(mins, 500, morn);
+    var tot = 1360 + mins; $('chh').setAttribute('transform', 'rotate(' + ((tot / 720) * 360 % 360).toFixed(2) + ' 55 55)'); $('cmh').setAttribute('transform', 'rotate(' + ((tot % 60) / 60 * 360).toFixed(2) + ' 55 55)');
+    var co2 = cw * room; $('clk').style.opacity = co2.toFixed(3); $('clk').style.visibility = co2 > .01 ? 'visible' : 'hidden';
+    $('clk').style.transform = 'translateY(' + (-10 * (1 - cw)).toFixed(1) + 'px) scale(' + (.9 + .1 * cw + .05 * cpop + .04 * Math.sin(P(t, A.night - .1, A.night + .5) * Math.PI)).toFixed(4) + ')';
+    var mo = E.out3(P(t, A.night + .5, A.night + .85)), mb = Math.sin(P(t, A.night + .85, A.night + 1.2) * Math.PI); $('morn').style.opacity = (mo * room).toFixed(3); $('morn').style.visibility = mo > .01 ? 'visible' : 'hidden';
+    $('morn').style.transform = 'translateY(' + (-22 * (1 - mo) - 3 * mb).toFixed(1) + 'px)';
+    // ---- the keys (you, waiting to leave): wake on "forever", jiggle while it crawls, jiggle on "same", jump on "hurry" ----
+    var kw = E.out3(P(t, A.forever - .1, A.forever + .3)), kj = 0, kt = 0;
+    [A.forever + .35, A.forever + 1.15, A.same].forEach(function(x){ var u = P(t, x, x + .45); if (u > 0 && u < 1) { kj += Math.sin(u * Math.PI); kt += Math.sin(u * Math.PI * 3) * (1 - u); } });
+    var kjump = Math.sin(P(t, A.hurry - .12, A.hurry + .38) * Math.PI), ksq = Math.sin(P(t, A.hurry + .38, A.hurry + .55) * Math.PI);
+    $('keys').style.opacity = (kw * room).toFixed(3); $('keys').style.visibility = kw * room > .01 ? 'visible' : 'hidden';
+    var ksw = P(t, A.hurry - .12, A.hurry + 1.1), kswing = ksw > 0 && ksw < 1 ? 22 * Math.sin(ksw * Math.PI * 3) * (1 - ksw) : 0;
+    $('keys').style.transform = 'translateY(' + (-3 * kj - 6 * kjump - 8 * (1 - kw)).toFixed(2) + 'px) rotate(' + (12 * kt + kswing + 1.5 * Math.sin(t * 1.7)).toFixed(2) + 'deg)';
+    // ---- the cable: from the charger's side port to the phone's foot; dots race, then crawl, then race on 40 W ----
     var bxp = 340, byp = 440 + by + 130, phx = 168 + px, phy = 622 + py;
     $('plg1').setAttribute('x', (bxp - 21).toFixed(1)); $('plg1').setAttribute('y', (byp - 7).toFixed(1)); $('plg2').setAttribute('x', (phx - 8).toFixed(1)); $('plg2').setAttribute('y', (phy - 1).toFixed(1));
     var cyb = Math.min(640, Math.max(byp, phy) + 16), cx0 = bxp - 21;
     CP.setAttribute('d', 'M' + cx0.toFixed(1) + ' ' + byp.toFixed(1) + ' C' + (cx0 - 26).toFixed(1) + ' ' + byp.toFixed(1) + ' ' + (cx0 - 18).toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + (cx0 - 56).toFixed(1) + ' ' + cyb.toFixed(1) + ' C' + (phx + 30).toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + phx.toFixed(1) + ' ' + cyb.toFixed(1) + ' ' + phx.toFixed(1) + ' ' + (phy + 10).toFixed(1)); CPL = CP.getTotalLength();
-    var spd = t < A.last - .2 ? .7 : t < A.faster ? .22 : .5;
+    var spd = t < A.last - .2 ? .7 : t < A.flip ? .22 : .6;
     DOTS.forEach(function(c, i){ var uu = ((t * spd + i / DOTS.length) % 1), p = CP.getPointAtLength(uu * CPL);
       c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('opacity', (Math.sin(uu * Math.PI) * .85).toFixed(3)); c.setAttribute('fill', SET.rim); });
-    // ---- the story card restyles in place, one line per beat; its bar is the battery's fill ----
-    var Lx = A.L, beat = t < Lx[1] - .2 ? 0 : t < Lx[2] ? 1 : t < Lx[5] - .1 ? 2 : t < Lx[6] - .1 ? 3 : t < Lx[7] - .2 ? 4 : 5;
-    var CH = [['Charging', 'racing to 80 %'], ['The last 20 %', 'crawls'], ['Inside the battery', 'ions fill empty slots'], ['Near full', 'pushing hard wears it'], ['Past 80 %', 'a trickle, on purpose'], ['Faster charger', 'only the first part']];
+    // ---- the story card (room views only): one line that restyles in place per beat; its bar is the battery's fill ----
+    var beat = t < A.turn ? 0 : t < A.L[5] - .1 ? 1 : 2, CH = [['The last 20 %', 'crawls'], ['Near full', 'slows, on purpose'], ['Faster charger', 'mostly the fast part']];
     $('ch').textContent = CH[beat][0]; $('cv').textContent = CH[beat][1];
-    var fillF = beat <= 1 ? pc / 100 : beat === 5 ? 1 : filled / 30;
-    $('cb1').style.width = (436 * fillF).toFixed(1) + 'px'; $('cb1').style.background = beat === 3 && wearF > .05 ? '#efece2' : '#a9bdf5'; $('cb2').style.width = '0px';
-    var bp = 0; [Lx[1] - .2, Lx[2], Lx[5] - .1, Lx[6] - .1, Lx[7] - .2].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
-    var co = 1 - E.inOut3(P(t, A.ver - .3, A.ver + .1)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
-    $('card').style.transform = 'translateY(' + (-5 * bp).toFixed(2) + 'px)';
-    // ---- the fixed title (frame 0 to the end): "take forever?" leans on its word, glows on the verdict ----
+    $('cb1').style.width = (436 * Math.min(1, beat === 2 ? .8 : lv1)).toFixed(1) + 'px'; $('cb1').style.background = '#a9bdf5'; $('cb2').style.width = '0px';
+    var bp = 0; [A.forever - .1, A.L[4] + .6, A.L[5] - .1].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
+    var cin = E.out3(P(t, A.forever - .1, A.forever + .3)), co = cin * (1 - E.inOut3(P(t, A.ver - .3, A.ver + .1))) * (1 - P(vzk, 1.025, 1.06)) * (1 - P(t, A.split - .2, A.split)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
+    $('card').style.transform = 'translateY(' + (-5 * bp + 10 * (1 - cin)).toFixed(2) + 'px)';
+    // ---- the fixed title (frame 0 to the send card): "take forever?" leans on its word, glows on the verdict ----
     $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.forever - .1, A.forever + .4) * Math.PI)).toFixed(3) + ')';
     var ta2 = Math.sin(P(t, A.worth - .1, A.worth + .6) * Math.PI); $('hook').querySelector('.l2').style.textShadow = ta2 > .01 ? '0 0 ' + (14 * ta2).toFixed(1) + 'px ' + SET.accent : 'none';
-    // ---- verdict card (keep frame) where the story card was: the stamp lands on "pay" in 0.2 s, no wobble; row 1 on "pay", row 2 on "hurry"; source pill; end card with the send line, then the next episode ----
-    var vr = E.out3(P(t, A.ver, A.ver + .45)); $('ver').style.opacity = vr.toFixed(3); $('ver').style.transform = 'translateY(' + ((1 - vr) * 16).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
-    var r1 = E.out3(P(t, A.worth, A.worth + .4)), r2 = E.out3(P(t, A.hurry + .3, A.hurry + .7));
+    // ---- verdict card (keep frame): the stamp lands on "Worth" in 0.2 s; Buy on "hurry", Skip on "overnight"; source pill; then the send card and the series end card ----
+    var vr = E.out3(P(t, A.ver, A.ver + .45)), vo = t >= A.ver ? 1 : 0; vr = E.out3(P(t, A.ver, A.ver + .25)); $('ver').style.opacity = vo; $('ver').style.transform = 'translateY(' + ((1 - vr) * 40).toFixed(1) + 'px)'; $('ver').style.visibility = vr > .01 ? 'visible' : 'hidden';
+    var r1 = E.out3(P(t, A.hurry - .15, A.hurry + .25)), r2 = E.out3(P(t, A.night - .1, A.night + .3));
     $('v1').style.opacity = (.25 + .75 * r1).toFixed(3); $('v2').style.opacity = (.25 + .75 * r2).toFixed(3);
     $('v1').querySelector('i').style.transform = 'scale(' + (1 + .25 * vrise).toFixed(3) + ')';
-    var sr = E.out3(P(t, A.hurry + .6, A.hurry + .9)); $('src').style.opacity = sr.toFixed(3);
+    var sr = E.out3(P(t, A.night + .5, A.night + .8)); $('src').style.opacity = sr.toFixed(3);
     var ec = E.out3(P(t, A.endc, A.endc + .35)); $('psend').style.opacity = ec.toFixed(3); $('psend').style.visibility = ec > .01 ? 'visible' : 'hidden'; $('psend').style.transform = 'translateY(' + ((1 - ec) * 14).toFixed(1) + 'px)';
-    $('hook').style.opacity = (1 - ec).toFixed(3); var scrf = 1; $('sui').style.opacity = scrf.toFixed(3); $('chart').style.opacity = (ch * scrf).toFixed(3); 
+    $('hook').style.opacity = (1 - ec).toFixed(3);
     POS.draw(t);
-    var eo = E.out3(P(t, A.endcard, A.endcard + .35)); ['vp', 'ver', 'psend', 'hook', 'cap2'].forEach(function(id){ var e = $(id); if (eo > .95) e.style.visibility = 'hidden'; else if (id === 'vp' || id === 'hook' || id === 'cap2') e.style.visibility = ''; });   // nothing sits under the end card once it is on
-    // ---- light: cobalt from the phone while it charges, a cream flush on "wear", lime once the verdict lands ----
+    var pe = document.getElementById('pos-end'); if (pe && pe.children[2]) { var bw2 = 40 + 100 * E.inOut3(P(t, A.endcard + .2, DUR)); pe.children[2].style.width = bw2.toFixed(1) + 'px'; pe.children[2].style.left = (270 - bw2 / 2).toFixed(1) + 'px'; pe.children[0].style.transform += ' scale(' + (1 + .05 * E.inOut3(P(t, A.endcard + .3, DUR))).toFixed(4) + ')'; }   // the end card's rule grows while it holds (no dead last 1.5 s)
+    var eo = E.out3(P(t, A.endcard, A.endcard + .35)); ['vp', 'psend', 'hook', 'cap2'].forEach(function(id){ var e = $(id); if (eo > .95) e.style.visibility = 'hidden'; else if (id === 'vp' || id === 'hook' || id === 'cap2') e.style.visibility = ''; }); $('ver').style.zIndex = t >= A.endcard ? 41 : 10;   // nothing sits under the end card once it is on
+    // ---- light: cobalt from the phone while it charges, the clock face once it wakes, lime once the verdict lands ----
     var pcx = $('pool').getContext('2d'); pcx.clearRect(0, 0, 270, 480);
     function glow(x, y, r, hex, a){ var g = pcx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pcx.fillStyle = g; pcx.fillRect(0, 0, 270, 480); }
-    var rise = E.inOut3(P(t, A.ver - .1, A.ver + .5));
-    glow(84, 210, 140, SET.lift, .22 * (.85 + .15 * Math.sin(t * 2)) * (1 - .6 * rise) * (1 + .3 * bi)); if (wearF > .05) glow(84, 220, 110, SET.ink, .07 * wearF); if (rise > 0) glow(135, 300, 150, SET.accent, .07 * rise);
+    var rise = E.inOut3(P(t, A.ver - .1, A.ver + .5)), bl = Math.sin(P(t, A.purpose - .15, A.purpose + .9) * Math.PI);
+    glow(84, 210, 140, SET.lift, .22 * (.85 + .15 * Math.sin(t * 2)) * (1 - .6 * rise) * (1 + .5 * bl + .3 * morph)); if (co2 > .05) glow(213, 148, 70, SET.ink, .06 * co2 * (1 + morn)); if (rise > 0) glow(135, 300, 150, SET.accent, .07 * rise);
     // ---- live captions (to the verdict; the card takes their place) ----
-    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(eighty|twenty|forever|inside|ions|slots|fast|full|wear|trickle|purpose|faster|first)/i.test(w) ? 'var(--acc)' : null; });
+    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(eighty|twenty|forever|purpose|glass|fast|slowly|top|same|longer|faster|mostly|first)/i.test(w) ? 'var(--acc)' : null; });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects last in seek
   }
   window.__A = A; window.HOLDS = [[DUR - 2.6, DUR]];
-  POS.install({ name: 'PAY OR SKIP', n: 1, next: 'AirPods Pro 3', root: document.body, top: 126 });   // series name + number: one line
+  POS.install({ n: 1, next: 'AirPods Pro 3', root: document.body, top: 126 });   // episode number + next topic (no series name: client 23 Dec)
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.ready; })

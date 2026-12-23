@@ -7659,13 +7659,13 @@
  },
  "showreel-tech-fast-charge": {
   "channel": "tech",
-  "postOn": "2026-12-23",
+  "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nPay if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nPay or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone fills like a glass: fast to 80 %, then slowly near the top, on purpose, so the battery lasts longer. A faster charger mostly speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying a fast charger.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge to extend battery lifespan).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Pay or Skip Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: pay if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls while a wall clock spins and the keys by the door jiggle; the battery becomes a glass that pours fast to the 80 % line and then fills drop by drop near the top (on purpose, so the battery lasts); the charger flips to 40 W and two glasses show the faster charger reaching 80 % first while the slow top stays; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7703,12 +7703,11 @@
    "shotChanges": null,
    "hookType": "question",
    "look": "dark",
-   "hero": "a phone whose own charge chart shows the fast charger's win stop at 80 %",
+   "hero": "a phone whose battery becomes a glass that pours fast, then drips near the top",
    "firstSecondTension": "yes",
    "payoff": "fact"
   },
   "series": {
-   "name": "Pay or skip",
    "n": 1
   }
  },
@@ -7827,31 +7826,31 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "AirPods Pro 3, or keep your Pro 2? Only one part is really new. 🎧\n\nThe quiet: Apple says the noise cancelling is up to 2x more effective than AirPods Pro 2.\nHeart rate: new, and handy on a run, but a watch already does it (and with it on in a workout, battery is up to 6.5 h instead of 8 h).\nTranslation: not Pro 3 only. AirPods Pro 2 get Live Translation too, with an Apple Intelligence iPhone on iOS 26 (beta).\n\nNeed more quiet? Upgrade. Otherwise, keep your Pro 2.\n\nSources: Apple AirPods Pro 3 specs, Apple Support (AirPods Pro 3 tech specs) and Apple Newsroom (Sept 2025), read 23 Dec 2026. Not sponsored. The earbuds in the video are our own drawings.\n\nSend this to whoever's eyeing AirPods. Upgrading or keeping? One word 👇",
-  "about": "What is really new in AirPods Pro 3 for someone with AirPods Pro 2: the quieter noise cancelling (Apple: up to 2x), heart rate (a watch already does it), and translation (Pro 2 gets it too).",
-  "concept": "our own drawing of the new earbud with a $249 tag beside the old Pro 2 bud; noise rings smooth into one lime ring on the new bud only; the pulse jumps onto a watch; the new bud pushes the translation chip over to the old bud; the card restyles into the verdict.",
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
+  "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
+  "concept": "our own drawing of the AirPods Pro 3 bud with a $249 tag beside the old Pro 2 bud, noise rings on both; the bud turns to show its outside mic; an inside-view card draws the noise, the anti-noise and what you hear (roar cancels flat: BUY; the cry's spikes get through: SKIP); the list adds Pro 3 vs Pro 2 (up to 2x: BUY); verdict with one big DEPENDS stamp; NEXT end card.",
   "cover": {
    "t": 0.4,
    "lines": [
-    "Your Pro 2,",
-    "or $249 new?"
+    "Plane roar: gone.",
+    "Crying baby: not."
    ],
    "accent": 1
   },
   "hashtags": [
    "#airpodspro3",
-   "#airpods",
+   "#noisecancelling",
    "#earbuds",
    "#techtips",
    "#gadgets"
   ],
   "keywords": [
-   "airpods pro 3 vs airpods pro 2",
-   "is airpods pro 3 worth it",
-   "airpods pro 3 worth upgrading",
-   "airpods pro 2 live translation",
+   "how does noise cancelling work",
+   "why noise cancelling doesn't block voices",
    "airpods pro 3 noise cancelling",
-   "airpods pro 3 heart rate"
+   "is airpods pro 3 worth it",
+   "airpods pro 3 vs airpods pro 2",
+   "noise cancelling crying baby plane"
   ],
   "palette": "black",
   "format": "verdict",
@@ -7868,7 +7867,7 @@
    "shotChanges": null,
    "hookType": "question",
    "look": "dark",
-   "hero": "the new earbud beside the old one, every feature answered by which of the two has it",
+   "hero": "the earbud and its inside view: what the mic hears, the anti-noise, what you hear",
    "firstSecondTension": "yes",
    "payoff": "verdict"
   }
@@ -7969,7 +7968,7 @@
   "channel": "web",
   "postOn": "2026-12-26",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
@@ -8018,5 +8017,151 @@
   "aiLabel": false,
   "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
   "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
+ },
+ "showreel-sheet-02-text": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
+  "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
+ },
+ "showreel-95-spinwobble": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
+  "aiLabel": false,
+  "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your",
+    "spinner wobble?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#svg",
+   "#webdev",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "loading spinner wobbles",
+   "svg rotate wrong center",
+   "transform-box fill-box",
+   "transform-origin svg",
+   "css spinner animation",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a checkout card whose loading spinner arc swings off its ring until transform-box: fill-box",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-97-listsort": {
+  "channel": "web",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+  "aiLabel": false,
+  "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your list",
+    "teleport when you sort?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#javascript"
+  ],
+  "keywords": [
+   "list jumps when sorting",
+   "animate list reorder css",
+   "view transition list sort",
+   "view-transition-name match-element",
+   "startViewTransition",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a small shop list whose rows jump to their new places in one frame until a view transition makes each row slide",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-96-popjump": {
+  "channel": "web",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+  "aiLabel": false,
+  "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
+  "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your page",
+    "jump on every popup?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps when popup opens",
+   "scrollbar gutter stable",
+   "modal layout shift",
+   "scrollbar disappears overflow hidden",
+   "css scroll lock",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page that jumps right each time its popup opens until scrollbar-gutter: stable",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  }
 }

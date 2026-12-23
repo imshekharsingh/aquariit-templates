@@ -1,0 +1,79 @@
+{
+ "name": "showreel-sheet-02-text",
+ "seek": "scripts/explainer/sheet-02-text.html",
+ "dur": 21,
+ "fps": 60,
+ "grain": 3,
+ "vignette": false,
+ "cover": 2.8,
+ "voice": {
+  "text": "Why does your total ignore half the numbers? Look where they sit: hugging the left. The sheet stored them as text, and SUM skips text. Here's the fix: SUMPRODUCT of VALUE. Every number counts, and the total is right. Works in Excel and Google Sheets.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+ "keywords": [
+  "sum not working",
+  "numbers stored as text",
+  "sum wrong total",
+  "sumproduct value",
+  "excel tips",
+  "google sheets tips",
+  "spreadsheet fix"
+ ],
+ "hashtags": [
+  "#excel",
+  "#googlesheets",
+  "#exceltips",
+  "#spreadsheet",
+  "#officehacks"
+ ],
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumproduct-function-16753e75-9f68-4874-94ac-4d2145a2fd2e",
+   "note": "Microsoft SUMPRODUCT: multiplies and sums arrays; with one array it returns its sum."
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/value-function-257d0108-07dc-437d-ae1c-bc2d3953d8c2",
+   "note": "Microsoft VALUE: converts a text string that represents a number to a number."
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89",
+   "note": "Microsoft SUM: text values in a range are ignored."
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3094294",
+   "note": "Google Sheets SUMPRODUCT."
+  },
+  {
+   "url": "local",
+   "note": "Checked 23 Dec 2026 in LibreOffice: B2:B5 = '40, 120, '85, 30: SUM = 150, SUMPRODUCT(VALUE(B2:B5)) = 275; Taxi '95 -> 285; Snacks 35 -> 290."
+  }
+ ],
+ "qa": {
+  "subject": [
+   36,
+   200,
+   482,
+   622
+  ],
+  "palette": {
+   "look": "sheet-paper",
+   "ground": [
+    "#f1eee7",
+    "#efebe3",
+    "#e9e5dc"
+   ],
+   "lead": "#4a3aff",
+   "support": [
+    "#ffffff",
+    "#f5f3ee",
+    "#e7e3d9"
+   ],
+   "text": "#17171b",
+   "hot": "#e5402a"
+  }
+ },
+ "max_len": 22.5
+}

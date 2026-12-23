@@ -5,7 +5,7 @@
 //   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
 //        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
 //   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
-//   POS.end(at, d)   end card, held at least 1.9 s (moved earlier if needed): "<name>" + "Nº <n+1>: <next>" (6 words at most)
+//   POS.end(at, d)   end card (heading, next line, the three stamps landing in a row), held at least 1.9 s (moved earlier if needed): "<name>" + "Nº <n+1>: <next>" (6 words at most)
 //   POS.reset()      in anchors() before placing stamps (anchors can run twice)
 //   POS.draw(t)      call at the end of the scene's seek(t); everything is a pure function of t
 //   POS.cues(g)      one soft thud ('hit') per stamp + a swish into the end card: CUES.cues = CUES.cues.concat(POS.cues())
@@ -78,7 +78,17 @@
     sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
-    END.el = e; END.b = b; return e;
+    // the three verdicts in a row under the next question (fills the lower third, lands one by one, keeps the hold alive)
+    END.row = ['pay', 'skip', 'depends'].map(function (st, i) {
+      var f = fill(st), d = div(e, null, null);
+      css(d, { position: 'absolute', left: (270 + (i - 1) * 124 - 52) + 'px', top: '600px', width: '104px', height: '104px', borderRadius: '50%', background: f.bg,
+        boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', opacity: 0 });
+      var w = div(d, null, null); w.textContent = WORD[st];
+      css(w, { position: 'absolute', left: '-20px', right: '-20px', top: '50%', marginTop: '-10px', textAlign: 'center', font: '800 18px/1.1 ' + FONT,
+        letterSpacing: st === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
+      return d;
+    });
+    END.bar = bar; END.el = e; END.b = b; return e;
   }
   function draw(t) {
     REG.forEach(function (r) {
@@ -90,12 +100,18 @@
       if (r.line) { var lo = out3((t - r.at - .15) / .25) * (1 - cl((t - r.out) / .3)); r.line.style.opacity = lo.toFixed(3); r.line.style.visibility = lo > .01 ? 'visible' : 'hidden'; }
     });
     if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
-      END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)'; }
+      END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
+      var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
+      END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
+      END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
+        d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
+        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .015 * (1 - Math.cos((h - a0) * 3))) : 1).toFixed(3) + ')'; }); }
   }
   function cues(g) {
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
-    if (END) out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
+    if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
+      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
