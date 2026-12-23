@@ -8601,5 +8601,36 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-story-1-dad-texts": {
+  "channel": "story",
+  "title": "Dad learns to text",
+  "concept": "One Last Thing Nº 1: a year of texts between a father and a daughter who moved away, told in one chat; the last message turns it.",
+  "note": "23 Dec 2026, thread 'Launch a storytelling channel'. The 55.0 s cut the client called beautiful: do not change its picture or timing.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "He asked how to send a photo. He sent his thumb.\nHe asked what LOL means.\nHe asked a lot of questions that year. 🤍\n\nSend this to the one who still texts in full sentences.",
+  "hashtags": [
+   "#shortstory",
+   "#storytime",
+   "#dad",
+   "#animation",
+   "#storytelling"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-1-dad-texts.jpg"
+  },
+  "keywords": [
+   "chat story",
+   "text message story",
+   "dad",
+   "family",
+   "living abroad",
+   "short story"
+  ],
+  "status": "finishing",
+  "changed": "The message bar sits higher so Instagram's caption doesn't cover “Coming!!”, and her bubbles are slightly wider. Words, timing and sound are the same."
  }
 }

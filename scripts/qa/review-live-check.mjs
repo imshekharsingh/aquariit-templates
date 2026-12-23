@@ -11,7 +11,9 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.p
 await page.goto(B + '/login?next=/'); await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]); await page.goto(B + '/'); await page.waitForTimeout(9000);
 const call = (path, body, hdr = true) => page.evaluate(async ([u, bd, h]) => { const r = await fetch(u, bd ? { method: 'POST', credentials: 'same-origin', headers: Object.assign({ 'Content-Type': 'application/json' }, h ? { 'X-Requested-With': 'reel' } : {}), body: JSON.stringify(bd) } : { credentials: 'same-origin', cache: 'no-store' }); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; }, [path, body, hdr]);
-const before = await call('/api/review'); ok(before.s === 200 && before.j && before.j.reviews, 'GET /api/review answers (' + before.s + ', ' + Object.keys((before.j || {}).reviews || {}).length + ' decisions)');
+// the server lists decisions in any order: compare key by key, and say what differs (24 Dec 2026: three real approvals failed this check by order alone)
+const same = (x, y) => { const d = [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((k) => { const f = (o) => (o ? JSON.stringify(Object.keys(o).sort().map((q) => [q, o[q]])) : ''); return f(x[k]) !== f(y[k]); }); if (d.length) console.log('DIFFERS: ' + d.map((k) => `${k} ${JSON.stringify(y[k])} -> ${JSON.stringify(x[k])}`).join(' | ')); return !d.length; };
+const before = await call('/api/review'); Object.entries((before.j || {}).reviews || {}).forEach(([k, r]) => console.log(`DECISION ${k}: ${r.state} ${r.day || ''} ${r.time || ''} valid ${r.valid}`)); ok(before.s === 200 && before.j && before.j.reviews, 'GET /api/review answers (' + before.s + ', ' + Object.keys((before.j || {}).reviews || {}).length + ' decisions)');
 { const st = await call('/api/review', { act: 'selftest' }); ok(st.s === 200 && st.j && st.j.ok, `the store saves: a test row written, read back and deleted (${st.s} ${JSON.stringify(st.j)})`); }
 const fake = 'showreel-zz-test-' + Date.now().toString(36);
 let r = await call('/api/review', { key: fake, act: 'approve', day: '2027-02-01', time: '23:55' }); ok(r.s === 400, `a made-up key is refused (${r.s} ${JSON.stringify(r.j)})`);
@@ -24,7 +26,7 @@ else console.log('SKIP no captions reel without a video found');
 r = await call('/api/review', { key: fake, act: 'approve', day: '2027-02-01', time: '23:55' }, false); ok(r.s === 403, `a request without the app header is refused (${r.s})`);
 { const v = await b.newContext(), vp = await v.newPage(); const s = await vp.request.post(B + '/api/review', { headers: { 'X-Requested-With': 'reel', 'Content-Type': 'application/json' }, data: { key: fake, act: 'approve', time: '20:00' }, maxRedirects: 0 }).then((x) => x.status()).catch(() => 0); ok(s >= 300, `a visitor without sign-in is refused (${s})`); await v.close(); }
 // a store that does not answer proves nothing: every comparison below needs a real 200 on both sides
-const after = await call('/api/review'); ok(after.s === 200 && before.s === 200 && JSON.stringify(after.j.reviews) === JSON.stringify(before.j.reviews), 'nothing was recorded by this check');
+const after = await call('/api/review'); ok(after.s === 200 && before.s === 200 && same(after.j.reviews, before.j.reviews), 'nothing was recorded by this check');
 const auto = await call('/api/auto'), waiting = Object.entries(after.j.reviews || {}).filter(([, x]) => x.state !== 'approved' || !x.valid).map(([k]) => k);
 const listed = ((auto.j && auto.j.reels) || []).map((x) => x.key || x.reel);
 ok(auto.s === 200, `uploader list answers (${auto.s}; release ${auto.j && auto.j.release}; ${listed.length} reels: ${listed.join(', ') || 'none'})`);
@@ -39,7 +41,7 @@ if (rv) { await rv.click(); await page.waitForTimeout(2500);
   ok(!(await page.$eval('#sheet .rv-back', (x) => x.hidden)) && /Send back/.test(await page.textContent('#sheet [data-act=notfit]')), 'Not fit opens keep/move day + note, then Send back');
   console.log('SHOT notfit-open ' + (await page.screenshot({ type: 'jpeg', quality: 65 })).toString('base64'));
   await page.click('#sheet [data-act=approve]'); await page.waitForTimeout(400); ok(/Approve|Save/.test(await page.textContent('#sheet [data-act=approve]')) && await page.$eval('#sheet .rv-back', (x) => x.hidden), 'Cancel closes it without sending');
-  const end = await call('/api/review'); ok(end.s === 200 && before.s === 200 && JSON.stringify(end.j.reviews) === JSON.stringify(before.j.reviews), 'still nothing recorded after the sheet test'); }
+  const end = await call('/api/review'); ok(end.s === 200 && before.s === 200 && same(end.j.reviews, before.j.reviews), 'still nothing recorded after the sheet test'); }
 else console.log('SKIP nothing waits for his OK');
 // the same request many times over: a stuck one must not block the rest
 { const many = await Promise.all(Array.from({ length: 12 }, (_, i) => call(['/api/review', '/api/auto', '/api/uploaded', '/api/trial'][i % 4]))); const bad = many.filter((x) => x.s !== 200).length; ok(!bad, `12 requests at once all answer (${bad} failed)`); }

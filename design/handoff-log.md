@@ -5104,3 +5104,6 @@ New workflow blender-finish.yml + scripts/blender/finish.py: silent master in R2
 ## 24 Dec 2026 · One Last Thing (@onelastthing.stories) joins the studio app
 Channel key "story": a row in the day view; captions.json `title` names a reel in the app. Dad, the dog and the tree are in the watch-only Stories group. Dad becomes a normal approval (Fri 25 Dec 20:00 suggested) once its final file and review record are in. The classic app leaves channel story out (it would show as a web reel).
 - 24 Dec ~01:20 IST (web trial thread): trial slot Mon 28 Dec 20:00 IST reserved for the 3D app-layers reel (client picked the clip 24 Dec); built by the thread 'Show what our animation can do'. trial-plan.json ladder 10; no other reel for that slot.
+
+## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
+captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
