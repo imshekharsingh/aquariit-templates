@@ -29,5 +29,14 @@
    "note": "Original fiction told in a chat we designed: no real people, places, apps or facts. No country named."
   }
  ],
- "max_len": 60
+ "max_len": 60,
+ "qa": {
+  "textclear_ok": [
+   [
+    42,
+    48,
+    "coordinator, 24 Dec 2026: a drawn snowflake on the C of the 4C door plate, then the photo scrolling under the chat header; both numbers read clearly and the next message repeats them"
+   ]
+  ]
+ }
 }

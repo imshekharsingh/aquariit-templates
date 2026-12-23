@@ -10,7 +10,9 @@ Changed since the cut he first watched: message bar and chat 156 px higher, her 
 7. Voice: PASS: no narrator; reading time fits: each message stays alone for at least its length / 16 letters a second + 0.5 s before the next one lands
 8. Sound: PASS: the kit only (soft blips per message, a low bed, three knocks); the stored preview of the first cut, same sound plan, read SOUND GATE: ok -13.8 LUFS; the posting render's own gate decides. Read on meters, not heard by the builder
 10. Facts: PASS: original fiction; no real people, places, apps or facts, no country named
-11. Post data: PASS: captions.json entry with channel, postOn, postAt, concept; 6 keywords, 5 hashtags
+11. Post data: PASS: captions.json has channel story, Thu 24 Dec 2026 20:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover (scripts/cover/art/showreel-story-1-dad-texts.jpg, made again from this cut)
 17. Strobes: PASS: FLOW: strobes 0
 
 Reported, not hidden: still stretches at 15.8-18.2 s, 33.5-36.9 s and 37.3-39.9 s are the pauses of the story ("Papa, I won't make it home this year"); the page is light.
+Accepted by the coordinator (24 Dec 01:44 IST, this reel only, not named to the client): TEXT CLEAR at 42-48 s, a drawn snowflake on the C of "4C", then the photo scrolling under the header (config qa.textclear_ok).
+PREFLIGHT-ALL: FAIL REVIEW - item 11 still has the template's placeholder evidence

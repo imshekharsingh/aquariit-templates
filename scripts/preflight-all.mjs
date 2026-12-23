@@ -52,7 +52,7 @@ const lenCap = /^showreel-tech-/.test(cfg.name || '') ? 40 : 25;
 const ENGINE = (() => { try { return (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[cfg.name] || {}).engine || ''; } catch { return ''; } })();
 // the story channel (client's coordinator, 24 Dec 2026; design/story-lane.md): short stories run up to 60 s and may be light; only for captions.json "channel": "story"
 const STORY = (() => { try { return (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[cfg.name] || {}).channel === 'story'; } catch { return false; } })();
-const STORY_DROPPED = ['OQA-BULK', 'RENDER-SIZE-BULK'];   // near-white shapes: a light page or chat bubble is the look itself
+const STORY_DROPPED = ['OQA-BULK', 'RENDER-SIZE-BULK', 'OQA-SPREAD', 'RENDER-SIZE-SPREAD'];   // near-white shapes (a light page is the look) and an emptier lower third (a chat screen)
 const maxLen = STORY ? 60 : ENGINE === C3_3D ? 35 : Math.min(lenCap, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
 if (dur && dur > maxLen) fail('LENGTH', dur, `the reel is ${dur} s; the limit is ${maxLen} s (aim 17-19 s): cut words, not pace`);
 
