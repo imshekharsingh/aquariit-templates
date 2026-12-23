@@ -46,6 +46,9 @@ const b = await chromium.launch(), fails = [], errors = [];
 const MAC = process.argv.includes('--mac');
 // the web studio switch: off in the main run (he posts web by hand: Post buttons), on with --web-auto
 const AUTO_WEB = process.argv.includes('--web-auto');
+let FAIL_REF = false, WOKE = true, refs = [
+  { id: 52, created: '2026-12-23T10:00:00Z', channel: 'web', url: 'https://www.instagram.com/reel/abc/', note: null, state: 'new', reply: 'Being studied', stills: [] },
+  { id: 49, created: '2026-12-20T05:00:00Z', channel: 'c3', file: { type: 'video/mp4', name: 'clip.mp4', size: 9e6 }, note: 'Love how the camera moves', state: 'studied', reply: 'The object stays in place and only the part being explained changes. We now use that in every fix scene.', stills: [] }];
 let FAIL_REVIEW = false, FAIL_READ = false;
 const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
@@ -68,6 +71,11 @@ await page.route('**/*', async (route) => {
   if (p === '/api/review' && FAIL_REVIEW) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/review') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData());
     if (bd.act === 'approve') reviews[bd.key] = { state: 'approved', day: bd.day, time: bd.time, valid: true }; else if (bd.act === 'notfit') reviews[bd.key] = { state: 'rework', day: bd.day, note: bd.note, valid: false }; else delete reviews[bd.key]; return json({ ok: true }); }
+  if (p === '/api/refs' && m === 'GET') return json({ refs });
+  if (p.startsWith('/api/refs')) { const h = route.request().headers()['content-type'] || '', raw = /json/.test(h) ? route.request().postData() : ''; calls.push(m + ' ' + p + u.search + ' ' + raw); if (FAIL_REF) return json({ error: 'db-unavailable' }, 503);
+    if (/\/part$/.test(p)) return json({ ok: true, partNumber: +u.searchParams.get('n'), etag: 'e' }); if (/\/start$/.test(p)) return json({ ok: true, id: 77, partSize: 64 * 1048576 });
+    if (/\/delete$/.test(p)) { refs = refs.filter((r) => r.id !== +p.split('/')[3]); return json({ ok: true }); }
+    const bd = /json/.test(h) && raw ? JSON.parse(raw) : {}; if (p === '/api/refs') refs.unshift({ id: 78, created: new Date(NOW).toISOString(), channel: bd.channel, url: bd.url, note: bd.note, state: 'new', stills: [] }); return json({ ok: true, id: 78, woke: WOKE }); }
   if (p === '/api/shorts') return json({ posted: {} });
   if (p === '/api/auto') return json({ release: 'approval', channels: { web: { studio: AUTO_WEB, app: true }, c3: { studio: true, app: true }, tech: { studio: false, app: true } }, reels: [] });
   if (p === '/api/yt') return json({ setUp: true, channels: { web: { connected: false }, c3: { connected: true, channel: 'Turns Out', url: 'https://youtube.com/@x' } } });
@@ -182,6 +190,20 @@ ok((await page.$$('.gcard')).length === JSON.parse(readFileSync(join(ROOT, 'stud
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
 for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(120); const sw = await page.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 390, t + ': no sideways overflow mid-transition (' + sw + ')'); }
 await page.goto('http://studio.test/studio/#reel=showreel-91-btnwiggle'); await page.waitForTimeout(1500); ok(/Button jumps|btnwiggle/i.test(await page.textContent('#sheet')) && await page.$('#sheet.on'), 'Notification link #reel=<name> opens that reel');
+// Add reference (24 Dec 2026): one button on every tab; a link, a screenshot and a big clip all reach /api/refs; a failure keeps what was typed
+await page.goto('about:blank'); await page.goto('http://studio.test/studio/'); await page.waitForTimeout(900);
+for (const t of ['lab', 'calendar', 'library', 'growth', 'today']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(150); ok(await page.isVisible('#ref-add'), 'Add reference button on ' + t); }
+await page.waitForTimeout(500); await shot('10-today-ref-button'); await page.click('#ref-add'); await page.waitForTimeout(500); await shot('10-reference');
+{ const t = await page.textContent('#sh-body'); ok(/Being studied/.test(t) && /Studied/.test(t) && /The object stays in place/.test(t), 'References: state and what was taken'); }
+await page.click('.ref .btn.go'); ok(/Paste a link or choose a file/.test(await page.textContent('.ref-msg')), 'Reference: empty send says what is missing');
+await page.fill('.ref input[type=url]', 'instagram.com/reel/xyz'); await page.click('.ref .chip:has-text("Turns Out")'); await page.fill('.ref textarea', 'Slow push in');
+FAIL_REF = true; await page.click('.ref .btn.go'); await page.waitForTimeout(300); ok(/Not sent/.test(await page.textContent('.ref-msg')) && (await page.inputValue('.ref input[type=url]')) === 'instagram.com/reel/xyz', 'Reference: a failure says so and keeps the link'); FAIL_REF = false;
+await page.click('#sh-x'); await page.waitForTimeout(400); await page.click('#ref-add'); await page.waitForTimeout(400); ok((await page.inputValue('.ref textarea')) === 'Slow push in', 'Reference: closing the sheet keeps the draft');
+await page.click('.ref .btn.go'); await page.waitForTimeout(500); ok(calls.some((c) => c === 'POST /api/refs {"url":"https://instagram.com/reel/xyz","note":"Slow push in","channel":"c3"}'), 'Reference: link, note and channel sent'); ok(/The studio has been alerted/.test(await page.textContent('.ref-msg')) && /Waiting to be studied/.test(await page.textContent('.ref-list')), 'Reference: sent, listed as waiting'); await shot('10-reference-sent');
+await page.setInputFiles('.ref input[type=file]', { name: 'shot.png', mimeType: 'image/png', buffer: Buffer.alloc(2000, 1) }); WOKE = false; await page.click('.ref .btn.go'); await page.waitForTimeout(500); ok(calls.some((c) => /^POST \/api\/refs\/upload\?channel=c3&note=&name=shot\.png/.test(c)), 'Reference: screenshot uploaded'); ok(/6 AM check/.test(await page.textContent('.ref-msg')), 'Reference: a failed alert is said plainly'); WOKE = true;
+{ const big = join((await import('node:os')).tmpdir(), 'ref-big.mp4'), fs = await import('node:fs'); fs.writeFileSync(big, ''); fs.truncateSync(big, 130 * 1048576); await page.setInputFiles('.ref input[type=file]', big); await page.click('.ref .btn.go'); await page.waitForFunction(() => /alerted|Not sent/.test(document.querySelector('.ref-msg').textContent), null, { timeout: 30000 }).catch(() => {});
+  ok(calls.filter((c) => /\/api\/refs\/77\/part\?n=[123]/.test(c)).length === 3 && calls.some((c) => /\/77\/complete/.test(c)), 'Reference: a 130 MB clip goes up in 3 parts'); fs.unlinkSync(big); }
+await page.click('.ref-lk:has-text("Remove")'); await page.click('.ref-lk:has-text("Tap again")'); await page.waitForTimeout(400); ok(!/Waiting to be studied/.test(await page.textContent('.ref-list')), 'Reference: remove takes two taps'); await page.click('#sh-x'); await page.waitForTimeout(400);
 // The store can't be read: nothing asks for an OK, nothing offers Post; a phone that has seen the state before keeps showing it
 FAIL_READ = true;
 const readLanes = () => page.evaluate(() => [...document.querySelectorAll('.lane')].map((e) => e.textContent).join(' | '));

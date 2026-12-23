@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: read (answers + new feedback; also tidies the Inbox), list (everything the owner sees), tidy, add, clear, mark, unmark, feedback (new feedback only), feedback-done, refs (new references + previews), refs-done or refs-study (action count of references and our reels)
+        description: read (answers + new feedback; also tidies the Inbox), list (everything the owner sees), tidy, add, clear, mark, unmark, feedback (new feedback only), feedback-done, refs (new references + previews), refs-done, refs-study (action count of references and our reels) or refs-test (sends a test reference as the app does, checks it, removes it)
         type: choice
-        options: [read, list, tidy, add, clear, mark, unmark, feedback, feedback-done, refs, refs-done, refs-study]
+        options: [read, list, tidy, add, clear, mark, unmark, feedback, feedback-done, refs, refs-done, refs-study, refs-test]
         default: read
       asks:
         description: 'add: [{"id":"x","question":"...","why":"...","kind":"yesno|done|text"}] · clear: ["x"] · mark: {"showreel-x":"ISO time"} · unmark: ["showreel-x"] · feedback-done: {"ids":[3],"note":"what was done"} · refs-done: {"ids":[3],"state":"studied|used","note":"..."} · refs: {"full":[9,10]} (whole clip, 1 frame a second) · refs-study: {"ids":[42],"fetch":true} (full-rate source, lossless WAV, 30 fps frame tars -> R2 c/refs/ + 3-day artifact) · refs-study: {"ids":[10],"reels":["study/showreel-x-preview.mp4"],"sheets":true,"lab":true}'
