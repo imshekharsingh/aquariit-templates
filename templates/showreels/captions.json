@@ -7671,8 +7671,8 @@
   "cover": {
    "t": 0.4,
    "lines": [
-    "12 %, leaving in 20 min.",
-    "Faster charger?"
+    "You leave in 20 min.",
+    "12 %. Faster charger?"
    ],
    "accent": 1
   },
