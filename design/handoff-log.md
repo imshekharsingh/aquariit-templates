@@ -4997,3 +4997,6 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 ## 23 Dec 2026 ~22:15 IST · claude/poster-retry-safe · an app fault can neither drop an approved reel nor post one twice
 - Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
 - Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
+
+## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
+/api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
