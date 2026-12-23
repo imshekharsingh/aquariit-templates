@@ -47,7 +47,7 @@ on:
         type: boolean
         default: false
       comments_limit:
-        description: With comments, how many latest posts per account to read (default 12, at most 50; the 31 Oct number-wiggle original needs ~45)
+        description: With comments, how many latest posts per account to read (default 12, at most 150; the 31 Oct number-wiggle original is ~60 back on web)
         required: false
         default: ''
       state_only:
