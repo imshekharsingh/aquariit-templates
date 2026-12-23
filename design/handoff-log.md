@@ -5000,3 +5000,6 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 
 ## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
 /api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
+
+## 23 Dec 2026 ~22:55 IST · Planned reels being reworked show on their day
+A hidden reel with looked.ok false and no heldNote used to leave its day reading "No reel planned" (popup jump, Mon 28 Dec). It now reads "Being reworked · <title>". studio-live-shots scrolls through once before the Mac picture and prints COVERS IN LAST POSTS, so blank covers in a shot are real ones.
