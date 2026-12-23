@@ -4941,3 +4941,6 @@ Client 20:27 IST: he reviews every reel, approves it and sets its post time in t
 - Every channel has a studio switch in design/auto-post.json (web + Tech off, Turns Out on). Late approval posts as soon as possible, up to 24 h.
 - The "any post in the last 90 min" stop is replaced by a match on the words below the first line (web main + trial can share a time).
 - Tests: scripts/qa/auto-post-test.mjs rewritten. Runbook design/auto-post.md rewritten.
+## 23 Dec 2026 ~21:15 IST · claude/approval-poster-link · the uploader reads his approvals
+- autoApprovals now calls listApprovals (the app's approval store, PR 4720), so an approval he gives in the app is what the Worker posts at his time.
+- Turns Out is the only channel switched on; web and Tech stay off. auto-post-test part 2b: a stored approval posts, a changed file stops it.

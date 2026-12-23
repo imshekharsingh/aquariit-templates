@@ -1444,8 +1444,8 @@ export function autoPostPlan(now, cfg, caps, state) {
   }
   return out;
 }
-// his approvals as the app holds them (reel_review). Placeholder until the approval store is on main: then this calls its listApprovals(env).
-async function autoApprovals(env) { void env; return []; }
+// his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
+async function autoApprovals(env, caps = null) { try { return await listApprovals(env, caps); } catch { return []; } }
 async function autoDb(env) {
   const db = await postDbOf(env); if (!db) return null;
   await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL)'),
@@ -1464,7 +1464,7 @@ async function autoState(env, db, names, approvals = []) {
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
 async function autoOwned(env, db, caps) {
-  try { const approvals = await autoApprovals(env), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+  try { const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
     const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
     return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
       return c && c.on && m.channel === e.ch && !st.off.has(e.ch) && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
@@ -1472,7 +1472,7 @@ async function autoOwned(env, db, caps) {
 }
 async function autoPost(env, now = Date.now()) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
-  const approvals = await autoApprovals(env), caps = await captionsOf(env), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
+  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
   // a running studio post silent for 30 min is dead: failed, with a push (a retry checks Instagram first, so it never posts twice)
   for (const r of ((await db.prepare("SELECT * FROM ig_publish WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
     if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
@@ -1513,7 +1513,7 @@ async function autoApi(request, env) {
     else if (b && typeof b.reel === 'string' && POST_REEL.test(b.reel)) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
     else return jres({ error: 'bad-request' }, 400);
   }
-  const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env).catch(() => []), es = autoEntries(approvals, caps), now = Date.now();
+  const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG);
