@@ -2,7 +2,7 @@
  "name": "showreel-tech-night-stack",
  "seek": "scripts/explainer/tech-night-stack.html",
  "style": "Tech buyer's-question reel (verdict series): is night mode real, or faked? Our own phone on a dark street; its camera fires up to 15 quick grainy shots that fan out behind it, line up (the piece where the cat moved drops away), then stack into the screen and the grain really averages out. Reveal: it isn't one photo, it's many stacked; the phone only picks brightness and colour (two dials). Verdict: one SKIP stamp on the phone (paying more just for night mode), Pixel 10a chip (Night Sight, $549). Send line, NEXT end card over the dimmed phone. One still camera with a slow push; house look tech-graphite-cobalt.",
- "dur": 36.8,
+ "dur": 37.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -37,11 +37,11 @@
    null,
    null,
    null,
-   null,
+   0.85,
    null,
    null,
    0.85,
-   null,
+   0.85,
    null,
    0.85
   ]
@@ -113,7 +113,7 @@
    ],
    [
     27.0,
-    36.8,
+    37.6,
     "the SKIP stamp's word sits on its own graphite fill by design (series stamp, scripts/kit/payorskip.js)"
    ]
   ],
@@ -129,9 +129,14 @@
     "the stack fans out on 'many'"
    ],
    [
-    30.0,
+    27.4,
+    28.7,
+    "the phone flips to show its back (Pixel 10a, $549)"
+   ],
+   [
+    29.1,
     30.7,
-    "the SKIP stamp lands"
+    "the phone flips back, then the SKIP stamp lands"
    ]
   ]
  },
