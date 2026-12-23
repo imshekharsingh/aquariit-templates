@@ -224,15 +224,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
-      END.row.forEach(function (d, i) { var a0 = .15 + i * .22, q = cl((h - a0) / .2), on = h >= a0;
+      END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
-        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .02 * Math.sin((h - a0) * 3)) : 1).toFixed(3) + ')'; }); }
+        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .015 * (1 - Math.cos((h - a0) * 3))) : 1).toFixed(3) + ')'; }); }
   }
   function cues(g) {
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .15 + i * .22 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
@@ -3797,7 +3797,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('othr').style.transform = 'rotate(' + (-osw * .5).toFixed(2) + 'deg)'; $('otag').style.transform = 'rotate(' + (osw * .5).toFixed(2) + 'deg)';
     var mixc = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = [16, 8, 0].map(function(sh){ return Math.round(((x >> sh) & 255) * (1 - k) + ((y >> sh) & 255) * k); }); return 'rgb(' + c.join(',') + ')'; };
     $('otag').style.background = mixc('#2a2b30', SET.rim, lit); $('otag').style.color = mixc('#c9cad0', '#101113', lit);   // eased, never a one-frame flip
-    var rf = 1 - E.inOut3(P(t, A.wv - .3, A.wv + .4)); $('rnew').style.opacity = (.5 + .3 * rf).toFixed(3); $('rold').style.opacity = (.42 + .3 * rf).toFixed(3);
+    var rf = 1 - E.inOut3(P(t, A.wv - .3, A.wv + .4)); $('rnew').style.opacity = (.5 + .42 * rf).toFixed(3); $('rold').style.opacity = (.42 + .42 * rf).toFixed(3);
     // ---- the world: a slow push ----
     var vz = 1 + .03 * E.inOut3(P(t, 0, DUR)); $('world').style.transform = 'scale(' + vz.toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 16 - 300).toFixed(1) + 'px,' + (-t * 6).toFixed(1) + 'px)';
@@ -3871,7 +3871,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     glow(nc.x / 2, nc.y / 2, 120, SET.lift, .26 * (.85 + .15 * Math.sin(t * 2))); if (settle > 0) glow(nc.x / 2, nc.y / 2, 90, SET.accent, .07 * settle * calmO); if (lit > 0) glow(oc.x / 2, oc.y / 2, 80, SET.rim, .08 * lit);
     // ---- live captions (from the title to the verdict; the card takes their place) ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(roar|cancels|twice)/i.test(w) ? 'var(--fix)' : /^(cry|baby|sudden|through)/i.test(w) ? 'var(--acc)' : null; });
-    var endUp = t >= A.endc + .1; ['card', 'wv', 'send', 'cap2'].forEach(function(id){ if (endUp) $(id).style.visibility = 'hidden'; });
+    var endUp = t >= A.endc + .1; ['card', 'wv', 'send'].forEach(function(id){ if (endUp) $(id).style.visibility = 'hidden'; }); $('cap2').style.visibility = endUp ? 'hidden' : '';
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
