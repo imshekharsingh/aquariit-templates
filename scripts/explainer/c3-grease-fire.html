@@ -3585,7 +3585,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     T.gone0 = T.rw0; T.gone1 = T.rw0 + .55;                          // the glass leaves to the right
     T.lid0 = T.lid - .62; T.lid1 = T.lid + .04;                      // the lid slides on, lands on "lid"
     T.src0 = T.sinks - .2; T.src1 = T.throws - .1;
-    T.mv0 = T.carry - .15; T.mv1 = T.sink + .1; T.bk0 = T.leave - .05; T.bk1 = T.leave + .55;   // the what-if: the burning pan is carried off, spills, then rewinds back
+    T.mv0 = T.carry - .15; T.mv1 = T.sink + .1; T.bk0 = T.leave - .05; T.bk1 = T.leave + .4; T.pin = T.where - .05;   // the what-if: the burning pan is carried off, spills, then rewinds back
     window.COVER = 0.5; window.__T = T;
     var PD = PV.drop($('send'), T.sendW, { from: 'top', nudge: [] });
     S('glassBox', { left: '300px', top: '316px', width: '156px', height: '112px' });
@@ -3669,9 +3669,12 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     w += '<path d="M' + (cx0 + 26) + ' ' + (cb - 92) + ' L' + (cx0 + 20) + ' ' + (cb - 210) + '" stroke="' + SOFT + '" stroke-width="6" stroke-linecap="round"/><ellipse cx="' + (cx0 + 19) + '" cy="' + (cb - 222) + '" rx="13" ry="20" fill="' + GRAPH + '"/>';
     w += '<path d="M' + (cx0 + 44) + ' ' + (cb - 92) + ' L' + (cx0 + 52) + ' ' + (cb - 180) + '" stroke="' + GRAPH + '" stroke-width="6" stroke-linecap="round"/><rect x="' + (cx0 + 40) + '" y="' + (cb - 222) + '" width="26" height="44" rx="6" fill="' + SOFT + '" transform="rotate(5 ' + (cx0 + 52) + ' ' + (cb - 200) + ')"/>';
     w += '<path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + ' L' + (cx0 + 64) + ' ' + cb + ' L' + (cx0 + 6) + ' ' + cb + ' Z" fill="' + mix(LIFT, WHITE, .35) + '"/><path d="M' + cx0 + ' ' + (cb - 96) + ' L' + (cx0 + 70) + ' ' + (cb - 96) + '" stroke="' + rgba(WHITE, .6) + '" stroke-width="3"/>';
-    var bx0 = 486;                                                                                                            // the bottle of cooking oil (right)
-    w += '<path d="M' + (bx0 + 12) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 170) + ' L' + (bx0 + 26) + ' ' + (cb - 140) + ' Q' + (bx0 + 40) + ' ' + (cb - 124) + ' ' + (bx0 + 40) + ' ' + (cb - 104) + ' L' + (bx0 + 40) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + cb + ' L' + (bx0 - 2) + ' ' + (cb - 104) + ' Q' + (bx0 - 2) + ' ' + (cb - 124) + ' ' + (bx0 + 12) + ' ' + (cb - 140) + ' Z" fill="' + rgba(OILB, .9) + '" stroke="' + rgba(SOFT, .5) + '" stroke-width="2"/>';
-    w += '<rect x="' + (bx0 + 10) + '" y="' + (cb - 186) + '" width="18" height="18" rx="4" fill="' + GRAPH + '"/><rect x="' + (bx0 + 2) + '" y="' + (cb - 84) + '" width="34" height="44" rx="5" fill="' + WHITE + '"/><path d="M' + (bx0 + 4) + ' ' + (cb - 110) + ' L' + (bx0 + 4) + ' ' + (cb - 6) + '" stroke="' + rgba(WHITE, .7) + '" stroke-width="3" stroke-linecap="round"/>';
+    var tx0 = 498, sg = eio(seg(t, T.mv0 - .5, T.mv0 + .3)) * (1 - eio(seg(t, T.bk1, T.bk1 + .6)));                     // the tap over the sink (right); it catches the light while the pan heads its way
+    w += '<rect x="452" y="552" width="88" height="10" rx="3" fill="' + mix(G2, SOFT, .3) + '"/><rect x="452" y="552" width="88" height="3" fill="' + rgba(WHITE, .85) + '"/>';
+    w += '<path d="M' + (tx0 + 14) + ' 552 L' + (tx0 + 14) + ' 430 Q' + (tx0 + 14) + ' 392 ' + (tx0 - 18) + ' 392 Q' + (tx0 - 44) + ' 392 ' + (tx0 - 44) + ' 418 L' + (tx0 - 44) + ' 432" fill="none" stroke="url(#gHand)" stroke-width="12" stroke-linecap="round"/>';
+    w += '<path d="M' + (tx0 + 10) + ' 540 L' + (tx0 + 10) + ' 432 Q' + (tx0 + 10) + ' 398 ' + (tx0 - 16) + ' 397" fill="none" stroke="' + rgba(WHITE, .55 + .35 * sg) + '" stroke-width="3" stroke-linecap="round"/>';
+    w += '<rect x="' + (tx0 + 2) + '" y="532" width="26" height="22" rx="5" fill="' + GRAPH + '"/><rect x="' + (tx0 + 28) + '" y="520" width="14" height="8" rx="3" fill="' + SOFT + '"/>';
+    if (sg > .01) w += '<ellipse cx="' + (tx0 - 10) + '" cy="470" rx="70" ry="90" fill="' + rgba(WHITE, .35 * sg) + '" filter="url(#bL)"/>';
     $('world').innerHTML = w;
     // ---- the hero: the pan on the hob, its fire, the glass, the lid, the knob
     var die = 1 - eio(seg(t, T.lid1, T.lid1 + .9));
@@ -3700,7 +3703,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var settle = 2.2 * spring(seg(t, T.lid1 - .02, T.lid1 + .6)) + 1.5 * spring(seg(t, T.throws, T.throws + .7));
     // the second what-if: the burning pan is lifted off toward the sink (it tips, oil spills on the hob), then rewinds back onto the burner
     var mv = eio(seg(t, T.mv0, T.mv1)) * (1 - eio(seg(t, T.bk0, T.bk1))), mrot = mv * (7 + 2.2 * Math.sin(t * 8.5)), mdx = 30 * mv, mdy = -54 * mv + 3 * mv * Math.sin(t * 11);
-    var back2 = 2.5 * spring(seg(t, T.bk1 - .02, T.bk1 + .6));
+    var back2 = 2.5 * spring(seg(t, T.bk1 - .02, T.bk1 + .6)) + 4 * spring(seg(t, T.pin, T.pin + .8)) + 3 * spring(seg(t, T.pin + .45, T.pin + 1.2));
     g += '<g transform="translate(' + f1(mdx) + ' ' + f1(mdy + back2) + ') rotate(' + mrot.toFixed(2) + ' ' + PX + ' ' + PY + ')">';
     g += '<g transform="translate(0 ' + f1(settle) + ')">';
     g += '<path d="M' + (PX - RX + 14) + ' ' + (PY + 8) + ' L26 ' + (PY - 8) + ' Q8 ' + (PY - 9) + ' 8 ' + (PY + 4) + ' Q8 ' + (PY + 16) + ' 26 ' + (PY + 15) + ' L' + (PX - RX + 16) + ' ' + (PY + 30) + ' Z" fill="url(#gHand)"/>' +
@@ -3724,6 +3727,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     g += '<path d="M' + (PX - RX) + ' ' + PY + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (PX + RX) + ' ' + PY + '" fill="none" stroke="' + rgba(WHITE, .55) + '" stroke-width="3"/>';
     g += '</g>';
     // the fire (behind the lid once it lands), then the what-if fireball
+    g += '</g><g transform="translate(' + f1(mdx + (RX * .15) * Math.sin(mrot * Math.PI / 180)) + ' ' + f1(mdy + back2) + ') translate(' + PX + ' ' + OY + ') scale(1 ' + (1 + .3 * mv).toFixed(3) + ') translate(' + (-PX) + ' ' + (-OY) + ')">';
     g += F.svg;
     if (lick > 0) { [-1, 1].forEach(function(s){ g += tongue(PX + s * (RX + 4), PY + 2, 26 * lick, 46 * lick, s * 18 * lick, HERO, .9); g += tongue(PX + s * (RX + 4), PY + 2, 13 * lick, 26 * lick, s * 10 * lick, mix(HERO, WHITE, .42), 1); }); }
     var pf = seg(t, T.steam - .05, T.throws + .1); if (pf > 0 && pf < 1) { var pr = 30 + 60 * eo(pf); g += '<g filter="url(#bM)" opacity="' + (.85 * Math.sin(Math.PI * pf)).toFixed(3) + '">'; for (var pl = 0; pl < 6; pl++){ var pa = pl * 1.05 + pf * 2; g += '<circle cx="' + f1(336 + Math.cos(pa) * pr * .5) + '" cy="' + f1(OY - 30 - 60 * pf - Math.abs(Math.sin(pa)) * pr * .45) + '" r="' + f1(pr * (.32 + .12 * hash(pl + 60))) + '" fill="' + WHITE + '"/>'; } g += '</g>'; }   // the steam puff out of the oil
@@ -3737,10 +3741,19 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
       for (var sd = 0; sd < 7; sd++){ var sq = seg(t, T.sink - .3 + sd * .14, T.sink + .15 + sd * .14) * (1 - seg(t, T.bk0, T.bk0 + .2)); if (sq <= 0 || sq >= 1) continue;
         var sxd = rimX - 6 + 10 * hash(sd + 60) + 14 * sq, syd = rimY + 4 + (600 - rimY) * sq * sq;
         g += tongue(sxd, syd + 6, 12, 26, 0, HERO, .95) + '<circle cx="' + f1(sxd) + '" cy="' + f1(syd) + '" r="6" fill="' + mix(HERO, WHITE, .3) + '"/>'; }
-      if (spf > .01) { g += '<ellipse cx="' + f1(rimX - 24) + '" cy="604" rx="' + f1(80 * spf) + '" ry="' + f1(12 * spf) + '" fill="' + OIL + '"/><ellipse cx="' + f1(rimX - 24) + '" cy="545" rx="' + f1(110 * spf) + '" ry="' + f1(70 * spf) + '" fill="' + rgba(HERO, .45 * spf) + '" filter="url(#bL)"/>';
+      if (spf > .01) { g += '<ellipse cx="' + f1(rimX - 40) + '" cy="606" rx="' + f1(64 * spf) + '" ry="' + f1(12 * spf) + '" fill="' + OIL + '"/><ellipse cx="' + f1(rimX - 40) + '" cy="545" rx="' + f1(100 * spf) + '" ry="' + f1(70 * spf) + '" fill="' + rgba(HERO, .45 * spf) + '" filter="url(#bL)"/>';
         [[1, HERO2, .95], [.72, HERO, 1], [.45, mix(HERO, WHITE, .42), 1]].forEach(function(l){ for (var sf = 0; sf < 7; sf++){ var ux = (sf - 3) / 3;
-          var hh = spf * l[0] * (96 + 34 * hash(sf + 80) + 24 * Math.sin(t * 6.3 + sf * 2.1)) * (1 - .5 * ux * ux);
-          g += tongue(rimX - 24 + ux * 66, 606, 36 * l[0] * spf, hh, (12 * Math.sin(t * 5 + sf)) * l[0], l[1], l[2]); } }); } }
+          var fl = 1 + .5 * Math.sin(Math.PI * seg(t, T.sink - .05, T.sink + .6)), hh = spf * fl * l[0] * (80 + 30 * hash(sf + 80) + 22 * Math.sin(t * 6.3 + sf * 2.1)) * (1 - .55 * ux * ux);
+          g += tongue(rimX - 40 + ux * 50 + 4 * Math.sin(t * 3 + sf), 608 - 5 * (1 - ux * ux), 30 * l[0] * spf, hh, (12 * Math.sin(t * 5 + sf)) * l[0], l[1], l[2]); } }); } }
+    if (spf > .01) for (var em = 0; em < 8; em++){ var ep = ((t - T.sink) * .9 + em / 8) % 1; if (ep < 0) continue;
+      g += '<circle cx="' + f1(rimX - 40 + (hash(em + 90) - .5) * 90 + 10 * Math.sin(t * 4 + em)) + '" cy="' + f1(596 - 170 * ep) + '" r="' + f1(3.5 * (1 - ep) + 1) + '" fill="' + (em % 2 ? HERO : mix(HERO, WHITE, .5)) + '" opacity="' + (spf * (1 - ep)).toFixed(3) + '"/>'; }
+    // the rewind trail: soft arcs from where the pan was carried back to the burner
+    var tr2 = seg(t, T.bk0, T.bk1 + .25); if (tr2 > 0 && tr2 < 1) { var ta = Math.sin(Math.PI * tr2) * .55;
+      for (var tq = 0; tq < 3; tq++) g += '<path d="M' + f1(PX + 30 + tq * 60) + ' ' + f1(PY - 60 - tq * 10) + ' Q' + f1(PX + 10 + tq * 50) + ' ' + f1(PY - 20) + ' ' + f1(PX - 10 + tq * 50) + ' ' + f1(PY + 10) + '" fill="none" stroke="' + rgba(WHITE, ta * (1 - tq * .25)) + '" stroke-width="' + (10 - tq * 2) + '" stroke-linecap="round" filter="url(#bS)"/>'; }
+    // "where it is": the pan is pinned to its burner: a mint ring pulses out from its base, twice
+    [T.pin, T.pin + .45].forEach(function(p0, pi){ var pk = seg(t, p0, p0 + .9); if (pk > 0 && pk < 1) g += '<ellipse cx="' + PX + '" cy="606" rx="' + f1(176 + 60 * eo(pk)) + '" ry="' + f1(20 + 8 * eo(pk)) + '" fill="none" stroke="' + ACC + '" stroke-width="' + f1(7 * (1 - pk) + 1) + '" opacity="' + (.9 * (1 - pk)).toFixed(3) + '"/>'; });
+    var pinS = eio(seg(t, T.pin, T.pin + .25)) * (1 - eio(seg(t, T.slide - .3, T.slide + .1)));
+    if (pinS > .01) g += '<ellipse cx="' + PX + '" cy="606" rx="176" ry="21" fill="none" stroke="' + ACC + '" stroke-width="4" opacity="' + (.85 * pinS).toFixed(3) + '"/>';
     g += glassSvg(t);
     // the lid: slides in from the left, lands on "lid", a small rattle as the steam pushes, wisps of smoke from its edge
     if (lk > 0) { var rat = landed ? .5 * Math.sin(t * 9) * Math.exp(-(t - T.lid1) * 1.2) : 0;
@@ -3754,13 +3767,12 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     if (landed > 0) { for (var s2 = 0; s2 < 5; s2++){ var ph = ((t - T.lid1) * .45 + s2 * .2) % 1, sx = PX + (s2 - 2) * 70 + (s2 % 2 ? 40 : -40), a2 = Math.sin(Math.PI * ph) * cl((t - T.lid1) * 2) * .7;
         var sy = PY - 20 - 210 * ph, sw2 = 18 * Math.sin(ph * 7 + s2);
         g += '<path d="M' + f1(sx) + ' ' + f1(sy + 50) + ' Q' + f1(sx + sw2) + ' ' + f1(sy + 25) + ' ' + f1(sx) + ' ' + f1(sy) + ' T' + f1(sx) + ' ' + f1(sy - 50) + '" fill="none" stroke="' + rgba(mix(G2, SOFT, .35), a2) + '" stroke-width="26" stroke-linecap="round" filter="url(#bM)"/>'; } }
-    var xg = back(seg(t, T.mk1 + .7, T.mk1 + 1.05)); if (xg > .01) { var xo = cl(xg);
-      g += '<g transform="translate(424 404) scale(' + (.62 * cl(xg, 0, 1.1)).toFixed(3) + ')" opacity="' + (.85 * xo).toFixed(3) + '"><path d="M-32 -100 L-27 -4 Q-26 2 -20 2 L20 2 Q26 2 27 -4 L32 -100 Z" fill="' + rgba(WHITE, .6) + '" stroke="' + SOFT + '" stroke-width="3"/><rect x="-26" y="-60" width="52" height="56" fill="' + rgba(mix(ACC, WHITE, .5), .9) + '"/>' +
-        '<path d="M-44 -96 L44 6" stroke="' + HERO2 + '" stroke-width="9" stroke-linecap="round"/></g>'; }   // the before: water, crossed out
-    var xp = back(seg(t, T.mk1 + .95, T.mk1 + 1.3)); if (xp > .01) { var xpo = cl(xp);   // the second before: carrying the pan off, crossed out
-      g += '<g transform="translate(458 300) scale(' + (1.2 * cl(xp, 0, 1.1)).toFixed(3) + ')" opacity="' + (.85 * xpo).toFixed(3) + '"><ellipse cx="-6" cy="6" rx="22" ry="7" fill="' + GRAPH + '"/><path d="M-28 6 L-28 14 Q-6 26 16 14 L16 6 Z" fill="' + GRAPH + '"/><path d="M-28 8 L-46 2" stroke="' + GRAPH + '" stroke-width="6" stroke-linecap="round"/>' +
-        '<path d="M-14 -16 Q6 -34 26 -18" fill="none" stroke="' + SOFT + '" stroke-width="4" stroke-linecap="round"/><path d="M20 -26 L28 -16 L16 -12" fill="none" stroke="' + SOFT + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M-40 -34 L34 30" stroke="' + HERO2 + '" stroke-width="8" stroke-linecap="round"/></g>'; }
+    // keep frame: the two befores in one tidy row on the wall (left): dimmed glass "water", dimmed tipped pan "carry", each slashed
+    [[T.mk1 + .7, 64, 'water'], [T.mk1 + 1.0, 214, 'carry']].forEach(function(b, bi){ var xb = back(seg(t, b[0], b[0] + .35)); if (xb <= .01) return; var xo = cl(xb), sc = cl(xb, 0, 1.1);
+      g += '<g transform="translate(' + b[1] + ' 318) scale(' + sc.toFixed(3) + ')" opacity="' + xo.toFixed(3) + '"><rect x="-8" y="-34" width="138" height="60" rx="30" fill="' + rgba(WHITE, .94) + '" stroke="' + rgba(SOFT, .35) + '" stroke-width="2"/>';
+      if (bi === 0) g += '<g transform="translate(22 18) scale(.4)" opacity=".7"><path d="M-32 -100 L-27 -4 Q-26 2 -20 2 L20 2 Q26 2 27 -4 L32 -100 Z" fill="' + rgba(WHITE, .6) + '" stroke="' + SOFT + '" stroke-width="5"/><rect x="-26" y="-60" width="52" height="56" fill="' + mix(ACC, WHITE, .5) + '"/></g>';
+      else g += '<g transform="translate(24 0) rotate(12)" opacity=".75"><path d="M-18 -4 L-18 4 Q0 14 18 4 L18 -4 Z" fill="' + GRAPH + '"/><ellipse cx="0" cy="-4" rx="18" ry="6" fill="' + mix(GRAPH, SOFT, .4) + '"/><path d="M-18 -2 L-34 -8" stroke="' + GRAPH + '" stroke-width="5" stroke-linecap="round"/></g>';
+      g += '<path d="M4 -24 L42 18" stroke="' + HERO2 + '" stroke-width="6" stroke-linecap="round"/><text x="56" y="8" font-family="Inter Tight, Inter, sans-serif" font-weight="600" font-size="22" fill="' + SOFT + '">' + b[2] + '</text></g>'; });
     // the knob: from HIGH to OFF on "off"
     var kr = 125 * (1 - eio(seg(t, T.off - .12, T.off + .33))) + 6 * spring(seg(t, T.off + .3, T.off + 1));
     g += '<ellipse cx="' + KX + '" cy="' + (KY + 26) + '" rx="30" ry="7" fill="' + rgba(SH, .25) + '" filter="url(#bS)"/>';
