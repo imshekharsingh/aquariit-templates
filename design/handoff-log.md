@@ -5119,3 +5119,6 @@ captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, statu
 
 ## 24 Dec 2026 ~02:00 IST · Manhole goes 3D, stop sign takes tonight
 Client, 01:40 IST: manhole is remade in 3D. captions.json: manhole looked false, postOn Fri 25 (a placeholder, the Turns Out thread sets the real day); why-stop-sign postOn today 20:00, status finishing until its final is in. App rows: "Uploads 1 PM", Shorts "With Instagram" (no wrap at 390 px). R2 workflow frames action also prints a stored cover (src c/<name>-cover.jpg). The live probe accepts finished cover pictures.
+
+## 24 Dec 2026 ~02:30 IST · Covers with the whole headline
+Four waiting web reels (93-tabmono, 95-spinwobble, 97-listsort, 97-toggle) had covers taken while the headline was missing, fading or a digit was changing; they now use a clean full frame (cover.image, no band). None was approved yet. scripts/cover.mjs: a cover time in the first 4 s where under 90% of the headline is on screen moves to the first moment it is complete, so a half-typed cover cannot be stored again. 91-iconwords-nov is approved with its half-typed cover: NOT changed, the client decides (the clean one waits in project files). R2 workflow frames action takes several keys and full-size frames (key@seconds).
