@@ -120,7 +120,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 </div>
 <div id="hook" class="a" data-hook><span class="l1">Why does the last 20 %</span><span class="l2">take forever?</span></div>
 <div id="ver" class="a pu-card" style="background:#1f2024">
-  <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Pay if</b><small>you top up in a hurry</small></div>
+  <div class="r" id="v1" style="top:12px"><i style="background:#9be15a"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if</b><small>you top up in a hurry</small></div>
  <div class="r" id="v2" style="top:62px"><i style="background:#6d7078"><svg viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Skip it if</b><small>you charge overnight</small></div>
  <div id="src" class="a" data-hook>Source: Apple</div>
 </div>
@@ -129,10 +129,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <canvas id="grain" class="a" width="270" height="480"></canvas>
 <span id="msr">x</span>
 <script>
-// ==== PAY OR SKIP pieces (scripts/kit/payorskip.js, copied in) ====
-// PAY OR SKIP series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"; NOT agreed by the client yet: name and number are
-// one setting each, so a rename is one line in the scene). One file so every episode draws the SAME tag, stamp and end card.
-//   POS.install({ name: 'PAY OR SKIP', n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel
+// ==== Tech series pieces (scripts/kit/payorskip.js, copied in) ====
+// Tech verdict-series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"). One file so every episode draws the SAME tag,
+// stamp and end card. NO SERIES NAME (client 23 Dec 11:52 IST: "Pay or Skip" dropped, the channel stays Tech in 20 Sec with its own logo):
+// the tag reads "Nº 3", stamps say BUY / SKIP / DEPENDS. Name and words live ONLY in SERIES below; scenes must NOT pass `name` to POS.install.
+//   POS.install({ n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel (reads "Nº 2")
 //   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
 //        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
 //   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
@@ -143,13 +144,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 // Colours: Tech house look tech-graphite-cobalt only (design/house-looks.json).
 (function () {
   var C = { cobalt: '#2b55ff', graphite: '#24262b', ground: '#101113', rim: '#c8d7ff', ink: '#efece2', soft: '#9a9ca3' };
-  var CFG = { name: 'PAY OR SKIP', n: 1, next: 'tomorrow' }, REG = [], END = null, TAG = null, ROOT = null;
+  // ==== SERIES: the one place the series name and verdict words live. name '' = no name drawn anywhere (tag reads "Nº 3", end card "NEXT"). ====
+  var SERIES = { name: '', words: { pay: 'BUY', skip: 'SKIP', depends: 'DEPENDS' }, comment: 'Buy or skip? Comment one word.' };
+  var CFG = { name: SERIES.name, n: 1, next: 'tomorrow' }, REG = [], END = null, TAG = null, ROOT = null;
   var FONT = "'Inter', system-ui, -apple-system, sans-serif";
   function css(el, o) { for (var k in o) el.style[k] = o[k]; return el; }
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function out3(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
   function div(parent, id, cls) { var d = document.createElement('div'); if (id) d.id = id; if (cls) d.className = cls; parent.appendChild(d); return d; }
-  var WORD = { pay: 'PAY', skip: 'SKIP', depends: 'DEPENDS' };
+  var WORD = SERIES.words;
   function fill(state) {
     if (state === 'pay') return { bg: C.cobalt, ring: 'rgba(255,255,255,.34)', word: '#ffffff', edge: 'none' };
     if (state === 'skip') return { bg: C.graphite, ring: 'rgba(200,215,255,.22)', word: C.ink, edge: '0 0 0 2px ' + C.rim };
@@ -160,13 +163,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) { END.el.remove(); END = null; }
   }
   function install(o) {
-    o = o || {}; for (var k in o) CFG[k] = o[k];
+    o = o || {}; for (var k in o) if (k !== 'name') CFG[k] = o[k];   // the name comes from SERIES only (a scene's own name is ignored)
+    if (o.name != null && o.name !== SERIES.name) console.warn('POS.install: scene passed name "' + o.name + '"; ignored, the series name lives in SERIES');
     if (TAG) TAG.remove();
     ROOT = CFG.root || document.body;
     TAG = div(ROOT, 'pos-tag', 'a'); TAG.setAttribute('data-hook', '');
     css(TAG, { position: 'absolute', left: (CFG.left == null ? 34 : CFG.left) + 'px', top: (CFG.top == null ? 128 : CFG.top) + 'px', zIndex: 12,
       font: '700 18px/20px ' + FONT, letterSpacing: '.14em', color: C.rim, whiteSpace: 'nowrap' });
-    TAG.textContent = CFG.name + ' · Nº ' + CFG.n;   // one text run: a separate dot span measured 34 px at 1080 in TEXT SIZE (Nº 1 draft, 23 Dec)
+    TAG.textContent = (CFG.name ? CFG.name + ' · ' : '') + 'Nº ' + CFG.n;   // one text run: a separate dot span measured 34 px at 1080 in TEXT SIZE (Nº 1 draft, 23 Dec)
     return TAG;
   }
   function stamp(state, o) {
@@ -200,7 +204,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
     css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
-    var b = div(e, null, null); b.textContent = CFG.name;
+    var b = div(e, null, null); b.textContent = CFG.name || 'NEXT';
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
     var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
     sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
@@ -226,7 +230,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (END) out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
     return out;
   }
-  window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, cfg: function () { return CFG; } };
+  window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
 })();
 
 </script>
@@ -3676,8 +3680,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay for one if you top up in a hurry. Send this to someone buying one.";
-  var DUR = 34.5, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 29.9], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 9, 6];
+  var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Buy one if you top up in a hurry. Send this to someone buying one.";
+  var DUR = 34.8, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 30.2], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 8, 6];
   var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3713,7 +3717,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.push = at('pushes', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
     A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
     A.e80b = at('eighty', 2, L[6] + .6); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
-    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('pay', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
+    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('buy', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
     A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
     A.bin = L[2] + .2; A.bout = L[7] - .3;
     A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.inside, A.push, A.slots, A.fast, A.full, A.wear, A.e80b, A.trickle, A.purpose, A.faster, A.first, A.worth, A.hurry, at('buying', 1, L[9] + 1.2)];
@@ -3725,7 +3729,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var jj = 24; jj < 30; jj++) KM.cue({ t: ionT(jj).t0 + ionT(jj).d, k: 'tick', g: .14, p: 2 });
     KM.cue({ t: A.bout, k: 'swish', d: .4, g: .16, p: -2 }); KM.cue({ t: A.faster + .05, k: 'tick', g: .22, p: 5 });
     KM.cue({ t: A.ver + .1, k: 'swish', d: .3, g: .18, p: 2 }); KM.cue({ t: A.hurry + .1, k: 'resolve', g: .26, x: 270, r: .3, notes: [55, 62, 67] });
-    // PAY OR SKIP (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Pay", the series end card after the send line
+    // Tech series pieces (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Pay", the series end card after the send line
     POS.reset(); POS.stamp('depends', { at: A.worth - .1, x: 68, y: 76, size: 116, parent: $('ver'), id: 'vstamp', z: 3 }); POS.end(A.endcard);
     POS.cues(.8).forEach(function(c){ KM.cue(c); });
     KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
@@ -3797,7 +3801,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var q = 0; q < KT.length; q++) if (t >= KT[q]) { vi = q; vk = E.inOut3(P(t, KT[q], KT[q] + KD[q])); }
     if (t < KT[0]) { vi = 0; vk = 0; }
     var va = VW[vi], vb = VW[vi + 1], vz = va[0] + (vb[0] - va[0]) * vk, vf = va[1] + (vb[1] - va[1]) * vk, vs = va[2] + (vb[2] - va[2]) * vk, vdr = (1 + .012 * (.5 + .5 * Math.sin(t * .9)))  * (1 + .03 * E.inOut3(P(t, 0, A.last)) * (1 - E.inOut3(P(t, A.bin - .3, A.bin + .5))));
-    vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
+    var vzk = vz; vz *= vdr; $('world').style.transform = 'translate(' + (-(vf - 270) * vz + 5 * Math.sin(t * .7)).toFixed(2) + 'px,' + (-(vs - 470) * vz).toFixed(2) + 'px) scale(' + vz.toFixed(4) + ')';
     if (!CAMT) CAMT = Array.prototype.filter.call($('world').querySelectorAll('*'), function(e){ for (var i = 0; i < e.childNodes.length; i++) if (e.childNodes[i].nodeType === 3 && e.childNodes[i].textContent.trim()) return true; return false; });
     CAMT.forEach(function(e){ e.classList.remove('camhide'); });
     CAMT.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && (r.top < 210 || r.bottom > 730 || r.left < 0 || r.right > 540)) e.classList.add('camhide'); });
@@ -3817,7 +3821,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fillF = beat <= 1 ? pc / 100 : beat === 5 ? 1 : filled / 30;
     $('cb1').style.width = (436 * fillF).toFixed(1) + 'px'; $('cb1').style.background = beat === 3 && wearF > .05 ? '#efece2' : '#a9bdf5'; $('cb2').style.width = '0px';
     var bp = 0; [Lx[1] - .2, Lx[2], Lx[5] - .1, Lx[6] - .1, Lx[7] - .2].forEach(function(b){ bp = Math.max(bp, Math.sin(P(t, b, b + .4) * Math.PI)); });
-    var co = 1 - E.inOut3(P(t, A.ver - .3, A.ver + .1)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
+    var co = (1 - E.inOut3(P(t, A.ver - .3, A.ver + .1))) * (1 - P(vzk, 1.025, 1.06)); $('card').style.opacity = co.toFixed(3); $('card').style.visibility = co > .01 ? 'visible' : 'hidden';
     $('card').style.transform = 'translateY(' + (-5 * bp).toFixed(2) + 'px)';
     // ---- the fixed title (frame 0 to the end): "take forever?" leans on its word, glows on the verdict ----
     $('hook').querySelector('.l2').style.transform = 'scale(' + (1 + .04 * Math.sin(P(t, A.forever - .1, A.forever + .4) * Math.PI)).toFixed(3) + ')';
@@ -3842,7 +3846,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects last in seek
   }
   window.__A = A; window.HOLDS = [[DUR - 2.6, DUR]];
-  POS.install({ name: 'PAY OR SKIP', n: 1, next: 'AirPods Pro 3', root: document.body, top: 126 });   // series name + number: one line
+  POS.install({ n: 1, next: 'AirPods Pro 3', root: document.body, top: 126 });   // episode number + next topic (no series name: client 23 Dec)
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.ready; })
