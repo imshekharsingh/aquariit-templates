@@ -1056,13 +1056,13 @@ export function capSig(m, first = '') { const t = String(first || '') + '\n' + S
 // what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
 export async function reviewSig(env, reel, m, first = '') {
   if (!env.REELS) return null;
-  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4').catch(() => null), env.REELS.head('c/' + reel + '-cover.jpg').catch(() => null)]);
+  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4'), env.REELS.head('c/' + reel + '-cover.jpg')]);   // a store fault throws: it must never look like a changed file
   if (!v) return null;
   return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
 }
 // { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
 async function reviewRows(db, names) {
-  const { results } = await db.prepare('SELECT * FROM reel_review').all().catch(() => ({ results: [] }));
+  const { results } = await db.prepare('SELECT * FROM reel_review').all();   // a read fault throws (503 / next tick): it must never look like "not approved"
   const out = {}; for (const r of results || []) if (!names || names.includes(r.reel)) out[r.reel] = r; return out;
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
@@ -1111,9 +1111,11 @@ async function reviewApi(request, env, p, ctx) {
   if (!db) return jres({ error: 'no-db' }, 501);
   const caps = await captionsOf(env).catch(() => ({}));
   const one = /^\/api\/review\/(.+)$/.exec(p);
-  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400); return jres(await reviewOf(env, key, caps)); }
+  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400);
+    try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
-    const rows = await reviewRows(db, null), reviews = {};
+    let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
+    const reviews = {};
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
       reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
@@ -1445,7 +1447,14 @@ export function autoPostPlan(now, cfg, caps, state) {
   return out;
 }
 // his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
-async function autoApprovals(env, caps = null) { try { return await listApprovals(env, caps); } catch { return []; } }
+// Every read below is strict: a database or store fault throws, the tick ends there and the next one (2 min) starts over, so a blip can neither drop
+// an approved reel nor hide that one is already posted, held or switched off.
+const autoApprovals = (env, caps = null) => listApprovals(env, caps);
+// a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
+async function autoUncount(env, db, id, title) {
+  await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
+  try { await notifyDb(env); await sendType(env, db, 'failed', 'auto-later:' + id, { title: `${title}: upload delayed`, body: 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
+}
 async function autoDb(env) {
   const db = await postDbOf(env); if (!db) return null;
   await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL)'),
@@ -1455,34 +1464,37 @@ async function autoDb(env) {
   return db;
 }
 async function autoState(env, db, names, approvals = []) {
-  const all = async (q) => ((await db.prepare(q).all().catch(() => ({}))).results || []);
+  await trialDb(env);   // the trial rows' table
+  const all = async (q) => ((await db.prepare(q).all()).results || []);
   const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) if (names.includes(r.reel)) rows[r.reel] = r;
   const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
   const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
-  const video = {}; for (const n of names) { try { video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4'))); } catch { video[n] = false; } }
+  const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
   return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
+// (a read fault throws: the reminders wait for the next tick instead of asking him to post a reel the studio is posting)
 async function autoOwned(env, db, caps) {
-  try { const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
-    const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
-    return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
+  const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+  const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
+  return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
       return c && c.on && m.channel === e.ch && !st.off.has(e.ch) && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
-  } catch { return new Set(); }
 }
-async function autoPost(env, now = Date.now()) {
+export async function autoPost(env, now = Date.now()) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
   const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
   // a running studio post silent for 30 min is dead: failed, with a push (a retry checks Instagram first, so it never posts twice)
   for (const r of ((await db.prepare("SELECT * FROM ig_publish WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
     if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
       await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(r.reel, 'The post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
-      await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
+      if (r.line === 'Starting (studio)') await autoUncount(env, db, r.reel, pushWho(r.reel, caps[r.reel]));   // it never got past the start
+      else await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
   const tdays = es.filter((e) => e.trial).map((e) => e.tday);   // the same for a studio trial post (its row is the day's ig_trial row)
-  if (tdays.length) await trialDb(env).catch(() => null);
+  if (tdays.length) await trialDb(env);
   if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
-    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+      if (r.line === 'Starting (studio)') await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
   if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
   for (const x of plan) {
@@ -1531,8 +1543,8 @@ async function autoApi(request, env) {
     else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
     else return jres({ error: 'bad-request' }, 400);
   }
-  const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
-  if (es.some((e) => e.trial)) await trialDb(env).catch(() => null);
+  try {
+  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
@@ -1542,6 +1554,7 @@ async function autoApi(request, env) {
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
   return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
+  } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
@@ -2204,6 +2217,7 @@ async function postApi(request, env, p) {
     await db.prepare('UPDATE ig_publish SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE reel = ?1')
       .bind(reel, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at).run();
     if (state === 'posted') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(reel, at).run();   // same as "I posted it"
+    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel])); return jres({ ok: true }); }
     if (state === 'posted' || state === 'failed') await notifyPostResult(env, db, reel, state, await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first());   // "Posted ✓" or the plain reason
     return jres({ ok: true });
   }
@@ -2271,6 +2285,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300);
     await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
       .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
+    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel'); return jres({ ok: true }); }
     if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: post it by hand`, body: '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
     return jres({ ok: true });
   }

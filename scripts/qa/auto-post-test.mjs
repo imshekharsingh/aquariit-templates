@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
 const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
@@ -97,6 +97,37 @@ r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', 
 ok('ig-publish AUTO=1 trial with no first line: refused', r.status === 1 && /first line/i.test(r.stderr));
 if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r', FIRST_LINE: 'x' });
   ok('ig-publish AUTO=1 trial while "trials" is false: refused', r.status === 1 && /trials/i.test(r.stderr)); }
+
+// ---------- part 3b: a fault is "try again", never "not approved" and never "not posted yet" ----------
+{ const { createServer } = await import('node:http'), { spawn } = await import('node:child_process');
+  const RL = Object.keys(JSON.parse((await import('node:fs')).readFileSync('templates/showreels/captions.json', 'utf8'))).find((k) => /^showreel-c3-/.test(k));
+  const go = async (review) => { const log = []; let n = 0;
+    const srv = createServer((q, a) => { let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
+      if (q.url === '/login') { a.writeHead(303, { 'Set-Cookie': 's=1; Path=/' }); return a.end(); }
+      if (q.url.startsWith('/api/review/')) { const [code, body] = review(n++); a.writeHead(code); return a.end(JSON.stringify(body)); }
+      if (q.url === '/api/post/status') { log.push(JSON.parse(b)); a.writeHead(200); return a.end('{}'); }
+      log.push({ other: q.url }); a.writeHead(404); a.end('{}'); }); });
+    await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;
+    const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: base, IG_API_BASE: base + '/ig', AUTO: '1', REEL: RL, CHANNEL: 'c3', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ASK_MS: '5' }, stdio: 'ignore' });
+    await new Promise((r) => c.on('close', r)); srv.close(); return { log, n }; };
+  let g = await go(() => [503, { error: 'db-unavailable' }]);
+  ok('review answers 503 throughout: asked 6 times, reported as retry, Instagram never called', g.n === 6 && g.log.length === 1 && g.log[0].state === 'failed' && g.log[0].retry === true);
+  g = await go(() => [200, { state: 'unknown', valid: false }]);
+  ok('review answers "unknown": retry too', g.log.length === 1 && g.log[0].retry === true);
+  g = await go((i) => i ? [200, { state: 'waiting', valid: false }] : [503, {}]);
+  ok('one 503, then a real "waiting": refused for good, not a retry', g.n === 2 && g.log[0].state === 'failed' && !g.log[0].retry && /not approved/.test(g.log[0].error));
+
+  // the Worker: any table it reads failing ends the tick before a post is started
+  const day = '2026-12-24', now = Date.parse(day + 'T20:01:00+05:30'), cp = { [RL]: { channel: 'c3', caption: 'Why x?\nbody', hashtags: [] } }, head = async () => ({ uploaded: new Date('2026-12-23T10:00:00Z') });
+  const sig = await reviewSig({ REELS: { head } }, RL, cp[RL]), realFetch = globalThis.fetch; let started = 0;
+  globalThis.fetch = async () => { started++; return { status: 204, ok: true }; };
+  const tick = async (broken) => { started = 0;
+    const stmt = (q) => ({ bind() { return this; }, all: async () => { if (broken && new RegExp('^SELECT .*FROM ' + broken + '\\b').test(q)) throw new Error('D1 fault'); return { results: /FROM reel_review/.test(q) ? [{ reel: RL, state: 'approved', day, time: '20:00', sig, at: '2026-12-23T15:00:00Z' }] : [] }; }, run: async () => ({ meta: { changes: 1 } }), first: async () => null });
+    const env = { GH_WAKE_TOKEN: 'x', DB: { prepare: stmt, batch: async () => [], exec: async () => ({}) }, REELS: { head }, ASSETS: { fetch: async () => new Response(JSON.stringify(cp)) } };
+    try { await autoPost(env, now); return 'ran'; } catch { return 'threw'; } };
+  ok('the Worker starts an approved reel when every read works', await tick('') === 'ran' && started === 1);
+  for (const t of ['reel_review', 'reel_uploaded', 'ig_publish', 'auto_hold', 'auto_switch', 'auto_try']) ok(`a fault reading ${t}: the tick ends, nothing is started`, (await tick(t), started === 0));
+  globalThis.fetch = realFetch; }
 
 // ---------- part 4: YouTube Shorts, one channel per studio channel (client 23 Dec 20:36 IST) ----------
 ok('YouTube: the Turns Out channel is recognised', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
