@@ -8,8 +8,8 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
   before the weekly limit resets on the 25th.
 - Scene: scripts/explainer/95-spinwobble.html (from 92-textjump.html, itself from numbers.html Nº 09), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a "BOX MIDDLE" label inside the drawing (sat on the arc); a deck count-up from 0 px before the swing (read as "0 px off").
-STEP: build, local draft, bar review, cloud draft, finish render, unhide.
-NEXT: finish render (Showreel finish=yes), item 13, unhide; posted-check Sun 27 ~20:30 IST.
+STEP: DONE 23 Dec: BAR HOLDS + CRITIC READY, cloud Draft PASS, finish render PASS, unhidden for Sun 27 20:00 IST.
+NEXT: posted-check after Sun 27 20:00 IST (bash scripts/posted-check.sh), then resolve the thread.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the loose arc
@@ -45,6 +45,7 @@ SCRIPT: Why does your loading spinner wobble? / It should spin in place, but the
 10. Facts: PASS: MDN transform-box (mdn/content, read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-95-spinwobble, channel web, postOn 2026-12-27 20:00, hidden true until the finish render; series Nº 85
 12. Review file: PASS: this file, reel card at the top
+13. After the render: PASS: finish render run 51260116606 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS +35 ms; R2 v/showreel-95-spinwobble.mp4, v/ver/showreel-95-spinwobble-v1.mp4 (the workflow opened no issue this run: 'no issue opened' warning in the log)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the spinner turns in every frame, icons spin through the keep frame
 16. Continuity: PASS: AUTO FLOW: continuity 65% (median step 0.6, 0 declared transitions); one card from 0 to the end

@@ -121,8 +121,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       else PH.push(cur);
       cur = []; } });
     window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the spinner arc swings off its ring like a loose wheel'], [A.fix - .2, A.fill + .3, "here's the fix: transform-box fill-box"], [A.fill + .3, DUR, 'the arc spins in place on its own ring']],
-      steps: [[0, A.fix - .2], [A.fix - .2, A.fill + .3], [A.fill + .3, DUR, 'loop']],
-      moves: [[A.browser - .1, A.browser + .4, 'the drawing box and both middles show'], [A.swings - .25, A.swings + .2, 'lean in on the loose arc'], [A.middle - .2, A.middle + .25, 'lean in on the two middles'], [A.fix - .2, A.fix + .3, 'the deck opens for the code'], [A.fill - .1, A.fill + .35, 'the box shrinks onto the arc'], [A.clean - .1, A.clean + .35, 'lean in on the clean spin']] };
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.swings - .25, A.swings + .2, 'lean in on the loose arc'], [A.fill - .05, A.fill + .3, 'the box shrinks onto the arc'], [A.clean - .1, A.clean + .35, 'lean in on the clean spin']] };
     buildCues();
   }
   // the spin: one turn every 1.05 s, a pure function of t; the pivot slides from the box middle onto the arc's middle once fill-box lands

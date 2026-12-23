@@ -77,5 +77,53 @@
    "to": 8.6
   }
  },
- "max_len": 24.5
+ "max_len": 24.5,
+ "calm": {
+  "dur": 21.740220930232557,
+  "beats": [
+   [
+    0,
+    12.12782558139535,
+    "the spinner arc swings off its ring like a loose wheel"
+   ],
+   [
+    12.12782558139535,
+    13.875093023255815,
+    "here's the fix: transform-box fill-box"
+   ],
+   [
+    13.875093023255815,
+    21.740220930232557,
+    "the arc spins in place on its own ring"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    12.027825581395348
+   ],
+   [
+    12.027825581395348,
+    21.740220930232557,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    4.523918604651162,
+    4.973918604651162,
+    "lean in on the loose arc"
+   ],
+   [
+    13.525093023255813,
+    13.875093023255815,
+    "the box shrinks onto the arc"
+   ],
+   [
+    15.202662790697676,
+    15.652662790697676,
+    "lean in on the clean spin"
+   ]
+  ]
+ }
 }
