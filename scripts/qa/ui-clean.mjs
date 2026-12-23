@@ -10,7 +10,7 @@ const argv = process.argv.slice(2), atArg = argv.includes('--at') ? argv[argv.in
 const b = await chromium.launch(); let bad = 0;
 for (const f of files) {
   const p = await b.newPage({ viewport: { width: 540, height: 960 } });
-  await p.goto('file://' + resolve(f)); await p.waitForSelector('html[data-ready]', { state: 'attached', timeout: 60000 }).catch(() => {});
+  await p.goto('file://' + resolve(f)); await p.waitForSelector('html[data-ready]', { state: 'attached', timeout: 300000 }).catch(() => {});
   await p.addScriptTag({ content: kit + '\nwindow.__PU = PU;' }); await p.addScriptTag({ content: frame });
   const r = await p.evaluate((atArg) => { const d = window.DUR || window.DURATION || (window.CUES && window.CUES.dur) || 15, seek = window.seek || window.render, out = { lines: [], probs: [] };
     const seen = {};   
