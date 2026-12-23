@@ -8,7 +8,7 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
   resets on the 25th; 12:02 IST "until December 25th, don't ask me any questions on cost".
 - Scene: scripts/explainer/96-popjump.html (its own scene; structure learned from 95-spinwobble.html), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a full-size centred popup (it hid the page's left edge, so the jump could not be seen); lean-ins that cut the popup's words at the card edge.
-STEP: LOCAL DRAFT PASS 118222fd (voice 2f7d4f175282), full-size local3 noted send; waiting for the BAR review.
+STEP: BAR round 1 NOT YET (4 fixes + louder opening jump) applied; LOCAL DRAFT PASS 945f16ae, full-size local4 noted send; waiting for BAR round 2.
 NEXT: LOCAL DRAFT PASS, then BAR review by a reviewer who did not build it, cloud Draft, finish render, unhide.
 
 ## LOCKED
@@ -61,19 +61,19 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 170 px at 1080 wide, 5.5x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.40
-- LAB ticks: 0.04 high-band ticks a second against 2.97 picture actions a second; 33 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -19 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.8 dB, mostly the voice)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
+- LAB ticks: 0.04 high-band ticks a second against 3.14 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -17 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.9 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 30 deg, saturation 12 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -19 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset -17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 118222fd voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:22Z, 103 s)
-UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:20Z)
-SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:20Z)
-HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:20Z)
-HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:21Z)
+LOCAL DRAFT: PASS 945f16ae voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:35Z, 97 s)
+UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
+SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
+HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
+HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
