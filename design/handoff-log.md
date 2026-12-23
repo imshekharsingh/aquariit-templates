@@ -4972,3 +4972,8 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
 ## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
 - Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
+
+## 23 Dec 2026 ~22:00 IST · 96-popjump rework (Mon 28 web, Nº 86)
+- The coordinator looked at the frames: the shop page was near invisible behind the popup and the close-ups showed an empty dark panel. Every check and a review had passed it.
+- Lighter dim, real coats on the cards, one light lean that keeps the page edge and the scrollbar in one shot, a held outline of where the page was. v1 hidden until v2 renders.
+- Lesson: when the story is "the page moves", check that the page itself is readable in every frame of the move.
