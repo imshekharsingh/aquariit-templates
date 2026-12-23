@@ -1,0 +1,54 @@
+{
+ "name": "showreel-c3-why-plane-window",
+ "seek": "scripts/channel3/why-plane-window.html",
+ "dur": 23.9,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "text": "Why is there a tiny hole in a plane window? It's not a mistake. Turns out, the window has three panes. The hole is in the middle one. Air goes through it, so only the outer pane holds the pressure. If that pane cracks, the middle one takes over. It also lets damp air out, so it rarely fogs. Send this to someone flying this week.",
+  "at": [
+   0.25,
+   3.16,
+   4.92,
+   7.5,
+   9.7,
+   13.9,
+   17.04,
+   20.62
+  ],
+  "voice": "af_heart",
+  "speed": 0.85
+ },
+ "sources": [
+  {
+   "title": "KLM Blog: There is a hole in the window",
+   "url": "https://blog.klm.com/there-is-a-hole-in-the-window/"
+  },
+  {
+   "title": "Gizmodo: Why is there a hole in airplane windows? (GKN Aerospace director of technology)",
+   "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"
+  }
+ ],
+ "caption": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose.",
+ "keywords": [
+  "why is there a hole in a plane window",
+  "airplane window hole",
+  "plane window three panes",
+  "breather hole",
+  "why airplane windows have holes",
+  "why is it like that"
+ ],
+ "hashtags": [
+  "#turnsout",
+  "#whyisitlikethat",
+  "#aviation",
+  "#travelfacts",
+  "#didyouknow"
+ ],
+ "qa": {
+  "palette": {
+   "look": "c3-mist-vermilion"
+  }
+ }
+}

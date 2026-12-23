@@ -272,7 +272,8 @@ main { position: relative; }
 .save-row .n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--s3); display: grid; place-items: center; font: 500 12px/1 var(--mono); color: var(--tx2); }
 .save-row b { display: block; font-size: 15px; font-weight: 600; } .save-row small { display: block; color: var(--mut); font-size: 12px; }
 .save-row svg { width: 18px; height: 18px; color: var(--tx2); }
-.save-row.busy { opacity: .6; } .save-row.busy svg { animation: sk 1s infinite; }
+.save-row.busy { opacity: .85; } .save-row.busy small { color: var(--tx2); font-variant-numeric: tabular-nums; }
+.open-file { display: block; text-align: center; font-size: 12px; color: var(--mut); padding: 4px 0 0; text-decoration: underline; text-underline-offset: 3px; } .save-row.busy svg { animation: sk 1s infinite; }
 .save-row.done .n { background: var(--good); border-color: var(--good); color: #0c0c0e; animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
 .caption.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: none; padding-bottom: 0; border-bottom: 12px solid var(--bg); }
 button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px; }
@@ -630,7 +631,8 @@ function drawLab(box){
     c.appendChild(el('h3', null, labFill(t.title) || 'Next step'));
     if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol', 'lab-steps'); t.steps.forEach(function(x, i){ var li = el('li'); li.appendChild(el('span', 'n', String(i + 1))); li.appendChild(el('span', null, labFill(x))); ol.appendChild(li); }); c.appendChild(ol); }
     if (t.reel) { var rx = { kind: 'main', name: t.reel, ch: t.channel || chOf(t.reel), day: capOf(t.reel).postOn || today(), at: capOf(t.reel).postAt || DEFAULT_AT, st: 'ready' }, top = el('div', 'post-top'), th2 = el('button', 'thumb'); th2.type = 'button'; th2.appendChild(cover(t.reel, { ch: rx.ch, eager: true })); var pl2 = el('span', 'play'); pl2.appendChild(svg(I.play)); th2.appendChild(pl2); th2.addEventListener('click', function(){ viewer(t.reel); });
-      var sv2 = el('div', 'saves'); sv2.appendChild(saveRow(1, 'Video', 'Full quality', function(b){ saveFile(videoUrl(t.reel) || '/reels/' + t.reel + '.mp4', t.reel + '.mp4', 'video/mp4', b); })); sv2.appendChild(saveRow(2, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', b); })); top.appendChild(th2); top.appendChild(sv2); c.appendChild(top);
+      var vu2 = videoUrl(t.reel) || '/reels/' + t.reel + '.mp4', sv2 = el('div', 'saves'), r1 = saveRow(1, 'Video', 'Full quality', function(b){ saveFile(vu2, t.reel + '.mp4', 'video/mp4', b); }), r2 = saveRow(2, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', b); });
+      sv2.appendChild(r1); sv2.appendChild(r2); prepFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', r2); prepFile(vu2, t.reel + '.mp4', 'video/mp4', r1); sv2.appendChild(openLink(vu2)); top.appendChild(th2); top.appendChild(sv2); c.appendChild(top);
       var ptx = postText(rx); if (ptx) { var pw = el('button', 'lab-copy'); pw.type = 'button'; var ps = el('span'); ps.appendChild(el('small', null, 'Post text')); ps.appendChild(el('b', 'clamp2', ptx.replace(/\n\s*\n+/g, '\n'))); pw.appendChild(ps); pw.appendChild(svg(I.copy)); pw.addEventListener('click', function(){ copy(ptx, pw); pw.classList.add('done'); }); c.appendChild(pw); }
       if (t.when) c.querySelector('.lab-step').textContent += ' \u00b7 ' + t.when; }
     (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), parts = labSplit(cp.label, txt);
@@ -750,11 +752,32 @@ scrim.addEventListener('click', closeSheet);
   sheet.addEventListener('touchend', function(){ if (y0 == null) return; y0 = null; sheet.style.transition = ''; sheet.style.transform = ''; scrim.style.opacity = ''; if (dy > 110) closeSheet(); }); })(); document.getElementById('sh-x').addEventListener('click', closeSheet);
 function head(x, title){ var d = el('div'); d.appendChild(pill(x)); d.appendChild(el('h2', null, title)); return d; }
 function player(name){ var w = el('div', 'player'), src = videoUrl(name); if (src) { var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = coverUrl(name); v.src = src; w.appendChild(v); } else { var im = new Image(); im.src = coverUrl(name); im.alt = ''; w.appendChild(im); } return w; }
-function saveFile(url, fname, type, btn){ if (btn.disabled) return; var row = btn.classList.contains('save-row'), lab = row ? null : btn.innerHTML; btn.disabled = true; if (row) btn.classList.add('busy'); else btn.textContent = 'Preparing\u2026'; function idle(){ btn.disabled = false; if (row) btn.classList.remove('busy'); else btn.innerHTML = lab; }
-  fetch(url, { credentials: 'same-origin' }).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(blob){ var f = new File([blob], fname, { type: type }); idle();
-    if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function(){ doneStep(btn); }, function(){});
-    var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); doneStep(btn); })
-  .catch(function(){ idle(); toast('Could not fetch the file. Try again.', true); }); }
+// Save video / Save cover (iOS, 23 Dec: a tap that fetched 38 MB first lost its share permission and nothing happened). The file is fetched as
+// soon as its sheet opens, the row shows the progress, and the share sheet opens on a tap once the file is in (a fresh tap = always allowed).
+var FILES = {}, FORDER = [];
+function getFile(url, fname, type){ var e = FILES[url]; if (e && !e.err) return e; e = FILES[url] = { pct: 0, file: null, err: false, subs: [] }; FORDER.push(url);
+  while (FORDER.length > 4) { var old = FORDER.shift(); if (old !== url) delete FILES[old]; }
+  var tell = function(){ e.subs.forEach(function(f){ try { f(); } catch (x) {} }); };
+  fetch(url, { credentials: 'same-origin' }).then(function(r){ if (!r.ok) throw 0; var n = +r.headers.get('content-length') || 0; if (!r.body || !r.body.getReader || !n) return r.blob();
+    var rd = r.body.getReader(), got = 0, parts = [];
+    return (function pump(){ return rd.read().then(function(c){ if (c.done) return new Blob(parts, { type: type }); parts.push(c.value); got += c.value.length; var p = Math.min(99, Math.floor(got * 100 / n)); if (p !== e.pct) { e.pct = p; tell(); } return pump(); }); })(); })
+  .then(function(b){ e.file = new File([b], fname, { type: type }); e.pct = 100; tell(); }, function(){ e.err = true; tell(); });
+  return e; }
+function fileSay(btn, t){ if (btn.classList.contains('save-row')) { var sm = btn.querySelector('small'); if (btn._s0 == null) btn._s0 = sm.textContent; sm.textContent = t || btn._s0; }
+  else { if (btn._l0 == null) btn._l0 = btn.innerHTML; if (t) btn.textContent = t; else btn.innerHTML = btn._l0; } }
+function prepFile(url, fname, type, btn){ var e = getFile(url, fname, type);
+  var show = function(){ if (btn._e !== e) return; if (e.err) { btn.classList.remove('busy'); fileSay(btn, 'Couldn\u2019t load it. Tap to try again'); }
+    else if (e.file) { btn.classList.remove('busy'); if (!btn.classList.contains('done')) fileSay(btn, btn._want ? 'Ready: tap to save' : 'Ready \u00b7 ' + (e.file.size / 1048576).toFixed(1) + ' MB'); }
+    else { btn.classList.add('busy'); fileSay(btn, 'Getting it\u2026 ' + e.pct + '%'); } };
+  btn._e = e; e.subs.push(show); show(); return e; }
+function saveFile(url, fname, type, btn){ var e = btn._e && !btn._e.err && FILES[url] === btn._e ? btn._e : prepFile(url, fname, type, btn);
+  if (!e.file) { btn._want = true; return; }   // still coming in: the row shows the %, then "Ready: tap to save"
+  btn._want = false; var f = e.file;
+  if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function(){ doneStep(btn); fileSay(btn, 'Saved'); },
+    function(er){ fileSay(btn, er && er.name === 'AbortError' ? null : 'Ready: tap to save'); });
+  var u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); doneStep(btn); fileSay(btn, 'Downloaded'); }
+// the way out if saving still fails: the video in its own page (iOS: share button > Save Video)
+function openLink(url){ var a = el('a', 'open-file', 'Trouble saving? Open the video'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; }
 function copy(text, btn){ (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){ toast('Copied'); doneStep(btn); }, function(){ toast('Copy failed: press and hold the text instead.', true); }); }
 function doneStep(btn){ if (btn.classList.contains('save-row')) { btn.classList.add('done'); btn.querySelector('.n').textContent = '\u2713'; return; } var s = btn.closest('.step'); if (s) { s.classList.add('done'); s.querySelector('.n').textContent = '\u2713'; } }
 function step(n, title, small, btn){ var s = el('div', 'step'); s.appendChild(el('div', 'n', String(n))); var t = el('div'); t.appendChild(el('b', null, title)); if (small) t.appendChild(el('small', null, small)); s.appendChild(t); if (btn) s.appendChild(btn); return s; }
@@ -768,8 +791,8 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
   var meta = (pos >= 0 && dl.length > 1 ? (pos + 1) + ' of ' + dl.length + ' \u00b7 ' : '') + relDay(x.day) + ', ' + clock(x.at) + ' \u00b7 ' + (x.kind === 'trial' ? 'non-followers only' : ((prof(x.ch) && prof(x.ch).username) || ''));
   var top = el('div', 'post-top'), th = el('button', 'thumb'); th.type = 'button'; th.setAttribute('aria-label', 'Play the reel'); th.appendChild(cover(name, { ch: x.ch, eager: true })); var pl = el('span', 'play'); pl.appendChild(svg(I.play)); th.appendChild(pl); th.addEventListener('click', function(){ viewer(name); });
   var saves = el('div', 'saves');
-  saves.appendChild(saveRow(++k, 'Video', 'Full quality', function(b){ saveFile(videoUrl(name), name + '.mp4', 'video/mp4', b); }));
-  saves.appendChild(saveRow(++k, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(name), name + '-cover.jpg', 'image/jpeg', b); }));
+  var svr = saveRow(++k, 'Video', 'Full quality', function(b){ saveFile(videoUrl(name), name + '.mp4', 'video/mp4', b); }), cvr = saveRow(++k, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(name), name + '-cover.jpg', 'image/jpeg', b); });
+  saves.appendChild(svr); saves.appendChild(cvr); if (x.st === 'ready') { prepFile(coverUrl(name), name + '-cover.jpg', 'image/jpeg', cvr); prepFile(videoUrl(name), name + '.mp4', 'video/mp4', svr); saves.appendChild(openLink(videoUrl(name))); }
   top.appendChild(th); top.appendChild(saves); body.appendChild(top);
   var steps = el('div', 'steps'); body.appendChild(steps);
   var txt = postText(x), cs = step(++k, txt ? 'Post text' : 'No post text for this reel', null, txt ? mkBtn('Copy', 'copy', function(b){ copy(txt, b); }) : null);

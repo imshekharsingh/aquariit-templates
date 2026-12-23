@@ -1,0 +1,245 @@
+{
+ "reel": "showreel-tech-fast-charge",
+ "ch": "tech",
+ "tag": "d7",
+ "kind": "page",
+ "src": "tech-fast-charge.html",
+ "src_sha": "bbf379cfa8fe49cce289364a606f61c60d15829b87d58e9ef8ad8d32908068a2",
+ "dur": 28.6,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-fast-charge/d7",
+ "sheet": "review/tech/showreel-tech-fast-charge.fullsize-d7.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.4,
+   "file": "t004.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.6,
+   "file": "t008.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.3,
+   "file": "t014.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17.3,
+   "file": "t017.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18.6,
+   "file": "t018.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20.5,
+   "file": "t020.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22.2,
+   "file": "t022.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24,
+   "file": "t024.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24.5,
+   "file": "t024.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 25,
+   "file": "t025.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 26,
+   "file": "t026.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 27,
+   "file": "t027.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 28,
+   "file": "t028.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T08:59:38.952Z",
+ "notes": {
+  "feel": "one calm room, the battery-to-glass morph and the two-glass lead read at phone size; clock and keys make the wait human",
+  "clutter": "0-3 s phone + charger + title only; verdict frames busy but grouped (card, clock, keys, charger)",
+  "colour": "house graphite + cobalt, lime only on verdict ticks, keys tag and Morning pill; 20 W graphite water separates from the grey screen",
+  "side": "clock and keys step out while zoomed and return lit; at 27 s the kit NEXT card covered the verdict for its fade (fixed: verdict above it from its first frame)"
+ },
+ "verdict": "send",
+ "spend": "~$30 of $20, client ok (23 Dec 12:02 IST: no cost questions until 25 Dec)",
+ "noted": "2026-12-23T09:00:06.459Z"
+}

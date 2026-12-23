@@ -30,6 +30,12 @@ const CALM16T = /FLOW: continuity (5[5-9]|[6-9]\d|100)%/;
 export const JOURNEY_FROM = '2026-11-09', JOURNEY_ITEM = 19;
 // DEPTH (owner, 8-9 Nov 2026, design/rules-c3.md rule 11): item 20, Turns Out reels posting from DEPTH_FROM: the qa.mjs DEPTH lines pasted, every world 4+ planes
 export const DEPTH_FROM = '2026-11-11', DEPTH_ITEM = 20;
+// THE c3-3d LANE (client, 23 Dec 2026: the relaunched Turns Out series "Why is it like that?" gets a lighter check lane; design/c3-3d-lane.md):
+// standalone three.js scenes (captions.json "engine": "c3-3d") skip only the checks that measure the old Turns Out look. Everything a viewer
+// notices stays (text size and contrast, safe zone, overlap, flicker, dead time, loudness, voice and script, facts, BAR: HOLDS, the critic).
+//   item 16 (continuity 85%+: the old always-drifting look; dead time stays on items 5 and 15), item 19 (journey: 4+ Kt scenes), item 20 (depth:
+//   Kt.plane worlds), the direction card (the board file review/c3/<name>.board.md carries the shots, facts and targets instead).
+export const C3_3D = 'c3-3d', C3_3D_DROPPED_ITEMS = [16, 19, 20];
 // FULL CHECK (owner, 26 Nov 2026; scripts/preflight-all.mjs): reels posting from PREFLIGHT_FROM need "PREFLIGHT-ALL: PASS <fingerprint>" in the review file before
 // render 1, the fingerprint being the config and scene as they are now (a PASS goes stale when either changes). Reels posting before it were already rendered.
 export const PREFLIGHT_FROM = '2026-11-27';
@@ -68,6 +74,7 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
   // item 19 (journey scenes) does not apply to "engine": "design" reels: one live artboard, no scene journey (24 Nov 2026)
   const items = [...Array(ITEMS).keys()].map((i) => i + 1).concat(e.postOn >= FLOW_FROM ? FLOW_ITEMS : []).concat(e.channel === 'web' && e.postOn >= SOUND_FROM ? [SOUND_ITEM] : []).concat(e.channel === 'c3' && e.engine !== 'design' && e.postOn >= JOURNEY_FROM ? [JOURNEY_ITEM] : []).concat(e.channel === 'c3' && e.postOn >= DEPTH_FROM ? [DEPTH_ITEM] : []);
   for (const i of items) {
+    if (e.engine === C3_3D && C3_3D_DROPPED_ITEMS.includes(i)) continue;
     const g = got.get(i);
     if (!g) { if (!(render && i === ITEMS)) out.push(`${p}: item ${i} is missing ("${i}. <item>: PASS: <evidence>")`); continue; }
     if (i === ITEMS && g.st === 'PENDING') { if (!render && e.postOn < today) console.warn(`REVIEW GATE warning: ${p}: item 13 is still PENDING; read reel-status and write it (owner, 20 Nov 2026: a warning, it never blocks a push)`); continue; }
@@ -100,7 +107,8 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
   // N1, N2, N10, N11 (owner, 2 Dec 2026; scripts/story-gate.mjs): WARN for the first 3 web reels, then FAIL
   if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
   // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
-  if (e.postOn >= DIRECTION_FROM) out.push(...cardProblems(e.channel, name, { render }));
+  if (e.postOn >= DIRECTION_FROM && e.engine !== C3_3D) out.push(...cardProblems(e.channel, name, { render }));
+  if (e.engine === C3_3D && !existsSync(join(root, `review/${e.channel}/${name}.board.md`))) out.push(`review/${e.channel}/${name}.board.md is missing: a c3-3d reel keeps its approved board there instead of a direction card (design/c3-3d-lane.md)`);
   // KIT block (12 Dec 2026): a new reel's card names its look-kit pieces and one ShotCraft recipe; REPORT-ONLY until 21 Dec 2026 (never blocks)
   if (e.postOn >= KIT_FROM) kitWarnings(e.channel, name).forEach((w) => console.warn('KIT BLOCK warning: ' + w));
   return out;

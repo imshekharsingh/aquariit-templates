@@ -7659,13 +7659,13 @@
  },
  "showreel-tech-fast-charge": {
   "channel": "tech",
-  "postOn": "2026-12-23",
+  "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone fills like a glass: fast to 80 %, then slowly near the top, on purpose, so the battery lasts longer. A faster charger mostly speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying a fast charger.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge to extend battery lifespan).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls while a wall clock spins and the keys by the door jiggle; the battery becomes a glass that pours fast to the 80 % line and then fills drop by drop near the top (on purpose, so the battery lasts); the charger flips to 40 W and two glasses show the faster charger reaching 80 % first while the slow top stays; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7703,7 +7703,7 @@
    "shotChanges": null,
    "hookType": "question",
    "look": "dark",
-   "hero": "a phone whose own charge chart shows the fast charger's win stop at 80 %",
+   "hero": "a phone whose battery becomes a glass that pours fast, then drips near the top",
    "firstSecondTension": "yes",
    "payoff": "fact"
   },
@@ -7822,17 +7822,17 @@
  },
  "showreel-tech-airpods-pro3": {
   "channel": "tech",
-  "postOn": "2026-12-25",
+  "postOn": "2026-12-23",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nApple says an outside mic hears the noise and the earbuds counter it with anti-noise. A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
   "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
-  "concept": "our own drawing of the AirPods Pro 3 bud with a $249 tag beside the old Pro 2 bud, noise rings on both; the bud turns to show its outside mic; an inside-view card draws the noise, the anti-noise and what you hear (roar cancels flat: BUY; the cry's spikes get through: SKIP); the list adds Pro 3 vs Pro 2 (up to 2x: BUY); verdict with one big DEPENDS stamp; NEXT end card.",
+  "concept": "our own drawing of the AirPods Pro 3 bud (Pro 3 · $249 tag) beside the old Pro 2 bud, noise rings on both; a sound card shows the roar on the outside mic from frame 0; the bud turns to its mic, the opposite sound cancels the roar to a flat line (MOSTLY GONE) while a baby's cry spikes through (STILL THERE); Pro 3 vs Pro 2 (up to 2x, Apple's test); a two-row verdict and one DEPENDS stamp on the earbuds; NEXT over the dimmed scene.",
   "cover": {
    "t": 0.4,
    "lines": [
-    "Plane roar: gone.",
+    "Plane roar: mostly gone.",
     "Crying baby: not."
    ],
    "accent": 1
@@ -8070,6 +8070,243 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
+  }
+ },
+ "showreel-97-listsort": {
+  "channel": "web",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+  "aiLabel": false,
+  "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your list",
+    "teleport when you sort?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#javascript"
+  ],
+  "keywords": [
+   "list jumps when sorting",
+   "animate list reorder css",
+   "view transition list sort",
+   "view-transition-name match-element",
+   "startViewTransition",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a small shop list whose rows jump to their new places in one frame until a view transition makes each row slide",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-96-popjump": {
+  "channel": "web",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+  "aiLabel": false,
+  "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
+  "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your page",
+    "jump on every popup?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "page jumps when popup opens",
+   "scrollbar gutter stable",
+   "modal layout shift",
+   "scrollbar disappears overflow hidden",
+   "css scroll lock",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page that jumps right each time its popup opens until scrollbar-gutter: stable",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
+ },
+ "showreel-tech-night-stack": {
+  "channel": "tech",
+  "hidden": true,
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "aiLabel": false,
+  "caption": "Is night mode real, or faked? 🌙\nSkip paying more just for night mode: even the budget Pixel 10a has it.\n\nNight mode doesn't take one photo. Google says Night Sight on Pixel takes up to 15 quick shots (about a third of a second each), lines them up, drops the pieces that moved, and stacks the rest. Grain is different in every shot and the scene isn't, so stacking fades the grain. What the phone does decide is the look: how bright, and what colour.\n\nYour part is free: hold still until it finishes.\n\nSources: Google Research, \"Night Sight: Seeing in the Dark on Pixel Phones\" (2018); Google Store, Pixel 10a specs; read 23 Dec 2026. Not sponsored, not tested by us. The phone and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
+  "about": "How phone night mode works (up to 15 quick shots, aligned, moved pieces dropped, stacked so random grain fades; the phone picks brightness and colour) and the buyer's verdict: skip paying more just for night mode, the budget Pixel 10a has Night Sight.",
+  "concept": "our own phone on a dark street; 15 grainy shots fan out behind it, line up (the piece where the cat moved drops away), two shots side by side show different grain, then all stack into the screen and the grain averages out; the screen splits into its 15 layers on 'many'; two dials pick brightness and colour; one SKIP stamp on the phone, Pixel 10a chip; send pill; NEXT end card over the dimmed phone.",
+  "cover": {
+   "t": 0.6,
+   "lines": [
+    "Night mode:",
+    "15 photos, not one."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#nightmode",
+   "#phonecamera",
+   "#nightphotography",
+   "#pixel10a",
+   "#techtips"
+  ],
+  "keywords": [
+   "how does night mode work",
+   "is night mode fake",
+   "night sight explained",
+   "why does my phone say hold still",
+   "phone camera night mode",
+   "is it worth paying more for a phone camera"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "phone",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict series (rethink thread 23 Dec)",
+   "Tech best reel 15 Nov night mode (topic, retold as a question)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "the phone and its 15 stacked shots",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-c3-why-plane-window": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 1: why is there a tiny hole in a plane window? (cabin window with a pinhole circled; panes part into a side cut-through of glass slabs, cabin left, sky right; air through the middle pane's hole, the outer pane bows and holds the pressure, cracks, the middle pane bends and holds; back to the front: fog builds, damp air leaves through the hole, it clears; end card 'The middle pane is the spare.' + source + Next).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': relaunch episode Nº 1 (pen cap parked). Built as a standalone three.js page; independent review 40/50 READY TO POST on build 3 (local mix). Brands only in the caption (no brands on screen).",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️\n\nThe window has three panes and the hole is in the middle one. Cabin air reaches the gap, so the outer pane carries the pressure and the middle pane stays ready as the spare. It also lets damp air out, so the window rarely fogs.\n\nSources: the director of technology at window maker GKN Aerospace (via Gizmodo) and KLM's blog.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why is there a hole in a plane window",
+   "airplane window hole",
+   "plane window three panes",
+   "breather hole",
+   "why airplane windows have holes",
+   "why is it like that"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#aviation",
+   "#travelfacts",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "KLM Blog: There is a hole in the window",
+    "url": "https://blog.klm.com/there-is-a-hole-in-the-window/"
+   },
+   {
+    "title": "Gizmodo: Why is there a hole in airplane windows? (GKN Aerospace director of technology)",
+    "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"
+   }
+  ],
+  "style": {
+   "lengthS": 23.9,
+   "wordsPerS": 2.7,
+   "shotChanges": 2,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a three-pane plane window whose middle pane has a pinhole",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
+ },
+ "showreel-c3-why-manhole": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? (a square lid stands on its edge across its hole, turns onto the hole's diagonal and drops down the shaft; corner to corner the hole is wider than the lid; a circle is the same width every way; the round lid leans across the hole and can't fall; it drops back in any way round).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests a two-object contrast (square fails, circle holds) on one set. Board passed round 4 (16/20). Building.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole. 🕳️\n\nCorner to corner, a square hole is wider than the lid's side, so a square lid turned on its edge slips straight through. A circle is the same width whichever way you turn it, so a round lid can never fall in, and it goes back on any way round.\n\nSources: New York City's Department of Environmental Protection (via Untapped New York) and Live Science.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are manhole covers round",
+   "manhole cover",
+   "round manhole cover",
+   "why manhole covers are round",
+   "square manhole cover",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#engineering",
+   "#didyouknow",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "Untapped New York: Why are manhole covers round? An official answer (NYC Department of Environmental Protection)",
+    "url": "https://untappedcities.com/2021/02/22/why-are-manhole-covers-round-an-official-answer/"
+   },
+   {
+    "title": "Live Science: Why are manhole covers round?",
+    "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+   }
+  ],
+  "style": {
+   "lengthS": 31.2,
+   "wordsPerS": 2.8,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a square and a round iron manhole lid over their holes",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
   }
  },
  "showreel-96-ticker": {

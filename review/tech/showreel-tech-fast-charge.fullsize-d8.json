@@ -1,0 +1,251 @@
+{
+ "reel": "showreel-tech-fast-charge",
+ "ch": "tech",
+ "tag": "d8",
+ "kind": "page",
+ "src": "tech-fast-charge.html",
+ "src_sha": "7aa7a881279323313bcbde48b8906749556ea9becb0da1fefdb42f89a887520b",
+ "dur": 27.2,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-fast-charge/d8",
+ "sheet": "review/tech/showreel-tech-fast-charge.fullsize-d8.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3.4,
+   "file": "t003.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.6,
+   "file": "t008.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.3,
+   "file": "t014.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17.3,
+   "file": "t017.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18.6,
+   "file": "t018.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19.2,
+   "file": "t019.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20.5,
+   "file": "t020.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22.6,
+   "file": "t022.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23.8,
+   "file": "t023.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24,
+   "file": "t024.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 25,
+   "file": "t025.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 25.6,
+   "file": "t025.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 26,
+   "file": "t026.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 27,
+   "file": "t027.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T09:42:20.424Z",
+ "notes": {
+  "feel": "darker, lit: the phone is a dark glass screen with a cobalt glow, lit water in the glass; the pour-then-drip and the 40 W lead read at phone size",
+  "clutter": "0-3 s phone + charger + title; verdict view grouped (phone, clock, keys, stamped charger, card); end frame = send line, NEXT, verdict",
+  "colour": "graphite + cobalt house look; lime only on ticks, keys tag, Morning; 20 W water a light neutral, 40 W cobalt",
+  "side": "clock and keys wake at 3.3 s; charger lit when it returns; the stamp lands on the charger over the 40 W face for 0.2 s"
+ },
+ "verdict": "send",
+ "spend": "~$33 of $20, client ok (23 Dec 12:02 IST: no cost questions until 25 Dec)",
+ "noted": "2026-12-23T09:42:33.205Z"
+}
