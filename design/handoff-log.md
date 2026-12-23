@@ -4982,6 +4982,10 @@ scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never block
 ## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
 - Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
 
+## 23 Dec 2026 ~22:00 IST · 96-popjump rework (Mon 28 web, Nº 86)
+- The coordinator looked at the frames: the shop page was near invisible behind the popup and the close-ups showed an empty dark panel. Every check and a review had passed it.
+- Lighter dim, real coats on the cards, one light lean that keeps the page edge and the scrollbar in one shot, a held outline of where the page was. v1 hidden until v2 renders.
+- Lesson: when the story is "the page moves", check that the page itself is readable in every frame of the move.
 ## 23 Dec 2026 ~21:50 IST · claude/public-privacy-page · public /privacy for the YouTube sign-in app
 Google will not publish the OAuth app (7-day tokens otherwise) without a home page + privacy link on the authorised domain. templates/privacy/index.html, open without sign-in (PUBLIC in src/worker.js). Studio name only, no personal details.
 - 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
