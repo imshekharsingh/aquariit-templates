@@ -8,6 +8,8 @@ STEP: scene + config + storyboard; next voice-only run, LOCAL DRAFT, BAR (not th
 NEXT: draft-local.
 
 ## CLIENT
+CURRENT DRAFT: #1 run 51260817494 DRAFT: PASS b2b72ca4 (not sent to the app: release check, client 20 Dec)
+CLIENT NOTES: 0 of 0 hold (draft #1; no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Sat 26 20:00 IST
 
 ## SCOUT
@@ -73,3 +75,4 @@ HERO ACTS: PASS (showreel-93-tabmono; 2026-12-23T05:51Z)
 Round 1 (f1fb695d) checked on all 25 one-second frames + full size at 13, 16.5, 18.2, 23.5 s: three finish faults (brownish smudge highlight on the code line, tight doubled width boxes on the digits, send pill on the code card's border). Round 2 checked at full size 13, 16.5, 17.5, 23.5 s: flat mint line bar, one equal bracket under each digit with room, send pill on its own row inside the card. Look by eye vs web-19-numbers: flat ground, one mint accent, red only on the wiggle and the monospace swap. The timer, its labels and the deck change on every voice line; every spoken word reads at phone size.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-93-tabmono.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft b2b72ca4 on fd2856b)
+PREFLIGHT-ALL: PASS b2b72ca4 (showreel-93-tabmono, 35 s)
