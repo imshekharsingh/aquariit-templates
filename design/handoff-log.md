@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-24 · claude/shorts-story-words · Shorts words for the first three stories
+- templates/studio/shorts.json: titles and descriptions for Dad learns to text, The dog at the bus stop and The tree by the gate, from the launch copy, no ending given away. No "ok" line: only his approval in the app releases them.
+
 ## 2026-12-23 · claude/project-thread-qystso · Tech: first Blender reel (plane roar vs crying baby)
 - scripts/blender/roar.py (timeline), roar_world.py (cabin, passenger, baby), roar_macro.py (earbud cut open in the ear), sdf.py (sculpting helper: shapes blended as distance fields, then meshed). 26.7 s, 640 frames; `python scripts/blender/roar.py still 3.0,9.5 40` for tests.
 - blender.yml installs scikit-image (marching cubes). Voice, sound and captions are added afterwards; sources in project files tech-roar-reel/. Not in the app until the client has seen it.
