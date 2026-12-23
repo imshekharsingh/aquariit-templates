@@ -13,6 +13,8 @@ STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
 SCRIPT: TIMED 23 Dec 55 words, 22.07 s, 2.49 w/s (voice pack 22dea3244287, af_heart .86, gap .55; spoken 0.05-22.12 s)
 
+CURRENT DRAFT: #1 run 51295952593 DRAFT: PASS b76952fa (cloud, matches LOCAL DRAFT b76952fa); finish render next
+
 ## LOCKED
 - experiment 6: 0-1.1 s the fixed switch springs on and holds, a visible ~0.55 s rewind, the fault from ~1.4 s (design/trial-plan.json ladder; K15 rewind grammar)
 - the November look (design/nov-look.md): question hook that leaves ~2.4 s, one small card, amber accent, red on the fault only
@@ -239,3 +241,4 @@ HAND-OFF (critic round 5, 23 Dec): both round-4 fixes held (ends ON with the ful
 - OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.13 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 BUILDER (23 Dec, after cloud Draft run 51293699151 FAIL PACE: the 3-word line "Here's the fix." read 4.29 w/s on the cloud voice): the turn is one sentence now ("Here's the fix: slide it over..."), no picture change; LOCAL DRAFT: PASS b76952fa on voice 22dea3244287.
+PREFLIGHT-ALL: PASS b76952fa (showreel-97-toggle, 40 s)

@@ -71,3 +71,46 @@ HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
 - LAB effects against voice: not measured (lab failed)
 - LAB bed under voice: not measured (lab failed)
 - LAB ground hue: not measured (lab failed)
+
+## CRITIC + BAR, local draft ce4a2c3e (independent critic, 23 Dec 2026)
+How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack 248ebb9ac04d; DUR 24.298 s) at 0, 0.5, 1.5, 3, 3.6, 4.5, 6, 7.2, 8, 9.6, 10,
+11.5, 12, 13.2, 14, 15.5, 16, 16.6, 17, 17.6, 18, 18.8, 20, 20.8, 21.5, 22, 22.4, 23, 24, 24.3 s; a state log every 1/60 s through the broken reload 3.45-4.6 s,
+the "shape" reload 12.85-13.75 s, the "colour" reload and card return 16.1-17.4 s, the swap and prices 20.9-22.6 s and the end 22.75-24.3 s. Sound read from
+oqa.txt, sound.log, cues.json and the LAB; NOT heard by ear. I built no part of this reel. Hand-off taken from LOCAL DRAFT: PASS ce4a2c3e.
+LAB: the draft's LAB lines all read "not measured" because scripts/qa/ref-lab.py coverage_lines() formats bed_db = None on a reel with no music bed (line 721,
+TypeError) -> Gatekeeper/kit: guard it, or every experiment-7 reel misses the motion floor as "not measured". I re-ran the same lab with that print skipped:
+still share 0.22, 2.51 picture actions/s, median move 0.33 s, longest gap 2.5 s, gaps 3.3-5.8, 7.5-9.2, 9.9-11.1, 11.1-12.8, 14.5-15.6, 16.2-17.8, 19.7-21.0 s;
+sync +21 ms (late by 1 ms of the rule), 70 % of actions with a hit in 80 ms, effects -10.5 dB under the voice, no bed found (lock holds).
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+What holds: frame 0 is the fault mid-action (two tiles flashing pale with red rings under "Why"); the flash reads as a flash at phone size (0.3 s pale #cfcac1
+box per tile, staggered 0.22 s, red ring, red header); hook leaves 3.25-3.6 s and the card rises 3.50-3.95 s with no deck overlap (deck stays 13+ px under the
+card every frame 16.85-17.17 s); code facts right (aspect-ratio 2 / 1 matches the 200x100 tiles; background behind the img until drawn, MDN); "colour" reload
+16.19 s shows the four tints, then each photo fades 0.45 s with an amber ring; end frame 24.3 s rests on the payoff (photos in, prices, three chips,
+caption two lines, send line ~30 css px clear). Photos: sun-over-hills and mug read as pictures at 360 px; the mountain (one diagonal) and the skyline
+(dark bars) read as abstract shapes.
+Faults:
+- MOTION floor missed: still share 0.22 (rule 0.15 or less) -> MOTION 6 at most. Idle holds: 7.8-9.2 s (one reload's flashes end 7.8 s, next 9.23 s),
+  11.1-12.9 s (only the code types), 13.9-16.2 s (card idle while "aspect ratio, and a background" is said), 19.55-20.5 s (calm loop gap 18.39 -> 20.51 s).
+- 21.25-21.6 s (centre of the frame, on the hero): the "galleries" swap sends all four tiles diagonally through the centre at once; at 21.43-21.5 s they pile
+  into one overlapping stack (crop t021.50). Reads as a collision, not a re-order.
+- 16.85-17.12 s: the code deck shrinks (162 -> 132 px) while the code is still at full opacity, so the closing "}" is cut by the deck's bottom edge (17.0 s).
+- Code vs picture: `img { background: #8e6232; }` gives every image the same colour, while the voice and the tiles say each photo wears its own colour.
+- Sound (not heard): 39 of 101 cues survive the density limit, so not every flash clicks (4 taps in 0.66 s per reload exceed 4/s together with the typing ticks).
+DRAFT REVIEW (independent critic, 2026-12-23): GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7, CLARITY 7 = 35/50 (sheet 18 Dec; weakest: MOTION, still share 0.22,
+idle 13.9-16.2 and 19.55-20.5 s; t 0.0 fault first, 3.5 flashes in turn, 16.19 tints, 17.3 calm fade, 21.43 swap pile-up, 24.3 payoff end; vs its card);
+PREMIUM 7/7/7; REF PATTERNS: 4 of 4 (Nov look, Ref 49 RS-49-7 clicks with no bed, keep frame 22.6-24.3 s, named send line 20.6 s); LOCKED: 2 of 2 hold
+(no bed: LAB finds none; UI clicks present, though thinned: see fix 5)
+FIX (6 items):
+1. Motion floor: add reloads in the idle holds: a broken reload on "flash" (~8.35 s) between 6.83 and 9.23 s; a fixed reload on "give" (~11.9 s) and on "ratio"
+   (~14.0 s); a calm reload at ~19.6 s so the loop runs every ~1.1 s from 17.27 s to the end; re-run the lab until still share <= 0.15 -> Motion designer
+2. 21.25-21.65 s: replace the diagonal swap (tile i -> 3-i) with a one-slot clockwise rotation (0->1->3->2->0) so no tile crosses another; keep 0.55 s -> Motion designer
+3. 16.8-17.15 s: end the code's window before the deck shrinks (cd fade out by A.on-0.5) or hold the deck at 162 px until cd is 0; the "}" must never be cut -> Motion designer
+4. Code: show the per-photo colour, e.g. `background: var(--tint);` with a one-line `<img style="--tint:#8e6232">` (or a comment "each photo: its own colour")
+   so code and tiles agree -> Scriptwriter / Art director
+5. Sound: thin the typing ticks to one per code line (5) so the density budget keeps a click on every flash and every fixed photo; pull hits 20-40 ms earlier
+   (LAB +21 ms) -> Sound designer
+6. Minor, LOOK: give p2 a clear peak (triangle + snow cap) and p3 lit windows so all four read as photos at 360 px -> Art director
+Also: guard ref-lab.py line 721 (bed_db None) so the LAB measures no-bed reels -> Gatekeeper (kit)
+BAR: BELOW vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish N, start Y, end Y, acts N; sheet review/web/showreel-98-photoflash.bar.jpg; weaker: finish (21.43 s tiles pile up through the centre; 17.0 s "}" cut), acts (still share 0.22, the card idle 13.9-16.2 and 19.55-20.5 s)
+CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft ce4a2c3e: motion floor missed 0.22 still share; swap pile-up 21.43 s; fixes 1-5)
+HAND-OFF (critic, 23 Dec): NOT READY at 35/50; 5 fixes (1-3 Motion designer, 4 Scriptwriter/Art director, 5 Sound designer) + 1 minor; lab crash on no-bed reels for the Gatekeeper; bar sheet 0.5 / 16 / 24 s; LOCKED: 2 of 2 hold.
