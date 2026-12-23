@@ -3,7 +3,7 @@
 // scripts/ig-publish.mjs refuses before it signs in anywhere. Run: node scripts/qa/auto-post-test.mjs
 import { spawnSync } from 'node:child_process';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, listApprovals, reviewSig } = await import('../../src/worker.js');
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
 // ---------- part 1: the gate ----------
@@ -61,6 +61,18 @@ ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, k
 ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
 ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
 ok('two approved reels on one channel at one time: both post (each checked against Instagram on its own)', autoPostPlan(due + 60e3, cfg, { [R]: M, 'showreel-c3-b': M }, S({ approvals: [OK, { ...OK, key: 'showreel-c3-b', reel: 'showreel-c3-b' }], video: { [R]: true, 'showreel-c3-b': true } })).every((x) => x.act === 'post'));
+
+// ---------- part 2b: his approval as the app stores it reaches the plan; a changed file stops it ----------
+{ const cp = { 'showreel-c3-x': { channel: 'c3', caption: 'Why x?\nbody', hashtags: ['#a'] } }, head = async () => ({ uploaded: new Date('2026-12-23T10:00:00Z') });
+  const sig = await reviewSig({ REELS: { head } }, 'showreel-c3-x', cp['showreel-c3-x']);
+  const rows = [{ reel: 'showreel-c3-x', state: 'approved', day: '2026-12-24', time: '20:00', sig, at: '2026-12-23T15:00:00Z' }];
+  const stmt = (q) => ({ bind() { return this; }, all: async () => ({ results: /reel_review/.test(q) ? rows : [] }), run: async () => ({}), first: async () => null });
+  const env = { DB: { prepare: stmt, batch: async () => [] }, REELS: { head } };
+  const st = (ap) => ({ approvals: ap, uploaded: new Set(), holds: new Set(), off: new Set(), rows: {}, tries: {}, video: { 'showreel-c3-x': true } });
+  const at = Date.parse('2026-12-24T20:01:00+05:30');
+  ok('a stored approval posts at his time', (autoPostPlan(at, cfg, cp, st(await listApprovals(env, cp)))[0] || {}).act === 'post');
+  rows[0].sig = 'v1.c0.tother';
+  ok('a stored approval whose files changed posts nothing', autoPostPlan(at, cfg, cp, st(await listApprovals(env, cp))).length === 0); }
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
