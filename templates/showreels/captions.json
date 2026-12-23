@@ -1347,7 +1347,7 @@
   "about": "Result first: a heart already popped to 129 likes under the hook, then three small app motions, one calm beat of ~5.9 s each: the tap at real speed, the same tap in slow motion with its live easing curve and a speed chip, a settle hold, and its one CSS line typed (linear(), cubic-bezier overshoot, stroke-dashoffset); a recap grid of all three that plays once and holds. Reworked 8 Nov after the owner said the 4-detail 20 s cut felt rushed.",
   "note": "13:00 IST, experiment details-format (the slow-mo details compilation in look C)",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.46,
    "shotChanges": null,
    "hookType": "question",
@@ -1385,7 +1385,7 @@
   "about": "Result first: the tab line already on \"Live\" under the hook, then three menu motions, one calm beat of ~5.8 s each (real speed, slow motion with its live curve, a settle hold), its CSS typed; a recap grid that plays once and holds. Every element has a size-matched sound (the kit's element sound, 8 Nov).",
   "note": "13:00 IST, experiment details-format (try 2) with element sound",
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 24.2,
    "wordsPerS": 1.54,
    "shotChanges": null,
    "hookType": "question",
@@ -7671,8 +7671,8 @@
   "cover": {
    "t": 0.4,
    "lines": [
-    "12 %, leaving in 20 min.",
-    "Faster charger?"
+    "You leave in 20 min.",
+    "12 %. Faster charger?"
    ],
    "accent": 1
   },
@@ -7711,7 +7711,7 @@
   }
  },
  "showreel-c3-grease-fire": {
-  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. Don't move the pan.\n\nSource: US Fire Administration, cooking safety flyer. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
+  "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. And don't carry the pan to the sink: fire services say leave it where it is.\n\nSources: US Fire Administration cooking safety flyer; London Fire Brigade, pan fires. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
   "channel": "c3",
   "engine": "design",
   "postOn": "2026-12-25",
@@ -7750,7 +7750,7 @@
   ],
   "style": {
    "hookType": "claim",
-   "lengthS": 21.4,
+   "lengthS": 24.2,
    "wordsPerS": 2.3,
    "shotChanges": 1,
    "look": "light",
@@ -7777,7 +7777,8 @@
   "channel": "web",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
+  "heldNote": "New version coming by 6:30 PM Thursday",
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
   "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
@@ -7870,5 +7871,52 @@
    "firstSecondTension": "yes",
    "payoff": "verdict"
   }
+ },
+ "showreel-91-iconwords-nov": {
+  "channel": "web",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
+  "aiLabel": false,
+  "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: the shop card sits under the question at frame 0, already spelling icon names in red; the question leaves, the card rises; a deck under it shows how wide a name is, the late font, the code, the names hidden; the icons land in place.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do your buttons",
+    "show words?"
+   ],
+   "t": 0.45
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#ux",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "icons showing as text",
+   "material symbols not loading",
+   "icon font flash",
+   "font-display block",
+   "google fonts icons",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page on a phone: icon buttons show raw icon names until font-display: block hides them",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "heldNote": "Rework of showreel-91-iconwords in the November look (client 23 Dec 09:00 IST). Hidden until it passes review and final render by 18:30 IST Thu 24; then it replaces showreel-91-iconwords, otherwise that one posts."
  }
 }

@@ -129,6 +129,14 @@
    "ground": "#10111d",
    "date": "2026-12-24",
    "house": "web-ink-vermilion"
+  },
+  {
+   "scene": "91-iconwords-nov.html",
+   "set": "web-nov-classic (PC.use set object, house look; design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-24",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [

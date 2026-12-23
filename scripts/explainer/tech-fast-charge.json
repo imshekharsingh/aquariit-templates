@@ -2,7 +2,7 @@
   "name": "showreel-tech-fast-charge",
   "seek": "scripts/explainer/tech-fast-charge.html",
   "style": "Tech buyer's-question verdict reel, the first longer Tech story (client 23 Dec): Is fast charging worth it? Our own phone at 12 % on our own 20 W charger, you leave in 20 min; the charger flips to 40 W in place; the phone's own charge chart draws 40 W to 50 % at 20 min and 20 W at 30 min (Apple Support 102574); past 80 % both trickle (Apple batteries page); heat slows it; overnight both reach 100 % long before morning; keep frame: verdict card + send line. One camera that pushes and pulls, one hero (the phone); house look tech-graphite-cobalt.",
-  "dur": 36.5,
+  "dur": 36.7,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,7 +11,7 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Twenty minutes till you leave. Your phone's at twelve percent. Will a faster charger save you? Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. On twenty watts, about thirty. But past eighty percent, charging slows to a trickle, whatever the charger. And if it's hot, the phone slows down on its own. So overnight, a faster charger buys you nothing. Worth it, if you top up in a hurry. Send this to whoever's buying a charger for Christmas.",
+    "text": "Twenty minutes till you leave. Your phone's at twelve percent. Will a faster charger save you? Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. Your old one? About thirty. But past eighty percent, charging slows to a trickle, whatever the charger. And if it's hot, the phone slows down on its own. So overnight, a faster charger buys you nothing. Worth it, if you top up in a hurry. Send this to whoever's buying a charger for Christmas.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
@@ -21,13 +21,15 @@
       4.6,
       7.4,
       13.1,
-      16.0,
-      21.0,
-      24.9,
-      28.9,
-      31.9
+      14.3,
+      16.2,
+      21.2,
+      25.1,
+      29.1,
+      32.1
     ],
     "speeds": [
+      null,
       null,
       null,
       null,
@@ -62,8 +64,8 @@
         "say": "trickle"
       },
       "after": [
-        31.4,
-        31.9
+        31.6,
+        32.1
       ],
       "span": 1.5
     },
