@@ -74,3 +74,8 @@ HERO ACTS: PASS (showreel-97-listsort; 2026-12-23T07:15Z)
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +4 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.08 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, November look, local draft 2e2d4355 on 4403c1a (craft thread, 23 Dec 2026 ~12:55 IST)
+Round 1 (f761c320) BELOW on all 31 local1 frames + full size 0, 5, 13.6, 18, 22 s: no question at frame 0, OLD / NEW split at ~6 px, two names stacked at the 18 s re-sort with an empty deck, stray ticks outside the card. Round 2 checked at full size 0, 13.6, 18, 18.3, 22 s: the whole question stands at frame 0 and lights word by word, OLD / NEW fills the card at row size with thick amber joins, the crossing row passes on top with a shadow (the stationary row under it shows for ~0.2 s, reads as cards passing at normal speed), the Tables pill keeps the deck filled, the ticks are gone. Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump. Sorts are correct (price 12-129, rating 4.8-3.9). The list changes on every voice line.
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-97-listsort.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft 2e2d4355 on 4403c1a)
