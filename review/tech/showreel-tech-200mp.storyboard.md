@@ -146,11 +146,11 @@ Read aloud before any voice run; voice choice is owned by another thread (don't 
 2. "But at night, your photo has just twelve and a half million."                               (11)
 3. "Each dot is tiny and catches little light. So in the dark, sixteen dots join into one big dot."   (19)
 4. "A forty-eight megapixel phone joins four, and also lands near twelve million."                 (12)
-5. "But zoom into a bright photo, and the two hundred keeps far more dots."                       (14)
+5. "Zoom into a bright photo, and the big number finally helps."                                  (11)
 6. "So buy it if you zoom a lot. Skip it if you just point and shoot."                            (16)
 7. "Send this to someone buying one."                                                              (6)
-87 words, ~36 s at ~2.4 w/s; re-pin on the voice check; if over 35 s cut "and also" (S4) then "Each dot is tiny and catches little light."
--> "Tiny dots catch little light." (S3), never the breath. On screen: stamp SKIP with line "Buy if you zoom a lot"; source pill "Samsung" on
+84 words, ~35 s at ~2.4 w/s; re-pin on the voice check; if over 35 s cut "and also" (S4) then "Each dot is tiny and catches little light."
+-> "Tiny dots catch little light." (S3), never the breath. On screen (series rules 23 Dec: BUY/SKIP/DEPENDS only once, at the verdict, stamped on the product; plain labels inside the story; something new after the halfway point = zoom crop + un-fuse): stamp DEPENDS on the 200 MP tile with line "Buy it only if you zoom a lot"; source pill "Samsung" on
 S2-S3 and S5 (the 4x claim lives on screen: counters "12.5 MP at 4x" / "3 MP at 4x"); caption keeps "Samsung says ... up to 4x".
 Hook text unchanged ("Your 200 MP camera? / 12.5 at night."); captions say "12.5 million" where the voice does.
 
