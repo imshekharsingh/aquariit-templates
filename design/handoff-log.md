@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-24 · claude/uploader-list · See what the uploader will post
+- Push check (push-check.yml) now also runs scripts/uploader-list.mjs: one UPLOAD line per approved reel as the uploader sees it (day, time, TRIAL or NORMAL, state, approval still valid) plus the Shorts side. Read-only. Run it after he approves or moves a time.
+
 ## 2026-12-24 · claude/shorts-story-words · Shorts words for the first three stories
 - templates/studio/shorts.json: titles and descriptions for Dad learns to text, The dog at the bus stop and The tree by the gate, from the launch copy, no ending given away. No "ok" line: only his approval in the app releases them.
 
