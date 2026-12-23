@@ -8163,5 +8163,55 @@
    "source": "plan",
    "wordsPerS": 2.3
   }
+ },
+ "showreel-tech-night-stack": {
+  "channel": "tech",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Is night mode real, or faked? 🌙\nSkip paying more just for night mode: even the budget Pixel 10a has it.\n\nNight mode doesn't take one photo. Google says Night Sight on Pixel takes up to 15 quick shots (about a third of a second each), lines them up, drops the pieces that moved, and stacks the rest. Grain is different in every shot and the scene isn't, so stacking fades the grain. What the phone does decide is the look: how bright, and what colour.\n\nYour part is free: hold still until it finishes.\n\nSources: Google Research, \"Night Sight: Seeing in the Dark on Pixel Phones\" (2018); Google Store, Pixel 10a specs; read 23 Dec 2026. Not sponsored, not tested by us. The phone and street in the video are our own drawings.\n\nSend this to someone buying a phone.\nBuy or skip? Comment one word.",
+  "about": "How phone night mode works (up to 15 quick shots, aligned, moved pieces dropped, stacked so random grain fades; the phone picks brightness and colour) and the buyer's verdict: skip paying more just for night mode, the budget Pixel 10a has Night Sight.",
+  "concept": "our own phone on a dark street; 15 grainy shots fan out behind it, line up (the piece where the cat moved drops away), two shots side by side show different grain, then all stack into the screen and the grain averages out; the screen splits into its 15 layers on 'many'; two dials pick brightness and colour; one SKIP stamp on the phone, Pixel 10a chip; send pill; NEXT end card over the dimmed phone.",
+  "cover": {
+   "t": 0.6,
+   "lines": [
+    "Night mode:",
+    "15 photos, not one."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#nightmode",
+   "#phonecamera",
+   "#nightphotography",
+   "#pixel10a",
+   "#techtips"
+  ],
+  "keywords": [
+   "how does night mode work",
+   "is night mode fake",
+   "night sight explained",
+   "why does my phone say hold still",
+   "phone camera night mode",
+   "is it worth paying more for a phone camera"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "phone",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict series (rethink thread 23 Dec)",
+   "Tech best reel 15 Nov night mode (topic, retold as a question)"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "the phone and its 15 stacked shots",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
  }
 }
