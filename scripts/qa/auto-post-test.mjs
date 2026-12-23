@@ -10,7 +10,6 @@ let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' 
 const LP = 'LEARNING PASS: YES (reviewer: craft thread, not the builder; 23 Dec 18:00 IST; story lands, crack reads)';
 ok('older review lines still parse (archive only)', reviewPass('x\n' + LP + '\n').ok && !reviewPass('Grade 44/50').ok);
 ok('the repo config passes', configProblems(loadCfg()).length === 0);
-ok('the repo config keeps web off until tested', loadCfg().channels.web.on === false);
 const cfg = { release: 'approval', channels: { web: { on: true, slot: 1 }, tech: { on: true, slot: 2 }, c3: { on: true, slot: 3 }, story: { on: false, slot: 4 } }, window_min: 45, late_hours: 24, max_attempts: 2 };
 ok('an "armed" list is refused (his approval is the release)', configProblems({ ...loadCfg(), armed: [] }).some((x) => /armed/.test(x)));
 const R = 'showreel-c3-why-plane-window', M = { channel: 'c3', postOn: '2026-12-23', postAt: '20:00', caption: 'Why do plane windows have a tiny hole? Turns out...' };
@@ -76,8 +75,8 @@ ok('two approved reels on one channel at one time: both post (each checked again
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
-let r = run({ AUTO: '1', REEL: 'showreel-91-btnwiggle', CHANNEL: 'web' });
-ok('ig-publish AUTO=1 on web while the web switch is off: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+let r = run({ AUTO: '1', REEL: 'showreel-tech-x', CHANNEL: 'tech' });
+ok('ig-publish AUTO=1 on tech while its switch is off: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
 ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL' });

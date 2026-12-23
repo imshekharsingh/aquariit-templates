@@ -4,7 +4,7 @@ Client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedbac
 of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this repo plus a studio review line). **The only release is his approval
 in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
 covered: web, Tech, Turns Out and the storytelling channel. Each channel also has a studio switch in design/auto-post.json:
-- web: OFF until the approval check is live and tested on main (coordinator, 23 Dec). Until then he posts web by hand as before.
+- web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: OFF while Tech is on hold (coordinator, 23 Dec).
 - c3 (Turns Out): ON.
 - story: OFF (no Instagram account yet; slot 4, secret INSTAGRAM_TOKEN_4).

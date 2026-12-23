@@ -4947,6 +4947,8 @@ Client 20:27 IST: he reviews every reel, approves it and sets its post time in t
 
 ## 23 Dec 2026 ~21:10 IST · Studio shots read the day view
 studio-live-shots.mjs: screens list the day view (.needs, .lane), a review-sheet shot (opened only, nothing tapped), and a Mac-size Today shot.
+## 23 Dec 2026 ~21:10 IST · claude/web-upload-on · web studio switch on
+- Coordinator: turn web on once its test passes. Token check + dry run passed. Web main reels he approves now upload at his time; trials stay by hand.
 
 ## 23 Dec 2026 ~21:20 IST · Day view fixes after the live look
 Shorts cell for a posted reel says "To upload" (was a raw state word); the live probe waits for the Instagram numbers and accepts Posted from an Instagram match.
