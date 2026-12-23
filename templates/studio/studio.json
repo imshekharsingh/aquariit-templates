@@ -88,5 +88,18 @@
     "tech": "missing",
     "c3": "test",
     "story": "missing"
+  },
+  "stories": {
+    "line": "Waiting for the Instagram account.",
+    "items": [
+      {
+        "reel": "showreel-story-1-dad-texts",
+        "title": "Dad learns to text"
+      },
+      {
+        "reel": "showreel-story-2-bus-stop",
+        "title": "The dog at the bus stop"
+      }
+    ]
   }
 }
