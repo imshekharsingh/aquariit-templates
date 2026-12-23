@@ -7659,13 +7659,13 @@
  },
  "showreel-tech-fast-charge": {
   "channel": "tech",
-  "postOn": "2026-12-23",
+  "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone fills like a glass: fast to 80 %, then slowly near the top, on purpose, so the battery lasts longer. A faster charger mostly speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying a fast charger.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge to extend battery lifespan).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls while a wall clock spins and the keys by the door jiggle; the battery becomes a glass that pours fast to the 80 % line and then fills drop by drop near the top (on purpose, so the battery lasts); the charger flips to 40 W and two glasses show the faster charger reaching 80 % first while the slow top stays; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7703,7 +7703,7 @@
    "shotChanges": null,
    "hookType": "question",
    "look": "dark",
-   "hero": "a phone whose own charge chart shows the fast charger's win stop at 80 %",
+   "hero": "a phone whose battery becomes a glass that pours fast, then drips near the top",
    "firstSecondTension": "yes",
    "payoff": "fact"
   },
