@@ -147,6 +147,11 @@ def penpos(t):
     u=prog(t); i=u*1199; x=np.interp(i,range(1200),XY[:,0]); y=np.interp(i,range(1200),XY[:,1])
     h=2.1*(1-smooth(t,2.5,W0))+ .55*smooth(t,W1+.02,W1+.5)
     tip=Vector((x+.25*smooth(t,W1,W1+.6),y,.03+h)); return tip-Q@Vector((0,0,BALLZ-TIPOFF)), tip, u
+def slowtip(t):   # the camera follows the word, not every stroke
+    w=0;v=Vector((0,0,0))
+    for k in range(-12,13):
+        g=math.exp(-(k/6)**2); v+=penpos(t+k*.075)[1]*g; w+=g
+    v/=w; return Vector((v.x*.75+.3,v.y*.7,1.0))
 cam=camera(90); cd=cam.data; cd.dof.use_dof=True; cd.dof.aperture_blades=9
 # camera keys: time, look point along the pen axis (z), offset direction, distance ; fades to world framing
 KZ=spline([0,.72,1.42,1.8,2.5,2.96],[11.05,10.9,2.9,2.05,.9,-.35])
@@ -159,7 +164,7 @@ def camst(t):
     foc=L+Vector((0,-.25,0))
     w=smooth(t,3.0,5.5)
     WT=Vector((1.45,2.0,5.5)); WP=Vector((-3.0,-42.5,18.2))
-    fw=Vector((tip.x*.75+.3,tip.y*.7,1.0)); q=smooth(t,2.7,3.35); L2=L.lerp(fw,q); pos=pos.lerp(fw+(pos-L),q)
+    fw=slowtip(t); q=smooth(t,2.7,3.35); L2=L.lerp(fw,q); pos=pos.lerp(fw+(pos-L),q)
     return pos.lerp(WP,w),L2.lerp(WT,w),foc.lerp(tip+Vector((0,-.1,.5)),smooth(t,2.45,3.2))
 def state(t):
     p,tip,u=penpos(t); PEN.location=p; PEN.rotation_quaternion=Q
