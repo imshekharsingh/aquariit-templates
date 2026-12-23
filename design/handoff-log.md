@@ -4919,3 +4919,6 @@ Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www
 Client called the animation of local draft 9 "pathetic"; coordinator held it (hidden, off Thu 24, not armed for auto-post, no new version until the rethink thread's motion proof). Render 51343986078 cancelled. Kept from this build: kit payorskip.js POS.end { over, row }, bar gate LEARNING PASS rule (tech/c3/story only).
 ## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
 Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
+
+## 23 Dec 2026 ~20:30 IST · Manhole disarmed: client approval becomes the release (thread "Set up automatic posting")
+Client 20:27 IST: he reviews every reel, approves it and sets its post time in the app; the studio only uploads. Manhole removed from armed; uploader to be changed to post only client-approved reels at his time.
