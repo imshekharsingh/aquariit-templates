@@ -17,6 +17,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { isLean } from '../lean.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const BAR = JSON.parse(readFileSync(join(root, 'design/bar-reels.json'), 'utf8'));
 export const BAR_FROM = BAR.from;
@@ -27,13 +28,15 @@ export const learningPass = (text) => { const l = (String(text || '').match(/^\s
   return /LEARNING PASS:\s*YES\b/i.test(l) && /reviewer:\s*[^;,)]{3,}/i.test(l) && /not the builder/i.test(l); };
 // problems for one reel; e = its captions.json entry (channel, postOn), text = its review file
 export const barProblems = (name, e, text, rt = root) => {
+  // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): from LEAN_FROM the bar comparison is a review note, never a block
+  if (isLean(e)) return [];
   if (!e || !e.postOn || e.postOn < BAR_FROM || (BAR.exempt || []).includes(name) || !['web', 'tech', 'c3'].includes(e.channel)) return [];
   // LEARNING PASS (coordinator 23 Dec 2026, told to the client before his "start today" reply, cmsg ...9CTRRwuuNNiZnUjU7H9QJkT / ...9BkA2VxT5wQ8n1yvQfyFbS8):
   // on the learning-ground channels ONLY (tech, c3, story) a reel may render and post just under the usual score when a reviewer who did not build it
   // wrote the last "LEARNING PASS: YES (reviewer: ..., not the builder; ...)" line (same rule as scripts/auto-post-gate.mjs). Web never: the bar gate stays.
   if (LEARNING.includes(e.channel) && learningPass(text)) return [];
   const p = `review/${e.channel}/${name}.md`, l = barLine(text).trim();
-  if (!l) return [`${p}: no BAR line: a reviewer who did not build it compares it side by side with the ${e.channel} bar (${(BAR[e.channel] || []).map((b) => b.id).join(' + ')}) and writes "BAR: HOLDS vs ... (reviewer: ..., date): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/${e.channel}/${name}.bar.jpg" (design/bar-gate.md)`];
+  if (!l) return [`${p}: no BAR line: a reviewer who did not build it compares it side by side with the ${e.channel} bar (${(BAR[e.channel] || []).map((b) => b.id).join(' + ')}) and writes "BAR: HOLDS vs ... (reviewer: ..., date): picture Y, hierarchy Y, finish Y, start Y, end Y; sheet review/${e.channel}/${name}.bar.jpg" (design/archive/bar-gate.md)`];
   if (/^\s*[-*]?\s*BAR: BELOW/.test(l)) return [`${p}: ${l.slice(0, 160)}: below the bar, back to the builder`];
   const keys = e.postOn >= ACTS_FROM ? [...KEYS, 'acts'] : KEYS;
   const out = [], miss = keys.filter((k) => !new RegExp('\\b' + k + ' Y\\b', 'i').test(l));

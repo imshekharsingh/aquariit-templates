@@ -1,4 +1,4 @@
-// The client gate (owner chat, 11 Dec 2026; design/client-gate.md, design/draft-check.md): before the ONE render of a covered reel, the client's 10 seconds on the
+// The client gate (owner chat, 11 Dec 2026; design/archive/client-gate.md, design/archive/draft-check.md): before the ONE render of a covered reel, the client's 10 seconds on the
 // DRAFT video in the app must have said Good (or the owner chat made the call after a cut-off with no reply), and the reviewer must have scored every client note.
 // Read by scripts/review-gate.mjs (render gate) and scripts/check.mjs (the reel card of a reel with a draft in progress). Lines in review/<ch>/<name>.md:
 //   CURRENT DRAFT: #<n>                                        the builder, right after the draft is in the app (draft-upload prints the number)
@@ -12,6 +12,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isLean } from './lean.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG = JSON.parse(readFileSync(join(root, 'design/client-gate.json'), 'utf8'));
 export const CLIENT_GATE_FROM = CONFIG.from;
@@ -82,7 +83,7 @@ export const clientGateRender = (name, e, rt = root, { finish = false } = {}) =>
 export const cardGate = (caps, rt = root) => {
   const out = [];
   for (const [name, e] of Object.entries(caps || {})) {
-    if (!e || !e.channel || !covered(name, e)) continue;
+    if (!e || !e.channel || !covered(name, e) || isLean(e)) continue;   // LEAN MODE (23 Dec 2026, scripts/lean.mjs): the reel card is a note, not a gate
     const f = join(rt, `review/${e.channel}/${name}.md`), t = existsSync(f) ? readFileSync(f, 'utf8') : '';
     if (inProgress(name, e, t, rt)) out.push(...cardProblems(name, t, `review/${e.channel}/${name}.md`));
   }

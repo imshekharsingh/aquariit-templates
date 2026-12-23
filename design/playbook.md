@@ -62,7 +62,7 @@ One line per channel per day: `- DD Mon, channel: experiment (the one change) â†
 - **Format under test from 12 Nov (E19, c3-guess):** guess first: options painted onto the icon, a 3-2-1 countdown, the answer, 22-25 s, loops to frame 0; caption asks for the letter and a send (rules-c3.md, rewritten 11 Nov). Why: the icon topics stop at the ~1,100 first pool with 0-8 shares and 0 comments.
 
 ### @techin20sec (tech)
-- **Format under test from 12 Nov (E17, tech-settings-list):** "3 settings to change today", each tapped on a drawn phone with both platforms' paths, a recap to save (design/rules-tech.md, rewritten 11 Nov). The explainer / myth-bust below is retired: 9 reels at 113-133, 0 saves.
+- **Format under test from 12 Nov (E17, tech-settings-list):** "3 settings to change today", each tapped on a drawn phone with both platforms' paths, a recap to save (design/archive/rules-tech.md, rewritten 11 Nov). The explainer / myth-bust below is retired: 9 reels at 113-133, 0 saves.
 - **Topic:** an everyday puzzle you can see on your own phone, not news (explainers 110-120 reach vs news 8-35).
 - **Open:** the answer's first step on screen inside 2 s; 18 s or shorter; a takeaway worth saving in the last 3 s.
 - **Time:** 13:00 IST every day from 8 Nov (owner); E15 ended (19:00 median 129 over 2 reels, inside the same ~110-130 pool).

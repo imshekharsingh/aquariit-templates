@@ -8,6 +8,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isLean } from './lean.mjs';
 
 export const AUTO_NEVER = ['web'];
 export const AUTO_CHANNELS = ['tech', 'c3', 'story'];
@@ -25,6 +26,11 @@ export function reviewPass(text) {
   if (!bar || !/^\s*[-*]?\s*BAR: HOLDS/.test(bar)) return { ok: false, why: bar ? 'the last BAR line is BELOW' : 'CRITIC: READY but no BAR: HOLDS (or LEARNING PASS: YES)' };
   return { ok: true, how: 'critic + bar', line: bar.slice(0, 160) };
 }
+export function watchedPass(text) {
+  const w = lastLine(text, /^\s*[-*]?\s*WATCHED:\s*(OK|BROKEN)\b.*$/gim).trim();
+  if (w) return /WATCHED:\s*OK\b/i.test(w) && /\(([^,)]{2,}),/.test(w) ? { ok: true, how: 'watched', line: w.slice(0, 160) } : { ok: false, why: /BROKEN/i.test(w) ? 'the last WATCHED line says BROKEN' : 'the WATCHED line names nobody ("WATCHED: OK (<who>, <date>): ...")' };
+  const r = reviewPass(text); return r.ok ? r : { ok: false, why: 'no "WATCHED: OK (<who>, <date>): final file at phone size, nothing broken" line' };
+}
 export const slotOf = (m) => (m && /^\d{2}:\d{2}$/.test(m.postAt || '') ? m.postAt : null);
 // e = one armed line { reel, ch, postOn, postAt, dry }, m = its captions.json entry
 export function entryProblems(cfg, e, m, reviewText) {
@@ -41,7 +47,10 @@ export function entryProblems(cfg, e, m, reviewText) {
   if (slotOf(m) !== e.postAt) p(`captions.json postAt ${slotOf(m) || '(none)'} differs from the armed ${e.postAt}`);
   if (!m.caption || !String(m.caption).trim()) p('no caption');
   if (!/^\d+ \S+ OK\b/.test(String(e.dry || ''))) p('no clean dry run recorded ("dry": "<run id> <date> OK ...")');
-  const r = reviewPass(reviewText);
+  // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): from LEAN_FROM no bar or learning-pass line is needed. Because no person stands between
+  // the studio and Instagram on these channels, one line is still needed: someone opened the FINAL file at phone size and saw nothing broken:
+  // "WATCHED: OK (<who>, <date>): <what was checked>" (a LEARNING PASS: YES or CRITIC: READY + BAR: HOLDS also counts).
+  const r = isLean(m) ? watchedPass(reviewText) : reviewPass(reviewText);
   if (!r.ok) p(`review/${ch}/${e.reel}.md: ${r.why}`);
   return out;
 }

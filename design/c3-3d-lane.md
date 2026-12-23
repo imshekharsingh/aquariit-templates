@@ -14,7 +14,7 @@ reels are untouched.
 - Dead time: STATIC STRETCH (item 5), FLOW dead runs (item 15), and the dead-time half of OQA ELEMENTS (nothing new for over 3.0 s).
 - Loudness and voice: the render's SOUND GATE, Output QA LOUD / SOUND / DEAD / PACE / MUTE / SYNC, voice check.
 - Script and facts: items 1, 6, 7, 9, 10, 11; sources in the config and the caption.
-- The independent reviews: CRITIC: READY and BAR: HOLDS from a reviewer who did not build it (design/bar-gate.md), the PREMIUM line.
+- The independent reviews: CRITIC: READY and BAR: HOLDS from a reviewer who did not build it (design/archive/bar-gate.md), the PREMIUM line.
 
 ## Dropped (and why)
 | Check | Why it measures the old look |

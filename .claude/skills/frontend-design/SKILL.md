@@ -7,7 +7,7 @@ license: Complete terms in LICENSE.txt
 > **Studio note (@webin20sec studio, 23 Nov 2026).** Copied unchanged below this note from anthropics/skills (Apache-2.0, see LICENSE.txt and ../THIRD_PARTY.md).
 > Here it judges and shapes reels: scenes are single self-contained HTML files rendered to MP4 by our GitHub workflows (design/runbook-reels.md), not web pages.
 > Our rules win where they differ: CLAUDE.md, design/rules-*.md (each channel's look, e.g. web's black look, rule 19), design/safety.md.
-> Used in the Premium check (design/critic.md, design/runbook-reels.md).
+> Used in the Premium check (design/archive/critic.md, design/runbook-reels.md).
 
 # Frontend Design
 
