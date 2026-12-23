@@ -209,3 +209,20 @@ HAND-OFF (critic round 4, 23 Dec): READY at 35/50; round-3 fixes 4 of 4 hold; 3 
 - OWNERCHECK N5 WARN: 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
 BUILDER (23 Dec, booked fixes after round 4): 1 the leaving row runs up at twice the speed, wraps out of sight at mid-scroll and slides back in from below on its tint, then fades in (no empty slot, no one-frame pop). 2 the leaving row keeps full opacity until it is hidden. 3 every cue 60 ms before its picture event (LAB median +13 ms). Keeping the motion floor with those two changes took four short feed scrolls (0.45 s each, every 0.9 s from 17.9 to 21.0 s; an even count brings every photo home before the re-deal) instead of two. LAB still share 0.14. LOCAL DRAFT: PASS 567e69f7.
+
+## CRITIC confirm, local draft 567e69f7 (independent critic, 23 Dec 2026)
+How I looked: scene at 540x960 @2x with the real voice (setVoice, pack 248ebb9ac04d; DUR 24.298 s), per-tile y / photo opacity / ring logged every 1/60 s 17.4-21.8 s, frames every 1/30 s, plus 24.25 s;
+MP4 frames at 17.93, 17.97, 18.20, 19.75, 21.27 and the last frame match the scene. Sound not heard by ear (LAB only). I built no part of this reel.
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+Booked fixes: 1 HOLDS (the wrapping row leaves at -97 px at 17.933 s, re-enters hidden at +215 px at 17.950 s and slides up 193/175/160/129/115/112 px on its tint by 18.15 s, then fades in
+18.0-18.4 s; no empty slot, no one-frame box; same at 18.85, 19.75, 20.65 s). 2 HOLDS (leaving row photos at opacity 1 until hidden at every wrap). 3 HOLDS as far as meters go (cues 60 ms
+earlier, LAB median +28 -> +13 ms, N14 PASS; the owner-chat ear check on the finish draft still stands).
+Four scrolls: read as one calm feed scrolling under "Now each photo fades in, calm" (0.45 s moves at 17.80, 18.70, 19.60, 20.50 s, each with a 0.45 s rest, amber ring + soft fade on the
+new row, no flash, no pop). No collision with the re-deal: the last scroll is home at 20.85 s, the re-deal starts 21.18 s; only the last ring's fade tail (0.6 -> 0) rides into the
+first 0.2 s of the re-deal, harmless. 24.25 s rests on four photos with prices and the follow line.
+Small, not a fix: at each wrap (17.90-18.00 s and repeats, ~3 frames) the leaving row's 2x speed opens a gap, so the staying row floats alone mid-card for a beat; with the 0.45 s
+rests and constant scroll this is the reason the section stays a 7, not an 8.
+CONFIRM (independent critic, 2026-12-23): GRADE unchanged STORY 7, LOOK 7, MOTION 7, SOUND 7, CLARITY 7 = 35/50; booked fixes 3 of 3 hold; LOCKED: 2 of 2 hold
+BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-98-photoflash.bar.jpg
+CRITIC: READY (independent critic, 2026-12-23, November look local draft 567e69f7)
+HAND-OFF (critic confirm, 23 Dec): READY at 35/50 on 567e69f7; 3 of 3 booked fixes hold; four scrolls read calm, clear of the re-deal; ear check of the finish draft by the owner chat still open; LOCKED: 2 of 2 hold.
