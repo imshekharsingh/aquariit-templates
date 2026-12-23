@@ -29,7 +29,7 @@ DO NOT SAY: that linear() is a physics spring (it is a drawn curve that looks li
 SCOUT: DONE 23 Dec
 
 ## SCRIPT
-SCRIPT: Why does your switch feel cheap? / You tap it, and the knob just teleports across. / No travel, no give, so it feels broken. / Here's the fix. / Slide it over a third of a second, on a spring curve that overshoots a touch. / It travels, lands, and settles. / Works on switches, tabs and sliders.
+SCRIPT: Why does your toggle switch feel so cheap? / You tap it, and the knob just teleports across. / No travel, no give, so it feels broken. / Here's the fix. / Slide it over a third of a second, on a spring curve that overshoots a touch. / It travels, lands, and settles. / Works on switches, tabs and sliders.
 
 ## GATE (18 items)
 1. Topic: PASS: craft-feel family (button feels dead 1,573): a switch every viewer has tapped; one fix; real CSS (MDN linear())
@@ -55,22 +55,21 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-22.7 s opened at 540
 PREMIUM: animation 8/10 (spring vs teleport side by side on one switch, the path graph, the rewind), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: FAIL 6e8b7f48 PACE 0.0s 1 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "Why does your switch feel cheap?" 4.48 words/s at 0.0 s |
-UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T07:51Z)
-SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T07:51Z)
-HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T07:51Z)
-HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T07:51Z)
-PREFLIGHT-ALL: PASS 6e8b7f48 (showreel-97-toggle, 45 s)
+LOCAL DRAFT: FAIL 800fd40c PACE - voice speed 0.74 in the config (16 Dec rules: a calm voice may be slowed to 0.85, no lower)
+UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T07:55Z)
+SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T07:55Z)
+HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T07:55Z)
+HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T07:56Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 128 px at 1080 wide, 3.6x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.34
-- LAB ticks: 0.09 high-band ticks a second against 3.26 picture actions a second; 28 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +24 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -13.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.5 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB keyword jump: largest word 180 px at 1080 wide, 4.9x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
+- LAB ticks: 0.09 high-band ticks a second against 3.52 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +21 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -14.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.1 dB, mostly the voice)
+- LAB effects against voice: -1.4 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 270 deg, saturation 9 %))
-- OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +24 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +21 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.09 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
