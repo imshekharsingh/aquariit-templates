@@ -4970,3 +4970,6 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
+
+## 23 Dec 2026 ~22:00 IST · Live check of the approval path without a real decision
+scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never blocks the shots): refusals for a made-up key, a reel with no video, no app header and a visitor; nothing recorded; nothing waiting is in the uploader list (/api/auto reels); review sheet Not fit opens and cancels. Approve is never pressed live (uploads are on).
