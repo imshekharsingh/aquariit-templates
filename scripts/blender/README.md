@@ -43,7 +43,22 @@ Cost is simply pixels x samples.
 
 ## Rendering on GitHub (parallel)
 Actions -> Blender render (.github/workflows/blender.yml): `gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/blender.yml/dispatches -f ref=main -f 'inputs[scene]=pen' -f 'inputs[name]=pen' -f 'inputs[frames]=140'`.
-Frames are dealt out in turn (part 3 of 16 takes frames 3, 19, 35 ...), so slow shots don't land on one machine. The joined silent MP4 goes to the private bucket as v/ver/showreel-<name>-blender.mp4; `node scripts/blender/fetch.mjs <run id> <folder>` gets a small preview from the log.
+The default is 8 jobs; use 16 only when no web render or draft is due. The scene script must be on main first (the pipeline merges a pushed branch).
+Frames are dealt out in turn (part 3 of 16 takes frames 3, 19, 35 ...), so slow shots don't land on one machine. The joined silent MP4 goes to the private bucket as v/ver/showreel-<name>-blender.mp4; `node scripts/blender/fetch.mjs <run id> <folder>` gets a small preview from the log if you dispatched with `inputs[preview]=true`. The log is public, so use that for examples and tests only, never for an unposted reel.
 - Cost: nothing. Standard runners are free on public repositories (docs.github.com/en/actions/concepts/billing-and-usage), and this repository is public. It would stop being free if the repository went private.
-- Limit: 20 jobs at once for the whole account on the Free plan, so 16 parts leaves 4 for drafts and posting.
+- Limit: 20 jobs at once for the whole account on the Free plan, so 8 parts leaves 12 for drafts, renders and posting, and 16 leaves only 4.
 - The repository is public, so signed-in GitHub users can open the logs and the one-day frame artifacts. Don't put anything secret in a scene.
+- Measured 23 Dec (pen, 1080x1920, 8 samples, 140 frames, 16 parts): 24-28 s a frame on the newer machines, 43-49 s on the older ones; each part 5-8.5 min including the install. So a 27 s reel (650 frames) is about 35-40 min on 16 parts and 70-75 min on 8. Use 8 when web renders or drafts are due.
+
+## Objects and rooms to reuse
+Saved scenes: /mnt/project-files/animation-examples/library/{pen,web,tech}.blend (or make one: `v/bin/python web.py save web.blend`). In a new scene:
+    from lib import *
+    S = reset(1080, 1920)
+    lamp = load('.../library/pen.blend', 'shade', 'lpole', 'lbase')     # objects come with children, materials and any old keyframes (o.animation_data_clear() removes them)
+Not packed in git. On GitHub a scene must build its objects in code (copy the lines from the scene script), because the .blend files aren't there.
+| File (scale) | Worth reusing |
+|---|---|
+| pen.blend (1 unit = 1 cm) | PEN (the whole cutaway pen, moving parts under BTN, CAM, REF), desk, page, bk (books), bottle + binc + bcap (ink bottle), shade + bulb + lpole + lbase (lamp), mug, wall; warm lamp light: key, fill, rim, strip, lampl |
+| web.blend (1 unit = 1 mm) | PH (phone + app layers), CUP (cup and saucer), COO (cookie), JUI (juice), mug + mugc, pot + leaf (plant), book + pages, desk; morning sun through leaves: sun, GO, soft, back |
+| tech.blend (1 unit = 1 mm) | rail + back + island + ring + cover (phone back), lantern, table, bk (books), the string lights (Sphere), barrel + el + px (inside of the lens and the sensor), win (cat at the window) |
+To put another app on the web phone, change ui.html, run `node ui.cjs` (writes /tmp/w/ui) and point BL_UI at that folder.

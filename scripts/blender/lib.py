@@ -139,10 +139,27 @@ def render(frames,outdir,pct=100,spp=None):
         if os.path.exists(p): continue
         t=time.time(); s.frame_set(f); s.render.filepath=p; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-t,1),flush=True)
 def main(T,outdir):
-    """still <t1,t2> <pct> <spp>  |  anim <first> <end> <spp> [part parts]   (parts split the frames for parallel machines)"""
+    """still <t1,t2> <pct> <spp>  |  anim <first> <end> <spp> [part parts]  |  save <file.blend>   (parts split the frames for parallel machines)"""
+    if sys.argv[1]=='save': bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True); return
     a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w')
     if a[0]=='still':
         o=f'{base}/still_{outdir}'; shutil.rmtree(o,ignore_errors=True); render([round(float(x)*FPS) for x in a[1].split(',')],o,int(a[2]),int(a[3]))
     else:
         p,n=(int(a[4]),int(a[5])) if len(a)>5 else (0,1)
         render(range(int(a[1])+p,int(a[2]),n),f'{base}/fr_{outdir}',100,int(a[3]))
+def load(blend,*names):
+    """bring named objects (with their children, materials and lights) from a saved scene into this one; returns {name: object}"""
+    with bpy.data.libraries.load(blend,link=False) as (src,dst):
+        miss=[n for n in names if n not in src.objects]
+        if miss: raise SystemExit(f'not in {blend}: {miss}\nhas: {sorted(src.objects)}')
+        dst.objects=list(src.objects)
+    objs=[o for o in dst.objects if o]; top={n:next(o for o in objs if o.name.split(".")[0]==n.split(".")[0] and (o.name==n or n not in [q.name for q in objs])) for n in names}
+    keep=set(top.values())
+    while True:
+        more={o for o in objs if o.parent in keep}-keep
+        if not more: break
+        keep|=more
+    for o in objs:
+        if o in keep: link(o)
+        else: bpy.data.objects.remove(o)
+    return top
