@@ -49,7 +49,7 @@
    "when": "Thu 24 Dec 20:00",
    "after": "c3-post-plane-window",
    "steps": [
-    "Instagram posts it by itself at 8 PM on Thu 24 Dec. Post here by hand only if it's not on the grid by 8:15.",
+    "Instagram posts it by itself at 8 PM on Thu 24 Dec. Post here by hand only if the studio post fails (not on the grid by 8:15).",
     "YouTube Short: upload by hand."
    ]
   }
