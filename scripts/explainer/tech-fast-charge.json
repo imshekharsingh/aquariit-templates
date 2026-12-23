@@ -11,14 +11,14 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Buy one if you top up in a hurry. Send this to someone buying one.",
+    "text": "Your phone races to eighty percent. But the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past that point, charging slows to a trickle, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry. Send this to someone buying one.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
     "at": [
       0.2,
-      2.75,
-      5.4,
+      3.0,
+      5.5,
       7.7,
       11.6,
       13.75,
@@ -36,7 +36,7 @@
       null,
       0.85,
       0.85,
-      0.8,
+      0.85,
       0.85
     ]
   },
