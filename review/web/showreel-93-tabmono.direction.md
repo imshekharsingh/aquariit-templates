@@ -16,3 +16,4 @@ Ref patterns: our own Nº 09 numbers.html (timer, trail, deck), 91-iconwords-nov
 Kit PL: none: Nov captions and type drawn in the scene, as numbers.html (no look-kit card)
 Kit SC: none: one card, still camera
 Kit PB: open @0; no planner beats: every move is hand-timed on the voice
+STILLS CHECK: APPROVED (builder, 23 Dec): stills 0-24 s opened at 540x960 (stills.mjs sheet + preview stills): wiggling card under the hook, lap at 1.1 s, rise, monospace swap with red words, push-in on "code", code typing, token to the rule, font kept, digit boxes, new lap, last-lap row, keep frame

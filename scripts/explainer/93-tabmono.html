@@ -30,11 +30,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #dot{display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--red);margin-right:10px;vertical-align:2px}
 #ttl{left:26px;top:20px;white-space:nowrap;font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.01em;color:var(--paper)}
 #lapP{right:26px;top:18px;height:34px;padding:0 14px;border-radius:17px;background:var(--row);white-space:nowrap;font-weight:600;font-size:18px;line-height:34px;color:var(--paper)}
-#row{left:26px;top:62px;height:116px;white-space:nowrap}
-#num{display:inline-block;font-weight:600;font-size:112px;line-height:116px;letter-spacing:0;color:var(--paper)}
+#row{left:26px;top:70px;height:104px;line-height:104px;white-space:nowrap}
+#num{display:inline-block;font-weight:600;font-size:112px;line-height:104px;letter-spacing:0;color:var(--paper)}
 #unit{display:inline-block;font-weight:600;font-size:18px;line-height:18px;color:var(--dim);margin-left:10px;vertical-align:10px}
-#trail i{position:absolute;top:72px;width:3px;height:100px;border-radius:2px}
-#cells i{position:absolute;top:70px;height:104px;border:2px solid var(--acc);border-radius:8px}
+#trail i{position:absolute;top:80px;width:3px;height:86px;border-radius:2px}
+#cells i{position:absolute;top:76px;height:94px;border:2px solid var(--acc);border-radius:8px}
 #hl{left:26px;top:190px;width:388px;height:1.5px;background:var(--rule)}
 .mini{position:absolute;left:26px;right:26px;height:48px;white-space:nowrap}
 .mini .k{position:absolute;left:0;top:0;font-weight:600;font-size:18px;line-height:48px;color:var(--dim)}
@@ -92,10 +92,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     <div id="hl" class="a"></div>
     <div id="m1" class="mini cf" style="top:198px"><span class="k">Distance</span><span class="v">2.41 km</span></div>
     <div id="m2" class="mini cf" style="top:244px"><span class="k">Pace</span><span class="v">5:12 /km</span></div>
+    <div id="m3" class="mini cf" style="top:290px"><span class="k">Lap 1</span><span class="v">35.88 sec</span></div>
   </div>
   <div id="deckL" class="a"></div>
   <div id="drule" class="a"></div>
-  <div id="cap" class="a"></div>
+  <div id="cap" class="a" data-subs></div>
   <div id="ms"></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
@@ -3561,10 +3562,11 @@ if (typeof PL !== 'undefined') PL.install();
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK, { polish: false, pool: false, spec: 0 });
     // ---- beats, each on a voice word ----
+    A.lap1 = 1.1;                                                              // a lap ends while the hook types: the pill ticks on, the lap row slides in
     A.hookIn = Math.max(1.8, at('it', 1, 2.4) + .3);
     A.swaps = at('swaps', 1, 3.3);
     A.leave = Math.max(A.hookIn + .2, A.swaps - .75);                           // the question leaves, the card rises
-    A.deck = A.leave + .3;
+    A.deck = A.leave + .7;
     A.swap = A.swaps - .05;                                                       // "SWAPS": the card's font turns monospace, the wiggle stops
     A.every = Math.max(A.swap + .5, at('every', 1, 4.0) - .05);                   // "EVERY letter": each word on the card is marked
     A.code = Math.max(A.every + 1.0, at('code', 1, 6.6) - .1);                    // "turns into CODE": push in on the timer
@@ -3601,7 +3603,7 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- sound ----
     KM.bugs([.3, 1.0], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
-    C(.05, 'swish', .035, 1); C(A.leave + .05, 'swish', .045, 0); C(A.deck + .05, 'swish', .035, -1);
+    C(.05, 'swish', .035, 1); C(A.lap1 + .02, 'pop', .04, 1); C(A.leave + .05, 'swish', .045, 0); C(A.deck + .05, 'swish', .035, -1);
     for (var i = 0; i < 5; i++) C(A.swap + .05 * i + .02, 'thud', .035, (i % 3) - 1);
     for (var u = 0; u < 4; u++) C(A.every + .12 * u + .02, 'tick', .03, u % 2 ? 1 : -1);
     C(A.code + .02, 'thud', .045, 0);
@@ -3643,7 +3645,7 @@ if (typeof PL !== 'undefined') PL.install();
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.still2, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
-    $('scr').style.opacity = 1; var open0 = io(P(t, .1, 1.5)); $('scr').style.transform = 'translateY(' + ((1 - rise) * 284 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * open0 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
+    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 260 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
     var v = lap(t), num = $('num'), x0 = 26;
     num.style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal'; if (num.textContent !== v) num.textContent = v;
@@ -3657,21 +3659,25 @@ if (typeof PL !== 'undefined') PL.install();
     if (cA > 0) { var cx = x0; v.split('').forEach(function(c, q){ var w = width(c, 't', 112), kq = out(P(t, A.width + .08 * q, A.width + .08 * q + .25)); if (/\d/.test(c)) ch += '<i style="left:' + (cx + 3).toFixed(1) + 'px;width:' + (w - 6).toFixed(1) + 'px;opacity:' + (cA * kq).toFixed(3) + ';transform:scaleY(' + (.6 + .4 * kq).toFixed(3) + ')"></i>'; cx += w; }); }
     $('cells').innerHTML = ch;
     var fwd = io(P(t, A.digits - .1, A.digits + .3)) * (1 - io(P(t, A.now - .2, A.now + .3)));
-    ['row', 'trail', 'cells'].forEach(function(id){ $(id).style.transformOrigin = id === 'row' ? '0px 116px' : '26px 178px'; $(id).style.transform = 'scale(' + (1 + .1 * fwd).toFixed(4) + ')'; });
+    ['row', 'trail', 'cells'].forEach(function(id){ $(id).style.transformOrigin = id === 'row' ? '0px 104px' : '26px 174px'; $(id).style.transform = 'scale(' + (1 + .06 * fwd).toFixed(4) + ')'; });
     ['m1', 'm2', 'hl'].forEach(function(id){ $(id).style.opacity = (1 - .6 * fwd).toFixed(3); });
     num.style.background = pop(t, A.code, .9) > .02 ? 'rgba(' + REDR + ',' + (.14 * pop(t, A.code, .9)).toFixed(3) + ')' : 'transparent'; num.style.borderRadius = '10px';
     // the distance and pace tick along; the lap pill counts on the keep frame
     var dist = (2.41 + Math.floor(t / .6) * .01).toFixed(2) + ' km';
     $('m1').querySelector('.v').textContent = dist; $('m1').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
     $('m2').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
+    var s3 = P(t, A.lap1 - .1, A.lap1 + .35), n3 = s3 >= .5, m3k = $('m3').querySelector('.k'), m3v = $('m3').querySelector('.v');
+    if (m3k.textContent !== (n3 ? 'Lap 2' : 'Lap 1')) { m3k.textContent = n3 ? 'Lap 2' : 'Lap 1'; m3v.textContent = n3 ? '36.21 sec' : '35.88 sec'; }
+    $('m3').style.transform = 'translateY(' + (n3 ? 22 * (1 - out((s3 - .5) * 2)) : -22 * io(s3 * 2)).toFixed(1) + 'px)';
+    m3k.style.opacity = m3v.style.opacity = (n3 ? out((s3 - .5) * 2) : 1 - s3 * 2).toFixed(3);
     var sw = P(t, A.still2 - .1, A.still2 + .35), nw = sw >= .5, m2k = $('m2').querySelector('.k'), m2v = $('m2').querySelector('.v');
     if (m2k.textContent !== (nw ? 'Last lap' : 'Pace')) m2k.textContent = nw ? 'Last lap' : 'Pace';
     var lv = nw ? lap0(A.holds - .05) + ' sec' : '5:12 /km'; if (m2v.textContent !== lv) m2v.textContent = lv;
     $('m2').style.transform = 'translateY(' + (nw ? 22 * (1 - out((sw - .5) * 2)) : -22 * io(sw * 2)).toFixed(1) + 'px)';
     m2k.style.opacity = m2v.style.opacity = (nw ? out((sw - .5) * 2) : 1 - sw * 2).toFixed(3);
     m2v.style.color = nw && t < A.end ? ACC : PAPER;
-    var lapN = 3 + (t >= A.holds ? 1 : 0) + A.k.filter(function(k, q){ return q % 2 === 0 && t >= k; }).length; if ($('lapP').textContent !== 'Lap ' + lapN) $('lapP').textContent = 'Lap ' + lapN;
-    var lp = pop(t, A.holds - .05, .4); A.k.forEach(function(k, q){ if (q % 2 === 0) lp = Math.max(lp, pop(t, k - .05, .35)); });
+    var lapN = (t >= A.lap1 ? 3 : 2) + (t >= A.holds ? 1 : 0) + A.k.filter(function(k, q){ return q % 2 === 0 && t >= k; }).length; if ($('lapP').textContent !== 'Lap ' + lapN) $('lapP').textContent = 'Lap ' + lapN;
+    var lp = Math.max(pop(t, A.holds - .05, .4), pop(t, A.lap1 - .05, .4)); A.k.forEach(function(k, q){ if (q % 2 === 0) lp = Math.max(lp, pop(t, k - .05, .35)); });
     $('lapP').style.background = lp > .02 ? 'rgba(' + ACCR + ',' + (.25 * lp).toFixed(3) + ')' : 'var(--row)';
     $('dot').style.opacity = (.55 + .45 * (.5 + .5 * Math.sin(t * 5))).toFixed(3); $('dot').style.background = tab ? ACC : RED;
     // ---- the marks: every word on the card turns red on "every letter" (all of them changed); your font kept = the title goes mint on "stays" and "yours" ----

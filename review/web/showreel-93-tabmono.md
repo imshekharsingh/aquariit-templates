@@ -27,32 +27,45 @@ SCRIPT: TIMED 23 Dec 55 words, 22.71 s, 2.42 w/s (voice pack 8ed73b2a7aa8, af_he
 
 ## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
 1. Topic: PASS: wiggle family (Nº 09 number wiggle, ~105k): sequel answering its top comment (monospace, 161 likes); one fix; MDN font-variant-numeric
-2. Frame 0: PASS: the run-timer card is already wiggling at 0.0 s (red trail of the right edge, readout EDGE MOVES in red) under "Monospace stops"; the hook types in with the voice (Nº 09 opening, design/nov-look.md)
-3. Safe zone: PASS: readout and step tag at y 134-186 under the top bar; card x 40-480; captions at y 706+ above the bottom overlay
-4. No overlap: PASS: UI CLEAN; deck layers swap one at a time; the code token lands on the card's rule line, not on the digits
+2. Frame 0: PASS: AUTO SUBJECT FILL: 45% at frame 0; HOOK BUG: first at 0.30 s, second at 1.00 s: ok; the run-timer card is already wiggling at 0.0 s (red trail of the right edge, readout EDGE MOVES in red) under "Monospace stops"; a lap ends at 1.1 s; the hook types in with the voice (Nº 09 opening, design/nov-look.md)
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; readout and step tag at y 134-186 under the top bar; card x 40-480 after the rise; captions at y 706+ above the bottom overlay
+4. No overlap: PASS: AUTO OVERLAP: none; UI CLEAN; deck layers swap one at a time; the code token lands on the card's rule line, not on the digits
 5. Motion: PASS: HERO ACTS: the card pushes in on the wiggle, rises, flips to monospace, marks every word, flips back, takes the token, steps the digits forward, boxes each digit, starts a new lap, slides the last lap in
 6. Subtitles: PASS: Nov captions word by word 0.15 s ahead from line 2 (the hook is lines 1-2), text 33 css+ as drawn
-7. Voice: PASS: voice pack 8ed73b2a7aa8: 8 timed sentences, 55 words, 2.42 w/s; ENDING 1.6 s+ after the last word
+7. Voice: PASS: AUTO PREFLIGHT voice: 8 timed sentences, 55 words, voice ends about 23.2 s (reel 25 s, must end by 24.4 s), 2.4 overall: fits; the question line slowed to .7 (Kokoro reads short questions fast)
 8. Sound: PASS: thud per word flip, tick per red mark, thud on "code", pop per flip back, key ticks while the code types, shimmer on "nums", pop on "stays", swish on "digits", tick per digit box, pop on the new lap, swish on the last lap, tick per keep-frame tap, resolve
 9. Payoff: PASS: the digits hold still in your own font (edge 0 px, one mint line); keep frame "font-variant-numeric: tabular-nums;" + send pill, the lap pill counts on
 10. Facts: PASS: MDN font-variant-numeric (tabular-nums: figures all the same size, OpenType tnum; read 23 Dec 2026), MDN BCD (Chrome 52, Firefox 34, Safari 9.1); monospace = every character one width
 11. Post data: PASS: captions.json showreel-93-tabmono, channel web, postOn 2026-12-26 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
 13. After the render: PENDING
-14. Cuts: PASS: no cuts; one card from 0 to the end
-15. Dead runs: PASS: something on the card changes on every line; the keep frame counts laps (declared HOLD only in the last 1.3 s)
-16. Continuity: PASS: one card and one deck from 0 to the end
-17. Strobes: PASS: no flashes
-18. Element sound (web): PASS: every animated element of the card has its cue (AUTO ELEMENT SOUND)
+14. Cuts: PASS: AUTO FLOW: cuts 0; one card from 0 to the end
+15. Dead runs: PASS: AUTO FLOW: dead runs none; something on the card changes on every line; the keep frame counts laps (declared HOLD only in the last 1.3 s)
+16. Continuity: PASS: AUTO FLOW: continuity 99% (median step 1.6, 0 declared transitions); one card and one deck from 0 to the end
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 63 of 65 animated elements have a cue (97%): ok
 
 STILLS CHECK: APPROVED (builder, 23 Dec): stills 0-22 s opened at 540x960 (/tmp sheets, then /mnt/project-files/web-93-tabmono/): wiggling timer under the hook, rise, monospace swap with red words, "reads like code" push-in, code typing, token to the rule, font kept, digit boxes, new lap, last lap row, keep frame
 PREMIUM: animation 8/10, cleanliness 8/10, premium 8/10 (builder)
 
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: FAIL 0e13bb17 PREFLIGHT TEXT-CLEAR 11.75s text touches or sits over something at x 496-606, y 636-674 (+19 more)
-UI CLEAN: FAIL EDGES #scr pieces start 42 / 52 / 704 px in
-SCRIPT CLEAR: PASS (showreel-93-tabmono; 2026-12-23T05:23Z)
-HERO IDLE: PASS (showreel-93-tabmono; 2026-12-23T05:23Z)
-HERO ACTS: FAIL HERO ACTS 75 %; HERO STANDS 16.8-19.8 s
-PREFLIGHT-ALL: FAIL TEXT-CLEAR 11.75s text touches or sits over something at x 496-606, y 636-674 (+19 more)
+LOCAL DRAFT: FAIL 5f6a3a23 PREFLIGHT REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+9 more)
+UI CLEAN: PASS (showreel-93-tabmono; 2026-12-23T05:26Z)
+SCRIPT CLEAR: PASS (showreel-93-tabmono; 2026-12-23T05:26Z)
+HERO IDLE: PASS (showreel-93-tabmono; 2026-12-23T05:26Z)
+HERO ACTS: PASS (showreel-93-tabmono; 2026-12-23T05:26Z)
+PREFLIGHT-ALL: FAIL REVIEW - item 2 must paste its AUTO line (SUBJECT FILL) (+9 more)
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 282 px at 1080 wide, 7.0x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
+- LAB ticks: 0.04 high-band ticks a second against 2.65 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +32 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -14.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.5 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 19 %))
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +32 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
