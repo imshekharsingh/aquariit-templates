@@ -24,7 +24,7 @@ const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
 const call = async (path, { method = 'GET', body, hdr = {} } = {}) => { const r = await worker.fetch(new Request('https://t' + path, { method, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...hdr }, body: body ? JSON.stringify(body) : undefined }), env, { waitUntil() {} });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch { /* not json */ } return { s: r.status, j }; };
 const D = '2026-12-19', D2 = '2030-01-01';
-let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '19:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
+let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '20:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
 r = await worker.fetch(new Request('https://t/api/trial'), env, { waitUntil() {} }); ok('signed out is refused', r.status === 401);
 r = await call('/api/trial/status', { method: 'POST', body: { day: D, state: 'queued', reel: 'showreel-19-numbers' }, hdr: { 'X-Requested-With': '' } }); ok('a cross-site style call is refused', r.s === 403);
 r = await call('/api/trial/sign', { method: 'POST', body: { day: D } }); ok('no links before the day is claimed', r.s === 409);

@@ -2,7 +2,7 @@
  "name": "showreel-tech-airpods-pro3",
  "seek": "scripts/explainer/tech-airpods-pro3.html",
  "style": "Tech single-product storyline reel (client 23 Dec; posting-plan 3, 7): AirPods Pro 3, $249: which part is new? Our own drawing of the new earbud (hero, $249 tag) beside the old Pro 2 bud; the quiet (noise rings smooth into one lime ring on the new bud only; Apple: up to 2x Pro 2), heart rate (new, but the pulse jumps onto a watch), translation (the new bud pushes the chip over to the old bud: Pro 2 gets it too, with a recent iPhone); the card restyles into the verdict (Need more quiet: upgrade / Otherwise: keep your Pro 2). One still camera with a slow push; house look tech-graphite-cobalt.",
- "dur": 28.0,
+ "dur": 29.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,22 +11,20 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Your Pro 2 still work. So what do you get for two hundred forty-nine dollars? The new part is the quiet: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your Pro 2 pair gets it too, with a recent iPhone. So if you need more quiet, upgrade. Otherwise, keep your Pro 2.",
+  "text": "Two hundred forty-nine dollars for AirPods Pro 3: which features earn it? The quiet earns it: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your old Pro 2 pair gets it too, with a recent iPhone. So pay for the quiet, or keep your Pro 2. Send this to someone buying one.",
   "voice": "af_heart",
   "speed": 0.9,
   "gap": 1.0,
   "at": [
    0.2,
-   2.0,
-   5.7,
-   10.8,
-   13.9,
-   17.3,
-   21.9,
-   24.6
+   4.9,
+   10.6,
+   13.6,
+   17.0,
+   22.0,
+   25.3
   ],
   "speeds": [
-   null,
    null,
    null,
    null,
@@ -58,8 +56,8 @@
     "say": "quiet"
    },
    "after": [
-    26.5,
-    27.0
+    27.6,
+    28.1
    ],
    "span": 1.5
   },
@@ -128,5 +126,5 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "max_len": 30
+ "max_len": 32
 }

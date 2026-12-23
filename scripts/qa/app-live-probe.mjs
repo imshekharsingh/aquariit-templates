@@ -18,6 +18,8 @@ page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') 
 await page.goto(B + '/login');
 await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
+// 23 Dec 2026: the new studio app is the home page (templates/studio/studio.json live); this probe checks the classic app, which stays at /classic/
+if (!/\/classic\//.test(page.url())) await page.goto(B + '/classic/');
 const shot = async (n) => page.screenshot({ path: `probe/${n}.png` });
 await page.waitForTimeout(25000); await shot('1-today');
 const txt = async (sel) => ((await page.$(sel)) ? (await page.textContent(sel)).replace(/\s+/g, ' ').trim().slice(0, 300) : '(missing)');
@@ -114,6 +116,15 @@ for (const ch of ['tech', 'web', 'c3']) {
     else if (!head.includes(NAMES[ch])) log.push(`PAGE ERROR  Open reel ${ch}: the page is for ${head}`);
   } else console.log(`OPEN FROM BOARD ${ch}: button "${btn}" (not judged)`);
 }
+// Lab (23 Dec 2026): read only, never taps Done (that would tell the studio the client did it)
+{ const lb = page.locator('.bnav [data-sec="lab"]');
+  if (await lb.count()) { await lb.click(); await page.waitForTimeout(2500); await shot('9-lab');
+    const L = await page.evaluate(() => { const c = document.querySelector('#lab-now .labcard'); return { cards: document.querySelectorAll('#lab-now .labcard').length, head: c ? c.innerText.split('\n').slice(0, 3).join(' | ') : (document.querySelector('#lab-now') || {}).innerText || '', imgs: c ? [...c.querySelectorAll('img')].map((i) => i.naturalWidth) : [], wide: document.documentElement.scrollWidth > innerWidth + 1, badge: (document.querySelector('#lab-n') || {}).textContent || '', next: ((document.querySelector('#lab-next') || {}).innerText || '').slice(0, 90) }; });
+    console.log(`LAB: ${L.cards} card · ${L.head.slice(0, 120)} · badge ${L.badge || '-'} · ${L.next}`);
+    if (L.cards > 1) log.push('PAGE ERROR  Lab shows more than one task');
+    if (L.imgs.some((w) => !w)) log.push('PAGE ERROR  Lab picture did not load');
+    if (L.wide) log.push('PAGE ERROR  Lab scrolls sideways at phone size');
+  } else console.log('LAB: no Lab tab'); }
 const perr = log.filter((l) => l.startsWith('PAGE ERROR')).length;
 console.log(`VIDEO REQUESTS WITHOUT A TAP: ${heavy} (want 0)`);
 console.log(heavy ? 'APP PROBE: FAIL (videos load on open)' : perr ? `APP PROBE: FAIL (${perr} page error)` : mism ? `APP PROBE: FAIL (${mism} row status mismatch)` : 'APP PROBE: PASS');

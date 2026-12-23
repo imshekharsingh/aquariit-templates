@@ -147,6 +147,22 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "93-tabmono.html",
+   "set": "web-nov-classic (PC.use set object, house look; design/nov-look.md)",
+   "hero": "#ff5a4a",
+   "ground": "#111214",
+   "date": "2026-12-26",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "sheet-01-trim.html",
+   "set": "web-nov-classic with a mint accent (Fix the Sheet experimental channel: #111214 ground, mint #7cf0b6, fault red #ff5a4a)",
+   "hero": "#7cf0b6",
+   "ground": "#111214",
+   "date": "2026-12-23",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "95-spinwobble.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",
