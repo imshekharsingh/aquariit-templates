@@ -1,0 +1,138 @@
+{
+ "name": "showreel-96-popjump",
+ "seek": "scripts/explainer/96-popjump.html",
+ "style": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
+ "dur": 23.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your page jump, on every popup? The popup locks scrolling, so the scrollbar disappears. Its space goes with it. The page gets wider, and everything slides right. Here's the fix: scrollbar gutter, stable. Now the space stays, and nothing moves. Works on popups, menus and cookie banners.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 0.55,
+  "speeds": [
+   0.85,
+   0.9,
+   0.85,
+   0.9,
+   0.9,
+   0.9,
+   0.9
+  ]
+ },
+ "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
+ "keywords": [
+  "page jumps when popup opens",
+  "scrollbar gutter stable",
+  "modal layout shift",
+  "scrollbar disappears overflow hidden",
+  "css scroll lock",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-gutter",
+   "note": "MDN scrollbar-gutter (read 23 Dec 2026 from the mdn/content source): classic scrollbars sit in a gutter and consume space; overlay scrollbars sit over the content; stable: with classic scrollbars the gutter is present if overflow is auto, scroll or hidden even if the box is not overflowing; with overlay scrollbars no gutter. Support (mdn/browser-compat-data): Chrome 94, Firefox 97, Safari 18.2."
+  }
+ ],
+ "series": {
+  "n": 86
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    52,
+    224,
+    444,
+    460
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    492
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 24.5,
+ "calm": {
+  "dur": 21.486399999999993,
+  "beats": [
+   [
+    0,
+    11.826099999999997,
+    "the page jumps right every time the popup opens"
+   ],
+   [
+    11.826099999999997,
+    13.794699999999995,
+    "here's the fix: scrollbar-gutter stable"
+   ],
+   [
+    13.794699999999995,
+    21.486399999999993,
+    "the popup opens and the page stays still"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.626199999999997
+   ],
+   [
+    8.626199999999997,
+    21.486399999999993,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    5.150899999999999,
+    5.600899999999999,
+    "lean in on the scrollbar going"
+   ],
+   [
+    10.094799999999998,
+    10.594799999999998,
+    "the page slides right"
+   ],
+   [
+    14.920599999999993,
+    15.370599999999992,
+    "lean in on the kept strip"
+   ]
+  ]
+ }
+}

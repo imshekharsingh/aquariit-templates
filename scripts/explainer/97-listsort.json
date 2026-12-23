@@ -1,0 +1,133 @@
+{
+ "name": "showreel-97-listsort",
+ "seek": "scripts/explainer/97-listsort.html",
+ "style": "Main web reel Tue 29 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop list sits under the question \"Why does your list teleport when you sort?\" at frame 0, its rows already jumping slot to slot in one frame; the question leaves and the card rises; a ring (your eye) is left on an empty slot, red ghosts show where rows were; the fix types in a deck, each row gets an amber outline (its own name), then every row slides to its new place and the ring rides along.",
+ "dur": 23.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your list teleport when you sort? You tap Price, and every row just jumps. Your eye loses the one you were watching. Here's the fix: wrap the sort in a view transition, and give each row its own name. Now every row slides to its new place. Works on tables, leaderboards and to-do lists.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+ "keywords": [
+  "list jumps when sorting",
+  "animate list reorder css",
+  "view transition list sort",
+  "view-transition-name match-element",
+  "startViewTransition",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#javascript"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name",
+   "note": "MDN view-transition-name (mdn/content source read 23 Dec 2026): a name makes an element its own snapshot in a view transition; match-element makes the browser give each selected element a unique name, shown on a list of li rows being rearranged; only for same-document transitions."
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/API/Document/startViewTransition",
+   "note": "MDN browser-compat-data (read 23 Dec 2026): Document.startViewTransition Chrome 111, Safari 18, Firefox 144; view-transition-name: match-element Chrome 137, Safari 18.4, Firefox 144."
+  }
+ ],
+ "series": {
+  "n": 87
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    56,
+    268,
+    484,
+    478
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    492
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 24.5,
+ "calm": {
+  "dur": 21.04446511627906,
+  "beats": [
+   [
+    0,
+    8.866023255813953,
+    "every row jumps to its new place in one frame"
+   ],
+   [
+    8.866023255813953,
+    13.629337209302323,
+    "here's the fix: a view transition, a name per row"
+   ],
+   [
+    13.629337209302323,
+    21.04446511627906,
+    "every row slides to its new place"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.766023255813952
+   ],
+   [
+    8.766023255813952,
+    21.04446511627906,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    4.689069767441859,
+    5.1390697674418595,
+    "lean in on the jumping rows"
+   ],
+   [
+    11.671162790697673,
+    12.721162790697674,
+    "each row gets its own name"
+   ],
+   [
+    14.415999999999997,
+    14.865999999999996,
+    "lean in on the sliding rows"
+   ]
+  ]
+ }
+}

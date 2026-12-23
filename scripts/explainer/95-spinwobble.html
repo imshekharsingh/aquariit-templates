@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your loading spinner wobble?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 85 (Sun 27 Dec 2026 20:00 IST): "Why does your loading spinner wobble?" in the November look
+   (design/nov-look.md, house web-nov-classic; built from 92-textjump.html, itself from numbers.html Nº 09): flat near-black ground, the big
+   left-aligned Bricolage question with one amber word, one small card that rises under it, one deck panel, mono labels, left captions.
+   The fault: a checkout card's spinner arc is drawn off-centre inside its SVG. CSS rotates an SVG shape around the SVG's own box
+   (transform-box: view-box), not the shape's middle, so the arc swings off its own ring like a loose wheel (the red orbit = where its middle goes).
+   Fix: transform-box: fill-box + transform-origin: center (MDN transform-box): the reference box shrinks to the arc itself, the pivot slides onto
+   the arc's middle, and it spins in place on its ring. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: a checkout that is placing your order; the spinner on the left, the words on the right */
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#scr .hd{position:absolute;left:28px;top:22px;font:600 18px/1 var(--u);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+#scr .hd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:0}
+#zm{left:0;top:0;width:468px;height:286px;transform-origin:120px 162px}
+#sv{left:20px;top:62px;width:200px;height:200px;overflow:visible}
+#t1{left:236px;top:104px;font:700 22px/1.1 var(--u);letter-spacing:-.01em;white-space:nowrap}
+#t2{left:236px;top:142px;font:500 18px/1.2 var(--u);color:var(--dim);white-space:nowrap}
+#bar{left:236px;top:186px;width:194px;height:8px;border-radius:4px;background:var(--row);overflow:hidden}
+#bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--acc)}
+#ico{left:236px;top:212px;display:flex;gap:18px}
+#ico svg{width:40px;height:40px;overflow:visible}
+/* the deck: how far off its middle the arc turns → the rule → on its middle → where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:16px;font:700 78px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:100px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#cd{padding:18px 22px;font:500 19px/1.38 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:792px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">ANIMATION</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>loading</span></span><span class="ln"><span>spinner</span></span><span class="ln"><span class="acc">wobble?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+ <div id="zm" class="a">
+  <div class="hd"><i></i>CHECKOUT · STEP 3 OF 3</div>
+  <svg id="sv" class="a" viewBox="0 0 200 200">
+    <rect id="vb" x="1" y="1" width="198" height="198" rx="6" fill="none" stroke="#ff5a4a" stroke-width="2" stroke-dasharray="7 6" opacity="0"/>
+    <circle id="orb" cx="100" cy="100" r="25" fill="none" stroke="#ff5a4a" stroke-width="2" stroke-dasharray="4 5" opacity="0"/>
+    <circle id="trk" cx="122" cy="112" r="52" fill="none" stroke="#2e2b33" stroke-width="10"/>
+    <g id="arcg"><path id="arc" d="" fill="none" stroke="#f2efe8" stroke-width="10" stroke-linecap="round"/>
+      <rect id="fb" x="0" y="0" width="0" height="0" rx="6" fill="none" stroke="#ffb547" stroke-width="2" stroke-dasharray="7 6" opacity="0"/></g>
+    <circle id="cC" cx="100" cy="100" r="5" fill="#ff5a4a" opacity="0"/>
+    <circle id="cA" cx="122" cy="112" r="5" fill="#f2efe8" opacity="0"/>
+  </svg>
+  <div id="t1" class="a">Placing your order</div>
+  <div id="t2" class="a">Don't close this page</div>
+  <div id="bar" class="a"><i></i></div>
+  <div id="ico" class="a">
+    <svg viewBox="0 0 40 40"><g id="ic0"><circle cx="20" cy="20" r="9" fill="none" stroke="#ffb547" stroke-width="4"/><g stroke="#ffb547" stroke-width="5" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></g></svg>
+    <svg viewBox="0 0 40 40"><g id="ic1" fill="#ffb547"><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(0 20 20)"/><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(120 20 20)"/><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(240 20 20)"/><circle cx="20" cy="20" r="4.5" fill="#1c1a1f" stroke="#ffb547" stroke-width="2.5"/></g></svg>
+    <svg viewBox="0 0 40 40"><g id="ic2"><circle cx="20" cy="20" r="15" fill="none" stroke="#2e2b33" stroke-width="5"/><path d="M20 5a15 15 0 0 1 15 15" fill="none" stroke="#ffb547" stroke-width="5" stroke-linecap="round"/></g></svg>
+  </div>
+ </div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div id="big">25 px</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="uses" class="lay"><span>Spinners</span><span>Gears</span><span>Fan icons</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your loading spinner wobble? It should spin in place, but the arc swings around like a loose wheel. The browser turns it around the whole drawing, not the arc's own middle. Here's the fix: transform box, fill box. Now it spins clean, on its own centre. Works on spinners, gears and fan icons.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 6;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [];
+  var C = [100, 100], AC = [122, 112], R = 52;            // the SVG box middle, the arc's own middle (25 px apart), the ring
+  function anchors(){
+    align();
+    A = { should: at('should'), place: at('place'), swings: at('swings'), loose: at('loose'), wheel: at('wheel'), browser: at('browser'), drawing: at('drawing'),
+      middle: at('middle'), fix: at('fix'), transform: at('transform'), fill: at('fill'), now: at('now'), centre: at('centre'), clean: at('clean'),
+      works: at('works'), spinners: at('spinners'), gears: at('gears'), fan: at('fan') };
+    if (A.centre > 90) A.centre = at('center');
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.should - .3, A.hookIn + .35);
+    A.fixed = A.fill + .25;                                // the reference box has shrunk onto the arc by here
+    A.codeEnd = Math.min(A.fill + .2, A.now - .5);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the fixed spinner turns in place under the send line']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 6) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the spinner arc swings off its ring like a loose wheel'], [A.fix - .2, A.fill + .3, "here's the fix: transform-box fill-box"], [A.fill + .3, DUR, 'the arc spins in place on its own ring']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.swings - .25, A.swings + .2, 'lean in on the loose arc'], [A.fill - .05, A.fill + .3, 'the box shrinks onto the arc'], [A.clean - .1, A.clean + .35, 'lean in on the clean spin']] };
+    buildCues();
+  }
+  // the spin: one turn every 1.05 s, a pure function of t; the pivot slides from the box middle onto the arc's middle once fill-box lands
+  var W = 360 / 1.05;
+  function arcPath(cx, cy, a0, sweep){ var r = R, s = a0 * Math.PI / 180, e = (a0 + sweep) * Math.PI / 180;
+    return 'M' + (cx + r * Math.cos(s)).toFixed(2) + ' ' + (cy + r * Math.sin(s)).toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (sweep > 180 ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(e)).toFixed(2) + ' ' + (cy + r * Math.sin(e)).toFixed(2); }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.spinner {</span>\n  <b>transform-box: fill-box;</b>\n  transform-origin: center;\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the card: small under the question, full for the problem, smaller while the rule types, full again ----
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = 0, codeK = m1 * (1 - m2);
+    var drift = Math.sin(t * .9) * 3 * (1 - rise);
+    // a small knock on each swing while it is loose (the card feels the wheel), none once fixed
+    var loose = 1 - P(t, A.fill - .1, A.fill + .3), knock = (t > A.swings && t < A.fix - .3) ? Math.sin(t * W * Math.PI / 180) * 1.6 * loose : 0;
+    show($('scr'), 1, (1 - rise) * 340 + drift + knock, mix(.62, 1, rise));
+    var done = P(t, A.works - .2, A.works + .2);
+    document.querySelector('#scr .hd i').style.background = t < A.fixed ? 'var(--red)' : 'var(--acc)';
+    // lean-ins on the spinner (the card stays put, its inside moves): the swing, the two middles, the box landing on the arc, the clean spin
+    var zk = 0, zs = 1;
+    [[A.swings - .25, A.browser - .35, 1.42], [A.middle - .2, A.fix - .45, 1.6], [A.fill - .2, A.now - .2, 1.5], [A.clean - .1, A.works - 1.1, 1.3]].forEach(function(z){
+      var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; } });
+    var zsc = mix(1, zs, zk), ks = 1 + .1 * io(P(t, A.fan + .4, DUR));   // keep frame: a slow push on the placed order, about the card's middle
+    [$('t1'), $('t2'), $('bar'), $('ico'), document.querySelector('#scr .hd')].forEach(function(e){ e.style.opacity = ((1 - zk) * (e.id === 't1' || e.id === 't2' ? Math.min(1, Math.abs(done - .5) * 2.2) : 1)).toFixed(2); e.style.visibility = zk > .12 ? 'hidden' : 'visible'; });   // the words step out while the camera leans in
+    $('zm').style.transform = ks > 1.001 ? 'translate(' + (114 * (1 - ks)).toFixed(1) + 'px,' + (-19 * (1 - ks)).toFixed(1) + 'px) scale(' + ks.toFixed(3) + ')'
+      : 'translate(' + (114 * zk).toFixed(1) + 'px,' + (-19 * zk).toFixed(1) + 'px) scale(' + zsc.toFixed(3) + ')';
+    // the pivot and the arc
+    var fk = io(P(t, A.fill - .05, A.fixed)), px = mix(C[0], AC[0], fk), py = mix(C[1], AC[1], fk);
+    var th = t * W, rad = th * Math.PI / 180, dx = AC[0] - px, dy = AC[1] - py;
+    var cx = px + dx * Math.cos(rad) - dy * Math.sin(rad), cy = py + dx * Math.sin(rad) + dy * Math.cos(rad);   // where the arc's middle is now
+    var sweep = 100 + 40 * Math.sin(t * 2.2);
+    $('arc').setAttribute('d', arcPath(cx, cy, th - 90, sweep));
+    var lit = P(t, A.fixed, A.fixed + .3);
+    $('arc').setAttribute('stroke', t > A.swings - .05 && t < A.fixed ? '#ff5a4a' : lit > .5 ? '#ffb547' : '#f2efe8');
+    // the ring: where it should spin (lights on "should", amber once it sits on it)
+    var tr = $('trk'), ringOn = P(t, A.should, A.should + .3);
+    tr.setAttribute('stroke', lit > .5 ? '#3a3326' : ringOn > 0 && t < A.fixed ? '#4a4652' : '#2e2b33');
+    // the orbit its middle travels (red, while loose)
+    $('orb').setAttribute('opacity', (.85 * P(t, A.swings, A.swings + .4) * (1 - P(t, A.fill, A.fixed))).toFixed(2));
+    // the box CSS turns it around (the whole drawing) and both middles
+    var vbk = P(t, A.browser - .1, A.browser + .3);
+    $('vb').setAttribute('opacity', (vbk * (1 - P(t, A.fill - .1, A.fill + .1))).toFixed(2));
+    $('cC').setAttribute('cx', px.toFixed(1)); $('cC').setAttribute('cy', py.toFixed(1));
+    $('cC').setAttribute('opacity', (P(t, A.drawing - .05, A.drawing + .2) * (1 - P(t, A.now + .6, A.now + 1))).toFixed(2));
+    $('cC').setAttribute('fill', fk > .5 ? '#ffb547' : '#ff5a4a');
+    $('cA').setAttribute('cx', cx.toFixed(1)); $('cA').setAttribute('cy', cy.toFixed(1));
+    $('cA').setAttribute('opacity', (P(t, A.middle - .05, A.middle + .2) * (1 - P(t, A.fill, A.fixed))).toFixed(2));
+    // fill-box: the reference box shrinks from the whole drawing onto the arc's own box (drawn around the ring, which is the arc's turn)
+    var sk = io(P(t, A.fill - .1, A.fixed)), fb = $('fb');
+    var bx = mix(1, AC[0] - R - 7, sk), by = mix(1, AC[1] - R - 7, sk), bw = mix(198, 2 * R + 14, sk);
+    fb.setAttribute('x', bx.toFixed(1)); fb.setAttribute('y', by.toFixed(1)); fb.setAttribute('width', bw.toFixed(1)); fb.setAttribute('height', bw.toFixed(1));
+    fb.setAttribute('opacity', (P(t, A.fill - .12, A.fill) * (1 - P(t, A.now + .6, A.now + 1))).toFixed(2));
+    // the words and the progress: stuck while it wobbles, finishing once it spins clean
+    $('t1').textContent = done > .5 ? 'Order placed' : 'Placing your order';
+    $('t1').style.color = done > .5 ? 'var(--acc)' : 'var(--paper)';
+    $('t2').textContent = done > .5 ? 'Receipt on its way' : t < A.fixed ? "Don't close this page" : 'Almost done';
+    var pr = t < A.fixed ? .18 + .06 * Math.sin(t * 1.7) : mix(.24, 1, io(P(t, A.fixed, A.works)));
+    $('bar').firstElementChild.style.width = (pr * 100).toFixed(1) + '%';
+    $('bar').firstElementChild.style.background = t < A.fixed ? 'var(--dim)' : 'var(--acc)';
+    // three more things that spin in place: they arrive with the voice and turn on their own middles
+    [A.spinners, A.gears, A.fan].forEach(function(a, i){ var g = $('ic' + i), s = $('ico').children[i], k = out(P(t, a - .05, a + .3));
+      s.style.opacity = k; s.style.transform = 'translateY(' + ((1 - k) * 10).toFixed(1) + 'px)';
+      g.setAttribute('transform', 'rotate(' + ((t - a) * (i === 1 ? 420 : 300) % 360).toFixed(1) + ' 20 20)'); });
+    // ---- the deck: how far off → the rule → 0 px → uses ----
+    var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 510, dH = 132 + 16 * codeK - 40 * m4, dk = $('deck');
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    var kept = t >= A.now - .1, bg = $('big'), brk = $('br'), bwd = $('bw');
+    var off = kept ? 0 : 25;
+    bg.textContent = off + ' px'; bg.style.color = kept ? 'var(--acc)' : off ? 'var(--red)' : 'var(--paper)';
+    var bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)), bwid = bg.offsetWidth;
+    brk.style.width = bwid + 'px'; brk.style.borderColor = kept ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
+    bwd.style.left = (28 + bwid + 22) + 'px'; bwd.style.color = kept ? 'var(--acc)' : 'var(--red)'; bwd.style.opacity = bk;
+    bwd.textContent = kept ? 'ON ITS OWN\nMIDDLE' : 'OFF ITS OWN\nMIDDLE';
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 10 + Math.floor((CODE_TXT.length - 10) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
+    [A.spinners - .1, A.gears, A.fan].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? 'TURNS AROUND THE BOX MIDDLE' : t < A.now - .15 ? 'ONE RULE, ON THE SPINNER' : t < A.works - .08 ? 'TURNS AROUND ITS OWN MIDDLE' : t < A.fan + .5 ? 'ANYTHING THAT SPINS' : 'SEND TO WHOEVER BUILT YOUR SHOP';
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.fan + .5 ? '#ffb547' : '#f2efe8'; dl.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.leave + .2) H = 'SPINNER · <b>LIVE</b>';
+    else if (t < A.fix - .2) H = 'OFF CENTRE <b class="r">' + (off || 25) + ' PX</b>';
+    else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
+    else if (t < A.works - .1) H = 'OFF CENTRE <b class="y">0 PX</b>';
+    else H = '<b class="y">FILL-BOX</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.textContent = t < A.swings - .1 ? 'SHOULD SPIN IN PLACE' : t < A.fix - .2 ? 'WATCH THE ARC' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SPINS IN PLACE' : 'SPINNERS · GEARS · FANS';
+    // ---- captions (from line 2), then the send line ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(transform|fill|box|centre|center|clean|own)/i.test(w.d) && j > 30 ? 'var(--acc)' : /^(swings|loose|wheel|drawing)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a soft tick per turn while it spins, a thud per swing while it is loose, keys for the rule, a click when the box lands on the arc, taps on the uses
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }, { t: A.should, k: 'tap', g: .35, p: 4 }];
+    var per = 1.05;
+    for (var n = 0, t0 = A.swings; t0 + n * per < A.fix - .3; n++) Q.push({ t: t0 + n * per, k: 'thud', g: .32, p: n % 2 ? 1 : -1 });
+    Q.push({ t: A.browser - .1, k: 'swish', d: .35, g: .4, p: .1 }, { t: A.drawing, k: 'tap', g: .4, p: 2 }, { t: A.middle, k: 'tap', g: .4, p: 6 });
+    Q.push({ t: A.fix - .2, k: 'swish', d: .5, g: .5, p: .2 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .08 < A.codeEnd; c++) Q.push({ t: t1 + c * .08, k: 'tick', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.fill - .1, k: 'swish', d: .3, g: .4, p: -.1 }, { t: A.fixed, k: 'tap', g: .55, p: 7 });
+    Q.push({ t: A.now - .45, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.clean, k: 'tap', g: .4, p: 5 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
+    for (var m = 0, t2 = A.fixed + per; t2 + m * per < DUR - .3; m++) Q.push({ t: t2 + m * per, k: 'tick', g: .12, p: 9 });
+    [A.spinners, A.gears, A.fan].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .4, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

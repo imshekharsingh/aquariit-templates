@@ -179,6 +179,7 @@ def snap(g=1, p=0, r=None):
 def blip(g=1, p=0, r=None):
     n = int(.14 * SR); tt = np.arange(n) / SR; f = 440 * 2 ** ((p + 12) / 12)
     m = (np.sin(2 * np.pi * f * tt) + .25 * np.sin(4 * np.pi * f * tt)) * env_exp(n, .05) * np.clip(tt / .003, 0, 1)
+    m = m * np.clip((tt[-1] - tt) / .02, 0, 1)   # 23 Dec 2026: a 20 ms release; the note used to stop at 6 % level and tick (heard as scratch in a music-box theme)
     return m * g * .4
 
 

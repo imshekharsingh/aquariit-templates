@@ -1,0 +1,299 @@
+{
+ "reel": "showreel-tech-fast-charge",
+ "ch": "tech",
+ "tag": "d6",
+ "kind": "page",
+ "src": "tech-fast-charge.html",
+ "src_sha": "b302f44ceb52bfdf0d4974a3c0a235a490beba4c3e6dcc42e01d51e88da98be4",
+ "dur": 35.4,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-fast-charge/d6",
+ "sheet": "review/tech/showreel-tech-fast-charge.fullsize-d6.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.5,
+   "file": "t000.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.4,
+   "file": "t001.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4.2,
+   "file": "t004.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8.5,
+   "file": "t008.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16.8,
+   "file": "t016.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20.5,
+   "file": "t020.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23.6,
+   "file": "t023.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24,
+   "file": "t024.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 25,
+   "file": "t025.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 26,
+   "file": "t026.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 26.8,
+   "file": "t026.80.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 27,
+   "file": "t027.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 28,
+   "file": "t028.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 29,
+   "file": "t029.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 29.6,
+   "file": "t029.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 30,
+   "file": "t030.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 31,
+   "file": "t031.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 32,
+   "file": "t032.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 33,
+   "file": "t033.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 34,
+   "file": "t034.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 34.5,
+   "file": "t034.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 35,
+   "file": "t035.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T07:40:51.223Z",
+ "notes": {
+  "feel": "calm, one clear question on top the whole way; the phone races then crawls, the camera goes into a light battery cutaway where cobalt cells fill, the last few crowd and wait, then trickle in; back out to the charger flip and a two-line chart; DEPENDS verdict card; send card; NEXT end card",
+  "clutter": "low: at most phone + charger + one card; inside the battery only the cells and the waiting dots",
+  "colour": "house graphite-cobalt: light grey phone screen, cobalt cells and lines, lime only on the title and the Buy check",
+  "side": "the charger and cable leave while inside the battery; the story card hides while zoomed; empty lower half of the screen at 0-5 s and the grey 20 W line unlabelled in the chart: watch in review"
+ },
+ "verdict": "send",
+ "spend": "~$23 of $20, client ok (23 Dec 12:02 IST: no cost questions until 25 Dec)",
+ "noted": "2026-12-23T07:41:21.054Z"
+}

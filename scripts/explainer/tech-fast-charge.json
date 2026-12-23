@@ -1,8 +1,8 @@
 {
   "name": "showreel-tech-fast-charge",
   "seek": "scripts/explainer/tech-fast-charge.html",
-  "style": "Pay or Skip Nº 1 (Tech buyer's question, client 23 Dec): Why does the last 20 % take forever? Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (Apple: fast to 80 %, then a trickle that extends battery lifespan); out again, the charger flips 20 W to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp verdict card, end card with the send line and Nº 2. One camera, one hero (the phone); house look tech-graphite-cobalt.",
-  "dur": 34.5,
+  "style": "Tech Nº 1 (Tech buyer's question, client 23 Dec; board v3 after draft review 1): Why does the last 20 % take forever? Our own phone races to 80 % then crawls while a wall clock spins and the keys by the door jiggle; on \"That's on purpose\" the battery glows, the camera pushes in and the battery becomes a glass: a thick pour to the 80 % line, then drops near the top (Apple: fast to 80 %, then a trickle that extends battery lifespan); back in the phone it drips to full; the charger flips 20 W to 40 W and the screen splits into two glasses: 40 W reaches its 80 % line first, both top up slowly; DEPENDS stamp verdict card, the clock whirls to morning, send card, series end card Nº 2. One camera, one hero (the phone); house look tech-graphite-cobalt.",
+  "dur": 27.2,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,30 +11,26 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay, if you top up in a hurry. Send this to someone buying one.",
+    "text": "Your phone races to eighty percent. But the last twenty takes forever. That's on purpose. Think of filling a glass, fast at first, then slowly near the top. Your phone does the same, so the battery lasts longer. A faster charger mostly speeds up the first part. Worth it if you top up in a hurry, not if you charge overnight. Send this to someone buying a fast charger.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
     "at": [
       0.2,
-      2.75,
-      5.4,
-      7.7,
+      3.0,
+      5.5,
+      7.1,
       11.6,
-      13.75,
-      18.6,
-      23.35,
-      27.2,
-      29.9
+      15.3,
+      19.0,
+      23.5
     ],
     "speeds": [
       null,
       null,
-      null,
-      null,
       0.85,
       null,
-      0.85,
+      null,
       0.85,
       0.85,
       0.85
@@ -59,12 +55,11 @@
     },
     "mute": {
       "before": {
-        "say": "trickle"
+        "say": "purpose"
       },
-      "after": [
-        29.4,
-        29.9
-      ],
+      "after": {
+        "say": "mostly"
+      },
       "span": 1.5
     },
     "palette": {
@@ -88,38 +83,46 @@
         "#1f2024",
         "#16171a",
         "#6d7078",
-        "#9be15a"
+        "#9be15a",
+        "#9ea2ab",
+        "#c3c6cd"
       ],
       "alert": "#c8d7ff",
       "ink": "#101113",
       "look": "tech-graphite-cobalt"
     },
-    "textclear_ok": [],
+    "textclear_ok": [
+      [
+        18.9,
+        27.2,
+        "the DEPENDS stamp (series kit scripts/kit/payorskip.js) on the charger: its split cobalt / graphite fill runs behind the word by design; the word is white 800 on both halves"
+      ]
+    ],
     "flicker_ok": [
       [
         0.0,
         6.0,
-        "declared: the bar races to 80 % and slows, the card restyles"
+        "declared: the battery races to 80 % and crawls, the clock wakes and spins, the keys swing"
       ],
       [
         5.0,
-        13.5,
-        "declared: the camera pushes into the phone, the battery cutaway fades in, ions fly into slots fast"
+        12.0,
+        "declared: the battery glows, the camera pushes in, the battery morphs into a glass, the pour and the drops"
       ],
       [
-        13.0,
-        24.0,
-        "declared: ions jam at the separator and flash on wear, then pass one at a time, the card restyles"
+        11.0,
+        17.5,
+        "declared: the glass morphs back, drops land in the battery, the camera pulls out, the charger flips, the split into two glasses"
       ],
       [
+        17.0,
         22.5,
-        28.0,
-        "declared: the camera pulls out, the screen swaps to the chart, the charger flips 20 W to 40 W"
+        "declared: two pours and drops, the camera pulls out, the verdict card lands with the series stamp, the clock whirls to morning"
       ],
       [
-        26.5,
-        34.5,
-        "declared: the verdict card lands with the series stamp, row checks pop, source pill, the send card, then the series end card"
+        22.0,
+        27.2,
+        "declared: rows pop, source pill, the send card, then the series end card"
       ]
     ]
   },
