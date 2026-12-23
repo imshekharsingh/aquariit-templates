@@ -8259,5 +8259,52 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-c3-why-manhole": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 2: why are manhole covers round? (a square lid stands on its edge across its hole, turns onto the hole's diagonal and drops down the shaft; corner to corner the hole is wider than the lid; a circle is the same width every way; the round lid leans across the hole and can't fall; it drops back in any way round).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests a two-object contrast (square fails, circle holds) on one set. Board passed round 4 (16/20). Building.",
+  "postOn": "2026-12-24",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole. 🕳️\n\nCorner to corner, a square hole is wider than the lid's side, so a square lid turned on its edge slips straight through. A circle is the same width whichever way you turn it, so a round lid can never fall in, and it goes back on any way round.\n\nSources: New York City's Department of Environmental Protection (via Untapped New York) and Live Science.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are manhole covers round",
+   "manhole cover",
+   "round manhole cover",
+   "why manhole covers are round",
+   "square manhole cover",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#engineering",
+   "#didyouknow",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "Untapped New York: Why are manhole covers round? An official answer (NYC Department of Environmental Protection)",
+    "url": "https://untappedcities.com/2021/02/22/why-are-manhole-covers-round-an-official-answer/"
+   },
+   {
+    "title": "Live Science: Why are manhole covers round?",
+    "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+   }
+  ],
+  "style": {
+   "lengthS": 29.6,
+   "wordsPerS": 2.8,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a square and a round iron manhole lid over their holes",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
