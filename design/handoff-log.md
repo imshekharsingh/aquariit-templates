@@ -5062,3 +5062,6 @@ studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `co
 ## 23 Dec 2026 ~23:40 IST · Stories covers line up
 Covers in a strip align at the top when titles differ in length.
 - 23 Dec ~23:45 IST (web trial thread): 98-photoflash caption now says the fade is an optional extra (the two CSS lines stop the flash, they don't create the fade); video unchanged.
+
+## 23 Dec 2026 ~23:55 IST · R2 workflow: frames action
+Prints a one-frame-a-second contact sheet of a stored MP4 in the log, so a session can compare what the app plays with a local file.
