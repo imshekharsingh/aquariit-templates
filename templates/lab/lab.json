@@ -16,64 +16,6 @@
   },
   "tasks": [
     {
-      "id": "tech-username",
-      "channel": "tech",
-      "title": "@techin20sec: new username",
-      "steps": [
-        "@techin20sec > Edit profile > Username: the first free one below."
-      ],
-      "copy": [
-        {
-          "label": "Usernames, in order",
-          "text": "payorskip\npayorskip.tech\npayorskipit"
-        }
-      ],
-      "ask": "Which username worked?"
-    },
-    {
-      "id": "tech-name",
-      "channel": "tech",
-      "title": "Tech: new name",
-      "steps": [
-        "Edit profile > Name: paste it exactly (2 changes per 14 days)."
-      ],
-      "copy": [
-        {
-          "label": "Name",
-          "text": "Pay or Skip · gadget verdicts"
-        }
-      ]
-    },
-    {
-      "id": "tech-bio",
-      "channel": "tech",
-      "title": "Tech: new bio",
-      "steps": [
-        "Edit profile > Bio: paste."
-      ],
-      "copy": [
-        {
-          "label": "Bio",
-          "text": "One gadget feature at a time: what it really does, who should pay, who should skip.\nHonest verdicts, even when a brand sends the product.\nNew episodes daily"
-        }
-      ]
-    },
-    {
-      "id": "tech-picture",
-      "channel": "tech",
-      "title": "Tech: new picture",
-      "steps": [
-        "Save it, then Edit profile > Edit picture."
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/pay-or-skip-profile.png",
-          "save": "pay-or-skip-profile.png"
-        }
-      ]
-    },
-    {
       "id": "sheet-ig-account",
       "channel": "sheet",
       "title": "New Instagram account",
