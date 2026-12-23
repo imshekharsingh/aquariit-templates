@@ -112,7 +112,7 @@
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      END.row.forEach(function (_, i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };

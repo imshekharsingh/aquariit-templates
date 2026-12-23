@@ -256,6 +256,13 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
       const miss = ['PK.reset(', 'PK.apply('].filter((k) => !body.includes(k));
       if (miss.length) err(`${d}/${f}: calls PV.draw / PV.drop but never ${miss.join(' or ')}: the VFX draw silently never shows (PK.reset(DUR) in anchors(), PK.apply(t) at the end of seek(t); design/fixed-faults.md F15)`); } } }
 
+// 5f. studio auto-post (client, 23 Dec 2026; design/auto-post.json): web is never armed, every armed reel from yesterday on is released, matches its
+// captions.json day/time/channel, had a clean dry run and passes its review (CRITIC: READY + BAR: HOLDS, or LEARNING PASS: YES); one reel per channel per slot
+{ const { armedProblems, loadCfg, readReviewFile } = await import('./auto-post-gate.mjs');
+  const cfg = loadCfg(), y = new Date(Date.now() + 5.5 * 3600e3 - 864e5).toISOString().slice(0, 10);
+  const live = { ...cfg, armed: (cfg.armed || []).filter((e) => !e || !e.postOn || e.postOn >= y) };
+  for (const x of armedProblems(live, caps || {}, readReviewFile())) err(`design/auto-post.json: ${x}`); }
+
 // 5e. BAR gate (client, 20 Dec 2026: 84-growbox was below the reels we post and every check passed it; design/bar-gate.md): a reel posting from
 // design/bar-reels.json "from" is not unhidden until its review file has BAR: HOLDS from a reviewer who did not build it (scripts/qa/bar-gate.mjs)
 if (caps) { const { barProblems } = await import('./qa/bar-gate.mjs');

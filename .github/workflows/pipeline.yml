@@ -123,6 +123,8 @@ jobs:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_WAKE_TOKEN: ${{ secrets.GH_WAKE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: | # the optional second account (and the Web Push keys) are published only when BOTH of their secrets exist
           {
             echo "names<<EOF"
@@ -131,6 +133,7 @@ jobs:
             if [ -n "$BASIC_AUTH_USER_2" ] && [ -n "$BASIC_AUTH_PASS_2" ]; then echo BASIC_AUTH_USER_2; echo BASIC_AUTH_PASS_2; fi
             if [ -n "$VAPID_PUBLIC_KEY" ] && [ -n "$VAPID_PRIVATE_KEY" ]; then echo VAPID_PUBLIC_KEY; echo VAPID_PRIVATE_KEY; fi   # Web Push (owner adds both)
             if [ -n "$GH_DISPATCH_TOKEN" ]; then echo GH_DISPATCH_TOKEN; fi
+            if [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ]; then echo YT_CLIENT_ID; echo YT_CLIENT_SECRET; fi   # Turns Out YouTube Shorts connect (/yt/connect), 23 Dec 2026
             if [ -n "$GH_WAKE_TOKEN" ]; then echo GH_WAKE_TOKEN; fi   # app answers wake the builder (app-verdict.yml), 20 Dec 2026   # optional: lets the Post now button start ig-publish.yml
             if [ -n "$STAGE_KEY" ]; then echo STAGE_KEY; fi   # optional key for POST /api/stage (the live studio board)
             if [ -n "$REELS_READ_KEY" ]; then echo REELS_READ_KEY; fi   # optional read-only reel key for critic and review sessions (GET/HEAD /reels/ only)
@@ -190,6 +193,8 @@ jobs:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_WAKE_TOKEN: ${{ secrets.GH_WAKE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,146 @@
+{
+ "name": "showreel-tech-night-stack",
+ "seek": "scripts/explainer/tech-night-stack.html",
+ "style": "Tech buyer's-question reel (verdict series): is night mode real, or faked? Our own phone on a dark street; its camera fires up to 15 quick grainy shots that fan out behind it, line up (the piece where the cat moved drops away), then stack into the screen and the grain really averages out. Reveal: it isn't one photo, it's many stacked; the phone only picks brightness and colour (two dials). Verdict: one SKIP stamp on the phone (paying more just for night mode), Pixel 10a chip (Night Sight, $549). Send line, NEXT end card over the dimmed phone. One still camera with a slow push; house look tech-graphite-cobalt.",
+ "dur": 35.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.6,
+ "palette": "black",
+ "voice": {
+  "text": "Your phone says hold still. Is it photographing the dark, or faking it? Google says Pixel phones can take up to fifteen quick, grainy photos. The phone lines them up, and drops any part that moved. The grain changes in every photo. The street doesn't. So stacking them fades the grain. It isn't one photo. It's many, stacked together. Then the phone picks the brightness and colour. Even the budget Pixel does this. So skip paying more just for night mode. Send this to someone buying a phone.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   2.1,
+   5.15,
+   9.9,
+   13.55,
+   15.6,
+   16.6,
+   19.6,
+   21.0,
+   22.7,
+   25.85,
+   27.6,
+   31.0
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    155,
+    214,
+    385,
+    662
+   ],
+   "subject": [
+    155,
+    214,
+    385,
+    662
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "stacking"
+   },
+   "after": [
+    33.0,
+    33.5
+   ],
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#16171a",
+    "#101113",
+    "#08090a"
+   ],
+   "product": [
+    "#2b55ff",
+    "#1838d6",
+    "#c8d7ff",
+    "#eef2ff",
+    "#6d7078",
+    "#1f2024",
+    "#0a0f22",
+    "#131a33",
+    "#1b1e26",
+    "#24262b"
+   ],
+   "lead": "#2b55ff",
+   "support": [
+    "#c8d7ff",
+    "#efece2",
+    "#1f2024",
+    "#16171a",
+    "#6d7078",
+    "#9be15a",
+    "#2a2b30"
+   ],
+   "alert": "#c8d7ff",
+   "ink": "#101113",
+   "look": "tech-graphite-cobalt"
+  },
+  "textclear_ok": [
+   [
+    30.8,
+    35.6,
+    "the SKIP stamp's word sits on its own graphite fill by design (series stamp, scripts/kit/payorskip.js); its line sits on the phone's photo"
+   ]
+  ],
+  "flicker_ok": []
+ },
+ "sources": [
+  {
+   "fact": "Night Sight on Pixel captures up to 15 frames handheld (up to 333 ms each, about 5 s), aligns them and rejects pieces of frames it can't align, and merges them, which reduces noise",
+   "source": "Google Research, Night Sight: Seeing in the Dark on Pixel Phones (2018)",
+   "url": "https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "Night Sight picks the photo's look: tone mapped brighter than reality but kept looking like night, and a learning-based white balance picks the colour",
+   "source": "Google Research, Night Sight: Seeing in the Dark on Pixel Phones (2018)",
+   "url": "https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/",
+   "read": "2026-12-23"
+  },
+  {
+   "fact": "Pixel 10a camera features include Night Sight; from $549 (US store page)",
+   "source": "Google Store, Pixel 10a specs",
+   "url": "https://store.google.com/us/product/pixel_10a_specs",
+   "read": "2026-12-23"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 38
+}
