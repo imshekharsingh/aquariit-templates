@@ -4906,3 +4906,6 @@ Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316
 Armed line + captions postAt 20:00 -> 19:50 so the Worker posts it as soon as this deploys (a direct ig-publish run cannot get the video link without the Worker's claim: run 51351756182 stopped there, nothing posted).
 ## 23 Dec 2026 ~19:50 IST · claude/project-thread-rc961b · Turns Out Nº 3 stop sign: config + placeholder page for its voice pack (hidden)
 - scripts/channel3/why-stop-sign.json/.html (placeholder page; c3-3d lane), captions.json hidden postOn Fri 25 Dec 20:00, board v3 in review/c3/showreel-c3-why-stop-sign.board.md (independent board critic 16/20 on v2, fixes applied). Facts: MUTCD 2009 §2A.09 (octagon exclusively STOP) + Virginia highway commission report 1925 (drivers facing the back). Next: voice pack, then the scene.
+
+## 23 Dec 2026 ~19:55 IST · First studio auto-post live (Turns Out plane window)
+Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www.instagram.com/reel/DhS1G9npePa/. Learning log updated (post-now lesson: move postAt, the direct run cannot sign).
