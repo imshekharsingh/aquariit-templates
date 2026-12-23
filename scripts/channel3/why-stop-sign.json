@@ -1,7 +1,7 @@
 {
   "name": "showreel-c3-why-stop-sign",
   "seek": "scripts/channel3/why-stop-sign.html",
-  "dur": 29.2,
+  "dur": 29.7,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -13,8 +13,8 @@
       7.95,
       11.55,
       14.65,
-      19.4,
-      23.95
+      19.7,
+      24.5
     ],
     "voice": "af_heart",
     "speed": 0.85
@@ -49,6 +49,19 @@
   "qa": {
     "palette": {
       "look": "c3-mist-vermilion"
-    }
+    },
+    "edges_ok": [
+      {
+        "from": 0,
+        "to": 29.7,
+        "sides": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "why": "a real street that runs past the frame: houses, trees, road, passing truck; no text is cut"
+      }
+    ]
   }
 }

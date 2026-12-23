@@ -8332,6 +8332,11 @@
     "url": "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
    }
   ],
+  "cover": {
+   "t": 1.2,
+   "lines": ["Why are manhole", "covers round?"],
+   "accent": 1
+  },
   "style": {
    "lengthS": 24.2,
    "wordsPerS": 2.4,
