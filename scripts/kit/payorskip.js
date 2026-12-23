@@ -103,15 +103,15 @@
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
-      END.row.forEach(function (d, i) { var a0 = .15 + i * .22, q = cl((h - a0) / .2), on = h >= a0;
+      END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
-        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .02 * Math.sin((h - a0) * 3)) : 1).toFixed(3) + ')'; }); }
+        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .015 * (1 - Math.cos((h - a0) * 3))) : 1).toFixed(3) + ')'; }); }
   }
   function cues(g) {
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .15 + i * .22 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
