@@ -7822,7 +7822,7 @@
  },
  "showreel-tech-airpods-pro3": {
   "channel": "tech",
-  "postOn": "2026-12-24",
+  "postOn": "2026-12-31",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
@@ -8534,7 +8534,7 @@
    }
   ],
   "style": {
-   "lengthS": 29.6,
+   "lengthS": 30.4,
    "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"

@@ -1,7 +1,7 @@
 {
  "name": "showreel-c3-why-stop-sign",
  "seek": "scripts/channel3/why-stop-sign.html",
- "dur": 29.6,
+ "dur": 30.4,
  "fps": 30,
  "width": 1080,
  "height": 1920,
@@ -9,12 +9,12 @@
   "text": "Why does every stop sign have exactly eight sides? From across the junction, all you see is its plain grey back. No word, no red, so how would you know what it says? Lots of other signs are circles, triangles, diamonds or squares. Turns out, only a stop sign is allowed to have eight sides. So even from behind, its outline tells you those drivers have to stop. Send this to someone who's learning to drive.",
   "at": [
    0.25,
-   3.2,
-   6.9,
-   11.2,
-   15.4,
-   19.6,
-   24.2
+   3.4,
+   7.3,
+   11.7,
+   16.1,
+   20.5,
+   25.3
   ],
   "voice": "af_heart",
   "speed": 0.85
