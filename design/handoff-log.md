@@ -5068,3 +5068,6 @@ Client connected both 23:42 IST; playlists "webin20sec" and "techin20sec". Appro
 
 ## 23 Dec 2026 ~23:55 IST · R2 workflow: frames action
 Prints a one-frame-a-second contact sheet of a stored MP4 in the log, so a session can compare what the app plays with a local file.
+
+## 24 Dec 2026 ~00:00 IST · c3-why-manhole: studio look recorded
+Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the local final at one frame a second: same scenes, words and layout. The runner draws its text in the Arial fallback, not Inter: load the font in the scene before Nº 3.

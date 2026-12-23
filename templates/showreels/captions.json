@@ -8343,9 +8343,9 @@
    "payoff": "fact"
   },
   "looked": {
-   "ok": false,
-   "line": "Sent back for rework, still aiming for Thu 24 20:00 IST",
-   "by": "coordinator 23 Dec 20:35 IST"
+   "ok": true,
+   "line": "Night rework: the square lid drops, the round one can't",
+   "by": "coordinator 23 Dec 23:46 IST (local final; stored v2, run 51399696381, matched to it frame by frame; pictures only)"
   }
  },
  "showreel-96-ticker": {
