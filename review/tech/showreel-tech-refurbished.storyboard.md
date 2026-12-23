@@ -6,7 +6,7 @@ Format owner and draft reviewer: thread "Rethink the Tech channel". Series piece
 
 IDEA (v2): "Refurbished" is not one thing. Apple's own store fits a new battery and shell; a marketplace may promise as little as 80 %
 battery (2 s proof), and the catch you can't see is a part swapped for one that isn't genuine. Your iPhone tells you: Settings > General >
-About > Parts and Service History ("Unknown part"). Formula: "New battery, genuine parts? Buy. Unknown parts? Skip."
+About > Parts and Service History ("Unknown part"). Formula: "New battery and real parts? Buy it. Shows an unknown part? Skip it."
 CLIENT (23 Dec 10:33 IST): topics felt boring and too premium; any topic is fine if the story is real, the inside detail is there and the
 animation is strong; he lives "sub-premium", not extreme premium. This episode is the one in the queue that is ABOUT saving money.
 WHY THIS ANGLE, NOT THE BRIEF'S: the brief's surprise ("Apple fits a new battery and shell") is true but lands only where Apple sells
@@ -44,19 +44,24 @@ Settings screens are iPhone screens; Android phones get a caption line only if a
 NO copied Apple UI: the two screens are our own K12 cards with the same words (Battery Health / Maximum Capacity 80 %; Parts and Service
 History / Battery: Unknown part), not an iOS replica. Our own drawn phone, no logo.
 
-## Script v2 (23 Dec ~10:45 IST, reviewer round 2: the reveal is the SWAPPED PART, battery is a 2 s proof only; ~66 words, ~30 s)
-1. "Same phone, two refurbished prices. What did the cheap one give up?"
-2. "Apple's own refurbished store fits a new battery and shell."
-3. "Marketplace sellers may promise as little as eighty percent battery."
-4. "And the catch you can't see: a part swapped for one that isn't genuine."
-5. "Your iPhone can tell you. Settings, About, Parts and Service History."
-6. "New battery, genuine parts? Buy. Unknown parts? Skip."
-7. "Send this to whoever's buying refurbished."
-planned voice.at 0.2 / 3.4 / 7.2 / 10.6 / 15.0 / 19.4 / 24.0; dur ~30 s. Hook, fixed title, verdict DEPENDS unchanged.
-Wording notes: no brand in the voice (Back Market sells in the US, UK and Europe, not India: name only in the source pill "Back Market Quality
-Charter"); "may promise as little as" = their floor, not a claim about every phone or every marketplace; the Apple 500-cycle fact is on screen
-only (pill "Older iPhones: ~80 % after ~500 full charges, Apple"), never voiced. Audience: Instagram gives no country data for Tech (too few
-followers), so this is not pitched as India-first; "Not sold in India" stays as the Apple sub-line only.
+## Script v3 (23 Dec ~12:50 IST, plain-words rule: read aloud, everyday words, each line follows the last, both halves of the verdict; 84 words, ~35 s)
+1. "Same phone. Two refurbished prices. What did the cheaper one give up?"
+2. "From Apple's own refurbished store, you get a new battery and a new case."
+3. "From other sellers, the battery can be down to eighty percent."
+4. "And there's a catch you can't see: a part inside swapped for one that isn't from Apple."
+5. "Your iPhone will tell you, in Settings, under About."
+6. "New battery and real parts? Buy it. Shows an unknown part? Skip it."
+7. "Send this to a friend buying a refurbished phone."
+Read-aloud check (builder, 23 Dec): every line uses everyday words; 2 and 3 are a matched pair ("From ... / From ..."); 4 says what the catch is
+in the same sentence (no "it" pointing back); 5 names where to look; 6 gives both halves (buy if / skip if); no stacked facts (the Apple
+500-charge fact is on screen only). Planned voice.at 0.2 / 3.8 / 8.4 / 12.4 / 18.0 / 21.4 / 27.6; dur ~35 s. Frame table times below were
+planned on v2 (~30 s): stretch them to the voice-check timings before building (beats keep their words: "eighty", "isn't from Apple",
+"About", "Buy" / "Skip"). Voice: whatever the voice thread picks; no voice change here.
+v2 lines replaced: "Apple's own refurbished store fits a new battery and shell." / "Marketplace sellers may promise as little as eighty percent
+battery." / "And the catch you can't see: a part swapped for one that isn't genuine." / "Your iPhone can tell you. Settings, About, Parts and
+Service History." / "New battery, genuine parts? Buy. Unknown parts? Skip." / "Send this to whoever's buying refurbished."
+Fact fit: line 3 = Back Market's 80 % floor ("can be down to", not "is"); line 4 = Apple's "Unknown" label (nongenuine part); on screen the
+path chip shows the full "Settings > General > About > Parts and Service History".
 
 ## World (540 x 960 css, still camera with a 2 % push; house look tech-graphite-cobalt; series look from the kit)
 - Ground graphite, cobalt pool behind the phones, rim #c8d7ff, ink #efece2. Good/new = lime (rings, checks, the new battery glow, <= 2 %).
