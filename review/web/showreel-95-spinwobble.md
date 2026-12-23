@@ -72,3 +72,8 @@ HERO ACTS: PASS (showreel-95-spinwobble; 2026-12-23T05:29Z)
 - OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +15 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## CRITIC + BAR, November look, local draft a8182a22 on 1f10c5a (craft thread, 23 Dec 2026 ~11:10 IST)
+Checked all 24 one-second frames + full size at 2, 2.4, 14.5, 22.5 s. Look by eye vs web-19-numbers: flat ground, Bricolage hook left, one amber accent, red only on the swinging arc, the off-centre counter and the box marks. Hook complete by ~1.2 s, card already spinning wrong at frame 0; the arc swings, the box and the two centres show the cause, the code types on one rule, the arc snaps to its own centre, the counter goes 25 px -> 0 px, and the keep frame shows the fixed spinner in the checkout with spinners / gears / fan icons and an 18 px send line. Every spoken word reads at phone size; no text on text, no cut lines, nothing out of frame. The spinner changes on every voice line (HERO ACTS 98 %).
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-95-spinwobble.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft a8182a22 on 1f10c5a)
