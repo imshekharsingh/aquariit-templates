@@ -4959,3 +4959,6 @@ studio-live-shots.mjs: screens list the day view (.needs, .lane), a review-sheet
 
 ## 23 Dec 2026 ~21:20 IST · Day view fixes after the live look
 Shorts cell for a posted reel says "To upload" (was a raw state word); the live probe waits for the Instagram numbers and accepts Posted from an Instagram match.
+
+## 23 Dec 2026 ~21:45 IST · Day view tidy pass (coordinator review of the live screenshots)
+Empty lanes are one dashed line (channel + reason); a missing Shorts channel is one quiet line; Add buttons live once in "To set up" at the end of Today (also shows the Lab's open step, so the Lab tab has no dot); titles wrap to 2 lines under the channel; one strong element per card (the button); "you", never the client's name. Review sheet: time + Not fit + Approve together in the footer; Not fit opens keep/move day + note, then Send back. Mac (>= 1000 px): tabs as a left rail, days in two columns (today beside tomorrow).
