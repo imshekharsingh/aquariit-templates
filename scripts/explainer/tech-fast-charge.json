@@ -1,8 +1,8 @@
 {
   "name": "showreel-tech-fast-charge",
   "seek": "scripts/explainer/tech-fast-charge.html",
-  "style": "Tech buyer's-question verdict reel, the first longer Tech story (client 23 Dec): Is fast charging worth it? Our own phone at 12 % on our own 20 W charger, you leave in 20 min; the charger flips to 40 W in place; the phone's own charge chart draws 40 W to 50 % at 20 min and 20 W at 30 min (Apple Support 102574); past 80 % both trickle (Apple batteries page); heat slows it; overnight both reach 100 % long before morning; keep frame: verdict card + send line. One camera that pushes and pulls, one hero (the phone); house look tech-graphite-cobalt.",
-  "dur": 36.7,
+  "style": "Pay or Skip Nº 1 (Tech buyer's question, client 23 Dec): Why does the last 20 % take forever? Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (Apple: fast to 80 %, then a trickle that extends battery lifespan); out again, the charger flips 20 W to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp verdict card, end card with the send line and Nº 2. One camera, one hero (the phone); house look tech-graphite-cobalt.",
+  "dur": 37.2,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,30 +11,28 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Twenty minutes till you leave. Your phone's at twelve percent. Will a faster charger save you? Apple says new iPhones hit fifty percent in about twenty minutes, on forty watts. Your old one? About thirty. But past eighty percent, charging slows to a trickle, whatever the charger. And if it's hot, the phone slows down on its own. So overnight, a faster charger buys you nothing. Worth it, if you top up in a hurry. Send this to whoever's buying a charger for Christmas.",
+    "text": "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Pay, if you top up in a hurry. Send this to someone buying one.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
     "at": [
       0.2,
-      2.25,
-      4.6,
-      7.4,
-      13.1,
-      14.3,
-      16.2,
-      21.2,
-      25.1,
+      2.75,
+      5.4,
+      7.7,
+      11.6,
+      13.75,
+      19.15,
+      24.75,
       29.1,
-      32.1
+      33.0
     ],
     "speeds": [
       null,
       null,
       null,
       null,
-      null,
-      null,
+      0.85,
       null,
       0.85,
       0.85,
@@ -64,8 +62,8 @@
         "say": "trickle"
       },
       "after": [
-        31.6,
-        32.1
+        32.5,
+        33.0
       ],
       "span": 1.5
     },
@@ -100,44 +98,34 @@
     "flicker_ok": [
       [
         0.0,
-        4.6,
-        "declared: the leave-in counter ticks down, the phone jolts on twelve"
-      ],
-      [
-        4.2,
-        8.0,
-        "declared: the charger flips its number from 20 W to 40 W, the title swaps in"
-      ],
-      [
         6.0,
-        16.0,
-        "declared: the camera pushes onto the chart, the 40 W and 20 W lines draw, the percent counts 12 to 50"
+        "declared: the bar races to 80 % and slows, the card restyles"
       ],
       [
-        15.0,
-        25.0,
-        "declared: the camera pulls out, both lines run on and bend into a trickle, the card restyles, the phone shivers hot"
+        5.0,
+        13.5,
+        "declared: the camera pushes into the phone, the battery cutaway fades in, ions fly into slots fast"
+      ],
+      [
+        13.0,
+        25.5,
+        "declared: ions jam at the separator and flash on wear, then pass one at a time, the card restyles"
       ],
       [
         24.0,
-        29.5,
-        "declared: the axis widens to the night, the camera pushes in and pulls out"
+        29.8,
+        "declared: the camera pulls out, the screen swaps to the chart, the charger flips 20 W to 40 W"
       ],
       [
-        28.0,
-        36.5,
-        "declared: the verdict card lands, row checks pop, source pill and send line"
+        28.5,
+        37.2,
+        "declared: the verdict card lands with the stamp, row checks pop, source pill, the end card with the send line and the next episode"
       ]
     ]
   },
   "sources": [
     {
-      "fact": "iPhone 17, 17 Pro and 17 Pro Max: up to 50 % in about 20 minutes with a 40 W adapter or higher; iPhone 17e and iPhone Air: about 30 minutes with a 20 W adapter or higher; fast charging might not work when too cold or too hot",
-      "url": "https://support.apple.com/102574",
-      "read": "2026-12-23"
-    },
-    {
-      "fact": "Apple lithium-ion batteries fast charge to about 80 % of capacity, then switch to slower trickle charging, which extends battery lifespan; software may limit charging above 80 % when recommended battery temperatures are exceeded",
+      "fact": "Apple lithium-ion batteries fast charge to about 80 % of capacity, then switch to slower trickle charging; the trickle stage reduces current to extend battery lifespan (so the slowdown is on purpose); fast charging gets you back to using the device sooner",
       "url": "https://www.apple.com/batteries/why-lithium-ion/",
       "read": "2026-12-23"
     }
@@ -150,5 +138,5 @@
     "kit": "scripts/kit/look.js",
     "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
   },
-  "max_len": 37
+  "max_len": 38
 }

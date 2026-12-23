@@ -7274,8 +7274,7 @@
   "channel": "web",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": true,
-  "heldNote": "New version coming by 6:30 PM",
+  "hidden": false,
   "caption": "Can't pinch-zoom a menu on your phone? 🔍 The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site.\nSeen this? yes or no 👇",
   "aiLabel": false,
   "about": "On a restaurant's menu page, pinch-to-zoom snaps back because the page's viewport tag says user-scalable=no and maximum-scale=1 (MDN meta name=viewport: user-scalable says whether the user can zoom; maximum-scale is the maximum amount to zoom in). Deleting both lets the pinch zoom the menu down to the prices.",
@@ -7664,31 +7663,31 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Is fast charging worth it? Only when you top up in a hurry. ⚡\n\nApple says the newest iPhones reach 50% in about 20 minutes on a 40 W charger; on 20 W it's about 30 minutes. That's the whole win: about 10 minutes to half.\n\nPast 80%, charging slows to a trickle on any charger, to protect the battery. And when the phone runs hot, it slows charging down on its own.\n\nWorth it if: you top up in short bursts before you head out.\nSkip it if: you charge overnight. Both chargers have you full long before morning.\n\nSources: Apple Support (Fast charge your iPhone) and Apple's battery page (Why lithium-ion), read 23 Dec 2026. The phone and charger in the video are our own drawings.\n\nSend this to whoever's buying a charger for Christmas. Which charger do you use? 👇",
-  "about": "Why a faster charger only helps the first half: Apple's numbers show 50% in about 20 min on 40 W vs about 30 on 20 W, then every charger slows to a trickle past 80%, and heat slows it more.",
-  "concept": "our own phone at 12 % on our own charger that flips from 20 W to 40 W in place; the phone's own charge chart draws both lines to 50 %, then both bend into a trickle past 80 %; heat slows it; overnight both are full long before morning; keep frame: verdict card + send line.",
+  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nPay if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nPay or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
+  "concept": "Pay or Skip Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: pay if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
-    "You leave in 20 min.",
-    "12 %. Faster charger?"
+    "Why does the last 20 %",
+    "take forever?"
    ],
    "accent": 1
   },
   "hashtags": [
+   "#batterylife",
    "#fastcharging",
    "#iphone",
-   "#batterylife",
    "#techtips",
    "#gadgets"
   ],
   "keywords": [
-   "is fast charging worth it",
-   "40w vs 20w charger iphone",
-   "does fast charging slow down after 80",
-   "is a faster charger worth buying",
-   "iphone 17 charging speed",
-   "does heat slow phone charging"
+   "why does the last 20 percent take so long",
+   "why does charging slow down after 80",
+   "is a faster charger worth it",
+   "trickle charging iphone",
+   "fast charging 80 percent",
+   "phone charging slow at the end"
   ],
   "palette": "black",
   "format": "quickmyth",
@@ -7707,6 +7706,10 @@
    "hero": "a phone whose own charge chart shows the fast charger's win stop at 80 %",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "series": {
+   "name": "Pay or skip",
+   "n": 1
   }
  },
  "showreel-c3-grease-fire": {
