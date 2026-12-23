@@ -7368,7 +7368,7 @@
   "engine": "design",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "about": "Your side mirror makes a close car look far away: the passenger-side mirror is curved (convex), it shrinks everything to fit more road, and smaller looks farther, which is why it says objects in mirror are closer than they appear (US FMVSS 111). Glance over your shoulder first.",
   "concept": "The passenger-side mirror big in frame on its door: a small far car in its glass, you move over, someone honks and the car jumps to its true size; the mirror tilts and its curve is traced, the reflected road shrinks and more lanes slide in; a dashed true-size outline lands round the small car and the etched line turns teal; the car travels out of the glass into a shoulder view at its real size.",
@@ -7467,8 +7467,7 @@
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
-  },
-  "heldNote": "New version coming by 6:30 PM"
+  }
  },
  "showreel-89-readjump": {
   "channel": "web",
@@ -7778,7 +7777,6 @@
   "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
-  "heldNote": "New version coming by 6:30 PM Thursday",
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
   "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
@@ -7876,7 +7874,7 @@
   "channel": "web",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
   "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
@@ -7916,7 +7914,52 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
+  }
+ },
+ "showreel-92-textjump": {
+  "channel": "web",
+  "postOn": "2026-12-23",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Text jumps while you're reading? 📰 A banner loads late above the article and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no space for it. When it arrives (or swaps for a taller one), everything under it moves and you lose your line.\n\nKeep the space before it loads:\n.banner { min-height: 80px; }\n\nThe box holds its height while it's empty, the banner drops into it, and your text stays put. (Browsers measure this kind of jump as layout shift, CLS.)\n\nWorks on ads, embeds and promo bars.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? yes or never 👇",
+  "aiLabel": false,
+  "about": "You're reading an article on your phone; a banner loads late above it and rotates, and every line you're reading jumps. The page kept no space for it. Fix: min-height on the banner's box (MDN min-height). Web TRIAL for Wed 23 Dec 20:00 IST in the November winners' look (client 23 Dec 09:00 IST), replacing 89-readjump (fallback).",
+  "concept": "November look (web-nov-classic), ~21 s: the question 'Why does the text jump while you read?' over a small article card already jumping; the card rises; a banner keeps loading and swapping, your reading mark is left behind (red), the deck reads '0 px kept for the banner'; 'The fix:' types .banner { min-height: 80px; }; the space is kept (amber dashed), the banner drops in and nothing moves; 'Works on ads, embeds and promo bars.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does the text",
+    "jump while you read?"
+   ],
+   "t": 2.6
   },
-  "heldNote": "Rework of showreel-91-iconwords in the November look (client 23 Dec 09:00 IST). Hidden until it passes review and final render by 18:30 IST Thu 24; then it replaces showreel-91-iconwords, otherwise that one posts."
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "text jumps while reading",
+   "page jumps when loading",
+   "layout shift",
+   "cls fix",
+   "min-height",
+   "reserve space for ads",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an article card: a late banner shoves the line you're reading, then min-height keeps its space",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }

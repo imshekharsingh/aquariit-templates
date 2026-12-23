@@ -127,7 +127,7 @@ export function criticOf(verdict, rest) {
 export function waiversOf(text) {
   const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }
   // 9 Dec 2026: the owner chat's line 'WAIVED: CHECK CHECK ... (who, why)' (the same regex as scripts/draft.mjs and preflight-all.mjs); owner checks (N7) too
-  const wl = /^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m.exec(String(text || '')); if (wl) for (const c of wl[1].trim().split(/\s+/)) if (c && c !== 'ENDING') w.add(c);   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
+  const wl = /^WAIVED: ([A-Z0-9 -]+?)\s*\((.+)\)\s*$/m.exec(String(text || '')); if (wl) for (const c of wl[1].trim().split(/\s+/)) if (c && c !== 'ENDING') w.add(c);   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
   return [...w];
 }
 // 3 Dec 2026: the owner's own line in a review file, 'OWNER OVERRIDE: post render <n> (<date>)': that reel shows as Ready to post (and Post now works) without CRITIC: READY.

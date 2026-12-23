@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does the text jump while you read?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec Nº 92 (23 Dec 2026, web TRIAL for Wed 23 20:00 IST): "Why does the text jump while you read?" rebuilt on the pattern of the three
+   November winners (client 23 Dec 09:00 IST: numbers wiggle Nº 09, stagger "so flat", overscroll "behind your popup"): near-black flat ground, the
+   big left-aligned Bricolage title with one coloured word, one small screen that rises under it, one panel, mono labels, left captions.
+   A banner above an article loads late and rotates; it has no space kept, so every line you read is shoved; your reading mark stays where it was
+   (the red trail = where your line went). Fix: min-height on the banner's box (MDN min-height): the space is there before it loads, the banner
+   drops into it and the text holds. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the screen: an article under a banner slot; your reading mark on the left */
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#scr .hd{position:absolute;left:28px;top:20px;font:600 18px/1 var(--u);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+#scr .hd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:0}
+#slot{left:28px;top:48px;width:412px;height:0;border-radius:14px}
+#slotl{left:28px;top:48px;width:412px;height:0;border-radius:14px;border:2px dashed var(--acc);opacity:0}
+.ban{position:absolute;left:0;top:0;width:412px;border-radius:14px;overflow:hidden;background:var(--row)}
+.ban .bt{position:absolute;left:18px;top:14px;font:700 22px/1 var(--u);white-space:nowrap}
+.ban .bs{position:absolute;left:18px;top:44px;font:500 18px/1 var(--u);letter-spacing:.02em;color:var(--dim);white-space:nowrap}
+.ban .ad{position:absolute;right:24px;top:14px;font:700 18px/1 var(--m);letter-spacing:.12em;color:var(--dim)}
+.ban .dot{position:absolute;right:58px;top:11px;width:24px;height:24px;border-radius:50%}
+#txt{left:28px;top:60px;width:412px}
+.ln2{position:absolute;left:18px;height:30px;font:500 21px/30px var(--u);white-space:nowrap;color:var(--dim)}
+#mark{left:28px;top:0;width:5px;height:24px;border-radius:3px;background:var(--paper)}
+#trail i{position:absolute;left:22px;width:5px;height:24px;border-radius:3px;background:none;box-shadow:inset 0 0 0 2px var(--red)}
+/* the deck: the space kept for the banner → the rule → the space kept → where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:16px;font:700 78px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:100px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#cd{padding:16px 22px;font:500 20px/1.4 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:36px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:762px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">Nº 92 · LAYOUT</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>the</span></span><span class="ln"><span>text</span> <span class="acc">jump</span></span><span class="ln"><span>while</span> <span>you</span></span><span class="ln"><span>read?</span></span></div>
+<div id="scr" class="a" data-subject>
+  <div class="hd"><i></i>ARTICLE · 4 MIN READ</div>
+  <div id="slot" class="a">
+    <div class="ban" id="b0"><i class="ad">AD</i><div class="bt">Winter sale</div><div class="bs">20% OFF · LUMO HOME</div><i class="dot" style="background:var(--acc)"></i></div>
+    <div class="ban" id="b1"><i class="ad">AD</i><div class="bt">Free delivery</div><div class="bs">TODAY ONLY</div><i class="dot" style="background:#9aa0ff"></i></div>
+    <div class="ban" id="b2"><i class="ad">AD</i><div class="bt">New mugs are in</div><div class="bs">FOUR COLOURS</div><i class="dot" style="background:var(--red)"></i></div>
+  </div>
+  <div id="slotl" class="a"></div>
+  <div id="trail" class="a" style="left:0;top:0"></div>
+  <div id="txt" class="a">
+    <div class="ln2">Every order starts on a clean bench.</div>
+    <div class="ln2">Glass gets two layers of paper,</div>
+    <div class="ln2">then we fill every gap so nothing</div>
+    <div class="ln2">can slide. Books go in flat, in a</div>
+    <div class="ln2">card sleeve. Plants ride upright</div>
+    <div class="ln2">with a note: this way up. Last, we</div>
+    <div class="ln2">weigh the box and print the label.</div>
+  </div>
+  <div id="mark" class="a"></div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div id="big">0 px</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="uses" class="lay"><span>Ads</span><span>Embeds</span><span>Promo bars</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="send" class="a">SEND THIS TO WHOEVER RUNS YOUR BLOG</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does the text jump while you read? A banner loads late, above the article. It pushes every line down, and you lose your place. Here's the fix: min height on the banner. The space is saved before it loads, and your line stays put. Works on ads, embeds and promo bars.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [], JU = [], BN = [], RD = [];
+  var KEEP = 80, LH = 30, NL = 7;
+  function anchors(){
+    align();
+    A = { banner: at('banner'), late: at('late'), pushes: at('pushes'), down: at('down'), lose: at('lose'), place: at('place'), fix: at('fix'), min: at('min'), height: at('height'),
+      box: at('banner', 2), space: at('space', 1), saved: at('saved'), loads: at('loads', 2), line: at('line', 2), put: at('put'), works: at('works'), ads: at('ads'), embeds: at('embeds'), promo: at('promo') };
+    A.now = A.space - .1;
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.banner - .3, A.hookIn + .35);
+    A.codeEnd = Math.min(A.box + .3, A.now - .4);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    // the banner slot, before the fix: [time, height, banner]; it IS the banner's own height (no space kept)
+    JU = [[-.25, 64, 0], [1.35, 48, 1], [A.late, 80, 2], [A.down - .1, 56, 1], [A.lose, 80, 0]];
+    // after the fix the slot is KEEP tall from the reload; the banner drops in on "loads" and rotates inside it
+    BN = [[A.loads - .05, 0], [A.works - .1, 1], [A.works + 1.3, 2], [A.works + 2.6, 0]];
+    // what you read: the mark moves on a line every so often; after a jump it stays put (your eyes) and finds the line 0.7 s later
+    RD = [[-9, 2], [A.now + .5, 2], [A.put - .15, 3], [A.works + 1.2, 2], [A.works + 2.6, 3]];   // you glance back a line and read on: only lines that show
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'a late banner keeps shoving the line you are reading'], [A.fix - .2, A.now - .35, "here's the fix: min-height on the banner"], [A.now - .35, DUR, 'the space is kept: the banner drops in, your line stays put']],
+      steps: [[0, A.fix - .2], [A.fix - .2, A.now - .35], [A.now - .35, DUR, 'loop']],
+      moves: [[A.lose, A.lose + .32, 'the banner swaps, the text jumps'], [A.fix - .2, A.fix + .3, 'the card steps back for the code'], [A.now - .35, A.now + .1, 'the kept space opens'], [A.loads - .05, A.loads + .45, 'the banner drops into its space']] };
+    buildCues();
+  }
+  var fixed = function(t){ return t >= A.now - .35; };
+  function slotH(t){ if (fixed(t)) return KEEP; var h = 0, prev = 0; for (var i = 0; i < JU.length; i++){ if (t < JU[i][0]) break; prev = h; h = JU[i][1]; var k = io(P(t, JU[i][0], JU[i][0] + .32)); if (k < 1) return mix(prev, h, k); } return h; }
+  function banAt(t){ if (fixed(t)) { var b = -1, t0 = 0; BN.forEach(function(e){ if (t >= e[0]) { b = e[1]; t0 = e[0]; } }); return { i: b, t0: t0 }; }
+    var j = -1; JU.forEach(function(e, k){ if (t >= e[0]) j = k; }); return j < 0 ? { i: -1 } : { i: JU[j][2], t0: JU[j][0] }; }
+  function lineY(i, t){ var h = slotH(t); return 60 + h + (h > 1 ? 12 : 0) - 12 + i * LH; }   // line top inside the screen
+  function readLine(t){ var r = RD[0][1]; RD.forEach(function(e){ if (t >= e[0]) r = e[1]; }); return r; }
+  function markY(t){ var r = readLine(t), y = lineY(r, t);
+    if (!fixed(t)) { for (var i = JU.length - 1; i >= 0; i--) { var j = JU[i][0]; if (t >= j) { var y0 = lineY(r, j - .01), k = io(P(t, j + .7, j + 1.05)); return { y: mix(y0, y, k), lost: Math.abs(y - y0) > 4 ? 1 - k : 0 }; } } }
+    var j2 = RD.reduce(function(a, e){ return t >= e[0] ? e[0] : a; }, -9), rp = RD.reduce(function(a, e, i){ return t >= e[0] && i ? RD[i - 1][1] : a; }, r);
+    return { y: mix(lineY(rp, t), y, io(P(t, j2, j2 + .35))), lost: 0 }; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.banner {</span>\n  <b>min-height: 80px;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    var ex = 0;   // no fade out: the reel ends on the keep frame (loops cleanly)
+    // ---- the title: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    $('lbl').style.opacity = 1 - ex;
+    // ---- the screen: small under the title, full for the problem, smaller while the rule is typed, full again ----
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = m1 * (1 - m2);
+    var drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), (1 - ex), (1 - rise) * 340 + drift + ex * 20, mix(.62, 1, rise) * mix(1, .62, shrink));
+    // the slot and its banner
+    var h = slotH(t), b = banAt(t), fx = fixed(t);
+    $('slot').style.height = h.toFixed(1) + 'px';
+    ['b0', 'b1', 'b2'].forEach(function(id, i){ var e = $(id), on = b.i === i;
+      if (!on) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
+      if (!fx) { e.style.height = h.toFixed(1) + 'px'; e.style.opacity = cl(h / 24); e.style.transform = 'none'; }
+      else { var k = out(P(t, b.t0, b.t0 + .4)); e.style.height = KEEP + 'px'; e.style.opacity = k; e.style.transform = 'translateY(' + (-14 * (1 - k)).toFixed(1) + 'px)'; }
+      e.querySelector('.bs').style.opacity = fx ? 1 : cl((h - 60) / 6); });   // the second line shows only when the box is tall enough for all of it
+    var sl = $('slotl'); sl.style.height = KEEP + 'px'; sl.style.opacity = fx ? (out(P(t, A.now - .35, A.now)) * (1 - .6 * P(t, A.loads, A.loads + .4))) : 0;
+    // the lines follow the slot; the one you read is bright
+    var r = readLine(t), M = markY(t);
+    [].forEach.call($('txt').children, function(n, i){ var ly = lineY(i, t); n.style.top = (ly - 60).toFixed(1) + 'px'; n.style.opacity = Math.max(0, Math.min(1, (286 - 14 - (ly + 30)) / 18)).toFixed(2); n.style.color = i === r ? 'var(--paper)' : i < r ? '#5d5850' : 'var(--dim)'; });
+    $('mark').style.top = (M.y + 3).toFixed(1) + 'px'; $('mark').style.background = M.lost > .05 ? 'var(--red)' : fx ? 'var(--acc)' : 'var(--paper)';
+    $('mark').style.transform = 'translateX(' + (M.lost > .05 ? 3 * Math.sin(t * 24) * M.lost : 0).toFixed(1) + 'px)';
+    // the trail: where your line went on the last jumps (red while it moves, gone once the space is kept)
+    var tr = '';
+    if (!fx && t > .1) JU.forEach(function(j){ var a = 1 - P(t, j[0] + .2, j[0] + 1.6); if (t >= j[0] && a > 0) { var y0 = lineY(r, j[0] - .01) + 3; tr += '<i style="top:' + y0.toFixed(1) + 'px;opacity:' + (.7 * a).toFixed(2) + '"></i>'; } });
+    $('trail').innerHTML = tr;
+    // ---- the deck: the space kept for the banner (top 510) → code (396) → the space kept (510) → uses → gone at the end ----
+    var dIn = out(P(t, A.banner - .25, A.banner + .05)), m4 = io(P(t, A.ads - .35, A.ads - .05));
+    var dTop = 510 + (396 - 510) * shrink, dH = 132 - 14 * shrink - 40 * m4, dk = $('deck');
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise * (1 - ex); dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.banner - .15, A.fix - .12, .12), win(t, A.now - .05, A.ads - .1, .12));
+    var kept = t >= A.now - .1, bg = $('big'), brk = $('br'), bw = $('bw');
+    bg.textContent = kept ? KEEP + ' px' : '0 px'; bg.style.color = kept ? 'var(--acc)' : 'var(--paper)';
+    var bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.late - .05, A.late + .3)), bwid = bg.offsetWidth;
+    brk.style.width = bwid + 'px'; brk.style.borderColor = kept ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
+    bw.style.left = (28 + bwid + 22) + 'px'; bw.style.color = kept ? 'var(--acc)' : 'var(--red)'; bw.style.opacity = bk;
+    bw.textContent = kept ? 'KEPT BEFORE\nIT LOADS' : 'KEPT FOR THE\nBANNER';
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 9 + Math.floor((CODE_TXT.length - 9) * P(t, A.fix + .2, A.codeEnd)));
+    var uA = P(t, A.ads - .22, A.ads - .1); $('uses').style.opacity = uA;
+    [A.ads - .1, A.embeds, A.promo].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? 'SPACE SAVED FOR THE BANNER' : t < A.now - .15 ? 'ONE RULE, ON THE BANNER BOX' : t < A.works - .08 ? 'THE SPACE WAITS FOR IT' : 'ANYTHING THAT LOADS LATE';
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : '#ffb547'; dl.style.opacity = dIn * rise * (1 - ex);
+    // ---- the readout top right: how far your line moved on the last jump ----
+    var H, jl = 0; JU.forEach(function(j, i){ if (t >= j[0] && i) jl = Math.abs(j[1] - JU[i - 1][1]); });
+    if (t < A.leave + .2) H = 'ARTICLE · <b>LIVE</b>';
+    else if (t < A.fix - .2) H = 'MOVED <b class="r">' + (jl || 64) + ' PX</b>';
+    else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
+    else if (t < A.works - .1) H = 'MOVED <b class="y">0 PX</b>';
+    else H = '<b class="y">MIN-HEIGHT</b>';
+    $('hud').innerHTML = H; $('hud').style.opacity = 1 - ex;
+    var tg = $('tag'); tg.style.opacity = (t >= A.leave + .2 ? 1 : 0) * (1 - ex);
+    tg.textContent = t < A.pushes - .1 ? 'NO SPACE KEPT' : t < A.fix - .2 ? 'WATCH YOUR LINE' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SPACE KEPT' : 'ADS · EMBEDS · PROMO BARS';
+    // ---- captions, then the send line ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(min|height|saved|put|box)/i.test(w.d) ? 'var(--acc)' : /^(late|pushes|lose|place)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 - ex : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+    var sk = out(P(t, A.works + .3, A.works + .7)); $('send').style.opacity = sk * (1 - ex); $('send').style.transform = 'translateY(' + (1 - sk) * 8 + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a thud on every jump, a tap when your eyes find the line, keys for the rule, a soft drop when the banner lands in its space
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }];
+    JU.forEach(function(j, i){ if (j[0] > .05) Q.push({ t: j[0] + .05, k: 'thud', g: .35, p: i % 2 ? 1 : -1 }); });
+    JU.forEach(function(j, i){ if (j[0] + .75 < A.fix - .3 && j[0] > 0) Q.push({ t: j[0] + .75, k: 'tap', g: .3, p: 5 + i }); });
+    Q.push({ t: A.fix - .2, k: 'swish', d: .5, g: .5, p: .2 });
+    for (var c = 0, t0 = A.fix + .2, t1 = A.codeEnd; t0 + c * .1 < t1; c++) Q.push({ t: t0 + c * .1, k: 'tick', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.now - .4, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.loads, k: 'tap', g: .5, p: 5 }, { t: A.put, k: 'tap', g: .4, p: 7 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
+    [A.ads, A.embeds, A.promo].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .4, p: 3 + i * 2 }); });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });   // every piece moves on a cue from buildCues
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,27 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 - the new bud acts on every line (HERO ACTS); end on the two verdict rows over the held buds.
 
 ## SCRIPT
-SCRIPT: Your Pro 2 still work. / So what do you get for two hundred forty-nine dollars? / The quiet: Apple says it cancels up to twice the noise of the Pro 2. / Heart rate on a run is new too. / But if you wear a watch, it's a repeat. / And translation, your Pro 2 pair gets it too, with a recent iPhone. / So if you need more quiet, upgrade. / Otherwise, keep your Pro 2.
+SCRIPT: Your Pro 2 still work. / So what do you get for two hundred forty-nine dollars? / The new part is the quiet: Apple says it cancels up to twice the noise of the Pro 2. / Heart rate on a run is new too. / But if you wear a watch, it's a repeat. / And translation, your Pro 2 pair gets it too, with a recent iPhone. / So if you need more quiet, upgrade. / Otherwise, keep your Pro 2.
+SCRIPT: TIMED 23 Dec 2026 74 words, 26.6 s, 2.78 w/s (real voice of v2 wording: voice-only run 51244771452, 70 words, first word 0.22 s, last word ends 26.44 s; v3 adds "The new part is" to sentence 3: re-timed on its voice-only run)
 
 References used (design/references.md): RS-49-1
+
+## GATE (design/mandatory.md; builder, 23 Dec 2026)
+1. Topic: PASS: earbuds the viewer owns or is deciding on (AirPods Pro 3 vs the Pro 2 they have), a buyer's question with one verdict per feature (posting-plan 3; client 23 Dec single-product storyline)
+2. Frame 0: PASS: two look-alike earbuds already swaying, the $249 tag on the new one, "Pro 2" on the old one, hook "Your Pro 2, / or $249 new?" from 0.0 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec; hook y 138 css, buds x 22-470 y 214-540 css, card y 560-736 css, captions y 742 css)
+4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear; HOOK: clear of the subject
+5. Motion: PASS: still camera with a 3 % push; the new bud acts on every line (sway, compare tilt, pulse, shake, settle, nod, turn to the sensor, bob, dip, push, hop, step forward); the old bud answers each feature
+6. Subtitles: PASS: kit word captions, 30 css, quiet/twice lime, watch/repeat/translation/Pro cobalt rim
+7. Voice: PASS: 8 timed sentences, 74 words, real voice (voice-only run) ends ~26.6 s (reel 28.0 s): fits
+8. Sound: PASS: one cue per event (opening hit, compare swish, tag tick, title swish, ring thuds, lift on "quiet", card swish, 2x tick, heartbeat ticks, watch swish, repeat tick, chip tick + swish + land, verdict swish, check ticks, resolve); bed ducked under the voice
+9. Payoff: PASS: keep frame: both buds held, verdict rows "Need more quiet: Upgrade to Pro 3" / "Otherwise: Keep your Pro 2", source pill, send pill
+10. Facts: PASS: Apple AirPods Pro 3 specs, Apple Support 125135, Apple Newsroom 9 Sep 2025 (read 23 Dec 2026); price $249 (MacRumors roundup)
+11. Post data: PASS: captions.json showreel-tech-airpods-pro3, channel tech, postOn 2026-12-25 20:00, hidden true until the finish render
+12. Review file: PASS: this file, reel card at the top
+14. Cuts: PASS: AUTO FLOW: cuts 0
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: AUTO FLOW: continuity 70% (median step 0.7)
+17. Strobes: PASS: AUTO FLOW: strobes 0
+
+PREMIUM: animation 7/10 (t 6.3 s the noise rings smooth into one lime ring on the new bud while the old bud keeps wobbling), cleanliness 7/10 (t 0.0 s two look-alike buds on graphite, one hook), premium 7/10 (t 26.5 s the held pair over the two-row verdict card)

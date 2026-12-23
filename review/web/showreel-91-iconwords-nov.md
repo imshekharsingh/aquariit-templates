@@ -9,7 +9,9 @@ CLIENT'S WORDS: 23 Dec 08:57 IST our three top web reels (numbers 170K, flat lis
   one mint accent, red only on the raw names; the card under the question at frame 0, the question leaves, the card rises, a deck explains under it.
 FALLBACK: showreel-91-iconwords (rendered, unhidden) posts unless this one passes BAR and the final render by Thu 24 Dec 18:30 IST; on pass this one is
   unhidden and showreel-91-iconwords hidden (one Nº 82 web reel on Thu 24).
-STEP: local draft and checks, BAR (vs web-19-numbers + web-82-signpad), cloud Draft, finish render, swap.
+TRIED AND REJECTED: the card shrinking to 0.62 under the code (Nº 09 move: text under 36 px as drawn); a paper-white Add to cart button (BULK + TEXT CLEAR); dim unsaid question words at frame 0 (bar review: ghost text).
+STEP: DONE 23 Dec: BAR HOLDS + CRITIC READY, cloud Draft PASS, finish render PASS, unhidden; showreel-91-iconwords hidden.
+NEXT: posted-check after Thu 24 20:00 IST (bash scripts/posted-check.sh), then resolve the thread.
 
 ## CLIENT
 CURRENT DRAFT: #1 run 51248150727 DRAFT: PASS 05663b5e (not sent to the app: release check, client 20 Dec)
@@ -43,7 +45,7 @@ SCRIPT: Why do your buttons show words? / On a slow page, it spells out shopping
 10. Facts: PASS: Google Fonts Material Symbols guide (read 23 Dec 2026), CSS Fonts font-display: block
 11. Post data: PASS: captions.json showreel-91-iconwords-nov, channel web, postOn 2026-12-24 20:00, hidden true until the finish render; swap with showreel-91-iconwords at unhide
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render
+13. After the render: PASS: finish render run 51249148277 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4496), -14.0 LUFS / -2.7 dBTP, N14 +7 ms, R2 v/showreel-91-iconwords-nov.mp4; replaces showreel-91-iconwords (hidden) for Thu 24 20:00 IST
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; one card from 0 to the end
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something on the card changes on every line; the keep frame taps tabs (declared HOLD only in the last 1.3 s)
 16. Continuity: PASS: AUTO FLOW: continuity 41% (median step 0.3, 0 declared transitions); one card and one deck from 0 to the end
