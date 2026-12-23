@@ -4981,3 +4981,4 @@ The live check (review-live-check.mjs) got 503 db-unavailable from /api/review: 
 scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never blocks the shots): refusals for a made-up key, a reel with no video, no app header and a visitor; nothing recorded; nothing waiting is in the uploader list (/api/auto reels); review sheet Not fit opens and cancels. Approve is never pressed live (uploads are on).
 ## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
 - Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
+- 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
