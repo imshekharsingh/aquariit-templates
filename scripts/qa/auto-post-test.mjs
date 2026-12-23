@@ -55,7 +55,15 @@ ok('after max tries: warn, no post', act(due + 30 * 60e3, S({ tries: { [R]: 2 },
 const W = 'showreel-91-x', WM = { ...M, channel: 'web' }, WA = { ...OK, key: W, reel: W };
 ok('web approved, web switch off: skip (he posts it)', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('web approved, web switch on: post', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'post');
-ok('a trial approval, web on: warn (not uploaded by the studio yet)', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }], video: { [W]: true } }), cfg, { [W]: WM }).act === 'warn');
+const TA = { ...OK, key: 'trial:2026-12-23', reel: W }, cfgT = { ...cfg, trials: true };
+ok('a trial approval while "trials" is false: skip (he posts it)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'skip');
+ok('a trial approval with "trials" on: post, as a trial of that day', (() => { const x = act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: WM }); return x.act === 'post' && x.trial && x.tday === '2026-12-23'; })());
+ok('a repost key keeps its -r day', act(due + 60e3, S({ approvals: [{ ...TA, key: 'trial:2026-12-23-r' }], video: { [W]: true } }), cfgT, { [W]: WM }).tday === '2026-12-23-r');
+ok('a trial of a reel posted long ago as a main reel still posts', act(due + 60e3, S({ approvals: [TA], uploaded: new Set([W]), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
+ok('a trial whose day is already posted: skip', act(due + 60e3, S({ approvals: [TA], trials: { '2026-12-23': { state: 'posted', at: new Date(due).toISOString() } }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial of a hidden reel still posts (trial reels stay off the main schedule)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: { ...WM, hidden: true } }).act === 'post');
+ok('a trial held in the app (by its key): skip', act(due + 60e3, S({ approvals: [TA], holds: new Set(['trial:2026-12-23']), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial: tries are counted per day key, not per reel', act(due + 60e3, S({ approvals: [TA], tries: { [W]: 5 }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
 ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }] }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
 ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
@@ -75,12 +83,18 @@ ok('two approved reels on one channel at one time: both post (each checked again
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
-let r = run({ AUTO: '1', REEL: 'showreel-tech-x', CHANNEL: 'tech' });
-ok('ig-publish AUTO=1 on tech while its switch is off: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+let r = run({ AUTO: '1', REEL: 'showreel-story-x', CHANNEL: 'story' });
+ok('ig-publish AUTO=1 on a channel switched off (story): refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
 ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
-r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL' });
-ok('ig-publish AUTO=1 trial: refused', r.status === 1 && /trials/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial off web: refused', r.status === 1 && /web only/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial with no day: refused', r.status === 1 && /no trial day/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r' });
+ok('ig-publish AUTO=1 trial with no first line: refused', r.status === 1 && /first line/i.test(r.stderr));
+if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r', FIRST_LINE: 'x' });
+  ok('ig-publish AUTO=1 trial while "trials" is false: refused', r.status === 1 && /trials/i.test(r.stderr)); }
 
 // ---------- part 4: YouTube is Turns Out only ----------
 ok('YouTube: the Turns Out channel is accepted', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));

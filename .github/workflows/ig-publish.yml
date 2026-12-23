@@ -6,7 +6,7 @@ name: Instagram publish
 # each stage back to the app. No GitHub schedule here (GitHub's crons start hours late).
 # Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), BASIC_AUTH_USER, BASIC_AUTH_PASS.
 # The token that starts it (GH_DISPATCH_TOKEN, Actions write on this repo only) lives in the Worker, never here.
-run-name: "Instagram publish · ${{ inputs.auto == '1' && (inputs.dry == '1' && 'DRY RUN ' || 'AUTO ') || '' }}${{ inputs.dry == 'check' && 'TOKEN CHECK ' || '' }}${{ inputs.channel }} ${{ inputs.reel }}"
+run-name: "Instagram publish · ${{ inputs.auto == '1' && (inputs.dry == '1' && 'DRY RUN ' || 'AUTO ') || '' }}${{ inputs.dry == 'check' && 'TOKEN CHECK ' || '' }}${{ inputs.trial != '' && 'TRIAL ' || '' }}${{ inputs.channel }} ${{ inputs.reel }} ${{ inputs.trial_day }}"
 on:
   workflow_dispatch:
     inputs:
@@ -25,6 +25,11 @@ on:
         type: string
       first_line:
         description: "Trial only: replaces the caption's first line (a trial of an old reel needs fresh words)"
+        required: false
+        default: ''
+        type: string
+      trial_day:
+        description: "Studio trial (auto=1, trial set): the approved day key, YYYY-MM-DD or YYYY-MM-DD-r (his approval trial:<key> is read again)"
         required: false
         default: ''
         type: string
@@ -65,7 +70,7 @@ jobs:
           TRIAL: ${{ inputs.trial }}
         run: |
           case "$CHANNEL" in web|tech|c3|story) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' has no studio upload"; exit 1;; esac
-          [ -z "$TRIAL" ] || { echo "::error::AUTO POST REFUSED: the studio does not upload trials yet"; exit 1; }
+          [ -z "$TRIAL" ] || [ "$CHANNEL" = web ] || { echo "::error::AUTO POST REFUSED: trials are web only"; exit 1; }
           node scripts/auto-post-gate.mjs
       - name: Token check (posts nothing)
         if: inputs.dry == 'check'
@@ -87,6 +92,7 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           TRIAL: ${{ inputs.trial }}
           FIRST_LINE: ${{ inputs.first_line }}
+          TRIAL_DAY: ${{ inputs.trial_day }}
           AUTO: ${{ inputs.auto == '1' && '1' || '' }}
           DRY: ${{ inputs.dry == '1' && '1' || '' }}
           # an auto run gets the web token only for a web reel (the script refuses it unless the web switch is on and he approved it)
