@@ -11,7 +11,7 @@
  "cover": 2.6,
  "palette": "black",
  "voice": {
-  "text": "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. The fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.",
+  "text": "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
@@ -134,16 +134,16 @@
   "beats": [
    [
     0,
-    8.971693181818182,
+    9.301181818181819,
     "the timer wiggles; monospace stops it but swaps every letter"
    ],
    [
-    8.971693181818182,
-    11.070829545454545,
+    9.301181818181819,
+    11.40031818181818,
     "the rule types in"
    ],
    [
-    11.070829545454545,
+    11.40031818181818,
     23.819136363636368,
     "tabular-nums: the digits hold still in your own font"
    ]
@@ -151,14 +151,14 @@
   "steps": [
    [
     0,
-    8.971693181818182
+    9.301181818181819
    ],
    [
-    8.971693181818182,
-    11.070829545454545
+    9.301181818181819,
+    11.40031818181818
    ],
    [
-    11.070829545454545,
+    11.40031818181818,
     23.819136363636368,
     "loop"
    ]
@@ -170,13 +170,13 @@
     "the card turns monospace"
    ],
    [
-    8.971693181818182,
-    9.471693181818182,
+    9.301181818181819,
+    9.801181818181819,
     "your font comes back"
    ],
    [
-    11.070829545454545,
-    11.520829545454545,
+    11.40031818181818,
+    11.85031818181818,
     "the digits take one width"
    ],
    [

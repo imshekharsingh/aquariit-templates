@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>Monospace stops the wiggle. Why not use it?</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 84 (Sat 26 Dec 2026, main web reel), the November look (design/nov-look.md, house look web-nov-classic).
    Sequel to Nº 09 (number wiggle, ~105k reach), answering its top comment ("Monospace font", 161 likes): "Monospace stops the wiggle. Why not use it?"
    A run timer in the app's own font wiggles (each digit its own width: the right edge jumps every tick). Monospace stops the wiggle, but it swaps every
    letter on the card, so the timer reads like code. Fix: font-variant-numeric: tabular-nums keeps the font and gives only the digits one width.
    Every width on screen is measured from the real fonts in this page (proportional, tabular, monospace). Pure function of t. */
-:root{--ink:#111214;--paper:#f2efe8;--dim:#8a8780;--surface:#222329;--row:#2d2c35;--rule:#3a3b44;--acc:#7cf0b6;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--cf:var(--f)}
+:root{--ink:#111214;--paper:#f2efe8;--dim:#8a8780;--surface:#222329;--row:#2d2c35;--rule:#3a3b44;--acc:#7cf0b6;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif;--cf:var(--u)}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;background:var(--ink);font-family:var(--f)}
@@ -26,30 +26,29 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hook .acc{color:var(--acc)}
 /* the card: a run timer in the app's own font (--cf); the font swap to monospace changes --cf, so every word on the card changes with it */
 #scr{left:40px;top:206px;width:440px;height:304px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 50%}
-#scr .cf{font-family:var(--cf);font-variation-settings:'opsz' 96}
-#dot{left:28px;top:30px;width:10px;height:10px;border-radius:5px;background:var(--red)}
-#ttl{left:46px;top:20px;white-space:nowrap;font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.01em;color:var(--paper)}
-#lapP{right:24px;top:18px;height:34px;padding:0 14px;border-radius:17px;background:var(--row);white-space:nowrap;font-weight:700;font-size:18px;line-height:34px;color:var(--paper)}
+#scr .cf{font-family:var(--cf)}
+#dot{display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--red);margin-right:10px;vertical-align:2px}
+#ttl{left:26px;top:20px;white-space:nowrap;font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.01em;color:var(--paper)}
+#lapP{right:26px;top:18px;height:34px;padding:0 14px;border-radius:17px;background:var(--row);white-space:nowrap;font-weight:600;font-size:18px;line-height:34px;color:var(--paper)}
 #row{left:26px;top:62px;height:116px;white-space:nowrap}
-#num{display:inline-block;font-weight:800;font-size:112px;line-height:116px;letter-spacing:0;color:var(--paper)}
-#unit{display:inline-block;font-weight:700;font-size:28px;line-height:28px;color:var(--dim);margin-left:10px;vertical-align:8px}
+#num{display:inline-block;font-weight:600;font-size:112px;line-height:116px;letter-spacing:0;color:var(--paper)}
+#unit{display:inline-block;font-weight:600;font-size:18px;line-height:18px;color:var(--dim);margin-left:10px;vertical-align:10px}
 #trail i{position:absolute;top:72px;width:3px;height:100px;border-radius:2px}
 #cells i{position:absolute;top:70px;height:104px;border:2px solid var(--acc);border-radius:8px}
 #hl{left:26px;top:190px;width:388px;height:1.5px;background:var(--rule)}
 .mini{position:absolute;left:26px;right:26px;height:48px;white-space:nowrap}
-.mini .k{position:absolute;left:0;top:0;font-weight:600;font-size:20px;line-height:48px;color:var(--dim)}
-.mini .v{position:absolute;right:0;top:0;font-weight:700;font-size:24px;line-height:48px;color:var(--paper)}
-.uline{position:absolute;height:3px;border-radius:2px;background:var(--red);opacity:0}
+.mini .k{position:absolute;left:0;top:0;font-weight:600;font-size:18px;line-height:48px;color:var(--dim)}
+.mini .v{position:absolute;right:0;top:0;font-weight:600;font-size:20px;line-height:48px;color:var(--paper)}
 /* the deck under the card: your font vs monospace → the code → the digits, one width → the keep frame */
 #deck{left:40px;width:440px;border-radius:20px;background:var(--surface);overflow:hidden}
 #deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
 .ft{position:absolute;top:18px;width:196px;height:110px}
-.ft .g{position:absolute;left:0;top:0;font-size:64px;line-height:70px;font-weight:800;white-space:nowrap;color:var(--paper)}
+.ft .g{position:absolute;left:0;top:0;font-size:64px;line-height:70px;font-weight:600;white-space:nowrap;color:var(--paper)}
 .ft .w2{position:absolute;left:0;top:80px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim)}
-#fA .g{font-family:var(--f);font-variation-settings:'opsz' 96}
-#fB .g{font-family:var(--m);font-weight:700}
+#fA .g{font-family:var(--u)}
+#fB .g{font-family:var(--m)}
 .tile{position:absolute;top:16px;height:110px}
-.tile .g{position:absolute;left:0;top:0;font:800 72px/80px var(--f);font-variation-settings:'opsz' 96;color:var(--paper);font-variant-numeric:tabular-nums}
+.tile .g{position:absolute;left:0;top:0;font:600 72px/80px var(--u);color:var(--paper);font-variant-numeric:tabular-nums}
 .tile .br{position:absolute;left:0;top:78px;height:10px;border:2.5px solid var(--acc);border-top:0;border-radius:0 0 4px 4px}
 .tile .w2{position:absolute;left:0;top:96px;font:700 18px/1 var(--m);letter-spacing:.04em;white-space:nowrap;color:var(--acc)}
 #cd{padding:18px 24px;font:500 21px/1.4 var(--m);white-space:pre;color:var(--paper)}
@@ -80,13 +79,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     <div id="tw" class="lay">
       <div class="tile" id="t1" style="left:24px"><div class="g">1</div><div class="br"></div><div class="w2"></div></div>
       <div class="tile" id="t0" style="left:124px"><div class="g">0</div><div class="br"></div><div class="w2"></div></div>
-      <div class="ft" id="fC" style="left:232px"><div class="g" style="font-family:var(--f);font-variation-settings:'opsz' 96">Ag</div><div class="w2" style="color:var(--acc)">FONT KEPT</div></div>
+      <div class="ft" id="fC" style="left:232px"><div class="g" style="font-family:var(--u)">Ag</div><div class="w2" style="color:var(--acc)">FONT KEPT</div></div>
     </div>
     <div id="keep" class="lay"><div class="c">font-variant-numeric:<br>  tabular-nums;</div><div class="s" id="send">Send to whoever says “use monospace”</div></div>
   </div>
   <div id="scr" class="a" data-hero="1" data-form="off" data-ui="card">
-    <div id="dot" class="a"></div>
-    <div id="ttl" class="a cf">Morning run</div>
+    <div id="ttl" class="a cf"><i id="dot"></i>Morning run</div>
     <div id="lapP" class="a cf">Lap 3</div>
     <div id="trail" class="a" style="left:0;top:0"></div>
     <div id="cells" class="a" style="left:0;top:0"></div>
@@ -94,7 +92,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     <div id="hl" class="a"></div>
     <div id="m1" class="mini cf" style="top:198px"><span class="k">Distance</span><span class="v">2.41 km</span></div>
     <div id="m2" class="mini cf" style="top:244px"><span class="k">Pace</span><span class="v">5:12 /km</span></div>
-    <i class="uline" id="u0"></i><i class="uline" id="u1"></i><i class="uline" id="u2"></i><i class="uline" id="u3"></i>
   </div>
   <div id="deckL" class="a"></div>
   <div id="drule" class="a"></div>
@@ -3541,22 +3538,23 @@ if (typeof PL !== 'undefined') PL.install();
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; }, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. The fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
+  var TEXT = "Monospace stops the wiggle. Why not use it? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
   var LOOK = { id: 'web-nov-classic', from: 'Nov winners Nº 04 / 08 / 09 (client 23 Dec 09:00 IST)', hue: 152, ground: ['#111214', '#111214', '#111214'], lift: '#111214',
     hero: ['#1b1c21', '#1b1c21'], rim: '#33343c', spec: '#f2efe8', ink: '#111214', paper: '#f2efe8', surface: ['#1b1c21', '#1b1c21'], accent: '#7cf0b6',
     text: '#f2efe8', soft: '#8a8780', shadow: '#000000' };
   var ACC = '#7cf0b6', ACCR = '124,240,182', RED = '#ff5a4a', REDR = '255,90,74', PAPER = '#f2efe8', DIM = '#8a8780';
-  var FONT_F = "'Bricolage Grotesque'", FONT_M = "'JetBrains Mono'";
+  var FONT_F = "'Inter'", FONT_M = "'JetBrains Mono'";
   var V, A = {}, DUR = 24, PH = [], CW = [], HOOK_N = 8, CF = [];
   window._A = A;
   var CODE = [['.timer {', 'dim'], ['  font-variant-numeric:', 'b'], ['    tabular-nums;', 'b'], ['}', 'dim']];
   // ---- the timer: ten ticks a second, digits picked so narrow 1s come and go (as Nº 09) ----
   var STEP = .1;
-  function lap(t){ var n = Math.floor(t / STEP); return (10 + n * .173 + ((n * 7919) % 13) * .01).toFixed(2); }
+  function lap0(t){ var n = Math.floor(t / STEP); return (10 + n * .173 + ((n * 7919) % 13) * .01).toFixed(2); }
+  function lap(t){ if (A.holds != null && t >= A.holds) { var n = Math.floor((t - A.holds) / STEP); return (n * .137 + ((n * 7919) % 11) * .01).toFixed(2).padStart(5, '0'); } return lap0(t); }
   // widths from the real fonts in this page: 'p' your font (proportional digits), 't' your font + tabular-nums, 'm' monospace
   var WC = {};
   function width(s, mode, size){ var k = s + mode + size; if (WC[k] === undefined) { var ms = $('ms');
-    ms.style.font = '800 ' + size + 'px/1 ' + (mode === 'm' ? FONT_M : FONT_F); ms.style.fontVariationSettings = mode === 'm' ? 'normal' : "'opsz' 96"; ms.style.fontVariantNumeric = mode === 't' ? 'tabular-nums' : 'normal';
+    ms.style.font = '600 ' + size + 'px/1 ' + (mode === 'm' ? FONT_M : FONT_F); ms.style.fontVariantNumeric = mode === 't' ? 'tabular-nums' : 'normal';
     ms.textContent = s; WC[k] = ms.getBoundingClientRect().width; } return WC[k]; }
 
   function build(wd){
@@ -3565,7 +3563,7 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- beats, each on a voice word ----
     A.hookIn = Math.max(1.8, at('it', 1, 2.4) + .3);
     A.swaps = at('swaps', 1, 3.3);
-    A.leave = Math.max(A.hookIn + .3, A.swaps - .45);                           // the question leaves, the card rises
+    A.leave = Math.max(A.hookIn + .2, A.swaps - .75);                           // the question leaves, the card rises
     A.deck = A.leave + .3;
     A.swap = A.swaps - .05;                                                       // "SWAPS": the card's font turns monospace, the wiggle stops
     A.every = Math.max(A.swap + .5, at('every', 1, 4.0) - .05);                   // "EVERY letter": each word on the card is marked
@@ -3573,9 +3571,11 @@ if (typeof PL !== 'undefined') PL.install();
     A.fix = Math.max(A.code + .8, at('fix', 1, 7.8) - .1);                        // "The FIX": your font is back (wiggles again), the rule types in
     A.tab = Math.max(A.fix + 1.2, at('nums', 1, 10.0) - .05);                     // "tabular NUMS": the token flies into the timer, the wiggle stops
     A.stays = Math.max(A.tab + .6, at('stays', 1, 11.3) - .1);                    // "your font STAYS"
-    A.width = Math.max(A.stays + .6, at('width', 1, 12.8) - .15);                 // "one WIDTH": a box per digit, all the same
+    A.digits = Math.max(A.stays + .5, at('digits', 2, 12.0) - .1);              // "only the DIGITS": the number steps forward, the rest of the card steps back
+    A.width = Math.max(A.digits + .5, at('width', 1, 12.8) - .15);                 // "one WIDTH": a box per digit, all the same
     A.now = Math.max(A.width + .7, at('now', 1, 14.2) - .1);
-    A.yours = Math.max(A.now + .8, at('yours', 1, 16.4) - .1);
+    A.holds = Math.max(A.now + .4, at('holds', 1, 15.6) - .1);                 // "HOLDS still": a new lap, the timer runs from zero, the edge never moves
+    A.yours = Math.max(A.holds + .8, at('yours', 1, 16.4) - .1);
     A.end = Math.max(A.yours + .7, at('send', 1, 17.6));
     A.lastW = at('monospace', 2, A.end + 2.2);
     DUR = Math.max(20, A.lastW + .5 + 1.5); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
@@ -3608,10 +3608,10 @@ if (typeof PL !== 'undefined') PL.install();
     for (var c = 0; A.fix + .4 + c * .1 < A.tab - .1; c++) C(A.fix + .4 + c * .1, 'tick', .022, (c * 5) % 7 - 3);
     C(A.tab + .02, 'shimmer', .06, 1); C(A.stays + .02, 'pop', .04, -1);
     for (var q = 0; q < 4; q++) C(A.width + .08 * q + .02, 'tick', .03, (q % 3) - 1);
-    C(A.now - .3, 'swish', .035, 0); C(A.yours + .02, 'pop', .045, 1);
+    C(A.digits + .02, 'swish', .035, 1); C(A.holds + .02, 'pop', .045, -1); C(A.now - .3, 'swish', .035, 0); C(A.yours + .02, 'pop', .045, 1);
     A.k.forEach(function(k, i){ C(k + .05, 'tick', .05, i % 2 ? 1 : -1); });
     C(A.end + .1, 'resolve', .07, 3);
-    ['scr', 'row', 'num', 'unit', 'ttl', 'lapP', 'dot', 'trail', 'cells', 'm1', 'm2', 'hl', 'deck', 'hook', 'cap', 'hud', 'tag', 'deckL', 'fx', 'u0', 'u1', 'u2', 'u3'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one run-timer card and its deck: the font, the digits and the code act on it'); });
+    ['scr', 'row', 'num', 'unit', 'ttl', 'lapP', 'dot', 'trail', 'cells', 'm1', 'm2', 'hl', 'deck', 'hook', 'cap', 'hud', 'tag', 'deckL', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one run-timer card and its deck: the font, the digits and the code act on it'); });
     CF = [$('ttl'), $('lapP'), $('num'), $('unit'), $('m1'), $('m2')];
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'monospace' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
@@ -3636,42 +3636,42 @@ if (typeof PL !== 'undefined') PL.install();
       sp.style.opacity = (vis * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((i === 0 || s < .55 ? 0 : (1 - k) * 30) - gone * 80).toFixed(1) + 'px)'; });
     // ---- the font on the card: yours -> monospace on "swaps" -> yours again on "fix"; each word flips over as it changes ----
     var mono = t >= A.swap + .15 && t < A.fix + .15, tab = t >= A.tab, mode = mono ? 'm' : tab ? 't' : 'p';
-    $('scr').style.setProperty('--cf', mono ? 'var(--m)' : 'var(--f)');
-    CF.forEach(function(e, i){ var f = Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5)); e.style.transform = 'scaleY(' + (1 - .55 * f).toFixed(3) + ')'; e.style.transformOrigin = '50% 60%'; e.style.display = e.tagName === 'SPAN' ? 'inline-block' : ''; });
+    $('scr').style.setProperty('--cf', mono ? 'var(--m)' : 'var(--u)'); if (mono) $('scr').setAttribute('data-code', 'demo'); else $('scr').removeAttribute('data-code');
+    CF.forEach(function(e, i){ if (i < 2) return; var f = Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5)); e.style.transform = 'scaleY(' + (1 - .55 * f).toFixed(3) + ')'; e.style.transformOrigin = '50% 60%'; e.style.display = e.tagName === 'SPAN' ? 'inline-block' : ''; });
     // ---- the card: big under the question, rises, pushes in on "code" and on "now" ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.width, A.now, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
+    var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
-    $('scr').style.opacity = 1; $('scr').style.transform = 'translateY(' + ((1 - rise) * 284 + drift).toFixed(1) + 'px) scale(' + ((1 + .1 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
+    $('scr').style.opacity = 1; var open0 = io(P(t, .1, 1.5)); $('scr').style.transform = 'translateY(' + ((1 - rise) * 284 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * open0 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
     var v = lap(t), num = $('num'), x0 = 26;
     num.style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal'; if (num.textContent !== v) num.textContent = v;
     var moving = !mono && !tab, tr = '', lo = 1e9, hi = -1e9, col = moving ? RED : tab ? ACC : DIM;
-    for (var k = 5; k >= 0; k--) { var tt = t - k * STEP; if (tt < 0) continue; var x = x0 + width(lap(tt), mode, 112); lo = Math.min(lo, x); hi = Math.max(hi, x);
+    for (var k = 5; k >= 0; k--) { var tt = t - k * STEP; var x = x0 + width(lap(tt), mode, 112); lo = Math.min(lo, x); hi = Math.max(hi, x);
       var a = k === 0 ? 1 : .55 - k * .08; tr += '<i style="left:' + (x + 2).toFixed(1) + 'px;opacity:' + a.toFixed(2) + ';background:' + col + '"></i>'; }
-    $('trail').innerHTML = t > .2 ? tr : '';
+    $('trail').innerHTML = tr;
     var edge = Math.round(hi - lo);
     // a box per digit on "one width", all the same
     var cA = win(t, A.width - .05, A.yours + .2, .15), ch = '';
     if (cA > 0) { var cx = x0; v.split('').forEach(function(c, q){ var w = width(c, 't', 112), kq = out(P(t, A.width + .08 * q, A.width + .08 * q + .25)); if (/\d/.test(c)) ch += '<i style="left:' + (cx + 3).toFixed(1) + 'px;width:' + (w - 6).toFixed(1) + 'px;opacity:' + (cA * kq).toFixed(3) + ';transform:scaleY(' + (.6 + .4 * kq).toFixed(3) + ')"></i>'; cx += w; }); }
     $('cells').innerHTML = ch;
+    var fwd = io(P(t, A.digits - .1, A.digits + .3)) * (1 - io(P(t, A.now - .2, A.now + .3)));
+    ['row', 'trail', 'cells'].forEach(function(id){ $(id).style.transformOrigin = '26px 178px'; $(id).style.transform = 'scale(' + (1 + .1 * fwd).toFixed(4) + ')'; });
+    ['m1', 'm2', 'hl'].forEach(function(id){ $(id).style.opacity = (1 - .6 * fwd).toFixed(3); });
     num.style.background = pop(t, A.code, .9) > .02 ? 'rgba(' + REDR + ',' + (.14 * pop(t, A.code, .9)).toFixed(3) + ')' : 'transparent'; num.style.borderRadius = '10px';
     // the distance and pace tick along; the lap pill counts on the keep frame
     var dist = (2.41 + Math.floor(t / .6) * .01).toFixed(2) + ' km';
     $('m1').querySelector('.v').textContent = dist; $('m1').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
     $('m2').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
-    var lapN = 3 + A.k.filter(function(k, q){ return q % 2 === 0 && t >= k; }).length; if ($('lapP').textContent !== 'Lap ' + lapN) $('lapP').textContent = 'Lap ' + lapN;
-    var lp = 0; A.k.forEach(function(k, q){ if (q % 2 === 0) lp = Math.max(lp, pop(t, k - .05, .35)); });
+    var lapN = 3 + (t >= A.holds ? 1 : 0) + A.k.filter(function(k, q){ return q % 2 === 0 && t >= k; }).length; if ($('lapP').textContent !== 'Lap ' + lapN) $('lapP').textContent = 'Lap ' + lapN;
+    var lp = pop(t, A.holds - .05, .4); A.k.forEach(function(k, q){ if (q % 2 === 0) lp = Math.max(lp, pop(t, k - .05, .35)); });
     $('lapP').style.background = lp > .02 ? 'rgba(' + ACCR + ',' + (.25 * lp).toFixed(3) + ')' : 'var(--row)';
     $('dot').style.opacity = (.55 + .45 * (.5 + .5 * Math.sin(t * 5))).toFixed(3); $('dot').style.background = tab ? ACC : RED;
-    // ---- the marks: every word on the card changed (red, on "every letter"); your font kept (mint, on "stays" and "yours") ----
-    var U = [$('ttl'), $('lapP'), $('unit'), $('m1').querySelector('.k')], sc = $('scr').getBoundingClientRect(), sk = sc.width / 440;
-    U.forEach(function(e, i){ var r = e.getBoundingClientRect(), ul = $('u' + i);
-      var red = win(t, A.every + .12 * i, A.fix - .05, .15), mint = i === 0 ? Math.max(win(t, A.stays + .05, A.now + .3, .15), win(t, A.yours, A.end, .15)) : 0;
-      var o = Math.max(red, mint); ul.style.opacity = o.toFixed(3); ul.style.background = mint > red ? ACC : RED;
-      var grow = mint > red ? out(P(t, A.stays + .05, A.stays + .35)) : out(P(t, A.every + .12 * i, A.every + .12 * i + .3));
-      ul.style.left = ((r.left - sc.left) / sk).toFixed(1) + 'px'; ul.style.top = ((r.bottom - sc.top) / sk + 2).toFixed(1) + 'px'; ul.style.width = ((r.width / sk) * grow).toFixed(1) + 'px'; });
-    $('ttl').style.color = win(t, A.yours, A.end + .3, .15) > .5 ? ACC : PAPER;
+    // ---- the marks: every word on the card turns red on "every letter" (all of them changed); your font kept = the title goes mint on "stays" and "yours" ----
+    var MK = [$('ttl'), $('lapP'), $('unit'), $('m1').querySelector('.k'), $('m2').querySelector('.k')];
+    MK.forEach(function(e, i){ var red = win(t, A.every + .1 * i, A.fix - .05, .12), mint = i === 0 ? Math.max(win(t, A.stays, A.digits, .15), win(t, A.yours, A.end + .3, .15)) : 0;
+      e.style.color = red > .5 ? RED : mint > .5 ? ACC : i === 0 || i === 1 ? PAPER : DIM; });
+    MK.forEach(function(e, i){ if (i < 2) e.style.transform = 'scaleY(' + (1 - .55 * Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5))).toFixed(3) + ') scale(' + (1 + .08 * (i === 0 ? pop(t, A.stays, .5) + pop(t, A.yours, .5) : 0)).toFixed(3) + ')'; });
     // ---- the deck under the card ----
     var dIn = out(P(t, A.deck, A.deck + .3)), dTop = 526, dH = 144, dk = $('deck');
     dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn.toFixed(3); dk.style.transform = 'translateY(' + ((1 - dIn) * 30).toFixed(1) + 'px)';
@@ -3683,11 +3683,11 @@ if (typeof PL !== 'undefined') PL.install();
     $('fA').style.opacity = (1 - .45 * fbHot).toFixed(3);
     $('fB').style.transform = 'scale(' + (1 + .08 * pop(t, A.code, .5)).toFixed(3) + ')';
     // (2) the rule, typed line by line in place
-    var cdA = win(t, A.fix + .05, A.stays - .1, .12); $('cd').style.opacity = cdA.toFixed(3);
+    var cdA = win(t, A.fix + .05, A.stays - .25, .12); $('cd').style.opacity = cdA.toFixed(3);
     var ty = P(t, A.fix + .35, A.tab - .1), tot = CODE.reduce(function(s, l){ return s + l[0].length; }, 0), nch = ty * tot;
     ['c1', 'c2', 'c3', 'c4'].forEach(function(id, q){ var L = CODE[q][0].length, sh = cl(nch / L); nch -= L; $(id).style.clipPath = 'inset(0 ' + (100 * (1 - sh)).toFixed(1) + '% 0 0)'; });
     // (3) the digits, one width each; your font kept
-    var twA = win(t, A.stays, A.end - .1, .15); $('tw').style.opacity = twA.toFixed(3);
+    var twA = win(t, A.stays + .1, A.end - .25, .15); $('tw').style.opacity = twA.toFixed(3);
     var w1 = width('1', 't', 72), w0 = width('0', 't', 72);
     $('t0').style.left = (24 + w1 + 36).toFixed(1) + 'px';
     [['t1', w1, 0], ['t0', w0, 1]].forEach(function(d){ var el = $(d[0]), kb = out(P(t, A.width + .1 * d[2], A.width + .1 * d[2] + .3));
@@ -3696,7 +3696,7 @@ if (typeof PL !== 'undefined') PL.install();
       el.style.transform = 'translateY(' + (8 * (1 - out(P(t, A.stays + .1 * d[2], A.stays + .1 * d[2] + .3)))).toFixed(1) + 'px)'; });
     $('fC').style.transform = 'scale(' + (1 + .1 * pop(t, A.stays, .5) + .1 * pop(t, A.yours, .5)).toFixed(3) + ')';
     // (4) the keep frame: the one rule and who to send it to
-    var kA = win(t, A.end + .15, DUR + 1, .2); $('keep').style.opacity = kA.toFixed(3);
+    var kA = win(t, A.end + .1, DUR + 1, .12); $('keep').style.opacity = kA.toFixed(3);
     $('send').style.opacity = P(t, A.end + .4, A.end + .7).toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - P(t, A.end + .4, A.end + .7))).toFixed(1) + 'px)';
     var dl = $('deckL'); dl.style.top = (dTop + dH + 10) + 'px';
     dl.textContent = t < A.every - .1 ? 'YOUR FONT, OR MONOSPACE' : t < A.fix - .1 ? 'MONOSPACE SWAPS EVERY LETTER' : t < A.stays - .1 ? 'ONE RULE, ON THE TIMER' : t < A.end - .1 ? 'ONLY THE DIGITS, ONE WIDTH' : 'THE WHOLE FIX';
