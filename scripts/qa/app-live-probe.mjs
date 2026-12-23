@@ -18,6 +18,7 @@ page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') 
 await page.goto(B + '/login');
 await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
+if (process.env.APP_PATH) await page.goto(B + process.env.APP_PATH);   // 23 Dec 2026: the classic app moves to /classic/ once the new studio app is the home page
 const shot = async (n) => page.screenshot({ path: `probe/${n}.png` });
 await page.waitForTimeout(25000); await shot('1-today');
 const txt = async (sel) => ((await page.$(sel)) ? (await page.textContent(sel)).replace(/\s+/g, ' ').trim().slice(0, 300) : '(missing)');
