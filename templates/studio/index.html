@@ -610,6 +610,9 @@ function igCell(L, x, d){
   if (L.instagram && !setupOf('setup-ig-' + L.ch)) return { st: 'setup', line: L.instagram, add: { id: 'setup-ig-' + L.ch, ask: 'Paste the new Instagram account (@handle)' } };
   if (!x) { var fin = Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.status === 'finishing' && m.postOn === d && chOf(n) === L.ch && L.kind === 'main'; })[0];
     if (fin) return { st: 'finishing', line: titleOf(fin) };
+    // a planned reel the studio took back before he ever saw it (hidden, looked.ok false): its day says so instead of "No reel planned"
+    var rew = L.kind === 'main' && Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.hidden && m.looked && m.looked.ok === false && m.postOn === d && chOf(n) === L.ch; })[0];
+    if (rew) return { st: 'rework', line: titleOf(rew) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
   var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads at ' : 'You post at ') + clock(x.at) + (x.kind === 'trial' && studioUploads(x) ? ' as a trial' : '') : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
@@ -635,7 +638,7 @@ function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[
 // A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
 function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
   var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch);
-  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' ? 'Being finished \u00b7 ' + ig.line : ig.line)); return r; }
+  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' || ig.st === 'rework' ? ST[ig.st][0] + ' \u00b7 ' + ig.line : ig.line)); return r; }
   var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);
   var mid = el('div', 'lane-mid'); mid.appendChild(p); mid.appendChild(el('p', 'lane-t', itemTitle(x)));
   var word = function(c){ return (ST[c.st] || [c.st])[0]; };
