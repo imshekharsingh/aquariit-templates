@@ -13,6 +13,8 @@ const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.a
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const TODAY = '2026-12-23', NOW = Date.parse('2026-12-23T19:30:00+05:30');
 const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf8'));
+// the furthest day of the week view, on a channel with nothing planned that day
+caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt: '20:00', hidden: true, caption: 'Test rework reel?', looked: { ok: false, line: 'Being reworked', by: 'test' } };
 // a fixed evening: tonight's web reel ready, tonight's trial ready, a hidden reel with no note, a remade Thursday slot, Turns Out ready (Lab channel)
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
@@ -44,7 +46,7 @@ const b = await chromium.launch(), fails = [], errors = [];
 const MAC = process.argv.includes('--mac');
 // the web studio switch: off in the main run (he posts web by hand: Post buttons), on with --web-auto
 const AUTO_WEB = process.argv.includes('--web-auto');
-let FAIL_REVIEW = false;
+let FAIL_REVIEW = false, FAIL_READ = false;
 const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
@@ -61,6 +63,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/trial') return json(trial);
   if (p === '/api/trial/hand') { calls.push(m + ' ' + p + ' ' + route.request().postData()); trial.rows.push({ day: TODAY, reel: 'showreel-92-textjump', state: 'posted', at: new Date(NOW).toISOString() }); return json({ ok: true }); }
   if (p === '/lab/lab.json') return json(labFile);
+  if (FAIL_READ && m === 'GET' && (p === '/api/review' || p === '/api/auto')) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/review' && m === 'GET') return json({ reviews, stats: { web: { reviewed: 3, firstTime: 2 } } });
   if (p === '/api/review' && FAIL_REVIEW) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/review') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData());
@@ -102,6 +105,7 @@ ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
 { const st = await page.$$('[data-story]'); ok(st.length === 1 && /1\. Dad learns to text/.test(await st[0].textContent()) && /Waiting for the Instagram account/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); }
+{ const why = await page.$$eval('.lane.empty[data-ig=rework]', (l) => l.map((e) => e.textContent)); ok(why.some((t) => /Being reworked · Test rework reel/.test(t)), 'A planned reel being reworked shows on its day with its title, not "No reel planned" (' + why.join(' | ') + ')'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
 if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');
@@ -178,6 +182,13 @@ ok((await page.$$('.gcard')).length === 3, 'Growth: one card per channel'); awai
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
 for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(120); const sw = await page.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 390, t + ': no sideways overflow mid-transition (' + sw + ')'); }
 await page.goto('http://studio.test/studio/#reel=showreel-91-btnwiggle'); await page.waitForTimeout(1500); ok(/Button jumps|btnwiggle/i.test(await page.textContent('#sheet')) && await page.$('#sheet.on'), 'Notification link #reel=<name> opens that reel');
+// The store can't be read: nothing asks for an OK, nothing offers Post; a phone that has seen the state before keeps showing it
+FAIL_READ = true;
+const readLanes = () => page.evaluate(() => [...document.querySelectorAll('.lane')].map((e) => e.textContent).join(' | '));
+await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500); { const t = await readLanes(); ok(/Approved/.test(t) && /Approvals can.t be read/.test(await page.textContent('main')), 'Store down, seen before: the last known approvals stay, with the red line'); }
+await page.evaluate(() => { localStorage.removeItem('seen-review'); localStorage.removeItem('seen-auto'); }); await page.goto('about:blank'); await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500);
+{ const t = await readLanes(); ok(/Can.t check right now/.test(t) && !/Needs your OK|You post at/.test(t) && !(await page.$('.lane-go')), 'Store down, never seen: "Can\'t check right now", no OK asked, no Post button'); }
+FAIL_READ = false;
 ok(!errors.length, 'page errors: ' + errors.join(' | '));
 await b.close();
 console.log(fails.length ? 'STUDIO APP: FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP: PASS');

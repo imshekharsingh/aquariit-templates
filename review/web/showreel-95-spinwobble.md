@@ -8,7 +8,7 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
   before the weekly limit resets on the 25th.
 - Scene: scripts/explainer/95-spinwobble.html (from 92-textjump.html, itself from numbers.html Nº 09), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a "BOX MIDDLE" label inside the drawing (sat on the arc); a deck count-up from 0 px before the swing (read as "0 px off").
-STEP: v2 23 Dec ~21:40 IST (owner chat note: Order placed but the spinner kept turning): the arc closes into the ring and a tick draws in at Order placed. Hidden with heldNote until the v2 finish render; v1 render stays in R2 v/ver/showreel-95-spinwobble-v1.mp4.
+STEP: v2 23 Dec ~21:40 IST (owner chat note: Order placed but the spinner kept turning): the arc closes into the ring and a tick draws in at Order placed. v2 finish render PASS (run 51380629629), unhidden; v1 render stays in R2 v/ver/showreel-95-spinwobble-v1.mp4.
 NEXT: posted-check after Sun 27 20:00 IST (bash scripts/posted-check.sh), then resolve the thread.
 
 ## LOCKED
@@ -45,7 +45,7 @@ SCRIPT: Why does your loading spinner wobble? / It should spin in place, but the
 10. Facts: PASS: MDN transform-box (mdn/content, read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-95-spinwobble, channel web, postOn 2026-12-27 20:00, hidden true until the finish render; series Nº 85
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 51260116606 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS +35 ms; R2 v/showreel-95-spinwobble.mp4, v/ver/showreel-95-spinwobble-v1.mp4 (the workflow opened no issue this run: 'no issue opened' warning in the log)
+13. After the render: PASS: v2 finish render run 51380629629 (finish=yes, parts=3, 23 Dec, b758dd29), Output QA PASS, -14.0 LUFS / -2.9 dBTP, N14 PASS +23 ms; R2 v/showreel-95-spinwobble.mp4 = v/ver/showreel-95-spinwobble-v2.mp4 (v1 run 51260116606 kept as -v1.mp4)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the spinner turns in every frame, icons spin through the keep frame
 16. Continuity: PASS: AUTO FLOW: continuity 65% (median step 0.6, 0 declared transitions); one card from 0 to the end

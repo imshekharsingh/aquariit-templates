@@ -5000,3 +5000,15 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 
 ## 23 Dec 2026 ~22:25 IST · 96-popjump rework, second pass
 - Full-size frames of the first rework showed red outlines cutting through the words, the page jammed on the card's left edge, a sliced lock icon and a ragged arrow. Fixed: outlines on the cards and button only, gentler lean with a margin, arrow in its own lane. Every check had passed that version; opening the frames found it.
+## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
+/api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
+
+## 23 Dec 2026 ~22:55 IST · Planned reels being reworked show on their day
+A hidden reel with looked.ok false and no heldNote used to leave its day reading "No reel planned" (popup jump, Mon 28 Dec). It now reads "Being reworked · <title>". studio-live-shots scrolls through once before the Mac picture and prints COVERS IN LAST POSTS, so blank covers in a shot are real ones.
+- 23 Dec ~22:20 IST, thread "Web · Sun 27 reel": showreel-95-spinwobble v2 (owner chat: the spinner kept turning after "Order placed"): the arc closes into the ring and a tick draws in; third icon is a closed dial. Finish render 51380629629 PASS, unhidden. Known small mismatch, left as is: the three icons arrive one word ahead of their names.
+- 23 Dec ~22:25 IST (web trial thread): 98-photoflash: cloud draft 51378822809 passed every gate but its full-size frames showed the $89 price covering the headphones; products moved clear of their prices, LOCAL DRAFT PASS 7c4b7c26, new cloud draft + finish render from claude/trial-98-render.
+
+## 23 Dec 2026 ~22:35 IST · claude/shorts-c3-on · Turns Out Shorts are on; an approved reel goes to Shorts right after Instagram
+- Turns Out connected 22:16 IST. Unlisted test upload (OoEBB1_AvNE) kept "unlisted": Google does not lock our uploads to private. auto-post.json youtube.channels.c3.on true, studio.json youtube.c3 "on".
+- ig-publish.yml has a second job, `short` (auto runs only, after a successful Instagram post): yt-publish.mjs MODE=post CHAIN=1. A channel whose Shorts are off is a quiet skip and needs a catch-up later. Its failure never changes the Instagram result.
+- yt-publish: app reads that fail are retried and never read as "not approved" or "not uploaded"; a hand upload with a longer title counts as the same Short; [test] uploads do not; < and > become ‹ ›; the "Tomorrow:" line is dropped.
