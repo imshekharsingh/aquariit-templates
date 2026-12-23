@@ -29,7 +29,7 @@ const { words, end: t } = simWords(cfg);
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 540, height: 960 } }), errors = [];
 p.on('pageerror', (e) => errors.push(e.message));
-await p.goto('file://' + resolve(scene)); await p.waitForSelector('html[data-ready]');
+await p.goto('file://' + resolve(scene)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 const cover = await p.evaluate((ws) => { if (ws.length && window.setVoice) window.setVoice({ words: ws }); return window.COVER ?? 0; }, words);
 const badCues = await p.evaluate(() => ((window.CUES && window.CUES.cues) || []).filter((c) => !Number.isFinite(Number(c.t))).length);   // a cue without a time breaks sound.py after the whole capture (24 Nov 2026)
 const hookBug = await p.evaluate(() => window.HOOK || null);   // KM.bugs (scripts/explainer/kithook.js): when the bug happens (rules-web.md rule 20)

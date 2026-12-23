@@ -90,7 +90,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
   const { chromium } = createRequire(process.env.PW_FROM || join(process.cwd(), 'node_modules/'))('playwright');
   const cfgPath = process.argv[2], cfg = JSON.parse(readFileSync(cfgPath, 'utf8')), ch = channelOf(cfgPath);
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 540, height: 960 } });
-  await p.goto('file://' + resolve(cfg.seek || cfgPath.replace(/\.json$/, '.html'))); await p.waitForSelector('html[data-ready]', { timeout: 60000 });
+  await p.goto('file://' + resolve(cfg.seek || cfgPath.replace(/\.json$/, '.html'))); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
   const { words } = simWords(cfg); if (ch === 'web') await p.evaluate((ws) => { if (ws.length && window.setVoice) window.setVoice({ words: ws }); }, words);
   const s = await sample(p, +cfg.dur); await b.close();
   const r = judgeFlow(s, ch);

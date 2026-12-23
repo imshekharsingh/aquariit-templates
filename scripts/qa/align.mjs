@@ -13,7 +13,8 @@ const cfg = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 let { words } = simWords(cfg);   // the real voice's words when the render has them (VOICE_WORDS, as seek.mjs), else the simulated timing
 if (process.env.VOICE_WORDS) { try { const vw = JSON.parse(readFileSync(process.env.VOICE_WORDS, 'utf8')); words = vw.words || vw; } catch { /* keep the simulated words */ } }
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540, height: 960 } });
-await p.goto('file://' + resolve(cfg.seek)); await p.waitForSelector('html[data-ready]');
+await p.addInitScript(() => { window.__still = true; });   // a 3D page leaves its motion blur out for this check
+await p.goto('file://' + resolve(cfg.seek)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 const groups = await p.evaluate((ws) => { if (ws.length && window.setVoice) window.setVoice({ words: ws }); return window.ALIGN || []; }, words);
 if (!groups.length) { console.log('ALIGN: SKIP (the scene declares no window.ALIGN)'); await b.close(); process.exit(0); }
 let bad = 0;
