@@ -36,7 +36,7 @@ LENGTH: ~32 s (74 words at ~2.3 w/s), under the Tech 40 s cap.
    menu name on iOS 26 on build day (it has read "Battery Health & Charging").
 6. India: Apple does not sell Certified Refurbished in India (Techdows, 4 Nov 2026: apple.com/in refurbished page returns Page Not Found;
    apple.com/in shop help lists no refurbished store; apple.com/in/shop/refurbished failed to load here 23 Dec). Secondary source + our own
-   check: ON SCREEN ONLY as a small sub-line "Not sold in India", never in the voice. Re-check apple.com/in/shop/refurbished on build day; if
+   check: DROPPED from the screen (23 Dec ~14:45 IST: Tech has no country data); the sub-line reads "Not in every country". Re-check apple.com/in/shop/refurbished on build day; if
    it now exists, drop the sub-line.
 DO NOT SAY: "we tested" / "we found"; that every refurbished phone has 80 %; that Back Market phones are bad (80 % is their floor, many are
 better); that Apple's terms apply to other sellers; any discount figure but Apple's "up to 15%"; a price; Android claims (iPhone only: the two
@@ -71,7 +71,7 @@ path chip shows the full "Settings > General > About > Parts and Service History
 - INSIDE VIEW (the hero move): the back glass lifts and rises like a lid (exploded view, 3 layers: back glass / battery / board), so we see the
   battery as a thick rounded slab with a charge gauge drawn into it.
 - CARD (K12 pu-card, x 34-506, y 560-740, rises at 7.4 s with row 1): rows land one per beat: "Apple's store  New battery + new shell"
-  (lime) with sub-line "Not sold in India" (grey); "Marketplace  As little as 80 % battery" (amber, Apple 500-cycle pill on it); "Hidden swap  Unknown part" (amber, the reveal). Restyles in place into the phone screens (beat 5), then into the verdict card (beat 6, POS.stamp DEPENDS).
+  (lime) with sub-line "Not in every country" (grey); "Marketplace  As little as 80 % battery" (amber, Apple 500-cycle pill on it); "Hidden swap  Unknown part" (amber, the reveal). Restyles in place into the phone screens (beat 5), then into the verdict card (beat 6, POS.stamp DEPENDS).
 
 ## Frame table (every row names what the HERO does)
 | # | time | voice | hero acts | around it | out |
@@ -81,7 +81,7 @@ path chip shows the full "Settings > General > About > Parts and Service History
 | 3 | 7.2-10.4 | S3 | BATTERY PROOF (~2 s): the right phone's back LIFTS the same way, its battery STAYS, its gauge fills and STOPS at 80 % amber (end value on "eighty" only); a small pill pins to it "Older iPhones: ~80 % after ~500 full charges · Apple". The phone DIPS (-4 deg). No cycle ring. | row 2 lands amber "Marketplace  As little as 80 % battery". | the eye drops to the part beside the battery |
 | 4 | 10.6-14.8 | S4 | THE REVEAL (GRASP 2, 12.2-13.4): inside the open phone the camera pushes 6 % toward one part (the rear camera module, drawn beside the battery): it is a slightly different grey, matte where the others are satin, with NO mark where the others carry a small engraved part mark (our own mark, not Apple's logo). On "isn't genuine" an amber "Unknown part" label PINS to it (PP.pin, 0.25 s, one soft click) and the module gives a small wrong-fit jiggle. The lid closes over it. | row 3 lands "Hidden swap  Unknown part" (amber). | the right phone turns its screen to us |
 | 5 | 15.0-19.2 | S5 | THE PHONE CONFIRMS IT: the right phone TURNS to face us (0.4 s), screen lights; a path chip types "Settings > General > About" on "Settings, About"; the Parts and Service History card (our own K12 card, not iOS) rises in the screen: "Rear camera  Unknown part" lands amber on "History" and the phone NODS. The left phone turns too: its screen shows "Battery  New" and "Genuine" (lime). Side by side = the check in one frame. One small grey line "iPhone shown". | path chip, both screens. | the screens fold into the verdict card |
-| 6 | 19.4-23.8 | S6 | VERDICT IN PLACE: both screens fold into the verdict card (0.4 s). On "Buy" the left phone STEPS FORWARD inside a lime ring and row 1 "New battery, genuine parts: BUY" checks; on "Skip" the right phone steps back, row 2 "Unknown parts: SKIP" lands. Series stamp DEPENDS (split) lands on the card with one soft thud (POS.stamp). | source pill "Apple + Back Market" pinned inside (PP.pin). | keep frame |
+| 6 | 19.4-23.8 | S6 | VERDICT IN PLACE: both screens fold into a plain two-row card (0.4 s), rows in plain words with NO verdict words: "New battery, real parts" (lime check) / "Unknown part" (amber). On "Buy it" the left phone STEPS FORWARD inside a lime ring; on "Skip it" the right phone steps back. Then the ONE series stamp DEPENDS (POS.stamp, split) lands ACROSS THE TWO PHONES (centred on the gap between them, overlapping both bodies), one soft thud. BUY / SKIP / DEPENDS appears nowhere else in the reel. | source pill "Apple + Back Market Quality Charter" pinned inside the card (PP.pin). | keep frame |
 | 7 | 24.0-30.0 | S7 | KEEP FRAME 25.6-30.0: both phones alive (left breathes in its ring, right bobs once at 27.5), PR.mark "check this screen" by the card; send pill under the title "Send to: whoever's buying refurbished"; series end card ~1.2 s at the tail from the kit ("Nº 7: do AI phones do more?", series rule: end cards <= 6 words). Nothing new enters after 26.5 s except the end card. | send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5, v2)
@@ -149,3 +149,9 @@ reviewer's "Big marketplaces only promise" (the source is one marketplace's floo
 ## 23 Dec ~11:55 IST: series name dropped (Prashant)
 Channel stays Tech in 20 Sec; no "Pay or Skip" anywhere. Kit SERIES block (payorskip.js fcabcd9): tag "Nº 6" only (do NOT pass `name` to
 POS.install), stamps BUY / SKIP / DEPENDS, end card heading "NEXT", caption CTA "Buy or skip? Comment one word." Formula line now "...? Buy."
+
+## 23 Dec ~14:45 IST: series rules (Rethink thread, after Nº 1 / Nº 2 drafts)
+(1) BUY / SKIP / DEPENDS once only, at the verdict, stamped on the product: DEPENDS lands across the two phones; verdict rows carry plain words
+only (row 1 lime check, row 2 amber). Inside the story, labels are plain ("Unknown part", "New battery"). (2) Something new after the halfway
+point: the phone's own Parts and Service History screen (beat 5, after the midpoint) passes. "Not sold in India" -> "Not in every country".
+End card via POS.install({ next: 'do AI phones do more?' }) (already in v2 on this branch).
