@@ -1,14 +1,20 @@
 {
-  "note": "Studio auto-posting (client, 23 Dec 2026 15:29 IST: \"I'll also give you permission to upload so that it becomes a learning ground for you and to flag anything before we allow upload for web as well\"). Covers Tech, Turns Out and the storytelling channel ONLY. Web (@webin20sec) and every web trial stay manual: 'web' can never be posted by this path (src/worker.js AUTO_NEVER, scripts/ig-publish.mjs AUTO=1, ig-publish.yml, scripts/check.mjs). A reel posts only when it is listed in 'armed' below, its channel is on here AND in the app, it is unhidden in captions.json with the same postOn/postAt, its video is in the store, its review file passes (CRITIC: READY + BAR: HOLDS, or LEARNING PASS: YES from a non-builder), it is not held in the app, and Instagram does not already show it. Runbook: design/auto-post.md. Learning log: design/auto-post-log.md.",
-  "never": [
-    "web"
-  ],
+  "note": "Studio upload (client, 23 Dec 2026 20:27 IST: \"I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care of the upload.\"). The ONLY release is the client's approval in the app (reel_review: Approve with his day and time; any change to the video, cover or caption voids it). The Worker's 2-minute cron starts ig-publish.yml (auto=1) at his time when: the approval is valid, the channel's studio switch below is on AND not switched off in the app, the reel is not held in the app, it is unhidden in captions.json, its video is in the store, it is not marked posted and Instagram does not already show it. A late approval (his time already passed) posts as soon as possible, for up to 24 h after he approved. Web and web trials are covered too, but the web switch stays OFF until the approval check is live and tested (coordinator, 23 Dec). Trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet. Runbook: design/auto-post.md. Learning log: design/auto-post-log.md.",
+  "release": "approval",
   "channels": {
+    "web": {
+      "on": false,
+      "slot": 1,
+      "account": "webin20sec",
+      "secret": "INSTAGRAM_TOKEN",
+      "why": "off until the approval check is live and tested (coordinator 23 Dec); Prashant posts web by hand until then"
+    },
     "tech": {
       "on": false,
       "slot": 2,
       "account": "techin20sec",
-      "secret": "INSTAGRAM_TOKEN_2"
+      "secret": "INSTAGRAM_TOKEN_2",
+      "why": "off: Tech is on hold (coordinator 23 Dec); switch on when the coordinator says Tech posts again"
     },
     "c3": {
       "on": true,
@@ -25,25 +31,8 @@
     }
   },
   "window_min": 45,
+  "late_hours": 24,
   "max_attempts": 2,
-  "armed": [
-    {
-      "reel": "showreel-c3-why-plane-window",
-      "ch": "c3",
-      "postOn": "2026-12-23",
-      "postAt": "19:50",
-      "dry": "51316213283 2026-12-23 OK (processed in 31 s, cover yes, nothing published)",
-      "by": "thread Set up automatic posting, 23 Dec 16:45 IST; review CRITIC READY + BAR HOLDS (critic subagent, not the builder); moved to 19:50 IST on the client's \"upload now\" (23 Dec 19:36 IST)"
-    },
-    {
-      "reel": "showreel-c3-why-manhole",
-      "ch": "c3",
-      "postOn": "2026-12-24",
-      "postAt": "20:00",
-      "dry": "51357012647 2026-12-23 OK (processed in 26 s, cover = frame at 1.6 s with full title, nothing published)",
-      "by": "thread Set up automatic posting, 23 Dec 20:05 IST; review LEARNING PASS: YES from a non-builder"
-    }
-  ],
   "youtube": {
     "channel": "c3",
     "on": false,

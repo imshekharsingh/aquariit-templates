@@ -11,8 +11,8 @@ How it works:
   Scriptwriter's fault (the script was not timed to the real voice), even though the Gatekeeper's draft run is where it showed.
 - The scorecard (design/studio/scorecard.md) gets one row per reel per stage. The daily loop (design/studio/daily.md) upgrades the weakest
   stage's skill by one measurable line every evening.
-- Ground rules (design/ground-rules.md) sit above every skill. Every stage re-checks the reel's whole LOCKED list and writes "LOCKED: n of n hold".
-- design/workflow.md (ground rule 6, the single list of stages; started 11 Dec 2026 as a spine) names for each stage its owner
+- Ground rules (design/archive/ground-rules.md) sit above every skill. Every stage re-checks the reel's whole LOCKED list and writes "LOCKED: n of n hold".
+- design/archive/workflow.md (ground rule 6, the single list of stages; started 11 Dec 2026 as a spine) names for each stage its owner
   from the table below, and each skill's self-check is that stage's exit condition, so the two never disagree.
 - The third-party craft skills in .claude/skills (THIRD_PARTY.md) stay as reading. Our stage skills never require them; where one teaches
   something we use, the lesson is rewritten in our words, with our numbers, inside our skill.
@@ -87,7 +87,7 @@ enters that stage, and writes each stage's hand-off line before moving on. The C
 
 ## 7. Critic: independent review
 - Job: judge the DRAFT (one consolidated fix list, ground rule 5), then confirm the FINAL MP4 against the card's numbers, frame by frame.
-- Inputs: the draft and final MP4 frames, the direction card, the LOCKED list, design/critic.md, the client's favourite reel for its channel.
+- Inputs: the draft and final MP4 frames, the direction card, the LOCKED list, design/archive/critic.md, the client's favourite reel for its channel.
 - Outputs: "DRAFT REVIEW: FIX|PASS" and "CRITIC: READY" (or NOT READY) in the review file, with PREMIUM and COMPOSITION scores.
 - Hand-off owed to the Producer: verdict, scores, the one thing the client is most likely to react to.
 - Its fault: a READY reel the client holds or criticises for a point the questions cover; a fix found in round 3 that was visible in round 1.

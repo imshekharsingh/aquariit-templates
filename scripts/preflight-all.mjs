@@ -27,6 +27,7 @@ import { join, resolve } from 'node:path';
 import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
 import { simWords } from './showreel/flow.mjs';
 import { reviewProblems, reviewPath, PREFLIGHT_FROM, C3_3D } from './review-gate.mjs';
+import { isLean, brokenPreflight, TASTE } from './lean.mjs';
 
 const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
 if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: node scripts/preflight-all.mjs <reel name | config path> [--write] [--keep] [--voice narration.wav]'); process.exit(2); }
@@ -149,9 +150,11 @@ const lint = () => {
   for (const p of reviewProblems(name, e, { render: true, preflight: false })) fail('REVIEW', '-', p.replace(/^review\/[^:]*: /, '').slice(0, 220));
   if (!existsSync(f)) return;
   const txt = readFileSync(f, 'utf8').split('\n');
+  // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): the PREMIUM self-scores and the direction card are taste notes for reels posting from LEAN_FROM
+  if (isLean(e)) { log(`  REVIEW lint: lean mode, no PREMIUM scores or direction card needed (${TASTE})`); return; }
   // PREMIUM: "PREMIUM: animation 7/10 (..), cleanliness 7.5/10 (..), premium 7/10 (..)" or "PREMIUM 7 / 7.5 / 7"; every score 7+ (design/runbook-reels.md "Preflight")
   const pl = txt.filter((l) => /^PREMIUM\b/.test(l));
-  if (!pl.length) fail('REVIEW', '-', 'no PREMIUM line (the builder\'s own Premium check, design/critic.md "Premium check"): animation, cleanliness and premium out of 10');
+  if (!pl.length) fail('REVIEW', '-', 'no PREMIUM line (the builder\'s own Premium check, design/archive/critic.md "Premium check"): animation, cleanliness and premium out of 10');
   else {
     const l = pl[0], m = l.match(/^PREMIUM[:\s]+(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/), named = [...l.matchAll(/\b(animation|cleanliness|premium)\s+(\d+(?:\.\d+)?)/gi)].map((x) => +x[2]);
     const s = m ? m.slice(1).map(Number) : named;
@@ -176,6 +179,9 @@ const order = ['PREVIEW', 'OQA', 'RENDER-SIZE', 'TEXT-CLEAR', 'REVIEW'], rank = 
 // ELEMENTS: the c3-3d lane keeps its dead-time half (nothing new for over 3.0 s) and drops "pictures per 10 s" (the old multi-picture journey; an episode is one object)
 if (ENGINE === C3_3D) for (let i = fails.length - 1; i >= 0; i--) { const f = fails[i], g = f.check === 'OQA-ELEMENTS' && f.what.match(/longest stretch with nothing new (\d+(?:\.\d+)?) s/); if (g && +g[1] <= 3.0) { log(`  DROPPED OQA-ELEMENTS pictures per 10 s (c3-3d lane; longest stretch with nothing new ${g[1]} s, at most 3.0)`); fails.splice(i, 1); } }
 if (ENGINE === C3_3D) for (let i = fails.length - 1; i >= 0; i--) if (C3_3D_DROPPED_OQA.includes(fails[i].check)) { log(`  DROPPED ${fails[i].check} (c3-3d lane, design/c3-3d-lane.md): ${fails[i].what.slice(0, 120)}`); fails.splice(i, 1); }
+// LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): for reels posting from LEAN_FROM only what a viewer would call broken fails; taste checks print as reported
+{ let e = null; try { e = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || null; } catch { /* no entry yet */ }
+  if (isLean(e)) for (let i = fails.length - 1; i >= 0; i--) if (!brokenPreflight(fails[i].check)) { log(`  REPORTED ${fails[i].check} (${TASTE}): ${fails[i].what.slice(0, 140)}`); fails.splice(i, 1); } }
 fails.sort((a, b) => rank(a.check) - rank(b.check));
 for (const f of fails) log(`  FAIL ${f.check} ${f.time}: ${f.what}`);
 const verdict = fails.length ? `PREFLIGHT-ALL: FAIL ${fails[0].check} ${fails[0].time} ${fails[0].what}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `PREFLIGHT-ALL: PASS ${hash} (${name}, ${secs} s)`;

@@ -4925,3 +4925,19 @@ Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
 - App: Today = day view (top line = what needs him; 7 days; lanes from studio.json `lanes`: Web, Web trial (+repost), Tech, Turns Out, Storytelling; Instagram and Shorts cells; placeholders with Add it for missing accounts, studio.json `youtube`). Review sheet: video, cover, post text, Approve with time (plan time suggested, time left), Not fit (keep/move day, optional note). Lab no longer shows reel cards.
 - The studio's hidden look: captions.json `looked: { ok, line, by }` (the coordinator or the reel's thread); without it a finished reel shows "Studio check" and never asks him. A rework thread sets `looked` again after its new upload. `status: "finishing"` on a hidden reel shows "Being finished" on its day.
 - Tests: scripts/qa/review-test.mjs (in npm run check), studio-app-test.mjs (day view, review; --mac for desktop shots), studio-live-probe.mjs reads the day view and /api/review.
+## 23 Dec 2026 ~20:30 IST · Manhole disarmed: client approval becomes the release (thread "Set up automatic posting")
+Client 20:27 IST: he reviews every reel, approves it and sets its post time in the app; the studio only uploads. Manhole removed from armed; uploader to be changed to post only client-approved reels at his time.
+## 23 Dec 2026 ~21:30 IST · claude/strip-taste-gates · LEAN MODE: taste stops blocking new reels (client "checklist is not an intelligence")
+- scripts/lean.mjs (+ oqa_waivers.py twin, lean-test.mjs): reels posting from Thu 24 Dec block only on broken/wrong output. That is Output QA FLICKER, LOUD, SOUND, ENDING, PACE, STRAY, SYNC, NUMBERS, LICENCE, EDGES; draft N14 + SCRIPT; preflight TEXT-CLEAR/SIZE, RENDER-SIZE, EDGE-STACK, PREVIEW; review items 3, 4, 6, 7, 8, 10, 11, 17.
+- Report-only now: bar, client, card and story gates, the critic finish line, PREMIUM scores, UI CLEAN, SCRIPT CLEAR, HERO IDLE/ACTS, N5/N7, the kit pieces, colour repeat, tech rotation and style record.
+- Auto-post for reels from 24 Dec needs `WATCHED: OK (<who>, <date>): ...` instead of BAR/LEARNING PASS (either old line still counts). Web never posts itself. Nothing posts twice. Hold works.
+- design/BRIEF.md is the one builder page. 61 rule/study docs moved to design/archive/ (moved, not deleted). The CLAUDE.md reel section is rewritten.
+- Revert: LEAN_FROM '9999-12-31' in scripts/lean.mjs + oqa_waivers.py, or revert this PR.
+## 23 Dec 2026 ~20:40 IST · claude/lean-pace-blocks · PACE blocks again in lean mode
+- The coordinator asked for this: a voice line that is too fast to follow is a fault a viewer notices, and frames can't show it. PACE is now in BROKEN_OQA (scripts/lean.mjs + oqa_waivers.py, lean-test). SCRIPT CLEAR (word choice) stays report-only.
+## 23 Dec 2026 ~21:00 IST · claude/approval-poster · the studio uploads only what he approved, at his time
+- Client 20:27 IST: he approves every reel in the app and sets its time; the studio uploads. The armed list and the review-line gate are retired.
+- Worker autoPostPlan now reads his approvals (autoApprovals -> the app's approval store); ig-publish.mjs AUTO=1 re-reads /api/review/<reel> after sign-in.
+- Every channel has a studio switch in design/auto-post.json (web + Tech off, Turns Out on). Late approval posts as soon as possible, up to 24 h.
+- The "any post in the last 90 min" stop is replaced by a match on the words below the first line (web main + trial can share a time).
+- Tests: scripts/qa/auto-post-test.mjs rewritten. Runbook design/auto-post.md rewritten.

@@ -24,7 +24,7 @@ only a new topic file: `python3 techreel/starter.py <slug> [--long]` lays out th
 | `scenes/story.py` | the story look (the default from 14 Nov 2026): shots, colour moods, camera moves, low captions, the STORY / LENGTH preflight |
 | `starter.py` | the storytelling starter: writes a topic skeleton with the beats in order (`--long` for 40-45 s) |
 
-## The story look (14 Nov 2026; topic `"look": "story"`, scenes/story.py; design/rules-tech.md S1-S8): the default for every tech reel
+## The story look (14 Nov 2026; topic `"look": "story"`, scenes/story.py; design/archive/rules-tech.md S1-S8): the default for every tech reel
 Rebuilt from the owner's reference kit (design/kits/motion_kit.zip + motion_content_prompt.md; techniques taken, no code copied: the kit is an
 HTML/canvas pipeline, this stays the Python engine so every gate keeps working). Sample: topics/refresh-120.json (stills only, hidden).
 - **Beats**: every line has `"beat"`: `payoff` (line 1: the striking answer image in frame 0, 7 words or fewer, said over it), `question`
@@ -64,7 +64,7 @@ HTML/canvas pipeline, this stays the Python engine so every gate keeps working).
 - A scene starts 0.35 s before its line, so its content arrives during the glide with its label (no label-only frame).
 - `--stills` prints SAFE ZONE, OVERLAP and the four FLOW lines (Mandatory Gate items 3-4 and 14-17); wifi-address: continuity 100%.
 
-## The settings format (11 Nov 2026, design/rules-tech.md; experiment E17)
+## The settings format (11 Nov 2026, design/archive/rules-tech.md; experiment E17)
 "3 settings to change today": the hook names the number and the benefit, with `"hook_toggles": ["A", "B", "C"]` (three switches drawn off at
 frame 0, flipping on at 0.45 / 0.75 / 1.05 s, each with a mid snap) in place of IN 20 SECONDS; `"header"` replaces the TOPIC · EXPLAINED line;
 three scenes of kind `phone` and a closing `checklist` (label "SAVE THIS · ..."). Start a new one by copying `topics/stop-tracking.json`.
@@ -73,7 +73,7 @@ switch flips) or "choice" (a tick moves from row `from` to row `pick`), `pick`, 
 (the result pill flips red to green), `paths` [["iPhone", "..."], ["Android", "..."]] (each path checked on the platform's own page).
 The phone is our own drawing (no platform's UI, icons or fonts); platform names appear only as text.
 
-## Real media (14 Nov 2026; design/rules-tech.md R0): the default for every tech reel
+## Real media (14 Nov 2026; design/archive/rules-tech.md R0): the default for every tech reel
 The topic's `"media"` list is fetched by the **Media** workflow (scripts/media/fetch.py: Wikimedia Commons, Openverse cc0/pdm/by, NASA, Library of
 Congress; PD / CC0 / CC BY only; `"cut": true` makes a cut-out PNG with rembg, GrabCut as the fallback), kept in R2 under
 media/showreel-tech-<slug>/ and pulled to techreel/media/<slug>/ by the Tech reel workflow before the render (scripts/media/pull.sh). Copy the
@@ -82,7 +82,7 @@ run's MEDIA_JSON line back into the topic. scenes/photo.py draws them through th
 `metro`, `flight`) and verdict panels (`"photo"`) use them when the files are there. For local stills, unzip the media-<name> artifact into
 techreel/media/<slug>/.
 
-## The idea look (13 Nov 2026, superseded 14 Nov by the story look; topic `"look": "idea"`, scenes/idea.py; design/rules-tech.md G9-G13)
+## The idea look (13 Nov 2026, superseded 14 Nov by the story look; topic `"look": "idea"`, scenes/idea.py; design/archive/rules-tech.md G9-G13)
 Owner, 13 Nov: "Let's build it with new animation." The idea at full-frame scale, one subject per scene, a crisp camera (`Cam`: zoom about a
 focus point + drift; text scales with it), declared zoom-throughs between worlds. Copy topics/ip68.json to start one, and
 keep its `"qa": {"sync": [...]}` up to date: every word the voice says that names a card, verdict or label on screen (Output QA SYNC fails
@@ -108,7 +108,7 @@ when one is not readable on screen within 1 s of being said; without the list it
   opp_cue, cancel_cue), `ride` (cabins in perspective the camera pans through: rides [{kind bus|metro|plane, text, cue}]; declare
   `"qa": {"edges_ok"}` for its full-bleed walls), `drain` (glass batteries draining against a clock with no digits: rows, max, clock_cue).
 
-## The gadget look (13 Nov 2026, superseded the same day by the idea look; topic `"look": "gadget"`, scenes/gadget.py; design/rules-tech.md G1-G8)
+## The gadget look (13 Nov 2026, superseded the same day by the idea look; topic `"look": "gadget"`, scenes/gadget.py; design/archive/rules-tech.md G1-G8)
 The default for every tech reel from 13 Nov (the gadget channel; owner: "a similar grade as web", "more organised, with flow on the screen").
 One fixed layout: the header row (`"format"` pill in gold + `"header"` title + a progress bar), the drawn product centred in the stage
 (y 384-1326; the world is masked to that band, so a zoom never reaches the header or captions, and the camera keeps the whole product in it),
@@ -121,7 +121,7 @@ at the scene's start, light up on their `cue`): `title` {text, sub?, gold?}, `sp
 `ring` {value, unit, label, count_cue}, `drain` {label, icon?, drain_cue, to}, `note` {text, gold?, size?}; any widget takes `h`.
 Icons: drop, dust, swim, shower, steam, cup, seal, timer, depth. Copy topics/ip68.json to start one.
 
-## The phone walkthrough look (12 Nov 2026; topic `"look": "phone"`, scenes/phonecam.py; design/rules-tech.md L1-L6)
+## The phone walkthrough look (12 Nov 2026; topic `"look": "phone"`, scenes/phonecam.py; design/archive/rules-tech.md L1-L6)
 The default for every tech reel from 12 Nov (owner: "Tech reel doesn't feel like a change at all"). One big drawn phone on the dark palette (rules-tech.md L7, owner 12 Nov: no colour per
 setting, one gold accent); `hook_page` {title, sub, rows [{text, from, to}]} flips the risky values to the safe ones by 1.1 s under the hook title; scene kind `tap` with params
 `name` (the counter label), `steps` [{page, tap, cue?, action?: "choice" | "switch"}] (a page: {title, back?, sub?, icons?, rows [{text, value?,

@@ -11,11 +11,11 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 ## Do, in order
 1. **LOOK** (ground rule 2), judged at phone size (360 px wide) beside the Scout's reference: the ground with its own colour (never flat grey),
    one lead colour, one support colour, a clear dark-to-light range, one light direction with one key glow, the materials, and the hero
-   designed as a premium object. Start from `PK.preset(channel, look)` (design/premium-kit.md section 6). Sheet: review/<ch>/<name>.look.jpg.
-2. **Direction card** (design/direction.md): 9 lines + Lab line 10 + every ledger row of the channel + the **Kit block** (12 Dec): start from the look-kit pieces (`PL`: card, ground, type scale, word captions, arrival ring, travel, idle, into-next) and pick at least ONE ShotCraft recipe (`SC.deal`, `rowEmbed`, `downgrade`) that fits the story, with its time, or `none: <reason>`. Look at review/kit/lookdemo-v3-*.png and review/kit/shotcraft/*.png first. Plan per beat on the
+   designed as a premium object. Start from `PK.preset(channel, look)` (design/archive/premium-kit.md section 6). Sheet: review/<ch>/<name>.look.jpg.
+2. **Direction card** (design/archive/direction.md): 9 lines + Lab line 10 + every ledger row of the channel + the **Kit block** (12 Dec): start from the look-kit pieces (`PL`: card, ground, type scale, word captions, arrival ring, travel, idle, into-next) and pick at least ONE ShotCraft recipe (`SC.deal`, `rowEmbed`, `downgrade`) that fits the story, with its time, or `none: <reason>`. Look at review/kit/lookdemo-v3-*.png and review/kit/shotcraft/*.png first. Plan per beat on the
    Scriptwriter's timing table.
-2b. **Beats (13 Dec 2026)**: add `Kit PB:` to the card: the story beats as deal / become / travel / into / hold with time and word (design/gold.md "Beat planner"). Plan how each moment turns into the next before the look: a form change at least once per 9 s, things arrive rather than wait on screen, every travel lands with a reward. A style frame is one moment; the client judges the moves between moments.
-2c. **World (13 Dec 2026, client)**: design the world the story lives in, not one object on a ground: name its pieces (things of the topic), density and the quiet bands on the card's `Kit PB:` line, and show them on the style frame at three depths. The hero comes forward from the world for its job and settles back (design/gold.md "Living world").
+2b. **Beats (13 Dec 2026)**: add `Kit PB:` to the card: the story beats as deal / become / travel / into / hold with time and word (design/archive/gold.md "Beat planner"). Plan how each moment turns into the next before the look: a form change at least once per 9 s, things arrive rather than wait on screen, every travel lands with a reward. A style frame is one moment; the client judges the moves between moments.
+2c. **World (13 Dec 2026, client)**: design the world the story lives in, not one object on a ground: name its pieces (things of the topic), density and the quiet bands on the card's `Kit PB:` line, and show them on the style frame at three depths. The hero comes forward from the world for its job and settles back (design/archive/gold.md "Living world").
 3. **Style frame**: one poster frame at 1080x1920 (usually the payoff) in its final look; review/<ch>/<name>.style.png. Aim for 8/10 in round 1.
 4. **Locked list**: copy every approved point into the review file's LOCKED section; re-check all of them and write "LOCKED: n of n hold".
 
@@ -60,7 +60,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 Pick ONE style pack per layer (transitions, sound, light, captions, look) and take it completely; never mix parts of two packs. Copy the pack's targets for each layer (design/packs/<id>.md: the numbers, MEASURED or INFERRED) into the card's matching lines, write `Pack: <id>` (or per layer, or `none: <reason>`) on the card, and name the pack's kit presets in the Kit block. The style-neutral story layer (hook, one idea per line, payoff, callback) is yours above the pack: the pack decides how each beat is shown, never what it is. A pack target the scene cannot meet is written on the card as a reason, never dropped silently.
 
 ## Cast and style on the card (13 Dec 2026)
-Write `Kit cast:` (design/direction.md): the rotation style and, per hold of 1.2 s+, the acts that keep 2-3 relevant objects alive (story-named only), plus which labels sit in chips or on code lines. Plan the combination so it differs from the channel's last reel (which acts, which objects, which order).
+Write `Kit cast:` (design/archive/direction.md): the rotation style and, per hold of 1.2 s+, the acts that keep 2-3 relevant objects alive (story-named only), plus which labels sit in chips or on code lines. Plan the combination so it differs from the channel's last reel (which acts, which objects, which order).
 
 ## Self-check (all must be yes before the Motion designer starts)
 - [ ] Palette in hex with lead, support (second accent) and alert; warm key and cool fill named.
@@ -70,7 +70,7 @@ Write `Kit cast:` (design/direction.md): the rotation style and, per hold of 1.2
 - [ ] Kit block filled (`Kit PL:` pieces with where, `Kit SC:` one recipe with its time, or `none: <reason>`).
 - [ ] Card complete: 9 lines + Lab 10 + ledger rows, every line with a number; no "default", "steady", "simple".
 - [ ] Style frame scored 8/10+ (STYLE FRAME: APPROVED); window.PK_PROBLEMS empty on it.
-- [ ] HARMONY passes without a waiver (design/colour-system.md: palette in the config as qa.palette; stills: `python3 scripts/qa/harmony.py <channel> still.png`). No planned look needs a waiver (GRADE, LOOK, HUE). If one would, change the look now, not later.
+- [ ] HARMONY passes without a waiver (design/archive/colour-system.md: palette in the config as qa.palette; stills: `python3 scripts/qa/harmony.py <channel> still.png`). No planned look needs a waiver (GRADE, LOOK, HUE). If one would, change the look now, not later.
 - [ ] LOCKED: n of n hold.
 
 ## Faults booked to this stage
