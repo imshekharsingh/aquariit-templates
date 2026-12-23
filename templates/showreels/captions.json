@@ -7663,9 +7663,9 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nPay if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nPay or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Pay or Skip Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: pay if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7708,7 +7708,6 @@
    "payoff": "fact"
   },
   "series": {
-   "name": "Pay or skip",
    "n": 1
   }
  },
@@ -7969,7 +7968,7 @@
   "channel": "web",
   "postOn": "2026-12-26",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
@@ -8018,5 +8017,59 @@
   "aiLabel": false,
   "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
   "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
+ },
+ "showreel-sheet-02-text": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
+  "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
+ },
+ "showreel-95-spinwobble": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
+  "aiLabel": false,
+  "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your",
+    "spinner wobble?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#svg",
+   "#webdev",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "loading spinner wobbles",
+   "svg rotate wrong center",
+   "transform-box fill-box",
+   "transform-origin svg",
+   "css spinner animation",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a checkout card whose loading spinner arc swings off its ring until transform-box: fill-box",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
