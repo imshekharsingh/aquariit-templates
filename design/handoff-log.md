@@ -5089,3 +5089,5 @@ Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the lo
 c3-why-manhole goes back to "Being reworked" until the render with Inter is stored and compared (font included). 98-photoflash: coordinator verdict OK on run 51391701784, recorded after its final caption (PR 4776).
 ## 24 Dec 2026 ~00:35 IST · claude/story-instagram · One Last Thing's Instagram account connected (uploads still off)
 - Account and slot maps know @onelastthing.stories (slot 4): token check, posted watch, nightly numbers, posting state. ig-publish now refuses a key that opens another channel's account.
+## 24 Dec 2026 ~00:50 IST · claude/token-from-secret · a new Instagram key in the GitHub secret is stored for the app at once
+- Web, Tech and Turns Out keys were all invalidated between 23:07 IST and 00:32 IST (password change or Meta security reset); the client was asked for three new ones. ig-collect now stores a working secret when the stored key is rejected or missing, only if it opens that slot's own account.
