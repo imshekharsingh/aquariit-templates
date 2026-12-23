@@ -39,12 +39,14 @@
     "match": "turns ?out|itturns",
     "channels": {
       "web": {
-        "on": false,
-        "why": "web main + web trials share this Shorts channel; Prashant is creating it (23 Dec). On after the connect and the test upload."
+        "on": true,
+        "playlist": "webin20sec",
+        "why": "connected 23 Dec 23:42 IST (web main + web trials share this one)."
       },
       "tech": {
-        "on": false,
-        "why": "Prashant is creating it (23 Dec); Tech is on hold."
+        "on": true,
+        "playlist": "techin20sec",
+        "why": "connected 23 Dec 23:42 IST."
       },
       "c3": {
         "on": true,
