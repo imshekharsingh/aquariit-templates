@@ -7,8 +7,8 @@ IDEA: a shop list re-sorts and every row jumps to its new place in one frame, so
 CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' pattern (design/nov-look.md); 23 Dec 12:02 IST "until December 25th, don't ask me any questions on cost. Go ahead with it."
 - Scene: scripts/explainer/97-listsort.html (own scene; choreography learnt from 95-spinwobble.html), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: OLD / NEW at .45 scale (rows ~6 px at phone size, BAR round 1); red/amber link ticks outside the rows (read as stray marks); a thin amber frame + slight squeeze for "wrap the sort" (HERO ACTS 72 %: the object stood still 4.5 s under the fix line); replaced by the OLD / NEW split with name lines.
-STEP: BAR round 1 (craft thread, 23 Dec ~12:42 IST): 4 fixes applied (whole question at frame 0 at a third strength, OLD / NEW at full row size with thick lines, rows heading down fade under rows heading up, link ticks removed, Tables pill comes in as 5 rows leaves); back for BAR round 2.
-NEXT: draft-local, bar review, cloud Draft, finish render, unhide for Tue 29 20:00 IST.
+STEP: DONE 23 Dec: BAR HOLDS + CRITIC READY (round 2), cloud Draft 51274605140 PASS, finish render 51276627592 PASS, unhidden for Tue 29 20:00 IST.
+NEXT: posted-check after Tue 29 20:00 IST (bash scripts/posted-check.sh), then resolve the thread.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the jump
@@ -45,7 +45,7 @@ SCRIPT: Why does your list teleport when you sort? / You tap Price, and every ro
 10. Facts: PASS: MDN view-transition-name, MDN browser-compat-data (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-97-listsort, channel web, postOn 2026-12-29 20:00, hidden true until the finish render; series Nº 87
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51276627592 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.8 dBTP, N14 PASS +4 ms; R2 v/showreel-97-listsort.mp4, v/ver/showreel-97-listsort-v1.mp4 (the workflow opened no issue this run)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the list sorts, splits or slides on every line
 16. Continuity: PASS: AUTO FLOW: continuity 62% (median step 0.6, 0 declared transitions); one card from 0 to the end
