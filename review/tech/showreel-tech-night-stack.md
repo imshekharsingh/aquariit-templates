@@ -13,8 +13,9 @@ DO NOT SAY: "we tested"; that iPhone takes 15 photos; that cheap phones match a 
 SCOUT: DONE 23 Dec
 
 ## CLIENT
-CURRENT DRAFT: #0 (scene built, local frames only)
-CLIENT NOTES: 0 of 0 hold (draft #0) (no client notes under the posting plan)
+CURRENT DRAFT: #1 (local draft 12 + label fix, LOCAL DRAFT: PASS 2638099f; reviewed by the Rethink the Tech channel thread)
+OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; series review by the Rethink the Tech channel thread, LEARNING PASS 19:25 IST; posts Fri 25 Dec 20:00 IST per coordinator)
+CLIENT NOTES: 0 of 0 hold (draft #1) (no client notes under the posting plan); the "scratchy" sound note is answered: bed soft:true, pad only, no hats
 
 ## LOCKED
 - house look tech-graphite-cobalt; our own drawn phone and street (no logos, no copied UI).
@@ -49,23 +50,27 @@ References used (design/references.md): RS-49-1
 16. Continuity: PASS: AUTO FLOW: continuity 79% (median step 1.1)
 17. Strobes: PASS: AUTO FLOW: strobes 0
 
+LEARNING PASS: YES (reviewer: Rethink the Tech channel thread, not the builder; 23 Dec 2026 19:25 IST; retellable, sourced, one-stamp verdict, second-half hero action added)
+Tests: question opener + late reveal
+
 PREMIUM: animation 7/10 (t 18.5 s the 15 shots stack into the screen and the grain melts away), cleanliness 7/10 (t 0.0 s one phone on a dark street under one question), premium 7/10 (t 29 s the phone with the SKIP stamp and the Pixel 10a chip)
 
-LOCAL DRAFT: PASS 88af005e voice 4456f69fa33b (showreel-tech-night-stack; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T13:44Z, 930 s)
-UI CLEAN: PASS (showreel-tech-night-stack; 2026-12-23T13:33Z)
-SCRIPT CLEAR: PASS (showreel-tech-night-stack; 2026-12-23T13:33Z)
-HERO IDLE: PASS (showreel-tech-night-stack; 2026-12-23T13:36Z)
-HERO ACTS: PASS (showreel-tech-night-stack; 2026-12-23T13:37Z)
+LOCAL DRAFT: PASS 2638099f voice 4456f69fa33b (showreel-tech-night-stack; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T14:02Z, 779 s)
+UI CLEAN: PASS (showreel-tech-night-stack; 2026-12-23T13:53Z)
+SCRIPT CLEAR: PASS (showreel-tech-night-stack; 2026-12-23T13:53Z)
+HERO IDLE: PASS (showreel-tech-night-stack; 2026-12-23T13:55Z)
+HERO ACTS: PASS (showreel-tech-night-stack; 2026-12-23T13:56Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 100 px at 1080 wide, 1.8x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 156 px at 1080 wide, 2.5x the median word (55 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 3.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.15
-- LAB ticks: 0.21 high-band ticks a second against 2.26 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.21 high-band ticks a second against 2.23 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -11.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.9 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 42 %))
-- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 2638099f (showreel-tech-night-stack, 242 s)
