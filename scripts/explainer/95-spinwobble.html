@@ -48,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
-#cap{left:36px;right:60px;top:706px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 #send{left:36px;top:792px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
 </style>
@@ -75,7 +75,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="bar" class="a"><i></i></div>
   <div id="ico" class="a">
     <svg viewBox="0 0 40 40"><g id="ic0"><circle cx="20" cy="20" r="9" fill="none" stroke="#ffb547" stroke-width="4"/><g stroke="#ffb547" stroke-width="5" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></g></svg>
-    <svg viewBox="0 0 40 40"><g id="ic1" fill="#ffb547"><circle cx="20" cy="20" r="4"/><path d="M20 16c-2-6-1-12 4-13s6 6-4 13zM24 20c6-2 12-1 13 4s-6 6-13-4zM20 24c2 6 1 12-4 13s-6-6 4-13zM16 20c-6 2-12 1-13-4s6-6 13 4z"/></g></svg>
+    <svg viewBox="0 0 40 40"><g id="ic1" fill="#ffb547"><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(0 20 20)"/><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(120 20 20)"/><ellipse cx="22" cy="10" rx="5.5" ry="8.5" transform="rotate(240 20 20)"/><circle cx="20" cy="20" r="4.5" fill="#1c1a1f" stroke="#ffb547" stroke-width="2.5"/></g></svg>
     <svg viewBox="0 0 40 40"><g id="ic2"><circle cx="20" cy="20" r="15" fill="none" stroke="#2e2b33" stroke-width="5"/><path d="M20 5a15 15 0 0 1 15 15" fill="none" stroke="#ffb547" stroke-width="5" stroke-linecap="round"/></g></svg>
   </div>
  </div>
@@ -93,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why does your loading spinner wobble? It should spin in place. Instead, the arc swings around, like a loose wheel. The browser turns it around the whole drawing, not the arc's own middle. Here's the fix: transform box, fill box. Now it turns on its own centre, and spins clean. Works on spinners, gears and fan icons.";
+  var TEXT = "Why does your loading spinner wobble? It should spin in place, but the arc swings around like a loose wheel. The browser turns it around the whole drawing, not the arc's own middle. Here's the fix: transform box, fill box. Now it spins clean, on its own centre. Works on spinners, gears and fan icons.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 6;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -116,7 +116,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the fixed spinner turns in place under the send line']];
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
-      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+      if (cur.length > 6) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
         if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
       else PH.push(cur);
       cur = []; } });
@@ -149,13 +149,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // a small knock on each swing while it is loose (the card feels the wheel), none once fixed
     var loose = 1 - P(t, A.fill - .1, A.fill + .3), knock = (t > A.swings && t < A.fix - .3) ? Math.sin(t * W * Math.PI / 180) * 1.6 * loose : 0;
     show($('scr'), 1, (1 - rise) * 340 + drift + knock, mix(.62, 1, rise));
+    var done = P(t, A.works - .2, A.works + .2);
+    document.querySelector('#scr .hd i').style.background = t < A.fixed ? 'var(--red)' : 'var(--acc)';
     // lean-ins on the spinner (the card stays put, its inside moves): the swing, the two middles, the box landing on the arc, the clean spin
     var zk = 0, zs = 1;
-    [[A.swings - .25, A.browser - .35, 1.42], [A.middle - .2, A.fix - .45, 1.6], [A.fill - .2, A.now - .2, 1.5], [A.clean - .1, A.works - .35, 1.3]].forEach(function(z){
+    [[A.swings - .25, A.browser - .35, 1.42], [A.middle - .2, A.fix - .45, 1.6], [A.fill - .2, A.now - .2, 1.5], [A.clean - .1, A.works - 1.1, 1.3]].forEach(function(z){
       var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; } });
-    var zsc = mix(1, zs, zk);
-    [$('t1'), $('t2'), $('bar'), $('ico'), document.querySelector('#scr .hd')].forEach(function(e){ e.style.opacity = (1 - zk).toFixed(2); e.style.visibility = zk > .3 ? 'hidden' : 'visible'; });   // the words step out while the camera leans in
-    $('zm').style.transform = 'translate(' + (114 * zk).toFixed(1) + 'px,' + (-19 * zk).toFixed(1) + 'px) scale(' + zsc.toFixed(3) + ')';
+    var zsc = mix(1, zs, zk), ks = 1 + .1 * io(P(t, A.fan + .4, DUR));   // keep frame: a slow push on the placed order, about the card's middle
+    [$('t1'), $('t2'), $('bar'), $('ico'), document.querySelector('#scr .hd')].forEach(function(e){ e.style.opacity = ((1 - zk) * (e.id === 't1' || e.id === 't2' ? Math.min(1, Math.abs(done - .5) * 2.2) : 1)).toFixed(2); e.style.visibility = zk > .12 ? 'hidden' : 'visible'; });   // the words step out while the camera leans in
+    $('zm').style.transform = ks > 1.001 ? 'translate(' + (114 * (1 - ks)).toFixed(1) + 'px,' + (-19 * (1 - ks)).toFixed(1) + 'px) scale(' + ks.toFixed(3) + ')'
+      : 'translate(' + (114 * zk).toFixed(1) + 'px,' + (-19 * zk).toFixed(1) + 'px) scale(' + zsc.toFixed(3) + ')';
     // the pivot and the arc
     var fk = io(P(t, A.fill - .05, A.fixed)), px = mix(C[0], AC[0], fk), py = mix(C[1], AC[1], fk);
     var th = t * W, rad = th * Math.PI / 180, dx = AC[0] - px, dy = AC[1] - py;
@@ -183,7 +186,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     fb.setAttribute('x', bx.toFixed(1)); fb.setAttribute('y', by.toFixed(1)); fb.setAttribute('width', bw.toFixed(1)); fb.setAttribute('height', bw.toFixed(1));
     fb.setAttribute('opacity', (P(t, A.fill - .12, A.fill) * (1 - P(t, A.now + .6, A.now + 1))).toFixed(2));
     // the words and the progress: stuck while it wobbles, finishing once it spins clean
-    var done = P(t, A.works - .2, A.works + .2);
     $('t1').textContent = done > .5 ? 'Order placed' : 'Placing your order';
     $('t1').style.color = done > .5 ? 'var(--acc)' : 'var(--paper)';
     $('t2').textContent = done > .5 ? 'Receipt on its way' : t < A.fixed ? "Don't close this page" : 'Almost done';
@@ -195,10 +197,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       s.style.opacity = k; s.style.transform = 'translateY(' + ((1 - k) * 10).toFixed(1) + 'px)';
       g.setAttribute('transform', 'rotate(' + ((t - a) * (i === 1 ? 420 : 300) % 360).toFixed(1) + ' 20 20)'); });
     // ---- the deck: how far off → the rule → 0 px → uses ----
-    var dIn = out(P(t, A.leave + .3, A.leave + .7)), m4 = io(P(t, A.works - .35, A.works - .05));
-    var dTop = 510, dH = 132 + 22 * codeK - 40 * m4, dk = $('deck');
+    var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 510, dH = 132 + 16 * codeK - 40 * m4, dk = $('deck');
     dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
-    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
     var kept = t >= A.now - .1, bg = $('big'), brk = $('br'), bwd = $('bw');
     var off = kept ? 0 : 25;
     bg.textContent = off + ' px'; bg.style.color = kept ? 'var(--acc)' : off ? 'var(--red)' : 'var(--paper)';

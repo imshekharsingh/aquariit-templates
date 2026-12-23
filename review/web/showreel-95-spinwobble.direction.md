@@ -17,3 +17,4 @@ Kit PL: none (scene captions, the winners' own); Kit SC: none: one card; Kit PB:
 Kit cast: style the winners' scale moves; holds: the box landing, the keep frame; text fit: every line fits 412 css
 Ref patterns: design/nov-look.md (Nº 09 numbers, Nº 04 stagger, Nº 08 overscroll); design-study 20 Dec keep frame; 21 Dec name who to send it to
 Pack: none: report-only
+STILLS CHECK: APPROVED (builder, 23 Dec): stills 0.4-24.8 s opened at 540x960 on the real voice: question over the swinging arc, red orbit lean-in, the drawing box and both middles, code typing, the box landing on the arc, amber clean spin, order placed with icons, pills + send line
