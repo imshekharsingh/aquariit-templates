@@ -8071,5 +8071,51 @@
    "source": "plan",
    "wordsPerS": 2.4
   }
+ },
+ "showreel-96-ticker": {
+  "channel": "web",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
+  "aiLabel": false,
+  "about": "A news ticker on a phone slides one copy of its text, runs out, and snaps back to the start on every loop. Fix: the text twice in the track, slide it -50 % (MDN translate: a percentage is of the element's own box). Web TRIAL for Fri 25 Dec 20:00 IST, experiment 9 (the November look, design/nov-look.md).",
+  "concept": "November look (web-nov-classic), ~22 s: 'Why does your ticker jump on every loop?' over a small news card whose ticker is already running out and snapping back; the card rises; the bar goes empty (red), snaps (red flash, ghost), the deck reads '1 copy · then it runs out'; 'Here's the fix:' types @keyframes tick { to { translate: -50%; } } under '/* the text, written twice */'; the second copy joins (amber), its seam passes with no snap; 'Works on tickers, logo rows and marquees.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your ticker",
+    "jump on every loop?"
+   ],
+   "t": 2.7
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "ticker jumps on loop",
+   "marquee css",
+   "infinite scroll text",
+   "seamless loop animation",
+   "translate -50%",
+   "css keyframes",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
