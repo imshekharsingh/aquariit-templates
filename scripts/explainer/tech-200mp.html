@@ -3666,7 +3666,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // ---- the street, our own drawing: night (lamp, lit windows, wall) and day (a café front with an awning, a bike, a sign) ----
   function street(c, W, H, day){ var s = W / 400, g = c.createLinearGradient(0, 0, 0, H);
     if (day) { g.addColorStop(0, '#eef2ff'); g.addColorStop(.45, '#c8d7ff'); g.addColorStop(1, '#c8d7ff'); }
-    else { g.addColorStop(0, '#24306a'); g.addColorStop(.35, '#162250'); g.addColorStop(.6, '#0a0f22'); g.addColorStop(1, '#08090a'); }
+    else { g.addColorStop(0, '#34449a'); g.addColorStop(.35, '#1c2a62'); g.addColorStop(.6, '#0a0f22'); g.addColorStop(1, '#08090a'); }
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     // two buildings and the café between them
     c.fillStyle = day ? '#6d7078' : '#1b1e26'; c.fillRect(0, 90 * s, 120 * s, 250 * s); c.fillRect(290 * s, 60 * s, 110 * s, 280 * s);
@@ -3678,7 +3678,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c.fillStyle = day ? '#efece2' : 'rgba(239,236,226,.85)'; c.font = '700 ' + (24 * s) + 'px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CAFÉ', 205 * s, 179 * s);
     for (i = 0; i < 6; i++) { c.fillStyle = i % 2 ? (day ? '#efece2' : '#24262b') : (day ? '#2b55ff' : '#1838d6'); c.beginPath(); c.moveTo((126 + i * 26.3) * s, 206 * s); c.lineTo((126 + (i + 1) * 26.3) * s, 206 * s);
       c.lineTo((122 + (i + 1) * 27.3) * s, 236 * s); c.lineTo((122 + i * 27.3) * s, 236 * s); c.fill(); }
-    c.fillStyle = day ? '#3a3c42' : 'rgba(239,236,226,.55)'; c.fillRect(150 * s, 250 * s, 110 * s, 70 * s);   // the café window (warm at night)
+    c.fillStyle = day ? '#3a3c42' : 'rgba(239,236,226,.92)'; c.fillRect(150 * s, 250 * s, 110 * s, 70 * s);   // the café window (warm at night)
     c.fillStyle = day ? '#24262b' : '#08090a'; c.fillRect(228 * s, 262 * s, 22 * s, 78 * s);                    // the door
     // pavement and road
     c.fillStyle = day ? '#9a9ca3' : '#1f2024'; c.fillRect(0, 340 * s, W, 14 * s); c.fillStyle = day ? '#3a3c42' : '#0e0f13'; c.fillRect(0, 354 * s, W, H - 354 * s);
@@ -3687,8 +3687,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c.strokeStyle = day ? '#16171a' : 'rgba(200,215,255,.55)'; c.lineWidth = 4 * s; c.beginPath(); c.arc(70 * s, 318 * s, 20 * s, 0, 7); c.stroke(); c.beginPath(); c.arc(128 * s, 318 * s, 20 * s, 0, 7); c.stroke();
     c.beginPath(); c.moveTo(70 * s, 318 * s); c.lineTo(94 * s, 292 * s); c.lineTo(128 * s, 318 * s); c.moveTo(94 * s, 292 * s); c.lineTo(88 * s, 282 * s); c.moveTo(120 * s, 290 * s); c.lineTo(128 * s, 318 * s); c.stroke();
     // the lamp (night) or the sun's pale light (day)
-    if (!day) { c.fillStyle = '#2a2b30'; c.fillRect(300 * s, 180 * s, 6 * s, 160 * s); var hg = c.createRadialGradient(306 * s, 180 * s, 0, 306 * s, 180 * s, 150 * s);
-      hg.addColorStop(0, 'rgba(238,242,255,1)'); hg.addColorStop(.15, 'rgba(239,236,226,.55)'); hg.addColorStop(1, 'rgba(239,236,226,0)'); c.fillStyle = hg; c.fillRect(190 * s, 70 * s, 230 * s, 230 * s); }
+    if (!day) { c.fillStyle = '#2a2b30'; c.fillRect(300 * s, 180 * s, 6 * s, 160 * s); var hg = c.createRadialGradient(306 * s, 180 * s, 0, 306 * s, 180 * s, 190 * s);
+      hg.addColorStop(0, 'rgba(238,242,255,1)'); hg.addColorStop(.2, 'rgba(239,236,226,.7)'); hg.addColorStop(1, 'rgba(239,236,226,0)'); c.fillStyle = hg; c.fillRect(190 * s, 70 * s, 230 * s, 230 * s); }
   }
   var SRC = {}, SM = {}, CT = {};
   function small(key, src, n){ var k = key + n; if (SM[k]) return SM[k]; var cv = document.createElement('canvas'); cv.width = n; cv.height = n; var x = cv.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
@@ -3818,8 +3818,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var lean = sn(t, A.zoom2 - .1, A.zoom2 + .5), snapP = sn(t, A.photo - .05, A.photo + .4), sink = sn(t, A.dark - .1, A.dark + .6), gather = sn(t, A.sixteen - .1, A.sixteen + .5);
     var bump2 = 0; A.S.forEach(function(st){ bump2 += sn(t, st - .05, st + .4); });
     var br = t > A.buy + .5 ? .012 * Math.sin((t - A.buy) * 3) : 0;
-    var ax = -14 * tilt + 4 * jolt - 6 * lean, ay = - 8 * pulseDots + 6 * shrug + 10 * sink - 6 * snapP + 8 * dip - 10 * step - 12 * rise + 6 * nod,
-        ar = -4 * tilt + 3 * shrug - 3 * snapP + 2.5 * sink - 2 * gather - 2 * jolt + 2 * nod + 1.6 * bump2 + 1.2 * Math.sin(t * .9) * born, asc = (.55 + .45 * born) * (1 + .05 * pulseDots + .06 * joinPop + .06 * step - .06 * dim - .04 * sink + .04 * gather + .04 * snapP + .03 * jolt + .03 * rise + br);
+    var ax = -14 * tilt + 4 * jolt - 6 * lean, ay = - 6 * tilt - 8 * pulseDots + 6 * shrug + 10 * sink - 6 * snapP + 8 * dip - 10 * step - 12 * rise + 6 * nod,
+        ar = -1.5 * tilt + 3 * shrug - 3 * snapP + 2.5 * sink - 2 * gather - 2 * jolt + 2 * nod + 1.6 * bump2 + 1.2 * Math.sin(t * .9) * born, asc = (.55 + .45 * born) * (1 + .05 * pulseDots + .06 * joinPop + .06 * step - .06 * dim - .04 * sink + .04 * gather + .04 * snapP + .03 * jolt + .03 * rise + br);
     ay = Math.min(0, ay - 60 * (1 - born));
     $('t200w').style.transform = 'translate(' + ax.toFixed(2) + 'px,' + ay.toFixed(2) + 'px) rotate(' + ar.toFixed(3) + 'deg) scale(' + asc.toFixed(4) + ')'; vis($('t200w'), born);
     // the 48 MP tile: slides in from the left after the opening, answers on its line
@@ -3828,7 +3828,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     by = Math.min(0, by);
     $('t48w').style.transform = 'translate(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px) rotate(' + (2 * wake - 2 * sag + .8 * Math.sin(t * 1.1 + 1)).toFixed(3) + 'deg) scale(' + bsc2.toFixed(4) + ')'; vis($('t48w'), in48 * (1 - push));
     // ---- the sensors draw the street: tiny dots, grain in the dark, dots joining, the 4x crop in daylight ----
-    var gain = mix(1, .7, nightK) * (1 - .12 * dim), join = mix(1, 2.0, nightK), grainA = .17 * nightK * (1 + .35 * dim), seed = t * 3;
+    var gain = mix(1, .88, nightK) * (1 - .12 * dim), join = mix(1, 2.0, nightK), grainA = .17 * nightK * (1 + .35 * dim), seed = t * 3;
     var ro1 = P(t, A.night + .2, A.night + 1.6), ro2 = P(t, A.twelve + .4, A.small - .3), ro3 = P(t, A.S[4] - .1, A.sixteen - .15), roK = ro1 < 1 ? ro1 : ro2 < 1 ? ro2 : ro3, roOn = (ro1 > 0 && ro1 < 1) || (ro2 > 0 && ro2 < 1) || (ro3 > 0 && ro3 < 1);
     var cw = mix(1, .25, zoomK), crop = { x: (1 - cw) / 2 + .03 * zoomK, y: (1 - cw) / 2 + .02 * zoomK, w: cw };
     drawSensor(CT.a, 640, N200, J200, fuseA, { day: dayK, gain: gain, join: join }, grainA, crop, .6 * outA, seed, 'a');
