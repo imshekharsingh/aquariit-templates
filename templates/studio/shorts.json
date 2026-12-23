@@ -1,0 +1,23 @@
+{
+  "note": "YouTube Shorts words per reel (client 23 Dec 2026 20:36 IST: every reel from 23 Dec goes to Instagram AND its channel's Shorts channel; web main + web trials share one). Owner: thread \"Upload every reel to Shorts\". A reel without an entry gets words made from its Instagram caption by scripts/yt-publish.mjs (first line = title + #Shorts, \"Follow\" becomes \"Subscribe\", one-word comment ask kept). key = the app's review key (reel name, or trial:YYYY-MM-DD for a trial). ok = why this upload is released when it has no approval in the app (catch-ups he asked for by name); without ok, only his approval in the app releases it.",
+  "reels": {
+    "showreel-88-pinchzoom": {
+      "key": "showreel-88-pinchzoom",
+      "ok": "Prashant 23 Dec 20:36 IST: today's reels (posted on Instagram 23 Dec) also go to their Shorts channel",
+      "title": "Why you can't pinch-zoom some websites on your phone #Shorts",
+      "description": "Can't pinch-zoom a menu on your phone? The page's viewport tag tells your browser to block zooming.\n\nTwo settings do it: user-scalable=no and maximum-scale=1. Delete both and keep width=device-width. Now the pinch works, down to the prices.\n\nMDN warns that blocking zoom keeps people with low vision from reading the page.\n\nLet people pinch. Leave zoom alone.\n\nSend this to whoever built your restaurant's site. Seen this? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#html #webdev #accessibility #Shorts"
+    },
+    "showreel-92-textjump": {
+      "key": "trial:2026-12-23",
+      "ok": "Prashant 23 Dec 20:36 IST: today's reels, web trial included, also go to their Shorts channel",
+      "title": "Why text jumps while you read, and the one-line CSS fix #Shorts",
+      "description": "Text jumps while you're reading? A banner loads late above the article and shoves every line down.\n\nThe page didn't know how tall the banner would be, so it kept no space for it. When it arrives, everything under it moves and you lose your line.\n\nKeep the space before it loads:\n.banner { min-height: 80px; }\n\nThe box holds its height while it's empty, the banner drops into it, and your text stays put. Browsers measure this kind of jump as layout shift (CLS). Works on ads, embeds and promo bars.\n\nSource: MDN, min-height.\n\nSend this to whoever runs your blog. Has a page done this to you? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #uxdesign #Shorts"
+    },
+    "showreel-c3-why-plane-window": {
+      "key": "showreel-c3-why-plane-window",
+      "ok": "Prashant 23 Dec 20:36 IST: today's reels also go to their Shorts channel (check first: he was given the file for a hand upload at 20:25 IST)",
+      "title": "Why is there a tiny hole in a plane window? #Shorts",
+      "description": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose.\n\nThe window has three panes and the hole is in the middle one. Cabin air reaches the gap, so the outer pane carries the pressure and the middle pane stays ready as the spare. It also lets damp air out, so the window rarely fogs.\n\nSources: the director of technology at window maker GKN Aerospace (via Gizmodo) and KLM's blog.\n\nWhich everyday thing should we explain next? One word in the comments.\n\nSubscribe for a new everyday \"why\" each day.\n\n#turnsout #aviation #didyouknow #Shorts"
+    }
+  }
+}

@@ -59,7 +59,30 @@ const draw = c.lines.map((line, i) => {
 });
 const vf = [`scale=${W}:${H}`, `drawbox=x=0:y=${BAND.y}:w=${W}:h=${BAND.h}:color=${BAND.colour}:t=fill`, ...draw].join(',');
 const part = join(tmp, 'cover.jpg');
-const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(t), '-i', mp4, '-frames:v', '1', '-vf', vf, '-q:v', '2', part], { encoding: 'utf8' });
+// 23 Dec 2026: when the apt mirror is slow the render falls back to a static ffmpeg built WITHOUT drawtext ("Filter not found"), and every
+// designed cover silently became a plain frame. Then ffmpeg only grabs the scaled frame and Python (Pillow) draws the same band and lines.
+const hasDrawtext = !process.env.COVER_NO_DRAWTEXT && / drawtext /.test(spawnSync('ffmpeg', ['-hide_banner', '-filters'], { encoding: 'utf8' }).stdout || '');
+let r;
+if (hasDrawtext) r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(t), '-i', mp4, '-frames:v', '1', '-vf', vf, '-q:v', '2', part], { encoding: 'utf8' });
+else {
+  const frame = join(tmp, 'frame.png');
+  r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(t), '-i', mp4, '-frames:v', '1', '-vf', `scale=${W}:${H}`, frame], { encoding: 'utf8' });
+  if (r.status === 0) {
+    const pil = join(tmpdir(), 'cover-pillow'), penv = { ...process.env, PYTHONPATH: [pil, process.env.PYTHONPATH].filter(Boolean).join(':') };   // a target folder: Ubuntu 24.04 refuses pip --user
+    if (spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8', env: penv }).status !== 0) spawnSync('python3', ['-m', 'pip', 'install', '--quiet', '--target', pil, 'pillow'], { encoding: 'utf8' });
+    const hex = (h) => '#' + h.slice(2), spec = { frame, out: part, font: FONT, W, band: [BAND.y, BAND.h, hex(BAND.colour)],
+      lines: c.lines.map((l, i) => ({ text: l.trim(), size: Math.min(SIZE[i], Math.floor(MAXW / (0.6 * l.trim().length))), colour: hex(c.accent === i ? ACCENT : WHITE), y: two ? Y2[i] : Y1 })) };
+    r = spawnSync('python3', ['-c', `import json,sys
+from PIL import Image, ImageDraw, ImageFont
+s = json.loads(sys.argv[1]); im = Image.open(s['frame']).convert('RGB'); d = ImageDraw.Draw(im)
+y, h, col = s['band']; d.rectangle([0, y, s['W'], y + h], fill=col)
+for l in s['lines']:
+    d.text((s['W'] / 2, l['y']), l['text'], font=ImageFont.truetype(s['font'], l['size']), fill=l['colour'], anchor='ma')
+im.save(s['out'], quality=95)
+print('COVER: drawn with Pillow (this ffmpeg has no drawtext)')`, JSON.stringify(spec)], { encoding: 'utf8', env: penv });
+    if (r.stdout) process.stdout.write(r.stdout);
+  }
+}
 let size = 0; try { size = statSync(part).size; } catch {}
 if (r.status !== 0 || size < 10000) { console.error(`COVER: ffmpeg did not make the cover (${(r.stderr || r.error?.message || 'empty file').trim().split('\n').pop()}); is ${t} s inside the reel?`); rmSync(tmp, { recursive: true, force: true }); process.exit(1); }
 try { renameSync(part, out); } catch { writeFileSync(out, readFileSync(part)); }

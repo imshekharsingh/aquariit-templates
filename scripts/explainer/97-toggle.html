@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your toggle switch feel so cheap?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec Nº 97 (23 Dec 2026, web TRIAL for Sat 26 Dec 20:00 IST, experiment 6: result first, then rewind to the fault; November look,
+   design/nov-look.md): "Why does your switch feel cheap?" The fixed switch springs on first; the screen rewinds; then the broken one: the knob
+   teleports across with no travel. Fix: a short transition with a slight overshoot, transition: translate .3s linear(0, 1.15 60%, 1) (MDN
+   linear() easing). A knob-position graph under the switch draws each move: a step for the teleport, a curve with one overshoot for the fix.
+   Built from 96-ticker.html (numbers.html grammar); the rewind follows the K15 kit piece (scripts/kit/rewind.js) in-scene. Every frame is a pure
+   function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the screen: a settings card with one big switch and the knob's path */
+#scr{left:36px;top:206px;width:468px;height:298px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#scr .hd{position:absolute;left:28px;top:20px;font:600 18px/1 var(--u);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+#lab{left:28px;top:78px;font:600 30px/1.12 var(--u);letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+#brk{left:28px;top:118px;height:4px;width:0;border-radius:2px;background:var(--red)}
+#tw{left:300px;top:54px;width:140px;height:80px}
+#trk{position:absolute;left:0;top:0;width:140px;height:80px;border-radius:40px;background:var(--rule)}
+#knob{position:absolute;left:8px;top:8px;width:64px;height:64px;border-radius:50%;background:#c4beb3;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+#press{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--paper);opacity:0}
+#gr{left:28px;top:158px;width:412px;height:112px;border-radius:20px;background:var(--row);overflow:hidden}
+#gr svg{position:absolute;left:0;top:0}
+#rw{left:0;top:0;width:468px;height:298px;opacity:0;background:repeating-linear-gradient(0deg,rgba(242,239,232,.0) 0 18px,rgba(242,239,232,.16) 18px 21px,rgba(242,239,232,0) 21px 46px)}
+/* the deck: copies → the rule → copies → where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:22px;font:700 64px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:94px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#cd{padding:16px 22px;font:500 20px/1.4 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .crt{display:inline-block;width:12px;height:24px;margin-left:2px;vertical-align:-5px;background:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#cdh{left:64px;top:99px;height:30px;border-radius:6px;background:rgba(255,181,71,.16);opacity:0}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+#send{left:36px;top:764px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">Nº 97 · FEEL</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span></span><span class="ln"><span>your</span> <span>toggle</span></span><span class="ln"><span>switch</span> <span>feel</span></span><span class="ln"><span>so</span> <span class="acc">cheap?</span></span></div>
+<div id="scr" class="a" data-subject data-hero>
+  <div class="hd" id="hd">SETTINGS</div>
+  <div id="lab" class="a">Dark mode</div>
+  <div id="brk" class="a"></div>
+  <div id="tw" class="a"><div id="trk"></div><div id="knob"></div><div id="press"></div></div>
+  <div id="gr" class="a"><svg width="412" height="112" viewBox="0 0 412 112">
+    <line x1="64" y1="16" x2="64" y2="96" stroke="#34303c" stroke-width="2" stroke-dasharray="4 5"/>
+    <line x1="20" y1="36" x2="392" y2="36" stroke="#34303c" stroke-width="2"/>
+    <g id="cur" opacity="0"><line id="cur1" x1="20" y1="12" x2="20" y2="102" stroke-width="18" stroke-linecap="round" opacity=".16"/><line id="cur2" x1="20" y1="12" x2="20" y2="102" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+    <path id="pth" d="" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="anT" opacity="0"><text x="112" y="70" fill="#ff5a4a" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5">0 MS OF TRAVEL</text></g>
+    <circle id="anG" cx="64" cy="64" r="34" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
+    <circle id="dot" r="7" cx="20" cy="92"/>
+    <text id="ov" x="226" y="18" fill="#ffb547" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5" opacity="0">+15%</text>
+  </svg></div>
+  <div id="rw" class="a"></div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div id="big">0 ms</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cdh" class="a"></div>
+  <div id="cd" class="lay" data-code></div>
+  <div id="uses" class="lay"><span>Switches</span><span>Tabs</span><span>Sliders</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<div id="send" class="a">SEND THIS TO YOUR APP'S DESIGNER</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var bell = function(t, a, b){ var k = P(t, a, b); return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k); };
+  var TEXT = "Why does your toggle switch feel so cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the spring the fix uses: linear(0, 1.15 60%, 1) = straight to 115 % at 60 % of the time, then back to 100 %
+  var spring = function(k){ k = cl(k); return k < .6 ? 1.15 * k / .6 : 1.15 - .15 * (k - .6) / .4; };
+  var A = {}, PH = [], FL = [], R = { t0: 1.1, t1: 1.65, mid: 1.375 };
+  function anchors(){
+    align();
+    A = { cheap: at('cheap'), lands2: 0, tap: at('tap'), teleports: at('teleports'), across: at('across'), travel: at('travel'), give: at('give'), broken: at('broken'),
+      fix: at('fix'), slide: at('slide'), third: at('third'), second: at('second'), spring: at('spring'), curve: at('curve'), overshoots: at('overshoots'), touch: at('touch'),
+      travels: at('travels'), lands: at('lands'), settles: at('settles'), works: at('works'), switches: at('switches'), tabs: at('tabs'), sliders: at('sliders') };
+    A.now = A.travels - .45;
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.tap - .9, A.hookIn + .05);
+    A.codeEnd = Math.min(A.overshoots - .3, A.now - .6);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.7, lastW.e + 1.5); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    // result first: the fixed switch springs on at 0.25 s and holds; the screen rewinds from 1.1 s; the broken switch from R.mid
+    R = { t0: 1.1, t1: 1.65, mid: 1.375 };
+    // every flip: [time, fixed?, duration]; the fault flips in one frame, the fix flips on the spring (0.3 s; one slowed to 1.1 s on "travels, lands, settles")
+    FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.across + .45, 0, 0], [A.across + 1.05, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0], [A.broken + .6, 0, 0], [A.broken + 1.15, 0, 0],
+      [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.touch, 1, .3], [A.travels + .15, 1, 1.45], [A.settles + .75, 1, .3], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
+    // the keep frame stays alive: the switch keeps flipping on the spring until the end
+    for (var e = A.sliders + .9; e < DUR - 1.1; e += .9) FL.push([e, 1, .3]);
+    // the reel ends with the switch ON (the payoff state): drop a last flip that would turn it off
+    var onN = FL.filter(function(f){ return f[0] >= R.t1; }).length; if (onN % 2 === 0) FL.pop();
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; [cur.slice(0, best + 1), cur.slice(best + 1)].forEach(function(h){ if (h.length > 7) { var m = Math.ceil(h.length / 2); PH.push(h.slice(0, m)); PH.push(h.slice(m)); } else PH.push(h); }); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the fixed switch, a rewind, then the knob teleports'], [A.fix - .2, A.now - .35, "here's the fix: a short slide on a spring curve"], [A.now - .35, DUR, 'the knob travels, lands and settles']],
+      steps: [[0, A.fix - .2], [A.fix - .2, A.now - .35], [A.now - .35, DUR, 'loop']],
+      moves: [[R.t0, R.t1, 'the screen rewinds to the broken switch'], [A.fix - .2, A.fix + .3, 'the card steps back for the code'], [A.now - .35, A.now + .1, 'the card comes back full size']] };
+    buildCues();
+  }
+  // the switch state at t: on/off position 0..1 and the last flip
+  function state(t){
+    var pos = 0, last = null, from = 0;
+    // the rewind puts the switch back to off: every flip after it starts from off
+    FL.forEach(function(f, i){ if (i > 0 && FL[i - 1][0] < R.t1 && f[0] >= R.t1) pos = 0; if (t >= f[0]) { from = pos; pos = 1 - pos; last = { t: f[0], fx: f[1], d: f[2], from: from, to: pos }; } });
+    if (!last) return { x: 0, last: null };
+    var k = last.d ? (t - last.t) / last.d : 1, x = last.d ? last.from + (last.to - last.from) * spring(k) : last.to;
+    return { x: x, last: last, k: cl(k) };
+  }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">/* slide, then settle */</span>\n<span class="dim">.knob {</span>\n  <b>transition: translate .3s</b>\n    <b>linear(0, 1.15 60%, 1);</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    if (n > 0 && n < CODE_TXT.length) o += '<i class="crt"></i>';   // the caret rides the typing
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  // the knob's path for one flip: x = time (tap at 64), y = position (off 86, on 30); a step for the teleport, the spring curve for the fix
+  function pathFor(fx, prog, down){ var r = pathUp(fx, prog); if (!down) return r;
+    // an OFF flip: the same path drawn going down (off 92 <-> on 36 mirrored)
+    return { d: r.d.replace(/(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g, function(m, x, y){ return x + ' ' + (128 - +y).toFixed(1); }), dot: [r.dot[0], 128 - r.dot[1]] }; }
+  function pathUp(fx, prog){
+    var pts = [[20, 92], [64, 92]];
+    if (!fx) { pts.push([64, 36]); pts.push([392, 36]); }
+    else { for (var i = 1; i <= 40; i++) { var k = i / 40; pts.push([64 + k * 250, 92 - 56 * spring(k)]); } pts.push([392, 36]); }
+    // drawn left to right up to prog (0..1 of the x range)
+    var xm = 20 + 372 * prog, d = '', dot = pts[0];
+    for (var j = 0; j < pts.length; j++) { var p = pts[j]; if (p[0] > xm + .01) { var q = pts[j - 1], u = (xm - q[0]) / (p[0] - q[0] || 1); p = [q[0] + (p[0] - q[0]) * u, q[1] + (p[1] - q[1]) * u]; d += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); dot = p; break; }
+      d += (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); dot = p; }
+    return { d: d, dot: dot };
+  }
+  // the step bending into the spring curve (the rule being typed): every point between the two shapes
+  function morph(m){ var d = 'M20 92L64 92', y;
+    for (var i = 0; i <= 40; i++) { var k = i / 40, x = 64 + k * 250; y = mix(36, 92 - 56 * spring(k), m); if (i === 0) y = mix(36, 92, m); d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1); }
+    d += 'L392 36'; return { d: d, dot: [392, 36] }; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // ---- the title: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+    // ---- the screen: small under the title, full for the problem, smaller while the rule is typed, full again ----
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = m1 * (1 - m2);
+    show($('scr'), 1, (1 - rise) * 340, mix(.62, 1, rise) * mix(1, .62, shrink));
+    // ---- the rewind (K15 grammar): the picture runs backwards, desaturates and lifts, tracking lines climb ----
+    var rb = bell(t, R.t0, R.t1), inR = t >= R.t0 && t < R.t1;
+    $('scr').style.filter = rb > 0 ? 'saturate(' + (1 - .55 * rb).toFixed(3) + ') brightness(' + (1 + .08 * rb).toFixed(3) + ')' : 'none';
+    $('rw').style.opacity = (rb * .9).toFixed(3); $('rw').style.backgroundPosition = '0 ' + (-((t - R.t0) * 260) % 46).toFixed(1) + 'px';
+    // ---- the switch ----
+    var S = state(t), x = S.x, L = S.last;
+    if (inR) { var rk = P(t, R.t0, R.t1); x = 1 - io(rk); }          // the knob runs back to off while the tape rewinds
+    else if (t >= R.t1 && (!L || L.t < A.tap)) x = 0;                  // after the rewind: off, waiting for the tap
+    $('knob').style.transform = 'translateX(' + (x * 60).toFixed(2) + 'px)';
+    var onK = cl(x); $('trk').style.background = 'color-mix(in srgb, var(--acc) ' + (onK * 100).toFixed(1) + '%, var(--rule))';
+    // a press ring at the knob on every tap; a red flash round the switch when it teleports
+    var pr = 0, rr = 0; FL.forEach(function(f){ if (f[0] > R.t1 || f[0] < R.t0) { pr = Math.max(pr, bell(t, f[0] - .08, f[0] + .32)); if (!f[1] && t >= f[0]) rr = Math.max(rr, 1 - P(t, f[0], f[0] + .55)); } });
+    var pe = $('press'); pe.style.left = (8 + x * 60) + 'px'; pe.style.top = '8px'; pe.style.opacity = (pr * .8).toFixed(3); pe.style.transform = 'scale(' + (1 + pr * .35).toFixed(3) + ')';
+    $('trk').style.boxShadow = rr > 0 ? '0 0 0 3px rgba(255,90,74,' + rr.toFixed(3) + ')' : 'none';   // the teleport flash, on the track itself (one edge)
+    // ---- the knob's path: drawn for the last flip; slowed so the eye can follow ----
+    var gp = $('pth'), dt = $('dot'), fx = L ? !!L.fx : 1, pe0 = L ? L.t + (L.d > .5 ? L.d + .1 : .75) : 0, prog = L ? P(t, L.t - .1, pe0) : 0;
+    // between flips the graph replays the last path every 1.2 s (drawn over .95 s), so the eye can read it again
+    if (L && t > pe0 + .4) { var rp = (((t - DUR + 1.0) % 1.2) + 1.2) % 1.2; prog = cl(rp / .95); }   // phased so the last frame shows the whole path
+    if (inR) { fx = 1; prog = 1 - io(P(t, R.t0, R.t1)); }
+    else if (t >= R.t1 && (!L || L.t < A.tap)) { fx = 0; prog = 0; }
+    if (t < .25) { fx = 1; prog = 0; }
+    // while the rule is typed the path morphs from the step to the spring curve, on "spring curve that overshoots"
+    var mm = 0; if (L && !L.fx && t >= A.fix - .2) { mm = io(P(t, A.fix + .3, A.slide - .1)); prog = 1; }
+    var dn = !!(L && !inR && t >= R.t1 && L.to === 0 && mm === 0), pp = mm > 0 ? morph(mm) : pathFor(fx, prog, dn), col = mm > 0 ? 'color-mix(in srgb, var(--acc) ' + (mm * 100).toFixed(1) + '%, var(--red))' : fx ? 'var(--acc)' : 'var(--red)';
+    gp.setAttribute('d', pp.d); gp.style.stroke = col; dt.setAttribute('cx', pp.dot[0].toFixed(1)); dt.setAttribute('cy', pp.dot[1].toFixed(1)); dt.style.fill = col;
+    // the cursor rides the tip of the line while it draws
+    ['cur1', 'cur2'].forEach(function(id){ var c = $(id); c.setAttribute('x1', pp.dot[0].toFixed(1)); c.setAttribute('x2', pp.dot[0].toFixed(1)); c.style.stroke = col; });
+    $('cur').setAttribute('opacity', (mm === 0 ? Math.min(1, prog * 12, (1 - prog) * 12) : 0).toFixed(2));
+    // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
+    var fa = (t >= R.t1 ? 1 : 0) * (1 - P(t, A.fix - .5, A.fix - .2)), aT = fa * out(P(t, A.travel - .1, A.travel + .3)), aG = fa * out(P(t, A.give - .1, A.give + .3)), aB = fa * out(P(t, A.broken - .1, A.broken + .35));
+    $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
+    $('brk').style.width = (aB * 150).toFixed(1) + 'px'; $('cur').setAttribute('opacity', (+$('cur').getAttribute('opacity') * (1 - aT)).toFixed(2));   // no cursor through the label
+    $('lab').style.color = 'color-mix(in srgb, var(--red) ' + (aB * 100).toFixed(1) + '%, var(--paper))';
+    $('ov').style.opacity = fx && !inR && !dn ? P(prog, .5, .6).toFixed(3) : 0;
+    $('hd').style.color = rr > .5 ? 'var(--red)' : pr > .5 && fx ? 'var(--acc)' : 'var(--dim)';
+    // ---- the deck: travel (top 510) → code (396) → travel (510) → uses ----
+    var dIn = out(P(t, A.leave + .7, A.leave + 1)), m4 = io(P(t, A.switches - .35, A.switches - .05));
+    var dTop = 510 + (396 - 510) * shrink, dH = 132 + 30 * shrink - 40 * m4, dk = $('deck');
+    dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .7, A.fix - .12, .12), win(t, A.now + .05, A.switches - .1, .12));
+    var two = t >= A.now - .1, bg = $('big'), brk = $('br'), bw = $('bw');
+    bg.textContent = two ? '300 ms' : '0 ms'; bg.style.color = two ? 'var(--acc)' : 'var(--paper)';
+    var bk = two ? out(P(t, A.now, A.now + .4)) : out(P(t, A.travel - .05, A.travel + .3)), bwid = bg.offsetWidth;
+    brk.style.width = bwid + 'px'; brk.style.borderColor = two ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
+    bw.style.left = (28 + bwid + 22) + 'px'; bw.style.color = two ? 'var(--acc)' : 'var(--red)'; bw.style.opacity = bk;
+    bw.textContent = two ? 'OVERSHOOT,\nTHEN SETTLE' : t < A.give - .05 ? 'NO TRAVEL,' : 'NO TRAVEL,\nNO GIVE';
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, Math.floor(CODE_TXT.length * P(t, A.fix + .2, A.codeEnd)));
+    var hl = $('cdh'); hl.style.opacity = (out(P(t, A.curve - .1, A.curve + .2)) * (1 - P(t, A.now - .4, A.now - .15))).toFixed(3); hl.style.width = (out(P(t, A.curve - .1, A.curve + .3)) * 300).toFixed(1) + 'px';
+    var uA = P(t, A.switches - .22, A.switches - .1); $('uses').style.opacity = uA;
+    [A.switches - .1, A.tabs, A.sliders].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? 'THE KNOB JUST JUMPS' : t < A.now - .15 ? 'A SHORT SLIDE, A SPRING' : t < A.works - .08 ? 'IT TRAVELS AND SETTLES' : 'ANYTHING YOU FLIP OR SLIDE';
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : '#ffb547'; dl.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var n = FL.filter(function(f){ return !f[1] && t >= f[0]; }).length, H;
+    if (t < R.t0) H = '<b class="y">AFTER</b>';
+    else if (t < R.t1) H = '<b>REWIND</b>';
+    else if (t < A.tap) H = '<b class="r">BEFORE</b>';
+    else if (t < A.fix - .2) H = 'TRAVEL <b class="r">0 MS</b>';
+    else if (t < A.spring - .1) H = 'CSS <b>1 RULE</b>';
+    else if (t < A.overshoots - .1) H = 'SPRING <b class="y">CURVE</b>';
+    else if (t < A.now - .2) H = 'OVERSHOOT <b class="y">+15%</b>';
+    else if (t < A.works - .1) H = 'TRAVEL <b class="y">300 MS</b>';
+    else H = '<b class="y">LINEAR() SPRING</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.textContent = t < A.travel - .1 ? 'TAP THE SWITCH' : t < A.fix - .2 ? 'WATCH THE KNOB' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SLOWED DOWN 5X' : 'SWITCHES · TABS · SLIDERS';
+    // ---- captions, then the send line ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(spring|overshoots|settles|third|second)/i.test(w.d) ? 'var(--acc)' : /^(teleports|broken)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html; $('cap').style.top = (686 - 18 * io(P(t, A.switches - .35, A.switches - .05))) + 'px';
+    var sk = out(P(t, A.works + .3, A.works + .7)); $('send').style.opacity = sk; $('send').style.transform = 'translateY(' + (1 - sk) * 8 + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: the tape-back on the rewind, a hard click on every teleport, a soft tap and lift on every spring flip, keys for the rule
+  function buildCues(){
+    var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: R.t0 - .02, k: 'rewind', d: .55, g: .35 }, { t: A.leave, k: 'swish', d: .4, g: .5 }];
+    FL.forEach(function(f, i){ if (f[1]) Q.push({ t: f[0], k: 'tap', g: .42, p: 4 + (i % 3) }); else Q.push({ t: f[0], k: 'thud', g: .38, p: i % 2 ? 1 : -1 }); });
+    Q.push({ t: A.fix - .2, k: 'swish', d: .5, g: .5, p: .2 });
+    for (var c = 0, t0 = A.fix + .2, t1 = A.codeEnd; t0 + c * .1 < t1; c++) Q.push({ t: t0 + c * .1, k: 'tick', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.now - .35, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.settles, k: 'tap', g: .35, p: 7 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("600 21px 'Inter'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

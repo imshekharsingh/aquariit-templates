@@ -1,0 +1,122 @@
+// Studio upload test (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; the studio uploads). Nothing is posted and
+// nothing real is called. Part 1: the gate (scripts/auto-post-gate.mjs). Part 2: the Worker's plan (autoPostPlan in src/worker.js). Part 3:
+// scripts/ig-publish.mjs refuses before it signs in anywhere. Run: node scripts/qa/auto-post-test.mjs
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
+let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
+
+// ---------- part 1: the gate ----------
+const LP = 'LEARNING PASS: YES (reviewer: craft thread, not the builder; 23 Dec 18:00 IST; story lands, crack reads)';
+ok('older review lines still parse (archive only)', reviewPass('x\n' + LP + '\n').ok && !reviewPass('Grade 44/50').ok);
+ok('the repo config passes', configProblems(loadCfg()).length === 0);
+const cfg = { release: 'approval', channels: { web: { on: true, slot: 1 }, tech: { on: true, slot: 2 }, c3: { on: true, slot: 3 }, story: { on: false, slot: 4 } }, window_min: 45, late_hours: 24, max_attempts: 2 };
+ok('an "armed" list is refused (his approval is the release)', configProblems({ ...loadCfg(), armed: [] }).some((x) => /armed/.test(x)));
+const R = 'showreel-c3-why-plane-window', M = { channel: 'c3', postOn: '2026-12-23', postAt: '20:00', caption: 'Why do plane windows have a tiny hole? Turns out...' };
+const OK = { key: R, reel: R, state: 'approved', valid: true, day: '2026-12-23', time: '20:00', at: '2026-12-23T12:00:00Z' };
+ok('approved + valid + released passes', approvalProblems(cfg, 'c3', R, M, OK).length === 0);
+ok('no approval: refused', approvalProblems(cfg, 'c3', R, M, null).some((x) => /no approval/.test(x)));
+ok('waiting: refused', approvalProblems(cfg, 'c3', R, M, { ...OK, state: 'waiting' }).some((x) => /not approved/.test(x)));
+ok('changed after approval: refused', approvalProblems(cfg, 'c3', R, M, { ...OK, state: 'changed', valid: false }).some((x) => /again/.test(x)));
+ok('not fit: refused', approvalProblems(cfg, 'c3', R, M, { ...OK, state: 'rework' }).some((x) => /not fit/.test(x)));
+ok('approved but no longer valid: refused', approvalProblems(cfg, 'c3', R, M, { ...OK, valid: false, why: 'cover changed' }).some((x) => /valid/.test(x)));
+ok('hidden: refused', approvalProblems(cfg, 'c3', R, { ...M, hidden: true }, OK).some((x) => /hidden/.test(x)));
+ok('wrong channel: refused', approvalProblems(cfg, 'tech', R, M, OK).some((x) => /channel/.test(x)));
+ok('switch off: refused', approvalProblems({ ...cfg, channels: { ...cfg.channels, c3: { on: false, slot: 3 } } }, 'c3', R, M, OK).some((x) => /switched off/.test(x)));
+ok('web with the web switch off: refused', approvalProblems({ ...cfg, channels: { ...cfg.channels, web: { on: false, slot: 1 } } }, 'web', 'showreel-91-x', { ...M, channel: 'web' }, { ...OK, reel: 'showreel-91-x' }).some((x) => /switched off/.test(x)));
+ok('web with the switch on and his approval: passes', approvalProblems(cfg, 'web', 'showreel-91-x', { ...M, channel: 'web' }, { ...OK, reel: 'showreel-91-x' }).length === 0);
+ok('a dry run needs no approval', approvalProblems(cfg, 'c3', R, { ...M, hidden: true }, null, { dry: true }).length === 0);
+
+// ---------- part 2: the Worker plan ----------
+const due = Date.parse('2026-12-23T20:00:00+05:30'), caps = { [R]: M };
+const S = (o = {}) => ({ approvals: [OK], uploaded: new Set(), holds: new Set(), off: new Set(), rows: {}, tries: {}, video: { [R]: true }, ...o });
+const act = (now, st = S(), c = cfg, cp = caps) => (autoPostPlan(now, c, cp, st)[0] || { act: 'none' });
+ok('no approval: nothing at all', act(due + 60e3, S({ approvals: [] })).act === 'none');
+ok('approval waiting / changed / not fit: nothing', ['waiting', 'changed', 'rework'].every((x) => act(due + 60e3, S({ approvals: [{ ...OK, state: x }] })).act === 'none'));
+ok('approved but invalid: nothing', act(due + 60e3, S({ approvals: [{ ...OK, valid: false }] })).act === 'none');
+ok('nothing before his time - 60 min', act(due - 61 * 60e3).act === 'none');
+ok('an hour before: all set (wait)', act(due - 30 * 60e3).act === 'wait');
+ok('an hour before, video missing: warn (push before his time)', act(due - 30 * 60e3, S({ video: {} })).act === 'warn');
+ok('at his time: post', act(due + 60e3).act === 'post');
+ok('his day and time win over captions.json', act(Date.parse('2026-12-25T09:31:00+05:30'), S({ approvals: [{ ...OK, day: '2026-12-25', time: '09:30' }] })).act === 'post');
+ok('missed (e.g. a failed run), 20 h later: still posts', act(due + 20 * 3600e3).act === 'post');
+ok('approved long before, time passed 25 h ago: nothing', act(due + 25 * 3600e3).act === 'none');
+const late = { ...OK, at: new Date(due + 30 * 3600e3).toISOString() };
+ok('late approval (after his time): posts as soon as possible', /as soon as possible/.test(act(due + 30 * 3600e3 + 60e3, S({ approvals: [late] })).why || ''));
+ok('late approval: not after 24 h more', act(due + 55 * 3600e3, S({ approvals: [late] })).act === 'none');
+ok('held in the app: skip', act(due + 60e3, S({ holds: new Set([R]) })).act === 'skip');
+ok('channel off in the app: skip', act(due + 60e3, S({ off: new Set(['c3']) })).act === 'skip');
+ok('channel off in the repo: skip', act(due + 60e3, S(), { ...cfg, channels: { ...cfg.channels, c3: { on: false } } }).act === 'skip');
+ok('already marked posted (posted by hand): skip', act(due + 60e3, S({ uploaded: new Set([R]) })).act === 'skip');
+ok('a post running: wait (one post per reel)', act(due + 60e3, S({ rows: { [R]: { state: 'processing', at: new Date(due).toISOString() } } })).act === 'wait');
+ok('failed 5 min ago: wait to retry', act(due + 6 * 60e3, S({ tries: { [R]: 1 }, rows: { [R]: { state: 'failed', at: new Date(due + 60e3).toISOString() } } })).act === 'wait');
+ok('failed 12 min ago, 1 try: retry', act(due + 13 * 60e3, S({ tries: { [R]: 1 }, rows: { [R]: { state: 'failed', at: new Date(due + 60e3).toISOString() } } })).act === 'post');
+ok('after max tries: warn, no post', act(due + 30 * 60e3, S({ tries: { [R]: 2 }, rows: { [R]: { state: 'failed', at: new Date(due).toISOString() } } })).act === 'warn');
+const W = 'showreel-91-x', WM = { ...M, channel: 'web' }, WA = { ...OK, key: W, reel: W };
+ok('web approved, web switch off: skip (he posts it)', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
+ok('web approved, web switch on: post', act(due + 60e3, S({ approvals: [WA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'post');
+const TA = { ...OK, key: 'trial:2026-12-23', reel: W }, cfgT = { ...cfg, trials: true };
+ok('a trial approval while "trials" is false: skip (he posts it)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'skip');
+ok('a trial approval with "trials" on: post, as a trial of that day', (() => { const x = act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: WM }); return x.act === 'post' && x.trial && x.tday === '2026-12-23'; })());
+ok('a repost key keeps its -r day', act(due + 60e3, S({ approvals: [{ ...TA, key: 'trial:2026-12-23-r' }], video: { [W]: true } }), cfgT, { [W]: WM }).tday === '2026-12-23-r');
+ok('a trial of a reel posted long ago as a main reel still posts', act(due + 60e3, S({ approvals: [TA], uploaded: new Set([W]), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
+ok('a trial whose day is already posted: skip', act(due + 60e3, S({ approvals: [TA], trials: { '2026-12-23': { state: 'posted', at: new Date(due).toISOString() } }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial of a hidden reel still posts (trial reels stay off the main schedule)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: { ...WM, hidden: true } }).act === 'post');
+ok('a trial held in the app (by its key): skip', act(due + 60e3, S({ approvals: [TA], holds: new Set(['trial:2026-12-23']), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
+ok('a trial: tries are counted per day key, not per reel', act(due + 60e3, S({ approvals: [TA], tries: { [W]: 5 }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
+ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }] }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
+ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
+ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
+ok('two approved reels on one channel at one time: both post (each checked against Instagram on its own)', autoPostPlan(due + 60e3, cfg, { [R]: M, 'showreel-c3-b': M }, S({ approvals: [OK, { ...OK, key: 'showreel-c3-b', reel: 'showreel-c3-b' }], video: { [R]: true, 'showreel-c3-b': true } })).every((x) => x.act === 'post'));
+
+// ---------- part 2b: his approval as the app stores it reaches the plan; a changed file stops it ----------
+{ const cp = { 'showreel-c3-x': { channel: 'c3', caption: 'Why x?\nbody', hashtags: ['#a'] } }, head = async () => ({ uploaded: new Date('2026-12-23T10:00:00Z') });
+  const sig = await reviewSig({ REELS: { head } }, 'showreel-c3-x', cp['showreel-c3-x']);
+  const rows = [{ reel: 'showreel-c3-x', state: 'approved', day: '2026-12-24', time: '20:00', sig, at: '2026-12-23T15:00:00Z' }];
+  const stmt = (q) => ({ bind() { return this; }, all: async () => ({ results: /reel_review/.test(q) ? rows : [] }), run: async () => ({}), first: async () => null });
+  const env = { DB: { prepare: stmt, batch: async () => [] }, REELS: { head } };
+  const st = (ap) => ({ approvals: ap, uploaded: new Set(), holds: new Set(), off: new Set(), rows: {}, tries: {}, video: { 'showreel-c3-x': true } });
+  const at = Date.parse('2026-12-24T20:01:00+05:30');
+  ok('a stored approval posts at his time', (autoPostPlan(at, cfg, cp, st(await listApprovals(env, cp)))[0] || {}).act === 'post');
+  rows[0].sig = 'v1.c0.tother';
+  ok('a stored approval whose files changed posts nothing', autoPostPlan(at, cfg, cp, st(await listApprovals(env, cp))).length === 0); }
+
+// ---------- part 3: ig-publish.mjs refuses before any network ----------
+const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
+let r = run({ AUTO: '1', REEL: 'showreel-story-x', CHANNEL: 'story' });
+ok('ig-publish AUTO=1 on a channel switched off (story): refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
+ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial off web: refused', r.status === 1 && /web only/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', FIRST_LINE: 'x' });
+ok('ig-publish AUTO=1 trial with no day: refused', r.status === 1 && /no trial day/i.test(r.stderr));
+r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r' });
+ok('ig-publish AUTO=1 trial with no first line: refused', r.status === 1 && /first line/i.test(r.stderr));
+if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL: 'web', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24-r', FIRST_LINE: 'x' });
+  ok('ig-publish AUTO=1 trial while "trials" is false: refused', r.status === 1 && /trials/i.test(r.stderr)); }
+
+// ---------- part 4: YouTube Shorts, one channel per studio channel (client 23 Dec 20:36 IST) ----------
+ok('YouTube: the Turns Out channel is recognised', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
+ok('YouTube: other channels are not Turns Out', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
+const T3 = { id: 'UC3', title: 'Turns Out', customUrl: '@itturns.out' }, TW = { id: 'UCW', title: 'webin20sec', customUrl: '@webin20sec' }, TT = { id: 'UCT', title: 'techin20sec', customUrl: '' };
+ok('YouTube connect: Turns Out as c3, web as web, Tech as tech', ytPickOk('c3', T3).ok && ytPickOk('web', TW, { c3: 'UC3' }).ok && ytPickOk('tech', TT, { c3: 'UC3', web: 'UCW' }).ok);
+ok('YouTube connect: a non-Turns Out channel as c3 is refused', !ytPickOk('c3', TW).ok);
+ok('YouTube connect: Turns Out as web is refused', !ytPickOk('web', T3).ok);
+ok('YouTube connect: one YouTube channel for two studio channels is refused', !ytPickOk('tech', TW, { web: 'UCW' }).ok && ytPickOk('web', TW, { web: 'UCW' }).ok);
+ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytPickOk('story', { id: 'UCS', title: 'One Last Thing' }, { web: 'UCW' }).ok && !ytPickOk('x', TW).ok);
+ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
+r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
+ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));
+r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
+ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
+r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
+ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
+const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
+ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
+
+console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');
+process.exit(bad ? 1 : 0);

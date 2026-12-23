@@ -69,7 +69,7 @@ A standalone 3D scene (three.js at `<!--THREE-->`) puts `<!--KIT3D-->` after it;
 - **Counts, framings, places, cut sound (24 Nov 2026; rules-tech.md M7-M10)**: `KIT3D.countTo(t, t1, a, b)` (a count in 0.55 s that lands on the spoken word), `KIT3D.reframe(A, B, k)` (a second framing inside a shot), `materials().server()` (a rack face that reads as servers), the topic's `"cutsound": {"payoff": "<cue>"}` (sound.py: swell + low hit on every shot change, a riser that crests on the payoff).
 - **A preview with its own scene**: `techreel/previews/<slug>-<tag>.json` (keys replace the topic's when the Tech reel run has `preview: <tag>`; locally `PREVIEW=<tag>`). A posted reel's scene and topic are never edited for a study render: copy the scene (scenes/ai-memory-r4.html is the example).
 
-## 3D colour-world kit (26 Nov 2026; design/3d-kit-phase1.md, design/3d-kit-phase2.md)
+## 3D colour-world kit (26 Nov 2026; design/archive/3d-kit-phase1.md, design/archive/3d-kit-phase2.md)
 Files: `world3d.js` (window.W3D: stage, world, contactShadow, cable, place/check/clearOf, captions) and `lib3d.js` (W3D.lib objects, figures, camPath). A scene puts `<!--THREE-->` then `<!--WORLD3D-->`
 (both files) in its html; techkit/make.py and scripts/3dkit-assemble.py inline them. Starter: `node scripts/starter.mjs tech3d <slug>` (copy of techkit/scenes/gold3d-sample.html).
 Frame order: set objects and camera from t (`cam(t)`), `cable.update(t)` / `reveal(u)`, `shadow.update()`, `S.draw(t)`, caption fn(t). A scene is a pure function of t.

@@ -3,9 +3,9 @@
 > **21 Nov 2026 (owner: "start today ... with this strategy"): Turns Out is the DESIGN SERIES now. Section 0 below is the plan; sections 1-10 (myths) are history.**
 
 ## 0. Turns Out design series (live from 21 Nov 2026)
-**24 Nov 2026 (owner, 23 Nov night): read design/c3-research-2026-11-24.md and rules-c3.md V1-V3, B1-B3, P1-P2 before building or posting a design reel. The seven unposted reels are held until rebuilt.**
+**24 Nov 2026 (owner, 23 Nov night): read design/archive/c3-research-2026-11-24.md and rules-c3.md V1-V3, B1-B3, P1-P2 before building or posting a design reel. The seven unposted reels are held until rebuilt.**
 **25 Nov 2026 (owner): no skip days; Turns Out posts every day 13:00-21:00 IST. A reel the critic marks NOT READY is fixed (the critic writes the exact fix) and posted the same day; a 3rd render needs the owner's yes with its cost. Outside picture check: like web and tech, its stills are checked by a separate session (Fable, tag stills) before any render, and the builder never approves its own stills (on 25 Nov the builder self-approved and the reel failed); the review file needs that session's "STILLS CHECK: APPROVED" line (design/runbook-daily.md).**
-**Topic check (owner, 29 Nov 2026):** a topic is checked against every posted reel (captions history, the Instagram collect POSTED and REEL lines, reach notes in design/rules-c3.md and design/c3-research-2026-11-24.md), not the held list alone, and a new reel never reuses an existing reel's name. (29 Nov: tap-targets was rebuilt as if unposted; it had gone out on 22 Nov.)
+**Topic check (owner, 29 Nov 2026):** a topic is checked against every posted reel (captions history, the Instagram collect POSTED and REEL lines, reach notes in design/archive/rules-c3.md and design/archive/c3-research-2026-11-24.md), not the held list alone, and a new reel never reuses an existing reel's name. (29 Nov: tap-targets was rebuilt as if unposted; it had gone out on 22 Nov.)
 **Promise:** one design fix a day you can use on your own menu, poster, slide or invite. "Turns out, it's not the colours. It's the spacing."
 Why it can grow where the fun facts did not: each reel is something the viewer *has* (their own menu, invite, slide) to save and send,
 the same reason @webin20sec gets saves. Owner, 21 Nov: "I actually liked all five ... defining design across usage".
@@ -39,8 +39,8 @@ price tags (charm vs round), the shop sign seen from the street.
 5. Profile picture: unchanged for now; a design-series picture can follow once 5 reels are up.
 Read after each post (24 h and 72 h) and after 7 reels: reach per reel vs the old ~1,100 pool, saves + shares per 1,000 reached, followers. Keep the format if saves
 beat the old reels; the section 7 checkpoints still decide keep or stop.
-Read this first for Turns Out. It overrides design/c3-strategy.md (18 Nov, kept as history) and, where they differ, design/channel3.md and
-design/rules-c3.md. Restarting the daily task is the owner's call (design/handoff.md); nothing here starts it.
+Read this first for Turns Out. It overrides design/archive/c3-strategy.md (18 Nov, kept as history) and, where they differ, design/channel3.md and
+design/archive/rules-c3.md. Restarting the daily task is the owner's call (design/handoff.md); nothing here starts it.
 
 ## 1. What actually happened (19 days, ~25 posted reels)
 - **10 followers** from ~15,000 total reach (0.07%). 99% of reach is strangers. 0-1 saves, 0-8 shares, ~0 comments per reel.
@@ -142,6 +142,6 @@ Columbus dropped (contested in the Americas). People shown are long dead and dra
 - Reading one reel as a trend; spending more than one render on a reel.
 
 ## 10. What the restart session does (S, ~15 min, after the owner's go) — done 20-21 Nov (owner's go, 20 Nov 23:30 IST)
-1. Rewrite design/rules-c3.md rules 2, 3 and 4 to match sections 2-3 (gate, 15-20 s, caption) and mark rules 1 and S as retired.
+1. Rewrite design/archive/rules-c3.md rules 2, 3 and 4 to match sections 2-3 (gate, 15-20 s, caption) and mark rules 1 and S as retired.
 2. Add the section 5 asks; add E30 to design/experiments.md and its rows to design/targets.md.
 3. Build topic 1 only, on its post day (learn-then-build).

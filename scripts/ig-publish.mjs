@@ -8,6 +8,7 @@
 //        SITE_BASE (default https://templates.aquariit.com), IG_API_BASE (default https://graph.instagram.com), POLL_MS (default 6000), POLL_MAX_MS (default 12 min)
 // Exit code 1 on any failure (the app already shows the reason). Never prints a token.
 import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
+import { AUTO_CHANNELS, approvalProblems, loadCfg, loadCaps } from './auto-post-gate.mjs';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
@@ -22,7 +23,22 @@ const TRIAL_DAY = String(opt('--trial-day', process.env.TRIAL_DAY || '')).trim()
 if (TRIAL && !['MANUAL', 'SS_PERFORMANCE'].includes(TRIAL)) { console.error('✗ TRIAL is MANUAL or SS_PERFORMANCE (or empty for a normal post).'); process.exit(1); }
 const IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
 const POLL_MS = +(process.env.POLL_MS || 6000), POLL_MAX_MS = +(process.env.POLL_MAX_MS || 12 * 60e3);
-const SLOT = Object.keys(SLOT_CHANNEL).find((k) => SLOT_CHANNEL[k] === CH), SECRET = SLOT === '1' ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT, ACCOUNT = '@' + (CHANNEL_ACCOUNT[CH] || CH);
+// Studio upload (client, 23 Dec 2026 20:27 IST: "I look at the reel first ... and I decide the time ... You take care of the upload"; design/auto-post.json,
+// design/auto-post.md). AUTO=1 = started by the Worker at his approved time: the channel's studio switch must be on, no trial, and the app must show his
+// approval as valid right now (GET /api/review/<reel>, read after sign-in; scripts/auto-post-gate.mjs approvalProblems).
+// DRY=1 (with AUTO=1) = the whole road up to a processed Instagram container, then STOP: media_publish is never called, nothing is published, the app is not told.
+const AUTO = process.env.AUTO === '1', DRY = process.env.DRY === '1';
+const AUTO_CFG = AUTO || DRY ? loadCfg() : null;
+if ((AUTO || DRY) && (!AUTO_CHANNELS.includes(CH) || !AUTO_CFG.channels[CH])) { console.error(`✗ AUTO POST REFUSED: channel "${CH || '(none)'}" has no studio upload. Nothing was sent.`); process.exit(1); }
+if (DRY && !AUTO) { console.error('✗ DRY=1 needs AUTO=1.'); process.exit(1); }
+// a studio TRIAL (client 23 Dec 2026: every reel, trials included, goes up on his approval): web only, an explicit day key (trial:<day>, trial:<day>-r),
+// the plan's first line, and the trial setting must be accepted by Instagram or nothing is posted (a trial must never go out as a normal post)
+if (AUTO && TRIAL) {
+  const why = CH !== 'web' ? 'trials are web only' : !/^\d{4}-\d{2}-\d{2}(-r)?$/.test(String(process.env.TRIAL_DAY || opt('--trial-day', ''))) ? 'no trial day given' : !FIRST_LINE ? 'no first line' : !DRY && !AUTO_CFG.trials ? 'the studio does not upload trials yet ("trials": false in design/auto-post.json)' : '';
+  if (why) { console.error(`✗ AUTO POST REFUSED: ${why}. Nothing was sent.`); process.exit(1); }
+}
+if (AUTO && !DRY && !CHECK && !AUTO_CFG.channels[CH].on) { console.error(`✗ AUTO POST REFUSED: studio upload is switched off for ${CH} (design/auto-post.json). Nothing was sent.`); process.exit(1); }
+const SLOT = AUTO ? String(AUTO_CFG.channels[CH].slot) : Object.keys(SLOT_CHANNEL).find((k) => SLOT_CHANNEL[k] === CH), SECRET = SLOT === '1' ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT, ACCOUNT = '@' + ((AUTO && AUTO_CFG.channels[CH].account) || CHANNEL_ACCOUNT[CH] || CH);
 let cookie = '', TOKEN = '';
 const scrub = (t) => (TOKEN ? String(t).split(TOKEN).join('***') : String(t));
 const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { 'X-Requested-With': 'reel', Cookie: cookie, ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...(init.headers || {}) } });
@@ -30,7 +46,7 @@ const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { 'X-Re
 let lastState = 'queued';
 async function report(state, extra = {}) {
   lastState = state;
-  if (CHECK) { console.log(`[check ${state}] ${extra.line || extra.error || ''}`); return; }
+  if (CHECK || DRY) { console.log(`[${DRY ? 'dry' : 'check'} ${state}] ${extra.line || extra.error || ''}`); return; }
   if (TRIAL) { try { await site('/api/trial/status', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY, state, ...extra }) }); } catch { /* the app can still be told later */ }
     console.log(`[trial ${state}] ${extra.line || extra.error || extra.permalink || ''}`); return; }
   try { await site('/api/post/status', { method: 'POST', body: JSON.stringify({ reel: REEL, state, ...extra }) }); } catch { /* the app can still be told later */ }
@@ -61,6 +77,8 @@ async function ig(path, { method = 'GET', params = {} } = {}) {
 }
 
 if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech or c3).'); process.exit(1); }
+// the release again at post time, on main's files plus his approval as the app holds it now (read right after sign-in below)
+const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null, REVIEW_KEY = TRIAL ? 'trial:' + TRIAL_DAY : REEL;
 
 // 1. sign in to the site (same as the collector)
 const U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
@@ -68,6 +86,14 @@ if (!U || !P) { console.error('✗ BASIC_AUTH_USER / BASIC_AUTH_PASS are missing
 { const l = await fetch(SITE + '/login', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: U, password: P }) });
   cookie = (l.headers.getSetCookie ? l.headers.getSetCookie() : []).map((c) => c.split(';')[0]).join('; ');
   if (l.status !== 303 || !cookie) { console.error(`✗ The site refused the sign-in (HTTP ${l.status}).`); process.exit(1); } }
+if (AUTO && !CHECK) {
+  let review = null;
+  if (!DRY) { try { const r = await site('/api/review/' + encodeURIComponent(REVIEW_KEY)); review = r.ok ? await r.json() : null; } catch { /* below: no approval */ } }
+  const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY, trial: !!TRIAL });
+  if (review && review.reel && review.reel !== REEL) pr.push(`his approval ${REVIEW_KEY} is for ${review.reel}, not ${REEL}`);
+  if (pr.length) { console.error('✗ AUTO GATE: FAIL\n  ' + pr.join('\n  ')); await fail('Not posted by the studio: ' + pr.join('; ')); }   // reported to the app (and pushed): never silent
+  console.log(`AUTO GATE: PASS (${DRY ? 'dry run' : REVIEW_KEY + ' approved for ' + review.day + ' ' + review.time})${TRIAL ? ' as a TRIAL reel, graduation ' + TRIAL : ''}`);
+}
 await report('uploading', { line: 'Uploading' });
 
 // 2. the token for this channel's account: the refreshed copy kept on the site first, the GitHub secret as the fallback (as ig-collect does)
@@ -110,10 +136,17 @@ async function alreadyThere() {
   return (l.json.data || []).find((x) => x.caption && Date.now() - Date.parse(x.timestamp) < (TRIAL ? 20 : 36) * 3600e3 && (norm(x.caption) === head || (TRIAL && norm(x.caption) === orig))) || null;
 }
 { const dup = await alreadyThere();
-  if (dup) { await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }
+  if (!dup && AUTO && !TRIAL) {   // (a trial's own check is alreadyThere: its first line, or the reel's) the studio is careful: a first line edited by hand still counts (the same opening, or the same words below it)
+    const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '10' } });
+    if (!l.ok) await fail('Could not read ' + ACCOUNT + ' to make sure the reel is not already there, so nothing was posted (' + plain(l.error) + ')');
+    const body = (t) => norm(String(t || '').split('\n').slice(1).join('\n')), k = norm(m.caption), kb = body(m.caption);
+    const near = (l.json.data || []).find((x) => { const c = norm(x.caption), cb = body(x.caption); return Date.now() - Date.parse(x.timestamp) < 36 * 3600e3 && ((c.length >= 12 && (c.startsWith(k) || k.startsWith(c))) || (kb.length >= 20 && cb === kb)); });
+    if (near) { if (!DRY) await report('posted', { line: 'Posted by hand', media_id: near.id, permalink: near.permalink }); console.log('Already on the account (caption match); marked as posted, nothing sent.'); process.exit(0); }
+  }
+  if (dup) { if (!DRY) await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }
 
 // 5. signed links, then the container
-const sr = TRIAL ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify({ reel: REEL }) });
+const sr = TRIAL && !DRY ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify(DRY ? { reel: REEL, dry: true } : { reel: REEL }) });
 if (!sr.ok) await fail('The app would not give out the video link (HTTP ' + sr.status + ').');
 const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
@@ -140,6 +173,8 @@ for (;;) {
   await new Promise((r) => setTimeout(r, POLL_MS));
 }
 
+if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
+
 // 7. publish (once). If the answer is lost, look at the account before saying it failed.
 await report('publishing', { line: 'Publishing' });
 let pub = await ig('/me/media_publish', { method: 'POST', params: { creation_id: cid } });
@@ -149,5 +184,14 @@ if (!pub.ok) {
   if (!dup) await fail(pub.net ? 'Instagram did not confirm the post. Check the account before trying again.' : plain(pub.error));
   mediaId = dup.id;
 }
-const pl = await ig('/' + mediaId, { params: { fields: 'permalink' } });
-await report('posted', { line: 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });
+// 8. confirm it is live (23 Dec 2026, studio auto-post): the post must show on the account itself before the app is told "Posted"
+let live = null, pl = null;
+for (let i = 0; i < 6 && !live; i++) {
+  if (i) await new Promise((r) => setTimeout(r, POLL_MS * 2));
+  const l = await ig('/me/media', { params: { fields: 'id,permalink,timestamp,media_product_type', limit: '5' } });
+  live = l.ok ? (l.json.data || []).find((x) => String(x.id) === String(mediaId)) || null : null;
+}
+if (!live) await fail(`Instagram said it published (id ${mediaId}) but the post does not show on ${ACCOUNT} after a minute. Look at the account before trying again.`);
+pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
+console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
+await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });

@@ -13,7 +13,7 @@ points that keep it from 9: late picture on "waits" and "scroll", the 7.53 s car
 5. The score names what makes the reel alive (ground rule 0, 11 Dec). A score without its strip counts for nothing (ground rule 3).
 
 This page is derived from review/web/showreel-65-lazy-v3.md, premium-standard.md F1-F11 and the bar points lazy-v3 passes
-(design/premium-bar-69.md). It adds questions; it never replaces a bar point (ground rule 0): the full list is still scored point by point.
+(design/archive/premium-bar-69.md). It adds questions; it never replaces a bar point (ground rule 0): the full list is still scored point by point.
 
 ## A. First second and story (bar 7, 70-74, locked 2 and 6)
 - **A1** Does frame 0 show ONE fault already happening, filling the frame, with something travelling? (lazy-v3: photos flying into the page, the meter climbing in brick)

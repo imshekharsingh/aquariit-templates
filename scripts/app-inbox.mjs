@@ -40,6 +40,11 @@ async function fallbackIssue() {
   if (c.s !== 201) throw new Error('issue: HTTP ' + c.s); return c.j;
 }
 export function verdictComment(r, t, when = istNow()) {
+  // the client's review in the app's calendar (23 Dec 2026): approve with a day + time, or send back with a note
+  const rv = /^REVIEW (.+?): ((?:APPROVED|SEND BACK|decision).*)$/s.exec(t);
+  if (rv) return `**The client reviewed ${r} in the app (${when}): ${rv[2].trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: ` + (/SEND BACK/.test(rv[2])
+    ? 'he marked it not fit. Find what is wrong yourself (he gives no feedback; judge it as a viewer, not by the rules), rework it, and upload the new version under the same name for the day he chose; it then waits for his review again (a changed video, cover or caption always needs a new approval). If you miss the day, keep improving it: once he approves it, it goes out as soon as possible.'
+    : /APPROVED/.test(rv[2]) ? 'approved: nothing more to do before the post. If you change the video, cover or caption now, his approval lapses and he has to approve it again.' : 'the decision was undone; the reel waits for his review again.');
   const m = /^(DRAFT|LOOK|CLIP) \S+ #([\d.]+): (.*)$/s.exec(t) || [];
   const what = m[1] === 'DRAFT' ? `draft #${m[2]}` : m[1] === 'LOOK' ? `look board #${m[2]}` : m[1] === 'CLIP' ? `5 s clip #${m[2]}` : 'the reel';
   return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;

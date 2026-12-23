@@ -43,7 +43,7 @@ topics were already posted: replan them on Tuesday's spare night, as myth-busts 
 | Tue 10 | How did one ball shape the Sydney Opera House? (posted, 1,225) | Oceania |
 | Wed 11 | Was the Terracotta Army once painted in bright colours? (built 11 Nov as showreel-c3-terracotta-colour) | Asia |
 
-### Turns Out, Thu 12 - Wed 18 Nov 2026: the GUESS format (E19; planned 11 Nov, design/rules-c3.md rewritten the same day)
+### Turns Out, Thu 12 - Wed 18 Nov 2026: the GUESS format (E19; planned 11 Nov, design/archive/rules-c3.md rewritten the same day)
 Every reel: `node scripts/channel3/new25d.mjs <slug> --guess "Question?" "A, B, or C?" "Lock in your guess." "Answer." "Why." "One more fact." "Turns out, ..."`
 (starts from the Eiffel reel; redraw the worlds for the icon). One option = what people picture today, one plausible, one true. Check every claim
 in two sources before building; swap a topic if an expert disputes it (Tower Bridge's "chocolate brown" was swapped for this reason, 11 Nov).
@@ -59,7 +59,7 @@ in two sources before building; swap a topic if an expert disputes it (Tower Bri
 E19's verdict is read Sun 15 (3 reels); from Mon 16 the rows run only if it is kept, otherwise as 25-35 s journeys.
 
 ## @techin20sec, Fri 13 - Thu 19 Nov 2026: the gadget channel (planned 13 Nov; replaces the settings rows and the tech E21 rows below)
-Owner, 13 Nov 2026: the channel helps people understand and choose gadgets (CLAUDE.md, "@techin20sec: gadget channel"); design/rules-tech.md
+Owner, 13 Nov 2026: the channel helps people understand and choose gadgets (CLAUDE.md, "@techin20sec: gadget channel"); design/archive/rules-tech.md
 (rewritten 13 Nov) is the gate. Each reel: `"look": "gadget"` (copy techreel/topics/ip68.json), one format, one gadget, the product drawn
 generically, every spec from the maker's official page or the standard, read that morning; brands as text only, at their strengths.
 Rotation: no format and no gadget type two days in a row; 3 India + 4 global a week (the mix carries over).

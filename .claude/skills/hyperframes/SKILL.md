@@ -9,11 +9,11 @@ description: Read first to make, edit, animate or render any video with HyperFra
 > Our scenes are our own single self-contained HTML files; our render runs only through our GitHub workflows (design/runbook-reels.md, ONE render a reel).
 > Every `npx hyperframes ...` command below is their tool: read it as the idea it checks, then do that check with our scripts (preflight, stills,
 > look.py, scripts/qa/). The contract's data attributes are their file format, not ours. Our rules win where they differ: CLAUDE.md,
-> design/rules-*.md, design/safety.md, design/owner-feedback.md (e.g. our 1080x1920 and safe zones, our voice and sound pipeline, our looks).
+> design/rules-*.md, design/safety.md, design/archive/owner-feedback.md (e.g. our 1080x1920 and safe zones, our voice and sound pipeline, our looks).
 > Removed here: the CLI-launcher and usage-note lines, the desktop-app section. Kept references: motion, captions, look, review, sound, story,
 > spec, film, types/vertical, types/explainer, types/data, types/3d (24 Nov, for tech's real 3D), steer (24 Nov: motion faults in plain words,
 > the fix for each, transitions by energy; from their docs); the other files the table names were left out (see THIRD_PARTY.md).
-> Used in the Premium check (design/critic.md, design/runbook-reels.md).
+> Used in the Premium check (design/archive/critic.md, design/runbook-reels.md).
 
 
 

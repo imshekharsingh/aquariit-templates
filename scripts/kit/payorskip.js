@@ -66,12 +66,13 @@
     var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
   }
   var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
-  function end(at, d) {
+  function end(at, d, o) {   // o.over: the scene stays under the card, dimmed (series lesson 23 Dec: never end on NEXT over black)
+    o = o || {};
     var dur = +(window.DUR || window.DURATION || 0);
     if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
-    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
+    css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: o.over ? 'linear-gradient(180deg,rgba(16,17,19,.62) 0%,rgba(16,17,19,.62) 34%,rgba(16,17,19,.93) 39%,rgba(16,17,19,.93) 58%,rgba(16,17,19,.7) 64%,rgba(16,17,19,.7) 100%)' : C.ground, opacity: 0, visibility: 'hidden' });
     var b = div(e, null, null); b.textContent = CFG.name || 'NEXT';
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
     var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
@@ -79,7 +80,7 @@
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     // the three verdicts in a row under the next question (fills the lower third, lands one by one, keeps the hold alive)
-    END.row = ['pay', 'skip', 'depends'].map(function (st, i) {
+    END.row = (o.row === false ? [] : ['pay', 'skip', 'depends']).map(function (st, i) {   // o.row false: no legend (one-stamp rule, series review 23 Dec)
       var f = fill(st), d = div(e, null, null);
       css(d, { position: 'absolute', left: (270 + (i - 1) * 124 - 52) + 'px', top: '600px', width: '104px', height: '104px', borderRadius: '50%', background: f.bg,
         boxShadow: (f.edge === 'none' ? '' : f.edge + ',') + '0 10px 26px rgba(0,0,0,.45)', opacity: 0 });
@@ -88,7 +89,7 @@
         letterSpacing: st === 'depends' ? '0' : '.06em', color: f.word, whiteSpace: 'nowrap' });
       return d;
     });
-    END.bar = bar; END.el = e; END.b = b; return e;
+    END.bar = bar; END.el = e; END.b = b; END.sm = sm; return e;
   }
   function draw(t) {
     REG.forEach(function (r) {
@@ -102,16 +103,17 @@
     if (END) { var e = out3((t - END.at) / END.d); END.el.style.opacity = e.toFixed(3); END.el.style.visibility = e > .01 ? 'visible' : 'hidden';
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
+      if (!END.row.length) { var sq = out3((h - .55) / .4); END.sm.style.opacity = sq.toFixed(3); END.sm.style.transform = 'translateY(' + ((1 - sq) * 22).toFixed(1) + 'px)'; }   // no legend row: the next line lands as its own beat
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
-      END.row.forEach(function (d, i) { var a0 = .15 + i * .22, q = cl((h - a0) / .2), on = h >= a0;
+      END.row.forEach(function (d, i) { var a0 = .02 + i * .16, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
-        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .02 * Math.sin((h - a0) * 3)) : 1).toFixed(3) + ')'; }); }
+        d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .015 * (1 - Math.cos((h - a0) * 3))) : 1).toFixed(3) + ')'; }); }
   }
   function cues(g) {
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .15 + i * .22 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      END.row.forEach(function (_, i) { out.push({ t: +(END.at + .02 + i * .16 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };

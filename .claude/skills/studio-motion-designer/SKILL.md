@@ -32,7 +32,7 @@ still", 10 Dec "coming alive also applies to the transcript as it goes").
 | A8 | indicators, not hands | taps, turns and pointers are drawn indicators | `PK.tapRing`, `PK.turnArrow`, `PK.pointer` |
 | A9 | pulse on the result | one ring leaves the fixed object on the payoff word | `PK.pulse(el, at)` |
 
-## ALIVE DEFAULTS (client, 11 Dec 2026; scripts/kit/alive.js, design/premium-kit.md section 8; bar points 79-81)
+## ALIVE DEFAULTS (client, 11 Dec 2026; scripts/kit/alive.js, design/archive/premium-kit.md section 8; bar points 79-81)
 Client: "the detailing is an initial miss; objects moving, changing, edges glowing and things coming alive should be default in all cases", and "start from the level of 65-lazy-v3, never from a state we already covered." Alive is how you START, not a pass you add after a review. The scene from `node scripts/starter.mjs` already carries the alive block and `PA.install()`.
 | # | default (every object, hero or not) | number | kit |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Client: "the detailing is an initial miss; objects moving, changing, edges glowi
 | D3 | EDGE LIGHT on the object's spoken word | rim swells 0.12 s in, 0.5 s out, within 0.3 s of the key word; outside the edge, never over text or outlines; one at a time | `PA.edgeLight(el, wordTime)` |
 | D4 | IDLE LIFE in every hold | a 2-3 px drift and a 1.2 % breathe; no hero region still for over 1.5 s | `PA.idle(el, { from, to })` |
 | all | the four in one call per object | `source`, `land` (the word's time), `word`, `until` | `PA.alive(el, { source, land, word, until })` |
-Do: call `PA.alive` for every object in anchors() after `PK.reset`; read `window.PK_PROBLEMS` (it now includes `PA.problems()`: a pop, a still hold, two glows, a late reaction) and fix to empty before the stills; run `python3 scripts/qa/alive.py <draft.mp4> --keys t1,t2` on every draft (HOLD LIFE and REACT; report-only until Wed 16 Dec, then hard). Restraint holds: one rim at a time, no glow over text, calm and flicker checks still pass. Tick the alive checklist (design/builder-brief.md) before draft 1, and grade against the anchor (design/anchor-lazy-v3.md) before the client sees it.
+Do: call `PA.alive` for every object in anchors() after `PK.reset`; read `window.PK_PROBLEMS` (it now includes `PA.problems()`: a pop, a still hold, two glows, a late reaction) and fix to empty before the stills; run `python3 scripts/qa/alive.py <draft.mp4> --keys t1,t2` on every draft (HOLD LIFE and REACT; report-only until Wed 16 Dec, then hard). Restraint holds: one rim at a time, no glow over text, calm and flicker checks still pass. Tick the alive checklist (design/archive/builder-brief.md) before draft 1, and grade against the anchor (design/anchor-lazy-v3.md) before the client sees it.
 
 ### No object static across the reel (client, 10 Dec, on the tech v1 final: objects "remain static across the video length")
 - EVERY object on screen, hero or support, has idle life in EVERY hold, not only the hero: a 1-2 % breathe, a light change on its rim or glow
@@ -64,9 +64,9 @@ Do: call `PA.alive` for every object in anchors() after `PK.reset`; read `window
 Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this stage that the scorecard allows adds `PK.caption(el, words, timing)` to the kit with these numbers (premium-kit "Missing something? Add it to the kit").
 
 ## Do, in order
-0a. **Plan the beats (13 Dec 2026)**: write the card's `Kit PB:` beat list as `PB.plan([...])` (scripts/kit/beats.js; design/gold.md "Beat planner") and let it pick the move: things arrive (deal), one solid object becomes the next (become, never a see-through crossfade), a travel stays in the frame and lands with a reward, the set changes at least once per 9 s (become or into). Read `PB.problems()` and run `node scripts/qa/motion-grammar.mjs <config>` before the draft: MOTION PASS is the target (report-only until 20 Dec).
-0b. **Living world (13 Dec 2026, client)**: before the plan, `PB.world(stage, {...})` with pieces of the topic at three depths, always drifting, with `quiet` bands over the headline; the frame is never a small object on an empty ground (MOTION M6: under 35 % of the safe area for 0.5 s+). Each beat's hero comes forward for its job and settles back (PB.plan does it). Design rule: many things move in the world; one hero at a time does the job (design/gold.md "Living world").
-0. **Start from the kit (12 Dec 2026)**: build the scene from the pieces and the ShotCraft recipe the card's Kit block names (`Kit PL:`, `Kit SC:`; design/direction.md "Kit block"); the starter already loads PL and SC. A piece you cannot use goes back to the Art director with its reason, never dropped silently.
+0a. **Plan the beats (13 Dec 2026)**: write the card's `Kit PB:` beat list as `PB.plan([...])` (scripts/kit/beats.js; design/archive/gold.md "Beat planner") and let it pick the move: things arrive (deal), one solid object becomes the next (become, never a see-through crossfade), a travel stays in the frame and lands with a reward, the set changes at least once per 9 s (become or into). Read `PB.problems()` and run `node scripts/qa/motion-grammar.mjs <config>` before the draft: MOTION PASS is the target (report-only until 20 Dec).
+0b. **Living world (13 Dec 2026, client)**: before the plan, `PB.world(stage, {...})` with pieces of the topic at three depths, always drifting, with `quiet` bands over the headline; the frame is never a small object on an empty ground (MOTION M6: under 35 % of the safe area for 0.5 s+). Each beat's hero comes forward for its job and settles back (PB.plan does it). Design rule: many things move in the world; one hero at a time does the job (design/archive/gold.md "Living world").
+0. **Start from the kit (12 Dec 2026)**: build the scene from the pieces and the ShotCraft recipe the card's Kit block names (`Kit PL:`, `Kit SC:`; design/archive/direction.md "Kit block"); the starter already loads PL and SC. A piece you cannot use goes back to the Art director with its reason, never dropped silently.
 1. Build on the preset; register entrances in `anchors()` (`PK.reset` first, `PK.publish` last, `PK.apply(t)` at the end of `seek`).
 2. **OPENING** (ground rule 3): a 3 s clip where the hero builds itself part by part from frame 0 and the problem reads by 1 s; sheet
    review/<ch>/<name>.opening.jpg at 8 fps, phone size, beside the reference. Wait for OPENING: APPROVED before the full reel.
@@ -84,13 +84,13 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 - [ ] Captions: C1-C5 hold on the detail stills (a word mid-settle, a line hand-off frame).
 - [ ] Edge-on or flipping parts slow through 90 deg (no one-frame pop; 10 Dec lid); `PK.morph` uses `ease: PK.IO` (default ease pops the source).
 - [ ] No `// comment` inside a one-line seek statement (it swallows the rest of the line; twice on 10 Dec).
-- [ ] ALIVE DEFAULTS: every object through `PA.alive`; `PK_PROBLEMS` (with `PA.problems()`) is `[]`; alive checklist ticked (design/builder-brief.md); HOLD LIFE and REACT read (scripts/qa/alive.py).
+- [ ] ALIVE DEFAULTS: every object through `PA.alive`; `PK_PROBLEMS` (with `PA.problems()`) is `[]`; alive checklist ticked (design/archive/builder-brief.md); HOLD LIFE and REACT read (scripts/qa/alive.py).
 - [ ] LOCKED: n of n hold.
 
 ## ShotCraft recipes (11 Dec 2026; scripts/kit/shotcraft.js `SC`, credit scripts/kit/NOTICE-shotcraft.md)
 When a beat needs weight, rhythm or an arrival cue, start from a recipe, then show the before/after on your own draft: `SC.deal`/`SC.cues` (a rhythm that speeds up, not even gaps), `SC.rowEmbed` (rows lay flat, accent seam), `SC.downgrade` (strike, then the new value springs once), `SC.anticipate` + `SC.press` (breath before and weight after a big move), `SC.fan`, `SC.fill`, `SC.pop` (small parts only), `SC.floatDrop`, `SC.lockup` (end card), `SC.plunge` (into the next), `SC.spot`. Proven so far: deal, rowEmbed, downgrade (review/kit/shotcraft/). One big recipe per reel (plunge, deal): the calm rules (CALM-1..8) still apply.
 
-## Cast, relays and style (13 Dec 2026; design/gold.md "Acts, relays and styles")
+## Cast, relays and style (13 Dec 2026; design/archive/gold.md "Acts, relays and styles")
 - `PB.style('<x>')` right after PK.reset: the style the starter picked (design/kit-styles.json). It sets springs, deal direction, world drift and act tempo.
 - After PB.plan, walk every hold of 1.2 s+ and ask what a person's eye would do there; give it a `PB.relay` of `PB.act` steps the voice names (tap the button it says, scan the line it reads, pop the value that changed, nudge, blink a caret, emit on the payoff). Two to three objects act at once; the next starts before the last ends. Never the same relay recipe as the last reel.
 - Labels in chips, buttons and code lines: PL.type centres one-line faces; a chip on a code line sits on that line. TEXT FIT and MOTION M7 run in every draft report; fix any finding before the draft.

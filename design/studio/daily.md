@@ -11,7 +11,7 @@ One small, measured upgrade a day, to the stage that did worst. Not a rewrite, n
    an order and would have stopped today's top fault. Examples: "time every line on the real voice before draft 1" (a step), "no cue from the
    last word to 0.3 s after it" (a number), "run review-gate locally before writing the GATE line" (an order).
    - Raise the version (v1 -> v2) and add one changelog line: `- v2 <date>: <the line> (fault: <what it stopped>, <reel>)`.
-   - Kit-shaped fixes (a motion or caption pattern every reel hand-builds) go into scripts/kit/premium.js with a line in design/premium-kit.md,
+   - Kit-shaped fixes (a motion or caption pattern every reel hand-builds) go into scripts/kit/premium.js with a line in design/archive/premium-kit.md,
      and the skill's line points to the new function. Kit work over about $5 is asked first (CLAUDE.md Money).
    - Producer upgrades go into design/runbook-studio.md or design/open-items.md (the Producer has no SKILL.md).
 4. **Run it against the last 3 READY reels** (runbook-studio item 2): if the new line would fail them for no good reason, rewrite it.

@@ -1,10 +1,12 @@
 name: Instagram publish
 
-# One-tap "Post now" (owner, 24 Nov 2026): started ONLY by the app's Worker (POST /api/post) when the owner taps Post now on a Ready-to-post reel.
-# Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports each stage back to the app. Never scheduled.
+# One-tap "Post now" (owner, 24 Nov 2026): started by the app's Worker (POST /api/post) when the owner taps Post now on a Ready-to-post reel.
+# Studio upload (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; the studio uploads): also started by the Worker's
+# 2-minute cron at his approved time (design/auto-post.json, design/auto-post.md) with auto=1; each channel has a studio switch there (web off until tested). Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports
+# each stage back to the app. No GitHub schedule here (GitHub's crons start hours late).
 # Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), BASIC_AUTH_USER, BASIC_AUTH_PASS.
 # The token that starts it (GH_DISPATCH_TOKEN, Actions write on this repo only) lives in the Worker, never here.
-run-name: "Instagram publish · ${{ inputs.reel }}"
+run-name: "Instagram publish · ${{ inputs.auto == '1' && (inputs.dry == '1' && 'DRY RUN ' || 'AUTO ') || '' }}${{ inputs.dry == 'check' && 'TOKEN CHECK ' || '' }}${{ inputs.trial != '' && 'TRIAL ' || '' }}${{ inputs.channel }} ${{ inputs.reel }} ${{ inputs.trial_day }}"
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +25,21 @@ on:
         type: string
       first_line:
         description: "Trial only: replaces the caption's first line (a trial of an old reel needs fresh words)"
+        required: false
+        default: ''
+        type: string
+      trial_day:
+        description: "Studio trial (auto=1, trial set): the approved day key, YYYY-MM-DD or YYYY-MM-DD-r (his approval trial:<key> is read again)"
+        required: false
+        default: ''
+        type: string
+      auto:
+        description: "Studio upload (client 23 Dec 2026; design/auto-post.md): '1' = started by the Worker at his approved time; needs his valid approval and the channel's studio switch on"
+        required: false
+        default: ''
+        type: string
+      dry:
+        description: "With auto=1: '1' = dry run, goes as far as a processed Instagram container and publishes NOTHING. 'check' = token check only (posts nothing)"
         required: false
         default: ''
         type: string
@@ -45,15 +62,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # a channel with no studio upload, or a trial, is refused here before any secret is touched (the switch and his approval are checked in the publish step)
+      - name: Auto-post guard
+        if: inputs.auto == '1' || inputs.dry != ''
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          case "$CHANNEL" in web|tech|c3|story) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' has no studio upload"; exit 1;; esac
+          [ -z "$TRIAL" ] || [ "$CHANNEL" = web ] || { echo "::error::AUTO POST REFUSED: trials are web only"; exit 1; }
+          node scripts/auto-post-gate.mjs
+      - name: Token check (posts nothing)
+        if: inputs.dry == 'check'
+        env:
+          CHECK: '1'
+          REEL: showreel-check
+          CHANNEL: ${{ inputs.channel }}
+          INSTAGRAM_TOKEN: ${{ inputs.channel == 'web' && secrets.INSTAGRAM_TOKEN || '' }}
+          INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
+          INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
+          INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/ig-publish.mjs
       - name: Publish
+        if: inputs.dry != 'check'
         env:
           REEL: ${{ inputs.reel }}
           CHANNEL: ${{ inputs.channel }}
           TRIAL: ${{ inputs.trial }}
           FIRST_LINE: ${{ inputs.first_line }}
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          TRIAL_DAY: ${{ inputs.trial_day }}
+          AUTO: ${{ inputs.auto == '1' && '1' || '' }}
+          DRY: ${{ inputs.dry == '1' && '1' || '' }}
+          # an auto run gets the web token only for a web reel (the script refuses it unless the web switch is on and he approved it)
+          INSTAGRAM_TOKEN: ${{ (inputs.auto != '1' || inputs.channel == 'web') && secrets.INSTAGRAM_TOKEN || '' }}
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
+          INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/ig-publish.mjs

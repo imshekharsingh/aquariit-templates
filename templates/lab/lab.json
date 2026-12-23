@@ -1,193 +1,217 @@
 {
-  "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Keep every text SHORT (client 23 Dec: too much to read on a phone): a title of a few words, at most 2 one-line steps. Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark. A finished, reviewed reel of these channels goes here as a post task: { id, channel, title: 'Post: <topic>', reel: '<showreel name>', when: 'Today 20:00' } (the card shows the video, Save video, the post text with Copy; Done = posted). 'held' = tasks kept back until the client agrees the new name or picture in chat (coordinator 23 Dec); the apps never show them. Move one back into 'tasks' only on the coordinator's word.",
-  "channels": {
-    "sheet": {
-      "name": "Fix the Sheet",
-      "color": "#1e9e6e"
-    },
-    "tech": {
-      "name": "Tech",
-      "color": "#16a34a"
-    },
-    "c3": {
-      "name": "Turns Out",
-      "color": "#b8741a"
-    }
+ "_doc": "Lab (client 23 Dec 2026): one task at a time for every channel except web (Tech, Turns Out, Fix the Sheet). The app shows the first task here that is not done; the client does it and taps Done (with an answer when 'ask' is set), then the next one appears. Any builder adds a task by appending an object to 'tasks' (order = position). Keep every text SHORT (client 23 Dec: too much to read on a phone): a title of a few words, at most 2 one-line steps. Fields: id (unique, never reused), channel (a key of 'channels'), title, steps [text], copy [{label, text}] (each gets a Copy button), links [{label, url}], files [{label, url, save}] (images under /lab/ show inline; 'save' = the file name for Save), ask (optional question; the answer is required for Done), after (optional id that must be done first; default: every earlier task). Text may use {{<task id>}} for that task's answer. Done taps are stored in D1 lab_state via POST /api/lab and commented on the GitHub issue labelled lab-log (wakes whoever watches it). GET /api/lab returns { state: { <id>: { done_at, answer } } }. Undo removes the done mark. A finished, reviewed reel of these channels goes here as a post task: { id, channel, title: 'Post: <topic>', reel: '<showreel name>', when: 'Today 20:00' } (the card shows the video, Save video, the post text with Copy; Done = posted). 'held' = tasks kept back until the client agrees the new name or picture in chat (coordinator 23 Dec); the apps never show them. Move one back into 'tasks' only on the coordinator's word.",
+ "channels": {
+  "sheet": {
+   "name": "Fix the Sheet",
+   "color": "#1e9e6e"
   },
-  "tasks": [
+  "tech": {
+   "name": "Tech",
+   "color": "#16a34a"
+  },
+  "c3": {
+   "name": "Turns Out",
+   "color": "#b8741a"
+  }
+ },
+ "tasks": [
+  {
+   "id": "c3-bio",
+   "channel": "c3",
+   "title": "Turns Out: new bio",
+   "steps": [
+    "Edit profile > Bio: paste."
+   ],
+   "copy": [
     {
-      "id": "c3-bio",
-      "channel": "c3",
-      "title": "Turns Out: new bio",
-      "steps": [
-        "Edit profile > Bio: paste."
-      ],
-      "copy": [
-        {
-          "label": "Bio",
-          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
-        }
-      ]
+     "label": "Bio",
+     "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
     }
-  ],
-  "held": [
+   ]
+  },
+  {
+   "id": "c3-post-plane-window",
+   "channel": "c3",
+   "title": "Plane window: backup post",
+   "reel": "showreel-c3-why-plane-window",
+   "when": "Today 20:00",
+   "after": "c3-bio",
+   "steps": [
+    "Instagram posts it by itself at 8 PM. Post here by hand only if it's not on the grid by 8:15.",
+    "YouTube Short: upload by hand."
+   ]
+  },
+  {
+   "id": "c3-post-manhole",
+   "channel": "c3",
+   "title": "Manhole cover: backup post",
+   "reel": "showreel-c3-why-manhole",
+   "when": "Thu 24 Dec 20:00",
+   "after": "c3-post-plane-window",
+   "steps": [
+    "Instagram posts it by itself at 8 PM on Thu 24 Dec. Post here by hand only if the studio post fails (not on the grid by 8:15).",
+    "YouTube Short: upload by hand."
+   ]
+  }
+ ],
+ "held": [
+  {
+   "id": "sheet-ig-account",
+   "channel": "sheet",
+   "title": "New Instagram account",
+   "steps": [
+    "Profile > your name at the top > Add account > Create new account.",
+    "Username: the first free one below."
+   ],
+   "copy": [
     {
-      "id": "sheet-ig-account",
-      "channel": "sheet",
-      "title": "New Instagram account",
-      "steps": [
-        "Profile > your name at the top > Add account > Create new account.",
-        "Username: the first free one below."
-      ],
-      "copy": [
-        {
-          "label": "Usernames, in order",
-          "text": "fixthesheet\nfixthesheet.daily\nsheetfix.daily\nonecellfix"
-        }
-      ],
-      "ask": "Which username did you get?"
-    },
-    {
-      "id": "sheet-ig-pro",
-      "channel": "sheet",
-      "title": "Make it professional",
-      "steps": [
-        "Settings > Account type and tools > Switch to professional.",
-        "Creator, category Education."
-      ]
-    },
-    {
-      "id": "sheet-ig-profile",
-      "channel": "sheet",
-      "title": "Name, bio, picture",
-      "steps": [
-        "Edit profile: paste the name and bio, choose the picture."
-      ],
-      "copy": [
-        {
-          "label": "Name",
-          "text": "Fix the Sheet | Excel & Sheets fixes"
-        },
-        {
-          "label": "Bio",
-          "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
-        }
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/fix-the-sheet-profile.png",
-          "save": "fix-the-sheet-profile.png"
-        }
-      ]
-    },
-    {
-      "id": "sheet-post-01",
-      "channel": "sheet",
-      "title": "Post: #N/A fix (Nº 01)",
-      "reel": "showreel-sheet-01-trim",
-      "when": "Today 20:30",
-      "after": "sheet-ig-profile"
-    },
-    {
-      "id": "c3-name",
-      "channel": "c3",
-      "title": "@itturns.out: new name",
-      "steps": [
-        "@itturns.out > Edit profile > Name: paste. The handle stays."
-      ],
-      "copy": [
-        {
-          "label": "Name",
-          "text": "Turns Out · Why is it like that?"
-        }
-      ]
-    },
-    {
-      "id": "c3-picture",
-      "channel": "c3",
-      "title": "Turns Out: new picture",
-      "steps": [
-        "Save it, then Edit profile > Edit picture."
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/turns-out-profile.png",
-          "save": "turns-out-profile.png"
-        }
-      ]
-    },
-    {
-      "id": "sheet-youtube",
-      "channel": "sheet",
-      "title": "Fix the Sheet on YouTube",
-      "steps": [
-        "YouTube > your picture > Create a channel: Fix the Sheet.",
-        "Handle {{sheet-ig-account}} if free. Same picture, paste the description."
-      ],
-      "copy": [
-        {
-          "label": "Description",
-          "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
-        }
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/fix-the-sheet-profile.png",
-          "save": "fix-the-sheet-profile.png"
-        }
-      ],
-      "ask": "Which YouTube handle did you get?"
-    },
-    {
-      "id": "c3-youtube",
-      "channel": "c3",
-      "title": "Turns Out on YouTube",
-      "steps": [
-        "YouTube > your picture > Create a channel: Turns Out.",
-        "Handle @itturnsout (or @turnsout.why). Same picture, paste the description."
-      ],
-      "copy": [
-        {
-          "label": "Description",
-          "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
-        }
-      ],
-      "files": [
-        {
-          "label": "Picture",
-          "url": "/lab/turns-out-profile.png",
-          "save": "turns-out-profile.png"
-        }
-      ],
-      "ask": "Which YouTube handle did you get?"
-    },
-    {
-      "id": "sheet-ig-token",
-      "channel": "sheet",
-      "title": "Let the app read Fix the Sheet's numbers",
-      "steps": [
-        "On a computer: Meta for Developers > your app > Instagram API > Add account {{sheet-ig-account}} > Generate token.",
-        "Paste it as the GitHub secret INSTAGRAM_TOKEN_4. Never in chat."
-      ],
-      "copy": [
-        {
-          "label": "Secret name",
-          "text": "INSTAGRAM_TOKEN_4"
-        }
-      ],
-      "links": [
-        {
-          "label": "Meta for Developers",
-          "url": "https://developers.facebook.com/apps/"
-        },
-        {
-          "label": "GitHub secrets",
-          "url": "https://github.com/imshekharsingh/aquariit-templates/settings/secrets/actions"
-        }
-      ]
+     "label": "Usernames, in order",
+     "text": "fixthesheet\nfixthesheet.daily\nsheetfix.daily\nonecellfix"
     }
-  ]
+   ],
+   "ask": "Which username did you get?"
+  },
+  {
+   "id": "sheet-ig-pro",
+   "channel": "sheet",
+   "title": "Make it professional",
+   "steps": [
+    "Settings > Account type and tools > Switch to professional.",
+    "Creator, category Education."
+   ]
+  },
+  {
+   "id": "sheet-ig-profile",
+   "channel": "sheet",
+   "title": "Name, bio, picture",
+   "steps": [
+    "Edit profile: paste the name and bio, choose the picture."
+   ],
+   "copy": [
+    {
+     "label": "Name",
+     "text": "Fix the Sheet | Excel & Sheets fixes"
+    },
+    {
+     "label": "Bio",
+     "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
+    }
+   ],
+   "files": [
+    {
+     "label": "Picture",
+     "url": "/lab/fix-the-sheet-profile.png",
+     "save": "fix-the-sheet-profile.png"
+    }
+   ]
+  },
+  {
+   "id": "sheet-post-01",
+   "channel": "sheet",
+   "title": "Post: #N/A fix (Nº 01)",
+   "reel": "showreel-sheet-01-trim",
+   "when": "Today 20:30",
+   "after": "sheet-ig-profile"
+  },
+  {
+   "id": "c3-name",
+   "channel": "c3",
+   "title": "@itturns.out: new name",
+   "steps": [
+    "@itturns.out > Edit profile > Name: paste. The handle stays."
+   ],
+   "copy": [
+    {
+     "label": "Name",
+     "text": "Turns Out · Why is it like that?"
+    }
+   ]
+  },
+  {
+   "id": "c3-picture",
+   "channel": "c3",
+   "title": "Turns Out: new picture",
+   "steps": [
+    "Save it, then Edit profile > Edit picture."
+   ],
+   "files": [
+    {
+     "label": "Picture",
+     "url": "/lab/turns-out-profile.png",
+     "save": "turns-out-profile.png"
+    }
+   ]
+  },
+  {
+   "id": "sheet-youtube",
+   "channel": "sheet",
+   "title": "Fix the Sheet on YouTube",
+   "steps": [
+    "YouTube > your picture > Create a channel: Fix the Sheet.",
+    "Handle {{sheet-ig-account}} if free. Same picture, paste the description."
+   ],
+   "copy": [
+    {
+     "label": "Description",
+     "text": "Your spreadsheet, fixed in 20 seconds. One fix a day. Works in Excel and Google Sheets."
+    }
+   ],
+   "files": [
+    {
+     "label": "Picture",
+     "url": "/lab/fix-the-sheet-profile.png",
+     "save": "fix-the-sheet-profile.png"
+    }
+   ],
+   "ask": "Which YouTube handle did you get?"
+  },
+  {
+   "id": "c3-youtube",
+   "channel": "c3",
+   "title": "Turns Out on YouTube",
+   "steps": [
+    "YouTube > your picture > Create a channel: Turns Out.",
+    "Handle @itturnsout (or @turnsout.why). Same picture, paste the description."
+   ],
+   "copy": [
+    {
+     "label": "Description",
+     "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily."
+    }
+   ],
+   "files": [
+    {
+     "label": "Picture",
+     "url": "/lab/turns-out-profile.png",
+     "save": "turns-out-profile.png"
+    }
+   ],
+   "ask": "Which YouTube handle did you get?"
+  },
+  {
+   "id": "sheet-ig-token",
+   "channel": "sheet",
+   "title": "Let the app read Fix the Sheet's numbers",
+   "steps": [
+    "On a computer: Meta for Developers > your app > Instagram API > Add account {{sheet-ig-account}} > Generate token.",
+    "Paste it as the GitHub secret INSTAGRAM_TOKEN_4. Never in chat."
+   ],
+   "copy": [
+    {
+     "label": "Secret name",
+     "text": "INSTAGRAM_TOKEN_4"
+    }
+   ],
+   "links": [
+    {
+     "label": "Meta for Developers",
+     "url": "https://developers.facebook.com/apps/"
+    },
+    {
+     "label": "GitHub secrets",
+     "url": "https://github.com/imshekharsingh/aquariit-templates/settings/secrets/actions"
+    }
+   ]
+  }
+ ]
 }
