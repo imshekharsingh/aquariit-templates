@@ -10,11 +10,11 @@ Fresh-viewer tests (23 Dec): question UNSURE, 4/5 want to watch. Answer: knew it
 
 ## Script (af_heart 0.85; each line 8+ words)
 1. 0.25 Why does every stop sign have exactly eight sides?
-2. ~2.8 From the other road, all you see is its plain grey back.
+2. ~2.8 From across the junction, all you see is its plain grey back.
 3. ~6.6 No word, no red, so how would you know what it says?
 4. ~11.0 Lots of other signs are circles, triangles, diamonds or squares. (not "every": school pentagons, pennants etc. exist)
 5. ~15.2 Turns out, only a stop sign is allowed to have eight sides.
-6. ~19.6 So even from behind, its outline tells you that road has to stop.
+6. ~19.6 So even from behind, its outline tells you those drivers have to stop.
 7. ~24.4 Send this to someone who's learning to drive.
 (~72 words, ~28.5 s)
 
@@ -29,3 +29,6 @@ G 24.4-end Send line; end card at y 1300: "Its back still says stop." Source lin
 
 ## Caption clearance (check on the board stills)
 Caption pill y 372-520; header fade to 560. Sign back y 700-1250 in A-C; three extra backs at y 780-1150 (sides x 80-300 and 780-1000); end card y 1300-1520; nothing below y 1600.
+
+## v3.1 (builder, after re-reading the 1925 source)
+The Virginia report says the shape lets "drivers facing the back of the sign" know that ONCOMING drivers have a stop sign (across the junction, same road). Camera = across the junction looking at the far corner's sign from behind; the headlights come toward us from beyond the sign and stop at its line. Lines 2 and 6 reworded to match ("from across the junction", "those drivers have to stop"); shot B/F follow this, not "main road vs side road".
