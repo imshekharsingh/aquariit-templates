@@ -52,6 +52,13 @@
       "kind": "experiment",
       "first_line": "Button jumps when you tap it? 🛒",
       "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s)"
+    },
+    {
+      "day": "2026-12-25",
+      "reel": "showreel-96-ticker",
+      "kind": "experiment",
+      "first_line": "Ticker jumps back on every loop? 📰",
+      "why": "Experiment 9: the November look on a new topic (news ticker, web study's 31 Dec slot); judge skip < 50 % and reach > 1,140 against 92-textjump"
     }
   ],
   "history": [

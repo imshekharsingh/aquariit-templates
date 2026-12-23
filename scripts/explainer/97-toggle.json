@@ -1,7 +1,7 @@
 {
  "name": "showreel-97-toggle",
  "seek": "scripts/explainer/97-toggle.html",
- "dur": 23,
+ "dur": 24.2,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -58,7 +58,7 @@
    "hot": "#ff5a4a"
   }
  },
- "max_len": 24,
+ "max_len": 24.5,
  "calm": {
   "dur": 23.7,
   "beats": [

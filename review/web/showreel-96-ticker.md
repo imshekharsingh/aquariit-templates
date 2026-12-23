@@ -9,7 +9,7 @@ TRIED AND REJECTED: decimal-place number wiggle (coordinator: a wiggle the day b
 NEXT: bar review, cloud draft, finish render, unhide; posted-check ~20:30 IST Fri 25.
 STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
-CURRENT DRAFT: #1 run 51277108218 DRAFT: PASS 702bb8ac (cloud, matches the reviewed local draft); finish render next
+CURRENT DRAFT: #1 run 51277108218 DRAFT: PASS 702bb8ac; finish render run 51279232314 PASS, unhidden for Fri 25 20:00 IST
 
 SCRIPT: TIMED 23 Dec 55 words, 21.92 s, 2.51 w/s (voice pack bd0ef961a644, af_heart .86, gap .55; spoken 0.05-21.97 s)
 
@@ -43,7 +43,7 @@ SCRIPT: Why does your ticker jump on every loop? / It slides, then snaps back to
 10. Facts: PASS: MDN translate (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-96-ticker, channel web, postOn 2026-12-25 20:00, hidden true until the finish render; trial
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51279232314 (finish=yes, 23 Dec), Output QA PASS (issue #4614; WARN only: SPREAD waived, FOCUS, MUTE, FLICKER), -14.0 LUFS, -2.6 dBTP; R2 v/showreel-96-ticker.mp4 (34 MB), v/ver/showreel-96-ticker-v1.mp4; full-size frames looked at (fullsize-run51279232314, send)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one screen and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the ticker never stops
 16. Continuity: PASS: AUTO FLOW: continuity 79% (calm web line); one screen from 0 to the end

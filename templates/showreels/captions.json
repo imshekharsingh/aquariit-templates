@@ -8076,7 +8076,7 @@
   "channel": "web",
   "postOn": "2026-12-25",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
   "aiLabel": false,
   "about": "A news ticker on a phone slides one copy of its text, runs out, and snaps back to the start on every loop. Fix: the text twice in the track, slide it -50 % (MDN translate: a percentage is of the element's own box). Web TRIAL for Fri 25 Dec 20:00 IST, experiment 9 (the November look, design/nov-look.md).",
