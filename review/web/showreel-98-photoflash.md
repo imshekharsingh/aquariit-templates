@@ -13,6 +13,8 @@ STEP: build, local draft, bar review, cloud draft, finish render, unhide.
 
 SCRIPT: TIMED 23 Dec 55 words, 22.76 s, 2.42 w/s (voice pack 248ebb9ac04d, af_heart .86, gap .55; spoken 0.03-22.80 s)
 
+CURRENT DRAFT: #1 run 51319774122 DRAFT: PASS 567e69f7 (cloud, matches LOCAL DRAFT 567e69f7); finish render next
+
 ## LOCKED
 - experiment 7: no music bed at all; the voice plus a soft UI click on every change (a brighter click per flash, softer per fixed photo, ticks for the rule, taps on the chips) (design/trial-plan.json ladder; Ref 49 RS-49-7)
 - the November look (design/nov-look.md): question hook that leaves ~3 s, one small card, amber accent, red on the fault only
@@ -226,3 +228,4 @@ CONFIRM (independent critic, 2026-12-23): GRADE unchanged STORY 7, LOOK 7, MOTIO
 BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-98-photoflash.bar.jpg
 CRITIC: READY (independent critic, 2026-12-23, November look local draft 567e69f7)
 HAND-OFF (critic confirm, 23 Dec): READY at 35/50 on 567e69f7; 3 of 3 booked fixes hold; four scrolls read calm, clear of the re-deal; ear check of the finish draft by the owner chat still open; LOCKED: 2 of 2 hold.
+PREFLIGHT-ALL: PASS 567e69f7 (showreel-98-photoflash, 55 s)
