@@ -9,7 +9,8 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
 - Scene: scripts/explainer/96-popjump.html (its own scene; structure learned from 95-spinwobble.html), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a full-size centred popup (it hid the page's left edge, so the jump could not be seen); lean-ins that cut the popup's words at the card edge.
 STEP: REWORK 23 Dec ~21:35 IST (coordinator looked at the frames: page near invisible behind the popup, close-ups showed an empty panel). Changed: lighter dim, real coats on the cards, one light lean that keeps page edge + scrollbar in the same shot, held outline of where the page was, width arrow on "wider". Voice and timing unchanged. v1 render hidden.
-NEXT: cloud Draft #2, open every full-size frame, finish render v2, unhide; then his approval in the app; posted-check Mon 28.
+WATCHED: OK (builder, 23 Dec): every full-size frame of draft #3 opened, one per second; looked at stills only, sound judged by the meters.
+NEXT: finish render v2, unhide; his approval in the app; posted-check Mon 28.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the jump
@@ -17,7 +18,7 @@ NEXT: cloud Draft #2, open every full-size frame, finish render v2, unhide; then
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: #1 run 51279176687 DRAFT: PASS effdfd69 (not sent to the app: release check, client 20 Dec)
+CURRENT DRAFT: #3 run 51387110525 DRAFT: PASS 14a8c835 (not sent to the app: release check, client 20 Dec)
 CLIENT NOTES: 0 of 0 hold (no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Mon 28 Dec 20:00 IST
 
