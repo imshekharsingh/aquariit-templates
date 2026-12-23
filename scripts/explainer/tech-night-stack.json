@@ -2,7 +2,7 @@
  "name": "showreel-tech-night-stack",
  "seek": "scripts/explainer/tech-night-stack.html",
  "style": "Tech buyer's-question reel (verdict series): is night mode real, or faked? Our own phone on a dark street; its camera fires up to 15 quick grainy shots that fan out behind it, line up (the piece where the cat moved drops away), then stack into the screen and the grain really averages out. Reveal: it isn't one photo, it's many stacked; the phone only picks brightness and colour (two dials). Verdict: one SKIP stamp on the phone (paying more just for night mode), Pixel 10a chip (Night Sight, $549). Send line, NEXT end card over the dimmed phone. One still camera with a slow push; house look tech-graphite-cobalt.",
- "dur": 35.6,
+ "dur": 36.8,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -17,18 +17,18 @@
   "gap": 1.0,
   "at": [
    0.2,
-   2.1,
-   5.15,
-   9.9,
-   13.55,
-   15.6,
-   16.6,
-   19.6,
-   21.0,
-   22.7,
-   25.85,
-   27.6,
-   31.0
+   2.25,
+   5.3,
+   10.1,
+   13.8,
+   16.25,
+   17.85,
+   20.3,
+   22.05,
+   24.25,
+   27.3,
+   29.65,
+   32.4
   ],
   "speeds": [
    null,
@@ -40,10 +40,10 @@
    null,
    null,
    null,
+   0.8,
    null,
    null,
-   null,
-   null
+   0.8
   ]
  },
  "qa": {
@@ -65,11 +65,11 @@
   },
   "mute": {
    "before": {
-    "say": "stacking"
+    "say": "grainy"
    },
    "after": [
-    33.0,
-    33.5
+    17.6,
+    18.1
    ],
    "span": 1.5
   },
@@ -107,9 +107,14 @@
   },
   "textclear_ok": [
    [
-    30.8,
-    35.6,
-    "the SKIP stamp's word sits on its own graphite fill by design (series stamp, scripts/kit/payorskip.js); its line sits on the phone's photo"
+    6.4,
+    9.6,
+    "the 15 photo slides fanning out behind the phone: small drawn windows, no text (OCR reads the lit window grid)"
+   ],
+   [
+    27.0,
+    36.8,
+    "the SKIP stamp's word sits on its own graphite fill by design (series stamp, scripts/kit/payorskip.js)"
    ]
   ],
   "flicker_ok": []
