@@ -8,7 +8,8 @@ CLIENT'S WORDS: 23 Dec 08:57 IST "our animation hasn't changed much compared to 
   similar design approach, fonts, and a strategy"; 09:00 IST "rework today's trial reel and regular reel to go back to same pattern ... from today".
 - New scene: scripts/explainer/92-textjump.html (from scripts/explainer/numbers.html, the 31 Oct winner's own source).
 TRIED AND REJECTED: "The fix:" opener (SCRIPT CLEAR LABEL) -> "Here's the fix:"; banner second line peeking while the box grows (bar round 1) -> hidden until it fits.
-POSTED: Wed 23 Dec 15:34 IST as an Instagram Trial (posted-check run 51364467525, marked). NEXT: 24/72 h reach + skip vs 83/85/87/89 (morning audit).
+POSTED: Wed 23 Dec 15:34 IST as an Instagram Trial (posted-check run 51364467525, marked).
+NEXT: 24/72 h reach + skip vs 83/85/87/89 (morning audit).
 STEP: build, local draft, bar review, cloud draft, finish render, unhide. FALLBACK: 89-readjump (rendered, hidden) if this is not through by 18:30 IST.
 
 SCRIPT: TIMED 23 Dec 52 words, 20.46 s, 2.54 w/s (voice pack 32a3e852b947, af_heart .86, gap .55; spoken 0.06-20.51 s, last word 1.9 s+ before the end)
