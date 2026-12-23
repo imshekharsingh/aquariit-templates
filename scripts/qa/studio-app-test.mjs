@@ -64,7 +64,7 @@ await page.route('**/*', async (route) => {
   const type = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' }[extname(f)] || 'application/octet-stream';
   return route.fulfill({ contentType: type, body: readFileSync(f) });
 });
-const shot = async (n, full) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, n + '.png'), fullPage: !!full }); };
+const shot = async (n, full) => { if (SHOTS) { await page.waitForTimeout(900); await page.evaluate(() => { const t = document.getElementById('toast'); if (t) t.className = 'toast'; }); await page.waitForTimeout(300); } if (SHOTS) await page.screenshot({ path: join(SHOTS, n + '.png'), fullPage: !!full }); };
 const ok = (c, msg) => { if (!c) fails.push(msg); };
 await page.goto('http://studio.test/studio/');
 await page.waitForFunction(() => document.querySelectorAll('.lineup .card, .lineup .line-card').length > 0, null, { timeout: 8000 }).catch(() => {});
