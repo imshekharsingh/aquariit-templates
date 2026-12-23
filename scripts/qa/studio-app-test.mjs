@@ -13,6 +13,8 @@ const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.a
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const TODAY = '2026-12-23', NOW = Date.parse('2026-12-23T19:30:00+05:30');
 const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf8'));
+// the furthest day of the week view, on a channel with nothing planned that day
+caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt: '20:00', hidden: true, caption: 'Test rework reel?', looked: { ok: false, line: 'Being reworked', by: 'test' } };
 // a fixed evening: tonight's web reel ready, tonight's trial ready, a hidden reel with no note, a remade Thursday slot, Turns Out ready (Lab channel)
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
@@ -103,6 +105,7 @@ ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
 { const st = await page.$$('[data-story]'); ok(st.length === 1 && /1\. Dad learns to text/.test(await st[0].textContent()) && /Waiting for the Instagram account/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); }
+{ const why = await page.$$eval('.lane.empty[data-ig=rework]', (l) => l.map((e) => e.textContent)); ok(why.some((t) => /Being reworked · Test rework reel/.test(t)), 'A planned reel being reworked shows on its day with its title, not "No reel planned" (' + why.join(' | ') + ')'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
 if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');

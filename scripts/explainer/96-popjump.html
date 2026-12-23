@@ -39,22 +39,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pg .tile{flex:1;border-radius:14px;background:#2e2b34;position:relative;overflow:hidden}
 #pg .tile svg{position:absolute;left:50%;top:6px;width:52px;height:68px;margin-left:-26px}
 #pg .btn{position:absolute;left:0;top:222px;height:36px;padding:0 18px;border-radius:18px;background:#3a3642;color:var(--paper);font:600 18px/36px var(--u);white-space:nowrap}
-#old{left:392px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
+#old{left:52px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
 #echo{left:0;top:0;width:340px;height:286px;opacity:0}
-#echo i{position:absolute;border-radius:6px;border:2px solid rgba(255,90,74,.9)}
+#echo i{position:absolute;border-radius:6px;border:2px solid var(--red);background:rgba(255,90,74,.35)}
 #guide{left:44px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
 #dim{left:-80px;top:0;width:524px;height:286px;background:rgba(8,7,10,.14);opacity:0}
 #sbt{left:444px;top:0;width:24px;height:286px;background:#26232b}
 #sbt i{position:absolute;left:6px;top:34px;width:12px;height:74px;border-radius:5px;background:#6f6a74}
 #strip{left:444px;top:0;width:24px;height:286px;opacity:0;background:repeating-linear-gradient(135deg,rgba(255,90,74,.55) 0 3px,transparent 3px 8px);box-shadow:inset 0 0 0 2px var(--red)}
 #gut{left:444px;top:2px;width:24px;height:282px;border:2px dashed var(--acc);border-radius:4px;opacity:0}
-#wide{left:56px;top:113px;width:400px;height:14px;opacity:0}
-#wide i{position:absolute;left:0;right:0;top:4px;height:6px;border-radius:2px;background:var(--red)}
-#wlab{left:184px;top:259px;height:30px;padding:0 12px;border-radius:15px;background:var(--red);color:#121110;font:700 18px/30px var(--m);letter-spacing:.1em;opacity:0}
+#wide{top:263px;height:12px;opacity:0}
+#wide i{position:absolute;left:9px;right:9px;top:4px;height:4px;background:var(--red)}
 #flash{left:444px;top:0;width:24px;height:286px;background:var(--red);opacity:0}
-#wide b,#wide u{position:absolute;top:0;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent}
-#wide b{left:-2px;border-right:10px solid var(--red)}#wide u{right:-2px;border-left:10px solid var(--red)}
-#lock{left:438px;top:132px;width:36px;height:36px;border-radius:50%;background:var(--red);opacity:0}
+#wide b,#wide u{position:absolute;top:0;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#wide b{left:0;border-right:10px solid var(--red)}#wide u{right:0;border-left:10px solid var(--red)}
+#lock{left:424px;top:132px;width:36px;height:36px;border-radius:50%;background:var(--red);opacity:0}
 #lock svg{position:absolute;left:9px;top:8px;width:18px;height:20px}
 /* the overlays: a popup, a menu, a cookie banner */
 #pop{top:118px;width:200px;height:142px;border-radius:18px;background:#2b2831;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px #3b3742;opacity:0}
@@ -88,7 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>page</span> <span class="acc">jump</span> <span>on</span></span><span class="ln"><span>every</span> <span>popup?</span></span></div>
 <div id="scr" class="a" data-subject data-ui>
  <div id="zm" class="a">
-  <div id="echo" class="a"><i style="left:0;top:24px;width:118px;height:18px"></i><i style="left:200px;top:24px;width:140px;height:18px"></i><i style="left:0;top:60px;width:150px;height:26px"></i><i style="left:0;top:94px;width:190px;height:18px"></i><i style="left:0;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:118px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:236px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:0;top:222px;width:124px;height:36px;border-radius:18px"></i></div>
+  <div id="echo" class="a"><i style="left:0;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:118px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:236px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:0;top:222px;width:124px;height:36px;border-radius:18px"></i></div>
   <div id="pg" class="a">
    <div class="nav"><div class="logo"><i></i>NORTHWIND</div><div class="links">Coats Boots Sale</div></div>
    <h1>Winter coats</h1>
@@ -175,10 +174,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       s.pop = out(P(t, A.open, A.open + .35)); s.lock = out(P(t, A.locks + .05, A.locks + .3));
       s.sb = 1 - io(P(t, A.disappears - .05, A.disappears + .2));
       s.strip = P(t, A.its - .05, A.its + .07) * (1 - P(t, A.slides + .2, A.slides + .6) * .6);
-      s.shift = GUT / 2 * io(P(t, A.slides - .1, A.slides + .2)); s.ghost = .85 * P(t, A.slides - .1, A.slides + .1);
+      s.shift = GUT / 2 * io(P(t, A.slides - .1, A.slides + .2));
     }
     else if (t < A.now - .3) {                                            // the rule types; the popup closes, the page goes back
-      var c = 1 - io(P(t, A.fix - .3, A.fix + .05)); s.pop = c; s.lock = c; s.sb = 1 - c * (1 - 0); s.sb = 1 - c; s.shift = GUT / 2 * c; s.ghost = .85 * c;
+      var c = 1 - io(P(t, A.fix - .3, A.fix + .05)); s.pop = c; s.lock = c; s.sb = 1 - c * (1 - 0); s.sb = 1 - c; s.shift = GUT / 2 * c;
       s.gut = P(t, A.gutter, A.gutter + .3) * .9;
     }
     else {                                                                // stable: the strip is kept, nothing moves
@@ -205,15 +204,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var kick = !S.stable && t < A.open ? (S.shift / (GUT / 2)) * 2 : 0;
     $('scr').style.opacity = 1; $('scr').style.transform = 'translate(' + kick.toFixed(1) + 'px,' + ((1 - rise) * 340 + drift).toFixed(1) + 'px) scale(' + mix(.62, 1, rise).toFixed(3) + ')';
     // light lean-ins inside the card, held on the right edge: the whole page, its edge and the scrollbar stay in the same shot
-    var zk = 0, zf = [234, 143], zg = [234, 143], zs = 1, zr = 0;
-    [[A.locks + .2, A.fix - .5, 1.12, 468, 132, 468, 132, 2], [A.stays - .15, A.moves + .4, 1.12, 468, 132, 468, 132, 2]].forEach(function(z){
-      var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; zf = [z[3], z[4]]; zg = [z[5], z[6]]; zr = z[7]; } });
-    // words that would meet the card edge step out while the camera leans in (right lean: the page's words; left lean: the links and the popup)
-    var hideR = zr === 1 ? Math.min(1, zk * 3) : 0, hideL = zr === 0 ? zk : 0;   // zr 2: a light lean that keeps the whole page in frame
-    [].forEach.call(document.querySelectorAll('#pg .logo, #pg h1, #pg .sub, #pg .btn'), function(e){ e.style.opacity = (1 - hideR).toFixed(2); e.style.visibility = hideR > .5 ? 'hidden' : 'visible'; });
-    var TL = document.querySelectorAll('#pg .tile'); TL[0].style.opacity = (1 - hideR).toFixed(2); TL[2].style.opacity = (1 - hideL).toFixed(2); TL[1].style.opacity = 1;
-    [0, 2].forEach(function(i){ TL[i].style.visibility = (i ? hideL : hideR) > .5 ? 'hidden' : 'visible'; });
-    document.querySelector('#pg .links').style.opacity = (1 - Math.max(hideR, hideL)).toFixed(2); document.querySelector('#pg .links').style.visibility = Math.max(hideR, hideL) > .5 ? 'hidden' : 'visible';
+    var zk = 0, zf = [234, 143], zg = [234, 143], zs = 1;
+    [[A.locks + .2, A.fix - .5, 1.06, 468, 132, 468, 132], [A.stays - .15, A.moves + .4, 1.06, 468, 132, 468, 132]].forEach(function(z){
+      var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; zf = [z[3], z[4]]; zg = [z[5], z[6]]; } });
     var sc = mix(1, zs, zk), tx = mix(0, zg[0] - zf[0] * zs, zk), ty = mix(0, zg[1] - zf[1] * zs, zk);
     $('zm').style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
     // the page: centred in what is left of the width; the overlays sit in the same box
@@ -225,16 +218,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // after the slow slide, the outline of where the page WAS holds in red until the fix, so the 12 px gap reads at phone size
     var held = !S.stable && t < A.fix ? P(t, A.slides + .1, A.slides + .18) * (1 - P(t, A.fix - .45, A.fix - .3)) : 0;
     $('echo').style.opacity = Math.max(E.k * .8, held * .9).toFixed(2); $('echo').style.transform = 'translateX(' + (held > 0 ? base : E.wasOpen ? base + GUT / 2 : base).toFixed(1) + 'px)';
-    [].forEach.call($('echo').children, function(e, i){ e.style.visibility = hideR > .5 && [0, 2, 3, 4, 7].indexOf(i) >= 0 ? 'hidden' : 'visible'; });
     $('pg').style.filter = E.snap ? 'blur(1.2px)' : 'none';
-    var slid = held;   // the page's old right edge, dashed, beside the outline
+    var slid = held;   // the page's old left edge, dashed, beside the outlines
     $('old').style.opacity = slid.toFixed(2);
     $('guide').style.opacity = Math.max(S.ghost, S.stable ? .9 * (1 - P(t, A.moves + .6, A.works - .3)) : 0).toFixed(2);
     $('guide').style.borderLeftColor = S.stable ? 'var(--acc)' : 'var(--red)';
     $('dim').style.width = (pw + 80) + 'px'; $('dim').style.opacity = Math.max(S.pop, S.cook * .4).toFixed(2);
-    var pk = S.pop, pp = $('pop'); pp.style.left = (left + 130).toFixed(1) + 'px'; var hl = Math.min(1, hideL * 3); pp.style.opacity = (pk * (1 - hl)).toFixed(2); pp.style.visibility = pk * (1 - hl) < .02 ? 'hidden' : 'visible'; pp.style.transform = 'translateY(' + ((1 - pk) * 14).toFixed(1) + 'px) scale(' + mix(.94, 1, pk).toFixed(3) + ')';
+    var pk = S.pop, pp = $('pop'); pp.style.left = (left + 130).toFixed(1) + 'px'; pp.style.opacity = pk.toFixed(2); pp.style.visibility = pk < .02 ? 'hidden' : 'visible'; pp.style.transform = 'translateY(' + ((1 - pk) * 14).toFixed(1) + 'px) scale(' + mix(.94, 1, pk).toFixed(3) + ')';
     var mn = $('menu'); mn.style.left = (left + BW - 140).toFixed(1) + 'px'; mn.style.opacity = S.menu.toFixed(2); mn.style.transform = 'translateY(' + ((1 - S.menu) * -10).toFixed(1) + 'px)';
-    var bt = document.querySelector('#pg .btn'); if (hideR < .5) { var bh = Math.max(S.cook, Math.min(1, hideL * 3)); bt.style.opacity = (1 - bh).toFixed(2); bt.style.visibility = bh > .5 ? 'hidden' : 'visible'; }
+    var bt = document.querySelector('#pg .btn'); bt.style.opacity = (1 - S.cook).toFixed(2); bt.style.visibility = S.cook > .5 ? 'hidden' : 'visible';
     var ck = $('cook'); ck.style.left = (left).toFixed(1) + 'px'; ck.style.width = BW + 'px'; ck.style.opacity = S.cook.toFixed(2); ck.style.transform = 'translateY(' + ((1 - S.cook) * 30).toFixed(1) + 'px)';
     // the scrollbar: slides out to the right when it goes; the thumb creeps while the page is open
     var sb = $('sbt'); sb.style.opacity = S.stable ? 1 : S.sb.toFixed(2); sb.style.transform = 'translateX(' + ((1 - S.sb) * (S.stable ? 0 : 20)).toFixed(1) + 'px)';
@@ -243,7 +235,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('strip').style.opacity = S.strip.toFixed(2);
     var wk = !S.stable && t < A.fix ? out(P(t, A.wider - .1, A.wider + .12)) * (1 - P(t, A.fix - .45, A.fix - .3)) : 0, wd = $('wide');
     wd.style.opacity = wk > 0 ? 1 : 0;
-    $('flash').style.opacity = !S.stable && t < A.fix ? (P(t, A.its - .05, A.its + .05) * (1 - P(t, A.its + .25, A.its + .6))).toFixed(2) : 0; wd.style.transform = 'scaleX(' + Math.max(.01, wk).toFixed(3) + ')';
+    $('flash').style.opacity = !S.stable && t < A.fix ? (P(t, A.its - .05, A.its + .05) * (1 - P(t, A.its + .25, A.its + .6))).toFixed(2) : 0; var ww = 24 + 386 * wk; wd.style.width = ww.toFixed(1) + 'px'; wd.style.left = (247 - ww / 2).toFixed(1) + 'px';
     // the popup is live: the email types itself while the page sits locked (a state change on the hero, on the voice's 'scrollbar disappears' line)
     var tk = t >= A.open && t < A.fix ? P(t, A.scrolling, A.its + .2) : 0, em = 'you@mail.com', fl = $('pop').querySelector('.f');
     if (tk > 0) { var nC = Math.round(em.length * tk); fl.innerHTML = '<span style="color:var(--paper)">' + em.slice(0, nC) + '</span>' + (nC < em.length ? '<span style="opacity:' + (Math.floor(t * 4) % 2 ? 1 : .2) + '">|</span>' : ''); }

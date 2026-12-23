@@ -103,3 +103,39 @@ jobs:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/ig-publish.mjs
+  # The same reel as a YouTube Short (client 23 Dec 2026 20:36 IST: every reel goes to Instagram AND its channel's Shorts; one approval covers both).
+  # Runs only after the Instagram post succeeded; its own failure never touches the Instagram result. A channel whose Shorts are off is skipped.
+  # Owner: thread "Upload every reel to Shorts" (scripts/yt-publish.mjs, design/auto-post.json youtube.channels).
+  short:
+    needs: publish
+    if: inputs.auto == '1' && inputs.dry == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: yt-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: YouTube Short
+        env:
+          MODE: post
+          CHAIN: '1'
+          REEL: ${{ inputs.reel }}
+          KEY: ${{ inputs.trial_day != '' && format('trial:{0}', inputs.trial_day) || inputs.reel }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        # nothing starts this job again once the reel is marked Posted, so it retries here: 3 tries, a minute apart. Each try first looks at the app's mark
+        # and the channel's uploads, so a retry never uploads twice. Exit 2 = Google locked it to private: a retry can't help.
+        run: |
+          for n in 1 2 3; do
+            node scripts/yt-publish.mjs && exit 0; rc=$?
+            [ $rc = 2 ] && break
+            [ $n = 3 ] || sleep 60
+          done
+          echo "::error::The Short for $KEY did not go up. The reel is on Instagram; run yt-publish.yml mode=post for it."
+          exit 1

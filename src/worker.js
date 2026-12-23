@@ -1559,11 +1559,11 @@ async function autoApi(request, env) {
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
 // start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
-// for two scopes (upload + read-only, nothing that can delete or edit); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
+// for upload, read-only and youtube (adding a Short to a playlist needs it, client 23 Dec 22:31 IST; Google has no narrower one. Our code never deletes); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
 // says which channel is connected where. Uploads: scripts/yt-publish.mjs.
-const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', YT_STATE_MS = 15 * 60e3;
+const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube', YT_STATE_MS = 15 * 60e3;
 export const YT_CHANNELS = ['web', 'tech', 'c3', 'story'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
 async function ytDb(env) {

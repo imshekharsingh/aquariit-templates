@@ -5008,7 +5008,33 @@ The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /
 - Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
 - Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
 
+## 23 Dec 2026 ~22:25 IST · 96-popjump rework, second pass
+- Full-size frames of the first rework showed red outlines cutting through the words, the page jammed on the card's left edge, a sliced lock icon and a ragged arrow. Fixed: outlines on the cards and button only, gentler lean with a margin, arrow in its own lane. Every check had passed that version; opening the frames found it.
 ## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
 /api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
+
+## 23 Dec 2026 ~22:55 IST · Planned reels being reworked show on their day
+A hidden reel with looked.ok false and no heldNote used to leave its day reading "No reel planned" (popup jump, Mon 28 Dec). It now reads "Being reworked · <title>". studio-live-shots scrolls through once before the Mac picture and prints COVERS IN LAST POSTS, so blank covers in a shot are real ones.
 - 23 Dec ~22:20 IST, thread "Web · Sun 27 reel": showreel-95-spinwobble v2 (owner chat: the spinner kept turning after "Order placed"): the arc closes into the ring and a tick draws in; third icon is a closed dial. Finish render 51380629629 PASS, unhidden. Known small mismatch, left as is: the three icons arrive one word ahead of their names.
 - 23 Dec ~22:25 IST (web trial thread): 98-photoflash: cloud draft 51378822809 passed every gate but its full-size frames showed the $89 price covering the headphones; products moved clear of their prices, LOCAL DRAFT PASS 7c4b7c26, new cloud draft + finish render from claude/trial-98-render.
+
+## 23 Dec 2026 ~22:35 IST · claude/shorts-c3-on · Turns Out Shorts are on; an approved reel goes to Shorts right after Instagram
+- Turns Out connected 22:16 IST. Unlisted test upload (OoEBB1_AvNE) kept "unlisted": Google does not lock our uploads to private. auto-post.json youtube.channels.c3.on true, studio.json youtube.c3 "on".
+- ig-publish.yml has a second job, `short` (auto runs only, after a successful Instagram post): yt-publish.mjs MODE=post CHAIN=1. A channel whose Shorts are off is a quiet skip and needs a catch-up later. Its failure never changes the Instagram result.
+- yt-publish: app reads that fail are retried and never read as "not approved" or "not uploaded"; a hand upload with a longer title counts as the same Short; [test] uploads do not; < and > become ‹ ›; the "Tomorrow:" line is dropped.
+
+## 23 Dec 2026 ~22:40 IST · claude/shorts-retry · first studio Short live; a failed Short retries by itself
+- Turns Out plane window is public: https://youtube.com/shorts/Z1DYXbk0rEo (no hand upload was there; marked in the app).
+- ig-publish.yml `short`: 3 tries a minute apart, because nothing starts it again once the reel is marked Posted. If all fail the run is red: run yt-publish.yml mode=post for that reel.
+- Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
+## 23 Dec 2026 ~23:05 IST · Last posts strip
+"How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
+
+## 23 Dec 2026 ~23:00 IST · claude/shorts-covers-playlist · Shorts get our cover and go in the channel's playlist
+- Client 22:31 IST asked for related video, playlist "Turns Out" and better covers. Covers: thumbnails.set takes Shorts since 3 Nov 2026 (our upload permission is enough), so each Short gets the reel's approved Instagram cover. Playlist: needs the youtube scope, so a channel connected before this must be connected once more; youtube.channels.<ch>.playlist names it. Related video: not in YouTube's API, a hand step in YouTube Studio.
+- yt-publish.yml mode=dress puts the cover + playlist on a Short already up (video = id, or the link the app keeps). A cover or playlist problem never fails an upload.
+## 23 Dec 2026 ~22:45 IST · Lab: the two "backup post" steps are gone
+They told the client to post plane window (already posted) and manhole covers (needs his approval) by hand. Posting lives only on Today now: do not add Lab tasks with a `reel`.
+## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
+scripts/blender (lib.py helpers, two example scenes, README with setup, settings, timings and what broke) and .github/workflows/blender.yml (frames across up to 16 free jobs, silent MP4 to R2). Examples only: no reel, app or posting change.
+- 23 Dec ~22:45 IST (web trial thread): 98-photoflash cloud draft #3 (run 51385882155) PASS 7c4b7c26, looked at full size: mug, photos and products read properly, prices clear. Finish render dispatched; the version in the app is the old mug until it lands.

@@ -146,6 +146,14 @@ r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
 ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
 r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
 ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
+const { ytWords, sameShort } = await import('../yt-words.mjs');
+const OURS = 'Why is there a tiny hole in a plane window? #Shorts';
+ok('Shorts: a hand upload with a longer title counts as the same Short', sameShort("Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️ #Shorts", OURS) && sameShort(OURS, OURS));
+ok('Shorts: a [test] upload and another reel do not', !sameShort('[test] ' + OURS, OURS) && !sameShort('Why are manholes round? #Shorts', OURS) && !sameShort('', OURS));
+{ const w = ytWords({ caption: 'Your <a href="#"> jumps\n\nFix it.\n\nFollow for a one-line fix every day.\nTomorrow: popups', hashtags: ['#html', '#css'] });
+  ok('Shorts words: no < or >, Subscribe not Follow, no Tomorrow line', !/[<>]/.test(w.title + w.description) && /Subscribe for a one-line fix/.test(w.description) && !/Follow|Tomorrow/.test(w.description) && /#Shorts$/.test(w.title)); }
+r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom', CHAIN: '1' });
+ok('Shorts after an Instagram post: a channel not switched on is a quiet skip', AUTO_YT.channels.web.on || (r.status === 0 && /SKIP/.test(r.stdout)));
 const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
 ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
 
