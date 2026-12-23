@@ -224,7 +224,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
       END.b.style.transform = 'translateY(' + ((1 - e) * 10).toFixed(1) + 'px)';
       var h = Math.max(0, t - END.at);   // life through the hold: the bar draws out, the three stamps land one by one, then breathe
       END.bar.style.width = (80 + 60 * out3(h / 1.6)).toFixed(1) + 'px'; END.bar.style.left = (270 - (80 + 60 * out3(h / 1.6)) / 2).toFixed(1) + 'px';
-      END.row.forEach(function (d, i) { var a0 = .35 + i * .3, q = cl((h - a0) / .2), on = h >= a0;
+      END.row.forEach(function (d, i) { var a0 = .15 + i * .22, q = cl((h - a0) / .2), on = h >= a0;
         d.style.opacity = on ? Math.min(1, (h - a0) / .06).toFixed(3) : '0';
         d.style.transform = 'scale(' + (on ? (1.16 - .16 * out3(q)) * (1 + .02 * Math.sin((h - a0) * 3)) : 1).toFixed(3) + ')'; }); }
   }
@@ -232,7 +232,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     g = g == null ? 1 : g;
     var out = REG.map(function (r) { return { t: +(r.at + .17).toFixed(3), k: 'hit', g: +(.3 * g).toFixed(3) }; });
     if (END) { out.push({ t: +END.at.toFixed(3), k: 'swish', d: .3, g: +(.14 * g).toFixed(3), p: 1 });
-      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .35 + i * .3 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
+      [0, 1, 2].forEach(function (i) { out.push({ t: +(END.at + .15 + i * .22 + .17).toFixed(3), k: 'hit', g: +(.18 * g).toFixed(3) }); }); }
     return out;
   }
   window.POS = { install: install, reset: reset, stamp: stamp, mark: mark, end: end, draw: draw, cues: cues, C: C, SERIES: SERIES, cfg: function () { return CFG; } };
@@ -3685,8 +3685,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So buy them if you fly a lot. Skip them if it's voices that bug you. Send this to someone buying one.";
-  var DUR = 34.2, AT = [0.2, 4.9, 11.0, 15.3, 19.4, 24.4, 27.1, 30.3], LINES = [12, 16, 11, 11, 13, 8, 8, 6];
+  var TEXT = "Why can earbuds erase a plane's roar, but not a crying baby? A mic outside hears the noise, and the earbud plays the opposite sound to cancel it. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more gets through. Apple says Pro 3 cancels up to twice as much as Pro 2. So if you fly often, they're worth buying. Skip them if it's voices that bug you. Send this to someone buying one.";
+  var DUR = 34.2, AT = [0.2, 4.8, 11.0, 15.3, 19.3, 24.4, 27.2, 30.3], LINES = [12, 16, 11, 11, 13, 8, 8, 6];
   var V, PH, A = {}, BK = [], NZ = [], NS = 'http://www.w3.org/2000/svg';
   // the earbud, our own drawing (190 x 250 box): grey silicone tip, glossy white head, short stem leaning right, dark mesh, IR sensor window
   function budSVG(p){ return '<svg viewBox="0 0 190 250"><defs>' +
@@ -3725,7 +3725,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.steady = at('steady', 1, L[2] + .2); A.cancels = at('cancels', 1, L[2] + 2.4); A.quiet = A.cancels;
     A.cry = at('cry', 1, L[3] + .4); A.sudden = at('sudden', 1, L[3] + .9); A.through = at('through', 1, L[3] + 3.6); A.high = at('high', 1, L[3] + 1.8); A.recent = A.through;
     A.p3 = L[4]; A.twice = at('twice', 1, L[4] + 2.2); A.pro1 = at('pro', 2, L[4] + 3.4); A.dollars = at('pro', 1, L[4] + 1.0);   // the $249 tag pulses when Pro 3 is named (the price is on the tag, not voiced)
-    A.so2 = at('so', 3, L[5]); A.need = at('buy', 1, L[5] + .2); A.fly = at('fly', 1, L[5] + 1.2); A.skip = at('skip', 1, L[6]); A.bug = at('bug', 1, L[6] + 1.6); A.voices = at('voices', 1, L[6] + .9);
+    A.so2 = at('so', 3, L[5]); A.need = L[5] + .2; A.fly = at('fly', 1, L[5] + .5); A.skip = at('skip', 1, L[6]); A.bug = at('bug', 1, L[6] + 1.6); A.voices = at('voices', 1, L[6] + .9);
     A.quiet2 = A.fly; A.upgrade = A.need; A.keep = A.skip; A.send = L[7]; A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
     A.heart = A.run = A.watch = A.repeat = A.pair = A.iphone = 999; A.trans = A.pro1 - .9;
     A.nzIn = -1; A.wv = A.mic + .3; A.card = A.p3 - .1; A.ver = A.need - .3; A.capStart = .2; A.capEnd = A.ver - .1;
@@ -3795,7 +3795,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('rold').style.transform = 'translate(' + otx.toFixed(2) + 'px,' + (-oty).toFixed(2) + 'px) rotate(' + (-ort).toFixed(3) + 'deg) scale(' + osc.toFixed(4) + ',' + (-osc).toFixed(4) + ')';
     $('oldb').style.filter = 'brightness(' + (.8 + .2 * lit).toFixed(3) + ') saturate(' + (.7 + .3 * lit).toFixed(3) + ')' + (lit > .02 ? ' drop-shadow(0 0 ' + (10 * lit).toFixed(1) + 'px rgba(200,215,255,' + (.45 * lit).toFixed(3) + '))' : '');
     $('othr').style.transform = 'rotate(' + (-osw * .5).toFixed(2) + 'deg)'; $('otag').style.transform = 'rotate(' + (osw * .5).toFixed(2) + 'deg)';
-    $('otag').style.background = lit > .5 ? SET.rim : '#2a2b30'; $('otag').style.color = lit > .5 ? '#101113' : '#c9cad0';
+    var mixc = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = [16, 8, 0].map(function(sh){ return Math.round(((x >> sh) & 255) * (1 - k) + ((y >> sh) & 255) * k); }); return 'rgb(' + c.join(',') + ')'; };
+    $('otag').style.background = mixc('#2a2b30', SET.rim, lit); $('otag').style.color = mixc('#c9cad0', '#101113', lit);   // eased, never a one-frame flip
     var rf = 1 - E.inOut3(P(t, A.wv - .3, A.wv + .4)); $('rnew').style.opacity = (.5 + .3 * rf).toFixed(3); $('rold').style.opacity = (.42 + .3 * rf).toFixed(3);
     // ---- the world: a slow push ----
     var vz = 1 + .03 * E.inOut3(P(t, 0, DUR)); $('world').style.transform = 'scale(' + vz.toFixed(4) + ')';
@@ -3870,6 +3871,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     glow(nc.x / 2, nc.y / 2, 120, SET.lift, .26 * (.85 + .15 * Math.sin(t * 2))); if (settle > 0) glow(nc.x / 2, nc.y / 2, 90, SET.accent, .07 * settle * calmO); if (lit > 0) glow(oc.x / 2, oc.y / 2, 80, SET.rim, .08 * lit);
     // ---- live captions (from the title to the verdict; the card takes their place) ----
     KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(roar|cancels|twice)/i.test(w) ? 'var(--fix)' : /^(cry|baby|sudden|through)/i.test(w) ? 'var(--acc)' : null; });
+    var endUp = t >= A.endc + .1; ['card', 'wv', 'send', 'cap2'].forEach(function(id){ if (endUp) $(id).style.visibility = 'hidden'; });
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
