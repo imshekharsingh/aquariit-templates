@@ -26,7 +26,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
   text-shadow:0 1px 2px rgba(4,9,12,.95),0 2px 12px rgba(4,9,12,.9);
   font:500 34px/1.28 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em}
 .ink{fill:#0a171d}
-.busn{font:700 25px/1 'Cormorant Garamond',Georgia,serif;fill:#ffcf6a}
+.busn{font:700 22px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;fill:#ffcf6a}
 </style>
 </head>
 <body>
@@ -243,8 +243,8 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
       if (rnd(i + num * 3) > .45){ var hx = wx + 9 + rnd(i + 4) * 8; s += '<path d="M' + pt(hx - 8, top + 50 + rideBob) + ' Q' + pt(hx - 8, top + 38 + rideBob) + ' ' + pt(hx, top + 37 + rideBob) + ' Q' + pt(hx + 8, top + 38 + rideBob) + ' ' + pt(hx + 8, top + 50 + rideBob) + ' Z" fill="#0a171d" opacity=".85"/><circle cx="' + f1(hx) + '" cy="' + y(top + 31) + '" r="5" fill="#0a171d" opacity=".85"/>'; } }
     // windscreen + number box
     s += '<path d="M' + pt(fx + 5, top + 52 + rideBob) + ' L' + pt(fx + 6, top + 24 + rideBob) + ' L' + pt(fx + 18, top + 16 + rideBob) + ' L' + pt(fx + 18, top + 52 + rideBob) + ' Z" fill="#ffd79a" opacity=".75"/>';
-    s += '<rect x="' + f1(fx + 8) + '" y="' + y(top + 2) + '" width="' + (num > 9 ? 40 : 30) + '" height="13" rx="2" fill="#141414"/>';
-    s += '<text class="busn" x="' + f1(fx + 8 + (num > 9 ? 20 : 15)) + '" y="' + y(top + 14) + '" text-anchor="middle" font-size="16">' + num + '</text>';
+    s += '<rect x="' + f1(fx + 8) + '" y="' + y(top + 2) + '" width="' + (num > 9 ? 40 : 30) + '" height="17" rx="2" fill="#141414"/>';
+    s += '<text class="busn" x="' + f1(fx + 8 + (num > 9 ? 20 : 15)) + '" y="' + y(top + 17.4) + '" text-anchor="middle" font-size="16">' + num + '</text>';
     // the door: two panels slide apart over a lit interior
     var dx0 = fx + DOORX - 15, dw = 30, dt = top + 18, db = bot;
     s += '<rect x="' + f1(dx0) + '" y="' + y(dt) + '" width="' + dw + '" height="' + f1(db - dt) + '" fill="#ffcf86"/>';
