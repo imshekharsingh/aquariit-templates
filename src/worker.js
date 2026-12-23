@@ -1411,7 +1411,7 @@ export function autoEntries(approvals, caps) {
     const trial = /^trial:/.test(String(a.key || '')), reel = a.reel || (trial ? null : a.key);
     if (!reel || !POST_REEL.test(reel)) continue;
     const m = caps[reel] || null;
-    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial });
+    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null });
   }
   return out;
 }
@@ -1424,20 +1424,21 @@ export function autoPostPlan(now, cfg, caps, state) {
   const out = [], max = cfg.max_attempts || 2;
   for (const e of autoEntries(state.approvals, caps)) {
     const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
-    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], row = state.rows[e.reel];
-    const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why });
-    if (state.uploaded.has(e.reel) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
+    // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
+    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel, row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
+    if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
     if (!c) { say('skip', 'this channel has no studio upload'); continue; }
     if (!c.on) { say('skip', 'studio upload is off for this channel (he posts it by hand)'); continue; }
-    if (e.trial) { say('warn', 'the studio does not upload trials yet'); continue; }
+    if (e.trial && !cfg.trials) { say('skip', 'the studio does not upload trials yet (he posts them by hand)'); continue; }
     if (!m || m.channel !== e.ch) { say('warn', 'its post entry is missing or on another channel'); continue; }
     if (state.off.has(e.ch)) { say('skip', 'studio upload is switched off for this channel in the app'); continue; }
-    if (state.holds.has(e.reel)) { say('skip', 'held in the app'); continue; }
-    if (m.hidden || m.sample) { say('warn', 'not released (hidden)'); continue; }
+    if (state.holds.has(id)) { say('skip', 'held in the app'); continue; }
+    if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
     if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
     if (pre) { say('wait', 'all set'); continue; }
     if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
-    const n = state.tries[e.reel] || 0;
+    const n = state.tries[id] || 0;
     if (n >= max) { say('warn', `did not post after ${n} tries`); continue; }
     if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
     say('post', n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
@@ -1457,10 +1458,11 @@ async function autoDb(env) {
 async function autoState(env, db, names, approvals = []) {
   const all = async (q) => ((await db.prepare(q).all().catch(() => ({}))).results || []);
   const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) if (names.includes(r.reel)) rows[r.reel] = r;
-  const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;
+  const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
+  const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
   const video = {}; for (const n of names) { try { video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4'))); } catch { video[n] = false; } }
   return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
-    off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals };
+    off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
 async function autoOwned(env, db, caps) {
@@ -1478,26 +1480,43 @@ async function autoPost(env, now = Date.now()) {
     if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
       await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(r.reel, 'The post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
       await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
+  const tdays = es.filter((e) => e.trial).map((e) => e.tday);   // the same for a studio trial post (its row is the day's ig_trial row)
+  if (tdays.length) await trialDb(env).catch(() => null);
+  if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
+    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
   if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
   for (const x of plan) {
     if (x.act === 'warn') { await notifyDb(env); await sendType(env, db, 'failed', `auto-warn:${x.reel}:${x.why}`, { title: `${pushWho(x.reel, caps[x.reel])}: won't post by itself`, body: x.why[0].toUpperCase() + x.why.slice(1) + '. Post it by hand if it should go out.', url: '/#reel=' + x.reel, tag: 'auto-' + x.reel }).catch(() => {}); }
-    if (x.act !== 'post') { done.push(`${x.reel} ${x.act}: ${x.why}`); continue; }
-    const token = wakeToken(env), t = new Date(now).toISOString();
-    const claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
-      .bind(x.reel, x.ch, t, new Date(now - POST_STALE_MS).toISOString()).run();
-    if (!claim || !claim.meta || claim.meta.changes !== 1) { done.push(`${x.reel} busy`); continue; }
-    await db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, 1, ?2, ?3) ON CONFLICT(reel) DO UPDATE SET n = auto_try.n + 1, at = excluded.at, why = excluded.why').bind(x.reel, t, x.why).run();
+    if (x.act !== 'post') { done.push(`${x.key} ${x.act}: ${x.why}`); continue; }
+    const token = wakeToken(env), t = new Date(now).toISOString(), stale = new Date(now - POST_STALE_MS).toISOString();
+    let inputs, claim;
+    if (x.trial) {   // a trial: claim the day's ig_trial row (the lock), then ig-publish posts it as an Instagram TRIAL reel (never a normal post)
+      const tg = reviewTarget(x.key, caps), q = ((/-r$/.test(x.tday) ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue) || []).find((y) => y && y.day === x.tday.slice(0, 10)) || {};
+      if (!tg || tg.reel !== x.reel || !tg.first) { done.push(`${x.key} warn: no first line in the trial plan`); continue; }
+      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7)')
+        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale).run();
+      inputs = { reel: x.reel, channel: 'web', auto: '1', trial: TRIAL_PLAN.graduation === 'SS_PERFORMANCE' ? 'SS_PERFORMANCE' : 'MANUAL', first_line: tg.first, trial_day: x.tday };
+    } else {
+      claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
+        .bind(x.reel, x.ch, t, stale).run();
+      inputs = { reel: x.reel, channel: x.ch, auto: '1' };
+    }
+    if (!claim || !claim.meta || claim.meta.changes !== 1) { done.push(`${x.key} busy`); continue; }
+    const id = x.trial ? x.key : x.reel;
+    await db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, 1, ?2, ?3) ON CONFLICT(reel) DO UPDATE SET n = auto_try.n + 1, at = excluded.at, why = excluded.why').bind(id, t, x.why).run();
     let res = null;
     if (token) { try { res = await fetch(`https://api.github.com/repos/${POST_REPO}/actions/workflows/ig-publish.yml/dispatches`, { method: 'POST',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { reel: x.reel, channel: x.ch, auto: '1' } }) }); } catch { /* below */ } }
+      body: JSON.stringify({ ref: 'main', inputs }) }); } catch { /* below */ } }
     if (!res || res.status !== 204) {
       const why = !token ? 'The studio has no GitHub key to start the post job.' : !res ? 'GitHub did not answer.' : 'GitHub refused to start the post job (HTTP ' + res.status + ').';
-      await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(x.reel, why, new Date().toISOString()).run();
-      await notifyPostResult(env, db, x.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(x.reel).first());
-      done.push(`${x.reel} dispatch failed`); continue; }
-    done.push(`${x.reel} started (${x.why})`);
+      if (x.trial) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(x.tday, why, new Date().toISOString()).run();
+        await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + x.tday + ':' + t, { title: 'Web \u00b7 Trial reel: post it by hand', body: why, url: '/#trial', tag: 'trial-' + x.tday }).catch(() => {}); }
+      else { await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(x.reel, why, new Date().toISOString()).run();
+        await notifyPostResult(env, db, x.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(x.reel).first()); }
+      done.push(`${x.key} dispatch failed`); continue; }
+    done.push(`${x.key} started (${x.why})`);
   }
   return done.length ? done : null;
 }
@@ -1510,19 +1529,20 @@ async function autoApi(request, env) {
     let b = null; try { b = await request.json(); } catch { /* below */ }
     const t = new Date().toISOString();
     if (b && typeof b.ch === 'string' && AUTO_CONFIG.channels[b.ch]) await db.prepare('INSERT INTO auto_switch (ch, off, at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET off = excluded.off, at = excluded.at').bind(b.ch, b.off ? 1 : 0, t).run();
-    else if (b && typeof b.reel === 'string' && POST_REEL.test(b.reel)) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
+    else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
     else return jres({ error: 'bad-request' }, 400);
   }
   const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
+  if (es.some((e) => e.trial)) await trialDb(env).catch(() => null);
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
-    const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG);
-    const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.reel === e.reel);
-    const state = st.uploaded.has(e.reel) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(e.reel) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
-    return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[e.reel] || 0 };
+    const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
+    const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
+    const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
+    return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
-  return jres({ release: 'approval', channels, reels });
+  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can

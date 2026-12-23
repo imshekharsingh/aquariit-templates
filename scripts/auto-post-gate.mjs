@@ -33,7 +33,7 @@ export function watchedPass(text) {
 }
 export const slotOf = (m) => (m && /^\d{2}:\d{2}$/.test(m.postAt || '') ? m.postAt : null);
 // ch = the channel asked for, m = its captions.json entry, review = the app's approval record ({ state, valid, why, day, time, at }) or null
-export function approvalProblems(cfg, ch, reel, m, review, { dry = false } = {}) {
+export function approvalProblems(cfg, ch, reel, m, review, { dry = false, trial = false } = {}) {
   const out = [], c = (cfg.channels || {})[ch];
   if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '')) return ['no valid reel name'];
   if (!AUTO_CHANNELS.includes(ch) || !c) return [`channel "${ch}" has no studio upload (design/auto-post.json)`];
@@ -43,7 +43,7 @@ export function approvalProblems(cfg, ch, reel, m, review, { dry = false } = {})
   if (m.sample) out.push('a sample, not a post');
   if (!m.caption || !String(m.caption).trim()) out.push('no caption');
   if (dry) return out;   // a dry run checks the road, not the release
-  if (m.hidden) out.push('still hidden in captions.json (not released)');
+  if (m.hidden && !trial) out.push('still hidden in captions.json (not released)');   // a trial reel may stay off the main schedule
   if (!review) out.push('the app has no approval for it');
   else if (review.state !== 'approved') out.push(review.state === 'changed' ? 'the video, cover or caption changed after his approval: it needs his approval again' : review.state === 'rework' ? 'he marked it not fit' : 'he has not approved it yet');
   else if (!review.valid) out.push('his approval is no longer valid' + (review.why ? ' (' + review.why + ')' : ''));
@@ -52,6 +52,7 @@ export function approvalProblems(cfg, ch, reel, m, review, { dry = false } = {})
 export function configProblems(cfg) {
   const out = [];
   if (cfg.release !== 'approval') out.push('"release" must be "approval" (only his approval releases a reel)');
+  if (typeof cfg.trials !== 'boolean') out.push('"trials" must be true or false (does the studio upload approved web trials)');
   if (cfg.armed) out.push('"armed" is retired: his approval in the app is the release');
   for (const [k, c] of Object.entries(cfg.channels || {})) {
     if (!AUTO_CHANNELS.includes(k)) { out.push(`unknown channel "${k}"`); continue; }

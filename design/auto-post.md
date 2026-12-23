@@ -5,10 +5,14 @@ of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this
 in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
 covered: web, Tech, Turns Out and the storytelling channel. Each channel also has a studio switch in design/auto-post.json:
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
-- tech: OFF while Tech is on hold (coordinator, 23 Dec).
+- tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
 - story: OFF (no Instagram account yet; slot 4, secret INSTAGRAM_TOKEN_4).
-Web trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet: he posts them by hand.
+Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
+winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
+shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
+are counted per key. If Instagram does not accept the trial setting, the container fails and NOTHING is posted: a trial never goes out as a normal post.
+A trial reel may stay hidden in captions.json. While `"trials"` is false he posts trials by hand (the app shows a Post button).
 
 ## What has to be true for the studio to upload a reel
 1. The app shows his approval for it as valid (state approved; video, cover and caption unchanged since he approved).

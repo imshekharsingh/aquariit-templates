@@ -31,7 +31,12 @@ const AUTO = process.env.AUTO === '1', DRY = process.env.DRY === '1';
 const AUTO_CFG = AUTO || DRY ? loadCfg() : null;
 if ((AUTO || DRY) && (!AUTO_CHANNELS.includes(CH) || !AUTO_CFG.channels[CH])) { console.error(`✗ AUTO POST REFUSED: channel "${CH || '(none)'}" has no studio upload. Nothing was sent.`); process.exit(1); }
 if (DRY && !AUTO) { console.error('✗ DRY=1 needs AUTO=1.'); process.exit(1); }
-if (AUTO && TRIAL) { console.error('✗ AUTO POST REFUSED: the studio does not upload trials yet (he posts them by hand).'); process.exit(1); }
+// a studio TRIAL (client 23 Dec 2026: every reel, trials included, goes up on his approval): web only, an explicit day key (trial:<day>, trial:<day>-r),
+// the plan's first line, and the trial setting must be accepted by Instagram or nothing is posted (a trial must never go out as a normal post)
+if (AUTO && TRIAL) {
+  const why = CH !== 'web' ? 'trials are web only' : !/^\d{4}-\d{2}-\d{2}(-r)?$/.test(String(process.env.TRIAL_DAY || opt('--trial-day', ''))) ? 'no trial day given' : !FIRST_LINE ? 'no first line' : !DRY && !AUTO_CFG.trials ? 'the studio does not upload trials yet ("trials": false in design/auto-post.json)' : '';
+  if (why) { console.error(`✗ AUTO POST REFUSED: ${why}. Nothing was sent.`); process.exit(1); }
+}
 if (AUTO && !DRY && !CHECK && !AUTO_CFG.channels[CH].on) { console.error(`✗ AUTO POST REFUSED: studio upload is switched off for ${CH} (design/auto-post.json). Nothing was sent.`); process.exit(1); }
 const SLOT = AUTO ? String(AUTO_CFG.channels[CH].slot) : Object.keys(SLOT_CHANNEL).find((k) => SLOT_CHANNEL[k] === CH), SECRET = SLOT === '1' ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT, ACCOUNT = '@' + ((AUTO && AUTO_CFG.channels[CH].account) || CHANNEL_ACCOUNT[CH] || CH);
 let cookie = '', TOKEN = '';
@@ -73,7 +78,7 @@ async function ig(path, { method = 'GET', params = {} } = {}) {
 
 if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech or c3).'); process.exit(1); }
 // the release again at post time, on main's files plus his approval as the app holds it now (read right after sign-in below)
-const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null;
+const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null, REVIEW_KEY = TRIAL ? 'trial:' + TRIAL_DAY : REEL;
 
 // 1. sign in to the site (same as the collector)
 const U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
@@ -83,10 +88,11 @@ if (!U || !P) { console.error('✗ BASIC_AUTH_USER / BASIC_AUTH_PASS are missing
   if (l.status !== 303 || !cookie) { console.error(`✗ The site refused the sign-in (HTTP ${l.status}).`); process.exit(1); } }
 if (AUTO && !CHECK) {
   let review = null;
-  if (!DRY) { try { const r = await site('/api/review/' + encodeURIComponent(REEL)); review = r.ok ? await r.json() : null; } catch { /* below: no approval */ } }
-  const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY });
+  if (!DRY) { try { const r = await site('/api/review/' + encodeURIComponent(REVIEW_KEY)); review = r.ok ? await r.json() : null; } catch { /* below: no approval */ } }
+  const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY, trial: !!TRIAL });
+  if (review && review.reel && review.reel !== REEL) pr.push(`his approval ${REVIEW_KEY} is for ${review.reel}, not ${REEL}`);
   if (pr.length) { console.error('✗ AUTO GATE: FAIL\n  ' + pr.join('\n  ')); await fail('Not posted by the studio: ' + pr.join('; ')); }   // reported to the app (and pushed): never silent
-  console.log(`AUTO GATE: PASS (${DRY ? 'dry run' : 'approved for ' + review.day + ' ' + review.time})`);
+  console.log(`AUTO GATE: PASS (${DRY ? 'dry run' : REVIEW_KEY + ' approved for ' + review.day + ' ' + review.time})${TRIAL ? ' as a TRIAL reel, graduation ' + TRIAL : ''}`);
 }
 await report('uploading', { line: 'Uploading' });
 
@@ -130,7 +136,7 @@ async function alreadyThere() {
   return (l.json.data || []).find((x) => x.caption && Date.now() - Date.parse(x.timestamp) < (TRIAL ? 20 : 36) * 3600e3 && (norm(x.caption) === head || (TRIAL && norm(x.caption) === orig))) || null;
 }
 { const dup = await alreadyThere();
-  if (!dup && AUTO) {   // the studio is careful: a first line edited by hand still counts (the same opening, or the same words below it)
+  if (!dup && AUTO && !TRIAL) {   // (a trial's own check is alreadyThere: its first line, or the reel's) the studio is careful: a first line edited by hand still counts (the same opening, or the same words below it)
     const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '10' } });
     if (!l.ok) await fail('Could not read ' + ACCOUNT + ' to make sure the reel is not already there, so nothing was posted (' + plain(l.error) + ')');
     const body = (t) => norm(String(t || '').split('\n').slice(1).join('\n')), k = norm(m.caption), kb = body(m.caption);
@@ -140,7 +146,7 @@ async function alreadyThere() {
   if (dup) { if (!DRY) await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }
 
 // 5. signed links, then the container
-const sr = TRIAL ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify(DRY ? { reel: REEL, dry: true } : { reel: REEL }) });
+const sr = TRIAL && !DRY ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify(DRY ? { reel: REEL, dry: true } : { reel: REEL }) });
 if (!sr.ok) await fail('The app would not give out the video link (HTTP ' + sr.status + ').');
 const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
