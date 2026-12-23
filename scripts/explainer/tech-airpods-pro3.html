@@ -107,11 +107,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 // ==== PAY OR SKIP pieces (scripts/kit/payorskip.js, copied in) ====
 // PAY OR SKIP series pieces (Tech pilot, 23 Dec 2026, thread "Rethink the Tech channel"; NOT agreed by the client yet: name and number are
 // one setting each, so a rename is one line in the scene). One file so every episode draws the SAME tag, stamp and end card.
-//   POS.install({ name: 'PAY OR SKIP', n: 2, next: 'Does night mode photograph the dark?', root: document.body })   series tag top-left for the whole reel
+//   POS.install({ name: 'PAY OR SKIP', n: 2, next: 'tomorrow', root: document.body })   series tag top-left for the whole reel
 //   POS.stamp(state, { at, x, y, size, line, parent, out })   round verdict stamp: 'pay' (cobalt fill, white word), 'skip' (graphite fill, light
 //        outline), 'depends' (split cobalt / graphite). Lands in 0.2 s (scale 1.16 -> 1, no overshoot, no wobble), one line under it. x, y = centre.
 //   POS.mark(icon, word, state, at)   small per-feature stamp in a list row (the row's round icon + the word beside it)
-//   POS.end(at, d)   end card (~1.5 s): "<name>" + "Nº <n+1> next: <next>"
+//   POS.end(at, d)   end card, held at least 1.9 s (moved earlier if needed): "<name>" + "Nº <n+1>: <next>" (6 words at most)
 //   POS.reset()      in anchors() before placing stamps (anchors can run twice)
 //   POS.draw(t)      call at the end of the scene's seek(t); everything is a pure function of t
 //   POS.cues(g)      one soft thud ('hit') per stamp + a swish into the end card: CUES.cues = CUES.cues.concat(POS.cues())
@@ -168,14 +168,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
     if (word) { word.textContent = WORD[state]; css(word, { font: '800 18px/24px ' + FONT, letterSpacing: '.08em', color: state === 'pay' ? C.rim : C.ink, whiteSpace: 'nowrap' }); }
     var r = { el: icon, line: word, at: at, out: 1e9, state: state, small: true }; REG.push(r); return r;
   }
+  var HOLD = 1.9;   // series rule (23 Dec): the end card stays on screen at least 1.9 s so its words read
   function end(at, d) {
+    var dur = +(window.DUR || window.DURATION || 0);
+    if (dur && at > dur - HOLD) { console.warn('POS.end: end card moved to ' + (dur - HOLD).toFixed(2) + ' s so it holds ' + HOLD + ' s'); at = dur - HOLD; }
     END = { at: at, d: d || .35 };
     var e = div(ROOT, 'pos-end', 'a');
     css(e, { position: 'absolute', left: 0, top: 0, width: '540px', height: '960px', zIndex: 40, background: C.ground, opacity: 0, visibility: 'hidden' });
     var b = div(e, null, null); b.textContent = CFG.name;
     css(b, { position: 'absolute', left: 0, right: 0, top: '410px', textAlign: 'center', font: '800 46px/1 ' + FONT, letterSpacing: '.06em', color: C.ink });
-    var sm = div(e, null, null), longQ = String(CFG.next).length > 16;   // a named next question teases better than "tomorrow": it wraps under "Nº x next:"
-    sm.innerHTML = 'Nº ' + (CFG.n + 1) + ' next:' + (longQ ? '<br><span style="color:' + C.ink + '">' + CFG.next + '</span>' : ' ' + CFG.next);
+    var sm = div(e, null, null);   // series rule (23 Dec): the end card is 6 words at most, e.g. "Nº 3: night mode, real or invented?"
+    sm.innerHTML = 'Nº ' + (CFG.n + 1) + ': <span style="color:' + C.ink + '">' + CFG.next + '</span>';
     css(sm, { position: 'absolute', left: '40px', right: '40px', top: '474px', textAlign: 'center', font: '600 24px/1.35 ' + FONT, color: C.rim });
     var bar = div(e, null, null); css(bar, { position: 'absolute', left: '230px', width: '80px', top: '382px', height: '4px', borderRadius: '2px', background: C.cobalt });
     END.el = e; END.b = b; return e;
@@ -3689,7 +3692,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.says = at('says', 1, L[1] + 1.5); A.pro1 = at('pro', 2, L[1] + 3.8); A.recent = at('recent', 1, L[4] + 2.6); A.so2 = at('so', 1, L[5]);
     A.heart = at('heart', 1, L[2]); A.run = at('run', 1, L[2] + 1.4); A.watch = at('watch', 1, L[3] + 1.3); A.repeat = at('repeat', 1, L[3] + 2.2);
     A.trans = at('translation', 1, L[4] + .3); A.pair = at('pair', 1, L[4] + 1.6); A.iphone = at('iphone', 1, L[4] + 3.2);
-    A.need = at('pay', 1, L[5] + .3); A.quiet2 = at('quiet', 2, L[5] + 1.0); A.upgrade = A.quiet2; A.keep = at('keep', 1, L[5] + 1.8); A.send = L[6]; A.endc = Math.max(A.send + 2.0, DUR - 1.5);
+    A.need = at('pay', 1, L[5] + .3); A.quiet2 = at('quiet', 2, L[5] + 1.0); A.upgrade = A.quiet2; A.keep = at('keep', 1, L[5] + 1.8); A.send = L[6]; A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
     A.nzIn = Math.min(A.dollars - .2, A.quiet - 1.3); A.card = A.quiet - .15; A.ver = A.need - .3; A.capStart = A.dollars + .6; A.capEnd = A.ver - .1;
     // IN-PLACE FIX (K13, Ref 49): the card's rows restyle on their words; the verdict rows land on theirs
     PR.restyle($('b1'), A.twice + .1, { to: { color: SET.rim }, d: .4 });
@@ -3816,7 +3819,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
-  POS.install({ name: 'PAY OR SKIP', n: 2, next: 'Does night mode photograph the dark?', root: document.body });   // series name + number: one line (not agreed by the client yet)
+  POS.install({ name: 'PAY OR SKIP', n: 2, next: 'night mode, real or invented?', root: document.body });   // series name + number: one line (not agreed by the client yet)
   window.__A = A; window.HOLDS = [[DUR - 2.4, DUR]];
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR;
