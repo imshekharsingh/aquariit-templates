@@ -1,0 +1,129 @@
+{
+ "name": "showreel-95-spinwobble",
+ "seek": "scripts/explainer/95-spinwobble.html",
+ "style": "Main web reel Sun 27 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the loose arc. A checkout card sits small under the question \"Why does your loading spinner wobble?\" at frame 0, its spinner arc already swinging off its ring; the question leaves and the card rises; the drawing's box and both middles show, the rule types in a deck, the box shrinks onto the arc and it spins in place; the order completes.",
+ "dur": 23.95,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your loading spinner wobble? It should spin in place, but the arc swings around like a loose wheel. The browser turns it around the whole drawing, not the arc's own middle. Here's the fix: transform box, fill box. Now it spins clean, on its own centre. Works on spinners, gears and fan icons.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
+ "keywords": [
+  "loading spinner wobbles",
+  "svg rotate wrong center",
+  "transform-box fill-box",
+  "transform-origin svg",
+  "css spinner animation",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#svg",
+  "#webdev",
+  "#frontend",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-box",
+   "note": "MDN transform-box (read 23 Dec 2026 from the mdn/content source): fill-box uses the object bounding box as the reference box for transform and transform-origin; view-box uses the nearest SVG viewport. MDN's own example: transform-origin 50% 50% + transform-box: fill-box makes a rect spin in place; without it the origin is the centre of the SVG canvas."
+  }
+ ],
+ "series": {
+  "n": 85
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    56,
+    268,
+    256,
+    468
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    492
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 24.5,
+ "calm": {
+  "dur": 21.740220930232557,
+  "beats": [
+   [
+    0,
+    12.12782558139535,
+    "the spinner arc swings off its ring like a loose wheel"
+   ],
+   [
+    12.12782558139535,
+    13.875093023255815,
+    "here's the fix: transform-box fill-box"
+   ],
+   [
+    13.875093023255815,
+    21.740220930232557,
+    "the arc spins in place on its own ring"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    12.027825581395348
+   ],
+   [
+    12.027825581395348,
+    21.740220930232557,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    4.523918604651162,
+    4.973918604651162,
+    "lean in on the loose arc"
+   ],
+   [
+    13.525093023255813,
+    13.875093023255815,
+    "the box shrinks onto the arc"
+   ],
+   [
+    15.202662790697676,
+    15.652662790697676,
+    "lean in on the clean spin"
+   ]
+  ]
+ }
+}

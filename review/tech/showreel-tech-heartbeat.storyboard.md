@@ -3,12 +3,12 @@
 IDEA: "Why does your watch flash green?" Everyone has seen that green flash under a watch. It is the watch reading your heartbeat through your
 skin: green light goes into the wrist hundreds of times a second, blood soaks up green, every beat pushes more blood through, so less light comes
 back, and a sensor counts the dips. Money part: a budget band measures heart rate the same way (with light, PPG), so a pricey watch JUST for
-heart rate is a SKIP. Formula (7 words): "For heart rate alone, skip the upgrade."
+heart rate is a SKIP; for the other features, BUY (DEPENDS stamp). Formula: "Only want your heart rate? Skip the pricey watch. Want the other features? Then buy."
 CLIENT (23 Dec 10:33 IST): topics felt boring and too premium ("sub-premium" life); any topic is fine IF the story is real, goes into detail and
 the animation is strong. Answer: an inside view (into the wrist) nobody has seen, opened from a thing everyone HAS seen (the green flash).
 TOPIC TEST: everyday device (watch or budget band), non-techie question in their words, surprise (it watches your blood dim the light), inside
 view, a money verdict for a normal buyer. Enlightens, not a trick. Global. Not power/battery. Non-AI.
-SERIES (posting order set by the Tech rethink thread, 23 Dec: this is Nº 5) (series spec; the name "Pay or Skip" was dropped by Prashant 23 Dec ~11:50 IST, channel stays Tech in 20 Sec): tag "Nº 5" (no name) top-left all reel; SKIP stamp (graphite fill, light outline) lands ~0.2 s, one soft
+SERIES (posting order set by the Tech rethink thread, 23 Dec: this is Nº 5) (series spec; the name "Pay or Skip" was dropped by Prashant 23 Dec ~11:50 IST, channel stays Tech in 20 Sec): tag "Nº 5" (no name) top-left all reel; DEPENDS stamp (split) lands ~0.2 s, one soft
 thud; send line; end card heading "NEXT" + "Nº 6: is refurbished a worse phone?" (series rule: end cards <= 6 words; POS.install({ next }), no `name`); caption question / verdict / send line / "Buy or skip? Comment one word.";
 no handle shown. Built ONLY from scripts/kit/payorskip.js once episode 1 is final (POS.install/stamp/mark/end), used unchanged.
 LENGTH: ~35.5 s (series 30-35 s; Tech cap 40). 15 s cut: "Your watch is watching your blood dim a light." + SKIP (for heart rate alone).
@@ -29,13 +29,18 @@ the story is the LIGHT dimming), "trick/hack" wording.
 SOURCE PILL (in the verdict card): "Apple, Google, Xiaomi pages".
 
 
-## Script v3 (85 words, 6 sentence groups; speed .9; ~35 s; real-voice timing at the voice check)
-1. "Why does your watch flash green? It's reading your heartbeat. Through your skin."
-2. "Turn it over. Those green lights flash hundreds of times a second, into your wrist."
-3. "Blood soaks up green. Each beat pushes more blood through, so less light comes back. [0.4 s breath] The sensor counts the dips: seventy-two."
-4. "So, a pricey watch just for heart rate? A budget band measures it the same way, with light."
-5. "For heart rate alone, skip the upgrade."   [formula; SKIP stamp lands on "skip"]
+## Script v4 (84 words, 6 sentence groups; speed .9; ~36 s; real-voice timing at the voice check)
+Plain-words pass (rethink thread 23 Dec, after Prashant: samples sound robotic, words not simple, "each statement feels like a puzzle"): read aloud;
+everyday words; each sentence follows from the one before; no "it" reaching back past one sentence; one fact per sentence; both halves of the
+verdict; no "photodiode" or "PPG" in the voice ("a light sensor"). Voice choice is another thread's call: not changed here.
+1. "Why does your watch flash green? It's reading your heartbeat."
+2. "Flip it over. Green lights flash into your wrist, hundreds of times a second."
+3. "Blood soaks up green light. Each heartbeat pushes more blood through, so less light comes back. [0.4 s breath] A light sensor counts those dips: seventy-two."
+4. "Need a pricey watch for this? A cheap band does it the same way, with light."
+5. "Only want your heart rate? Skip the pricey watch. Want the other features? Then buy."   [formula; DEPENDS stamp lands on "Then buy"]
 6. "Send this to someone buying a watch for heart rate."
+Read-aloud check (builder, 23 Dec): S1 "It's" = the watch (same pair of sentences); S3 one idea per sentence, "those dips" points to the line
+before; S4 "this" = heart rate (the 72 just said); S5 both halves, no accuracy claim ("same way" = same method, never "just as well").
 Hook text (0.0-2.8 s, word for word what the voice says, one idea): "Why does your watch" / "flash green?" (second line in the lime accent).
 Fixed title from 2.8 s: "How your watch reads heart rate"
 Voice watch-outs: "seventy-two" spelled out; "reading" is fine (not the past-tense heteronym); "dips" not "drops".
@@ -58,8 +63,8 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
 - BAND (beat 4): a slimmer budget band (our own pill tracker, graphite, no brand) slides in beside the watch; its underside lights pale; both
   LIGHTS pulse (no trace, meter or number on the band, never two traces side by side: that would read as "same reading"); chip
   "same method: light" between them.
-- VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch just for heart rate?", SKIP stamp (series) top-right of the card, rows
-  "Watch: light + sensor" / "Budget band: light + sensor too" (both checks), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
+- VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch for heart rate?", DEPENDS stamp (series) top-right of the card, rows
+  "Skip if: you only want heart rate" / "Buy if: you'll use the other features" (the "same method: light" chip from beat 4 carries the how), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
   under it. No extra-feature chips (not in our facts).
 - Series tag "Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6: is refurbished a worse phone?" (POS.end).
 
@@ -70,7 +75,7 @@ buying a watch just for heart rate. / Buy or skip? Comment one word." (no medica
 | 2 | 4.4-9.8 | S2 | FLIP + DIVE: on "Turn it over" the watch FLIPS (rotateX 180 in 0.6 s, overshoot) to show its dome; on "green lights" the 4 LEDs FIRE (staggered 60 ms, a soft shimmer, no strobe: brightness .8-1.0, slow); on "into your wrist" the camera DIVES (PB.into, 0.8 s) and the watch turns to profile and SETTLES on the wrist section, beams going down. | section builds layer by layer, chip "hundreds a second" by the dome. | camera holds on the section |
 | 3 | 10.0-20.6 | S3 | GRASP 1 (10.0-12.4, "Blood soaks up green"): beams reach the vessel and END dark in it. FLOW (12.4-16.2): on "Each beat" the vessel SWELLS and the returning glow DIMS to .45, 0.83 s per beat; the watch BOBS 4 px on each beat; the meter drops with each one. Breath 0.4 s. GRASP 2 (16.6-20.6, "counts the dips"): the trace draws beside the section, dots 1-2-3 stamp on the dips in 2.5 s; the camera RISES 19.0-19.8 (PB.travel) to a top view of the watch face (no flip: the profile watch turns face-up inside the rise), then 19.8-20.4 the trace folds into the face as "72", landing on "seventy-two", and the watch PULSES with it. | section, beats, meter, trace. Brightest spot: beam into the vessel (3a), dimming glow + meter (3b), the trace then "72" (3c). | band enters from the right |
 | 4 | 20.8-26.0 | S4 | HAND-OVER: on "pricey watch" the watch STEPS FORWARD (1.06); on "budget band" it STEPS ASIDE (x -60 px, scale .92) and turns to the band as the band slides in; on "same way" both TILT up 25 deg together so their lit undersides show at the edge (0.5 s), both lights pulse (no traces); GRASP 3 (24.6-26.0): "same method: light" chip lands between them. | band, chip, traces. | card rises under both |
-| 5 | 26.2-28.6 | S5 | FORMULA: the verdict card rises; rows land on their device (PR.restyle); on "skip" the SKIP stamp lands (0.2 s, soft thud) and the watch gives a small "no" sway while the band BOBS once. | card, stamp. | keep frame |
+| 5 | 26.2-28.6 | S5 | FORMULA: the verdict card rises; rows land on their device (PR.restyle); on "Skip" row 1 checks and the watch gives a small "no" sway while the band BOBS once; on "Then buy" row 2 checks, the watch STEPS FORWARD and the DEPENDS stamp lands (0.2 s, soft thud). | card, stamp. | keep frame |
 | 6 | 28.8-34.0 | S6 | KEEP FRAME: watch + band alive (slow sway, both lights pulsing, "72" steady on the watch face; no extra mark: the chip already says "same method"). Send pill "Send this to someone buying a watch for heart rate." lands on the voice. End card starts 0.3 s after the last spoken word (~34.0 s, real voice timing), reel ~35.5 s. Nothing else enters after 30 s except the end card. | card, mark, send pill, end card. | loops to frame 0 |
 
 ## Pace map (core 5)
@@ -98,7 +103,7 @@ pool and rims. Brightest spot follows the voice.
 Bed -6 dB under the voice. ONE heartbeat layer: a soft low thump (.05) on the 0.83 s grid, locked to the flash in S1 and the vessel swell in S3 (it IS
 the subject). A thump that falls within +-0.15 s of the start of "green", "skin", "soaks", "beat", "dips" or "seventy-two" is DROPPED (the
 picture still pulses); no thumps at all 16.6-20.6 while the dot ticks run (<= 3 sounds a second). Flip whoosh .08; LED shimmer .04; dive whoosh .07;
-dot ticks .07 on the 3 dips (no extra chime); rise whoosh .06 into "72"; band slide .07; tilt pair .06; SKIP stamp thud (series) on "skip";
+dot ticks .07 on the 3 dips (no extra chime); rise whoosh .06 into "72"; band slide .07; tilt pair .06; DEPENDS stamp thud (series) on "Then buy";
 send pill tick .06; series end-card signature. Nothing on the last word.
 
 ## Kit pieces / Ref patterns
@@ -139,3 +144,6 @@ STATE 23 Dec ~11:30 IST: board done, animation HELD until episode 1 (fast chargi
 ## Series review (Tech rethink thread, 23 Dec ~10:44 IST): BUILD (~39-40), same condition (beat 3 motion proof LOOK/MOTION 8+ at full size first).
 Applied: send line "Send this to someone buying a watch for heart rate." Rules for the build: if the voice check runs past ~35 s, cut "Through
 your skin." from S1 (the dive shows it) rather than speeding up; S4 keeps "the same way", never "just as well".
+
+## Plain-words pass (23 Dec ~12:50 IST, rethink thread rule): script v4 above. Verdict now gives both halves (Skip if only heart rate / Buy if
+you'll use the other features) with the series DEPENDS stamp; "Through your skin." cut (the dive shows it); "sensor" -> "a light sensor".

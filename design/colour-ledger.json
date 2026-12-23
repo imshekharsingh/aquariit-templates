@@ -161,6 +161,22 @@
    "ground": "#111214",
    "date": "2026-12-23",
    "house": "web-nov-classic"
+  },
+  {
+   "scene": "95-spinwobble.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-27",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "97-listsort.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-29",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [
