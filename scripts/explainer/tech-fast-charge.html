@@ -3680,8 +3680,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Your phone races to eighty percent. Then the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past eighty percent, your phone slows to a trickle on purpose. A faster charger only speeds up the first part. Buy one if you top up in a hurry. Send this to someone buying one.";
-  var DUR = 34.8, AT = [0.2, 2.75, 5.4, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 30.2], LINES = [6, 6, 5, 9, 4, 13, 12, 9, 8, 6];
+  var TEXT = "Your phone races to eighty percent. But the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past that point, charging slows to a trickle, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry. Send this to someone buying one.";
+  var DUR = 34.8, AT = [0.2, 3.0, 5.5, 7.7, 11.6, 13.75, 18.6, 23.35, 27.2, 30.2], LINES = [6, 6, 5, 9, 4, 13, 11, 9, 8, 6];
   var V, PH, A = {}, BK = [], DOTS = [], CP = $('cp'), CPL = 0, SLOT = [], ION = [], NS = 'http://www.w3.org/2000/svg';
   (function(){ var i, e, cols = [SET.rim, SET.soft, SET.lift, SET.soft, SET.rim];
     for (i = 0; i < 30; i++) { var s = (i * 9301 + 49297) % 233280 / 233280, s2 = (i * 7919 + 104729) % 1000 / 1000, s3 = (i * 3571 + 7) % 100 / 100; e = document.createElement('i');
@@ -3716,9 +3716,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.e80 = at('eighty', 1, L[0] + 1.4); A.last = at('last', 1, L[1] + .5); A.forever = at('forever', 1, L[1] + 1.7); A.inside = at('inside', 1, L[2] + 1.4);
     A.push = at('pushes', 1, L[3] + .5); A.slots = at('slots', 1, L[3] + 2.9); A.fast = at('fast', 1, L[4] + 1.2); A.fullS = L[5];
     A.full = at('full', 1, L[5] + .6); A.room = at('room', 1, L[5] + 1.2); A.wear = at('wear', 1, L[5] + 3.6);
-    A.e80b = at('eighty', 2, L[6] + .6); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
-    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('buy', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
-    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 2, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
+    A.e80b = at('point', 1, L[6] + .9); A.trickle = at('trickle', 1, L[6] + 2.8); A.purpose = at('purpose', 1, L[6] + 3.6); A.trick0 = L[6] + .2;
+    A.faster = at('faster', 1, L[7] + .4); A.first = at('first', 1, L[7] + 2.4); A.worth = at('worth', 1, L[8]); A.hurry = at('hurry', 1, L[8] + 1.8);
+    A.send = at('send', 1, L[9]); A.endc = A.send - .15; A.xmas = at('one', 1, L[9] + 1.6); A.endcard = Math.max(A.xmas + .45, DUR - 1.9); A.capStart = .15; A.capEnd = L[8] - .15; A.ver = L[8] - .1;
     A.bin = L[2] + .2; A.bout = L[7] - .3;
     A.keys = [at('races', 1, .5), A.e80, A.last, A.forever, A.inside, A.push, A.slots, A.fast, A.full, A.wear, A.e80b, A.trickle, A.purpose, A.faster, A.first, A.worth, A.hurry, at('buying', 1, L[9] + 1.2)];
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
@@ -3732,7 +3732,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // Tech series pieces (scripts/kit/payorskip.js): the verdict stamp inside the verdict card on "Pay", the series end card after the send line
     POS.reset(); POS.stamp('depends', { at: A.worth - .1, x: 68, y: 76, size: 116, parent: $('ver'), id: 'vstamp', z: 3 }); POS.end(A.endcard);
     POS.cues(.8).forEach(function(c){ KM.cue(c); });
-    KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    KM.cue({ t: A.endc, k: 'swish', d: .3, g: .16, p: 1 }); KM.cue({ t: A.endcard + .9, k: 'tick', g: .12, p: 3 }); KM.cue({ t: Math.min(DUR - .9, A.xmas + .4), k: 'resolve', g: .32, x: 270, r: .3, notes: [60, 67, 72, 79] });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('hook'), 'tree', 'the opening hit');
     ['far', 'desk', 'brick', 'ph', 'scr', 'cab', 'card'].forEach(function(id){ KM.mark($(id), 'tree', 'the phone, the battery, the charger and the card move with the ticks and the bed'); });

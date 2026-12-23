@@ -24,7 +24,7 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 - Series pieces (kit scripts/kit/payorskip.js): "Nº 1" tag top-left all reel, DEPENDS stamp on "Buy" (0.2 s, no wobble), Buy if / Skip it if rows, source pill, send card "Send this to someone buying one.", then the kit end card "NEXT" + "Nº 2: AirPods Pro 3"; no handle, no series name.
 
 ## SCRIPT
-SCRIPT: Your phone races to eighty percent. / Then the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past eighty percent, your phone slows to a trickle on purpose. / A faster charger only speeds up the first part. / Buy one if you top up in a hurry. / Send this to someone buying one.
+SCRIPT: Your phone races to eighty percent. / But the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past that point, charging slows to a trickle, on purpose. / A faster charger only speeds up the first part. / Worth it if you top up in a hurry. / Send this to someone buying one.
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51239511839 at speed .9, every line heard as written ("20 minutes till you leave your phone's at 12 percent" ... "Send this to whoever's buying a charger for Christmas"); no heteronyms misread ("minutes" read as time). 23 Dec ~10:10 IST: line 5 reworded from "On twenty watts, about thirty." to "Your old one? About thirty." (SCRIPT CLEAR REPEAT: it echoed line 4); heard in the voice-only run below. Line spans 3.74 / 2.14 / 5.26 / 2.12 / 4.48 / 3.20 / 3.22 / 2.22 / 3.08 s; "Worth it" line 4.05 w/s at .9, so the last four lines run at .85.
 
 SCRIPT: TIMED 23 Dec 2026 78 words, 34.5 s, 2.26 w/s (voice-only run 51256988616 heard every word; pauses tightened: at[] 0.2 / 2.75 / 5.4 / 7.7 / 11.6 / 13.75 / 18.6 / 23.35 / 27.2 / 29.9; lines 5 and 7-10 at speed .85)
@@ -52,21 +52,21 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 9.5 s the 40 W line draws to 50 % on the phone's own chart as the percent counts up), cleanliness 8/10 (t 0.5 s one phone, one charger, one story card, one left edge), premium 7/10 (t 34 s the verdict card under the title with the send pill, phone and charger lit from the top-left)
 
-LOCAL DRAFT: FAIL b6216e90 PREFLIGHT TEXT-CLEAR 24.00s text touches or sits over something at x 92-106, y 1206-1224 (+1 more)
-UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T06:25Z)
-SCRIPT CLEAR: FAIL REPEAT
-HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T06:26Z)
-HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T06:27Z)
+LOCAL DRAFT: FAIL 699a9a78 SCRIPT CLEAR: FAIL REPEAT; REPEAT
+UI CLEAN: PASS (showreel-tech-fast-charge; 2026-12-23T06:50Z)
+SCRIPT CLEAR: FAIL REPEAT; REPEAT
+HERO IDLE: PASS (showreel-tech-fast-charge; 2026-12-23T06:51Z)
+HERO ACTS: PASS (showreel-tech-fast-charge; 2026-12-23T06:52Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 86 px at 1080 wide, 1.7x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.18
-- LAB ticks: 0.12 high-band ticks a second against 2.70 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +37 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.7 dB, mostly the voice)
-- LAB effects against voice: -0.5 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 146 px at 1080 wide, 3.8x the median word (42 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.19
+- LAB ticks: 0.11 high-band ticks a second against 2.71 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +4 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.4 dB, mostly the voice)
+- LAB effects against voice: -0.2 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -16 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 45 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +37 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 220 deg, saturation 41 %))
+- OWNERCHECK N7 PASS: median move 0.57 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +4 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.11 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
