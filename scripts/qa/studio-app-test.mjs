@@ -17,7 +17,7 @@ const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
-const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
+const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad', 'showreel-story-1-dad-texts'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
 const trial = { today: TODAY, channel: 'web', clock: '20:00', queue: [{ day: TODAY, reel: 'showreel-92-textjump', kind: 'experiment', first_line: 'Why does the line you are reading jump? 📰' }, { day: '2026-12-24', reel: 'showreel-91-btnwiggle', kind: 'experiment' }],
@@ -101,6 +101,7 @@ ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line 
 ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
+{ const st = await page.$$('[data-story]'); ok(st.length === 1 && /1\. Dad learns to text/.test(await st[0].textContent()) && /Waiting for the Instagram account/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
 if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');

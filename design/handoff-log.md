@@ -4985,3 +4985,6 @@ scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never block
 ## 23 Dec 2026 ~21:50 IST · claude/public-privacy-page · public /privacy for the YouTube sign-in app
 Google will not publish the OAuth app (7-day tokens otherwise) without a home page + privacy link on the authorised domain. templates/privacy/index.html, open without sign-in (PUBLIC in src/worker.js). Studio name only, no personal details.
 - 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
+
+## 23 Dec 2026 ~22:15 IST · Stories group in the app (storytelling thread)
+studio.json "stories" { line, items [{ reel, title }] }: a watch-only group at the end of Today for finished films whose Instagram account does not exist yet. A story shows only once v/<reel>.mp4 is in the store; no date, post button or grades. When the account exists, give them captions entries (channel story, postOn) and empty the list.
