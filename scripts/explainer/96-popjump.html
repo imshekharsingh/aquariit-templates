@@ -41,7 +41,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pg .tile s{position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:9px;background:#2f2b36}
 #pg .btn{position:absolute;left:0;top:222px;height:36px;padding:0 18px;border-radius:18px;background:#3a3642;color:var(--paper);font:600 18px/36px var(--u);white-space:nowrap}
 #old{left:52px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
-#brk{left:52px;top:114px;width:12px;height:12px;border:3px solid var(--red);border-top:0;opacity:0}
 #echo{left:0;top:0;width:340px;height:286px;opacity:0}
 #echo i{position:absolute;border-radius:6px;border:2px solid rgba(255,90,74,.9)}
 #guide{left:44px;top:10px;width:0;height:266px;border-left:2px dashed var(--red);opacity:0}
@@ -94,7 +93,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   </div>
   <div id="guide" class="a"></div>
   <div id="old" class="a"></div>
-  <div id="brk" class="a"></div>
   <div id="dim" class="a"></div>
   <div id="pop" class="a"><div class="t">Get 10% off</div><div class="f">you@mail.com</div><div class="b">Sign up</div></div>
   <div id="menu" class="a"><div>Parkas</div><div>Wool coats</div><div>Rain jackets</div></div>
@@ -219,8 +217,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var E = t < A.open ? fastEcho(t) : { k: 0, snap: false }, base = (PW - BW) / 2;
     $('echo').style.opacity = (E.k * .8).toFixed(2); $('echo').style.transform = 'translateX(' + (E.wasOpen ? base + GUT / 2 : base).toFixed(1) + 'px)';
     $('pg').style.filter = E.snap ? 'blur(1.2px)' : 'none';
-    var slid = !S.stable && t >= A.slides - .1 && t < A.fix - .3 ? P(t, A.slides + .1, A.slides + .35) : 0;   // the old left edge and a bracket over the 12 px it slid
-    $('old').style.opacity = slid.toFixed(2); $('brk').style.opacity = slid.toFixed(2); $('brk').style.width = Math.max(0, S.shift).toFixed(1) + 'px';
+    var slid = !S.stable && t >= A.slides - .1 && t < A.fix - .3 ? P(t, A.slides + .1, A.slides + .35) : 0;   // the old left edge (the two dashed edges show the gap)
+    $('old').style.opacity = slid.toFixed(2);
     $('guide').style.opacity = Math.max(S.ghost, S.stable ? .9 * (1 - P(t, A.moves + .6, A.works - .3)) : 0).toFixed(2);
     $('guide').style.borderLeftColor = S.stable ? 'var(--acc)' : 'var(--red)';
     $('dim').style.width = (pw + 80) + 'px'; $('dim').style.opacity = Math.max(S.pop, S.cook * .4).toFixed(2);

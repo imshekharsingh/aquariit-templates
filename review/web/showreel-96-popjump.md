@@ -59,6 +59,11 @@ PREMIUM: animation 8/10 (the jump loop, the slow slide, three lean-ins, the kept
 
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
+## CRITIC + BAR, November look, local draft 945f16ae on 51eea406 (craft thread, 23 Dec 2026 ~13:20 IST)
+Round 1 (118222fd) NOT YET on all 29 local3 frames + full size 0, 11, 18, 19 s: only "Why does your" at frame 0, a 7 px jump that does not read in the opener, a dead band and a faint slide at 10-12 s, an empty deck at 18 s, the menu fading in over the leaving popup at 19 s. Round 2 checked at full size 0, 0.35, 1, 9.6, 10, 11, 12, 18, 18.6, 19.4, 23 s: whole question at frame 0 lighting word by word, the opener jolts every 0.4 s with a red outline echo and a 2-frame smear (true 12 px kept), the page fills the card with the old and new edges marked, the Popups pill keeps the deck filled, the popup leaves before the menu opens. Desktop demo judged right (LAYOUT · DESKTOP label + caption; phones use overlay scrollbars). Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump, lock and strip. The page changes on every voice line. Note, not blocking: the 12 px bracket between the two edges at ~12 s is ~6 px tall and reads as a stray glyph; make it taller or drop it, the two dashed edges already carry the gap.
+BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-96-popjump.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, November look local draft 945f16ae on 51eea406)
+
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 170 px at 1080 wide, 5.5x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
@@ -67,18 +72,14 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.9 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 280 deg, saturation 14 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 945f16ae voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:35Z, 97 s)
-UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
-SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
-HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
-HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:34Z)
-
-## CRITIC + BAR, November look, local draft 945f16ae on 51eea406 (craft thread, 23 Dec 2026 ~13:20 IST)
-Round 1 (118222fd) NOT YET on all 29 local3 frames + full size 0, 11, 18, 19 s: only "Why does your" at frame 0, a 7 px jump that does not read in the opener, a dead band and a faint slide at 10-12 s, an empty deck at 18 s, the menu fading in over the leaving popup at 19 s. Round 2 checked at full size 0, 0.35, 1, 9.6, 10, 11, 12, 18, 18.6, 19.4, 23 s: whole question at frame 0 lighting word by word, the opener jolts every 0.4 s with a red outline echo and a 2-frame smear (true 12 px kept), the page fills the card with the old and new edges marked, the Popups pill keeps the deck filled, the popup leaves before the menu opens. Desktop demo judged right (LAYOUT · DESKTOP label + caption; phones use overlay scrollbars). Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump, lock and strip. The page changes on every voice line. Note, not blocking: the 12 px bracket between the two edges at ~12 s is ~6 px tall and reads as a stray glyph; make it taller or drop it, the two dashed edges already carry the gap.
-BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-96-popjump.bar.jpg
-CRITIC: READY (craft thread, 2026-12-23, November look local draft 945f16ae on 51eea406)
+LOCAL DRAFT: PASS effdfd69 voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:42Z, 98 s)
+UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
+SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
+HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
+HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
+- 23 Dec ~13:12 IST (builder): reviewer's non-blocking note applied: the small 12 px bracket at the slide dropped (the old-edge line and the page edge show the gap); nothing else changed. LOCAL DRAFT PASS effdfd69.
