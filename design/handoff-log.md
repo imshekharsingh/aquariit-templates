@@ -4973,3 +4973,5 @@ The app reads /studio/shorts.json (design/ is not served), so the one file now l
 
 ## 23 Dec 2026 ~22:00 IST · Live check of the approval path without a real decision
 scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never blocks the shots): refusals for a made-up key, a reel with no video, no app header and a visitor; nothing recorded; nothing waiting is in the uploader list (/api/auto reels); review sheet Not fit opens and cancels. Approve is never pressed live (uploads are on).
+## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
+- Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
