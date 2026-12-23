@@ -8,6 +8,13 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-23 · claude/project-thread-qystso · Tech: first Blender reel (plane roar vs crying baby)
+- scripts/blender/roar.py (timeline), roar_world.py (cabin, passenger, baby), roar_macro.py (earbud cut open in the ear), sdf.py (sculpting helper: shapes blended as distance fields, then meshed). 26.7 s, 640 frames; `python scripts/blender/roar.py still 3.0,9.5 40` for tests.
+- blender.yml installs scikit-image (marching cubes). Voice, sound and captions are added afterwards; sources in project files tech-roar-reel/. Not in the app until the client has seen it.
+## 2026-12-24 · claude/shorts-story-on · Shorts: check a channel that has no reel yet
+- yt-publish.yml mode=check reel=<web|tech|c3|story>: names the connected YouTube channel, its newest uploads and its playlists; uploads and changes nothing. Story Shorts go up in the Entertainment category.
+- Prashant gave the storytelling playlist: One Last Thing. The check named the right channel (run 51408901041), so Shorts for story are on. Its reels still need the Instagram account (INSTAGRAM_TOKEN_4) and his approval.
+
 ## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
 - Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
 - Story 1's config has no film grain (24 Dec): it matches the client's copy more closely and the file is far smaller than 100 MB.
@@ -5066,6 +5073,9 @@ Covers in a strip align at the top when titles differ in length.
 ## 23 Dec 2026 ~23:50 IST · claude/shorts-web-tech-on · web and Tech Shorts are on
 Client connected both 23:42 IST; playlists "webin20sec" and "techin20sec". Approved web reels, web trials and Tech reels now go to Shorts right after Instagram. Only storytelling is left.
 - 23 Dec ~23:45 IST (web trial thread): 98-photoflash caption now says the fade is an optional extra (the two CSS lines stop the flash, they don't create the fade); video unchanged.
+
+## 23 Dec 2026 ~23:55 IST · claude/project-thread-xqjsh9 · Pen scene: camera follows the word, not every stroke
+scripts/blender/pen.py only. LESSON: a camera that tracks a writing or shaking object needs a smoothed target, or the whole room bobs.
 - 23 Dec ~23:50 IST (web trial thread): 98-photoflash config caption kept in step with the app caption (fade = optional extra).
 
 ## 23 Dec 2026 ~23:55 IST · R2 workflow: frames action
@@ -5073,3 +5083,6 @@ Prints a one-frame-a-second contact sheet of a stored MP4 in the log, so a sessi
 
 ## 24 Dec 2026 ~00:00 IST · c3-why-manhole: studio look recorded
 Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the local final at one frame a second: same scenes, words and layout. The runner draws its text in the Arial fallback, not Inter: load the font in the scene before Nº 3.
+
+## 24 Dec 2026 ~00:10 IST · Studio looks: manhole undone, photo flash recorded
+c3-why-manhole goes back to "Being reworked" until the render with Inter is stored and compared (font included). 98-photoflash: coordinator verdict OK on run 51391701784, recorded after its final caption (PR 4776).
