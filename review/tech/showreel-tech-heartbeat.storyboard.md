@@ -9,7 +9,7 @@ the animation is strong. Answer: an inside view (into the wrist) nobody has seen
 TOPIC TEST: everyday device (watch or budget band), non-techie question in their words, surprise (it watches your blood dim the light), inside
 view, a money verdict for a normal buyer. Enlightens, not a trick. Global. Not power/battery. Non-AI.
 SERIES (posting order set by the Tech rethink thread, 23 Dec: this is Nº 5) (Pay or Skip spec, 23 Dec): tag "PAY OR SKIP · Nº 5" top-left all reel; SKIP stamp (graphite fill, light outline) lands ~0.2 s, one soft
-thud; send line; end card "PAY OR SKIP · Nº 6 next: is a refurbished phone a worse phone?"; caption question / verdict / send line / "Pay or skip? Comment one word.";
+thud; send line; end card "Nº 6: is refurbished a worse phone?" (series rule: end cards <= 6 words); caption question / verdict / send line / "Pay or skip? Comment one word.";
 no handle shown. Built ONLY from scripts/kit/payorskip.js once episode 1 is final (POS.install/stamp/mark/end), used unchanged.
 LENGTH: ~35.5 s (series 30-35 s; Tech cap 40). 15 s cut: "Your watch is watching your blood dim a light." + SKIP (for heart rate alone).
 
@@ -61,7 +61,7 @@ buying a watch just for heart rate. / Pay or skip? Comment one word." (no medica
 - VERDICT CARD (K12 pu-card, keep frame from ~28 s): title "Pricey watch just for heart rate?", SKIP stamp (series) top-right of the card, rows
   "Watch: light + sensor" / "Budget band: light + sensor too" (both checks), source pill inside "Apple, Google, Xiaomi pages" (PP.pin); send pill
   under it. No extra-feature chips (not in our facts).
-- Series tag "PAY OR SKIP · Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6 next: is a refurbished phone a worse phone?" (POS.end).
+- Series tag "PAY OR SKIP · Nº 5" top-left from frame 0 (POS.install); end card ~1.5 s "Nº 6: is refurbished a worse phone?" (POS.end).
 
 ## Frame table (every row names what the HERO does)
 | # | time | voice | hero acts | around it | out |
