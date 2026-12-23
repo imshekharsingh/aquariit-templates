@@ -9,14 +9,14 @@ import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const ROOT = new URL('../../templates/', import.meta.url).pathname;
-const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
+const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null, vidAt = process.argv.indexOf('--video'), VIDEO = vidAt > 0 ? process.argv[vidAt + 1] : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const TODAY = '2026-12-23', NOW = Date.parse('2026-12-23T19:30:00+05:30');
 const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf8'));
 // a fixed evening: tonight's web reel ready, tonight's trial ready, a hidden reel with no note, a remade Thursday slot, Turns Out ready (Lab channel)
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
-caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
+caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
 const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
@@ -37,7 +37,7 @@ const cover = (n) => { const t = ((caps[n] || {}).caption || n).split('\n')[0].r
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = createRequire(import.meta.url)((await import('node:child_process')).execSync('npm root -g').toString().trim() + '/playwright')); } catch { console.log('STUDIO APP: SKIP (no playwright here)'); process.exit(0); } }
 const b = await chromium.launch(), fails = [], errors = [];
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: true, hasTouch: true });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: true, hasTouch: true, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
 const page = await ctx.newPage();
@@ -81,25 +81,25 @@ await shot('1-today'); await shot('1-today-full', true);
 // Post sheet: web reel
 await page.click('.lineup .card .btn.go'); await page.waitForTimeout(450);
 const sh = await page.textContent('#sheet');
-['Save the video', 'Save the cover', 'Copy the post text', 'I posted it'].forEach((w) => ok(sh.includes(w), 'Post sheet: ' + w));
+['Save video', 'Save cover', 'Post text', 'I posted it'].forEach((w) => ok(sh.includes(w), 'Post sheet: ' + w));
 ok(/1 of 2/.test(sh), 'Post sheet: says 1 of 2');
 await shot('2-post-sheet');
-await page.click('#sheet .step:nth-child(3) .btn'); await page.waitForTimeout(100);
+await page.click('#sheet .steps .step:first-child .btn'); await page.waitForTimeout(100);
 ok(((await page.evaluate(() => window.__copied)) || '').length > 40, 'Copy post text copies the caption');
-await page.click('#sheet .posted-box .btn.go'); await page.waitForTimeout(300);
+await page.click('#sh-foot .btn.go'); await page.waitForTimeout(300);
 ok(calls.some((c) => c.startsWith('PUT /api/uploaded/showreel-88-pinchzoom')), 'I posted it: PUT /api/uploaded');
-const nextBtn = await page.$('#sheet .posted-box .btn.go'); ok(nextBtn && /Next: Web trial/.test(await nextBtn.textContent()), 'After posting: Next button to the trial');
+const nextBtn = await page.$('#sh-foot .btn.next'); ok(nextBtn && /Next · Web trial/.test(await nextBtn.textContent()), 'After posting: Next button to the trial');
 await shot('3-after-posted');
 if (nextBtn) { await nextBtn.click(); await page.waitForTimeout(450); const t2 = await page.textContent('#sheet'); ok(/Trial ON/.test(t2) && /Auto-share OFF/.test(t2), 'Trial sheet: Trial ON / Auto-share OFF'); ok(/Why does the line you are reading jump/.test(t2), 'Trial sheet: trial first line as title'); await shot('4-trial-sheet');
-  await page.click('#sheet .posted-box .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.startsWith('POST /api/trial/hand')), 'Trial: I posted it posts /api/trial/hand'); }
+  await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.startsWith('POST /api/trial/hand')), 'Trial: I posted it posts /api/trial/hand'); }
 await page.click('#sh-x'); await page.waitForTimeout(400);
 ok(/All posted tonight/.test(await page.textContent('.hero')), 'Today after both posted: All posted tonight');
 // Lab
 await page.click('.tab[data-s=lab]'); await page.waitForTimeout(300);
-ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: first step shows'); ok(await page.$eval('.lab-card .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
-await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-card .btn.go'); await page.waitForTimeout(400);
+ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: first step shows'); ok(/ready to post/.test(await page.textContent('main')), 'Lab: Turns Out reel ready to post shows in the Lab'); ok(await page.$eval('.lab-card .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
+await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-card .btn.go'); await page.waitForTimeout(1000);
 ok(/Rename the account to Is It Worth It\?/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step with the answer filled in'); ok(/Step 2 of 2/.test(await page.textContent('main')), 'Lab: says Step 2 of 2'); ok(calls.some((c) => c.includes('/api/lab') && c.includes('Is It Worth It')), 'Lab: Done posts /api/lab with the answer'); await shot('5b-lab-next', true);
-await page.click('.lab-undo'); await page.waitForTimeout(400); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
+await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
 // Calendar, Library, Growth, Archive
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok((await page.$$('.cal-day')).length === 7, 'Calendar: 7 days'); await shot('6-calendar'); await shot('6-calendar-full', true);
@@ -108,7 +108,7 @@ ok((await page.$$('.wall button')).length >= 40, 'Library: wall of posts'); awai
 await page.click('.wall button'); await page.waitForTimeout(450); ok(/views/.test(await page.textContent('#sheet')), 'Library: post detail with numbers'); await shot('7b-post-detail'); await page.click('#sh-x'); await page.waitForTimeout(350);
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(300);
 ok((await page.$$('.gcard')).length === 3, 'Growth: one card per channel'); await shot('8-growth'); await shot('8-growth-full', true);
-await page.click('#arch-btn'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
+await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
 ok(!errors.length, 'page errors: ' + errors.join(' | '));
 await b.close();
 console.log(fails.length ? 'STUDIO APP: FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP: PASS');
