@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #calm{fill:none;stroke:#9be15a;stroke-width:3.2;stroke-linecap:round}
 #pen{fill:#eef2ff}
 #pulse{fill:none;stroke:#c8d7ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#watch{left:368px;top:386px;width:104px;height:122px;opacity:0}
+#watch{display:none;left:368px;top:386px;width:104px;height:122px;opacity:0}
 #wband1,#wband2{position:absolute;left:24px;width:56px;height:30px;background:linear-gradient(180deg,#2a2b30,#1f2024)}
 #wband1{top:-24px;border-radius:12px 12px 4px 4px}#wband2{bottom:-24px;border-radius:4px 4px 12px 12px}
 #wcase{position:absolute;inset:0;border-radius:30px;background:linear-gradient(160deg,#3a3c42,#1f2024);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.35),0 12px 28px rgba(0,0,0,.55)}
@@ -53,11 +53,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #wscr svg{position:absolute;left:0;top:24px;width:88px;height:40px}
 #wbpm{position:absolute;left:10px;top:66px;font:600 18px/22px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap}
 #wcrown{position:absolute;right:-6px;top:34px;width:7px;height:22px;border-radius:3px;background:#6d7078}
-#chip{left:0;top:0;height:40px;padding:0 14px 0 10px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.35),0 8px 20px rgba(0,0,0,.5);font:600 20px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;width:fit-content;opacity:0}
+#chip{display:none;left:0;top:0;height:40px;padding:0 14px 0 10px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(200,215,255,.35),0 8px 20px rgba(0,0,0,.5);font:600 20px/40px 'Inter',system-ui,sans-serif;color:#efece2;white-space:nowrap;width:fit-content;opacity:0}
 #chip svg{display:inline-block;vertical-align:-6px;width:24px;height:24px;margin-right:8px}
 #two{left:0;top:0;height:32px;padding:0 10px;border-radius:16px;background:#9be15a;color:#101113;font:700 20px/32px 'Inter',system-ui,sans-serif;opacity:0;width:fit-content}
 /* the card: one row per feature, restyled in place into the verdict */
 #card{left:34px;top:568px;width:472px;height:164px;padding:0;opacity:0}
+#wv{left:34px;top:568px;width:472px;height:164px;padding:0;opacity:0}
+#wv svg{position:absolute;left:0;top:0;width:472px;height:164px}
+#wv .wh{position:absolute;left:22px;top:10px;width:430px;height:30px}
+#wv .wh i{position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:13px;background:rgba(239,236,226,.12)}
+#wv .wh b{position:absolute;left:40px;top:3px;font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#wv .wh em{position:absolute;right:0;top:3px;font-style:normal}
+#wv .wl{position:absolute;left:22px;font:500 18px/22px 'Inter',system-ui,sans-serif;color:#9a9ca3;white-space:nowrap}
 #card .r{position:absolute;left:22px;width:430px;height:52px}
 #card .r i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:14px;background:rgba(239,236,226,.12)}
 #card .r i svg{position:absolute;left:5px;top:5px;width:18px;height:18px}
@@ -91,14 +98,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
  <div id="two" class="a">2x</div>
 </div>
 <div id="card" class="a pu-card" style="background:#1f2024">
- <div class="r" id="r1" style="top:12px"><i id="i1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><em class="vw" id="w1"></em><b id="b1">Quiet</b><small id="s1">New. Up to 2x the quiet of Pro 2</small></div>
- <div class="r" id="r2" style="top:62px"><i id="i2"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w2"></em><b id="b2">Heart rate</b><small id="s2">New. Your watch already does it</small></div>
- <div class="r" id="r3" style="top:112px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w3"></em><b id="b3">Translation</b><small id="s3">Pro 2 too, with a recent iPhone</small></div>
- <div class="r" id="v1" style="top:12px"><i id="vi1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if you need quiet</b><small>Pro 3 cancels up to 2x more</small></div>
- <div class="r" id="v2" style="top:62px"><i id="vi2"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Skip if you have Pro 2</b><small>Translation comes to it too</small></div>
- <div id="src" class="a">Source: Apple</div>
+ <div class="r" id="r1" style="top:12px"><i id="i1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><em class="vw" id="w1"></em><b id="b1">Plane roar</b><small id="s1">Steady and low: it cancels</small></div>
+ <div class="r" id="r2" style="top:62px"><i id="i2"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w2"></em><b id="b2">Baby crying</b><small id="s2">Sudden and high: more gets in</small></div>
+ <div class="r" id="r3" style="top:112px"><i id="i3"><svg viewBox="0 0 22 22"><path d="M6 11h10" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round"/></svg></i><em class="vw" id="w3"></em><b id="b3">Pro 3 vs Pro 2</b><small id="s3">Up to 2x the noise cancelled</small></div>
+ <div class="r" id="v1" style="top:12px"><i id="vi1"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Buy if you fly a lot</b><small>Engine roar is steady</small></div>
+ <div class="r" id="v2" style="top:62px"><i id="vi2"><svg viewBox="0 0 22 22"><path d="M4.5 11l4.2 4.2L17 7" fill="none" stroke="#101113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Skip if voices bug you</b><small>Cries and chatter get in</small></div>
+ <div id="src" class="a">Sources: Apple, Sonos</div>
 </div>
-<div id="title" class="a" data-hook>$249 AirPods Pro 3:<br>which features <span>earn it?</span></div>
+<div id="title" class="a" data-hook>Why can earbuds erase a plane's roar,<br>but not <span>a crying baby?</span></div>
+<div id="wv" class="a pu-card" style="background:#1f2024">
+ <div class="wh" id="wh1"><i id="wi1"></i><b>Plane roar</b><em class="vw" id="ww1"></em></div>
+ <div class="wh" id="wh2"><i id="wi2"></i><b>Baby crying</b><em class="vw" id="ww2"></em></div>
+ <small class="wl" style="top:50px">Outside mic</small><small class="wl" style="top:88px">Anti-noise</small><small class="wl" style="top:126px">You hear</small>
+ <svg viewBox="0 0 472 164"><polyline id="wn" fill="none" stroke="#c8d7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wa" fill="none" stroke="#2b55ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline id="wy" fill="none" stroke="#efece2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
 <div id="send" class="a" data-hook>Send this to <em>someone buying one</em></div>
 <div id="cap2" class="a" data-subs data-band></div>
 <canvas id="grain" class="a" width="270" height="480"></canvas>
@@ -3655,8 +3668,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   (function(){ var R = document.documentElement.style, V = { '--g0': SET.ground[0], '--g1': SET.ground[1], '--g2': SET.ground[2], '--hero': SET.hero[0], '--hero2': SET.hero[1], '--lift': SET.lift, '--rim': SET.rim, '--spec': SET.spec,
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Two hundred forty-nine dollars for AirPods Pro 3: which features earn it? The quiet earns it: Apple says it cancels up to twice the noise of the Pro 2. Heart rate on a run is new too. But if you wear a watch, it's a repeat. And translation, your old Pro 2 pair gets it too, with a recent iPhone. So pay for the quiet, or keep your Pro 2. Send this to someone buying one.";
-  var DUR = 29.6, AT = [0.2, 4.9, 10.6, 13.6, 17.0, 22.0, 25.3], LINES = [13, 16, 8, 9, 13, 10, 6];
+  var TEXT = "Why can earbuds erase a plane's roar, but not a crying baby? Apple says a mic on the outside hears the noise, and the earbud counters it with anti-noise. A steady roar is easy to predict, so it cancels out. A baby's cry is sudden and high, so more of it gets through. AirPods Pro 3, at two hundred forty-nine dollars, cancel up to twice the noise of Pro 2, Apple says. So buy if you fly a lot. Skip if it's voices that bug you. Send this to someone buying one.";
+  var DUR = 34.2, AT = [0.2, 4.7, 11.0, 15.1, 19.8, 26.3, 28.5, 31.3], LINES = [12, 17, 11, 13, 19, 7, 7, 6];
   var V, PH, A = {}, BK = [], NZ = [], NS = 'http://www.w3.org/2000/svg';
   // the earbud, our own drawing (190 x 250 box): grey silicone tip, glossy white head, short stem leaning right, dark mesh, IR sensor window
   function budSVG(p){ return '<svg viewBox="0 0 190 250"><defs>' +
@@ -3688,41 +3701,42 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PO !== 'undefined' && PO.key) PO.key('top-left');                   // K4: one key light from the top-left
     PP.pin($('src'), $('card'), { corner: 'bl', inset: 18.5 });
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    while (S.length < 7) S.push(S[S.length - 1] + 2);
-    var L = S.slice(0, 7); A.L = L;
-    A.get = at('features', 1, L[0] + 3.0); A.dollars = at('dollars', 1, L[0] + 1.6);
-    A.title = 0;
-    A.quiet = at('quiet', 1, L[1] + .2); A.twice = at('twice', 1, L[1] + 2.6); A.noise = at('noise', 1, L[1] + 3.1);
-    A.says = at('says', 1, L[1] + 1.5); A.pro1 = at('pro', 2, L[1] + 3.8); A.recent = at('recent', 1, L[4] + 2.6); A.so2 = at('so', 1, L[5]);
-    A.heart = at('heart', 1, L[2]); A.run = at('run', 1, L[2] + 1.4); A.watch = at('watch', 1, L[3] + 1.3); A.repeat = at('repeat', 1, L[3] + 2.2);
-    A.trans = at('translation', 1, L[4] + .3); A.pair = at('pair', 1, L[4] + 1.6); A.iphone = at('iphone', 1, L[4] + 3.2);
-    A.need = at('pay', 1, L[5] + .3); A.quiet2 = at('quiet', 2, L[5] + 1.0); A.upgrade = A.quiet2; A.keep = at('keep', 1, L[5] + 1.8); A.send = L[6]; A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
-    A.nzIn = Math.min(A.dollars - .2, A.quiet - 1.3); A.card = A.quiet - .15; A.ver = A.need - .3; A.capStart = A.dollars + .6; A.capEnd = A.ver - .1;
+    while (S.length < 8) S.push(S[S.length - 1] + 2);
+    var L = S.slice(0, 8); A.L = L;
+    A.roar = at('roar', 1, L[0] + 1.6); A.get = A.roar; A.baby = at('baby', 1, L[0] + 3.4); A.title = 0;
+    A.mic = at('mic', 1, L[1] + 1.0); A.says = A.mic; A.anti = at('anti-noise', 1, L[1] + 4.6); A.noise = A.anti;
+    A.steady = at('steady', 1, L[2] + .2); A.cancels = at('cancels', 1, L[2] + 2.4); A.quiet = A.cancels;
+    A.cry = at('cry', 1, L[3] + .4); A.sudden = at('sudden', 1, L[3] + .9); A.through = at('through', 1, L[3] + 3.6); A.recent = A.through;
+    A.p3 = L[4]; A.dollars = at('dollars', 1, L[4] + 2.2); A.twice = at('twice', 1, L[4] + 3.4); A.pro1 = at('pro', 2, L[4] + 4.4);
+    A.so2 = at('so', 3, L[5]); A.need = at('buy', 1, L[5] + .2); A.fly = at('fly', 1, L[5] + .9); A.skip = at('skip', 1, L[6]); A.bug = at('bug', 1, L[6] + 1.2);
+    A.quiet2 = A.fly; A.upgrade = A.need; A.keep = A.skip; A.send = L[7]; A.endc = Math.min(Math.max(A.send + 2.0, DUR - 1.9), DUR - 1.9);
+    A.heart = A.run = A.watch = A.repeat = A.pair = A.iphone = 999; A.trans = A.pro1 - .9;
+    A.nzIn = -1; A.wv = A.mic + .3; A.card = A.p3 - .1; A.ver = A.need - .3; A.capStart = .2; A.capEnd = A.ver - .1;
     // IN-PLACE FIX (K13, Ref 49): the card's rows restyle on their words; the verdict rows land on theirs
-    PR.restyle($('b1'), A.twice + .1, { to: { color: SET.rim }, d: .4 });
-    PR.restyle($('s2'), A.repeat - .1, { to: { color: SET.ink }, d: .4 });
-    PR.restyle($('s3'), A.iphone - .2, { to: { color: SET.ink }, d: .4 });
+    PR.restyle($('wh1').querySelector('b'), A.cancels + .25, { to: { color: SET.rim }, d: .4 });
+    PR.restyle($('wh2').querySelector('b'), A.through + .1, { to: { color: SET.ink }, d: .4 });
+    PR.restyle($('s3'), A.twice + .1, { to: { color: SET.ink }, d: .4 });
     // series verdicts (scripts/kit/payorskip.js): a small stamp per feature as it's judged, one big overall stamp, the end card
     POS.reset();
-    POS.mark($('i1'), $('w1'), 'pay', A.twice + .1); POS.mark($('i2'), $('w2'), 'depends', A.repeat - .05); POS.mark($('i3'), $('w3'), 'skip', A.pair + .3);
+    POS.mark($('wi1'), $('ww1'), 'pay', A.cancels + .25); POS.mark($('wi2'), $('ww2'), 'skip', A.through + .1);
+    POS.mark($('i1'), $('w1'), 'pay', A.cancels + .25); POS.mark($('i2'), $('w2'), 'skip', A.through + .1); POS.mark($('i3'), $('w3'), 'pay', A.twice + .1);
     POS.mark($('vi1'), null, 'pay', A.ver + .3); POS.mark($('vi2'), null, 'skip', A.ver + .5);
     A.big = A.ver + .75; POS.stamp('depends', { at: A.big, x: 380, y: 82, size: 140, parent: $('card'), id: 'bigst', z: 3 });
     POS.end(A.endc);
     POS.cues().forEach(function(c){ KM.cue(c); });
     // the cue plan: hits on their picture events, a few dB over the bed, clear of the key words
-    KM.cue({ t: .02, k: 'hit', g: .22, p: -2 }); KM.cue({ t: A.get + .05, k: 'swish', d: .3, g: .12, p: 1 }); KM.cue({ t: A.dollars + .15, k: 'tick', g: .1, p: 4 });
-    [0, 1, 2].forEach(function(i){ KM.cue({ t: A.nzIn + .2 + i * .38, k: 'tick', g: .06, p: -6 - i }); });
-    KM.cue({ t: A.quiet + .05, k: 'resolve', g: .14, x: 380, r: .25, notes: [62, 69] }); KM.cue({ t: A.card + .05, k: 'swish', d: .25, g: .1, p: 2 });
-    KM.cue({ t: A.twice + .1, k: 'tick', g: .14, p: 5 });
-    [0, 1, 2, 3].forEach(function(i){ KM.cue({ t: A.heart + .2 + i, k: 'tick', g: .06, p: -3 }); });
-    KM.cue({ t: A.watch - .3, k: 'swish', d: .3, g: .12, p: 3 }); KM.cue({ t: A.repeat, k: 'tick', g: .1, p: -5 });
-    KM.cue({ t: A.trans + .1, k: 'tick', g: .08, p: 6 }); KM.cue({ t: A.trans + .55, k: 'swish', d: .35, g: .12, p: -1 }); KM.cue({ t: A.trans + 1.0, k: 'tick', g: .12, p: 7 });
-    KM.cue({ t: A.ver, k: 'swish', d: .3, g: .14, p: 2 }); 
-    KM.cue({ t: Math.min(DUR - .9, A.keep + 1.1), k: 'resolve', g: .3, x: 270, r: .3, notes: [60, 67, 72, 79] });
+    KM.cue({ t: .02, k: 'hit', g: .22, p: -2 }); KM.cue({ t: A.baby + .05, k: 'tick', g: .1, p: 6 });
+    [0, 1, 2].forEach(function(i){ KM.cue({ t: A.roar + .1 + i * .38, k: 'tick', g: .06, p: -6 - i }); });
+    KM.cue({ t: A.mic, k: 'tick', g: .1, p: 3 }); KM.cue({ t: A.wv + .05, k: 'swish', d: .25, g: .1, p: 2 }); KM.cue({ t: A.anti + .1, k: 'swish', d: .3, g: .1, p: -2 });
+    KM.cue({ t: A.cancels + .05, k: 'resolve', g: .14, x: 380, r: .25, notes: [62, 69] });
+    KM.cue({ t: A.cry, k: 'tick', g: .12, p: 9 }); KM.cue({ t: A.sudden, k: 'tick', g: .1, p: 10 });
+    KM.cue({ t: A.card + .05, k: 'swish', d: .25, g: .1, p: 2 }); KM.cue({ t: A.dollars + .15, k: 'tick', g: .1, p: 4 }); KM.cue({ t: A.twice + .1, k: 'tick', g: .14, p: 5 });
+    KM.cue({ t: A.ver, k: 'swish', d: .3, g: .14, p: 2 });
+    KM.cue({ t: Math.min(DUR - 2.2, A.skip + 1.1), k: 'resolve', g: .3, x: 270, r: .3, notes: [60, 67, 72, 79] });
     PR.cues(.5).forEach(function(c){ KM.cue(c); });
     KM.mark($('world'), 'self', 'a slow push only'); KM.mark($('title'), 'tree', 'the opening hit');
     ['far', 'floor', 'bud', 'old', 'fx', 'watch', 'chip', 'two'].forEach(function(id){ KM.mark($(id), 'tree', 'the buds, rings, watch and chip move with the ticks and the bed'); });
-    ['title', 'card', 'send'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
+    ['title', 'card', 'wv', 'send'].forEach(function(id){ KM.mark($(id), 'tree', 'the swish, ticks and the resolve'); });
     window.COVER = .4; KM.publish();
   }
   function sn(t, a, b){ return Math.sin(P(t, a, b) * Math.PI); }
@@ -3737,14 +3751,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cmp = sn(t, A.get - .15, A.get + .75), pul = sn(t, A.dollars - .05, A.dollars + .4);
     var nz = E.inOut3(P(t, A.nzIn, A.nzIn + .5)) * (1 - E.inOut3(P(t, A.quiet - .05, A.quiet + .35)));
     var shake = nz * 3.2 * Math.sin(t * 31), settle = E.inOut3(P(t, A.quiet, A.quiet + .5)), qp = sn(t, A.quiet - .05, A.quiet + .4);
-    var turn = E.inOut3(P(t, A.heart - .35, A.heart + .2)) * (1 - E.inOut3(P(t, A.trans - .2, A.trans + .3)));
+    var turn = E.inOut3(P(t, A.mic - .35, A.mic + .2)) * (1 - E.inOut3(P(t, A.cancels - .2, A.cancels + .3)));   // the bud turns to show its outside mic
+    var cryN = E.inOut3(P(t, A.cry - .15, A.cry + .3)) * (1 - E.inOut3(P(t, A.p3 - .3, A.p3 + .2))), cjolt = sn(t, A.sudden - .05, A.sudden + .35) + .7 * sn(t, A.through - .05, A.through + .4);
     var bob = sn(t, A.run - .1, A.run + .5) + .6 * sn(t, A.run + .5, A.run + 1.0), dip = E.inOut3(P(t, A.watch - .05, A.watch + .4)) * (1 - E.inOut3(P(t, A.trans - .3, A.trans + .2)));
-    var side = E.inOut3(P(t, A.heart - .2, A.heart + .5)) * (1 - E.inOut3(P(t, A.trans + 1.2, A.trans + 1.8)));
+    var side = 0;
     var push = sn(t, A.trans + .4, A.trans + .85), step = E.inOut3(P(t, A.quiet2 - .2, A.quiet2 + .3)) * (1 - .5 * E.inOut3(P(t, A.keep, A.keep + .6)));
     var nodk = sn(t, A.upgrade - .05, A.upgrade + .4), br = P(t, A.keep + .6, DUR) > 0 ? .012 * Math.sin((t - A.keep) * 3.2) : 0;
     var says = sn(t, A.says - .05, A.says + .45), nzp = sn(t, A.noise - .05, A.noise + .4), toOld = sn(t, A.pro1 - .1, A.pro1 + .7), rec = sn(t, A.recent - .05, A.recent + .4), so = sn(t, A.so2 - .05, A.so2 + .45), lean2 = sn(t, A.need - .2, A.need + .5);
-    var btx = -34 * cmp - 18 * toOld - 10 * lean2 - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
-        bty = 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
+    var btx = 6 * cjolt * Math.sin(t * 23) - 34 * cmp - 18 * toOld - 10 * lean2 - 52 * side - 22 * push + shake + 8 * sn(t, A.iphone - .1, A.iphone + .5),
+        bty = -10 * cjolt + 8 * settle - 9 * says - 8 * rec - 10 * so - 12 * bob + 12 * dip - 7 * nodk + 3 * Math.sin(t * 1.9) - 6 * sn(t, A.need - .1, A.need + .4),
         brt = sway * (1 - .5 * turn) - 9 * cmp - 8 * toOld + 4 * says + 5 * rec - 5 * so - 7 * dip + 9 * turn - 6 * push + 4 * nodk + 1.2 * shake - 5 * sn(t, A.pair - .1, A.pair + .45),
         bsc = 1.26 * (1 + .05 * pul + .045 * qp + .04 * nzp + .03 * step + br) * (1 - .14 * turn);
     var bsx = bsc * (1 - .16 * turn);   // the turn: the bud shows its inner face (narrower), its sensor window appears
@@ -3755,7 +3770,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var sw = 9 * Math.sin(t * 2.2 + .6) * (1 - .6 * settle) + 14 * pul;
     $('thr').style.transform = 'rotate(' + (-sw * .5).toFixed(2) + 'deg)'; $('tag').style.transform = 'translateX(' + (-sw * .35).toFixed(2) + 'px) rotate(' + (sw * .6).toFixed(2) + 'deg) scale(' + (1 + .12 * pul).toFixed(3) + ')';
     // ---- the old bud (Pro 2): answers every feature ----
-    var osw = 5 * Math.sin(t * 1.4 + 2.2) * (1 - .5 * settle), oshake = (nz * 3 + .9 * Math.max(0, settle - E.inOut3(P(t, A.heart - .5, A.heart))) ) * Math.sin(t * 27 + 1);
+    var osw = 5 * Math.sin(t * 1.4 + 2.2) * (1 - .5 * settle), oshake = (nz * 3 + .9 * Math.max(0, settle - E.inOut3(P(t, A.p3 - .5, A.p3))) + 2 * cryN) * Math.sin(t * 27 + 1);
     var otilt = E.inOut3(P(t, A.watch, A.watch + .4)) * (1 - E.inOut3(P(t, A.trans - .3, A.trans + .1)));
     var lit = E.out3(P(t, A.trans + .9, A.trans + 1.3)), obo = sn(t, A.trans + .9, A.trans + 1.4), onod = sn(t, A.keep + .05, A.keep + .5) + .5 * sn(t, A.keep + 1.6, A.keep + 2.0);
     var otx = oshake + 6 * obo + 10 * E.inOut3(P(t, A.keep - .1, A.keep + .4)), oty = -12 * obo - 8 * onod + 2.4 * Math.sin(t * 1.7 + 1), ort = osw + 8 * cmp + 6 * otilt + 5 * onod, osc = .92 * (1 + .04 * obo + .03 * E.inOut3(P(t, A.keep - .1, A.keep + .4)));
@@ -3769,12 +3784,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('far').style.transform = 'translate(' + (t * 16 - 300).toFixed(1) + 'px,' + (-t * 6).toFixed(1) + 'px)';
     // ---- noise rings: roll in on "dollars", shake both buds; on "quiet" the new bud's smooth into one lime ring, the old keeps two thin wobbles ----
     var nc = head(btx, bty, brt, bsc, 244, 234, 100, 98), oc = head(otx, oty, ort, osc, 22, 256, 100, 98);
-    var oldNz = E.inOut3(P(t, A.nzIn, A.nzIn + .5)) * (1 - E.inOut3(P(t, A.heart - .4, A.heart + .2)));
+    var oldNz = E.inOut3(P(t, A.nzIn, A.nzIn + .5)) * (1 - E.inOut3(P(t, A.p3 - .4, A.p3 + .2)));
     NZ.forEach(function(pl, i){ var isNew = i < 3, k = i % 3, roll = E.out3(P(t, A.nzIn + k * .2, A.nzIn + .5 + k * .2));
-      var o = isNew ? nz * roll : oldNz * roll * (k < 2 ? (settle > 0 ? 1 - .5 * settle : 1) : 1 - settle);
-      var amp = isNew ? 7 : 7 - 3.5 * settle, r = ((isNew ? 70 : 62) + k * 14) * (.8 + .2 * roll);
-      pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, t, i * 1.7); });
-    var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? 1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3 : 0, RC = 76 * bsc;
+      var cr = isNew ? cryN * E.out3(P(t, A.cry - .1 + k * .12, A.cry + .3 + k * .12)) : 0, o = isNew ? Math.max(nz * roll, cr) : oldNz * roll * (k < 2 ? (settle > 0 ? 1 - .5 * settle : 1) : 1 - settle);
+      var amp = isNew ? (cr > nz * roll ? 4.5 + 3 * cjolt : 7) : 7 - 3.5 * settle, r = ((isNew ? 70 : 62) + k * 14) * (cr > nz * roll ? .9 + .1 * k : .8 + .2 * roll);
+      pl.style.opacity = (o * (.75 - k * .18)).toFixed(3); pl.style.visibility = o > .01 ? 'visible' : 'hidden'; if (o > .01) jag(pl, isNew ? nc : oc, r, amp, cr > nz * roll ? t * 2.6 : t, i * 1.7); });
+    var cd = P(t, A.quiet - .05, A.quiet + .5), calmO = cd > 0 ? (1 - E.inOut3(P(t, A.ver - .3, A.ver + .2)) * .3) * (1 - .55 * cryN) : 0, RC = 76 * bsc;
     var C = 2 * Math.PI * RC, calm = $('calm'); calm.setAttribute('cx', nc.x.toFixed(1)); calm.setAttribute('cy', nc.y.toFixed(1)); calm.setAttribute('r', RC.toFixed(1));
     calm.style.strokeDasharray = C.toFixed(1); calm.style.strokeDashoffset = (C * (1 - E.inOut3(cd))).toFixed(1); calm.style.opacity = (calmO * (.85 + .15 * Math.sin(t * 2.4))).toFixed(3);
     calm.style.strokeWidth = (3.2 + 1.6 * sn(t, A.quiet2 - .1, A.quiet2 + .5)).toFixed(2);
@@ -3782,7 +3797,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     pen.setAttribute('cx', (nc.x + RC * Math.cos(pa)).toFixed(1)); pen.setAttribute('cy', (nc.y + RC * Math.sin(pa)).toFixed(1)); pen.style.opacity = pv ? '1' : '0';
     // ---- the 2x chip pops off the bud and drops into row 1 on "twice" ----
     var tw = P(t, A.twice - .1, A.twice + .45), two = $('two');
-    if (tw > 0 && tw < 1) { var k2 = E.inOut3(tw), x0 = nc.x - 20, y0 = nc.y - 40, x1 = 34 + 18 + 44 + 330, y1 = 568 + 12 + 6; two.style.opacity = (Math.min(1, tw * 5) * (1 - Math.max(0, (tw - .85) / .15))).toFixed(3);
+    if (tw > 0 && tw < 1) { var k2 = E.inOut3(tw), x0 = nc.x - 20, y0 = nc.y - 40, x1 = 34 + 18 + 44 + 330, y1 = 568 + 112 + 6; two.style.opacity = (Math.min(1, tw * 5) * (1 - Math.max(0, (tw - .85) / .15))).toFixed(3);
       two.style.transform = 'translate(' + mix(x0, x1, k2).toFixed(1) + 'px,' + (mix(y0, y1, k2) - 60 * Math.sin(k2 * Math.PI)).toFixed(1) + 'px) scale(' + (1 + .2 * Math.sin(k2 * Math.PI)).toFixed(3) + ')'; two.style.visibility = 'visible'; }
     else { two.style.opacity = '0'; two.style.visibility = 'hidden'; }
     // ---- heart rate: a pulse line beats out of the sensor; on "watch" it jumps onto the watch face ----
@@ -3802,11 +3817,28 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     chip.style.opacity = co.toFixed(3); chip.style.visibility = co > .01 ? 'visible' : 'hidden';
     chip.style.transform = 'translate(' + mix(cx0, cx1, cf).toFixed(1) + 'px,' + (mix(cy0, cy1, cf) - 26 * Math.sin(cf * Math.PI)).toFixed(1) + 'px) scale(' + (cg * (1 - .3 * cl2)).toFixed(3) + ')';
     // ---- fixed title from frame 0 (the series question) ----
-    $('title').querySelector('span').style.textShadow = pul > .01 ? '0 0 ' + (12 * pul).toFixed(1) + 'px ' + SET.hero[0] : 'none';
+    var tpu = Math.max(pul, sn(t, A.baby - .05, A.baby + .45)); $('title').querySelector('span').style.textShadow = tpu > .01 ? '0 0 ' + (12 * tpu).toFixed(1) + 'px ' + SET.hero[0] : 'none';
+    // ---- the inside view: what the outside mic hears, the anti-noise, what you hear (roar cancels; the cry gets through) ----
+    var wi = E.out3(P(t, A.wv, A.wv + .45)) * (1 - E.inOut3(P(t, A.card - .2, A.card + .2))), wv = $('wv');
+    wv.style.opacity = wi.toFixed(3); wv.style.visibility = wi > .01 ? 'visible' : 'hidden'; wv.style.transform = 'translateY(' + ((1 - E.out3(P(t, A.wv, A.wv + .45))) * 18 - 12 * E.inOut3(P(t, A.card - .2, A.card + .2))).toFixed(1) + 'px)';
+    if (wi > .01) {
+      var cm = E.inOut3(P(t, A.cry - .2, A.cry + .3)), an = E.inOut3(P(t, A.anti - .1, A.anti + .5)), cc = E.inOut3(P(t, A.cancels - .5, A.cancels + .1));
+      var h1 = 1 - cm; $('wh1').style.opacity = h1.toFixed(3); $('wh1').style.visibility = h1 > .01 ? 'visible' : 'hidden'; $('wh2').style.opacity = cm.toFixed(3); $('wh2').style.visibility = cm > .01 ? 'visible' : 'hidden';
+      $('wh1').style.transform = 'translateY(' + (-8 * cm).toFixed(1) + 'px)'; $('wh2').style.transform = 'translateY(' + (8 * (1 - cm)).toFixed(1) + 'px)';
+      var spk = function(x){ return .55 * Math.sin(x * .16 - t * 14) + .3 * Math.sin(x * .41 - t * 23 + 1) + (Math.sin(x * .07 - t * 6) > .72 ? .8 * Math.sin(x * .9 - t * 30) : 0); };
+      var roar = function(x){ return Math.sin(x * .045 - t * 5); };
+      var pn = [], pa = [], py = [], cut = .55 + .45 * cc;   // how much of the roar the anti-noise matches
+      for (var wx = 140; wx <= 450; wx += 3) {
+        var nzv = (1 - cm) * roar(wx) + cm * spk(wx), slow = (1 - cm) * roar(wx) + cm * .55 * Math.sin(wx * .16 - t * 14 - .9);   // the anti-noise follows the steady part only, a beat late
+        var av = -slow * an * (cm > 0 ? 1 : cut), yv = nzv + av;
+        pn.push(wx + ',' + (61 + 15 * nzv).toFixed(1)); pa.push(wx + ',' + (99 + 15 * av).toFixed(1)); py.push(wx + ',' + (137 + 15 * yv).toFixed(1)); }
+      $('wn').setAttribute('points', pn.join(' ')); $('wa').setAttribute('points', pa.join(' ')); $('wy').setAttribute('points', py.join(' '));
+      $('wa').style.opacity = an.toFixed(3); var hl = cc * (1 - cm); $('wy').style.stroke = hl > .5 ? '#9be15a' : '#efece2';
+    }
     // ---- the card: one row per beat, then the verdict in place ----
     var ci = E.out3(P(t, A.card, A.card + .45)); $('card').style.opacity = ci.toFixed(3); $('card').style.visibility = ci > .01 ? 'visible' : 'hidden'; $('card').style.transform = 'translateY(' + ((1 - ci) * 18).toFixed(1) + 'px)';
     var vf = E.inOut3(P(t, A.ver, A.ver + .4));
-    [['r1', A.card + .1], ['r2', A.heart + .1], ['r3', A.trans + .9]].forEach(function(r, i){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), o = k * (1 - vf);
+    [['r1', A.card + .1], ['r2', A.card + .25], ['r3', A.twice - .15]].forEach(function(r, i){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), o = k * (1 - vf);
       e.style.opacity = o.toFixed(3); e.style.visibility = o > .01 ? 'visible' : 'hidden'; e.style.transform = 'translate(' + (12 * (1 - k)).toFixed(1) + 'px,' + (-14 * vf).toFixed(1) + 'px)'; });
     
     [['v1', A.ver + .15, A.upgrade], ['v2', A.ver + .35, A.keep + .2]].forEach(function(r){ var e = $(r[0]), k = E.out3(P(t, r[1], r[1] + .4)), ck = sn(t, r[2] - .05, r[2] + .4);
@@ -3819,7 +3851,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     function glow(x, y, r, hex, a){ var g = pcx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' + parseInt(hex.substr(5, 2), 16) + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); pcx.fillStyle = g; pcx.fillRect(0, 0, 270, 480); }
     glow(nc.x / 2, nc.y / 2, 120, SET.lift, .26 * (.85 + .15 * Math.sin(t * 2))); if (settle > 0) glow(nc.x / 2, nc.y / 2, 90, SET.accent, .07 * settle * calmO); if (lit > 0) glow(oc.x / 2, oc.y / 2, 80, SET.rim, .08 * lit);
     // ---- live captions (from the title to the verdict; the card takes their place) ----
-    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(quiet|twice)/i.test(w) ? 'var(--fix)' : /^(watch|repeat|translation|pro)/i.test(w) ? 'var(--acc)' : null; });
+    KM.subs($('cap2'), t, V, PH, A.capStart, A.capEnd, function(w){ return /^(roar|cancels|twice)/i.test(w) ? 'var(--fix)' : /^(cry|baby|sudden|through)/i.test(w) ? 'var(--acc)' : null; });
     POS.draw(t);
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }

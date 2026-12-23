@@ -7663,9 +7663,9 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nPay if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nPay or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
+  "caption": "Why does the last 20 % take forever?\nYour phone slows down on purpose past 80 % to protect the battery, so a faster charger only speeds up the first part.\n\nBuy if you top up in a hurry. Skip if you charge overnight.\nSend this to someone buying one.\nBuy or skip? Comment one word.\n\nSource: apple.com/batteries (fast charge to 80 %, then trickle charge).",
   "about": "Why the last 20 % of charging is slow, and what a faster charger is really worth",
-  "concept": "Pay or Skip Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: pay if you top up in a hurry, skip if you charge overnight.",
+  "concept": "Tech Nº 1. Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (the trickle, on purpose); back out, the charger flips to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp: buy if you top up in a hurry, skip if you charge overnight.",
   "cover": {
    "t": 0.4,
    "lines": [
@@ -7708,7 +7708,6 @@
    "payoff": "fact"
   },
   "series": {
-   "name": "Pay or skip",
    "n": 1
   }
  },
@@ -7827,31 +7826,31 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "AirPods Pro 3, or keep your Pro 2? Only one part is really new. 🎧\n\nThe quiet: Apple says the noise cancelling is up to 2x more effective than AirPods Pro 2.\nHeart rate: new, and handy on a run, but a watch already does it (and with it on in a workout, battery is up to 6.5 h instead of 8 h).\nTranslation: not Pro 3 only. AirPods Pro 2 get Live Translation too, with an Apple Intelligence iPhone on iOS 26 (beta).\n\nNeed more quiet? Upgrade. Otherwise, keep your Pro 2.\n\nSources: Apple AirPods Pro 3 specs, Apple Support (AirPods Pro 3 tech specs) and Apple Newsroom (Sept 2025), read 23 Dec 2026. Not sponsored. The earbuds in the video are our own drawings.\n\nSend this to whoever's eyeing AirPods. Upgrading or keeping? One word 👇",
-  "about": "What is really new in AirPods Pro 3 for someone with AirPods Pro 2: the quieter noise cancelling (Apple: up to 2x), heart rate (a watch already does it), and translation (Pro 2 gets it too).",
-  "concept": "our own drawing of the new earbud with a $249 tag beside the old Pro 2 bud; noise rings smooth into one lime ring on the new bud only; the pulse jumps onto a watch; the new bud pushes the translation chip over to the old bud; the card restyles into the verdict.",
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nApple says an outside mic hears the noise and the earbuds counter it with anti-noise. A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
+  "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
+  "concept": "our own drawing of the AirPods Pro 3 bud with a $249 tag beside the old Pro 2 bud, noise rings on both; the bud turns to show its outside mic; an inside-view card draws the noise, the anti-noise and what you hear (roar cancels flat: BUY; the cry's spikes get through: SKIP); the list adds Pro 3 vs Pro 2 (up to 2x: BUY); verdict with one big DEPENDS stamp; NEXT end card.",
   "cover": {
    "t": 0.4,
    "lines": [
-    "Your Pro 2,",
-    "or $249 new?"
+    "Plane roar: gone.",
+    "Crying baby: not."
    ],
    "accent": 1
   },
   "hashtags": [
    "#airpodspro3",
-   "#airpods",
+   "#noisecancelling",
    "#earbuds",
    "#techtips",
    "#gadgets"
   ],
   "keywords": [
-   "airpods pro 3 vs airpods pro 2",
-   "is airpods pro 3 worth it",
-   "airpods pro 3 worth upgrading",
-   "airpods pro 2 live translation",
+   "how does noise cancelling work",
+   "why noise cancelling doesn't block voices",
    "airpods pro 3 noise cancelling",
-   "airpods pro 3 heart rate"
+   "is airpods pro 3 worth it",
+   "airpods pro 3 vs airpods pro 2",
+   "noise cancelling crying baby plane"
   ],
   "palette": "black",
   "format": "verdict",
@@ -7868,7 +7867,7 @@
    "shotChanges": null,
    "hookType": "question",
    "look": "dark",
-   "hero": "the new earbud beside the old one, every feature answered by which of the two has it",
+   "hero": "the earbud and its inside view: what the mic hears, the anti-noise, what you hear",
    "firstSecondTension": "yes",
    "payoff": "verdict"
   }
