@@ -1338,7 +1338,7 @@
   function render(){
     readyRender();   // the Ready to post box always matches the tab being drawn (owner, 27 Nov 2026: the tech tab said "Nothing is ready to post for @webin20sec" after Open to post)
     // a held-back (hidden) reel with a status is listed too, so a reel whose checks failed can still be watched (4 Dec 2026); it is not counted and has no Post now
-    var d = DATA.d, c = DATA.c, all = ((d && d.showreels) || []).filter(function(s){ return !(c[s.name] && c[s.name].hidden) || !!(jReel(s.name) && jReel(s.name).state); }), counts = { web: 0, tech: 0, c3: 0 };
+    var d = DATA.d, c = DATA.c, all = ((d && d.showreels) || []).filter(function(s){ return !(c[s.name] && c[s.name].hidden) || !!ticks[s.name] || (!NO_WIP && !!(jReel(s.name) && jReel(s.name).state)); })   /* 23 Dec 2026: a hidden reel (being made or remade) is not listed for the client */, counts = { web: 0, tech: 0, c3: 0 };
     all.forEach(function(s){ var k = chOf(s, c); if (!ticks[s.name] && !(c[s.name] && (c[s.name].sample || c[s.name].hidden))) counts[k]++; });   // sample (6 Nov 2026, temporary): not counted
     paint(counts);
     var items = all.filter(function(s){ return chOf(s, c) === ch; }); list.textContent = '';
@@ -1915,6 +1915,10 @@
     if (held && !why && r.held === true && cm.hidden === false && !(r.state && r.state.k === 'held')) held = false;
     if (NO_WIP && !posted && !held && !released(r.name)) return null;
     if (NO_WIP && !posted && held && !why && cm.hidden !== false) return null;   // 22-23 Dec 2026: a reel still being made (hidden, no reason) is not shown on any day (release check), never "Held · nothing posts today"
+    // 23 Dec 2026 (client: "If we are working on a new reel for the day, you should hide the previous one from the application for that window"):
+    // a slot being remade shows ONE line, the note (e.g. "New version coming by 6:30 PM"), with no old title, no video and no button. If the new
+    // version is late, its builder unhides the old one before 20:00 (the 18:45 app probe fails while a slot still waits).
+    if (cm.heldNote && cm.hidden && !posted) return rcard({ ch: ch, mark: null, when: whenLbl(r.day, today), time: r.slot, tag: trial ? 'Trial' : '', title: String(cm.heldNote), st: { k: 'held', t: 'Old version taken down' }, reel: r.name, need: false, open: null });
     if (cm.heldNote && cm.hidden && !posted) fin = null;   // the old file is not the one to post   // still being made: not shown at all (client 20 Dec 2026)
     if (NO_WIP && !posted && !released(r.name)) fin = null;
     var cs = cardState({ wf: it.wf, posted: posted, fin: fin, held: held && !fin && !posted, why: why, look: lb && !lookDone(lb) ? lookStatus(lb) : null, slot: r.slot, day: r.day, today: today, dayName: wfDay(r.day), due: !!(r.stages && r.stages.posted && r.stages.posted.s === 'now') });

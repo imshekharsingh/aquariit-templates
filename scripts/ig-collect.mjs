@@ -55,7 +55,8 @@ if (U && P) {
 }
 alertCookie = cookie;
 if (cookie) { try { const r = await fetch(SITE + '/api/perf/token?slot=' + SLOT, { headers: { Cookie: cookie } }); if (r.ok) { const j = await r.json(); if (j && j.token) stored = j; } } catch { /* the secret is the fallback */ } }
-const candidates = [...new Set([stored && stored.token, ENV_TOKEN].filter(Boolean))];
+// --comments tries the GitHub secret first: a token regenerated with the comments permission goes into the secret, while the stored (auto-refreshed) one keeps its old permissions
+const candidates = [...new Set((has('--comments') ? [ENV_TOKEN, stored && stored.token] : [stored && stored.token, ENV_TOKEN]).filter(Boolean))];
 
 // 1. account
 let me = null, usedStored = false;
