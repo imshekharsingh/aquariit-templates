@@ -46,6 +46,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#cdh{left:64px;top:99px;height:30px;border-radius:6px;background:rgba(255,181,71,.16);opacity:0}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
 #cap{left:36px;right:60px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
@@ -65,8 +66,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="gr" class="a"><svg width="412" height="112" viewBox="0 0 412 112">
     <line x1="64" y1="16" x2="64" y2="96" stroke="#34303c" stroke-width="2" stroke-dasharray="4 5"/>
     <line x1="20" y1="36" x2="392" y2="36" stroke="#34303c" stroke-width="2"/>
-    <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#34303c" stop-opacity="0"/><stop offset="1" stop-color="#5e5866"/></linearGradient></defs>
-    <rect id="scan" x="0" y="8" width="44" height="96" fill="url(#sg)"/>
+    <g id="cur" opacity="0"><line id="cur1" x1="20" y1="12" x2="20" y2="102" stroke-width="18" stroke-linecap="round" opacity=".16"/><line id="cur2" x1="20" y1="12" x2="20" y2="102" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
     <path id="pth" d="" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <g id="anT" opacity="0"><text x="112" y="70" fill="#ff5a4a" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5">0 MS OF TRAVEL</text></g>
     <circle id="anG" cx="64" cy="64" r="34" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
@@ -77,6 +77,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 </div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div id="big">0 ms</div><div id="br"></div><div id="bw"></div></div>
+  <div id="cdh" class="a"></div>
   <div id="cd" class="lay" data-code></div>
   <div id="uses" class="lay"><span>Switches</span><span>Tabs</span><span>Sliders</span></div>
 </div>
@@ -102,7 +103,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var A = {}, PH = [], FL = [], R = { t0: 1.1, t1: 1.65, mid: 1.375 };
   function anchors(){
     align();
-    A = { cheap: at('cheap'), tap: at('tap'), teleports: at('teleports'), across: at('across'), travel: at('travel'), give: at('give'), broken: at('broken'),
+    A = { cheap: at('cheap'), lands2: 0, tap: at('tap'), teleports: at('teleports'), across: at('across'), travel: at('travel'), give: at('give'), broken: at('broken'),
       fix: at('fix'), slide: at('slide'), third: at('third'), second: at('second'), spring: at('spring'), curve: at('curve'), overshoots: at('overshoots'), touch: at('touch'),
       travels: at('travels'), lands: at('lands'), settles: at('settles'), works: at('works'), switches: at('switches'), tabs: at('tabs'), sliders: at('sliders') };
     A.now = A.travels - .45;
@@ -114,7 +115,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     R = { t0: 1.1, t1: 1.65, mid: 1.375 };
     // every flip: [time, fixed?, duration]; the fault flips in one frame, the fix flips on the spring (0.3 s; one slowed to 1.1 s on "travels, lands, settles")
     FL = [[.25, 1, .3], [A.tap, 0, 0], [A.teleports, 0, 0], [A.across + .45, 0, 0], [A.across + 1.05, 0, 0], [A.travel, 0, 0], [A.give, 0, 0], [A.broken, 0, 0],
-      [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.travels + .15, 1, 1.45], [A.settles + .75, 1, .3], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
+      [A.slide, 1, .3], [A.second, 1, .3], [A.spring, 1, .3], [A.overshoots, 1, .3], [A.touch, 1, .3], [A.travels + .15, 1, 1.45], [A.settles + .75, 1, .3], [A.switches, 1, .3], [A.tabs, 1, .3], [A.sliders, 1, .3]];
     // the keep frame stays alive: the switch keeps flipping on the spring until the end
     for (var e = A.sliders + 1.2; e < DUR + 3; e += 1.2) FL.push([e, 1, .3]);
     PH = []; var cur = [];
@@ -131,7 +132,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   // the switch state at t: on/off position 0..1 and the last flip
   function state(t){
     var pos = 0, last = null, from = 0;
-    FL.forEach(function(f){ if (t >= f[0]) { from = pos; pos = 1 - pos; last = { t: f[0], fx: f[1], d: f[2], from: from, to: pos }; } });
+    // the rewind puts the switch back to off: every flip after it starts from off
+    FL.forEach(function(f, i){ if (i > 0 && FL[i - 1][0] < R.t1 && f[0] >= R.t1) pos = 0; if (t >= f[0]) { from = pos; pos = 1 - pos; last = { t: f[0], fx: f[1], d: f[2], from: from, to: pos }; } });
     if (!last) return { x: 0, last: null };
     var k = last.d ? (t - last.t) / last.d : 1, x = last.d ? last.from + (last.to - last.from) * spring(k) : last.to;
     return { x: x, last: last, k: cl(k) };
@@ -183,16 +185,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var pe = $('press'); pe.style.left = (8 + x * 60) + 'px'; pe.style.top = '8px'; pe.style.opacity = (pr * .8).toFixed(3); pe.style.transform = 'scale(' + (1 + pr * .35).toFixed(3) + ')';
     $('trk').style.boxShadow = rr > 0 ? '0 0 0 3px rgba(255,90,74,' + rr.toFixed(3) + ')' : 'none';   // the teleport flash, on the track itself (one edge)
     // ---- the knob's path: drawn for the last flip; slowed so the eye can follow ----
-    var gp = $('pth'), dt = $('dot'), fx = L ? !!L.fx : 1, prog = L ? P(t, L.t - .1, L.t + (L.d > .5 ? L.d + .1 : .75)) : 0;
+    var gp = $('pth'), dt = $('dot'), fx = L ? !!L.fx : 1, pe0 = L ? L.t + (L.d > .5 ? L.d + .1 : .75) : 0, prog = L ? P(t, L.t - .1, pe0) : 0;
+    // between flips the graph replays the last path every 1.2 s (drawn over .95 s), so the eye can read it again
+    if (L && t > pe0 + .4) { var rp = ((t - pe0 - .4) % 1.2); prog = cl(rp / .95); }
     if (inR) { fx = 1; prog = 1 - io(P(t, R.t0, R.t1)); }
     else if (t >= R.t1 && (!L || L.t < A.tap)) { fx = 0; prog = 0; }
     if (t < .25) { fx = 1; prog = 0; }
     // while the rule is typed the path morphs from the step to the spring curve, on "spring curve that overshoots"
-    // the graph's clock: a faint playhead sweeps the time axis once every 1.2 s (the graph is live, never a still picture)
-    var sx = -24 + 416 * (((t % 1.2) + 1.2) % 1.2) / 1.2; $('scan').setAttribute('x', sx.toFixed(1));
     var mm = 0; if (L && !L.fx && t >= A.fix - .2) { mm = io(P(t, A.fix + .3, A.slide - .1)); prog = 1; }
     var pp = mm > 0 ? morph(mm) : pathFor(fx, prog), col = mm > 0 ? 'color-mix(in srgb, var(--acc) ' + (mm * 100).toFixed(1) + '%, var(--red))' : fx ? 'var(--acc)' : 'var(--red)';
     gp.setAttribute('d', pp.d); gp.style.stroke = col; dt.setAttribute('cx', pp.dot[0].toFixed(1)); dt.setAttribute('cy', pp.dot[1].toFixed(1)); dt.style.fill = col;
+    // the cursor rides the tip of the line while it draws
+    ['cur1', 'cur2'].forEach(function(id){ var c = $(id); c.setAttribute('x1', pp.dot[0].toFixed(1)); c.setAttribute('x2', pp.dot[0].toFixed(1)); c.style.stroke = col; });
+    $('cur').setAttribute('opacity', (mm === 0 ? Math.min(1, prog * 12, (1 - prog) * 12) : 0).toFixed(2));
     // the fault, named on the card line by line: 'no travel' = a red mark on the step, 'no give' = a ring round the corner, 'broken' = the label struck red
     var fa = (t >= R.t1 ? 1 : 0) * (1 - P(t, A.fix - .5, A.fix - .2)), aT = fa * out(P(t, A.travel - .1, A.travel + .3)), aG = fa * out(P(t, A.give - .1, A.give + .3)), aB = fa * out(P(t, A.broken - .1, A.broken + .35));
     $('anT').setAttribute('opacity', aT.toFixed(3)); $('anG').setAttribute('opacity', aG.toFixed(3)); $('anG').setAttribute('r', (34 + 10 * (1 - aG)).toFixed(1));
@@ -212,6 +217,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     bw.textContent = two ? 'OVERSHOOT,\nTHEN SETTLE' : 'NO TRAVEL,\nNO GIVE';
     $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
     $('cd').innerHTML = typed(CODE, Math.floor(CODE_TXT.length * P(t, A.fix + .2, A.codeEnd)));
+    var hl = $('cdh'); hl.style.opacity = (out(P(t, A.curve - .1, A.curve + .2)) * (1 - P(t, A.now - .4, A.now - .15))).toFixed(3); hl.style.width = (out(P(t, A.curve - .1, A.curve + .3)) * 300).toFixed(1) + 'px';
     var uA = P(t, A.switches - .22, A.switches - .1); $('uses').style.opacity = uA;
     [A.switches - .1, A.tabs, A.sliders].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';

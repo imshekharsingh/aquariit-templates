@@ -55,11 +55,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-22.7 s opened at 540
 PREMIUM: animation 8/10 (spring vs teleport side by side on one switch, the path graph, the rewind), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 1ed12c34 voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T08:29Z, 139 s)
-UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T08:27Z)
-SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T08:27Z)
-HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T08:28Z)
-HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T08:28Z)
+LOCAL DRAFT: PASS bebf8612 voice da75372856e7 (showreel-97-toggle; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T08:43Z, 157 s)
+UI CLEAN: PASS (showreel-97-toggle; 2026-12-23T08:41Z)
+SCRIPT CLEAR: PASS (showreel-97-toggle; 2026-12-23T08:41Z)
+HERO IDLE: PASS (showreel-97-toggle; 2026-12-23T08:41Z)
+HERO ACTS: PASS (showreel-97-toggle; 2026-12-23T08:41Z)
 
 ## CRITIC + BAR, local draft 2a6d0eef (independent critic, 23 Dec 2026)
 How I looked: the scene at 1080x1920 (deviceScaleFactor 2, real voice via setVoice, pack da75372856e7) at 0.3, 0.9, 1.3, 1.5, 2.9, 4.6, 6.8, 7.5, 8.6,
@@ -101,15 +101,48 @@ BAR: BELOW vs web-82-signpad + ref-49 (+ web-19-numbers for the November look) (
 CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft 2a6d0eef: fixes 1-5)
 HAND-OFF (critic, 23 Dec): 5 fixes back to the Motion designer (2 one-frame pops, late first caption, slowed flip off its words, motion floor); bar sheet made (0.9 / 15.5 / 24 s); LOCKED: 2 of 2 hold.
 
+## CRITIC + BAR round 2, local draft 1ed12c34 (independent critic, 23 Dec 2026)
+How I looked: the scene at 1080x1920 (real voice via setVoice, pack da75372856e7) at 0.47, 0.48, 0.9, 2.6, 2.75, 2.9, 3.2, 5.32, 5.95, 9.8, 9.95, 10.6, 11.1,
+11.6, 15.5, 16.47, 16.5, 16.6, 17.6, 18.04, 19.25, 20.5, 22.5, 24 s; every 1/60 s frame 0-24.2 s with a frame-difference scan; a state log (knob, deck, annotations,
+captions, card scale) over 2.4-3.4, 9.55-10.05, 16.25-16.85, 17.1-18.8 s; the same scene at 30 fps with the playhead hidden; the MP4 at 3.2, 9.9, 11.1, 16.47,
+16.53 s (matches the scene). Not heard by ear. I built no part of this reel. Hand-off taken from LOCAL DRAFT: PASS 1ed12c34.
+CLIENT NOTES: 0 of 0 hold (no draft shown)
+Round-1 items:
+1. HELD: label, strike, ring and "0 MS OF TRAVEL" fade 9.66-9.96 s (1.0 -> 0.05 in 0.3 s; strike retracts 150 -> 0 px); no one-frame drop.
+2. HELD: deck empty 16.38-16.48, "300 ms" fades in from 16.50 (sp 0 -> 1 by 16.62), "OVERSHOOT, THEN SETTLE" after; no red "0 ms" frame (MP4 16.47/16.53 too).
+3. HELD: hook leaves 2.22-2.57; "You" at 2.75 under the rising card (card bottom ~1030 px, caption top ~1372 px at 1080: clear), "tap" on time 2.82.
+4. HELD: slowed flip 17.17 s, knob at the end 17.93 ("lands" 17.97), peak 18.04, settled 18.62 ("settles" 18.56); tag "SLOWED DOWN 5X"; extra flip 19.17 s.
+5. PARTLY: the real acts are in (teleports 5.32 and 5.92 read as repeat taps, each with the red step and flash; the step bends into the amber curve
+   10.46-11.64 s and is legible, red -> orange -> amber; spring flip 19.17 s). With the playhead hidden the longest still is 1.1 s (3.20-4.30 s): the floor
+   holds on the hero alone. The playhead itself (below) is decoration, not an act: the 0.00 still share is the scan, not the story.
+New faults:
+A. 2.82-4.30 s (also in round 1 at 2.9 s; my miss then): on "You tap it" the track flashes red and the graph draws a red step UP to "on", but the knob stays
+   OFF for 1.48 s until "teleports" (4.30). state() flips FL[1] from the pre-rewind ON, so the tap lands on OFF. Hero and graph disagree on the full card.
+B. 0-24 s playhead (#scan): a light grey band with a hard right edge sweeping the graph every 1.2 s, on its own clock (not the flip's), crossing the curve,
+   "+15%" (0.9, 15.5, 24 s) and "0 MS OF TRAVEL" (9.8 s). At phone size it reads as a loading shimmer / a smudge on the graph, the loudest moving thing on
+   the card during holds.
+DRAFT REVIEW round 2 (independent critic, 2026-12-23): GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 7 = 36/50 (sheet 18 Dec; LOOK 7 for the scan band;
+CLARITY 7 for the tap the graph shows but the knob does not; MOTION 7: real acts now fill every hold, the scan does not count); PREMIUM 7/7/8;
+REF PATTERNS: 4 of 4 (Nov look, K15 rewind 1.1-1.65 s, keep frame 22.6 s, send line 20.3 s); LOCKED: 2 of 2 hold
+FIX (2 items):
+1. 2.82 s: the tap must move the knob the graph shows: reset the switch to OFF at the rewind (R.t1) so the tap at 2.82 teleports it ON with the red step,
+   and re-check parity so the slowed flip 17.17 s still runs OFF -> ON (drop or add one teleport in 5.3-5.9 s); the knob and the graph agree on every frame
+   2.8-8.3 s -> Motion designer
+2. #scan: tie the playhead to the drawn path (draw it only while a path draws, at its tip, x = 20 + 372 * prog, ~0.3 opacity, no hard edge) or remove it;
+   do not count it toward the still share; re-run the lab and paste the LAB lines -> Motion designer
+BAR: BELOW vs web-82-signpad + ref-49 (+ web-19-numbers for the November look) (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish N, start Y, end Y, acts Y; sheet review/web/showreel-97-toggle.bar.jpg; weaker: finish (tap at 2.82 s shows a jump the knob does not make; playhead band sweeping the graph 0-24 s)
+CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft 1ed12c34: fixes 1-2)
+HAND-OFF (critic round 2, 23 Dec): 4 of 5 round-1 fixes held, 1 partly (floor met by real acts, the scan is decoration); 2 fixes to the Motion designer; a third round needs the owner chat's go; LOCKED: 2 of 2 hold.
+
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 126 px at 1080 wide, 3.5x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.2 s - inside the rule (1.5 s); references about 2.3 s; still share 0.00
-- LAB ticks: 0.04 high-band ticks a second against 2.99 picture actions a second; 36 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +19 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 168 px at 1080 wide, 4.2x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.15
+- LAB ticks: 0.04 high-band ticks a second against 2.45 picture actions a second; 57 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +7 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -12.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -15 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 10 %))
-- OWNERCHECK N7 PASS: median move 0.48 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +19 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 270 deg, saturation 19 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +7 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
