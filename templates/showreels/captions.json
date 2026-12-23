@@ -8025,5 +8025,51 @@
   "aiLabel": false,
   "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
   "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
+ },
+ "showreel-95-spinwobble": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
+  "aiLabel": false,
+  "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
+  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your",
+    "spinner wobble?"
+   ],
+   "t": 2.6
+  },
+  "hashtags": [
+   "#css",
+   "#svg",
+   "#webdev",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "loading spinner wobbles",
+   "svg rotate wrong center",
+   "transform-box fill-box",
+   "transform-origin svg",
+   "css spinner animation",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a checkout card whose loading spinner arc swings off its ring until transform-box: fill-box",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }

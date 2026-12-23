@@ -1,0 +1,197 @@
+{
+ "reel": "showreel-95-spinwobble",
+ "ch": "web",
+ "tag": "local2",
+ "kind": "page",
+ "src": "95-spinwobble.html",
+ "src_sha": "706beece35b15873368c0b04d15d76c413e9009dea3bdeb6be559dd536f62af4",
+ "dur": 23.9,
+ "dir": "/mnt/project-files/fullsize/showreel-95-spinwobble/local2",
+ "sheet": "review/web/showreel-95-spinwobble.fullsize-local2.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.5,
+   "file": "t001.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9.2,
+   "file": "t009.20.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.6,
+   "file": "t014.60.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16.4,
+   "file": "t016.40.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21.5,
+   "file": "t021.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-23T05:31:23.227Z",
+ "notes": {
+  "feel": "same as local1 (opened 1.5, 9.2, 21.5 at full size again): question over the swinging arc, red arc off its ring, amber box landing at 14.6, order placed with three icons",
+  "clutter": "one card, one deck, captions; lower third empty by design (nov-look)",
+  "colour": "flat #121110, one amber accent, red only on the fault; header dot turns amber once fixed",
+  "side": "mono labels; deck label becomes the send line"
+ },
+ "verdict": "send",
+ "spend": "~$6 of $20",
+ "noted": "2026-12-23T05:31:23.275Z"
+}
