@@ -117,7 +117,7 @@ detail), so S5 says what the phone does pick.
 4. "The grain changes in every photo. The street doesn't. So stacking them fades the grain."
 5. "It isn't one photo. It's many, stacked together. Then the phone picks the brightness and colour."
 6. "Even the budget Pixel does this. So skip paying more just for night mode."
-7. "Send this to someone buying a phone."
+7. "Send this to someone who's buying a phone." (v5b: "who's" added, the 7-word send line ran 4.8 words/s at speed .85)
 Verdict: ONE SKIP stamp on the phone's screen (line "Paying more just for night mode"), the Pixel 10a chip slides out of its bottom edge on
 "budget". On "many" the screen splits into its 15 layers behind the phone and closes up; the dials pick brightness and colour. End card over
 the dimmed phone (series lesson: never NEXT over black).
