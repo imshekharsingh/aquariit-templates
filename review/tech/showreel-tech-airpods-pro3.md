@@ -1,7 +1,7 @@
 # showreel-tech-airpods-pro3 (tech)
 
 ## REEL CARD
-IDEA: Tech buyer's question, episode Nº 2 (no series name, client 23 Dec 11:52 IST): why can earbuds erase a plane's roar but not a crying baby? Noise cancelling is the hero: an outside mic hears the noise, the earbud plays anti-noise; a steady roar cancels (BUY), a sudden high cry gets through (SKIP); AirPods Pro 3 ($249) cancel up to 2x Pro 2 (BUY); verdict DEPENDS: buy if you fly a lot, skip if voices bug you.
+IDEA: Tech buyer's question, episode Nº 1 (series start after the 23 Dec reorder; no series name, client 23 Dec 11:52 IST): why can earbuds erase a plane's roar but not a crying baby? Noise cancelling is the hero: an outside mic hears the noise, the earbud plays anti-noise; a steady roar cancels (BUY), a sudden high cry gets through (SKIP); AirPods Pro 3 ($249) cancel up to 2x Pro 2 (BUY); verdict DEPENDS: buy if you fly a lot, skip if voices bug you.
 CLIENT: 23 Dec 09:10 IST: one product, its features as one storyline (what's worth it, what isn't), clean and elegant, longer; topics found too high-end and dull (rethink thread): the opening is the viewer's own moment, the product is the example. 12:02 IST: rebuild approved ("Yes, rebuild"); until 25 Dec no cost questions.
 STEP: REBUILT 23 Dec ~12:30 IST on the noise-cancelling story (scene, config, caption, this file); next the real voice and draft-local. No post date: hidden until the format is agreed (coordinator: reviewed draft, then stop).
 NEXT: draft-local with the real voice until LOCAL DRAFT: PASS, critic on the draft, then stop. When final and reviewed: add to templates/lab/lab.json (rethink thread).
@@ -19,7 +19,7 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 
 ## LOCKED
 - house look tech-graphite-cobalt; our own drawn earbuds (no logos, no copied UI).
-- frame 0 finished: tag "Nº 2", the fixed title question, both buds already shaking inside jagged noise rings.
+- frame 0 finished: tag "Nº 1" (Nº 2 until the 23 Dec series reorder), the fixed title question, both buds already shaking inside jagged noise rings.
 - the inside view is one card in place (mic / anti-noise / you hear); it becomes the list, then the verdict: no cuts.
 - shared series pieces from scripts/kit/payorskip.js (tag, BUY / SKIP / DEPENDS stamps, NEXT end card), never hand-set.
 - the new bud acts on every line (HERO ACTS).
@@ -32,7 +32,7 @@ References used (design/references.md): RS-49-1
 
 ## GATE (design/mandatory.md; builder, 23 Dec 2026)
 1. Topic: PASS: a buyer's question about earbuds the viewer owns or is deciding on, opened in their own moment (a plane, a crying baby); one verdict per sound
-2. Frame 0: PASS: SUBJECT FILL: the new bud and its rings fill 45-85 % x, 24-56 % y; tag "Nº 2", the fixed title question, both buds already shaking inside jagged noise rings from 0.0 s (3 things)
+2. Frame 0: PASS: SUBJECT FILL: the new bud and its rings fill 45-85 % x, 24-56 % y; tag "Nº 1", the fixed title question, both buds already shaking inside jagged noise rings from 0.0 s (3 things)
 3. Safe zone: PASS: AUTO SAFE ZONE: ok (stills.mjs 23 Dec; title y 156 css 24 px, buds y 234-540 css, card y 568-732 css, captions y 742 css)
 4. No overlap: PASS: AUTO OVERLAP: none; BAND: clear (the inside-view card and the list share one slot and cross in place)
 5. Motion: PASS: still camera with a 3 % push; the new bud acts on every line (shake in the rings, turn to its mic, settle as the roar cancels, jolt on the cry, price pulse, step and nod on the verdict); the old bud answers
@@ -165,3 +165,26 @@ SCRIPT CLEAR: PASS (showreel-tech-airpods-pro3; 2026-12-23T12:58Z)
 HERO IDLE: PASS (showreel-tech-airpods-pro3; 2026-12-23T12:59Z)
 HERO ACTS: PASS (showreel-tech-airpods-pro3; 2026-12-23T13:00Z)
 PREFLIGHT-ALL: PASS bdb48d80 (showreel-tech-airpods-pro3, 145 s)
+
+## LEARNING RE-CHECK (draft 9, 23 Dec)
+Reviewer: independent critic session (stage 7), built no part of this reel. Judged: /mnt/project-files/tech-airpods-pro3/local-draft-9-thu.mp4 (540x960, 34.9 s, real voice; same audio and video streams as out/draft-local/showreel-tech-airpods-pro3/showreel-tech-airpods-pro3.mp4, LOCAL DRAFT PASS bdb48d80, commits f2f55338 + 6b37ad3e). No builder HAND-OFF line in this file for draft 9: the changes were read from those two commits and the coordinator's brief.
+Checked: full-size 1080x1920 frames from the scene's seek() at 0, 1.5, 3, 10, 16, 22, 23, 24, 24.8, 25, 25.2, 26, 27, 28, 28.3, 29, 30, 31, 32, 33, 33.5, 34, 34.5, 34.85 s (opened 0 / 16 / 28.3 / 31 / 34 at full size, the rest on a contact sheet); MP4 strips at 10 fps 24.4-26.0 s ("fly") and 27.8-29.4 s ("voices"), 4 fps 30.0-34.9 s (end), 2.5 fps 4.8-10.4 s (line 2), 5 fps 29.8-32.6 s (send); word timing from words.json (aligner) and heard.json (recogniser); stem levels and the cue file.
+CLIENT NOTES: 0 of 0 hold (draft #1) (the "scratchy" sound note is answered: bed soft:true, pad only, no hat cues in the cue file; 6-14 kHz share of the mix in quiet stretches -31 to -75 dB)
+
+What changed, and how it reads:
+1. Last line "If a friend's buying one, send them this." 30.30-32.83 s: 8 words in 2.53 s = 3.17 w/s, the same pace as every other line (3.05-3.41 w/s), with a 0.11-0.22 s comma breath before "send" and a 0.71 s breath before the line. Recogniser hears every word at 0.95-1.00 ("friend's" 0.95). Mix level of the line -13.7 dB RMS, same as lines 5-6 (-13.8 / -13.5). The one cue inside it is a soft tick (gain .09) at 31.69 s in the comma gap, not on a word. Clear and unhurried: Y.
+2. Send pill "Friend buying one? Send them this" fades in 30.0-30.3 s, fully lit by 31 s, about 34 px text at 1080, sits under the verdict card with clear margins (y ~1490-1565 of 1920), nothing touching. Caption's send line matches the voice (coordinator's brief; not re-opened). Y.
+3. Hop on "fly" (24.79 s): the bud rises and tips back 24.7-25.3 s, visible at phone speed next to the "Buy if you fly a lot" row. Y. Lean on "voices" (28.20 s): the bud and its $249 tag tilt right 28.2-28.8 s; it lands with the DEPENDS stamp (28.1 s), so it reads as the stamp knocking the bud rather than a reaction to voices. Not a fault, a weaker read. The tilted tag stays clear of the card (28.3 s full size).
+4. Length 34.9 s: last word ends 32.48 (heard) / 32.83 s (aligner); the scene dims and NEXT lands 33.0-33.25 s, after the last word, "Nº 2: is night mode one photo?" fully legible from 33.5 s and held to 34.9 s. No overlap: the verdict rows, DEPENDS and the send pill are dimmed under NEXT (34.0 s full size). The tail after the last word is 2.1-2.4 s (rule 1.2-1.5 s): NEXT holds about 1.6 s, which is its read time, so it does not feel dead.
+Also re-checked: frame 0 finished (tag Nº 1, the title question, both buds shaking in their rings, roar card up); line 2 now has the ring pulse into the bud (5.2 s) and the cobalt ring out (~8.0 s); 16 s the cry spikes on the card under the lime ring; 22-23 s the 2x badge and list; 24-24.3 s list to verdict swap clean. Nothing cut off, nothing overlapping at rest, all text 34 px+ at 1080.
+
+PASS MARK (learning episodes):
+- Retell + watch past halfway: YES (puzzle in the title, answered at 13.4 s and 17.9 s; verdict and send line make one story; the new hop and lean add life in the second half).
+- Facts sourced: YES (unchanged: Apple Support 108918, Sonos, Apple Newsroom 9 Sep 2025, MacRumors $249; "Apple says" on the 2x line).
+- Voice clear: YES (every word recognised, lowest "skip" 27.12 s at 0.70 as before; last line clear at the reel's own pace).
+- Nothing broken at phone size: YES.
+
+Not blocking (for the next Tech episode, not this file): the lean on "voices" coincides with the DEPENDS stamp at 28.1 s (move the lean ~0.3 s later or the stamp earlier so each reads on its own); tail 2.1-2.4 s against the 1.2-1.5 s rule; r2 must-fix C (cry ring hitting the bud) and D (a low roar that drops out on "cancels") are still open, as the format owner noted; the drawn buds still read as a mock-up beside the bar reels (r2 L4/L10).
+LOCKED: 5 of 5 hold (1 house look + own buds Y; 2 frame 0 tag + title + shaking buds Y (tag now reads Nº 1 by the coordinator's series change, the locked line still says Nº 2: the builder should update that wording); 3 one card in place -> list -> verdict, no cuts Y; 4 series pieces from scripts/kit/payorskip.js Y; 5 the new bud acts on every line Y: ring in/out on line 2, hop on "fly", lean on "voices", dip on the send line)
+HAND-OFF (critic re-check, 23 Dec 2026 18:40 IST): draft 9 re-checked on the learning bar; the new send line is clear at 3.17 w/s, the pad-only bed has no hats, the hop and lean read, the end card lands after the last word; no must-fix; the grade-sheet CRITIC r2 NOT READY is unchanged by this check.
+LEARNING PASS: YES (reviewer: independent critic session, not the builder; 23 Dec 2026 18:40 IST; last line clear at the reel's own 3.2 w/s pace, pad-only bed, new hop and lean read at phone speed, end card after the last word, facts sourced, nothing broken at phone size)
