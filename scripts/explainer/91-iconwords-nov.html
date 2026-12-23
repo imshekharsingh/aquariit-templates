@@ -68,9 +68,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #keep{padding:30px 24px}
 #keep .c{font:500 28px/34px var(--m);color:var(--acc);white-space:nowrap}
 #keep .s{margin-top:18px;display:inline-block;height:38px;padding:0 16px;border-radius:19px;background:rgba(124,240,182,.12);color:var(--acc);font:700 18px/38px var(--f);white-space:nowrap}
-#drule{left:40px;top:706px;width:440px;height:2px;border-radius:1px;background:#3a3b44}
+#drule{left:40px;top:782px;width:440px;height:2px;border-radius:1px;background:#3a3b44}
 #deckL{left:40px;font:700 18px/1 var(--m);letter-spacing:.08em;white-space:nowrap}
-#cap{left:40px;right:60px;bottom:177px;font:700 33px/1.04 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:40px;right:60px;top:706px;font:700 33px/1.04 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
 </style>
@@ -3648,7 +3648,7 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== DRAWING: every element is a pure function of t =====================
   function pop(t, t0, d){ d = d || .5; var k = t - t0; return k < 0 || k > d ? 0 : Math.sin(Math.PI * k / d); }
   function spot(i, t){
-    var w = APPEAR[i] < 0 ? 1 : P(t, APPEAR[i], APPEAR[i] + .2), occ = w, ic = 0, draw = 0, sx = 1, ph = 0, rg = 0, hot = 0;
+    var w = APPEAR[i] < 0 ? 1 : P(t, APPEAR[i] + .12, APPEAR[i] + .3), occ = APPEAR[i] < 0 ? 1 : io(P(t, APPEAR[i], APPEAR[i] + .12)), ic = 0, draw = 0, sx = 1, ph = 0, rg = 0, hot = 0;
     var tf = A.flip + .1 * i, f = io(P(t, tf, tf + .3));
     w *= 1 - f; occ *= 1 - f; sx = 1 - .75 * f; ic = P(t, tf + .05, tf + .2); draw = out(P(t, tf + .05, tf + .4));
     if (t >= A.back) { var r = P(t, A.back + .03 * i, A.back + .03 * i + .25); w = r; occ = r; sx = .25 + .75 * r; ic = 1 - r; draw = 1; }
@@ -3668,14 +3668,14 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- the question: word by word with the voice, holds until complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = CW[i] ? CW[i].s : 0, k = out(P(t, s - .05, s + .22)), vis = i === 0 ? 1 : .34 + .66 * k, pk = i === 0 ? 0 : Math.sin(Math.PI * k) * .05;   // the whole question is there at frame 0, dim; each word lights up (a small pop) as it is said
-      sp.style.opacity = (vis * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + (-gone * 80).toFixed(1) + 'px) scale(' + (1 + pk).toFixed(3) + ')'; });
+      var s = CW[i] ? CW[i].s : 0, k = out(P(t, s - .05, s + .22)), vis = i === 0 || s < .55 ? 1 : k;   // each word rises in as it is said (Nº 09); the first line (said by 0.6 s) is there from frame 0; nothing later shows early
+      sp.style.opacity = (vis * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((i === 0 || s < .55 ? 0 : (1 - k) * 30) - gone * 80).toFixed(1) + 'px)'; });
     // ---- the card: small under the question, full for the fault, smaller while the code types, full again ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), shrink = 0;
     var drift = Math.sin(t * .9) * 3 * (1 - rise), press = pop(t, A.press, .3);
     var bump = 0; [A.spell, A.spill, A.flip, A.back, A.names, A.code, A.tl, A.now, A.land].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.spell - .3, A.spell + .3)) * (1 - io(P(t, A.flip - .1, A.flip + .5))) + io(P(t, A.back + .4, A.back + 1.0)) * (1 - io(P(t, A.code - .4, A.code + .1)));   // two push-ins: on the spelled name, on the names after the reload
-    show($('scr'), 1, (1 - rise) * 276 + drift, (1 + .07 * push) * (1 + .02 * bump) * (1 - .02 * press));
+    show($('scr'), 1, (1 - rise) * 284 + drift, (1 + .1 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump) * (1 - .02 * press));
     // the layout: a raw icon name takes its real width and pushes the label beside it (the browser lays out the fallback word); an icon takes 28 px
     var SS = SP.map(function(sp, i){ return spot(i, t); }), WW = function(i){ return 28 + SS[i].occ * Math.max(0, SP[i].ww - 28); };
     $('ttl').style.left = (64 + WW(0) - 28).toFixed(1) + 'px';
@@ -3722,26 +3722,26 @@ if (typeof PL !== 'undefined') PL.install();
     if (tg.textContent.length !== nn) tg.textContent = 'shopping_cart'.slice(0, nn);
     tg.style.opacity = after ? 0 : 1; tg.style.visibility = after ? 'hidden' : 'visible';
     gh.style.width = (NW + 8) + 'px'; gh.style.opacity = after ? (.9 * P(t, A.now + .2, A.now + .5)).toFixed(3) : 0;
-    tb.style.width = NW + 'px'; tb.style.borderColor = after ? ACC : RED; tb.style.opacity = (after ? P(t, A.hidden, A.hidden + .3) : kn).toFixed(3);
-    tw2.style.color = after ? ACC : RED; tw2.textContent = after ? 'HIDDEN · SPACE KEPT' : Math.round(NW) + ' PX'; tw2.style.opacity = (after ? P(t, A.hidden, A.hidden + .3) : kn).toFixed(3);
+    tb.style.width = NW + 'px'; tb.style.borderColor = after ? ACC : RED; tb.style.opacity = (after ? P(t, A.now + .25, A.now + .5) : kn).toFixed(3);
+    tw2.style.color = after ? ACC : RED; tw2.textContent = after ? 'HIDDEN · SPACE KEPT' : Math.round(NW) + ' PX'; tw2.style.opacity = (after ? P(t, A.now + .25, A.now + .5) : kn).toFixed(3);
     var idr = after ? out(P(t, A.land, A.land + .45)) : 1; ip.forEach(function(p){ p.style.strokeDasharray = '1'; p.style.strokeDashoffset = (1 - idr).toFixed(3); });
-    ti.querySelector('svg').style.stroke = after && t >= A.land ? ACC : PAPER;
-    ib.style.width = '30px'; ib.style.borderColor = after ? ACC : 'var(--dim)'; ib.style.opacity = after ? P(t, A.land + .2, A.land + .5).toFixed(3) : (.8 * out(P(t, A.deck + .2, A.deck + .5))).toFixed(3);
-    iw.style.color = after ? ACC : 'var(--dim)'; iw.textContent = '28 PX'; iw.style.opacity = ib.style.opacity;
+    ti.querySelector('svg').style.stroke = after && t >= A.land ? ACC : PAPER; ti.querySelector('svg').style.opacity = after && t < A.land ? 0 : 1;
+    ib.style.width = '30px'; ib.style.borderColor = after ? ACC : 'var(--dim)'; ib.style.opacity = after ? P(t, A.now + .3, A.now + .55).toFixed(3) : (.8 * out(P(t, A.deck + .2, A.deck + .5))).toFixed(3);
+    iw.style.color = after && t >= A.land ? ACC : 'var(--dim)'; iw.textContent = '28 PX'; iw.style.opacity = ib.style.opacity;
     ti.style.transform = 'scale(' + (1 + .12 * pop(t, A.land, .45)).toFixed(3) + ')';
     // (2) the late font: the page text is in at once, the icon font crawls in
-    var tlA = win(t, A.back - .1, A.code - .12, .15); $('tlz').style.opacity = tlA.toFixed(3);
+    var tlA = win(t, A.back + .2, A.code - .12, .15); $('tlz').style.opacity = tlA.toFixed(3);
     var r1 = out(P(t, A.back + .1, A.back + .5)), r2 = P(t, A.back + .2, A.code - .4);
     $('r1').querySelector('.bar').style.width = (100 * r1).toFixed(1) + '%'; $('r1').querySelector('.bar').style.background = PAPER; $('r1').querySelector('.v').textContent = (.3 * r1).toFixed(1) + ' S'; $('r1').querySelector('.v').style.color = PAPER;
     $('r2').querySelector('.bar').style.width = (100 * r2).toFixed(1) + '%'; $('r2').querySelector('.bar').style.background = RED; $('r2').querySelector('.v').textContent = (2.4 * r2).toFixed(1) + ' S'; $('r2').querySelector('.v').style.color = RED;
     // (3) the code, typed line by line in place
-    var cdA = win(t, A.code, A.now - .15, .12); $('cd').style.opacity = cdA.toFixed(3);
+    var cdA = win(t, A.code + .05, A.now - .15, .12); $('cd').style.opacity = cdA.toFixed(3);
     var ty = P(t, A.code + .15, A.blk + .05), tot = CODE.reduce(function(a, l){ return a + l[0].length; }, 0), nch = ty * tot;
     ['c1', 'c2', 'c3'].forEach(function(id, q){ var L = CODE[q][0].length, show = cl(nch / L); nch -= L; $(id).style.clipPath = 'inset(0 ' + (100 * (1 - show)).toFixed(1) + '% 0 0)'; });
     // (5) the keep frame: the one line and who to send it to
-    var kA = win(t, A.end - .1, DUR + 1, .2); $('keep').style.opacity = kA.toFixed(3);
+    var kA = win(t, A.end + .15, DUR + 1, .2); $('keep').style.opacity = kA.toFixed(3);
     $('send').style.opacity = P(t, A.end + .4, A.end + .7).toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - P(t, A.end + .4, A.end + .7))).toFixed(1) + 'px)';
-    var dl = $('deckL'); dl.style.top = (dTop + dH + 12).toFixed(1) + 'px';
+    var dl = $('deckL'); dl.style.top = (dTop + dH + 10).toFixed(1) + 'px';
     dl.textContent = t < A.back - .1 ? 'A NAME IS WIDER THAN ITS ICON' : t < A.code - .12 ? 'THE ICON FONT ARRIVES LATE' : t < A.now - .15 ? 'ONE LINE, IN THE FONT RULE' : t < A.end - .1 ? 'NAMES HIDDEN UNTIL THE ICONS' : 'THE WHOLE FIX';
     dl.style.color = t < A.code - .12 ? RED : ACC; dl.style.opacity = (dIn * (1 - ex)).toFixed(3); $('drule').style.opacity = dIn.toFixed(3);
     // ---- the readout top right and the step tag top left ----
@@ -3762,7 +3762,7 @@ if (typeof PL !== 'undefined') PL.install();
     var html = '';
     if (ph0 && t < DUR - .5) ph0.forEach(function(j){ var w = CW[j], on = t >= w.s, k = out(P(t, w.s, w.s + .2));
       var col = /^(block|hidden|clean|display|land)/i.test(w.w) ? ACC : /^(spells|shopping|cart|spill|names|late)/i.test(w.w) ? RED : PAPER;
-      html += '<span style="opacity:' + (on ? (1 - ex) : 0) + ';transform:translateY(' + ((1 - k) * 6).toFixed(1) + 'px);color:' + col + '">' + w.w.replace(/</g, '') + '</span>'; });
+      html += '<span style="opacity:' + (on ? (1 - ex) : 0) + ';transform:translateY(' + (-(1 - k) * 6).toFixed(1) + 'px);color:' + col + '">' + w.w.replace(/</g, '') + '</span>'; });
     $('cap').innerHTML = html;
   }
   window.DUR = DUR; window.PL_END_CARD = 1.4; window.seek = seek; window.render = seek; window.DURATION = DUR;
