@@ -1056,9 +1056,11 @@ export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
 let reviewReady = null;
 async function reviewDb(env) {
   if (!env.DB) return null;
-  reviewReady = reviewReady || env.DB.batch([
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)')]).catch((e) => { reviewReady = null; throw e; });
+  // one statement per exec, like every other table here (live 23 Dec 2026: the batched CREATE TABLE answered db-unavailable)
+  const ddl = (q) => (typeof env.DB.exec === 'function' ? env.DB.exec(q) : env.DB.prepare(q).run());
+  reviewReady = reviewReady || ddl('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)')
+    .then(() => ddl('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)'))
+    .catch((e) => { reviewReady = null; throw e; });
   await reviewReady; return env.DB;
 }
 export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
@@ -1116,7 +1118,7 @@ export function reviewStats(log, chOf) {
 // GET /api/review/<reel>     -> { reel, state, day, time, sig, currentSig, valid, why } (the uploader's check)
 // POST { reel, act: 'approve', day, time } | { reel, act: 'rework', note } | { reel, act: 'undo' }   (the client only)
 async function reviewApi(request, env, p, ctx) {
-  let db; try { db = await reviewDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  let db; try { db = await reviewDb(env); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
   if (!db) return jres({ error: 'no-db' }, 501);
   const caps = await captionsOf(env).catch(() => ({}));
   const one = /^\/api\/review\/(.+)$/.exec(p);
