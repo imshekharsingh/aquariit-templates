@@ -4901,3 +4901,6 @@ Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316
 
 ## 23 Dec 2026 ~21:30 IST · claude/project-thread-rc961b · Turns Out Nº 2 manhole cover: build 3 page + review for Thu 24 Dec 20:00
 - scripts/channel3/why-manhole.html = build 3 + finish fixes (window.CUES mapped to the sound kinds, HOLDS on the end card); review/c3/showreel-c3-why-manhole.md (LEARNING PASS: YES from an independent critic, PREMIUM 7/7/7 after three finish re-scores in motion) + .board.md. PREFLIGHT-ALL PASS 2da93832. Still hidden: unhide after the cloud render is compared with the reviewed file (/mnt/project-files/turns-out-rethink/ep2-manhole/ep2-manhole-b3-finish3.mp4).
+
+## 23 Dec 2026 19:40 IST · Plane window auto post moved to 19:50 (client: "upload ... now")
+Armed line + captions postAt 20:00 -> 19:50 so the Worker posts it as soon as this deploys (a direct ig-publish run cannot get the video link without the Worker's claim: run 51351756182 stopped there, nothing posted).
