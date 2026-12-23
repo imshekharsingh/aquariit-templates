@@ -5019,3 +5019,6 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 - Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
 ## 23 Dec 2026 ~23:05 IST · Last posts strip
 "How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
+
+## 23 Dec 2026 ~22:45 IST · Lab: the two "backup post" steps are gone
+They told the client to post plane window (already posted) and manhole covers (needs his approval) by hand. Posting lives only on Today now: do not add Lab tasks with a `reel`.
