@@ -4746,3 +4746,9 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - scripts/ig-collect.mjs: the repost post is kept out of the main-reel match, marked on <day>-r, POSTED/NOT POSTED repost lines.
 - Tests: app-trial-new-test (two trial rows on one day), trial-test (<day>-r row, reposts in GET).
 - 23 Dec ~05:00 IST: App probe prints REPOSTS PLAN / REPOSTS ROWS (every Repost row the app draws, Today list or coming days) and saves probe/repost-rows.png.
+
+## 2026-12-23 · claude/project-thread-lr92bd · Morning audit 23 Dec (06:00 IST)
+- Numbers: Instagram collect 51207708511 (dispatched 05:54 IST). ALARM + ESCALATE web (median 1,141) and Tech (123); both have their change live and being judged (Nov winner families + follow fix on web, buyer's questions 3 a week on Tech): no flip. Web opening regressed: skip 41-48 % on 81-83 vs 58-69 % on 84-87; cause not isolated (not hook wording, not motion amount). Ledger lines in design/grade-ledger.md; WATCH line in design/core-proposals.md for Mon 28 Dec.
+- No new reference (asks refs: 0). Design study: Fri 25 web trial = ladder exp 6 (result first, then rewind to the fault), built in the scene, as the direct test of the opening (project memory design-study.md 23 Dec).
+- Kit piece: none shipped on purpose; reason in design/kit-upgrades.md log; pause question put to the client.
+- open-items 90: Wednesday review-date refresh.
