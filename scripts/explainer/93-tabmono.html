@@ -3575,10 +3575,11 @@ if (typeof PL !== 'undefined') PL.install();
     A.width = Math.max(A.digits + .5, at('width', 1, 12.8) - .15);                 // "one WIDTH": a box per digit, all the same
     A.now = Math.max(A.width + .7, at('now', 1, 14.2) - .1);
     A.holds = Math.max(A.now + .4, at('holds', 1, 15.6) - .1);                 // "HOLDS still": a new lap, the timer runs from zero, the edge never moves
-    A.yours = Math.max(A.holds + .8, at('yours', 1, 16.4) - .1);
+    A.still2 = Math.max(A.holds + .6, at('still', 2, 16.9) - .1);              // "and STILL looks like yours": the finished lap slides into the card
+    A.yours = Math.max(A.still2 + .6, at('yours', 1, 17.6) - .1);
     A.end = Math.max(A.yours + .7, at('send', 1, 17.6));
     A.lastW = at('monospace', 2, A.end + 2.2);
-    DUR = Math.max(20, A.lastW + .5 + 1.5); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
+    DUR = Math.max(20, A.lastW + 2.8); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
     if (typeof PC !== 'undefined') PC.use(LOOK, { polish: false, pool: false, spec: 0 });
     A.k = [A.end + .45, A.end + 1.25, A.end + 2.05, A.end + 2.85].filter(function(k){ return k < DUR - .5; });
     window.COVER = +(A.hookIn + .1).toFixed(2);
@@ -3592,7 +3593,7 @@ if (typeof PL !== 'undefined') PL.install();
       cur = []; } });
     // ---- code that acts (K2): "tabular-nums" leaves the code and lands on the timer ----
     PT.lines([$('c1'), $('c2'), $('c3'), $('c4')]);
-    PT.act($('c3'), { at: A.tab - .05, target: $('num'), token: $('ctab'), effect: 'into', d: .35, stay: .4 });
+    PT.act($('c3'), { at: A.tab - .05, target: $('hl'), token: $('ctab'), effect: 'into', d: .35, stay: .4 });
     // ---- K13 in-place fix: on "nums" the card's rule line takes the fix colour ----
     if (typeof PR !== 'undefined') PR.restyle($('hl'), A.tab + .3, { to: { bg: ACC }, d: .45 });
     // ---- K14: the monospace tile in the deck is the fault while "every letter" is said ----
@@ -3608,7 +3609,7 @@ if (typeof PL !== 'undefined') PL.install();
     for (var c = 0; A.fix + .4 + c * .1 < A.tab - .1; c++) C(A.fix + .4 + c * .1, 'tick', .022, (c * 5) % 7 - 3);
     C(A.tab + .02, 'shimmer', .06, 1); C(A.stays + .02, 'pop', .04, -1);
     for (var q = 0; q < 4; q++) C(A.width + .08 * q + .02, 'tick', .03, (q % 3) - 1);
-    C(A.digits + .02, 'swish', .035, 1); C(A.holds + .02, 'pop', .045, -1); C(A.now - .3, 'swish', .035, 0); C(A.yours + .02, 'pop', .045, 1);
+    C(A.digits + .02, 'swish', .035, 1); C(A.holds + .02, 'pop', .045, -1); C(A.still2 + .02, 'swish', .035, 1); C(A.now - .3, 'swish', .035, 0); C(A.yours + .02, 'pop', .045, 1);
     A.k.forEach(function(k, i){ C(k + .05, 'tick', .05, i % 2 ? 1 : -1); });
     C(A.end + .1, 'resolve', .07, 3);
     ['scr', 'row', 'num', 'unit', 'ttl', 'lapP', 'dot', 'trail', 'cells', 'm1', 'm2', 'hl', 'deck', 'hook', 'cap', 'hud', 'tag', 'deckL', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one run-timer card and its deck: the font, the digits and the code act on it'); });
@@ -3640,7 +3641,7 @@ if (typeof PL !== 'undefined') PL.install();
     CF.forEach(function(e, i){ if (i < 2) return; var f = Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5)); e.style.transform = 'scaleY(' + (1 - .55 * f).toFixed(3) + ')'; e.style.transformOrigin = '50% 60%'; e.style.display = e.tagName === 'SPAN' ? 'inline-block' : ''; });
     // ---- the card: big under the question, rises, pushes in on "code" and on "now" ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
+    var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.still2, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
     $('scr').style.opacity = 1; var open0 = io(P(t, .1, 1.5)); $('scr').style.transform = 'translateY(' + ((1 - rise) * 284 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * open0 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
@@ -3656,13 +3657,19 @@ if (typeof PL !== 'undefined') PL.install();
     if (cA > 0) { var cx = x0; v.split('').forEach(function(c, q){ var w = width(c, 't', 112), kq = out(P(t, A.width + .08 * q, A.width + .08 * q + .25)); if (/\d/.test(c)) ch += '<i style="left:' + (cx + 3).toFixed(1) + 'px;width:' + (w - 6).toFixed(1) + 'px;opacity:' + (cA * kq).toFixed(3) + ';transform:scaleY(' + (.6 + .4 * kq).toFixed(3) + ')"></i>'; cx += w; }); }
     $('cells').innerHTML = ch;
     var fwd = io(P(t, A.digits - .1, A.digits + .3)) * (1 - io(P(t, A.now - .2, A.now + .3)));
-    ['row', 'trail', 'cells'].forEach(function(id){ $(id).style.transformOrigin = '26px 178px'; $(id).style.transform = 'scale(' + (1 + .1 * fwd).toFixed(4) + ')'; });
+    ['row', 'trail', 'cells'].forEach(function(id){ $(id).style.transformOrigin = id === 'row' ? '0px 116px' : '26px 178px'; $(id).style.transform = 'scale(' + (1 + .1 * fwd).toFixed(4) + ')'; });
     ['m1', 'm2', 'hl'].forEach(function(id){ $(id).style.opacity = (1 - .6 * fwd).toFixed(3); });
     num.style.background = pop(t, A.code, .9) > .02 ? 'rgba(' + REDR + ',' + (.14 * pop(t, A.code, .9)).toFixed(3) + ')' : 'transparent'; num.style.borderRadius = '10px';
     // the distance and pace tick along; the lap pill counts on the keep frame
     var dist = (2.41 + Math.floor(t / .6) * .01).toFixed(2) + ' km';
     $('m1').querySelector('.v').textContent = dist; $('m1').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
     $('m2').querySelector('.v').style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal';
+    var sw = P(t, A.still2 - .1, A.still2 + .35), nw = sw >= .5, m2k = $('m2').querySelector('.k'), m2v = $('m2').querySelector('.v');
+    if (m2k.textContent !== (nw ? 'Last lap' : 'Pace')) m2k.textContent = nw ? 'Last lap' : 'Pace';
+    var lv = nw ? lap0(A.holds - .05) + ' sec' : '5:12 /km'; if (m2v.textContent !== lv) m2v.textContent = lv;
+    $('m2').style.transform = 'translateY(' + (nw ? 22 * (1 - out((sw - .5) * 2)) : -22 * io(sw * 2)).toFixed(1) + 'px)';
+    m2k.style.opacity = m2v.style.opacity = (nw ? out((sw - .5) * 2) : 1 - sw * 2).toFixed(3);
+    m2v.style.color = nw && t < A.end ? ACC : PAPER;
     var lapN = 3 + (t >= A.holds ? 1 : 0) + A.k.filter(function(k, q){ return q % 2 === 0 && t >= k; }).length; if ($('lapP').textContent !== 'Lap ' + lapN) $('lapP').textContent = 'Lap ' + lapN;
     var lp = pop(t, A.holds - .05, .4); A.k.forEach(function(k, q){ if (q % 2 === 0) lp = Math.max(lp, pop(t, k - .05, .35)); });
     $('lapP').style.background = lp > .02 ? 'rgba(' + ACCR + ',' + (.25 * lp).toFixed(3) + ')' : 'var(--row)';
@@ -3671,7 +3678,7 @@ if (typeof PL !== 'undefined') PL.install();
     var MK = [$('ttl'), $('lapP'), $('unit'), $('m1').querySelector('.k'), $('m2').querySelector('.k')];
     MK.forEach(function(e, i){ var red = win(t, A.every + .1 * i, A.fix - .05, .12), mint = i === 0 ? Math.max(win(t, A.stays, A.digits, .15), win(t, A.yours, A.end + .3, .15)) : 0;
       e.style.color = red > .5 ? RED : mint > .5 ? ACC : i === 0 || i === 1 ? PAPER : DIM; });
-    MK.forEach(function(e, i){ if (i < 2) e.style.transform = 'scaleY(' + (1 - .55 * Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5))).toFixed(3) + ') scale(' + (1 + .08 * (i === 0 ? pop(t, A.stays, .5) + pop(t, A.yours, .5) : 0)).toFixed(3) + ')'; });
+    MK.forEach(function(e, i){ if (i < 2) e.style.transformOrigin = i === 0 ? '0 60%' : '100% 60%'; if (i < 2) e.style.transform = 'scaleY(' + (1 - .55 * Math.max(pop(t, A.swap + .05 * i - .1, .5), pop(t, A.fix + .05 * i - .1, .5))).toFixed(3) + ') scale(' + (1 + .08 * (i === 0 ? pop(t, A.stays, .5) + pop(t, A.yours, .5) : 0)).toFixed(3) + ')'; });
     // ---- the deck under the card ----
     var dIn = out(P(t, A.deck, A.deck + .3)), dTop = 526, dH = 144, dk = $('deck');
     dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn.toFixed(3); dk.style.transform = 'translateY(' + ((1 - dIn) * 30).toFixed(1) + 'px)';

@@ -12,3 +12,7 @@ GO: builder, thread "Web · Sat 26 reel", 2026-12-23 10:35 IST (coordinator: Sat
 9. Payoff: deck "font-variant-numeric: tabular-nums;" + send pill "Send to whoever says “use monospace”", lap pill counts on. | Why: sendable, names the rival fix
 
 Ref patterns: our own Nº 09 numbers.html (timer, trail, deck), 91-iconwords-nov (Nov build that passed our gates), RS-49-1 in-place fix
+
+Kit PL: none: Nov captions and type drawn in the scene, as numbers.html (no look-kit card)
+Kit SC: none: one card, still camera
+Kit PB: open @0; no planner beats: every move is hand-timed on the voice
