@@ -95,7 +95,7 @@ followers), so this is not pitched as India-first; "Not sold in India" stays as 
 No FLOW stretch over ~4 s without a landing. HERO ACTS target >= 85 %.
 
 ## Colour story
-Graphite frame, two graphite phones (the same object twice); new/good = lime (new battery glow, Genuine, Pay); worn/unknown = amber (80 %
+Graphite frame, two graphite phones (the same object twice); new/good = lime (new battery glow, Genuine, Buy); worn/unknown = amber (80 %
 gauge, Unknown part label, Skip); cobalt only as pool and rims. Brightest spot follows the voice: tags (S1), left battery (S2), right gauge (S3),
 the odd part + its label (S4), the phone screens (S5), verdict rows (S6).
 
