@@ -5039,3 +5039,9 @@ They told the client to post plane window (already posted) and manhole covers (n
 ## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
 scripts/blender (lib.py helpers, two example scenes, README with setup, settings, timings and what broke) and .github/workflows/blender.yml (frames across up to 16 free jobs, silent MP4 to R2). Examples only: no reel, app or posting change.
 - 23 Dec ~22:45 IST (web trial thread): 98-photoflash cloud draft #3 (run 51385882155) PASS 7c4b7c26, looked at full size: mug, photos and products read properly, prices clear. Finish render dispatched; the version in the app is the old mug until it lands.
+
+## 23 Dec 2026 ~23:00 IST · claude/project-thread-xqjsh9 · Blender: app scene, clip sounds, measured times
+scripts/blender gets the app-layers scene (web.py, ui/), the two clip sounds, load() for reusing saved objects and the measured render times (650 frames at 1080p: ~35-40 min on 16 jobs, ~70-75 min on 8). blender.yml defaults to 8 jobs; its log preview is off by default because the log is public.
+
+## 23 Dec 2026 ~23:05 IST · 96-popjump: studio look recorded
+Coordinator verdict OK on the final (run 51389830540, pictures only): the reel now asks for the client's approval.

@@ -8153,7 +8153,7 @@
   "channel": "web",
   "postOn": "2026-12-28",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
   "aiLabel": false,
   "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
@@ -8195,9 +8195,9 @@
    "wordsPerS": 2.3
   },
   "looked": {
-   "ok": false,
-   "line": "Being reworked",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
+   "ok": true,
+   "line": "Page readable, the slide is obvious now",
+   "by": "coordinator 23 Dec 23:02 IST (final frames, run 51389830540; pictures only)"
   }
  },
  "showreel-tech-night-stack": {

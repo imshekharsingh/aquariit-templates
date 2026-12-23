@@ -8,9 +8,9 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
   resets on the 25th; 12:02 IST "until December 25th, don't ask me any questions on cost".
 - Scene: scripts/explainer/96-popjump.html (its own scene; structure learned from 95-spinwobble.html), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a full-size centred popup (it hid the page's left edge, so the jump could not be seen); lean-ins that cut the popup's words at the card edge.
-STEP: REWORK 23 Dec ~21:35 IST (coordinator looked at the frames: page near invisible behind the popup, close-ups showed an empty panel). Changed: lighter dim, real coats on the cards, one light lean that keeps page edge + scrollbar in the same shot, held outline of where the page was, width arrow on "wider". Voice and timing unchanged. v1 render hidden.
+STEP: REWORK DONE 23 Dec ~23:00 IST: finish render v2 run 51389830540 PASS (14a8c835); the final's frames match draft #3 (one per second compared, 12 opened). Unhidden; `looked` left empty so the app says Studio check until the coordinator has looked.
 WATCHED: OK (builder, 23 Dec): every full-size frame of draft #3 opened, one per second; looked at stills only, sound judged by the meters.
-NEXT: finish render v2, unhide; his approval in the app; posted-check Mon 28.
+NEXT: the coordinator looks and sets `looked`; his approval in the app; posted-check Mon 28 20:35 IST.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the jump
@@ -49,7 +49,7 @@ SCRIPT: TIMED 23 Dec 49 words, 22.35 s, 2.19 w/s (voice pack 2f7d4f175282, af_he
 10. Facts: PASS: MDN scrollbar-gutter (mdn/content) + mdn/browser-compat-data (read 23 Dec 2026); desktop only said on screen (LAYOUT · DESKTOP) and in the caption (phones use overlay scrollbars)
 11. Post data: PASS: captions.json showreel-96-popjump, channel web, postOn 2026-12-28 20:00, hidden true until the finish render; series Nº 86
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 51286983385 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS -17 ms; R2 v/showreel-96-popjump.mp4, v/ver/showreel-96-popjump-v1.mp4; issue #4628
+13. After the render: PASS: finish render v2 run 51389830540 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.5 dBTP, N14 PASS -17 ms; R2 v/showreel-96-popjump.mp4, v/ver/showreel-96-popjump-v2.mp4; issue #4761
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none on the real voice (the simulated voice ends 2 s early); the end loop keeps the popup opening through the keep frame (window.HOLDS)
 16. Continuity: PASS: AUTO FLOW: continuity 48% (median step 0.2, 0 declared transitions); one card from 0 to the end
