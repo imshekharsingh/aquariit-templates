@@ -74,3 +74,8 @@ UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
 SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
 HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
 HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+
+## CRITIC + BAR, v2 local draft 73b173b0 on eb8c842 (craft thread, 23 Dec 2026 ~10:15 IST)
+v1 HOLDS no longer counts (story changed). v2 round 1 (93ab77a5) BELOW on the new carry beat: flames tilted rigidly with the pan, spill flare cut at the frame edge, no sink, a 3 s still burning pan on "leave the pan where it is", an unreadable carried-pan pictogram in the keep frame. Round 2 checked on all 25 one-second frames + full size at 13.5, 14.2, 15.5, 16.8, 23 s: flames stay upright as the pan tips toward a visible tap and sink, the spill lands in frame and flares up, the rewind is quick, the pan presses onto its burner with a mint ring on "where it is", and the keep frame shows "water" / "carry" crossed-out pills in one tidy row beside "lid on" / "heat off". 0-13 s and the lid/OFF end unchanged from the v1 review.
+BAR: HOLDS vs parking-signs + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/c3/showreel-c3-grease-fire.bar.jpg
+CRITIC: READY (craft thread, 2026-12-23, v2 local draft 73b173b0 on eb8c842)
