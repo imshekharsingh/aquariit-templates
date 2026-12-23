@@ -2,8 +2,10 @@
 // nothing real is called. Part 1: the gate (scripts/auto-post-gate.mjs). Part 2: the Worker's plan (autoPostPlan in src/worker.js). Part 3:
 // scripts/ig-publish.mjs refuses before it signs in anywhere. Run: node scripts/qa/auto-post-test.mjs
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig } = await import('../../src/worker.js');
+const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
 // ---------- part 1: the gate ----------
@@ -83,11 +85,25 @@ ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO P
 r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL' });
 ok('ig-publish AUTO=1 trial: refused', r.status === 1 && /trials/i.test(r.stderr));
 
-// ---------- part 4: YouTube is Turns Out only ----------
-ok('YouTube: the Turns Out channel is accepted', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
-ok('YouTube: any other channel is refused', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
-r = spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, MODE: 'test', REEL: 'showreel-91-btnwiggle', SITE_BASE: 'http://127.0.0.1:9' }, encoding: 'utf8' });
-ok('yt-publish refuses a web reel before any network', r.status === 1 && /Turns Out reels only/.test(r.stderr));
+// ---------- part 4: YouTube Shorts, one channel per studio channel (client 23 Dec 20:36 IST) ----------
+ok('YouTube: the Turns Out channel is recognised', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
+ok('YouTube: other channels are not Turns Out', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
+const T3 = { id: 'UC3', title: 'Turns Out', customUrl: '@itturns.out' }, TW = { id: 'UCW', title: 'webin20sec', customUrl: '@webin20sec' }, TT = { id: 'UCT', title: 'techin20sec', customUrl: '' };
+ok('YouTube connect: Turns Out as c3, web as web, Tech as tech', ytPickOk('c3', T3).ok && ytPickOk('web', TW, { c3: 'UC3' }).ok && ytPickOk('tech', TT, { c3: 'UC3', web: 'UCW' }).ok);
+ok('YouTube connect: a non-Turns Out channel as c3 is refused', !ytPickOk('c3', TW).ok);
+ok('YouTube connect: Turns Out as web is refused', !ytPickOk('web', T3).ok);
+ok('YouTube connect: one YouTube channel for two studio channels is refused', !ytPickOk('tech', TW, { web: 'UCW' }).ok && ytPickOk('web', TW, { web: 'UCW' }).ok);
+ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytPickOk('story', { id: 'UCS', title: 'One Last Thing' }, { web: 'UCW' }).ok && !ytPickOk('x', TW).ok);
+ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
+r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
+ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));
+r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
+ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
+r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
+ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
+const SHJ = JSON.parse(readFileSync('design/shorts.json', 'utf8')).reels;
+ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');
 process.exit(bad ? 1 : 0);
