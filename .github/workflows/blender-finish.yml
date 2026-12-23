@@ -1,0 +1,55 @@
+name: Blender finish
+
+# Turns the silent master of a Blender reel (v/ver/showreel-<name>-blender.mp4 in the private R2 bucket, made by "Blender render") into the
+# finished reel: scripts/blender/finish.py adds the captions and the sound, and the result goes back to R2 as the video and cover the app plays.
+# Nothing is posted and nothing is printed but sizes and checks (the log is public). The sound file has to be in this public repository, so add it
+# only once the client has approved the reel. Run by hand: Actions -> Blender finish.
+run-name: "Blender finish · ${{ inputs.name }}"
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'Name given to Blender render, e.g. tech-roar', required: true }
+      captions: { description: 'Captions file in scripts/blender, e.g. roar.captions.json', required: true }
+      sound: { description: 'Sound file in scripts/blender, e.g. roar.flac', required: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-finish-${{ inputs.name }}
+  cancel-in-progress: false
+
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NAME: ${{ inputs.name }}
+      CAPTIONS: ${{ inputs.captions }}
+      SOUND: ${{ inputs.sound }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the inputs
+        run: |
+          [[ "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$CAPTIONS" =~ ^[a-z0-9_.-]+\.json$ && "$SOUND" =~ ^[a-z0-9_.-]+\.(flac|m4a|wav)$ ]] || { echo "::error::bad input"; exit 1; }
+          for f in "$CAPTIONS" "$SOUND"; do [ -s "scripts/blender/$f" ] || { echo "::error::scripts/blender/$f is not in the repository"; exit 1; }; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter python3-pil >/dev/null
+      - name: Captions and sound
+        run: |
+          bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" silent.mp4
+          /usr/bin/python3 scripts/blender/finish.py silent.mp4 "scripts/blender/$CAPTIONS" "scripts/blender/$SOUND" final.mp4
+          ffmpeg -hide_banner -nostats -i final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):'
+          ls -l final.mp4
+      - name: Keep it in R2 (private), where the app plays it from
+        run: |
+          bash scripts/r2.sh put final.mp4 "v/study/showreel-$NAME-final.mp4"
+          bash scripts/r2.sh promote "study/showreel-$NAME-final" "showreel-$NAME"
