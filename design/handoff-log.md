@@ -4761,3 +4761,4 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - design/house-looks.json: web-nov-classic (trial_only, not default). design/trial-plan.json: ladder exp 9 (Nov package); exp 6 rewind moved later.
 - Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
 - Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.
+- 23 Dec ~09:20 IST, thread "Read comments on each post": comments read confirmed blocked (Instagram counts comments, returns none: token lacks instagram_business_manage_comments). Client will add the permission today/tomorrow: app-status.json "ig-comments-token" (needs-you, high, the 3 steps) + open-items 91 (review Thu 24 Dec). --comments now tries the GitHub secret before the stored token.
