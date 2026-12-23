@@ -4826,3 +4826,6 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 ## 2026-12-23 ~12:00 IST · claude/project-thread-gl8jlv · New studio app is the home page (client: "Application looks far better now")
 - templates/studio/studio.json "live": true: the worker serves templates/studio/ at / for signed-in users; the classic app stays at /classic/ (Archive links there). Way back: "live": false (one deploy).
 - Notification links /#reel=<name> (and ?reel=) open that reel's Post sheet in the new app. App probe (18:45 IST) opens /classic/ after sign-in until the Studio app thread moves it to the new screens. Lab post steps (lab.json reel field) and 'after' are in.
+
+## 2026-12-23 ~12:30 IST: Tech AirPods Pro 3 = Nº 2 rebuilt on noise cancelling (thread "Tech · Mon 28 single product reel")
+- Client approved the rebuild (card, 12:02 IST). Story: "Why can earbuds erase a plane's roar, but not a crying baby?" (outside mic + anti-noise, Apple Support 108918; steady low vs sudden high, Sonos explainer; up to 2x Pro 2, Apple Newsroom). Inside-view card (#wv: mic / anti-noise / you hear) becomes the list, then the verdict with the shared kit stamps (scripts/kit/payorskip.js). 92 words, dur 34.2. Hidden, no post date; next draft-local on the real voice, critic, stop.
