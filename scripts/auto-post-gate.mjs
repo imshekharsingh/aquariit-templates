@@ -1,17 +1,17 @@
-// Auto-post gate (client, 23 Dec 2026: the studio may post Tech, Turns Out and the storytelling channel itself, "a learning ground ... before we allow
-// upload for web as well"). Shared by scripts/check.mjs (every push) and scripts/ig-publish.mjs AUTO=1 (again, at post time, on main's files), so a
-// reel only goes out when everything below holds on the day. Web can never pass: design/auto-post.json "never", and AUTO_NEVER here.
-//   reviewPass(text)        the review file says a reviewer who did not build it passed this reel: "LEARNING PASS: YES (...)" (the last LEARNING PASS
-//                           line counts; "LEARNING PASS: NO" withdraws it) or the usual last "CRITIC: READY" plus last "BAR: HOLDS". A score alone never passes.
-//   armedProblems(cfg, caps, readReview, hasFile)   every problem with the armed list (empty = fine)
-//   node scripts/auto-post-gate.mjs [<reel>]        prints AUTO GATE: PASS | FAIL lines
+// Studio upload gate (client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be
+// uploaded. You take care of the upload."). The only release is his approval in the app (GET /api/review/<key>: state approved and valid; any change
+// to the video, cover or caption voids it). Shared by scripts/check.mjs (the config, every push) and scripts/ig-publish.mjs AUTO=1 (at post time).
+//   approvalProblems(cfg, ch, reel, m, review)   every reason the studio must not upload this reel now (empty = go); review = /api/review object
+//   configProblems(cfg)                          problems with design/auto-post.json
+//   reviewPass / watchedPass                     older review-file lines (kept for the lean test and the archive; they release nothing now)
+//   node scripts/auto-post-gate.mjs              prints AUTO CONFIG: PASS | FAIL
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isLean } from './lean.mjs';
 
-export const AUTO_NEVER = ['web'];
-export const AUTO_CHANNELS = ['tech', 'c3', 'story'];
+export const AUTO_CHANNELS = ['web', 'tech', 'c3', 'story'];
+export const SLOT_OF = { web: 1, tech: 2, c3: 3, story: 4 };
 const lastLine = (text, re) => (String(text || '').match(re) || []).pop() || '';
 export function reviewPass(text) {
   const lp = lastLine(text, /^\s*[-*]?\s*LEARNING PASS:\s*(YES|NO)\b.*$/gim).trim();
@@ -32,37 +32,34 @@ export function watchedPass(text) {
   const r = reviewPass(text); return r.ok ? r : { ok: false, why: 'no "WATCHED: OK (<who>, <date>): final file at phone size, nothing broken" line' };
 }
 export const slotOf = (m) => (m && /^\d{2}:\d{2}$/.test(m.postAt || '') ? m.postAt : null);
-// e = one armed line { reel, ch, postOn, postAt, dry }, m = its captions.json entry
-export function entryProblems(cfg, e, m, reviewText) {
-  const out = [], ch = e && e.ch;
-  if (!e || !/^showreel-[a-z0-9-]{1,60}$/.test(e.reel || '')) return ['an armed line has no valid reel name'];
-  const p = (s) => out.push(`${e.reel}: ${s}`);
-  if (AUTO_NEVER.includes(ch) || (cfg.never || []).includes(ch) || !AUTO_CHANNELS.includes(ch) || !(cfg.channels || {})[ch]) { p(`channel "${ch}" can never be posted by the studio (web stays manual)`); return out; }
-  if (!m) { p('no captions.json entry'); return out; }
-  if (m.channel !== ch) p(`captions.json channel is "${m.channel || '(none)'}", the armed line says "${ch}"`);
-  if (AUTO_NEVER.includes(m.channel) || /^showreel-\d/.test(e.reel)) p('looks like a web reel: never posted by the studio');
-  if (m.hidden) p('still hidden in captions.json (not released)');
-  if (m.sample) p('a sample, not a post');
-  if (m.postOn !== e.postOn) p(`captions.json postOn ${m.postOn || '(none)'} differs from the armed ${e.postOn}`);
-  if (slotOf(m) !== e.postAt) p(`captions.json postAt ${slotOf(m) || '(none)'} differs from the armed ${e.postAt}`);
-  if (!m.caption || !String(m.caption).trim()) p('no caption');
-  if (!/^\d+ \S+ OK\b/.test(String(e.dry || ''))) p('no clean dry run recorded ("dry": "<run id> <date> OK ...")');
-  // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): from LEAN_FROM no bar or learning-pass line is needed. Because no person stands between
-  // the studio and Instagram on these channels, one line is still needed: someone opened the FINAL file at phone size and saw nothing broken:
-  // "WATCHED: OK (<who>, <date>): <what was checked>" (a LEARNING PASS: YES or CRITIC: READY + BAR: HOLDS also counts).
-  const r = isLean(m) ? watchedPass(reviewText) : reviewPass(reviewText);
-  if (!r.ok) p(`review/${ch}/${e.reel}.md: ${r.why}`);
+// ch = the channel asked for, m = its captions.json entry, review = the app's approval record ({ state, valid, why, day, time, at }) or null
+export function approvalProblems(cfg, ch, reel, m, review, { dry = false } = {}) {
+  const out = [], c = (cfg.channels || {})[ch];
+  if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '')) return ['no valid reel name'];
+  if (!AUTO_CHANNELS.includes(ch) || !c) return [`channel "${ch}" has no studio upload (design/auto-post.json)`];
+  if (!dry && !c.on) out.push(`studio upload is switched off for ${ch} in design/auto-post.json${c.why ? ' (' + c.why + ')' : ''}`);
+  if (!m) return [...out, 'no captions.json entry'];
+  if (m.channel !== ch) out.push(`captions.json channel is "${m.channel || '(none)'}", asked to post on ${ch}`);
+  if (m.sample) out.push('a sample, not a post');
+  if (!m.caption || !String(m.caption).trim()) out.push('no caption');
+  if (dry) return out;   // a dry run checks the road, not the release
+  if (m.hidden) out.push('still hidden in captions.json (not released)');
+  if (!review) out.push('the app has no approval for it');
+  else if (review.state !== 'approved') out.push(review.state === 'changed' ? 'the video, cover or caption changed after his approval: it needs his approval again' : review.state === 'rework' ? 'he marked it not fit' : 'he has not approved it yet');
+  else if (!review.valid) out.push('his approval is no longer valid' + (review.why ? ' (' + review.why + ')' : ''));
   return out;
 }
-export function armedProblems(cfg, caps, readReview) {
-  const out = [], seen = {};
-  for (const e of cfg.armed || []) {
-    out.push(...entryProblems(cfg, e, caps[e && e.reel], readReview(e && e.ch, e && e.reel)));
-    const k = `${e && e.ch} ${e && e.postOn} ${e && e.postAt}`; (seen[k] = seen[k] || []).push(e && e.reel);
+export function configProblems(cfg) {
+  const out = [];
+  if (cfg.release !== 'approval') out.push('"release" must be "approval" (only his approval releases a reel)');
+  if (cfg.armed) out.push('"armed" is retired: his approval in the app is the release');
+  for (const [k, c] of Object.entries(cfg.channels || {})) {
+    if (!AUTO_CHANNELS.includes(k)) { out.push(`unknown channel "${k}"`); continue; }
+    if (c.slot !== SLOT_OF[k]) out.push(`${k}: slot must be ${SLOT_OF[k]}`);
+    if (c.secret !== (SLOT_OF[k] === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT_OF[k])) out.push(`${k}: wrong secret name`);
+    if (typeof c.on !== 'boolean') out.push(`${k}: "on" must be true or false`);
   }
-  for (const [k, l] of Object.entries(seen)) if (l.length > 1) out.push(`two armed reels in one slot (${k}): ${l.join(', ')}; one post per channel per slot`);
-  for (const ch of cfg.never || []) if (cfg.channels && cfg.channels[ch]) out.push(`channel "${ch}" is in "never" but also has a switch`);
-  if (!(cfg.never || []).includes('web')) out.push('"never" must list web');
+  for (const k of AUTO_CHANNELS) if (!(cfg.channels || {})[k]) out.push(`channel "${k}" is missing`);
   return out;
 }
 
@@ -72,15 +69,7 @@ export const loadCaps = (rt = root) => JSON.parse(readFileSync(join(rt, 'templat
 export const readReviewFile = (rt = root) => (ch, reel) => { const f = join(rt, 'review', String(ch || 'x'), `${reel}.md`); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const reel = process.argv[2], cfg = loadCfg(), caps = loadCaps();
-  if (reel) {
-    const e = (cfg.armed || []).find((x) => x.reel === reel) || { reel, ch: (caps[reel] || {}).channel, postOn: (caps[reel] || {}).postOn, postAt: slotOf(caps[reel]), dry: '(not armed)' };
-    const pr = entryProblems(cfg, e, caps[reel], readReviewFile()(e.ch, reel)), rv = reviewPass(readReviewFile()(e.ch, reel));
-    console.log(`review: ${rv.ok ? 'PASS (' + rv.how + ')' : 'FAIL: ' + rv.why}`);
-    console.log(pr.length ? 'AUTO GATE: FAIL\n' + pr.map((x) => '  ' + x).join('\n') : 'AUTO GATE: PASS');
-    process.exit(pr.length ? 1 : 0);
-  }
-  const pr = armedProblems(cfg, caps, readReviewFile());
-  console.log(pr.length ? 'AUTO GATE: FAIL\n' + pr.map((x) => '  ' + x).join('\n') : `AUTO GATE: PASS (${(cfg.armed || []).length} armed)`);
+  const cfg = loadCfg(), pr = configProblems(cfg);
+  console.log(pr.length ? 'AUTO CONFIG: FAIL\n' + pr.map((x) => '  ' + x).join('\n') : `AUTO CONFIG: PASS (release = his approval; on: ${Object.entries(cfg.channels).filter(([, c]) => c.on).map(([k]) => k).join(', ') || 'none'})`);
   process.exit(pr.length ? 1 : 0);
 }
