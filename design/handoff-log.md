@@ -5027,3 +5027,4 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 They told the client to post plane window (already posted) and manhole covers (needs his approval) by hand. Posting lives only on Today now: do not add Lab tasks with a `reel`.
 ## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
 scripts/blender (lib.py helpers, two example scenes, README with setup, settings, timings and what broke) and .github/workflows/blender.yml (frames across up to 16 free jobs, silent MP4 to R2). Examples only: no reel, app or posting change.
+- 23 Dec ~22:45 IST (web trial thread): 98-photoflash cloud draft #3 (run 51385882155) PASS 7c4b7c26, looked at full size: mug, photos and products read properly, prices clear. Finish render dispatched; the version in the app is the old mug until it lands.
