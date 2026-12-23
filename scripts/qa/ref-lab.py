@@ -718,7 +718,8 @@ def coverage_lines(label, m):
     if m.get('sync80') is not None:
         snd += f', {m["sync80"]:.0f} % of actions with a hit within 80 ms (median {m["sync_ms"]:+.0f} ms)'
     if m.get('fx_voice') is not None:
-        snd += f', effects {m["fx_voice"]:+.1f} dB against the voice (est.), bed {m["bed_db"]:.0f} dBFS (est.)'
+        bed = f'bed {m["bed_db"]:.0f} dBFS (est.)' if m.get('bed_db') is not None else 'no music bed'
+        snd += f', effects {m["fx_voice"]:+.1f} dB against the voice (est.), {bed}'
     if m.get('bpm'):
         snd += f'; tempo {m["bpm"]:.0f} BPM (strength {m["beat_strength"]:.2f})'
         if m.get('beat_share') is not None:

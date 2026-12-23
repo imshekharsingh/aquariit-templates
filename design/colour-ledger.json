@@ -185,6 +185,30 @@
    "ground": "#121110",
    "date": "2026-12-28",
    "house": "web-nov-classic"
+  },
+  {
+   "scene": "96-ticker.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-25",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "97-toggle.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-26",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "98-photoflash.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-27",
+   "house": "web-nov-classic"
   }
  ],
  "tech": [
@@ -288,6 +312,15 @@
   },
   {
    "scene": "tech-night-stack.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-200mp.html",
    "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
    "hero": "#2b55ff",
    "ground": "#101113",

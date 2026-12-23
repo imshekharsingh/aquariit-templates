@@ -7822,11 +7822,11 @@
  },
  "showreel-tech-airpods-pro3": {
   "channel": "tech",
-  "postOn": "2026-12-23",
+  "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nSend this to someone buying one.\nBuy or skip? Comment one word.",
+  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nIf a friend's buying one, send them this.\nBuy or skip? Comment one word.",
   "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
   "concept": "our own drawing of the AirPods Pro 3 bud (Pro 3 · $249 tag) beside the old Pro 2 bud, noise rings on both; a sound card shows the roar on the outside mic from frame 0; the bud turns to its mic, the opposite sound cancels the roar to a flat line (MOSTLY GONE) while a baby's cry spikes through (STILL THERE); Pro 3 vs Pro 2 (up to 2x, Apple's test); a two-row verdict and one DEPENDS stamp on the earbuds; NEXT over the dimmed scene.",
   "cover": {
@@ -8299,7 +8299,7 @@
    }
   ],
   "style": {
-   "lengthS": 29.6,
+   "lengthS": 31.2,
    "wordsPerS": 2.8,
    "shotChanges": 0,
    "hookType": "question",
@@ -8307,6 +8307,196 @@
    "hero": "a square and a round iron manhole lid over their holes",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  }
+ },
+ "showreel-96-ticker": {
+  "channel": "web",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
+  "aiLabel": false,
+  "about": "A news ticker on a phone slides one copy of its text, runs out, and snaps back to the start on every loop. Fix: the text twice in the track, slide it -50 % (MDN translate: a percentage is of the element's own box). Web TRIAL for Fri 25 Dec 20:00 IST, experiment 9 (the November look, design/nov-look.md).",
+  "concept": "November look (web-nov-classic), ~22 s: 'Why does your ticker jump on every loop?' over a small news card whose ticker is already running out and snapping back; the card rises; the bar goes empty (red), snaps (red flash, ghost), the deck reads '1 copy · then it runs out'; 'Here's the fix:' types @keyframes tick { to { translate: -50%; } } under '/* the text, written twice */'; the second copy joins (amber), its seam passes with no snap; 'Works on tickers, logo rows and marquees.'",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your ticker",
+    "jump on every loop?"
+   ],
+   "t": 2.7
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "ticker jumps on loop",
+   "marquee css",
+   "infinite scroll text",
+   "seamless loop animation",
+   "translate -50%",
+   "css keyframes",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-97-toggle": {
+  "channel": "web",
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
+  "aiLabel": false,
+  "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your toggle",
+    "switch feel so cheap?"
+   ],
+   "t": 2.1
+  },
+  "hashtags": [
+   "#css",
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#frontend"
+  ],
+  "keywords": [
+   "toggle switch animation",
+   "css spring easing",
+   "linear() easing",
+   "switch feels cheap",
+   "micro interaction",
+   "css transition",
+   "ui design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-98-photoflash": {
+  "channel": "web",
+  "postOn": "2026-12-27",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so the photo fades in with no flash and no jump.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+  "aiLabel": false,
+  "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
+  "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why do photos flash",
+    "white as they load?"
+   ],
+   "t": 3.0
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#darkmode",
+   "#uxdesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "images flash white loading",
+   "aspect-ratio css",
+   "image placeholder colour",
+   "lazy loading images",
+   "dark mode images",
+   "css tips",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a news card whose ticker runs out and snaps back; two copies and translate -50% make the loop seamless",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
+ },
+ "showreel-tech-200mp": {
+  "channel": "tech",
+  "hidden": true,
+  "postOn": "2026-12-26",
+  "postAt": "20:00",
+  "aiLabel": false,
+  "caption": "Your 200 MP camera saves 12.5 MP at night. 📷\nDepends: buy the 200 MP phone if you zoom a lot; if you don't, skip paying for the number.\n\nThe dots on a 200 MP sensor are tiny, so each one catches little light. In the dark, Samsung (who makes these sensors) says 16 dots join into one big dot, so the photo comes out at 12.5 MP. A 48 MP camera joins 4 into one and lands at 12 MP (Apple). Where 200 MP pays: zooming into a bright photo. Samsung says it keeps 12.5 MP up to 4x; a 48 MP main camera cropped 4x keeps 3 MP. Samsung also says a 200 MP camera can save 12.5 MP photos by default; 200 MP is a setting you pick.\n\nSources: Samsung Semiconductor (200 MP sensor blog and image-sensor page), Xiaomi Redmi Note 15 Pro+ specs, Apple Newsroom (iPhone 14 Pro, 2022); read 23 Dec 2026. Not sponsored, not tested by us. The camera, sensor and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
+  "about": "Why a 200 MP phone camera saves 12.5 MP photos at night (16 tiny dots join into one; a 48 MP camera joins 4 and lands at 12 MP) and where 200 MP pays: 4x crops of bright photos (12.5 MP vs 3 MP). Verdict: depends, buy it if you zoom a lot.",
+  "concept": "our own camera bump with 200 MP on its lens ring; the camera dives into the sensor: a tile of tiny dots over a drawn café street; night: grain, 16 dots join into one, counter 200 -> 12.5; the 48 MP tile joins 4 into one, 48 -> 12; daylight: 4x crop frames, 12.5 MP vs 3 MP; one DEPENDS stamp on the 200 MP tile; send pill; NEXT end card over the dimmed tiles.",
+  "cover": {
+   "t": 0.6,
+   "lines": [
+    "200 MP camera?",
+    "12.5 MP at night."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#200mp",
+   "#phonecamera",
+   "#megapixels",
+   "#smartphonephotography",
+   "#techtips"
+  ],
+  "keywords": [
+   "is 200mp better than 48mp",
+   "200 megapixel camera worth it",
+   "why is my 200mp photo 12mp",
+   "pixel binning explained",
+   "phone camera megapixels",
+   "which phone camera to buy"
+  ],
+  "palette": "black",
+  "format": "verdict",
+  "device": "phone",
+  "refs": [
+   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
+   "Ref 49 in-place fix (posting-plan 7)",
+   "verdict series (rethink thread 23 Dec)",
+   "week plan test: surprise number in frame 0"
+  ],
+  "style": {
+   "lengthS": null,
+   "wordsPerS": null,
+   "shotChanges": null,
+   "hookType": "surprise number",
+   "look": "dark",
+   "hero": "the 200 MP sensor tile and its dots",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
   }
  }
 }
