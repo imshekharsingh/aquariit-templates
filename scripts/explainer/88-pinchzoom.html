@@ -3,101 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>You pinched. It won't zoom.</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<title>Why won't the menu zoom when you pinch?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec Nº 88 (22 Dec 2026, storyboard v2: review/web/showreel-88-pinchzoom.storyboard.md): "You pinched. It won't zoom."
-   You pinch a restaurant's menu page to read the tiny prices and it snaps back: its viewport tag says user-scalable=no, maximum-scale=1 (MDN
-   meta name=viewport). Delete both and the pinch zooms right down to the prices. House look web-ink-vermilion: vermilion on the block (clamp,
-   the two settings), mint only for the fix. Hero = the menu page (K12 card), which acts on every voice line (F29): it stretches and snaps, is
-   clamped and fights the clamp, springs free, zooms and pans. The menu is a picture of a printed menu (svg), not page UI, and it is pinched
-   out of its slot on purpose, so it carries data-pu="off" (the K12 edge rule reads the page pieces around it). Pure function of t. */
+/* @webin20sec Nº 14 · VIEWPORT (22 Dec 2026, reworked 23 Dec to the November look, design/nov-look.md, house look web-nov-classic):
+   "Why won't the menu zoom when you pinch?" A restaurant menu card snaps back on every pinch: its viewport tag says user-scalable=no,
+   maximum-scale=1 (MDN meta name=viewport). The fix: delete both, and the pinch zooms down to the prices. Nov grammar (numbers.html Nº 09):
+   flat #111214 ground, Bricolage Grotesque for every read word, JetBrains Mono caps labels, one small abstract card already doing the fault at
+   frame 0 under the question, the question leaves at ~2.6 s and the card rises; red #ff5a4a only on the fault, mint #7cf0b6 for the hook word,
+   the fix and the calm end. Hero = the menu (it acts on every voice line, F29). The menu print is a picture (img), pinched out of its slot on
+   purpose, so it carries data-pu="off". Pure function of t. */
+:root{--ink:#111214;--paper:#f2efe8;--dim:#8a8780;--surface:#1b1c21;--row:#24252b;--rule:#33343c;--acc:#7cf0b6;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
-#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#191a2e 0%,#10111d 50%,#08080f 100%)}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink)}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--f);color:var(--paper);background:var(--ink);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #hero{left:250px;top:420px;width:40px;height:40px}
-#pool{position:absolute;filter:blur(34px);left:20px;top:300px;width:500px;height:360px;border-radius:50%;pointer-events:none}
-#hook{font-family:'Sora',system-ui,sans-serif;left:0;top:128px;width:540px;text-align:center;color:#f4f2ee;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;white-space:nowrap;z-index:20}
-#hook b{color:#f0603a;font-weight:800}
-#h2w{display:inline-grid;justify-items:center}#h2a,#h2b{grid-area:1/1;display:inline-block;white-space:nowrap}#h2b{visibility:hidden}#h2b b{color:#5fd3a0}
-#card{left:50px;top:216px;width:440px;height:496px;border-radius:30px;background:linear-gradient(180deg,#262839,#1a1b28);
-  box-shadow:inset 0 1px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
-#cshad{left:80px;top:698px;width:380px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,2,10,.7),rgba(2,2,10,0));filter:blur(9px);pointer-events:none}
-#bar{left:0;top:0;width:440px;height:50px;background:#20212f;border-radius:30px 30px 0 0;z-index:4}
-#addr{left:120px;top:10px;width:200px;height:30px;line-height:30px;font-size:18px}
-#sheen{left:0;top:0;width:440px;height:496px;z-index:7;pointer-events:none;border-radius:30px;background:linear-gradient(115deg,rgba(255,243,236,0) 34%,rgba(255,243,236,.07) 46%,rgba(255,243,236,0) 58%);background-size:300% 100%}
-#ptitle{left:20px;top:64px;white-space:nowrap;font-size:24px;line-height:29px}
-#pmeta{left:20px;top:98px;white-space:nowrap;font-size:18px;line-height:22px}
-/* the menu image: the thing you pinch; its paper scales as one object, its print zooms inside it */
-#menu{left:20px;top:132px;width:400px;height:240px;border-radius:14px;overflow:hidden;background:#cbbfa9;transform-origin:50% 50%;
-  box-shadow:0 0 0 1px rgba(244,242,238,.10),0 14px 26px rgba(2,2,10,.45)}
+#lbl{left:36px;top:128px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap;z-index:20}
+#hud{right:66px;top:128px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap;text-align:right;z-index:20}
+#hud b{display:block;margin-top:8px;font:800 46px/1 var(--f);letter-spacing:-.02em;font-variation-settings:'opsz' 96;font-variant-numeric:tabular-nums}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:34px;top:206px;color:var(--paper);font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.03em;font-variation-settings:'wdth' 100,'opsz' 96;z-index:20}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: one small abstract menu card, no device frame, no address bar */
+#card{left:36px;top:206px;width:468px;height:324px;border-radius:30px;background:var(--surface)}
+#clab{left:28px;top:22px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#clab i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:1px}
+/* the menu image: the thing you pinch; its frame scales as one object, its print zooms inside it */
+#menu{left:34px;top:58px;width:400px;height:240px;border-radius:16px;overflow:hidden;background:#24252b;transform-origin:50% 50%}
 #mz{left:0;top:0;width:960px;height:576px;transform-origin:0 0}
 #mimg{position:absolute;left:0;top:0;width:960px;height:576px;display:block}
-#msw{left:0;top:0;width:400px;height:240px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.35) 44%,rgba(255,255,255,0) 56%);background-size:260% 100%;mix-blend-mode:soft-light}
-/* the page's bottom band: "Book a table" first, the viewport tag card from the turn */
-#foot{left:20px;top:388px;width:400px;height:92px}
-#foot .pu-label{position:absolute;left:0;top:8px;white-space:nowrap}
-#book{left:0;top:40px;width:400px;height:48px;border-radius:14px;background:#2f3147;color:#f4f2ee;font:600 18px/48px 'Inter',sans-serif;text-align:center}
-#code{left:20px;top:384px;width:400px;height:100px;border-radius:18px;z-index:5;background:linear-gradient(180deg,#1f2030,#181924);
-  box-shadow:inset 0 1.5px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.08),0 16px 32px rgba(2,2,10,.55)}
-#code .pu-label{position:absolute;left:20px;top:10px;white-space:nowrap}
-.cl{left:20px;font:500 24px/30px 'JetBrains Mono','DM Mono',monospace;color:#d9d8e3;white-space:pre}
-#k1{top:36px}#k2{top:66px}#k3{top:48px;color:#5fd3a0;left:20px}
-.cl em{font-style:normal;color:#f0603a}
-.sk{position:absolute;left:0;top:15px;height:2.5px;width:0;background:#f0603a;border-radius:2px}
-#hp{z-index:16;height:34px;padding:0 14px;border-radius:17px;background:#262839;color:#f4f2ee;font:500 18px/34px 'JetBrains Mono','DM Mono',monospace;white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(240,96,58,.55),0 10px 22px rgba(2,2,10,.5)}
-#hp em{font-style:normal;color:#f0603a}
-.fly{z-index:17;font:500 24px/30px 'JetBrains Mono','DM Mono',monospace;color:#f0603a;white-space:pre;visibility:hidden}
+/* the deck under the card: the viewport tag, then the fix */
+#code{left:0;top:342px;width:468px;height:120px;border-radius:22px;z-index:5;background:var(--surface)}
+#code .lab{position:absolute;left:28px;top:18px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+.cl{left:28px;font:500 24px/30px var(--m);color:var(--paper);white-space:pre}
+#k1{top:44px}#k2{top:78px}#k3{top:60px;color:var(--acc)}
+.cl em{font-style:normal;color:var(--red)}
+.sk{position:absolute;left:0;top:15px;height:2.5px;width:0;background:var(--red);border-radius:2px}
+#hp{z-index:16;height:36px;padding:0 14px;border-radius:18px;background:var(--row);color:var(--paper);font:500 18px/36px var(--m);white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(255,90,74,.55)}
+#hp em{font-style:normal;color:var(--red)}
+.fly{z-index:17;font:500 24px/30px var(--m);color:var(--red);white-space:pre;visibility:hidden}
 /* the fingers (no drawn hands) */
-.td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,138,160,.55),rgba(38,40,57,.55) 70%);box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 4px rgba(16,17,29,.45),0 4px 12px rgba(2,2,10,.4)}
-.tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,138,160,.5);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
-#fml{left:0;top:720px;width:540px;text-align:center;font:700 23px/30px 'Inter',sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
-#fml b{color:#5fd3a0;font-weight:600}
-#send{left:50px;top:756px;width:440px;height:32px;border-radius:16px;background:rgba(38,40,57,.92);box-shadow:inset 0 0 0 1px rgba(244,242,238,.16);color:#c9c8d6;font:500 18px/32px 'Inter',sans-serif;text-align:center;white-space:nowrap;z-index:18}
+.td{z-index:15;width:30px;height:30px;border-radius:15px;background:radial-gradient(circle at 40% 38%,rgba(138,135,128,.55),rgba(36,37,43,.55) 70%);box-shadow:0 0 0 2.5px rgba(242,239,232,.9),0 0 0 4px rgba(17,18,20,.45)}
+.tr{z-index:15;width:14px;height:14px;border-radius:7px;background:rgba(138,135,128,.5);box-shadow:0 0 0 1.5px rgba(242,239,232,.5)}
+/* where it applies, then the send line */
+#uses{left:36px;top:672px;display:flex;gap:12px;z-index:18}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(124,240,182,.12);color:var(--acc);font:700 19px/40px var(--f);white-space:nowrap}
+#send{left:36px;top:728px;width:468px;font:600 22px/1.25 var(--f);color:var(--paper);z-index:18}
+#send span{color:var(--dim);display:block}
 #ov{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:14}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
-.mk{fill:none;stroke:#f4f2ee;stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.85}
-.mlab{font:italic 500 18px/1 'Inter',system-ui,sans-serif;color:#f4f2ee;white-space:nowrap;z-index:18}
-.br{fill:none;stroke:#f0603a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.th{fill:none;stroke:#f0603a;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 6}
+.mk{fill:none;stroke:var(--paper);stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round;opacity:.85}
+.mlab{font:700 18px/1 var(--m);letter-spacing:.12em;color:var(--paper);white-space:nowrap;z-index:18}
+.br{fill:none;stroke:#ff5a4a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.th{fill:none;stroke:#ff5a4a;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 6}
 </style>
 </head>
 <body>
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
-  <div id="pool"></div>
-  <div id="hook" data-hook="1" class="a" data-hook><span id="h1">You pinched.</span><br><span id="h2w"><span id="h2a">It won't <b>zoom.</b></span><span id="h2b">Now it <b>zooms.</b></span></span></div>
+  <div id="lbl" class="a">Nº 14 · VIEWPORT</div>
+  <div id="hud" class="a"></div>
+  <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>won't</span></span><span class="ln"><span>the</span> <span>menu</span></span><span class="ln"><span class="acc">zoom</span> <span>when</span></span><span class="ln"><span>you</span> <span>pinch?</span></span></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
-  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
-  <div id="hero" class="a"></div><div id="cshad" class="a"></div>
+  <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px;transform-origin:270px 206px">
+  <div id="hero" class="a"></div>
   <div id="card" class="a" data-ui="card">
-    <div id="bar" class="a pu-bar"><div id="addr" class="a pu-addr">saffronlane.in</div></div>
-    <div id="ptitle" class="a pu-title">Saffron Lane</div>
-    <div id="pmeta" class="a pu-label">Dinner menu · 7 to 11 pm</div>
-    <div id="menu" class="a" data-hero="1" data-form="off" data-pu="off"><div id="mz" class="a"><img id="mimg" alt=""><div id="msw" class="a"></div></div></div>
-    <div id="foot" class="a"><span class="pu-label">Tables for 2 to 8</span><div id="book" class="a">Book a table</div></div>
-    <div id="code" class="a" data-hero="1"><span class="pu-label">viewport tag</span>
+    <div id="clab" class="a" data-pu="off"><i></i>SAFFRON LANE · MENU</div>
+    <div id="menu" class="a" data-hero="1" data-form="off" data-pu="off"><div id="mz" class="a"><img id="mimg" alt=""></div></div>
+    <div id="code" class="a" data-hero="1"><span class="lab" data-pu="off">VIEWPORT TAG</span>
       <div id="k1" class="a cl"><em>user-scalable=no</em>,<i class="sk" id="s1"></i></div>
       <div id="k2" class="a cl"><em>maximum-scale=1</em><i class="sk" id="s2"></i></div>
       <div id="k3" class="a cl">width=device-width</div></div>
-    <div id="sheen" class="a" data-px="off"></div>
   </div>
   <svg id="ov" viewBox="0 0 540 960">
     <path id="b0" class="br"/><path id="b1" class="br"/><path id="b2" class="br"/><path id="b3" class="br"/>
-    <rect id="trace" fill="none" stroke="#f0603a" stroke-width="2.5" stroke-linecap="round" rx="16" ry="16"/><path id="th1" class="th"/><path id="th2" class="th"/>
-    <path id="ul" fill="none" stroke="#5fd3a0" stroke-width="3" stroke-linecap="round"/>
-    <path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f4f2ee"/><circle id="mk2d" r="3" fill="#f4f2ee"/>
+    <rect id="trace" fill="none" stroke="#ff5a4a" stroke-width="2.5" stroke-linecap="round" rx="16" ry="16"/><path id="th1" class="th"/><path id="th2" class="th"/>
+    <path id="ul" fill="none" stroke="#7cf0b6" stroke-width="3" stroke-linecap="round"/>
+    <path id="mk1" class="mk" d=""/><path id="mk2" class="mk" d=""/><circle id="mk1d" r="3" fill="#f2efe8"/><circle id="mk2d" r="3" fill="#f2efe8"/>
   </svg>
-  <div id="ml1" class="a mlab">now you can read it</div><div id="ml2" class="a mlab">both deleted</div>
+  <div id="ml1" class="a mlab" data-pu="off">NOW YOU CAN READ IT</div><div id="ml2" class="a mlab" data-pu="off">BOTH DELETED</div>
   <div id="hp" class="a">&lt;meta <em>viewport</em>&gt;</div>
   <div id="f1" class="a fly">user-scalable=no</div><div id="f2" class="a fly">maximum-scale=1</div>
   <div id="tr2a" class="a tr" data-px="off"></div><div id="tr1a" class="a tr" data-px="off"></div><div id="dA" class="a td" data-px="off"></div>
   <div id="tr2b" class="a tr" data-px="off"></div><div id="tr1b" class="a tr" data-px="off"></div><div id="dB" class="a td" data-px="off"></div>
   </div>
   </div>
-  <div id="fml" class="a">Let people pinch. <b>Leave zoom alone.</b></div>
-  <div id="send" class="a">Send this to whoever built your restaurant's site.</div>
+  <div id="uses" class="a"><span>Maps</span><span>Charts</span><span>Long tables</span></div>
+  <div id="send" class="a">Send this to whoever built <span>your restaurant's site.</span></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
 <script>
@@ -3525,7 +3519,7 @@ if (typeof PC !== 'undefined') PC.install();
 if (typeof PL !== 'undefined') PL.install();
 
 
-(function(){ var O = {"rim":"#menu","soften":"#none-here","grade":{"lift":0.5}}, base = null;
+(function(){ var O = /* Nov look: no colour grade, the flat #111214 ground of the Nov reels (design/nov-look.md) */ {"rim":"#menu","soften":"#none-here","grade":false}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -3537,40 +3531,40 @@ if (typeof PL !== 'undefined') PL.install();
   // ===================== SCENE 88 (storyboard v2): the menu page owns the spot and acts on every line; fingers, the clamp and the viewport tag act on it =====================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, inq = function(k){ return k * k; };
-  var TEXT = "You pinch to read the menu, and it won't zoom. It just snaps back, still too tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Delete both, and the pinch works, down to the prices. Let people pinch. Leave zoom alone.";
-  var LOOK = { id: 'web-ink-vermilion', from: 'Colour study 19 Dec, B (Ref 42, Ref 43 dark)', hue: 36, ground: ['#191a2e', '#10111d', '#08080f'], lift: '#4c468c',
-    hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
-    text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
-  var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
+  var TEXT = "Why won't the menu zoom when you pinch? It just snaps back, still too tiny. The page told your phone to block zooming. It says user scalable, no, and maximum scale, one. Here's the fix: delete both, and the pinch works, down to the prices. Works on maps, charts and every long table.";
+  var LOOK = { id: 'web-nov-classic', from: 'Our own Nov winners (numbers.html Nº 09, stagger.html Nº 04, overscroll.html Nº 08); design/nov-look.md', hue: 28,
+    ground: ['#111214', '#111214', '#0c0d0f'], lift: '#1b1c21', hero: ['#ff5a4a', '#e0473a'], rim: '#f2efe8', spec: '#ffffff', ink: '#111214', paper: '#f2efe8',
+    surface: ['#1b1c21', '#24252b'], accent: '#7cf0b6', text: '#f2efe8', soft: '#8a8780', shadow: '#000000' };
+  var MINT = '#7cf0b6', MINTR = '124,240,182', VERR = '255,90,74', PAPER = '#f2efe8';
   var st = $('st'), V, A = {}, DUR = 21;
   window._A = A;
-  var CX = 50, CY = 216, MX = CX + 20, MY = CY + 132, MW = 400, MH = 240, MCX = MX + MW / 2, MCY = MY + MH / 2;
+  var CX = 36, CY = 206, MX = CX + 34, MY = CY + 58, MW = 400, MH = 240, MCX = MX + MW / 2, MCY = MY + MH / 2;
   var UX = .62, UY = -.78;   // the pinch axis (up-right)
   // the menu's print (svg, 8.5 css: unreadable at phone size, readable at 2.4x)
-  var MENU = [[22, 60, 'STARTERS', [['Paneer tikka', 280], ['Masala papad', 90], ['Chilli mushroom', 240], ['Corn chaat', 180]]],
-    [22, 132, 'BREADS', [['Butter naan', 60], ['Garlic naan', 80], ['Laccha paratha', 70]]],
-    [212, 60, 'MAINS', [['Butter paneer', 340], ['Dal makhani', 290], ['Kadai veg', 310], ['Malai kofta', 330], ['Jeera rice', 160]]],
-    [212, 142, 'DESSERTS', [['Gulab jamun', 120], ['Kulfi', 140]]]];
+  var MENU = [[22, 60, 'STARTERS', [['Paneer tikka', 280], ['Masala papad', 90], ['Chilli mushroom', 240], ['Corn chaat', 180]], '#ffb547'],
+    [22, 132, 'BREADS', [['Butter naan', 60], ['Garlic naan', 80], ['Laccha paratha', 70]], '#8fb4ff'],
+    [212, 60, 'MAINS', [['Butter paneer', 340], ['Dal makhani', 290], ['Kadai veg', 310], ['Malai kofta', 330], ['Jeera rice', 160]], '#f2a7c3'],
+    [212, 142, 'DESSERTS', [['Gulab jamun', 120], ['Kulfi', 140]], '#c9a6ff']];
   // the menu is a PICTURE of a printed menu (an svg image drawn 2.4x large, so it stays sharp when the pinch zooms it): its print is the fault
   // (too small to read at phone size) until the zoom, so it is not page text; paper toned down (x0.8) so it never reads as a white slab
   function menuPrint(){ var im = $('mimg'); if (im.getAttribute('src')) return; var h = '';
     MENU.forEach(function(s){ var x = s[0], y = s[1];
-      h += '<text x="' + x + '" y="' + y + '" font-size="8" font-weight="700" letter-spacing="1.2" fill="#4c468c">' + s[2] + '</text>';
+      h += '<circle cx="' + (x + 3) + '" cy="' + (y - 3) + '" r="2.6" fill="' + s[4] + '"/><text x="' + (x + 10) + '" y="' + y + '" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" letter-spacing="1.1" fill="#8a8780">' + s[2] + '</text>';
       s[3].forEach(function(it, i){ var yy = y + 14 + 12 * i, nw = it[0].length * 4.4;
         h += '<text x="' + x + '" y="' + yy + '">' + it[0] + '</text><text x="' + (x + 166) + '" y="' + yy + '" text-anchor="end" font-weight="600">' + it[1] + '</text>' +
-          '<line x1="' + (x + nw + 4).toFixed(1) + '" y1="' + (yy - 1) + '" x2="' + (x + 150) + '" y2="' + (yy - 1) + '" stroke="#6f6a78" stroke-width=".8" stroke-dasharray=".8 2.2"/>'; }); });
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 400 240" font-family="Inter, Helvetica, Arial, sans-serif">' +
-      '<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbbfa9"/><stop offset="1" stop-color="#bcae96"/></linearGradient></defs>' +
-      '<rect width="400" height="240" fill="url(#pg)"/><rect x="0" y="0" width="400" height="38" fill="#4c468c"/>' +
-      '<text x="200" y="24" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2.4" fill="#e9e1d2">SAFFRON LANE</text>' +
-      '<rect x="8" y="44" width="384" height="188" rx="6" fill="none" stroke="#8f8576" stroke-width="1"/>' +
-      '<g font-size="8.5" fill="#262839">' + h + '<text x="200" y="222" text-anchor="middle" font-size="7" fill="#5f5a68">All prices in rupees. Ask us about allergies.</text></g></svg>';
+          '<line x1="' + (x + nw + 4).toFixed(1) + '" y1="' + (yy - 1) + '" x2="' + (x + 150) + '" y2="' + (yy - 1) + '" stroke="#4a4b52" stroke-width=".8" stroke-dasharray=".8 2.2"/>'; }); });
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 400 240" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif">' +
+      '<rect width="400" height="240" fill="#24252b"/>' +
+      '<text x="22" y="26" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" letter-spacing="-.2" fill="#f2efe8">Dinner menu</text>' +
+      '<text x="378" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" letter-spacing="1" fill="#8a8780">7 TO 11 PM</text>' +
+      '<line x1="22" y1="36" x2="378" y2="36" stroke="#33343c" stroke-width="1"/>' +
+      '<g font-size="8.5" fill="#f2efe8">' + h + '<text x="22" y="226" font-size="7" fill="#8a8780">All prices in rupees. Ask us about allergies.</text></g></svg>';
     im.setAttribute('src', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK); PB.install(); PL.install(); menuPrint();
-    PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER });
+    KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK, { pool: false }); PB.install(); PL.install(); menuPrint();
+    PL.use('web', { ground: '#111214', accent: MINT, text: PAPER, font: "'Bricolage Grotesque',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" });
     // ---- beats, each on a voice word ----
     A.s1 = at('zoom', 1, 2.7) + .05;                                    // second pinch snaps back on "won't zoom"
     A.r = [[-.62, .42, .072], [1.05, A.s1, .062]];
@@ -3580,26 +3574,27 @@ if (typeof PL !== 'undefined') PL.install();
     A.tk1 = at('user', 1, 9.4); A.tk2 = at('maximum', 1, 10.6);
     A.del = at('delete', 1, 12.3); A.del2 = A.del + .45; A.free = A.del + .9;
     A.zoom = Math.max(A.free + .35, at('pinch', 2, A.free + .9) - .15); A.pan = Math.max(A.zoom + 1.0, at('prices', 1, A.zoom + 1.4) - .45);
-    A.ul = A.pan + .75; A.end = at('let', 1, A.ul + 1.0); A.m1 = A.end + .2; A.m2 = A.end + .55; A.send = A.end + .4;
-    DUR = Math.max(19.5, at('alone', 1, A.end + 1.8) + 1.75); KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
-    window.COVER = 2.2;
-    PL.ground(st, $('hero'), { breathe: true, peak: 0 });
+    A.ul = A.pan + .75; A.end = at('works', 2, A.ul + 1.0); A.m1 = A.end + .2; A.m2 = A.end + .55; A.send = A.end + .4;
+    DUR = Math.max(21.75, at('table', 1, A.end + 1.8) + 1.2);   // the config's length (21.75 s), so the keep frame lives to the last frame KM.reset(DUR); PK.reset(DUR); window.DUR = window.DURATION = DUR;
+    // the question: its 8 words rise in with the voice, then it leaves and the card rises to full size (Nº 09 timing)
+    A.hookIn = (V.words[7] ? V.words[7].s - V.lead : 2) + .3; A.leave = Math.max(at('just', 1, 3) - .3, A.hookIn + .35);
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    // Nov look: the ground stays flat #111214 (no PL.ground lift, design/nov-look.md)
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.bar - .2, 'lift'], [A.zoom, 'resolve']] });
     // ---- captions (stop at the formula line, which then holds) ----
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w){ return w.s < A.end - .05; });
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).filter(function(w, i){ return i >= 8 && w.s < A.end - .05; });   // the first 8 words are the question, shown as the title
     var idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .795, keys: [key('zoom', 1, A.s1, '#f0603a'), key('tiny', 1, A.tiny, '#f0603a'), key('block', 1, A.clamp, '#f0603a'), key('delete', 1, A.del, MINT), key('works', 1, A.zoom, MINT)] });
+    PL.captions(st, cw, { y: .795, keys: [key('tiny', 1, A.tiny, '#ff5a4a'), key('block', 1, A.clamp, '#ff5a4a'), key('delete', 1, A.del, MINT), key('works', 1, A.zoom, MINT)] });
     // ---- code that acts (K2): the fix line, once the two settings have left ----
     PT.lines([$('k3')]);
-    PT.act($('k3'), { at: A.free + .1, target: $('menu'), token: $('k3'), effect: 'into', d: .35, stay: .2 });
+    // 23 Dec Nov look: no token flight into the menu here (it crossed the menu text, TEXT-CLEAR 15.0 s); the zoom itself is the payoff
     // ---- K13 in-place: the page's own pieces restyle on the word ----
     if (typeof PR !== 'undefined') {
-      PR.restyle($('pmeta'), A.zoom, { to: { color: '#f4f2ee' }, d: .4 });            // "the pinch works": the page's meta line warms to the fix colour
-      PR.restyle($('pmeta'), A.end, { to: { color: '#c9c8d6' }, d: .4 });
+      PR.restyle($('clab'), A.zoom, { to: { color: '#f2efe8' }, d: .4 });            // "the pinch works": the card's label lights up in place
     }
     if (typeof PV !== 'undefined') { if (PV.reset) PV.reset(); PV.drop($('hp'), A.pill, { from: 'left' }); }
-    if (typeof PP !== 'undefined') PP.fault($('menu'), A.tiny, { color: '#f0603a', label: 'Zoom blocked', until: A.tiny + 1.1, side: 'bottom' });
+    if (typeof PP !== 'undefined') PP.fault($('menu'), A.tiny, { color: '#ff5a4a', label: 'Zoom blocked', until: A.tiny + 1.1, side: 'bottom' });
     // ---- sound: hand cues on story beats ----
     KM.bugs([.3, 1.9], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0 && t < DUR) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -3616,7 +3611,7 @@ if (typeof PL !== 'undefined') PL.install();
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'pinch' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.bar, 'you pinch the menu and it snaps back, three times'], [A.bar, A.del, 'the page clamps the menu; the two settings hold it'], [A.del, DUR, 'the settings go; the pinch zooms down to the prices']],
-      steps: [[0, A.s1 + .4], [A.s1 + .4, A.clamp + 1.0], [A.clamp + 1.0, A.del], [A.del, DUR, 'loop']],
+      steps: [[0, A.s2 + .4], [A.s2 + .4, A.clamp + 1.0], [A.clamp + 1.0, A.del], [A.del, DUR, 'loop']],
       moves: [[A.s1, A.s1 + .35, 'the menu snaps back'], [A.clamp, A.clamp + .35, 'the clamp pulls the menu in'], [A.tk1, A.tk1 + .45, 'the menu fights the clamp'], [A.free, A.free + .4, 'the menu springs free'], [A.zoom, A.pan + .8, 'the menu zooms in and pans to the prices']] };
     ['st:ground', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('menu'));
@@ -3636,16 +3631,19 @@ if (typeof PL !== 'undefined') PL.install();
       else if (t >= ts && t < ts + .55) s += pk * (1 - out(P(t, ts, ts + .28))) - .025 * pop(t, ts + .18, .34); }); return s; }
   function fight(t, t0, amp){ if (t < t0 || t > t0 + .6) return 0; if (t < t0 + .25) return amp * out((t - t0) / .25); if (t < t0 + .45) return amp * (1 - inq((t - t0 - .25) / .2)); return -.012 * pop(t, t0 + .45, .15); }
   // between the second setting and Delete: the fingers keep pushing and the print strains against the clamp in small slow pulses
-  function strain(t){ var a = A.tk2 + .65, b = A.del - .05; if (t <= a || t >= b) return 0; var env = P(t, a, a + .25) * (1 - P(t, b - .25, b)); return .14 * env * (.5 - .5 * Math.cos(2 * Math.PI * (t - a) / .8)); }
+  function strain(t){ var a = A.tk2 + .65, b = A.del - .05; if (t <= a || t >= b) return 0; var env = P(t, a, a + .25) * (1 - P(t, b - .25, b)); return .18 * env * (.5 + .5 * Math.sin(2 * Math.PI * (t - a) / .9)); }
+  // the menu is never quite still while it is blocked: the print keeps tugging toward the fingers in small slow pulses (the live part of the
+  // card, as the ticking timer is in Nº 09), stronger once the clamp holds it; it stops when the settings go
+  function micro(t){ var env = P(t, 0, .3) * (1 - P(t, A.free - .4, A.free - .1)); return env * (.1 + .1 * clampK(t)) * (.62 - .38 * Math.cos(2 * Math.PI * (t + .3) / 1.2) - .24 * Math.cos(2 * Math.PI * t / .77 + 1)); }   // two slow tugs out of step, so it never rests
   function clampK(t){ return io(P(t, A.clamp, A.clamp + .22)) * (1 - P(t, A.free, A.free + .01)); }
   function frameScale(t){ var c = clampK(t), s = 1 + stretch(t) - .08 * c + fight(t, A.tk1, .1) + fight(t, A.tk2, .12);
     s -= .015 * pop(t, A.tiny, .3) + .04 * io(P(t, A.bar + .15, A.clamp)) * (1 - clampK(t));   // the block closes in as the line runs round it
     if (t >= A.free) { var k = P(t, A.free, A.free + .5); s = mix(.92, 1, out(k)) + .03 * pop(t, A.free + .2, .4); }
     return s; }
   // the zoom inside the menu: content scale z and the top-left of what shows (svg units)
-  function zoomAt(t){ if (t < A.zoom) { var st = Math.max(0, stretch(t)), zr = 1 + 2.8 * st + Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + .5 * strain(t); return { z: zr, x0: 205 * (1 - 1 / zr) + 120 * st, y0: 120 * (1 - 1 / zr) + 40 * st }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
-    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = .7 * io(P(t, A.ul + .3, A.ul + 2.6)) + .3 * P(t, A.ul + 1.6, DUR), z = mix(1, 2.4, kz) - .5 * ko;
-    var x0 = mix(0, 196, kz) + mix(0, 34, kp) - 32 * ko, y0 = mix(0, 50, kz) + mix(0, 4, kp) - 12 * ko;   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
+  function zoomAt(t){ if (t < A.zoom) { var st = Math.max(0, stretch(t)), zr = 1 + 2.8 * st + Math.max(0, fight(t, A.tk1, .1) + fight(t, A.tk2, .12)) + .8 * strain(t) + micro(t); return { z: zr, x0: 205 * (1 - 1 / zr) + 120 * st, y0: 120 * (1 - 1 / zr) + 40 * st }; }   // each refusal: the print follows the fingers in (rubber band), then snaps back
+    var kz = io(P(t, A.zoom, A.zoom + .9)), kp = io(P(t, A.pan, A.pan + .8)), ko = .6 * io(P(t, A.ul + .3, A.ul + 2.4)) + .4 * P(t, A.ul + 1.2, DUR), z = mix(1, 2.4, kz) - .5 * ko + (.12 + .08 * P(t, A.ul, A.ul + 1)) * P(t, A.zoom + .8, A.zoom + 1.3) * (.5 - .5 * Math.cos(2 * Math.PI * (t - A.zoom - .8) / 1.3));   // the fingers rest on it: small slow zoom swells while it reads on
+    var x0 = mix(0, 196, kz) + mix(0, 34, kp) - 32 * ko - 18 * io(P(t, A.ul + 1.0, DUR)), y0 = mix(0, 50, kz) + mix(0, 4, kp) - 22 * ko - 14 * P(t, A.ul + 1.0, DUR);   /* 23 Dec: drifts back up a touch so the underlined 340 row stays whole in the keep frame */   // keep frame: the fingers ease out until the whole 'Butter paneer ... 340' row reads
     return { z: z, x0: x0, y0: y0 }; }
   function local(t, x, y, fs, zm){ return { x: MCX + ((x - zm.x0) * zm.z - MW / 2) * fs, y: MCY + ((y - zm.y0) * zm.z - MH / 2) * fs }; }
   // the fingers: spread d along the pinch axis round the menu centre
@@ -3663,33 +3661,35 @@ if (typeof PL !== 'undefined') PL.install();
 
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.end == null) return;
     var fs = frameScale(t), zm = zoomAt(t);
-    // the camera: still, except ONE push toward the page for the cause (the clamp and the two settings), back out as the menu springs free
-    // the cause gets the room: the page reflows while the viewport tag is read: the header slides up out of view, the menu rides up under the
-    // address bar and the tag card grows into a big source panel; it all settles back as the menu springs free (one page, no cut)
-    var kc = io(P(t, A.code - .1, A.code + .55)) * (1 - io(P(t, A.free + .05, A.free + .5)));
-    A.kc = kc; var MCYk = MCY - 62 * kc, ct = 384 - 76 * kc, lk1 = CY + ct + 36 + 15 + 34 * kc, lk2 = CY + ct + 66 + 15 + 46 * kc; $('ptitle').style.transform = $('pmeta').style.transform = 'translateY(' + (-70 * kc).toFixed(1) + 'px)'; $('ptitle').style.opacity = $('pmeta').style.opacity = (1 - Math.min(1, 2.5 * kc)).toFixed(3);
-    $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .05 * P(t, A.zoom, A.zoom + .8)).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
+    // the question: each word rises 40 px in .26 s with the voice; it leaves (up 80 px, .35 s) and the card rises to full size
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){ var w = V.words[i], s0 = w ? w.s - V.lead : 0, k = out(P(t, s0, s0 + .26));
+      sp.style.opacity = (Math.max(0, Math.min(1, (t - s0) * 9)) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80).toFixed(1) + 'px)'; });
+    $('hook').style.visibility = gone >= 1 ? 'hidden' : 'visible';
+    var hz = $('hook').querySelector('.acc'); if (hz) { var g = Math.max(0, zm.z - 1); hz.style.transform += ' scale(' + (1 + .9 * g).toFixed(4) + ')'; }   // the word itself tries to zoom with each pinch and snaps back
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    $('world').style.transform = 'translateY(' + ((1 - rise) * 340 + drift).toFixed(1) + 'px) scale(' + mix(.62, 1, rise).toFixed(4) + ')';
+    // the live counter, top right: the zoom the pinch gets (red while it is blocked, mint once it works)
+    var zl = t < A.zoom ? Math.max(1, zm.z) : zm.z, fixed = t >= A.free;
+    $('hud').innerHTML = 'PINCH ZOOM<b class="' + (fixed ? 'y' : 'r') + '">' + zl.toFixed(2) + '×</b>';   // a live readout, as the lap timer in Nº 09
+    var kc = 0; A.kc = 0; var MCYk = MCY, lk1 = CY + 342 + 46 + 15, lk2 = CY + 342 + 78 + 15;
     var dx = .7 * Math.sin(t * .7), dy = .7 * Math.sin(t * .9), shake = 3 * Math.sin(t * 60) * pop(t, A.tiny, .3);
-    $('card').style.transform = 'translate(' + (dx + shake).toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';
-    $('sheen').style.backgroundPosition = (100 - 100 * ((t / 2.4) % 1)).toFixed(1) + '% 0';
-    // the menu: the paper scales as one object; the print zooms inside it
-    $('menu').style.transform = 'translateY(' + (-62 * (A.kc || 0)).toFixed(1) + 'px) scale(' + fs.toFixed(4) + ')';
+    $('card').style.transform = 'translate(' + (dx + shake).toFixed(2) + 'px,' + dy.toFixed(2) + 'px)';
+    // the menu: the frame scales as one object; the print zooms inside it
+    $('menu').style.transform = 'scale(' + fs.toFixed(4) + ')';
     $('mz').style.transform = 'translate(' + (-zm.x0 * zm.z).toFixed(2) + 'px,' + (-zm.y0 * zm.z).toFixed(2) + 'px) scale(' + (zm.z / 2.4).toFixed(4) + ')';
-    var cl = clampK(t); $('menu').style.boxShadow = '0 0 0 1px rgba(244,242,238,.10),0 14px 26px rgba(2,2,10,.45)' + (cl > .01 ? ',0 0 0 ' + (2 * cl).toFixed(1) + 'px rgba(' + VERR + ',' + (.55 * cl).toFixed(3) + ')' : '');
-    $('msw').style.backgroundPosition = (100 - 100 * P(t, A.tiny + .9, A.bar)).toFixed(1) + '% 0';
-    // the page's bottom band: "Book a table" until the viewport tag card rises into it
-    var ck = io(P(t, A.code, A.code + .4)); $('foot').style.opacity = (1 - io(P(t, A.code - .4, A.code - .05))).toFixed(3);   // the footer is gone before the code card rises into its place $('foot').style.visibility = ck >= 1 ? 'hidden' : '';
+    var cl0 = clampK(t); $('menu').style.boxShadow = cl0 > .01 ? '0 0 0 ' + (2 * cl0).toFixed(1) + 'px rgba(' + VERR + ',' + (.55 * cl0).toFixed(3) + ')' : 'none';
+    // the deck: the viewport tag rises in under the card as the voice names the page
+    var ck = io(P(t, A.code, A.code + .4));
     $('code').style.visibility = ck > .01 ? 'visible' : 'hidden'; $('code').style.opacity = ck.toFixed(3); $('code').style.transform = 'translateY(' + (24 * (1 - ck)).toFixed(1) + 'px)';
-    var big = A.kc || 0; $('code').style.top = (384 - 76 * big).toFixed(1) + 'px'; $('code').style.height = (100 + 76 * big).toFixed(1) + 'px';
-    ['k1', 'k2', 'k3'].forEach(function(id, i){ $(id).style.transform = 'translateY(' + ((i === 0 ? 34 : i === 1 ? 46 : 40) * big).toFixed(1) + 'px) scale(' + (1 + .25 * big).toFixed(3) + ')'; $(id).style.transformOrigin = '0 50%'; });
     // the two settings: light on their word, struck and flown off on "Delete both"
     [['k1', 's1', 'f1', A.tk1, A.del, 0], ['k2', 's2', 'f2', A.tk2, A.del2, 1]].forEach(function(r){ var lt = pop(t, r[3] - .05, .7), em = $(r[0]).querySelector('em');
       em.style.textShadow = lt > .01 ? '0 0 ' + (12 * lt).toFixed(1) + 'px rgba(' + VERR + ',' + (.85 * lt).toFixed(3) + ')' : '';
       $(r[1]).style.width = (230 * out(P(t, r[4], r[4] + .2))).toFixed(1) + 'px';
-      var lk = P(t, r[4] + .2, r[4] + .3); $(r[0]).style.opacity = (1 - lk).toFixed(3);
-      var fk = P(t, r[4] + .2, r[4] + .6), fe = $(r[2]); if (fk > 0 && fk < 1) { var sx = CX + 40, sy = (r[5] ? lk2 : lk1) - 15, tx = r[5] ? MCX + 200 * .92 - 60 : MX - 10, ty = r[5] ? MCYk + 120 * .92 - 20 : MCYk - 120 * .92 - 18;
+      var lk = P(t, r[4] + .2, r[4] + .28); $(r[0]).style.opacity = (1 - lk).toFixed(3);
+      var fk = P(t, r[4] + .3, r[4] + .7), fe = $(r[2]); if (fk > 0 && fk < 1) { var sx = CX + 40, sy = (r[5] ? lk2 : lk1) - 15, tx = r[5] ? MCX + 200 * .92 - 60 : MX - 10, ty = r[5] ? MCYk + 120 * .92 - 20 : MCYk - 120 * .92 - 18;
         var e = io(fk), x = mix(sx, tx, e) + (r[5] ? 40 : -30) * Math.sin(Math.PI * e), y = mix(sy, ty, e) - 90 * Math.sin(Math.PI * e);
-        fe.style.visibility = 'visible'; fe.style.opacity = (1 - P(t, r[4] + .5, r[4] + .6)).toFixed(3); fe.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 - .4 * e).toFixed(3) + ')'; }
+        fe.style.visibility = 'visible'; fe.style.opacity = (1 - P(t, r[4] + .6, r[4] + .7)).toFixed(3); fe.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 - .4 * e).toFixed(3) + ')'; }
       else fe.style.visibility = 'hidden'; });
     var k3 = P(t, A.free + .7, A.free + 1.05); $('k3').style.visibility = k3 > 0 ? 'visible' : 'hidden'; $('k3').style.clipPath = 'inset(0 ' + (100 - 100 * k3).toFixed(1) + '% 0 0)';
     // the clamp: 4 brackets bite onto the menu's corners on "block zooming", tighten on each setting, spring off when each setting hits them
@@ -3712,28 +3712,25 @@ if (typeof PL !== 'undefined') PL.install();
       var mx = sx + 60, my = (sy + ey) / 2; p.setAttribute('d', 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + (ex + 30).toFixed(1) + ' ' + my.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
       p.style.opacity = (.9 * f).toFixed(3); p.style.strokeDashoffset = (-t * 40).toFixed(1); p.style.clipPath = 'inset(' + (100 - 100 * out(k)).toFixed(1) + '% 0 0 0)'; });
     // the tag pill: out of the address bar, it settles beside the page title and stays until the settings are deleted
-    var hp = $('hp'), hk = P(t, A.pill, A.pill + .5), hg = P(t, A.code - .15, A.code + .3);   // the tag travels down into the page's band and becomes the source card
-    hp.style.left = '300px'; hp.style.top = (CY + 58) + 'px'; hp.style.visibility = hk > 0 && hg < 1 ? 'visible' : 'hidden'; hp.style.opacity = (1 - P(t, A.code + .1, A.code + .3)).toFixed(3);
-    hp.style.transform = 'translate(' + (-200 * io(hg)).toFixed(1) + 'px,' + (250 * io(hg)).toFixed(1) + 'px) scale(' + (1 - .2 * hg).toFixed(3) + ')';
-    hp.style.boxShadow = 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.45 + .4 * pop(t, A.clamp - .1, .5)).toFixed(3) + '),0 10px 22px rgba(2,2,10,.5)';
-    $('bar').style.background = pop(t, A.bar - .1, .5) > .01 ? 'rgb(' + Math.round(mix(32, 58, pop(t, A.bar - .1, .5))) + ',33,47)' : '';
-    // the title says the fix when the menu springs free
-    var hf = io(P(t, A.free, A.free + .45)); $('h2a').style.transform = 'scaleY(' + (1 - Math.min(1, hf * 2)).toFixed(3) + ')'; $('h2a').style.opacity = (1 - Math.min(1, hf * 2)).toFixed(3);
-    var hb = Math.max(0, hf * 2 - 1); $('h2b').style.visibility = hb > .01 ? 'visible' : 'hidden'; $('h2b').style.transform = 'scaleY(' + hb.toFixed(3) + ')'; $('h2b').style.opacity = hb.toFixed(3);
+    var hp = $('hp'), hk = P(t, A.pill, A.pill + .5), hg = P(t, A.code - .15, A.code + .3);   // the tag lands on the card's label row, then drops into the deck
+    hp.style.left = '150px'; hp.style.top = (CY - 48) + 'px'; hp.style.visibility = hk > 0 && hg < 1 ? 'visible' : 'hidden'; hp.style.opacity = (1 - P(t, A.code - .15, A.code + .1)).toFixed(3);
+    hp.style.transform = 'translate(' + (-30 * io(hg)).toFixed(1) + 'px,' + (18 * io(hg)).toFixed(1) + 'px)';   // 23 Dec: dips and fades as the deck rises (a long drop crossed the card label, OVERLAP 8.0 s)
+    hp.style.boxShadow = 'inset 0 0 0 1.5px rgba(' + VERR + ',' + (.45 + .4 * pop(t, A.clamp - .1, .5)).toFixed(3) + ')';
     // the price you came for: a mint underline under "Butter paneer ... 340" once the pan lands
     var u = P(t, A.ul, A.ul + .35), p0 = local(t, 338, 76.5, fs, zm), p1 = local(t, 379, 76.5, fs, zm);
     $('ul').setAttribute('d', 'M' + p0.x.toFixed(1) + ' ' + p0.y.toFixed(1) + ' L' + mix(p0.x, p1.x, out(u)).toFixed(1) + ' ' + p1.y.toFixed(1)); $('ul').style.opacity = u > 0 ? 1 : 0;
-    // keep frame: formula + send pill; teacher marks .35 s apart
-    var fm = out(P(t, A.end - .05, A.end + .3)); $('fml').style.opacity = fm.toFixed(3); $('fml').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('fml').style.visibility = fm > .01 ? 'visible' : 'hidden';
-    var sp = out(P(t, A.send, A.send + .35)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
-    var m1 = P(t, A.m1, A.m1 + .35), m2 = P(t, A.m2, A.m2 + .35), l1 = { x: 268 + dx, y: CY + 86 + dy }, e1 = { x: (p0.x + p1.x) / 2 + dx, y: p0.y - 16 + dy };
+    // keep frame: where it applies, the send line; marks .35 s apart
+    var fm = out(P(t, A.end - .05, A.end + .3)); $('uses').style.opacity = fm.toFixed(3); $('uses').style.transform = 'translateY(' + (8 * (1 - fm)).toFixed(1) + 'px)'; $('uses').style.visibility = fm > .01 ? 'visible' : 'hidden';
+    [].forEach.call($('uses').children, function(e, i){ var k = out(P(t, A.end + .12 * i, A.end + .12 * i + .3)); e.style.opacity = k.toFixed(3); e.style.transform = 'translateY(' + (10 * (1 - k)).toFixed(1) + 'px)'; });
+    var sp = out(P(t, A.send + .4, A.send + .75)); $('send').style.opacity = sp.toFixed(3); $('send').style.transform = 'translateY(' + (8 * (1 - sp)).toFixed(1) + 'px)'; $('send').style.visibility = sp > .01 ? 'visible' : 'hidden';
+    var m1 = P(t, A.m1, A.m1 + .35), m2 = P(t, A.m2, A.m2 + .35), l1 = { x: 36 + dx, y: CY - 30 + dy }, e1 = { x: (p0.x + p1.x) / 2 + dx, y: p0.y - 16 + dy };
     $('ml1').style.left = l1.x + 'px'; $('ml1').style.top = (l1.y - 9) + 'px'; $('ml1').style.opacity = out(P(t, A.m1 + .15, A.m1 + .4)).toFixed(3); $('ml1').style.visibility = m1 > 0 ? 'visible' : 'hidden';
-    $('mk1').setAttribute('d', 'M' + (l1.x + 170) + ' ' + (l1.y + 12) + ' Q ' + (e1.x + 10) + ' ' + (l1.y + 12) + ' ' + e1.x + ' ' + e1.y); $('mk1').style.clipPath = 'inset(0 0 ' + (100 - 100 * out(m1)).toFixed(1) + '% 0)'; $('mk1').style.opacity = m1 > 0 ? .85 : 0;
+    $('mk1').setAttribute('d', 'M' + (l1.x + 252) + ' ' + (l1.y) + ' Q ' + (e1.x - 20) + ' ' + (l1.y) + ' ' + e1.x + ' ' + e1.y); $('mk1').style.clipPath = 'inset(0 0 ' + (100 - 100 * out(m1)).toFixed(1) + '% 0)'; $('mk1').style.opacity = m1 > 0 ? .85 : 0;
     $('mk1d').setAttribute('cx', e1.x); $('mk1d').setAttribute('cy', e1.y); $('mk1d').style.opacity = m1 >= 1 ? 1 : 0;
-    var l2 = { x: 330 + dx, y: CY + 394 + dy }, e2 = { x: CX + 20 + 20 + 268 + dx, y: CY + 384 + 54 + dy };
+    var l2 = { x: 312 + dx, y: CY + 342 + 18 + dy }, e2 = { x: CX + 28 + 266 + dx, y: CY + 342 + 62 + 15 + dy };
     $('ml2').style.left = l2.x + 'px'; $('ml2').style.top = (l2.y - 9) + 'px'; $('ml2').style.opacity = out(P(t, A.m2 + .15, A.m2 + .4)).toFixed(3); $('ml2').style.visibility = m2 > 0 ? 'visible' : 'hidden';
-    $('mk2').setAttribute('d', 'M' + (l2.x + 50) + ' ' + (l2.y + 12) + ' Q ' + (l2.x + 50) + ' ' + e2.y + ' ' + e2.x + ' ' + e2.y); $('mk2').style.clipPath = 'inset(0 ' + (100 - 100 * out(m2)).toFixed(1) + '% 0 0)'; $('mk2').style.opacity = m2 > 0 ? .85 : 0;
-    $('mk2d').setAttribute('cx', e2.x); $('mk2d').setAttribute('cy', e2.y); $('mk2d').style.opacity = m2 >= 1 ? 1 : 0;
+    $('mk2').setAttribute('d', 'M' + (l2.x + 70) + ' ' + (l2.y + 12) + ' Q ' + (l2.x + 70) + ' ' + e2.y + ' ' + (e2.x + 8) + ' ' + e2.y); $('mk2').style.clipPath = 'inset(0 ' + (100 - 100 * out(m2)).toFixed(1) + '% 0 0)'; $('mk2').style.opacity = m2 > 0 ? .85 : 0;
+    $('mk2d').setAttribute('cx', e2.x + 8); $('mk2d').setAttribute('cy', e2.y); $('mk2d').style.opacity = m2 >= 1 ? 1 : 0;
     // the two fingers and their trails
     var f = fingers(t);
     [['dA', 'tr1a', 'tr2a', 1], ['dB', 'tr1b', 'tr2b', -1]].forEach(function(r){ var d = $(r[0]);
