@@ -318,6 +318,15 @@
    "date": "2026-12-23",
    "note": "house look, no board wait (core 9)",
    "house": "tech-graphite-cobalt"
+  },
+  {
+   "scene": "tech-200mp.html",
+   "set": "tech-graphite-cobalt (house-looks.json set, colour study 19 Dec D)",
+   "hero": "#2b55ff",
+   "ground": "#101113",
+   "date": "2026-12-23",
+   "note": "house look, no board wait (core 9)",
+   "house": "tech-graphite-cobalt"
   }
  ],
  "c3": [
