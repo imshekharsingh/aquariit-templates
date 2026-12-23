@@ -13,9 +13,9 @@ export const isLean = (e) => !!(e && e.postOn && e.postOn >= LEAN_FROM);
 
 // Output QA checks that stay blocking (a viewer would call the reel broken or wrong). Everything else is reported only.
 //   FLICKER flicker / pop; LOUD loudness and true peak; SOUND the render used a real mix (not the synthesized fallback);
-//   ENDING the last word is heard and not cut; STRAY words after the script; SYNC the voice names a card that is on screen;
+//   ENDING the last word is heard and not cut; PACE a voice line too fast to follow (coordinator 23 Dec: frames can't show it); STRAY words after the script; SYNC the voice names a card that is on screen;
 //   NUMBERS spoken numbers match the screen; LICENCE real media is licensed and credited; EDGES content cut by the frame edge.
-export const BROKEN_OQA = ['FLICKER', 'LOUD', 'SOUND', 'ENDING', 'STRAY', 'SYNC', 'NUMBERS', 'LICENCE', 'EDGES'];
+export const BROKEN_OQA = ['FLICKER', 'LOUD', 'SOUND', 'ENDING', 'PACE', 'STRAY', 'SYNC', 'NUMBERS', 'LICENCE', 'EDGES'];
 // draft.mjs rows that stay blocking besides the Output QA ones (BED LEVEL is report-only already; N14 = effects drown the voice).
 export const BROKEN_DRAFT = [...BROKEN_OQA, 'N14', 'SCRIPT'];
 // preflight-all.mjs fails that stay blocking: the preview could not be made, the Output QA run crashed, text hidden or too small,
