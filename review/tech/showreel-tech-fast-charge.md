@@ -4,7 +4,7 @@
 IDEA: Tech Nº 1 (series name dropped 23 Dec 11:52 IST, client keeps Tech in 20 Sec; stamps BUY / SKIP / DEPENDS), "Why does the last 20 % take forever?" (rebuilt 23 Dec ~10:40 IST after Prashant found the spec-led charger story boring): the phone races to 80 % then crawls; inside the battery ions fill empty slots fast, then near full the phone slows on purpose so it doesn't wear the battery (Apple: fast to 80 %, then trickle to extend lifespan); a faster charger only speeds up the first part. DEPENDS: pay if you top up in a hurry, skip if you charge overnight.
 CLIENT: 23 Dec 09:05-09:11 IST (Prashant via the coordinator): Tech goes longer so the story has room, starting today; he dislikes power bank content, so the topic switched (coordinator pick); "what's worth it, what's not, who it suits", shown cleanly. 20 Dec posting plan 3: buyer's questions with one verdict.
 STEP: facts (Apple Support 102574, Apple "Why lithium-ion", read 23 Dec); voice sample run 51239511839 (every line heard as written, speed .9); scene built on the house look.
-NEXT: (23 Dec ~14:30 IST, board v3 BUILD, aiming Thu 24 20:00) scene rebuilt to board v3 (glass, clock, keys, two glasses); config merged -> voice-only run -> LOCAL DRAFT -> full-size -> critic + the non-charger question -> BAR -> finish render -> Lab. OLD NEXT: config merged -> voice-only run -> LOCAL DRAFT -> full-size look -> critic (plus the coordinator's question: would someone who doesn't care about chargers keep watching? if no, not tonight) -> BAR -> finish render -> Lab section. Cap $20 incl. ~$10 spent before the rebuild. No filler if it misses tonight.
+NEXT: (23 Dec ~16:00 IST) HELD: draft 8 35/50, non-charger viewer NO; not aimed at Thu 24, coordinator decides the series opener; the 5 must-fixes in DRAFT REVIEW 8 are the next round if it goes on. (Earlier: board v3 BUILD, aiming Thu 24 20:00) scene rebuilt to board v3 (glass, clock, keys, two glasses); config merged -> voice-only run -> LOCAL DRAFT -> full-size -> critic + the non-charger question -> BAR -> finish render -> Lab. OLD NEXT: config merged -> voice-only run -> LOCAL DRAFT -> full-size look -> critic (plus the coordinator's question: would someone who doesn't care about chargers keep watching? if no, not tonight) -> BAR -> finish render -> Lab section. Cap $20 incl. ~$10 spent before the rebuild. No filler if it misses tonight.
 TRIED AND REJECTED: power bank (reviewed cut a33b6d7c kept unposted; client doesn't like the topic); "Is a 100 W charger worth it?" (the charger-myth angle stays for later).; 23 Dec spec-led fast-charging story (20 W vs 40 W, 12 %, leave in 20 min, heat, overnight): Prashant: boring topic framing, local draft d61a0645 never shown.
 
 ## SCOUT
@@ -77,3 +77,14 @@ Must-fixes: (1) chart 22.6-29 s: label 20 W / 40 W line ends, "80 %" on the dash
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 WARN: hits +7.6 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.15 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+## DRAFT REVIEW 7 (critic subagent, 23 Dec 2026, draft 68988e40, new story from board v3)
+GRADE: STORY 8, LOOK 5, MOTION 6, SOUND 6, CLARITY 9 = 34/50. CRITIC: NOT READY. Non-charger viewer keeps watching: yes, only just. BAR: BELOW (picture N, finish N, start N, end N, acts Y). LOCKED 4 of 4.
+
+## DRAFT REVIEW 8 (critic subagent, 23 Dec 2026, draft 441b51f2)
+GRADE: STORY 8, LOOK 6, MOTION 6, SOUND 7, CLARITY 8 = 35/50; PREMIUM 7/6/7; LOCKED: 3 of 4 hold (Nº tag gone under NEXT and touching the send card).
+CRITIC: NOT READY
+Non-charger viewer keeps watching: NO, but only just (the glass holds them to ~17 s; after that it is a 20 W vs 40 W shopping verdict).
+BAR: BELOW vs tech-skydive-mac, ref-49 (reviewer: critic subagent, 2026-12-23): picture Y, hierarchy Y, finish N (tag touches the send card 23.4-25.4 s; "Source: Apple" against the card edge; story card on the caption 4.6-6.4 s), start Y, end N (last 1.8 s three text boxes on near-black, the object gone), acts Y
+Must-fixes: captions from 0.0 s and no still >1 s in the hook; send card 40 px under the tag and tag kept over NEXT (kit); keep the dimmed glasses + stamped charger under NEXT; story card 32 px over the caption; source pill inset 32 px; effects -1.5 dB.
+OUTCOME (coordinator rule 23 Dec 07:43Z: "if the answer is still no, don't go for Thursday"): NOT aimed at Thu 24; coordinator decides which episode opens the series. Stays hidden.
