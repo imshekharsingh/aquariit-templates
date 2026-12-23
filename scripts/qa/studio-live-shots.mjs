@@ -30,6 +30,16 @@ await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g
 try { const sv = await page.evaluate(async () => { const S = window.__studio.S, n = Object.keys(S.reels).find((k) => S.reels[k].video && S.reels[k].cover); if (!n) return 'no reel with video';
   const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin' }); const b = await r.blob(); return r.status + ' ' + b.type + ' ' + Math.round(b.size / 1024) + ' KB'; };
   return n + ' | video ' + await g(S.reels[n].video) + ' | cover ' + await g(S.reels[n].cover); }); console.log('SAVE FILES (what Save video / Save cover fetch):', sv); } catch (e) { console.log('SAVE FILES ERROR', e.message); }
+// the switch (studio.json live: true): / is the new app, also after the service worker takes over and on a reload; a notification link opens the Post sheet
+await page.goto(B + '/'); await page.waitForTimeout(6000);
+const isNew = async () => page.evaluate(() => !!document.querySelector('.tab[data-s=lab]') && !document.getElementById('fb-text'));
+console.log('HOME PAGE is the new app:', await isNew(), '| service worker:', await page.evaluate(async () => { try { const r = await navigator.serviceWorker.getRegistration(); return r ? (r.active ? 'active' : 'installing') + (navigator.serviceWorker.controller ? ', controls the page' : '') : 'none'; } catch (e) { return 'error ' + e.message; } }));
+await page.reload(); await page.waitForTimeout(6000); console.log('HOME PAGE after reload (through the service worker):', await isNew(), '| controlled:', await page.evaluate(() => !!navigator.serviceWorker.controller));
+const want = await page.evaluate(() => { const S = window.__studio; const d = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); try { return (S.dayItems(d) || []).filter((x) => x.st === 'ready').map((x) => x.name); } catch (e) { return []; } });
+console.log('TODAY READY:', want.join(', ') || 'none');
+if (want[0]) { await page.goto(B + '/#reel=' + want[0]); await page.waitForTimeout(7000);
+  console.log('NOTIFICATION LINK /#reel=' + want[0] + ':', (await txt('#sheet.on #sh-head')).join(' | ').slice(0, 200) || 'NO SHEET OPEN');
+  console.log('SHOT reel-link ' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')); }
 const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
 console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
 console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
