@@ -2,7 +2,7 @@
   "name": "showreel-tech-fast-charge",
   "seek": "scripts/explainer/tech-fast-charge.html",
   "style": "Tech Nº 1 (Tech buyer's question, client 23 Dec): Why does the last 20 % take forever? Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (Apple: fast to 80 %, then a trickle that extends battery lifespan); out again, the charger flips 20 W to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp verdict card, end card with the send line and Nº 2. One camera, one hero (the phone); house look tech-graphite-cobalt.",
-  "dur": 34.8,
+  "dur": 35.4,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -11,7 +11,7 @@
   "cover": 0.4,
   "palette": "black",
   "voice": {
-    "text": "Your phone races to eighty percent. But the last twenty takes forever. Here's what's going on inside. Charging pushes lithium ions into rows of empty slots. Empty slots fill fast. But near full, room runs out, and pushing hard would wear the battery. So past that point, charging slows to a trickle, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry. Send this to someone buying one.",
+    "text": "Your phone races to eighty percent. But the last twenty takes forever. Here's what's happening inside. Charging fills tiny empty slots inside the battery. At first, they fill fast. But near full, there's little room left, and rushing would wear the battery out. So your phone slows charging down, on purpose. A faster charger only speeds up the first part. Worth it if you top up in a hurry, not if you charge overnight. Send this to someone buying one.",
     "voice": "af_heart",
     "speed": 0.9,
     "gap": 1.0,
@@ -19,13 +19,13 @@
       0.2,
       3.0,
       5.5,
-      7.7,
-      11.6,
-      13.75,
-      18.6,
-      23.35,
-      27.2,
-      30.2
+      7.5,
+      11.0,
+      13.5,
+      19.0,
+      22.6,
+      26.6,
+      31.0
     ],
     "speeds": [
       null,
@@ -59,11 +59,11 @@
     },
     "mute": {
       "before": {
-        "say": "trickle"
+        "say": "slows"
       },
       "after": [
-        29.7,
-        30.2
+        30.5,
+        31.0
       ],
       "span": 1.5
     },
@@ -96,8 +96,8 @@
     },
     "textclear_ok": [
       [
-        26.7,
-        34.8,
+        26.4,
+        35.4,
         "the DEPENDS stamp (series kit scripts/kit/payorskip.js): its split cobalt / graphite fill runs behind the word by design; the word is white 800 on both halves"
       ]
     ],
@@ -110,21 +110,21 @@
       [
         5.0,
         13.5,
-        "declared: the camera pushes into the phone, the battery cutaway fades in, ions fly into slots fast"
+        "declared: the camera pushes into the phone, the battery cutaway fades in, the slots fill fast"
       ],
       [
         13.0,
-        24.0,
-        "declared: ions jam at the separator and flash on wear, then pass one at a time, the card restyles"
+        23.5,
+        "declared: the last ions crowd the separator and flash on wear, then pass one at a time, the card restyles"
       ],
       [
-        22.5,
+        22.0,
         28.0,
         "declared: the camera pulls out, the screen swaps to the chart, the charger flips 20 W to 40 W"
       ],
       [
         26.5,
-        34.8,
+        35.4,
         "declared: the verdict card lands with the series stamp, row checks pop, source pill, the send card, then the series end card"
       ]
     ]
