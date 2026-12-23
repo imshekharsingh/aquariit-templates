@@ -35,14 +35,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .row{position:absolute;left:20px;width:428px;height:38px;border-radius:10px;background:var(--row)}
 .row .d{position:absolute;left:14px;top:13px;width:12px;height:12px;border-radius:50%}
 .row .n{position:absolute;left:38px;top:9px;font:600 19px/1 var(--u);white-space:nowrap}
+.row{box-sizing:border-box}
+#r0{box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .row .s{position:absolute;top:10px;font:500 18px/1 var(--m);color:var(--dim);white-space:nowrap}
 .row .s svg{width:13px;height:13px;margin-right:5px;vertical-align:-1px}
 .row .p{position:absolute;right:16px;top:9px;font:700 19px/1 var(--u);white-space:nowrap}
 .gh{position:absolute;left:20px;width:428px;height:38px;border-radius:10px;border:2px dashed var(--red);opacity:0}
 #ring{position:absolute;left:14px;width:440px;height:50px;border-radius:14px;border:2.5px solid var(--red);opacity:0}
-#rows,#rows2{position:absolute;left:0;top:0;width:468px;height:286px;transform-origin:20px 167px}
-#rows2{transform-origin:448px 167px;opacity:0}
-.sl{position:absolute;top:58px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);opacity:0}
+#rows,#rows2{position:absolute;left:0;top:0;width:468px;height:286px}
+#rows2{opacity:0}
+#rows2 .row{left:254px;width:194px}
+.sl{position:absolute;top:24px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);opacity:0}
 #mt{position:absolute;left:0;top:0;width:468px;height:286px;overflow:visible}
 #lk{position:absolute;left:0;top:0;width:468px;height:286px;overflow:visible}
 /* the deck: no frames in between → the fix → five rows slide → where it applies */
@@ -69,7 +72,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
  <div id="zm" class="a">
   <div id="hd" class="a"><i></i>OUTDOOR SHOP</div>
   <div id="chip" class="a"><em>Sort</em><span id="chipT">Price</span></div>
-  <div id="rows"></div><div id="rows2"></div><svg id="mt" viewBox="0 0 468 286"></svg><div class="sl" id="slO" style="left:20px">OLD</div><div class="sl" id="slN" style="left:394px">NEW</div>
+  <div id="rows"></div><div id="rows2"></div><svg id="mt" viewBox="0 0 468 286"></svg><div class="sl" id="slO" style="left:20px">OLD</div><div class="sl" id="slN" style="left:254px">NEW</div>
   <svg id="lk" viewBox="0 0 468 286"><rect id="wr" x="10" y="54" width="448" height="224" rx="16" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="0 2000" opacity="0"/><path id="lkp" d="" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7" opacity="0"/></svg>
   <div id="ring"></div>
  </div>
@@ -101,8 +104,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   (function(){ var h = ''; ITEMS.forEach(function(it, i){ h += '<div class="gh" id="g' + i + '"></div>'; });
     ITEMS.forEach(function(it, i){ h += '<div class="row" id="r' + i + '"><i class="d" style="background:' + it[3] + '"></i><span class="n">' + it[0] + '</span><span class="s" style="left:236px">' + STAR + it[1].toFixed(1) + '</span><span class="p">$' + it[2] + '</span></div>'; });
     $('rows').innerHTML = h;
-    var h2 = '', m = ''; ITEMS.forEach(function(it, i){ h2 += '<div class="row" id="n' + i + '"><i class="d" style="background:' + it[3] + '"></i><span class="n">' + it[0] + '</span><span class="p">$' + it[2] + '</span></div>';
-      m += '<path id="m' + i + '" d="" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round" opacity="0"/>'; });
+    var h2 = '', m = ''; ITEMS.forEach(function(it, i){ h2 += '<div class="row" id="n' + i + '"><i class="d" style="background:' + it[3] + '"></i><span class="n">' + it[0] + '</span></div>';
+      m += '<path id="m' + i + '" d="" fill="none" stroke="#ffb547" stroke-width="4" stroke-linecap="round" opacity="0"/>'; });
     $('rows2').innerHTML = h2; $('mt').innerHTML = m; })();
   var A = {}, PH = [], EV = [];
   function anchors(){
@@ -153,7 +156,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var st = evAt(t), e = st.e, fixedNow = e && e.smooth;
@@ -178,29 +181,34 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // "wrap the sort in a view transition": an amber frame draws around the whole list, the list settles a touch inside it, and stays wrapped
     var wk = io(P(t, A.fix + .1, A.wrap + .6)), wo = P(t, A.fix, A.fix + .2) * (1 - P(t, A.now + .4, A.now + .9)), wr = $('wr');
     wr.setAttribute('stroke-dasharray', (wk * 1340).toFixed(1) + ' 2000'); wr.setAttribute('opacity', wo.toFixed(2)); wr.setAttribute('width', (rw + 20).toFixed(1));
-    var sv = io(P(t, A.view - .1, A.view + .5)) * (1 - io(P(t, A.now - .45, A.now))), SC = mix(1, .45, sv);   // a view transition: the browser keeps the OLD list and the NEW one side by side
+    var sv = io(P(t, A.view - .1, A.view + .5)) * (1 - io(P(t, A.now - .45, A.now))), SC = 1;   // a view transition: the browser keeps the OLD list and the NEW one side by side
     wr.setAttribute('opacity', (wo * (1 - P(t, A.view - .1, A.view + .2))).toFixed(2));
-    $('rows').style.transform = 'scale(' + SC.toFixed(3) + ')';
     var newOrd = null; for (var q = 0; q < EV.length; q++) if (EV[q].smooth) { newOrd = EV[q].ord; break; }
-    $('rows2').style.opacity = cl((sv - .75) * 4).toFixed(2); $('rows2').style.transform = 'scale(' + SC.toFixed(3) + ')';
-    $('slO').style.opacity = $('slN').style.opacity = cl((sv - .75) * 4).toFixed(2);
+    $('rows2').style.opacity = cl((sv - .6) * 2.5).toFixed(2);
+    $('slO').style.opacity = $('slN').style.opacity = cl((sv - .6) * 2.5).toFixed(2);
+    $('hd').style.opacity = (Math.min(1 - zk, 1 - cl(sv * 2.5))).toFixed(2); $('chip').style.opacity = (Math.min(1 - zk, 1 - cl(sv * 2.5))).toFixed(2);
     for (var q2 = 0; q2 < ITEMS.length; q2++) { var nr = $('n' + q2), ny = yOf(newOrd ? slotOf(newOrd, q2) : q2); nr.style.top = ny + 'px';
       // "give each row its own name": a line joins each row to itself in the new list, top row first
-      var so2 = slotOf(EV.length ? evAt(Math.min(t, A.now - .5)).e ? evAt(Math.min(t, A.now - .5)).e.ord : BY_PRICE : BY_PRICE, q2), yo = 167 + (yOf(so2) + 19 - 167) * .45, yn = 167 + (ny + 19 - 167) * .45;
+      var so2 = slotOf(EV.length ? evAt(Math.min(t, A.now - .5)).e ? evAt(Math.min(t, A.now - .5)).e.ord : BY_PRICE : BY_PRICE, q2), yo = yOf(so2) + 19, yn = ny + 19;
       var mk = io(P(t, A.give + so2 * .2, A.give + so2 * .2 + .45)) * sv, mp = $('m' + q2);
-      mp.setAttribute('d', 'M214 ' + yo.toFixed(1) + ' C236 ' + yo.toFixed(1) + ' 232 ' + yn.toFixed(1) + ' 254 ' + yn.toFixed(1));
-      mp.setAttribute('stroke-dasharray', (mk * 60).toFixed(1) + ' 200'); mp.setAttribute('opacity', (mk > .01 ? 1 : 0)); }
+      mp.setAttribute('d', 'M222 ' + yo.toFixed(1) + ' C238 ' + yo.toFixed(1) + ' 236 ' + yn.toFixed(1) + ' 250 ' + yn.toFixed(1));
+      mp.setAttribute('stroke-dasharray', (mk * 160).toFixed(1) + ' 400'); mp.setAttribute('opacity', (mk > .01 ? cl((sv - .6) * 2.5) : 0).toFixed(2)); }
     // the rows: one frame from old slot to new while broken; a slide (each row a touch later) once fixed
     for (var id = 0; id < ITEMS.length; id++) {
       var r = $('r' + id), so = slotOf(st.prevOrd, id), sn = e ? slotOf(e.ord, id) : so, y;
       if (!e) y = yOf(so);
       else if (!e.smooth) y = yOf(sn);
       else { var dl = Math.abs(sn - so) * .035, k = io(P(t, e.t + dl, e.t + dl + .55)); y = mix(yOf(so), yOf(sn), k); }
-      r.style.top = y.toFixed(1) + 'px'; r.style.width = rw.toFixed(1) + 'px';
+      var cw = mix(rw, 194, sv), mv = e && e.smooth ? (function(){ var dl = Math.abs(sn - so) * .035, kk = P(t, e.t + dl, e.t + dl + .55); return so !== sn ? Math.sin(kk * Math.PI) : 0; })() : 0;
+      // while rows slide past each other, the row you watch stays on top at full strength and the others dim and step aside, so two names never stack
+      var side = id === 0 ? 0 : (sn > so ? 1 : -1) * 12 * mv;
+      r.style.top = y.toFixed(1) + 'px'; r.style.width = cw.toFixed(1) + 'px'; r.style.zIndex = id === 0 ? 3 : sn < so ? 2 : 1;   // rows heading up pass over rows heading down (opaque rows cover them)
+      r.style.opacity = id === 0 ? 1 : (1 - (sn > so ? .88 : 0) * mv).toFixed(2);   // rows heading down fade almost out while they pass, rows heading up stay readable r.style.transform = 'translateX(' + side.toFixed(1) + 'px)';
+      r.querySelector('.s').style.opacity = r.querySelector('.p').style.opacity = (1 - cl(sv * 2.5)).toFixed(2);
       // each row gets its own name: an amber outline, one row after the other
       var ns = slotOf(e ? e.ord : st.prevOrd, id), nk = win(t, A.give + ns * .2, A.now + .2, .15), np = win(t, A.give + ns * .2, A.give + ns * .2 + .55, .2);
 
-      r.style.boxShadow = nk > 0 ? 'inset 0 0 0 ' + (2 * nk).toFixed(1) + 'px rgba(255,181,71,' + nk.toFixed(2) + ')' : 'none';
+      r.style.boxShadow = nk > 0 ? 'inset 0 0 0 ' + (2 * nk).toFixed(1) + 'px rgba(255,181,71,' + nk.toFixed(2) + ')' : (id === 0 ? '0 6px 14px rgba(0,0,0,.45)' : 'none');
       var nf = win(t, A.give + ns * .2, A.give + ns * .2 + .7, .12); r.style.background = nf > 0 ? 'rgb(' + Math.round(mix(36, 74, nf)) + ',' + Math.round(mix(34, 58, nf)) + ',' + Math.round(mix(42, 34, nf)) + ')' : '';
       r.querySelector('.s').style.left = (236 * rw / 428).toFixed(1) + 'px';
       // ghosts: where each row was a frame ago (red, fading), only while broken and the card is up
@@ -209,7 +217,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     }
     // the link from old slot to new for Trail shoes: red dashed while it jumps, amber and drawn along while it slides
     var lp = $('lkp'), w0o = e ? yOf(slotOf(st.prevOrd, 0)) + 19 : 0, w0n = e ? yOf(slotOf(e.ord, 0)) + 19 : 0;
-    if (e && w0o !== w0n) {
+    if (false) {
       var bend = 14 + Math.abs(w0n - w0o) * .12;
       lp.setAttribute('d', 'M12 ' + w0o.toFixed(1) + ' C' + (12 - bend) + ' ' + w0o.toFixed(1) + ' ' + (12 - bend) + ' ' + w0n.toFixed(1) + ' 12 ' + w0n.toFixed(1));
       if (!e.smooth) { lp.setAttribute('stroke', '#ff5a4a'); lp.setAttribute('stroke-dasharray', '6 7'); lp.setAttribute('opacity', ((1 - P(t, e.t + .1, e.t + .9)) * rise).toFixed(2)); }
@@ -220,7 +228,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var ry, shoes = $('r0'), sy = parseFloat(shoes.style.top);
     if (e && !e.smooth) { var lost = 1 - io(P(t, e.t + .55, e.t + .9)); ry = mix(sy, yOf(slotOf(st.prevOrd, 0)), lost); rg.style.borderColor = lost > .05 ? 'var(--red)' : 'var(--paper)'; rg.style.borderStyle = lost > .05 ? 'dashed' : 'solid'; }
     else { ry = sy; rg.style.borderColor = t > A.now - .1 ? 'var(--acc)' : 'var(--paper)'; rg.style.borderStyle = 'solid'; }
-    rg.style.top = (ry - 6).toFixed(1) + 'px'; rg.style.width = (rw + 12).toFixed(1) + 'px'; rg.style.opacity = cl(rOn).toFixed(2);
+    rg.style.top = (ry - 6).toFixed(1) + 'px'; rg.style.width = (mix(rw, 194, sv) + 12).toFixed(1) + 'px'; rg.style.opacity = cl(rOn).toFixed(2);
     // ---- the deck: no frames between → the fix → five rows slide → uses ----
     var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
@@ -235,8 +243,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     bwd.textContent = kept ? 'EACH ONE\nSLIDES THERE' : 'FROM OLD SLOT\nTO NEW SLOT';
     $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
     $('cd').innerHTML = typed(CODE, 9 + Math.floor((CODE_TXT.length - 9) * P(t, A.fix + .15, A.codeEnd)));
-    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
-    [A.tables - .1, A.leaderboards, A.todo].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    $('uses').style.opacity = P(t, A.works - .3, A.works - .15);
+    [Math.min(A.tables - .1, A.works - .2), A.leaderboards, A.todo].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
     dl2.textContent = t < A.fix - .12 ? 'NO FRAMES BETWEEN OLD AND NEW' : t < A.now - .15 ? 'WRAP THE SORT, NAME EACH ROW' : t < A.works - .08 ? 'EACH ROW SLIDES TO ITS PLACE' : t < A.todo + .6 ? 'ANYTHING YOU SORT' : 'SEND TO WHOEVER BUILT YOUR SHOP';
     dl2.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.todo + .6 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
