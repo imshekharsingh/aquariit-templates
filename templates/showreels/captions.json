@@ -306,6 +306,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-15-transform.jpg"
   }
  },
  "showreel-16-balance": {
@@ -337,6 +340,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-16-balance.jpg"
   }
  },
  "showreel-17-smooth": {
@@ -399,6 +405,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-18-overscroll.jpg"
   }
  },
  "showreel-19-numbers": {
@@ -430,6 +439,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-19-numbers.jpg"
   }
  },
  "showreel-fc01-lookup-column": {
@@ -666,6 +678,9 @@
    "firstSecondTension": null,
    "payoff": "tip",
    "source": "config"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-23-sideways.jpg"
   }
  },
  "showreel-24-sticky": {
@@ -1746,6 +1761,9 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "mp4"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-36-tabs.jpg"
   }
  },
  "showreel-tech-anc-budget": {
