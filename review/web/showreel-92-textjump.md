@@ -7,11 +7,17 @@ IDEA: same topic as 89-readjump (a late banner above an article shoves the line 
 CLIENT'S WORDS: 23 Dec 08:57 IST "our animation hasn't changed much compared to these 3, and the color grading has gotten poor ... going back to the
   similar design approach, fonts, and a strategy"; 09:00 IST "rework today's trial reel and regular reel to go back to same pattern ... from today".
 - New scene: scripts/explainer/92-textjump.html (from scripts/explainer/numbers.html, the 31 Oct winner's own source).
+TRIED AND REJECTED: "The fix:" opener (SCRIPT CLEAR LABEL) -> "Here's the fix:"; banner second line peeking while the box grows (bar round 1) -> hidden until it fits.
+NEXT: posted-check ~20:30 IST Wed 23 (scripts/posted-check.sh), then 24/72 h reach + skip vs 83/85/87/89.
 STEP: build, local draft, bar review, cloud draft, finish render, unhide. FALLBACK: 89-readjump (rendered, hidden) if this is not through by 18:30 IST.
 
 SCRIPT: TIMED 23 Dec 52 words, 20.46 s, 2.54 w/s (voice pack 32a3e852b947, af_heart .86, gap .55; spoken 0.06-20.51 s, last word 1.9 s+ before the end)
 
-CURRENT DRAFT: #1 run 51249178270 DRAFT: PASS 26598f42 (finish draft next: Showreel finish=yes)
+CURRENT DRAFT: #1 run 51249178270 DRAFT: PASS 26598f42; finish render run 51250090231 PASS, unhidden for Wed 23 20:00 IST
+
+## LOCKED
+- the topic and facts of 89-readjump (MDN min-height)
+- the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red on the fault only
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (no draft yet)
@@ -45,7 +51,7 @@ HERO ACTS: PASS (showreel-92-textjump; 2026-12-23T04:32Z)
 10. Facts: PASS: MDN min-height (mdn/content, read 22 Dec 2026)
 11. Post data: PASS: captions.json showreel-92-textjump, channel web, postOn 2026-12-23 20:00, hidden true until the finish render; trial
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: finish render run 51250090231 (finish=yes, parts=3, 23 Dec), Output QA PASS (issue #4501; WARN only: SPREAD + DEMO waived, FOCUS, MUTE, FLICKER), -14.0 LUFS, -2.6 dBTP; R2 v/showreel-92-textjump.mp4 (33 MB), v/ver/showreel-92-textjump-v1.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0; cuts 0; one screen and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the mark reads on and banners rotate through the keep frame
 16. Continuity: PASS: AUTO FLOW: continuity 36% (calm web line); one screen from 0 to the end
