@@ -18,11 +18,11 @@
   "kit": "scripts/kit/look.js",
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
- "dur": 20.9,
- "max_len": 24,
+ "dur": 24.2,
+ "max_len": 25,
  "topic": "grease fire",
  "voice": {
-  "text": "Your pan of oil catches fire, so you grab some water. Never put water on a grease fire. Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. Instead, slide a lid over the pan, and turn off the heat. Send this to whoever's cooking Christmas dinner.",
+  "text": "Your pan of oil catches fire, so you grab some water. Never put water on a grease fire. Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. Don't carry it to the sink: leave the pan where it is. Instead, slide a lid on, and turn off the heat. Send this to whoever's cooking Christmas dinner.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
@@ -31,7 +31,8 @@
    4.25,
    7.15,
    13.2,
-   17.15
+   17.5,
+   21.15
   ]
  },
  "qa": {
@@ -92,7 +93,7 @@
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 20.9,
+    "to": 24.2,
     "sides": [
      "left",
      "right",
@@ -109,7 +110,7 @@
    630
   ]
  },
- "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. Don't move the pan.\n\nSource: US Fire Administration, cooking safety flyer. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
+ "caption": "Pan of oil on fire? Never throw water on it. 🔥 Water sinks under hot oil, flashes into steam and throws the burning oil up.\n\nWhat to do instead: slide the pan's lid (or a baking sheet) over the pan, turn the burner off, and leave the lid on until the pan has cooled. And don't carry the pan to the sink: fire services say leave it where it is.\n\nSources: US Fire Administration cooking safety flyer; London Fire Brigade, pan fires. The kitchen is a drawn example.\n\nSend this to whoever's cooking Christmas dinner. Do you know where your pan lids are right now? One word: yes or no 👇",
  "keywords": [
   "grease fire",
   "never put water on a grease fire",
@@ -137,6 +138,10 @@
   {
    "url": "https://extension.illinois.edu/food-safety/kitchen-fires",
    "note": "University of Illinois Extension, kitchen fires: do not pour water on a grease fire; water turns into superheated steam almost instantly next to hot oil (read 23 Dec 2026). Water sinks under oil because it is denser (about 1.0 vs 0.92 g/ml)."
+  },
+  {
+   "url": "https://www.london-fire.gov.uk/safety/the-home/cooking/pan-fires/",
+   "note": "London Fire Brigade, cooking/pan fires: 'Don't tackle the fire yourself and don't try to move the pan.' 'Never throw water over a fire as it could create a fireball.' 'Turn off the heat ... but only if it's safe to do so.' (read 23 Dec 2026)"
   }
  ]
 }
