@@ -4761,3 +4761,9 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - design/house-looks.json: web-nov-classic (trial_only, not default). design/trial-plan.json: ladder exp 9 (Nov package); exp 6 rewind moved later.
 - Data: same look reached 140 to ~100k in Oct-Nov, so the topic drove the hits; the look test mostly tests the opening (skip 41-48 % on 81-83 vs 58-69 % on 84-87).
 - Lesson: palette-match.py fails our own winners (two hot colours average to a third hue): it cannot judge a red-fault + accent look.
+
+## 2026-12-23 ~10:30 IST: Tech Fri 25 single-product reel showreel-tech-airpods-pro3 (thread "Tech · Mon 28 single product reel", moved to Fri 25)
+- Client 23 Dec: new Tech format, one named product with its features as one storyline (worth it / not / what fits better), longer. Studio pick: AirPods Pro 3 (old Pro 2 bud beside the new one answers every feature).
+- Board v1 20/30 -> v2 23/30 BUILD (review/tech/showreel-tech-airpods-pro3.storyboard.md). Scene scripts/explainer/tech-airpods-pro3.html (power-bank kit head, new body), config, captions (hidden, postOn 2026-12-25 20:00), colour-ledger line.
+- scripts/preflight-all.mjs: LENGTH cap 40 s for Tech reels (client 23 Dec: longer Tech storylines; Nov Tech breakouts 30-43 s); web/Turns Out stay at 25.
+- Next: voice-only run + draft-local, critic, BAR, Thu 24 midday numbers, finish render.
