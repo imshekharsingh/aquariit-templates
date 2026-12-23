@@ -27,8 +27,8 @@
    22.05,
    24.25,
    27.3,
-   29.65,
-   32.4
+   29.95,
+   32.75
   ],
   "speeds": [
    null,
@@ -40,10 +40,10 @@
    null,
    null,
    null,
-   0.8,
+   0.85,
    null,
    null,
-   0.8
+   0.85
   ]
  },
  "qa": {
@@ -117,7 +117,23 @@
     "the SKIP stamp's word sits on its own graphite fill by design (series stamp, scripts/kit/payorskip.js)"
    ]
   ],
-  "flicker_ok": []
+  "flicker_ok": [
+   [
+    6.4,
+    9.6,
+    "the 15 shots deal in one per shutter tick on purpose"
+   ],
+   [
+    21.9,
+    22.5,
+    "the stack fans out on 'many'"
+   ],
+   [
+    30.0,
+    30.7,
+    "the SKIP stamp lands"
+   ]
+  ]
  },
  "sources": [
   {
