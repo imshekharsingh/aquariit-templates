@@ -3,7 +3,7 @@
 // web / trials in auto mode before it signs in anywhere. Run: node scripts/qa/auto-post-test.mjs
 import { spawnSync } from 'node:child_process';
 import { reviewPass, armedProblems, entryProblems } from '../auto-post-gate.mjs';
-const { autoPostPlan, AUTO_NEVER } = await import('../../src/worker.js');
+const { autoPostPlan, AUTO_NEVER, ytChannelOk } = await import('../../src/worker.js');
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
 // ---------- part 1: review gate ----------
@@ -58,6 +58,12 @@ r = run({ AUTO: '1', DRY: '1', REEL: 'showreel-91-btnwiggle', CHANNEL: 'web' });
 ok('ig-publish dry run on web: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL' });
 ok('ig-publish AUTO=1 trial: refused', r.status === 1 && /no|never/i.test(r.stderr));
+
+// ---------- part 4: YouTube is Turns Out only ----------
+ok('YouTube: the Turns Out channel is accepted', ytChannelOk({ title: 'Turns Out', customUrl: '@itturns.out' }) && ytChannelOk({ title: 'It Turns Out', customUrl: '' }));
+ok('YouTube: any other channel is refused', !ytChannelOk({ title: 'webin20sec', customUrl: '@webin20sec' }) && !ytChannelOk(null));
+r = spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, MODE: 'test', REEL: 'showreel-91-btnwiggle', SITE_BASE: 'http://127.0.0.1:9' }, encoding: 'utf8' });
+ok('yt-publish refuses a web reel before any network', r.status === 1 && /Turns Out reels only/.test(r.stderr));
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');
 process.exit(bad ? 1 : 0);
