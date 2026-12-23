@@ -1,54 +1,54 @@
 {
- "name": "showreel-c3-why-stop-sign",
- "seek": "scripts/channel3/why-stop-sign.html",
- "dur": 30.4,
- "fps": 30,
- "width": 1080,
- "height": 1920,
- "voice": {
-  "text": "Why does every stop sign have exactly eight sides? From across the junction, all you see is its plain grey back. No word, no red, so how would you know what it says? Lots of other signs are circles, triangles, diamonds or squares. Turns out, only a stop sign is allowed to have eight sides. So even from behind, its outline tells you those drivers have to stop. Send this to someone who's learning to drive.",
-  "at": [
-   0.25,
-   3.4,
-   7.3,
-   11.7,
-   16.1,
-   20.5,
-   25.3
-  ],
-  "voice": "af_heart",
-  "speed": 0.85
- },
- "sources": [
-  {
-   "title": "US Federal Highway Administration, Manual on Uniform Traffic Control Devices (2009), Section 2A.09 and Table 2A-4: the octagon is used exclusively for STOP",
-   "url": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm"
+  "name": "showreel-c3-why-stop-sign",
+  "seek": "scripts/channel3/why-stop-sign.html",
+  "dur": 29.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "text": "Why are stop signs eight-sided? You knew what it was before the snow came off. And from the other road, you only ever see its back. No red, no word, just the shape. Turns out, US rules don't let any other road sign have eight sides. So even from behind, you know the other driver has to stop. Send this to someone who's learning to drive.",
+    "at": [
+      2.75,
+      4.95,
+      7.95,
+      11.55,
+      14.65,
+      19.4,
+      23.95
+    ],
+    "voice": "af_heart",
+    "speed": 0.85
   },
-  {
-   "title": "Seventeenth and Eighteenth Reports of the State Highway Commission to the Governor of Virginia (1925), p. 37, via Wikipedia: Stop sign",
-   "url": "https://en.wikipedia.org/wiki/Stop_sign"
+  "sources": [
+    {
+      "title": "US Federal Highway Administration, Manual on Uniform Traffic Control Devices (2009), Section 2A.09 and Table 2A-4: the octagon is used exclusively for STOP",
+      "url": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm"
+    },
+    {
+      "title": "Seventeenth and Eighteenth Reports of the State Highway Commission to the Governor of Virginia (1925), p. 37, via Wikipedia: Stop sign",
+      "url": "https://en.wikipedia.org/wiki/Stop_sign"
+    }
+  ],
+  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back.",
+  "keywords": [
+    "why are stop signs octagons",
+    "stop sign shape",
+    "why stop signs have eight sides",
+    "octagon stop sign",
+    "back of a stop sign",
+    "why is it like that",
+    "road signs"
+  ],
+  "hashtags": [
+    "#turnsout",
+    "#whyisitlikethat",
+    "#roadsigns",
+    "#didyouknow",
+    "#learningtodrive"
+  ],
+  "qa": {
+    "palette": {
+      "look": "c3-mist-vermilion"
+    }
   }
- ],
- "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back.",
- "keywords": [
-  "why are stop signs octagons",
-  "stop sign shape",
-  "why stop signs have eight sides",
-  "octagon stop sign",
-  "back of a stop sign",
-  "why is it like that",
-  "road signs"
- ],
- "hashtags": [
-  "#turnsout",
-  "#whyisitlikethat",
-  "#roadsigns",
-  "#didyouknow",
-  "#learningtodrive"
- ],
- "qa": {
-  "palette": {
-   "look": "c3-mist-vermilion"
-  }
- }
 }

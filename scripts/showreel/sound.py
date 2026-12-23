@@ -439,6 +439,11 @@ def main(cues_path, out_path, narration=None):
     if narration:   # the whole-reel voice from voice.py, from frame 0; the bed ducks under it
         with wave.open(narration) as w: v = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()).T / 32767
         put(vox, v[:2] if v.shape[0] > 1 else np.vstack([v, v]), 0)
+    if C.get('fx3d'):   # Turns Out 3D episodes: their own physical effects and mix (scripts/showreel/sound3d.py), VOICE CLEAR checked
+        import sound3d
+        mix = sound3d.mix(C['fx3d'], vox[:, :n], dur); fade = int(.004 * SR); mix[:, :fade] *= np.linspace(0, 1, fade); mix[:, -fade:] *= np.linspace(1, 0, fade)
+        with wave.open(out_path, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').T.copy().tobytes())
+        print(f"wrote {out_path}: {dur:.2f} s, {len(C['fx3d']['cues'])} 3D-lane effects, bed"); return
     cues = C['cues'] if LEGACY else detail.merge(C['cues'])
     raw = sum(1 for c in C['cues'] if c.get('k') in detail.KINDS)
     stems = []   # every effect cue as its own stem, so the ceiling can set one hit's level without touching the others
