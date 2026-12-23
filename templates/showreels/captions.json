@@ -8580,12 +8580,8 @@
    "hookType": "question",
    "firstSecondTension": "yes",
    "payoff": "fact"
-<<<<<<< HEAD
-  }
-=======
   },
   "status": "finishing"
->>>>>>> origin/main
  },
  "showreel-story-1-dad-texts": {
   "channel": "story",
