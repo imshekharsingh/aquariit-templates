@@ -12,7 +12,7 @@
   "speed": 0.86,
   "gap": 0.55
  },
- "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so the photo fades in with no flash and no jump.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+ "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
  "keywords": [
   "images flash white loading",
   "aspect-ratio css",
