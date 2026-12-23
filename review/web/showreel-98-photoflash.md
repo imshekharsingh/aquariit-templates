@@ -55,22 +55,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-23 s opened at 540x9
 PREMIUM: animation 8/10 (staggered flashes, colour-first boxes, the swap and the prices), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour; duotone drawn photos)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS ce4a2c3e voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T09:38Z, 279 s)
-UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
-SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
-HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
-HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T09:37Z)
-
-## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB all: not measured (lab failed: TypeError: unsupported format string passed to NoneType.__format__)
-- LAB keyword jump: not measured (lab failed)
-- LAB still gap: not measured (lab failed)
-- LAB ticks: not measured (lab failed)
-- LAB sound timing: not measured (lab failed)
-- LAB hits over bed: not measured (lab failed)
-- LAB effects against voice: not measured (lab failed)
-- LAB bed under voice: not measured (lab failed)
-- LAB ground hue: not measured (lab failed)
+LOCAL DRAFT: PASS b9ca0e73 voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T10:04Z, 164 s)
+UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
+SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
+HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
+HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T10:02Z)
 
 ## CRITIC + BAR, local draft ce4a2c3e (independent critic, 23 Dec 2026)
 How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack 248ebb9ac04d; DUR 24.298 s) at 0, 0.5, 1.5, 3, 3.6, 4.5, 6, 7.2, 8, 9.6, 10,
@@ -114,3 +103,18 @@ Also: guard ref-lab.py line 721 (bed_db None) so the LAB measures no-bed reels -
 BAR: BELOW vs web-82-signpad + ref-49 (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish N, start Y, end Y, acts N; sheet review/web/showreel-98-photoflash.bar.jpg; weaker: finish (21.43 s tiles pile up through the centre; 17.0 s "}" cut), acts (still share 0.22, the card idle 13.9-16.2 and 19.55-20.5 s)
 CRITIC: NOT READY (independent critic, 2026-12-23, November look local draft ce4a2c3e: motion floor missed 0.22 still share; swap pile-up 21.43 s; fixes 1-5)
 HAND-OFF (critic, 23 Dec): NOT READY at 35/50; 5 fixes (1-3 Motion designer, 4 Scriptwriter/Art director, 5 Sound designer) + 1 minor; lab crash on no-bed reels for the Gatekeeper; bar sheet 0.5 / 16 / 24 s; LOCKED: 2 of 2 hold.
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 158 px at 1080 wide, 2.2x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.13
+- LAB ticks: 0.29 high-band ticks a second against 2.52 picture actions a second; 70 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +11 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -15.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.5 dB, mostly the voice)
+- LAB effects against voice: -14.4 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: not measured (no music bed found or no voice found)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 9 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 70 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+BUILDER (23 Dec, after critic round 1): fixes 1-6 in. 1 extra broken reloads at 2.45 s and on "every", fixed reloads on "fix", "give", "ratio", "background", a calm reload every 1.1 s from "now" to the end: LAB still share 0.13 (was 0.22 unmeasured-by-crash). 2 the "galleries" re-order is a one-slot clockwise turn and each card lifts to half size mid-move, so no card crosses another (frames 21.35/21.43/21.52/21.6 checked). 3 the code fades out by A.on-0.5, before the deck shrinks. 4 code reads `/* --tint: set per photo */ ... background: var(--tint);`. 5 one tick per code line; every cue 30 ms earlier (LAB +16 ms). 6 the mountain is a snow-capped peak, the skyline has lit windows. Kit: scripts/qa/ref-lab.py no longer crashes on a reel with no music bed ("no music bed"). LOCAL DRAFT: PASS b9ca0e73.

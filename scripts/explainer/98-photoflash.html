@@ -35,8 +35,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 /* four duotone photos, drawn: a sun over hills, a mug, a mountain, a skyline */
 #p0{background:radial-gradient(circle at 68% 38%,#ffd08a 0 14px,rgba(255,208,138,0) 15px),radial-gradient(ellipse 140px 60px at 30% 112%,#3a2a19 0 99%,transparent 100%),radial-gradient(ellipse 160px 70px at 85% 118%,#4d3720 0 99%,transparent 100%),linear-gradient(#8a5a2b,#c98a45 70%,#e0a25a)}
 #p1{background:radial-gradient(ellipse 34px 10px at 50% 30%,#2a1f14 0 99%,transparent 100%),linear-gradient(90deg,transparent 0 76px,#e6b77a 76px 124px,transparent 124px),radial-gradient(ellipse 16px 18px at 66% 60%,transparent 0 9px,#e6b77a 10px 15px,transparent 16px),linear-gradient(#5b3f22 0 74%,#3d2a17 74%)}
-#p2{background:linear-gradient(150deg,transparent 0 45%,#f0d2a2 45% 49%,transparent 49%),linear-gradient(32deg,#2c2016 0 40%,#6b4a28 40% 41%,transparent 41%),linear-gradient(150deg,#2c2016 0 52%,transparent 52%),linear-gradient(#a8743c,#d9a264)}
-#p3{background:radial-gradient(circle at 80% 24%,#ffd08a 0 6px,transparent 7px),linear-gradient(90deg,#1e1712 0 18%,transparent 18% 24%,#241b13 24% 40%,transparent 40% 46%,#1a140f 46% 66%,transparent 66% 72%,#221a12 72% 100%) bottom/100% 60% no-repeat,linear-gradient(#4a3520,#7a5530)}
+#p2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a8743c'/%3E%3Cstop offset='1' stop-color='%23d9a264'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='100' fill='url(%23a)'/%3E%3Cpath d='M0 100 L52 48 L78 70 L118 22 L170 76 L200 58 L200 100Z' fill='%234a331d'/%3E%3Cpath d='M118 22 L104 39 L112 36 L119 42 L126 35 L132 38Z' fill='%23f2e2c4'/%3E%3Cpath d='M0 100 L40 78 L90 92 L140 80 L200 96 L200 100Z' fill='%232c2016'/%3E%3C/svg%3E") center/cover}
+#p3{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a3520'/%3E%3Cstop offset='1' stop-color='%23926436'/%3E%3C/linearGradient%3E%3Cpattern id='w' width='9' height='11' patternUnits='userSpaceOnUse'%3E%3Crect x='2' y='3' width='4' height='5' fill='%23ffc874'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='100' fill='url(%23a)'/%3E%3Ccircle cx='166' cy='22' r='7' fill='%23ffd08a'/%3E%3Cg fill='%231e1712'%3E%3Crect x='6' y='44' width='34' height='56'/%3E%3Crect x='48' y='26' width='30' height='74'/%3E%3Crect x='86' y='52' width='40' height='48'/%3E%3Crect x='134' y='36' width='28' height='64'/%3E%3Crect x='168' y='58' width='30' height='42'/%3E%3C/g%3E%3Cg fill='url(%23w)' opacity='.85'%3E%3Crect x='10' y='50' width='26' height='46'/%3E%3Crect x='52' y='32' width='22' height='64'/%3E%3Crect x='90' y='58' width='32' height='38'/%3E%3Crect x='138' y='42' width='20' height='54'/%3E%3C/g%3E%3C/svg%3E") center/cover}
 /* the deck: copies → the rule → copies → where it applies */
 #deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden}
 #deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
@@ -95,7 +95,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var A = {}, PH = [], CY = [], FX = [];
   function anchors(){
     align();
-    A = { load: at('load'), blank: at('blank'), flashes: at('flashes'), pops: at('pops'), dark: at('dark'), hurts: at('hurts'), fix: at('fix'), give: at('give'),
+    A = { every: at('every'), load: at('load'), blank: at('blank'), flashes: at('flashes'), pops: at('pops'), dark: at('dark'), hurts: at('hurts'), fix: at('fix'), give: at('give'),
       shape: at('shape'), aspect: at('aspect'), ratio: at('ratio'), background: at('background'), colour: at('colour'), now: at('now'), fade: at('fades'),
       calmly: at('calm'), works: at('works'), feeds: at('feeds'), galleries: at('galleries'), shops: at('shops') };
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.blank - .5, A.hookIn + .05);
@@ -103,10 +103,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(23.5, lastW.e + 1.5); window.DURATION = DUR;
     window.COVER = +(A.hookIn + .1).toFixed(2);
     // the broken loads: the feed reloads and every photo flashes in turn; one reload on "blank", one on "dark"
-    CY = [-.45, 1.25, A.blank - .25, A.pops + .45, A.dark - .2, A.hurts + .5].filter(function(c, i, a){ return c < A.fix - .6 && (i === 0 || c - a[i - 1] > 1.05); });
+    CY = [-.45, 1.25, 2.45, A.blank - .25, A.pops + .45, A.dark - .2, A.every + .05, A.hurts + .5].filter(function(c, i, a){ return c < A.fix - .6 && (i === 0 || c - a[i - 1] > 1.05); });
     // the fixed loads: one while the rule is typed (on "colour"), then a calm reload every 1.6 s
-    FX = [A.shape + .05, A.colour + .05];   // on "shape": the box is there, no flash; on "colour": the box wears the photo's colour
-    FX.push(A.on, A.fade + .1, A.feeds - .05); for (var e = A.shops + .9; e < DUR - 1.2; e += 1.2) FX.push(e);
+    FX = [A.fix + .3, A.give - .15, A.shape + .05, A.ratio - .05, A.background - .1, A.colour + .05];   // fixed loads while the rule is said: no flash; from "colour" each box wears its photo's colour
+    for (var e = A.on; e < DUR - 1.2; e += 1.1) FX.push(e);   // then a calm reload every 1.1 s to the end
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
       if (cur.length > 7) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
@@ -130,7 +130,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     return { ph: out(P(u, .05, .5)), fl: 0, ring: u >= 0 ? .7 * Math.sin(Math.PI * P(u, .05, .75)) : 0, tint: 1, fixed: 1, u: u };   // a soft amber ring as each photo lands
   }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
-  var CODE = '<span class="dim">/* shape and colour first */</span>\n<span class="dim">img {</span>\n  <b>aspect-ratio: 2 / 1;</b>\n  <b>background: #8e6232;</b>\n<span class="dim">}</span>';
+  var CODE = '<span class="dim">/* --tint: set per photo */</span>\n<span class="dim">img {</span>\n  <b>aspect-ratio: 2 / 1;</b>\n  <b>background: var(--tint);</b>\n<span class="dim">}</span>';
   var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
   function typed(src, n){ var o = '', k = 0, open = [];
     for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
@@ -154,8 +154,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       el.querySelector('.ph').style.opacity = s.ph.toFixed(3); el.querySelector('.fl').style.opacity = s.fl; el.querySelector('.ring').style.opacity = s.ring.toFixed(3); el.querySelector('.ring').style.boxShadow = 'inset 0 0 0 3px ' + (s.fixed ? 'var(--acc)' : 'var(--red)');
       fl = Math.max(fl, s.fl);
       // the uses, acted on the same card: on "galleries" the pictures swap places (a new order), on "shops" each wears a price
-      var gk = io(P(t, A.galleries - .1, A.galleries + .45)), home = [[0, 0], [212, 0], [0, 112], [212, 112]], to = home[[3, 2, 1, 0][i]];
-      el.style.transform = 'translate(' + ((to[0] - home[i][0]) * gk).toFixed(1) + 'px,' + ((to[1] - home[i][1]) * gk).toFixed(1) + 'px)';
+      var gk = io(P(t, A.galleries - .1, A.galleries + .45)), home = [[0, 0], [212, 0], [0, 112], [212, 112]], to = home[[1, 3, 0, 2][i]];
+      el.style.transform = 'translate(' + ((to[0] - home[i][0]) * gk).toFixed(1) + 'px,' + ((to[1] - home[i][1]) * gk).toFixed(1) + 'px) scale(' + (1 - .5 * Math.sin(Math.PI * gk)).toFixed(3) + ')';   // each card lifts small as it moves, so none crosses another
       var pk = out(P(t, A.shops - .05 + i * .12, A.shops + .3 + i * .12)); el.querySelector('.pr').style.opacity = pk.toFixed(3); el.querySelector('.pr').style.transform = 'translateY(' + ((1 - pk) * 10).toFixed(1) + 'px)'; });
     $('hd').textContent = t >= A.shops - .1 ? 'SHOP · 4 ITEMS' : t >= A.galleries - .1 ? 'GALLERY · 4 PHOTOS' : 'TRIPS · 4 PHOTOS';
     CY.forEach(function(c){ for (var i = 0; i < 4; i++) if (t >= c + i * ST && c + i * ST > 0) nFl++; });
@@ -171,9 +171,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     brk.style.width = bwid + 'px'; brk.style.borderColor = two ? 'var(--acc)' : 'var(--red)'; brk.style.opacity = bk;
     bw.style.left = (28 + bwid + 22) + 'px'; bw.style.color = two ? 'var(--acc)' : 'var(--red)'; bw.style.opacity = bk;
     bw.textContent = two ? 'NO BLANK,\nNO FLASH' : t < A.dark - .05 ? 'EVERY\nLOAD' : 'ON A DARK\nPAGE';
-    $('cd').style.opacity = win(t, A.fix, A.on - .15, .12);
+    $('cd').style.opacity = win(t, A.fix, A.on - .5, .12);
     $('cd').innerHTML = typed(CODE, Math.floor(CODE_TXT.length * P(t, A.fix + .2, A.codeEnd)));
-    var hl = $('cdh'), hk = out(P(t, A.colour - .1, A.colour + .3)) * (1 - P(t, A.on - .4, A.on - .15)); hl.style.opacity = hk.toFixed(3); hl.style.width = (hk * 250).toFixed(1) + 'px';
+    var hl = $('cdh'), hk = out(P(t, A.colour - .1, A.colour + .3)) * (1 - P(t, A.on - .62, A.on - .5)); hl.style.opacity = hk.toFixed(3); hl.style.width = (hk * 250).toFixed(1) + 'px';
     var uA = P(t, A.feeds - .22, A.feeds - .1); $('uses').style.opacity = uA;
     [A.feeds - .1, A.galleries, A.shops].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
@@ -210,9 +210,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     CY.forEach(function(c){ for (var i = 0; i < 4; i++) { var x = c + i * ST; if (x > .05) Q.push({ t: x, k: 'tap', g: .34, p: 6 + i }); } });
     FX.forEach(function(c){ for (var i = 0; i < 4; i++) Q.push({ t: c + i * ST + .1, k: 'tap', g: .2, p: -2 + i }); });
     Q.push({ t: A.leave, k: 'tick', g: .25, p: 2 }, { t: A.fix - .2, k: 'tick', g: .3, p: 0 });
-    for (var c = 0, t0 = A.fix + .2, t1 = A.codeEnd; t0 + c * .1 < t1; c++) Q.push({ t: t0 + c * .1, k: 'tick', g: .1, p: (c * 5) % 7 });
+    var nl = [0]; for (var c = 0; c < CODE_TXT.length; c++) if (CODE_TXT[c] === '\n') nl.push(c + 1);
+    nl.forEach(function(k, c){ Q.push({ t: A.fix + .2 + (A.codeEnd - A.fix - .2) * k / CODE_TXT.length, k: 'tick', g: .14, p: (c * 5) % 7 }); });
     Q.push({ t: A.on - .35, k: 'tick', g: .3, p: 3 });
     [A.feeds, A.galleries, A.shops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .35, p: 3 + i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(.02, q.t - .03); });   // hits land a touch before the picture
     window.CUES = { dur: DUR, cues: Q };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
