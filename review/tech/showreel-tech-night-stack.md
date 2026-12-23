@@ -47,21 +47,21 @@ References used (design/references.md): RS-49-1
 
 PREMIUM: animation 7/10 (t 18.5 s the 15 shots stack into the screen and the grain melts away), cleanliness 7/10 (t 0.0 s one phone on a dark street under one question), premium 7/10 (t 29 s the phone with the SKIP stamp and the Pixel 10a chip)
 
-LOCAL DRAFT: FAIL 7bb74363 PACE 33.0s 1 problem(s): sentence over 4.5 words/s (a short line over 4.0), not heard, or a pause out of range: "Send this to someone who's buying a phone." 4.79 words/s at 33.0
-UI CLEAN: PASS (showreel-tech-night-stack; 2026-12-23T11:24Z)
-SCRIPT CLEAR: PASS (showreel-tech-night-stack; 2026-12-23T11:24Z)
-HERO IDLE: PASS (showreel-tech-night-stack; 2026-12-23T11:26Z)
-HERO ACTS: PASS (showreel-tech-night-stack; 2026-12-23T11:27Z)
+LOCAL DRAFT: PASS 8e3c8d98 voice c9c58522b526 (showreel-tech-night-stack; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T11:53Z, 651 s)
+UI CLEAN: PASS (showreel-tech-night-stack; 2026-12-23T11:45Z)
+SCRIPT CLEAR: PASS (showreel-tech-night-stack; 2026-12-23T11:45Z)
+HERO IDLE: PASS (showreel-tech-night-stack; 2026-12-23T11:47Z)
+HERO ACTS: PASS (showreel-tech-night-stack; 2026-12-23T11:48Z)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 96 px at 1080 wide, 1.8x the median word (54 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 4.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.20
-- LAB ticks: 0.24 high-band ticks a second against 2.21 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +22 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +6.3 dB over the median level - inside the rule (at most about 6 dB)
+- LAB keyword jump: largest word 86 px at 1080 wide, 1.6x the median word (56 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 5.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.15
+- LAB ticks: 0.24 high-band ticks a second against 2.45 picture actions a second; 14 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -4 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +6.8 dB over the median level - OVER the rule (at most about 6 dB)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -17 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 42 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +22 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 47 %))
+- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hits +6.8 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
