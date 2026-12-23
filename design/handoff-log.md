@@ -16,7 +16,7 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 - The backlog switch stays OFF until the client's yes.
 ## 2026-12-24 · claude/project-thread-rc961b · Stop sign (Turns Out Nº 2) opens faster; motion-blurred 3D pages check in half the time
 - why-stop-sign: 29.2 s, starts on "You already know this sign." with the truck passing at once; brighter snow on the cover; item 17 measured again. The manhole becomes Nº 3 and is being remade in Blender.
-- 3D pages may leave motion blur out while a check looks at them: checks set window.__still = true (textclear, render-size, edge-stack, colour-roles, hero-idle, hero-acts); the draft and the render keep it. Page-ready waits are 300 s in every checking script (a loaded machine needs more than 60 s; the failure read "the pictures did not build").
+- 3D pages may leave motion blur out while a check looks at them: checks set window.__still = true (textclear, render-size, edge-stack, colour-roles, hero-idle, hero-acts); the draft and the render keep it. Page-ready waits (and seek.mjs screenshots) are 300 s in every checking script (a loaded machine needs more than 60 s; the failure read "the pictures did not build").
 - scripts/blender/c3_titles.py: the series' header, question, captions and end card for a Blender film (finish.py uses it when the captions file says "series": "c3").
 
 ## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
