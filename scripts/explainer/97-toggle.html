@@ -65,6 +65,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="gr" class="a"><svg width="412" height="112" viewBox="0 0 412 112">
     <line x1="64" y1="16" x2="64" y2="96" stroke="#34303c" stroke-width="2" stroke-dasharray="4 5"/>
     <line x1="20" y1="36" x2="392" y2="36" stroke="#34303c" stroke-width="2"/>
+    <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#34303c" stop-opacity="0"/><stop offset="1" stop-color="#5e5866"/></linearGradient></defs>
+    <rect id="scan" x="0" y="8" width="44" height="96" fill="url(#sg)"/>
     <path id="pth" d="" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <g id="anT" opacity="0"><text x="112" y="70" fill="#ff5a4a" font-family="JetBrains Mono" font-weight="700" font-size="18" letter-spacing="1.5">0 MS OF TRAVEL</text></g>
     <circle id="anG" cx="64" cy="64" r="34" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
@@ -186,6 +188,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t >= R.t1 && (!L || L.t < A.tap)) { fx = 0; prog = 0; }
     if (t < .25) { fx = 1; prog = 0; }
     // while the rule is typed the path morphs from the step to the spring curve, on "spring curve that overshoots"
+    // the graph's clock: a faint playhead sweeps the time axis once every 1.2 s (the graph is live, never a still picture)
+    var sx = -24 + 416 * (((t % 1.2) + 1.2) % 1.2) / 1.2; $('scan').setAttribute('x', sx.toFixed(1));
     var mm = 0; if (L && !L.fx && t >= A.fix - .2) { mm = io(P(t, A.fix + .3, A.slide - .1)); prog = 1; }
     var pp = mm > 0 ? morph(mm) : pathFor(fx, prog), col = mm > 0 ? 'color-mix(in srgb, var(--acc) ' + (mm * 100).toFixed(1) + '%, var(--red))' : fx ? 'var(--acc)' : 'var(--red)';
     gp.setAttribute('d', pp.d); gp.style.stroke = col; dt.setAttribute('cx', pp.dot[0].toFixed(1)); dt.setAttribute('cy', pp.dot[1].toFixed(1)); dt.style.fill = col;
