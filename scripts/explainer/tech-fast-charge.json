@@ -2,7 +2,7 @@
   "name": "showreel-tech-fast-charge",
   "seek": "scripts/explainer/tech-fast-charge.html",
   "style": "Pay or Skip Nº 1 (Tech buyer's question, client 23 Dec): Why does the last 20 % take forever? Our own phone races to 80 % then crawls; the camera goes inside the battery: ions fly into rows of empty slots, fill fast, jam near full, then pass one at a time (Apple: fast to 80 %, then a trickle that extends battery lifespan); out again, the charger flips 20 W to 40 W and the chart shows a faster charger only speeds up the first part; DEPENDS stamp verdict card, end card with the send line and Nº 2. One camera, one hero (the phone); house look tech-graphite-cobalt.",
-  "dur": 37.2,
+  "dur": 34.5,
   "fps": 60,
   "blur": 3,
   "shutter": 0.1,
@@ -22,10 +22,10 @@
       7.7,
       11.6,
       13.75,
-      19.15,
-      24.75,
-      29.1,
-      33.0
+      18.6,
+      23.35,
+      27.2,
+      29.9
     ],
     "speeds": [
       null,
@@ -62,8 +62,8 @@
         "say": "trickle"
       },
       "after": [
-        32.5,
-        33.0
+        29.4,
+        29.9
       ],
       "span": 1.5
     },
@@ -108,18 +108,18 @@
       ],
       [
         13.0,
-        25.5,
+        24.0,
         "declared: ions jam at the separator and flash on wear, then pass one at a time, the card restyles"
       ],
       [
-        24.0,
-        29.8,
+        22.5,
+        28.0,
         "declared: the camera pulls out, the screen swaps to the chart, the charger flips 20 W to 40 W"
       ],
       [
-        28.5,
-        37.2,
-        "declared: the verdict card lands with the stamp, row checks pop, source pill, the end card with the send line and the next episode"
+        26.5,
+        34.5,
+        "declared: the verdict card lands with the series stamp, row checks pop, source pill, the send card, then the series end card"
       ]
     ]
   },
@@ -138,5 +138,5 @@
     "kit": "scripts/kit/look.js",
     "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
   },
-  "max_len": 38
+  "max_len": 36
 }

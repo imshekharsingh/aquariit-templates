@@ -27,7 +27,7 @@ OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1; coordinato
 SCRIPT: Your phone races to eighty percent. / Then the last twenty takes forever. / Here's what's going on inside. / Charging pushes lithium ions into rows of empty slots. / Empty slots fill fast. / But near full, room runs out, and pushing hard would wear the battery. / So past eighty percent, your phone slows to a trickle on purpose. / A faster charger only speeds up the first part. / Pay, if you top up in a hurry. / Send this to someone buying one.
 SCRIPT: VOICE CHECK 23 Dec 2026: sample run 51239511839 at speed .9, every line heard as written ("20 minutes till you leave your phone's at 12 percent" ... "Send this to whoever's buying a charger for Christmas"); no heteronyms misread ("minutes" read as time). 23 Dec ~10:10 IST: line 5 reworded from "On twenty watts, about thirty." to "Your old one? About thirty." (SCRIPT CLEAR REPEAT: it echoed line 4); heard in the voice-only run below. Line spans 3.74 / 2.14 / 5.26 / 2.12 / 4.48 / 3.20 / 3.22 / 2.22 / 3.08 s; "Worth it" line 4.05 w/s at .9, so the last four lines run at .85.
 
-SCRIPT: TIMED 23 Dec 2026 78 words, 37.2 s, 2.1 w/s (planned at[] 0.2 / 2.75 / 5.4 / 7.7 / 11.6 / 13.75 / 19.15 / 24.75 / 29.1 / 33.0; lines 5 and 7-10 at speed .85; to be re-timed on the voice-only run)
+SCRIPT: TIMED 23 Dec 2026 78 words, 34.5 s, 2.26 w/s (voice-only run 51256988616 heard every word; pauses tightened: at[] 0.2 / 2.75 / 5.4 / 7.7 / 11.6 / 13.75 / 18.6 / 23.35 / 27.2 / 29.9; lines 5 and 7-10 at speed .85)
 
 References used (design/references.md): RS-49-1
 
