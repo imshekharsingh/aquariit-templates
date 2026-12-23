@@ -95,7 +95,7 @@ if (opt('--media-check')) {
 // on this account's latest posts, newest post first: "COMMENT <post date> | <caption start> | @user | <time> | <text>". Needs the token's
 // instagram_business_manage_comments permission; without it the line "COMMENTS: NO PERMISSION" says what to add. Nothing is posted, hidden or deleted.
 if (has('--comments')) {
-  const n = Math.max(1, Math.min(50, +opt('--limit', 10) || 10));
+  const n = Math.max(1, Math.min(50, +opt('--limit', 12) || 12));
   const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(n) });
   if (!ml.ok) { say(`COMMENTS @${A.username}: could not list posts: ${errText(ml.error)}`); process.exit(0); }
   const one = (t) => String(t || '').replace(/\s+/g, ' ').trim();
@@ -103,7 +103,7 @@ if (has('--comments')) {
   for (const m of ml.json.data || []) {
     const head = `${String(m.timestamp || '').slice(0, 10)} | ${one(m.caption).slice(0, 48)}`;
     say(`POST ${head} | ${m.comments_count ?? '?'} comments | ${m.permalink || ''}`);
-    if (!m.comments_count) continue;
+    // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
     const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
     if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
     for (const x of c.json.data || []) {
