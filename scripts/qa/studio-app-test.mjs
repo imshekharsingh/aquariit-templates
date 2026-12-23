@@ -86,8 +86,11 @@ ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 5, 'Today: a row for 
 ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') === 'showreel-88-pinchzoom', 'Today: web main approved (' + await attr('web', 'data-ig') + ')');
 ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
 ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
-ok(await attr('story', 'data-ig') === 'setup' && /Prashant is creating it/.test(await (await lane('story')).textContent()), 'Today: storytelling row is a placeholder (account being created)');
-ok(await attr('web', 'data-shorts') === 'setup' && /Add it/.test(await (await lane('web')).textContent()), 'Today: web Shorts placeholder with an Add button');
+ok(await attr('story', 'data-ig') === 'setup' && /No account yet/.test(await (await lane('story')).textContent()), 'Today: storytelling row is one line (no account yet)');
+ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
+ok(await attr('web', 'data-shorts') === 'setup' && /Shorts: no channel yet/.test(await (await lane('web')).textContent()) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
+ok(await page.$('.setup-row[data-id="setup-yt-web"] .cell-add') && await page.$('.setup-row[data-id="setup-ig-story"] .cell-add'), 'Today: To set up lists each missing channel once with Add');
+ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
 ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
@@ -138,7 +141,8 @@ if (rvBtn) { await rvBtn.click(); await page.waitForTimeout(450); const rs = awa
   ok(!/I posted it/.test(rs), 'Review sheet: no "I posted it" before approval');
   ok(await page.$('#sheet .rv-day') && (await page.$$('#sheet .rv-day option')).length >= 2, 'Not fit: keep the day or move it');
   await shot('6b-review-sheet', true);
-  await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
+  ok(await page.$('#sheet [data-act=notfit]') && await page.$('#sheet [data-act=approve]'), 'Review: Not fit and Approve side by side');
+  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
   ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*too slow/.test(c)), 'Send back posts the note');
   ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="rework"]'), 'After send back: the reel shows "Sent back"');
   await page.click('.cal-reel[data-reel="showreel-91-btnwiggle"]'); await page.waitForTimeout(450);
