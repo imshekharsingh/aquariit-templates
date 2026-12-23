@@ -26,9 +26,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 #far{left:-300px;top:-200px;width:1140px;height:1400px}
 #far i{position:absolute;border-radius:50%}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:300px 440px}
-#floor{left:150px;top:640px;width:330px;height:50px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
+#floor{left:170px;top:676px;width:350px;height:50px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%)}
 /* frame 0: the camera bump, close (our own drawing, no logo); the lens ring reads 200 MP */
-#bump{left:150px;top:250px;width:300px;height:300px;border-radius:72px;transform-origin:150px 150px;background:linear-gradient(150deg,#3a3c42,#1f2024 45%,#16171a);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.3),0 24px 50px rgba(0,0,0,.6)}
+#bump{left:198px;top:330px;width:300px;height:300px;border-radius:72px;transform-origin:150px 150px;background:linear-gradient(150deg,#3a3c42,#1f2024 45%,#16171a);box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.3),0 24px 50px rgba(0,0,0,.6)}
 #lens{position:absolute;left:30px;top:30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0a0f22 0,#08090a 55%,#1b1e26 70%,#2a2b30 74%,#16171a 76%);box-shadow:inset 0 0 0 3px #2a2b30,0 0 0 4px #24262b}
 #lens canvas{position:absolute;left:50px;top:50px;width:140px;height:140px;border-radius:50%}
 #ringtxt{position:absolute;left:0;top:0;width:240px;height:240px}
@@ -36,29 +36,29 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 /* the hero: the 200 MP sensor tile; the 48 MP tile answers beside it */
 .tile{border-radius:14px;overflow:hidden;background:#08090a}
 .tile canvas{position:absolute;left:0;top:0}
-.pads{position:absolute;inset:-14px;border-radius:22px;background:#16171a;box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.28),0 22px 44px rgba(0,0,0,.6)}
+.pads{position:absolute;inset:-8px;border-radius:18px;background:#16171a;box-shadow:inset 0 0 0 1.5px rgba(200,215,255,.28),0 22px 44px rgba(0,0,0,.6)}
 .pads i{position:absolute;width:8px;height:4px;border-radius:2px;background:#a08a5a}
-#t200w{left:212px;top:286px;width:288px;height:288px;transform-origin:144px 144px}
-#t200{left:0;top:0;width:288px;height:288px}
-#t48w{left:40px;top:346px;width:140px;height:140px;transform-origin:70px 70px}
-#t48{left:0;top:0;width:140px;height:140px}
+#t200w{left:188px;top:330px;width:320px;height:320px;transform-origin:160px 320px}
+#t200{left:0;top:0;width:320px;height:320px}
+#t48w{left:24px;top:466px;width:148px;height:148px;transform-origin:74px 148px}
+#t48{left:0;top:0;width:148px;height:148px}
 .crop{position:absolute;left:0;top:0;border:2px solid #c8d7ff;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.5);opacity:0;pointer-events:none}
 /* counters under each tile (what you take home) */
-.cnt{white-space:nowrap;font:700 34px/40px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.cnt{white-space:nowrap;font:700 40px/44px 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .cnt em{font-style:normal;color:var(--rim)}
-#c200{left:212px;top:598px;width:288px;text-align:center}
-#c48{left:20px;top:506px;width:180px;text-align:center;font-size:30px}
+#c200{left:188px;top:666px;width:320px;text-align:center}
+#c48{left:8px;top:630px;width:180px;text-align:center;font-size:32px;line-height:38px}
 .cntsub{font:600 20px/24px 'Inter',system-ui,sans-serif;color:var(--rim);letter-spacing:.02em;text-align:center;white-space:nowrap}
-#s200{left:212px;top:640px;width:288px;opacity:0}
-#s48{left:20px;top:542px;width:180px;opacity:0}
+#s200{left:188px;top:712px;width:320px;opacity:0}
+#s48{left:8px;top:670px;width:180px;opacity:0}
 .pos-line{padding:6px 0;border-radius:12px;background:rgba(16,17,19,.86);box-shadow:0 0 0 1px rgba(200,215,255,.18)}
-#src{left:34px;top:852px;opacity:0;height:28px;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
+#src{left:34px;top:290px;opacity:0;height:28px;font:500 18px/28px 'Inter',system-ui,sans-serif;color:var(--rim);white-space:nowrap}
 /* screen space: the fixed title is the hook (the surprise number in frame 0) */
 #title{left:34px;top:156px;z-index:10;white-space:nowrap}
 #title .q{font:700 26px/1.1 var(--f);letter-spacing:-.03em;color:var(--ink)}
 #title .n{font:800 64px/1.0 var(--f);letter-spacing:-.04em;color:var(--rim);margin-top:4px}
 #title .n small{font:700 26px/1 var(--f);letter-spacing:-.02em;color:var(--ink);margin-left:8px}
-#send{left:34px;top:800px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+#send{left:34px;top:742px;z-index:10;opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#1f2024;box-shadow:inset 0 0 0 1px rgba(239,236,226,.16);font:600 20px/40px 'Inter',system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 #send em{font-style:normal;color:var(--rim)}
 #cap2{left:34px;top:742px;width:470px;font:600 30px/1.16 var(--f);letter-spacing:-.025em;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 #cap2 span{display:inline-block;margin-right:.24em}
@@ -72,14 +72,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--g1);color:va
 <canvas id="pool" class="a" width="270" height="480"></canvas>
 <div id="world" class="a" data-fit="free">
  <div id="floor" class="a"></div>
- <div id="t48w" class="a"><div class="pads" id="p48"></div><div id="t48" class="a tile"><canvas id="cv48" width="280" height="280" style="width:140px;height:140px"></canvas></div><div class="crop" id="k48"></div></div>
- <div id="t200w" class="a" data-hero="1" data-subject data-form="off" data-pu="off"><div class="pads" id="p200"></div><div id="t200" class="a tile"><canvas id="cv200" width="576" height="576" style="width:288px;height:288px"></canvas></div><div class="crop" id="k200"></div><div id="rdo" class="a" style="left:0;top:0;width:288px;height:3px;background:#c8d7ff;box-shadow:0 0 12px #2b55ff;opacity:0"></div><div id="blk" class="a" style="left:0;top:0;width:48px;height:48px;border:3px solid #c8d7ff;border-radius:4px;box-shadow:0 0 0 1px #08090a,0 0 16px #2b55ff;opacity:0"></div></div>
- <div id="bump" class="a" data-hero="1" data-form="off" data-pu="off"><div id="lens"><canvas id="lcv" width="280" height="280"></canvas><svg id="ringtxt" viewBox="0 0 240 240"><defs><path id="rp" d="M120 120 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs><text font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="600" letter-spacing="3" fill="#c8d7ff"><textPath href="#rp" startOffset="9%">200 MP · f/1.7</textPath></text></svg></div><div id="flashd"></div></div>
+ <div id="t48w" class="a"><div class="pads" id="p48"></div><div id="t48" class="a tile"><canvas id="cv48" width="296" height="296" style="width:148px;height:148px"></canvas></div><div class="crop" id="k48"></div></div>
+ <div id="t200w" class="a" data-hero="1" data-subject data-form="off" data-pu="off"><div class="pads" id="p200"></div><div id="t200" class="a tile"><canvas id="cv200" width="640" height="640" style="width:320px;height:320px"></canvas></div><div class="crop" id="k200"></div><div id="rdo" class="a" style="left:0;top:0;width:320px;height:3px;background:#c8d7ff;box-shadow:0 0 12px #2b55ff;opacity:0"></div><div id="blk" class="a" style="left:0;top:0;width:48px;height:48px;border:3px solid #c8d7ff;border-radius:4px;box-shadow:0 0 0 1px #08090a,0 0 16px #2b55ff;opacity:0"></div></div>
+ <div id="bump" class="a" data-hero="1" data-form="off" data-pu="off"><div id="lens"><canvas id="lcv" width="280" height="280"></canvas><svg id="ringtxt" viewBox="0 0 240 240"><defs><path id="rp" d="M120 120 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs><text font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="600" letter-spacing="2.5" fill="#c8d7ff"><textPath href="#rp" startOffset="9%">200 MP · f/1.7</textPath></text></svg></div><div id="flashd"></div></div>
 </div>
 <div id="c200" class="a cnt"><span id="n200">200</span> MP</div>
 <div id="c48" class="a cnt"><span id="n48">48</span> MP</div>
-<div id="s200" class="a cntsub">at 4x zoom</div>
-<div id="s48" class="a cntsub">at 4x zoom</div>
+<div id="s200" class="a cntsub"><span id="l200">the tiny dots</span></div>
+<div id="s48" class="a cntsub"><span id="l48">the dots</span></div>
 <div id="src" class="a">Sources: Samsung, Xiaomi, Apple</div>
 <div id="title" class="a" data-hook><div class="q">Your 200 MP camera?</div><div class="n">12.5 MP<small>at night.</small></div></div>
 <div id="send" class="a" data-hook>Send this to <em>someone buying a phone</em></div>
@@ -3657,22 +3657,22 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     '--ink': SET.ink, '--surf': SET.surface[0], '--surf2': SET.surface[1], '--fix': SET.accent, '--soft': SET.soft, '--shadow': SET.shadow }; for (var k in V) R.setProperty(k, V[k]); })();
   // TEXT = the config's voice.text, word for word.
   var TEXT = "Your camera says two hundred megapixels. That's two hundred million tiny dots. But at night, your photo has just twelve and a half million. Each dot is so small, it catches little light. So in the dark, sixteen dots join into one big dot. A forty-eight megapixel phone joins four, and lands near twelve million too. Zoom into a bright photo, and the big number finally helps. Zoom a lot? Buy it. If not, skip it. Send this to someone who's buying a phone.";
-  var DUR = 38.4, AT = [0.2, 2.9, 5.6, 10.2, 14.1, 18.6, 23.8, 28.5, 29.9, 31.0, 33.0], LINES = [6, 6, 11, 9, 11, 12, 11, 3, 2, 4, 8];
+  var DUR = 37.8, AT = [0.2, 2.9, 5.6, 9.75, 13.4, 17.9, 23.1, 27.8, 29.2, 30.3, 32.3], LINES = [6, 6, 11, 9, 11, 12, 11, 3, 2, 4, 8];
   var V, PH, A = {}, BK = [], SP = [];
   // dot counts, drawn in proportion (48 MP : 200 MP = 1 : 4 by area): fine grids, joined grids and the 4x crops
   var N200 = 96, N48 = 48, J200 = 24, J48 = 24;
-  var TX = 212, TY = 286, TS = 288, BX = 40, BY = 346, BS = 140;   // tile boxes (css px, world space)
+  var TX = 188, TY = 330, TS = 320, BX = 24, BY = 466, BS = 148;   // tile boxes (css px, world space)
   function rnd(s){ var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   // ---- the street, our own drawing: night (lamp, lit windows, wall) and day (a café front with an awning, a bike, a sign) ----
   function street(c, W, H, day){ var s = W / 400, g = c.createLinearGradient(0, 0, 0, H);
     if (day) { g.addColorStop(0, '#eef2ff'); g.addColorStop(.45, '#c8d7ff'); g.addColorStop(1, '#c8d7ff'); }
-    else { g.addColorStop(0, '#1b2240'); g.addColorStop(.35, '#131a33'); g.addColorStop(.6, '#0a0f22'); g.addColorStop(1, '#08090a'); }
+    else { g.addColorStop(0, '#24306a'); g.addColorStop(.35, '#162250'); g.addColorStop(.6, '#0a0f22'); g.addColorStop(1, '#08090a'); }
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     // two buildings and the café between them
     c.fillStyle = day ? '#6d7078' : '#1b1e26'; c.fillRect(0, 90 * s, 120 * s, 250 * s); c.fillRect(290 * s, 60 * s, 110 * s, 280 * s);
     c.fillStyle = day ? '#efece2' : '#16171a'; c.fillRect(120 * s, 150 * s, 170 * s, 190 * s);
     for (var i = 0; i < 18; i++) { var bx = i < 9 ? 14 + (i % 3) * 34 : 304 + (i % 3) * 30, by = i < 9 ? 110 + Math.floor(i / 3) * 70 : 80 + Math.floor((i - 9) / 3) * 70;
-      var lit = rnd(i + 3) > .45; c.fillStyle = day ? '#3a3c42' : lit ? 'rgba(239,236,226,.75)' : 'rgba(200,215,255,.12)'; c.fillRect(bx * s, by * s, 20 * s, 30 * s); }
+      var lit = rnd(i + 3) > .35; c.fillStyle = day ? '#3a3c42' : lit ? '#eef2ff' : 'rgba(200,215,255,.16)'; c.fillRect(bx * s, by * s, 20 * s, 30 * s); }
     // the sign board and the awning (cobalt and ink stripes)
     c.fillStyle = day ? '#1f2024' : '#16171a'; c.fillRect(140 * s, 160 * s, 130 * s, 36 * s);
     c.fillStyle = day ? '#efece2' : 'rgba(239,236,226,.85)'; c.font = '700 ' + (24 * s) + 'px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CAFÉ', 205 * s, 179 * s);
@@ -3687,8 +3687,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c.strokeStyle = day ? '#16171a' : 'rgba(200,215,255,.55)'; c.lineWidth = 4 * s; c.beginPath(); c.arc(70 * s, 318 * s, 20 * s, 0, 7); c.stroke(); c.beginPath(); c.arc(128 * s, 318 * s, 20 * s, 0, 7); c.stroke();
     c.beginPath(); c.moveTo(70 * s, 318 * s); c.lineTo(94 * s, 292 * s); c.lineTo(128 * s, 318 * s); c.moveTo(94 * s, 292 * s); c.lineTo(88 * s, 282 * s); c.moveTo(120 * s, 290 * s); c.lineTo(128 * s, 318 * s); c.stroke();
     // the lamp (night) or the sun's pale light (day)
-    if (!day) { c.fillStyle = '#2a2b30'; c.fillRect(300 * s, 180 * s, 6 * s, 160 * s); var hg = c.createRadialGradient(306 * s, 180 * s, 0, 306 * s, 180 * s, 110 * s);
-      hg.addColorStop(0, 'rgba(239,236,226,.85)'); hg.addColorStop(.15, 'rgba(239,236,226,.35)'); hg.addColorStop(1, 'rgba(239,236,226,0)'); c.fillStyle = hg; c.fillRect(190 * s, 70 * s, 230 * s, 230 * s); }
+    if (!day) { c.fillStyle = '#2a2b30'; c.fillRect(300 * s, 180 * s, 6 * s, 160 * s); var hg = c.createRadialGradient(306 * s, 180 * s, 0, 306 * s, 180 * s, 150 * s);
+      hg.addColorStop(0, 'rgba(238,242,255,1)'); hg.addColorStop(.15, 'rgba(239,236,226,.55)'); hg.addColorStop(1, 'rgba(239,236,226,0)'); c.fillStyle = hg; c.fillRect(190 * s, 70 * s, 230 * s, 230 * s); }
   }
   var SRC = {}, SM = {}, CT = {};
   function small(key, src, n){ var k = key + n; if (SM[k]) return SM[k]; var cv = document.createElement('canvas'); cv.width = n; cv.height = n; var x = cv.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
@@ -3700,7 +3700,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function grid(n, key, light, grainAmt, seed){ var day = SM[key + 'day' + n], ngt = SM[key + 'night' + n];
     var wk = WORK[key + n] || (WORK[key + n] = (function(){ var cv = document.createElement('canvas'); cv.width = cv.height = n; return { cv: cv, x: cv.getContext('2d'), im: cv.getContext('2d').createImageData(n, n) }; })());
     var d = wk.im.data, a = ngt.data.data, b = day.data.data, dk = light.day, gain = light.gain;
-    for (var i = 0; i < n * n; i++) { var q = i * 4, nz = (rnd(i * 1.7 + seed * 13.1) - .5) * 2 * grainAmt * 255;
+    var s0 = Math.floor(seed), sf = seed - s0; sf = sf * sf * (3 - 2 * sf);
+    for (var i = 0; i < n * n; i++) { var q = i * 4, nz = (mix(rnd(i * 1.7 + s0 * 13.1), rnd(i * 1.7 + (s0 + 1) * 13.1), sf) - .5) * 2 * grainAmt * 255;
       for (var ch = 0; ch < 3; ch++) { var v = mix(a[q + ch] * gain, b[q + ch], dk) + nz * (ch === 2 ? 1.05 : 1); d[q + ch] = v < 0 ? 0 : v > 255 ? 255 : v; } d[q + 3] = 255; }
     wk.x.putImageData(wk.im, 0, 0); return wk.cv; }
   function drawSensor(ctx, S, n, j, fuse, light, grain, crop, outline, seed, key){
@@ -3756,12 +3757,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.zoom2 = at('zoom', 2, S[7] + .1); A.buy = at('buy', 1, S[8] + .1); A.skip = at('skip', 1, S[9] + .6); A.send = at('send', 1, S[10] + .05);
     A.dive = Math.max(1.6, S[1] - .25);
     A.endc = Math.min(Math.max(A.send + 2.6, DUR - 1.95), DUR - 1.9);
-    A.capEnd = A.buy - .15;
+    A.capEnd = A.send - .15;
     // IN-PLACE FIX (K13, Ref 49): the counters restyle on their words
     PR.restyle($('n200'), A.twelve + .05, { to: { color: SET.rim }, d: .4 });
     // the verdict: one DEPENDS stamp on the 200 MP tile itself, its line under it (series kit); no legend on the end card
     POS.reset();
-    POS.stamp('depends', { at: A.buy - .05, x: TX + TS - 50, y: TY + 40, size: 136, line: 'Zoom a lot? Buy it.<br>If not, skip it.', lineW: 230, lineAlign: 'right', z: 16 });
+    POS.stamp('depends', { at: A.buy - .05, x: TX + 212, y: TY + 40, size: 136, line: 'Zoom a lot? Buy it.<br>If not, skip it.', lineW: 230, lineAlign: 'right', z: 16 });
     POS.end(A.endc, .35, { over: true, row: false });
     POS.cues().forEach(function(c){ KM.cue(c); });
     // the cue plan: one cue per picture event, a few dB over the bed, clear of the key words
@@ -3794,7 +3795,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // ---- the story's states ----
-    var dive = E.inOut3(P(t, A.dive, A.dive + .8));                                       // 0 = the camera bump, 1 = inside, on the sensor
+    var dive = E.inOut3(P(t, A.dive, A.dive + 1.0));                                       // 0 = the camera bump, 1 = inside, on the sensor
     var nightK = E.inOut3(P(t, A.night - .2, A.night + .5)) * (1 - E.inOut3(P(t, A.zoom - .1, A.zoom + .6)));   // the dark
     var dayK = E.inOut3(P(t, A.zoom - .1, A.zoom + .6));
     var fuseA = E.inOut3(P(t, A.join - .05, A.join + .45)) * (1 - E.inOut3(P(t, A.zoom + .1, A.zoom + .6)));     // 16 into 1
@@ -3804,37 +3805,39 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var push = E.inOut3(P(t, A.small - .2, A.small + .6)) * (1 - E.inOut3(P(t, A.join + .5, A.big + .6)));       // the camera leans in on the tiny dots
     // ---- frame 0 to the dive: the camera bump, close; the lens catches the night street ----
     var bb = $('bump'), sweep = Math.sin(E.inOut3(P(t, 0, A.dive)) * Math.PI * 1.4);
-    var bsc = (1 + .04 * sn(t, A.mp - .1, A.mp + .5)) * (1 + 2.3 * dive * dive);
+    var bsc = 1.2 * (1 + .04 * sn(t, A.mp - .1, A.mp + .5)) * (1 + 2.3 * dive * dive);
     bb.style.transform = 'translate(' + (8 * sweep).toFixed(2) + 'px,' + (-4 * sweep + 2 * Math.sin(t * 1.3)).toFixed(2) + 'px) rotate(' + (3 * sweep).toFixed(2) + 'deg) scale(' + bsc.toFixed(4) + ')';
-    vis(bb, 1 - E.inOut3(P(t, A.dive + .25, A.dive + .75)));
-    $('ringtxt').style.transform = 'rotate(' + (-20 + 30 * E.inOut3(P(t, 0, A.dive))).toFixed(1) + 'deg)';
+    vis(bb, 1 - E.inOut3(P(t, A.dive + .2, A.dive + .95)));
+    $('ringtxt').style.transform = 'rotate(' + (-20 + 30 * E.inOut3(P(t, 0, A.dive))).toFixed(1) + 'deg)'; $('ringtxt').style.opacity = (1 - P(t, A.dive - .05, A.dive + .15)).toFixed(3);
     $('lcv').style.filter = 'brightness(' + (1 + .5 * sn(t, A.mp - .1, A.mp + .6)).toFixed(3) + ')';
     // ---- the 200 MP tile (the hero): born out of the lens, acts on every line ----
-    var born = E.out3(P(t, A.dive + .15, A.dive + .8));
+    var born = E.inOut3(P(t, A.dive + .1, A.dive + .95));
     var pulseDots = sn(t, A.dots - .05, A.dots + .45), shrug = sn(t, A.twelve - .05, A.twelve + .55), dim = sn(t, A.light - .1, A.light + .6);
     var joinPop = sn(t, A.join, A.big + .5), tilt = sn(t, A.p48 - .1, A.four + .3), dip = sn(t, A.twelve2 - .1, A.twelve2 + .5);
     var step = E.inOut3(P(t, A.helps - .2, A.helps + .3)), jolt = sn(t, A.buy - .05, A.buy + .3), nod = sn(t, A.skip - .1, A.skip + .4), rise = sn(t, A.send - .1, A.send + .6);
     var lean = sn(t, A.zoom2 - .1, A.zoom2 + .5), snapP = sn(t, A.photo - .05, A.photo + .4), sink = sn(t, A.dark - .1, A.dark + .6), gather = sn(t, A.sixteen - .1, A.sixteen + .5);
     var bump2 = 0; A.S.forEach(function(st){ bump2 += sn(t, st - .05, st + .4); });
     var br = t > A.buy + .5 ? .012 * Math.sin((t - A.buy) * 3) : 0;
-    var ax = -14 * tilt + 4 * jolt - 6 * lean, ay = 30 * (1 - born) - 8 * pulseDots + 6 * shrug + 10 * sink - 6 * snapP + 8 * dip - 10 * step - 12 * rise + 6 * nod,
+    var ax = -14 * tilt + 4 * jolt - 6 * lean, ay = - 8 * pulseDots + 6 * shrug + 10 * sink - 6 * snapP + 8 * dip - 10 * step - 12 * rise + 6 * nod,
         ar = -4 * tilt + 3 * shrug - 3 * snapP + 2.5 * sink - 2 * gather - 2 * jolt + 2 * nod + 1.6 * bump2 + 1.2 * Math.sin(t * .9) * born, asc = (.55 + .45 * born) * (1 + .05 * pulseDots + .06 * joinPop + .06 * step - .06 * dim - .04 * sink + .04 * gather + .04 * snapP + .03 * jolt + .03 * rise + br);
+    ay = Math.min(0, ay - 60 * (1 - born));
     $('t200w').style.transform = 'translate(' + ax.toFixed(2) + 'px,' + ay.toFixed(2) + 'px) rotate(' + ar.toFixed(3) + 'deg) scale(' + asc.toFixed(4) + ')'; vis($('t200w'), born);
     // the 48 MP tile: slides in from the left after the opening, answers on its line
     var in48 = E.out3(P(t, Math.max(3.4, A.night - .3), Math.max(3.4, A.night - .3) + .7)), wake = sn(t, A.p48 - .1, A.p48 + .5), j48 = sn(t, A.four - .05, A.four + .5), sag = sn(t, A.number - .1, A.number + .6);
     var bx = -120 * (1 - in48) + 10 * wake, by = -8 * wake - 6 * j48 + 6 * sag, bsc2 = 1 + .06 * wake + .05 * j48 - .03 * sag;
+    by = Math.min(0, by);
     $('t48w').style.transform = 'translate(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px) rotate(' + (2 * wake - 2 * sag + .8 * Math.sin(t * 1.1 + 1)).toFixed(3) + 'deg) scale(' + bsc2.toFixed(4) + ')'; vis($('t48w'), in48 * (1 - push));
     // ---- the sensors draw the street: tiny dots, grain in the dark, dots joining, the 4x crop in daylight ----
-    var gain = mix(1, .5, nightK) * (1 - .2 * dim), join = mix(1, 2.0, nightK), grainA = .17 * nightK * (1 + .35 * dim), seed = Math.floor(t * 10);
-    var ro1 = P(t, A.night + .2, A.night + 1.6), ro2 = P(t, A.twelve + .4, A.small - .3), roK = ro1 < 1 ? ro1 : ro2, roOn = (ro1 > 0 && ro1 < 1) || (ro2 > 0 && ro2 < 1);
+    var gain = mix(1, .7, nightK) * (1 - .12 * dim), join = mix(1, 2.0, nightK), grainA = .17 * nightK * (1 + .35 * dim), seed = t * 3;
+    var ro1 = P(t, A.night + .2, A.night + 1.6), ro2 = P(t, A.twelve + .4, A.small - .3), ro3 = P(t, A.S[4] - .1, A.sixteen - .15), roK = ro1 < 1 ? ro1 : ro2 < 1 ? ro2 : ro3, roOn = (ro1 > 0 && ro1 < 1) || (ro2 > 0 && ro2 < 1) || (ro3 > 0 && ro3 < 1);
     var cw = mix(1, .25, zoomK), crop = { x: (1 - cw) / 2 + .03 * zoomK, y: (1 - cw) / 2 + .02 * zoomK, w: cw };
-    drawSensor(CT.a, 576, N200, J200, fuseA, { day: dayK, gain: gain, join: join }, grainA, crop, .6 * outA, seed, 'a');
-    if (roOn) { var ry = Math.round(E.inOut3(roK) * 576); CT.a.globalAlpha = .55; CT.a.fillStyle = '#08090a'; CT.a.fillRect(0, ry, 576, 576 - ry); CT.a.globalAlpha = 1; }
-    $('rdo').style.top = (E.inOut3(roK) * 285).toFixed(1) + 'px'; vis($('rdo'), roOn ? .9 : 0);
+    drawSensor(CT.a, 640, N200, J200, fuseA, { day: dayK, gain: gain, join: join }, grainA, crop, .6 * outA, seed, 'a');
+    if (roOn) { var ry = Math.round(E.inOut3(roK) * 640); CT.a.globalAlpha = .55; CT.a.fillStyle = '#08090a'; CT.a.fillRect(0, ry, 640, 640 - ry); CT.a.globalAlpha = 1; }
+    $('rdo').style.top = (E.inOut3(roK) * 317).toFixed(1) + 'px'; vis($('rdo'), roOn ? .9 : 0);
     // one block of 16 dots is singled out on 'sixteen', then every block joins
-    var bk = E.out3(P(t, A.sixteen - .1, A.sixteen + .35)), bo = bk * (1 - E.inOut3(P(t, A.join + .1, A.join + .4))), bsz = 48 * mix(2.6, 1, bk);
-    $('blk').style.width = $('blk').style.height = bsz.toFixed(1) + 'px'; $('blk').style.left = (120 - (bsz - 48) / 2).toFixed(1) + 'px'; $('blk').style.top = (120 - (bsz - 48) / 2).toFixed(1) + 'px'; vis($('blk'), bo);
-    drawSensor(CT.b, 280, N48, J48, fuseB, { day: dayK, gain: gain, join: mix(1, 1.6, nightK) }, grainA * .7, crop, .8 * outB, seed + 7, 'b');
+    var bk = E.out3(P(t, A.sixteen - .1, A.sixteen + .35)), bo = bk * (1 - E.inOut3(P(t, A.join + .1, A.join + .4))), bsz = 53.3 * mix(2.6, 1, bk);
+    $('blk').style.width = $('blk').style.height = bsz.toFixed(1) + 'px'; $('blk').style.left = (133.3 - (bsz - 53.3) / 2).toFixed(1) + 'px'; $('blk').style.top = (133.3 - (bsz - 53.3) / 2).toFixed(1) + 'px'; vis($('blk'), bo);
+    drawSensor(CT.b, 296, N48, J48, fuseB, { day: dayK, gain: gain, join: mix(1, 1.6, nightK) }, grainA * .7, crop, .8 * outB, seed + 7, 'b');
     // the crop frames: shrink onto the middle quarter, then that quarter fills the tile (the 4x zoom)
     [['k200', TS], ['k48', BS]].forEach(function(k){ var el = $(k[0]), S = k[1], q = mix(1, .25, cropK), w = mix(q, 1, zoomK) * S, x = (S - w) / 2;
       el.style.left = x.toFixed(1) + 'px'; el.style.top = x.toFixed(1) + 'px'; el.style.width = w.toFixed(1) + 'px'; el.style.height = w.toFixed(1) + 'px';
@@ -3845,16 +3848,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       e.style.left = x.toFixed(1) + 'px'; e.style.top = mix(y0, y1, E.in3 ? E.in3(k) : k * k).toFixed(1) + 'px'; vis(e, (k > 0 && k < 1 ? 1 - Math.pow(k, 6) : 0) * on * .9); });
     // ---- counters: what you take home ----
     var cA = E.out3(P(t, A.dive + .5, A.dive + 1.0));
-    vis($('c200'), cA * (1 - .92 * push)); vis($('c48'), in48 * (1 - push));
+    vis($('c200'), cA * (push > .02 ? 0 : 1)); vis($('c48'), in48 * (push > .02 ? 0 : 1));
     var z4 = E.inOut3(P(t, A.number - .2, A.number + .4));
     $('n200').textContent = t < A.twelve ? '200' : roll(200, 12.5, P(t, A.twelve, A.twelve + .6), true);
     $('n48').textContent = t < A.twelve2 ? '48' : z4 > 0 ? roll(12, 3, z4, false) : roll(48, 12, P(t, A.twelve2, A.twelve2 + .6), false);
     $('n200').style.color = z4 > .5 ? SET.accent : '';
-    vis($('s200'), z4); vis($('s48'), z4);
-    $('c200').style.transform = 'translateY(' + (46 * push).toFixed(1) + 'px) scale(' + (1 + .1 * sn(t, A.twelve, A.twelve + .5) + .08 * sn(t, A.helps - .05, A.helps + .45)).toFixed(3) + ')';
+    $('l200').textContent = z4 > .5 ? 'at 4x zoom' : t >= A.twelve ? 'your photo at night' : 'the tiny dots';
+    $('l48').textContent = z4 > .5 ? 'at 4x zoom' : t >= A.twelve2 ? 'at night' : 'the dots';
+    vis($('s200'), cA * (push > .02 ? 0 : 1)); vis($('s48'), in48 * (push > .02 ? 0 : 1));
+    $('c200').style.transform = 'scale(' + (1 + .1 * sn(t, A.twelve, A.twelve + .5) + .08 * sn(t, A.helps - .05, A.helps + .45)).toFixed(3) + ')';
     $('c48').style.transform = 'scale(' + (1 + .1 * sn(t, A.twelve2, A.twelve2 + .5)).toFixed(3) + ')';
     // ---- the world: a lean in on the tiny dots (line 4), back out as they join; far blooms drift ----
-    var z = 1 + .15 * push, px = TX + TS / 2, py = TY - 20;
+    var z = 1 + .1 * push, px = TX + TS / 2, py = TY - 20;
     $('world').style.transformOrigin = '0 0'; $('world').style.transform = 'translate(' + ((1 - z) * px).toFixed(2) + 'px,' + ((1 - z) * py).toFixed(2) + 'px) scale(' + (z * (1 + .02 * P(t, 0, DUR))).toFixed(4) + ')';
     $('far').style.transform = 'translate(' + (t * 14 - 300).toFixed(1) + 'px,' + (-t * 5).toFixed(1) + 'px)';
     // ---- the title (the hook, fixed from frame 0): the surprise number glows on its words ----
@@ -3869,6 +3874,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.subs($('cap2'), t, V, PH, 0, A.capEnd, function(w){ return /^(sixteen|twelve|zoom)/i.test(w) ? 'var(--fix)' : /^(night|dark|tiny)/i.test(w) ? 'var(--acc)' : null; });
     $('cap2').style.visibility = t >= A.capEnd || t >= A.endc ? 'hidden' : '';
     POS.draw(t);
+    var endK = E.inOut3(P(t, A.endc - .3, A.endc)); [].forEach.call(document.querySelectorAll('.pos-line'), function(l){ if (endK > 0) { l.style.opacity = ((+l.style.opacity || 0) * (1 - endK)).toFixed(3); if (endK > .98) l.style.visibility = 'hidden'; } });
     if (typeof PK !== 'undefined') PK.apply(t);   // the kit's registered effects (restyles, marks) last in seek
   }
   POS.install({ n: 3, next: 'is refurbished a worse phone?', root: document.body });   // episode number + next topic (no series name: SERIES in the kit)
