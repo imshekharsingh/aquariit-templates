@@ -42,3 +42,9 @@ BAR: HOLDS vs c3-parking-signs + ref-49 (reviewer: critic subagent, not the buil
 PREMIUM: animation 7/10 (the panes part, bow, crack and bend each on their line), cleanliness 8/10 (glass slabs, one label per pane, nothing clipped), premium 7/10 (lit glass on a cabin/sky split; still a diagram in the side view)
 CRITIC: READY (build 3, 40/50, 23 Dec 2026)
 PREFLIGHT-ALL: PASS 70bd9d97 (showreel-c3-why-plane-window, 297 s)
+
+## RENDER
+- Render #1 run 51312122051 (23 Dec ~16:40 IST, parts 3): MP4 in R2 v/showreel-c3-why-plane-window.mp4 + cover c/showreel-c3-why-plane-window-cover.jpg. Loudness -13.9 LUFS, true peak -2.7 dBTP; DEAD, STRAY, ENDING, LOUD, SOUND, COLOUR, EDGES, POP, REACT, VARIETY pass.
+- Its OUTPUT QA line reads FAIL on GRADE, HARMONY, LOOK and the pictures-per-10 s half of ELEMENTS (all dropped for c3-3d in design/c3-3d-lane.md; longest stretch with nothing new 2.9 s, inside the kept 3.0 s limit) and on PACE: "It's not a mistake." 0.92 s and "The hole is in the middle one." 1.54 s. The reviewed file said the second line in 1.55 s (same pace) and the first in 1.13 s; reviewers and the fresh viewer heard it as clear. Accepted for tonight; next episodes keep short lines at 8+ words or under 3.8 words/s.
+- Full-size compare (builder, 23 Dec ~17:05 IST): the page's frames at 13 times vs the reviewed file match, the only changes are the gate fixes the bar reviewer saw (Nº 1, ring from 0 s, armrest at the start, centred opening, Next line at 21.9 s).
+- Unhidden for Wed 23 Dec 20:00 IST (Prashant: start posting today). Lab post task c3-post-plane-window after c3-bio.
