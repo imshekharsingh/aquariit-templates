@@ -127,7 +127,7 @@ jobs:
             elif [[ "$K" =~ ^((drafts|v)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
               bash scripts/r2.sh get "$F" in.mp4 || { echo "::error::$F not found"; continue; }
               echo "FILE: $F $(stat -c %s in.mp4) bytes, $(ffprobe -v error -show_entries format=duration -of csv=p=0 in.mp4) s, sha256 $(sha256sum in.mp4 | cut -c1-16)"
-              if [ "$T" = audio ]; then ffmpeg -y -v error -i in.mp4 -vn -ac 1 -ar 16000 -c:a aac -b:a 40k -f adts sheet.jpg
+              if [ "$T" = audio ]; then ffmpeg -y -v error -i in.mp4 -vn -ac 1 -ar 16000 -c:a aac -b:a 40k -f adts -movflags +faststart sheet.jpg
               elif [ -n "$T" ]; then ffmpeg -y -v error -ss "$T" -i in.mp4 -frames:v 1 -q:v 2 sheet.jpg
               else ffmpeg -y -v error -i in.mp4 -vf "fps=1:start_time=0:round=down,scale=180:320,tile=8x8" -frames:v 1 -q:v 5 sheet.jpg; fi
             else echo "::error::bad key $K"; exit 1; fi
