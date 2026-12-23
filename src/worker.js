@@ -14,7 +14,7 @@ import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // t
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
-const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html';
+const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html' || p === '/privacy' || p === '/privacy/' || p === '/privacy/index.html';   // /privacy: the YouTube sign-in app's public privacy page (Google needs one to publish the app, 23 Dec 2026)
 const enc = new TextEncoder();
 
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -1056,9 +1056,11 @@ export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
 let reviewReady = null;
 async function reviewDb(env) {
   if (!env.DB) return null;
-  reviewReady = reviewReady || env.DB.batch([
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)')]).catch((e) => { reviewReady = null; throw e; });
+  // one statement per exec, like every other table here (live 23 Dec 2026: the batched CREATE TABLE answered db-unavailable)
+  const ddl = (q) => (typeof env.DB.exec === 'function' ? env.DB.exec(q) : env.DB.prepare(q).run());
+  reviewReady = reviewReady || ddl('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)')
+    .then(() => ddl('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)'))
+    .catch((e) => { reviewReady = null; throw e; });
   await reviewReady; return env.DB;
 }
 export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
@@ -1116,7 +1118,7 @@ export function reviewStats(log, chOf) {
 // GET /api/review/<reel>     -> { reel, state, day, time, sig, currentSig, valid, why } (the uploader's check)
 // POST { reel, act: 'approve', day, time } | { reel, act: 'rework', note } | { reel, act: 'undo' }   (the client only)
 async function reviewApi(request, env, p, ctx) {
-  let db; try { db = await reviewDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  let db; try { db = await reviewDb(env); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
   if (!db) return jres({ error: 'no-db' }, 501);
   const caps = await captionsOf(env).catch(() => ({}));
   const one = /^\/api\/review\/(.+)$/.exec(p);
@@ -1130,6 +1132,14 @@ async function reviewApi(request, env, p, ctx) {
   }
   if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
   let b = null; try { b = await request.json(); } catch { /* below */ }
+  // { act: 'selftest' }: write, read back and delete one test row (state 'selftest', a key no reel or trial can have), so a live check proves the
+  // store saves without making a decision; the uploader reads approved rows only and never sees it; nothing goes to review_log
+  if (b && b.act === 'selftest') { const k = 'selftest:' + Date.now().toString(36), t0 = new Date().toISOString();
+    try { await db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'selftest\', NULL, NULL, NULL, NULL, ?2)').bind(k, t0).run();
+      const got = await db.prepare('SELECT state FROM reel_review WHERE reel = ?1').bind(k).first(); await db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(k).run();
+      const gone = !(await db.prepare('SELECT 1 AS x FROM reel_review WHERE reel = ?1').bind(k).first());
+      return jres({ ok: !!(got && got.state === 'selftest') && gone, wrote: !!got, deleted: gone }); }
+    catch (e) { return jres({ ok: false, why: String((e && e.message) || e).slice(0, 200) }, 500); } }
   const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
   if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
