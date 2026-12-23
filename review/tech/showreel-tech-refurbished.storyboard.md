@@ -155,3 +155,9 @@ POS.install), stamps BUY / SKIP / DEPENDS, end card heading "NEXT", caption CTA 
 only (row 1 lime check, row 2 amber). Inside the story, labels are plain ("Unknown part", "New battery"). (2) Something new after the halfway
 point: the phone's own Parts and Service History screen (beat 5, after the midpoint) passes. "Not sold in India" -> "Not in every country".
 End card via POS.install({ next: 'do AI phones do more?' }) (already in v2 on this branch).
+
+## 23 Dec ~15:15 IST: series order open (Rethink thread)
+Charging episode failed review (35/50: viewers leave once it turns into shopping). Night mode and AirPods race to open the series; animation
+still held until one passes. Tag number and the Next card are VARIABLES in the scene config (EP_N, NEXT words via POS.install({ next })), set
+when the order is reassigned. Lesson kept: the reveal (the phone's own screen saying "Unknown part") carries the second half; the buying advice
+stays ONE short line after it (line 6), nothing shopping-like before the reveal.
