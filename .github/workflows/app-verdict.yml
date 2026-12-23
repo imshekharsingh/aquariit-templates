@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: verdict or usage (the Worker), open, close, sweep
+        description: verdict, usage or lab (the Worker), open, close, sweep
         type: choice
-        options: [verdict, open, close, sweep, usage]
+        options: [verdict, open, close, sweep, usage, lab]
         default: verdict
       reel:
         description: showreel-... (not for sweep)
@@ -29,7 +29,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: app-verdict-${{ inputs.reel || inputs.cmd || 'sweep' }}
+  group: app-verdict-${{ inputs.cmd == 'lab' && github.run_id || inputs.reel || inputs.cmd || 'sweep' }}   # each Lab tap is its own run (a queued one is never dropped)
   cancel-in-progress: false
 
 jobs:
