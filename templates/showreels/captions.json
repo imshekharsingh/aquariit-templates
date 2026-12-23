@@ -8221,7 +8221,7 @@
   "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': relaunch episode Nº 1 (pen cap parked). Built as a standalone three.js page; independent review 40/50 READY TO POST on build 3 (local mix). Brands only in the caption (no brands on screen).",
   "postOn": "2026-12-23",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️\n\nThe window has three panes and the hole is in the middle one. Cabin air reaches the gap, so the outer pane carries the pressure and the middle pane stays ready as the spare. It also lets damp air out, so the window rarely fogs.\n\nSources: the director of technology at window maker GKN Aerospace (via Gizmodo) and KLM's blog.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
