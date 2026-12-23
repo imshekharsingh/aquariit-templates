@@ -19,7 +19,7 @@ NEXT: v3 cloud Draft, finish render, unhide; then posted-check after Sun 27 20:0
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: #2 run 51378904976 DRAFT: PASS b758dd29 (v2 ending; not sent to the app: release check)
+CURRENT DRAFT: #3 run 51389475637 DRAFT: PASS 625ec468 (v3: icons on their own words; not sent to the app: release check)
 CLIENT NOTES: 0 of 0 hold (draft #1; no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Sun 27 Dec 20:00 IST
 
@@ -81,3 +81,4 @@ CRITIC: READY (craft thread, 2026-12-23, November look local draft a8182a22 on 1
 - OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +7 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 FAIL: only 19 % of picture actions have a hit within 80 ms (rule 20 % or more); 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 625ec468 (showreel-95-spinwobble, 40 s)
