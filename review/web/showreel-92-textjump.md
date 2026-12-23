@@ -24,11 +24,11 @@ SCOUT: DONE 22 Dec
 ## SCRIPT
 SCRIPT: Why does the text jump while you read? / A banner loads late, above the article. / It pushes every line down, and you lose your place. / Here's the fix: min height on the banner. / The space is saved before it loads, and your line stays put. / Works on ads, embeds and promo bars.
 
-LOCAL DRAFT: PASS df814f5e voice 32a3e852b947 (showreel-92-textjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:22Z, 107 s)
-UI CLEAN: PASS (showreel-92-textjump; 2026-12-23T04:20Z)
-SCRIPT CLEAR: PASS (showreel-92-textjump; 2026-12-23T04:20Z)
-HERO IDLE: PASS (showreel-92-textjump; 2026-12-23T04:20Z)
-HERO ACTS: PASS (showreel-92-textjump; 2026-12-23T04:20Z)
+LOCAL DRAFT: PASS 26598f42 voice 32a3e852b947 (showreel-92-textjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:33Z, 106 s)
+UI CLEAN: PASS (showreel-92-textjump; 2026-12-23T04:32Z)
+SCRIPT CLEAR: PASS (showreel-92-textjump; 2026-12-23T04:32Z)
+HERO IDLE: PASS (showreel-92-textjump; 2026-12-23T04:32Z)
+HERO ACTS: PASS (showreel-92-textjump; 2026-12-23T04:32Z)
 
 ## GATE (18 items)
 1. Topic: PASS: layout-jump winner family (19-numbers): the line you are reading jumps when a late banner loads above it; one fix; real CSS (MDN min-height, read 22 Dec 2026)
@@ -55,14 +55,14 @@ PREMIUM: animation 8/10 (five jumps with the mark hunting, the winners' screen s
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 216 px at 1080 wide, 5.4x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.45
-- LAB ticks: 0.13 high-band ticks a second against 2.59 picture actions a second; 30 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +36 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 250 px at 1080 wide, 6.0x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.48
+- LAB ticks: 0.13 high-band ticks a second against 1.70 picture actions a second; 38 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +22 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.6 dB, mostly the voice)
 - LAB effects against voice: +0.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 264 deg, saturation 16 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 9 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +36 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +22 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.13 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

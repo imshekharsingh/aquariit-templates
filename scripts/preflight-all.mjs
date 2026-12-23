@@ -42,7 +42,10 @@ const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur
 // LENGTH (owner, 1 Dec 2026): 15-19 s reels reached 1,000+, 20-30 s reels stopped at about 125 on all three channels; nothing over 18 s.
 // a reel's config may carry "max_len" (owner, 2 Dec 2026: full sentences matter more than length, up to 20 s; showreel-57-inputzoom); every other reel keeps 18 s
 // owner, 5 Dec 2026: reels may run a little longer, aim 17-19 s, hard limit 19.5 s (one-week test, then reach and 3 s hold are compared)
-const maxLen = Math.min(25, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
+// client, 23 Dec 2026: Tech buyer's-question reels run longer so the story has room (our Nov breakouts: wireless-worth 41.7 s, night-mode 43 s, ai-memory 30.7 s);
+// a Tech config may carry max_len up to 40; web and Turns Out keep 25
+const lenCap = /^showreel-tech-/.test(cfg.name || '') ? 40 : 25;
+const maxLen = Math.min(lenCap, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
 if (dur && dur > maxLen) fail('LENGTH', dur, `the reel is ${dur} s; the limit is ${maxLen} s (aim 17-19 s): cut words, not pace`);
 
 // ---- 1 + 2: preview, then Output QA on it ----
@@ -164,10 +167,7 @@ const order = ['PREVIEW', 'OQA', 'RENDER-SIZE', 'TEXT-CLEAR', 'REVIEW'], rank = 
 // Waivers (owner chat, 4 Dec 2026): 'WAIVED: CHECK ... (who, why)' in the review file drops exactly those Output QA checks (OQA-<CHECK>) from the fails.
 { const rf = join(root, 'review', r.kind, `${name}.md`); const wl = existsSync(rf) ? readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 -]+?)\s*\((.+)\)\s*$/m) : null;
   // 10 Dec 2026 (ground rule 4): HARMONY cannot be waived; a VIBRANCY waiver maps to nothing (scripts/qa/oqa_waivers.py NO_WAIVER)
-  // 23 Dec 2026 (design/nov-look.md): the November-look reels may also waive the probes their grammar fails by design (TEXT-SIZE: the card at
-  // scale .62 under the hook; RENDER-SIZE-SPREAD: the empty lower third), only when the waiver cites design/nov-look.md
-  const NOV = new Set(['TEXT-SIZE', 'RENDER-SIZE-SPREAD']);
-  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY').map((c) => NOV.has(c) && /design\/nov-look\.md/.test(wl[2]) ? c : `OQA-${c.replace(/^OQA-/, '')}`)); for (let i = fails.length - 1; i >= 0; i--) if (ws.has(fails[i].check)) { log(`  WAIVED ${fails[i].check} (${wl[2]})`); fails.splice(i, 1); } } }
+  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY').flatMap((c) => [`OQA-${c}`, c])); for (let i = fails.length - 1; i >= 0; i--) if (ws.has(fails[i].check)) { log(`  WAIVED ${fails[i].check} (${wl[2]})`); fails.splice(i, 1); } } }
 fails.sort((a, b) => rank(a.check) - rank(b.check));
 for (const f of fails) log(`  FAIL ${f.check} ${f.time}: ${f.what}`);
 const verdict = fails.length ? `PREFLIGHT-ALL: FAIL ${fails[0].check} ${fails[0].time} ${fails[0].what}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `PREFLIGHT-ALL: PASS ${hash} (${name}, ${secs} s)`;

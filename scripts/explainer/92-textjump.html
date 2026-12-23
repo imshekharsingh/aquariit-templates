@@ -52,7 +52,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
 #cap{left:36px;right:36px;top:686px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
-#send{left:36px;top:762px;font:700 18px/1 var(--m);letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+#send{left:36px;top:762px;font:700 18px/1 var(--m);letter-spacing:.08em;color:var(--paper);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -140,7 +140,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var j2 = RD.reduce(function(a, e){ return t >= e[0] ? e[0] : a; }, -9), rp = RD.reduce(function(a, e, i){ return t >= e[0] && i ? RD[i - 1][1] : a; }, r);
     return { y: mix(lineY(rp, t), y, io(P(t, j2, j2 + .35))), lost: 0 }; }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
-  var CODE = '<span class="dim">.banner {</span>\n  <b>min-height:</b>\n    <b>80px;</b>\n<span class="dim">}</span>';
+  var CODE = '<span class="dim">.banner {</span>\n  <b>min-height: 80px;</b>\n<span class="dim">}</span>';
   var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
   function typed(src, n){ var o = '', k = 0, open = [];
     for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
@@ -165,7 +165,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     ['b0', 'b1', 'b2'].forEach(function(id, i){ var e = $(id), on = b.i === i;
       if (!on) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
       if (!fx) { e.style.height = h.toFixed(1) + 'px'; e.style.opacity = cl(h / 24); e.style.transform = 'none'; }
-      else { var k = out(P(t, b.t0, b.t0 + .4)); e.style.height = KEEP + 'px'; e.style.opacity = k; e.style.transform = 'translateY(' + (-14 * (1 - k)).toFixed(1) + 'px)'; } });
+      else { var k = out(P(t, b.t0, b.t0 + .4)); e.style.height = KEEP + 'px'; e.style.opacity = k; e.style.transform = 'translateY(' + (-14 * (1 - k)).toFixed(1) + 'px)'; }
+      e.querySelector('.bs').style.opacity = fx ? 1 : cl((h - 60) / 6); });   // the second line shows only when the box is tall enough for all of it
     var sl = $('slotl'); sl.style.height = KEEP + 'px'; sl.style.opacity = fx ? (out(P(t, A.now - .35, A.now)) * (1 - .6 * P(t, A.loads, A.loads + .4))) : 0;
     // the lines follow the slot; the one you read is bright
     var r = readLine(t), M = markY(t);
@@ -177,10 +178,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     if (!fx && t > .1) JU.forEach(function(j){ var a = 1 - P(t, j[0] + .2, j[0] + 1.6); if (t >= j[0] && a > 0) { var y0 = lineY(r, j[0] - .01) + 3; tr += '<i style="top:' + y0.toFixed(1) + 'px;opacity:' + (.7 * a).toFixed(2) + '"></i>'; } });
     $('trail').innerHTML = tr;
     // ---- the deck: the space kept for the banner (top 510) → code (396) → the space kept (510) → uses → gone at the end ----
-    var dIn = out(P(t, A.banner - .25, A.banner + .05)), m4 = io(P(t, A.works - .3, A.works + .1));
-    var dTop = 510 + (396 - 510) * shrink, dH = 132 + 16 * shrink - 40 * m4, dk = $('deck');
+    var dIn = out(P(t, A.banner - .25, A.banner + .05)), m4 = io(P(t, A.ads - .35, A.ads - .05));
+    var dTop = 510 + (396 - 510) * shrink, dH = 132 - 14 * shrink - 40 * m4, dk = $('deck');
     dk.style.top = dTop + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise * (1 - ex); dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
-    $('sp').style.opacity = Math.max(win(t, A.banner - .15, A.fix - .12, .12), win(t, A.now - .05, A.works - .05, .12));
+    $('sp').style.opacity = Math.max(win(t, A.banner - .15, A.fix - .12, .12), win(t, A.now - .05, A.ads - .1, .12));
     var kept = t >= A.now - .1, bg = $('big'), brk = $('br'), bw = $('bw');
     bg.textContent = kept ? KEEP + ' px' : '0 px'; bg.style.color = kept ? 'var(--acc)' : 'var(--paper)';
     var bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.late - .05, A.late + .3)), bwid = bg.offsetWidth;
@@ -189,8 +190,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     bw.textContent = kept ? 'KEPT BEFORE\nIT LOADS' : 'KEPT FOR THE\nBANNER';
     $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
     $('cd').innerHTML = typed(CODE, 9 + Math.floor((CODE_TXT.length - 9) * P(t, A.fix + .2, A.codeEnd)));
-    var uA = P(t, A.works - .2, A.works - .08); $('uses').style.opacity = uA;
-    [A.ads, A.embeds, A.promo].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var uA = P(t, A.ads - .22, A.ads - .1); $('uses').style.opacity = uA;
+    [A.ads - .1, A.embeds, A.promo].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl = $('deckL'); dl.style.top = (dTop + dH + 14) + 'px';
     dl.textContent = t < A.fix - .12 ? 'SPACE SAVED FOR THE BANNER' : t < A.now - .15 ? 'ONE RULE, ON THE BANNER BOX' : t < A.works - .08 ? 'THE SPACE WAITS FOR IT' : 'ANYTHING THAT LOADS LATE';
     dl.style.color = t < A.fix - .12 ? '#ff5a4a' : '#ffb547'; dl.style.opacity = dIn * rise * (1 - ex);

@@ -18,8 +18,8 @@ CURRENT DRAFT: none yet
 CLIENT NOTES: 0 of 0 hold (no draft yet)
 
 ## SCRIPT
-SCRIPT: Your pan of oil catches fire, so you grab some water. / Never put water on a grease fire. / Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. / Instead, slide a lid over the pan, and turn off the heat. / Send this to whoever's cooking Christmas dinner.
-SCRIPT: TIMED 23 Dec 2026 52 words, 19.3 s, 2.69 w/s (real voice pack 99fc5b4c4418 for v1 sentence times, speed .85; voice.at 0.2 / 4.25 / 7.15 / 13.2 / 17.15; re-timed on the real voice by the local draft)
+SCRIPT: Your pan of oil catches fire, so you grab some water. / Never put water on a grease fire. / Turns out, water sinks under the oil, flashes into steam, and throws burning oil up. / Don't carry it to the sink: leave the pan where it is. / Instead, slide a lid on, and turn off the heat. / Send this to whoever's cooking Christmas dinner.
+SCRIPT: TIMED 23 Dec 2026 62 words, 23.3 s, 2.66 w/s (v2 clearer story: what doesn't work x2, what works; real voice pack 5a48ccb08b37, speed .85; voice.at 0.2 / 4.25 / 7.15 / 13.2 / 17.5 / 21.15)
 TIMING: planned from the mirror-closer and hydroplane packs (speed .85, about 2.6-3.4 w/s a line); re-timed on the real voice pack by the local draft.
 
 ## LOCKED
@@ -34,8 +34,8 @@ TIMING: planned from the mirror-closer and hydroplane packs (speed .85, about 2.
 3. Safe zone: PASS: AUTO SAFE ZONE: ok; no text below y 787 or past x 500 (css); title band y 130-184, captions y 749, send pill y 212, HIGH/OFF label y 664-692
 4. No overlap: PASS: AUTO OVERLAP: none; the caption pill sits on the oven front between the knob row and the door handle; the mark sits above the lid on purpose; nothing else touches at rest
 5. Motion: PASS: the flames move every frame until the lid, the glass tips and freezes, the drop falls, sinks and bursts into steam, the fireball rises and rewinds, the lid slides on, the flames die under it, the knob turns, smoke wisps rise, a 2 % push
-6. Subtitles: PASS: kit word captions for lines 2-4 (<= 4 words, keys never / steam / lid); line 1 is the hook, line 5 the send pill
-7. Voice: PASS: AUTO PREFLIGHT voice: fits on the real voice; 5 timed sentences, 52 words at speed 0.85 (re-timed by the local draft on the real voice)
+6. Subtitles: PASS: kit word captions for lines 2-5 (<= 4 words, keys never / steam / lid); line 1 is the hook, line 5 the send pill
+7. Voice: PASS: AUTO PREFLIGHT voice: fits on the real voice; 6 timed sentences, 62 words at speed 0.85 (re-timed by the local draft on the real voice)
 8. Sound: PASS: one cue per event (swish as the glass tips, tick on the drop, hit on "never", tick on "sinks", whoosh on "steam", hit + whoosh on "throws", swish on the rewind, swish + hit on the lid, tick on "off", tick on the mark), score tense -> lift on "slide" -> resolve on the send line
 9. Payoff: PASS: the lid lands on "lid" and the flames die under it, the knob turns to OFF (teal) on "off", mark "lid on" on the keep frame
 10. Facts: PASS: US Fire Administration cooking safety flyer + pictograph 34, University of Illinois Extension kitchen fires, read 23 Dec 2026
@@ -51,21 +51,26 @@ TIMING: planned from the mirror-closer and hydroplane packs (speed .85, about 2.
 20. Depth: PASS: tiled wall, hob glass top, the pan with its contact shadow and burner glow, the oven front below
 PREMIUM: animation 7/10 (t 11.8 the oil thrown up), cleanliness 7/10 (t 0.5 the burning pan), premium 7/10 (t 20 keep frame) (builder)
 
-## LAB lines (2026-12-22, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 132 px at 1080 wide, 2.6x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 6.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.04
-- LAB ticks: 0.24 high-band ticks a second against 2.55 picture actions a second; 9 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -68 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -14.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.1 dB, mostly the voice)
+## CRITIC + BAR, local draft 64d7da13 on c0ea440 (craft thread, 23 Dec 2026 ~02:40 IST) (v1, superseded)
+Round 1 (b2942b55) BELOW: flat red fireball with a slab mound, dashed debug outline and clipped pan on the lean-in, tiny drop, red teacher box round the glass, weak keep frame. Round 2 checked on all 21 one-second frames + full size at 4, 9, 11, 11.5, 18 s: the fireball now has a white-hot core, a plume, oil drops on arcs and warms the room; the lean-in keeps the pan whole with no outline; the stop badge sits on the glass; HIGH lands in one step; the keep frame reads "lid on" / "heat off" with the crossed-out glass as the before. The pan acts on every line (flare on "grease fire", drop sinks, steam, burst, lid slides, flames die, knob to OFF). Note for later, not blocking: the steam flash at ~10 s still reads a little like a white dish in the pan.
+Bar round on v1 (before the v2 story change, no longer the gate): HOLDS vs parking-signs + ref-49 ... acts Y (craft thread, 2026-12-23)
+Critic round on v1: ready (craft thread, 2026-12-23, local draft 64d7da13). v2 (23 Dec ~09:30 IST) adds the 'don't carry it to the sink' beat and needs a new bar review.
+
+## LAB lines (2026-12-23, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 70 px at 1080 wide, 2.0x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 6.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.03
+- LAB ticks: 0.21 high-band ticks a second against 2.36 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -63 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 37 deg, saturation 4 %))
-- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset -68 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 9 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -63 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 64d7da13 voice e20701799f06 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-22T20:55Z, 182 s)
-UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
-SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
-HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
-HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-22T20:53Z)
+LOCAL DRAFT: PASS 73b173b0 voice 5a48ccb08b37 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:19Z, 176 s)
+UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
