@@ -8498,5 +8498,48 @@
    "firstSecondTension": "yes",
    "payoff": "verdict"
   }
+ },
+ "showreel-c3-why-stop-sign": {
+  "channel": "c3",
+  "engine": "c3-3d",
+  "concept": "Turns Out · Why is it like that? Nº 3: why are stop signs eight-sided? (from the main road you only see the sign's plain grey back; other signs are circles, triangles, diamonds or squares; only a stop sign may have eight sides, so even its back tells you the side road has to stop).",
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 3, tests an answer most viewers only half know (fresh viewer: unsure, 4/5 want to watch). Board v3 (critic 16/20). Placeholder page until built.",
+  "postOn": "2026-12-25",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nFrom the main road you see a stop sign from behind: no word, no red. But no other sign is allowed eight sides, so even the plain back tells you the side road has to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why are stop signs octagons",
+   "stop sign shape",
+   "why stop signs have eight sides",
+   "octagon stop sign",
+   "back of a stop sign",
+   "why is it like that",
+   "road signs"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#roadsigns",
+   "#didyouknow",
+   "#learningtodrive"
+  ],
+  "sources": [
+   {
+    "title": "US Federal Highway Administration, Manual on Uniform Traffic Control Devices (2009), Section 2A.09 and Table 2A-4: the octagon is used exclusively for STOP",
+    "url": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm"
+   },
+   {
+    "title": "Seventeenth and Eighteenth Reports of the State Highway Commission to the Governor of Virginia (1925), p. 37, via Wikipedia: Stop sign",
+    "url": "https://en.wikipedia.org/wiki/Stop_sign"
+   }
+  ],
+  "style": {
+   "lengthS": 29.6,
+   "hookType": "question",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }

@@ -4901,3 +4901,6 @@ Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316
 
 ## 23 Dec 2026 ~21:30 IST · claude/project-thread-rc961b · Turns Out Nº 2 manhole cover: build 3 page + review for Thu 24 Dec 20:00
 - scripts/channel3/why-manhole.html = build 3 + finish fixes (window.CUES mapped to the sound kinds, HOLDS on the end card); review/c3/showreel-c3-why-manhole.md (LEARNING PASS: YES from an independent critic, PREMIUM 7/7/7 after three finish re-scores in motion) + .board.md. PREFLIGHT-ALL PASS 2da93832. Still hidden: unhide after the cloud render is compared with the reviewed file (/mnt/project-files/turns-out-rethink/ep2-manhole/ep2-manhole-b3-finish3.mp4).
+
+## 23 Dec 2026 ~19:50 IST · claude/project-thread-rc961b · Turns Out Nº 3 stop sign: config + placeholder page for its voice pack (hidden)
+- scripts/channel3/why-stop-sign.json/.html (placeholder page; c3-3d lane), captions.json hidden postOn Fri 25 Dec 20:00, board v3 in review/c3/showreel-c3-why-stop-sign.board.md (independent board critic 16/20 on v2, fixes applied). Facts: MUTCD 2009 §2A.09 (octagon exclusively STOP) + Virginia highway commission report 1925 (drivers facing the back). Next: voice pack, then the scene.
