@@ -20,6 +20,12 @@ look (design/safety.md rule 1). A reference is never a grading anchor: the grade
    (`gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/asks.yml/dispatches -f ref=main -f 'inputs[action]=refs'`), wait for
    the run, read its log through `gh api .../actions/jobs/<job>/logs` (REF lines: id, date, state, file). A reference is NEW when its state is
    `new` and its id has no RS line yet. None: stop here (one line in the run's reply: "no new reference").
+   **Sent from the app (24 Dec 2026):** the "+ Reference" button promises the client that a reference whose alert failed is picked up at this 06:00
+   check. So list EVERY new reference, not only the one you study: one with no reply yet and no RS line was missed. Set each of those at once with
+   `refs-done` `{"ids":[<id>],"state":"new","note":"Being studied"}` (the app then says so) and tell the coordinator its number, channel and kind: a
+   reference about a look goes to the thread "Find out if we can make this reel style", one about a topic to that channel's own thread. One whose
+   reply is already "Being studied" has a thread on it: leave it to that thread, unless it is over 2 days old. When studied, the `refs-done` note
+   opens with one or two plain lines on what we took from it: he reads exactly that in the app.
 3. **Measure** (skill reverse-any-video, "Study with the lab"): `refs-study` with
    `{"ids":[<id>],"probe":true,"sheets":true,"lab":true,"reels":["<newest web reel>.mp4"]}`, then
    `node scripts/media/from-log.mjs <run id> out/ref-study/ref-<id>` for the sheets and the lab's key-moment strips. Pick 4-6 moments where the
