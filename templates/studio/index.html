@@ -131,7 +131,7 @@ main { position: relative; }
 .lane-l { margin: 0; font-size: 13px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; } .lane-l .k { min-width: 72px; color: var(--dim); } .lane-l b { font-weight: 600; color: var(--tx); }
 .lane-l.t-good b { color: #5fd391; } .lane-l.t-work b { color: #f2be4a; } .lane-l.t-none b { color: var(--mut); font-weight: 500; }
 .lane .lane-go { grid-column: 2; } .lane.done { padding: 8px 10px; } .lane.done .lane-th { width: 40px; } .lane.done { grid-template-columns: 40px 1fr; }
-.lane.empty { grid-template-columns: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border-style: dashed; } .lane-why { color: var(--mut); font-size: 13px; }
+.lane.empty { grid-template-columns: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border-style: dashed; } .lane.empty .pill { white-space: nowrap; flex: none; } .lane-why { color: var(--mut); font-size: 13px; }
 .lane-q { margin: 0; color: var(--mut); font-size: 12.5px; }
 .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cells.one { grid-template-columns: 1fr; } .cell { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--s2); align-content: start; min-width: 0; }
 .cell small { color: var(--mut); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; } .cell b { font-size: 14px; } .cell span { font-size: 12.5px; color: var(--mut); overflow-wrap: anywhere; }

@@ -7990,12 +7990,7 @@
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Monospace stops",
-    "the wiggle."
-   ],
-   "t": 1.6
+   "image": "scripts/cover/art/showreel-93-tabmono.jpg"
   },
   "hashtags": [
    "#css",
@@ -8057,12 +8052,7 @@
   "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your",
-    "spinner wobble?"
-   ],
-   "t": 2.6
+   "image": "scripts/cover/art/showreel-95-spinwobble.jpg"
   },
   "hashtags": [
    "#css",
@@ -8108,12 +8098,7 @@
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your list",
-    "teleport when you sort?"
-   ],
-   "t": 2.6
+   "image": "scripts/cover/art/showreel-97-listsort.jpg"
   },
   "hashtags": [
    "#css",
@@ -8412,12 +8397,7 @@
   "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
   "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your toggle",
-    "switch feel so cheap?"
-   ],
-   "t": 2.1
+   "image": "scripts/cover/art/showreel-97-toggle.jpg"
   },
   "hashtags": [
    "#css",
