@@ -5017,3 +5017,5 @@ A hidden reel with looked.ok false and no heldNote used to leave its day reading
 - Turns Out plane window is public: https://youtube.com/shorts/Z1DYXbk0rEo (no hand upload was there; marked in the app).
 - ig-publish.yml `short`: 3 tries a minute apart, because nothing starts it again once the reel is marked Posted. If all fail the run is red: run yt-publish.yml mode=post for that reel.
 - Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
+## 23 Dec 2026 ~23:05 IST · Last posts strip
+"How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
