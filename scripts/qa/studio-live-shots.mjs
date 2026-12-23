@@ -20,10 +20,12 @@ for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
   await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
   // the artifact store is not reachable from every session: each screen also goes to the log as a JPEG (read-only look, nothing tapped that writes)
   console.log(`SHOT ${s} ` + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64'));
-  console.log(`SCREEN ${s}:`, (await txt('main .hero, main h2, .lineup > *, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
+  console.log(`SCREEN ${s}:`, (await txt('main .needs, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
 }
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
-const post = await page.$('.lineup .card .btn.go');
+// the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
+const rvb = await page.$('.needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+const post = await page.$('.lane .lane-go');
 if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
 await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
 await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
@@ -42,5 +44,8 @@ if (want[0]) { await page.goto(B + '/#reel=' + want[0]); await page.waitForTimeo
   console.log('SHOT reel-link ' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')); }
 const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
 console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
+// Mac size: Today on a laptop screen
+{ const mc = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: await ctx.storageState() }), mp = await mc.newPage(); await mp.goto(B + '/'); await mp.waitForTimeout(9000);
+  console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64')); await mc.close(); }
 console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
 await b.close();
