@@ -57,20 +57,20 @@ Bar round on v1 (before the v2 story change, no longer the gate): HOLDS vs parki
 Critic round on v1: ready (craft thread, 2026-12-23, local draft 64d7da13). v2 (23 Dec ~09:30 IST) adds the 'don't carry it to the sink' beat and needs a new bar review.
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 66 px at 1080 wide, 1.4x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 70 px at 1080 wide, 2.0x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 6.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.03
-- LAB ticks: 0.21 high-band ticks a second against 2.11 picture actions a second; 8 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -75 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.21 high-band ticks a second against 2.36 picture actions a second; 7 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -63 ms against its frame (sound early by more than 45 ms; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -18 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 33 deg, saturation 4 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 WARN: hit offset -75 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 8 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 38 deg, saturation 4 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 WARN: hit offset -63 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 7 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 93ab77a5 voice 5a48ccb08b37 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:06Z, 171 s)
-UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-23T04:04Z)
-SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-23T04:04Z)
-HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-23T04:05Z)
-HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-23T04:05Z)
+LOCAL DRAFT: PASS 73b173b0 voice 5a48ccb08b37 (showreel-c3-grease-fire; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T04:19Z, 176 s)
+UI CLEAN: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+SCRIPT CLEAR: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+HERO IDLE: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
+HERO ACTS: PASS (showreel-c3-grease-fire; 2026-12-23T04:17Z)
