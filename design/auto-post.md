@@ -31,6 +31,8 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
+- The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
+  starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
 - Late approval (he approves after his time has passed): it goes as soon as possible. The window stays open 24 h (late_hours) after his time, or after
   his approval when that came later, so an old approval never fires days later on its own.
 - The app's own Instagram watch (posted-watch) still marks posts made by hand.

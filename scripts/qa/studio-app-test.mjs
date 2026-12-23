@@ -17,7 +17,7 @@ const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false });
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
-const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
+const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad', 'showreel-story-1-dad-texts'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
 const trial = { today: TODAY, channel: 'web', clock: '20:00', queue: [{ day: TODAY, reel: 'showreel-92-textjump', kind: 'experiment', first_line: 'Why does the line you are reading jump? 📰' }, { day: '2026-12-24', reel: 'showreel-91-btnwiggle', kind: 'experiment' }],
@@ -44,6 +44,7 @@ const b = await chromium.launch(), fails = [], errors = [];
 const MAC = process.argv.includes('--mac');
 // the web studio switch: off in the main run (he posts web by hand: Post buttons), on with --web-auto
 const AUTO_WEB = process.argv.includes('--web-auto');
+let FAIL_REVIEW = false;
 const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
@@ -61,6 +62,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/trial/hand') { calls.push(m + ' ' + p + ' ' + route.request().postData()); trial.rows.push({ day: TODAY, reel: 'showreel-92-textjump', state: 'posted', at: new Date(NOW).toISOString() }); return json({ ok: true }); }
   if (p === '/lab/lab.json') return json(labFile);
   if (p === '/api/review' && m === 'GET') return json({ reviews, stats: { web: { reviewed: 3, firstTime: 2 } } });
+  if (p === '/api/review' && FAIL_REVIEW) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/review') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData());
     if (bd.act === 'approve') reviews[bd.key] = { state: 'approved', day: bd.day, time: bd.time, valid: true }; else if (bd.act === 'notfit') reviews[bd.key] = { state: 'rework', day: bd.day, note: bd.note, valid: false }; else delete reviews[bd.key]; return json({ ok: true }); }
   if (p === '/api/shorts') return json({ posted: {} });
@@ -93,12 +95,13 @@ ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'da
 ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
 ok(await attr('story', 'data-ig') === 'setup' && /No account yet/.test(await (await lane('story')).textContent()), 'Today: storytelling row is one line (no account yet)');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
-ok(await attr('web', 'data-shorts') === 'setup' && /Shorts: channel not connected yet/.test(await (await lane('web')).textContent()) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
+ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
 ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && await page.$('.setup-row[data-id="setup-ig-story"] .cell-add'), 'Today: To set up lists each missing channel once with Add');
 ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
 ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
+{ const st = await page.$$('[data-story]'); ok(st.length === 1 && /1\. Dad learns to text/.test(await st[0].textContent()) && /Waiting for the Instagram account/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
 if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');
@@ -161,6 +164,9 @@ if (rvBtn) { await rvBtn.click(); await page.waitForTimeout(450); const rs = awa
   await page.fill('#sheet input[type=time]', '21:30'); await page.click('#sh-foot [data-act=approve]'); await page.waitForTimeout(600);
   ok(calls.some((c) => /POST \/api\/review .*"act":"approve".*"day":"2026-12-24".*"time":"21:30"/.test(c)), 'Approve posts the day and his time');
   ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="ready"]') && /9:30 PM/.test(await page.textContent('.cal-reel[data-reel="showreel-91-btnwiggle"]')), 'After approval: the reel is OK at 9:30 PM'); }
+// a failed Approve: clear message, sheet stays, nothing looks saved
+FAIL_REVIEW = true; await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300); { const rb = await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"]'); if (rb) { await rb.click(); await page.waitForTimeout(450); await page.click('#sh-foot [data-act=approve]'); await page.waitForTimeout(600);
+  ok(/Not saved/.test(await page.textContent('#toast')) && await page.$('#sheet.on'), 'A failed Approve says "Not saved" and keeps the sheet open'); await page.click('#sh-x'); await page.waitForTimeout(400); } else ok(false, 'a reel to review for the failure test'); } FAIL_REVIEW = false;
 // Calendar, Library, Growth, Archive
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok((await page.$$('.cal-day')).length === 7, 'Calendar: 7 days'); await shot('6-calendar'); await shot('6-calendar-full', true);

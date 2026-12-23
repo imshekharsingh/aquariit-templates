@@ -14,7 +14,7 @@ import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // t
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
-const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html';
+const PUBLIC = (p) => p === '/login' || p === '/logout' || p === '/manifest.webmanifest' || p === '/sw.js' || p.startsWith('/icons/') || p === '/tips' || p === '/tips/' || p === '/tips/index.html' || p === '/privacy' || p === '/privacy/' || p === '/privacy/index.html';   // /privacy: the YouTube sign-in app's public privacy page (Google needs one to publish the app, 23 Dec 2026)
 const enc = new TextEncoder();
 
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -140,10 +140,13 @@ const go = (location, extra = {}) => new Response(null, { status: 303, headers: 
 
 // ---- Instagram performance in D1 (same "DB" binding): daily account snapshots and per-reel metrics. Written once a day by the collector
 // (it signs in like any client and POSTs /api/perf/ingest), read by /performance/. Without the binding the API answers 501. ----
-let perfReady = null;
+// "are the tables there" flags (perfReady, reviewReady, ...): a plain true once a request has finished creating them, never a shared pending promise.
+// On Workers a promise belongs to the request that made it: when that request ended early, every later request awaiting it failed (live 23 Dec 2026:
+// /api/review, /api/auto answered 503 "db-unavailable"). CREATE ... IF NOT EXISTS is safe to run twice. Test: scripts/qa/db-ready-test.mjs
+let perfReady = false;
 async function perfDb(env) {
   if (!env.DB) return null;
-  perfReady = perfReady || env.DB.batch([
+  if (!perfReady) { await env.DB.batch([
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_account (day TEXT PRIMARY KEY, username TEXT, followers INTEGER, follows INTEGER, media_count INTEGER)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_media (ig_id TEXT PRIMARY KEY, template_id TEXT, permalink TEXT, posted_at TEXT, caption TEXT, kind TEXT, duration_s REAL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_metrics (ig_id TEXT NOT NULL, day TEXT NOT NULL, views INTEGER, reach INTEGER, likes INTEGER, comments INTEGER, saves INTEGER, shares INTEGER, watch_avg_ms INTEGER, watch_total_ms INTEGER, PRIMARY KEY (ig_id, day))'),
@@ -158,9 +161,8 @@ async function perfDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_media_runs (ig_id TEXT NOT NULL, at TEXT NOT NULL, views INTEGER, reach INTEGER, saves INTEGER, shares INTEGER, watch_avg_ms INTEGER, follows INTEGER, profile_visits INTEGER, profile_activity INTEGER, extra TEXT, PRIMARY KEY (ig_id, at))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_audience (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, breakdown TEXT NOT NULL, k TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric, breakdown, k))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_insights_day (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric))'),
-  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
-    .catch((e) => { perfReady = null; throw e; });
-  await perfReady;
+  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}));   // already there after the first run
+    perfReady = true; }
   return env.DB;
 }
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -274,11 +276,10 @@ async function perfApi(request, env, p, url) {
 
 // ---- Cards at the top of the app (owner, 1 Nov 2026: "the app should show me everything"): the daily audit, the spare-usage night's report.
 // Primary account only. Written by the "Audit card" workflow (scripts/post-card.mjs signs in with the BASIC_AUTH secrets), deleted for good by "Mark read".
-let cardsReady = null;
+let cardsReady = false;
 async function cardsDb(env) {
   if (!env.DB) return null;
-  cardsReady = cardsReady || env.DB.exec('CREATE TABLE IF NOT EXISTS app_cards (id TEXT PRIMARY KEY, kind TEXT NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL, at TEXT NOT NULL)').catch((e) => { cardsReady = null; throw e; });
-  await cardsReady;
+  if (!cardsReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS app_cards (id TEXT PRIMARY KEY, kind TEXT NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL, at TEXT NOT NULL)'); cardsReady = true; }
   return env.DB;
 }
 const CARD_ID = /^\/api\/cards\/([a-z0-9-]{1,60})$/, CHANNELS = ['web', 'tech', 'c3'];
@@ -316,11 +317,10 @@ async function cardsApi(request, env, p) {
 // ---- "Needs you" (owner, 1 Nov 2026: "add to-dos that need my input, in the app, so everything gets covered from there"): questions and tasks for
 // the owner, above the cards. Answering stores the reply and takes the item off the list; Claude sessions read open replies with the "Owner answers"
 // workflow (scripts/asks.mjs), act on them, then clear them. Primary account only.
-let asksReady = null;
+let asksReady = false;
 async function asksDb(env) {
   if (!env.DB) return null;
-  asksReady = asksReady || env.DB.exec('CREATE TABLE IF NOT EXISTS owner_asks (id TEXT PRIMARY KEY, body TEXT NOT NULL, created TEXT NOT NULL, answer TEXT, answered_at TEXT)').catch((e) => { asksReady = null; throw e; });
-  await asksReady;
+  if (!asksReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS owner_asks (id TEXT PRIMARY KEY, body TEXT NOT NULL, created TEXT NOT NULL, answer TEXT, answered_at TEXT)'); asksReady = true; }
   return env.DB;
 }
 const ASK_ID = /^\/api\/asks\/([a-z0-9-]{1,60})(\/answer)?$/;
@@ -361,17 +361,15 @@ async function asksApi(request, env, p, url) {
 // so you visit it first before resuming"): the owner types feedback any time (optional channel); every Claude run reads the new items first with the
 // "Owner answers" workflow (scripts/asks.mjs, action read or feedback), acts on them or files them in design/todo.md, then marks them done with a
 // short note (action feedback-done), which the app shows under the item. Primary account only.
-let fbReady = null;
+let fbReady = false;
 async function fbDb(env) {
   if (!env.DB) return null;
-  fbReady = fbReady || env.DB.exec('CREATE TABLE IF NOT EXISTS owner_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, channel TEXT, body TEXT NOT NULL, state TEXT NOT NULL DEFAULT \'new\', note TEXT, done_at TEXT)')
+  if (!fbReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS owner_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, channel TEXT, body TEXT NOT NULL, state TEXT NOT NULL DEFAULT \'new\', note TEXT, done_at TEXT)')
     // read_at (owner, 14 Nov 2026: the side menu shows one reply at a time with "Mark read"): when the owner has read Claude's note
     // flow (owner, 24 Nov 2026): flag = received | reviewed | in_progress | done | closed; reviewed_by = Fable / Opus; report + proof (a check name, or an image in R2 fb/<id>.jpg)
     // 18 Dec 2026: read the columns first and add only the missing ones (8 failing ALTERs on every cold start were needless writes)
     .then(() => env.DB.prepare('PRAGMA table_info(owner_feedback)').all().then((x) => (x.results || []).map((c) => c.name)).catch(() => []))
-    .then((have) => Promise.all(['read_at', 'flag', 'reviewed_by', 'report', 'proof', 'proof_img', 'closed_at', 'priority'].filter((c) => !have.includes(c)).map((c) => env.DB.prepare(`ALTER TABLE owner_feedback ADD COLUMN ${c} TEXT`).run().catch(() => {}))))
-    .catch((e) => { fbReady = null; throw e; });
-  await fbReady;
+    .then((have) => Promise.all(['read_at', 'flag', 'reviewed_by', 'report', 'proof', 'proof_img', 'closed_at', 'priority'].filter((c) => !have.includes(c)).map((c) => env.DB.prepare(`ALTER TABLE owner_feedback ADD COLUMN ${c} TEXT`).run().catch(() => {})))); fbReady = true; }
   return env.DB;
 }
 const FB_CH = ['web', 'tech', 'c3', 'app'], FB_ID = /^\/api\/feedback\/([0-9]{1,9})\/done$/, FB_READ = /^\/api\/feedback\/([0-9]{1,9})\/read$/;
@@ -403,11 +401,10 @@ export function verdictWake(env, text, fetchFn = fetch) {
 // Then you move to the next piece"): the tasks live in templates/lab/lab.json (served at /lab/lab.json); this stores each Done (and Undo) in D1
 // lab_state and comments it on the GitHub issue labelled lab-log (app-verdict.yml cmd=lab), so a builder watching that issue hears it at once.
 export const LAB_ID = /^[a-z0-9][a-z0-9-]{1,60}$/;
-let labReady = null;
+let labReady = false;
 async function labDb(env) {
   if (!env.DB) return null;
-  labReady = labReady || env.DB.exec('CREATE TABLE IF NOT EXISTS lab_state (id TEXT PRIMARY KEY, done_at TEXT, answer TEXT, undone_at TEXT)').catch((e) => { labReady = null; throw e; });
-  await labReady; return env.DB;
+  if (!labReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS lab_state (id TEXT PRIMARY KEY, done_at TEXT, answer TEXT, undone_at TEXT)'); labReady = true; } return env.DB;
 }
 export function labWake(env, text, fetchFn = fetch) {
   const token = wakeToken(env); if (!token) return null;
@@ -525,14 +522,12 @@ async function feedbackApi(request, env, p, url, ctx) {
 // under refs/ (never the repo), at most REF_MAX bytes. Claude runs read the new ones with the "Owner answers" workflow (scripts/asks.mjs, action refs:
 // REF lines and small previews), study each into design/references.md (techniques only, never a piece) and set its state with a note (refs-done):
 // new -> studied -> used. The owner may delete one (row and file). Primary account only.
-let refReady = null;
+let refReady = false;
 async function refDb(env) {
   if (!env.DB) return null;
-  refReady = refReady || env.DB.exec("CREATE TABLE IF NOT EXISTS owner_refs (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, channel TEXT, url TEXT, file_key TEXT, file_type TEXT, file_name TEXT, size INTEGER, note TEXT, state TEXT NOT NULL DEFAULT 'new', reply TEXT, done_at TEXT)")
+  if (!refReady) { await env.DB.exec("CREATE TABLE IF NOT EXISTS owner_refs (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, channel TEXT, url TEXT, file_key TEXT, file_type TEXT, file_name TEXT, size INTEGER, note TEXT, state TEXT NOT NULL DEFAULT 'new', reply TEXT, done_at TEXT)")
     // flow (owner, 24 Nov 2026): checklist = JSON [{t, c: keep|skip|ask|null, th: [{w, t, at}]}], stills = number of report stills in R2 (refs/<id>-still-<n>.jpg), upload_id = a multipart upload in progress, closed_at = closed (video kept 30 days, then deleted)
-    .then(() => Promise.all(['checklist', 'stills', 'upload_id', 'closed_at'].map((c) => env.DB.prepare(`ALTER TABLE owner_refs ADD COLUMN ${c} TEXT`).run().catch(() => {}))))
-    .catch((e) => { refReady = null; throw e; });
-  await refReady;
+    .then(() => Promise.all(['checklist', 'stills', 'upload_id', 'closed_at'].map((c) => env.DB.prepare(`ALTER TABLE owner_refs ADD COLUMN ${c} TEXT`).run().catch(() => {})))); refReady = true; }
   return env.DB;
 }
 // up to 1 GB (owner, 24 Nov 2026): a file over REF_SINGLE goes up in parts (R2 multipart through this Worker, each part under REF_PART, which stays below the 100 MB request limit)
@@ -718,14 +713,13 @@ async function probeFeedbackApi(request, env) {
 const RQ_CH = ['web', 'tech', 'c3'], RQ_DAY = /^\d{4}-\d{2}-\d{2}$/, RQ_TIME = /^([01]\d|2[0-3]):[0-5]\d$/, RQ_REEL = /^[a-z0-9][a-z0-9-]{2,79}$/;
 const rqDayOk = (d) => typeof d === 'string' && RQ_DAY.test(d) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
 const rqFeedbackText = (ch, day, at, note) => `NEW REEL ${ch} ${day} ${at}: ${(note || '').replace(/\s+/g, ' ').trim() || '(no topic given: pick one from the plan)'}`;
-let rqReady = null;
+let rqReady = false;
 async function rqDb(env) {
   if (!env.DB) return null;
-  rqReady = rqReady || env.DB.batch([
+  if (!rqReady) { await env.DB.batch([
     env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, post_on TEXT NOT NULL, post_at TEXT NOT NULL, note TEXT, created TEXT NOT NULL, state TEXT NOT NULL DEFAULT \'open\', reel TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_schedule (reel TEXT PRIMARY KEY, post_on TEXT NOT NULL, post_at TEXT NOT NULL, updated TEXT NOT NULL)'),
-  ]).catch((e) => { rqReady = null; throw e; });
-  await rqReady;
+  ]); rqReady = true; }
   return env.DB;
 }
 async function reelRequestApi(request, env, p) {
@@ -771,10 +765,10 @@ async function reelRequestApi(request, env, p) {
   }
   return jres({ error: 'not-found' }, 404);
 }
-let probeReady = null;
+let probeReady = false;
 async function probeApi(request, env, url) {
   if (!env.DB) return jres({ error: 'no-db' }, 501);
-  try { probeReady = probeReady || env.DB.exec('CREATE TABLE IF NOT EXISTS probe_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, found TEXT NOT NULL, acted INTEGER NOT NULL DEFAULT 0, what TEXT, keys TEXT)').catch((e) => { probeReady = null; throw e; }); await probeReady; } catch { return jres({ error: 'db-unavailable' }, 503); }
+  try { if (!probeReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS probe_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, found TEXT NOT NULL, acted INTEGER NOT NULL DEFAULT 0, what TEXT, keys TEXT)'); probeReady = true; } } catch { return jres({ error: 'db-unavailable' }, 503); }
   if (request.method === 'GET') {
     const hours = Math.max(1, Math.min(840, Number(url.searchParams.get('hours')) || 24)), since = new Date(Date.now() - hours * 3600e3).toISOString();
     const { results } = await env.DB.prepare('SELECT id, at, found, acted, what, keys FROM probe_log WHERE at >= ?1 ORDER BY at, id LIMIT 2000').bind(since).all();
@@ -800,12 +794,10 @@ async function probeApi(request, env, url) {
 // thumb = a small JPEG as base64 (at most 200 KB), kept in R2 under stage/ and shown on the card.
 const STAGE_IDS = ['researching', 'topic', 'building', 'stills', 'video', 'checking', 'ready', 'skipped', 'posted', 'failed'],   // failed (task 13, 27 Nov 2026): the line starts with the step that failed ("building: no access to the repo")
       STAGE_THUMB_MAX = 200 * 1024;
-let stageReady = null;
+let stageReady = false;
 async function stageDb(env) {
   if (!env.DB) return null;
-  stageReady = stageReady || env.DB.exec('CREATE TABLE IF NOT EXISTS studio_stage (reel TEXT PRIMARY KEY, ch TEXT NOT NULL, day TEXT NOT NULL, stage TEXT NOT NULL, model TEXT, line TEXT, pct INTEGER, thumb INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)')
-    .catch((e) => { stageReady = null; throw e; });
-  await stageReady;
+  if (!stageReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS studio_stage (reel TEXT PRIMARY KEY, ch TEXT NOT NULL, day TEXT NOT NULL, stage TEXT NOT NULL, model TEXT, line TEXT, pct INTEGER, thumb INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)'); stageReady = true; }
   return env.DB;
 }
 async function stageKeyOk(request, env) {
@@ -908,10 +900,10 @@ function spareWindow(now = Date.now()) {   // the next reset (Wed 04:30 IST) and
   if (reset <= ist) reset += 7 * DAY_MS;
   return { week: new Date(reset).toISOString().slice(0, 10), show: ist >= reset - 7.5 * 3600e3, until: new Date(reset - IST_MS).toISOString() };
 }
-let spareReady = null;
+let spareReady = false;
 async function spareDb(env) {
   if (!env.DB) return null;
-  spareReady = spareReady || env.DB.batch([
+  if (!spareReady) { await env.DB.batch([
     env.DB.prepare('CREATE TABLE IF NOT EXISTS spare_skip (week TEXT PRIMARY KEY, at TEXT NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS spare_push_log (at TEXT PRIMARY KEY, devices INTEGER NOT NULL, sent INTEGER NOT NULL, failed INTEGER NOT NULL, note TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS push_subs (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, at TEXT NOT NULL)'),
@@ -919,8 +911,7 @@ async function spareDb(env) {
     // D1 daily read limit (10 Dec 2026): without this index the 2-minute cron's prune scanned the whole 14-day log (~10k rows) every run, about 7M rows read a day
     env.DB.prepare('CREATE INDEX IF NOT EXISTS cron_log_at ON cron_log (at)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS push_ack (at TEXT NOT NULL, tag TEXT NOT NULL, shown TEXT)'),
-  ]).catch((e) => { spareReady = null; throw e; });
-  await spareReady;
+  ]); spareReady = true; }
   return env.DB;
 }
 async function spareApi(request, env, p, url) {
@@ -1053,27 +1044,25 @@ export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
   const q = (((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel));
   return q && caps[q.reel] ? { key, reel: q.reel, m: caps[q.reel], first: q.first_line || '', postOn: t[1] } : null;
 }
-let reviewReady = null;
+let reviewReady = false;
 async function reviewDb(env) {
   if (!env.DB) return null;
   // one statement per exec, like every other table here (live 23 Dec 2026: the batched CREATE TABLE answered db-unavailable)
   const ddl = (q) => (typeof env.DB.exec === 'function' ? env.DB.exec(q) : env.DB.prepare(q).run());
-  reviewReady = reviewReady || ddl('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)')
-    .then(() => ddl('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)'))
-    .catch((e) => { reviewReady = null; throw e; });
-  await reviewReady; return env.DB;
+  if (!reviewReady) { await ddl('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL)')
+    .then(() => ddl('CREATE TABLE IF NOT EXISTS review_log (id INTEGER PRIMARY KEY AUTOINCREMENT, reel TEXT NOT NULL, ch TEXT, act TEXT NOT NULL, note TEXT, sig TEXT, at TEXT NOT NULL)')); reviewReady = true; } return env.DB;
 }
 export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 // what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
 export async function reviewSig(env, reel, m, first = '') {
   if (!env.REELS) return null;
-  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4').catch(() => null), env.REELS.head('c/' + reel + '-cover.jpg').catch(() => null)]);
+  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4'), env.REELS.head('c/' + reel + '-cover.jpg')]);   // a store fault throws: it must never look like a changed file
   if (!v) return null;
   return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
 }
 // { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
 async function reviewRows(db, names) {
-  const { results } = await db.prepare('SELECT * FROM reel_review').all().catch(() => ({ results: [] }));
+  const { results } = await db.prepare('SELECT * FROM reel_review').all();   // a read fault throws (503 / next tick): it must never look like "not approved"
   const out = {}; for (const r of results || []) if (!names || names.includes(r.reel)) out[r.reel] = r; return out;
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
@@ -1122,9 +1111,11 @@ async function reviewApi(request, env, p, ctx) {
   if (!db) return jres({ error: 'no-db' }, 501);
   const caps = await captionsOf(env).catch(() => ({}));
   const one = /^\/api\/review\/(.+)$/.exec(p);
-  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400); return jres(await reviewOf(env, key, caps)); }
+  if (request.method === 'GET' && one) { const key = decodeURIComponent(one[1]); if (!REVIEW_KEY.test(key)) return jres({ error: 'bad-request' }, 400);
+    try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
-    const rows = await reviewRows(db, null), reviews = {};
+    let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
+    const reviews = {};
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
       reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
@@ -1456,7 +1447,14 @@ export function autoPostPlan(now, cfg, caps, state) {
   return out;
 }
 // his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
-async function autoApprovals(env, caps = null) { try { return await listApprovals(env, caps); } catch { return []; } }
+// Every read below is strict: a database or store fault throws, the tick ends there and the next one (2 min) starts over, so a blip can neither drop
+// an approved reel nor hide that one is already posted, held or switched off.
+const autoApprovals = (env, caps = null) => listApprovals(env, caps);
+// a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
+async function autoUncount(env, db, id, title) {
+  await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
+  try { await notifyDb(env); await sendType(env, db, 'failed', 'auto-later:' + id, { title: `${title}: upload delayed`, body: 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
+}
 async function autoDb(env) {
   const db = await postDbOf(env); if (!db) return null;
   await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL)'),
@@ -1466,34 +1464,37 @@ async function autoDb(env) {
   return db;
 }
 async function autoState(env, db, names, approvals = []) {
-  const all = async (q) => ((await db.prepare(q).all().catch(() => ({}))).results || []);
+  await trialDb(env);   // the trial rows' table
+  const all = async (q) => ((await db.prepare(q).all()).results || []);
   const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) if (names.includes(r.reel)) rows[r.reel] = r;
   const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
   const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
-  const video = {}; for (const n of names) { try { video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4'))); } catch { video[n] = false; } }
+  const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
   return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
+// (a read fault throws: the reminders wait for the next tick instead of asking him to post a reel the studio is posting)
 async function autoOwned(env, db, caps) {
-  try { const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
-    const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
-    return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
+  const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+  const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
+  return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
       return c && c.on && m.channel === e.ch && !st.off.has(e.ch) && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
-  } catch { return new Set(); }
 }
-async function autoPost(env, now = Date.now()) {
+export async function autoPost(env, now = Date.now()) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
   const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
   // a running studio post silent for 30 min is dead: failed, with a push (a retry checks Instagram first, so it never posts twice)
   for (const r of ((await db.prepare("SELECT * FROM ig_publish WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
     if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
       await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(r.reel, 'The post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
-      await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
+      if (r.line === 'Starting (studio)') await autoUncount(env, db, r.reel, pushWho(r.reel, caps[r.reel]));   // it never got past the start
+      else await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
   const tdays = es.filter((e) => e.trial).map((e) => e.tday);   // the same for a studio trial post (its row is the day's ig_trial row)
-  if (tdays.length) await trialDb(env).catch(() => null);
+  if (tdays.length) await trialDb(env);
   if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
-    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+      if (r.line === 'Starting (studio)') await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
   if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
   for (const x of plan) {
@@ -1542,8 +1543,8 @@ async function autoApi(request, env) {
     else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
     else return jres({ error: 'bad-request' }, 400);
   }
-  const caps = await captionsOf(env).catch(() => ({})), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
-  if (es.some((e) => e.trial)) await trialDb(env).catch(() => null);
+  try {
+  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
@@ -1553,6 +1554,7 @@ async function autoApi(request, env) {
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
   return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
+  } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
@@ -1682,11 +1684,10 @@ async function testPayload(env, db) {
 const ID_RE = /^(\d{4}-\d{2}-\d{2}(-\d{4})?|showreel-[a-z0-9-]{1,60})$/;   // old template dates and showreels (the import is also how a Claude run marks reels the owner says are posted)
 const jsonHeaders = { 'Content-Type': 'application/json', ...noStore };
 const jres = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: jsonHeaders });
-let tableReady = null;
+let tableReady = false;
 async function uploadedDb(env) {
   if (!env.DB) return null;
-  tableReady = tableReady || env.DB.exec('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)').catch((e) => { tableReady = null; throw e; });
-  await tableReady;
+  if (!tableReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)'); tableReady = true; }
   return env.DB;
 }
 async function uploadedApi(request, env, p) {
@@ -1727,12 +1728,10 @@ const J_FRESH = 60e3, J_STALE = 300e3;
 // data centre) with its build time, and a failed build records WHY (note, time, count) next to it. Every answer carries builtAt, buildMs, age, and
 // error {note, at, n} while the last build failed (stale:true once over 5 minutes old), plus warn (swallowed GitHub / subrequest failures of the
 // build). An answer over 5 minutes old is rebuilt in the request; 1-5 minutes old is served and rebuilt in the background.
-let jReady = null;
+let jReady = false;
 async function journeyDb(env) {
   if (!env.DB) return null;
-  jReady = jReady || env.DB.exec('CREATE TABLE IF NOT EXISTS journey_answer (id INTEGER PRIMARY KEY, body TEXT, built_at TEXT, build_ms INTEGER, err_note TEXT, err_at TEXT, err_n INTEGER NOT NULL DEFAULT 0)')
-    .catch((e) => { jReady = null; throw e; });
-  await jReady;
+  if (!jReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS journey_answer (id INTEGER PRIMARY KEY, body TEXT, built_at TEXT, build_ms INTEGER, err_note TEXT, err_at TEXT, err_n INTEGER NOT NULL DEFAULT 0)'); jReady = true; }
   return env.DB;
 }
 const jHead = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
@@ -2121,12 +2120,10 @@ async function reelFile(request, env, name) {
 const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, SIGN_TTL_S = 3600;
 const POST_STATES = ['uploading', 'processing', 'publishing', 'posted', 'failed'], POST_LINE = { queued: 'Starting', uploading: 'Uploading', processing: 'Processing', publishing: 'Publishing', posted: 'Posted', failed: 'Failed' };
 const POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
-let postReady = null;
+let postReady = false;
 async function postDbOf(env) {
   if (!env.DB) return null;
-  postReady = postReady || env.DB.exec('CREATE TABLE IF NOT EXISTS ig_publish (reel TEXT PRIMARY KEY, ch TEXT NOT NULL, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL)')
-    .catch((e) => { postReady = null; throw e; });
-  await postReady;
+  if (!postReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS ig_publish (reel TEXT PRIMARY KEY, ch TEXT NOT NULL, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL)'); postReady = true; }
   return env.DB;
 }
 async function signKey(env) {
@@ -2220,6 +2217,7 @@ async function postApi(request, env, p) {
     await db.prepare('UPDATE ig_publish SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE reel = ?1')
       .bind(reel, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at).run();
     if (state === 'posted') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(reel, at).run();   // same as "I posted it"
+    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel])); return jres({ ok: true }); }
     if (state === 'posted' || state === 'failed') await notifyPostResult(env, db, reel, state, await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first());   // "Posted ✓" or the plain reason
     return jres({ ok: true });
   }
@@ -2238,12 +2236,10 @@ async function trialExpPosted(db, day, at) {
 // One row per IST day in D1 ig_trial is the lock: a day that is Posted is never posted again. If the post fails, the app shows "Post it by hand" with the
 // video and the words, and "I posted it" marks the day. GET /api/trial: the plan (clock, queue ahead, history) + the last 30 days with views.
 const TRIAL_STATES = ['queued', 'uploading', 'processing', 'publishing', 'posted', 'failed'], TRIAL_DAY = /^\d{4}-\d{2}-\d{2}(-r)?$/;   // <day>-r = that day's winner repost (client 22 Dec 2026: 2 a week beside the daily trial)
-let trialReady = null;
+let trialReady = false;
 async function trialDb(env) {
   if (!env.DB) return null;
-  trialReady = trialReady || env.DB.exec('CREATE TABLE IF NOT EXISTS ig_trial (day TEXT PRIMARY KEY, ch TEXT NOT NULL, reel TEXT NOT NULL, first_line TEXT, kind TEXT, why TEXT, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL)')
-    .catch((e) => { trialReady = null; throw e; });
-  await trialReady;
+  if (!trialReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS ig_trial (day TEXT PRIMARY KEY, ch TEXT NOT NULL, reel TEXT NOT NULL, first_line TEXT, kind TEXT, why TEXT, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL)'); trialReady = true; }
   return env.DB;
 }
 const trialRow = (r) => r && ({ day: r.day, ch: r.ch, reel: r.reel, first_line: r.first_line || '', kind: r.kind || '', why: r.why || '', state: r.state, line: r.line || POST_LINE[r.state] || r.state, error: r.error || null,
@@ -2289,6 +2285,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300);
     await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
       .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
+    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel'); return jres({ ok: true }); }
     if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: post it by hand`, body: '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
     return jres({ ok: true });
   }

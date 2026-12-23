@@ -4971,6 +4971,8 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
 
+## 23 Dec 2026 ~22:05 IST · Day view pass 2 (coordinator review)
+Compact rows: cover thumbnail, channel, 2-line title, one line each "Instagram <state> <time>" / "Shorts <state>"; posted rows smaller; each day in upload-time order, empty lanes last; day headings "Fri 25 Dec"; "How the last posts did" says "No numbers yet" for fresh or zero-view posts; To set up skips Lab reel-post tasks; review sheet video fits above the bar, time picker readable; Mac needs box full width. Trials say "Uploads at <time> as a trial" when /api/auto trials is true and web is on. A failed Approve says "Not saved ... Nothing changed" and keeps the sheet; an unreadable review store shows a red line at the top.
 ## 23 Dec 2026 ~21:45 IST · Studio looked verdicts Fri 25 to Tue 29 (coordinator, from frames; client 23 Dec 20:33 IST: every reel looked at by us before it reaches him)
 OK: 96-ticker, 97-toggle, 93-tabmono, 97-listsort. Being reworked: 98-photoflash, 95-spinwobble, 96-popjump. 92-kbcover stays finishing.
 ## 23 Dec 2026 ~21:45 IST · Review store answered db-unavailable live
@@ -4979,3 +4981,19 @@ The live check (review-live-check.mjs) got 503 db-unavailable from /api/review: 
 scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never blocks the shots): refusals for a made-up key, a reel with no video, no app header and a visitor; nothing recorded; nothing waiting is in the uploader list (/api/auto reels); review sheet Not fit opens and cancels. Approve is never pressed live (uploads are on).
 ## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
 - Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
+
+## 23 Dec 2026 ~22:00 IST · 96-popjump rework (Mon 28 web, Nº 86)
+- The coordinator looked at the frames: the shop page was near invisible behind the popup and the close-ups showed an empty dark panel. Every check and a review had passed it.
+- Lighter dim, real coats on the cards, one light lean that keeps the page edge and the scrollbar in one shot, a held outline of where the page was. v1 hidden until v2 renders.
+- Lesson: when the story is "the page moves", check that the page itself is readable in every frame of the move.
+## 23 Dec 2026 ~21:50 IST · claude/public-privacy-page · public /privacy for the YouTube sign-in app
+Google will not publish the OAuth app (7-day tokens otherwise) without a home page + privacy link on the authorised domain. templates/privacy/index.html, open without sign-in (PUBLIC in src/worker.js). Studio name only, no personal details.
+- 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
+
+## 23 Dec 2026 ~22:15 IST · Stories group in the app (storytelling thread)
+studio.json "stories" { line, items [{ reel, title }] }: a watch-only group at the end of Today for finished films whose Instagram account does not exist yet. A story shows only once v/<reel>.mp4 is in the store; no date, post button or grades. When the account exists, give them captions entries (channel story, postOn) and empty the list.
+## 23 Dec 2026 ~22:05 IST · Server: one dead request blocked every one after it (all tables)
+The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /api/auto had it too: the ~21:45 diagnosis (batched CREATE TABLE) was wrong. The error text named the cause: the 15 "tables ready" promises in src/worker.js were shared between requests, and on Workers a promise dies with the request that made it. They are now plain flags set after a request finishes. scripts/qa/db-ready-test.mjs (in npm run check) reproduces it: 6 of 7 fail on the old code. New tables: copy the `if (!xReady) { await ...; xReady = true; }` shape. review-live-check.mjs no longer passes when the store does not answer, and asks 12 at once.
+## 23 Dec 2026 ~22:15 IST · claude/poster-retry-safe · an app fault can neither drop an approved reel nor post one twice
+- Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
+- Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
