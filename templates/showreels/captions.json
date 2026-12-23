@@ -7777,7 +7777,6 @@
   "postOn": "2026-12-24",
   "postAt": "20:00",
   "hidden": true,
-  "heldNote": "New version coming by 6:30 PM Thursday",
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
   "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
@@ -7875,7 +7874,7 @@
   "channel": "web",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
   "about": "On a slow page your shop's icon buttons spell out their icon names (arrow_back, shopping_cart) and the words spill over the labels, then flip to icons: the icon font arrived late. Fix: load it with font-display: block (Google Fonts Material Symbols guide: &display=block), so the names stay hidden until the icons are ready. Main web reel for Thu 24 Dec 20:00 IST.",
@@ -7915,8 +7914,7 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.5
-  },
-  "heldNote": "Rework of showreel-91-iconwords in the November look (client 23 Dec 09:00 IST). Hidden until it passes review and final render by 18:30 IST Thu 24; then it replaces showreel-91-iconwords, otherwise that one posts."
+  }
  },
  "showreel-92-textjump": {
   "channel": "web",
