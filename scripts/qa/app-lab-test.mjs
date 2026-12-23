@@ -70,6 +70,7 @@ ok('Undo brings the task back as the one to do', posts.at(-1).undo === true && a
 ok('no horizontal scroll at 390 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 ok(`no page errors (${errors.slice(0, 2).join(' | ')})`, !errors.length);
 await shot('2-after');
+ok('Today has one quiet link to the new studio app preview (/studio/)', await page.locator('#s-today a.tnew[href="/studio/"]').count() === 1);
 // a finished reel to post (23 Dec 2026): video (nothing loads before a tap), Save video, post text + Copy, "I posted it"
 { const p2 = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.LAB_SHOT ? 2 : 1, serviceWorkers: 'block' })).newPage(), vids = [];
   const R = 'showreel-tech-fast-charge', L2 = { channels: lab.channels, tasks: [{ id: 'post-tech-fast-charge', channel: 'tech', title: 'Post: fast charging', reel: R, when: 'Today 20:00' }] };
