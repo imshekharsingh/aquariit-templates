@@ -42,6 +42,8 @@ let chromium; try { ({ chromium } = await import('playwright')); } catch { try {
 const b = await chromium.launch(), fails = [], errors = [];
 // --mac: a quick desktop-size look (shots only; the asserts are written for the phone)
 const MAC = process.argv.includes('--mac');
+// the web studio switch: off in the main run (he posts web by hand: Post buttons), on with --web-auto
+const AUTO_WEB = process.argv.includes('--web-auto');
 const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
@@ -62,6 +64,9 @@ await page.route('**/*', async (route) => {
   if (p === '/api/review') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData());
     if (bd.act === 'approve') reviews[bd.key] = { state: 'approved', day: bd.day, time: bd.time, valid: true }; else if (bd.act === 'notfit') reviews[bd.key] = { state: 'rework', day: bd.day, note: bd.note, valid: false }; else delete reviews[bd.key]; return json({ ok: true }); }
   if (p === '/api/shorts') return json({ posted: {} });
+  if (p === '/api/auto') return json({ release: 'approval', channels: { web: { studio: AUTO_WEB, app: true }, c3: { studio: true, app: true }, tech: { studio: false, app: true } }, reels: [] });
+  if (p === '/api/yt') return json({ setUp: true, channels: { web: { connected: false }, c3: { connected: true, channel: 'Turns Out', url: 'https://youtube.com/@x' } } });
+  if (p === '/studio/shorts.json') return json({ reels: {} });
   if (p === '/api/lab' && m === 'GET') return json({ state: labState });
   if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: new Date(NOW).toISOString(), answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/api/perf') return json(perf[u.searchParams.get('account')] || { media: [] });
@@ -88,14 +93,18 @@ ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'da
 ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
 ok(await attr('story', 'data-ig') === 'setup' && /No account yet/.test(await (await lane('story')).textContent()), 'Today: storytelling row is one line (no account yet)');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
-ok(await attr('web', 'data-shorts') === 'setup' && /Shorts: no channel yet/.test(await (await lane('web')).textContent()) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
-ok(await page.$('.setup-row[data-id="setup-yt-web"] .cell-add') && await page.$('.setup-row[data-id="setup-ig-story"] .cell-add'), 'Today: To set up lists each missing channel once with Add');
+ok(await attr('web', 'data-shorts') === 'setup' && /Shorts: channel not connected yet/.test(await (await lane('web')).textContent()) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
+ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && await page.$('.setup-row[data-id="setup-ig-story"] .cell-add'), 'Today: To set up lists each missing channel once with Add');
 ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
 ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
+if (AUTO_WEB) { const w = await lane('web'), t = await lane('web-trial');
+  ok(/Uploads at 8 PM/.test(await w.textContent()) && !(await w.$('.lane-go')), 'Web switch on: the web reel says the studio uploads it, no Post button');
+  ok(/You post at 8 PM/.test(await t.textContent()) && await t.$('.lane-go'), 'Web switch on: the trial is still posted by hand (Post button)');
+  await b.close(); console.log(fails.length ? 'STUDIO APP (web auto): FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP (web auto): PASS'); process.exit(fails.length ? 1 : 0); }
 // Post sheet: web reel
 await page.click(`.lane[data-lane="web"][data-day="${TODAY}"] .lane-go`); await page.waitForTimeout(450);
 const sh = await page.textContent('#sheet');
