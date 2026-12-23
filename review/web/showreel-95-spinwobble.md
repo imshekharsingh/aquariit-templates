@@ -9,7 +9,7 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
 - Scene: scripts/explainer/95-spinwobble.html (from 92-textjump.html, itself from numbers.html Nº 09), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a "BOX MIDDLE" label inside the drawing (sat on the arc); a deck count-up from 0 px before the swing (read as "0 px off").
 STEP: build, local draft, bar review, cloud draft, finish render, unhide.
-NEXT: voice pack + LOCAL DRAFT, then the independent bar review.
+NEXT: finish render (Showreel finish=yes), item 13, unhide; posted-check Sun 27 ~20:30 IST.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the loose arc
@@ -17,7 +17,8 @@ NEXT: voice pack + LOCAL DRAFT, then the independent bar review.
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CLIENT NOTES: 0 of 0 hold (no draft yet)
+CURRENT DRAFT: #1 run 51257129957 DRAFT: PASS a8182a22 (not sent to the app: release check, client 20 Dec)
+CLIENT NOTES: 0 of 0 hold (draft #1; no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Sun 27 Dec 20:00 IST
 
 ## SCOUT
