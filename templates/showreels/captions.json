@@ -8017,5 +8017,13 @@
   "aiLabel": false,
   "about": "Fix the Sheet Nº 01 (experimental channel, new account, NOT @webin20sec): VLOOKUP says #N/A because the typed name ends in a space; wrap it in TRIM. Plan https://claude.ai/artifact/5MSCAD7JL2LEHpXVcKuquE",
   "concept": "November look, mint accent, ~21 s: question hook over the sheet already failing (#N/A); the scan sweeps column A and misses; a caret counts 6 characters vs 5, the two names side by side; 'Here's the fix' types TRIM into the formula; the scan stops on Priya, D2 = Design; then Meera is found too; Excel / Google Sheets chips, send and follow lines."
+ },
+ "showreel-sheet-02-text": {
+  "channel": "sheet",
+  "hidden": true,
+  "caption": "Your total is wrong and nothing looks broken? 👀 Look where the numbers sit: some hug the LEFT of the cell.\n\nThose were stored as text (pasted from an export or typed with an apostrophe). SUM skips text, so 40 + 120 + 85 + 30 comes out as 150.\n\nThe fix:\n=SUMPRODUCT(VALUE(B2:B5))\n\nVALUE turns each entry into a number inside the formula, so every amount counts: 275. Edit a cell later and it keeps counting.\n\nWorks in Excel and Google Sheets.\n\nSend this to whoever does the budget. Has a total ever been quietly wrong on you? yes or never 👇\n\nOne sheet fix a day. Follow Fix the Sheet.\nTomorrow: the total that still counts rows you hid.",
+  "aiLabel": false,
+  "about": "Fix the Sheet Nº 02: a total that ignores amounts stored as text; SUMPRODUCT(VALUE()) counts them.",
+  "concept": "SUM visits each amount and skips the two stored as text (150); SUMPRODUCT(VALUE()) flies them into the total (275), and edits keep counting."
  }
 }
