@@ -821,6 +821,11 @@ function openWanted(){ if (!WANT || !S.caps || !S.trial || !Object.keys(S.reels)
   WANT = null; try { history.replaceState(null, '', '#' + SCREEN); } catch (e) {}
   if (x && x.st === 'ready') openPost(x); else if (x) { var p = allPosts().filter(function(q){ return q.name === n; })[0]; if (p) openPostDetail(p); else openPost(x); } else toast('That reel isn\u2019t ready to post yet.'); }
 window.addEventListener('hashchange', function(){ WANT = wantReel(); if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
+// an open app gets the notification's link as a message from the service worker (sw.js notificationclick); keep /sw.js installed and current
+if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', function(e){ var u = e.data && e.data.open; if (!u) return;
+  try { var h = new URL(u, location.href), m = /(?:^|[#&?])reel=([\w-]+)/.exec(h.hash + '&' + h.search); WANT = m ? m[1] : null; } catch (er) { WANT = null; }
+  if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
+  try { navigator.serviceWorker.register('/sw.js').catch(function(){}); } catch (e) {} }
 ENTER = 'enter'; paint(); load();
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
 window.__studio = { S: S, dayItems: dayItems, allPosts: allPosts, go: go };   // for scripts/qa/studio-app-test.mjs
