@@ -1,7 +1,7 @@
 {
  "name": "showreel-96-ticker",
  "seek": "scripts/explainer/96-ticker.html",
- "dur": 22.4,
+ "dur": 23.4,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -58,7 +58,7 @@
    "hot": "#ff5a4a"
   }
  },
- "max_len": 22.5,
+ "max_len": 23.5,
  "calm": {
   "dur": 21.375372093023252,
   "beats": [
