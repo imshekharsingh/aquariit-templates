@@ -3843,7 +3843,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('btn').setAttribute('r', (20 - 3 * Math.min(1, kick)).toFixed(2));
     vis($('hold'), E.out3(P(t, 0, .2)) * (1 - E.inOut3(P(t, A.fifteen - .2, A.fifteen + .1))));
     var shk = E.out3(P(t, A.fifteen - .05, A.fifteen + .3)) * (1 - E.inOut3(P(t, A.skip - .3, A.skip)));
-    vis($('shots'), shk); $('shots').style.transform = 'translateX(-50%) scale(' + (1 + .12 * sn(t, A.fifteen - .05, A.fifteen + .4) + .1 * sn(t, A.many - .05, A.many + .4)) + ')';
+    vis($('shots'), shk * ($('back').style.visibility === 'visible' ? 0 : 1)); $('shots').style.transform = 'translateX(-50%) scale(' + (1 + .12 * sn(t, A.fifteen - .05, A.fifteen + .4) + .1 * sn(t, A.many - .05, A.many + .4)) + ')';
     $('sh1').textContent = t < A.many ? (t < A.one ? '15 shots' : '1 shot?') : '15 shots, stacked';
     var md = E.out3(P(t, A.google - .1, A.google + .3)) * (1 - E.inOut3(P(t, A.picks - .4, A.picks - .1))); vis($('mode'), md);
     vis($('flash'), .4 * E.out3(P(t, A.fire - .05, A.fire + .05)) * (1 - E.inOut3(P(t, A.fire + .05, A.fire + .5))));
@@ -3853,6 +3853,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the two dials: brightness swings up and settles, colour turns from blue to neutral
     var dk = E.out3(P(t, A.picks - .1, A.picks + .3)) * (1 - E.inOut3(P(t, A.budget - .3, A.budget + .1)));
     vis($('dials'), dk); $('dials').style.transform = 'translateY(' + ((1 - E.out3(P(t, A.picks - .1, A.picks + .3))) * 16).toFixed(1) + 'px)';
+    var lbk = E.out3(P(t, A.picks + .25, A.picks + .55)).toFixed(3); document.querySelectorAll('#dials .dl b').forEach(function(b){ b.style.opacity = lbk; });   // labels wait until their dial has landed
     var n1 = -60 + 150 * E.inOut3(P(t, A.bright - .1, A.bright + .3)) - 70 * E.inOut3(P(t, A.bright + .4, A.bright + 1.0)), n2 = -70 + 110 * E.inOut3(P(t, A.colour - .1, A.colour + .6));
     $('n1').setAttribute('transform', 'rotate(' + n1.toFixed(1) + ' 21 21)'); $('n2').setAttribute('transform', 'rotate(' + n2.toFixed(1) + ' 21 21)');
     // ---- the world: a slow push; light follows the lamp and the phone ----

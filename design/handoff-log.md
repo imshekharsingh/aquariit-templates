@@ -4902,3 +4902,15 @@ Turns Out showreel-c3-why-plane-window armed for 23 Dec 20:00 IST (dry run 51316
 ## 23 Dec 2026 ~20:10 IST, Tech 200 MP reel (showreel-tech-200mp), local draft rounds 4-5
 - Scene: hero tile tilt toward the 48 tile eased (-1.5 deg, lifted) so it clears the 12.5 counter (TEXT CLEAR); night photo brighter (sky top, café window, lamp glow, night gain .88) for HARMONY H4. PREFLIGHT-ALL PASS aa5e8614.
 - Left on the real voice: PACE ("Zoom a lot?" / "If not, skip it." over 4 w/s) -> voice.speeds .8 on lines 8 and 10 (needs a new voice-only run once merged); FLICKER 29.63 s = the DEPENDS stamp landing on the real voice -> flicker_ok window moved to 28.9-30.1.
+## 23 Dec 2026 ~21:30 IST · claude/project-thread-rc961b · Turns Out Nº 2 manhole cover: build 3 page + review for Thu 24 Dec 20:00
+- scripts/channel3/why-manhole.html = build 3 + finish fixes (window.CUES mapped to the sound kinds, HOLDS on the end card); review/c3/showreel-c3-why-manhole.md (LEARNING PASS: YES from an independent critic, PREMIUM 7/7/7 after three finish re-scores in motion) + .board.md. PREFLIGHT-ALL PASS 2da93832. Still hidden: unhide after the cloud render is compared with the reviewed file (/mnt/project-files/turns-out-rethink/ep2-manhole/ep2-manhole-b3-finish3.mp4).
+
+## 23 Dec 2026 19:40 IST · Plane window auto post moved to 19:50 (client: "upload ... now")
+Armed line + captions postAt 20:00 -> 19:50 so the Worker posts it as soon as this deploys (a direct ig-publish run cannot get the video link without the Worker's claim: run 51351756182 stopped there, nothing posted).
+## 23 Dec 2026 ~19:50 IST · claude/project-thread-rc961b · Turns Out Nº 3 stop sign: config + placeholder page for its voice pack (hidden)
+- scripts/channel3/why-stop-sign.json/.html (placeholder page; c3-3d lane), captions.json hidden postOn Fri 25 Dec 20:00, board v3 in review/c3/showreel-c3-why-stop-sign.board.md (independent board critic 16/20 on v2, fixes applied). Facts: MUTCD 2009 §2A.09 (octagon exclusively STOP) + Virginia highway commission report 1925 (drivers facing the back). Next: voice pack, then the scene.
+
+## 23 Dec 2026 ~20:00 IST · claude/project-thread-rc961b · Turns Out Nº 2 manhole cover: rendered, compared, unhidden for Thu 24 Dec 20:00
+- Render 51350857098 (R2 v/showreel-c3-why-manhole.mp4); OQA FAIL lines are the c3-3d dropped checks + PACE overall 2.78 w/s (accepted, recorded in the review file). Frames match the reviewed file. captions.json hidden false; Lab backup task c3-post-manhole.
+## 23 Dec 2026 ~19:55 IST · First studio auto-post live (Turns Out plane window)
+Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www.instagram.com/reel/DhS1G9npePa/. Learning log updated (post-now lesson: move postAt, the direct run cannot sign).
