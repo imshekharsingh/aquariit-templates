@@ -67,3 +67,10 @@ UI CLEAN: FAIL (report only: reel before K12) SMALL 13 hero UI text(s) under 36 
 SCRIPT CLEAR: FAIL (report only: posts before 23 Dec) LABEL
 HERO IDLE: PASS (showreel-sheet-01-trim; 2026-12-23T05:36Z)
 HERO ACTS: PASS (showreel-sheet-01-trim; 2026-12-23T05:36Z)
+
+## Critic, round-2 confirm (independent critic session, not the builder; 2026-12-23)
+Scene seeked with the real voice (29ed186a2ffb) every 0.1 s over 3.3-4.3 s and 16.8-18.0 s, 30 fps steps 3.80-4.13 s and 13.5-13.9 s, full size at 21.3 s, plus 0 / 6 / 9 / 12 / 16 / 19.5 s.
+CLIENT NOTES: 0 of 0 hold (draft #1; experimental channel, no client notes)
+FIX 1 HOLDS: the card rises smoothly 3.80-4.13 s with no caption on it; "Look closer:" comes in at ~4.13 s under the deck, clear of the card; the tag "THE NAME HAS A SPACE" starts at 4.0 s after the hook has faded (3.9 s), no overlap. FIX 2 HOLDS: the Excel chip fades in from 17.2 s and is set by 17.3 s, before the voice's "Works" (17.39 s). FIX 3 HOLDS: no caret after "Meera" in C2 at 19.5 / 21.3 s (full size). Header strip sits at table width. Nothing new blocks. Not blocking: "Look closer:" lands ~0.25 s after the voice (3.89 s), and the deck is an empty box ~0.15 s at 13.8 s.
+CRITIC: READY 2026-12-23 (round-2 confirm): all three round-2 items hold and the four round-1 items still hold; GRADE stays 37/50 (STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 8); what keeps it from 8: the hero is a small table of text, not a bigger acting picture. LOCKED: 0 of 0 hold
+BAR: HOLDS vs web-19-numbers (reviewer: independent critic session, not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/sheet/showreel-sheet-01-trim.bar.jpg
