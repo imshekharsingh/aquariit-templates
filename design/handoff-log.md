@@ -4919,3 +4919,10 @@ Posted 19:51 IST by the Worker (run 51354535716), live check passed: https://www
 Client called the animation of local draft 9 "pathetic"; coordinator held it (hidden, off Thu 24, not armed for auto-post, no new version until the rethink thread's motion proof). Render 51343986078 cancelled. Kept from this build: kit payorskip.js POS.end { over, row }, bar gate LEARNING PASS rule (tech/c3/story only).
 ## 23 Dec 2026 ~20:05 IST · Turns Out Nº 2 manhole armed for Thu 24 20:00 IST
 Dry run 51357012647 OK, learning pass from a non-builder, cover frame checked.
+
+## 23 Dec 2026 ~21:30 IST · claude/strip-taste-gates · LEAN MODE: taste stops blocking new reels (client "checklist is not an intelligence")
+- scripts/lean.mjs (+ oqa_waivers.py twin, lean-test.mjs): reels posting from Thu 24 Dec block only on broken/wrong output. That is Output QA FLICKER, LOUD, SOUND, ENDING, STRAY, SYNC, NUMBERS, LICENCE, EDGES; draft N14 + SCRIPT; preflight TEXT-CLEAR/SIZE, RENDER-SIZE, EDGE-STACK, PREVIEW; review items 3, 4, 6, 7, 8, 10, 11, 17.
+- Report-only now: bar, client, card and story gates, the critic finish line, PREMIUM scores, UI CLEAN, SCRIPT CLEAR, HERO IDLE/ACTS, N5/N7, the kit pieces, colour repeat, tech rotation and style record.
+- Auto-post for reels from 24 Dec needs `WATCHED: OK (<who>, <date>): ...` instead of BAR/LEARNING PASS (either old line still counts). Web never posts itself. Nothing posts twice. Hold works.
+- design/BRIEF.md is the one builder page. 61 rule/study docs moved to design/archive/ (moved, not deleted). The CLAUDE.md reel section is rewritten.
+- Revert: LEAN_FROM '9999-12-31' in scripts/lean.mjs + oqa_waivers.py, or revert this PR.

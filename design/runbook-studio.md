@@ -10,8 +10,8 @@ Client: "the reels for the next day are available a day before with all the impr
 | IST | what | scheduled task |
 |---|---|---|
 | 06:00 (client 22 Dec 2026: "run it earlier like around 6am"; 09:00 until 21 Dec) | morning audit: dispatches a fresh Instagram collect first (the nightly one lands 01:45-07:30 IST), numbers, reference study (design/ref-study.md), design + market study, kit piece of the day, usage watch (the client may answer the usage card after 06:00: the 11:00 builds read it themselves, design/runbook-daily.md "Morning usage") | "Morning audit and study (06:00)", task cron 05:53 IST |
-| by 10:30 | execution fixes (kit piece, recipe, storyboard check, repeat-fault fix) merged; a "TODAY'S BUILD INPUTS <date>" line in project memory weekly-audit.md. Core / grade sheet / house-look changes are only proposed (design/core-proposals.md) and decided at the Monday audit | same |
-| 11:00 | web, Tech and Turns Out builds of TOMORROW's reels, reading CLAUDE.md and design/core.md first; one thread per reel from topic to post | "<channel> reel build, a day ahead (11:00)" |
+| by 10:30 | execution fixes (kit piece, recipe, storyboard check, repeat-fault fix) merged; a "TODAY'S BUILD INPUTS <date>" line in project memory weekly-audit.md. Core / grade sheet / house-look changes are only proposed (design/archive/core-proposals.md) and decided at the Monday audit | same |
+| 11:00 | web, Tech and Turns Out builds of TOMORROW's reels, reading CLAUDE.md and design/archive/core.md first; one thread per reel from topic to post | "<channel> reel build, a day ahead (11:00)" |
 | ~13:00 | look board of the reel's OWN key moment at real finish, every reel (3-4 colour options, variations; storyboard-first 6); the build goes on in the studio pick and switches when the client picks or mixes | build thread |
 | ~19:00 | every draft graded and in the app (look-board.yml cmd=draft with the true draft number); one "Needs you" round-up | "19:00 drafts round-up" |
 | by 22:00 | the client's Good / Not yet; fix rounds overnight, next draft before 09:00 | build thread |
@@ -57,12 +57,12 @@ Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the w
    - (a) A fast deliberate slide trips the draft FLICKER jump check. Declare the move in the direction card and the owner chat waives it up front.
    - (b) The voice holds a colon about 1.7 s, so write commas, not colons.
    - (c) The gap after a short hook varies run to run. Pin voice.at for sentence 2.
-- **Create reel and Post date (client, 11 Dec 2026).** A client NEW REEL line (`NEW REEL <channel> <YYYY-MM-DD> <HH:MM>: <note>`, stored in D1 reel_requests; the app's "+ New reel" button was removed 17 Dec 2026 (client: not used), so only older requests remain) = the owner chat starts a builder for that channel and date from design/builder-brief.md within the hour and marks it with `node scripts/reel-request.mjs <id> started <reel name>` (`list` shows the open ones); a `SCHEDULE <reel> <YYYY-MM-DD> <HH:MM>` line (from the Post date calendar on every reel row and reel page; D1 reel_schedule) = run `node scripts/schedule-sync.mjs` (writes postOn/postAt into templates/showreels/captions.json, the source of truth for posting), run `npm run check` and push on a claude/<topic> branch. The app shows the client's date at once; captions.json follows on the push.
+- **Create reel and Post date (client, 11 Dec 2026).** A client NEW REEL line (`NEW REEL <channel> <YYYY-MM-DD> <HH:MM>: <note>`, stored in D1 reel_requests; the app's "+ New reel" button was removed 17 Dec 2026 (client: not used), so only older requests remain) = the owner chat starts a builder for that channel and date from design/archive/builder-brief.md within the hour and marks it with `node scripts/reel-request.mjs <id> started <reel name>` (`list` shows the open ones); a `SCHEDULE <reel> <YYYY-MM-DD> <HH:MM>` line (from the Post date calendar on every reel row and reel page; D1 reel_schedule) = run `node scripts/schedule-sync.mjs` (writes postOn/postAt into templates/showreels/captions.json, the source of truth for posting), run `npm run check` and push on a claude/<topic> branch. The app shows the client's date at once; captions.json follows on the push.
 
 ## Popularity first (owner, 11 Nov 2026)
 - The goal of every change is reach and followers. A change that does not serve that waits.
 - @techin20sec and Turns Out: "Go all in ... don't bother about the existing pattern, theme or anything." Format, look, topic type, length,
-  hook style and voice are all open on these two channels; rules in design/rules-tech.md and rules-c3.md that the numbers do not support may
+  hook style and voice are all open on these two channels; rules in design/archive/rules-tech.md and rules-c3.md that the numbers do not support may
   be dropped. Decide from the numbers and research, test one big change at a time, keep what wins.
 - Keep improving without stopping, but at a steady pace: one heavy session at a time. When the weekly limit is reached, work stops and the
   owner's Feedback is read first when it resumes (Wednesday 04:30 IST).
@@ -113,7 +113,7 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
 
 ## Owner chat lessons (15-16 Nov 2026)
 - One thing at a time (owner, 15 Nov): one build session, then a short summary for the owner to check, then the next. Parallel sessions
-  editing the same files (scripts/qa/output-qa.py, design/owner-feedback.md, captions.json) caused merge conflicts on 15 Nov; when the
+  editing the same files (scripts/qa/output-qa.py, design/archive/owner-feedback.md, captions.json) caused merge conflicts on 15 Nov; when the
   owner asks for parallel work, tell each session which shared files the other edits and to merge origin/main in (never rebase or force).
 - The critic is a separate fresh session that built none of the reels; when it cannot reach the MP4 it says so in its verdict.
 - An owner note that the checks missed means the check is wrong: fix the check the same day (15-16 Nov: NUMBERS false alarms, HERO
@@ -151,7 +151,7 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
 - Scheduled tasks: Daily owner chat 04:43 IST, Daily studio run 04:47, Spare usage night Tue 22:44, Studio probe 38 a day: every 30 min 19:00-09:00, hourly 09:00-19:00 IST (design/probe.md, client 11 Dec), Turns Out task 05:11 (paused with the channel).
 - Models: Fable only for daily reel builds and their reviewers, lean; side jobs, owner chat, tooling and status checks on sonnet or haiku; a session that starts a child passes the model. One session = one task, one branch; one heavy session at a time. No subagents, no polling (send_later for a wake-up). Say a task's size first; M or bigger waits for a go unless approved.
 - App, tooling and kit work goes to the other account's queue (design/handoff.md) only when the client says so; it is stopped now. No app change is called fixed until the App probe passes.
-- Talk to the client in plain words: the answer in one line, then short bullets, no tool names or run numbers; anything that needs them last as one action. The reviewer is called "reviewer" in everything the client reads; in the repo the marker "CRITIC: READY", the critic tag and design/critic.md keep their names (scripts read them).
-- Output QA: every client complaint becomes a check in scripts/qa/ the same day and a line in design/owner-feedback.md. Shot variety fails a reel over 60% of one shot. Verify the rendered MP4, never only the input.
+- Talk to the client in plain words: the answer in one line, then short bullets, no tool names or run numbers; anything that needs them last as one action. The reviewer is called "reviewer" in everything the client reads; in the repo the marker "CRITIC: READY", the critic tag and design/archive/critic.md keep their names (scripts read them).
+- Output QA: every client complaint becomes a check in scripts/qa/ the same day and a line in design/archive/owner-feedback.md. Shot variety fails a reel over 60% of one shot. Verify the rendered MP4, never only the input.
 - Facts on screen are checked against a primary source. Images are code only (tech may use free real media with a licence per file, design/safety.md). Scenes are single files; external origins only fonts.googleapis.com and fonts.gstatic.com.
 - Owner-override line "OWNER OVERRIDE: post render <n> (<date>)" in a review file makes a reel postable (design/runbook-reels.md "Post now").

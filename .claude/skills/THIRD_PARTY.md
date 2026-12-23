@@ -42,5 +42,5 @@ clearly raises motion, type, colour or short-video craft for our three kits.
 
 ## Our rules win
 
-CLAUDE.md, design/safety.md, design/rules-*.md and design/owner-feedback.md override anything in these skills. Patterns from any video are
+CLAUDE.md, design/safety.md, design/rules-*.md and design/archive/owner-feedback.md override anything in these skills. Patterns from any video are
 welcome, tweaked for our use; never someone's actual footage, copy, art or a near-identical look of one specific piece (owner, 23 Nov 2026).

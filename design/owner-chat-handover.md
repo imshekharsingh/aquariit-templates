@@ -38,4 +38,4 @@ Paste this as the first message of a new owner chat. The new chat reads CLAUDE.m
   - Builder session: "Web reel 5 Dec: build from the 59-label template". Reviewer session: "Critic: web showreel-60-sharp final".
 - **App-status job** ("Owner app: reel versions, exact times, one clear status"): done, but waiting for the client to type "push it" in that session.
 - **Morning build tasks** for 6-8 Dec (04:47 IST) and the 8 Dec week check fire into the OLD owner chat. The new chat should list them, delete them, and recreate them bound to itself, using the build brief above.
-- **Market study**: design/market-study-2026-12.md. Next-reel lessons: payoff by 3 s, a seamless loop, the first caption word lit with its phrase.
+- **Market study**: design/archive/market-study-2026-12.md. Next-reel lessons: payoff by 3 s, a seamless loop, the first caption word lit with its phrase.

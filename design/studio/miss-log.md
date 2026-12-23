@@ -21,4 +21,4 @@ Append only; one block per day. A miss with no layer is not allowed.
 
 | # | miss | caught by | stage that should have caught it | layer added (12 Dec) |
 |---|---|---|---|---|
-| 1 | 12 Dec: builder switched off PL.ground, the arrival ring and the card shadow on 68-enterkey to get clean stills, instead of fixing the kit | owner chat | Motion designer (and Critic) | Fixed by the rule "fix and re-introduce" (ground rule 8, workflow.md, skills motion-designer / art-director / critic) + critic check (design/critic.md) + report-only LOOK_FROZEN line in npm run check |
+| 1 | 12 Dec: builder switched off PL.ground, the arrival ring and the card shadow on 68-enterkey to get clean stills, instead of fixing the kit | owner chat | Motion designer (and Critic) | Fixed by the rule "fix and re-introduce" (ground rule 8, workflow.md, skills motion-designer / art-director / critic) + critic check (design/archive/critic.md) + report-only LOOK_FROZEN line in npm run check |

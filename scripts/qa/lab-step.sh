@@ -23,6 +23,9 @@ PY
   REV="review/$CH/$NAME.md"; [ -f "$REV" ] || REV=
   MODE=$(node scripts/story-gate.mjs --mode "$NAME" 2>/dev/null || echo WARN)
   python3 -I scripts/qa/lab-lines.py "$MP4" --channel "$CH" --mode "$MODE" ${PREV:+--prev "$PREV"} ${REV:+--review "$REV"} --summary "${GITHUB_STEP_SUMMARY:-/dev/null}" --full "$OUT/lab-full.txt" | tee "$OUT/lab-lines.txt"
+  # LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): from LEAN_FROM only N14 (effects drown the voice) can fail; N5 / N7 (hit sync, move speed) are taste, reported
+  if node --input-type=module -e 'import {isLean} from "./scripts/lean.mjs"; import {readFileSync} from "node:fs"; process.exit(isLean(JSON.parse(readFileSync("templates/showreels/captions.json","utf8"))[process.argv[1]]) ? 0 : 1)' "$NAME" 2>/dev/null; then
+    sed -i -E 's/^OWNERCHECK (N5|N7) FAIL: /OWNERCHECK \1 WARN: taste, reported, not blocking (lean mode): /' "$OUT/lab-lines.txt" && echo "LAB note: lean mode, N5/N7 report only"; fi
   [ -n "$REV" ] && cp "$REV" "$OUT/review-with-lab.md"
   rm -f "$OUT/prev.mp4"
 } || echo "LAB all: not measured (lab step failed, report only)"

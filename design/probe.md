@@ -1,6 +1,6 @@
 # Studio probe (client, 11 Dec 2026: "the cheaper mix"; rewritten from the owner's 26 Nov version)
 
-ONE cheap job: catch the client's new Feedback, above all the DRAFT reactions (`DRAFT <name> #<n>: Good` / `Not yet: <note>`, design/draft-check.md), within 30-60 minutes and
+ONE cheap job: catch the client's new Feedback, above all the DRAFT reactions (`DRAFT <name> #<n>: Good` / `Not yet: <note>`, design/archive/draft-check.md), within 30-60 minutes and
 tell the owner chat the client's exact words. A scheduled task starts a fresh session on `claude-haiku-5-5` at each time in **design/probe-schedule.json**; each fire reads, logs
 one line and ends. About $0.09 a fire, 38 fires a day, about **$3.50 a day**.
 
@@ -53,7 +53,7 @@ After the fire the item stays "new" in the app until the owner chat marks it (`f
 
 ## The owner chat's part (the probe never does it)
 1. Create the three scheduled tasks (create_trigger, a fresh session on each fire, the cron lines and the prompt above), set the model to haiku, test-fire one (fire_trigger) and read its session: did the one `curl` of /api/probe-feedback answer 200, did it have `send_message`, did the log line land (`node scripts/probe-log.mjs list --hours 1`)? If any of those fails, fix the prompt here the same day and say so.
-2. On a message from the probe: read the items (`ACTION=feedback node scripts/asks.mjs` via the "Owner answers" workflow, or the id in the message), write each DRAFT reaction VERBATIM into the CLIENT section of the reel's review file (design/client-gate.md),
+2. On a message from the probe: read the items (`ACTION=feedback node scripts/asks.mjs` via the "Owner answers" workflow, or the id in the message), write each DRAFT reaction VERBATIM into the CLIENT section of the reel's review file (design/archive/client-gate.md),
    tell the builder (or start one), then mark the item with feedback-done flag in_progress.
 3. Cost: the day's probe cost is about $3.50; check it with the other costs every 2 hours (open-items 7). Review Wed 16 Dec (open-items 28): did the probe catch every note within its window?
 
