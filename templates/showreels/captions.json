@@ -8748,5 +8748,59 @@
    "by": "coordinator 24 Dec 07:55 IST"
   },
   "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-c3-why-escalator-brushes": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 4: why do escalators have brushes? A shoe rubs along the bristles as if they were a shoe brush; behind them is a gap where the moving steps meet the still wall, and a loose lace gets pulled in; the brush slides back over the gap and its touch moves the foot away.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/escalator.py, words in escalator.captions.json, sound by snd_escalator.py). Uploads only on the client's approval in the app; planned Tue 29 Dec 20:00.",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Escalator brushes aren't there to clean your shoes. 👟\n\nThe steps move, the wall beside them doesn't, and there's a small gap in between. The brush covers that gap, and when the bristles touch your shoe, that's your cue to move your foot away from the edge.\n\nSo tie your laces, stand in the middle of the step and keep your feet off the sides.\n\nSources: California's escalator rules, the US Consumer Product Safety Commission and Elevator World.\n\nHave you ever polished your shoes on one? Yes or no 👇",
+  "keywords": [
+   "why do escalators have brushes",
+   "escalator brushes",
+   "what are escalator brushes for",
+   "escalator safety",
+   "brushes on the side of an escalator",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#escalator",
+   "#didyouknow",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "California Code of Regulations, Title 8, Section 3126.2: escalator skirt brushes, to guard against entrapment",
+    "url": "https://dir.ca.gov/title8/3126_2.html"
+   },
+   {
+    "title": "US Consumer Product Safety Commission: steps to safety when using escalators",
+    "url": "https://www.cpsc.gov/Newsroom/News-Releases/2008/Know-the-Steps-to-Safety-When-Using-EscalatorsSome-shoes-more-likely-than-others-to-pose-risk"
+   },
+   {
+    "title": "Elevator World: the true purpose of escalator brushes",
+    "url": "https://elevatorworld.com/blog/the-true-purpose-of-escalator-brushes/"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-escalator-brushes.jpg"
+  },
+  "style": {
+   "lengthS": 26.0,
+   "wordsPerS": 2.6,
+   "shotChanges": 4,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a red sneaker against the black brush along an escalator step",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
