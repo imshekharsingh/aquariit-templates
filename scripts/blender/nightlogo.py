@@ -11,7 +11,7 @@ def day(X,Y,t):
     s2=np.where(on,c+r*np.sin(a),s); z=np.where(on,R-r*np.cos(a),0)-4.5*ease(t,B['turned']-.2,B['turned']+.5)*0
     off=7.5*ease(t,B['turned']-.45,B['turned']+.35); return s2*N.x-e*N.y-off,s2*N.y+e*N.x-.3-off*.3,z+.07
 slab('page',W,H,.9,.36,pic('night'),C['slate'],(0,-.3,TABLE)); desk()
-sun=sheet('day',W,H,.9,.05,pic('day',.6,.05),C['butter'],C['butter'],day,NF,120,150)
+sun=sheet('day',W,H,.9,.05,pic('day',.6,.05),C['verm'],C['verm'],day,NF,120,150)
 tile=empty('tile')
 for n,flip in(('dim',0),('lit',math.pi)): o=slab(n,6.4,2.2,.3,.07,pic(n),C['slate'],b=.02); o.parent=tile; o.rotation_euler=(flip,0,0)
 touch=finger(); cod=codecard(f'{UI}/code.png',9.6,2.4,B['code'],NF,C)

@@ -20,10 +20,10 @@ def sign(X,Y,t):
 page=slab('page',9.6,15.6,.9,.36,pic('page'),C['slate'],(0,-.3,TABLE)); desk()
 slab('a',4.6,HT,.28,.13,pic('a',.5,.1),C['slate'],(XA,Y1,.0),.03)
 sheet('n',2.5,HT,.02,.10,pic('n',.6,.05),C['white'],C['white'],number,NF,40,90); sheet('u',1.5,HT,.02,.10,pic('u',.6,.05),C['white'],C['white'],sign,NF,30,90)
-wall=slab('wall',3.0,9.6,.5,.62,mat('wallm',(.95,.13,.035),.4,coat=.2),C['verm'],(9,-.6,TABLE+.3)); cod=codecard(f'{UI}/code.png',9.8,2.4,B['code'],NF,C)
+wall=slab('wall',4.6,9.6,.6,.34,pic('next',.45,.15),C['slate'],(9,-.6,TABLE+.34)); cod=codecard(f'{UI}/code.png',9.8,2.4,B['code'],NF,C)
 dark(); cam=camera(60)
 SHOT=[(-3,-.9,.3,27.5,38,17,8,.65),(3.4,-.8,.3,27.8,37,16,7.5,.6),(7.2,-.6,.2,28.6,35,14,6.5,.6),(9.4,-.4,.2,30,33,12,5,.55),(11.4,-.1,.1,34.2,27,8,3,.5),(18,-.05,.1,34.5,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); place(cod,f,y=6.2,z=.6)
-    p=ease(t,*B['push']); wall.location=(3.45+1.5+2.4*(1-p),-.6,TABLE+.3); key(wall,f,'location')
+    p=ease(t,*B['push']); wall.location=(3.4+2.3+2.4*(1-p),-.6,TABLE+.34); key(wall,f,'location')
 if __name__=='__main__': main(None,'pricetear')

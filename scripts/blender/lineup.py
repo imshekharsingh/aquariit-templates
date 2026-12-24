@@ -48,7 +48,7 @@ def pencil(x,y,rz,m):
     o=empty('pencil'); o.location=(x,y,TABLE+.34); o.rotation_euler=(0,0,rz)
     for q in(lathe('shaft',[(0,0),(.34,0),(.34,5.2),(.33,5.25),(.10,6.1),(0,6.1)],m=m,seg=6,sharp=20),lathe('tip',[(0,5.95),(.13,5.98),(.02,6.4),(0,6.4)],m=lead,seg=24),lathe('band',[(.35,-.5),(.37,-.45),(.37,0),(.35,.05)],m=steel,seg=48),lathe('rubber',[(0,-1.0),(.28,-1.0),(.33,-.94),(.33,-.45),(0,-.45)],m=rub,seg=48)): q.parent=o; q.rotation_euler=(0,math.pi/2,0)
 pencil(-7.4,6.6,.95,yolk)
-dark(); cam=camera(60)
+dark(-1); cam=camera(60)
 SHOT=[(-3,0,.6,33,7,0,0,.3),(3.2,0,.5,32.6,9,0,0,.3),(6.4,-1.0,-.4,29.2,34,13,5.5,.6),(8.8,-.8,-.5,29.8,33,12,5,.55),(11.0,0,-.1,34,27,8,3,.5),(18,0,-.1,34.4,23,6,2,.45)]
 hopper=lathe('ball',[(RB*math.sin(a),-RB*math.cos(a)) for a in np.linspace(0,math.pi,40)],m=yolk,seg=64)
 for f in range(NF):

@@ -15,7 +15,7 @@ def pop(X,Y,t):
 bar=slab('bar',9.6,2.9,.7,.34,pic('bar',.35,.3),C['slate']); slab('page',9.6,14.8,.9,.36,pic('page'),C['slate'],(0,-.4,TABLE)); desk()
 sheet('pop',W,H,.5,.12,pic('pop',.6,.05),C['butter'],C['butter'],pop,NF,30,240)
 x=slab('x',1.5,1.5,.749,.30,pic('x',.35,.4),C['verm']); touch=finger(); cod=codecard(f'{UI}/code.png',10,3.8,B['code'],NF,C)
-dark(); cam=camera(60)
+dark(-1); cam=camera(60)
 SHOT=[(-3,-1.3,.6,28,38,17,8,.7),(4.0,-1.2,.6,28.3,37,16,7.5,.65),(7.8,-.7,.5,29.4,34,14,6,.6),(10.4,-.15,.1,34.5,26,8,3,.5),(18,-.1,.1,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); place(cod,f,y=5.95,z=.95)

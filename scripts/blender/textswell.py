@@ -3,7 +3,7 @@ from paper import *
 S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-textswell'); NF=int(os.environ.get('TS_FRAMES','400'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours()
 # --- when things happen (s), from the word times of the voice take
-B=dict(turns=[(.25,1.0,1),(3.2,3.9,-1),(5.6,6.3,1)],swell=[1.05,6.35],calm=[3.1],code=9.4,fix=11.2)
+B=dict(turns=[(.75,1.5,1),(4.2,4.9,-1),(6.2,6.9,1)],swell=[1.75,7.15],calm=[4.1],code=9.4,fix=11.2)
 CY,Z=1.0,.02; PH=.36
 def side(t):
     "0 upright, 1 on its side"
@@ -22,7 +22,7 @@ phone=slab('phone',5.6*1.12,9.8*1.0,.95,PH,pic('phone'),C['slate'],(0,CY,TABLE+.
 rim=rbox('rim',5.6*1.12+.34,9.8+.34,.30,1.08,C['ink'],.10,seg=24,z0=TABLE)
 words=[slab(f'w{i}',4.7,1.2,.26,.16,pic(f'w{i}',.5,.1),C['butter'] if i==0 else C['slate'],b=.03) for i in range(4)]
 cod=codecard(f'{UI}/code.png',10,2.4,B['code'],NF,C)
-dark(); cam=camera(60)
+dark(-1); cam=camera(60)
 SHOT=[(-3,-.2,.2,28.5,34,13,6,.6),(3.0,-.2,.2,28.8,33,12,5.5,.6),(7.5,-.15,.2,30,31,10,4.5,.55),(9.4,-.1,0,31,29,9,4,.5),(11.2,0,.2,33.5,25,7,3,.5),(18,0,.2,33.8,21,5,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); place(cod,f,y=6.2,z=.7); s=side(t); up=math.sin(math.pi*min(1,max(0,s)))

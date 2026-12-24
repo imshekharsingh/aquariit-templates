@@ -1,0 +1,37 @@
+{
+ "name": "showreel-118-pricetear",
+ "engine": "blender",
+ "scene": "scripts/blender/pricetear.py",
+ "dur": 17.5,
+ "fps": 24,
+ "voice": {
+  "text": "Why did your price tear in half? The screen got narrow, and the line had to break somewhere. So the number stays, and the euro falls. Here's the fix: tell the price, no wrap. Now it stays in one piece, and moves down together.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Why did your price tear in half? 💶 The number stays on one line and the euro sign lands on the next.\n\nWhen a line runs out of room, a browser may break it at any space, and there is one between the number and the sign. Tell the price it can't be broken and it moves to the next line whole.\n\n.price { white-space: nowrap; }\n\nIt works for phone numbers, dates and names too. Only use it on short things: a long line that can't break pushes the page sideways.\n\nSend this to whoever wrote the price list.\n\nFollow for a one-line fix every day.\n\nEuro sign before or after the number? 👇",
+ "keywords": [
+  "white-space nowrap",
+  "price breaks onto two lines",
+  "prevent line break css",
+  "currency line break",
+  "responsive text css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/white-space",
+   "note": "MDN: white-space (nowrap)"
+  }
+ ],
+ "series": {}
+}

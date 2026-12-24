@@ -15,7 +15,7 @@ def strip(X,Y,t):
     flat=np.abs(s)<L; room=np.clip((L-np.abs(s))/1.1,0,1)
     return X,MY-y,z+flat*room*(.05*v*np.exp(-((y-1)/1.8)**2)+.018*v*np.sin(y*2.2-t*9))
 slab('page',9.6,15.6,.9,.36,pic('page'),C['slate'],(0,-.3,TABLE)); desk()
-sheet('chat',W,H,.12,.06,pic('chat',.6,.05),C['butter'],C['butter'],strip,NF,30,420)
+sheet('chat',W,H,.12,.06,pic('chat',.6,.05),C['peach'],C['peach'],strip,NF,30,420)
 touch=finger(); cod=codecard(f'{UI}/code.png',10,3.0,B['code'],NF,C)
 dark(); cam=camera(60)
 SHOT=[(-3,-1.5,.4,27.5,39,18,8,.7),(2.6,-1.4,.4,27.8,38,17,7.5,.65),(6.8,-.9,-.1,28.4,36,15,6.5,.6),(9.2,-.6,-.1,29.4,34,13,5,.55),(11.6,-.15,-.1,34.5,27,8,3,.5),(18,-.1,-.1,34.8,23,6,2,.45)]
