@@ -8,8 +8,9 @@ CLIENT'S WORDS: 23 Dec 09:00 IST rework web reels to the November winners' patte
   resets on the 25th; 12:02 IST "until December 25th, don't ask me any questions on cost".
 - Scene: scripts/explainer/96-popjump.html (its own scene; structure learned from 95-spinwobble.html), house look web-nov-classic, amber accent.
 TRIED AND REJECTED: a full-size centred popup (it hid the page's left edge, so the jump could not be seen); lean-ins that cut the popup's words at the card edge.
-STEP: DONE 23 Dec: BAR HOLDS + CRITIC READY, cloud Draft 51279176687 PASS effdfd69, finish render 51286983385 PASS, unhidden for Mon 28 20:00 IST.
-NEXT: posted-check after Mon 28 20:00 IST (bash scripts/posted-check.sh), then resolve the thread.
+STEP: REWORK DONE 23 Dec ~23:00 IST: finish render v2 run 51389830540 PASS (14a8c835); the final's frames match draft #3 (one per second compared, 12 opened). Unhidden; `looked` left empty so the app says Studio check until the coordinator has looked.
+WATCHED: OK (builder, 23 Dec): every full-size frame of draft #3 opened, one per second; looked at stills only, sound judged by the meters.
+NEXT: the coordinator looks and sets `looked`; his approval in the app; posted-check Mon 28 20:35 IST.
 
 ## LOCKED
 - the November look (design/nov-look.md): question hook that leaves ~2.6 s, one small card, amber accent, red only on the jump
@@ -17,7 +18,7 @@ NEXT: posted-check after Mon 28 20:00 IST (bash scripts/posted-check.sh), then r
 - no drawn hands (client 16 Dec)
 
 ## CLIENT
-CURRENT DRAFT: #1 run 51279176687 DRAFT: PASS effdfd69 (not sent to the app: release check, client 20 Dec)
+CURRENT DRAFT: #3 run 51387110525 DRAFT: PASS 14a8c835 (not sent to the app: release check, client 20 Dec)
 CLIENT NOTES: 0 of 0 hold (no client notes on this reel: posting-plan, studio decides)
 OWNER CHAT CALL 2026-12-23: studio decides (design/posting-plan.md 1, client 20 Dec 11:54 IST); no Good asked; main web reel for Mon 28 Dec 20:00 IST
 
@@ -48,7 +49,7 @@ SCRIPT: TIMED 23 Dec 49 words, 22.35 s, 2.19 w/s (voice pack 2f7d4f175282, af_he
 10. Facts: PASS: MDN scrollbar-gutter (mdn/content) + mdn/browser-compat-data (read 23 Dec 2026); desktop only said on screen (LAYOUT · DESKTOP) and in the caption (phones use overlay scrollbars)
 11. Post data: PASS: captions.json showreel-96-popjump, channel web, postOn 2026-12-28 20:00, hidden true until the finish render; series Nº 86
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render run 51286983385 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS -17 ms; R2 v/showreel-96-popjump.mp4, v/ver/showreel-96-popjump-v1.mp4; issue #4628
+13. After the render: PASS: finish render v2 run 51389830540 (finish=yes, parts=3, 23 Dec), Output QA PASS, -14.0 LUFS / -2.5 dBTP, N14 PASS -17 ms; R2 v/showreel-96-popjump.mp4, v/ver/showreel-96-popjump-v2.mp4; issue #4761
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none on the real voice (the simulated voice ends 2 s early); the end loop keeps the popup opening through the keep frame (window.HOLDS)
 16. Continuity: PASS: AUTO FLOW: continuity 48% (median step 0.2, 0 declared transitions); one card from 0 to the end
@@ -60,28 +61,29 @@ PREMIUM: animation 8/10 (the jump loop, the slow slide, three lean-ins, the kept
 
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
+NOTE 23 Dec: the review below judged v1 (effdfd69), before the coordinator's rework; it does not cover v2.
+
 ## CRITIC + BAR, November look, local draft 945f16ae on 51eea406 (craft thread, 23 Dec 2026 ~13:20 IST)
 Round 1 (118222fd) NOT YET on all 29 local3 frames + full size 0, 11, 18, 19 s: only "Why does your" at frame 0, a 7 px jump that does not read in the opener, a dead band and a faint slide at 10-12 s, an empty deck at 18 s, the menu fading in over the leaving popup at 19 s. Round 2 checked at full size 0, 0.35, 1, 9.6, 10, 11, 12, 18, 18.6, 19.4, 23 s: whole question at frame 0 lighting word by word, the opener jolts every 0.4 s with a red outline echo and a 2-frame smear (true 12 px kept), the page fills the card with the old and new edges marked, the Popups pill keeps the deck filled, the popup leaves before the menu opens. Desktop demo judged right (LAYOUT · DESKTOP label + caption; phones use overlay scrollbars). Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump, lock and strip. The page changes on every voice line. Note, not blocking: the 12 px bracket between the two edges at ~12 s is ~6 px tall and reads as a stray glyph; make it taller or drop it, the two dashed edges already carry the gap.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-96-popjump.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft 945f16ae on 51eea406)
 
 ## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 170 px at 1080 wide, 5.5x the median word (32 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.37
-- LAB ticks: 0.04 high-band ticks a second against 3.14 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 196 px at 1080 wide, 6.1x the median word (32 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.38
+- LAB ticks: 0.04 high-band ticks a second against 2.97 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset -17 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -11.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.9 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 280 deg, saturation 14 %))
-- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
+- OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS effdfd69 voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T07:42Z, 98 s)
-UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
-SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
-HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
-HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T07:41Z)
-- 23 Dec ~13:12 IST (builder): reviewer's non-blocking note applied: the small 12 px bracket at the slide dropped (the old-edge line and the page edge show the gap); nothing else changed. LOCAL DRAFT PASS effdfd69.
-PREFLIGHT-ALL: PASS effdfd69 (showreel-96-popjump, 33 s)
+LOCAL DRAFT: PASS 14a8c835 voice 2f7d4f175282 (showreel-96-popjump; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T16:49Z, 117 s)
+UI CLEAN: PASS (showreel-96-popjump; 2026-12-23T16:48Z)
+SCRIPT CLEAR: PASS (showreel-96-popjump; 2026-12-23T16:48Z)
+HERO IDLE: PASS (showreel-96-popjump; 2026-12-23T16:48Z)
+HERO ACTS: PASS (showreel-96-popjump; 2026-12-23T16:48Z)
+PREFLIGHT-ALL: PASS 14a8c835 (showreel-96-popjump, 32 s)

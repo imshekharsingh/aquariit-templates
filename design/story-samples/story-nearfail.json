@@ -1,0 +1,58 @@
+{
+ "name": "showreel-story-nearfail",
+ "seek": "scripts/explainer/story-nearfail.html",
+ "dur": 50.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.5,
+ "voice": {
+  "text": "In the 1950s, a small company in Cincinnati sold a soft dough for cleaning walls. Homes were heated with coal back then, and coal smoke left the walls black. Then homes switched to gas. The walls stayed clean. Nobody needed the dough anymore. The company was close to shutting down. Then a nursery school teacher tried something. She gave the dough to the children in her class, to play with. They loved it. So the company made it safe for children, added colours, and sold it as a toy. They called it Play-Doh. Today, children everywhere squeeze it, roll it and squash it. And it all started as a wall cleaner.",
+  "voice": "af_bella",
+  "speed": 0.9,
+  "gap": [
+   0.7,
+   0.8,
+   0.5,
+   0.5,
+   0.7,
+   1.3,
+   0.6,
+   0.8,
+   0.8,
+   1.2,
+   0.9,
+   1.2
+  ]
+ },
+ "caption": "It started as a wall cleaner. 🧽\n\nIn the 1950s, a small Cincinnati company (Kutol Products) sold a soft dough for wiping coal soot off wallpaper. When homes switched from coal to gas, nobody needed it, and the company nearly closed.\n\nThen a nursery-school teacher let her class play with it. They loved it. The company made it safe for children, added colours and sold it as a toy in 1956: Play-Doh.\n\nWhich everyday thing would you never guess started as something else? 👇",
+ "keywords": [
+  "play-doh history",
+  "business stories",
+  "near failure",
+  "brand origin",
+  "pivot"
+ ],
+ "hashtags": [
+  "#playdoh",
+  "#businessstory",
+  "#history",
+  "#pivot",
+  "#storytime"
+ ],
+ "sources": [
+  {
+   "url": "https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/",
+   "note": "Kutol, wallpaper cleaner for soot; decline as homes moved from coal to oil, gas, electricity; Kay Zufall, nursery school teacher, tested it with children and suggested the name; debut as a toy 1956; Fortune: 3+ billion cans."
+  },
+  {
+   "url": "https://www.museumofplay.org/blog/the-history-of-play-doh-good-clean-fun/",
+   "note": "Kutol, Cincinnati soap company; cleaner kept it going ~20 years; sales fell early 1950s (coal to oil/gas); teacher 1955; National Toy Hall of Fame 1998; 2+ billion cans."
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "note": "Zufall used it with her nursery-school class after reading about decorations made from wallpaper cleaner."
+  }
+ ],
+ "max_len": 52
+}

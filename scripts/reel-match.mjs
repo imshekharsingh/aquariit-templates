@@ -9,11 +9,11 @@ import { fileURLToPath } from 'node:url';
 import { postSlot } from '../src/worker.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const SLOT_CHANNEL = { 1: 'web', 2: 'tech', 3: 'c3' };
-export const CHANNEL_ACCOUNT = { web: 'webin20sec', tech: 'techin20sec', c3: 'itturns.out' };
+export const SLOT_CHANNEL = { 1: 'web', 2: 'tech', 3: 'c3', 4: 'story' };
+export const CHANNEL_ACCOUNT = { web: 'webin20sec', tech: 'techin20sec', c3: 'itturns.out', story: 'onelastthing.stories' };
 const IST = 5.5 * 3600e3;
 export const istDay = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(0, 10);
-export const chOf = (name, m) => (m && ['web', 'tech', 'c3'].includes(m.channel) ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : /^showreel-fc/.test(name) ? 'fc' : 'web');
+export const chOf = (name, m) => (m && ['web', 'tech', 'c3', 'story'].includes(m.channel) ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : /^showreel-story-/.test(name) ? 'story' : /^showreel-fc/.test(name) ? 'fc' : 'web');
 // first line of a caption, normalised: letters and digits only, single spaces
 export const norm = (caption) => String(caption || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -21,7 +21,7 @@ const readJson = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } ca
 export function catalogue() {
   const caps = readJson(join(root, 'templates', 'showreels', 'captions.json')) || {};
   const conf = {};   // name -> { caption, file }
-  for (const d of ['scripts/explainer', 'scripts/channel3']) {
+  for (const d of ['scripts/explainer', 'scripts/channel3', 'design/story-samples']) {
     const dir = join(root, d);
     for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')) : []) {
       const j = readJson(join(dir, f)); if (j && /^showreel-[a-z0-9-]+$/.test(j.name || '')) conf[j.name] = { caption: j.caption || '', file: `${d}/${f}` };

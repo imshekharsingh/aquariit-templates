@@ -1,0 +1,17 @@
+{
+ "name": "showreel-story-wordless",
+ "seek": "scripts/explainer/story-wordless.html",
+ "dur": 33.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 31.2,
+ "voice": null,
+ "caption": "1961. A small hand, a small tree. 🌱\n\nWatch it to the end, then send it to the person who kept the light on for you.\n\nNo words. Just one hill, one house and 33 years.",
+ "keywords": ["wordless story", "animated short", "life story", "paper cut animation", "grandparents"],
+ "hashtags": ["#shortfilm", "#animation", "#papercut", "#storytelling", "#family"],
+ "sources": [
+  { "url": "local", "note": "Original fiction: no real people, places or facts. On screen only the years 1961 and 1994." }
+ ],
+ "max_len": 34
+}

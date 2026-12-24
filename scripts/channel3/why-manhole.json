@@ -1,21 +1,19 @@
 {
  "name": "showreel-c3-why-manhole",
  "seek": "scripts/channel3/why-manhole.html",
- "dur": 31.2,
+ "dur": 24.2,
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "voice": {
-  "text": "Why are manhole covers round? A square lid would fit a square hole just as well. But stand it on its edge across the hole, turn it a little, and it drops straight through. Corner to corner, the hole is wider than the lid. Turns out, a circle is the same width whichever way you turn it. So a round lid can never fall in. And it fits back on, any way round. Send this to the friend who always asks why.",
+  "text": "Why are manhole covers round? Because a square one can do that. Corner to corner, the hole is wider than the lid. Turns out, a circle is the same width whichever way you turn it. So a round lid can never fall in. Send this to the friend who always asks why.",
   "at": [
-   0.25,
    2.85,
-   6.4,
-   12.05,
-   15.8,
-   20.9,
-   23.8,
-   26.9
+   5.2,
+   7.6,
+   11.2,
+   16.4,
+   19.2
   ],
   "voice": "af_heart",
   "speed": 0.85
@@ -50,6 +48,19 @@
  "qa": {
   "palette": {
    "look": "c3-mist-vermilion"
-  }
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 24.2,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "a real street that runs past the frame: house windows, kerb and road; no text or lid is cut"
+   }
+  ]
  }
 }

@@ -179,6 +179,7 @@ def snap(g=1, p=0, r=None):
 def blip(g=1, p=0, r=None):
     n = int(.14 * SR); tt = np.arange(n) / SR; f = 440 * 2 ** ((p + 12) / 12)
     m = (np.sin(2 * np.pi * f * tt) + .25 * np.sin(4 * np.pi * f * tt)) * env_exp(n, .05) * np.clip(tt / .003, 0, 1)
+    m = m * np.clip((tt[-1] - tt) / .02, 0, 1)   # 23 Dec 2026: a 20 ms release; the note used to stop at 6 % level and tick (heard as scratch in a music-box theme)
     return m * g * .4
 
 
@@ -438,6 +439,11 @@ def main(cues_path, out_path, narration=None):
     if narration:   # the whole-reel voice from voice.py, from frame 0; the bed ducks under it
         with wave.open(narration) as w: v = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()).T / 32767
         put(vox, v[:2] if v.shape[0] > 1 else np.vstack([v, v]), 0)
+    if C.get('fx3d'):   # Turns Out 3D episodes: their own physical effects and mix (scripts/showreel/sound3d.py), VOICE CLEAR checked
+        import sound3d
+        mix = sound3d.mix(C['fx3d'], vox[:, :n], dur); fade = int(.004 * SR); mix[:, :fade] *= np.linspace(0, 1, fade); mix[:, -fade:] *= np.linspace(1, 0, fade)
+        with wave.open(out_path, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').T.copy().tobytes())
+        print(f"wrote {out_path}: {dur:.2f} s, {len(C['fx3d']['cues'])} 3D-lane effects, bed"); return
     cues = C['cues'] if LEGACY else detail.merge(C['cues'])
     raw = sum(1 for c in C['cues'] if c.get('k') in detail.KINDS)
     stems = []   # every effect cue as its own stem, so the ceiling can set one hit's level without touching the others
@@ -457,7 +463,7 @@ def main(cues_path, out_path, narration=None):
             if k == 'move': kw['dir'] = c.get('dir', 1)
             if k == 'resolve' and c.get('notes'): kw['notes'] = c['notes']
             s = NEW_KINDS[k](g=g, p=p, **kw)
-            if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')))   # synth: true keeps the tuned synthesized sound (21 Nov 2026: the fallback pack's blip is a tom drum)
+            if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')), c.get('take'))   # synth: true keeps the tuned synthesized sound (21 Nov 2026: the fallback pack's blip is a tom drum)
             if k == 'swell': t -= kw['d']   # ends on the cue
             s = place(s, c.get('x', 270), c.get('x2'))
             if k in AIR: s = air(s, k != 'swell')
@@ -468,7 +474,7 @@ def main(cues_path, out_path, narration=None):
         elif k == 'riser': s = riser(c.get('d', 1), g, p); t -= c.get('d', 1)   # ends on the cue
         elif k == 'boom': s = hit(g, p, True)
         else: s = {'hit': hit, 'pop': pop, 'tick': tick, 'click': click, 'shimmer': shimmer, 'tap': tap, 'thud': thud}[k](g, p)
-        if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')))
+        if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')), c.get('take'))
         if c.get('x') is not None: s = place(s, c['x'], c.get('x2'))
         if k in AIR: s = air(s, k != 'riser')
         s = _detail(s, k, g, t)

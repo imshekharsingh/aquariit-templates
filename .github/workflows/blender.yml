@@ -1,0 +1,119 @@
+name: Blender render
+
+# Renders one Blender scene script (scripts/blender/<scene>.py, bpy from PyPI, Cycles on the CPU) with its frames split across parallel jobs,
+# then joins them into a SILENT MP4 kept in the private R2 bucket as v/ver/showreel-<name>-blender.mp4 (other
+# workflows read it from there; with preview on, a session gets a small preview out of the log: node scripts/blender/fetch.mjs <run id> <folder>). Standard runners are free on this public repository; at most 20 jobs run at once on the Free plan, so
+# parts defaults to 8 so web drafts and renders keep 12 (use 16 only when nothing else is due). The log prints the seconds per frame of every part. Setup notes: scripts/blender/README.md.
+# Run by hand: Actions -> Blender render.
+run-name: "Blender render · ${{ inputs.scene }} (${{ inputs.width }}x${{ inputs.height }})"
+on:
+  workflow_dispatch:
+    inputs:
+      scene: { description: 'Scene script in scripts/blender, without .py', default: pen }
+      name: { description: 'Output name (a-z, 0-9, -)', default: pen }
+      frames: { description: 'Number of frames (24 a second)', default: '140' }
+      samples: { description: Samples per pixel, default: '8' }
+      width: { description: Width, default: '1080' }
+      height: { description: Height, default: '1920' }
+      parts:
+        description: Parallel jobs
+        type: choice
+        options: ['1', '4', '8', '12', '16']
+        default: '8'
+      preview:
+        description: 'Also print a small preview into the log. The log is PUBLIC: examples and tests only, never an unposted reel'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  SCENE: ${{ inputs.scene }}
+  NAME: ${{ inputs.name }}
+  FRAMES: ${{ inputs.frames }}
+  SAMPLES: ${{ inputs.samples }}
+  PARTS: ${{ inputs.parts }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: |
+          [[ "$SCENE" =~ ^[a-z0-9_-]+$ && "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$FRAMES" =~ ^[0-9]+$ && "$SAMPLES" =~ ^[0-9]+$ && "$PARTS" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          echo "list=[$(seq -s, 0 $((PARTS - 1)))]" >> "$GITHUB_OUTPUT"
+
+  frames:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.list) }}
+    env:
+      PART: ${{ matrix.part }}
+      BL_W: ${{ inputs.width }}
+      BL_H: ${{ inputs.height }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Blender
+        run: |
+          pip install --quiet bpy==5.3.1 scipy==1.16.3 pillow==12.0.0 scikit-image==0.26.0
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
+      - name: Render
+        run: |
+          set -o pipefail
+          export BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"; lscpu | grep 'Model name'
+          START=$(date +%s)
+          python scripts/blender/"$SCENE".py anim 0 "$FRAMES" "$SAMPLES" "$PART" "$PARTS" 2>&1 | tee run.log | grep -E '^FR|Error|line '
+          awk -v p="$PART" -v w=$(( $(date +%s) - START )) '/^FR/{s+=$3;n++}END{if(!n)exit 1; printf "PART %s: %d frames, %.1f s a frame, %d s wall\n",p,n,s/n,w}' run.log | tee -a "$GITHUB_STEP_SUMMARY"
+          mv "$BL_OUT"/fr_* frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-frames-${{ matrix.part }}
+          path: frames
+          retention-days: 1
+          compression-level: 0
+
+  join:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blender-frames-*
+          merge-multiple: true
+          path: frames
+      - name: Join
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          n=$(ls frames | wc -l); [ "$n" = "$FRAMES" ] || { echo "::error::$n of $FRAMES frames"; exit 1; }
+          mkdir -p out
+          ffmpeg -hide_banner -loglevel error -framerate 24 -i frames/f%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 -movflags +faststart "out/showreel-$NAME-blender.mp4"
+          ls -l out
+      - name: Small preview into the log
+        if: inputs.preview
+        run: |
+          ffmpeg -hide_banner -loglevel error -i "out/showreel-$NAME-blender.mp4" -vf scale=540:-2 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart preview.mp4
+          base64 -w 30000 preview.mp4 | sed 's/^/B64P /'
+      - name: Keep it in R2 (private)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          bash scripts/r2.sh put "out/showreel-$NAME-blender.mp4" "v/ver/showreel-$NAME-blender.mp4"

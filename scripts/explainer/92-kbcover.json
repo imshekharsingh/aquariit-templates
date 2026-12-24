@@ -163,58 +163,63 @@
   "n": 83
  },
  "calm": {
-  "dur": 20.370886363636366,
+  "dur": 19.934977272727277,
   "beats": [
    [
     0,
-    6.4362272727272725,
-    "you type, the keyboard covers Continue; you close it to tap"
+    6.000318181818181,
+    "why does the keyboard cover your button; you close it to tap"
    ],
    [
-    6.4362272727272725,
-    10.033829545454545,
+    6.000318181818181,
+    9.597920454545454,
     "the keyboard comes back; the page edge will not move up"
    ],
    [
-    10.033829545454545,
-    20.370886363636366,
+    9.597920454545454,
+    19.934977272727277,
     "the tag goes in; the page shrinks and the button rides above the keyboard"
    ]
   ],
   "steps": [
    [
     0,
-    4.788784090909091
+    3.621693181818182
    ],
    [
-    4.788784090909091,
-    10.033829545454545
+    3.621693181818182,
+    9.597920454545454
    ],
    [
-    10.033829545454545,
-    20.370886363636366,
+    9.597920454545454,
+    19.934977272727277,
     "loop"
    ]
   ],
   "moves": [
    [
-    4.288784090909091,
-    4.738784090909091,
+    2.6999999999999997,
+    3.3,
+    "the question leaves, the page opens upward"
+   ],
+   [
+    3.121693181818182,
+    3.571693181818182,
     "the keyboard slides down"
    ],
    [
-    8.211977272727273,
-    8.711977272727273,
+    7.776068181818181,
+    8.276068181818182,
     "the page edge tries to rise and springs back"
    ],
    [
-    12.331784090909089,
-    12.831784090909089,
+    11.895874999999998,
+    12.395874999999998,
     "the tag value flies to the page edge"
    ],
    [
-    15.219386363636362,
-    15.769386363636363,
+    14.783477272727273,
+    15.333477272727274,
     "the page shrinks and the button rides up"
    ]
   ]

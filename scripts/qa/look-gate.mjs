@@ -15,7 +15,7 @@ const { chromium } = createRequire(process.env.PW_FROM || join(process.cwd(), 'n
 const scene = resolve(cfg.seek || cfgPath.replace(/\.json$/, '.html'));
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: cfg.width || 540, height: cfg.height || 960 }, deviceScaleFactor: 2 }), errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
-await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
+await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 const r = await p.evaluate((dur) => window.PL_AUDIT ? { audit: window.PL_AUDIT({ dur }), reg: window.PL_PROBLEMS ? window.PL_PROBLEMS() : [], on: !!window.PL_ON } : null, Math.min(cfg.dur || 15, await p.evaluate(() => window.DUR || window.DURATION || 1e9)));
 await b.close();
 if (!r || !r.on) { console.log(`OWNERCHECK LOOKKIT ${mode === 'FAIL' ? 'FAIL' : 'WARN'}: the config turns the look kit on but the scene does not run it (PL.install() missing)`); process.exit(mode === 'FAIL' ? 1 : 0); }

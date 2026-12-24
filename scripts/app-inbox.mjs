@@ -76,6 +76,14 @@ async function lab(t) {
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
   console.log(`LAB ${m[1]} ${m[2]} -> issue #${issue.number}`);
 }
+// Add reference (client 24 Dec 2026): each new reference is a comment on the pull request inbox/references (never swept). The repo is public: no link, no note.
+async function ref(t) {
+  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
+  const pr = await findPr('references') || await open('references');
+  const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
+  if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
+  console.log(`REF ${m[1]} -> inbox PR #${pr.number}`);
+}
 async function close(r) {
   const pr = await findPr(r); if (!pr) { console.log(`no open inbox for ${r}`); return; }
   await gh('PATCH', `/repos/${REPO}/pulls/${pr.number}`, { state: 'closed' }); await gh('DELETE', `/repos/${REPO}/git/refs/heads/${branch(r)}`);
@@ -83,13 +91,15 @@ async function close(r) {
 }
 async function sweep() {
   const l = await gh('GET', `/repos/${REPO}/pulls?state=open&per_page=100`), cut = Date.now() - 4 * 864e5;
-  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\//.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
+  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\/(?!references$)/.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
 }
 if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
   try {
     if (!TOKEN) throw new Error('GH_TOKEN is not set');
     if (cmd === 'usage') { await usage(text || reel); process.exit(0); }
     if (cmd === 'lab') { await lab(text); process.exit(0); }
+    if (cmd === 'ref') { await ref(text); process.exit(0); }
+    if (cmd === 'open' && reel === 'references') { await open(reel); process.exit(0); }
     if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
     if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
     else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);

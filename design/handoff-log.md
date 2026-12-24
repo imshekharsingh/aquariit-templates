@@ -8,6 +8,41 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
+scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
+
+## 2026-12-24 · claude/flash-cover-shorts · Older web reels checked against the posted versions
+- All seven re-renders say the same words. Four (sideways, transform, tabs, flash) have pauses 0.5-1.1 s longer in total, same length; tabs' panel is violet-blue where the posted one was grey-blue. Nothing points to Instagram. Cover for 29-flash added.
+- The backlog switch stays OFF until the client's yes.
+## 2026-12-24 · claude/project-thread-rc961b · Stop sign (Turns Out Nº 2) opens faster; motion-blurred 3D pages check in half the time
+- why-stop-sign: 29.2 s, starts on "You already know this sign." with the truck passing at once; brighter snow on the cover; item 17 measured again. The manhole becomes Nº 3 and is being remade in Blender.
+- 3D pages may leave motion blur out while a check looks at them: checks set window.__still = true (textclear, render-size, edge-stack, colour-roles, hero-idle, hero-acts); the draft and the render keep it. Page-ready waits (and seek.mjs screenshots) are 300 s in every checking script (a loaded machine needs more than 60 s; the failure read "the pictures did not build").
+- scripts/blender/c3_titles.py: the series' header, question, captions and end card for a Blender film (finish.py uses it when the captions file says "series": "c3").
+
+## 2026-12-24 · claude/shorts-backlog · Older web reels go to YouTube, one a day
+- Client 24 Dec 01:29 IST: gradually upload the web reels to their Shorts channel. Queue + switch: templates/studio/shorts.json "backlog" (first seven by Instagram views, from Fri 25 Dec, ~09:00 IST). Job: yt-backlog.yml + scripts/yt-backlog.mjs; it skips a day when GitHub starts it after 12:00 IST.
+- Only Instagram's 720p copies were left, so the seven are rendered again from scripts/explainer (Showreel preview at full length, then R2 promote). The same works for any older web reel whose scene is still in the repo. Six are in the store; 29-flash (render 51426221360, slow) goes last, Thu 31 Dec: promote it and give it a cover first.
+- Judge Fri 8 Jan: views per older reel against the new ones (yt-publish.yml mode=check prints views), then add more or stop.
+## 2026-12-24 · claude/uploader-list · See what the uploader will post
+- Push check (push-check.yml) now also runs scripts/uploader-list.mjs: one UPLOAD line per approved reel as the uploader sees it (day, time, TRIAL or NORMAL, state, approval still valid) plus the Shorts side. Read-only. Run it after he approves or moves a time.
+
+## 2026-12-24 · claude/shorts-story-words · Shorts words for the first three stories
+- templates/studio/shorts.json: titles and descriptions for Dad learns to text, The dog at the bus stop and The tree by the gate, from the launch copy, no ending given away. No "ok" line: only his approval in the app releases them.
+
+## 2026-12-23 · claude/project-thread-qystso · Tech: first Blender reel (plane roar vs crying baby)
+- scripts/blender/roar.py (timeline), roar_world.py (cabin, passenger, baby), roar_macro.py (earbud cut open in the ear), sdf.py (sculpting helper: shapes blended as distance fields, then meshed). 26.7 s, 640 frames; `python scripts/blender/roar.py still 3.0,9.5 40` for tests.
+- blender.yml installs scikit-image (marching cubes). Voice, sound and captions are added afterwards; sources in project files tech-roar-reel/. Not in the app until the client has seen it.
+## 2026-12-24 · claude/shorts-story-on · Shorts: check a channel that has no reel yet
+- yt-publish.yml mode=check reel=<web|tech|c3|story>: names the connected YouTube channel, its newest uploads and its playlists; uploads and changes nothing. Story Shorts go up in the Entertainment category.
+- Prashant gave the storytelling playlist: One Last Thing. The check named the right channel (run 51408901041), so Shorts for story are on. Its reels still need the Instagram account (INSTAGRAM_TOKEN_4) and his approval.
+
+## 2026-12-23 · claude/project-thread-bauu45 · story channel: first two stories for the app
+- Scenes in design/story-samples/showreel-story-1-dad-texts and -2-bus-stop (no captions entry, no post date: the account does not exist yet). Rendered with the Showreel workflow's preview mode (seconds = full length) to v/study/<name>-preview.mp4, only so the app can play them.
+- Story 3, the tree by the gate, stored the same way (showreel-story-3-tree, 57.4 s, cover templates/lab/story-3-cover.jpg).
+- Story 1's config has no film grain (24 Dec): it matches the client's copy more closely and the file is far smaller than 100 MB.
+- Story 1 is the 55.0 s cut the client called beautiful: do not change its picture or timing. Covers in templates/lab/story-1-cover.jpg and story-2-cover.jpg.
+- Review verdicts and what each story taught: project files story-samples/v3/reviews.md. Real posting files still need the normal render and review record.
+
 ## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
 - The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
 
@@ -4830,6 +4865,11 @@ Hero-acts rework after Prashant's "mostly static": page acts on every line (whip
 - Nº 02 "numbers stored as text" (scripts/explainer/sheet-02-text.*) built in the channel's own light look "sheet-paper" (paper ground, white sheet with depth, indigo #4a3aff fix accent, highlighter on the cause, Fraunces hook): full-width sheet all reel, one live readout + captions (owner chat notes on Nº 01). LOCAL DRAFT: PASS 242cb1a7. Parked unreviewed: client 23 Dec 11:59 IST wants storytelling on the experimental channel instead; Nº 01 stays unposted.
 - Profile picture templates/lab/fix-the-sheet-profile.png replaced (dark glass cell, lit fx, gold ring, glowing fill handle; 3 independent review rounds, LOGO VERDICT: HOLDS).
 - Lessons: light grounds trip web-only BULK / BLACKBG (waived for this channel); the hero-acts check does not count a thin beam or strike as acting, flying value pills do; right-aligned totals must end by x 480 css (SAFE ZONE).
+
+## 23 Dec 2026 · Storytelling samples for the experimental channel (thread "Launch an experimental channel")
+- Client 23 Dec: storytelling instead of Fix the Sheet; four samples (wordless life story, true twist, nearly-failed company, object POV), redone with plain-word scripts and ONLY the audio kit's sound (client 12:47 IST). Sources archived in design/story-samples/ (scenes not in scripts/explainer: they are not reels and would trip npm run check); videos in /mnt/project-files/story-samples/.
+- New kit piece scripts/kit/figures.js (window.FG): connected silhouettes (standing, walking, waving, seated with age/cane, child, swing, scarf with a wind end) so story episodes don't redraw people.
+- Lessons: kit blips play a recorded sample unless the cue says synth: true (a tuned theme needs synth: true); bed.score 'resolve' parts with chord lists make a gentle story score; Kokoro voices read flat for stories (the voice thread's Chatterbox / Qwen3-TTS recordings replace them).
 ## 23 Dec ~11:55 IST, thread "Rethink the Tech channel": series name "Pay or Skip" dropped
 - Client 23 Dec 11:52 IST (decision card): keep Tech in 20 Sec, its username and logo; "Pay or Skip" goes from every tag, end card and caption. The format, topics and episode order stay (Nº 1 last 20 %, Nº 2 AirPods, Nº 3 night mode, Nº 4 200 MP, Nº 5 heartbeat, Nº 6 refurbished).
 - scripts/kit/payorskip.js: name and stamp words live only in SERIES (name '', words BUY / SKIP / DEPENDS, comment line "Buy or skip? Comment one word."); the tag reads "Nº n", the end card heading "NEXT"; a scene's own `name` is ignored with a warning. Scenes that copied the kit in (tech-fast-charge, tech-airpods-pro3) must re-copy it and drop `name` from POS.install; their threads were told.
@@ -4970,5 +5010,143 @@ Reads /api/yt (Shorts thread): a connected channel shows its name; sign-in set u
 
 ## 23 Dec 2026 ~21:20 IST · claude/shorts-words-served · Shorts words move to templates/studio/shorts.json
 The app reads /studio/shorts.json (design/ is not served), so the one file now lives there; yt-publish.mjs and auto-post-test read it from there.
+
+## 23 Dec 2026 ~22:05 IST · Day view pass 2 (coordinator review)
+Compact rows: cover thumbnail, channel, 2-line title, one line each "Instagram <state> <time>" / "Shorts <state>"; posted rows smaller; each day in upload-time order, empty lanes last; day headings "Fri 25 Dec"; "How the last posts did" says "No numbers yet" for fresh or zero-view posts; To set up skips Lab reel-post tasks; review sheet video fits above the bar, time picker readable; Mac needs box full width. Trials say "Uploads at <time> as a trial" when /api/auto trials is true and web is on. A failed Approve says "Not saved ... Nothing changed" and keeps the sheet; an unreadable review store shows a red line at the top.
+## 23 Dec 2026 ~21:45 IST · Studio looked verdicts Fri 25 to Tue 29 (coordinator, from frames; client 23 Dec 20:33 IST: every reel looked at by us before it reaches him)
+OK: 96-ticker, 97-toggle, 93-tabmono, 97-listsort. Being reworked: 98-photoflash, 95-spinwobble, 96-popjump. 92-kbcover stays finishing.
+## 23 Dec 2026 ~21:45 IST · Review store answered db-unavailable live
+The live check (review-live-check.mjs) got 503 db-unavailable from /api/review: the app showed every reel as waiting and Approve would have failed. reviewDb now creates its two tables one statement at a time (exec, as every other table here) and the 503 carries the error text.
+## 23 Dec 2026 ~22:00 IST · Live check of the approval path without a real decision
+scripts/qa/review-live-check.mjs (Studio shots workflow, first step, never blocks the shots): refusals for a made-up key, a reel with no video, no app header and a visitor; nothing recorded; nothing waiting is in the uploader list (/api/auto reels); review sheet Not fit opens and cancels. Approve is never pressed live (uploads are on).
 ## 23 Dec 2026 ~21:45 IST · claude/trials-on · studio uploads approved web trials
 - Both Thu trials dry-ran clean as trial reels; "trials": true. App thread told to drop the Post button for approved trials.
+
+## 23 Dec 2026 ~22:00 IST · 96-popjump rework (Mon 28 web, Nº 86)
+- The coordinator looked at the frames: the shop page was near invisible behind the popup and the close-ups showed an empty dark panel. Every check and a review had passed it.
+- Lighter dim, real coats on the cards, one light lean that keeps the page edge and the scrollbar in one shot, a held outline of where the page was. v1 hidden until v2 renders.
+- Lesson: when the story is "the page moves", check that the page itself is readable in every frame of the move.
+## 23 Dec 2026 ~21:50 IST · claude/public-privacy-page · public /privacy for the YouTube sign-in app
+Google will not publish the OAuth app (7-day tokens otherwise) without a home page + privacy link on the authorised domain. templates/privacy/index.html, open without sign-in (PUBLIC in src/worker.js). Studio name only, no personal details.
+- 23 Dec ~22:00 IST (web trial thread): 98-photoflash photos redrawn on the owner chat's note (mug read as a post with a hat; shop items were landscapes): four layered SVG photos, products on 'shops' with real-looking prices; LOCAL DRAFT PASS afa1c136; new cloud draft + finish render on branch claude/trial-98-photos.
+
+## 23 Dec 2026 ~22:15 IST · Stories group in the app (storytelling thread)
+studio.json "stories" { line, items [{ reel, title }] }: a watch-only group at the end of Today for finished films whose Instagram account does not exist yet. A story shows only once v/<reel>.mp4 is in the store; no date, post button or grades. When the account exists, give them captions entries (channel story, postOn) and empty the list.
+## 23 Dec 2026 ~22:05 IST · Server: one dead request blocked every one after it (all tables)
+The 503 "db-unavailable" on /api/review came back after the ~21:45 change, and /api/auto had it too: the ~21:45 diagnosis (batched CREATE TABLE) was wrong. The error text named the cause: the 15 "tables ready" promises in src/worker.js were shared between requests, and on Workers a promise dies with the request that made it. They are now plain flags set after a request finishes. scripts/qa/db-ready-test.mjs (in npm run check) reproduces it: 6 of 7 fail on the old code. New tables: copy the `if (!xReady) { await ...; xReady = true; }` shape. review-live-check.mjs no longer passes when the store does not answer, and asks 12 at once.
+## 23 Dec 2026 ~22:15 IST · claude/poster-retry-safe · an app fault can neither drop an approved reel nor post one twice
+- Found after the live 503s: ig-publish read a failed /api/review as "not approved" (two blips used up both tries), and the Worker read a failed table as empty (hold, off switch or Posted mark unseen).
+- Now every read the poster decides on throws and the next tick starts over; ig-publish asks 6 times, then "try again later" (retry: true, try not counted, one push). "Posted" is re-sent until the app takes it. auto-post-test part 3b covers each table.
+
+## 23 Dec 2026 ~22:25 IST · 96-popjump rework, second pass
+- Full-size frames of the first rework showed red outlines cutting through the words, the page jammed on the card's left edge, a sliced lock icon and a ragged arrow. Fixed: outlines on the cards and button only, gentler lean with a margin, arrow in its own lane. Every check had passed that version; opening the frames found it.
+## 23 Dec 2026 ~22:35 IST · Studio app when the store cannot be read
+/api/review and /api/auto answer 503 on a store fault (PR 4745). The app now keeps the last state this phone saw (localStorage seen-review, seen-auto); a reel with no known answer reads "Can't check right now", asks no OK and has no buttons. With /api/auto unreadable it assumes the studio uploads: before, web and Tech fell back to "You post at 8 PM" with a Post button, which could have put a reel up twice. Phone rows: shorter lines that no longer wrap.
+
+## 23 Dec 2026 ~22:55 IST · Planned reels being reworked show on their day
+A hidden reel with looked.ok false and no heldNote used to leave its day reading "No reel planned" (popup jump, Mon 28 Dec). It now reads "Being reworked · <title>". studio-live-shots scrolls through once before the Mac picture and prints COVERS IN LAST POSTS, so blank covers in a shot are real ones.
+- 23 Dec ~22:20 IST, thread "Web · Sun 27 reel": showreel-95-spinwobble v2 (owner chat: the spinner kept turning after "Order placed"): the arc closes into the ring and a tick draws in; third icon is a closed dial. Finish render 51380629629 PASS, unhidden. Known small mismatch, left as is: the three icons arrive one word ahead of their names.
+- 23 Dec ~23:05 IST, thread "Web · Sun 27 reel": showreel-95-spinwobble v3: gear on "gears", fan on "fan icons", third icon removed (render 3; client 23 Dec 12:02 IST: no cost questions until 25 Dec, go ahead). Finish render 51392153440 PASS, unhidden for Sun 27 Dec 20:00; still needs his approval in the app. ~$17 of $20 (estimate).
+- 23 Dec ~22:25 IST (web trial thread): 98-photoflash: cloud draft 51378822809 passed every gate but its full-size frames showed the $89 price covering the headphones; products moved clear of their prices, LOCAL DRAFT PASS 7c4b7c26, new cloud draft + finish render from claude/trial-98-render.
+
+## 23 Dec 2026 ~22:35 IST · claude/shorts-c3-on · Turns Out Shorts are on; an approved reel goes to Shorts right after Instagram
+- Turns Out connected 22:16 IST. Unlisted test upload (OoEBB1_AvNE) kept "unlisted": Google does not lock our uploads to private. auto-post.json youtube.channels.c3.on true, studio.json youtube.c3 "on".
+- ig-publish.yml has a second job, `short` (auto runs only, after a successful Instagram post): yt-publish.mjs MODE=post CHAIN=1. A channel whose Shorts are off is a quiet skip and needs a catch-up later. Its failure never changes the Instagram result.
+- yt-publish: app reads that fail are retried and never read as "not approved" or "not uploaded"; a hand upload with a longer title counts as the same Short; [test] uploads do not; < and > become ‹ ›; the "Tomorrow:" line is dropped.
+
+## 23 Dec 2026 ~22:40 IST · claude/shorts-retry · first studio Short live; a failed Short retries by itself
+- Turns Out plane window is public: https://youtube.com/shorts/Z1DYXbk0rEo (no hand upload was there; marked in the app).
+- ig-publish.yml `short`: 3 tries a minute apart, because nothing starts it again once the reel is marked Posted. If all fail the run is red: run yt-publish.yml mode=post for that reel.
+- Waiting: web catch-ups 88-pinchzoom and 92-textjump (key trial:2026-12-23), once the web channel is connected.
+## 23 Dec 2026 ~23:05 IST · Last posts strip
+"How the last posts did" shows only posts matched to a reel (an unmatched one had an empty cover; it stays in the Library).
+
+## 23 Dec 2026 ~23:00 IST · claude/shorts-covers-playlist · Shorts get our cover and go in the channel's playlist
+- Client 22:31 IST asked for related video, playlist "Turns Out" and better covers. Covers: thumbnails.set takes Shorts since 3 Nov 2026 (our upload permission is enough), so each Short gets the reel's approved Instagram cover. Playlist: needs the youtube scope, so a channel connected before this must be connected once more; youtube.channels.<ch>.playlist names it. Related video: not in YouTube's API, a hand step in YouTube Studio.
+- yt-publish.yml mode=dress puts the cover + playlist on a Short already up (video = id, or the link the app keeps). A cover or playlist problem never fails an upload.
+## 23 Dec 2026 ~22:45 IST · Lab: the two "backup post" steps are gone
+They told the client to post plane window (already posted) and manhole covers (needs his approval) by hand. Posting lives only on Today now: do not add Lab tasks with a `reel`.
+## 23 Dec 2026 ~22:35 IST · claude/project-thread-xqjsh9 · Blender from Python: scenes and a parallel render workflow
+scripts/blender (lib.py helpers, two example scenes, README with setup, settings, timings and what broke) and .github/workflows/blender.yml (frames across up to 16 free jobs, silent MP4 to R2). Examples only: no reel, app or posting change.
+- 23 Dec ~22:45 IST (web trial thread): 98-photoflash cloud draft #3 (run 51385882155) PASS 7c4b7c26, looked at full size: mug, photos and products read properly, prices clear. Finish render dispatched; the version in the app is the old mug until it lands.
+
+## 23 Dec 2026 ~23:00 IST · claude/project-thread-xqjsh9 · Blender: app scene, clip sounds, measured times
+scripts/blender gets the app-layers scene (web.py, ui/), the two clip sounds, load() for reusing saved objects and the measured render times (650 frames at 1080p: ~35-40 min on 16 jobs, ~70-75 min on 8). blender.yml defaults to 8 jobs; its log preview is off by default because the log is public.
+
+## 23 Dec 2026 ~23:05 IST · 96-popjump: studio look recorded
+Coordinator verdict OK on the final (run 51389830540, pictures only): the reel now asks for the client's approval.
+
+## 23 Dec 2026 ~23:15 IST · 95-spinwobble: studio look recorded
+Coordinator verdict OK on final v3 (run 51392153440, pictures only): the reel now asks for the client's approval.
+## 2026-12-23 ~23:20 IST, Turns Out Nº 2 manhole night rework + Nº 3 stop sign rebuild (claude/project-thread-rc961b)
+- Nº 2 (showreel-c3-why-manhole): night street cold open, new script, 24.2 s; needs render #2 and the client's approval in the app (suggested Thu 24 Dec 20:00).
+- Nº 3 (showreel-c3-why-stop-sign): rebuilt as one camera move at a snowy junction, 29.2 s, "US rules" (MUTCD 2A.09); hidden until its render passes; aimed at Fri 25 Dec 20:00.
+- Shared code: scripts/showreel/sound3d.py (3D-lane effects via CUES.fx3d) + a branch for it in sound.py, and Output QA SOUND accepts that mix only with its VOICE CLEAR: PASS line (design/c3-3d-lane.md "Sound").
+- Lesson: the page took 28 s to open because every stud on the lid had its own canvas blur; blur the finished map once (now 3 s).
+- Fix (~23:55 IST): the render machine has no Inter, so render v2 of Nº 2 came out in Arial-style type; both pages now carry the font and refuse to render without it. Both reels have a picture cover (new `cover.image` in scripts/cover.mjs).
+
+## 23 Dec 2026 ~23:35 IST · Stories play from the previews path
+studio.json stories items take `video` (/reels/study/<name>-preview.mp4) and `cover` (/lab/...). They stay watch-only: no date, approval or post button. showreel-story-N files are left out of the classic Tests list. Live shots print STORY lines (video, cover, length).
+- 23 Dec ~23:40 IST (web trial thread): 98-photoflash finish render v2 PASS (run 51391701784, issue #4764, -14.0 LUFS), designed cover made, looked at full size; replaces v1 in the app. captions 'looked' still says Being reworked: the coordinator flips it after their own look, then Prashant approves in the app.
+
+## 23 Dec 2026 ~23:40 IST · Stories covers line up
+Covers in a strip align at the top when titles differ in length.
+
+## 23 Dec 2026 ~23:50 IST · claude/shorts-web-tech-on · web and Tech Shorts are on
+Client connected both 23:42 IST; playlists "webin20sec" and "techin20sec". Approved web reels, web trials and Tech reels now go to Shorts right after Instagram. Only storytelling is left.
+- 23 Dec ~23:45 IST (web trial thread): 98-photoflash caption now says the fade is an optional extra (the two CSS lines stop the flash, they don't create the fade); video unchanged.
+
+## 23 Dec 2026 ~23:55 IST · claude/project-thread-xqjsh9 · Pen scene: camera follows the word, not every stroke
+scripts/blender/pen.py only. LESSON: a camera that tracks a writing or shaking object needs a smoothed target, or the whole room bobs.
+- 23 Dec ~23:50 IST (web trial thread): 98-photoflash config caption kept in step with the app caption (fade = optional extra).
+
+## 23 Dec 2026 ~23:55 IST · R2 workflow: frames action
+Prints a one-frame-a-second contact sheet of a stored MP4 in the log, so a session can compare what the app plays with a local file.
+
+## 24 Dec 2026 ~00:00 IST · c3-why-manhole: studio look recorded
+Coordinator verdict OK; the stored v2 (run 51399696381) was compared with the local final at one frame a second: same scenes, words and layout. The runner draws its text in the Arial fallback, not Inter: load the font in the scene before Nº 3.
+
+## 24 Dec 2026 ~00:10 IST · Studio looks: manhole undone, photo flash recorded
+c3-why-manhole goes back to "Being reworked" until the render with Inter is stored and compared (font included). 98-photoflash: coordinator verdict OK on run 51391701784, recorded after its final caption (PR 4776).
+## 24 Dec 2026 ~00:35 IST · claude/story-instagram · One Last Thing's Instagram account connected (uploads still off)
+- Account and slot maps know @onelastthing.stories (slot 4): token check, posted watch, nightly numbers, posting state. ig-publish now refuses a key that opens another channel's account.
+
+## 24 Dec 2026 ~00:50 IST · c3-why-manhole v3: studio look recorded
+Stored v3 (run 51411084391) compared with the local final: same scenes, words and Inter type; the titled cover is stored. It asks for the client's approval now.
+## 24 Dec 2026 ~00:50 IST · claude/token-from-secret · a new Instagram key in the GitHub secret is stored for the app at once
+- Web, Tech and Turns Out keys were all invalidated between 23:07 IST and 00:32 IST (password change or Meta security reset); the client was asked for three new ones. ig-collect now stores a working secret when the stored key is rejected or missing, only if it opens that slot's own account.
+
+## 24 Dec 2026 ~01:15 IST · claude/project-thread-qystso · Blender finish: captions and sound for a Blender reel
+New workflow blender-finish.yml + scripts/blender/finish.py: silent master in R2 -> captions + sound -> showreel-<name> in R2 (video and cover). Tested locally on the roar rough cut. Not run yet: the roar sound file goes into this public repository only after the client approves the reel.
+- 24 Dec ~01:15 IST, thread "Read comments on each post": re-ran the comments read with the new tokens (run 51421515163): still empty lists with no error. Corrects the 23 Dec entry: likely the Meta app is in Development mode, not a missing permission. app-status, open-items 91 and the script's message updated; no new token needed.
+## 24 Dec 2026 · One Last Thing (@onelastthing.stories) joins the studio app
+Channel key "story": a row in the day view; captions.json `title` names a reel in the app. Dad, the dog and the tree are in the watch-only Stories group. Dad becomes a normal approval (Fri 25 Dec 20:00 suggested) once its final file and review record are in. The classic app leaves channel story out (it would show as a web reel).
+- 24 Dec ~01:20 IST (web trial thread): trial slot Mon 28 Dec 20:00 IST reserved for the 3D app-layers reel (client picked the clip 24 Dec); built by the thread 'Show what our animation can do'. trial-plan.json ladder 10; no other reel for that slot.
+- 24 Dec ~02:10 IST, thread 'Build the 3D Pay button web trial': scene scripts/blender/paytap.py (closed cookie banner at opacity 0 takes every tap; visibility: hidden) for the Mon 28 Dec 20:00 web trial. Rough cut passed the coordinator. Final render waits for Tech's roar and the stop sign, 8 parts, not between 12:30 and 14:30 IST. Not in captions.json or the trial queue yet; the entry text is ready. finish.py gained dark words and the web series pill.
+
+## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
+captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
+- 24 Dec ~01:40 IST (thread "Match channel branding across Instagram and YouTube"): all 8 live profiles read; one record of names, handles, bios, logos and links in design/brand/accounts/profiles.md (One Last Thing logo added there). Changes are for the client to make; open-items 92.
+- 24 Dec ~01:50 IST, thread "Read comments on each post": client's screenshot shows the Meta app "aquarii-templates" is In development. Public /privacy now covers Instagram; new public /terms and /data-deletion (src/worker.js PUBLIC), needed before the app can go Live. If the tool starts storing comments or using them another way, update /privacy the same day.
+
+## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
+captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
+
+## 24 Dec 2026 ~02:00 IST · claude/project-thread-bauu45 · Story-channel limits; Dad's cut with the message bar higher
+design/story-lane.md: for captions.json channel "story" only, up to 60 s and light looks (scripts/preflight-all.mjs). resolve.mjs and reel-match.mjs also look in design/story-samples. Dad: scene, cover and review/story record; the scene now stops if a font does not load. LESSON: check a chat story's typed reply against y 1570, Instagram's caption covers it.
+## 24 Dec 2026 ~02:00 IST · Manhole goes 3D, stop sign takes tonight
+Client, 01:40 IST: manhole is remade in 3D. captions.json: manhole looked false, postOn Fri 25 (a placeholder, the Turns Out thread sets the real day); why-stop-sign postOn today 20:00, status finishing until its final is in. App rows: "Uploads 1 PM", Shorts "With Instagram" (no wrap at 390 px). R2 workflow frames action also prints a stored cover (src c/<name>-cover.jpg). The live probe accepts finished cover pictures.
+
+## 24 Dec 2026 ~02:30 IST · Covers with the whole headline
+Four waiting web reels (93-tabmono, 95-spinwobble, 97-listsort, 97-toggle) had covers taken while the headline was missing, fading or a digit was changing; they now use a clean full frame (cover.image, no band). None was approved yet. scripts/cover.mjs: a cover time in the first 4 s where under 90% of the headline is on screen moves to the first moment it is complete, so a half-typed cover cannot be stored again. 91-iconwords-nov is approved with its half-typed cover: NOT changed, the client decides (the clean one waits in project files). R2 workflow frames action takes several keys and full-size frames (key@seconds).
+
+## 24 Dec 2026 ~02:15 IST · Add reference in the studio app
+Client yes, 01:56 IST: a "+ Reference" button in the top bar of every tab opens one sheet: link, screenshot or clip (to 1 GB, in parts), channel, note; below it every reference with its state (Waiting, Being studied, Studied, Used) and what we took from it (the refs-done note). Same store as the classic Inbox (/api/refs). Each new one starts app-verdict.yml cmd=ref, a comment on the standing pull request inbox/references (never swept), which wakes the subscribed studio session; the comment has the number, channel and kind only, because the repo is public. If the wake fails the app says so and the 6 AM audit reads it. On a wake: asks.yml refs, refs-done state new "Being studied", study, refs-done studied with one or two plain lines. End-to-end check: asks.yml action refs-test (adds two, checks, removes).
+
+## 24 Dec 2026 ~02:50 IST · claude/project-thread-bauu45 · Dad's posting render failed OQA SOUND; a recorded-knock standby
+Run 51433555809: every blocking check passed except SOUND ("no cue used a recorded kind"): all of this reel's cues are synthesized on purpose. The client decides on a card: keep the sound they heard (then `WAIVED: SOUND` in review/story) or the standby (design/story-samples/showreel-story-1-dad-texts-knock.*, three recorded wood knocks). New: a cue may name a recorded take kept in the repo, `"take": "knock/knock-1"` (scripts/sound/cc0, CC0, SOURCE.md); SOUND SOURCE now lists the packs that really played.
+## 24 Dec 2026 ~02:45 IST · Settled covers, references at 06:00
+93-tabmono cover redone from 2.33 s (settled 14.05; the faint earlier edge line painted out). scripts/cover.mjs also moves off a frame that differs from both its neighbours (a cross-fade ghost) to the nearest settled frame within 0.15 s, or prints a WARNING. design/ref-study.md step 2 (read by the 06:00 audit, whose own prompt also dispatches refs): every new app reference is listed, marked "Being studied" and routed, so a failed alert is caught.
+
+## 24 Dec 2026 ~05:35 IST · claude/project-thread-rc961b · Blender reels can mix their sound in the job
+blender-finish.yml: `sound` may be a snd_*.py with `voice_run` (the Draft run whose log holds the voice take); the first is snd_manhole.py. No sound file is published before the client approves, and a clang changes with one edit and a re-run. The manhole's review file describes the Blender version (Sat 26 Dec 20:00, final frames passed). `looked` stays false until the finished film is in the app's storage, which still holds the older version.

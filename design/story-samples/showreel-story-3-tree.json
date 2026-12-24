@@ -1,0 +1,33 @@
+{
+ "name": "showreel-story-3-tree",
+ "seek": "design/story-samples/showreel-story-3-tree.html",
+ "dur": 57.4,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 4.4,
+ "voice": null,
+ "caption": "Every spring, the same walk to the gate. 🌳\n\nWatch to the end, then send it to someone you should call.\n\nNo words. One hill, one tree, 33 years.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "life story",
+  "paper cut animation",
+  "parents",
+  "trees"
+ ],
+ "hashtags": [
+  "#shortfilm",
+  "#animation",
+  "#papercut",
+  "#storytelling",
+  "#family"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts. On screen only years (1961, 1976, 1977 counting to 1993, 1994), tree tags 1977-1993 and one closing line."
+  }
+ ],
+ "max_len": 65
+}

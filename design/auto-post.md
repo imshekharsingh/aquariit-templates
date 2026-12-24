@@ -7,7 +7,7 @@ covered: web, Tech, Turns Out and the storytelling channel. Each channel also ha
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
-- story: OFF (no Instagram account yet; slot 4, secret INSTAGRAM_TOKEN_4).
+- story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; OFF until its first reel has an approval row and a clean dry run.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
@@ -31,6 +31,8 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
+- The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
+  starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
 - Late approval (he approves after his time has passed): it goes as soon as possible. The window stays open 24 h (late_hours) after his time, or after
   his approval when that came later, so an old approval never fires days later on its own.
 - The app's own Instagram watch (posted-watch) still marks posts made by hand.
@@ -50,6 +52,6 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
 2. Token check `channel=web` (dry=check) and one web dry run.
 3. Set web `"on": true`, push, write a log line, tell him web is now uploaded by the studio and how to stop it.
 
-## Storytelling channel
-Slot ready, switched off: channel key `story`, token secret `INSTAGRAM_TOKEN_4` (and the stored copy slot 4). When the account exists: add the account
-handle here, the token secret, run the token check and a dry run, then switch it on.
+## Storytelling channel (One Last Thing)
+Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. Before it is switched on: token check, a dry run of its first reel, that
+reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.

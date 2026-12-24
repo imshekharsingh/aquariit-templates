@@ -1,7 +1,7 @@
 // Instagram publisher (owner, 24 Nov 2026): posts ONE reel to its channel's Instagram account when the owner taps "Post now" in the app. Nothing posts by itself.
 // Started by the workflow ig-publish.yml (dispatched by the Worker, POST /api/post). Instagram API with Instagram Login (graph.instagram.com),
 // permission instagram_business_content_publish: create a REELS container (video_url, caption, cover_url, share_to_feed) -> wait for status FINISHED -> media_publish.
-// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out), like scripts/ig-collect.mjs, which
+// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out, INSTAGRAM_TOKEN_4 One Last Thing), like scripts/ig-collect.mjs, which
 // also keeps a refreshed copy on the site (preferred first). The reel's video and cover reach Instagram through 1-hour signed links from the Worker
 // (POST /api/post/sign). Each stage is reported to the app (POST /api/post/status); the Worker marks the reel Posted when "posted" arrives.
 //   env: REEL, CHANNEL (or --reel / --channel), INSTAGRAM_TOKEN[_2|_3], BASIC_AUTH_USER / BASIC_AUTH_PASS,
@@ -44,13 +44,27 @@ const scrub = (t) => (TOKEN ? String(t).split(TOKEN).join('***') : String(t));
 const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { 'X-Requested-With': 'reel', Cookie: cookie, ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...(init.headers || {}) } });
 
 let lastState = 'queued';
+// "posted" is told again until the app takes it (6 times): a lost one would leave a live post looking unposted
+async function tell(path, body) {
+  for (let i = 0; i < (body.state === 'posted' ? 6 : 1); i++) { if (i) await new Promise((r) => setTimeout(r, +(process.env.ASK_MS || 10e3)));
+    try { const r = await site(path, { method: 'POST', body: JSON.stringify(body) }); if (r.ok || r.status < 500) return; } catch { /* the app can still be told later */ } }
+}
 async function report(state, extra = {}) {
   lastState = state;
   if (CHECK || DRY) { console.log(`[${DRY ? 'dry' : 'check'} ${state}] ${extra.line || extra.error || ''}`); return; }
-  if (TRIAL) { try { await site('/api/trial/status', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY, state, ...extra }) }); } catch { /* the app can still be told later */ }
+  if (TRIAL) { await tell('/api/trial/status', { day: TRIAL_DAY, state, ...extra });
     console.log(`[trial ${state}] ${extra.line || extra.error || extra.permalink || ''}`); return; }
-  try { await site('/api/post/status', { method: 'POST', body: JSON.stringify({ reel: REEL, state, ...extra }) }); } catch { /* the app can still be told later */ }
+  await tell('/api/post/status', { reel: REEL, state, ...extra });
   console.log(`[${state}] ${extra.line || extra.error || extra.permalink || ''}`);
+}
+// studio upload only: the app did not answer, so nobody knows yet. Nothing was sent; the Worker tries again and this try is not counted.
+const later = async (message) => { await report('failed', { error: (message + ' Nothing was sent; the studio tries again by itself.').slice(0, 400), retry: true }); console.error('✗ TRY AGAIN LATER: ' + message); process.exit(1); };
+const REVIEW_STATES = ['waiting', 'approved', 'changed', 'rework', 'back'], ASK_MS = +(process.env.ASK_MS || 10e3);
+// ask the app up to 6 times (about a minute); null = no real answer (anything but a 200 that ok() accepts), which is never read as "no"
+async function ask(path, ok) {
+  for (let i = 0; i < 6; i++) { if (i) await new Promise((r) => setTimeout(r, ASK_MS));
+    try { const r = await site(path); if (r.ok) { const j = await r.json(); if (ok(j)) return j; } } catch { /* again */ } }
+  return null;
 }
 const fail = async (message) => { await report('failed', { error: message.slice(0, 400) }); console.error('✗ ' + message); process.exit(1); };
 
@@ -76,7 +90,7 @@ async function ig(path, { method = 'GET', params = {} } = {}) {
   return { ok: true, json: j };
 }
 
-if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech or c3).'); process.exit(1); }
+if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech, c3 or story).'); process.exit(1); }
 // the release again at post time, on main's files plus his approval as the app holds it now (read right after sign-in below)
 const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null, REVIEW_KEY = TRIAL ? 'trial:' + TRIAL_DAY : REEL;
 
@@ -88,7 +102,8 @@ if (!U || !P) { console.error('✗ BASIC_AUTH_USER / BASIC_AUTH_PASS are missing
   if (l.status !== 303 || !cookie) { console.error(`✗ The site refused the sign-in (HTTP ${l.status}).`); process.exit(1); } }
 if (AUTO && !CHECK) {
   let review = null;
-  if (!DRY) { try { const r = await site('/api/review/' + encodeURIComponent(REVIEW_KEY)); review = r.ok ? await r.json() : null; } catch { /* below: no approval */ } }
+  if (!DRY) { review = await ask('/api/review/' + encodeURIComponent(REVIEW_KEY), (j) => j && REVIEW_STATES.includes(j.state));
+    if (!review) await later('The app did not answer whether this reel is approved.'); }
   const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY, trial: !!TRIAL });
   if (review && review.reel && review.reel !== REEL) pr.push(`his approval ${REVIEW_KEY} is for ${review.reel}, not ${REEL}`);
   if (pr.length) { console.error('✗ AUTO GATE: FAIL\n  ' + pr.join('\n  ')); await fail('Not posted by the studio: ' + pr.join('; ')); }   // reported to the app (and pushed): never silent
@@ -105,6 +120,8 @@ let me = null;
 for (const c of candidates) { TOKEN = c; me = await ig('/me', { params: { fields: 'user_id,username' } }); if (me.ok) break; if (!(me.error.code === 190 || me.error.status === 401)) break; }
 if (!me.ok) await fail(plain(me.error));
 console.log(`Account: @${me.json.username}`);
+// the token must open the channel's own account (24 Dec 2026, fourth account): a token pasted in the wrong secret would post a reel on another channel
+if ((AUTO || CHECK) && String(me.json.username || '').toLowerCase() !== ACCOUNT.slice(1).toLowerCase()) await fail(`The key in ${SECRET} opens @${me.json.username}, not ${ACCOUNT}, so nothing was posted. Make a new key while signed in as ${ACCOUNT}.`);
 if (CHECK) {
   const lim = await ig('/me/content_publishing_limit', { params: { fields: 'quota_usage,config' } });
   if (!lim.ok) await fail(plain(lim.error));
@@ -118,7 +135,8 @@ if (CHECK) {
 // 3. the post text, exactly as the app's "Copy post text": caption, up to 6 keywords joined with " · ", up to 5 hashtags (captions.json fields win)
 let conf = {}, caps = {};
 try { const r = await site(`/reels/${REEL}.json`); if (r.ok) conf = await r.json(); } catch { /* below */ }
-try { const r = await site('/showreels/captions.json'); if (r.ok) caps = (await r.json())[REEL] || {}; } catch { /* below */ }
+if (AUTO) { caps = ((await ask('/showreels/captions.json', (j) => j && j[REEL])) || {})[REEL]; if (!caps) await later('The app did not give the approved post text.'); }   // never another text than the one he approved
+else try { const r = await site('/showreels/captions.json'); if (r.ok) caps = (await r.json())[REEL] || {}; } catch { /* below */ }
 const m = { ...conf, ...caps };
 if (!m.caption || !String(m.caption).trim()) await fail('This reel has no post text, so it was not posted.');
 let caption = String(m.caption).trim();
@@ -130,7 +148,7 @@ if (caption.length > 2200) await fail('The post text is longer than Instagram al
 // 4. never post twice: if the account already shows this post (the owner posted it by hand, or an earlier run went through), mark it and stop
 async function alreadyThere() {
   const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '15' } });
-  if (!l.ok) return null;
+  if (!l.ok) { if (AUTO && TRIAL && !DRY && lastState !== 'publishing') await fail('Could not read ' + ACCOUNT + ' to make sure the trial is not already there, so nothing was posted (' + plain(l.error) + ')'); return null; }
   const head = norm(caption), orig = norm(m.caption);
   // a trial never goes out twice (19 Dec 2026): the client may have posted it by hand, with the trial's first line or the reel's own
   return (l.json.data || []).find((x) => x.caption && Date.now() - Date.parse(x.timestamp) < (TRIAL ? 20 : 36) * 3600e3 && (norm(x.caption) === head || (TRIAL && norm(x.caption) === orig))) || null;

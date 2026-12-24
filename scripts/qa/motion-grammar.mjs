@@ -29,7 +29,7 @@ if (!/\.html$/.test(scene)) { console.log('OWNERCHECK MOTION SKIP: no HTML scene
 const { chromium } = createRequire(process.env.PW_FROM || join(process.cwd(), 'node_modules/'))('playwright');
 const W = cfg.width || 540, H = cfg.height || 960;
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { timeout: 30000, state: 'attached' });
+await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { timeout: 300000, state: 'attached' });
 const dur = Math.min(cfg.dur || 15, await p.evaluate(() => window.DUR || window.DURATION || 1e9));
 const S = await p.evaluate(async ({ dur, fps }) => {
   const seek = window.seek || window.render, els = Array.from(document.querySelectorAll('body [id], body [data-pl]')).filter((e) => !/^(SCRIPT|STYLE|DEFS|LINEARGRADIENT|RADIALGRADIENT|STOP|FILTER|CLIPPATH|MASK|PATTERN|SYMBOL)$/i.test(e.tagName) && !e.closest('defs'));

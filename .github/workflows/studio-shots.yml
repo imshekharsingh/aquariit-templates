@@ -17,6 +17,13 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      # the approval path on the live server without a real decision (scripts/qa/review-live-check.mjs); its result never blocks the shots
+      - name: Review live check
+        continue-on-error: true
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/qa/review-live-check.mjs
       - name: Studio shots
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}

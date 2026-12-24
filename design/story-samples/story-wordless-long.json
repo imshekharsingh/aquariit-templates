@@ -1,0 +1,33 @@
+{
+ "name": "showreel-story-wordless-long",
+ "seek": "scripts/explainer/story-wordless-long.html",
+ "dur": 58.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 56.8,
+ "voice": null,
+ "caption": "Every year, a new mark on the tree. 🌳\n\nWatch to the end, then send it to the one who measured you.\n\nNo words. One hill, one tree, 33 years.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "life story",
+  "paper cut animation",
+  "grandparents",
+  "height marks"
+ ],
+ "hashtags": [
+  "#shortfilm",
+  "#animation",
+  "#papercut",
+  "#storytelling",
+  "#family"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts. On screen only the years 1961, 1976, 1994 and one closing line."
+  }
+ ],
+ "max_len": 61
+}

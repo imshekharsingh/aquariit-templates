@@ -39,7 +39,7 @@ const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disab
 const CHECK = DRAFT && process.argv.includes('--check');
 const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : CHECK ? 540 : 1080) / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
+await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 if (process.env.VOICE_WORDS) {   // narrated reels: the scene times its beats and captions to the real voice (scripts/showreel/voice.py)
   const vw = JSON.parse(readFileSync(process.env.VOICE_WORDS, 'utf8'));
   await p.evaluate((vw) => window.setVoice && window.setVoice(vw), vw);
@@ -62,7 +62,7 @@ for (let i = F0; i < F1; i++) {
     const t = Math.min(FA ? (R.dur || 30) : DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
     await p.evaluate((t) => window.seek(t), t);
     await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));   // 13 Dec 2026 (owner chat): two frames so Chrome has painted every 256 px tile of this seek (a black tile at 17.20 s of showreel-70-anchor-flip draft #3)
-    const jpg = await p.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95 });
+    const jpg = await p.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95, timeout: 300000 });   // a motion-blurred 3D frame can take over 30 s on a render machine (24 Dec 2026)
     if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
   }
   if (i % (FPS * 5) === 0) console.log(`frame ${i}/${N}`);

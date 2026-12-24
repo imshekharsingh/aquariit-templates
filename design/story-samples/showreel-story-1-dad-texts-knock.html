@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Dad learns to text</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Fraunces:opsz,wght@9..144,560&display=swap" rel="stylesheet">
+<style>
+/* Story sample 6 (23 Dec 2026): a NEW format, a story told only in a phone chat. No voice; kit score only. Original fiction.
+   Papa (left, warm grey) learns to text his daughter, who lives abroad (right, calm teal). March to December: hello, a photo of his own thumb,
+   "what is LOL" (his wife has died: he is alone now), how to see the weather in her city, how to make his phone show her time too
+   (build 2: clues that read as a lonely dad caring and only make sense as trip planning afterwards), then she cannot come home this year. A long typing pause. "Ok." Then a photo: her own front doors in the snow, his scarf at the edge. "Which door is yours. 4B or 4C?"
+   A knock (drawn as a "knock knock" note for muted viewers), her reply "Coming!!" typed in the input bar. "He learned it all for one message."
+   Build 2: the camera zooms the chat only (header and input bar never move), every frame clamps the zoom so each visible bubble keeps 24+ px (48 full px) side margin. Our own chat design (ivory, ink, warm grey, teal), not a copy of any messenger.
+   Every frame is a pure function of t (layout is measured once, at load). */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#f2eadb}
+#bg{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 18% 8%, #fbf5ea 0%, rgba(251,245,234,0) 60%),
+  radial-gradient(90% 60% at 90% 100%, #eadfcb 0%, rgba(234,223,203,0) 70%), #f2eadb}
+#cam{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#hdr{position:absolute;left:0;right:0;top:0;height:124px;background:linear-gradient(#efe5d3,#ebe0cc);border-bottom:1px solid rgba(31,36,48,.10);
+  box-shadow:0 6px 18px rgba(80,60,30,.06)}
+#hdr .name{position:absolute;left:132px;top:56px;font:700 31px/1 'Figtree',sans-serif;color:#1f2430;letter-spacing:-.01em}
+#hdr svg{position:absolute}
+#view{position:absolute;left:0;right:0;top:124px;height:588px;overflow:hidden}
+#zoom{position:absolute;left:0;top:0;width:540px;height:588px;transform-origin:0 0}
+#col{position:absolute;left:0;top:0;width:540px;height:4000px}
+.b{position:absolute;max-width:410px;padding:16px 24px 17px;border-radius:32px;font:500 30px/1.25 'Figtree',sans-serif;letter-spacing:-.003em;
+  opacity:0;will-change:transform;white-space:normal}
+.P{left:30px;background:#e1d8c9;color:#1f2430;border-bottom-left-radius:9px;box-shadow:0 2px 0 rgba(120,100,70,.10)}
+.D{right:30px;padding-right:36px;max-width:422px;background:#2c7a74;color:#f8f3e9;border-bottom-right-radius:9px;box-shadow:0 3px 10px rgba(20,70,66,.16)}
+.ph{padding:8px;border-radius:26px}
+.ph>div{overflow:hidden;border-radius:19px}
+.ph svg{display:block;border-radius:19px}
+.sep{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.sep span{display:inline-block;padding:8px 22px 9px;border-radius:22px;background:rgba(31,36,48,.07);font:600 25px/1 'Figtree',sans-serif;color:#5c5346;letter-spacing:.04em}
+.dots{position:absolute;width:96px;height:56px;border-radius:28px;opacity:0}
+.dots.P{left:30px}.dots.D{left:auto;right:30px;background:#a9cfc9}
+.dots i{position:absolute;top:22px;width:12px;height:12px;border-radius:6px;background:#6e6457}
+.dots.D i{background:#1f5c57}
+.dots i:nth-child(1){left:22px}.dots i:nth-child(2){left:42px}.dots i:nth-child(3){left:62px}
+.note{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.note span{display:inline-flex;align-items:center;gap:12px;padding:9px 24px 10px 16px;border-radius:24px;background:#f9f1e2;border:1.5px solid rgba(44,122,116,.35);
+  box-shadow:0 3px 12px rgba(80,60,30,.10);font:700 27px/1 'Figtree',sans-serif;color:#1f2430;letter-spacing:.02em}
+.note svg{display:block}
+#ph,#txt{position:absolute;left:24px;top:0;line-height:57px;font:500 28px/57px 'Figtree',sans-serif;white-space:pre}
+#ph{color:rgba(31,36,48,.38)}#txt{color:#1f2430}
+#caret{display:inline-block;width:3px;height:31px;margin-left:2px;vertical-align:-6px;border-radius:2px;background:#2c7a74}
+.emo{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-left:.12em}
+#comp{position:absolute;left:0;right:0;top:712px;height:248px;background:linear-gradient(rgba(235,224,204,0),#ebe0cc 20%)}
+#field{position:absolute;left:20px;right:92px;top:26px;height:60px;border-radius:30px;background:#faf5ec;border:1.5px solid rgba(31,36,48,.12)}
+#send{position:absolute;right:20px;top:26px;width:60px;height:60px;border-radius:30px;background:#2c7a74}
+#endl{position:absolute;left:24px;right:24px;top:0;text-align:center;font:560 35px/1.22 'Fraunces',Georgia,serif;color:#1f2430;opacity:0;letter-spacing:-.005em}
+#endl b{display:block;width:54px;height:3px;border-radius:2px;background:#2c7a74;margin:0 auto 20px}
+#grain{position:absolute;inset:0;width:540px;height:960px;mix-blend-mode:multiply;opacity:.08;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="cam" data-subject data-ui>
+  <div id="view"><div id="zoom"><div id="col"></div></div></div>
+  <div id="hdr">
+    <svg width="40" height="40" viewBox="0 0 40 40" style="left:20px;top:46px"><path d="M25 8 L13 20 L25 32" fill="none" stroke="#2c7a74" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="64" height="64" viewBox="0 0 64 64" style="left:58px;top:34px" id="ava">
+      <defs><clipPath id="avc"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+      <circle cx="32" cy="32" r="31" fill="#d9a35a"/>
+      <g clip-path="url(#avc)">
+        <circle cx="32" cy="32" r="30" fill="#e9bf7a"/>
+        <path d="M6 66 C8 48 20 42 32 42 C44 42 56 48 58 66 Z" fill="#3d4a5c"/>
+        <path d="M24 44 L32 54 L40 44 Z" fill="#c2593c"/>
+        <circle cx="32" cy="29" r="11" fill="#7a5238"/>
+        <path d="M19 24 C20 15 27 12 33 12 C40 12 45 15 46 21 L48 23 C44 24 30 24 19 24 Z" fill="#4a5363"/>
+      </g>
+    </svg>
+    <div class="name">Papa</div>
+    <svg width="40" height="40" viewBox="0 0 40 40" style="right:24px;top:46px"><circle cx="20" cy="9" r="3.4" fill="#2c7a74"/><circle cx="20" cy="20" r="3.4" fill="#2c7a74"/><circle cx="20" cy="31" r="3.4" fill="#2c7a74"/></svg>
+  </div>
+  <div id="comp"><div id="field"><div id="ph">Message</div><div id="txt"><span id="tt" data-key="her reply"></span><i id="caret"></i></div></div><div id="send"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M30 41 V20 M21 28 L30 19 L39 28" fill="none" stroke="#f8f3e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+<div id="endl"><b></b>He learned it all<br>for one message.</div>
+<canvas id="grain" width="270" height="480"></canvas>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var sm = function(k){ return k * k * (3 - 2 * k); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var back = function(k){ var c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  // ---------------- drawn emoji (no emoji font) ----------------
+  var EMO = {
+    grin: '<svg class="emo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#f6c445"/><path d="M8.5 13.5 Q11 10 13.5 13.5 M18.5 13.5 Q21 10 23.5 13.5" fill="none" stroke="#5a3b12" stroke-width="2.2" stroke-linecap="round"/><path d="M8 18 Q16 28 24 18 Z" fill="#5a3b12"/><path d="M10.5 20.5 Q16 25 21.5 20.5" fill="#fff" opacity=".0"/></svg>',
+    joy: '<svg class="emo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#f6c445"/><path d="M8 13 L12.5 11.5 L8 10 M24 13 L19.5 11.5 L24 10" fill="none" stroke="#5a3b12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 17 Q16 29 24.5 17 Z" fill="#5a3b12"/><path d="M4 14 C1 18 2 22 5 22 C8 22 8 18 6 15 Z M28 14 C31 18 30 22 27 22 C24 22 24 18 26 15 Z" fill="#6cc3ef"/></svg>'
+  };
+
+  // ---------------- drawn photos ----------------
+  function thumbPhoto(){
+    return '<svg width="336" height="252" viewBox="0 0 336 252">' +
+      '<defs><filter id="bl1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>' +
+      '<filter id="bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>' +
+      '<radialGradient id="th" cx=".35" cy=".4" r=".7"><stop offset="0" stop-color="#f0b39a"/><stop offset=".55" stop-color="#d9826a"/><stop offset="1" stop-color="#a5503f"/></radialGradient></defs>' +
+      '<rect width="336" height="252" fill="#c9b896"/>' +
+      '<g filter="url(#bl1)"><rect x="150" y="18" width="150" height="120" fill="#e8eef0"/><rect x="150" y="18" width="150" height="120" fill="none" stroke="#8a7350" stroke-width="10"/>' +
+      '<rect x="0" y="170" width="336" height="90" fill="#8a6a45"/><rect x="40" y="120" width="70" height="80" fill="#b3473a" opacity=".8"/><circle cx="250" cy="200" r="26" fill="#efe7d6"/></g>' +
+      '<g filter="url(#bl2)"><path d="M-60 270 C-40 150 10 40 110 30 C190 22 220 110 190 190 C170 250 120 290 -60 300 Z" fill="url(#th)"/></g>' +
+      '<rect width="336" height="252" fill="#fff" opacity=".06"/></svg>';
+  }
+  function doorPhoto(){
+    var flakes = '';
+    for (var i = 0; i < 46; i++){ var x = rnd(i) * 352, y = rnd(i + 70) * 300, r = .9 + rnd(i + 140) * 2.2; flakes += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#fffaf0" opacity="' + (.55 + rnd(i + 9) * .4).toFixed(2) + '"/>'; }
+    var stripes = '';
+    for (var j = 0; j < 7; j++) stripes += '<rect x="0" y="' + (j * 26) + '" width="60" height="13" fill="#e2a43a"/>';
+    return '<svg width="352" height="440" viewBox="0 0 352 440">' +
+      '<defs><radialGradient id="lampG" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#ffd793"/><stop offset=".45" stop-color="#c98d4a"/><stop offset="1" stop-color="#3b3a4a"/></radialGradient>' +
+      '<radialGradient id="glw"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2740"/><stop offset="1" stop-color="#34405e"/></linearGradient>' +
+      '<filter id="sb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' +
+      '<rect width="352" height="440" fill="url(#nite)"/>' +
+      '<rect x="0" y="38" width="352" height="330" fill="url(#lampG)"/>' +                        // the lit wall
+      '<rect x="0" y="30" width="352" height="14" fill="#2a2f40"/><rect x="0" y="30" width="352" height="6" fill="#f3f1ea"/>' +   // the eave + snow
+      // door 4B (left, deep teal) and 4C (right, cut by the frame)
+      '<rect x="38" y="112" width="128" height="256" rx="4" fill="#24504f"/><rect x="50" y="126" width="104" height="104" rx="3" fill="none" stroke="#1a3c3b" stroke-width="5"/><rect x="50" y="244" width="104" height="110" rx="3" fill="none" stroke="#1a3c3b" stroke-width="5"/>' +
+      '<circle cx="148" cy="250" r="6" fill="#e5b65c"/>' +
+      '<rect x="226" y="112" width="140" height="256" rx="4" fill="#7d3a2f"/><rect x="238" y="126" width="116" height="104" rx="3" fill="none" stroke="#5f2a22" stroke-width="5"/><rect x="238" y="244" width="116" height="110" rx="3" fill="none" stroke="#5f2a22" stroke-width="5"/>' +
+      '<circle cx="244" cy="250" r="6" fill="#e5b65c"/>' +
+      // the brass number plates
+      '<rect x="70" y="150" width="64" height="44" rx="6" fill="#d8ab52" stroke="#8d6a26" stroke-width="2"/><text x="102" y="183" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="32" fill="#3a2a10">4B</text>' +
+      '<rect x="264" y="150" width="64" height="44" rx="6" fill="#d8ab52" stroke="#8d6a26" stroke-width="2"/><text x="296" y="183" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="32" fill="#3a2a10">4C</text>' +
+      // the lamp between the doors
+      '<circle cx="196" cy="118" r="70" fill="url(#glw)"/><rect x="186" y="96" width="20" height="30" rx="4" fill="#fff1cc"/><rect x="183" y="90" width="26" height="8" rx="2" fill="#2a2f40"/>' +
+      // the step and the snow
+      '<rect x="0" y="368" width="352" height="72" fill="#dfe3ea"/><path d="M0 368 C60 360 120 372 180 364 C240 358 300 370 352 362 L352 380 L0 380 Z" fill="#f7f8fb"/>' +
+      '<ellipse cx="90" cy="402" rx="11" ry="5" fill="#b9c0cf"/><ellipse cx="118" cy="420" rx="11" ry="5" fill="#b9c0cf"/><ellipse cx="78" cy="432" rx="11" ry="5" fill="#b9c0cf"/>' +
+      // a small suitcase at the right edge, a luggage tag
+      '<rect x="292" y="300" width="80" height="96" rx="10" fill="#6a7c8e"/><rect x="292" y="300" width="80" height="96" rx="10" fill="none" stroke="#4b5968" stroke-width="3"/><path d="M312 300 V284 H350 V300" fill="none" stroke="#3b4652" stroke-width="6"/><rect x="304" y="318" width="20" height="28" rx="3" fill="#efe2c2"/>' +
+      '<rect x="292" y="300" width="80" height="6" rx="3" fill="#f3f1ea"/>' +
+      // his scarf, blown in at the left edge
+      '<g transform="translate(-14 250) rotate(-8)"><path d="M0 0 H60 V180 H0 Z" fill="#b8402f"/>' + stripes.replace(/x="0"/g, 'x="0"') + '<path d="M4 180 V198 M16 180 V200 M28 180 V198 M40 180 V200 M52 180 V198" stroke="#b8402f" stroke-width="4" stroke-linecap="round"/></g>' +
+      '<g filter="url(#sb)">' + flakes + '</g>' + flakes.replace(/r="(\d\.\d)"/g, function(m, r){ return 'r="' + (r * .55).toFixed(1) + '"'; }) +
+      '</svg>';
+  }
+
+  // ---------------- the story ----------------
+  var S = [
+    { sep: 'March' },
+    { w: 'P', s: 'Hello this is Papa.{br}Is this working', read: 1.55 },
+    { w: 'P', s: 'HELLO??', id: 'hello' },
+    { w: 'D', s: 'Yes Papa it works {grin}' },
+    { w: 'P', s: 'Ok. How to send photo' },
+    { sep: 'April' },
+    { w: 'P', photo: 'thumb', read: 1.5 },
+    { w: 'D', s: 'Papa that\u2019s your thumb {joy}' },
+    { w: 'P', s: 'Ok I am learning' },
+    { sep: 'June' },
+    { w: 'P', s: 'What is LOL' },
+    { w: 'D', s: 'laugh out loud' },
+    { w: 'P', s: 'Ok. LOL. Your mother would have laughed at me', push: 1, extra: .7, id: 'mother' },
+    { sep: 'August' },
+    { w: 'P', s: 'How to see weather in your city' },
+    { w: 'D', s: 'Why Papa? {grin}' },
+    { w: 'P', s: 'Just like that. It is cold there', id: 'clue' },
+    { sep: 'October' },
+    { w: 'P', s: 'How to make phone show your time also' },
+    { w: 'D', s: 'Papa are you ok?' },
+    { w: 'P', s: 'Yes yes. Learning only' },
+    { sep: 'December' },
+    { w: 'D', s: 'Papa, I won\u2019t make it home this year. Sorry. Work.', extra: .2, id: 'sorry' },
+    { w: 'P', s: 'Ok.', push: 1, extra: .8, long: 1, id: 'ok' },
+    { w: 'P', photo: 'door', read: 2.4, id: 'door' },
+    { w: 'P', s: 'Which door is yours.{br}4B or 4C?', push: 1, extra: .6, id: 'which' },
+    { w: 'D', s: 'Papa??', id: 'papaq' },
+    { w: 'D', typingOnly: 1, id: 'last' }
+  ];
+  var len = function(s){ return s.replace(/\{br\}/g, ' ').replace(/\{\w+\}/g, 'x').length; };
+  var READ = function(m){ return m.read != null ? m.read : len(m.s) / 16 + .5; };
+
+  // the clock: message i pops at pop; its typing dots show in [dots windows]; a date separator shows at its own time
+  var T = {}, t = .55, prev = null, pendingSep = null;
+  S.forEach(function(m, i){
+    if (m.sep){ m.at = prev ? prev.pop + READ(prev) + (prev.extra || 0) - .35 : -1; pendingSep = m; return; }
+    if (!prev){ m.pop = -.12; m.dots = []; }
+    else {
+      var free = prev.pop + READ(prev) + (prev.extra || 0);                 // the earliest the next message may land
+      if (pendingSep){ m.pop = pendingSep.at + .8; m.dots = [[pendingSep.at + .25, m.pop]]; }
+      else if (m.long){                                                       // the long pause before "Ok.": typing, stops, typing, stops, typing
+        var a = free; m.dots = [[a, a + .9], [a + 1.4, a + 1.85], [a + 2.35, a + 3.0]]; m.pop = a + 3.0;
+      }
+      else { m.pop = free + .1; m.dots = [[m.pop - .6, m.pop]]; }
+    }
+    if (m.typingOnly){ m.dots = [[prev.pop + .9, 9e9]]; m.pop = 9e9; }
+    pendingSep = null; prev = m; if (m.id) T[m.id] = m;
+  });
+  T.knock = T.last.dots[0][0] + 1.0;
+  var TYPE = [0, .12, .23, .33, .45, .55, .74, .86];                       // her keystrokes for "Coming!!" (a little uneven, like thumbs)
+  T.typeA = T.knock + .95; T.typeB = T.typeA + TYPE[TYPE.length - 1];
+  T.endLift = T.knock + 1.3; T.endLine = T.typeB + .35; T.endFull = T.endLine + .85;
+  var DUR = +(T.endFull + 3.0).toFixed(2); window.DURATION = DUR; window.T = T;
+
+  // ---------------- layout (measured once) ----------------
+  var col = $('col'), Y = 22, last = null;
+  S.forEach(function(m){
+    if (m.sep){
+      var e = document.createElement('div'); e.className = 'sep'; e.innerHTML = '<span>' + m.sep + '</span>'; col.appendChild(e);
+      Y += last ? 22 : 0; e.style.top = Y + 'px'; m.el = e; m.y = Y; m.h = 44; Y += 44 + 20; last = m; return;
+    }
+    if (last && !last.sep) Y += (last.w === m.w ? 12 : 22);
+    m.y = Y;
+    if (!m.typingOnly){
+      var b = document.createElement('div'); b.className = 'b ' + m.w + (m.photo ? ' ph' : '');
+      b.innerHTML = m.photo ? '<div>' + (m.photo === 'thumb' ? thumbPhoto() : doorPhoto()) + '</div>' : m.s.replace(/\{(\w+)\}/g, function(_, k){ return k === 'br' ? '<br>' : EMO[k]; });
+      b.style.top = Y + 'px'; col.appendChild(b); m.el = b;
+    }
+    var d = document.createElement('div'); d.className = 'dots ' + m.w; d.innerHTML = '<i></i><i></i><i></i>'; d.style.top = Y + 'px'; col.appendChild(d); m.de = d;
+    last = m;
+  });
+  // the knock note (build 2: the knock must read with the sound off): sits in the slot of her typing dots, which give way to it
+  var NOTE = document.createElement('div'); NOTE.className = 'note';
+  NOTE.innerHTML = '<span><svg width="30" height="36" viewBox="0 0 30 36"><rect x="3" y="2" width="24" height="32" rx="3" fill="#7d3a2f"/><rect x="7" y="6" width="16" height="11" rx="2" fill="none" stroke="#5f2a22" stroke-width="2"/>' +
+    '<rect x="7" y="20" width="16" height="10" rx="2" fill="none" stroke="#5f2a22" stroke-width="2"/><circle cx="21.5" cy="19" r="2" fill="#e5b65c"/><path d="M1 34 H29" stroke="#1f2430" stroke-width="2.4" stroke-linecap="round"/></svg>knock knock</span>';
+  col.appendChild(NOTE);
+  function measure(){
+    var Y = 22, last = null;
+    S.forEach(function(m){
+      if (m.sep){ Y += last ? 22 : 0; m.y = Y; m.el.style.top = Y + 'px'; Y += 44 + 20; last = m; return; }
+      if (last && !last.sep) Y += (last.w === m.w ? 12 : 22);
+      m.y = Y; m.de.style.top = Y + 'px';
+      if (m.el){ m.el.style.top = Y + 'px'; m.h = m.el.offsetHeight; m.wd = m.el.offsetWidth; } else m.h = 56;
+      m.x = m.w === 'P' ? 30 : 510 - (m.wd || 96); if (!m.wd) m.wd = 96;
+      m.el && (m.el.style.transformOrigin = (m.w === 'P' ? '0% 100%' : '100% 100%'));
+      m.de.style.transformOrigin = (m.w === 'P' ? '0% 100%' : '100% 100%');
+      Y += m.h; last = m;
+    });
+    NOTE.style.top = (T.last.y + 2) + 'px'; NOTE.style.transformOrigin = '50% 50%'; T.noteW = NOTE.firstChild.offsetWidth; T.noteH = NOTE.firstChild.offsetHeight;
+    // scroll keyframes: every time something new lands, the column's bottom moves
+    var ANCHOR = 482, ev = [];
+    S.forEach(function(m){
+      if (m.sep){ ev.push([m.at, m.y + m.h]); return; }
+      if (m.dots.length) ev.push([m.dots[0][0], m.y + 56]);
+      if (m.pop < 1e8) ev.push([m.pop, m.y + m.h]);
+    });
+    ev.sort(function(a, b){ return a[0] - b[0]; });
+    var best = -160; KEYS = ev.map(function(e){ best = Math.max(best, e[1] - ANCHOR); return [e[0], best]; });
+  }
+  var KEYS = [];
+  function scrollAt(t){
+    var s = KEYS.length ? KEYS[0][1] : 0;
+    for (var i = 0; i < KEYS.length; i++){ var k = KEYS[i]; if (t < k[0] - .05) break; var from = s; s = mix(from, k[1], io(P(t, k[0] - .05, k[0] + .42))); }
+    return s;
+  }
+
+  // the camera (build 2): it zooms the chat only (#zoom inside the view; header and input bar never move). Wanted zoom: a close start on the
+  //   first bubble easing out, and a gentle push on three key messages, released before the next message lands. Every frame the zoom is clamped so
+  //   every bubble on screen stays fully inside the frame with MARG px side margin (24 px here = 48 px at full size, 4 px spare for the shakes).
+  var MARG = 24, VW = 540, VH = 588;
+  function popScale(m, t){ var k2 = P(t, m.pop, m.pop + .34); return k2 <= 0 ? .6 : (.6 + .4 * back(k2)); }
+  function wantAt(t, sc){
+    var w = 0, fx = 270, fy = 333, foc = null;
+    ['mother', 'ok', 'which'].forEach(function(id){
+      var m = T[id], a = m.pop + .25, nxt = S[S.indexOf(m) + 1], rel = (nxt.sep ? nxt.at : (nxt.dots ? nxt.dots[0][0] : nxt.pop)) - .1;
+      var k = io(P(t, a, a + 1.3)) * (1 - io(P(t, rel - .55, rel)));
+      if (k > w){ w = k; foc = m; fx = m.x + m.wd / 2; fy = m.y + m.h / 2 - sc; }
+    });
+    var z = 1 + .13 * w; fx = mix(fx, 270, .7);
+    var o = 1 - sm(P(t, 0, 1.45)), f = S[1];                                  // the opening: close on the first bubble, easing out
+    if (o > 0){ z = 1 + .45 * o; fx = f.x + f.wd / 2; fy = f.y + f.h / 2 - sc; }
+    return { z: z, fx: fx, fy: fy, w: w, foc: foc, o: o };
+  }
+  // the x extent of every bubble, typing dots and note on screen at t (view coords, before the zoom)
+  function extents(t, sc, sh){
+    var lo = 1e9, hi = -1e9;
+    S.forEach(function(m){
+      if (m.sep) return;
+      var ys = m.y - sc - sh; if (ys + m.h < -4 || ys > VH + 4) return;
+      if (m.el && t >= m.pop){ var s = popScale(m, t), w = m.wd * s; if (m.w === 'P'){ lo = Math.min(lo, 30); hi = Math.max(hi, 30 + w); } else { lo = Math.min(lo, 510 - w); hi = Math.max(hi, 510); } }
+      var dOn = m.dots.some(function(d){ return t >= d[0] && t <= d[1] + .06; });
+      if (dOn){ var dw = 96 * 1.08; if (m.w === 'P'){ lo = Math.min(lo, 30); hi = Math.max(hi, 30 + dw); } else { lo = Math.min(lo, 510 - dw); hi = Math.max(hi, 510); } }
+    });
+    if (t >= T.knock){ lo = Math.min(lo, 270 - T.noteW * .56); hi = Math.max(hi, 270 + T.noteW * .56); }
+    return [lo, hi];
+  }
+  function camAt(t, sc, sh){
+    var W = wantAt(t, sc), e = extents(t, sc, sh), z = W.z;
+    if (e[1] > e[0]) z = Math.max(1, Math.min(z, (VW - 2 * MARG) / (e[1] - e[0])));
+    var tx = (1 - z) * W.fx, ty = (1 - z) * W.fy;
+    if (e[1] > e[0]) tx = Math.min(Math.max(tx, MARG - e[0] * z), VW - MARG - e[1] * z);
+    return { z: z, tx: tx, ty: ty, w: W.w, foc: W.foc, lo: tx + e[0] * z, hi: tx + e[1] * z };
+  }
+  window.camAt = function(t){ var sc = scrollAt(t), sh = io(P(t, T.endLift, T.endLift + 1.0)) * LIFT; return camAt(t, sc, sh); };
+
+  var LIFT = 110;
+  function seek(t){
+    var sc = scrollAt(t);
+    // ending: the chat lifts a little to make room for the end line between it and the input bar
+    var sh = io(P(t, T.endLift, T.endLift + 1.0)) * LIFT;
+    col.style.transform = 'translateY(' + (-sc - sh).toFixed(2) + 'px)';
+    var C = camAt(t, sc, sh);
+    S.forEach(function(m){
+      if (m.sep){ var k = P(t, m.at, m.at + .35); m.el.style.opacity = k * (1 - .25 * C.w); m.el.style.transform = 'translateY(' + ((1 - sm(k)) * 10).toFixed(1) + 'px)'; return; }
+      // typing dots
+      var on = 0, ph = 0;
+      m.dots.forEach(function(w){ var a = Math.min(P(t, w[0], w[0] + .16), 1 - P(t, w[1] - .04, w[1] + .06)); if (a > on){ on = a; ph = t - w[0]; } });
+      if (m.id === 'last'){ on *= 1 - P(t, T.knock, T.knock + .16); }
+      var frozen = m.id === 'last' && t > T.knock;
+      m.de.style.opacity = on.toFixed(3);
+      m.de.style.transform = 'scale(' + (.72 + .28 * back(cl(on))).toFixed(3) + ')';
+      var ds = m.de.children;
+      for (var j = 0; j < 3; j++){
+        var q = frozen ? 0 : Math.max(0, Math.sin((ph * 2 * Math.PI) / .9 - j * .9));
+        ds[j].style.transform = 'translateY(' + (-q * 7).toFixed(2) + 'px)'; ds[j].style.opacity = (.45 + .55 * q).toFixed(2);
+      }
+      if (m.el){
+        var k2 = P(t, m.pop, m.pop + .34), dim = C.foc && C.foc !== m ? 1 - .25 * C.w : 1;
+        m.el.style.opacity = (cl(k2 * 4) * dim).toFixed(3);
+        m.el.style.transform = 'scale(' + popScale(m, t).toFixed(4) + ')';
+      }
+      if (m.photo === 'door'){   // a slow drift inside the photo, as if the eye explores it
+        var sv = m.el.querySelector('svg'); var kk = P(t, m.pop, m.pop + 6); sv.style.transform = 'scale(' + (1 + .05 * sm(kk)).toFixed(4) + ')'; sv.style.transformOrigin = '30% 45%';
+      }
+    });
+    // the knock note: pops on the first knock and jolts on each of the three
+    var kn = 0, kj = 0; for (var n = 0; n < 3; n++){ var tk = T.knock + n * .24; if (t >= tk){ var e = Math.exp(-(t - tk) * 22); kn += e; kj += e * Math.sin((t - tk) * 70) * (n % 2 ? -1 : 1); } }
+    var nk = P(t, T.knock, T.knock + .3);
+    NOTE.style.opacity = cl(nk * 4).toFixed(3);
+    NOTE.style.transform = 'translateX(' + (kj * 4).toFixed(2) + 'px) scale(' + (nk <= 0 ? .6 : .6 + .4 * back(nk)).toFixed(4) + ') rotate(' + (kj * 1.2).toFixed(2) + 'deg)';
+    // the chat shakes a little when "HELLO??" lands and jolts on each knock (inside the 4 px the camera clamp keeps spare); the phone breathes
+    var drift = Math.sin(t * .5) * .6, th = T.hello.pop, hs = t >= th ? Math.exp(-(t - th) * 9) * Math.sin((t - th) * 55) : 0;
+    $('zoom').style.transform = 'translate(' + (C.tx + hs * 3.5 + kj * 1.6).toFixed(2) + 'px,' + (C.ty + kn * 1.2 + hs * 1.5).toFixed(2) + 'px) scale(' + C.z.toFixed(4) + ')';
+    $('cam').style.transform = 'translate(0px,' + drift.toFixed(2) + 'px)';
+    // the input bar: her answer typed, never sent
+    var TY = [0, .12, .23, .33, .45, .55, .74, .86], word = 'Coming!!', nC = 0;
+    TY.forEach(function(d){ if (t >= T.typeA + d) nC++; });
+    $('tt').textContent = word.slice(0, nC);
+    $('ph').style.opacity = nC ? 0 : 1;
+    var typing = t >= T.typeA - .3;
+    $('caret').style.opacity = !typing ? 0 : (t < T.typeB + .3 ? 1 : (Math.floor((t - T.typeB - .3) / .5) % 2 ? .0 : 1));
+    var fp = t >= T.typeA ? Math.exp(-(t - T.typeA) * 6) : 0;
+    $('field').style.borderColor = 'rgba(44,122,116,' + (typing ? .55 : .0).toFixed(2) + ')';
+    $('field').style.boxShadow = typing ? '0 0 0 ' + (3 + 6 * fp).toFixed(1) + 'px rgba(44,122,116,' + (.12 + .2 * fp).toFixed(2) + ')' : 'none';
+    // end line, between the chat and the input bar
+    var eo = sm(P(t, T.endLine, T.endLine + .9));
+    $('endl').style.opacity = eo.toFixed(3); $('endl').style.transform = 'translateY(' + ((1 - eo) * 14).toFixed(1) + 'px)';
+  }
+
+  // ---------------- sound: the kit only. A soft synth blip per message (Papa low, her higher, the pitch varies), bed in resolve parts only,
+  //   a dip before "Ok." and before the knock, a knock of three soft thuds at low gain. No rustle, no tense, no lift. ----------------
+  function buildCues(){
+    var Q = [], pi = 0, hi = 0, PP = [-5, -3, -7, -2, -5, 0], HP = [4, 7, 5, 9, 7, 4];
+    S.forEach(function(m){
+      if (m.sep){ if (m.at > 0) Q.push({ t: +(m.at + .02).toFixed(2), k: 'blip', g: .07, p: -12, r: .5, synth: true }); return; }
+      if (m.pop > 1e8) return;
+      if (m.w === 'P') Q.push({ t: +m.pop.toFixed(2), k: 'blip', g: .16, p: PP[pi++ % PP.length], r: .45, synth: true });
+      else Q.push({ t: +m.pop.toFixed(2), k: 'blip', g: .14, p: HP[hi++ % HP.length], r: .45, synth: true });
+    });
+    Q.push({ t: +(T.door.pop + .05).toFixed(2), k: 'resolve', g: .16, notes: [62, 66, 69, 74], r: .6 });
+    for (var n = 0; n < 3; n++) Q.push({ t: +(T.knock + n * .24).toFixed(2), k: 'thud', g: .52 - n * .04, take: 'knock/knock-' + (n + 1) });   // standby: a recorded knock on wood
+    [0, .12, .23, .33, .45, .55, .74, .86].forEach(function(d, i){ Q.push({ t: +(T.typeA + d).toFixed(2), k: 'touch', g: .07, p: [2, 5, 3, 6, 4, 7, 5, 8][i], synth: true }); });
+    Q.push({ t: +(T.endLine + .2).toFixed(2), k: 'blip', g: .14, p: 2, r: .7, synth: true });
+    Q.push({ t: +(T.endLine + .2).toFixed(2), k: 'blip', g: .09, p: -10, r: .7, synth: true });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    var A = [[50, 62, 66, 69], [55, 62, 67, 71], [47, 62, 66, 71], [52, 59, 64, 67]],          // spring: light
+        Bm = [[45, 60, 64, 69], [41, 57, 60, 65], [43, 59, 62, 67], [40, 55, 59, 64]],         // the mother line: softer
+        Dc = [[45, 57, 60, 64], [41, 57, 60, 65], [40, 55, 59, 64], [45, 57, 60, 64]],         // December
+        Hh = [[50, 62, 66, 69, 74], [55, 62, 67, 71, 74], [47, 62, 66, 71, 74], [52, 64, 67, 71, 76]];
+    window.CUES = { dur: DUR, cues: Q, mix: { tone: -42, room: .9 },
+      bed: { bpm: 60, origin: 0, gain: .5,
+        dips: [[T.sorry.pop + 1.5, T.ok.pop + .3, 12], [T.last.dots[0][0] + .2, T.knock + .8, 14]],
+        score: [[0, 'resolve', A], [T.mother.pop - .3, 'resolve', Bm], [T.sorry.pop - .3, 'resolve', Dc], [T.door.pop - .1, 'resolve', Hh]] } };
+  }
+
+  (function(){ var c = $('grain'), x = c.getContext('2d'), im = x.createImageData(270, 480);
+    for (var i = 0; i < im.data.length; i += 4){ var v = 200 + (rnd(i * .37) - .5) * 110; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); })();
+
+  window.setVoice = function(){ /* chat story: no narration */ };
+  Promise.all([document.fonts.load("500 30px 'Figtree'"), document.fonts.load("700 31px 'Figtree'"), document.fonts.load("600 24px 'Figtree'"), document.fonts.load("560 35px 'Fraunces'")])
+    .then(function(got){ if (got.some(function(f){ return !f.length || f[0].status !== 'loaded'; })) throw new Error('a font did not load: the scene never gets ready, so the render stops'); return document.fonts.ready; })
+    .then(function(){
+      measure();
+      // the end line sits just below the last bubble once the chat has lifted
+      var nb = 124 + T.last.y + 2 + T.noteH - scrollAt(DUR) - LIFT, eh = $('endl').offsetHeight;
+      $('endl').style.top = Math.round((nb + 712) / 2 - eh / 2 - 6) + 'px';
+      window.HOLDS = [[T.endFull, DUR]]; window.COVER = +(T.endFull + 1).toFixed(2);
+      buildCues();
+      window.seek = seek; window.render = seek;
+      seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1;
+    });
+  window.HOLDS = []; window.COVER = 1; window.seek = function(){}; window.render = window.seek;
+})();
+</script>
+</body>
+</html>

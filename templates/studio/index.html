@@ -89,6 +89,20 @@ main { position: relative; }
 .sec-h h2 { margin: 0; font: 650 20px/1.1 var(--disp); letter-spacing: -.01em; }
 .sec-h .more { color: var(--mut); font-size: 13px; }
 
+/* Add reference (24 Dec 2026) */
+.top .date + .ref-add { margin-left: 2px; } .ref-add { flex: none; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; background: var(--s2); color: var(--tx); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; } .ref-add svg { width: 15px; height: 15px; } .ref-add:active { transform: scale(.96); }
+.ref { display: grid; gap: 14px; } .ref > label, .ref-f { display: grid; gap: 7px; } .ref label > span, .ref-f > span { font-size: 13px; color: var(--mut); }
+.ref input[type=url], .ref textarea { width: 100%; min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; } .ref input[type=url] { height: 48px; }
+.ref > .ref-file { display: flex; height: 48px; border-radius: 14px; border: 1.5px dashed var(--line); color: var(--tx2); font-weight: 600; align-items: center; justify-content: center; gap: 8px; cursor: pointer; position: relative; overflow: hidden; padding: 0 14px; } .ref-file svg { width: 18px; height: 18px; flex: none; } .ref-file input { position: absolute; inset: 0; opacity: 0; font-size: 100px; cursor: pointer; }
+.ref-file b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ref-file.has { border-style: solid; color: var(--tx); }
+.ref .chips { margin: 0; padding: 0; flex-wrap: wrap; overflow: visible; } .ref .chip { height: 38px; background: var(--s2); } .ref .chip[aria-pressed=true] { background: var(--tx); }
+.ref-bar { height: 4px; border-radius: 2px; background: var(--s3); overflow: hidden; } .ref-bar i { display: block; height: 100%; width: 0; background: var(--tx); transition: width .2s; } .ref-msg { margin: 0; font-size: 13.5px; color: var(--tx2); } .ref-msg:empty { display: none; } .ref-msg.bad { color: #ff8a8a; }
+.ref-list { display: grid; margin: 12px 0 0; } .ref-list h3 { margin: 12px 0 4px; font: 650 17px/1.2 var(--disp); } .ref-it { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ref-th { width: 44px; height: 56px; border-radius: 8px; background: var(--s2); display: grid; place-items: center; color: var(--mut); overflow: hidden; } .ref-th img { width: 100%; height: 100%; object-fit: cover; } .ref-th svg { width: 18px; height: 18px; }
+.ref-tx { min-width: 0; display: grid; gap: 3px; } .ref-tx b { font-weight: 600; font-size: 14.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .ref-tx small { color: var(--mut); font-size: 13px; } .ref-tx small em { font-style: normal; color: var(--tx); font-weight: 600; }
+.ref-tx p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--tx2); white-space: pre-line; overflow-wrap: anywhere; } .ref-tx p.cut { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .ref-lk { justify-self: start; color: var(--mut); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+@media (max-width: 350px) { .ref-add span { display: none; } .ref-add { padding: 0 10px; } }
+
 /* channel pill */
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx2); }
 .pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--mut)); }
@@ -122,12 +136,16 @@ main { position: relative; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 15px; background: var(--s3); color: var(--tx); }
 .btn.go { background: var(--tx); color: var(--bg); width: 100%; }
 .needs { display: grid; gap: 6px; margin: 6px 0 18px; padding: 16px; border-radius: 18px; background: var(--s2); border: 1px solid var(--line); }
-.needs b { font: 650 20px/1.2 var(--disp); } .needs span { color: var(--mut); font-size: 14px; } .needs.on { border-color: var(--tx); } .needs .btn { margin-top: 6px; }
+.needs b { font: 650 20px/1.2 var(--disp); } .needs span { color: var(--mut); font-size: 14px; } .needs.on { border-color: var(--tx); } .needs.bad { border-color: #e5484d; } .needs.bad b { color: #ff8a8a; } .needs .btn { margin-top: 6px; }
 .dayv { margin: 0 0 18px; } .dayv-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; } .dayv-h h2 { margin: 0; font: 650 22px/1.1 var(--disp); } .dayv-h span { color: var(--mut); font-size: 13px; }
 .dayv:not(.near) .dayv-h h2 { font-size: 17px; }
-.lane { display: grid; gap: 8px; padding: 12px; margin: 0 0 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
-.lane.tap { cursor: pointer; } .lane .pill { justify-self: start; } .lane-t { margin: 0; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.lane.empty { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border-style: dashed; } .lane-why { color: var(--mut); font-size: 13px; }
+.lane { display: grid; grid-template-columns: 54px 1fr; gap: 6px 12px; padding: 10px; margin: 0 0 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); align-items: start; }
+.lane.tap { cursor: pointer; } .lane-th { width: 54px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: var(--s2); grid-row: span 2; } .lane-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lane-mid { display: grid; gap: 3px; min-width: 0; } .lane .pill { justify-self: start; } .lane-t { margin: 1px 0 2px; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lane-l { margin: 0; font-size: 13px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; } .lane-l .k { min-width: 72px; color: var(--dim); } .lane-l b { font-weight: 600; color: var(--tx); }
+.lane-l.t-good b { color: #5fd391; } .lane-l.t-work b { color: #f2be4a; } .lane-l.t-none b { color: var(--mut); font-weight: 500; }
+.lane .lane-go { grid-column: 2; } .lane.done { padding: 8px 10px; } .lane.done .lane-th { width: 40px; } .lane.done { grid-template-columns: 40px 1fr; }
+.lane.empty { grid-template-columns: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border-style: dashed; } .lane.empty .pill { white-space: nowrap; flex: none; } .lane-why { color: var(--mut); font-size: 13px; }
 .lane-q { margin: 0; color: var(--mut); font-size: 12.5px; }
 .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cells.one { grid-template-columns: 1fr; } .cell { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--s2); align-content: start; min-width: 0; }
 .cell small { color: var(--mut); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; } .cell b { font-size: 14px; } .cell span { font-size: 12.5px; color: var(--mut); overflow-wrap: anywhere; }
@@ -144,7 +162,7 @@ main { position: relative; }
 .cover.rv-wait { outline: 2px solid var(--tx); outline-offset: -2px; }
 .review-row { width: 100%; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; color: inherit; font: inherit; }
 .review-row > div { flex: 1; } .rv-go { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--tx); color: var(--bg); font-weight: 600; font-size: 14px; }
-.rv { display: grid; gap: 14px; } .rv .player video { max-height: 62vh; }
+.rv { display: grid; gap: 14px; } .rv .player { width: auto; height: min(48vh, 420px); } .rv .player video { max-height: none; } .rv-foot input[type=time] { color-scheme: dark; } .rv-foot input[type=time]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .8; }
 .rv-cover { display: flex; gap: 12px; align-items: center; } .rv-cover img { width: 64px; aspect-ratio: 9/16; object-fit: cover; border-radius: 10px; background: var(--s3); }
 .rv-cover div, .rv-time, .rv-back, .rv-cap, .rv-note { display: grid; gap: 6px; } .rv small, .rv-cover small { color: var(--mut); font-size: 13px; }
 .rv-cap p { margin: 0; white-space: pre-wrap; font-size: 14px; line-height: 1.45; max-height: 9.5em; overflow: auto; color: var(--mut); }
@@ -175,6 +193,7 @@ main { position: relative; }
 /* horizontal strips */
 .strip { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
+.strip { align-items: flex-start; } .strip.stories { margin-bottom: 20px; }
 .mini { width: 132px; flex: none; scroll-snap-align: start; }
 .mini .cover { width: 100%; }
 .mini p { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -403,7 +422,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 @media (min-width: 1000px) {
   body { padding-left: 92px; } .top { padding-left: 32px; } .tab { padding: 10px 0; }
   .tabs { top: 0; bottom: 0; right: auto; width: 92px; grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: start; padding: 76px 0 0; border-top: 0; border-right: 1px solid rgba(255,255,255,.06); }
-  main[data-s=today] { max-width: 1240px; } main[data-s=today] .needs { max-width: 760px; }
+  main[data-s=today] { max-width: 1240px; } main[data-s=today] .needs { max-width: none; } .lane .lane-go { justify-self: start; width: auto; min-width: 180px; padding: 0 28px; }
   .days { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; } .lab-dock { left: 92px; }
 </style>
 </head>
@@ -412,6 +431,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   <div class="mark" aria-hidden="true">S</div>
   <h1 id="title">Today</h1>
   <span class="date" id="date"></span>
+  <button type="button" class="ref-add" id="ref-add" aria-label="Add a reference"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Reference</span></button>
 
 </header>
 <main id="main"></main>
@@ -460,7 +480,7 @@ function med(a){ a = a.filter(function(x){ return x != null && isFinite(x); }).s
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function svg(path, w){ var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', w || '2'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.innerHTML = path; return s; }
 var I = { check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', play: '<path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/>', down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>', chev: '<path d="M9 6l6 6-6 6"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>', back: '<path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/>' };
-function toast(t, bad){ var x = document.getElementById('toast'); x.textContent = t; x.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(function(){ x.className = 'toast' + (bad ? ' bad' : ''); }, 2200); }
+function toast(t, bad, ms){ var x = document.getElementById('toast'); x.textContent = t; x.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(function(){ x.className = 'toast' + (bad ? ' bad' : ''); }, ms || 2200); }
 function firstLine(c){ var t = String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '').replace(/\s+#\S+/g, '').trim(); var m = /^(.{12,}?[?!.])(\s|$)/.exec(t); if (m) t = m[1]; return t.length > 90 ? t.slice(0, 89).replace(/\s+\S*$/, '') + '\u2026' : t; }
 
 // ---------- data ----------
@@ -476,7 +496,7 @@ function load(){
     get('/api/trial').then(function(j){ S.trial = j; }),
     reviewLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
-    get('/api/auto').then(function(j){ S.auto = j || null; }, function(){ S.auto = null; }),
+    get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
     get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
     get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; }, function(){ S.ytWords = {}; }),
     labLoad(),
@@ -489,10 +509,10 @@ function load(){
 }
 
 // ---------- the reel model ----------
-function prof(k){ var c = CH[k] || {}; return S.prof[c.profile || k] || (c.username ? { name: c.name, username: c.username } : null); }
+function prof(k){ var c = CH[k] || {}; return S.prof[c.profile || k] || (c.username ? { name: c.name, username: c.username, logo: c.logo } : null); }
 function capOf(name){ return (S.caps && S.caps[name]) || {}; }
 function chOf(name){ var m = capOf(name); if (m.channel) return m.channel; var p = CHLIST.filter(function(c){ return c.prefix && String(name).indexOf(c.prefix) === 0; })[0]; return p ? p.key : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web'; }
-function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
+function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.title) return m.title; if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
 function coverUrl(name){ var r = S.reels[name]; return (r && r.cover) || (name ? '/reels/' + name + '-cover.jpg' : null); }
 function videoUrl(name){ var r = S.reels[name]; return r && (r.video || r.play) || null; }
 // every Instagram post of a channel matched to our reel (the collector's template_id first, else the post closest to the "I posted it" tap, within 2 days)
@@ -509,15 +529,19 @@ function isPosted(name){ return !!(S.ticks[name] || postOf(name)); }
 // REVIEW (client 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded"):
 // a finished reel waits in the calendar until he approves it with a time or sends it back; only an approved reel gets a Post button or posts itself.
 // The approval holds for the exact video, cover and caption he saw (the server checks; a change asks again). Data: /api/review.
-function reviewLoad(){ return get('/api/review').then(function(j){ S.review = (j && j.reviews) || {}; S.rstats = (j && j.stats) || {}; }, function(){ S.review = S.review || {}; }); }
+// When the server can't read its store it answers 503: the app then shows the last state it saw, or "Can't check right now", never a guess.
+function keepSeen(k, v){ try { if (v) localStorage.setItem('seen-' + k, JSON.stringify(v)); } catch (e) {} }
+function lastSeen(k){ try { return JSON.parse(localStorage.getItem('seen-' + k)) || null; } catch (e) { return null; } }
+function reviewLoad(){ return get('/api/review').then(function(j){ S.review = (j && j.reviews) || {}; S.rstats = (j && j.stats) || {}; S.reviewErr = null; S.reviewSeen = true; keepSeen('review', S.review); }, function(e){ if (!S.reviewSeen) { var l = lastSeen('review'); S.review = l || {}; S.reviewSeen = !!l; } S.reviewErr = String((e && e.message) || e); }); }
 // a reel is reviewed under its name; a trial post under its day ("trial:<day>", a repost "trial:<day>-r"), since one reel can go out twice
 function rkey(x){ return x.kind === 'trial' ? 'trial:' + x.trialDay : x.name; }
 // who uploads an approved reel (the uploader thread, 23 Dec): the studio, when its channel switch is on (/api/auto channels.<ch>.studio and .app);
-// trials are always posted by hand. Before /api/auto loads: everything but web goes up by the studio, as before.
-function studioUploads(x){ if (x.kind === 'trial') return false; var a = S.auto && S.auto.channels; if (!a) return x.ch !== 'web' && x.ch !== 'tech'; var c = a[x.ch]; return !!(c && c.studio && c.app !== false); }
+// a trial needs the trials switch too. While /api/auto can't be read, assume the studio uploads: a Post button then could put a reel up twice.
+function studioUploads(x){ var A = S.auto, a = A && A.channels; if (!a) return true; var c = a[x.ch], on = !!(c && c.studio && c.app !== false); return x.kind === 'trial' ? on && A.trials === true : on; }
 function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x); var r = S.review[x.key], lk = capOf(x.name).looked;
   if (r && r.state === 'approved' && r.valid) { x.at = r.time || x.at; x.rv = r; return x; }
   x.rv = r || null;
+  if (!r && S.reviewErr) { x.st = 'unknown'; return x; }
   if (r && r.state === 'rework') { x.st = 'rework'; return x; }
   // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the new version
   if (r && r.state === 'back') { if (r.day) x.day = r.day; x.back = true; }
@@ -567,7 +591,7 @@ function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' re
 function pill(x){ var p = el('span', 'pill' + (x.kind === 'trial' ? ' trial' : ''), chLabel(x)); p.setAttribute('data-ch', x.ch); return p; }
 function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.setAttribute('data-ch', opts.ch || chOf(name));
   var ph = el('div', 'ph', opts.ph || ''); c.appendChild(ph);
-  if (name && !opts.noImg) { var im = new Image(); im.alt = ''; im.loading = opts.eager ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = coverUrl(name); im.addEventListener('load', function(){ im.classList.add('in'); }); im.addEventListener('error', function(){ im.remove(); }); c.appendChild(im); if (im.complete && im.naturalWidth) im.classList.add('in'); }
+  if (name && !opts.noImg) { var im = new Image(); im.alt = ''; im.loading = opts.eager ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = opts.src || coverUrl(name); im.addEventListener('load', function(){ im.classList.add('in'); }); im.addEventListener('error', function(){ im.remove(); }); c.appendChild(im); if (im.complete && im.naturalWidth) im.classList.add('in'); }
   if (opts.stripe) c.appendChild(el('div', 'stripe'));
   return c; }
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
@@ -597,14 +621,17 @@ function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st
 // the items of one lane on one day (a trial lane also holds a winner repost)
 function laneItems(L, d){ return dayItems(d).filter(function(x){ return x.ch === L.ch && x.kind === L.kind; }); }
 // Instagram cell: [state word, detail, tone]
-var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
+var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], unknown: ['Can\u2019t check right now', 'none'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
   if (L.instagram && !setupOf('setup-ig-' + L.ch)) return { st: 'setup', line: L.instagram, add: { id: 'setup-ig-' + L.ch, ask: 'Paste the new Instagram account (@handle)' } };
   if (!x) { var fin = Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.status === 'finishing' && m.postOn === d && chOf(n) === L.ch && L.kind === 'main'; })[0];
     if (fin) return { st: 'finishing', line: titleOf(fin) };
+    // a planned reel the studio took back before he ever saw it (hidden, looked.ok false): its day says so instead of "No reel planned"
+    var rew = L.kind === 'main' && Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.hidden && m.looked && m.looked.ok === false && m.postOn === d && chOf(n) === L.ch; })[0];
+    if (rew) return { st: 'rework', line: titleOf(rew) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
-  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads at ' : 'You post at ') + clock(x.at) : x.st === 'review' ? 'Suggested ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
+  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads ' : 'You post ') + clock(x.at) : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
   return { st: x.st, line: line, link: x.st === 'posted' && x.kind === 'main' && postOf(x.name) ? postOf(x.name).permalink : null }; }
 // YouTube per channel (the Shorts thread's /api/yt, 23 Dec): connected = 'on' (or 'test' while studio.json says its test upload is pending);
 // sign-in set up but this channel not connected = 'connect' (a Connect link in To set up); else studio.json youtube.<ch> ('missing' = being created)
@@ -617,7 +644,7 @@ function shortsCell(L, x, ig){ var y = ytOf(L.ch), yt = y.st, add = setupOf('set
   if (yt === 'missing' || yt === 'connect') return { st: 'setup', quiet: yt === 'connect' ? 'Shorts: channel not connected yet' : add ? 'Shorts: channel added, the studio connects it' : 'Shorts: no channel yet' };
   if (!x || ig.st === 'none' || ig.st === 'finishing' || ig.st === 'setup') return { st: 'none', line: '\u2013' };
   if (ig.st === 'posted') return { st: 'todo', line: yt === 'on' ? 'Uploading next' : 'After one test upload' };
-  if (ig.st === 'ready') return { st: 'ready', line: 'Goes up with Instagram' + (y.name ? ' \u00b7 ' + y.name : '') };
+  if (ig.st === 'ready') return { st: 'ready', line: 'With Instagram' };
   return { st: 'wait', line: '' }; }
 function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[1])); w.setAttribute('data-st', c.st); var h = el('small', null, label); w.appendChild(h);
   w.appendChild(el('b', null, (ST[c.st] || [c.st])[0])); if (c.line) w.appendChild(el('span', null, c.line));
@@ -627,10 +654,16 @@ function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[
 // A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
 function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
   var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch);
-  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' ? 'Being finished \u00b7 ' + ig.line : ig.line)); return r; }
-  r.appendChild(p); r.appendChild(el('p', 'lane-t', itemTitle(x)));
-  var cells = el('div', 'cells'); cells.appendChild(cellEl('Instagram', ig)); if (sc.st !== 'setup') cells.appendChild(cellEl('Shorts', sc)); else cells.classList.add('one'); r.appendChild(cells);
-  if (sc.st === 'setup') r.appendChild(el('p', 'lane-q', sc.quiet + (ig.st === 'posted' ? ', uploads once it is' + (/no channel/.test(sc.quiet) ? ' made' : ' connected') : '')));
+  if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' || ig.st === 'rework' ? ST[ig.st][0] + ' \u00b7 ' + ig.line : ig.line)); return r; }
+  var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);
+  var mid = el('div', 'lane-mid'); mid.appendChild(p); mid.appendChild(el('p', 'lane-t', itemTitle(x)));
+  var word = function(c){ return (ST[c.st] || [c.st])[0]; };
+  var igl = el('p', 'lane-l t-' + ((ST[ig.st] || ST.none)[1])); igl.appendChild(el('span', 'k', 'Instagram')); igl.appendChild(el('b', null, word(ig))); if (ig.line) igl.appendChild(el('span', null, ig.line)); mid.appendChild(igl);
+  var shl = el('p', 'lane-l t-' + (sc.st === 'setup' ? 'none' : (ST[sc.st] || ST.none)[1])); shl.appendChild(el('span', 'k', 'Shorts'));
+  if (sc.st === 'setup') shl.appendChild(el('span', null, ig.st === 'posted' ? 'Goes up once connected' : sc.quiet.replace(/^Shorts: /, '')));
+  else { shl.appendChild(el('b', null, word(sc))); if (sc.line && sc.line !== '\u2013') shl.appendChild(el('span', null, sc.line)); }
+  mid.appendChild(shl); r.appendChild(mid);
+  if (x.st === 'posted') r.classList.add('done');
   var act = x.st === 'review' ? 'Review' : x.st === 'ready' && !studioUploads(x) && d === today() ? 'Post' : null;
   if (act) { var bt = el('button', 'btn go lane-go', act); bt.type = 'button'; bt.addEventListener('click', function(e){ e.stopPropagation(); act === 'Post' ? openPost(x) : openReview(x); }); r.appendChild(bt); }
   r.classList.add('tap'); r.addEventListener('click', function(){ if (x.st === 'posted') { var pp = allPosts().filter(function(q){ return q.name === x.name; })[0]; if (pp) { openPostDetail(pp); return; } } openReview(x); });
@@ -640,7 +673,7 @@ function setupItems(){ var out = [], yt = (S.cfg && S.cfg.youtube) || {};
   lanes().forEach(function(L){ if (L.instagram) out.push({ id: 'setup-ig-' + L.ch, what: 'Instagram account for ' + L.name, ask: 'Paste the new Instagram account (@handle)' }); });
   Object.keys(yt).forEach(function(k){ var y = ytOf(k); if (y.st !== 'missing' && y.st !== 'connect') return; var L = lanes().filter(function(l){ return l.ch === k && l.kind === 'main'; })[0]; out.push({ id: 'setup-yt-' + k, what: 'YouTube channel for ' + (L ? L.name : chName(k)) + (k === 'web' ? ' (trials too)' : ''), ask: 'Paste the new YouTube channel link', link: y.link }); });
   return out; }
-function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen() : []; if (!items.length && !lab.length) return;
+function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filter(function(x){ return !(x.t && x.t.reel); }) : []; if (!items.length && !lab.length) return;
   var w = el('section', 'setup'); w.appendChild(el('h2', null, 'To set up')); w.appendChild(el('p', 'setup-sub', 'You\u2019re creating these. Paste each one here when it\u2019s ready.'));
   items.forEach(function(it){ var row = el('div', 'setup-row'), v = setupOf(it.id); row.setAttribute('data-id', it.id); row.appendChild(el('span', null, it.what));
     if (it.link) { var cn = el('a', 'cell-add', 'Connect'); cn.href = it.link; row.appendChild(cn); }
@@ -649,10 +682,16 @@ function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen() : []
     w.appendChild(row); });
   if (lab.length) { var lr = el('div', 'setup-row'); lr.setAttribute('data-id', 'lab'); lr.appendChild(el('span', null, (lab[0].t && lab[0].t.title ? labFill(lab[0].t.title) : 'A step in the Lab') + (lab.length > 1 ? ' (+' + (lab.length - 1) + ' more)' : ''))); var lb = el('button', 'cell-add', 'Open'); lb.type = 'button'; lb.addEventListener('click', function(){ go('lab'); }); lr.appendChild(lb); w.appendChild(lr); }
   box.appendChild(w); }
+// Stories (23 Dec 2026): finished films of a channel whose account does not exist yet, only to watch: covers in posting order, a tap plays.
+// studio.json stories { line, items: [{ reel, title, video, cover }] }: video = a stored preview (/reels/study/...), else the reel's own; no video = not shown
+function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)); }); if (!l.length) return;
+  secH(box, 'Stories'); if (c.line) box.appendChild(el('p', 'setup-sub', c.line)); var st = el('div', 'strip stories'); box.appendChild(st);
+  l.forEach(function(x, i){ var w = el('button', 'mini'); w.type = 'button'; w.setAttribute('data-story', x.reel); var cv = cover(x.reel, { ch: 'story', src: x.cover }); badge(cv, 'play', 'Play'); w.appendChild(cv); w.appendChild(el('p', null, (i + 1) + '. ' + x.title)); w.addEventListener('click', function(){ viewer(x.reel, x.video, x.cover); }); st.appendChild(w); }); }
 function needsYou(){ var out = []; for (var k = 0; k < 7; k++) out = out.concat(dayItems(addDays(today(), k)).filter(function(x){ return x.st === 'review'; })); return out; }
 function drawToday(box){
   if (!S.caps || !S.trial) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
   usageCard(box);
+  if (S.reviewErr) { var er = el('div', 'needs bad'); er.appendChild(el('b', null, 'Approvals can\u2019t be read right now')); er.appendChild(el('span', null, 'Nothing uploads without your approval. The studio is fixing it; try again in a few minutes.')); box.appendChild(er); }
   var need = needsYou(), top = el('div', 'needs' + (need.length ? ' on' : ''));
   top.appendChild(el('b', null, need.length ? need.length + (need.length === 1 ? ' reel needs your OK' : ' reels need your OK') : 'Nothing needs you right now'));
   top.appendChild(el('span', null, need.length ? 'Watch it, then approve it with a time or mark it not fit.' : 'Reels appear here for your OK once the studio has checked them.'));
@@ -660,15 +699,18 @@ function drawToday(box){
   box.appendChild(top);
   var t = today(), days = el('div', 'days'); box.appendChild(days);
   for (var k = 0; k < 7; k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
-    var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : WD[dow(d)])); dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh);
-    lanes().forEach(function(L){ var its = laneItems(L, d), main = its.filter(function(x){ return !x.repost; }), rep = its.filter(function(x){ return x.repost; });
-      sec.appendChild(laneRow(L, d, main[0] || null)); main.slice(1).forEach(function(x){ sec.appendChild(laneRow(L, d, x)); }); rep.forEach(function(x){ sec.appendChild(laneRow(L, d, x, true)); }); });
+    var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : niceDay(d))); if (k < 2) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh);
+    // reels in upload-time order (the lane order breaks ties), then the lanes with nothing, one line each
+    var rows = [], empty = [];
+    lanes().forEach(function(L, li){ var its = laneItems(L, d); if (!its.length) { empty.push(laneRow(L, d, null)); return; }
+      its.forEach(function(x){ rows.push({ at: (x.rv && x.rv.state === 'approved' && x.rv.time) || x.at || '99:99', li: li, el: laneRow(L, d, x, !!x.repost) }); }); });
+    rows.sort(function(a, b){ return a.at < b.at ? -1 : a.at > b.at ? 1 : a.li - b.li; }).forEach(function(r){ sec.appendChild(r.el); }); empty.forEach(function(e){ sec.appendChild(e); });
     days.appendChild(sec); }
-  setupBlock(box);
+  storiesBlock(box); setupBlock(box);
   var last = recentPosts(8);
   if (last.length) { secH(box, 'How the last posts did', 'Library', function(){ go('library'); }); var st2 = el('div', 'strip'); box.appendChild(st2);
-    last.forEach(function(p){ var w = el('button', 'mini'), c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) }); badge(c, 'play', p.m.views == null ? 'numbers soon' : fmt(p.m.views)); w.appendChild(c); w.appendChild(pill({ ch: p.ch, kind: p.trial ? 'trial' : 'main', repost: false }));
-      var u = usualViews(p.ch), dl = el('p'); if (!p.fresh && u && p.m.views != null) { var r = p.m.views / u; dl.appendChild(el('span', 'delta ' + (r >= 1.15 ? 'up' : r <= .85 ? 'down' : 'flat'), (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '% vs usual')); } else dl.textContent = istDay(p.m.posted_at) === today() ? 'Posted today' : relDay(istDay(p.m.posted_at));
+    last.forEach(function(p){ var w = el('button', 'mini'), c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) }); badge(c, 'play', p.fresh || !p.m.views ? 'No numbers yet' : fmt(p.m.views)); w.appendChild(c); w.appendChild(pill({ ch: p.ch, kind: p.trial ? 'trial' : 'main', repost: false }));
+      var u = usualViews(p.ch), dl = el('p'); if (!p.fresh && u && p.m.views) { var r = p.m.views / u; dl.appendChild(el('span', 'delta ' + (r >= 1.15 ? 'up' : r <= .85 ? 'down' : 'flat'), (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '% vs usual')); } else dl.textContent = istDay(p.m.posted_at) === today() ? 'Posted today' : relDay(istDay(p.m.posted_at));
       w.appendChild(dl); w.addEventListener('click', function(){ openPostDetail(p); }); st2.appendChild(w); }); }
 }
 function secH(box, t, more, fn){ var h = el('div', 'sec-h'); h.appendChild(el('h2', null, t)); if (more) { var b = el('button', 'more', more + ' \u203a'); b.addEventListener('click', fn); h.appendChild(b); } box.appendChild(h); }
@@ -709,7 +751,8 @@ function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(func
   var out = []; ORDER.forEach(function(k){ ((S.perf[k] && S.perf[k].media) || []).forEach(function(m){ if (!m.posted_at) return; var n = rev[m.ig_id] || (m.template_id && S.caps && S.caps[m.template_id] ? m.template_id : null);
     out.push({ ch: k, m: m, name: n, trial: !!trialIds[m.ig_id], fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
-function recentPosts(n){ return allPosts().slice(0, n); }
+// only posts matched to one of our reels: an unmatched one (a re-post, say) has no cover to show; it stays in the Library
+function recentPosts(n){ return allPosts().filter(function(p){ return p.name; }).slice(0, n); }
 
 // LAB (client 23 Dec 2026: "one section... you give me one thing to follow, I do that, I acknowledge, then the next piece"): every channel except web.
 // Same data as the live app's Lab: tasks in /lab/lab.json { channels: {key: {name, color}}, tasks: [{ id, channel, title, steps[], copy[{label,text}],
@@ -861,6 +904,59 @@ function drawArchive(box){ box.appendChild(el('div', 'kicker', 'Archive'));
   box.appendChild(l); }
 function previewNote(){}   // the preview line went when the new app became the home page (23 Dec 2026)
 
+// ---------- Add reference (client 24 Dec 2026: "Yes" to a button in the new app that alerts the studio and shows what was taken from each one) ----------
+// Same store as the classic Inbox (/api/refs: link, /upload under 50 MB, /mp/* in parts up to 1 GB). What is typed or uploading survives closing the sheet.
+var REF = { url: '', note: '', ch: null, file: null, busy: false, pct: 0, msg: '', bad: false, job: null, list: null, more: false }, REFUI = null;
+var REF_H = { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, REF_EXT = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', heic: 'image/heic', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
+function refType(f){ return f.type || REF_EXT[(/\.(\w+)$/.exec(f.name || '') || [])[1] ? RegExp.$1.toLowerCase() : ''] || 'application/octet-stream'; }
+function refErr(b){ b = b || {}; return b.error === 'type' ? 'That file type isn\u2019t supported. Use a photo, screenshot or video.' : b.error === 'too-big' ? 'That file is over 1 GB. Choose a shorter clip.' : 'Not sent. Check the connection and tap Send again.'; }
+function refJson(u, body){ return fetch(u, { method: 'POST', credentials: 'same-origin', headers: REF_H, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw j; return j; }); }); }
+function refXhr(u, body, type, onp){ return new Promise(function(ok, no){ var x = new XMLHttpRequest(); x.open('POST', u); x.setRequestHeader('X-Requested-With', 'reel'); x.setRequestHeader('Content-Type', type); x.upload.onprogress = function(e){ onp(e.loaded); };
+  x.onload = function(){ var j = {}; try { j = JSON.parse(x.responseText); } catch (e) {} if (x.status >= 200 && x.status < 300) ok(j); else no(j); }; x.onerror = x.ontimeout = function(){ no({}); }; x.send(body); }); }
+function refProg(n, of){ REF.pct = Math.min(100, Math.round(n * 100 / of)); REF.msg = 'Uploading ' + REF.pct + '%. Keep the app open.'; refPaint(); }
+function refParts(f, note){ var type = refType(f), jb = REF.job && REF.job.f === f ? REF.job : null;
+  return (jb ? Promise.resolve(jb) : refJson('/api/refs/mp/start', { name: f.name, type: type, size: f.size, channel: REF.ch, note: note || null }).then(function(j){ return REF.job = { f: f, id: j.id, size: j.partSize, parts: [] }; })).then(function(job){
+    var n = Math.ceil(f.size / job.size);
+    function part(k){ if (k > n) return Promise.resolve(); if (job.parts.some(function(p){ return p.partNumber === k; })) return part(k + 1); var from = (k - 1) * job.size;
+      function once(t){ refProg(from, f.size); return refXhr('/api/refs/' + job.id + '/part?n=' + k, f.slice(from, Math.min(f.size, from + job.size)), 'application/octet-stream', function(l){ refProg(from + l, f.size); }).catch(function(e){ if (t >= 3) throw e; return new Promise(function(r){ setTimeout(r, 1500 * Math.pow(2, t)); }).then(function(){ return once(t + 1); }); }); }
+      return once(0).then(function(p){ job.parts.push({ partNumber: p.partNumber, etag: p.etag }); return part(k + 1); }); }
+    return part(1).then(function(){ return refJson('/api/refs/' + job.id + '/complete', { parts: job.parts }); }).then(function(j){ REF.job = null; return j; }); }); }
+function refSend(){ if (REF.busy) return; var u = REF.url.trim(), f = REF.file, note = REF.note.trim();
+  var say = function(t){ REF.msg = t; REF.bad = true; refPaint(); };
+  if (!u && !f) return say('Paste a link or choose a file first.');
+  if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; u = u.replace(/^http:/i, 'https:'); if (u && !/^https:\/\/[^\s.]+\.\S+$/i.test(u)) return say('That doesn\u2019t look like a link.');
+  if (f && f.size > 1073741824) return say(refErr({ error: 'too-big' }));
+  REF.busy = true; REF.bad = false; REF.pct = 0; REF.msg = f ? 'Uploading\u2026' : 'Sending\u2026'; refPaint();
+  var full = f && u ? (note ? note + '\n' : '') + u : note;
+  (!f ? refJson('/api/refs', { url: u, note: note || null, channel: REF.ch }) : f.size > 50 * 1048576 ? refParts(f, full)
+    : refXhr('/api/refs/upload?' + new URLSearchParams({ channel: REF.ch || '', note: full, name: f.name || 'file' }), f, refType(f), function(l){ refProg(l, f.size); })).then(function(j){
+      REF.busy = false; REF.url = REF.note = ''; REF.file = null; REF.msg = j.woke ? 'Sent. The studio has been alerted.' : 'Saved. The alert didn\u2019t go through, so it\u2019ll be picked up at the 6 AM check.'; toast(j.woke ? 'Reference sent' : 'Reference saved'); refDraw(); refLoad(); },
+    function(e){ REF.busy = false; REF.bad = true; REF.msg = refErr(e); toast('Reference not sent', true); refPaint(); }); }
+function refPaint(){ var r = REFUI; if (!r || !r.root.isConnected) return; r.msg.textContent = REF.msg; r.msg.className = 'ref-msg' + (REF.bad ? ' bad' : ''); r.bar.hidden = !(REF.busy && REF.file); r.bar.firstChild.style.width = REF.pct + '%'; r.send.disabled = REF.busy; r.send.textContent = REF.busy ? 'Sending\u2026' : 'Send to the studio'; }
+function refLoad(){ return get('/api/refs').then(function(j){ REF.list = (j.refs || []).filter(function(r){ return !(REF.job && REF.job.id === r.id); }); refListDraw(); }, function(){ if (!REF.list) { REF.list = false; refListDraw(); } }); }
+function refListDraw(){ var r = REFUI; if (!r || !r.root.isConnected) return; var l = r.list; l.textContent = ''; if (REF.list === false) { l.appendChild(el('p', 'ref-msg', 'Couldn\u2019t load what you sent before.')); return; } if (!REF.list || !REF.list.length) return;
+  l.appendChild(el('h3', null, 'Sent so far'));
+  REF.list.slice(0, REF.more ? 60 : 5).forEach(function(x){ var it = el('div', 'ref-it'), th = el('div', 'ref-th'), tx = el('div', 'ref-tx'), img = x.file && !x.file.deleted && /^image\/(?!heic)/.test(x.file.type) ? '/api/refs/' + x.id + '/file' : (x.stills || [])[0];
+    if (img) { var im = new Image(); im.loading = 'lazy'; im.alt = ''; im.src = img; th.appendChild(im); } else th.appendChild(svg(x.file ? I.play : I.ext));
+    var host = ''; try { host = new URL(x.url).hostname.replace(/^www\./, ''); } catch (e) {}
+    tx.appendChild(el('b', null, firstLine(x.note) || host || (x.file ? (/^video/.test(x.file.type) ? 'Clip' : 'Screenshot') : 'Reference')));
+    var st = x.uploading ? 'Upload didn\u2019t finish' : x.state === 'used' ? 'Used in a reel' : x.state === 'studied' ? 'Studied' : x.reply ? 'Being studied' : 'Waiting to be studied', sm = el('small'); sm.appendChild(el('em', null, st)); sm.appendChild(document.createTextNode([niceDay(istDay(x.created)).slice(4), x.channel ? (x.channel === 'app' ? 'App' : chName(x.channel)) : ''].filter(Boolean).map(function(t){ return ' \u00b7 ' + t; }).join(''))); tx.appendChild(sm);
+    if (x.reply && x.state !== 'new') { var p = el('p', x.reply.length > 140 ? 'cut' : null, x.reply); p.addEventListener('click', function(){ p.classList.toggle('cut', !p.classList.contains('cut') && x.reply.length > 140); }); tx.appendChild(p); }
+    if (x.state === 'new' && !x.reply || x.uploading) { var rm = el('button', 'ref-lk', 'Remove'); rm.type = 'button'; rm.addEventListener('click', function(){ if (!rm._sure) { rm._sure = 1; rm.textContent = 'Tap again to remove'; return; } rm.disabled = true; refJson('/api/refs/' + x.id + (x.uploading ? '/abort' : '/delete')).then(refLoad, function(){ rm.disabled = false; toast('Not removed. Try again.', true); }); }); tx.appendChild(rm); }
+    it.appendChild(th); it.appendChild(tx); l.appendChild(it); });
+  if (!REF.more && REF.list.length > 5) { var m = el('button', 'ref-lk', 'Show older'); m.type = 'button'; m.addEventListener('click', function(){ REF.more = true; refListDraw(); }); l.appendChild(m); } }
+function refDraw(){ var r = REFUI; if (!r || !r.root.isConnected) return; r.url.value = REF.url; r.note.value = REF.note; r.pick(); refPaint(); }
+function openRef(){ var b = el('div', 'ref'), ui = REFUI = { root: b };
+  var lu = el('label'); lu.appendChild(el('span', null, 'Link')); ui.url = el('input'); ui.url.type = 'url'; ui.url.placeholder = 'Paste a reel or site link'; ui.url.autocapitalize = 'off'; ui.url.addEventListener('input', function(){ REF.url = ui.url.value; }); lu.appendChild(ui.url); b.appendChild(lu);
+  var fl = el('label', 'ref-file'), ft = el('b'), fi = el('input'); fi.type = 'file'; fi.accept = 'image/*,video/*'; fi.setAttribute('aria-label', 'Choose a screenshot or clip'); fl.appendChild(svg('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')); fl.appendChild(ft); fl.appendChild(fi); b.appendChild(fl);
+  ui.pick = function(){ var f = REF.file; fl.classList.toggle('has', !!f); ft.textContent = f ? f.name + ' \u00b7 ' + (f.size >= 1048576 ? Math.round(f.size / 1048576) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB') : 'Or choose a screenshot or clip'; if (!f) fi.value = ''; };
+  fi.addEventListener('change', function(){ if (REF.busy) return; if (fi.files && fi.files[0]) { REF.file = fi.files[0]; REF.msg = ''; REF.bad = false; } ui.pick(); refPaint(); });
+  var cf = el('div', 'ref-f'); cf.appendChild(el('span', null, 'For')); var cs = el('div', 'chips'); CHLIST.map(function(c){ return [c.key, c.name]; }).concat([['app', 'App'], [null, 'Any']]).forEach(function(o){ var c = el('button', 'chip', o[1]); c.type = 'button'; c.setAttribute('aria-pressed', String(REF.ch === o[0])); c.addEventListener('click', function(){ REF.ch = o[0]; Array.prototype.forEach.call(cs.children, function(y){ y.setAttribute('aria-pressed', String(y === c)); }); }); cs.appendChild(c); }); cf.appendChild(cs); b.appendChild(cf);
+  var ln = el('label'); ln.appendChild(el('span', null, 'Note (optional)')); ui.note = el('textarea'); ui.note.rows = 2; ui.note.maxLength = 900; ui.note.placeholder = 'What you like about it'; ui.note.addEventListener('input', function(){ REF.note = ui.note.value; }); ln.appendChild(ui.note); b.appendChild(ln);
+  ui.bar = el('div', 'ref-bar'); ui.bar.appendChild(el('i')); b.appendChild(ui.bar); ui.msg = el('p', 'ref-msg'); ui.msg.setAttribute('role', 'status'); b.appendChild(ui.msg); ui.send = el('button', 'btn go'); ui.send.type = 'button'; ui.send.addEventListener('click', refSend); b.appendChild(ui.send);
+  ui.list = el('div', 'ref-list'); b.appendChild(ui.list); if (!REF.busy) { REF.msg = ''; REF.bad = false; } var hd = el('div'); hd.appendChild(el('h2', null, 'Add a reference')); openSheet(hd, b); refDraw(); refListDraw(); refLoad(); }
+document.getElementById('ref-add').addEventListener('click', openRef);
+
 // ---------- sheets ----------
 var sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
 function openSheet(head, body, foot){ var h = document.getElementById('sh-head'), b = document.getElementById('sh-body'), f = document.getElementById('sh-foot'), was = sheet.classList.contains('on'); h.textContent = ''; b.textContent = ''; f.textContent = ''; h.appendChild(head); b.appendChild(body); if (foot) f.appendChild(foot); f.hidden = !foot; b.scrollTop = 0;
@@ -917,7 +1013,7 @@ function reviewHead(box){ var t = today(), wait = []; for (var k = 0; k < 14; k+
   box.appendChild(w); }
 function reviewPost(body, b){ if (b) b.disabled = true; return fetch('/api/review', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
   .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.why || 'HTTP ' + r.status); return j; }); })
-  .then(function(j){ return reviewLoad().then(function(){ draw(); return j; }); }, function(e){ if (b) b.disabled = false; toast('Not saved: ' + (e.message || 'try again'), true); throw e; }); }
+  .then(function(j){ return reviewLoad().then(function(){ draw(); return j; }); }, function(e){ if (b) b.disabled = false; toast('Not saved: ' + (e.message || 'no answer') + '. Nothing changed, try again.', true, 6000); return new Promise(function(){}); }); }   // a failure never reaches the caller's success step (the sheet stays open)
 // one reel to judge: the whole video, its cover and post text, then one of two answers: Approve (with his time; suggested: the plan's time) or Not fit
 // (client 23 Dec 20:33 IST: "I'm not going to give any feedbacks, just that say that it's not fit"): a note is optional, and he says whether the reworked
 // reel keeps its day or moves, seeing how long is left before the slot. A reel the studio is still checking or reworking has no buttons.
@@ -926,6 +1022,7 @@ function untilTxt(d, at){ var ms = Date.parse(d + 'T' + (at || DEFAULT_AT) + ':0
 function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), r = x.rv || S.review[key] || null, appr = x.st === 'ready' && r && r.state === 'approved';
   var can = x.st === 'review' || appr || (r && r.state === 'changed');
   body.appendChild(player(name));
+  if (capOf(name).changed) { var ch = el('div', 'rv-note'); ch.appendChild(el('b', null, 'Changed since you watched it')); ch.appendChild(el('p', null, capOf(name).changed)); body.appendChild(ch); }   // captions.json `changed`: one plain line
   var row = el('div', 'rv-cover'), im = new Image(); im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); var ct = el('div'); ct.appendChild(el('b', null, 'Cover')); ct.appendChild(el('small', null, 'Shown on the grid')); row.appendChild(ct); body.appendChild(row);
   var txt = postText(x); if (txt) { var cp = el('div', 'rv-cap'); cp.appendChild(el('b', null, 'Post text')); cp.appendChild(el('p', null, txt)); body.appendChild(cp); }
   var who = !studioUploads(x) ? 'You post it from Today at that time; the Short goes up with it.' : 'The studio uploads it to Instagram and Shorts at that time.';
@@ -950,7 +1047,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
     two.appendChild(bk); two.appendChild(ap); foot.appendChild(two); }
   if (r && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
   if (appr && !studioUploads(x)) { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
-  var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : 'waiting for your review')));
+  var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, itemTitle(x))); hd.appendChild(el('p', 'sh-meta', relDay(x.day) + ' \u00b7 ' + (appr ? 'approved, ' + clock(r.time) : x.st === 'rework' ? 'being reworked' : x.st === 'checking' ? 'studio check' : x.st === 'unknown' ? 'can\u2019t check right now' : 'waiting for your review')));
   openSheet(hd, body, foot); }
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
   var dl = queueOf(x).filter(function(y){ return y.st === 'ready' || y.st === 'posted'; }), pos = dl.map(function(y){ return y.name + y.kind; }).indexOf(name + x.kind);
@@ -982,8 +1079,8 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
 function saveRow(n, title, small, fn){ var b = el('button', 'save-row'); b.type = 'button'; var nn = el('span', 'n', String(n)); b.appendChild(nn); var t = el('span', 't'); t.appendChild(el('b', null, 'Save ' + title.toLowerCase())); t.appendChild(el('small', null, small)); b.appendChild(t); b.appendChild(svg(I.down)); b.addEventListener('click', function(){ fn(b); }); return b; }
 function celebrate(){ var c = el('div', 'burst'); for (var i = 0; i < 14; i++) { var d = el('i'); d.style.setProperty('--a', (i / 14 * 360) + 'deg'); d.style.setProperty('--d', (60 + (i % 3) * 22) + 'px'); c.appendChild(d); } document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 900); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} }
 // full-screen player: tap the small cover to watch the reel
-function viewer(name){ var src = videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
-  v.src = src; v.poster = coverUrl(name); v.controls = true; v.playsInline = true; v.autoplay = true; ov.appendChild(v); ov.appendChild(x); document.body.appendChild(ov); requestAnimationFrame(function(){ ov.classList.add('on'); }); var p = v.play(); if (p && p.catch) p.catch(function(){});
+function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
+  v.src = src; v.poster = pic || coverUrl(name); v.controls = true; v.playsInline = true; v.autoplay = true; ov.appendChild(v); ov.appendChild(x); document.body.appendChild(ov); requestAnimationFrame(function(){ ov.classList.add('on'); }); var p = v.play(); if (p && p.catch) p.catch(function(){});
   function close(){ v.pause(); ov.classList.remove('on'); setTimeout(function(){ ov.remove(); }, 250); } x.addEventListener('click', close); ov.addEventListener('click', function(e){ if (e.target === ov) close(); }); }
 
 // a posted reel: its numbers against the channel's usual

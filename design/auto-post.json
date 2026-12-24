@@ -27,9 +27,9 @@
     "story": {
       "on": false,
       "slot": 4,
-      "account": null,
+      "account": "onelastthing.stories",
       "secret": "INSTAGRAM_TOKEN_4",
-      "why": "the storytelling channel has no Instagram account yet (23 Dec)"
+      "why": "account + token 24 Dec 00:26 IST (client); switched on after the token check, a dry run of a story reel, and its approval row in the app"
     }
   },
   "window_min": 45,
@@ -39,20 +39,24 @@
     "match": "turns ?out|itturns",
     "channels": {
       "web": {
-        "on": false,
-        "why": "web main + web trials share this Shorts channel; Prashant is creating it (23 Dec). On after the connect and the test upload."
+        "on": true,
+        "playlist": "webin20sec",
+        "why": "connected 23 Dec 23:42 IST (web main + web trials share this one)."
       },
       "tech": {
-        "on": false,
-        "why": "Prashant is creating it (23 Dec); Tech is on hold."
+        "on": true,
+        "playlist": "techin20sec",
+        "why": "connected 23 Dec 23:42 IST."
       },
       "c3": {
-        "on": false,
-        "why": "channel exists; on after the connect and a test upload shows no private lock."
+        "on": true,
+        "playlist": "Turns Out",
+        "why": "connected 23 Dec 22:16 IST; the unlisted test upload kept its setting (no private lock)."
       },
       "story": {
-        "on": false,
-        "why": "storytelling channel (name pick One Last Thing, not confirmed); Prashant is creating it."
+        "on": true,
+        "playlist": "One Last Thing",
+        "why": "connected; the check 24 Dec 00:15 IST named the channel One Last Thing and its public playlist."
       }
     },
     "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."

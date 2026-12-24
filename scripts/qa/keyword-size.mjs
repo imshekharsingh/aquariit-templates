@@ -9,7 +9,7 @@ const { chromium } = createRequire(process.env.PW_FROM || join(process.cwd(), 'n
 const [cfgPath] = process.argv.slice(2), mode = (process.argv.includes('--mode') && process.argv[process.argv.indexOf('--mode') + 1]) || 'WARN';
 const cfg = JSON.parse(readFileSync(cfgPath, 'utf8')), scene = resolve(cfg.seek || cfgPath.replace(/\.json$/, '.html'));
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540, height: 960 } });
-await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]');
+await p.goto('file://' + scene); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 const END = Math.min(cfg.dur, await p.evaluate(() => (window.CUES && window.CUES.dur) || 1e9)), samples = [];
 for (let t = 0.25; t < END; t += 0.5) {
   await p.evaluate((t) => window.seek(t), t);

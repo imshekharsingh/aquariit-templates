@@ -1,0 +1,14 @@
+[
+  {"from": 0.0, "to": 1.6, "lines": ["You tap", "{b:Pay now.}"], "ink": true},
+  {"from": 1.75, "to": 3.05, "lines": ["{o:Nothing happens.}"], "ink": true},
+  {"from": 3.55, "to": 4.95, "lines": ["The {b:cookie banner}", "you closed"], "ink": true},
+  {"from": 4.95, "to": 6.25, "lines": ["is {o:still there.}"], "ink": true},
+  {"from": 6.35, "to": 7.68, "lines": ["It only", "{b:faded out,}"], "ink": true},
+  {"from": 7.68, "to": 9.6, "lines": ["so it catches", "{o:every tap.}"], "ink": true},
+  {"from": 9.8, "to": 10.86, "lines": ["Here's the fix:"], "ink": true},
+  {"from": 10.86, "to": 12.5, "lines": ["{b:visibility: hidden}"], "ink": true},
+  {"from": 12.65, "to": 13.88, "lines": ["Now it's", "{b:really gone,}"], "ink": true},
+  {"from": 13.88, "to": 16.1, "lines": ["and your", "tap {b:lands.}"], "ink": true},
+  {"from": 3.8, "to": 15.2, "pill": "ONE-LINE FIX"},
+  {"from": 15.2, "to": 17, "pill": "{o:Follow} for a one-line fix every day"}
+]

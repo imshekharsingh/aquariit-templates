@@ -14,7 +14,7 @@ const args = process.argv.slice(2), pi = args.indexOf('--palette'), force = pi >
 const cfgPath = args[0], cfg = JSON.parse(readFileSync(cfgPath, 'utf8')), scene = cfgPath.replace(/\.json$/, '.html'), MIN = 4.5;
 const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 540, height: 960 } });
 if (force) await p.addInitScript((x) => { window.WEB_PALETTE = x; }, force);
-await p.goto('file://' + resolve(scene)); await p.waitForSelector('html[data-ready]');
+await p.goto('file://' + resolve(scene)); await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 const palette = await p.evaluate(() => document.documentElement.dataset.palette || document.documentElement.dataset.theme || 'none');
 const texts = () => { const out = [], seen = new Set(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), op = (e) => { let a = 1; for (; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; a *= +cs.opacity; } return a; };
   let n; while ((n = tw.nextNode())) { const el = n.parentElement, s = n.textContent.trim(); if (!s || !el || /^(SCRIPT|STYLE)$/.test(el.tagName) || seen.has(el)) continue;

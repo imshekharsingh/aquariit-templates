@@ -4,7 +4,7 @@ name: Instagram publish
 # Studio upload (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; the studio uploads): also started by the Worker's
 # 2-minute cron at his approved time (design/auto-post.json, design/auto-post.md) with auto=1; each channel has a studio switch there (web off until tested). Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports
 # each stage back to the app. No GitHub schedule here (GitHub's crons start hours late).
-# Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), BASIC_AUTH_USER, BASIC_AUTH_PASS.
+# Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), INSTAGRAM_TOKEN_4 (One Last Thing), BASIC_AUTH_USER, BASIC_AUTH_PASS.
 # The token that starts it (GH_DISPATCH_TOKEN, Actions write on this repo only) lives in the Worker, never here.
 run-name: "Instagram publish · ${{ inputs.auto == '1' && (inputs.dry == '1' && 'DRY RUN ' || 'AUTO ') || '' }}${{ inputs.dry == 'check' && 'TOKEN CHECK ' || '' }}${{ inputs.trial != '' && 'TRIAL ' || '' }}${{ inputs.channel }} ${{ inputs.reel }} ${{ inputs.trial_day }}"
 on:
@@ -103,3 +103,39 @@ jobs:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/ig-publish.mjs
+  # The same reel as a YouTube Short (client 23 Dec 2026 20:36 IST: every reel goes to Instagram AND its channel's Shorts; one approval covers both).
+  # Runs only after the Instagram post succeeded; its own failure never touches the Instagram result. A channel whose Shorts are off is skipped.
+  # Owner: thread "Upload every reel to Shorts" (scripts/yt-publish.mjs, design/auto-post.json youtube.channels).
+  short:
+    needs: publish
+    if: inputs.auto == '1' && inputs.dry == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: yt-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: YouTube Short
+        env:
+          MODE: post
+          CHAIN: '1'
+          REEL: ${{ inputs.reel }}
+          KEY: ${{ inputs.trial_day != '' && format('trial:{0}', inputs.trial_day) || inputs.reel }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        # nothing starts this job again once the reel is marked Posted, so it retries here: 3 tries, a minute apart. Each try first looks at the app's mark
+        # and the channel's uploads, so a retry never uploads twice. Exit 2 = Google locked it to private: a retry can't help.
+        run: |
+          for n in 1 2 3; do
+            node scripts/yt-publish.mjs && exit 0; rc=$?
+            [ $rc = 2 ] && break
+            [ $n = 3 ] || sleep 60
+          done
+          echo "::error::The Short for $KEY did not go up. The reel is on Instagram; run yt-publish.yml mode=post for it."
+          exit 1

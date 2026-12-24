@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>It started as a wall cleaner</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Special+Elite&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Story sample "Nearly Failed" Nº 01, plain-words rebuild (23 Dec 2026; owner: "I didn't follow at all what it was"). Kraft paper, sepia ink,
+   oxblood stamps. ONE plain, literal picture per line of the voice, so a viewer who knows nothing follows it:
+   a factory in Cincinnati -> a sooty wall wiped clean with the dough (a silhouette at distance) -> the coal stove that blackens it -> the switch to
+   gas, the wall stays clean -> unsold tubs pile up -> the factory goes dark, CLOSING SOON -> a nursery-school teacher, children at a table with the
+   dough -> the dough turns colourful, a plain generic tub (text "Play-Doh", never the real logo, can or colours) -> children everywhere squeeze,
+   roll, squash -> back to the wall cleaner. Every frame is a pure function of t; every beat is timed on the voice's word times (setVoice).
+   Facts: Smithsonian (accidental-invention-play-doh-180973527), Strong Museum of Play blog (history-of-play-doh-good-clean-fun), Wikipedia Play-Doh. */
+:root{--kraft:#c79f6e;--ink:#2e2118;--sepia:#5a4330;--ox:#8f2a22;--cream:#f1e7d0;
+  --t:'Alfa Slab One',Georgia,serif;--ty:'Special Elite','Courier New',monospace;--c:'Zilla Slab',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--kraft);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 80% at 50% 40%,#d8b788 0%,#c89f6d 55%,#a97f52 100%)}
+.a{position:absolute}
+#fib{left:0;top:0;width:540px;height:960px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+#st{left:0;top:0;width:540px;height:960px}
+#lbl{left:36px;top:92px;font:400 19px/1 var(--ty);letter-spacing:.08em;color:var(--sepia);white-space:nowrap}
+#date{right:36px;top:84px;font:400 24px/1 var(--t);letter-spacing:.06em;color:var(--ox);border:3px solid var(--ox);padding:6px 10px 4px;border-radius:4px;white-space:nowrap;filter:url(#rough);transform-origin:50% 50%}
+#tag{left:36px;top:146px;font:400 22px/1 var(--ty);color:var(--ink);white-space:nowrap;letter-spacing:.03em}
+.stamp{position:absolute;font:400 40px/1 var(--t);letter-spacing:.04em;color:var(--ox);border:4px solid var(--ox);padding:10px 16px 6px;border-radius:6px;white-space:nowrap;filter:url(#rough);transform-origin:50% 50%;background:rgba(241,231,208,.35)}
+#cap{left:36px;right:36px;top:694px;font:700 37px/1.1 var(--c);letter-spacing:-.005em;color:var(--ink)}
+#cap span{display:inline-block;margin-right:.24em}
+#endt{left:36px;right:36px;top:676px;font:400 44px/1.04 var(--t);color:var(--ink);filter:url(#rough)}
+#endt span{display:inline-block;margin-right:.22em}
+#follow{left:36px;top:850px;font:400 21px/1 var(--ty);color:var(--sepia);white-space:nowrap;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<svg id="fib" class="a" viewBox="0 0 540 960"><filter id="fn"><feTurbulence type="fractalNoise" baseFrequency=".9 .22" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .28  0 0 0 .55 0"/></filter><rect width="540" height="960" filter="url(#fn)"/></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></svg>
+<svg id="st" class="a" viewBox="0 0 540 960">
+  <defs>
+    <pattern id="paper" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e6d3ad"/><path d="M20 4 L32 20 L20 36 L8 20Z" fill="none" stroke="#b9925f" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#b9925f"/><circle cx="0" cy="0" r="2.5" fill="#c9a676"/><circle cx="40" cy="0" r="2.5" fill="#c9a676"/><circle cx="0" cy="40" r="2.5" fill="#c9a676"/><circle cx="40" cy="40" r="2.5" fill="#c9a676"/></pattern>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="wallC"><rect x="40" y="190" width="460" height="410" rx="4"/></clipPath>
+    <mask id="wipeM"><rect x="0" y="0" width="540" height="960" fill="#fff"/><rect id="st1" x="0" y="262" width="0" height="58" rx="26" fill="#000"/><rect id="st2" x="0" y="342" width="0" height="58" rx="26" fill="#000"/><rect id="st3" x="0" y="302" width="0" height="62" rx="28" fill="#000"/></mask>
+    <!-- a plain generic tub (never a real product's can, colours or logo) -->
+    <g id="tubW"><rect x="-80" y="-10" width="160" height="210" fill="#d9c7a2"/><rect x="-80" y="40" width="160" height="104" fill="#efe4cc"/><path d="M-80 40 H80 M-80 144 H80" stroke="#3a2a1d" stroke-width="3"/><ellipse cx="0" cy="200" rx="80" ry="18" fill="#d9c7a2" stroke="#3a2a1d" stroke-width="4"/><path d="M-80 -10 V200 M80 -10 V200" stroke="#3a2a1d" stroke-width="4"/><ellipse cx="0" cy="-10" rx="80" ry="18" fill="#8d8273" stroke="#3a2a1d" stroke-width="4"/><text x="0" y="86" text-anchor="middle" font-family="Special Elite" font-size="30" fill="#2e2118">WALL</text><text x="0" y="122" text-anchor="middle" font-family="Special Elite" font-size="30" fill="#2e2118">CLEANER</text></g>
+  </defs>
+
+  <!-- FACTORY (Cincinnati, then going dark) -->
+  <g id="fac">
+    <path d="M40 640 V520 L110 480 V520 L180 480 V520 L250 480 V520 L320 480 V400 H350 V520 L420 480 V640 Z" fill="#3a2a1d"/>
+    <rect x="335" y="380" width="22" height="22" fill="#3a2a1d"/>
+    <g id="win"></g>
+    <rect x="372" y="580" width="40" height="60" rx="3" fill="#1e150e"/>
+    <g id="smoke"></g>
+    <rect x="20" y="638" width="500" height="4" fill="#3a2a1d"/>
+    <path id="fbl" stroke="#2e2118" stroke-width="3"/>
+    <g id="sign"><path d="M-80 -70 V-30 M80 -70 V-30" stroke="#3a2a1d" stroke-width="4"/><rect x="-136" y="-30" width="272" height="62" rx="5" fill="#efe4cc" stroke="#3a2a1d" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-family="Alfa Slab One" font-size="28" fill="#8f2a22">CLOSING SOON</text></g>
+  </g>
+
+  <!-- ROOM: wallpaper, soot, stove, a person wiping (silhouette at distance) -->
+  <g id="room">
+    <rect x="40" y="190" width="460" height="410" rx="4" fill="url(#paper)"/>
+    <g><rect x="300" y="236" width="104" height="80" rx="3" fill="#7a5a3c"/><rect x="310" y="246" width="84" height="60" fill="#e9dcc0"/><path d="M314 300 L340 270 L356 286 L372 262 L392 300Z" fill="#8aa39b"/><circle cx="330" cy="262" r="7" fill="#d6982c"/></g>
+    <rect id="soot" x="40" y="190" width="460" height="410" rx="4" fill="#3b322b" mask="url(#wipeM)"/>
+    <rect id="shn" x="40" y="190" width="460" height="410" rx="4" fill="#fffaf0" opacity="0"/>
+    <g id="spk"></g>
+    <rect x="40" y="190" width="460" height="410" rx="4" fill="none" stroke="#3a2a1d" stroke-width="5"/>
+    <rect x="40" y="596" width="460" height="24" fill="#3a2a1d"/>
+    <rect x="20" y="618" width="500" height="4" fill="#3a2a1d"/>
+    <g id="coal">
+      <rect x="104" y="190" width="20" height="300" fill="#2a1f16"/>
+      <rect x="84" y="476" width="60" height="16" rx="3" fill="#2a1f16"/>
+      <ellipse cx="114" cy="544" rx="48" ry="58" fill="#2a1f16"/>
+      <rect x="80" y="598" width="10" height="22" fill="#2a1f16"/><rect x="138" y="598" width="10" height="22" fill="#2a1f16"/>
+      <rect id="glow" x="96" y="534" width="36" height="26" rx="4" fill="#e8803a"/>
+    </g>
+    <g id="gas">
+      <rect x="58" y="500" width="120" height="120" rx="5" fill="#2a1f16"/>
+      <rect x="74" y="538" width="88" height="56" rx="4" fill="#4a3a2c"/>
+      <rect x="66" y="492" width="104" height="10" rx="3" fill="#2a1f16"/>
+      <g id="fl"></g>
+    </g>
+    <g id="puffs"></g>
+    <g id="fig"><circle id="fhead" r="17" fill="#2a1f16"/><path id="fbody" fill="#2a1f16"/><path id="farm" fill="none" stroke="#2a1f16" stroke-width="12" stroke-linecap="round"/></g>
+    <path id="rb" stroke="#2e2118" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- SHELF: unsold tubs pile up -->
+  <g id="shelf">
+    <path d="M40 200 L110 200 M40 200 L40 270" stroke="#3a2a1d" stroke-width="2" opacity=".5"/>
+    <path d="M40 232 Q70 226 96 200 M40 252 Q84 240 104 200 M60 200 Q56 230 40 246" stroke="#3a2a1d" stroke-width="1.5" fill="none" opacity=".45"/>
+    <rect x="50" y="396" width="440" height="14" rx="3" fill="#3a2a1d"/><rect x="50" y="606" width="440" height="14" rx="3" fill="#3a2a1d"/>
+    <g id="tubs"></g>
+    <g id="dust"></g>
+  </g>
+
+  <!-- CLASS: a nursery school, children at a table -->
+  <g id="cls">
+    <rect x="70" y="200" width="400" height="170" rx="6" fill="#3a2a1d"/>
+    <rect x="82" y="212" width="376" height="146" rx="3" fill="#3e4a42"/>
+    <text x="110" y="276" font-family="Special Elite" font-size="44" fill="#e9e1cf" opacity=".85">A B C</text>
+    <circle cx="390" cy="262" r="20" fill="none" stroke="#e9e1cf" stroke-width="3" opacity=".8"/>
+    <path d="M390 232 V222 M390 292 V302 M360 262 H350 M420 262 H430 M369 241 L362 234 M411 241 L418 234 M369 283 L362 290 M411 283 L418 290" stroke="#e9e1cf" stroke-width="3" opacity=".8"/>
+    <path d="M110 316 Q160 296 210 316 T310 316" fill="none" stroke="#e9e1cf" stroke-width="3" opacity=".6"/>
+    <g id="kids"></g>
+    <g id="teach"><circle cx="0" cy="-226" r="19" fill="#2a1f16"/><path d="M-22 -200 Q0 -212 22 -200 L38 0 L-38 0Z" fill="#2a1f16"/><path id="tarm" d="" fill="none" stroke="#2a1f16" stroke-width="11" stroke-linecap="round"/><g id="ttub"><rect x="-17" y="-14" width="34" height="34" rx="3" fill="#d9c7a2" stroke="#2a1f16" stroke-width="3"/><ellipse cx="0" cy="-14" rx="17" ry="5" fill="#8d8273" stroke="#2a1f16" stroke-width="3"/></g></g>
+    <rect x="120" y="520" width="300" height="14" rx="4" fill="#3a2a1d"/>
+    <rect x="140" y="534" width="12" height="86" fill="#3a2a1d"/><rect x="388" y="534" width="12" height="86" fill="#3a2a1d"/>
+    <rect x="20" y="618" width="500" height="4" fill="#3a2a1d"/>
+    <g id="balls"></g>
+  </g>
+
+  <!-- TOY: the dough turns colourful, a plain tub named in plain text -->
+  <g id="toy">
+    <g id="ptub"><use href="#tubW" id="ptubU"/><rect x="-78" y="42" width="156" height="100" fill="#efe4cc"/><ellipse id="plid" cx="0" cy="-10" rx="80" ry="18" fill="#3e8c84" stroke="#3a2a1d" stroke-width="4"/><text id="pname" x="0" y="106" text-anchor="middle" font-family="Zilla Slab" font-weight="700" font-size="34" fill="#2e2118"></text></g>
+    <g id="cballs"></g>
+  </g>
+
+  <!-- WORLD: children everywhere -->
+  <g id="wld"></g>
+</svg>
+<div id="lbl" class="a">NEARLY FAILED · Nº 01</div>
+<div id="date" class="a">1950s</div>
+<div id="tag" class="a"></div>
+<div id="sToy" class="stamp" style="left:362px;top:470px;font-size:50px">TOY</div>
+<div id="verb" class="stamp" style="left:0;top:614px;font-size:34px"></div>
+<div id="cap" class="a"></div>
+<div id="endt" class="a"></div>
+<div id="follow" class="a">NEARLY FAILED · one story a day</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ f = f || .3; return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var back = function(k){ var c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  var TEXT = "In the 1950s, a small company in Cincinnati sold a soft dough for cleaning walls. Homes were heated with coal back then, and coal smoke left the walls black. Then homes switched to gas. The walls stayed clean. Nobody needed the dough anymore. The company was close to shutting down. Then a nursery school teacher tried something. She gave the dough to the children in her class, to play with. They loved it. So the company made it safe for children, added colours, and sold it as a toy. They called it Play-Doh. Today, children everywhere squeeze it, roll it and squash it. And it all started as a wall cleaner.";
+  var WORDS = [], DUR = 48, LEAD = .12;
+  (function(){ var t = .3; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .045; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.]$/.test(w) ? .8 : /,$/.test(w) ? .2 : .05); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var TT = TEXT.split(/\s+/), TSI = []; (function(){ var si = 0; TT.forEach(function(w){ TSI.push(si); if (/[.]$/.test(w)) si++; }); })();
+  function align(){ var j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; w.si = -1; for (var k = j; k < Math.min(TT.length, j + 4); k++) if (norm(TT[k]) === norm(w.w)) { w.d = TT[k]; w.si = TSI[k]; j = k + 1; break; } });
+    WORDS.forEach(function(w, i){ if (w.si < 0) w.si = i ? WORDS[i - 1].si : 0; }); }
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s; return null; }
+  var C = { cream: [232, 222, 200], grey: [150, 142, 130], teal: [62, 140, 132], ochre: [214, 152, 44], rose: [196, 85, 105] }, COLS = [C.teal, C.ochre, C.rose];
+  var A = {}, SS = [], SE = [], PH = [], B = [];
+  function anchors(){
+    align();
+    SS = []; SE = []; WORDS.forEach(function(w){ if (SS[w.si] === undefined) SS[w.si] = w.s; SE[w.si] = w.e; });
+    for (var i = 0; i < 13; i++) if (SS[i] === undefined) { SS[i] = SE[i - 1] + .5; SE[i] = SS[i] + 2; }
+    var need = { dough: ['dough'], cleaning: ['cleaning'], coal: ['coal'], smoke: ['smoke'], black: ['black'], gas: ['gas'], clean: ['clean'], needed: ['needed'], anymore: ['anymore'],
+      shutting: ['shutting'], teacher: ['teacher'], gave: ['gave'], children: ['children'], play: ['play'], loved: ['loved'], safe: ['safe'], colours: ['colours'], sold: ['sold'], toy: ['toy'],
+      pd: ['playdoh'], today: ['today'], everywhere: ['everywhere'], squeeze: ['squeeze'], roll: ['roll'], squash: ['squash'], wall: ['wall'], cleaner: ['cleaner'] };
+    Object.keys(need).forEach(function(k){ var v = at(need[k][0], need[k][1]); A[k] = v; });
+    var fb = { dough: SS[0] + 3, cleaning: SS[0] + 3.6, coal: SS[1] + .9, smoke: SS[1] + 2.3, black: SE[1] - .4, gas: SE[2] - .4, clean: SE[3] - .4, needed: SS[4] + .4, anymore: SE[4] - .5,
+      shutting: SE[5] - .7, teacher: SS[6] + 1, gave: SS[7] + .1, children: SS[7] + 1, play: SE[7] - .6, loved: SS[8] + .2, safe: SS[9] + 1.4, colours: SS[9] + 2.4, sold: SS[9] + 3.2, toy: SE[9] - .4,
+      pd: SE[10] - .5, today: SS[11], everywhere: SS[11] + .9, squeeze: SS[11] + 1.6, roll: SS[11] + 2.3, squash: SS[11] + 3, wall: SE[12] - .9, cleaner: SE[12] - .5 };
+    Object.keys(fb).forEach(function(k){ if (A[k] === null || A[k] === undefined) A[k] = fb[k]; });
+    A.end = WORDS[WORDS.length - 1].e;
+    B = [0, A.cleaning - .1, SS[4] - .15, SS[5] - .15, SS[6] - .15, SS[9] - .1, SS[11] - .15, SS[12] - .15, 999];
+    DUR = +(A.end + 2.3).toFixed(2); window.DURATION = DUR; window.COVER = +(SS[1] + 2.6).toFixed(2); window.HOLDS = [[A.end + .6, 60]];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1 || (WORDS[i + 1] && WORDS[i + 1].si !== w.si)) {
+      if (cur.length > 7 && i !== WORDS.length - 1) { var best = -1; cur.forEach(function(j, k){ if (/[,;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    buildStatic(); buildCues();
+  }
+  // the dough: a soft lump, squeezed, rolled, squashed (sx/sy/wave), with a highlight
+  function blob(h, t){
+    var n = 72, d = '', squ = 1 + .04 * Math.sin(t * 5.2 + (h.ph || 0));
+    for (var i = 0; i <= n; i++) { var th = i / n * Math.PI * 2, r = 1 + .03 * Math.sin(th * 3 + t * 2.1 + (h.ph || 0)) + .02 * Math.sin(th * 5 - t * 1.6);
+      var cx = Math.cos(th), cy = Math.sin(th), x = cx * r * h.R * (h.sx || 1) / Math.sqrt(squ), y = cy * r * h.R * (h.sy || 1) * squ;
+      y += (h.wave || 0) * Math.sin(cx * Math.PI * 1.6 + t * 4) * h.R * .3;
+      d += (i ? 'L' : 'M') + (h.x + x).toFixed(1) + ' ' + (h.y + y).toFixed(1); }
+    return d + 'Z';
+  }
+  function rgb(c){ return 'rgb(' + c.map(Math.round).join(',') + ')'; }
+  function mixc(a, b, k){ return a.map(function(v, j){ return mix(v, b[j], k); }); }
+  var TUBS = [];
+  function buildStatic(){
+    var w = ''; for (var r = 0; r < 2; r++) for (var c = 0; c < 4; c++) w += '<rect class="wi" x="' + (62 + c * 74) + '" y="' + (540 + r * 34) + '" width="30" height="20" rx="2" fill="#e8b35a"/>'; $('win').innerHTML = w;
+    var s = ''; for (var i = 0; i < 7; i++) s += '<circle class="sm" r="10" fill="#3b332d"/>'; $('smoke').innerHTML = s;
+    var p = ''; for (i = 0; i < 9; i++) p += '<circle class="pf" r="10" fill="#2f2822"/>'; $('puffs').innerHTML = p;
+    $('fl').innerHTML = [92, 144].map(function(x){ return '<path class="fla" data-x="' + x + '" fill="#4c86a8"/>'; }).join('');
+    $('spk').innerHTML = [[150, 250], [440, 420], [260, 520]].map(function(q){ return '<path class="sp" data-x="' + q[0] + '" data-y="' + q[1] + '" fill="#fffaf0"/>'; }).join('');
+    TUBS = []; var tb = ''; [[0, 270, 250, 1]].forEach(function(){});
+    for (r = 0; r < 2; r++) for (c = 0; c < 4; c++) { TUBS.push({ x: 115 + c * 103, y: r ? 488 : 278, k: r * 4 + c }); tb += '<g class="tb"><use href="#tubW"/></g>'; }
+    $('tubs').innerHTML = tb;
+    var du = ''; for (i = 0; i < 18; i++) du += '<circle class="du" r="1.8" fill="#5a4330"/>'; $('dust').innerHTML = du;
+    var k = ''; [210, 300, 390].forEach(function(x, i){ k += '<g class="kd"><circle cx="0" cy="-138" r="15" fill="#2a1f16"/><path d="M-18 -118 Q0 -128 18 -118 L26 0 L-26 0Z" fill="#2a1f16"/><path class="karm" fill="none" stroke="#2a1f16" stroke-width="8" stroke-linecap="round"/></g>'; });
+    $('kids').innerHTML = k;
+    $('balls').innerHTML = [0, 1, 2, 3].map(function(){ return '<path class="bl" stroke="#2e2118" stroke-width="2.5"/>'; }).join('');
+    $('cballs').innerHTML = [0, 1, 2].map(function(){ return '<path class="cb" stroke="#2e2118" stroke-width="3"/>'; }).join('');
+    var g = ''; for (r = 0; r < 3; r++) for (c = 0; c < 3; c++) { var x = 50 + c * 152, y = 186 + r * 136;
+      g += '<g class="tile" data-r="' + r + '" data-c="' + c + '" data-x="' + x + '" data-y="' + y + '"><rect x="0" y="0" width="136" height="120" rx="6" fill="#efe4cc" stroke="#3a2a1d" stroke-width="4"/>' +
+        '<rect x="4" y="4" width="128" height="112" rx="4" fill="' + ['#e6d3ad', '#dfe3d6', '#ecd9c3'][(r + c) % 3] + '"/>' +
+        '<g class="tk"><circle cx="0" cy="-62" r="12" fill="#2a1f16"/><path d="M-14 -46 Q0 -54 14 -46 L20 0 L-20 0Z" fill="#2a1f16"/></g>' +
+        '<rect x="10" y="92" width="116" height="7" rx="2" fill="#3a2a1d"/><path class="tb2" stroke="#2e2118" stroke-width="2.5"/></g>'; }
+    $('wld').innerHTML = g;
+  }
+  function op(el, o){ el.style.opacity = o; el.style.display = o > .001 ? '' : 'none'; }
+  function stamp(el, t, a, b, rot){ var k = P(t, a, a + .22), o = Math.min(k * 3, 1 - P(t, b - .2, b)); op(el, cl(o)); el.style.transform = 'rotate(' + rot + 'deg) scale(' + mix(1.7, 1, out(k)).toFixed(3) + ')'; }
+  function typed(s, k){ return s.slice(0, Math.round(s.length * cl(k))); }
+  function star(x, y, r){ return 'M' + x + ' ' + (y - r) + ' Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + ' Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z'; }
+  // the person at the wall: a silhouette standing at x, the arm reaching to the dough at (hx, hy)
+  function figure(fx, hx, hy, t){
+    var by = 620, sh = by - 172, bob = Math.sin(t * 7) * 1.5;
+    $('fhead').setAttribute('cx', fx.toFixed(1)); $('fhead').setAttribute('cy', (by - 208 + bob).toFixed(1));
+    $('fbody').setAttribute('d', 'M' + (fx - 20) + ' ' + (sh + bob) + ' Q' + fx + ' ' + (sh - 12 + bob) + ' ' + (fx + 20) + ' ' + (sh + bob) + ' L' + (fx + 36) + ' ' + by + ' L' + (fx - 36) + ' ' + by + 'Z');
+    var ex = (fx + hx) / 2 + 6, ey = (sh + 14 + hy) / 2 + 22;
+    $('farm').setAttribute('d', 'M' + (fx - 6) + ' ' + (sh + 12 + bob) + ' Q' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' ' + hx.toFixed(1) + ' ' + (hy + 8).toFixed(1));
+  }
+  function verbShape(t, a){   // squeeze, roll, squash (each held until the next)
+    var q = P(t, A.squeeze - .05, A.squeeze + .25), r = P(t, A.roll - .05, A.roll + .25), s = P(t, A.squash - .05, A.squash + .25);
+    var sx = 1, sy = 1, wave = 0;
+    sx = mix(sx, .66, io(q)); sy = mix(sy, 1.45, io(q));
+    sx = mix(sx, 2.3, io(r)); sy = mix(sy, .42, io(r)); wave = mix(0, 1, io(r));
+    sx = mix(sx, 1.7, io(s)); sy = mix(sy, .34, io(s)); wave = mix(wave, 0, io(s));
+    return { sx: sx, sy: sy, wave: wave };
+  }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    var vFac = Math.max(win(t, -1, B[1]), win(t, B[3], B[4])), vRoom = Math.max(win(t, B[1], B[2]), win(t, B[7], 999)), vShelf = win(t, B[2], B[3]),
+      vCls = win(t, B[4], B[5]), vToy = win(t, B[5], B[6]), vW = win(t, B[6], B[7]);
+    op($('fac'), vFac); op($('room'), vRoom); op($('shelf'), vShelf); op($('cls'), vCls); op($('toy'), vToy); op($('wld'), vW);
+    var late = t > B[6];
+
+    // ---- FACTORY: lit and busy (1950s), then dark with a CLOSING SOON sign ----
+    var second = t > B[2];
+    var rise = out(P(t, .05, .7)); $('fac').setAttribute('transform', 'translate(0 ' + ((1 - rise) * 30).toFixed(1) + ')');
+    [].forEach.call(document.querySelectorAll('.wi'), function(w, i){ var off = SS[5] + .2 + i * .16, dark = second ? P(t, off, off + .12) : 0;
+      w.setAttribute('opacity', ((1 - dark) * (.85 + .15 * Math.sin(t * 9 + i)) + dark * .08).toFixed(2)); });
+    var cut = second ? P(t, SS[5] + .3, SS[5] + 1.6) : 0;
+    [].forEach.call(document.querySelectorAll('.sm'), function(c, i){ var ph = ((t * .45 + i / 7) % 1), x = 346 + ph * 60 + Math.sin(ph * 6 + i) * 8, y = 376 - ph * 230;
+      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', (8 + ph * 26).toFixed(1)); c.setAttribute('opacity', ((1 - ph) * .7 * (1 - cut)).toFixed(2)); });
+    var sk = P(t, A.shutting - .1, A.shutting + .35), sw = second && t > A.shutting - .1 ? Math.sin((t - A.shutting) * 6) * 9 * Math.exp(-(t - A.shutting) * 1.3) : 0;
+    op($('sign'), second ? cl(sk * 4) : 0);
+    $('sign').setAttribute('transform', 'translate(220 ' + mix(430, 560, back(sk)).toFixed(1) + ') rotate(' + sw.toFixed(2) + ' 0 -70)');
+
+    // ---- the dough leaves the factory (first scene) ----
+    var ro = out(P(t, A.dough - .15, A.dough + .7)), fR = 24 * cl(ro * 3);
+    $('fbl').setAttribute('d', !second && fR > .5 ? blob({ x: mix(392, 470, ro), y: 638 - fR, R: fR }, t) : ''); $('fbl').setAttribute('fill', rgb(C.grey));
+
+    // ---- ROOM ----
+    var r1 = !late, soot, hx = 0, hy = 0, hR = 17, hc = C.grey, figO = 0, fx = 0;
+    if (r1) {
+      var aS = B[1], aE = SE[0] + .35, bE = SS[1] + 1.1;
+      var k1 = io(P(t, aS, aE)), k2 = io(P(t, aE, bE));
+      if (t < aE) { hx = mix(205, 430, k1); hy = 291 + Math.sin(t * 11) * 6; } else { hx = mix(430, 215, k2); hy = 371 + Math.sin(t * 11) * 6; }
+      if (t > bE) { var rest = io(P(t, bE, bE + .5)); hx = mix(215, 236, rest); hy = mix(371, 470, rest); }
+      $('st1').setAttribute('x', 190); $('st1').setAttribute('width', Math.max(0, (t < aE ? hx : 430) - 190 + 20).toFixed(1));
+      $('st2').setAttribute('x', t < aE ? 450 : (t < bE ? hx - 20 : 195).toFixed(1)); $('st2').setAttribute('width', t < aE ? 0 : Math.max(0, 450 - (t < bE ? hx - 20 : 195)).toFixed(1));
+      var back1 = P(t, A.smoke, A.black + .5);
+      $('st1').setAttribute('opacity', (1 - back1).toFixed(2)); $('st2').setAttribute('opacity', (1 - back1).toFixed(2)); $('st3').setAttribute('width', 0);
+      soot = .9 * (1 - io(P(t, A.gas + .35, SS[3] + .1)));
+      figO = 1 - P(t, SS[2] - .3, SS[2] + .1); fx = Math.min(470, hx + 62);
+      op($('coal'), 1 - P(t, A.gas - .15, A.gas + .15)); op($('gas'), P(t, A.gas - .15, A.gas + .15));
+      var puffOn = P(t, A.coal - .2, A.coal + .3) * (1 - P(t, A.gas - .2, A.gas + .3));
+      $('glow').setAttribute('opacity', (.25 + .75 * P(t, A.coal - .3, A.coal + .1) * (.8 + .2 * Math.sin(t * 13))).toFixed(2));
+    } else {
+      var cS = B[7] + .2, cE = A.cleaner + .7, k3 = io(P(t, cS, cE));
+      hx = mix(205, 405, k3); hy = 333 + Math.sin(t * 11) * 6 * (t < cE ? 1 : 0); hR = 18; hc = C.rose;
+      $('st1').setAttribute('width', 0); $('st2').setAttribute('width', 0);
+      $('st3').setAttribute('x', 190); $('st3').setAttribute('width', Math.max(0, hx - 190 + 22).toFixed(1)); $('st3').setAttribute('opacity', 1);
+      soot = .9; figO = 1; fx = Math.min(470, hx + 62);
+      op($('coal'), 1); op($('gas'), 0); puffOn = .55; $('glow').setAttribute('opacity', (.8 + .2 * Math.sin(t * 13)).toFixed(2));
+    }
+    $('soot').setAttribute('opacity', soot.toFixed(3));
+    [].forEach.call(document.querySelectorAll('.pf'), function(c, i){ var ph = ((t * .38 + i / 9) % 1), x = 150 + ph * 260 + Math.sin(ph * 5 + i) * 14, y = 520 - ph * 300 - (i % 3) * 18;
+      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', (8 + ph * 30).toFixed(1)); c.setAttribute('opacity', (Math.sin(ph * Math.PI) * .55 * puffOn).toFixed(2)); });
+    [].forEach.call(document.querySelectorAll('.fla'), function(f, i){ var x = +f.dataset.x, hgt = 10 + 3 * Math.sin(t * 17 + i * 2), wid = 9;
+      f.setAttribute('d', 'M' + (x - wid) + ' 492 Q' + (x - wid * .6) + ' ' + (492 - hgt * .6) + ' ' + x + ' ' + (492 - hgt) + ' Q' + (x + wid * .6) + ' ' + (492 - hgt * .6) + ' ' + (x + wid) + ' 492Z'); });
+    var shk = r1 ? P(t, A.clean - .15, A.clean + .9) : 0; $('shn').setAttribute('opacity', (Math.sin(shk * Math.PI) * .32).toFixed(3));
+    [].forEach.call(document.querySelectorAll('.sp'), function(s, i){ var k = P(t, A.clean + .1 + i * .18, A.clean + .5 + i * .18), z = Math.sin(k * Math.PI) * (r1 ? 1 : 0);
+      s.setAttribute('d', star(+s.dataset.x, +s.dataset.y, +(z * 14).toFixed(1))); s.setAttribute('opacity', z.toFixed(2)); });
+    op($('fig'), figO); figure(fx, hx, hy, t);
+    // the dough in the room (hidden while the person is gone)
+    $('rb').setAttribute('d', blob({ x: hx, y: hy, R: hR, sx: 1, sy: 1 }, t)); $('rb').setAttribute('fill', rgb(hc)); $('rb').setAttribute('opacity', figO.toFixed(2));
+
+    // ---- SHELF: unsold tubs pile up, dust falls ----
+    TUBS.forEach(function(q, i){ var g = document.querySelectorAll('.tb')[i], d = (i === 0 ? SS[4] - .1 : A.needed - .1 + i * .19), k = back(P(t, d, d + .45));
+      var x = i === 0 ? mix(270, q.x, io(P(t, A.needed - .2, A.needed + .3))) : q.x, y = i === 0 ? mix(320, q.y, io(P(t, A.needed - .2, A.needed + .3))) : q.y, s = i === 0 ? mix(1, .5, io(P(t, A.needed - .2, A.needed + .3))) : .5;
+      g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (s * cl(k * 1.1)).toFixed(3) + ') translate(0 -10)'); g.setAttribute('opacity', cl(P(t, d, d + .3)).toFixed(2));
+      g.style.filter = 'saturate(' + (1 - .7 * P(t, A.anymore, A.anymore + .8)).toFixed(2) + ')'; });
+    [].forEach.call(document.querySelectorAll('.du'), function(c, i){ var ph = ((t * .09 + i * .137) % 1); c.setAttribute('cx', (60 + (i * 71) % 420 + Math.sin(t * .9 + i) * 8).toFixed(1)); c.setAttribute('cy', (200 + ph * 410).toFixed(1));
+      c.setAttribute('opacity', (Math.sin(ph * Math.PI) * .6 * P(t, SS[4], SS[4] + .8)).toFixed(2)); });
+
+    // ---- CLASS: the teacher brings the dough, the children play ----
+    var tin = out(P(t, B[4] + .1, SS[6] + .9)), tx = mix(-40, 112, tin), twalk = tin < 1 ? Math.abs(Math.sin(t * 8)) * 4 : 0;
+    $('teach').setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + (620 - twalk).toFixed(1) + ')');
+    var give = io(P(t, A.gave - .1, A.gave + .6)), hand = [mix(34, 70, give), mix(-122, -116, give)];
+    $('tarm').setAttribute('d', 'M6 -186 Q' + (hand[0] - 6) + ' ' + (hand[1] + 30) + ' ' + hand[0] + ' ' + hand[1]);
+    $('ttub').setAttribute('transform', 'translate(' + (hand[0] + 4) + ' ' + (hand[1] - 6) + ')');
+    var kin = [0, 1, 2].map(function(i){ return out(P(t, A.children - .5 + i * .15, A.children - .1 + i * .15)); }), joy = P(t, A.loved - .2, A.loved + .2) * (1 - P(t, B[5] - .3, B[5]));
+    [].forEach.call(document.querySelectorAll('.kd'), function(g, i){ var x = [210, 300, 390][i], hop = Math.abs(Math.sin(t * 6 + i * 1.3)) * 14 * joy;
+      g.setAttribute('transform', 'translate(' + x + ' ' + (620 - hop + (1 - kin[i]) * 60).toFixed(1) + ')'); g.setAttribute('opacity', kin[i].toFixed(2));
+      var reach = P(t, A.play - .2, A.play + .3), ax = mix(14, 0, reach), ay = mix(-60, -122 + 10 + hop * 0, reach);
+      g.querySelector('.karm').setAttribute('d', 'M0 -110 Q' + (ax + 10) + ' ' + (ay - 30) + ' ' + ax + ' ' + (joy > .1 ? -112 - 34 * joy : ay)); });
+    // the lump: in the teacher's tub -> onto the table -> split, one piece for each child
+    var lumpOn = P(t, A.gave + .2, A.gave + .5), split = io(P(t, A.children + .1, A.children + .7));
+    [].forEach.call(document.querySelectorAll('.bl'), function(b, i){
+      var tgt = i === 3 ? [270, 506] : [[210, 508], [300, 508], [390, 508]][i], from = [mix(hand[0] + tx + 4, 270, io(lumpOn)), mix(hand[1] + 620 - 16, 500, io(lumpOn))];
+      var x = mix(from[0], tgt[0], i === 3 ? 0 : split), y = mix(from[1], tgt[1], i === 3 ? 0 : split) - Math.sin(split * Math.PI) * 26 * (i === 3 ? 0 : 1);
+      var R = i === 3 ? 22 * (1 - split) : 13 * cl(split * 3), sq = joy > 0 ? Math.sin(t * 6 + i * 1.7) * .25 * joy : 0;
+      b.setAttribute('d', R > .5 ? blob({ x: x, y: y - R * (1 + sq) + 12, R: R, sx: 1 - sq * .6, sy: 1 + sq, ph: i }, t) : '');
+      b.setAttribute('fill', rgb(C.cream)); b.setAttribute('opacity', (t > A.gave - .1 ? 1 : 0)); });
+
+    // ---- TOY: colours, a plain tub, the name typed in plain text ----
+    var tubIn = out(P(t, A.sold - .1, A.sold + .5)), drop = io(P(t, SE[9] + .15, SE[9] + .75));
+    $('ptub').setAttribute('transform', 'translate(270 ' + mix(760, 420, tubIn).toFixed(1) + ') scale(' + mix(.9, 1, drop).toFixed(3) + ')');
+    $('plid').setAttribute('opacity', P(t, SE[9] + .55, SE[9] + .75).toFixed(2));
+    $('pname').textContent = typed('Play-Doh', P(t, A.pd - .05, A.pd + .4));
+    [].forEach.call(document.querySelectorAll('.cb'), function(b, i){ var bx = [170, 270, 370][i], k = out(P(t, B[5] + i * .12, B[5] + .4 + i * .12));
+      var col = mixc(C.cream, COLS[i], P(t, A.colours - .05 + i * .16, A.colours + .2 + i * .16));
+      var y = mix(330, 300, k) + Math.sin(t * 3 + i) * 4 - Math.abs(Math.sin(t * 4.5 + i)) * 10 * P(t, A.colours, A.colours + .3) * (1 - drop);
+      var x = mix(bx, 270, drop), yy = mix(y, 400, drop), R = mix(36, 0, drop) * k;
+      b.setAttribute('d', R > .5 ? blob({ x: x, y: yy, R: R, ph: i }, t) : ''); b.setAttribute('fill', rgb(col)); });
+    stamp($('sToy'), t, A.toy - .05, B[6] + .05, -8);
+
+    // ---- WORLD: children everywhere squeeze, roll, squash ----
+    var vs = verbShape(t);
+    [].forEach.call(document.querySelectorAll('.tile'), function(g, i){ var r = +g.dataset.r, c = +g.dataset.c, d = B[6] + .05 + (Math.abs(r - 1) + Math.abs(c - 1)) * .16, k = back(P(t, d, d + .35));
+      var x = +g.dataset.x, y = +g.dataset.y; g.setAttribute('transform', 'translate(' + (x + 68) + ' ' + (y + 60) + ') scale(' + cl(k * 1.05).toFixed(3) + ') translate(-68 -60)'); g.setAttribute('opacity', P(t, d, d + .12).toFixed(2));
+      var hop = Math.abs(Math.sin(t * 5 + i * .9)) * 4; g.querySelector('.tk').setAttribute('transform', 'translate(42 ' + (92 - hop).toFixed(1) + ')');
+      var bl = g.querySelector('.tb2'), R = 13; bl.setAttribute('d', blob({ x: 92, y: 92 - R * vs.sy - 1, R: R, sx: vs.sx, sy: vs.sy, wave: vs.wave * .6, ph: i }, t)); bl.setAttribute('fill', rgb(COLS[i % 3])); });
+    var vb = $('verb'), vl = [['SQUEEZE', A.squeeze], ['ROLL', A.roll], ['SQUASH', A.squash]], cv = null; vl.forEach(function(v){ if (t >= v[1] - .05) cv = v; });
+    if (cv && t < B[7]) { vb.textContent = cv[0]; var vk = P(t, cv[1] - .05, cv[1] + .15); vb.style.left = (270 - vb.offsetWidth / 2) + 'px';
+      op(vb, Math.min(cl(vk * 3), 1 - P(t, B[7] - .3, B[7]))); vb.style.transform = 'rotate(-3deg) scale(' + mix(1.6, 1, out(vk)).toFixed(3) + ')'; } else op(vb, 0);
+
+    // ---- tag (top line) and date stamp ----
+    var T = t < A.dough ? 'CINCINNATI, OHIO' : t < SS[1] ? '[ WALL CLEANER ]' : t < SS[2] ? '[ COAL HEAT ]' : t < B[2] ? '[ GAS HEAT ]' : t < B[3] ? '[ WALL CLEANER ]' : t < B[4] ? '' :
+      t < B[5] ? '[ NURSERY SCHOOL ]' : t < SS[10] - .3 ? (t > A.safe - .1 ? '[ SAFE FOR CHILDREN ]' : '') : t < B[6] ? '' : t < B[7] ? '' : '[ WALL CLEANER ]';
+    var ts = [0, A.dough, SS[1], SS[2], B[2], B[3], B[4], A.safe - .1, B[7]], t0 = 0; ts.forEach(function(x){ if (t >= x) t0 = x; });
+    $('tag').textContent = typed(T, P(t, t0, t0 + .45));
+    var D = t < B[4] ? '1950s' : t < B[5] ? '1955' : t < B[6] ? '1956' : t < B[7] ? 'TODAY' : '1950s';
+    var dEl = $('date'); if (dEl.textContent !== D) dEl.textContent = D;
+    var dl = 0; [0, B[4], B[5], B[6], B[7]].forEach(function(c){ if (t >= c) dl = c; }); dEl.style.transform = 'rotate(-4deg) scale(' + mix(1.35, 1, out(P(t, dl, dl + .2))).toFixed(3) + ')';
+
+    // ---- captions, word by word (the last line becomes the end title) ----
+    var ph0 = null, pi = -1;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) { ph0 = PH[i]; pi = i; } }
+    var html = '', isEnd = pi === PH.length - 1, ehtml = '';
+    if (ph0) ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+      var red = /^(black|gas|shutting|teacher|toy|play-doh|everywhere|cleaner)/i.test(w.d.replace(/[^\w-]/g, ''));
+      var s = '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + ((1 - k) * 10).toFixed(1) + 'px)' + (red ? ';color:var(--ox)' : '') + '">' + w.d.replace(/</g, '') + '</span>';
+      if (isEnd) ehtml += s; else html += s; });
+    $('cap').innerHTML = html; $('endt').innerHTML = ehtml;
+    var fk = out(P(t, A.end + .3, A.end + .7)); $('follow').style.opacity = fk; $('follow').style.transform = 'translateY(' + ((1 - fk) * 8).toFixed(1) + 'px)';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound (our kit, scripts/showreel/sound.py): a score in parts that follows the story, a soft room tone, sparse cues (gain <= .2 while a word is spoken)
+  function buildCues(){
+    var Q = [];
+    Q.push({ t: .15, k: 'rustle', d: .6, g: .12 });
+    Q.push({ t: A.dough + .1, k: 'tap', g: .12 });
+    Q.push({ t: B[1] + .05, k: 'rustle', d: 1.0, g: .1 }, { t: SE[0] + .35, k: 'rustle', d: .7, g: .1 });
+    Q.push({ t: A.coal + .12, k: 'thud', g: .1 }, { t: A.smoke, k: 'swish', d: .6, g: .1 });
+    Q.push({ t: A.gas, k: 'click', g: .16 }, { t: A.gas + .08, k: 'swish', d: .35, g: .08 });
+    Q.push({ t: A.clean, k: 'shimmer', g: .1 });
+    for (var i = 1; i < 8; i++) Q.push({ t: A.needed - .1 + i * .19, k: 'tick', g: .1 });
+    for (i = 0; i < 3; i++) Q.push({ t: SS[5] + .2 + i * .5 + (i ? 0 : .12), k: 'click', g: .08 });
+    Q.push({ t: A.shutting + .15, k: 'thud', g: .2 });
+    Q.push({ t: SS[6] - .2, k: 'tap', g: .14 });
+    Q.push({ t: A.gave + .45, k: 'pop', g: .12 });
+    [0, 1, 2].forEach(function(j){ Q.push({ t: A.children + .55 + j * .05, k: 'blip', p: [0, 4, 7][j], g: .12, tuned: true }); });
+    Q.push({ t: A.loved + .1, k: 'blip', p: 12, g: .14, tuned: true });
+    [0, 1, 2].forEach(function(j){ Q.push({ t: A.colours + .58 + j * .11, k: 'blip', p: [0, 4, 7][j] + 12, g: .12, tuned: true }); });
+    Q.push({ t: A.toy + .4, k: 'thud', g: .14 });
+    Q.push({ t: SE[9] + .7, k: 'snap', p: 0, g: .22 });
+    Q.push({ t: A.pd + .1, k: 'tap', g: .1 });
+    Q.push({ t: A.squeeze - .04, k: 'pop', g: .07 }, { t: A.roll - .04, k: 'pop', p: 3, g: .07 }, { t: A.squash + .12, k: 'thud', g: .08 });
+    Q.push({ t: B[7] + .25, k: 'rustle', d: 1.0, g: .12 });
+    Q.push({ t: A.end + .3, k: 'resolve', notes: [48, 55, 64, 67, 72], g: .4 });
+    Q.sort(function(x, y){ return x.t - y.t; });
+    var plain = [[48, 55, 64, 67, 72], [53, 57, 65, 69, 72], [50, 57, 65, 69, 74], [55, 59, 62, 67, 74]], curious = [[45, 57, 60, 64, 69], [41, 57, 60, 65, 69]];
+    window.CUES = { dur: DUR, cues: Q,
+      bed: { bpm: 80, origin: 0, gain: .26, score: [[0, 'resolve', plain], [SS[2] - .2, 'tense'], [SS[6] - .1, 'resolve', curious], [SS[9] - .2, 'lift'], [SS[12] - .3, 'resolve']],
+        dips: [[SE[5] + .15, SS[6] - .05, 16]] },
+      mix: { duck: 9, tone: -38 } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("400 66px 'Alfa Slab One'").then(function(){ return document.fonts.load("400 22px 'Special Elite'"); }).then(function(){ return document.fonts.load("700 36px 'Zilla Slab'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

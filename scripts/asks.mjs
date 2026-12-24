@@ -32,7 +32,7 @@
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), ACTION = process.env.ACTION || 'read';
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 let items = [];
-if (ACTION !== 'read' && ACTION !== 'list' && ACTION !== 'tidy' && ACTION !== 'feedback' && ACTION !== 'feedback-done' && ACTION !== 'refs' && ACTION !== 'refs-done' && ACTION !== 'refs-study') { try { items = JSON.parse(process.env.ASKS || '[]'); } catch (e) { die('ASKS is not valid JSON: ' + e.message); } if (ACTION === 'unmark' && (!Array.isArray(items) || !items.length || !items.every((id) => /^showreel-[a-z0-9-]{1,60}$/.test(id)))) die('unmark: ASKS is ["showreel-..."]');
+if (ACTION !== 'read' && ACTION !== 'list' && ACTION !== 'tidy' && ACTION !== 'feedback' && ACTION !== 'feedback-done' && ACTION !== 'refs' && ACTION !== 'refs-done' && ACTION !== 'refs-study' && ACTION !== 'refs-test') { try { items = JSON.parse(process.env.ASKS || '[]'); } catch (e) { die('ASKS is not valid JSON: ' + e.message); } if (ACTION === 'unmark' && (!Array.isArray(items) || !items.length || !items.every((id) => /^showreel-[a-z0-9-]{1,60}$/.test(id)))) die('unmark: ASKS is ["showreel-..."]');
 if (ACTION !== 'mark' && (!Array.isArray(items) || !items.length)) die('ASKS must be a non-empty list'); }
 if (ACTION === 'mark') { if (!items || Array.isArray(items) || typeof items !== 'object' || !Object.keys(items).length) die('mark: ASKS is {"showreel-...": "ISO time"}'); for (const [id, at] of Object.entries(items)) if (!/^showreel-[a-z0-9-]{1,60}$/.test(id) || isNaN(Date.parse(at))) die(`mark: bad entry ${id}`); }
 const ID = /^[a-z0-9-]{1,60}$/;
@@ -48,7 +48,7 @@ if (ACTION === 'feedback-done') { try { fbDone = JSON.parse(process.env.ASKS || 
 let refDone = null;
 if (ACTION === 'refs-done') { try { refDone = JSON.parse(process.env.ASKS || '{}'); } catch (e) { die('ASKS is not valid JSON: ' + e.message); }
   if (!refDone || !Array.isArray(refDone.ids) || !refDone.ids.length || !refDone.ids.every((i) => /^[0-9]{1,9}$/.test(String(i))) || !['new', 'studied', 'used'].includes(refDone.state) || typeof refDone.note !== 'string' || !refDone.note.trim()) die('refs-done: ASKS is {"ids": [3], "state": "studied", "note": "what was taken"}'); }
-if (!['read', 'list', 'tidy', 'add', 'clear', 'mark', 'unmark', 'feedback', 'feedback-done', 'refs', 'refs-done', 'refs-study'].includes(ACTION)) die('ACTION is read, list, tidy, add, clear, mark, unmark, feedback, feedback-done, refs, refs-done or refs-study');
+if (!['read', 'list', 'tidy', 'add', 'clear', 'mark', 'unmark', 'feedback', 'feedback-done', 'refs', 'refs-done', 'refs-study', 'refs-test'].includes(ACTION)) die('ACTION is read, list, tidy, add, clear, mark, unmark, feedback, feedback-done, refs, refs-done, refs-study or refs-test');
 const U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
 if (!U || !P) die('BASIC_AUTH_USER / BASIC_AUTH_PASS are missing');
 const login = await fetch(SITE + '/login', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: U, password: P }) });
@@ -197,6 +197,22 @@ if (ACTION === 'refs') {
   const all = (await (await fetch(SITE + '/api/refs', { headers: { Cookie: cookie } })).json()).refs || [];
   for (const f of all) { if (f.closed) continue; (f.checklist || []).forEach((c, i) => { if (c.c === 'keep' || c.c === 'skip') console.log(`REFCHECK ${f.id} ${i} ${c.c} ${JSON.stringify(c.t)}`);
     const last = (c.th || [])[(c.th || []).length - 1]; if (last && last.w === 'owner') console.log(`REFASK ${f.id} ${i} ${JSON.stringify(c.t)} QUESTION ${JSON.stringify(last.t)} (answer with refs-done "replies": [{"item": ${i}, "text": "..."}])`); }); }
+}
+if (ACTION === 'refs-test') {   // 24 Dec 2026: the Add reference button end to end: send a link and a small picture, see both listed, see the wake accepted, remove both
+  const list = async () => (await (await fetch(SITE + '/api/refs', { headers: { Cookie: cookie } })).json()).refs || [], made = []; let bad = 0;
+  const say = (ok, t) => { if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'} ${t}`); };
+  try {
+    const a = await fetch(SITE + '/api/refs', { method: 'POST', headers: H, body: JSON.stringify({ url: `https://example.com/reference-test-${Date.now()}`, note: 'Studio test, removed by itself', channel: 'app' }) }), aj = await a.json().catch(() => ({}));
+    if (aj.id) made.push(aj.id); say(a.ok && aj.id, `link saved (HTTP ${a.status})`); say(aj.woke === true, 'link: the studio wake was accepted');
+    const px = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    const f = await fetch(SITE + '/api/refs/upload?channel=app&name=studio-test.png&note=Studio%20test', { method: 'POST', headers: { ...H, 'Content-Type': 'image/png' }, body: px }), fj = await f.json().catch(() => ({}));
+    if (fj.id) made.push(fj.id); say(f.ok && fj.id, `screenshot saved (HTTP ${f.status})`); say(fj.woke === true, 'screenshot: the studio wake was accepted');
+    const l = await list(); say(made.length === 2 && made.every((i) => l.some((r) => r.id === i && r.state === 'new')), `both listed as new (${made.join(', ')})`);
+  } finally {
+    for (const i of made) await fetch(`${SITE}/api/refs/${i}/delete`, { method: 'POST', headers: H, body: '{}' });
+    const l = await list(); say(!made.some((i) => l.some((r) => r.id === i)), 'both removed again');
+  }
+  console.log(`REFS TEST LIVE: ${bad ? 'FAIL' : 'PASS'}`); if (bad) process.exit(1);
 }
 if (ACTION === 'refs-done') for (const id of refDone.ids) {
   // report (owner, 24 Nov 2026): "checklist": ["short line the owner marks Keep / Skip / Ask", ...], "stills": [a JPEG path or base64, at most 8, 200 KB each], "replies": [{"item": 0, "text": "answer to an Ask"}]

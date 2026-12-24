@@ -15,7 +15,7 @@
 //   --no-refresh  never refresh the token this run;  --refresh  refresh it now (normally: when no stored token exists or it is over 6 days old)
 // Exit code 1 on any problem the owner must know about (bad token, missing permission, site refused); the message says what to do.
 import { appendFileSync, readFileSync } from 'node:fs';
-import { matchPosts, SLOT_CHANNEL, catalogue, istDay, norm } from './reel-match.mjs';
+import { matchPosts, SLOT_CHANNEL, CHANNEL_ACCOUNT, catalogue, istDay, norm } from './reel-match.mjs';
 
 const args = process.argv.slice(2), has = (f) => args.includes(f), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const ENV_TOKEN = process.env.INSTAGRAM_TOKEN || '', IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
@@ -112,7 +112,7 @@ if (has('--comments')) {
     // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
     const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
     if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
-    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); the token likely lacks instagram_business_manage_comments`);
+    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); an empty list with no error usually means the Meta app is still in Development mode (unpublished), not a missing permission, which gives an error`);
     for (const x of c.json.data || []) {
       total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
       for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }
@@ -303,6 +303,12 @@ if (media.length && !Object.values(supported).some((s) => s.length)) say('⚠ No
 // 5. token health. Instagram tokens last 60 days and a refresh issues a NEW token, so the new one is stored on the site (only the primary account can read it).
 // Refresh when none is stored yet or the stored one is over 6 days old. The token itself is never printed.
 let tokenNote = usedStored ? 'using the stored token' : 'using the GitHub secret token';
+// A new key in the GitHub secret (the stored one was rejected, or this account has none yet) replaces the stored one at once, on the light runs too: the app's
+// posted check reads only the stored one, and Instagram will not refresh a key younger than 24 h (24 Dec 2026: three keys were invalidated in one evening).
+if (!usedStored && cookie && !DRY && TOKEN && String(A.username).toLowerCase() === CHANNEL_ACCOUNT[SLOT_CHANNEL[SLOT]]) {   // never another account's key
+  const put = await fetch(SITE + '/api/perf/token?slot=' + SLOT, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie }, body: JSON.stringify({ token: TOKEN }) }).catch(() => null);
+  tokenNote += put && put.ok ? ', now stored for the app' : `; ⚠ storing it for the app failed (${put ? 'HTTP ' + put.status : 'network'})`;
+}
 const ageDays = stored && stored.saved_at ? (Date.now() - Date.parse(stored.saved_at)) / 864e5 : Infinity;
 if (!POST_CHECK && !has('--no-refresh') && (has('--refresh') || ageDays > 6)) {
   const r = await ig('/refresh_access_token', { grant_type: 'ig_refresh_token' });
