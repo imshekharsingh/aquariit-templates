@@ -33,8 +33,8 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   jobs in the same second one gets it.
 - A reel in design/trial-plan.json never goes up as a normal post. To make it a main reel, take it out of the plan first.
 - Only exception: `"kind": "winner"` in the plan (a planned repost): once per date, and not within 36 h of another upload of that reel.
-- He deleted a post and asks for it again: add { key, reel, gone (the deleted post's link), why } to "again" in design/auto-post.json (trials only so far).
-  It works once: Instagram must say the old post is gone, and the new post's link closes the exception.
+- He deleted a post and asks for it again: add { key, reel, gone (the deleted post's link), before (a UTC time just before your deploy), why } to "again" in design/auto-post.json (trials only so far).
+  It works once: Instagram must say the old post is gone, and only a post made before that time counts as the deleted one.
 - Account or record not readable: nothing is posted; it tries again later, one push. A refusal: one push, no more tries.
 - Unclear answer from Instagram: the row stays and keeps the upload's id. The next try asks Instagram about that upload, and publishes the same one if it
   did not go out. Instagram publishes one upload only once, so this cannot make a second post.
