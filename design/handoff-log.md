@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
+- New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
+- For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.
+
 ## 24 Dec 2026 ~12:20 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: the power bank reel's sound
 - scripts/blender/powerbank.flac added after the client's yes (24 Dec 12:06 IST, this reel only; no other Tech reel's sound goes in the repo). Finish: blender-finish.yml name=tech-power-bank captions=powerbank.captions.json sound=powerbank.flac.
 
