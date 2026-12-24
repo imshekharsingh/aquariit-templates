@@ -357,7 +357,7 @@ async function asksApi(request, env, p, url, ctx) {
       .map((o) => ({ label: o.label.trim().slice(0, 60), audio: FILE.test(o.audio || '') ? o.audio : null, video: FILE.test(o.video || '') ? o.video : null })) : undefined;
     if (options && (options.length < 2 || new Set(options.map((o) => o.label)).size < options.length)) return jres({ error: 'bad-request', why: 'choice needs 2 to 4 options with different labels' }, 400);
     const body = JSON.stringify({ question: q.trim(), why: nStr(b.why, 300) || '', kind, options, due: isFinite(Date.parse(b.due || '')) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(b.due) ? b.due : null, from: nStr(b.from, 80) || null,
-      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
+      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story', 'toggle'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
       reel: NAME.test(b.reel || '') ? b.reel : null, preview: NAME.test(b.preview || '') ? b.preview : null });
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body, answer = NULL, answered_at = NULL').bind(m[1], body, new Date().toISOString()).run();
     return jres({ ok: true, id: m[1] });
@@ -561,7 +561,7 @@ const refOut = (r) => ({ id: r.id, created: r.created, channel: r.channel, url: 
 // ADD REFERENCE (client 24 Dec 2026: yes to "an Add reference button in the new app that alerts me and shows what I took from each one"): every new
 // reference starts app-verdict.yml cmd=ref, which comments on the pull request inbox/references; the studio session subscribed to it wakes and studies it.
 // The repo is public, so the wake carries the number, channel and kind only, never the link, the file name or the note. The app is told whether it worked (woke).
-const REF_CH = ['web', 'tech', 'c3', 'app', 'story'];
+const REF_CH = ['web', 'tech', 'c3', 'app', 'story', 'toggle'];
 export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000, text = `REF ${id} ${ch || 'any'} ${kind}`) {
   const token = wakeToken(env); if (!token) return false;
   const go = async () => { for (let k = 0; k < 2; k++) {
