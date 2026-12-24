@@ -2,7 +2,7 @@
   "note": "Daily trial reel (client, 19 Dec 2026). One past web reel a day is lined up as an Instagram TRIAL reel (shown to non-followers first, off the grid). THE CLIENT POSTS IT HIMSELF (client 19 Dec 13:12 IST: no permission for the studio to post by itself): the app shows it in the Web block under its day with the video, cover, post text (fresh first line), Save buttons and 'I posted the trial'. .github/workflows/trial-daily.yml only PREPARES (09:30 IST: videos + covers of today's and the next 2 days' trials back in the store) and lists candidates; its post mode runs only on the client's explicit go. The morning audit keeps 'queue' 3+ days ahead with a FRESH first line per entry. 'history' lists trials posted before the app slot. 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
   "clock": "17:30",
-  "slots": "Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (14:00 IST; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
+  "slots": "Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
   "graduation": "MANUAL",
   "minAgeDays": 14,
   "repeatAfterDays": 45,
@@ -131,7 +131,7 @@
         "n": 10,
         "variable": "look (3D)",
         "test": "the 3D app-screen look of the clip the client picked 24 Dec ('web-app-layers is the best'): a phone screen's layers lift apart to show the fault, then click back into place",
-        "when": "from Thu 24 Dec 2026, one a day at 17:30 IST (first: showreel-99-paytap). Judged Wed 30 Dec against the previous-style trials at 48 h (design/new-look-test.md)"
+        "when": "from Thu 24 Dec 2026, one a day at 17:30 IST, 13:00 from Mon 28 Dec (first: showreel-99-paytap). Judged Wed 30 Dec against the previous-style trials at 48 h (design/new-look-test.md)"
       }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."
@@ -144,8 +144,8 @@
       "Thu",
       "Sun"
     ],
-    "at": "14:00",
-    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts. 24 Dec: the 14:00 slot now runs daily (see 'slots'); the 2 winner reposts a week stay on Thu + Sun.",
+    "at": "12:00",
+    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts. 24 Dec: this slot now runs daily, at 12:00 from Fri 25 Dec (see 'slots'); the 2 winner reposts a week stay on Thu + Sun.",
     "pick": "Best web reels by reach not trialled in repeatAfterDays (node scripts/trial-pick.mjs --list): 10k+ kept masters first, then 2,000+ reach. Each with a fresh first line. The morning audit adds next week's two by Sunday.",
     "app": "Each repost is its own row on its day (D1 key <day>-r), marked Repost · Trial ON · Auto-share OFF, at 'at'. The client posts it himself; nothing posts by itself."
   },
@@ -160,7 +160,7 @@
     },
     {
       "day": "2026-12-25",
-      "at": "14:00",
+      "at": "12:00",
       "reel": "showreel-96-ticker",
       "kind": "experiment",
       "first_line": "Ticker jumps back on every loop? 📰",
@@ -168,7 +168,7 @@
     },
     {
       "day": "2026-12-26",
-      "at": "14:00",
+      "at": "12:00",
       "reel": "showreel-97-toggle",
       "kind": "experiment",
       "first_line": "Switch feels cheap when you tap it? 🎚️",
@@ -176,7 +176,7 @@
     },
     {
       "day": "2026-12-27",
-      "at": "14:00",
+      "at": "12:00",
       "reel": "showreel-26-longname",
       "kind": "winner",
       "first_line": "One long name, and the button gets shoved right out of the card. Why? 💳",
@@ -184,7 +184,7 @@
     },
     {
       "day": "2026-12-28",
-      "at": "14:00",
+      "at": "12:00",
       "reel": "showreel-91-btnwiggle",
       "kind": "experiment",
       "first_line": "Button jumps when you tap it? 🛒",
@@ -192,7 +192,7 @@
     },
     {
       "day": "2026-12-29",
-      "at": "14:00",
+      "at": "12:00",
       "reel": "showreel-98-photoflash",
       "kind": "experiment",
       "first_line": "Photos flash white as they load? 📷",

@@ -52,7 +52,7 @@ hydroplane Tue 22, mirror-closer Wed 23, Fri 25, Sun 27. Back to daily only if s
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
 **From Thu 24 Dec (client, 24 Dec 09:20 IST; wins over the lines below where they differ):** each day has one main reel (previous design), one
-trial in the previous style at 14:00 IST (a winner repost or a new reel) and one trial in the new 3D look at 17:30 IST. Each goes out as an Instagram
+trial in the previous style at 12:00 IST (a winner repost or a new reel) and one trial in the new 3D look, at 17:30 IST up to Sun 27 and 13:00 from Mon 28 Dec. Each goes out as an Instagram
 trial, only on his approval in the app. Which list holds which: `slots` in design/trial-plan.json. Read on Wed 30 Dec: design/new-look-test.md.
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
 407. So the web trial queue (design/trial-plan.json) runs 5 one-variable experiments (client 20 Dec: trials are how we learn) and 2 reposts

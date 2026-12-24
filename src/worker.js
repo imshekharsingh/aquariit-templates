@@ -1361,7 +1361,7 @@ async function postWatch(env, now = Date.now()) {
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
   // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): today's repost (design/trial-plan.json reposts) is watched the same way, on its own row (<day>-r)
   const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);
-  for (const [t, tday, clock, nm] of [[tq, day, TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
+  for (const [t, tday, clock, nm] of [[tq, day, (tq && tq.at) || TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
     let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(tday).first(); } catch { /* counts as not posted */ }
     // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
     // so a deleted post is noticed and a new post of it takes its place
@@ -2285,8 +2285,7 @@ async function postApi(request, env, p) {
 
 // a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is that day's main post too: when the trial is marked posted, so is the reel
 async function trialExpPosted(db, day, at) {
-  // from 24 Dec 2026 a new reel can also sit in the day's second trial slot (key <day>-r, the plan's reposts list)
-  const second = /-r$/.test(day), q = ((TRIAL_PLAN && (second ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue)) || []).find((x) => x && x.day === day.slice(0, 10) && x.kind === 'experiment' && x.reel);
+  const r = /-r$/.test(day), q = ((TRIAL_PLAN && (r ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue)) || []).find((x) => x && x.day === String(day).slice(0, 10) && x.kind === 'experiment' && x.reel);
   if (!q) return;
   try { await db.prepare('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)').run(); await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(q.reel, at).run(); } catch { /* the trial row is what counts */ }
 }
