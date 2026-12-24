@@ -9294,7 +9294,7 @@
   "engine": "blender",
   "postOn": "2026-12-26",
   "postAt": "17:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
@@ -9339,7 +9339,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.8
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames; new cover",
+   "by": "coordinator 24 Dec 20:34 IST",
+   "at": "2026-12-24T15:04:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-103-swipeaway": {
   "channel": "web",
