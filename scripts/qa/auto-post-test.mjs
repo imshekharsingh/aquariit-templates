@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, YT_SCOPES, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
 const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
@@ -143,7 +143,11 @@ ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytP
   ok('re.toggle: slot 5, its own account and key; config passes', live.channels.toggle.slot === 5 && live.channels.toggle.account === 're.toggle' && live.channels.toggle.secret === 'INSTAGRAM_TOKEN_5' && !configProblems(live).length);
   ok('re.toggle: switched off = an approved piece is still refused', approvalProblems({ channels: { toggle: { on: false } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).some((x) => /switched off/.test(x)));
   ok('re.toggle: switched on = goes only with his approval, never as another channel', !approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).length && approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, null).length === 1 && approvalProblems(live, 'web', 'showreel-toggle-1-dnd', m5, yes).length === 1); }
-ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re.toggle' }, IDS = { toggle: TG.id };
+ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
+  && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
+ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
+ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
 const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
 r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
 ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));

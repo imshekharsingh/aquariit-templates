@@ -64,9 +64,15 @@
         "on": true,
         "playlist": "One Last Thing",
         "why": "connected; the check 24 Dec 00:15 IST named the channel One Last Thing and its public playlist."
+      },
+      "toggle": {
+        "on": false,
+        "id": "UCY9kAGeCvNWaqBQWkYrlAGg",
+        "playlist": "re.toggle",
+        "why": "fifth channel (client 24 Dec 18:11 IST). OFF until it is connected and yt-publish.yml mode=check reel=toggle names re.toggle and its public playlist. id = only this YouTube channel can be connected here."
       }
     },
-    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3|story|toggle> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   },
   "again": [
     {

@@ -1732,13 +1732,17 @@ async function autoApi(request, env) {
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
-// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
+// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story|toggle> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
 // for upload, read-only and youtube (adding a Short to a playlist needs it, client 23 Dec 22:31 IST; Google has no narrower one. Our code never deletes); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
 // says which channel is connected where. Uploads: scripts/yt-publish.mjs.
-const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube', YT_STATE_MS = 15 * 60e3;
-export const YT_CHANNELS = ['web', 'tech', 'c3', 'story'];
+// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once;
+// uploads work without them, so a missing one is said on the page, not refused.
+const YT_EXTRA = ['youtube.force-ssl', 'yt-analytics.readonly'];
+export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', ...YT_EXTRA].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+const YT_STATE_MS = 15 * 60e3;
+export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
 async function ytDb(env) {
   if (!env.DB) return null;
@@ -1751,13 +1755,16 @@ async function ytDb(env) {
 }
 const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(title)}</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.3rem">${escHtml(title)}</h1><p>${escHtml(line)}</p><p><a href="/">Back to the app</a></p></body></html>`);
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling' };
+const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
-// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels
-export function ytPickOk(want, ch, others = {}, match) {
+// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels;
+// ids = { ch: channel id } where design/auto-post.json youtube.channels.<ch>.id names the exact channel: only that one fits, and it fits nowhere else
+export function ytPickOk(want, ch, others = {}, match, ids = {}) {
   if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
   const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
   if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  const owner = Object.keys(ids).find((k) => ids[k] === ch.id);
+  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick the ${YT_NAME[want]} channel.` };
   const isC3 = ytChannelOk(ch, match);
   if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
   if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
@@ -1770,7 +1777,7 @@ async function ytConnect(request, env, p, url) {
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   if (p === '/yt/connect') {
     const want = ytCh(url.searchParams.get('ch'));
-    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech or Turns Out) to connect.');
+    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech, Turns Out, One Last Thing or re.toggle) to connect.');
     const state = b64u(crypto.getRandomValues(new Uint8Array(24))), now = new Date();
     await db.batch([db.prepare('DELETE FROM yt_state2 WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state2 (state, ch, at) VALUES (?1, ?2, ?3)').bind(state, want, now.toISOString())]);
     const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -1795,11 +1802,12 @@ async function ytConnect(request, env, p, url) {
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
   if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
   const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
-  const ok = ytPickOk(want, ch, others, AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.match);
+  const ycfg = AUTO_CONFIG.youtube || {}, ids = Object.fromEntries(Object.entries(ycfg.channels || {}).filter(([, c]) => c.id).map(([k, c]) => [k, c.id]));
+  const ok = ytPickOk(want, ch, others, ycfg.match, ids);
   if (!ok.ok) return ytPage('Not connected', ok.why);
   await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
     .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
-  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. ${YT_EXTRA.every((s) => granted.includes(s)) ? 'You can close this page.' : 'Uploads work, but not every box was ticked, so comments or detailed numbers are missing. To add them, open the connect link again and tick every box.'}`);
   r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
 }
 async function ytApi(request, env, p, url) {
@@ -1812,7 +1820,7 @@ async function ytApi(request, env, p, url) {
   }
   if (p === '/api/yt/access' && request.method === 'POST' && request.headers.get('X-Requested-With') === 'reel') {
     const want = ytCh(url.searchParams.get('ch') || 'c3'), row = want ? rows[want] : null;
-    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3 or story.' }, 400);
+    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3, story or toggle.' }, 400);
     if (!row) return jres({ error: 'not-connected', message: `YouTube is not connected for ${YT_NAME[want]}: open /yt/connect?ch=${want} in the app.` }, 409);
     let t = null;
     try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }); t = await r.json().catch(() => null); } catch { /* below */ }
