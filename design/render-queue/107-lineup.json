@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-01T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "lineup",
+    "name": "107-lineup",
+    "frames": "386",
+    "samples": "32",
+    "parts": "8",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "107-lineup",
+    "captions": "lineup.captions.json",
+    "sound": "snd_lineup.py",
+    "voice_run": "51517779709"
+  }
+}

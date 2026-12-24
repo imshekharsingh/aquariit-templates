@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-29T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "wet",
+    "name": "tech-waterproof-phone",
+    "frames": "708",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-waterproof-phone",
+    "captions": "wet.captions.json",
+    "sound": "private"
+  }
+}

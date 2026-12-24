@@ -1,0 +1,10 @@
+{
+  "note": "Limits of the render queue (scripts/render-queue.mjs). slots = daily upload times in IST, always guarded; the approved reels' own times are added from the app when the workflow runs.",
+  "on": true,
+  "max_machines": 16,
+  "max_machines_near_upload": 10,
+  "minutes_before_upload": 20,
+  "minutes_after_upload": 15,
+  "no_start": [["12:30", "14:30"], ["17:00", "17:45"]],
+  "slots": ["09:00", "13:00", "14:00", "17:30", "21:30"]
+}

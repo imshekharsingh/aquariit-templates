@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-01T17:30",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "jeans_rivets",
+    "name": "c3-why-jeans-rivets",
+    "frames": "686",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-jeans-rivets",
+    "captions": "jeans_rivets.captions.json",
+    "sound": "snd_jeans_rivets.py",
+    "voice_run": "51513223203"
+  }
+}

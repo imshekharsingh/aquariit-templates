@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2026-12-29T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "egg",
+    "name": "104-eggphoto",
+    "frames": "437",
+    "samples": "32",
+    "parts": "8",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "104-eggphoto",
+    "captions": "egg.captions.json",
+    "sound": "snd_egg.py",
+    "voice_run": "51510194112"
+  }
+}

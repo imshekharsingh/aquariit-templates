@@ -1,0 +1,25 @@
+// The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst } from '../render-queue.mjs';
+const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
+const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
+let w = guards(cfg, [], T('17:45'));
+assert.deepEqual(choose(cfg, w, [], [it('b', 8, 100, '2', 2), it('a', 8, 100, '9', 1), it('c', 8, 100, '1')], T('17:45')).start, ['a', 'b'], 'two of 8 machines, in order, the third waits');
+assert.equal(fits(cfg, w, [{ machines: 8, until: T('22:00') }], 8, T('20:00'), 100), false, '16 machines must not run into the 21:30 upload');
+assert.equal(fits(cfg, w, [], 8, T('20:00'), 100), true, '8 machines may');
+assert.equal(fits(cfg, w, [{ machines: 8, until: T('21:00') }], 8, T('20:00'), 100), true, 'the other render is over before the upload');
+assert.equal(fits(cfg, w, [], 16, T('21:44'), 30), false); assert.equal(fits(cfg, w, [], 16, T('21:45'), 30), true);
+assert.equal(fits(cfg, w, [{ machines: 10, until: T('23:59') }], 8, T('22:00'), 30), false, 'never more than 16');
+assert.equal(fits(cfg, [], [], 8, T('13:00'), 30), false, 'no starts in the midday upload hours'); assert.equal(fits(cfg, [], [], 8, T('14:30'), 30), true);
+const busy = [{ machines: 12, until: T('19:00') }];
+assert.deepEqual(choose(cfg, w, busy, [it('big', 8, 60, '1'), it('long', 4, 90, '2'), it('short', 4, 30, '3')], T('18:00')).start, ['short'], 'a small one goes first only if it does not delay the first in line');
+assert.equal(guards({ ...cfg, slots: [] }, ['2026-12-24T18:10'], T('17:45')).length, 1, "the app's own times count");
+const e = { workflow: 'blender.yml', inputs: { scene: 'timetable', name: '100-timetable', frames: '418', samples: '32', parts: '16', at_once: '8' }, posts: '2026-12-25T17:30', since: '2026-12-24T17:00' };
+assert.equal(check('x', e), ''); assert.equal(machines(e), 8); assert.ok(minutes(e) > 70 && minutes(e) < 110);
+const run = (t, at = '2026-12-24T12:00:00Z') => ({ display_title: t, created_at: at });
+assert.ok(isRunOf(e, run('Blender render · timetable · 100-timetable (1080x1920)'))); assert.ok(isRunOf(e, run('Blender render · timetable (1080x1920)')));
+assert.ok(!isRunOf(e, run('Blender render · timetable · speed-test (1080x1920)'))); assert.ok(!isRunOf(e, run('Blender render · timetable (1080x1920)', '2026-12-24T06:00:00Z')), 'an older render does not count');
+assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
+for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
+console.log('render queue: rules hold');

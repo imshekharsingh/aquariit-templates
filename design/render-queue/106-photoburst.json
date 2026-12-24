@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2026-12-31T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "burst",
+    "name": "106-photoburst",
+    "frames": "391",
+    "samples": "32",
+    "parts": "8",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "106-photoburst",
+    "captions": "burst.captions.json",
+    "sound": "snd_burst.py",
+    "voice_run": "51517779398"
+  }
+}
