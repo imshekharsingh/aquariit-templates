@@ -43,7 +43,7 @@ export function verdictComment(r, t, when = istNow()) {
   // the client's review in the app's calendar (23 Dec 2026): approve with a day + time, or send back with a note
   const rv = /^REVIEW (.+?): ((?:APPROVED|SEND BACK|decision).*)$/s.exec(t);
   if (rv) return `**The client reviewed ${r} in the app (${when}): ${rv[2].trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: ` + (/SEND BACK/.test(rv[2])
-    ? 'he marked it not fit. Find what is wrong yourself (he gives no feedback; judge it as a viewer, not by the rules), rework it, and upload the new version under the same name for the day he chose; it then waits for his review again (a changed video, cover or caption always needs a new approval). If you miss the day, keep improving it: once he approves it, it goes out as soon as possible.'
+    ? 'he marked it not fit. ' + (/Find what is wrong yourself/.test(rv[2]) && /\): [\s\S]+\. Find what is wrong yourself/.test(rv[2]) ? 'Start from what he said above, then look for anything else a viewer would feel' : 'Find what is wrong yourself (he left no note; judge it as a viewer, not by the rules)') + ', rework it, and upload the new version under the same name for the day he chose; it then waits for his review again (a changed video, cover or caption always needs a new approval). If you miss the day, keep improving it: once he approves it, it goes out as soon as possible.'
     : /APPROVED/.test(rv[2]) ? 'approved: nothing more to do before the post. If you change the video, cover or caption now, his approval lapses and he has to approve it again.' : 'the decision was undone; the reel waits for his review again.');
   const m = /^(DRAFT|LOOK|CLIP) \S+ #([\d.]+): (.*)$/s.exec(t) || [];
   const what = m[1] === 'DRAFT' ? `draft #${m[2]}` : m[1] === 'LOOK' ? `look board #${m[2]}` : m[1] === 'CLIP' ? `5 s clip #${m[2]}` : 'the reel';
@@ -53,6 +53,8 @@ async function verdict(r, t) {
   const pr = await findPr(r), target = pr ? pr.number : (await fallbackIssue()).number;
   const c = await gh('POST', `/repos/${REPO}/issues/${target}/comments`, { body: verdictComment(r, t) });
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
+  // a reel sent back also goes to the standing inbox, so the app thread can tell the coordinator (client 24 Dec 2026: a note with Not fit)
+  if (/SEND BACK/.test(t)) { const std = await findPr('references'); if (std) await gh('POST', `/repos/${REPO}/issues/${std.number}/comments`, { body: `**Not fit: ${r}** (the client, in the app, ${istNow()})\n\n\`${t}\`\n\nApp thread: pass this on to the coordinator and to the reel's builder.` }); }
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
 // the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
