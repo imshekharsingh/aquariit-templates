@@ -2,6 +2,7 @@
  "series": "c3",
  "ep": 11,
  "plain": true,
+ "shade": true,
  "end_y": 1440,
  "hook": [["Toast usually lands", "butter side down."], 0, 2.6],
  "title": [["Why does toast land", "butter side down?"], 2.65, 5.1],
