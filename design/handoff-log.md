@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:20 IST · claude/project-thread-sibtsj · Turns Out Nº 5: jar pop scene, real recorded sounds
+- scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pop frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
+- scripts/blender/realsound.py: a mix from CC0 recordings only (FSD50K, fetched by number at mix time): room 30 dB under the voice, effects down 6 dB under words, -14 LUFS. Reusable by any snd_*.py.
+- egg_dent.py (why a boiled egg has a dent, Nº 7, Tue 29 Dec, 588 frames) and popcorn.py (why popcorn pops, Nº 9, Thu 31 Dec, 576 frames), each with captions and the egg's sound file, in the same way.
 ## 24 Dec 2026 ~11:05 IST · claude/project-thread-o6fq6f · Power bank reel in the new Tech look
 scripts/blender/powerbank.py (scene, also the parts box for the next two gadget reels), gear/ (prints and screens, drawn by gear/pb_ui.py), powerbank.captions.json. The sound (voice + CC0 recordings, no music) is not in this public repo: it is added once the client has approved the reel. App row showreel-tech-power-bank rewritten, hidden until it has been reviewed.
 Facts corrected: about a quarter of the energy is lost, so about three charges of a 5,000 mAh phone (Xiaomi's own lab: 2.9). The old row said a third and five.
