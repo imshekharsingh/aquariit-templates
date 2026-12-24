@@ -61,3 +61,4 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 418229: "Spring loaded release" by KieranKeegan, https://freesound.org/s/418229/
 - 418385: "Inside Airplane.wav" by Mrthenoronha, https://freesound.org/s/418385/
 - 422649: "SFX Player Action: Phone Put Down" by trullilulli, https://freesound.org/s/422649/
+- 269744: "computer fan" by Sevin7, https://freesound.org/s/269744/

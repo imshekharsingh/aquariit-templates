@@ -1,0 +1,180 @@
+[
+ {
+  "from": 0,
+  "to": 2.32,
+  "lines": [
+   "New laptop,",
+   "or just a {o:new drive?}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 2.34,
+  "to": 3.64,
+  "lines": [
+   "Check what's {o:inside.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 3.66,
+  "to": 5.12,
+  "lines": [
+   "Older ones may have",
+   "a {o:hard drive.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 5.14,
+  "to": 6.62,
+  "lines": [
+   "A tiny arm reads",
+   "a {o:spinning disk,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 6.64,
+  "to": 8.05,
+  "lines": [
+   "and everything",
+   "{o:waits} for it."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 8.37,
+  "to": 10.05,
+  "lines": [
+   "With an {o:SSD,}",
+   "nothing moves."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 10.07,
+  "to": 11.41,
+  "lines": [
+   "In one test,",
+   "everyday laptops"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 11.43,
+  "to": 12.93,
+  "lines": [
+   "started in",
+   "{o:16 seconds,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 12.95,
+  "to": 14.54,
+  "lines": [
+   "not {o:47.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 14.56,
+  "to": 15.94,
+  "lines": [
+   "To check, open",
+   "{o:Task Manager,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.96,
+  "to": 17.3,
+  "lines": [
+   "Performance, {o:Disk.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 17.32,
+  "to": 18.02,
+  "lines": [
+   "It says {o:HDD}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 18.04,
+  "to": 19.86,
+  "lines": [
+   "or {o:SSD.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 20.18,
+  "to": 21.12,
+  "lines": [
+   "A hard drive?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.14,
+  "to": 21.84,
+  "lines": [
+   "{o:Back up} first,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.86,
+  "to": 22.56,
+  "lines": [
+   "then change {o:the drive,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 22.58,
+  "to": 23.82,
+  "lines": [
+   "if your laptop lets you."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 23.84,
+  "to": 25.02,
+  "lines": [
+   "If it's an {o:SSD} already,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 25.04,
+  "to": 26.46,
+  "lines": [
+   "A new one won't",
+   "help much."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 26.78,
+  "to": 27.6,
+  "lines": [
+   "Send this to someone"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 27.62,
+  "to": 29.17,
+  "lines": [
+   "about to buy",
+   "a {o:new laptop.}"
+  ],
+  "y": 1470
+ }
+]

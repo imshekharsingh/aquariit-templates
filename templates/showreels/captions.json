@@ -9222,8 +9222,8 @@
   "hidden": false,
   "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: navy; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
   "aiLabel": false,
-  "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
-  "concept": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "about": "New-look trial (bending paper, dark desk): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "concept": "New-look trial (bending paper, dark desk): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
   "cover": {
    "image": "scripts/cover/art/showreel-100-timetable.jpg"
   },
@@ -9276,8 +9276,8 @@
   "hidden": true,
   "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
-  "concept": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "about": "New-look trial (bending paper, dark desk): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "concept": "New-look trial (bending paper, dark desk): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
   "cover": {
    "image": "scripts/cover/art/showreel-101-menusnap.jpg"
   },
@@ -9328,8 +9328,8 @@
   "hidden": true,
   "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\n\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
-  "concept": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "about": "New-look trial (bending paper, dark desk): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "concept": "New-look trial (bending paper, dark desk): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
   "cover": {
    "image": "scripts/cover/art/showreel-103-swipeaway.jpg"
   },
@@ -9380,8 +9380,8 @@
   "hidden": true,
   "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\n\nLift on hover: nice touch or too much? 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
-  "concept": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "about": "New-look trial (bending paper, dark desk): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "concept": "New-look trial (bending paper, dark desk): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
   "cover": {
    "image": "scripts/cover/art/showreel-102-shycard.jpg"
   },
@@ -9428,8 +9428,8 @@
   "hidden": true,
   "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\n\nSeen an egg in a real app? Name it 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
-  "concept": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "about": "New-look trial (bending paper, dark desk): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "concept": "New-look trial (bending paper, dark desk): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
   "cover": {
    "image": "scripts/cover/art/showreel-104-eggphoto.jpg"
   },
@@ -9476,8 +9476,8 @@
   "hidden": true,
   "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\n\nMenus that open on hover: keep or ban? 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
-  "concept": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "about": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "concept": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
   "cover": {
    "image": "scripts/cover/art/showreel-105-menugap.jpg"
   },
@@ -9528,8 +9528,8 @@
   "hidden": true,
   "caption": "Why does your photo burst out of its card? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\n\nZoom on hover: yes or no? 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
-  "concept": "New-look trial (bending paper): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
+  "about": "New-look trial (bending paper, dark desk): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
+  "concept": "New-look trial (bending paper, dark desk): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
   "cover": {
    "image": "scripts/cover/art/showreel-106-photoburst.jpg"
   },
@@ -9576,8 +9576,8 @@
   "hidden": true,
   "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flex column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
   "aiLabel": false,
-  "about": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
-  "concept": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
+  "about": "New-look trial (bending paper, dark desk): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
+  "concept": "New-look trial (bending paper, dark desk): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
   "cover": {
    "image": "scripts/cover/art/showreel-107-lineup.jpg"
   },
@@ -10297,6 +10297,434 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
+  }
+ },
+ "showreel-story-10-eaten": {
+  "channel": "story",
+  "title": "Eaten?",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten.",
+  "concept": "One Last Thing Nº 10: every evening at eight a mother texts one word, and her son's answers shrink to a thumb, then nothing. The camera steps back to her table, where her own dinner is waiting under its lid.",
+  "hashtags": [
+   "#shortstory",
+   "#mum",
+   "#family",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "mother and son",
+   "text messages",
+   "family",
+   "have you eaten"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-10-eaten.jpg"
+  }
+ },
+ "showreel-story-7-soup": {
+  "channel": "story",
+  "title": "Mum's soup",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nSend this to the best cook you know.",
+  "concept": "One Last Thing Nº 7: he cooks from his mother's recipe card again and again and it is never right. He spills soup on the card, picks it up, and finds what she wrote on the back.",
+  "hashtags": [
+   "#shortstory",
+   "#mum",
+   "#soup",
+   "#family",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "mum's recipe",
+   "soup",
+   "family",
+   "phone home"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-7-soup.jpg"
+  }
+ },
+ "showreel-tech-new-drive": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "New laptop, or just a new drive?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/newdrive.py, artwork in gear/, words in newdrive.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Slow laptop? Check what's inside before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nSend this to someone about to buy a new laptop. HDD or SSD, what does yours say? 👇",
+  "about": "New laptop or new drive: an old laptop with a hard drive starts slowly because an arm has to wait for a spinning disk. Check Task Manager > Performance > Disk; if it says HDD, an SSD may be all it needs.",
+  "concept": "A laptop is stuck on its loading ring. A hard drive with its lid off shows an arm waiting for orange spots to come round. Two laptops start together, one ready at 16 seconds, one at 47. Then the check in Task Manager and the drive swapped.",
+  "keywords": [
+   "slow laptop fix",
+   "new laptop or ssd upgrade",
+   "hdd vs ssd laptop",
+   "how to check if you have an ssd",
+   "replace hard drive with ssd",
+   "make old laptop faster"
+  ],
+  "hashtags": [
+   "#laptop",
+   "#ssd",
+   "#techtips",
+   "#windows11",
+   "#savemoney"
+  ],
+  "sources": [
+   {
+    "title": "Principled Technologies (paid for by Microsoft): 38 laptops, start-up with a hard drive and an SSD",
+    "url": "https://www.principledtechnologies.com/Microsoft/Windows10-SSD-productivity-0119-v5.pdf"
+   },
+   {
+    "title": "Which?: will an SSD improve my laptop?",
+    "url": "https://www.which.co.uk/news/article/will-an-ssd-improve-my-laptop-aa0kg8q9gjZw"
+   },
+   {
+    "title": "Winaero: find out if a drive is SSD or HDD in Windows 11",
+    "url": "https://winaero.com/how-to-find-out-ssd-nvme-or-hdd-in-a-windows-11-computer"
+   },
+   {
+    "title": "Dell: Windows 11 requirements and PC Health Check",
+    "url": "https://www.dell.com/support/kbdoc/en-ba/000189820/windows-11-scope-of-support-and-system-requirements-for-tpm"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-new-drive.jpg"
+  },
+  "style": {
+   "lengthS": 30,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a laptop and an open hard drive",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-tech-router-spot": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "New router, or just a better spot?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/wifispot.py, artwork in gear/, words in wifispot.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Bad Wi-Fi in one room? You may not need a new router. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV. Where is yours? One word 👇",
+  "about": "New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.",
+  "concept": "A small open house where Wi-Fi is light on the floor. It is bright in the corner and dim behind each wall. The router moves to the middle, the light runs out to the bed and the phone's number climbs. Then two speed tests, and the router comes out from behind the TV.",
+  "keywords": [
+   "best place for wifi router",
+   "bad wifi in one room",
+   "do i need a new router",
+   "how to improve wifi signal",
+   "wifi speed test",
+   "router placement"
+  ],
+  "hashtags": [
+   "#wifi",
+   "#router",
+   "#techtips",
+   "#homewifi",
+   "#internet"
+  ],
+  "sources": [
+   {
+    "title": "nbn: get the most from your Wi-Fi",
+    "url": "https://prod-aemcs.nbnco.com.au/learn/optimisation/wi-fi"
+   },
+   {
+    "title": "Sky: where to put your router",
+    "url": "https://www.sky.com/hello-sky/broadband/router-placement"
+   },
+   {
+    "title": "Netgear: best router location",
+    "url": "https://netgear.com/hub/wifi/routers/best-wifi-router-location"
+   },
+   {
+    "title": "Yahoo Tech: is it the router or the plan?",
+    "url": "https://tech.yahoo.com/articles/slow-internet-tell-time-router-085300963.html"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-router-spot.jpg"
+  },
+  "style": {
+   "lengthS": 30,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a small open house lit by Wi-Fi",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-114-nightlogo": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Where does your logo go at night? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.\n\nThe logo is still there, black on black. Its colour was typed in by hand, so it never hears that the page has changed. Let it take the text colour instead and it turns light with everything else.\n\n.logo svg { fill: currentColor; }\n\nThis needs the logo as inline SVG. An SVG inside an <img> can't see the colour of the page around it.\n\nSend this to whoever forgot the logo after sunset.\n\nFollow for a one-line fix every day.\n\nDark mode or light mode? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, dark desk): the light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white.",
+  "concept": "New-look trial (bending paper, dark desk): the light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-114-nightlogo.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "currentcolor css",
+   "logo dark mode svg",
+   "svg fill currentcolor",
+   "dark mode logo invisible",
+   "inline svg css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: currentColor (the value of the element's color property)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value#currentcolor_keyword"
+   }
+  ],
+  "palette": "dark",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a light page that peels off into night and takes the logo with it",
+   "hookType": "question",
+   "lengthS": 16.292,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.1
+  }
+ },
+ "showreel-115-chatup": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your chat open on last Monday? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.\n\nA box that scrolls starts at its top, and in a chat the top is the oldest message. Turn the column around and it starts at the bottom, on the newest one.\n\n.chat { display: flex; flex-direction: column-reverse; overflow-y: auto; }\n\nPut the newest message first in the HTML, because the column now runs upwards. A screen reader then reads the newest first too, so check that it still makes sense.\n\nSend this to someone who answers last week's messages.\n\nFollow for a one-line fix every day.\n\nHow many unread messages do you have right now? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, dark desk): a chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message.",
+  "concept": "New-look trial (bending paper, dark desk): a chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-115-chatup.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "chat scroll to bottom css",
+   "flex-direction column-reverse",
+   "scroll starts at bottom",
+   "chat ui css",
+   "overflow auto bottom",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: flex-direction (column-reverse, and its accessibility note)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction"
+   }
+  ],
+  "palette": "dark",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a chat on a long paper strip that always unrolls from last Monday",
+   "hookType": "question",
+   "lengthS": 16.417,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.0
+  }
+ },
+ "showreel-116-popupx": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-04",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why can't you close this popup? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\n\nClose it, or close the whole tab? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
+  "concept": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-116-popupx.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "popup too tall mobile",
+   "modal close button off screen",
+   "max-height dvh",
+   "modal overflow auto css",
+   "popup css mobile",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: length units (dvh: 1% of the dynamic viewport height)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+   },
+   {
+    "title": "MDN: max-height",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-height"
+   }
+  ],
+  "palette": "dark",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a popup whose close button is stuck above the top of the phone",
+   "hookType": "question",
+   "lengthS": 15.792,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.3
+  }
+ },
+ "showreel-117-textswell": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your text grow when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\n\nDo you ever read with the phone sideways? Yes or no 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, dark desk): a phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were.",
+  "concept": "New-look trial (bending paper, dark desk): a phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-117-textswell.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "text-size-adjust",
+   "iphone landscape text bigger",
+   "webkit-text-size-adjust 100%",
+   "font size changes on rotate",
+   "mobile text inflation",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: text-size-adjust (controls the text inflation of some phones)",
+    "url": "https://developer.mozilla.org/en-US/docs/web/css/text-size-adjust"
+   },
+   {
+    "title": "Can I use: text-size-adjust",
+    "url": "https://caniuse.com/text-size-adjust"
+   }
+  ],
+  "palette": "dark",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a recipe whose words swell when the phone is turned",
+   "hookType": "question",
+   "lengthS": 18.083,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.1
+  }
+ },
+ "showreel-118-pricetear": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why did your price tear in half? 💶 The number stays on one line and the euro sign lands on the next.\n\nWhen a line runs out of room, a browser may break it at any space, and there is one between the number and the sign. Tell the price it can't be broken and it moves to the next line whole.\n\n.price { white-space: nowrap; }\n\nIt works for phone numbers, dates and names too. Only use it on short things: a long line that can't break pushes the page sideways.\n\nSend this to whoever wrote the price list.\n\nFollow for a one-line fix every day.\n\nEuro sign before or after the number? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, dark desk): a neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line.",
+  "concept": "New-look trial (bending paper, dark desk): a neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-118-pricetear.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "white-space nowrap",
+   "price breaks onto two lines",
+   "prevent line break css",
+   "currency line break",
+   "responsive text css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: white-space (nowrap)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/white-space"
+   }
+  ],
+  "palette": "dark",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper price tag that tears between the number and the euro",
+   "hookType": "question",
+   "lengthS": 16.083,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.1
   }
  }
 }

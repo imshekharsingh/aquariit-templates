@@ -3,9 +3,9 @@ from paper import *
 S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-nightlogo'); NF=int(os.environ.get('NL_FRAMES','391'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours(); cream=mat('cream',(.93,.90,.82),.5)
 # --- when things happen (s), from the word times of the voice take
-B=dict(taps=[2.3,11.75],turn=[(.2,1.55),(2.5,3.85),(11.95,13.25)],back=[(1.75,2.25),(10.35,11.05)],shine=(4.7,6.7),code=8.4,flip=13.35)      # turn: day peels off; back: it rolls out again
+B=dict(taps=[2.3,11.75],turn=[(-.3,1.1),(2.5,3.85),(11.95,13.25)],back=[(1.5,2.32),(10.35,11.05)],shine=(4.7,6.7),code=8.4,flip=13.35)      # turn: day peels off; back: it rolls out again
 W,H=9.6,10.6; N=Vector((.93,.37)).normalized(); LY=7.5-4.3            # the turn runs along N, from the right and a little from the top; the logo's place on the page
-KU=spline([0,*sum([[a,b] for a,b in sorted(B['turn']+B['back'])],[]),40],[0,0,1,1,0,0,1,1,0,0,1,1])
+KU=spline([-1,*sum([[a,b] for a,b in sorted(B['turn']+B['back'])],[]),40],[0,0,1,1,0,0,1,1,0,0,1,1])
 def turned(t): return float(KU(t))
 def day(X,Y,t):
     u=turned(t); p=ease(u,0,.86); s=X*N.x+Y*N.y; e=X*-N.y+Y*N.x; c=7.6-15.6*p; out=np.clip(s-c,0,None); R=.55+.75*p; a=out/R; r=R*(1-.028*np.minimum(a,20)); on=out>0
@@ -23,5 +23,5 @@ for f in range(NF):
     q=min(B['taps'],key=lambda a:abs(t-a)); away=max(1-ease(t,q-.55,q-.1),ease(t,q+.12,q+.45)); touch.location=(1.95+4*away,7.5-9.45-2*away,.35+.12*(1-math.exp(-((t-q)/.08)**2))+1.5*away); touch.scale=(.8*(1-away)+.001,)*3; key(touch,f,'location','scale')
     q=ease(t,B['flip'],B['flip']+.8); k=max(0,t-B['flip']-.8); tile.location=(-4.8+.5+3.2,LY-.0,.03+1.5*math.sin(math.pi*q)); tile.rotation_euler=(math.pi*q+(.05*math.exp(-6*k)*math.sin(18*k) if k else 0),0,0); tile.scale=(1,)*3; key(tile,f,'location','rotation_euler')
     for o in tile.children: o.hide_render=t<B['flip']; key(o,f,'hide_render')
-    sun.hide_render=turned(t)>.995; e=ease(t,B['shine'][0],B['shine'][0]+.5)*(1-ease(t,B['shine'][1]-.5,B['shine'][1])); w=ease(t,*B['shine']); g=ease(t,B['flip']+.4,B['flip']+1.1); torch.data.energy=260*e+130*g; torch.location=(-1.6 if t>B['flip'] else -6.5+8.5*w,LY-1.2*(t>B['flip']),2.6); torch.data.keyframe_insert('energy',frame=f); key(torch,f,'location'); key(sun,f,'hide_render')
+    sun.hide_render=turned(t)>.995; e=ease(t,B['shine'][0],B['shine'][0]+.5)*(1-ease(t,B['shine'][1]-.5,B['shine'][1])); w=ease(t,*B['shine']); g=ease(t,B['flip']+.4,B['flip']+1.1); torch.data.energy=260*e+210*g; torch.location=(-.7 if t>B['flip'] else -6.5+8.5*w,LY-1.2*(t>B['flip']),2.6); torch.data.keyframe_insert('energy',frame=f); key(torch,f,'location'); key(sun,f,'hide_render')
 if __name__=='__main__': main(None,'nightlogo')
