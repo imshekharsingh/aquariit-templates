@@ -1,21 +1,28 @@
 [
  {
-  "from": 0.12,
+  "from": 0.0,
+  "to": 3.33,
+  "pill": "Why does your {o:controller drift?}",
+  "y": 112,
+  "size": 46
+ },
+ {
+  "from": 0.0,
   "to": 1.7,
   "lines": [
    "Nobody's touching",
    "this controller."
   ],
-  "y": 130
+  "y": 222
  },
  {
   "from": 1.7,
-  "to": 3.6,
+  "to": 3.33,
   "lines": [
    "So why is the car",
    "{o:still moving?}"
   ],
-  "y": 130
+  "y": 222
  },
  {
   "from": 3.6,

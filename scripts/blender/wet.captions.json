@@ -1,6 +1,13 @@
 [
  {
-  "from": 0.12,
+  "from": 0.0,
+  "to": 3.75,
+  "pill": "Is your phone {o:really waterproof?}",
+  "y": 112,
+  "size": 46
+ },
+ {
+  "from": 0.0,
   "to": 1.42,
   "lines": [
    "Phones can take",
@@ -15,7 +22,7 @@
    "So why doesn't",
    "the warranty cover"
   ],
-  "y": 110
+  "y": 214
  },
  {
   "from": 2.48,
@@ -23,7 +30,7 @@
   "lines": [
    "{o:water damage?}"
   ],
-  "y": 110
+  "y": 214
  },
  {
   "from": 3.85,
