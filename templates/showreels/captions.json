@@ -7645,7 +7645,8 @@
    "by": "coordinator 24 Dec 17:52 IST (frames)",
    "at": "2026-12-24T12:22:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -8019,7 +8020,7 @@
   "postOn": "2026-12-26",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
+  "caption": "Why does your timer wiggle? 🔢 Monospace stops it, but it swaps every letter, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
@@ -8056,9 +8057,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The timer is now the biggest thing on screen and the wiggling edge shows from the first frame.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "changed": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken.",
+  "askNote": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken, and nobody has listened to it yet, so please play it with sound."
  },
  "showreel-sheet-01-trim": {
   "channel": "sheet",
@@ -8122,7 +8126,8 @@
    "by": "coordinator 24 Dec 19:47 IST (frames)",
    "at": "2026-12-24T14:17:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-listsort": {
   "channel": "web",
@@ -8166,9 +8171,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The short title leaves room for the whole list, and the jump is easy to follow.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -8216,7 +8224,8 @@
    "by": "coordinator 24 Dec 19:47 IST (frames)",
    "at": "2026-12-24T14:17:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-night-stack": {
   "channel": "tech",
@@ -8418,7 +8427,8 @@
    "by": "coordinator 24 Dec 17:57 IST (frames)",
    "at": "2026-12-24T12:27:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-toggle": {
   "channel": "web",
@@ -8467,7 +8477,7 @@
    "at": "2026-12-24T13:40:00Z"
   },
   "changed": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken.",
-  "askNote": "Play this one with sound. The voice is new, and nobody has listened to it yet."
+  "askNote": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken, and nobody has listened to it yet, so please play it with sound."
  },
  "showreel-98-photoflash": {
   "channel": "web",
@@ -8479,12 +8489,7 @@
   "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why do photos flash",
-    "white as they load?"
-   ],
-   "t": 3.0
+   "image": "scripts/cover/art/showreel-98-photoflash.jpg"
   },
   "hashtags": [
    "#css",
@@ -8516,9 +8521,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "Products sit clear of their prices, the flash and the fix both read",
-   "by": "coordinator 23 Dec 23:39 IST (final frames, run 51391701784; pictures only)"
-  }
+   "line": "The white flash is visible in the first second and the calm ending is clear.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "changed": "Same reel, smaller title and bigger screen, as you asked.",
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-200mp": {
   "channel": "tech",
@@ -9648,7 +9656,7 @@
   "channel": "web",
   "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
@@ -9683,7 +9691,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The header shake shows under a two-line title, and the 40 px gap explains it well.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-107-innerradius": {
   "channel": "web",
