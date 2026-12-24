@@ -22,9 +22,9 @@ FLIP=lambda im: im.transpose(Image.ROTATE_180)
 def crop(z,src=None):
     src=src or STG; W,H=src.size; a=min(1,(1-1/z)/(1-1/Z10)); cx,cy=.5+(CX-.5)*a,.5+(CY-.5)*a; w_,h_=W/z,H/z; x,y=min(max(0,cx*W-w_/2),W-w_),min(max(0,cy*H-h_/2),H-h_); return src.crop((int(x),int(y),int(x+w_),int(y+h_)))
 def soft(im,n,t): q=np.random.default_rng(int(t*12)+1); a=im.resize((n,n*4//3),Image.BOX); return Image.fromarray(np.clip(np.asarray(a).astype(float)+q.normal(0,7,(n*4//3,n,3)),0,255).astype(np.uint8))
-def smear(im,t,n=12):
-    "what a 10x crop really leaves: a dozen squares across, smoothed over by the phone, with a hand shaking behind it"
-    W,H=im.size; dx,dy=.012*W*math.sin(t*9.1),.010*H*math.sin(t*7.3+1); im=im.transform(im.size,Image.AFFINE,(1,0,dx,0,1,dy),Image.BICUBIC); a=im.resize((n,n*4//3),Image.BOX); q=np.random.default_rng(int(t*12)+1); a=Image.fromarray(np.clip(np.asarray(a).astype(float)+q.normal(0,5,(n*4//3,n,3)),0,255).astype(np.uint8)); return Image.blend(a.resize((720,960),Image.NEAREST).filter(ImageFilter.GaussianBlur(7)),a.resize((720,960),Image.BICUBIC),.45)
+def smear(im,t,n=20):
+    "what a 10x crop really leaves: twenty squares across, smoothed over by the phone, with a hand shaking behind it"
+    W,H=im.size; dx,dy=.012*W*math.sin(t*9.1),.010*H*math.sin(t*7.3+1); im=im.transform(im.size,Image.AFFINE,(1,0,dx,0,1,dy),Image.BICUBIC); a=im.resize((n,n*4//3),Image.BOX); q=np.random.default_rng(int(t*12)+1); a=Image.fromarray(np.clip(np.asarray(a).astype(float)+q.normal(0,5,(n*4//3,n,3)),0,255).astype(np.uint8)); return Image.blend(a.resize((720,960),Image.NEAREST).filter(ImageFilter.GaussianBlur(4)),a.resize((720,960),Image.BICUBIC),.45)
 def ui(ph,lit,rec=12):
     "a generic camera app in video mode"
     W,H=1080,2300; im=Image.new('RGB',(W,H),(0,0,0)); im.paste(ph.convert('RGB').resize((1080,1440),Image.BICUBIC),(0,290)); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov); F=lambda z:FN('InterDisplay-Bold',z); wt=(255,255,255,255)
@@ -170,16 +170,17 @@ def use(k):
     for L in(DESK,SENSOR,SHOP,TAGSET,TEST,PIGSET):
         for o in L: o.hide_render=True
     for o in {'desk':DESK,'sens':SENSOR,'shop':SHOP,'tags':TAGSET,'test':DESK+TEST,'pig':DESK+PIGSET}[k]: o.hide_render=False
+def nostage(): [setattr(o,'hide_render',True) for o in TG.children_recursive]
 def setphone(loc,rx,rz,sy=0.): P.location=loc; P.rotation_euler=(math.radians(rx),math.radians(sy),math.radians(rz)); st_.location=(loc[0]+.15,loc[1]+.9,-1.); st_.rotation_euler=(0,0,math.radians(rz))
 def frame(t):
     RT[0]=t; t=old(t)
     if t<CUT[0]:
-        use('desk'); sway(K_,t); z=1+(Z10-1)*(.17*e(t,.10,.34)+.83*e(t,.48,1.0)); im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if t<.80 else smear(crop(z) if t<1.0 else kloop(t),t,int(round(26-14*e(t,.80,1.10)))); screen(ui(im,'1x' if t<.16 else '2x' if t<.52 else '10x',9+int(t)))
-        setphone((-1.35,-5.2,3.62),77,13); k=e(t,-.6,3.6); shoot(mix((.6,-20.6,5.9),(.1,-19.4,5.5),k),mix((-.72,0,3.98),(-.80,0,4.05),k),43,(-1.5,-5.6,3.8),.075)
+        use('desk'); sway(K_,t); z=1+(Z10-1)*(.17*e(t,.10,.34)+.83*e(t,.48,1.0)); im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if t<.80 else smear(crop(z) if t<1.0 else kloop(t),t,int(round(26-6*e(t,.80,1.10)))); screen(ui(im,'1x' if t<.16 else '2x' if t<.52 else '10x',9+int(t)))
+        setphone((-1.35,-5.2,3.62),77,13); k=e(t,-.6,3.6); shoot(mix((.6,-20.6,5.9),(.1,-19.4,5.5),k),mix((-.72,0,3.98),(-.80,0,4.05),k),43,(-1.5,-5.6,3.8),.11)
     elif t<CUT[1]:      # the phone cuts a small piece out of the picture, then blows it up
         use('desk'); sway(K_,t); tl=t-CUT[0]; im=STG.copy(); W,H=im.size; k=e(tl,.25,.95); d2=e(tl,1.45,1.95); z=Z10; w_,h_=W/z,H/z; bx=np.array((0,0,W,H))*(1-k)+np.array((CX*W-w_/2,CY*H-h_/2,CX*W+w_/2,CY*H+h_/2))*k; dim=ImageEnhance.Brightness(im).enhance(1-.6*k); dim.paste(im.crop(tuple(int(v) for v in bx)),(int(bx[0]),int(bx[1]))); ImageDraw.Draw(dim).rounded_rectangle(tuple(bx),6,outline=(255,112,28),width=10)
         if d2>0: g=bx*(1-d2)+np.array((0,0,W,H))*d2; c2=smear(crop(z),t).resize((int(g[2]-g[0]),int(g[3]-g[1])),Image.BICUBIC); dim.paste(c2,(int(g[0]),int(g[1]))); ImageDraw.Draw(dim).rounded_rectangle(tuple(g),6,outline=(255,112,28),width=int(10*(1-d2))+1)
-        screen(ui(dim,'10x',12)); setphone((-1.5,-5.2,3.62),77,13); k=e(tl,-.3,2.8); shoot(mix((-4.6,-19.4,5.9),(-4.1,-18.9,5.7),k),mix((-1.20,-5.4,4.52),(-1.23,-5.4,4.56),k),43,(-1.5,-5.6,4.1),.06,-3)
+        screen(ui(dim,'10x',12)); setphone((-1.5,-5.2,3.62),77,13); k=e(tl,-.3,2.8); shoot(mix((-4.6,-19.4,5.9),(-4.1,-18.9,5.7),k),mix((-1.20,-5.4,4.52),(-1.23,-5.4,4.56),k),43,(-1.5,-5.6,4.1),.088,-3)
     elif t<CUT[2]:      # the lens throws the picture upside down; the child is a few squares; they lift out, turn the right way up and get stretched
         use('sens'); CELL.rotation_euler=(0,0,0); CELL.location.z=0; tl=t-CUT[1]; yy,xx=np.mgrid[0:ny,0:nx]; r_=np.hypot((xx-nx/2)/nx,(yy-ny/2)/ny*1.33); lit=.05+.95*np.clip((e(tl,.25,1.3)*1.5-r_)/.25,0,1); g=e(tl,1.9,2.5); in_=((xx>=ix)&(xx<ix+n_)&(yy>=iy)&(yy<iy+m_))[::-1,::-1]; pop1=e(tl,2.25,2.95); up=e(tl,3.2,4.45); fr=e(tl,1.6,2.1)
         paint(CELL,FLIP(STGB),nx,ny,lit*np.where(in_,1.-.93*pop1,1.-.55*g))
@@ -204,19 +205,19 @@ def frame(t):
             u=tl-TAGT[i]; q=e(u,0,.42); x,y,a=((2.18,2.72,-2.),(2.26,-.02,1.5),(2.16,-2.76,-1.))[i]; E.location=(x+3.2*(1-q),y-.5*(1-q),-.30+3.6*(1-q)**2+.05*math.sin(math.pi*min(1,max(0,(u-.42)/.16)))); E.rotation_euler=(math.radians(-34*(1-q)),math.radians(30*(1-q)),math.radians(a-16*(1-q))); [setattr(o,'hide_render',u<0) for o in E.children]
         h=pop(tl,.12,.4); HALO.scale=(h*1.,h*1.,1); HALO.hide_render=h<.02
     elif t<CUT[6]:      # zoom in, cover the main lens, look at the screen
-        use('test'); H2B.hide_render=True; st_.hide_render=True; [setattr(o,'hide_render',True) for o in FG.children+tuple(SCW)] if isinstance(FG.children,tuple) else None; sway(K_,t); tl=t-CUT[5]; TG.location=(3.9,11.,-.20)
-        z=1+(Z10-1)*e(tl,.30,1.05); dark=tl>COVER+.12; im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if tl<.85 else smear(crop(z),t,int(round(26-14*e(tl,.85,1.1)))); im=Image.new('RGB',(720,960),(9,8,9)) if dark else im; screen(ui(im,'1x' if tl<.36 else '10x',3+int(tl)))
+        use('test'); H2B.hide_render=True; st_.hide_render=True; [setattr(o,'hide_render',True) for o in FG.children+tuple(SCW)] if isinstance(FG.children,tuple) else None; sway(K_,t); tl=t-CUT[5]; nostage()
+        z=1+(Z10-1)*e(tl,.30,1.05); dark=tl>COVER+.12; im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if tl<.85 else smear(crop(z),t,int(round(26-6*e(tl,.85,1.1)))); im=Image.new('RGB',(720,960),(9,8,9)) if dark else im; screen(ui(im,'1x' if tl<.36 else '10x',3+int(tl)))
         P.location=(0,-5.2,3.88); P.rotation_euler=(math.radians(90),0,math.radians(12-(180-26)*e(tl,1.0,1.85)-(180+26)*e(tl,COVER+.32,COVER+1.20))); TT.rotation_euler=(0,0,P.rotation_euler[2]); SLOT.rotation_euler=(0,0,P.rotation_euler[2])
         u=e(tl,COVER-.62,COVER); x,y,zz=LP_[0]; CAPR.location=(x+1.5*(1-u),y+.5*(1-u),zz+.10+3.4*(1-u)**1.5-.05*math.sin(math.pi*min(1,max(0,(tl-COVER)/.18)))); [setattr(o,'hide_render',tl<COVER-.62) for o in [CAPR]+list(CAPR.children)]
         b=e(tl,.95,1.95)*(1-e(tl,COVER+.27,COVER+1.2)); shoot(mix((-.9,-22.2,6.6),(.8,-18.8,7.6),b),mix((0,-5.2,4.25),(.05,-5.2,5.75),b),43,(0,-5.6,4.),.075)
     elif t<CUT[7]:      # close up is what every phone does well: keep the money
-        use('pig'); sway(K_,t); tl=t-CUT[6]; [setattr(o,'hide_render',True) for o in list(FG.children)+SCW]; TG.location=(3.9,12.,-.20); screen(ui(kloop(t),'1x',3+int(tl))); setphone((-1.75,-2.6,3.62),77,10); PIG.location=(2.05,-9.9,.56); PIG.scale=(.90,)*3; PIG.rotation_euler=(0,0,math.radians(38)); hit=sum(.035*math.exp(-(tl-c)*9)*math.sin((tl-c)*40) for c in(c_+.38 for c_ in COINT) if tl>c); PIG.location.z+=hit
+        use('pig'); sway(K_,t); tl=t-CUT[6]; [setattr(o,'hide_render',True) for o in list(FG.children)+SCW]; nostage(); screen(ui(kloop(t),'1x',3+int(tl))); setphone((-1.75,-2.6,3.62),77,10); PIG.location=(2.05,-9.9,.56); PIG.scale=(.90,)*3; PIG.rotation_euler=(0,0,math.radians(38)); hit=sum(.035*math.exp(-(tl-c)*9)*math.sin((tl-c)*40) for c in(c_+.38 for c_ in COINT) if tl>c); PIG.location.z+=hit
         for i,E in enumerate(COINS):
             if i<len(COINT): z=coin(E,max(0,tl-COINT[i])); v=Matrix.Rotation(math.radians(38),3,'Z')@Vector((.09,0,z)); E.location=(PIG.location.x+v.x,PIG.location.y+v.y,PIG.location.z+z); E.rotation_euler=(math.pi/2,0,math.radians(38)); E.scale=(.9,)*3; [setattr(o,'hide_render',z<.55) for o in E.children]
             else: [setattr(o,'hide_render',True) for o in E.children]
-        k=e(tl,-.2,2.8); shoot(mix((.7,-24.4,7.4),(.45,-23.2,7.0),k),mix((-.06,-4,3.05),(-.04,-4,3.05),k),43,(1.2,-8.,2.),.13)
+        k=e(tl,-.2,2.8); shoot(mix((.7,-24.4,7.4),(.45,-23.2,7.0),k),mix((-.06,-4,3.05),(-.04,-4,3.05),k),43,(.6,-7.2,2.4),.20)
     else:               # front row: the same phone at 1x, close to the stage
-        use('desk'); sway(K_,t,1.5); tl=t-CUT[7]; screen(ui(kloop(t*1.5),'1x',3+int(tl))); setphone((-1.35,-5.2,3.62),77,13); [setattr(o,'hide_render',True) for o in FG.children]; TG.location=(3.1,1.6,-.2); shoot((.8,-24.2+.4*tl,6.3),(-.48,0,4.45),43,(-1.5,-5.6,3.8),.075)
+        use('desk'); sway(K_,t,1.5); tl=t-CUT[7]; screen(ui(kloop(t*1.5),'1x',3+int(tl))); setphone((-1.35,-5.2,3.62),77,13); [setattr(o,'hide_render',True) for o in FG.children]; TG.location=(3.1,1.6,-.2); shoot((.8,-24.2+.4*tl,6.3),(-.48,0,4.45),43,(-1.5,-5.6,3.8),.11)
     if t<CUT[4]: TG.location=(3.7,9.,-.20)
     if t<CUT[1] or t>=CUT[4]:
         for o in SCW: o.hide_render=True
