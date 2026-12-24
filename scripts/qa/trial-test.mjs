@@ -76,6 +76,7 @@ const siteSrv = await serve(async (q, s) => {
   if (u.pathname === '/api/perf') return send({ media });
   if (u.pathname === '/api/perf/token') { s.writeHead(404); return s.end(); }
   if (u.pathname === '/api/trial/status') { const j = JSON.parse(body); log.status.push(j); if (j.state === 'queued' && log.busy) return send({ error: 'posted', message: 'already posted' }, 409); return send({ ok: true }); }
+  if (u.pathname === '/api/post/claim') { log.claim = JSON.parse(body); return send({ ok: true, id: 'x', resume: null }); }
   if (u.pathname === '/api/trial/sign') { log.signed = JSON.parse(body); return send({ video: 'https://signed.test/v.mp4', cover: null, exp: 1 }); }
   if (u.pathname === '/api/post/sign') { log.postSign = true; return send({ error: 'not-running' }, 409); }
   if (u.pathname === `/reels/${B}.json`) return send({ caption: 'Old first line\nBody line.' });
