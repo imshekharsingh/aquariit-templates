@@ -28,6 +28,10 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
 
+## 2026-12-24 · claude/one-upload-per-reel · One reel never goes up twice on Instagram
+- src/post-once.js + POST /api/post/claim: ig-publish takes one row per account and reel right before publishing, and looks at the account's latest 50 posts. Rules in design/auto-post.md "Never twice"; test scripts/qa/post-once-test.mjs in npm run check.
+- A reel in design/trial-plan.json cannot go up as a normal post. Planned reposts must have kind "winner".
+
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
 
@@ -5243,6 +5247,7 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: stop sign off, uploads 12 to 2 PM
 - Client 09:26 IST: doubts the stop sign after approving it, and wants every channel to upload between 12 and 2 PM. Stop sign is hidden with no date; its last caption line was changed on purpose, so the old approval can't release it.
 - Today: icon words 14:00, One Last Thing 17:00, Pay button 17:30, Tech 17:45, Turns Out = escalator (14:00 if approved in time, else 17:00). Fri to Tue dates in captions.json; the rule from Mon 28 Dec is in posting-plan 2.
+- 24 Dec ~09:55 IST (web trial thread): scripts/look-test.mjs + test: every web trial from 24 Dec read at its own 48 h (skip, watch, reach, shares per 1,000), printed as LOOK TEST lines in the Audit numbers step of each Instagram collect; method in design/new-look-test.md, read on Wed 30 Dec.
 
 ## 24 Dec 2026, Studio app: one reel a day on every channel
 - Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
