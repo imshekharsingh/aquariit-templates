@@ -582,8 +582,9 @@ function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x)
   if (r && r.state === 'changed' && r.time) x.at = r.time;   // his approval was cancelled by a new cover, video or caption: the time he chose stays
   if (!r && S.reviewErr) { x.st = 'unknown'; return x; }
   if (r && r.state === 'rework') { x.st = 'rework'; return x; }
-  // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the new version
-  if (r && r.state === 'back') { if (r.day) x.day = r.day; x.back = true; }
+  // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the NEW version: looked.at (ISO time) later than
+  // his Not fit. An older look is for the old film, so until then it stays "Being reworked" (24 Dec 2026: a half-finished film showed as "Needs you")
+  if (r && r.state === 'back') { if (r.day) x.day = r.day; x.back = true; if (!(lk && Date.parse(lk.at) > Date.parse(r.at))) { x.st = 'rework'; x.studio = true; return x; } }
   // the studio's own look comes first (the coordinator or the reel's thread: captions.json "looked": { ok, line, by }); he never sees that step
   if (!lk || lk.ok == null) { x.st = 'checking'; return x; }
   if (lk.ok === false) { x.st = 'rework'; x.studio = true; return x; }
