@@ -1,0 +1,65 @@
+{
+ "series": "c3",
+ "ep": 13,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.7,
+ "hook": [
+  [
+   "You poured the tea.",
+   "It ran down the pot."
+  ],
+  0,
+  3.25
+ ],
+ "title": [
+  [],
+  3.3,
+  3.3
+ ],
+ "captions": [
+  [
+   3.6,
+   4.8,
+   "Pour slowly,"
+  ],
+  [
+   4.8,
+   6.4,
+   "and a drop sticks\nunder the lip."
+  ],
+  [
+   6.7,
+   9.4,
+   "It drags the rest of the tea\naround the edge."
+  ],
+  [
+   9.9,
+   10.6,
+   "Turns out,"
+  ],
+  [
+   10.6,
+   12.1,
+   "you’re pouring too gently."
+  ],
+  [
+   12.4,
+   14.8,
+   "Pour faster,\nand the tea lets go."
+  ],
+  [
+   16.7,
+   19.2,
+   "Send this to the friend\nwho always spills."
+  ]
+ ],
+ "end": [
+  [
+   "Don’t be gentle.",
+   "Pour like you mean it."
+  ],
+  "top",
+  19.3
+ ]
+}

@@ -41,13 +41,8 @@
   ],
   [
    12.1,
-   13.0,
-   "the dents keep"
-  ],
-  [
-   13.0,
    15.3,
-   "that swirl small."
+   "the dents keep\nthat swirl small."
   ],
   [
    16.4,
@@ -60,10 +55,9 @@
    "Not decoration.",
    "They cut the drag."
   ],
-  null,
+  "top",
   19.5
  ],
- "end_y": 1430,
  "size": 1.2,
  "shade": 0.9
 }

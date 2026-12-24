@@ -2,7 +2,7 @@
 the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
   {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
 "plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words (0.5 = half of that);
-"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] for one of them).
+"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "title_x", "title_y" move the question; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] for one of them).
 The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
 import os
 from functools import lru_cache
@@ -39,7 +39,7 @@ class Titles:
             f = font(px(36)); spaced(d, px(86), px(252), 'WHY IS IT LIKE THAT?', f, PAPER, px(2)); d.text((px(880), px(252)), f"Nº {self.s['ep']}", font=f, fill=PAPER if self.s.get('plain') else '#c3ced1'); im = shadowed(im, k, *self.deep)
         if kind == 'title':
             f = font(px(82))
-            for i, s in enumerate(self.s['title'][0]): d.text((px(84), px(308 + 88 * i)), s, font=f, fill=PAPER)
+            for i, s in enumerate(self.s['title'][0]): d.text((px(self.s.get('title_x', 84)), px(self.s.get('title_y', 308) + 88 * i)), s, font=f, fill=PAPER)
             im = shadowed(im, k, *self.deep)
         if kind == 'cap' and self.s.get('plain'):
             z = self.s.get('size', 1); f = font(px(60 * z))
