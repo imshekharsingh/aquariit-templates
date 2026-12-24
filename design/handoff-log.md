@@ -5160,3 +5160,6 @@ Run 51433555809: every blocking check passed except SOUND ("no cue used a record
 blender-finish.yml: `sound` may be a snd_*.py with `voice_run` (the Draft run whose log holds the voice take); the first is snd_manhole.py. No sound file is published before the client approves, and a clang changes with one edit and a re-run. The manhole's review file describes the Blender version (Sat 26 Dec 20:00, final frames passed). `looked` stays false until the finished film is in the app's storage, which still holds the older version.
 - 24 Dec ~06:30 IST, thread 'Build the 3D Pay button web trial': snd_paytap.py now writes the finished mix (-14 LUFS) so Blender finish makes it in the job (voice_run 51424791812); no sound file in the repo. Render waits for the stop sign.
 - 24 Dec ~06:30 IST, same thread: blender-finish.yml downloads the voice run's log itself (the first manhole finish found no voice take in it) and prints its size; c3_titles.py: the hook may be two lines.
+
+## 24 Dec 2026 ~06:50 IST · Manhole in 3D released for approval
+showreel-c3-why-manhole: the Blender film (finish run 51478674540, 25.2 s) is stored and compared frame by frame with frames-final; its designed cover stored; looked OK (coordinator 05:23 IST), Sat 26 Dec 20:00, waits for the client.
