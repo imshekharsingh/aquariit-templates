@@ -5215,3 +5215,6 @@ showreel-91-iconwords-nov (today 14:00): the client said yes at 08:48 IST to the
 
 ## 24 Dec 2026 ~09:00 IST · A cancelled approval keeps his time
 When a new cover, video or caption cancels an approval, the Today row and the "suggested" line now show the time the client had chosen, not the plan time (icon words said 8 PM; he had chosen 2 PM).
+
+## 24 Dec 2026 ~09:15 IST · Dad learns to text up for approval
+showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s) and its cover. The run is red on the sound-source line only. The client answered "Yes, show it in the app" (24 Dec 09:09 IST) on a card that named the failed sound check, after choosing "Keep the sound I heard" (08:46 IST). Look: the coordinator. It uploads only if the client approves it in the app.
