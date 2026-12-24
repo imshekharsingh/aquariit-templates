@@ -149,10 +149,10 @@ def state(t):
         for c in CL: vis(c,-1<tt<.62)
         for g,T in zip(FL,(1.35,2.35)): q=max(0,tt-T+.12); k=max(.001,min(1,q/.16)+.22*math.exp(-9*max(0,q-.16))*math.sin(26*max(0,q-.16))); g.scale=(1,1,k); vis(g,q>0)      # each flag springs up as its ball lands
     else:
-        q=0. if n==2 else e(t,19.70,20.95) if n==3 else 1.; morph(q)
+        q=0. if n==2 else e(t,19.45,20.45) if n==3 else 1.; morph(q)
         ms=0 if n==1 else 1
-        size=0 if n==1 else e(t,9.3,11.4)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,20.75,22.95)
-        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,21.6,23.1); th+=0 if n==1 else .008*math.sin(9*t)
+        size=0 if n==1 else e(t,9.3,11.4)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,19.95,22.5)
+        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,20.6,22.5); th+=0 if n==1 else .008*math.sin(9*t)
         ROD.rotation_euler=(0,th,0); c=(HB*math.sin(th),0,HB*math.cos(th))
         MB.rotation_euler=(0,-th,0) if n!=1 else (0.15,.2,.5+.16*(t-5.95))
         if n!=1: AIR1.set(t,q2,size,c); PH.outputs[0].default_value=(t*3.4)%1000
