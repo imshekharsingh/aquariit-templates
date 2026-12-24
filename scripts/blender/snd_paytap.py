@@ -44,4 +44,4 @@ _,v=wf.read(sys.argv[1]); v=v.astype(float).T/32768; v=np.pad(v,((0,0),(0,max(0,
 env=sg.sosfiltfilt(sg.butter(1,6,fs=sr,output='sos'),np.abs(v).mean(0)); S*=1-.45*np.clip(env/.04,0,1)                      # the objects step back under the words
 S=S*1.0+v*(.16/np.sqrt((v[np.abs(v)>.02]**2).mean())); S*=np.interp(np.arange(n)/sr,[0,D-.4,D],[1,1,0]); S=np.tanh(S*1.15)/1.15
 S=np.clip(S*.8/np.abs(S).max(),-1,1).T.astype(np.float32)
-subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','2','-i','-','-af','volume=2.2dB,alimiter=limit=.82:attack=3:release=60:level=false','-c:a','flac','-sample_fmt','s32',sys.argv[2]],input=S.tobytes(),check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','2','-i','-','-af','volume=2dB,alimiter=limit=.72:attack=3:release=60:level=false','-c:a','flac','-sample_fmt','s32',sys.argv[2]],input=S.tobytes(),check=True)
