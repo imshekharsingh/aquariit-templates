@@ -707,7 +707,7 @@ function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filt
   box.appendChild(w); }
 // Stories (23 Dec 2026): finished films of a channel whose account does not exist yet, only to watch: covers in posting order, a tap plays.
 // studio.json stories { line, items: [{ reel, title, video, cover }] }: video = a stored preview (/reels/study/...), else the reel's own; no video = not shown
-function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)) && !(capOf(x.reel).postOn >= today()); });   // a story with its own day has its row above if (!l.length) return;
+function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)) && !(capOf(x.reel).postOn >= today()); }); if (!l.length) return;   // a story with its own day has its row above, so it isn't repeated here
   secH(box, 'Stories'); if (c.line) box.appendChild(el('p', 'setup-sub', c.line)); var st = el('div', 'strip stories'); box.appendChild(st);
   l.forEach(function(x, i){ var w = el('button', 'mini'); w.type = 'button'; w.setAttribute('data-story', x.reel); var cv = cover(x.reel, { ch: 'story', src: x.cover }); badge(cv, 'play', 'Play'); w.appendChild(cv); w.appendChild(el('p', null, (i + 1) + '. ' + x.title)); w.addEventListener('click', function(){ viewer(x.reel, x.video, x.cover); }); st.appendChild(w); }); }
 function needsYou(){ var out = []; for (var k = 0; k < 7; k++) out = out.concat(dayItems(addDays(today(), k)).filter(function(x){ return x.st === 'review'; })); return out; }
