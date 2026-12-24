@@ -11,7 +11,7 @@
   "text": "Why does your progress ring start sideways? You expect it to fill from the top, like a clock. But an SVG circle starts on the right, at three o'clock. Here's the fix: turn the ring back by ninety degrees. Now it starts at twelve, and fills like a clock. Works on timers, scores and loaders.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.6
+  "gap": 0.5
  },
  "caption": "Progress ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
  "keywords": [

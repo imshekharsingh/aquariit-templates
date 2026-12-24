@@ -45,7 +45,6 @@ SCRIPT: Why is there a gap underneath your photo? The browser treats a photo lik
 
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-PREFLIGHT-ALL: FAIL RENDER-SIZE-BULK 7.0s solid near-white cores over 120 px (Output QA fails at 150) for 0.5 s+ at render size: 4.5-12.5 s (largest 674 px at 7.0 s); fix: darken pale cards, knobs and discs (x0.85) or shrink them (+3 more)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 256 px at 1080 wide, 2.9x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -65,3 +64,4 @@ UI CLEAN: FAIL
 SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-24T06:22Z)
 HERO IDLE: PASS (showreel-112-photogap; 2026-12-24T06:22Z)
 HERO ACTS: PASS (showreel-112-photogap; 2026-12-24T06:22Z)
+PREFLIGHT-ALL: PASS 1014b0f5 (showreel-112-photogap, 41 s)

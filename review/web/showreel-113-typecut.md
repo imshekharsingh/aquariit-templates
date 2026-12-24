@@ -45,7 +45,6 @@ SCRIPT: Why does your typing effect cut letters in half? The text is uncovered a
 
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-PREFLIGHT-ALL: FAIL TEXT-CLEAR 0.75s text touches or sits over something at x 578-762, y 1320-1382 (+5 more)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 146 px at 1080 wide, 2.8x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -65,3 +64,4 @@ UI CLEAN: PASS (showreel-113-typecut; 2026-12-24T06:25Z)
 SCRIPT CLEAR: PASS (showreel-113-typecut; 2026-12-24T06:25Z)
 HERO IDLE: PASS (showreel-113-typecut; 2026-12-24T06:25Z)
 HERO ACTS: PASS (showreel-113-typecut; 2026-12-24T06:25Z)
+PREFLIGHT-ALL: FAIL TEXT-CLEAR 9.75s text is within 6 px of another element (border, pill, shape) at x 698-702, y 768-836 (+4 more)
