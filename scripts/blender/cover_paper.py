@@ -1,0 +1,16 @@
+"""Cover of a paper reel (paper.py): one moment of the scene, seen from a little further back so the headline has clear table above the page.
+    python cover_paper.py <scene> <seconds> <out.jpg> "First line" "Second line"      the second line is in the accent colour"""
+import importlib, os, sys
+os.environ.setdefault('BL_SPP','32')
+name,t,out,*lines=sys.argv[1:]; sys.argv=sys.argv[:1]
+m=importlib.import_module(name)
+import bpy
+from mathutils import Vector
+from PIL import Image, ImageDraw, ImageFont
+from finish import FONT, INK
+S,cam=m.S,m.cam; S.frame_set(round(float(t)*24)); cam.animation_data_clear(); back=cam.matrix_world.to_quaternion()@Vector((0,0,1))
+cam.location=cam.location+back*4+Vector((0,2.6,0)); cam.data.animation_data_clear(); cam.data.dof.focus_distance+=4
+S.cycles.samples=32; S.render.filepath='/tmp/cover.png'; bpy.ops.render.render(write_still=True)
+im=Image.open('/tmp/cover.png').convert('RGB'); k=im.width/1080; d=ImageDraw.Draw(im); f=ImageFont.truetype(FONT,round(124*k))
+for i,s in enumerate(lines): d.text((540*k,(330+i*138)*k),s,font=f,fill=INK['o' if i==len(lines)-1 else ''],anchor='mm')
+im.save(out,quality=92)

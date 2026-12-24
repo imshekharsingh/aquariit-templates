@@ -13,6 +13,16 @@ Format (at most 6 lines):
 - jeans_rivets.py (Nº 10) with its sound and words. c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
 - golf_dimples.py: closer opening, no grey horizon (haze() gives the camera the table's colour beyond the table), louder mix.
 - All renders together stay under 16 of the 20 GitHub machines, so uploads and deploys never queue.
+## 24 Dec 2026 ~11:05 IST · claude/project-thread-o6fq6f · Power bank reel in the new Tech look
+scripts/blender/powerbank.py (scene, also the parts box for the next two gadget reels), gear/ (prints and screens, drawn by gear/pb_ui.py), powerbank.captions.json. The sound (voice + CC0 recordings, no music) is not in this public repo: it is added once the client has approved the reel. App row showreel-tech-power-bank rewritten, hidden until it has been reviewed.
+Facts corrected: about a quarter of the energy is lost, so about three charges of a 5,000 mAh phone (Xiaomi's own lab: 2.9). The old row said a third and five.
+
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, first six scenes
+- scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap (100 to 105), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
+- One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap. Nothing is in the app yet; each needs the coordinator's look, a final render and the client's approval.
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
+finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
+Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
 
 ## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
 - New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
@@ -5269,9 +5279,14 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: one reel a day on every channel
 - Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
 
+## 24 Dec 2026, Studio app: escalator up for approval, Turns Out today 14:00
+showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,633,307 bytes): the stored film matches the coordinator's sixteen passed frames (only the number changed, Nº 4 to Nº 2). Sound not listened to by a person; the app says so. It uploads only on the client's approval.
 ## 24 Dec 2026, Studio app: no repeats on Today, a refresh button
 - Client 09:43 IST: every trial showed twice. Cause: his phone still ran the page from before the third web row while it loaded the new settings. The app now checks for a newer page when he comes back to it (and every 3 min) and reloads, never while a sheet or video is open or something is typed.
 - Refresh button in the top bar on every tab (client 09:45 IST): newest page and data, then "Updated 9:43 AM".
 - Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
 - src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
 - Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
+- 24 Dec ~10:45 IST (channel branding thread): live profiles read again; templates/studio/profiles.json updated. All four YouTube channels now link to Instagram. Left: Turns Out Instagram name and bio, YouTube handle, public music playlists; four Meta app items.
+
+- 24 Dec 2026 (app): Channel details no longer asks to take "New episodes daily" out of the Turns Out Instagram bio; it is right while the channel is daily (to 6 Jan). channels.json bio matches.
