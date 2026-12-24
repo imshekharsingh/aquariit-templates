@@ -1,7 +1,7 @@
 """Turns Out "Why is it like that?" type for a Blender film: hook line, series header and question, caption pill, end card (the same places and sizes as
 the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
   {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
-"plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words;
+"plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words (0.5 = half of that);
 "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y").
 The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
 import os
@@ -26,7 +26,7 @@ def shadowed(im, k, deep=1.5, dark=.7):
 
 
 class Titles:
-    def __init__(self, spec, w, h): self.s, self.w, self.h, self.k = spec, w, h, h / 1920; self.cache = {}; self.deep = (2.8, .85) if spec.get('shade') else (1.5, .7)
+    def __init__(self, spec, w, h): self.s, self.w, self.h, self.k = spec, w, h, h / 1920; self.cache = {}; q = float(spec.get('shade', 0)); self.deep = (1.5 + 1.3 * q, .7 + .15 * q)
 
     def layer(self, key):
         if key in self.cache: return self.cache[key]

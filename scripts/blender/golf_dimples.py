@@ -76,7 +76,15 @@ def path(b,q,grow):
 SID=6; tv=[(0,0,0)]*(NS*NX*SID); tf=[(s*NX*SID+i*SID+j,s*NX*SID+i*SID+(j+1)%SID,s*NX*SID+(i+1)*SID+(j+1)%SID,s*NX*SID+(i+1)*SID+j) for s in range(NS) for i in range(NX-1) for j in range(SID)]
 TH=mesh('threads',tv,tf,[DASH],sharp=180); UA=TH.data.attributes.new('u','FLOAT','POINT')
 PN,PA=40,72; pf=[(i*PA+j,i*PA+(j+1)%PA,(i+1)*PA+(j+1)%PA,(i+1)*PA+j) for i in range(PN-1) for j in range(PA)]+[tuple(range((PN-1)*PA,PN*PA))]
-PK=mesh('pocket',[(0,0,0)]*(PN*PA),pf,[TANG],sharp=180)
+def veil():
+    "the pocket of air: a tint you look through, solid colour only where it turns away"
+    m=bpy.data.materials.new('veil'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); n=t.nodes.new; l=t.links.new; o=n('ShaderNodeOutputMaterial'); tr=n('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(1.,.90,.80,1); pb=n('ShaderNodeBsdfPrincipled'); pb.inputs['Base Color'].default_value=(1.,.20,.012,1); pb.inputs['Roughness'].default_value=.3; pb.inputs['Coat Weight'].default_value=.5; pb.inputs['Emission Color'].default_value=(1.,.30,.05,1); pb.inputs['Emission Strength'].default_value=.45
+    lw=n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; mr=n('ShaderNodeMapRange'); mr.inputs[1].default_value=.25; mr.inputs[2].default_value=.95; mr.inputs[3].default_value=.17; mr.inputs[4].default_value=.92; l(lw.outputs['Facing'],mr.inputs[0]); a=n('ShaderNodeMixShader'); l(mr.outputs[0],a.inputs[0]); l(tr.outputs[0],a.inputs[1]); l(pb.outputs[0],a.inputs[2])
+    lp=n('ShaderNodeLightPath'); c=n('ShaderNodeMixShader'); t2=n('ShaderNodeBsdfTransparent'); t2.inputs[0].default_value=(1.,.80,.66,1); l(lp.outputs['Is Shadow Ray'],c.inputs[0]); l(a.outputs[0],c.inputs[1]); l(t2.outputs[0],c.inputs[2]); l(c.outputs[0],o.inputs[0]); return m
+S.cycles.transparent_max_bounces=24
+PK=mesh('pocket',[(0,0,0)]*(PN*PA),pf,[veil()],sharp=180)
+# the air tumbling inside it: two rows of curls, turned to the camera, that roll over and drift back
+NC,CN,CS=8,90,8; CURL=mesh('curls',[(0,0,0)]*(NC*CN*CS),[(s*CN*CS+i*CS+j,s*CN*CS+i*CS+(j+1)%CS,s*CN*CS+(i+1)*CS+(j+1)%CS,s*CN*CS+(i+1)*CS+j) for s in range(NC) for i in range(CN-1) for j in range(CS)],[mat('curl',(.90,.84,.70),.4,coat=.3)],sharp=180)
 def air(t,q,size,c):
     v=[];u=[]
     for s in range(NS):
@@ -91,7 +99,14 @@ def air(t,q,size,c):
     prof=r0*(1+.10*(1-q)*np.sin(np.pi*np.minimum(z*1.6,1)))*np.sqrt(np.clip(1-(z*.995)**2.6,0,1)); prof=np.where(z<.02,r0*.98,prof)*min(1,.25+size)
     xx=x0-z*L; A=z[:,None]*0+ph[None]; sw=.085*np.sin(4*A+5.5*z[:,None]*L/R*.55-6*t)*np.sin(np.pi*z)[:,None]**.6*(1-.45*q)
     rr=prof[:,None]*(1+sw)*.985; V=np.stack([np.repeat(xx[:,None],PA,1)+c[0],rr*np.cos(A)+c[1]+.18*np.sin(3*t)*z[:,None]**2,rr*np.sin(A)+c[2]+.18*np.cos(2.6*t)*z[:,None]**2],-1); PK.data.vertices.foreach_set('co',V.astype('f').ravel()); PK.data.update()
-    PK.hide_render=size<.02
+    PK.hide_render=CURL.hide_render=size<.02
+    v=[]
+    for s in range(NC):
+        ly=s%2; ph0=math.pi*(.72+ly)+.12*math.sin(2*t+s); z0=(s/NC+t*.24)%1.; life=min(1,z0/.22,(1-z0)/.25)**.7; xc=x0-(.10+.72*z0)*L; pr=float(np.interp(.10+.72*z0,z,prof)); rc=pr*.47; sz=min(pr*.44,L*.21)*life+.002
+        u_=np.linspace(0,1,CN); a_=-2*math.pi*1.9*u_+6.*t+s*1.9; q_=sz*(1-.86*u_); X_=xc+q_*np.cos(a_); R_=rc+q_*np.sin(a_); w_=(u_-.5)*sz*.25; er=np.array([0,math.cos(ph0),math.sin(ph0)]); et=np.array([0,-math.sin(ph0),math.cos(ph0)])
+        P=np.array([c[0],c[1],c[2]])+X_[:,None]*np.array([1.,0,0])+R_[:,None]*er+w_[:,None]*et; tn=np.gradient(P,axis=0); tn/=np.linalg.norm(tn,axis=1)[:,None]+1e-9; n1=np.cross(tn,et); n1/=np.linalg.norm(n1,axis=1)[:,None]+1e-9; n2=np.cross(tn,n1); rad=.075*min(1,sz/.5)**.5*life*np.clip(u_/.12,0,1)**.5*np.clip((1-u_)/.35,0,1)**.5+.0015; an=np.arange(CS)*2*math.pi/CS
+        v.append((P[:,None]+rad[:,None,None]*(np.cos(an)[None,:,None]*n1[:,None]+np.sin(an)[None,:,None]*n2[:,None])).reshape(-1,3))
+    CURL.data.vertices.foreach_set('co',np.concatenate(v).astype('f').ravel()); CURL.data.update()
 # a small desk fan, soft in the foreground
 FAN=empty('fan',WT); FAN.location=(13.4,0,HB); BLD=empty('blades',FAN)
 for r_ in(4.3,3.2,2.1): o=tube('g',[(0,r_*math.cos(a),r_*math.sin(a)) for a in np.linspace(0,2*math.pi,96,endpoint=False)],.13 if r_>4 else .05,m=CREAM,cyc=True); o.parent=FAN; o.location=(-.8,0,0)
@@ -113,7 +128,7 @@ for x,y,rz,m in((3.4,9.6,.7,CREAM),(4.6,8.3,2.0,MARI)):
 o=ball('PB',True,6); o.parent=PROP; o.location=(9.5,-17,R)
 def state(t):
     n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
-    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); TH.hide_render=PK.hide_render=n not in(2,3); FAN.hide_render=False; vis(FAN,False); vis(PROP,n in(2,3))
+    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); TH.hide_render=PK.hide_render=CURL.hide_render=n not in(2,3); FAN.hide_render=False; vis(FAN,False); vis(PROP,n in(2,3))
     if n in(0,4):
         tt=t if n==0 else t-CUTS[4]-.35
         for o,x,D,T,h in((SM,X[1],D1,1.35,3.2),(DM,X[0],D2,2.35,5.5)):
@@ -134,7 +149,7 @@ def state(t):
     return n
 CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,4.6),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,1.5),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
  1:[(5.95,(3.6,8.8,12.8),(-.1,.2,8.05),48,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,8.0),50,(.4,1.6,7.6),.30,-4)],
- 2:[(8.75,(8.5,20.5,18.5),(-1.4,0,5.6),50,(0,1.5,7),.42,-7),(13.,(3.5,22.5,19.),(-2.9,0,5.4),49,(-1,1.5,7),.45,-4),(18.95,(-.5,22.5,19.),(-3.7,0,5.4),47,(-2,1.5,7),.45,-2)],
+ 2:[(8.75,(8.5,20.5,18.5),(-1.4,0,5.6),50,(0,1.5,7),.42,-7),(12.6,(1.8,19.6,17.1),(-2.7,0,5.7),48,(-2,1.5,7),.45,-5),(16.2,(-.6,21.2,18.1),(-3.25,0,5.5),48,(-2,1.5,7),.45,-3),(18.95,(-.5,22.,18.8),(-3.8,0,5.4),47,(-2,1.5,7),.45,-2)],
  3:[(18.95,(3.4,18.8,16.8),(-3.6,0,5.6),47,(-.6,1.6,7.2),.36,-6),(21.6,(2.4,18.2,16.2),(-3.0,0,5.7),49,(-.8,1.6,7.2),.36,-4),(24.6,(.6,17.,15.2),(-1.5,0,5.9),54,(-1,1.6,7.),.38,-2)],
  4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,4.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
