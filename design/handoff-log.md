@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
+finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
+Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
+
 ## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
 - New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
 - Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.

@@ -9,7 +9,7 @@ from c3_titles import Titles
 
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 COLOURS = {'b': '#8fb4ff', 'o': '#ffa06a'}
-INK = {'': '#10262b', 'b': '#0b6b5c', 'o': '#c8330a'}      # for bright scenes: "ink": true on a cue
+INK = {'': '#10262b', 'b': '#0b6b5c', 'o': '#c8330a', 'u': '#0a49c2'}      # for bright scenes: "ink": true on a cue
 SIZE, TOP, LEADING = 80, 1385, 94      # px at 1080 x 1920: inside Instagram's safe area, above its buttons and caption
 
 
@@ -17,7 +17,7 @@ def probe(path, stream, field):
     return subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', stream, '-show_entries', field, '-of', 'csv=p=0', path], text=True).strip()
 
 
-def caption(lines, w, h, ink=False, top=TOP):
+def caption(lines, w, h, ink=False, top=TOP, shade=False):
     k = h / 1920
     font = ImageFont.truetype(FONT, round(SIZE * k))
     text = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -33,6 +33,8 @@ def caption(lines, w, h, ink=False, top=TOP):
     alpha = text.getchannel('A')         # a soft dark halo plus a tight shadow keeps the words clear on any picture
     halo = alpha.filter(ImageFilter.GaussianBlur(16 * k)).point(lambda v: int(min(255, v * 1.6) * .8))
     tight = alpha.filter(ImageFilter.GaussianBlur(4 * k)).point(lambda v: int(v * .75))
+    if shade:                            # over bright metal: a wide, quiet dark fade behind the words
+        halo = ImageChops.lighter(halo, alpha.filter(ImageFilter.GaussianBlur(38 * k)).point(lambda v: int(min(255, v * 3.2) * .66)))
     shadow = Image.new('RGBA', (w, h), (250, 228, 204, 0) if ink else (6, 12, 28, 0))
     shadow.putalpha(halo.point(lambda v: int(v * .8)) if ink else ImageChops.lighter(halo, tight))
     return Image.alpha_composite(shadow, text)
@@ -65,7 +67,7 @@ def main(video, captions, sound, out):
     titles = Titles(rows, w, h) if isinstance(rows, dict) and rows.get('series') == 'c3' else None      # the Turns Out series has its own type (c3_titles.py)
     if titles:
         rows = []
-    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'), c.get('y', TOP))) for c in rows if ('pill' in c) == p] for p in (False, True)]
+    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'), c.get('y', TOP), c.get('shade'))) for c in rows if ('pill' in c) == p] for p in (False, True)]
     src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     dst = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-', '-i', sound,
                             '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
