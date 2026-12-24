@@ -5189,3 +5189,6 @@ On a phone the note was below the video, out of view with Approve already showin
 
 ## 24 Dec 2026 ~08:30 IST · Pay button trial: the look recorded
 showreel-99-paytap (Mon 28 Dec 20:00 web trial, finish run 51490672308): looked OK by the coordinator (16 full-size frames of the picture + the cover); the sound was changed after that look and is not checked by ear, so the review sheet asks the client to play it with sound.
+
+## 24 Dec 2026 ~08:15 IST · Keyboard reel: cover without the band
+showreel-92-kbcover: the band cut through the keyboard, so its cover is now the full 2.1 s frame (cover.image). The film matches the draft the coordinator watched.
