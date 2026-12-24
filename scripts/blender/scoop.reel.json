@@ -1,0 +1,41 @@
+{
+ "name": "showreel-101-menusnap",
+ "engine": "blender",
+ "scene": "scripts/blender/scoop.py",
+ "dur": 19.208,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your menu slam open? You tap, and bang. It's all there in one frame, and it kicks the button away. The browser can't slide to a height it doesn't know. Here's the fix: open a grid row instead, from zero to one. Now it rolls out, and gently moves the button along.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
+ "keywords": [
+  "animate height auto css",
+  "dropdown animation css",
+  "grid-template-rows 0fr 1fr",
+  "accordion transition css",
+  "smooth dropdown menu",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-rows",
+   "note": "MDN: grid-template-rows (animates between lists of the same length)"
+  },
+  {
+   "url": "https://web-platform-dx.github.io/web-features-explorer/features/grid-animation",
+   "note": "Web platform features: animated grid tracks, in every major browser since October 2022"
+  }
+ ],
+ "series": {}
+}
