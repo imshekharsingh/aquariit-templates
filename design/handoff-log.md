@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:10 IST · claude/project-thread-qystso · Tech's new look: the zoom reel
+scripts/blender/zoom.py (scene), techlook/ (shared Tech pieces: teal desk and lamp, phone, camera app screen, camera module that opens part by part, earbud, cabin), zoom.captions.json, zoom.flac. Pictures the phone films: `python3 techlook/zoom_pictures.py`.
+finish.py: a caption line can carry "y" (its height at 1080 x 1920) when the default spot would cover the picture.
+Sound: only CC0 recordings (list in the project folder tech-new-look/sound/SOUNDS.md), no synth, no music. App entry is added by the Studio app thread as showreel-tech-school-play-zoom.
+
 ## 24 Dec 2026 ~07:35 IST · claude/project-thread-xwsulm · Web Fri 25 reel (92-kbcover) rendered, in the app
 - Opening changed after the numbers check: the question "Why does the keyboard cover your button?" over the lower part of the page at full size (clip, not scale: a scaled card fails TEXT-SIZE), then the page opens upward. Finish render 51481527199 PASS; new cover. Waiting for the client's approval.
 - The CRITIC / BAR lines judged the old opening; nobody but the builder has reviewed the new one.
