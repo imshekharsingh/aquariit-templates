@@ -139,6 +139,10 @@ ok('YouTube connect: a non-Turns Out channel as c3 is refused', !ytPickOk('c3', 
 ok('YouTube connect: Turns Out as web is refused', !ytPickOk('web', T3).ok);
 ok('YouTube connect: one YouTube channel for two studio channels is refused', !ytPickOk('tech', TW, { web: 'UCW' }).ok && ytPickOk('web', TW, { web: 'UCW' }).ok);
 ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytPickOk('story', { id: 'UCS', title: 'One Last Thing' }, { web: 'UCW' }).ok && !ytPickOk('x', TW).ok);
+{ const live = JSON.parse(readFileSync(new URL('../../design/auto-post.json', import.meta.url), 'utf8')), m5 = { channel: 'toggle', caption: 'Do not disturb' }, yes = { state: 'approved', valid: true };
+  ok('re.toggle: slot 5, its own account and key; config passes', live.channels.toggle.slot === 5 && live.channels.toggle.account === 're.toggle' && live.channels.toggle.secret === 'INSTAGRAM_TOKEN_5' && !configProblems(live).length);
+  ok('re.toggle: switched off = an approved piece is still refused', approvalProblems({ channels: { toggle: { on: false } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).some((x) => /switched off/.test(x)));
+  ok('re.toggle: switched on = goes only with his approval, never as another channel', !approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).length && approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, null).length === 1 && approvalProblems(live, 'web', 'showreel-toggle-1-dnd', m5, yes).length === 1); }
 ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
 const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
 r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
