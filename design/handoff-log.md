@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
+- New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
+- Escalator goes out before manhole (Nº 3), so its number changed from 4 to 2; its review file has the lean checks from the sixteen full-size frames.
+
 ## 24 Dec 2026 ~07:35 IST · claude/project-thread-xwsulm · Web Fri 25 reel (92-kbcover) rendered, in the app
 - Opening changed after the numbers check: the question "Why does the keyboard cover your button?" over the lower part of the page at full size (clip, not scale: a scaled card fails TEXT-SIZE), then the page opens upward. Finish render 51481527199 PASS; new cover. Waiting for the client's approval.
 - The CRITIC / BAR lines judged the old opening; nobody but the builder has reviewed the new one.
