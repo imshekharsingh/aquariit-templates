@@ -357,7 +357,7 @@ async function asksApi(request, env, p, url, ctx) {
       .map((o) => ({ label: o.label.trim().slice(0, 60), audio: FILE.test(o.audio || '') ? o.audio : null, video: FILE.test(o.video || '') ? o.video : null })) : undefined;
     if (options && (options.length < 2 || new Set(options.map((o) => o.label)).size < options.length)) return jres({ error: 'bad-request', why: 'choice needs 2 to 4 options with different labels' }, 400);
     const body = JSON.stringify({ question: q.trim(), why: nStr(b.why, 300) || '', kind, options, due: isFinite(Date.parse(b.due || '')) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(b.due) ? b.due : null, from: nStr(b.from, 80) || null,
-      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
+      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story', 'toggle'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
       reel: NAME.test(b.reel || '') ? b.reel : null, preview: NAME.test(b.preview || '') ? b.preview : null });
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body, answer = NULL, answered_at = NULL').bind(m[1], body, new Date().toISOString()).run();
     return jres({ ok: true, id: m[1] });
@@ -561,7 +561,7 @@ const refOut = (r) => ({ id: r.id, created: r.created, channel: r.channel, url: 
 // ADD REFERENCE (client 24 Dec 2026: yes to "an Add reference button in the new app that alerts me and shows what I took from each one"): every new
 // reference starts app-verdict.yml cmd=ref, which comments on the pull request inbox/references; the studio session subscribed to it wakes and studies it.
 // The repo is public, so the wake carries the number, channel and kind only, never the link, the file name or the note. The app is told whether it worked (woke).
-const REF_CH = ['web', 'tech', 'c3', 'app', 'story'];
+const REF_CH = ['web', 'tech', 'c3', 'app', 'story', 'toggle'];
 export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000, text = `REF ${id} ${ch || 'any'} ${kind}`) {
   const token = wakeToken(env); if (!token) return false;
   const go = async () => { for (let k = 0; k < 2; k++) {
@@ -1031,24 +1031,24 @@ async function sparePush(env) {   // the cron runs daily at 15:30 UTC (21:00 IST
 // The crons fire 10 minutes before each slot ("20 7 * * *" UTC = 12:50 IST, the one slot for every channel from 8 Nov 2026) and sends "Post now: <title>" for each
 // reel due then and not marked uploaded; the tap opens /#reel=<name> (the app scrolls to it, opens and highlights it). Each send is logged in D1.
 // The same slot rule lives in templates/index.html and scripts/check.mjs (which also checks every postAt has a cron).
-const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories' };
+const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle' };
 export function postSlot(name, m) {
   if (m && /^\d{2}:\d{2}$/.test(m.postAt || '')) return m.postAt;
-  const ch = m && CH_NAME[m.channel] ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web';
+  const ch = m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web';
   return (SLOT_CONFIG.slots && SLOT_CONFIG.slots[ch]) || '13:00';   // design/slots.json (25 Nov 2026): tech 15:00, Turns Out 17:00, web 19:00
 }
-const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
+const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
 const hookLine = (c) => String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}️]/gu, '').trim();
 async function reelTitle(env, name, m) {
   let t = hookLine(m.caption);
   if (!t && env.REELS) { try { const o = await env.REELS.get('c/' + name + '.json'); if (o) t = hookLine((await o.json()).caption); } catch { /* fall back */ } }
   if (!t && m.concept) t = String(m.concept).split(' · ').pop();
-  return t || name.replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' ');
+  return t || name.replace(/^showreel-(tech-|c3-|toggle-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' ');
 }
-const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing' };
+const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle' };
 // every push is one short line: channel and reel, then the state, "Web · Anchor flip: draft #5 waiting" (client, 18 Dec 2026: "Draft 5 is waiting"
 // did not say which reel; no caption, no instructions, less clutter)
-export const reelShort = (name) => { const t = String(name || '').replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; };
+export const reelShort = (name) => { const t = String(name || '').replace(/^showreel-(tech-|c3-|toggle-|t\d+-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; };
 export const pushWho = (name, m) => `${CH_SHORT[chOfReel(name, m || {})]} · ${reelShort(name)}`;
 export function postPayload(name, m, title) {
   return { title: `${pushWho(name, m)}: ready to post`, body: '', url: '/#reel=' + name, tag: 'ready-' + name };
@@ -1447,7 +1447,7 @@ export function postWatchDue(now, items, last, count) {
   return { due: true, why: near ? 'near a slot' : 'window' };
 }
 export const capKey = (c) => String(c || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();   // = norm in scripts/reel-match.mjs
-const WATCH_SLOT = { web: 1, tech: 2, c3: 3, story: 4 }, IG_API = 'https://graph.instagram.com';
+const WATCH_SLOT = { web: 1, tech: 2, c3: 3, story: 4, toggle: 5 }, IG_API = 'https://graph.instagram.com';
 async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };
@@ -1587,9 +1587,9 @@ export function autoPostPlan(now, cfg, caps, state) {
 // an approved reel nor hide that one is already posted, held or switched off.
 const autoApprovals = (env, caps = null) => listApprovals(env, caps);
 // a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
-async function autoUncount(env, db, id, title) {
+async function autoUncount(env, db, id, title, key = false) {   // key: Instagram refused the channel's key, which only he can replace
   await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
-  try { await notifyDb(env); await sendType(env, db, 'failed', 'auto-later:' + id, { title: `${title}: upload delayed`, body: 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
+  try { await notifyDb(env); await sendType(env, db, 'failed', (key ? 'auto-key:' : 'auto-later:') + id, { title: `${title}: upload delayed`, body: key ? 'Instagram wants a new key for this channel. Once it is saved, the reel goes up by itself, once.' : 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
 }
 const autoStop = (db, id) => db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, ?2, ?3, \'double-post guard\') ON CONFLICT(reel) DO UPDATE SET n = excluded.n, at = excluded.at, why = excluded.why').bind(id, AUTO_STOP, new Date().toISOString()).run();
 async function autoDb(env) {
@@ -1732,13 +1732,17 @@ async function autoApi(request, env) {
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
-// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
+// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story|toggle> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
 // for upload, read-only and youtube (adding a Short to a playlist needs it, client 23 Dec 22:31 IST; Google has no narrower one. Our code never deletes); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
 // says which channel is connected where. Uploads: scripts/yt-publish.mjs.
-const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube', YT_STATE_MS = 15 * 60e3;
-export const YT_CHANNELS = ['web', 'tech', 'c3', 'story'];
+// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once;
+// uploads work without them, so a missing one is said on the page, not refused.
+const YT_EXTRA = ['youtube.force-ssl', 'yt-analytics.readonly'];
+export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', ...YT_EXTRA].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+const YT_STATE_MS = 15 * 60e3;
+export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
 async function ytDb(env) {
   if (!env.DB) return null;
@@ -1751,13 +1755,16 @@ async function ytDb(env) {
 }
 const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(title)}</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.3rem">${escHtml(title)}</h1><p>${escHtml(line)}</p><p><a href="/">Back to the app</a></p></body></html>`);
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling' };
+const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
-// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels
-export function ytPickOk(want, ch, others = {}, match) {
+// may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels;
+// ids = { ch: channel id } where design/auto-post.json youtube.channels.<ch>.id names the exact channel: only that one fits, and it fits nowhere else
+export function ytPickOk(want, ch, others = {}, match, ids = {}) {
   if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
   const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
   if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  const owner = Object.keys(ids).find((k) => ids[k] === ch.id);
+  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick the ${YT_NAME[want]} channel.` };
   const isC3 = ytChannelOk(ch, match);
   if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
   if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
@@ -1770,7 +1777,7 @@ async function ytConnect(request, env, p, url) {
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   if (p === '/yt/connect') {
     const want = ytCh(url.searchParams.get('ch'));
-    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech or Turns Out) to connect.');
+    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech, Turns Out, One Last Thing or re.toggle) to connect.');
     const state = b64u(crypto.getRandomValues(new Uint8Array(24))), now = new Date();
     await db.batch([db.prepare('DELETE FROM yt_state2 WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state2 (state, ch, at) VALUES (?1, ?2, ?3)').bind(state, want, now.toISOString())]);
     const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -1795,11 +1802,12 @@ async function ytConnect(request, env, p, url) {
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
   if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
   const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
-  const ok = ytPickOk(want, ch, others, AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.match);
+  const ycfg = AUTO_CONFIG.youtube || {}, ids = Object.fromEntries(Object.entries(ycfg.channels || {}).filter(([, c]) => c.id).map(([k, c]) => [k, c.id]));
+  const ok = ytPickOk(want, ch, others, ycfg.match, ids);
   if (!ok.ok) return ytPage('Not connected', ok.why);
   await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
     .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
-  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. ${YT_EXTRA.every((s) => granted.includes(s)) ? 'You can close this page.' : 'Uploads work, but not every box was ticked, so comments or detailed numbers are missing. To add them, open the connect link again and tick every box.'}`);
   r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
 }
 async function ytApi(request, env, p, url) {
@@ -1812,7 +1820,7 @@ async function ytApi(request, env, p, url) {
   }
   if (p === '/api/yt/access' && request.method === 'POST' && request.headers.get('X-Requested-With') === 'reel') {
     const want = ytCh(url.searchParams.get('ch') || 'c3'), row = want ? rows[want] : null;
-    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3 or story.' }, 400);
+    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3, story or toggle.' }, 400);
     if (!row) return jres({ error: 'not-connected', message: `YouTube is not connected for ${YT_NAME[want]}: open /yt/connect?ch=${want} in the app.` }, 409);
     let t = null;
     try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }); t = await r.json().catch(() => null); } catch { /* below */ }
@@ -2402,7 +2410,7 @@ async function postApi(request, env, p) {
     await db.prepare('UPDATE ig_publish SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE reel = ?1')
       .bind(reel, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at).run();
     if (state === 'posted') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(reel, at).run();   // same as "I posted it"
-    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel])); return jres({ ok: true }); }
+    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel]), b.key === true); return jres({ ok: true }); }
     if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, reel); }
     if (state === 'posted' || state === 'failed') await notifyPostResult(env, db, reel, state, await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first());   // "Posted ✓" or the plain reason
     return jres({ ok: true });
@@ -2471,7 +2479,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300);
     await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
       .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
-    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel'); return jres({ ok: true }); }
+    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel', b.key === true); return jres({ ok: true }); }
     if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, 'trial:' + day); }
     if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: ${b.stop === true ? 'not posted' : 'post it by hand'}`, body: b.stop === true ? String(b.error || '').slice(0, 160) : '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
     return jres({ ok: true });
