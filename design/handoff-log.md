@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
+- Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
+- Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
+
 ## 24 Dec 2026 ~17:10 IST · claude/project-thread-bauu45 · One Last Thing: the neighbour upstairs, and opening lines
 - Neighbour (Sun 27 Dec): scene, cover and words in the repository; every sound a real recording, the cello on its own layer (scripts/sound/foley/neighbour_cello.flac). Next: showreel.yml, 3 parts.
 - Tree (Sat 26 Dec) and neighbour open with one short line for viewers with the sound off; the dog and the spare key have none, so the two can be compared on Fri 1 Jan.
@@ -5399,6 +5403,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~16:05 IST (second Tech builder): all four new Tech reels say their question from the first frame, laid on in Blender finish: power bank "Is a big power bank worth it?" and 200 MP "Do you need 200 megapixels?" in the subtitle place (the product fills the top), refurbished "Which one is refurbished?" as a small top title. finish.py: a cue may have "size". Subtitles under about 0.8 s were joined or held longer.
 - 24 Dec 2026 ~15:50 IST: the repository is public, so are its run logs and attached files. r2.yml frames, studio-shots.yml and app-probe.yml print pictures and sound LOCKED with a one-time key and attach nothing; frames without a key are refused. Ask with node scripts/private-view.mjs frames "<files>" | shots [reel]. Draft, render and Blender output come next. Old logs were left as they are (client told).
+- 24 Dec 2026 ~16:10 IST (second Turns Out builder): egg dent (Tue 29) opens on "Peeling wrecks your egg? Start at this dent." (new voice_run 51567025912; the shell comes back at 2.6 s, so the dent is on screen while it is named; the tip is NC State's). Popcorn (Thu 31) and toast (Sat 2 Jan): the title ends sooner and the missing half of the first sentence is on screen. Next: Nº 12 wobbling table (Sun 3 Jan), Nº 14 zip that splits open (Tue 5 Jan).
 
 - 24 Dec 2026 ~16:00 IST (web new-look trials): the client sent the timetable back for a dark look ("aligns with web channels theme"). All eight scenes (100 to 107) are dark now: README "Paper look" 7 has the colours. Lessons: an all-dark roll can't be seen, so rolling sheets have a warm yellow back; the page must be a step lighter than the desk; glossy sheets reflect the lamp over their words. The timetable renders again tonight at 17:45 IST, then the dropdown.
 - 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.
