@@ -7552,10 +7552,10 @@
  },
  "showreel-91-btnwiggle": {
   "channel": "web",
-  "postOn": "2026-12-24",
-  "postAt": "20:00",
+  "postOn": "2026-12-28",
+  "postAt": "14:00",
   "hidden": false,
-  "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nHas a button ever run from your thumb? yes or never 👇",
+  "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\n\nHas a button ever run from your thumb? yes or never 👇",
   "aiLabel": false,
   "about": "You tap Add to cart on your phone; the label turns Adding…, then Added, and each label resizes the button, so the quantity buttons beside it slide away from your thumb. Fix: stack every label in one grid cell (MDN grid-area 1 / 1; visibility: hidden keeps the hidden ones in the layout), so the button is always as wide as its widest label. Web TRIAL for Thu 24 Dec 20:00 IST (experiment: length 13-15 s, second test after 83-email); posted by the client as an Instagram Trial.",
   "concept": "House look web-ink-vermilion, ~14 s: a shop page card; every tap changes the button's label and width and shoves the stepper ('Jumped 5×'), a tap misses the plus where it was; a mint cell opens to the widest label, the code card lands, 'grid' and '1 / 1' fly to the cell, the button locks (mint); labels change and nothing moves, the tap lands on the plus; keep frame 'The widest label sets the width.' with the send line.",
@@ -8117,7 +8117,7 @@
   "postOn": "2026-12-29",
   "postAt": "20:00",
   "hidden": false,
-  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\n\nSlide or snap: which do you want on sort? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
@@ -8364,7 +8364,7 @@
  "showreel-96-ticker": {
   "channel": "web",
   "postOn": "2026-12-25",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
   "aiLabel": false,
@@ -8415,7 +8415,7 @@
  "showreel-97-toggle": {
   "channel": "web",
   "postOn": "2026-12-26",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
   "aiLabel": false,
@@ -8460,10 +8460,10 @@
  },
  "showreel-98-photoflash": {
   "channel": "web",
-  "postOn": "2026-12-27",
-  "postAt": "20:00",
+  "postOn": "2026-12-29",
+  "postAt": "14:00",
   "hidden": false,
-  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nBlurry preview or a solid colour: which do you use? 👇",
+  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\n\nBlurry preview or a solid colour: which do you use? 👇",
   "aiLabel": false,
   "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
@@ -8651,8 +8651,8 @@
  "showreel-tech-roar": {
   "channel": "tech",
   "engine": "blender",
-  "note": "24 Dec 2026, thread 'Rethink the Tech channel': the first Tech reel made in Blender (scripts/blender/roar.py, words in roar.captions.json). Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-24",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': the first Tech reel made in Blender (scripts/blender/roar.py, words in roar.captions.json). Uploads only on the client's approval in the app. Off 24 Dec (client 09:22 IST: the school play zoom reel goes out today); no date yet.",
+  "postOn": "2099-01-01",
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
@@ -8693,14 +8693,13 @@
    "hero": "a passenger with earbuds and a crying baby in a plane cabin",
    "firstSecondTension": "yes",
    "payoff": "fact"
-  },
-  "status": "finishing"
+  }
  },
  "showreel-99-paytap": {
   "channel": "web",
   "engine": "blender",
-  "postOn": "2026-12-28",
-  "postAt": "20:00",
+  "postOn": "2026-12-24",
+  "postAt": "17:30",
   "hidden": false,
   "caption": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade: put visibility in the transition too, or the banner vanishes at once.\n\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nSend this to whoever built the page that ignored you.\n\nFollow for a one-line fix every day.\n\nHas a button ever ignored you like this? Yes or no 👇",
   "aiLabel": false,
@@ -8808,5 +8807,17 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-tech-school-play-zoom": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "The school play zoom",
+  "note": "24 Dec 2026: today's Tech reel, made by thread 'Rethink the Tech channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-24",
+  "postAt": "17:45",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "The school play zoom"
  }
 }

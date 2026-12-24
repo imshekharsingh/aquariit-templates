@@ -1056,6 +1056,13 @@ export const REVIEW_TIME = /^([01]\d|2[0-3]):[0-5]\d$/, REVIEW_DAY = /^\d{4}-\d{
 // what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
 // auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
 export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
+// a trial slot that a different reel took over (the plan entry's "since", an ISO time): an approval made before then was for the old reel, so it never
+// counts and never shows (24 Dec 2026: the button jump's 6 PM on the day the Pay button took)
+export function reviewStale(row, plan = TRIAL_PLAN) {
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec((row && row.reel) || ''); if (!t) return false;
+  const q = ((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel), s = Date.parse((q && q.since) || '');
+  return Number.isFinite(s) && Date.parse(row.at || '') < s;
+}
 export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
   if (!REVIEW_KEY.test(key || '')) return null;
   const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
@@ -1082,7 +1089,7 @@ export async function reviewSig(env, reel, m, first = '') {
 // { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
 async function reviewRows(db, names) {
   const { results } = await db.prepare('SELECT * FROM reel_review').all();   // a read fault throws (503 / next tick): it must never look like "not approved"
-  const out = {}; for (const r of results || []) if (!names || names.includes(r.reel)) out[r.reel] = r; return out;
+  const out = {}; for (const r of results || []) if ((!names || names.includes(r.reel)) && !reviewStale(r)) out[r.reel] = r; return out;
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
 // replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
@@ -1356,11 +1363,11 @@ async function postWatch(env, now = Date.now()) {
   const day = istParts(now).day, caps = await captionsOf(env);
   const up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
   const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day && q.reel && q.first_line);
+  const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);   // the second trial (<day>-r): a winner repost, or from 24 Dec a new reel in the previous style
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
-  const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n))
+  const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n) && !(rq && rq.reel === n))
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
   // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): today's repost (design/trial-plan.json reposts) is watched the same way, on its own row (<day>-r)
-  const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);
   for (const [t, tday, clock, nm] of [[tq, day, TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
     let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(tday).first(); } catch { /* counts as not posted */ }
     // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
@@ -2285,7 +2292,7 @@ async function postApi(request, env, p) {
 
 // a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is that day's main post too: when the trial is marked posted, so is the reel
 async function trialExpPosted(db, day, at) {
-  const q = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((x) => x && x.day === day && x.kind === 'experiment' && x.reel);
+  const r = /-r$/.test(day), q = ((TRIAL_PLAN && (r ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue)) || []).find((x) => x && x.day === String(day).slice(0, 10) && x.kind === 'experiment' && x.reel);
   if (!q) return;
   try { await db.prepare('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)').run(); await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(q.reel, at).run(); } catch { /* the trial row is what counts */ }
 }
