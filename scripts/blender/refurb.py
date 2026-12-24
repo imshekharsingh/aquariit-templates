@@ -64,8 +64,8 @@ def closed(pic='home',em=.45): R=shell(); G=front(pic,em); G.parent=R; G.locatio
 def s_hook():
     scene(); light(k=1.15); A,B=closed(),closed();
     def f(t):
-        sl=T['swaps']; n=sum(t>=a for a in sl); u=e(t,sl[n-1],sl[n-1]+T['len']) if n else 0.; m=max(0,n-1); flip=-1 if m%2 else 1; x=3.85*math.cos(math.pi*u); hi=math.sin(math.pi*u); g=1-min(1,max(0,t+.04)/.34); g=g*g
-        for O,sg in((A,1),(B,-1)): up=sg*flip>0; O.location=(sg*flip*x+sg*20*g,(1.6 if up else -1.6)*hi,(2.4 if up else 0)*hi); O.rotation_euler=(0,(-.14 if up else 0)*hi*flip*sg,(-.16 if up else .16)*hi+.5*sg*g)
+        sl=T['swaps']; n=sum(t>=a for a in sl); u=e(t,sl[n-1],sl[n-1]+T['len']) if n else 0.; m=max(0,n-1); flip=-1 if m%2 else 1; x=3.85*math.cos(math.pi*u); hi=math.sin(math.pi*u); g=1-min(1,max(0,t+.17)/.47); g=g*g
+        for O,sg in((A,1),(B,-1)): up=sg*flip>0; O.location=(sg*flip*x+sg*20*g,(1.6 if up else -1.6)*hi,(3.8 if up else 0)*hi); O.rotation_euler=(0,(-.14 if up else 0)*hi*flip*sg,(-.16 if up else .16)*hi+.5*sg*g)
         shoot((-3.0+1.8*e(t,*SH['hook']),-42.5,38.5),(.45,.4,.4),66,(0,-1,1),.5,-4); return [cam_(),A,B],[]
     return f
 def cam_(): return pb.cam

@@ -1,4 +1,5 @@
 name: R2
+run-name: "R2 ${{ inputs.action }} ${{ inputs.key }}"   # the public key names the run, so its asker finds it
 
 # The private reel store (owner, 3 Nov 2026: reel media moves from the public GitHub releases to a private Cloudflare R2 bucket that only
 # the signed-in app serves). scripts/r2.sh does the work. Run by hand: Actions -> R2 -> action.
@@ -11,7 +12,7 @@ name: R2
 #   cover: a designed cover for a reel (dst = the reel's name; recipe = its "cover" in captions.json, or the cover input as JSON;
 #          scripts/cover.mjs, scripts/r2.sh cover): the automatic cover is kept once as c/study/<name>-cover-auto.jpg
 #   grade: post the studio grade of a draft to the app (src = draft n, dst = reel name, cover = the draft-grade.mjs arguments after the n, e.g. --score 36/50 --gut 7/10 --verdict "..." --weak "a|b"); sessions cannot reach the app (13 Dec 2026)
-#   frames: a small contact sheet (one frame a second) of an MP4 already in R2, printed in the log as base64 (SHEET line), to compare a stored
+#   frames: a small contact sheet (one frame a second) of an MP4 already in R2, printed in the log LOCKED (ask with node scripts/private-view.mjs frames "<files>"), to compare a stored
 #          render with a local file: sessions cannot download run artifacts (23 Dec 2026). Read only; src = the R2 key
 #   faststart: reels in the app whose full MP4 has its moov atom after mdat get it moved first (-c copy, no re-encode)
 on:
@@ -35,6 +36,10 @@ on:
         default: ''
       cover:
         description: 'cover only, optional recipe as JSON, e.g. {"t":6.5,"lines":["Line one","Line two"],"accent":1}. Empty = the reel''s "cover" in captions.json'
+        type: string
+        default: ''
+      key:
+        description: "frames only: the one-time public key that locks the pictures (scripts/private-view.mjs makes it; the log is public)"
         type: string
         default: ''
 
@@ -117,12 +122,14 @@ jobs:
         timeout-minutes: 20
         env:
           F_KEY: ${{ inputs.src }}
+          VIEW_KEY: ${{ inputs.key }}
         run: |
+          set -o pipefail; node scripts/private-view.mjs need   # this log is public: no key, no pictures (24 Dec 2026)
           # src = one or more R2 keys, comma separated: c/<name>-cover.jpg = the exact stored cover; <key>.mp4 = one frame a second, small;
           # <key>.mp4@1.5 = the full-size frame at 1.5 s; <key>.mp4@video = every frame, small (VID lines), to find a fault that lasts a few frames; <key>.mp4@audio = its sound, small (AAC), to compare two renders. Each prints FILE and SHEET <key> <base64>.
           need() { command -v ffmpeg >/dev/null && return; for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }; }
           IFS=, read -ra KEYS <<< "$F_KEY"
-          for K in "${KEYS[@]}"; do
+          { for K in "${KEYS[@]}"; do
             if [[ "$K" =~ ^c/showreel-[a-z0-9-]+-cover\.jpg$ ]]; then bash scripts/r2.sh get "$K" sheet.jpg || { echo "::error::$K not found"; continue; }
             elif [[ "$K" =~ ^((drafts|v)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio|video))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
               bash scripts/r2.sh get "$F" in.mp4 || { echo "::error::$F not found"; continue; }
@@ -134,7 +141,7 @@ jobs:
               else ffmpeg -y -v error -i in.mp4 -vf "fps=1:start_time=0:round=down,scale=180:320,tile=8x8" -frames:v 1 -q:v 5 sheet.jpg; fi
             else echo "::error::bad key $K"; exit 1; fi
             echo "FILE: $K picture $(stat -c %s sheet.jpg) bytes"; echo "SHEET $K $(base64 -w0 sheet.jpg)"
-          done
+          done; } | node scripts/private-view.mjs lock
       - name: Grade
         # the studio grade of a draft, shown under its video in the app and kept after posting (client 13 Dec 2026: "add the grade in the app so we know we are making progress")
         if: inputs.action == 'grade'
