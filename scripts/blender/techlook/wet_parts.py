@@ -40,10 +40,10 @@ def edgecut():
     for i in range(8): o=lib.rbox('ecp',.20,.34,.24,.03,(TINM,BRASS)[i%2],.015); o.location=(1.0+.52*i,-2.35,-1.68)
     L=lathe('eled',[(0,.16),(.10,.14),(.14,.05),(.14,0),(0,0)],seg=40,m=emis('eledm',(1.,.42,.10),9.)); L.location=(.37,-2.30,-1.68); L.scale=(1.35,)*3; O['led']=principled(bpy.data.materials['eledm'])
     # the seal: a fat orange bead with two ribs, whole and worn
-    whole=lambda p: _s(rbox((-.95,0,.76),(.36,D-.02,.25),.13)(p),np.minimum(np.hypot(p[:,0]+1.12,p[:,2]-.99),np.hypot(p[:,0]+.78,p[:,2]-.99))-.075,.06)
+    whole=lambda p: _s(rbox((-.95,0,.76),(.36,D-.02,.25),.13)(p),-_s(-(np.minimum(np.hypot(p[:,0]+1.12,p[:,2]-.99),np.hypot(p[:,0]+.78,p[:,2]-.99))-.075),D-.05-np.abs(p[:,1]),.05),.06)     # the ribs end with the seal, closed
     def worn(p):
         n=.05*np.sin(7*p[:,1]+2)*np.sin(5*p[:,0]+1)+.03*np.sin(17*p[:,1]+p[:,0]*9); d=rbox((-.95,0,.66),(.33,D-.02,.19),.09)(p)+n*.7; c=np.minimum(np.abs(p[:,1]+2.42+.05*np.sin(9*p[:,0]))-.17,np.abs(p[:,1]-.3+.15*np.sin(7*p[:,0]))-.05); return np.maximum(d,-np.maximum(c,.64-p[:,2]))
-    O['seal']=sculpt('seal',whole,(-1.5,-D-.1,.4),(-.4,D+.1,1.15),.026,RUB_); O['worn']=sculpt('worn',worn,(-1.5,-D-.1,.4),(-.4,D+.1,1.1),.026,RUB_); return O
+    O['seal']=sculpt('seal',whole,(-1.5,-D-.1,.4),(-.4,D+.1,1.15),.018,RUB_); O['worn']=sculpt('worn',worn,(-1.5,-D-.1,.4),(-.4,D+.1,1.1),.026,RUB_); return O
 def _s(a,b,k): h=np.maximum(k-np.abs(a-b),0)/k; return np.minimum(a,b)-h*h*h*k/6
 def outside_water(D=2.6):
     "water pressing against the edge, bulging into the gap as far as the seal"
