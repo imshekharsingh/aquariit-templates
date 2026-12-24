@@ -1,6 +1,6 @@
 """Is a 20,000 mAh power bank worth it?  A real power bank opens on a teal desk under a warm lamp.
 python powerbank.py still <t1,t2,..> <pct> <spp>   |   python powerbank.py anim <first> <end> <spp> [part parts]"""
-import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+import sys,os,json; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from lib import *
 UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'gear','pb')
 # ---- time line (seconds): shots, and the moments inside them
