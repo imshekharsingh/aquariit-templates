@@ -1,0 +1,12 @@
+[
+  {"from": 0, "to": 2.2, "lines": ["Why does your chat open", "on {o:last Monday?}"], "y": 1412},
+  {"from": 2.55, "to": 4.5, "lines": ["You {o:drag, and drag,}", "{o:and drag,}"], "y": 1412},
+  {"from": 4.5, "to": 5.75, "lines": ["just to reach today."], "y": 1412},
+  {"from": 6.1, "to": 8.6, "lines": ["And next time, it starts", "{o:at the top} again."], "y": 1412},
+  {"from": 9.0, "to": 9.9, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 9.92, "to": 11.1, "lines": ["{b:flip the column.}"], "y": 1412},
+  {"from": 11.42, "to": 12.78, "lines": ["Now the {b:newest}", "{b:message}"], "y": 1412},
+  {"from": 12.78, "to": 14.95, "lines": ["is always the first", "thing you see."], "y": 1412},
+  {"from": 0.0, "to": 14.95, "pill": "WEB FIX"},
+  {"from": 14.95, "to": 16.52, "pill": "{o:Follow} for a one-line fix every day"}
+]

@@ -1,0 +1,48 @@
+{
+ "name": "showreel-story-4-neighbour",
+ "seek": "design/story-samples/showreel-story-4-neighbour.html",
+ "dur": 40.3333,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 23.0,
+ "voice": null,
+ "caption": "Every night she played, he banged on the floor.\nThen one night, she stopped.\n\nSend this to someone who should hear \"don't stop\".",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "cello",
+  "neighbours",
+  "loneliness",
+  "kindness"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#cello",
+  "#wordless",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction and original melody: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 40.33,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one drawn house in cross-section: rooms, joists and roof run past the frame"
+   }
+  ]
+ }
+}

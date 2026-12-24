@@ -19,7 +19,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:74px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -58,7 +58,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
 <!-- CHANGE: the question, one span per spoken word, 3-4 lines of at most ~13 letters; the key word gets class acc -->
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>button</span> <span class="acc">jump</span></span><span class="ln"><span>as</span> <span>you</span> <span>tap?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>button</span></span><span class="ln"><span class="acc">jump</span> <span>as</span> <span>you</span> <span>tap?</span></span></div>
 <div id="scr" class="a" data-subject data-ui>
  <div id="zm" class="a">
   <!-- CHANGE: the object, as a finished-looking piece of a real page -->
@@ -139,9 +139,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
-      sp.style.opacity = (mix(.26, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 80).toFixed(1) + 'px)'; });
+      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
     var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
-    $('scr').style.transform = 'translateY(' + ((1 - rise) * 340 + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px) scale(' + mix(.62, 1, rise).toFixed(3) + ')';
+    $('scr').style.transform = 'translateY(' + ((1 - rise) * 131 + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px)';
     drawObject(faultK(t), fixed, t);
     var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05)), dH = 132 + 8 * codeK - 40 * m4, dk = $('deck');
     dk.style.top = '510px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
@@ -158,7 +158,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var last = t >= DUR - 2.4, dl = $('deckL'); dl.style.top = (510 + dH + 14) + 'px';
     dl.textContent = t < A.fix - .12 ? FAULT.label : t < A.now - .15 ? CODE_WHERE : last ? SEND : FIXED.label;
     dl.style.color = t < A.fix - .12 ? '#ff5a4a' : last ? '#f2efe8' : '#ffb547'; dl.style.opacity = dIn * rise;
-    $('hud').innerHTML = HUD[t < A.leave + .2 ? 0 : t < A.fix - .2 ? 1 : t < A.now - .2 ? 2 : 3];
+    $('hud').innerHTML = HUD[t < A.leave + .2 ? 0 : t < A.fix - .2 ? 1 : t < A.now - .2 ? 2 : 3]; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6).toFixed(2);   // the side labels wait for the title to go
     $('tag').style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2); $('tag').textContent = TAG[t < A.fix - .2 ? 0 : t < A.now - .2 ? 1 : 2];
     var ph0 = null; for (var i = 0; i < PH.length; i++) if (t >= WORDS[PH[i][0]].s - LEAD - .05) ph0 = PH[i];
     $('cap').innerHTML = ph0 && ph0[0] >= HOOK_N ? ph0.map(function(j){ var w = WORDS[j], k = out(P(t, w.s - LEAD, w.s - LEAD + .2)), n = norm(w.d);

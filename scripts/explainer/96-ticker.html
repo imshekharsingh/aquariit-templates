@@ -19,7 +19,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -62,7 +62,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">Nº 96 · LOOPS</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span></span><span class="ln"><span>your</span> <span>ticker</span></span><span class="ln"><span class="acc">jump</span> <span>on</span></span><span class="ln"><span>every</span> <span>loop?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>ticker</span></span><span class="ln"><span class="acc">jump</span> <span>on</span> <span>every</span> <span>loop?</span></span></div>
 <div id="scr" class="a" data-subject data-hero>
   <div class="hd" id="hd"><i></i>NEWS · LIVE</div>
   <div id="hl" class="a">Storm passes, the city reopens</div>
@@ -143,11 +143,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the screen: small under the title, full for the problem, smaller while the rule is typed, full again ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = m1 * (1 - m2);
     var drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 340 + drift, mix(.62, 1, rise) * mix(1, .62, shrink));
+    show($('scr'), 1, (1 - rise) * 131 + drift, mix(1, .62, shrink));
     // ---- the ticker ----
     var fx = fixed(t), c = content(t); if (c !== lastC) { $('c1').innerHTML = c; $('c2').innerHTML = c; lastC = c; W = $('c1').offsetWidth || W; }
     var x = tx(t), j2 = out(P(t, A.now - .35, A.now + .15));
@@ -199,8 +199,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
     else if (t < A.works - .1) H = 'SNAPS <b class="y">0</b>';
     else H = '<b class="y">TRANSLATE -50%</b>';
-    $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
     tg.textContent = t < A.restarts - .1 ? 'ONE COPY OF THE TEXT' : t < A.fix - .2 ? 'WATCH THE END' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'TWO COPIES' : 'TICKERS · LOGOS · MARQUEES';
     // ---- captions, then the send line ----
     var ph0 = null;

@@ -32,10 +32,12 @@ marked CHANGE:. Pick the deck the last two reels did not use.
 - Layout: everything left-aligned on one edge (x 34-36), empty dark space is allowed (the lower ~30 % stays mostly empty).
 
 ## The opening and pacing
-- 0.0 s: the card is already on screen, small (scale .62) under where the hook will be, and already doing the fault (live, ticking).
-- 0.2-2.4 s: the hook is a QUESTION in the viewer's words, "Why does your X ...?", <= 8 words, typed in word by word with the voice
-  (each word rises 40 px in .26 s), big, top-left, one key word in the accent. COVER = the moment the hook is complete.
-- ~2.6 s: the hook leaves (up 80 px, fades .35 s) and the card rises and grows to full width at the top (y ~206). Then: cause (deck tiles,
+**Changed 24 Dec, 15:45 IST (client: the title takes too much space and pushes the subject down).** The question stays, the layout is new:
+- 0.0 s: the card is on screen at FULL width, its centre at the middle of the frame (y 480), already doing the fault (live, ticking).
+- 0.2-2.4 s: the hook is a QUESTION in the viewer's words, "Why does your X ...?", <= 8 words, on TWO lines at most, 48 px (a long one
+  40-43 px), top-left right under the series badge (top 146). The whole question stands from frame 0 at 62 %, each word lights as it is said, one key word in the accent.
+  The side labels (#lbl, #hud, #tag) wait until the question has gone. COVER = the moment the hook is complete.
+- ~2.6 s: the hook leaves (up 24 px, fades .35 s) and the card rises to the top (y ~206; ~240 when there is no tag line above it). Then: cause (deck tiles,
   red), "The fix:" (card shrinks to .62 while the code types into the deck), fixed (card full again, counter goes accent), where it applies.
 - Voice af_heart, speed .86-.95, 45-50 words in 20-21 s (~2.3 w/s), the same script shape: question, cause in 2-3 short lines, "The fix:"
   + the property said aloud, "Now ...", "Works on A, B and C." Caption words appear with the voice, .15 s ahead, accent on the key words.

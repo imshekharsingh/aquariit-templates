@@ -21,7 +21,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">ANIMATION</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>loading</span></span><span class="ln"><span>spinner</span></span><span class="ln"><span class="acc">wobble?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>loading</span></span><span class="ln"><span>spinner</span> <span class="acc">wobble?</span></span></div>
 <div id="scr" class="a" data-subject data-ui>
  <div id="zm" class="a">
   <div class="hd"><i></i>CHECKOUT · STEP 3 OF 3</div>
@@ -142,18 +142,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full for the problem, smaller while the rule types, full again ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = 0, codeK = m1 * (1 - m2);
     var drift = Math.sin(t * .9) * 3 * (1 - rise);
     // a small knock on each swing while it is loose (the card feels the wheel), none once fixed
     var loose = 1 - P(t, A.fill - .1, A.fill + .3), knock = (t > A.swings && t < A.fix - .3) ? Math.sin(t * W * Math.PI / 180) * 1.6 * loose : 0;
-    show($('scr'), 1, (1 - rise) * 340 + drift + knock, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 131 + drift + knock, 1);
     var done = P(t, A.works - .2, A.works + .2);
     document.querySelector('#scr .hd i').style.background = t < A.fixed ? 'var(--red)' : 'var(--acc)';
-    // lean-ins on the spinner (the card stays put, its inside moves): the swing, the two middles, the box landing on the arc, the clean spin
+    // lean-ins on the spinner (the opening is one big spinner; the card stays put, its inside moves): the swing, the two middles, the box landing on the arc, the clean spin
     var zk = 0, zs = 1;
-    [[A.swings - .25, A.browser - .35, 1.42], [A.middle - .2, A.fix - .45, 1.6], [A.fill - .2, A.now - .2, 1.5], [A.clean - .1, A.works - 1.1, 1.3]].forEach(function(z){
+    [[-1, A.leave + .25, 1.55], [A.swings - .25, A.browser - .35, 1.42], [A.middle - .2, A.fix - .45, 1.6], [A.fill - .2, A.now - .2, 1.5], [A.clean - .1, A.works - 1.1, 1.3]].forEach(function(z){
       var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; } });
     var zsc = mix(1, zs, zk), ks = 1 + .1 * io(P(t, A.fan + .4, DUR));   // keep frame: a slow push on the placed order, about the card's middle
     [$('t1'), $('t2'), $('bar'), $('ico'), document.querySelector('#scr .hd')].forEach(function(e){ e.style.opacity = ((1 - zk) * (e.id === 't1' || e.id === 't2' ? Math.min(1, Math.abs(done - .5) * 2.2) : 1)).toFixed(2); e.style.visibility = zk > .12 ? 'hidden' : 'visible'; });   // the words step out while the camera leans in
@@ -161,7 +161,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       : 'translate(' + (114 * zk).toFixed(1) + 'px,' + (-19 * zk).toFixed(1) + 'px) scale(' + zsc.toFixed(3) + ')';
     // the pivot and the arc
     var fk = io(P(t, A.fill - .05, A.fixed)), px = mix(C[0], AC[0], fk), py = mix(C[1], AC[1], fk);
-    var th = t * W, rad = th * Math.PI / 180, dx = AC[0] - px, dy = AC[1] - py;
+    var th = (t + .35) * W, rad = th * Math.PI / 180, dx = AC[0] - px, dy = AC[1] - py;
     var cx = px + dx * Math.cos(rad) - dy * Math.sin(rad), cy = py + dx * Math.sin(rad) + dy * Math.cos(rad);   // where the arc's middle is now
     // "Order placed": the arc closes into the full ring, then a tick draws inside it (the loading is over)
     var closeK = io(P(t, A.works - .15, A.works + .35)), tickK = out(P(t, A.works + .3, A.works + .7));
@@ -225,8 +225,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
     else if (t < A.works - .1) H = 'OFF CENTRE <b class="y">0 PX</b>';
     else H = '<b class="y">FILL-BOX</b>';
-    $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
     tg.textContent = t < A.swings - .1 ? 'SHOULD SPIN IN PLACE' : t < A.fix - .2 ? 'WATCH THE ARC' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SPINS IN PLACE' : 'SPINNERS · GEARS · FANS';
     // ---- captions (from line 2), then the send line ----
     var ph0 = null;
