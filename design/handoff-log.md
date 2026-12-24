@@ -5238,3 +5238,6 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: stop sign off, uploads 12 to 2 PM
 - Client 09:26 IST: doubts the stop sign after approving it, and wants every channel to upload between 12 and 2 PM. Stop sign is hidden with no date; its last caption line was changed on purpose, so the old approval can't release it.
 - Today: icon words 14:00, One Last Thing 17:00, Pay button 17:30, Tech 17:45, Turns Out = escalator (14:00 if approved in time, else 17:00). Fri to Tue dates in captions.json; the rule from Mon 28 Dec is in posting-plan 2.
+
+## 24 Dec 2026, Studio app: one reel a day on every channel
+- Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
