@@ -262,5 +262,6 @@ for (let i = 0; i < 6 && !live; i++) {
 }
 if (!live) await refuse(`Instagram said it published (id ${mediaId}) but the post does not show on ${ACCOUNT} after a minute. Look at the account; the studio will not post it again.`);
 pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
+if (pl.ok && pl.json.permalink) await once('posted', { id: mine.id, media_id: String(mediaId), permalink: pl.json.permalink });   // the row keeps the link too
 console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
 await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });
