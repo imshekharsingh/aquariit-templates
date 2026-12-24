@@ -21,7 +21,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -67,7 +67,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">ANIMATION</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>list</span> <span class="acc">teleport</span></span><span class="ln"><span>when</span> <span>you</span></span><span class="ln"><span>sort?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>list</span></span><span class="ln"><span class="acc">teleport</span> <span>when</span> <span>you</span> <span>sort?</span></span></div>
 <div id="scr" class="a" data-subject data-ui>
  <div id="zm" class="a">
   <div id="hd" class="a"><i></i>OUTDOOR SHOP</div>
@@ -156,13 +156,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var st = evAt(t), e = st.e, fixedNow = e && e.smooth;
     // a small knock on each jump while it is broken (the card feels it), none once fixed
     var knock = e && !e.smooth && t > A.leave + .6 ? -3 * (1 - P(t, e.t, e.t + .16)) : 0;
-    show($('scr'), 1, (1 - rise) * 340 + drift + knock, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 131 + drift + knock, 1);
     $('hd').firstElementChild.style.background = t < A.now - .1 ? 'var(--red)' : 'var(--acc)';
     // lean-ins on the rows (the card stays put; the rows narrow as the layer grows, so nothing is sliced at the card's edge)
     var zk = 0, zs = 1;
@@ -255,8 +255,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t < A.now - .2) H = 'CSS + JS <b>2 LINES</b>';
     else if (t < A.works - .1) H = 'ROWS SLIDING <b class="y">5</b>';
     else H = '<b class="y">VIEW TRANSITION</b>';
-    $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
     tg.textContent = t < A.eye - .1 ? 'EVERY ROW JUMPS' : t < A.fix - .2 ? 'WATCH TRAIL SHOES' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'EVERY ROW SLIDES' : 'TABLES · BOARDS · LISTS';
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;

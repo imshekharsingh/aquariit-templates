@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-oy02ej · New opening on every web reel that has not posted
+- Client 15:45 IST: the title takes too much space and pushes the subject down. Now: the question on two small lines under the badge, the card at full width in the middle of the frame from 0 s, side labels only after the question. In design/nov-look.md and the --nov starter.
+- Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
+- 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
+- The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
 ## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
 - scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
 - swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.

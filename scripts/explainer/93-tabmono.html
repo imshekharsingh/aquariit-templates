@@ -20,7 +20,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:60px;top:134px;font:700 19px/1 var(--m);letter-spacing:.04em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:40px;top:174px;font:700 18px/1 var(--m);letter-spacing:.1em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:226px;font-weight:800;font-size:60px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 88,'opsz' 96;color:var(--paper);z-index:20}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 88,'opsz' 96;color:var(--paper);z-index:20}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -72,7 +72,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="hero" class="a"></div>
   <div id="hud" class="a"></div>
   <div id="tag" class="a"></div>
-  <div id="hook" class="a" data-hook><span class="ln"><span>Monospace</span> <span>stops</span></span><span class="ln"><span>the</span> <span class="acc">wiggle.</span></span><span class="ln"><span>So</span> <span>why</span> <span>not</span> <span>just</span></span><span class="ln"><span>use</span> <span>it,</span> <span>then?</span></span></div>
+  <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>timer</span></span><span class="ln"><span class="acc">wiggle?</span></span></div>
   <div id="deck" class="a" data-pu="off" data-form="off">
     <div id="fw" class="lay">
       <div class="ft" id="fA" style="left:24px"><div class="g">Ag 10</div><div class="w2">YOUR FONT</div></div>
@@ -3542,13 +3542,13 @@ if (typeof PL !== 'undefined') PL.install();
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = function(a, b, k){ return a + (b - a) * k; }, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
   var io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, out = function(k){ return 1 - Math.pow(1 - k, 3); };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Monospace stops the wiggle. So why not just use it, then? It swaps every letter, not just the digits. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
+  var TEXT = "Why does your timer wiggle? Monospace stops it. But it swaps every letter. Your timer turns into code. Here's the fix: font variant numeric, tabular nums. Your font stays, only the digits share one width. Now it holds still, and still looks like yours. Send this to whoever says, just use monospace.";
   var LOOK = { id: 'web-nov-classic', from: 'Nov winners Nº 04 / 08 / 09 (client 23 Dec 09:00 IST)', hue: 152, ground: ['#111214', '#111214', '#111214'], lift: '#111214',
     hero: ['#1b1c21', '#1b1c21'], rim: '#33343c', spec: '#f2efe8', ink: '#111214', paper: '#f2efe8', surface: ['#1b1c21', '#1b1c21'], accent: '#7cf0b6',
     text: '#f2efe8', soft: '#8a8780', shadow: '#000000' };
   var ACC = '#7cf0b6', ACCR = '124,240,182', RED = '#ff5a4a', REDR = '255,90,74', PAPER = '#f2efe8', DIM = '#8a8780';
   var FONT_F = "'Inter'", FONT_M = "'JetBrains Mono'";
-  var V, A = {}, DUR = 24, PH = [], CW = [], HOOK_N = 11, CF = [];
+  var V, A = {}, DUR = 24, PH = [], CW = [], HOOK_N = 5, CF = [];
   window._A = A;
   var CODE = [['.timer {', 'dim'], ['  font-variant-numeric:', 'b'], ['    tabular-nums;', 'b'], ['}', 'dim']];
   // ---- the timer: ten ticks a second, digits picked so narrow 1s come and go (as Nº 09) ----
@@ -3566,17 +3566,17 @@ if (typeof PL !== 'undefined') PL.install();
     KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(LOOK, { polish: false, pool: false, spec: 0 });
     // ---- beats, each on a voice word ----
     A.lap1 = 1.3;                                                              // a lap ends while the hook types: the pill ticks on, the lap row slides in
-    A.hookIn = Math.max(1.8, at('it', 1, 2.4) + .3);
-    A.swaps = at('swaps', 1, 3.3);
-    A.leave = Math.max(A.hookIn + .2, A.swaps - .75);                           // the question leaves, the card rises
+    A.hookIn = Math.max(1.4, at('wiggle', 1, 1.6) + .5);
+    A.stops = at('stops', 1, 3.2);
+    A.leave = Math.max(A.hookIn + .2, A.stops - .85);                           // the question leaves, the card rises
     A.deck = A.leave + .7;
-    A.swap = A.swaps - .05;                                                       // "SWAPS": the card's font turns monospace, the wiggle stops
+    A.swap = Math.max(A.leave + .6, A.stops - .05);                               // "STOPS it": the card's font turns monospace, the wiggle stops
     A.every = Math.max(A.swap + .5, at('every', 1, 4.0) - .05);                   // "EVERY letter": each word on the card is marked
     A.code = Math.max(A.every + 1.0, at('code', 1, 6.6) - .1);                    // "turns into CODE": push in on the timer
     A.fix = Math.max(A.code + .8, at('fix', 1, 7.8) - .1);                        // "The FIX": your font is back (wiggles again), the rule types in
     A.tab = Math.max(A.fix + 1.2, at('nums', 1, 10.0) - .05);                     // "tabular NUMS": the token flies into the timer, the wiggle stops
     A.stays = Math.max(A.tab + .6, at('stays', 1, 11.3) - .1);                    // "your font STAYS"
-    A.digits = Math.max(A.stays + .5, at('digits', 2, 12.0) - .1);              // "only the DIGITS": the number steps forward, the rest of the card steps back
+    A.digits = Math.max(A.stays + .5, at('digits', 1, 12.0) - .1);              // "only the DIGITS": the number steps forward, the rest of the card steps back
     A.width = Math.max(A.digits + .5, at('width', 1, 12.8) - .15);                 // "one WIDTH": a box per digit, all the same
     A.now = Math.max(A.width + .7, at('now', 1, 14.2) - .1);
     A.holds = Math.max(A.now + .4, at('holds', 1, 15.6) - .1);                 // "HOLDS still": a new lap, the timer runs from zero, the edge never moves
@@ -3589,7 +3589,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.k = [A.end + .45, A.end + 1.25, A.end + 2.05, A.end + 2.85].filter(function(k){ return k < DUR - .5; });
     window.COVER = +(A.hookIn + .1).toFixed(2);
     PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: 0, score: [[0, 'tense'], [A.fix, 'lift'], [A.tab, 'resolve']] });
-    // ---- captions (Nov style): phrases from "It swaps"; the question itself is the title ----
+    // ---- captions (Nov style): phrases from "Monospace stops it"; the question itself is the title ----
     CW = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead }; });
     PH = []; var cur = [];
     CW.forEach(function(w, i){ if (i < HOOK_N) return; cur.push(i); if (/[.?!]$/.test(w.w) || i === CW.length - 1) {
@@ -3619,7 +3619,7 @@ if (typeof PL !== 'undefined') PL.install();
     C(A.end + .1, 'resolve', .07, 3);
     ['scr', 'row', 'num', 'ttl', 'lapP', 'dot', 'trail', 'cells', 'm1', 'm2', 'hl', 'deck', 'hook', 'cap', 'hud', 'tag', 'deckL', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move is in the one run-timer card and its deck: the font, the digits and the code act on it'); });
     CF = [$('ttl'), $('lapP'), $('num'), $('m1'), $('m2')];
-    PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'monospace' }], { dur: DUR, endCard: 1.4, draw: false });
+    PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'timer' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.fix, 'the timer wiggles; monospace stops it but swaps every letter'], [A.fix, A.tab, 'the rule types in'], [A.tab, DUR, 'tabular-nums: the digits hold still in your own font']],
       steps: [[0, A.fix], [A.fix, A.tab], [A.tab, DUR, 'loop']],
@@ -3638,8 +3638,8 @@ if (typeof PL !== 'undefined') PL.install();
     // ---- the question: word by word with the voice, holds until complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = CW[i] ? CW[i].s : 0, k = out(P(t, s - .05, s + .22)), vis = i === 0 || s < .55 ? 1 : k;
-      sp.style.opacity = (vis * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((i === 0 || s < .55 ? 0 : (1 - k) * 30) - gone * 80).toFixed(1) + 'px)'; });
+      var s = CW[i] ? CW[i].s : 0, k = out(P(t, s - .05, s + .22)), vis = i === 0 || s < .55 ? 1 : mix(.62, 1, k);   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (vis * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + (-(i === 0 || s < .55 ? 0 : k * (1 - k) * 24) - gone * 24).toFixed(1) + 'px)'; });
     // ---- the font on the card: yours -> monospace on "swaps" -> yours again on "fix"; each word flips over as it changes ----
     var mono = t >= A.swap + .15 && t < A.fix + .15, tab = t >= A.tab, mode = mono ? 'm' : tab ? 't' : 'p';
     $('scr').style.setProperty('--cf', mono ? 'var(--m)' : 'var(--u)'); if (mono) $('scr').setAttribute('data-code', 'demo'); else $('scr').removeAttribute('data-code');
@@ -3648,7 +3648,7 @@ if (typeof PL !== 'undefined') PL.install();
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.still2, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
-    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 296 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
+    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 100 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
     var v = lap(t), num = $('num'), x0 = 26;
     num.style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal'; if (num.textContent !== v) num.textContent = v;
@@ -3725,8 +3725,8 @@ if (typeof PL !== 'undefined') PL.install();
     else if (t < A.tab) H = 'EDGE MOVES · <b class="r">' + edge + ' PX</b>';
     else if (t < A.now) H = 'FONT · <b class="y">KEPT</b>';
     else H = 'EDGE MOVES · <b class="y">0 PX</b>';
-    $('hud').innerHTML = H;
-    var tgE = $('tag'); tgE.style.opacity = (t >= A.leave + .2 ? 1 : 0).toFixed(3);
+    $('hud').innerHTML = H; $('hud').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side label waits for the title to go
+    var tgE = $('tag'); tgE.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(3);
     tgE.textContent = t < A.swap + .15 ? 'PROPORTIONAL DIGITS' : t < A.fix + .15 ? 'MONOSPACE' : t < A.tab ? 'THE FIX' : 'TABULAR DIGITS';
     // ---- captions, 0.15 s ahead of the voice ----
     var ph0 = null;
