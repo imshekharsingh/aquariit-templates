@@ -9,6 +9,7 @@ import { join } from 'node:path';
 let DatabaseSync;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('TRIAL TEST: skipped (this Node has no node:sqlite)'); process.exit(0); }
 const { default: worker } = await import('../../src/worker.js');
+const PLAN = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', import.meta.url), 'utf8'));
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
 // ---------- part 1: the Worker ----------
@@ -24,7 +25,7 @@ const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
 const call = async (path, { method = 'GET', body, hdr = {} } = {}) => { const r = await worker.fetch(new Request('https://t' + path, { method, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...hdr }, body: body ? JSON.stringify(body) : undefined }), env, { waitUntil() {} });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch { /* not json */ } return { s: r.status, j }; };
 const D = '2026-12-19', D2 = '2030-01-01';
-let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === '20:00' && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
+let r = await call('/api/trial'); ok('GET /api/trial: plan clock, history and rows', r.s === 200 && r.j.clock === PLAN.clock && Array.isArray(r.j.history) && Array.isArray(r.j.rows));
 r = await worker.fetch(new Request('https://t/api/trial'), env, { waitUntil() {} }); ok('signed out is refused', r.status === 401);
 r = await call('/api/trial/status', { method: 'POST', body: { day: D, state: 'queued', reel: 'showreel-19-numbers' }, hdr: { 'X-Requested-With': '' } }); ok('a cross-site style call is refused', r.s === 403);
 r = await call('/api/trial/sign', { method: 'POST', body: { day: D } }); ok('no links before the day is claimed', r.s === 409);
@@ -46,6 +47,12 @@ r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-21',
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21-r', reel: 'showreel-35-list', first_line: 'Repost words', kind: 'winner' } }); ok('a repost posted by hand gets its own row (<day>-r)', r.s === 200 && r.j.row.day === '2026-12-21-r' && r.j.row.reel === 'showreel-35-list');
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21x', reel: 'showreel-35-list' } }); ok('any other day key is refused', r.s === 400);
 r = await call('/api/trial'); ok('GET /api/trial: both rows of that day, and the plan\'s reposts list', r.s === 200 && ['2026-12-21', '2026-12-21-r'].every((d) => r.j.rows.some((x) => x.day === d)) && Array.isArray(r.j.reposts));
+
+// 24 Dec 2026 (client: one previous-style and one new-look trial a day): each slot holds one trial a day, and a NEW reel in either slot counts as posted once its trial is
+for (const k of ['queue', 'reposts']) { const days = (PLAN[k] || []).map((x) => x.day); ok(`plan ${k}: one trial a day`, new Set(days).size === days.length); }
+const second = (PLAN.reposts || []).find((x) => x.kind === 'experiment');
+if (second) { r = await call('/api/trial/hand', { method: 'POST', body: { day: second.day + '-r', reel: second.reel, first_line: second.first_line, kind: second.kind } });
+  ok('a new reel in the second slot is marked posted with its trial', r.s === 200 && !!sql.prepare('SELECT 1 AS x FROM reel_uploaded WHERE id = ?').get(second.reel)); }
 
 // ---------- part 2: the picker and the publisher against a mock site + mock Instagram ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });

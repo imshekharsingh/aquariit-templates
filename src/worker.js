@@ -1368,7 +1368,7 @@ async function postWatch(env, now = Date.now()) {
   const items = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !(tq && tq.reel === n) && !(rq && rq.reel === n))
     .map(([n, m]) => ({ name: n, ch: chOfReel(n, m), key: capKey(m.caption), due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n) }));
   // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): today's repost (design/trial-plan.json reposts) is watched the same way, on its own row (<day>-r)
-  for (const [t, tday, clock, nm] of [[tq, day, TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
+  for (const [t, tday, clock, nm] of [[tq, day, (tq && tq.at) || TRIAL_PLAN.clock || '19:00', 'trial:'], [rq, day + '-r', (rq && rq.at) || '14:00', 'repost:']]) { if (!t) continue;
     let tr = null; try { await trialDb(env); tr = await db.prepare('SELECT state, media_id FROM ig_trial WHERE day = ?1').bind(tday).first(); } catch { /* counts as not posted */ }
     // 22 Dec 2026 (client posted the trial at 07:12, deleted it, posted it again at ~14:00): a posted trial with a media id is checked again ("verify")
     // so a deleted post is noticed and a new post of it takes its place
