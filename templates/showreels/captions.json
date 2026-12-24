@@ -7642,9 +7642,10 @@
   "looked": {
    "ok": true,
    "line": "The page is big and in the middle from the first moment, and the question reads in one glance.",
-   "by": "coordinator 24 Dec 17:52 IST (frames)"
+   "by": "coordinator 24 Dec 17:52 IST (frames)",
+   "at": "2026-12-24T12:22:00Z"
   },
-  "askNote": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -8413,9 +8414,10 @@
   "looked": {
    "ok": true,
    "line": "The question takes two lines, the card is clear, and the jump shows from the first second.",
-   "by": "coordinator 24 Dec 17:57 IST (frames)"
+   "by": "coordinator 24 Dec 17:57 IST (frames)",
+   "at": "2026-12-24T12:27:00Z"
   },
-  "askNote": "Same reel, smaller title and bigger screen, as you asked."
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-toggle": {
   "channel": "web",
