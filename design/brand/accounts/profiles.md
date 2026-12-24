@@ -1,5 +1,8 @@
 # Channel profiles: the one record (Instagram + YouTube)
 
+**The one record is now templates/studio/profiles.json, shown in the app under Growth > Channel details (client, 24 Dec 2026). Change texts, links and states
+there, not here. This page keeps only the reasons and limits behind them.**
+
 The client changes the live profiles himself; nothing here is applied by a script. When a name, handle, bio, link or logo changes, change this
 file in the same step. "Live" below was read from the public pages on **24 Dec 2026, ~01:35 IST**. Logos: the files beside this one.
 
