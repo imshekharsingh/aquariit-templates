@@ -51,6 +51,21 @@ ok('a normal post of the trial\'s reel is running: the trial is refused', !(awai
 { const rs = await Promise.all(Array.from({ length: 20 }, (_, i) => onceClaim(DB, x({ run: 'p' + i })))); ok('20 jobs in the same instant: exactly one gets the row', rs.filter((r) => r.ok).length === 1); }
 ok('a database fault throws (the job then posts nothing)', await onceClaim({ prepare() { throw new Error('D1'); } }, x()).then(() => false, () => true));
 
+// he deleted a repost and asked for it again: only that entry, only once, and only while the row still holds the deleted post's link
+({ sql, DB } = mkDb());
+{ const again = [{ key: 'trial:2027-01-05-r', reel: 'showreel-old', gone: 'p1' }], id = 'web|showreel-old|repost|2027-01-05';
+  await onceClaim(DB, O()); await onceMark(DB, { id, run: 'r1', act: 'posted', media_id: 'M1', permalink: 'p1', now: NOW });
+  ok('again: without the exception it stays refused', (await onceClaim(DB, O({ run: 'r2' }))).code === 'already');
+  c = await onceClaim(DB, O({ run: 'r2', again, dry: true })); ok('again: the dry look names the deleted post to ask Instagram about', c.ok && c.deleted === 'M1');
+  const rs = await Promise.all(['a', 'b', 'c'].map((run) => onceClaim(DB, O({ run, again })))); ok('again: three jobs at once, one gets it', rs.filter((r) => r.ok).length === 1);
+  await onceMark(DB, { id, run: ['a', 'b', 'c'][rs.findIndex((r) => r.ok)], act: 'posted', media_id: 'M2', permalink: 'p2', now: NOW + H });
+  ok('again: never a third time', (await onceClaim(DB, O({ run: 'z', again, now: NOW + 2 * H }))).code === 'already');
+  await onceClaim(DB, x({ run: 'm' })); await onceMark(DB, { id: 'web|showreel-main', run: 'm', act: 'posted', media_id: 'M3', permalink: 'p1', now: NOW });
+  ok('again: no other reel gets through', (await onceClaim(DB, x({ run: 'n', again }))).code === 'already');
+  const cfg = { trials: true, late_hours: 24, max_attempts: 2, channels: { web: { on: true } }, again }, caps = { 'showreel-old': { channel: 'web', caption: 'x' } };
+  const go = (permalink, o = {}) => autoPostPlan(NOW + H, cfg, caps, { approvals: [{ key: 'trial:2027-01-05-r', reel: 'showreel-old', state: 'approved', valid: true, day: '2027-01-05', time: '14:00', at: iso(NOW - H) }], plan, uploaded: new Set(['showreel-old']), holds: new Set(), off: new Set(), rows: {}, tries: { 'trial:2027-01-05-r': 1 }, trials: { '2027-01-05-r': { reel: 'showreel-old', state: 'posted', permalink, at: iso(NOW) } }, video: { 'showreel-old': true }, ...o })[0].act;
+  ok('again: the Worker starts it once, and not after the new post', go('p1') === 'post' && go('p2') === 'skip'); }
+
 // ---------- part 2: the Worker's plan ----------
 { const cfg = { trials: true, late_hours: 24, max_attempts: 2, channels: { web: { on: true } } }, cap = { channel: 'web', caption: 'x' }, caps = { 'showreel-new': cap, 'showreel-old': cap, 'showreel-main': cap };
   const ap = (key, reel) => ({ key, reel, state: 'approved', valid: true, day: '2027-01-05', time: '14:00', at: iso(NOW - 5 * H) });

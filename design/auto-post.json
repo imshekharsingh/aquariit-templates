@@ -60,5 +60,13 @@
       }
     },
     "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
-  }
+  },
+  "again": [
+    {
+      "key": "trial:2026-12-24-r",
+      "reel": "showreel-35-list",
+      "gone": "https://www.instagram.com/reel/DhUrBQMvAlO/",
+      "why": "Client 24 Dec 13:47 IST: shared to everyone by accident and deleted it; put it up again as a trial, one off. Works once, only for this entry."
+    }
+  ]
 }
