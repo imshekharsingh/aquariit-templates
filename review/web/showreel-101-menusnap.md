@@ -1,7 +1,7 @@
 # Review: showreel-101-menusnap (web new-look trial, postOn 2026-12-26 postAt 17:30 IST)
 
 IDEA: A dropdown claps open in one frame and kicks the button away. Fix: open a grid row from 0fr to 1fr.
-STEP: Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render run to come (461 frames, 24 fps, 19.2 s), then Blender finish (scoop.captions.json, snd_scoop.py, voice_run 51504324338).
+STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (461 frames, 24 fps, 19.2 s), then Blender finish (scoop.captions.json, snd_scoop.py, voice_run 51504324338).
 NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_scoop.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/scoop.py, paper.py, ui-scoop.html, snd_scoop.py, snd_paper.py, scoop.captions.json, scoop.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
