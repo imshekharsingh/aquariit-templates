@@ -12,7 +12,7 @@ def start(w=1080,h=1920,spp=32):
 
 def colours():
     return dict(white=mat('white',(.86,.88,.90),.5),verm=mat('verm',(1.,.075,.02),.4,coat=.3),vdeep=mat('vdeep',(.75,.04,.012),.45),butter=mat('butter',(1.,.60,.14),.45,coat=.2),
-                ink=mat('ink',(.012,.028,.045),.35,coat=.4),mist=mat('mist',(.36,.53,.62),.55),table=mat('table',(.40,.55,.62),.75,sheen=.2),night=mat('night',(.0125,.0135,.030),.55,sheen=.1),slate=mat('slate',(.16,.17,.30),.4,coat=.3),wood=mat('wood',(.80,.56,.33),.55))
+                ink=mat('ink',(.012,.028,.045),.35,coat=.4),mist=mat('mist',(.36,.53,.62),.55),table=mat('table',(.40,.55,.62),.75,sheen=.2),night=mat('night',(.0125,.0135,.030),.55,sheen=.1),peach=mat('peach',(.93,.62,.42),.45,coat=.2),slate=mat('slate',(.16,.17,.30),.4,coat=.3),wood=mat('wood',(.80,.56,.33),.55))
 
 def tex(path,rough=.45,coat=.25):
     m=mat('t'+os.path.basename(path),(1,1,1),rough,0,coat=coat,coat_r=.2); k=N(m)
@@ -24,9 +24,9 @@ def light():
     area('key',(-14,14,17),(0,0,0),12,2300,(1,.96,.92)); area('kick',(16,8,5),(0,0,0),7,700,(1,.75,.6))
     b=bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.78,.88,1,1); b.inputs[1].default_value=.55
 
-def dark():
-    """the web channel's dark look (client, 24 Dec 2026): ink desk, one warm lamp from the left, a violet edge light from behind. Use it in place of light(); the desk is C['night']"""
-    area('lamp',(-11,9,13),(.5,0,0),6,3900,(1,.91,.80)); area('edge',(12,15,7),(0,1,0),7,2300,(.72,.70,1.)); area('fill',(3,-16,15),(0,-1,0),14,650,(.85,.88,1))
+def dark(side=1):
+    """side -1 puts the lamp on the right, so covers next to each other differ. the web channel's dark look (client, 24 Dec 2026): ink desk, one warm lamp from the left, a violet edge light from behind. Use it in place of light(); the desk is C['night']"""
+    area('lamp',(-11*side,9,13),(.5,0,0),6,3900,(1,.91,.80)); area('edge',(12*side,15,7),(0,1,0),7,2300,(.72,.70,1.)); area('fill',(3,-16,15),(0,-1,0),14,650,(.85,.88,1))
     b=bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.40,.42,.60,1); b.inputs[1].default_value=.12
 
 def uvs(o,w,h):
@@ -67,3 +67,18 @@ def shot(cam,f,keys,side=-1):
     x,y,d,lean,turn,roll,blur=(k[i]+(k[i+1]-k[i])*u)[1:]; a,b=math.radians(lean),math.radians(turn); c=Vector((x,y,0))
     aim(cam,c+Vector((side*math.sin(a)*math.sin(b),-math.sin(a)*math.cos(b),math.cos(a)))*d,c,side*roll); key(cam,f,'location','rotation_quaternion')
     k=cam.data.dof; k.use_dof=True; k.focus_distance=d-.2; k.aperture_fstop=cam.data.lens/1000/blur; k.keyframe_insert('focus_distance',frame=f); k.keyframe_insert('aperture_fstop',frame=f)
+
+# --- parts every dark reel uses
+def desk(): return mesh('desk',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[mat('desk',(.0125,.0135,.030),.55,sheen=.1)],smooth=False)
+
+def finger(): return lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
+
+def codecard(path,w,h,at,frames,C):
+    "the white code card: it flops down from the right at `at`; place() it on every frame"
+    def fn(X,Y,t):
+        a=at+.55; k=max(0,t-a); s=X/w+.5
+        return X,Y,.8*(1-smooth(t,at,a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
+    o=sheet('code',w,h,.4,.14,tex(path,.35,.4),C['white'],C['verm'],fn,frames,60,40); o['at']=at; return o
+
+def place(cod,f,x=0,y=5.6,z=.42):
+    t=f/FPS; q=smooth(t,cod['at'],cod['at']+.55); cod.location=(x+9*(1-q),y+1.2*(1-q),z+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<cod['at']; key(cod,f,'location','rotation_euler','hide_render')

@@ -4,8 +4,9 @@
  "plain": true,
  "end_y": 1440,
  "hook": [["Popcorn is a seed,", "turned inside out."], 0, 2.6],
- "title": [["Why does", "popcorn pop?"], 2.65, 5.3],
+ "title": [["Why does", "popcorn pop?"], 2.65, 4.3],
  "captions": [
+  [4.35, 5.38, "Inside is a\nlittle water,"],
   [5.4, 7.1, "locked behind\na hard shell."],
   [7.2, 7.8, "Heat it up,"],
   [7.8, 9.42, "and the water\nturns to steam,"],

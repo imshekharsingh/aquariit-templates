@@ -32,7 +32,7 @@ cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,6
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['night']],smooth=False)
 # --- sprinkles on the ice cream counter: they show the jolt
-rng=np.random.default_rng(4)
+rng=np.random.default_rng(9)
 SP=[]; hue=[C['verm'],cream,C['butter'],cream]
 for i in range(7):
     side=rng.choice([-1,1]); x=side*rng.uniform(5.2,6.4); y=rng.uniform(-1.5,9)      # none beside or under the captions

@@ -160,7 +160,7 @@ def spoonm():
     f = [(i * (mn + 1) + q, (i + 1) * (mn + 1) + q, (i + 1) * (mn + 1) + q + 1, i * (mn + 1) + q + 1) for i in range(n) for q in range(mn)]; o = mesh('sp', v, f, [STEEL], sharp=180); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .11; s.offset = 0; bev(o, .035, 3, 50); o.parent = SPOON
 spoonm()
 # ---------- the film
-T_OPEN, T_COOL, T_BOIL, T_CLOSE, T_TAP, T_PEEL, T_SLICE, END = 2.7, 6.6, 10.4, 13.5, 16.6, 17.4, 21.1, 24.5
+T_OPEN, T_COOL, T_BOIL, T_CLOSE, T_TAP, T_PEEL, T_SLICE, END = 3.2, 6.6, 10.4, 13.5, 16.6, 17.4, 21.1, 24.5
 def state(t):
     w = 180 * e(t, T_OPEN, T_OPEN + 1.2) * (1 - e(t, T_CLOSE, T_CLOSE + 1.2)); w = 0 if w < .5 else (180 if w > 179.6 else round(w, 2))
     if t < T_OPEN - .2: p = 1.
@@ -173,8 +173,8 @@ def state(t):
     wc = w; ws = max(w, 180 * e(t, T_SLICE, T_SLICE + 1.1)); gl = .24 * (1 - e(ws, 60, 165)) * (ws > 0)      # light gets into the narrow slit, so the white and the yolk show all the way in
     for m_, c_ in ((WCUT, (.95, .90, .78, 1)), (YOLK, (1., .42, .04, 1)), (INNER, (.93, .85, .72, 1)), (CUPC, (.80, .68, .50, 1))): b_ = m_.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Color'].default_value = c_; b_.inputs['Emission Strength'].default_value = gl
     w = max(w, 180 * e(t, T_SLICE, T_SLICE + 1.1)); w = 180 if w > 179.6 else round(w, 2)
-    # opening: the cap flies off, and at 2.2 s it all runs back
-    back = e(t, 1.95, T_OPEN - .05)
+    # opening: the cap flies off, and at 2.6 s it all runs back
+    back = e(t, 2.6, T_OPEN - .05)
     brk = first or peel
     build('shell', (wc, brk), lambda: [] if brk else shell(wc)); build('in', (w, p), lambda: inside(w, p, brk)); build('cup', wc, lambda: cup(wc))
     for o in DYN['in']:

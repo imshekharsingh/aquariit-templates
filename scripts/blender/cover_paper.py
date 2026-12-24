@@ -10,7 +10,7 @@ import bpy
 from mathutils import Vector
 from PIL import Image, ImageDraw, ImageFont
 from finish import FONT, INK
-DARK='\ndark()' in open(m.__file__).read()      # a scene on the dark desk: light headline
+DARK='\ndark(' in open(m.__file__).read()      # a scene on the dark desk: light headline
 S,cam=m.S,m.cam; S.frame_set(round(float(t)*24)); cam.animation_data_clear(); back=cam.matrix_world.to_quaternion()@Vector((0,0,1))
 cam.location=cam.location+back*5+Vector((0,3.6,0)); cam.data.animation_data_clear(); cam.data.dof.focus_distance+=5
 for o in bpy.data.objects:

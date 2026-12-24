@@ -1,0 +1,41 @@
+{
+ "name": "showreel-116-popupx",
+ "engine": "blender",
+ "scene": "scripts/blender/popupx.py",
+ "dur": 17.5,
+ "fps": 24,
+ "voice": {
+  "text": "Why can't you close this popup? You tap, and there's no X. It's taller than your screen, so the button is stuck above the top. Here's the fix: give it a height it can't pass. Now it rolls up to fit, and the X comes back.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Why can't you close this popup? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\n\nClose it, or close the whole tab? 👇",
+ "keywords": [
+  "popup too tall mobile",
+  "modal close button off screen",
+  "max-height dvh",
+  "modal overflow auto css",
+  "popup css mobile",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+   "note": "MDN: length units (dvh: 1% of the dynamic viewport height)"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-height",
+   "note": "MDN: max-height"
+  }
+ ],
+ "series": {}
+}
