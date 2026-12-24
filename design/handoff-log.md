@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~06:20 IST · claude/project-thread-o3arpa · Morning audit: November web starter, trials out of the alarm
+- `node scripts/starter.mjs web <slug> --nov [--trial]` starts a web reel with the question opening (kit K16, design/nov-look.md); motion-style rotation repaired.
+- scripts/audit-numbers.mjs: the web alarm reads main reels only (646, not 246); trials are listed apart. Numbers in design/archive/grade-ledger.md, saves finding in core-proposals.md.
+
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
 
