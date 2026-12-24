@@ -12,6 +12,14 @@ Format (at most 6 lines):
 - Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
 - Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
 - 18 more CC0 recordings in scripts/blender/recordings. Nobody has listened to a full web reel in this mix yet: the first one needs the client's ear.
+## 24 Dec 2026 ~10:20 IST · claude/project-thread-sibtsj · Turns Out Nº 5: jar pop scene, real recorded sounds
+- scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pop frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
+- scripts/blender/realsound.py: a mix from CC0 recordings only (FSD50K, fetched by number at mix time): room 30 dB under the voice, effects down 6 dB under words, -14 LUFS. Reusable by any snd_*.py.
+- egg_dent.py (why a boiled egg has a dent, Nº 7, Tue 29 Dec, 588 frames) and popcorn.py (why popcorn pops, Nº 9, Thu 31 Dec, 576 frames), each with captions and the egg's sound file, in the same way.
+## 24 Dec 2026 ~11:05 IST · claude/project-thread-o6fq6f · Power bank reel in the new Tech look
+scripts/blender/powerbank.py (scene, also the parts box for the next two gadget reels), gear/ (prints and screens, drawn by gear/pb_ui.py), powerbank.captions.json. The sound (voice + CC0 recordings, no music) is not in this public repo: it is added once the client has approved the reel. App row showreel-tech-power-bank rewritten, hidden until it has been reviewed.
+Facts corrected: about a quarter of the energy is lost, so about three charges of a 5,000 mAh phone (Xiaomi's own lab: 2.9). The old row said a third and five.
+
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, first six scenes
 - scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap (100 to 105), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
 - One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap. Nothing is in the app yet; each needs the coordinator's look, a final render and the client's approval.
@@ -5283,3 +5291,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
 - Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
 - 24 Dec ~10:45 IST (channel branding thread): live profiles read again; templates/studio/profiles.json updated. All four YouTube channels now link to Instagram. Left: Turns Out Instagram name and bio, YouTube handle, public music playlists; four Meta app items.
+
+- 24 Dec 2026 (app): Channel details no longer asks to take "New episodes daily" out of the Turns Out Instagram bio; it is right while the channel is daily (to 6 Jan). channels.json bio matches.
