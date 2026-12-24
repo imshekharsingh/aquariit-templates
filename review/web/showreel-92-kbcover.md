@@ -13,8 +13,8 @@ TRIED AND REJECTED: tap highlight colour (-webkit-tap-highlight-color: viewers d
   voice lines 1-2: the big question "Why does the keyboard cover your button?" over the lower part of the page at full size, which opens upward as the question leaves (2.3-2.9 s). Topic,
   fix and everything after are the reviewed draft; the CRITIC / BAR lines below judged the old opening (826e4fac).
 STEP: finish render.
-CURRENT DRAFT: none yet
-NEXT: LOCAL DRAFT PASS, critic + BAR (craft thread), cloud Draft (not to the client); STOP. Thu 24 Dec 12:00 IST numbers check, then finish render + unhide.
+CURRENT DRAFT: #2, run 51478140067 PASS a561c19d (24 Dec)
+NEXT: finish render (parts 3), item 13, unhide for Fri 25 Dec 20:00 IST.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
