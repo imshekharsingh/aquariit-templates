@@ -5163,3 +5163,4 @@ blender-finish.yml: `sound` may be a snd_*.py with `voice_run` (the Draft run wh
 
 ## 24 Dec 2026 ~06:50 IST · Manhole in 3D released for approval
 showreel-c3-why-manhole: the Blender film (finish run 51478674540, 25.2 s) is stored and compared frame by frame with frames-final; its designed cover stored; looked OK (coordinator 05:23 IST), Sat 26 Dec 20:00, waits for the client.
+- 24 Dec ~06:55 IST, same thread: stop sign re-render. Run 51467276725 failed only OQA PACE (two pauses over 1.2 s, one allowed): lines 5 and 7 now at 13.95 and 23.8 with their captions, voice pack 9e30bbbc76f2, PREFLIGHT-ALL PASS 44252788. Lesson: the recogniser hears pauses about 0.3 s longer than Kokoro's own word times, so plan them at 0.9 s or less.

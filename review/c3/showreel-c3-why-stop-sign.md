@@ -17,7 +17,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs 23 Dec); title and captions in the top band (y 250-520), end card at x 64-880, clear of Instagram's right-side buttons
 4. No overlap: PASS: OVERLAP: none; captions sit on open sky above the sign; the truck passes before the end card appears
 6. Subtitles: PASS: 46 px bold white on a dark pill, at most 2 lines, every voice line shown in full; the hook line (74 px) at 0-1.6 s, the question as the title (78 px) at 1.7-4.1
-7. Voice: PASS: every line fits its scene; Kokoro af_heart at 0.85, voice pack 8d855b36ae4c; 67 words, lines at 1.8 / 4.15 / 7.15 / 10.75 / 13.85 / 19.05 / 24.1
+7. Voice: PASS: every line fits its scene; Kokoro af_heart at 0.85, voice pack 9e30bbbc76f2; 67 words, lines at 1.8 / 4.15 / 7.15 / 10.75 / 13.95 / 19.05 / 23.8 (two re-timed after render 51467276725: the last pause was 1.44 s, limit 1.2)
 8. Sound: PASS: truck pass, crack, three snow falls before the voice; the last snow lands at 6.88 s in a pause; quiet ticks on the eight numbers; tyres crunch to a stop; local mix VOICE CLEAR: PASS (effects 16.5 dB+ under the voice)
 10. Facts: PASS: US sign manual (MUTCD 2009) section 2A.09 "shall be used exclusively for specific signs" and Table 2A-4, octagon: Stop, "This sign shall be exclusively the shape shown"; the voice and caption say "US rules"
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-24, postAt 20:00, caption, keywords); source on the end card, no brands on screen
@@ -36,4 +36,4 @@ SCRIPT: TIMED 23 Dec 2026 66 words, 24.5 s, 2.69 w/s (real voice pack d9c8639b75
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 not measured: no audio hits or no actions
 - OWNERCHECK N5 not measured: no audio hits or no actions
-PREFLIGHT-ALL: PASS 33c2a908 (showreel-c3-why-stop-sign, 1198 s)
+PREFLIGHT-ALL: PASS 44252788 (showreel-c3-why-stop-sign, 1317 s)
