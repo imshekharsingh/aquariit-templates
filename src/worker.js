@@ -1427,7 +1427,9 @@ async function runCron(env, cron, scheduled) {
     if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) };
     // last, so it can never delay or stop an upload: are the Instagram and YouTube keys of the next approved reels still good? (24 Dec 2026, src/upload-watch.js)
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
-    if (k) r = { access: k, ...r }; }
+    if (k) r = { access: k, ...r };
+    // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
+    try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ } }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
 }
 // ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).
@@ -1700,6 +1702,12 @@ async function accessKeys(env) {
   for (const r of ((await env.DB.prepare('SELECT ch, refresh, channel_id FROM yt_conn').all()).results || [])) yt[r.ch] = r;
   return (x) => (x.site === 'ig' ? checkInstagram(ig[x.ch], ((AUTO_CONFIG.channels || {})[x.ch] || {}).account)
     : checkYouTube(yt[x.ch] && yt[x.ch].refresh, String(env.YT_CLIENT_ID || '').trim(), String(env.YT_CLIENT_SECRET || '').trim(), yt[x.ch] && yt[x.ch].channel_id));
+}
+export async function queueTick(env, now = Date.now(), fetchFn = fetch) {
+  const token = wakeToken(env); if (!token || new Date(now).getUTCMinutes() % 10 > 1) return false;
+  const r = await fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/render-queue.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { cmd: 'tick' } }), signal: AbortSignal.timeout(8000) });
+  return r.status === 204;
 }
 export async function accessWatch(env, now = Date.now()) {
   if (!env.DB) return null;
