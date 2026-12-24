@@ -60,4 +60,5 @@ jobs:
           VIDEO: ${{ inputs.video }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+          RUN: ${{ github.run_id }}
         run: node scripts/yt-publish.mjs

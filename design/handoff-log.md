@@ -12,6 +12,10 @@ Format (at most 6 lines):
 finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
 Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
 
+## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
+- New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
+- Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.
+- Escalator goes out before manhole (Nº 3), so its number changed from 4 to 2; its review file has the lean checks from the sixteen full-size frames.
 ## 24 Dec 2026 ~10:10 IST · claude/project-thread-qystso · Tech's new look: the zoom reel
 scripts/blender/zoom.py (scene), techlook/ (shared Tech pieces: teal desk and lamp, phone, camera app screen, camera module that opens part by part, earbud, cabin), zoom.captions.json, zoom.flac. Pictures the phone films: `python3 techlook/zoom_pictures.py`.
 finish.py: a caption line can carry "y" (its height at 1080 x 1920) when the default spot would cover the picture.
@@ -38,6 +42,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
+## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
+- Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.
+- A look-alike that is really another reel: add its video id to shorts.json reels.<reel>.notSame.
 
 ## 2026-12-24 · claude/shorts-queue-per-reel · Shorts of different reels no longer cancel each other
 - All Shorts jobs shared one queue, and GitHub keeps one waiting job per queue: a third reel at the same time dropped the second one's Short. The queue is now per reel (ig-publish.yml, yt-publish.yml); yt-backlog.yml has its own. Adding to the playlist tries again when YouTube answers 409 or 5xx.
@@ -5251,7 +5259,19 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: stop sign off, uploads 12 to 2 PM
 - Client 09:26 IST: doubts the stop sign after approving it, and wants every channel to upload between 12 and 2 PM. Stop sign is hidden with no date; its last caption line was changed on purpose, so the old approval can't release it.
 - Today: icon words 14:00, One Last Thing 17:00, Pay button 17:30, Tech 17:45, Turns Out = escalator (14:00 if approved in time, else 17:00). Fri to Tue dates in captions.json; the rule from Mon 28 Dec is in posting-plan 2.
+
+## 24 Dec 2026, Studio app: Channel details page
+- Client 09:08 IST: keep the profile details in the app, each with where it goes and what it is for. Growth > Channel details: per channel, what still needs doing (Copy or Save, Open, Done) and what is in place. One source: templates/studio/profiles.json, owned by the thread "Match channel branding across Instagram and YouTube". Never put tokens or passwords there.
 - 24 Dec ~09:55 IST (web trial thread): scripts/look-test.mjs + test: every web trial from 24 Dec read at its own 48 h (skip, watch, reach, shares per 1,000), printed as LOOK TEST lines in the Audit numbers step of each Instagram collect; method in design/new-look-test.md, read on Wed 30 Dec.
 
 ## 24 Dec 2026, Studio app: one reel a day on every channel
 - Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
+
+## 24 Dec 2026, Studio app: escalator up for approval, Turns Out today 14:00
+showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,633,307 bytes): the stored film matches the coordinator's sixteen passed frames (only the number changed, Nº 4 to Nº 2). Sound not listened to by a person; the app says so. It uploads only on the client's approval.
+## 24 Dec 2026, Studio app: no repeats on Today, a refresh button
+- Client 09:43 IST: every trial showed twice. Cause: his phone still ran the page from before the third web row while it loaded the new settings. The app now checks for a newer page when he comes back to it (and every 3 min) and reloads, never while a sheet or video is open or something is typed.
+- Refresh button in the top bar on every tab (client 09:45 IST): newest page and data, then "Updated 9:43 AM".
+- Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
+- src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
+- Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.

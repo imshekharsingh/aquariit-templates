@@ -7,6 +7,7 @@ import numpy as np
 from scipy.io import wavfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'showreel'))
 import sound3d as S
+import recorded
 
 SR, SECONDS = S.SR, 26.0
 GAIN, CEILING = 4.8, .70        # dB of lift into the limiter: about -14 LUFS, peaks under -2 dB
@@ -51,7 +52,7 @@ CUES = [
     dict(kind='creak', at=9.46, dur=1.25, g=.06), dict(kind='pluck', at=10.91, g=.40),
     dict(kind='whoosh', at=11.43, dur=2.0, lo=.02, hi=.10, g=.10), dict(kind='brush', at=13.18, dur=1.0, g=.022), dict(kind='brush', at=15.38, dur=.45, g=.022), dict(kind='thud', at=16.21, g=.10),
     dict(kind='whoosh', at=17.61, dur=.5, lo=.03, hi=.16, g=.13), dict(kind='tick', at=18.37, f=1500, g=.08),
-    dict(kind='thud', at=20.66, g=.16), dict(kind='thud', at=21.26, g=.16), dict(kind="brush", at=23.03, dur=.4, g=.022), dict(kind="brush", at=23.48, dur=.4, g=.022), dict(kind="brush", at=23.93, dur=.4, g=.022), dict(kind="thud", at=24.73, g=.10), dict(kind='chime', at=25.38, fs=[659, 988, 1319], g=.04)]
+    dict(kind='thud', at=20.66, g=.16), dict(kind='thud', at=21.26, g=.16), dict(kind="brush", at=23.03, dur=.4, g=.022), dict(kind="brush", at=23.48, dur=.4, g=.022), dict(kind="brush", at=23.93, dur=.4, g=.022), dict(kind="thud", at=24.73, g=.10)]
 
 
 def main(narration, out):
@@ -65,7 +66,7 @@ def main(narration, out):
         i = int(to * SR)
         part = part[:, :voice.shape[1] - i]
         voice[:, i:i + part.shape[1]] += part
-    mix = S.mix({'cues': CUES, 'bedFrom': 3.0}, voice, SECONDS)
+    mix = recorded.mix(CUES, voice, SECONDS, duck=.75, source='made for this reel, over a recorded room')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
                     '-af', f'volume={GAIN}dB,alimiter=limit={CEILING}:attack=3:release=60:level=false', '-c:a', 'flac', '-sample_fmt', 's32', out],
                    input=mix.T.astype(np.float32).tobytes(), check=True)
