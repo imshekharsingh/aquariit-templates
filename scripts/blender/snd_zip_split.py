@@ -13,7 +13,7 @@ CUES = [
     c(6.75, 395423, .38, .12, -26), c(7.7, 388477, .28, 2.6, -29, pitch=.40, fin=.3, fout=.5),              # the front plate comes off; the teeth run in slowly
     c(11.8, 408562, .30, 1.7, -28, pitch=.5, fin=.2, fout=.4),                                             # the teeth slip through
     c(15.15, 386195, .05, .4, -22), c(17.80, 386195, .30, .4, -22, pitch=1.06),                            # two small squeezes
-    c(19.45, 388479, 1.85, 1.2, -12, fout=.1), c(21.35, 395423, .05, .14, -26), c(22.02, 408562, .45, .4, -27, lp=2500), c(23.12, 408562, .95, .4, -25, lp=2500)]                             # it zips up and holds; the pull falls back; two tugs
+    c(19.38, 388479, 1.85, 1.2, -12, fout=.1), c(21.35, 395423, .05, .14, -26), c(22.02, 408562, .45, .4, -27, lp=2500), c(23.12, 408562, .95, .4, -25, lp=2500)]                             # it zips up and holds; the pull falls back; two tugs
 
 if __name__ == '__main__':
     realsound.make(sys.argv[1], sys.argv[2], 24.5, CLIPS, CUES, room=413566, quiet=[(19.25, 19.44)])

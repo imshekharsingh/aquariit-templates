@@ -59,6 +59,13 @@ for i in range(14):
 SUG = mat('sugar', (.95, .94, .91), .6, sss=.25); k = N(SUG); k.b.inputs['Subsurface Radius'].default_value = (.3, .3, .28); k.bump(k.n('ShaderNodeTexVoronoi', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object'], 'Scale': 7.}).outputs['Distance'], .55, .06)
 CUBE = [rbox('cube', 3.1, 3.1, 3.0, .28, SUG, .22, seg=4) for _ in range(6)]
 for i, o in enumerate(CUBE): o.parent = TB
+# ---------- the napkin nobody needs: folded in four, it lands beside the cup at the end
+LIN = mat('linen', (.93, .89, .80), .85, sheen=.3); k = N(LIN); s_ = k.n('ShaderNodeSeparateXYZ', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object']}); d_ = k.math('MAXIMUM', k.math('ABSOLUTE', s_.outputs[0]), k.math('ABSOLUTE', s_.outputs[1])); k.l(k.ramp(k.math('MULTIPLY', d_, .1), [(.505, (.93, .89, .80)), (.515, (.03, .14, .09)), (.555, (.03, .14, .09)), (.565, (.93, .89, .80))]), k.b.inputs['Base Color'])
+k.bump(k.math('ADD', k.math('SINE', k.math('MULTIPLY', s_.outputs[0], 42.)), k.math('SINE', k.math('MULTIPLY', s_.outputs[1], 42.))), .25, .03); NAP = empty('NAP', TB)
+def leaf(z0, half, lift, seed):
+    n = 26; L = np.linspace(-1, 1, n); v = [(x * half, y * half, z0 + lift * (max(0, x + y - .6) / 1.4) ** 2 + .10 * math.sin(3 * x + seed) * math.sin(2.6 * y + seed)) for y in L for x in L]
+    o = mesh('leaf', v, [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(n - 1) for j in range(n - 1)], [LIN], sharp=180); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .20; q.offset = 1; bev(o, .06, 3, 40); o.parent = NAP
+for i, (h_, l_) in enumerate(((6.6, .3), (6.5, 1.1), (6.55, 2.2))): leaf(.16 + .32 * i, h_, l_, i * 1.3)
 # ---------- where the table stands
 def feet(phi): return [(R_ * math.cos(a + phi), R_ * math.sin(a + phi)) for a in ANG]
 def gap(phi): h_ = [floor(*p) for p in feet(phi)]; return h_[0] + h_[2] - h_[1] - h_[3]
@@ -87,14 +94,17 @@ def state(t):
     tilt = TB.rotation_quaternion @ Vector((0, 0, 1)); sl = Vector((-tilt.x * 3.2, -tilt.y * 3.2, 1)).normalized() if t < 3.2 else Vector((0, 0, 1)); cof.rotation_quaternion = TB.rotation_quaternion.inverted() @ Vector((0, 0, 1)).rotation_difference(sl)
     bpy.context.view_layer.update(); C = CUP.matrix_world @ Vector((3.4, -1.2, 6.6)); t1 = .30
     for o, a, v, w, z in DROPS: q = t - t1; o.hide_render = not 0 <= q < .7; o.location = C + Vector((v * math.cos(a) * q, v * math.sin(a) * q - 4 * q, w * q - 240 * q * q))
-    for i, o in enumerate(CUBE): q = t - T_TOWER - .55 * i; o.hide_render = q < -.22; x = 14 * max(0, min(1, -q / .22)) ** 1.6; o.location = (10.5 + .22 * math.sin(i * 2.1), -11.5 + .2 * math.cos(i * 1.7), LEGH + 2.7 + 3.02 * i + x); o.rotation_euler = (0, 0, .35 + .16 * math.sin(i * 3.1))
+    for i, o in enumerate(CUBE): q = t - T_TOWER - .55 * i; o.hide_render = q < -.22; x = 6.5 * max(0, min(1, -q / .22)) ** 1.6; o.location = (10.5 + .22 * math.sin(i * 2.1), -11.5 + .2 * math.cos(i * 1.7), LEGH + 2.7 + 3.02 * i + x); o.rotation_euler = (0, 0, .35 + .16 * math.sin(i * 3.1))
+    q = min(1, max(0, (t - T_NAP) / .62)); w = 1 - q ** 1.7; NAP.location = (-1.9 - 6.8 * w, -23.2 - 13.6 * w, LEGH + 2.75 + 8 * w); NAP.rotation_euler = (.35 * w * math.sin(5 * q + .6), -.55 * w * math.cos(4 * q), .28 + .7 * w)
+    for o in NAP.children: o.hide_render = t < T_NAP - .02
+T_NAP = 22.0
 KEYS = [  # t, camera, target, lens, focus, opening, roll
     (0, (58, -160, 92), (2, -4, 38), 50, (0, -20, 50), 1.6, -5), (2.6, (50, -164, 86), (1, -3, 35), 50, (0, -20, 48), 1.6, -4), (3.9, (62, -98, 17), (21, -22, 8), 60, (24, -24, 3), 1.3, -3), (6.3, (54, -96, 13), (20, -21, 7.5), 60, (24, -24, 3), 1.3, -2),
     (7.6, (74, -160, 52), (1, -2, 40), 47, (4, -24, 16), 1.6, -4), (10.2, (60, -166, 58), (0, -2, 40), 47, (0, -24, 16), 1.6, -3), (12.5, (34, -158, 100), (0, 0, 41), 47, (0, -18, 24), 1.6, 0), (15., (30, -168, 40), (0, -4, 40), 46, (0, -26, 10), 1.6, 1),
     (17.2, (38, -118, 88), (2, -6, 55), 56, (1, -10, 58), 1.4, -2), (19., (40, -112, 82), (6, -8, 60), 56, (8, -10, 60), 1.4, -3), (24.5, (36, -106, 78), (6.5, -8, 62), 56, (8, -10, 62), 1.4, -1)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]
 def camera_(t): p, g, l, f, a, r_ = [k_(t) for k_ in KS]; view(p, g, float(l[0]), f, float(a[0]), float(r_[0]))
-MOV = [CAM, TB, cof] + [q[0] for q in DROPS] + CUBE
+MOV = [CAM, TB, cof, NAP] + [q[0] for q in DROPS] + CUBE
 def frame(f, pct, spp, path):
     for o in MOV + [cd]: o.animation_data_clear()
     S.frame_set(f); t0 = f / FPS_

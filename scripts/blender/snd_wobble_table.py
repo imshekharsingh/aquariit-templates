@@ -12,7 +12,7 @@ CUES = [
     c(4.84, 144946, .20, .19, -16, pitch=.96),                                                            # the loose foot taps once
     c(7.86, 144946, .37, .19, -21), c(7.90, 406716, .66, .7, -27), c(8.96, 144946, .20, .19, -18),        # over to the other foot and back
     c(11.35, 206143, .1, 2.6, -27, pitch=.55, lp=2600, fin=.5, fout=.7),                                              # the table turns
-    c(14.28, 144946, .57, .5, -11, pitch=.92), c(14.31, 406717, 1.26, .6, -25)] + [c(16.8 + .55 * i, (406278, 144946)[i % 2], (.0, .37, .0, .57, .0, .20)[i], .19, -24 + (2 if i == 5 else 0), pitch=1.5 + .06 * i, hp=500) for i in range(6)]      # all four feet down; six cubes of sugar
+    c(14.28, 144946, .57, .5, -11, pitch=.92), c(14.31, 406717, 1.26, .6, -25)] + [c(16.8 + .55 * i, (406278, 144946)[i % 2], (.0, .37, .0, .57, .0, .20)[i], .19, -24 + (2 if i == 5 else 0), pitch=1.5 + .06 * i, hp=500) for i in range(6)] + [c(22.50, 406278, .02, .2, -30, pitch=.7, lp=1400)]      # all four feet down; six cubes of sugar; the napkin
 
 if __name__ == '__main__':
     realsound.make(sys.argv[1], sys.argv[2], 24.5, CLIPS, CUES, room=413566, quiet=[(14.02, 14.27)])

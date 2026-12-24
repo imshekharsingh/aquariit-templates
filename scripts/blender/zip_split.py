@@ -5,7 +5,7 @@ FPS_ = 24; e = smooth; bpy.data.objects.remove(bpy.data.objects['table'])
 ROOT = empty('ROOT'); ROOT.rotation_euler = (math.pi / 2, 0, 0)          # its y is up, its z comes towards us
 def in_(o, p=None): o.parent = p or ROOT; return o
 SM = mat('wallsage', (.27, .40, .27), .8, sheen=.2); mesh('sweep', [(x, y, z) for y, z in [(-300, -26), (30, -26)] + [(30 + 40 * math.sin(a), 14 - 40 * math.cos(a)) for a in np.linspace(.05, math.pi / 2, 30)] + [(70, 62)] for x in (-300, 300)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(32)], [SM], sharp=60).visible_camera = False
-roofm = mat('roof', (0, 0, 0), 1., emit=1., ecol=(.40, .60, .41)); ro = mesh('roof', [(-900, 71, -600), (900, 71, -600), (900, 60, 900), (-900, 60, 900), (900, -500, 1000), (-900, -500, 1000)], [(0, 1, 2, 3), (3, 2, 4, 5)], [roofm], smooth=False); ro.visible_diffuse = ro.visible_glossy = ro.visible_shadow = False       # the same sage when the camera looks up
+roofm = mat('roof', (0, 0, 0), 1., spec=0., emit=1., ecol=(.40, .60, .41)); ro = mesh('roof', [(-900, 71, -600), (900, 71, -600), (900, 60, 900), (-900, 60, 900), (900, -500, 1000), (-900, -500, 1000)], [(0, 1, 2, 3), (3, 2, 4, 5)], [roofm], smooth=False); ro.visible_diffuse = ro.visible_glossy = ro.visible_shadow = False       # the same sage when the camera looks up
 # ---------- materials
 BRASS = mat('brass', (.90, .56, .20), .24, 1.); k = N(BRASS); k.bump(k.n('ShaderNodeTexNoise', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object'], 'Scale': 9., 'Detail': 3.}).outputs[0], .10, .02)
 ENAM = mat('enamel', (.95, .105, .006), .34, coat=.35, coat_r=.12)
@@ -80,7 +80,7 @@ JT, JB = jaw(1), jaw(-1)
 # ---------- time
 T5B = 16.65; T1, T2, T3, T4, T5, T6, END = 0., 3.2, 6.6, 10.5, 14., 19.2, 24.5
 def state(t):
-    shot = sum(t >= x for x in (T2, T3, T4, T5, T6)); spread = .55; lift = 0.; pull = 0.; sq = 0.; ST['loose'] = 0.; ST['burst'] = 0.; fab = shot in (0, 1, 5); JAW.location = (99, 0, 0); side = 1; ST['flare'] = .58 if shot in (0, 1, 2, 5) else (.22 if shot == 4 else 0.)
+    shot = sum(t >= x for x in (T2, T3, T4, T5, T6)); spread = .55; lift = 0.; pull = 0.; sq = 0.; ST['loose'] = 0.; ST['burst'] = 0.; fab = shot in (0, 1, 5); JAW.location = (99, 0, 0); side = 1; ST['flare'] = .58 if shot in (0, 1, 2, 5) else (.22 if shot in (3, 4) else 0.)
     if shot == 0: ST['Y'] = -11.5 + 11.5 * e(t, -.9, 1.15); ST['burst'] = 2.6 * e(t, 1.25, 2.1) + .10 * math.sin(9 * (t - 2)) * math.exp(-3 * max(0, t - 2)) * (t > 2); pull = 1 - e(t, 1.15, 1.7)
     elif shot == 1: j = e(t, 4.45, 5.0) - e(t, 5.35, 5.95); ST['Y'] = -2.3 * j; ST['burst'] = 2.6; pull = .9 * (e(t, 5.05, 5.35) - e(t, 6.0, 6.45))       # one more try: down, up, still open
     elif shot == 2: spread = 0.; ST['Y'] = -2.6 + 5.2 * e(t, T3 + .9, T4 + .4); lift = e(t, T3 + .15, T3 + 1.0); pull = 0.
@@ -90,7 +90,7 @@ def state(t):
         side = 1 if t < T5B else -1; q = t - (T5 if side > 0 else T5B); g_ = e(q, 1.15, 1.6); sq = .5 * g_ + (.5 if side < 0 else 0); pull = 1.; ST['Y'] = 0.; spread = .55 * (1 - sq); ST['loose'] = 1.
         come = e(q, .15, .85) * (1 - e(q, 2.0, 2.5)); o_ = .34 * (1 - e(q, .75, 1.15)) + .30 * e(q, 1.75, 2.05); JAW.location = (side * (.58 + 7 * (1 - come)), -.15, 0); JAW.rotation_euler = (0, 0 if side > 0 else math.pi, 0)
         for p, s_ in ((JT, 1), (JB, -1)): p.location = (0, 0, s_ * (.57 + spread / 2 + o_)); p.rotation_euler = (0, 0, 0)
-    else: spread = 0.; ST['Y'] = -11.5 + 11.5 * e(t, T6 + .1, T6 + 1.7); pull = 1 - e(t, T6 + 1.7, T6 + 2.3); ST['flare'] += .55 * sum(e(t, q, q + .22) - e(t, q + .34, q + .85) for q in (22.0, 23.1))       # two tugs at the jacket: it holds
+    else: spread = 0.; ST['Y'] = -9. + 9. * e(t, T6, T6 + 1.6); pull = 1 - e(t, T6 + 1.7, T6 + 2.3); ST['flare'] += .55 * sum(e(t, q, q + .22) - e(t, q + .34, q + .85) for q in (22.0, 23.1))       # two tugs at the jacket: it holds
     SL.location = (0, ST['Y'], 0); FRONT.location = (-6.5 * lift ** 1.5, -.6 * lift, spread / 2 + 3.4 * math.sin(math.pi / 2 * lift)); BACK.location = (0, 0, -spread / 2); FRONT.rotation_euler = (0, -.7 * lift, 0)
     for o in RAILF: o.location = (0, 0, .23) if shot != 2 else (0, 0, .23); o.parent = FRONT if shot != 2 else BACK
     PULL.rotation_euler = (-math.pi * .93 * pull - .02, 0, 0)          # it swings out in front, never through the slider
@@ -100,9 +100,9 @@ def state(t):
     refit()
 def W(x, y, z): return (x, -z, y)          # a place on the zip, in the room
 KEYS = {0: [(0, W(-4, -2, 32), W(0, .9, 0), 50, W(0, 0, .5), .5, 3), (3.2, W(-2, -3, 30), W(0, .7, 0), 50, W(0, -1, 0), .5, 1)],
-    1: [(3.2, W(-5, -7, 18), W(.1, 1.3, 0), 50, W(0, 0., .2), .35, 3), (6.6, W(-3, -6, 16.5), W(.1, 1.3, 0), 50, W(0, 0., .3), .35, 1)],
+    1: [(3.2, W(-5, -7, 18), W(.1, 1.95, 0), 50, W(0, 0., .2), .35, 3), (6.6, W(-3, -6, 16.5), W(.1, 1.95, 0), 50, W(0, 0., .3), .35, 1)],
     2: [(6.6, W(3, -7, 18), W(0, 1.6, .3), 50, W(0, 0, .2), .3, -3), (10.5, W(1., -7, 17), W(0, 2.8, .3), 50, W(0, 1.2, .1), .3, 0)],
-    3: [(10.5, W(6., -11.5, 6.), W(0, .1, .2), 52, W(.8, -1.8, .2), .28, 0), (14., W(4.2, -11, 5.2), W(0, 1.7, .2), 52, W(.6, .2, .2), .28, 0)],
+    3: [(10.5, W(6., -11.5, 6.), W(0, 1.7, .2), 48, W(.8, -1.8, .2), .28, 0), (14., W(4.2, -11, 5.2), W(0, 3.1, .2), 48, W(.6, .2, .2), .28, 0)],
     4: [(14., W(4.6, -12.5, 7.6), W(.95, 2.15, 0), 46, W(1., -.3, .5), .3, 0), (16.65, W(3.8, -12, 7.2), W(.9, 2.1, 0), 46, W(1., -.3, .5), .3, 0)],
     5: [(19.2, W(3, -4, 31), W(0, .9, 0), 50, W(0, 0, .5), .5, -2), (24.5, W(1, -3, 28), W(0, 1., 0), 50, W(0, 0, .5), .5, 0)],
     6: [(16.65, W(-4.6, -12.5, 7.6), W(-.95, 2.15, 0), 46, W(-1., -.3, .5), .3, 0), (19.2, W(-3.8, -12, 7.2), W(-.9, 2.1, 0), 46, W(-1., -.3, .5), .3, 0)]}
