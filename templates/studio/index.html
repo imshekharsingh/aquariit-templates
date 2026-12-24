@@ -1030,6 +1030,9 @@ function drawCalendar(box){
     box.appendChild(row); }
   if (WEEK === 0 && box.classList.contains('enter')) { var td = box.querySelector('.cal-day.today'); if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
 
+// when the numbers were last read, and the next read (src/numbers.js: 6 AM, 12, 6 and 11 PM). Several channels: the oldest of their reads
+function readTxt(ch){ var l = ORDER.filter(function(k){ return (ch === k || !CH[ch]) && S.perf[k] && S.perf[k].read_at; }).map(function(k){ return S.perf[k].read_at; }).sort(); return l.length ? 'Instagram numbers read ' + (istDay(l[0]) === today() ? 'today' : relDay(istDay(l[0])).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(l[0])))) + ' at ' + istTime(l[0]) + '. Next read: ' + nextRead() + '.' : 'Next Instagram read: ' + nextRead() + '.'; }
+function nextRead(){ var h = istNow().getUTCHours(); return h < 6 ? 'about 6 AM' : h < 12 ? 'about 12 PM' : h < 18 ? 'about 6 PM' : h < 23 ? 'about 11 PM' : 'about 6 AM tomorrow'; }
 // LIBRARY: every post as a wall of covers with its numbers
 function drawLibrary(box){
   var have = ORDER.some(function(k){ return S.perf[k]; }); if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
@@ -1041,8 +1044,8 @@ function drawLibrary(box){
   var tot = el('div', 'tot'); [[fmt(wk.reduce(function(s, p){ return s + (+p.m.views || 0); }, 0)), 'views, last 7 days'], [fmt(wk.reduce(function(s, p){ return s + (+p.m.saves || 0) + (+p.m.shares || 0); }, 0)), 'saves + shares'], [String(posts.length), 'posts here']].forEach(function(t){ var d = el('div'); d.appendChild(el('b', null, t[0])); d.appendChild(el('small', null, t[1])); tot.appendChild(d); });
   box.appendChild(tot);
   if (LIB.sort === 'top') posts = posts.slice().sort(function(a, b){ return (+b.m.views || 0) - (+a.m.views || 0); });
-  var wall = el('div', 'wall'); box.appendChild(wall); box.appendChild(el('p', 'asof', 'Numbers from Instagram, refreshed every night and at 12:30.'));
-  posts.slice(0, 150).forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
+  var wall = el('div', 'wall'); box.appendChild(wall); box.appendChild(el('p', 'asof', readTxt(LIB.ch)));
+  posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
     badge(c, 'play', p.m.views == null ? 'new' : fmt(p.m.views)); var b = el('button'); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
   if (!posts.length) box.appendChild(el('div', 'allset', 'No posts here yet.')); }
 
@@ -1331,7 +1334,7 @@ function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { 
 function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind: p.trial ? 'trial' : 'main' };
   if (p.name) body.appendChild(player(p.name));
   var when = el('p', 'sub'); when.style.textAlign = 'center'; when.textContent = 'Posted ' + relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at); body.appendChild(when);
-  if (p.fresh && m.views == null) body.appendChild(el('div', 'vs', 'Numbers arrive with the next Instagram read (every night and at 12:30).'));
+  if (p.fresh && m.views == null) body.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
   var f = el('div', 'facts'); [[m.views, 'views'], [m.reach, 'reached'], [m.likes, 'likes'], [m.saves, 'saves'], [m.shares, 'shares'], [m.watch_avg_ms != null ? (m.watch_avg_ms / 1000).toFixed(1) + 's' : null, 'avg watch']].forEach(function(r){ var d = el('div'); d.appendChild(el('b', null, typeof r[0] === 'string' ? r[0] : fmt(r[0]))); d.appendChild(el('small', null, r[1])); f.appendChild(d); }); body.appendChild(f);
   var u = usualViews(p.ch); if (u && m.views != null && !p.fresh) { var v = el('div', 'vs'), r = m.views / u; v.appendChild(el('b', null, (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '%')); v.appendChild(document.createTextNode(' vs this channel\u2019s usual (' + fmt(u) + ' views, middle of its last 20 posts)')); body.appendChild(v); }
   var row = el('div', 'steps'); if (m.permalink) { var a = el('a', 'btn full'); a.href = m.permalink; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, 'Open on Instagram')); row.appendChild(a); }

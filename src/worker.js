@@ -5,6 +5,7 @@
 import { sendPush, PUSH_HOST } from './push.js';
 import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
+import { numbersTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
@@ -163,6 +164,7 @@ async function perfDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_media_runs (ig_id TEXT NOT NULL, at TEXT NOT NULL, views INTEGER, reach INTEGER, saves INTEGER, shares INTEGER, watch_avg_ms INTEGER, follows INTEGER, profile_visits INTEGER, profile_activity INTEGER, extra TEXT, PRIMARY KEY (ig_id, at))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_audience (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, breakdown TEXT NOT NULL, k TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric, breakdown, k))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_insights_day (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric))'),
+    env.DB.prepare(READS_SQL),
   ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}));   // already there after the first run
     perfReady = true; }
   return env.DB;
@@ -220,9 +222,9 @@ async function perfApi(request, env, p, url) {
       x.views, x.reach, x.likes, x.comments, x.saves, x.shares, x.watch_avg_ms, x.watch_total_ms
       FROM ig_media m LEFT JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = m.ig_id)
       WHERE ${who ? 'm.username = ?1' : '(m.username IS NULL OR m.username = (SELECT username FROM ig_account ORDER BY day DESC LIMIT 1))'}
-      ORDER BY m.posted_at DESC LIMIT 200`).bind(...(who ? [who] : [])).all();
-    const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first();
-    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null };
+      ORDER BY m.posted_at DESC LIMIT 400`).bind(...(who ? [who] : [])).all();
+    const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first(), rd = who ? await db.prepare('SELECT at FROM ig_reads WHERE username = ?1').bind(who).first() : null;
+    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null };
     if (who && url.searchParams.get('extra') === '1') { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
       const runs = await db.prepare('SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media_runs r JOIN ig_media m ON m.ig_id = r.ig_id WHERE m.username = ?1 AND r.at >= ?2 ORDER BY r.at').bind(who, since).all();
@@ -249,7 +251,7 @@ async function perfApi(request, env, p, url) {
       .bind(day, nStr(a.username, 60), nInt(a.followers), nInt(a.follows), nInt(a.media_count)));
     if (uname && snap) st.push(db.prepare('INSERT INTO ig_accounts (day, username, followers, follows, media_count) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(day, username) DO UPDATE SET followers = excluded.followers, follows = excluded.follows, media_count = excluded.media_count')
       .bind(day, uname, nInt(a.followers), nInt(a.follows), nInt(a.media_count)));
-    const list = Array.isArray(b.media) ? b.media.slice(0, 200) : [];
+    const list = Array.isArray(b.media) ? b.media.slice(0, 400) : [];
     for (const m of list) {
       if (!m || typeof m.ig_id !== 'string' || !/^\d{5,30}$/.test(m.ig_id)) continue;
       const tid = typeof m.template_id === 'string' && ID_RE.test(m.template_id) ? m.template_id : null;
@@ -270,6 +272,7 @@ async function perfApi(request, env, p, url) {
       for (const r of (Array.isArray(b.insights) ? b.insights.slice(0, 200) : [])) if (r && okS(r.metric) && typeof r.day === 'string' && DAY_RE.test(r.day))
         st.push(db.prepare('INSERT OR REPLACE INTO ig_insights_day (day, username, metric, value) VALUES (?1, ?2, ?3, ?4)').bind(r.day, uname, r.metric, nInt(r.value)));
     }
+    if (uname && b.post_check !== true && list.length) st.push(db.prepare('INSERT INTO ig_reads (username, at, posts) VALUES (?1, ?2, ?3) ON CONFLICT(username) DO UPDATE SET at = excluded.at, posts = excluded.posts').bind(uname, at, list.length));
     for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
     return jres({ ok: true, day, statements: st.length });
   }
@@ -1429,7 +1432,9 @@ async function runCron(env, cron, scheduled) {
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
     if (k) r = { access: k, ...r };
     // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
-    try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ } }
+    try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
+    // Instagram numbers at 5:45, 12, 6 and 11 PM (src/numbers.js)
+    try { const n = await numbersTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (n) r = { numbers: n, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ } }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
 }
 // ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).

@@ -1,15 +1,13 @@
 name: Instagram collect
 
-# Once a day (about 01:45 IST) reads your Instagram account and every recent reel's numbers (read-only, official API) and stores them in the
+# Four times a day (05:45, 12:00, 18:00 and 23:00 IST) reads your Instagram account and every recent reel's numbers (read-only, official API) and stores them in the
 # site's D1 database for /performance/. Nothing is ever posted or changed on Instagram. Run it by hand any time: Actions -> "Instagram collect".
 # Needs the GitHub secrets INSTAGRAM_TOKEN, BASIC_AUTH_USER and BASIC_AUTH_PASS.
 on:
   schedule:
-    - cron: '14 20 * * *'
-    # Same-morning numbers for the 13:39 Turns Out build and the 19:00 reel (owner, 5 Nov 2026); keeps the nightly follower snapshot.
-    # 05:23 UTC = 10:53 IST, not 07:00 UTC: GitHub starts scheduled runs late (the 20:14 UTC run started 3-6 h late, 1-6 Nov) and drops some
-    # at :00, so an off-minute about 2.5 h early still lands before the 13:39 build on a normal delay and before the 19:00 build on a long one.
-    - cron: '23 5 * * *'
+    # The number reads (05:45, 12:00, 18:00 and 23:00 IST) are started by the app's own timer (src/numbers.js, client 24 Dec 2026), because GitHub starts
+    # scheduled runs hours late. This one is only the fallback: it stops at once when the site already has a read of the last 7 hours.
+    - cron: '23 14 * * *'
     # Post check (owner, 7 Nov 2026: the owner never reports a post): latest 5 posts per account, matched and auto-marked.
     # One slot for all three channels from 8 Nov 2026 (13:00 IST, owner): 13:43 IST (08:13 UTC, ~40 min after it) and 23:43 IST (18:13 UTC, catch-all).
     # Each run prints POSTED / NOT POSTED lines per channel for today.
@@ -30,6 +28,11 @@ on:
         description: Also refresh the token now (it is refreshed weekly automatically)
         type: boolean
         default: false
+      read:
+        description: full = every post and the day's follower snapshot (the morning read); numbers = the latest 50 posts, fresh numbers only
+        type: choice
+        options: ['full', 'numbers']
+        default: 'full'
       post_check:
         description: Light post check only (latest 5 posts, match + mark, POSTED lines; under a minute)
         type: boolean
@@ -70,6 +73,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
+      MODE: ${{ (github.event.schedule == '23 14 * * *' && 'fallback') || ((github.event_name == 'schedule' || inputs.post_check == true) && 'post') || (inputs.read == 'numbers' && 'numbers') || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,16 +97,12 @@ jobs:
           COMMENTS: ${{ inputs.comments }}
           COMMENTS_LIMIT: ${{ inputs.comments_limit }}
           REFRESH: ${{ inputs.refresh }}
-          MIDDAY: ${{ github.event.schedule == '23 5 * * *' }}
-          POST_CHECK: ${{ inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *') }}
         run: |
-          flags=""
-          [ "$POST_CHECK" = "true" ] && flags="$flags --post-check"
+          case "$MODE" in post) flags="--post-check" ;; numbers) flags="--midday" ;; fallback) flags="--midday --if-stale 7" ;; *) flags="--all" ;; esac
           if [ -n "$MEDIA_CHECK" ]; then node scripts/ig-collect.mjs --media-check "$MEDIA_CHECK" ${MEDIA_AT:+--at "$MEDIA_AT"} 2>&1 | tee collect.log; exit 0; fi
           if [ "$COMMENTS" = "true" ]; then
             for s in 1 2 3 4 5; do t=INSTAGRAM_TOKEN; [ $s -gt 1 ] && t=INSTAGRAM_TOKEN_$s; [ -z "${!t}" ] && continue
               echo; echo "---- account $s ----"; INSTAGRAM_TOKEN="${!t}" node scripts/ig-collect.mjs --comments ${COMMENTS_LIMIT:+--limit "$COMMENTS_LIMIT"} --slot $s --no-refresh 2>&1 | tee -a collect.log; done; exit 0; fi
-          [ "$MIDDAY" = "true" ] && flags="$flags --midday"
           [ "$DRY" = "true" ] && flags="$flags --dry"
           [ "$REFRESH" = "true" ] && flags="$flags --refresh"
           set -o pipefail   # a failed collect must fail the run, or the owner is never told (the log goes through tee)
@@ -126,7 +126,7 @@ jobs:
           fi
           exit $ok
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)
-        if: success() && inputs.comments != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
@@ -140,7 +140,7 @@ jobs:
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/yt-numbers.mjs
       - name: Keep the winners (client 19 Dec 2026, scripts/keep-winners.sh) - a reel at 1,500+ views is copied to c/keep/ so it can be a trial reel months later
-        if: success() && inputs.comments != true && inputs.dry != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.dry != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -149,7 +149,7 @@ jobs:
           bash scripts/keep-winners.sh list collect.log
           if [ -n "$(bash scripts/keep-winners.sh list collect.log)" ]; then npm ci --silent && bash scripts/keep-winners.sh scan collect.log; else echo "KEEP: no reel at 1,500+ views"; fi
       - name: Posting state (per channel, due -7..+2 days; PROBLEM lines; scripts/post-state.mjs)
-        if: success() && inputs.comments != true && inputs.dry != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        if: success() && inputs.comments != true && inputs.dry != true && env.MODE == 'full'
         continue-on-error: true
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
