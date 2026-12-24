@@ -38,7 +38,7 @@ touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat(
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
 # --- things from a holiday
 def at(o,x,y,z=0,rz=0): o.location=(x,y,TABLE+z); o.rotation_euler=(0,0,rz); return o
-cm=empty('camera_'); at(cm,-3.6,-11.6,0,.25); cm.scale=(.8,)*3
+cm=empty('camera_'); at(cm,-5.6,9.4,0,.5); cm.scale=(.8,)*3
 for o in(rbox('body',4.6,1.7,2.9,.5,coral,.12),lathe('ring',[(0,0),(1.15,0),(1.15,.9),(1.0,1.0),(.85,.7),(0,.7)],m=black,seg=96),lathe('glass',[(0,.72),(.5,.68),(.84,.6)],m=mat('lens',(.02,.03,.08),.03,coat=1.),seg=96),lathe('knob',[(0,0),(.38,0),(.38,.35),(.32,.4),(0,.4)],m=steel,seg=48),rbox('band',4.64,1.74,.9,.5,cream,.05)):
     o.parent=cm
     if o.name.startswith(('ring','glass')): o.rotation_euler=(math.pi/2,0,0); o.location=(.2,-.85,1.45)
@@ -59,7 +59,7 @@ for i in range(7):
     s=rng.uniform(.18,.42); o=lathe('pebble',[(0,0),(.7*s,.02),(s,.3*s),(.7*s,.58*s),(0,.62*s)],m=stone[i%4],seg=40,sharp=180); at(o,rng.uniform(-6,6),rng.uniform(-12.5,-9.6),0,rng.uniform(0,6)); o.scale.y=rng.uniform(.65,1)
 light()
 cam=camera(60)
-SHOT=[(-3,-1.3,.9,23,43,23,10,.8),(1.7,-1.2,.8,23.5,42,21,9,.75),(4.6,-.8,.1,27,37,16,7,.6),(8.6,-.7,0,28,35,13,5,.55),(11.2,-.1,-.7,33,27,8,3,.5),(18,-.05,-.7,33.2,23,6,2,.45)]
+SHOT=[(-3,-1.1,.2,24,42,22,10,.75),(1.7,-1.0,.1,24.5,41,20,9,.7),(4.6,-.8,-.5,27.5,37,16,7,.6),(8.6,-.7,-.6,28.5,35,13,5,.55),(11.0,-.1,-.8,34.5,27,8,3,.5),(18,-.05,-.8,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT)
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),-2.75+1.2*(1-q),.4+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']

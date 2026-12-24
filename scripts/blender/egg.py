@@ -45,13 +45,13 @@ ph=sheet('face',D,D,D/2-.001,.26,pic('face',.3,.6),red,red,face,NF,40,60); st=sh
 cod=sheet('code',9,2.4,.4,.14,pic('code',.35,.4),navy,navy,code,NF,60,40)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
 # --- breakfast
-cup=lathe('cup',[(0,0),(.95,0),(1.0,.1),(.5,.4),(.45,.8),(1.0,1.3),(1.25,2.1),(1.18,2.14),(.9,1.45),(0,1.1)],m=blue,seg=128); cup.location=(-3.4,-9.6,TABLE)
+cup=lathe('cup',[(0,0),(.95,0),(1.0,.1),(.5,.4),(.45,.8),(1.0,1.3),(1.25,2.1),(1.18,2.14),(.9,1.45),(0,1.1)],m=blue,seg=128); cup.location=(-5.7,8.2,TABLE)
 E=[(1.12*math.sin(a)*(1+.13*math.cos(a+.0)*-1),1.42*(-math.cos(a))+1.42) for a in np.linspace(0,math.pi,60)]; E[0]=(0,E[0][1]); E[-1]=(0,E[-1][1])
-egg=lathe('egg',E,m=shell,seg=128,sharp=180); egg.location=(-3.4,-9.6,TABLE+1.25)
+egg=lathe('egg',E,m=shell,seg=128,sharp=180); egg.location=(-5.7,8.2,TABLE+1.25)
 pl=lathe('plate',[(0,0),(1.8,0),(2.0,.1),(3.0,.42),(3.05,.5),(2.95,.52),(1.9,.2),(0,.16)],m=milk,seg=160); pl.location=(3.4,-11.4,TABLE)
 g2=lathe('egg2',E,m=shell,seg=128,sharp=180); g2.location=(2.4,-11.0,TABLE+1.25); g2.rotation_euler=(0,1.45,.5)
 light(); cam=camera(60)
-SHOT=[(-3,-2.5,.3,20.5,44,24,11,.85),(2.4,-2.3,.2,21.5,43,22,10,.8),(6.8,-1.5,-.2,25,38,17,7,.65),(9.6,-1.1,-.3,27,35,14,6,.6),(12.6,0,-.2,32,26,8,3,.5),(18,0,-.2,32.5,23,6,2,.45)]
+SHOT=[(-3,-2.5,.3,20.5,44,24,11,.85),(2.4,-2.3,.2,21.5,43,22,10,.8),(6.8,-1.5,-.2,25,38,17,7,.65),(9.6,-1.1,-.3,27,35,14,6,.6),(12.6,0,-.2,33.5,26,8,3,.5),(18,0,-.2,34,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),5.6+1.2*(1-q),.4+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']
     tw.hide_render=t<B['two'][0]; st.hide_render=edge(t)>5.5

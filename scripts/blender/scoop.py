@@ -23,12 +23,12 @@ def soft(X,Y,t):
     return X,TOP-np.minimum(s,u)-r*np.sin(a),.14+R-r*np.cos(a)+tail+lift
 def front(t): u=rolled(t)*MH; return TOP-u-(.60-.42*rolled(t))*(.15+.85*ease(t,B['roll'],B['roll']+.2))
 def code(X,Y,t):
-    a=B['code']+.55; k=max(0,t-a); s=X/10.6+.5
+    a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 slab('page',9.6,14.4,.9,.36,pic('page'),cream,(0,.3,TABLE))
 field=slab('field',W,1.4,.42,.36,pic('field',.35,.4),cream,(0,TOP+.95,.1)); button=slab('button',W,1.5,.5,.46,pic('button',.35,.4),rasp)
 hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),rasp,rasp,soft,NF,40,160)
-cod=sheet('code',10.6,4.1,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
+cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.62,.018,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
 # --- the ice cream counter
@@ -73,7 +73,7 @@ def hop(t,g):
     k=t-a; T=.42*g; return (max(0,3.2*g*(k/T)*(1-k/T)),min(k/T,1)) if k<T*1 else (.35*g*max(0,math.sin(math.pi*min(1,(k-T)/(.4*T)))),1.)
 light()
 cam=camera(60)
-SHOT=[(-3,-1.5,.2,21.5,43,24,11,.8),(2.4,-1.4,.1,22.5,42,22,10,.75),(6.5,-.9,.2,26,37,16,7,.6),(10,-.7,.2,28,34,13,5,.55),(12.4,-.15,.1,33,27,8,3,.5),(20,-.1,.1,33.2,23,6,2,.45)]
+SHOT=[(-3,-.9,-.5,24.5,42,22,10,.75),(2.4,-.85,-.5,25,41,20,9,.7),(6.5,-.6,-.5,27.5,37,16,7,.6),(10,-.5,-.3,29,34,13,5,.55),(12.2,-.25,.1,34.5,27,8,3,.5),(20,-.2,.1,34.8,23,6,2,.45)]
 TAPS=[*B['open'],*B['shut'],B['roll']-.05]
 for f in range(NF):
     t=f/FPS; j=jolt(t); shot(cam,f,SHOT)
@@ -84,7 +84,7 @@ for f in range(NF):
     else: y,z,tilt=REST,.02+.12*abs(j),.02*j
     button.location=(0,y,z); button.rotation_euler=(.6*tilt,0,tilt*.5); field.location.z=.1-.09*press
     away=min(1,min(abs(t-q) for q in TAPS)/.5); touch.location=(2.9+.5*away,TOP+.75-.25*away,.50+1.1*ease(away,0,1)-.06*press)
-    gone=ease(t,B['roll']+.1,B['roll']+.6); touch.location.x+=6*gone; touch.location.z+=1.5*gone
+    gone=ease(t,B['roll']+.1,B['roll']+.6); touch.location.x+=6*gone; touch.location.z+=1.5*gone; aside=ease(t,B['code']-.5,B['code'])*(1-ease(t,B['roll']-.7,B['roll']-.35)); touch.scale=(.78*(1-aside)+.001,)*3; key(touch,f,'scale')
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),5.95+1.2*(1-q),.42+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q))
     for o in(hard,easy,cod): key(o,f,'hide_render')
     for o in(button,field,touch,cod): key(o,f,'location')
