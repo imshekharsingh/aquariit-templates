@@ -11582,5 +11582,260 @@
    "hero": "two robot vacuums",
    "payoff": "check"
   }
+ },
+ "showreel-c3-why-golf-dimples": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 6: why do golf balls have dimples? Two balls get the same hit: the smooth one lands at HALF, the dimpled one at FULL; in the wind a big orange swirl holds the smooth ball back, and the dents keep that swirl small.",
+  "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/golf_dimples.py, words in golf_dimples.captions.json, sound by snd_golf_dimples.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Same hit. The dented ball flies about twice as far. ⛳\n\nA flying ball drags a pocket of swirling air behind it, and that pocket pulls it back. The dimples help the air hug the ball for longer, so the pocket is smaller and the ball keeps going.\n\nSource: Scientific American.\n\nDid you know, or did you think they were decoration? 👇",
+  "keywords": [
+   "why do golf balls have dimples",
+   "golf ball dimples",
+   "smooth golf ball",
+   "golf ball drag",
+   "how golf balls fly",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#golf",
+   "#science",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "Scientific American: how do dimples in golf balls affect their flight?",
+    "url": "https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/"
+   }
+  ],
+  "style": {
+   "lengthS": 22.1,
+   "wordsPerS": 2.3,
+   "shotChanges": 4,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a dimpled golf ball",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-golf-dimples.jpg"
+  }
+ },
+ "showreel-c3-why-can-dent": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 8: why is the bottom of a can dented? A bead rolls in the dent of a full can; with a flat bottom the fizz bulges it out and the can rocks; the dent works like a dam and holds the pressure back.",
+  "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/can_dent.py, words in can_dent.captions.json, sound by snd_can_dent.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "You paid for a full can. So why the dent? 🥤\n\nThe fizz pushes hard on every side. A flat bottom would bulge out, and the can would rock on the table. The dent works like a dam: its curve holds the pressure back.\n\nSources: The Christian Science Monitor and US patent application 2005/0109787.\n\nDid you think it was a trick? Yes or no 👇",
+  "keywords": [
+   "why is the bottom of a can curved",
+   "why are soda cans dented at the bottom",
+   "bottom of a drink can",
+   "can dome",
+   "how drink cans work",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#sodacan",
+   "#engineering",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "The Christian Science Monitor (2005): Now you know",
+    "url": "https://csmonitor.com/2005/0408/p18s02-hfgn.html"
+   },
+   {
+    "title": "US patent application 2005/0109787: container bottom",
+    "url": "https://www.google.be/patents/US20050109787"
+   }
+  ],
+  "style": {
+   "lengthS": 25.05,
+   "wordsPerS": 2.2,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "light",
+   "hero": "the domed bottom of a drink can",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-can-dent.jpg"
+  }
+ },
+ "showreel-c3-why-jeans-rivets": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 10: why do jeans have metal dots? A phone is stuffed in a pocket and the corner takes the pull; with only thread the stitches snap one by one and the corner rips; the rivet clamps the cloth together and the corner holds.",
+  "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/jeans_rivets.py, words in jeans_rivets.captions.json, sound by snd_jeans_rivets.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-01",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "You stuff your phone in there every day. So why the little metal dots? 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The dot is a rivet: it clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nWhat's the heaviest thing in your pockets? One word 👇",
+  "keywords": [
+   "why do jeans have metal dots",
+   "jeans rivets",
+   "what are the studs on jeans for",
+   "denim rivets",
+   "metal buttons on jeans pockets",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#jeans",
+   "#denim",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "Levi Strauss & Co.: the history of denim",
+    "url": "https://www.levistrauss.com/2019/07/04/the-history-of-denim/"
+   },
+   {
+    "title": "Levi Strauss & Co.: pockets, a full history",
+    "url": "https://levistrauss.com/2017/01/12/pockets-full-history/"
+   }
+  ],
+  "style": {
+   "lengthS": 27.2,
+   "wordsPerS": 2.2,
+   "shotChanges": 6,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a copper rivet on a jeans pocket",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-jeans-rivets.jpg"
+  }
+ },
+ "showreel-c3-why-teapot-dribble": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 13: why does a teapot dribble? Poured slowly, a drop sticks under the lip and drags the rest of the tea round the edge and down the spout; poured faster, the tea leaps clear in one arc.",
+  "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/teapot.py, words in teapot.captions.json, sound by snd_teapot.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "You poured the tea, and it ran down the pot. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. Pour a bit faster and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nDoes your teapot dribble? Yes or no 👇",
+  "keywords": [
+   "why does my teapot drip",
+   "teapot dribble",
+   "how to pour tea without spilling",
+   "teapot effect",
+   "tea dripping down the spout",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#tea",
+   "#science",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "TU Wien (2021): why teapots always drip",
+    "url": "https://www.tuwien.at/en/all-news/news/warum-teekannen-immer-tropfen"
+   },
+   {
+    "title": "Phys.org (2009): solving the teapot effect",
+    "url": "https://phys.org/news/2009-11-teapot-effect.html"
+   }
+  ],
+  "style": {
+   "lengthS": 22,
+   "wordsPerS": 2.3,
+   "shotChanges": 3,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "clear amber tea under a teapot spout",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-teapot-dribble.jpg"
+  }
+ },
+ "showreel-c3-why-tape-splits": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 15: why does clear tape tear to a point? Pulled hard, the tape folds tight and the fold wants to shrink, so the tears run inward; pulled slowly, the whole strip comes away; both results lie side by side at the end.",
+  "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/tape_split.py, words in tape_split.captions.json, sound by snd_tape_split.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "You peel the tape, and it tears to a point. 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet.\n\nGo slow: the fold is softer and the glue grips less. It won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFast ripper or slow peeler? One word 👇",
+  "keywords": [
+   "why does tape tear to a point",
+   "tape splitting when peeling",
+   "how to peel tape without tearing",
+   "clear tape tears",
+   "packing tape rips",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#tape",
+   "#science",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "MIT News (2008): researchers make point explaining wallpaper problem",
+    "url": "https://news.mit.edu/2008/researchers-make-point-explaining-wallpaper-problem"
+   },
+   {
+    "title": "Science News: a sticky issue",
+    "url": "https://www.sciencenews.org/article/sticky-issue"
+   },
+   {
+    "title": "NPR (2008): mathematicians explain tape's tendency to tear",
+    "url": "https://www.npr.org/2008/04/02/89300369/mathematicians-explain-tapes-tendency-to-tear"
+   }
+  ],
+  "style": {
+   "lengthS": 24,
+   "wordsPerS": 2.2,
+   "shotChanges": 3,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a strip of clear tape on a cardboard parcel",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-tape-splits.jpg"
+  }
  }
 }
