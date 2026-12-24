@@ -1,0 +1,164 @@
+[
+ {
+  "from": 0.15,
+  "to": 1.5,
+  "lines": [
+   "One of these",
+   "phones is {o:new.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 1.55,
+  "to": 2.55,
+  "lines": [
+   "One is",
+   "{o:refurbished.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 2.6,
+  "to": 3.48,
+  "lines": [
+   "Can you tell which?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 3.55,
+  "to": 4.3,
+  "lines": [
+   "You can't."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 4.35,
+  "to": 6.05,
+  "lines": [
+   "What {o:wears out}",
+   "is in here."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 6.1,
+  "to": 6.84,
+  "lines": [
+   "The {o:battery.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 6.87,
+  "to": 8.4,
+  "lines": [
+   "Refurbished",
+   "by the maker,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 8.45,
+  "to": 10.2,
+  "lines": [
+   "you usually get",
+   "{o:a new one.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 10.3,
+  "to": 11.0,
+  "lines": [
+   "Elsewhere,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 11.05,
+  "to": 12.93,
+  "lines": [
+   "it can be",
+   "down to {o:80%.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 12.97,
+  "to": 15.0,
+  "lines": [
+   "Other parts may have",
+   "been swapped too."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.08,
+  "to": 16.1,
+  "lines": [
+   "On an iPhone,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 16.13,
+  "to": 17.43,
+  "lines": [
+   "{o:Settings} can",
+   "show you."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 17.47,
+  "to": 19.5,
+  "lines": [
+   "New battery, and a",
+   "{o:year's warranty?}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 19.55,
+  "to": 20.08,
+  "lines": [
+   "{o:Worth it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 20.12,
+  "to": 21.05,
+  "lines": [
+   "Seller can't say?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.08,
+  "to": 21.58,
+  "lines": [
+   "{o:Skip it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.65,
+  "to": 22.65,
+  "lines": [
+   "Send this to someone"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 22.68,
+  "to": 24.2,
+  "lines": [
+   "about to pay",
+   "full price."
+  ],
+  "y": 1470
+ }
+]

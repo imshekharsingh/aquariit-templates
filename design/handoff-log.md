@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:15 IST · claude/project-thread-o6fq6f · Tech Mon 28 Dec: refurbished phone, scene for the render
+- scripts/blender/refurb.py (stands on powerbank.py), its artwork, captions and cover; hidden row showreel-tech-refurbished. Render: blender.yml scene=refurb frames=590, after the power bank.
+- Cut passed by the coordinator. The mixed sound is not in the repo; it is added once the client has said yes to that.
+
 ## 24 Dec 2026 ~11:40 IST · claude/project-thread-oy02ej · Main web reels Wed 30 Dec to Sun 3 Jan, built ahead (experiment control, November look)
 - 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
 - Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
