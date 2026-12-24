@@ -7,9 +7,9 @@
   {"from": 8.15, "to": 9.85, "lines": ["Your phone is", "trying to help."], "y": 1412},
   {"from": 10.2, "to": 11.4, "lines": ["Here's the fix:"], "y": 1412},
   {"from": 11.4, "to": 12.55, "lines": ["tell it to keep", "the text"], "y": 1412},
-  {"from": 12.55, "to": 13.85, "lines": ["at {b:100%.}"], "y": 1412},
+  {"from": 12.55, "to": 13.85, "lines": ["at {o:100%.}"], "y": 1412},
   {"from": 14.25, "to": 15.08, "lines": ["Now you turn it,"], "y": 1412},
-  {"from": 15.08, "to": 16.6, "lines": ["and {b:nothing jumps.}"], "y": 1412},
+  {"from": 15.08, "to": 16.6, "lines": ["and {o:nothing jumps.}"], "y": 1412},
   {"from": 0.0, "to": 16.6, "pill": "WEB FIX"},
   {"from": 16.6, "to": 18.18, "pill": "{o:Follow} for a one-line fix every day"}
 ]
