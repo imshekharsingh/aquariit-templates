@@ -18,12 +18,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
 /* the timer: a real SVG circle on a clock face */
-#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);box-shadow:inset 0 0 0 1px var(--rule)}
+#scr{left:36px;top:240px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);box-shadow:inset 0 0 0 1px var(--rule)}
 #rg{position:absolute;left:0;top:0;width:468px;height:306px;overflow:visible}
 #rg text{font:700 24px var(--u);fill:#8d877c;text-anchor:middle}
 #rg #mid{font:700 44px var(--u);letter-spacing:-.02em;fill:#f2efe8;font-variant-numeric:tabular-nums}
@@ -38,7 +38,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
-#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
 </head>
@@ -46,7 +46,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">TIMER</div>
 <div id="hud" class="a"></div>
 
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>progress</span></span><span class="ln"><span>ring</span> <span>start</span></span><span class="ln"><span class="acc">sideways?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>progress</span></span><span class="ln"><span>ring</span> <span>start</span> <span class="acc">sideways?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="rg" viewBox="0 0 468 306"><g transform="translate(234 153)"><g id="tk"></g><path id="wd" fill="none" stroke="#ff5a4a" stroke-width="26" opacity="0"/><g id="rot"><circle r="116" fill="none" stroke="#34303c" stroke-width="26"/><circle id="arc" r="116" fill="none" stroke="#ffb547" stroke-width="26" pathLength="100" stroke-dasharray="0 100"/><g id="st"><circle cx="116" r="17" fill="#121110"/><circle id="sd" cx="116" r="11" fill="#ff5a4a"/></g></g><g id="nm"></g><text id="mid" y="15"></text></g></svg></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
@@ -113,10 +113,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
     var tn = io(P(t, A.turn - .05, A.ninety + .35)), ov = 7 * Math.sin(Math.PI * P(t, A.ninety + .3, A.ninety + .75)), lv = level(t), bad = tn < .5;
     $('rot').setAttribute('transform', 'rotate(' + (-90 * tn - ov * (1 - P(t, A.ninety + .3, A.ninety + .75))).toFixed(2) + ')');
     $('arc').setAttribute('stroke-dasharray', (lv * 100).toFixed(2) + ' 200');
@@ -129,13 +129,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('wd').setAttribute('stroke', ghost ? '#f2efe8' : '#ff5a4a'); $('wd').setAttribute('stroke-width', ghost ? 4 : 26);
     $('wd').setAttribute('stroke-dasharray', ghost ? '2 12' : '5 7'); $('wd').setAttribute('stroke-linecap', ghost ? 'round' : 'butt');
     $('wd').setAttribute('opacity', (ghost ? P(t, A.fill - .1, A.fill + .1) * (1 - P(t, A.but - .35, A.but - .12)) : wq > 0 ? .9 * (1 - gone) : 0).toFixed(2)); $('scr').querySelector('g').appendChild($('wd')); $('scr').querySelector('g').appendChild($('nm')); $('scr').querySelector('g').appendChild($('mid'));
-    var nk = rise * 1; ['12', '3', '6', '9'].forEach(function(n, i){ var e = $('n' + i), hot = i === 0 ? win(t, A.top - .05, A.but, .2) + P(t, A.twelve - .1, A.twelve + .1) : i === 1 ? win(t, A.three - .1, A.turn, .2) : 0; e.setAttribute('opacity', nk.toFixed(2)); e.style.fill = hot > .4 ? (i === 1 ? '#ff5a4a' : t > A.fix ? '#ffb547' : '#f2efe8') : '#8d877c'; });
+    var nk = 1; ['12', '3', '6', '9'].forEach(function(n, i){ var e = $('n' + i), hot = i === 0 ? win(t, A.top - .05, A.but, .2) + P(t, A.twelve - .1, A.twelve + .1) : i === 1 ? win(t, A.three - .1, A.turn, .2) : 0; e.setAttribute('opacity', nk.toFixed(2)); e.style.fill = hot > .4 ? (i === 1 ? '#ff5a4a' : t > A.fix ? '#ffb547' : '#f2efe8') : '#8d877c'; });
     var sec = Math.round(180 * (1 - lv)), md = t < A.scores - .05 || t < A.works ? Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) : t < A.loaders - .05 ? String(Math.round(lv * 100)) : Math.round(lv * 100) + '%';
     if (t >= A.leave && t < A.but) md = '3:00'; $('mid').textContent = md; $('mid').style.fontSize = /%$/.test(md) ? '38px' : '44px';
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
-    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
     dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
     $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
     var ph = t < A.fix ? 0 : 1, k0 = P(t, A.top - .05, A.top + .2), k1 = P(t, A.three - .1, A.three + .15);
@@ -152,7 +152,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'STARTS AT ' + (bad ? '<b class="r">3</b>' : '<b class="y">12</b>');
     else H = 'CSS <b>1 LINE</b>';
-    $('hud').innerHTML = H;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }

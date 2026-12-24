@@ -1,0 +1,15 @@
+[
+  {"from": 0, "to": 1.1, "lines": ["Why does your", "text {o:grow}"], "y": 1412},
+  {"from": 1.1, "to": 2.35, "lines": ["when you turn", "your phone?"], "y": 1412},
+  {"from": 2.7, "to": 4.0, "lines": ["Upright, it's fine."], "y": 1412},
+  {"from": 4.45, "to": 6.08, "lines": ["Sideways, the", "words {o:swell}"], "y": 1412},
+  {"from": 6.08, "to": 7.8, "lines": ["and push each other", "{o:off the screen.}"], "y": 1412},
+  {"from": 8.15, "to": 9.85, "lines": ["Your phone is", "trying to help."], "y": 1412},
+  {"from": 10.2, "to": 11.4, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 11.4, "to": 12.55, "lines": ["tell it to keep", "the text"], "y": 1412},
+  {"from": 12.55, "to": 13.85, "lines": ["at {b:100%.}"], "y": 1412},
+  {"from": 14.25, "to": 15.08, "lines": ["Now you turn it,"], "y": 1412},
+  {"from": 15.08, "to": 16.6, "lines": ["and {b:nothing jumps.}"], "y": 1412},
+  {"from": 0.0, "to": 16.6, "pill": "WEB FIX"},
+  {"from": 16.6, "to": 18.18, "pill": "{o:Follow} for a one-line fix every day"}
+]

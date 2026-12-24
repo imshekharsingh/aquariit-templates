@@ -18,12 +18,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
 /* the page as four sheets (canvases) in one 3D space */
-#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;perspective:1500px;perspective-origin:50% 40%}
+#scr{left:36px;top:240px;width:468px;height:306px;transform-origin:50% 0;perspective:1500px;perspective-origin:50% 40%}
 #w3{position:absolute;left:0;top:0;width:468px;height:306px;transform-style:preserve-3d}
 #w3 canvas{position:absolute;left:0;top:0;width:468px;height:306px}
 /* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
@@ -37,7 +37,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
-#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
 </head>
@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">LAYERS</div>
 <div id="hud" class="a"></div>
 
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span></span><span class="ln"><span>menu</span> <span class="acc">stuck</span></span><span class="ln"><span>under</span> <span>the</span></span><span class="ln"><span>card?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span> <span>menu</span></span><span class="ln"><span class="acc">stuck</span> <span>under</span> <span>the</span> <span>card?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><div id="w3"><canvas id="q0" width="1404" height="918"></canvas><canvas id="q1" width="1404" height="918"></canvas><canvas id="q2" width="1404" height="918"></canvas><canvas id="q3" width="1404" height="918"></canvas></div></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
@@ -112,10 +112,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
     var ap = io(P(t, A.only - .1, A.only + .8)) * (1 - io(P(t, A.takes + .1, A.takes + .95))), up = io(P(t, A.up - .1, A.up + .55)), bad = up < .5, sway = Math.sin((t - A.only) * 1.2);
     $('w3').style.transform = 'translateY(' + (68 * ap).toFixed(1) + 'px) rotateX(' + (57 * ap).toFixed(2) + 'deg) rotateZ(' + ((-24 + 2.2 * sway) * ap).toFixed(2) + 'deg) scale(' + (1 - .33 * ap).toFixed(3) + ')';
     // height of each sheet above the page: the card (later in the HTML) over the header, until the header has a number
@@ -138,7 +138,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
-    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
     dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
     $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
     var ph = t < A.fix ? 0 : 1, k0 = P(t, A.its - .05, A.its + .2), k1 = P(t, A.no - .1, A.no + .15);
@@ -155,7 +155,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'MENU ' + (bad ? '<b class="r">UNDER</b>' : '<b class="y">ON TOP</b>');
     else H = 'CSS <b>1 LINE</b>';
-    $('hud').innerHTML = H;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }

@@ -489,6 +489,135 @@
      ]
     }
    ]
+  },
+  {
+   "key": "toggle",
+   "name": "re.toggle",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/re.toggle/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/retoggle-logo-1080.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "re.toggle",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@re.toggle",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Created 24 Dec, 18:11"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "Everyday controls, made beautiful.\nOne touch, and everything changes.\nReal sounds, so turn yours on.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "link",
+       "label": "Link to YouTube",
+       "text": "https://www.youtube.com/@re.toggle",
+       "where": "Instagram app > your profile > Edit profile > Links > Add external link",
+       "use": "Sends Instagram visitors to the Shorts channel.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UCY9kAGeCvNWaqBQWkYrlAGg",
+     "view": "https://www.youtube.com/@re.toggle",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/retoggle-logo-1080.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "banner",
+       "label": "Banner",
+       "file": "/channels/retoggle-banner.png",
+       "where": "YouTube Studio > Customization > Profile > Banner image",
+       "use": "The wide picture at the top of the channel page.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "re.toggle",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@re.toggle",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "ok",
+       "note": "Created 24 Dec, 18:11"
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "Everyday controls, made beautiful. One touch, and everything changes. Every sound is a real recording, so turn yours on.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "Tells a new visitor what they get if they subscribe.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "link",
+       "label": "Link to Instagram",
+       "text": "https://www.instagram.com/re.toggle/",
+       "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
+       "use": "Sends YouTube visitors to Instagram.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "re.toggle",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "todo",
+       "note": "New channel, 24 Dec"
+      }
+     ]
+    }
+   ]
   }
  ],
  "other": [

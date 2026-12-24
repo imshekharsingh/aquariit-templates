@@ -84,6 +84,7 @@ jobs:
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
+          INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
           DRY: ${{ inputs.dry }}
@@ -99,7 +100,7 @@ jobs:
           [ "$POST_CHECK" = "true" ] && flags="$flags --post-check"
           if [ -n "$MEDIA_CHECK" ]; then node scripts/ig-collect.mjs --media-check "$MEDIA_CHECK" ${MEDIA_AT:+--at "$MEDIA_AT"} 2>&1 | tee collect.log; exit 0; fi
           if [ "$COMMENTS" = "true" ]; then
-            for s in 1 2 3 4; do t=INSTAGRAM_TOKEN; [ $s -gt 1 ] && t=INSTAGRAM_TOKEN_$s; [ -z "${!t}" ] && continue
+            for s in 1 2 3 4 5; do t=INSTAGRAM_TOKEN; [ $s -gt 1 ] && t=INSTAGRAM_TOKEN_$s; [ -z "${!t}" ] && continue
               echo; echo "---- account $s ----"; INSTAGRAM_TOKEN="${!t}" node scripts/ig-collect.mjs --comments ${COMMENTS_LIMIT:+--limit "$COMMENTS_LIMIT"} --slot $s --no-refresh 2>&1 | tee -a collect.log; done; exit 0; fi
           [ "$MIDDAY" = "true" ] && flags="$flags --midday"
           [ "$DRY" = "true" ] && flags="$flags --dry"
@@ -118,6 +119,10 @@ jobs:
           if [ -n "$INSTAGRAM_TOKEN_4" ]; then   # the fourth account, One Last Thing @onelastthing.stories (client, 24 Dec 2026)
             echo; echo "---- fourth account ----"
             INSTAGRAM_TOKEN="$INSTAGRAM_TOKEN_4" node scripts/ig-collect.mjs $flags --slot 4 2>&1 | tee -a collect.log || ok=1
+          fi
+          if [ -n "$INSTAGRAM_TOKEN_5" ]; then   # the fifth account, re.toggle @re.toggle (client, 24 Dec 2026)
+            echo; echo "---- fifth account ----"
+            INSTAGRAM_TOKEN="$INSTAGRAM_TOKEN_5" node scripts/ig-collect.mjs $flags --slot 5 2>&1 | tee -a collect.log || ok=1
           fi
           exit $ok
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)

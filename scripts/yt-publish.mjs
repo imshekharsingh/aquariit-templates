@@ -9,7 +9,7 @@
 //              (POST /api/shorts/claim) before the upload. If either cannot be read, nothing goes up and he gets one alert. Then it marks the key (/api/shorts).
 //   MODE=dress REEL=<reel> [VIDEO=<id>]      no upload: puts the reel's cover on a Short already up (VIDEO, else the link the app keeps) and adds it to the
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
-//   MODE=check REEL=<web|tech|c3|story>     no upload, no change: names the connected channel, its newest 50 uploads with their views, and whether its playlist exists. For a new channel
+//   MODE=check REEL=<web|tech|c3|story|toggle>     no upload, no change: names the connected channel, its newest 50 uploads with their views, whether its playlist exists and the permissions given. For a new channel
 //              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
@@ -116,6 +116,8 @@ if (CHECK) {
   for (const x of up5) { const id = x.snippet.resourceId.videoId, v = by[id] || {}; console.log(`On the channel: ${x.snippet.publishedAt.slice(0, 16)} ${id} views ${v.viewCount ?? '?'} likes ${v.likeCount ?? '?'} comments ${v.commentCount ?? '?'} "${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`); }
   const pls = await api('/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50');
   console.log(`PLAYLIST: ${pls.ok ? (pls.j.items || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'none' : `could not read the playlists (HTTP ${pls.status})`}. Set for uploads: ${ycfg.playlist ? `"${ycfg.playlist}"` : 'none'}.`);
+  const ti = await fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'POST', body: new URLSearchParams({ access_token: acc.access_token }) }).then((x) => x.json(), () => null);   // names only; the key is never printed
+  console.log(`PERMISSIONS: ${ti && ti.scope ? ti.scope.split(' ').map((x) => x.split('/').pop()).join(', ') : 'could not read'}`);
   process.exit(0);
 }
 if (MODE === 'dress') {
@@ -181,7 +183,7 @@ if (MODE === 'post') { const c = await claim(DRY ? 'look' : 'take');
 if (DRY) { console.log('DRY: stopped before the upload.'); process.exit(0); }
 
 const privacy = MODE === 'test' ? 'unlisted' : 'public';
-const meta = { snippet: { title, description, ...(MODE === 'post' ? { tags: [reelTag(REEL)] } : {}), categoryId: { c3: '27', story: '24' }[CH] || '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
+const meta = { snippet: { title, description, ...(MODE === 'post' ? { tags: [reelTag(REEL)] } : {}), categoryId: { c3: '27', story: '24', toggle: '24' }[CH] || '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
 const free = async (msg) => { if (MODE === 'post') await claim('free'); await halt(msg); };   // only when it is certain that nothing went up
 const start = await fetch(`${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify(meta) }).catch((e) => ({ ok: false, status: String(e.message || e), headers: new Headers(), json: async () => ({}) }));
 const loc = start.headers.get('location');

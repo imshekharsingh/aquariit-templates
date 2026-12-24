@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-8-midnight",
+ "seek": "design/story-samples/showreel-story-8-midnight.html",
+ "dur": 38.0,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 1.0,
+ "voice": null,
+ "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group.",
+ "keywords": [
+  "new year's eve",
+  "chat story",
+  "grandpa",
+  "family group chat",
+  "animated short",
+  "family"
+ ],
+ "hashtags": [
+  "#newyearseve",
+  "#grandpa",
+  "#family",
+  "#shortstory",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 38.0,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the phone's own chat fills the frame; older messages scroll away under its header"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    38,
+    "older messages scroll away under the chat's header, as in any phone chat; every message is clear while it is being read"
+   ]
+  ]
+ }
+}

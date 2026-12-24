@@ -10,8 +10,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isLean } from './lean.mjs';
 
-export const AUTO_CHANNELS = ['web', 'tech', 'c3', 'story'];
-export const SLOT_OF = { web: 1, tech: 2, c3: 3, story: 4 };
+export const AUTO_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
+export const SLOT_OF = { web: 1, tech: 2, c3: 3, story: 4, toggle: 5 };
 const lastLine = (text, re) => (String(text || '').match(re) || []).pop() || '';
 export function reviewPass(text) {
   const lp = lastLine(text, /^\s*[-*]?\s*LEARNING PASS:\s*(YES|NO)\b.*$/gim).trim();
