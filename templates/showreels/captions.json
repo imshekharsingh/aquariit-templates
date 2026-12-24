@@ -8760,12 +8760,11 @@
  "showreel-c3-why-escalator-brushes": {
   "channel": "c3",
   "engine": "blender",
-  "concept": "Turns Out · Why is it like that? Nº 4: why do escalators have brushes? A shoe rubs along the bristles as if they were a shoe brush; behind them is a gap where the moving steps meet the still wall, and a loose lace gets pulled in; the brush slides back over the gap and its touch moves the foot away.",
-  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/escalator.py, words in escalator.captions.json, sound by snd_escalator.py). Uploads only on the client's approval in the app; planned Sat 26 Dec 20:00.",
+  "concept": "Turns Out · Why is it like that? Nº 2: why do escalators have brushes? A shoe rubs along the bristles as if they were a shoe brush; behind them is a gap where the moving steps meet the still wall, and a loose lace gets pulled in; the brush slides back over the gap and its touch moves the foot away.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/escalator.py, words in escalator.captions.json, sound by snd_escalator.py). Uploads only on the client's approval in the app; planned Thu 24 Dec 14:00.",
   "postOn": "2026-12-24",
-  "status": "finishing",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Escalator brushes aren't there to clean your shoes. 👟\n\nThe steps move, the wall beside them doesn't, and there's a small gap in between. The brush covers that gap, and when the bristles touch your shoe, that's your cue to move your foot away from the edge.\n\nSo tie your laces, stand in the middle of the step and keep your feet off the sides.\n\nSources: California's escalator rules, the US Consumer Product Safety Commission and Elevator World.\n\nHave you ever polished your shoes on one? Yes or no 👇",
   "keywords": [
@@ -8810,7 +8809,13 @@
    "hero": "a red sneaker against the black brush along an escalator step",
    "firstSecondTension": "yes",
    "payoff": "fact"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Sixteen full-size frames passed, and the stored film matches them (pictures only)",
+   "by": "coordinator 24 Dec 09:05 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-school-play-zoom": {
   "channel": "tech",
