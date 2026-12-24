@@ -1141,7 +1141,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-26-longname.jpg"
   },
-  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the voice."
+  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the voice.",
+  "looked": {
+   "ok": true,
+   "line": "Same words, scenes and ending as the posted version, and sharper",
+   "by": "coordinator 24 Dec 07:15 IST"
+  }
  },
  "showreel-27-keyboard": {
   "postOn": "2026-11-05",
