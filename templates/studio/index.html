@@ -541,6 +541,7 @@ function studioUploads(x){ var A = S.auto, a = A && A.channels; if (!a) return t
 function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x); var r = S.review[x.key], lk = capOf(x.name).looked;
   if (r && r.state === 'approved' && r.valid) { x.at = r.time || x.at; x.rv = r; return x; }
   x.rv = r || null;
+  if (r && r.state === 'changed' && r.time) x.at = r.time;   // his approval was cancelled by a new cover, video or caption: the time he chose stays
   if (!r && S.reviewErr) { x.st = 'unknown'; return x; }
   if (r && r.state === 'rework') { x.st = 'rework'; return x; }
   // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the new version
