@@ -118,8 +118,8 @@ def rput(k,up=0.,sq=1.,spin=0.,show=True,pull=0.,g=0.,tilt=0.):
 PHM=mat('phone',(.010,.075,.050),.28,coat=.7,coat_r=.12); TAN=mat('tan',(.42,.19,.07),.5,coat=.15)      # dark, so the white words stay clear while it passes behind them
 def phone():
     g=empty('phone'); b=rbox('pb',7.0,13.6,.95,1.15,PHM,.16,12); b.parent=g; b.rotation_euler=(-math.pi/2,0,0); b.location=(0,0,0); f=rbox('pf',7.06,13.66,.42,1.17,CREAM,.05,12); f.parent=g; f.rotation_euler=(-math.pi/2,0,0); f.location=(0,.26,0)
-    m=rbox('pc',2.7,2.9,.22,.75,PHM,.08,10); m.rotation_euler=(-math.pi/2,0,0); m.location=(-1.75,.90,4.9); m.parent=g
-    for dx,dz in((-.6,.62),(.6,.0),(-.6,-.62)): c=lathe('ln',[(0,0),(.46,0),(.46,.14),(.40,.17),(0,.17)],m=GLASS,seg=64); c.rotation_euler=(-math.pi/2,0,0); c.location=(-1.75+dx,1.10,4.9+dz); c.parent=g; q=lathe('lr',[(.43,0),(.54,0),(.54,.17),(.50,.20),(.43,.20)],m=BRASS,seg=64); q.rotation_euler=(-math.pi/2,0,0); q.location=c.location; q.parent=g
+    m=rbox('pc',2.5,2.4,.22,.72,PHM,.08,10); m.rotation_euler=(-math.pi/2,0,0); m.location=(-1.8,.90,5.3); m.parent=g
+    for dx,dz in((-.55,.55),(.55,.0),(-.55,-.55)): c=lathe('ln',[(0,0),(.46,0),(.46,.14),(.40,.17),(0,.17)],m=GLASS,seg=64); c.rotation_euler=(-math.pi/2,0,0); c.location=(-1.8+dx,1.10,5.3+dz); c.parent=g; q=lathe('lr',[(.43,0),(.54,0),(.54,.17),(.50,.20),(.43,.20)],m=BRASS,seg=64); q.rotation_euler=(-math.pi/2,0,0); q.location=c.location; q.parent=g
     return g
 PH=phone()
 def wallet():
@@ -132,7 +132,7 @@ TH={'phone':(3.6,1.10),'wallet':(4.4,1.36)}
 def inside(d): "how much the cloth stands out over a thing pushed in by d"; return 1.30*e(d,-.6,5.)
 def haze(): w=S.world.node_tree; out=next(n for n in w.nodes if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; b=w.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value=(.30,.43,.30,1); b.inputs[1].default_value=1.; lp=w.nodes.new('ShaderNodeLightPath'); mx=w.nodes.new('ShaderNodeMixShader'); w.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); w.links.new(old,mx.inputs[1]); w.links.new(b.outputs[0],mx.inputs[2]); w.links.new(mx.outputs[0],out.inputs[0])
 CUTS=[0,7.0,16.9,22.6,END]
-FULL=10.4   # how deep the phone sits
+FULL=10.0   # how deep the phone sits
 def push(t,t0,deep=FULL,d0=-9.,T=.62):
     "a drop into the pocket with a small bounce"
     x=(t-t0)/T
@@ -144,7 +144,7 @@ def state(t):
     if n==0:
         # rivets land, the phone drops in and springs out, the rivets jump off
         ta,tb,tc=.16,1.05,1.75; hit=lambda q: math.exp(-9*(t-q))*math.cos(30*(t-q)) if t>q else 0
-        d=push(t,tc,FULL,-17.) if t<3.6 else FULL-(FULL+17)*e(t,3.6,4.35); d+=(1.1*math.sin((t-2.95)/.34*math.pi) if 2.95<t<3.29 else 0); drop(PH,PR,d,.05*math.exp(-3*max(0,t-tc-.62))); pull=.9*hit(tc+.62)*(t>tc+.62)+.5*hit(3.12)*(t>3.12)+.25*e(d,0,8)
+        d=push(t,tc,FULL,-17.) if t<3.6 else FULL-(FULL+17)*e(t,3.6,4.35); d+=(.7*math.sin((t-2.95)/.34*math.pi) if 2.95<t<3.29 else 0); drop(PH,PR,d,.05*math.exp(-3*max(0,t-tc-.62))); pull=.9*hit(tc+.62)*(t>tc+.62)+.5*hit(3.12)*(t>3.12)+.25*e(d,0,8)
         for i,(k,q) in enumerate(((('r',-1),ta),(('r',1),tb))):
             up=6.*max(0,1-(t/q))**1.3 if t<q else 0; off=t-(5.55-.25*i); u2=off*13-5*off*off if off>0 else 0; rput(k,up+(u2 if off>0 else 0)*1.2,1-.45*max(0,hit(q)),t*9*(t<q)+(off*8 if off>0 else 0),off<1.1,pull,inside(d)); 
             if off>0: RV[k].location.z+=off*2.2-14*off*off; RV[k].location.x+=(1 if k[1]>0 else -1)*off*2.5
@@ -174,8 +174,8 @@ def state(t):
         PR.set(t,inside(d),.12+.6*e(d,-4,0)*(1-.5*e(d,2,9)),0,pr); PL.set(t,inside(dl),.12+.7*e(dl,-4,0)*(1-.5*e(dl,2,7)),0,pl); vis(PH,d>-13.9); vis(WL,dl>-13.9)
     return n
 # camera: position, aim, lens, focus, softness, roll
-CK={0:[(0,(18.6,14.,-9.7),(15.3,0,-10.9),50,(15.8,.4,-11.8),.24,-4),(.45,(18.2,15.,-9.6),(15.0,0,-11.),50,(15.8,.4,-11.8),.24,-4),(1.9,(16.5,32,-9.),(11.2,0,-13.0),46,(12,.8,-12.6),.34,-3),(4.2,(7.5,33.5,-5.5),(11.0,0,-13.0),46,(12,.8,-12.6),.34,1),(5.5,(15.5,20.5,-10.2),(14.0,0,-12.0),48,(15.8,.4,-11.8),.28,-2),(7.0,(18.5,15.5,-10.),(15.2,0,-11.6),49,(15.8,.3,-11.8),.24,-4)],
- 1:[(7.0,(4.,34,-3.5),(10.8,0,-13.2),45,(10,.8,-12.6),.4,2),(8.4,(7.5,30,-5.),(11.6,0,-13.0),46,(12,.8,-12.6),.4,1),(10.5,(14.0,22,-8.),(13.7,0,-12.4),49,(15,1.,-12.4),.32,0),(14.6,(16.5,20,-8.),(13.6,0,-12.6),49,(15,1.2,-12.6),.32,-1),(16.9,(15.,25,-7.),(12.6,0,-13.1),48,(14,1.5,-13.1),.34,-1)],
+CK={0:[(0,(18.6,14.,-9.7),(15.3,0,-10.9),50,(15.8,.4,-11.8),.24,-4),(.45,(18.2,15.,-9.6),(15.0,0,-11.),50,(15.8,.4,-11.8),.24,-4),(1.9,(16.5,32,-9.),(11.2,0,-13.0),46,(12,.8,-12.6),.34,-3),(4.2,(7.5,33.5,-5.5),(11.0,0,-13.0),46,(12,.8,-12.6),.34,1),(5.5,(15.5,20.5,-10.2),(14.0,0,-11.4),48,(15.8,.4,-11.8),.28,-2),(7.0,(18.5,15.5,-10.),(15.2,0,-10.8),49,(15.8,.3,-11.8),.24,-4)],
+ 1:[(7.0,(4.,34,-3.5),(10.8,0,-13.2),45,(10,.8,-12.6),.4,2),(8.4,(7.5,30,-5.),(11.6,0,-13.0),46,(12,.8,-12.6),.4,1),(10.5,(14.0,22,-8.),(13.7,0,-12.4),49,(15,1.,-12.4),.32,0),(14.6,(16.5,20,-8.),(13.9,0,-12.4),53,(15,1.2,-12.6),.32,-1),(16.9,(15.,25,-7.),(12.6,0,-13.1),48,(14,1.5,-13.1),.34,-1)],
  2:[(16.9,(21.,15,-9.),(15.4,0,-11.7),52,(15.8,.5,-11.8),.24,-3),(18.7,(20.,16.5,-8.6),(15.0,0,-11.9),51,(15.6,.5,-11.8),.24,-2),(22.6,(13.5,33,-6.),(11.2,0,-13.0),46,(14,.8,-12.6),.34,0)],
  3:[(22.6,(5.,70,-3.),(.6,0,-13.),31,(0,1,-12.6),.6,-1),(END,(-3.,66,-4.),(0,0,-13.1),30.5,(0,1,-12.6),.6,1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
