@@ -9596,7 +9596,7 @@
   "channel": "web",
   "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
@@ -9631,13 +9631,7 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
-  },
-  "looked": {
-   "ok": true,
-   "line": "The fault is clear without sound, the slider explains it simply, and the fix is one line you can paste. Judged from the sheet and the cover, without the sound.",
-   "by": "coordinator 24 Dec 15:07 IST"
-  },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  }
  },
  "showreel-107-innerradius": {
   "channel": "web",

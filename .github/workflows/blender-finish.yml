@@ -40,7 +40,7 @@ jobs:
         run: |
           [[ "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$CAPTIONS" =~ ^[a-z0-9_.-]+\.json$ && "$SOUND" =~ ^(private|[a-z0-9_.-]+\.(flac|m4a|wav|py))$ && "$VOICE_RUN" =~ ^[0-9]*$ ]] || { echo "::error::bad input"; exit 1; }
           for f in "$CAPTIONS" "$SOUND"; do [[ "$f" == private || -s "scripts/blender/$f" ]] || { echo "::error::scripts/blender/$f is not in the repository"; exit 1; }; done
-          [[ "$SOUND" != *.py || -n "$VOICE_RUN" ]] || { echo "::error::a snd_*.py needs voice_run"; exit 1; }
+          [[ "$SOUND" != *.py || "$SOUND" == snd_story_*.py || -n "$VOICE_RUN" ]] || { echo "::error::a snd_*.py needs voice_run"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,7 +55,10 @@ jobs:
         run: |
           bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" silent.mp4
           mix="scripts/blender/$SOUND"
-          if [[ "$SOUND" == *.py ]]; then
+          if [[ "$SOUND" == snd_story_*.py ]]; then          # a wordless story: no voice take, only the recordings in the repository
+            /usr/bin/python3 "$mix" mix.wav
+            mix=mix.wav
+          elif [[ "$SOUND" == *.py ]]; then
             api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions"
             : > voice.log
             for id in $(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$api/runs/$VOICE_RUN/jobs" | jq '.jobs[] | select(.conclusion == "success") | .id'); do
