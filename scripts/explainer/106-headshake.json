@@ -1,0 +1,134 @@
+{
+ "name": "showreel-106-headshake",
+ "seek": "scripts/explainer/106-headshake.html",
+ "style": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
+ "dur": 24.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your header shake when you scroll? Scroll past a line, and it shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.5
+ },
+ "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
+ "keywords": [
+  "sticky header shaking",
+  "sticky header flickers on scroll",
+  "shrinking header css",
+  "header jumps when scrolling",
+  "scroll anchoring",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Guides/Scroll_anchoring",
+   "note": "MDN scroll anchoring"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-bottom",
+   "note": "own test, Chromium, 24 Dec 2026"
+  }
+ ],
+ "series": {
+  "n": 88
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 23.806581395348832,
+  "beats": [
+   [
+    0,
+    13.58752325581395,
+    "the header shrinks and grows by itself"
+   ],
+   [
+    13.58752325581395,
+    16.492662790697672,
+    "the fix: a margin as big as the space it lost"
+   ],
+   [
+    16.492662790697672,
+    23.806581395348832,
+    "it shrinks once and stays"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    13.487523255813949
+   ],
+   [
+    13.487523255813949,
+    23.806581395348832,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.4693837209302325,
+    3.0193837209302323,
+    "the card rises"
+   ],
+   [
+    14.699639534883715,
+    15.299639534883715,
+    "the space comes back"
+   ],
+   [
+    16.492662790697672,
+    17.89266279069767,
+    "the page scrolls past the line once"
+   ]
+  ]
+ }
+}
