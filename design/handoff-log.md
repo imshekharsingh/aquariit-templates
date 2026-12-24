@@ -5167,3 +5167,6 @@ showreel-c3-why-manhole: the Blender film (finish run 51478674540, 25.2 s) is st
 
 ## 24 Dec 2026 ~07:10 IST · Trial and repost videos ready 5 days ahead
 The Sun 27 repost (26-longname) showed "Being made" because its expired video was only due back 2 days before; the client approves days ahead, so trial-daily prepare now covers today + 5 days.
+
+## 24 Dec 2026 ~07:20 IST · Long-name repost: cover pinned, a note before approving
+r2 promote replaces a reel's cover with its 1.0 s frame unless captions.json has a `cover`, so 26-longname's good cover is pinned as `cover.image` before its full-size copy goes in. New captions field `askNote`: one line shown as "Before you approve" on the review sheet, for what the studio could not check itself (here: the voice by ear).
