@@ -74,6 +74,10 @@ Refs 52, 53, 54 (24 Dec 2026, owner uploads, "super clean"; read from stills 0.2
 - RS-54-1 whole screen first, then the camera glides to one part and never leaves that screen; values fill in as it arrives -> Tech reels started after 2 Jan, one or two panels, light blur
 - RS-54-2 one highlighted value among grey ones -> any comparison of numbers
 - Not taken: grey-on-grey text (~2.7:1), ten panels of tiny text, fast blurred moves, a title under Instagram's header, a black logo ending that breaks the loop
+Ref 55 (24 Dec 2026, owner upload: one 27 s film cut from the same Windows ad scenes the paper look came from; read from stills and 12-15 fps strips, sound measured only, views hidden). Only what is new:
+- RS-55-1 the surface around a pressed button reacts: rings spread in the screen round the button, a face sinks into the page in ~0.3 s -> planned paper-look web trial "Why do people tap Send twice?" (after 6 Jan, if the 30 Dec comparison favours the paper look)
+- RS-55-2 the pointer causes every change: a stacked list opens exactly where it points -> paper look, one action per reel
+- Not taken: about 15 scenes in 25 s, pastel colours on web, the wide picture, ~2 sound hits a second
 
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.

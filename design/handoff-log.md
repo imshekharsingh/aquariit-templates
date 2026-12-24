@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~22:30 IST · claude/ref-55-notes · Reference 55 studied
+- Done: lines RS-55-1 and RS-55-2 in design/references.md; same scenes as the paper-look reference. "Why do people tap Send twice?" is now planned as a paper-look trial after 6 Jan.
+
 ## 24 Dec 2026 ~21:20 IST · claude/project-thread-bauu45 · One Last Thing: red glove, half pencil, first night, cat
 - Red glove (Sun 3 Jan), First night alone (Tue 5), Is this your cat? (Wed 6): showreel.yml, configs design/story-samples/showreel-story-11-red-glove, -13-first-night, -14-cat, 3 parts each.
 - Half pencil (Mon 4 Jan): Blender film story_pencil.py (724 frames, 16 samples, 1080x1920), sound snd_story_pencil.py. All four are in design/render-queue; the spare key, button and soup now get captions and sound by themselves after their render.
