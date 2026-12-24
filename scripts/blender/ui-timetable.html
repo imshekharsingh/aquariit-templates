@@ -1,0 +1,15 @@
+<!-- The interface on the sheets of timetable.py. Pictures: node scripts/blender/ui-sheets.cjs timetable (100 css px = 1 scene unit). -->
+<style>*{box-sizing:border-box;margin:0;font-family:Inter,sans-serif;color:#14202b}body{background:transparent}.b{position:relative;overflow:hidden}
+#page{width:920px;height:1380px;background:#f1f4f6}#page h1{position:absolute;left:62px;top:84px;font-weight:700;font-size:104px;letter-spacing:-3px}#page p{position:absolute;left:66px;top:212px;font-weight:500;font-size:46px;color:#5b6b78}
+.r{display:flex;height:130px;align-items:center;border-top:3px solid #dfe6ea;font-weight:600;font-size:62px;background:#fff}.r.h{height:95px;font-size:42px;font-weight:500;border:0}.r.h *{color:#5b6b78}
+.r b{font:inherit;width:360px;padding-left:64px}.r i{font-style:normal;width:270px;text-align:center;font-variant-numeric:tabular-nums}.r.on{background:#ffd27a;font-weight:700}
+#tab{width:1170px}#names{width:360px}
+#code{width:880px;height:372px;background:#14202b;padding:42px 50px}#code div{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:74px;line-height:96px;letter-spacing:-2px;white-space:pre;color:#fff}#code em{font:inherit;color:#ffd27a}
+#tick{width:460px;height:230px;background:#ff4b26;padding:26px 32px}#tick *{color:#fff}#tick h3{font-weight:700;font-size:52px;letter-spacing:-1px}#tick p{font-weight:500;font-size:32px;margin-top:6px}#tick i{position:absolute;right:28px;bottom:26px;width:150px;height:60px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 11px,#fff 11px 14px,transparent 14px 22px)}
+</style>
+<div class=b id=page><h1>Departures</h1><p>Friday morning</p></div><div class=b id=tab></div><div class=b id=names></div>
+<div class=b id=code><div>position: <em>sticky</em>;</div><div>left: <em>0</em>;</div><div>background: <em>white</em>;</div></div>
+<div class=b id=tick><h3>Day return</h3><p>Any train</p><i></i></div>
+<script>const R=[['Elmford','08:40',2,'9.80'],['Northbay','08:55',6,'14.20'],['Saltmere','09:15',4,'12.40'],['Pinewick','09:30',1,'7.60'],['Harlow','09:50',3,'18.00']],on=r=>r[1]=='09:15'?'on':'';
+tab.innerHTML='<div class="r h"><b>To</b><i>Leaves</i><i>Platform</i><i>Fare</i></div>'+R.map(r=>`<div class="r ${on(r)}"><b>${r[0]}</b><i>${r[1]}</i><i>${r[2]}</i><i>${r[3]}</i></div>`).join('');
+names.innerHTML='<div class="r h"><b>To</b></div>'+R.map(r=>`<div class="r ${on(r)}"><b>${r[0]}</b></div>`).join('')</script>
