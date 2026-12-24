@@ -1,0 +1,65 @@
+{
+ "series": "c3",
+ "ep": 15,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.8,
+ "hook": [
+  [
+   "You peel the tape.",
+   "It tears to a point."
+  ],
+  0,
+  3.35
+ ],
+ "title": [
+  [],
+  3.4,
+  3.4
+ ],
+ "captions": [
+  [
+   3.7,
+   6.1,
+   "Pull hard,\nand the tape folds tight."
+  ],
+  [
+   6.85,
+   8.6,
+   "That fold wants to shrink,"
+  ],
+  [
+   8.6,
+   10.4,
+   "so the tears run inward."
+  ],
+  [
+   10.55,
+   11.3,
+   "Turns out,"
+  ],
+  [
+   11.3,
+   12.95,
+   "you’re pulling too fast."
+  ],
+  [
+   13.35,
+   15.8,
+   "Go slow,\nand the glue grips less."
+  ],
+  [
+   18.1,
+   21.35,
+   "Send this to the friend\nwho rips everything open."
+  ]
+ ],
+ "end": [
+  [
+   "It’s not bad tape.",
+   "You’re in a rush."
+  ],
+  "top",
+  21.45
+ ]
+}

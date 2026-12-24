@@ -41,3 +41,9 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - iron_ring: "lid02.wav" by Necrosensual, https://freesound.org/s/33919/
 - rock_splash: "Water splash" by nilbul, https://freesound.org/s/404829/
 - road_plates (a car over steel plates in the road): "Raod Noise Over Steel Plates Bangkok.WAV" by freesoundjon01, https://freesound.org/s/321077/
+- tea_pour: "Liquid Fill Glass Long" by junkfood2121, https://freesound.org/s/220283/
+- tea_trickle: "Slow Trickle into Container FF348.aif" by martinimeniscus, https://freesound.org/s/199387/
+- drip1, drip2: "waterdrop.wav" by wshintani, https://freesound.org/s/269343/
+- peel_rip: "rip long" by baryy (adhesive tape), https://freesound.org/s/409236/
+- peel_snap: "Rip quickly" by baryy (adhesive tape), https://freesound.org/s/409142/
+- peel_slow: "Duct tape.wav" by Marissrar (tape pulled slowly), https://freesound.org/s/366893/
