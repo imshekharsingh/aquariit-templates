@@ -8,8 +8,8 @@ covered: web, Tech, Turns Out, the storytelling channel and re.toggle. Each chan
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
-- toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; OFF until its key is
-  saved, the token check passes and its first piece has a clean dry run.
+- toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
+  (client: first piece today; key check OK), Instagram and Shorts.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries

@@ -1,0 +1,52 @@
+name: Toggle film
+
+# Films one re.toggle piece from scripts/toggle/<piece> and keeps it only in the private R2 bucket as v/<reel>.mp4 (24 Dec 2026).
+# No pictures, sound or film go to the log or to attached files: the repository is public. scripts/toggle/film.py stops when the film
+# differs from the one that was looked at. A film Prashant has approved is not replaced without his word: a new film cancels the approval.
+run-name: "Toggle film · ${{ inputs.piece }}"
+on:
+  workflow_dispatch:
+    inputs:
+      piece: { description: 'Folder in scripts/toggle, e.g. do-not-disturb', required: true }
+      reel: { description: 'Reel name, e.g. showreel-toggle-1-do-not-disturb', required: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toggle-film-${{ inputs.piece }}
+  cancel-in-progress: false
+
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PIECE: ${{ inputs.piece }}
+      REEL: ${{ inputs.reel }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the inputs
+        run: |
+          [[ "$PIECE" =~ ^[a-z0-9-]{1,40}$ && "$REEL" =~ ^showreel-toggle-[0-9]+-[a-z0-9-]{1,40}$ && -s "scripts/toggle/$PIECE/check.json" ]] || { echo "::error::bad input"; exit 1; }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q numpy==1.26.4 scipy==1.17.1
+      - name: Film, mix and compare with the checked film
+        run: python scripts/toggle/film.py "$PIECE" film.mp4
+      - name: Loudness
+        run: ffmpeg -hide_banner -nostats -i film.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "Duration|I:  |Peak:" | tail -3
+      - name: Keep it in R2 (private)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash scripts/r2.sh put film.mp4 "v/$REEL.mp4"
