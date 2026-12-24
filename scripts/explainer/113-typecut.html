@@ -18,7 +18,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
 #hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
@@ -45,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <body>
 <div id="lbl" class="a">TYPING</div>
 <div id="hud" class="a"></div>
-<div id="tag" class="a"></div>
+
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>typing</span> <span>effect</span></span><span class="ln"><span>cut</span> <span>letters</span></span><span class="ln"><span>in</span> <span class="acc">half?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
 <div id="deck" class="a">
@@ -73,7 +72,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var N = 13, CW = 32.4, LX = 24, LY = 206, LINES = ['good morning.', 'one by one, x', 'tick tock ok.', 'hello, world.'];
   LINES[1] = 'key after key';
   $('cv').innerHTML = '<defs><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbd98"/><stop offset="1" stop-color="#b8a67e"/></linearGradient><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5866"/><stop offset=".3" stop-color="#3a3446"/><stop offset="1" stop-color="#17151a"/></linearGradient><clipPath id="rv"><rect id="rvr" x="0" y="150" height="80" width="0"/></clipPath></defs>'
-    + '<g id="cam"><g id="sh"><path d="M10 20h448v240H10z" fill="url(#pp)"/><text x="26" y="66" font-size="24" fill="#6b5d3f">Dear reader,</text><path d="M26 92h300M26 116h240" stroke="#8f7e58" stroke-width="5" stroke-linecap="round"/>'
+    + '<g id="cam"><g id="sh"><path d="M10 20h448v240H10z" fill="url(#pp)"/><text x="26" y="66" font-size="24" fill="#6b5d3f">Dear reader,</text>'
     + '<g id="tkz"></g><g clip-path="url(#rv)"><text id="ln" y="206" font-size="54" fill="#1c1a1f"></text></g><g id="pop"></g></g>'
     + '<path id="cur" d="M0 154V222" stroke="#e2402f" stroke-width="5" stroke-linecap="round"/>'
     + '<rect x="0" y="248" width="468" height="70" fill="url(#rl)"/><rect x="0" y="246" width="468" height="4" fill="#8d877c"/></g>';
@@ -154,15 +153,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.art + .7 - .15, A.art + .7))).toFixed(2); var rk = out(P(t, A.art + .7 + .05, A.art + .7 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.typing, A.clocks, A.pixel].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
-    dl2.textContent = t < A.a - .1 ? 'NOBODY TYPES HALF A LETTER' : t < A.fix - .12 ? 'A TYPEWRITER JUMPS' : t < A.now - .2 ? '13 CHARACTERS, 13 STEPS' : t < A.works - .08 ? 'ONE LETTER AT A TIME' : t < A.art + .7 ? 'ANYTHING THAT SHOULD JUMP' : 'SEND TO WHOEVER ANIMATED YOURS';
-    dl2.style.color = t < A.a - .1 ? '#ff5a4a' : t < A.fix - .12 ? '#f2efe8' : t < A.art + .7 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    dl2.textContent = 'SEND TO WHOEVER ANIMATED YOURS'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.art + .7 + .05, A.art + .7 + .4);   // one label under the deck, and only at the end
     // ---- the readout top right ----
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'LETTERS ' + (soft ? '<b class="r">CUT</b>' : '<b class="y">WHOLE</b>');
     else H = 'CSS <b>1 LINE</b>';
     $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
-    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.tw ? 'TYPING IN CSS' : t < A.fix - .2 ? 'A REAL TYPEWRITER' : t < A.now - .2 ? 'THE FIX' : 'TYPING IN CSS';
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
@@ -181,8 +177,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.fix - .05, k: 'tap', take: 'lid', g: .36 }, { t: A.one, k: 'swish', take: 'paper_touch1', d: .5, g: .3 }, { t: A.works - .05, k: 'tap', take: 'lid', g: .36, p: 1 });
     for (c = A.works + 2.3; c < DUR - .5; c += 2.3) Q.push({ t: c - .05, k: 'tap', take: 'lid', g: .28, p: 1 });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.02); });   // each sound a frame early, so it is heard with its move
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })

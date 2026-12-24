@@ -2,7 +2,7 @@
  "name": "showreel-108-flipback",
  "seek": "scripts/explainer/108-flipback.html",
  "style": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
- "dur": 24.7,
+ "dur": 24.6,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -11,7 +11,13 @@
   "text": "Why is your flip card backwards? The front should be here, but you're reading the back, through the card. Every side is see-through from behind, like print on glass. Here's the fix: hide the side that faces away. Now the front shows first, and when you flip it, the back reads right. Works on flashcards, menus and price cards.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.6
+  "gap": [
+   0.38,
+   0.5,
+   0.9,
+   0.5,
+   0.64
+  ]
  },
  "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a backwards card? yes or no 👇",
  "keywords": [
