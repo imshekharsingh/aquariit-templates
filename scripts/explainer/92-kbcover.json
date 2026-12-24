@@ -1,7 +1,7 @@
 {
  "name": "showreel-92-kbcover",
  "seek": "scripts/explainer/92-kbcover.html",
- "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one checkout page on a phone card (K12), still camera. You type your address and the keyboard (PP.keyboard) slides over the fixed Continue bar (PP.fault 'Button hidden'); you close it to tap, it comes back; the page edge (vermilion dashes) tries to rise to the keyboard and springs back; the viewport tag card drops in, 'resizes-content' flies to the page edge, which turns mint; the page shrinks in place, the address scrolls into view and Continue rides up above the keyboard; your tap lands, the button turns mint.",
+ "style": "Ref 49 in-place fix with a hero that acts on every line (F29), house look web-ink-vermilion: one checkout page on a phone card (K12), still camera. Opens on the big question 'Why does the keyboard cover your button?' over the lower part of the page, which then opens upward. The keyboard (PP.keyboard) slides over the fixed Continue bar (PP.fault 'Button hidden'); you close it to tap, it comes back; the page edge (vermilion dashes) tries to rise to the keyboard and springs back; the viewport tag card drops in, 'resizes-content' flies to the page edge, which turns mint; the page shrinks in place, the address scrolls into view and Continue rides up above the keyboard; your tap lands, the button turns mint.",
  "dur": 20,
  "fps": 60,
  "blur": 3,
@@ -11,17 +11,17 @@
  "cover": 0.45,
  "palette": "black",
  "voice": {
-  "text": "You type your address, and the keyboard covers Continue. So you close it, just to tap the button. Chrome on Android stopped shrinking the page for it. Add interactive widget, resizes content, to your viewport tag. Now the button rides above the keyboard. Let the keyboard resize the page.",
+  "text": "Why does the keyboard cover your button? You close it, every time, just to tap Continue. Chrome on Android stopped shrinking the page for it. Add interactive widget, resizes content, to your viewport tag. Now the button rides above the keyboard. Let the keyboard resize the page.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": 1,
   "at": [
    0.3,
-   3.6,
-   6.7,
-   10.05,
-   13.6,
-   16.4
+   3.05,
+   6.15,
+   9.5,
+   13.05,
+   15.85
   ],
   "speeds": [
    0.9,
@@ -51,7 +51,7 @@
   },
   "mute": {
    "before": {
-    "say": "covers"
+    "say": "cover"
    },
    "after": {
     "say": "rides"
@@ -126,7 +126,7 @@
   ],
   "calm_open": 1.8
  },
- "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: TBD\nSeen this? yes or no 👇",
+ "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: why not just use a monospace font?\nSeen this? yes or no 👇",
  "keywords": [
   "keyboard covers button",
   "keyboard hides input on android",
@@ -163,58 +163,67 @@
   "n": 83
  },
  "calm": {
-  "dur": 20.370886363636366,
+  "dur": 19.934977272727277,
   "beats": [
    [
     0,
-    6.4362272727272725,
-    "you type, the keyboard covers Continue; you close it to tap"
+    6.000318181818181,
+    "why does the keyboard cover your button; you close it to tap"
    ],
    [
-    6.4362272727272725,
-    10.033829545454545,
+    6.000318181818181,
+    9.597920454545454,
     "the keyboard comes back; the page edge will not move up"
    ],
    [
-    10.033829545454545,
-    20.370886363636366,
+    9.597920454545454,
+    19.934977272727277,
     "the tag goes in; the page shrinks and the button rides above the keyboard"
    ]
   ],
   "steps": [
    [
     0,
-    4.788784090909091
+    3.3499999999999996
    ],
    [
-    4.788784090909091,
-    10.033829545454545
+    3.3499999999999996,
+    5.669136363636363
    ],
    [
-    10.033829545454545,
-    20.370886363636366,
+    5.669136363636363,
+    9.597920454545454
+   ],
+   [
+    9.597920454545454,
+    19.934977272727277,
     "loop"
    ]
   ],
   "moves": [
    [
-    4.288784090909091,
-    4.738784090909091,
+    2.6999999999999997,
+    3.3,
+    "the question leaves, the page opens upward"
+   ],
+   [
+    3.36,
+    3.81,
     "the keyboard slides down"
    ],
    [
-    8.211977272727273,
-    8.711977272727273,
+    7.776068181818181,
+    8.276068181818182,
     "the page edge tries to rise and springs back"
    ],
    [
-    12.331784090909089,
-    12.831784090909089,
+    11.895874999999998,
+    12.395874999999998,
     "the tag value flies to the page edge"
    ],
    [
-    15.219386363636362,
-    15.769386363636363,
+    14.783477272727273,
+    15.333477272727274,
     "the page shrinks and the button rides up"
    ]
   ]

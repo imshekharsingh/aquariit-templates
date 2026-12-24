@@ -1,0 +1,42 @@
+{
+ "name": "showreel-story-1-dad-texts-knock",
+ "seek": "design/story-samples/showreel-story-1-dad-texts-knock.html",
+ "dur": 55,
+ "fps": 30,
+ "grain": 0,
+ "vignette": true,
+ "cover": 53,
+ "voice": null,
+ "caption": "He asked how to send a photo. He sent his thumb.\nHe asked what LOL means.\nHe asked a lot of questions that year. 🤍\n\nSend this to the one who still texts in full sentences.",
+ "keywords": [
+  "chat story",
+  "text message story",
+  "dad",
+  "family",
+  "living abroad",
+  "short story"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#storytime",
+  "#dad",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction told in a chat we designed: no real people, places, apps or facts. No country named."
+  }
+ ],
+ "max_len": 60,
+ "qa": {
+  "textclear_ok": [
+   [
+    42,
+    48,
+    "coordinator, 24 Dec 2026: a drawn snowflake on the C of the 4C door plate, then the photo scrolling under the chat header; both numbers read clearly and the next message repeats them"
+   ]
+  ]
+ }
+}

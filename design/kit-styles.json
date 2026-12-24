@@ -4,12 +4,7 @@
   "crisp",
   "bouncy",
   "glide",
-  "paper",
-  {
-   "reel": "showreel-tech-azure-outage",
-   "style": "glide",
-   "date": "2026-12-16"
-  }
+  "paper"
  ],
  "used": [
   {
@@ -49,47 +44,27 @@
   },
   {
    "reel": "showreel-NN-tech-siri-limit",
-   "style": {
-    "reel": "showreel-tech-azure-outage",
-    "style": "glide",
-    "date": "2026-12-16"
-   },
+   "style": "glide",
    "date": "2026-12-17"
   },
   {
    "reel": "showreel-NN-c3-glass-door",
-   "style": {
-    "reel": "showreel-tech-azure-outage",
-    "style": "glide",
-    "date": "2026-12-16"
-   },
+   "style": "glide",
    "date": "2026-12-17"
   },
   {
    "reel": "showreel-NN-81-pullrefresh",
-   "style": {
-    "reel": "showreel-tech-azure-outage",
-    "style": "glide",
-    "date": "2026-12-16"
-   },
+   "style": "glide",
    "date": "2026-12-18"
   },
   {
    "reel": "showreel-NN-84-growbox",
-   "style": {
-    "reel": "showreel-tech-azure-outage",
-    "style": "glide",
-    "date": "2026-12-16"
-   },
+   "style": "glide",
    "date": "2026-12-20"
   },
   {
    "reel": "showreel-NN-86-jumptop",
-   "style": {
-    "reel": "showreel-tech-azure-outage",
-    "style": "glide",
-    "date": "2026-12-16"
-   },
+   "style": "glide",
    "date": "2026-12-21"
   }
  ]

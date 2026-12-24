@@ -1,20 +1,20 @@
 {
   "name": "showreel-c3-why-stop-sign",
   "seek": "scripts/channel3/why-stop-sign.html",
-  "dur": 29.7,
+  "dur": 29.2,
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "voice": {
     "text": "Why are stop signs eight-sided? You knew what it was before the snow came off. And from the other road, you only ever see its back. No red, no word, just the shape. Turns out, US rules don't let any other road sign have eight sides. So even from behind, you know the other driver has to stop. Send this to someone who's learning to drive.",
     "at": [
-      2.75,
-      4.95,
-      7.95,
-      11.55,
-      14.65,
-      19.7,
-      24.5
+      1.8,
+      4.15,
+      7.15,
+      10.75,
+      13.95,
+      19.05,
+      23.8
     ],
     "voice": "af_heart",
     "speed": 0.85
@@ -53,7 +53,7 @@
     "edges_ok": [
       {
         "from": 0,
-        "to": 29.7,
+        "to": 29.2,
         "sides": [
           "left",
           "right",

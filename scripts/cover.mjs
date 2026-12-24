@@ -64,7 +64,32 @@ else if (opt('--reel')) c = (JSON.parse(readFileSync(CAPS, 'utf8'))[opt('--reel'
 if (c === undefined) { console.log(`COVER: no designed cover for ${opt('--reel') || 'this reel'} in captions.json; the automatic frame stays`); process.exit(0); }
 const bad = problems(c); if (bad.length) { console.error('COVER: ' + bad.join('; ')); process.exit(1); }
 if (c.image) { writeFileSync(out, readFileSync(join(ROOT, c.image))); console.log(`COVER: designed cover ${out}: ${c.image}`); process.exit(0); }
-const t = c.t ?? +(opt('--t-default') ?? 1.6);
+let t = c.t ?? +(opt('--t-default') ?? 1.6);
+// 24 Dec 2026: covers were taken while the opening headline was still typing ("Why do your") or already fading out. For a frame in the first
+// 4 s, count the bright letters in the headline zone (y 240-1000) every 0.1 s; under 90 % of the fullest moment = move to the first full one.
+if (t < 4) {
+  const w = 270, h = 190, fps = 10, g = spawnSync('ffmpeg', ['-loglevel', 'error', '-t', '4', '-i', mp4, '-vf', `fps=${fps}:start_time=0,scale=270:480,crop=${w}:${h}:0:60`, '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 26 }).stdout || Buffer.alloc(0);
+  const ink = []; for (let o = 0; o + w * h <= g.length; o += w * h) { let n = 0; for (let k = o; k < o + w * h; k++) if (g[k] > 150) n++; ink.push(n); }
+  const max = Math.max(0, ...ink), at = ink[Math.min(ink.length - 1, Math.round(t * fps))] || 0;
+  if (max > 500 && at < 0.9 * max) {
+    const full = ink.findIndex((n, i) => n >= 0.97 * max && (ink[i + 1] ?? n) >= 0.95 * max), nt = (full < 0 ? ink.indexOf(max) : full) / fps;
+    console.log(`COVER: at ${t} s only ${Math.round(100 * at / max)} % of the headline is on screen; using ${nt} s, where it is complete`); t = nt;
+  }
+}
+
+// 24 Dec 2026: a cover caught a number mid-change (an 8 with a grey ghost of the old digit behind it). A cross-faded frame differs from the frame
+// before AND after it; a settled one matches at least one of them. So within 0.15 s of the chosen time, move to the nearest settled frame.
+{
+  const fps = 30, from = Math.max(0, t - 0.2), w = 540, h = 960, fr = w * h, g = spawnSync('ffmpeg', ['-loglevel', 'error', '-ss', String(from), '-t', '0.42', '-i', mp4, '-vf', `fps=${fps},scale=${w}:${h}`, '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 27 }).stdout || Buffer.alloc(0);
+  const n = Math.floor(g.length / fr), step = [];   // step[i] = how many pixels change clearly between frame i and i + 1
+  for (let i = 0; i + 1 < n; i++) { let c = 0; for (let k = 0; k < fr; k++) if (Math.abs(g[i * fr + k] - g[(i + 1) * fr + k]) > 40) c++; step.push(c); }
+  const mix = (i) => Math.min(step[i - 1] ?? Infinity, step[i] ?? Infinity), i0 = Math.min(n - 1, Math.round((t - from) * fps));
+  if (n > 3 && mix(i0) > 150) {
+    const best = Array.from({ length: n }, (_, i) => i).filter((i) => Math.abs(i - i0) <= 4 && mix(i) < mix(i0) / 3).sort((a, b) => Math.abs(a - i0) - Math.abs(b - i0) || a - b)[0];
+    if (best === undefined) console.log(`COVER: WARNING the picture is still changing at ${t} s and nothing within 0.15 s is settled: look at this cover at full size`);
+    else { const nt = Math.round((from + best / fps) * 1000) / 1000; console.log(`COVER: at ${t} s something is changing over (a ghost behind it); using ${nt} s, where it is settled`); t = nt; }
+  }
+}
 
 const tmp = mkdtempSync(join(tmpdir(), 'cover-')), esc = (s) => s.replace(/\\/g, '/').replace(/([:'])/g, '\\$1');
 const two = c.lines.length === 2;

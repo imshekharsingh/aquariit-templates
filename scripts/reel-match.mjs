@@ -21,7 +21,7 @@ const readJson = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } ca
 export function catalogue() {
   const caps = readJson(join(root, 'templates', 'showreels', 'captions.json')) || {};
   const conf = {};   // name -> { caption, file }
-  for (const d of ['scripts/explainer', 'scripts/channel3']) {
+  for (const d of ['scripts/explainer', 'scripts/channel3', 'design/story-samples']) {
     const dir = join(root, d);
     for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')) : []) {
       const j = readJson(join(dir, f)); if (j && /^showreel-[a-z0-9-]+$/.test(j.name || '')) conf[j.name] = { caption: j.caption || '', file: `${d}/${f}` };

@@ -26,7 +26,8 @@ if (kit) await p.addInitScript((q) => { window.KITSCALE = q; }, +(process.env.KI
 if (process.env.KIT_Q) await p.addInitScript((q) => { window.KITQ = q; }, +process.env.KIT_Q);
 // canvas text is drawn through these two calls in every scene: with window.__noText set they draw nothing
 await p.addInitScript(() => { for (const f of ['fillText', 'strokeText']) { const o = CanvasRenderingContext2D.prototype[f]; CanvasRenderingContext2D.prototype[f] = function (...x) { if (window.__noText) return; window.__ft = (window.__ft || 0) + 1; return o.apply(this, x); }; } });
-await p.goto('file://' + scene, { timeout: 300000 }); if (!kit) await p.waitForSelector('html[data-ready]', { timeout: 60000 });
+await p.addInitScript(() => { window.__still = true; });   // a 3D page leaves its motion blur out for this check (it draws each frame up to 8 times for it)
+await p.goto('file://' + scene, { timeout: 300000 }); if (!kit) await p.waitForSelector('html[data-ready]', { timeout: 300000 });
 await p.evaluate(() => document.fonts.ready);
 let total, seek, slow = false;
 if (kit) { total = await p.evaluate(() => window.TL.total); seek = (t) => p.evaluate((t) => window.render(t), t); }
