@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-rc961b · Turns Out: drink can film, golf ball camera
+- New Blender film scripts/blender/can_dent.py (why a drink can's bottom is pushed in, Nº 8) with snd_can_dent.py and can_dent.captions.json; nine more CC0 recordings (recordings/SOURCES.md).
+- golf_dimples.py: closer opening, no grey horizon (haze() gives the camera the table's colour beyond the table), louder mix.
+- All renders together stay under 16 of the 20 GitHub machines, so uploads and deploys never queue.
+
 ## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
 - New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
 - Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.

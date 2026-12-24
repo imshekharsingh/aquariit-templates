@@ -8,7 +8,7 @@ import recorded
 import sound3d as S
 
 SR, SECONDS = S.SR, 30.6
-GAIN, CEILING = 3.1, .70        # dB of lift into the limiter: about -14 LUFS, peaks under -2 dB
+GAIN, CEILING = 4.7, .70        # dB of lift into the limiter: about -14 LUFS, peaks under -2 dB
 
 # (from, to, starts at): each line of the voice, moved to its action
 VOICE = [(0, 5.4, .30), (5.4, 8.2, 5.55), (8.2, 13.0, 8.20), (13.0, 18.2, 13.30), (18.2, 24.0, 18.0), (24.0, 27.595, 23.70)]

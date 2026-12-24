@@ -13,3 +13,13 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - swish2: "Air Cutting 14" by qubodup, https://freesound.org/s/60001/
 - metal_tap: "#5 Metal Tap.wav" by LittleLuigi, https://freesound.org/s/364785/
 - fan: "Fan med far.wav" by Adam_N, https://freesound.org/s/330265/
+- can_squeeze1: "soda - can - crunch 01.wav" by Anthousai, https://freesound.org/s/398984/
+- can_squeeze2: "found can crush 2.wav" by apinasaundi, https://freesound.org/s/405647/
+- fizz_open: "fizzy water bottle open 001.WAV" by uwesoundboiz, https://freesound.org/s/60385/
+- hiss: "Steam.wav" by SukritSen, https://freesound.org/s/398077/
+- can_tap1, can_tap2: "20131119_Tapping Beer Can_ZoomH6XY.wav" by Soundscape_Leuphana, https://freesound.org/s/210083/
+- can_knock: "pbr_can 12 woodblock.wav" by Ayavaron, https://freesound.org/s/126481/
+- metal_roll: "Coin Rolling 1" by humanoide7000, https://freesound.org/s/329033/
+- snap1, snap2, snap3: "Tearing Cotton Cloth.wav" by krnash, https://freesound.org/s/389805/
+- cloth_rip: "Fabric Rip.wav" by fotoshop, https://freesound.org/s/93346/
+- cloth_push1, cloth_push2: "ClothingEquip.mp3" by SoundEffEcks, https://freesound.org/s/396429/

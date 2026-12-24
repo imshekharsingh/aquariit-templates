@@ -1,0 +1,70 @@
+{
+ "series": "c3",
+ "ep": 8,
+ "hook": [
+  [
+   "The dent isn't there",
+   "to give you less."
+  ],
+  0,
+  3.95
+ ],
+ "title": [
+  [
+   "Why is the bottom of",
+   "a can pushed in?"
+  ],
+  4.0,
+  6.8
+ ],
+ "captions": [
+  [
+   7.3,
+   10.4,
+   "The fizz inside pushes hard\non every side."
+  ],
+  [
+   11.05,
+   12.45,
+   "If the bottom were flat,"
+  ],
+  [
+   12.45,
+   13.35,
+   "it would bulge out,"
+  ],
+  [
+   13.35,
+   15.4,
+   "and the can would rock."
+  ],
+  [
+   15.95,
+   16.75,
+   "Turns out,"
+  ],
+  [
+   16.75,
+   18.2,
+   "the dent works like a dam,"
+  ],
+  [
+   18.2,
+   20.4,
+   "and holds the pressure back."
+  ],
+  [
+   21.0,
+   26.6,
+   "Send this to the friend who\nalways shakes the can."
+  ]
+ ],
+ "end": [
+  [
+   "Not to cheat you.",
+   "It holds the fizz."
+  ],
+  null,
+  24.4
+ ]
+}
