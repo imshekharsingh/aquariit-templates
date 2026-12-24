@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~15:05 IST · claude/project-thread-qystso · Tech: two more reels as scenes (controller Sun 27, waterproof phone Tue 29)
+- pad.py (720 frames) and wet.py (708), their captions and private sound (voiced/pad, wet + mix files; recordings in rec/, all CC0).
+- Calmer shape the client asked for on 24 Dec: one main object a shot, one thing moving at a time.
+Next: Blender sound for each, then blender.yml (parts 16, at_once 8, samples 26) in due-date order, then Blender finish with sound=private.
+
 ## 24 Dec 2026 ~12:55 IST · claude/project-thread-rc961b · Turns Out Fri 25 Dec: manhole reworked after the client's note
 - "The start feels a bit off, the transcript is not clear": opens on the street with the question over a moving round lid (no view from below, no black frame), new voice line "a square lid can fall into its own hole", larger words, more light, real recorded sounds, new cover. 605 frames, 25.2 s, voice run 51530828113.
 - c3_titles.py: "size" (larger captions) and "dim" (a soft dark band behind the top words). recordings/: iron_plate, iron_ring, rock_splash, road_plates.
