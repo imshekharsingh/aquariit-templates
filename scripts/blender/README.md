@@ -65,7 +65,7 @@ App screens as soft sheets on a pale table (paper.py; scenes timetable.py and sc
 2. `sheet(name, w, h, corner, thickness, front, side, back, fn, frames)` moves one: `fn(X, Y, t)` returns where every point of the sheet is at time t. Roll, bend and overshoot live in that function, so motion blur follows them. `slab()` is for thick parts that stay stiff.
 3. `start()` sets 24 fps, a short shutter and the Khronos PBR Neutral view, which keeps brand colours clean. Finals need 32 samples: at 8, small moving text breaks into stripes.
 4. Camera: shot() with a list of keys. Open close and tilted so the one paper action fills the frame, ease back to the whole page when there is something to read. One slow move, no returns.
-5. Nothing crosses the page unless that is the action. A few props at the top and the edges, softly blurred, in the reel's own world. One thing moves at a time, then a short rest.
+5. Nothing crosses the page unless that is the action. One prop (or one kind) beside the page, softly blurred, in the reel's own world, and nothing under the captions (client, 24 Dec: calmer, less clutter). One thing moves at a time, then a short rest.
 6. Keep the code and the faulty part between y 240 and 1390 of 1920: the tag sits above, the captions below. Code about as large as the page's headings.
 7. Change the table colour, the props and the hero colour for every reel. Keep the light.
 8. Sound: snd_paper.py cuts real recordings (sounds/, all CC0) into pulls, thuds, slaps and taps; snd_<name>.py puts one on each visible action and calls mix(). No synth, no music. Speech stays at least 5 dB over the effects at every word.
