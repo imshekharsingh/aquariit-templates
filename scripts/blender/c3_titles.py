@@ -30,7 +30,9 @@ class Titles:
         if key in self.cache: return self.cache[key]
         k, w = self.k, self.w; im = Image.new('RGBA', (w, self.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); px = lambda v: round(v * k); kind = key[0]
         if kind == 'hook':
-            f = font(px(78)); s = self.s['hook'][0]; d.text(((w - d.textlength(s, font=f)) / 2, px(246)), s, font=f, fill=PAPER); im = shadowed(im, k)
+            f = font(px(78)); s = self.s['hook'][0]
+            for i, line in enumerate(s if isinstance(s, list) else [s]): d.text(((w - d.textlength(line, font=f)) / 2, px(246 + 88 * i)), line, font=f, fill=PAPER)      # one line, or a list of two
+            im = shadowed(im, k)
         if kind == 'head':
             f = font(px(36)); spaced(d, px(86), px(252), 'WHY IS IT LIKE THAT?', f, PAPER, px(2)); d.text((px(880), px(252)), f"Nº {self.s['ep']}", font=f, fill='#c3ced1'); im = shadowed(im, k)
         if kind == 'title':
