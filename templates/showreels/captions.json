@@ -8704,7 +8704,10 @@
     "title": "Apple: ear tip fit",
     "url": "https://support.apple.com/en-in/111108"
    }
-  ]
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-crying-baby.jpg"
+  }
  },
  "showreel-99-paytap": {
   "channel": "web",
