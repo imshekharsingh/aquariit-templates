@@ -2,18 +2,18 @@
  "name": "showreel-110-menuunder",
  "seek": "scripts/explainer/110-menuunder.html",
  "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
- "dur": 24.3,
+ "dur": 24.2,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top of both. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on popups, tooltips and dropdowns.",
+  "text": "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on dropdowns, popups and banners.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.6
+  "gap": 0.65
  },
- "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\n\nWhat's the highest z-index you've ever typed? 👇",
+ "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on dropdowns, popups and banners.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\n\nWhat's the highest z-index you've ever typed? 👇",
  "keywords": [
   "z-index not working",
   "stacking context",
@@ -135,5 +135,8 @@
     "flat again"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

@@ -132,7 +132,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('wd').setAttribute('opacity', (ghost ? P(t, A.fill - .1, A.fill + .1) * (1 - P(t, A.but - .35, A.but - .12)) : wq > 0 ? .9 * (1 - gone) : 0).toFixed(2)); $('scr').querySelector('g').appendChild($('wd')); $('scr').querySelector('g').appendChild($('nm')); $('scr').querySelector('g').appendChild($('mid'));
     var nk = rise * 1; ['12', '3', '6', '9'].forEach(function(n, i){ var e = $('n' + i), hot = i === 0 ? win(t, A.top - .05, A.but, .2) + P(t, A.twelve - .1, A.twelve + .1) : i === 1 ? win(t, A.three - .1, A.turn, .2) : 0; e.setAttribute('opacity', nk.toFixed(2)); e.style.fill = hot > .4 ? (i === 1 ? '#ff5a4a' : t > A.fix ? '#ffb547' : '#f2efe8') : '#8d877c'; });
     var sec = Math.round(180 * (1 - lv)), md = t < A.scores - .05 || t < A.works ? Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) : t < A.loaders - .05 ? String(Math.round(lv * 100)) : Math.round(lv * 100) + '%';
-    if (t >= A.leave && t < A.but) md = '3:00'; $('mid').textContent = md;
+    if (t >= A.leave && t < A.but) md = '3:00'; $('mid').textContent = md; $('mid').style.fontSize = /%$/.test(md) ? '38px' : '44px';
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));

@@ -1,0 +1,190 @@
+[
+ {
+  "from": 0.12,
+  "to": 1.46,
+  "lines": [
+   "One of these",
+   "phones is {o:new.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 1.48,
+  "to": 2.86,
+  "lines": [
+   "One is",
+   "{o:refurbished.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 2.88,
+  "to": 4.01,
+  "lines": [
+   "Can you tell which?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 4.08,
+  "to": 4.8,
+  "lines": [
+   "You can't."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 4.82,
+  "to": 5.96,
+  "lines": [
+   "What {o:wears out}",
+   "is in here."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 5.98,
+  "to": 6.95,
+  "lines": [
+   "The {o:battery.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 7.12,
+  "to": 8.18,
+  "lines": [
+   "Refurbished",
+   "by the maker,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 8.2,
+  "to": 9.44,
+  "lines": [
+   "you usually get",
+   "{o:a new one.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 9.46,
+  "to": 9.86,
+  "lines": [
+   "Elsewhere,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 9.88,
+  "to": 11.43,
+  "lines": [
+   "it can be down",
+   "to {o:80%.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 11.55,
+  "to": 13.43,
+  "lines": [
+   "Other parts may have",
+   "been {o:swapped} too."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 13.45,
+  "to": 14.41,
+  "lines": [
+   "On an iPhone,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 14.43,
+  "to": 15.71,
+  "lines": [
+   "{o:Settings}",
+   "can show you."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.73,
+  "to": 16.59,
+  "lines": [
+   "And check",
+   "{o:Battery Health}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 16.61,
+  "to": 17.17,
+  "lines": [
+   "on day one,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 17.19,
+  "to": 18.84,
+  "lines": [
+   "while you can still",
+   "send it back."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 19.51,
+  "to": 21.59,
+  "lines": [
+   "New battery, and",
+   "a year's warranty?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.61,
+  "to": 22.39,
+  "lines": [
+   "{o:Worth it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 22.51,
+  "to": 23.55,
+  "lines": [
+   "Seller can't say?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 23.57,
+  "to": 24.36,
+  "lines": [
+   "{o:Skip it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 24.38,
+  "to": 25.14,
+  "lines": [
+   "Send this to someone"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 25.16,
+  "to": 26.77,
+  "lines": [
+   "about to pay",
+   "{o:full price.}"
+  ],
+  "y": 1470
+ }
+]

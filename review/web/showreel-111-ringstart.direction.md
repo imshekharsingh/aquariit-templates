@@ -1,5 +1,5 @@
 # Direction card: showreel-111-ringstart
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a timer ring filling from its right side under "Why does your / progress / ring start / sideways?" | Why: everyone reads a clock from the top
 2. Pacing curve: 3-6 s an empty dial, a dotted trail from twelve; 6-10 s the ring starts at three and the skipped quarter turns red, slow; 11-14 s the rule types and the ring turns back; 14 s on, full rounds from the top. | Why: slow where it is explained, quick where it pays off

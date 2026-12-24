@@ -65,3 +65,4 @@ UI CLEAN: PASS (showreel-107-innerradius; 2026-12-24T06:11Z)
 SCRIPT CLEAR: FAIL REPEAT
 HERO IDLE: PASS (showreel-107-innerradius; 2026-12-24T06:12Z)
 HERO ACTS: PASS (showreel-107-innerradius; 2026-12-24T06:12Z)
+PREFLIGHT-ALL: PASS f794bbb2 (showreel-107-innerradius, 50 s)

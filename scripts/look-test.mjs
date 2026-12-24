@@ -1,6 +1,8 @@
 // New look against previous style (client, 24 Dec 2026; design/new-look-test.md): every web trial from 24 Dec, read at its own 48 hours.
 // The group comes from design/trial-plan.json: `queue` = new look, `reposts` = previous style (kind winner = an old hit posted again, listed apart).
 // scripts/audit-numbers.mjs prints the lines in every Instagram collect: LOOK TEST ... Test: scripts/qa/look-test-test.mjs
+import { readFileSync } from 'node:fs';
+const GONE = (JSON.parse(readFileSync(new URL('../design/auto-post.json', import.meta.url), 'utf8')).again || []).map((a) => a.gone);
 const HOUR = 36e5, IST = 5.5 * HOUR, FROM = '2026-12-24', AT_H = 48, SLACK_H = 12;   // the reading nearest to 48 h counts, at most 12 h off
 const istDay = (t) => new Date(t + IST).toISOString().slice(0, 10), istTime = (t) => new Date(t + IST).toISOString().slice(11, 16);
 const plain = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -15,7 +17,8 @@ function postOf(e, media) {
     .sort((a, b) => (b.reach || 0) - (a.reach || 0))[0] || null;   // a post deleted and put up again leaves two: the one that ran
 }
 
-export function lookTest({ media = [], runs = [] }, plan, durOf, now = Date.now()) {
+export function lookTest({ media: all = [], runs = [] }, plan, durOf, now = Date.now()) {
+  const media = all.filter((m) => !GONE.includes(m.permalink));   // a post he deleted and had put up again: only the new one counts
   const list = (key, group) => (plan[key] || []).filter((e) => e && e.reel && e.day >= FROM && e.day <= istDay(now)).map((e) => ({ e, group: e.kind === 'winner' ? 'winner repost' : group }));
   const rows = [...list('queue', 'new look'), ...list('reposts', 'previous style')].sort((a, b) => (a.e.day < b.e.day ? -1 : 1)).map(({ e, group }) => {
     const m = postOf(e, media), out = { day: e.day, reel: e.reel, group };

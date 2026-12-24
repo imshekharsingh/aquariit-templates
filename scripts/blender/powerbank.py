@@ -1,11 +1,11 @@
 """Is a 20,000 mAh power bank worth it?  A real power bank opens on a teal desk under a warm lamp.
 python powerbank.py still <t1,t2,..> <pct> <spp>   |   python powerbank.py anim <first> <end> <spp> [part parts]"""
-import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sys,os,json; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from lib import *
 UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'gear','pb')
 # ---- time line (seconds): shots, and the moments inside them
-SH=dict(hook=(0,3.6),cells=(3.6,7.95),heat=(7.95,12.85),fill=(12.85,16.9),day=(16.9,20.1),small=(20.1,23.05),gift=(23.05,26.5)); END=26.5
-T=dict(land=.22,pop=[.80,1.20,1.62,2.05],lid=3.75,wave=[4.95,5.2,5.45,5.7],spin=[6.72,6.92,7.12,7.32],butter=8.7,melt=9.6,fills=[(13.35,13.95),(13.95,14.55),(14.55,15.15)],flop=[16.0],sweep=(16.95,19.9),swap=21.95,bow=24.0)
+SH=dict(hook=(0,3.6),cells=(3.6,7.95),heat=(7.95,12.85),fill=(12.85,16.9),day=(16.9,20.1),small=(20.1,23.05),gift=(23.05,26.5),label=(100.,105.4)); END=26.5
+T=dict(land=.22,pop=[.80,1.20,1.62,2.05],lid=3.75,wave=[4.95,5.2,5.45,5.7],spin=[6.72,6.92,7.12,7.32],butter=8.7,melt=9.6,fills=[(13.35,13.95),(13.95,14.55),(14.55,15.15)],flop=[16.0],sweep=(16.95,19.9),swap=21.95,bow=24.0,flip=(100.7,101.75),line=(102.9,103.8))
 def e(t,a,b): return smooth(t,a,b)
 def spring(t,a,w=15,k=6):
     if t<a: return 0.
@@ -14,10 +14,18 @@ def drop(t,a,h,bounce=.10,d=.26):
     "falls from h and lands at time a, one small bounce"
     if t<a: u=max(0,1-(a-t)/d); return h*(1-u*u)
     u=(t-a)/.22; return h*0+bounce*4*u*(1-u) if u<1 else 0.
+CLOCK=None      # {shot: [[film time, scene time], ..]}: the film follows the voice, the shots keep the clock they were drawn on
+def clock_from(path):
+    global CLOCK
+    if os.path.exists(path): CLOCK=json.load(open(path))
 def shot_at(t):
-    for n,(a,b) in SH.items():
+    for n,(a,b) in ({k:(v[0][0],v[-1][0]) for k,v in CLOCK.items()} if CLOCK else SH).items():
         if a<=t<b: return n
-    return 'gift'
+    return list(CLOCK or SH)[-1]
+def scene_time(n,t):
+    "film time to the time inside shot n, straight lines between the anchors and on past the ends"
+    if not CLOCK: return t
+    p=CLOCK[n]; i=next((i for i in range(1,len(p)) if t<p[i][0]),len(p)-1); (a,x),(b,y)=p[i-1],p[i]; return x+(t-a)*(y-x)/(b-a)
 # ---- materials
 def imgnode(k,f,vec=None):
     im=k.n('ShaderNodeTexImage',{},extension='EXTEND'); im.image=bpy.data.images.load(f'{UI}/{f}.png',check_existing=True)
@@ -195,7 +203,7 @@ def soda(loc):
     q=slab('tab',.95,1.7,.10,.42,M['alu'],None,.03); q.parent=R; q.location=(0,.1,11.9); R.location=loc; return R
 # ---- shots. each returns fn(t) that places everything for one moment
 KEYS=[]
-UP=dict(hook=.05,cells=.135,heat=.19,fill=.07,day=.05,small=.05,gift=.08)      # lifts the picture so the words sit on clear desk
+UP=dict(hook=.05,cells=.135,heat=.19,fill=.07,day=.05,small=.05,gift=.08,label=.10)      # lifts the picture so the words sit on clear desk
 def shoot(pos,tgt,lens=62,foc=None,D=.6,roll=0):
     cam.data.lens=lens; aim(cam,pos,tgt,roll); d=cam.data.dof; d.use_dof=True; d.focus_distance=(Vector(pos)-Vector(foc if foc is not None else tgt)).length; d.aperture_fstop=lens/1000/D
 def row(y=13.6,z=1.1):
@@ -209,8 +217,8 @@ def off(ph):
 def lean(H,a): H.rotation_euler=(math.radians(-a),0,0)
 def bg(x=-12,y=34): desklamp((x,y,0),1.15)
 def s_hook():
-    desk(); light(k=1.2); C=bank(False); ph=row(11.5); bg(); off(ph)
-    sc=[(screw(-7.4,-5.2,1.),0.,1.),(screw(-6.6,-7.2,1.,(math.pi/2,0,1),.4),.4,.7)]
+    desk(); light(k=1.2); C=bank(False); ph=row(11.5); off(ph)
+    sc=[]
     pk=spline([0,.6,1.7,3.6],[(-7.,-36,23.5),(-6.5,-37,23.5),(-4.9,-44.,24),(-3.6,-45.8,24.2)]); tk=spline([0,.6,1.7,3.6],[(0,1.2,3.0),(0,1.5,3.2),(-.1,3.2,4.5),(-.1,3.5,4.6)])
     def f(t):
         C['root'].location=(0,0,drop(t,T['land'],8.,.45)); C['root'].rotation_euler=(math.radians(-6*max(0,1-t/T['land'])),0,0)
@@ -222,7 +230,7 @@ def s_hook():
 def nolid(C):
     for o in C['lid'].children: o.hide_render=True
 def s_cells():
-    desk(); light(k=1.); C=bank(); bg(-12,40); [screw(x,y,.9,r,z) for x,y,r,z in((-7.4,-5.2,(0,0,0),0),(-6.6,-7.2,(math.pi/2,0,1.),.36))]
+    desk(); light(k=1.); C=bank();
     pk=spline([3.6,5.,7.95],[(-4.6,-24,21),(-3.6,-21.5,23),(-2.4,-20.2,23.4)]); tk=spline([3.6,5.,7.95],[(.3,.3,1.5),(.35,.1,1.3),(.35,.0,1.2)])
     def f(t):
         a=T['lid']; q=e(t,a,a+.95); H=C['lid']; H.location=(-1.5*q*q,9.*q*q*q,1.65+15*q*q); H.rotation_euler=(.55*q,0,0)
@@ -230,7 +238,7 @@ def s_cells():
         shoot(pk(t),tk(t),57,(0,.5,2.2),.5,-6); return [cam,C['lid']]+C['cells'],[]
     return f
 def s_heat():
-    desk(); light(k=.8); C=bank(); nolid(C); bg(-12,40); x,y,z=C['pan']; P,L,fn=butter((x,y,z)); hot=bpy.data.lights.new('hot','POINT'); hot.color=(1,.30,.08); hot.shadow_soft_size=.4; h=link(bpy.data.objects.new('hot',hot)); h.location=(x-.3,y-1.7,z-.1)
+    desk(); light(k=.8); C=bank(); nolid(C); x,y,z=C['pan']; P,L,fn=butter((x,y,z)); hot=bpy.data.lights.new('hot','POINT'); hot.color=(1,.30,.08); hot.shadow_soft_size=.4; h=link(bpy.data.objects.new('hot',hot)); h.location=(x-.3,y-1.7,z-.1)
     pk=spline([7.95,9.6,12.85],[(-3.4,-18.5,12.8),(-2.4,-16.,10.6),(-1.5,-15.2,10.2)]); tk=spline([7.95,9.6,12.85],[(1.2,-1.6,1.6),(1.75,-2.35,1.75),(1.8,-2.35,1.75)])
     def f(t):
         q=max(0,min(1,(t-T['melt'])/2.9)); fn(q); P.location=(x,y,z+drop(t,T['butter'],4.5,.12)); g=e(t,T['melt']-.4,T['melt']+1.2); C['glow'].default_value=.22*g; hot.energy=5*g
@@ -238,7 +246,7 @@ def s_heat():
         shoot(pk(t),tk(t),55,(x-.2,y-.5,z),.40,-5); return [cam,P],[C['glow'],hot]+C['lv']
     return f
 def s_fill():
-    desk(); light((0,4,0),k=1.2); C=bank(); nolid(C); ph=row(9.6); bg(-14,38); lv=[l for _,l in ph]
+    desk(); light((0,4,0),k=1.2); C=bank(); nolid(C); ph=row(9.6); lv=[l for _,l in ph]
     pk=spline([12.85,16.9],[(-3.4,-41,19.5),(-1.6,-41.5,19.2)]); tk=spline([12.85,16.9],[(-.45,3.,4.9),(-.2,3.,4.9)])
     def f(t):
         C['lv'][3].default_value=0.
@@ -267,17 +275,28 @@ def smallbank():
     for q in(a,b,c,H,d,r): q.parent=P
     return P
 def s_small():
-    desk(); light(k=1.); C=bank(False); K=C['root']; S_=smallbank(); bg(-11,33); R,L=phone('s1_lo','s1_hi',1); R.location=(1.2,10.6,0); R.rotation_euler=(math.radians(-11),0,math.radians(-9)); rbox('st',3,2,2.6,.3,M['wood'],.1).location=(1.2,12.8,0); screw(-8.2,-5.2,1.)
+    desk(); light(k=1.); C=bank(False); K=C['root']; S_=smallbank(); R,L=phone('s1_lo','s1_hi',1); R.location=(1.2,10.6,0); R.rotation_euler=(math.radians(-11),0,math.radians(-9)); rbox('st',3,2,2.6,.3,M['wood'],.1).location=(1.2,12.8,0); screw(-8.2,-5.2,1.)
     def f(t):
         q=e(t,T['swap']-.55,T['swap']-.02); K.location=(-3.1*q,.0,0); K.rotation_euler=(0,0,math.radians(4*q)); S_.location=(5.0,-.3,drop(t,T['swap'],26,.35,.40)); S_.rotation_euler=(0,0,math.radians(-5)); L.default_value=1.
         shoot((-4.4+1.8*e(t,*SH['small']),-35,23.5),(.35,1.4,3.4),47,(0,-1,3),.5,-4); return [cam,K,S_],[]
     return f
 def s_gift():
-    desk(); light(k=1.); bg(-11,32); C=bank(False); K=C['root']; m=mat('sat2',(.86,.075,.006),.42,coat=.12); w,h=BW/2+.05,2.83; q=[(-w,0,.02),(-w,0,h-.45),(-w+.10,0,h-.12),(-w+.35,0,h),(w-.35,0,h),(w-.10,0,h-.12),(w,0,h-.45),(w,0,.02)]; rb=strip('rib',q,(0,1,0),1.2,m); rb.location=(0,4.0,0); rb.parent=K
-    bw=bow((0,4.0,2.8),1.2); bw.parent=K; K.rotation_euler=(0,0,math.radians(-9)); screw(-7.6,-4.5)
+    desk(); light(k=1.); C=bank(False); K=C['root']; m=mat('sat2',(.86,.075,.006),.42,coat=.12); w,h=BW/2+.05,2.83; q=[(-w,0,.02),(-w,0,h-.45),(-w+.10,0,h-.12),(-w+.35,0,h),(w-.35,0,h),(w-.10,0,h-.12),(w,0,h-.45),(w,0,.02)]; rb=strip('rib',q,(0,1,0),1.2,m); rb.location=(0,4.0,0); rb.parent=K
+    bw=bow((0,4.0,2.8),1.2); bw.parent=K; K.rotation_euler=(0,0,math.radians(-9))
     def f(t):
         u=t-T['bow']; bw.location=(0,4.0,2.8+drop(t,T['bow'],24,.4,.42)); sq=1-.35*math.exp(-7*u)*math.cos(16*u) if u>0 else 1.; bw.scale=(1.2*(2-sq),1.2*(2-sq),1.2*sq); K.scale=(1,1,1-.05*math.exp(-9*u)*math.cos(18*u) if u>0 else 1)
         shoot((-6+2.2*e(t,*SH['gift']),-31.5,22),(.1,1.6,3.2),60,(0,-1,3),.55,-5); return [cam,bw,K],[]
+    return f
+def s_label():
+    "the bank rolls over and the number on its back gets underlined"
+    desk(); light(k=1.); C=bank(False); K=C['root']; J=empty('j'); K.parent=J; K.location=(0,0,-1.4)
+    q=slab('bk',8.6,7.0,.03,.3,M['cream'],tmat('backt','back',.5,.12),0); q.parent=K; q.rotation_euler=(0,math.pi,0); q.location=(0,.6,.012)
+    for sx in(-1,1):
+        for y in(-4.9,4.9): o=lathe('ft',[(0,0),(.42,0),(.40,.10),(0,.12)],m=M['ink'],seg=48); o.rotation_euler=(math.pi,0,0); o.location=(sx*3.8,y,.01); o.parent=K
+    u=rbox('ul',7.0,.26,.03,.12,M['orange'],.01); U=empty('U'); U.parent=K; U.location=(3.85,-.96,-.03); u.parent=U; u.location=(-3.5,0,0)
+    a,b=T['flip']; c0,c1=SH['label']; pk=spline([c0,c0+2.4,c1],[(-5.4,-37,28),(-3.6,-29,28),(-2.2,-24.5,26.)]); tk=spline([c0,c0+2.4,c1],[(0,.9,3.4),(0,.3,2.5),(0,-.1,2.2)])
+    def f(t):
+        q=e(t,a,b); v=(t-b)/.2; J.location=(0,0,1.4+4.3*math.sin(math.pi*min(1,max(0,(t-a)/(b-a))))+(.12*math.sin(math.pi*v) if 0<v<1 else 0)); J.rotation_euler=(0,math.pi*q,math.radians(-5)); U.scale=(max(.001,e(t,*T['line'])),1,1); shoot(pk(t),tk(t),56,(0,-1,2.8),.45,-3); return [cam,J,U],[]
     return f
 # ---- baking and rendering, one shot at a time so nothing smears across a cut
 def bake(f,frames):
@@ -296,10 +315,10 @@ def run(frames,out,pct,spp):
     for n,fs in by.items():
         fs=[x for x in fs if not os.path.exists(f'{out}/f{x:04d}.png')]
         if not fs: continue
-        t=time.time(); setup(); f=globals()['s_'+n](); cam.data.shift_y=-UP[n]; bake(f,fs); s.render.resolution_percentage=pct; s.cycles.samples=spp; s.render.use_motion_blur=True; s.render.motion_blur_shutter=.4; print('built',n,round(time.time()-t,1),flush=True)
+        t=time.time(); setup(); g=globals()['s_'+n](); f=lambda t,g=g,n=n: g(scene_time(n,t)); cam.data.shift_y=-UP[n]; bake(f,fs); s.render.resolution_percentage=pct; s.cycles.samples=spp; s.render.use_motion_blur=True; s.render.motion_blur_shutter=.4; print('built',n,round(time.time()-t,1),flush=True)
         for x in fs:
             t=time.time(); s.frame_set(x); a=[bool(o.hide_render) for o in bpy.data.objects]; f(x/FPS) if n in('heat','day') else None; s.render.filepath=f'{out}/f{x:04d}.png'; bpy.ops.render.render(write_still=True); print('FR',x,round(time.time()-t,1),flush=True)
 if __name__=='__main__':
-    a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w')
+    clock_from(os.path.splitext(os.path.abspath(__file__))[0]+'.clock.json'); a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w')
     if a[0]=='still': shutil.rmtree(f'{base}/still',ignore_errors=True); run([round(float(x)*FPS) for x in a[1].split(',')],f'{base}/still',int(a[2]),int(a[3]))
     else: p,n=(int(a[4]),int(a[5])) if len(a)>5 else (0,1); run(range(int(a[1])+p,int(a[2]),n),f'{base}/fr_powerbank',int(os.environ.get('BL_PCT','100')),int(a[3]))

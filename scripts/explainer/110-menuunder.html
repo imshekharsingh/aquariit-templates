@@ -52,7 +52,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
   <div id="cd" class="lay"></div>
   <div id="rule" class="lay">Number the parent</div>
-  <div id="uses" class="lay"><span>Popups</span><span>Tooltips</span><span>Dropdowns</span></div>
+  <div id="uses" class="lay"><span>Dropdowns</span><span>Popups</span><span>Banners</span></div>
 </div>
 <div id="deckL" class="a"></div>
 <div id="cap" class="a" data-subs data-band></div>
@@ -62,7 +62,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top of both. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on popups, tooltips and dropdowns.";
+  var TEXT = "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on dropdowns, popups and banners.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -79,8 +79,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var A = {}, SW = [], PH = [], HIT = [];
   function anchors(){
     align();
-    A = { its: at('its'), huge: at('huge'), only: at('only'), counts: at('counts'), inside: at('inside'), header: at('header'), h2: at('header', 2), no: at('no'), number: at('number'), lands: at('lands'), top: at('top'), both: at('both'),
-      fix: at('fix'), num2: at('number', 2), h3: at('header', 3), not: at('not'), now: at('now'), up: at('up'), one: at('one'), takes: at('takes'), along: at('along'), works: at('works'), popups: at('popups'), tooltips: at('tooltips'), drops: at('dropdowns') };
+    A = { its: at('its'), huge: at('huge'), only: at('only'), counts: at('counts'), inside: at('inside'), header: at('header'), h2: at('header', 2), no: at('no'), number: at('number'), lands: at('lands'), top: at('top'), both: at('top'),
+      fix: at('fix'), num2: at('number', 2), h3: at('header', 3), not: at('not'), now: at('now'), up: at('up'), one: at('one'), takes: at('takes'), along: at('along'), works: at('works'), popups: at('dropdowns'), tooltips: at('popups'), drops: at('banners') };
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.its - .5, A.hookIn + .2);
     A.codeEnd = A.now - .7;
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
@@ -118,10 +118,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
     var ap = io(P(t, A.only - .1, A.only + .8)) * (1 - io(P(t, A.takes + .1, A.takes + .95))), up = io(P(t, A.up - .1, A.up + .55)), bad = up < .5, sway = Math.sin((t - A.only) * 1.7);
-    $('w3').style.transform = 'translateY(' + (70 * ap).toFixed(1) + 'px) rotateX(' + (57 * ap).toFixed(2) + 'deg) rotateZ(' + ((-24 + 7 * sway) * ap).toFixed(2) + 'deg) scale(' + (1 - .33 * ap).toFixed(3) + ')';
+    $('w3').style.transform = 'translateY(' + (68 * ap).toFixed(1) + 'px) rotateX(' + (57 * ap).toFixed(2) + 'deg) rotateZ(' + ((-24 + 7 * sway) * ap).toFixed(2) + 'deg) scale(' + (1 - .33 * ap).toFixed(3) + ')';
     // height of each sheet above the page: the card (later in the HTML) over the header, until the header has a number
-    var hop = 34 * Math.sin(Math.PI * P(t, A.lands - .3, A.lands + .12)) * ap;
-    var zH = mix(1, 3, up) + ap * mix(26, 176, up), zM = zH + .5 + ap * 34, zC = 2 + ap * mix(236, 34, up) + hop;
+    var hop = 12 * Math.sin(Math.PI * P(t, A.lands - .3, A.lands + .12)) * ap;
+    var zH = mix(1, 3, up) + ap * mix(26, 176, up), zM = zH + .5 + ap * 34, zC = 2 + ap * mix(200, 34, up) + hop;
     var op = open(t), tilt = ap > .02, tray = Math.round(10 * win(t, A.inside, A.takes, .25)) / 10, lit = t >= A.num2;
     var tries = t < A.leave ? ['1', '99', '999', '9999'][t < .95 ? 1 : t < 1.8 ? 2 : 3] : '9999';
     [0, zH, zM, zC].forEach(function(z, i){ $('q' + i).style.transform = 'translateZ(' + z.toFixed(2) + 'px)'; });
@@ -180,7 +180,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.num2, k: 'tap', g: .34, p: 4 }, { t: A.up - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.up + .5, k: 'tap', take: 'paper_snap', g: .4 }, { t: A.takes + .1, k: 'swish', take: 'paper_open', d: .8, g: .34, p: -1 }, { t: A.takes + .9, k: 'thud', g: .34 });
     [A.tooltips, A.drops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })

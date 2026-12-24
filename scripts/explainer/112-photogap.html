@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>Why is there a gap under your photo?</title>
+<title>Why is there a gap underneath your photo?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Why is there a gap under your photo?" in the November look (design/nov-look.md, house
+/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Why is there a gap underneath your photo?" in the November look (design/nov-look.md, house
    web-nov-classic; type and layout from 106-headshake.html, its own scene).
    The fault: an img is inline, so it stands on the baseline of a text line, and the line keeps room below for the tails of letters: 4 px at 16 px
    text. Fix: img { display: block; }. The photo shares its line with real letters, whose tails hang into the gap. Every frame a pure function of t. */
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">PHOTO</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span></span><span class="ln"><span>a</span> <span class="acc">gap</span></span><span class="ln"><span>under</span> <span>your</span></span><span class="ln"><span>photo?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span></span><span class="ln"><span>a</span> <span class="acc">gap</span></span><span class="ln"><span>underneath</span></span><span class="ln"><span>your</span> <span>photo?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
@@ -60,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why is there a gap under your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.";
+  var TEXT = "Why is there a gap underneath your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -75,7 +75,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     + '<g clip-path="url(#ph)"><g id="pic"><rect x="38" y="28" width="392" height="218" fill="url(#sky)"/><circle cx="330" cy="92" r="24" fill="#f6dfae"/><path d="M38 196L104 140 160 180 236 84 316 180 366 142 430 190V246H38Z" fill="#5f6672"/><path d="M236 84l-30 38 16-3 14 12 12-14 20 4z" fill="#c4beb4"/><path d="M38 208Q130 172 220 204T390 198T430 204V246H38Z" fill="#3f4a48"/><path d="M38 228Q150 206 270 228T430 222V246H38Z" fill="#2c3634"/><g fill="#1f2827"><path d="M106 232l13-44 13 44z"/><path d="M130 236l10-34 10 34z"/><path d="M356 230l14-48 14 48z"/></g></g>'
     + '<g id="vid" opacity="0"><rect x="38" y="28" width="392" height="218" fill="#000" opacity=".35"/><circle cx="234" cy="132" r="44" fill="#ffb547"/><path d="M221 110v44l36-22z" fill="#1c1a1f"/><path d="M62 222h344" stroke="#f2efe8" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path id="bar" d="" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/></g>'
     + '<g id="ico" opacity="0"><rect x="38" y="28" width="392" height="218" fill="#ffb547"/><path d="M174 88h104q0 88-52 88t-52-88z" fill="#1c1a1f"/><path d="M280 100a24 24 0 0 1-8 46" fill="none" stroke="#1c1a1f" stroke-width="12"/><path d="M168 192h116" stroke="#1c1a1f" stroke-width="10" stroke-linecap="round"/></g></g>'
-    + '<g id="lt" style="font:800 150px \'Bricolage Grotesque\'"><text id="l1" y="246" fill="#f2efe8"></text><text id="l2" y="246" fill="#f2efe8"></text><g clip-path="url(#tl)"><text id="l3" y="246" fill="#ffb547"></text><text id="l4" y="246" fill="#ffb547"></text></g></g><path id="bl" d="" stroke="#f2efe8" stroke-width="3" stroke-dasharray="9 8" fill="none"/>';
+    + '<g id="lt" style="font:800 150px \'Bricolage Grotesque\'"><text id="l1" y="246" fill="#bdb5c9"></text><text id="l2" y="246" fill="#bdb5c9"></text><g clip-path="url(#tl)"><text id="l3" y="246" fill="#ffb547"></text><text id="l4" y="246" fill="#ffb547"></text></g></g><path id="bl" d="" stroke="#f2efe8" stroke-width="3" stroke-dasharray="9 8" fill="none"/>';
   var A = {}, SW = [], PH = [], HIT = [];
   function anchors(){
     align();

@@ -1,15 +1,198 @@
 [
-  {"from": 0.31, "to": 1.83, "lines": ["Ten times zoom,"], "y": 168},
-  {"from": 1.83, "to": 3.08, "lines": ["and your kid's", "{o:a blur.}"], "y": 168},
-  {"from": 3.28, "to": 4.36, "lines": ["On most phones,"], "y": 168},
-  {"from": 4.36, "to": 5.56, "lines": ["that's just", "{o:cropping.}"], "y": 168},
-  {"from": 5.6, "to": 6.44, "lines": ["From back here,"], "y": 1385, "shade": true},
-  {"from": 6.44, "to": 7.46, "lines": ["your kid lands on"], "y": 1385, "shade": true},
-  {"from": 7.46, "to": 8.48, "lines": ["a {o:tiny patch}", "of the sensor"], "y": 1385, "shade": true},
-  {"from": 8.48, "to": 10.62, "lines": ["and the phone", "{o:just stretches it.}"], "y": 1385, "shade": true},
-  {"from": 10.7, "to": 13.36, "lines": ["A real zoom lens", "bends the light first,"], "y": 1385, "shade": true},
-  {"from": 13.36, "to": 15.05, "lines": ["so your kid fills", "the {o:whole thing.}"], "y": 1385, "shade": true},
-  {"from": 15.12, "to": 18.23, "lines": ["So before you pay for", "a big zoom number,"], "y": 1385, "shade": true},
-  {"from": 18.23, "to": 19.76, "lines": ["look for the word", "{o:optical.}"], "y": 1385, "shade": true},
-  {"from": 20.31, "to": 22.07, "lines": ["Or just", "get there early."], "y": 168}
+ {
+  "from": 0.15,
+  "to": 0.96,
+  "lines": [
+   "Ten times zoom..."
+  ],
+  "y": 140
+ },
+ {
+  "from": 0.96,
+  "to": 2.02,
+  "lines": [
+   "and your kid's",
+   "{o:a blur?}"
+  ],
+  "y": 118
+ },
+ {
+  "from": 2.08,
+  "to": 2.92,
+  "lines": [
+   "On most phones,"
+  ],
+  "y": 140
+ },
+ {
+  "from": 2.92,
+  "to": 4.1,
+  "lines": [
+   "that's just",
+   "{o:cropping.}"
+  ],
+  "y": 118
+ },
+ {
+  "from": 4.18,
+  "to": 5.1,
+  "lines": [
+   "From back here,"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 5.1,
+  "to": 6.6,
+  "lines": [
+   "your kid lands on",
+   "a {o:tiny patch}"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 6.6,
+  "to": 8.55,
+  "lines": [
+   "and the phone",
+   "{o:just stretches it.}"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 8.65,
+  "to": 10.45,
+  "lines": [
+   "A real zoom lens",
+   "bends the light first,"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 10.45,
+  "to": 12.12,
+  "lines": [
+   "so your kid fills",
+   "the {o:whole thing.}"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 12.22,
+  "to": 14.06,
+  "lines": [
+   "So before you pay for",
+   "a big zoom number,"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 14.06,
+  "to": 15.55,
+  "lines": [
+   "look for the word",
+   "{o:optical.}"
+  ],
+  "y": 1385,
+  "shade": true
+ },
+ {
+  "from": 15.68,
+  "to": 17.28,
+  "lines": [
+   "Galaxy S26 Ultra,"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 17.28,
+  "to": 18.42,
+  "lines": [
+   "iPhone 18 Pro,"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 18.42,
+  "to": 19.3,
+  "lines": [
+   "Pixel 11 Pro:"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 19.3,
+  "to": 20.8,
+  "lines": [
+   "all have a",
+   "{o:real zoom lens.}"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 20.92,
+  "to": 22.42,
+  "lines": [
+   "To test yours,",
+   "zoom in,"
+  ],
+  "y": 118
+ },
+ {
+  "from": 22.42,
+  "to": 23.55,
+  "lines": [
+   "then cover",
+   "the {o:main lens.}"
+  ],
+  "y": 118
+ },
+ {
+  "from": 23.55,
+  "to": 24.33,
+  "lines": [
+   "If it goes dark,"
+  ],
+  "y": 140
+ },
+ {
+  "from": 24.33,
+  "to": 25.45,
+  "lines": [
+   "it's only",
+   "{o:cropping.}"
+  ],
+  "y": 118
+ },
+ {
+  "from": 25.58,
+  "to": 26.95,
+  "lines": [
+   "Mostly film up close?"
+  ],
+  "y": 62
+ },
+ {
+  "from": 26.95,
+  "to": 27.95,
+  "lines": [
+   "{o:Save your money.}"
+  ],
+  "y": 62
+ },
+ {
+  "from": 28.42,
+  "to": 30.3,
+  "lines": [
+   "Or just",
+   "get there early."
+  ],
+  "y": 118
+ }
 ]
