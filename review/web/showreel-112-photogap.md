@@ -47,21 +47,21 @@ STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 110 px at 1080 wide, 1.8x the median word (62 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.40
-- LAB ticks: 0.17 high-band ticks a second against 1.69 picture actions a second; 33 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -10 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 118 px at 1080 wide, 1.8x the median word (66 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.41
+- LAB ticks: 0.17 high-band ticks a second against 1.44 picture actions a second; 32 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +19 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -16.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
-- OWNERCHECK N7 PASS: median move 0.32 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 33 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 10 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +19 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 32 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 2845f8ba voice 702206914858 (showreel-112-photogap; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T09:00Z, 117 s)
+LOCAL DRAFT: PASS cc22260c voice 702206914858 (showreel-112-photogap; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:47Z, 138 s)
 UI CLEAN: FAIL 
-SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-24T08:59Z)
-HERO IDLE: PASS (showreel-112-photogap; 2026-12-24T08:59Z)
-HERO ACTS: PASS (showreel-112-photogap; 2026-12-24T08:59Z)
-PREFLIGHT-ALL: PASS 2845f8ba (showreel-112-photogap, 34 s)
+SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
+HERO IDLE: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
+HERO ACTS: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
+PREFLIGHT-ALL: PASS cc22260c (showreel-112-photogap, 38 s)

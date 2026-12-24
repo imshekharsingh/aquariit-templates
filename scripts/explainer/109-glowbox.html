@@ -18,12 +18,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
 /* the panel: a lamp on a wire; each lamp is a cut-out picture (a canvas with transparent pixels) */
-#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#scr{left:36px;top:240px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
 #arm{position:absolute;left:234px;top:-40px;width:0;height:0}
 #wire{position:absolute;left:-1.5px;top:-300px;width:3px;height:400px;background:#5d5866}
 #bx{position:absolute;left:-90px;top:96px;width:180px;height:180px}
@@ -41,7 +41,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
-#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
 </head>
@@ -49,7 +49,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">LIGHT</div>
 <div id="hud" class="a"></div>
 
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span></span><span class="ln"><span>icon</span> <span>glowing</span></span><span class="ln"><span>in</span> <span>a</span> <span class="acc">square?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span> <span>icon</span></span><span class="ln"><span>glowing</span> <span>in</span> <span>a</span> <span class="acc">square?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><div id="arm"><div id="wire"></div><div id="bx"><div id="grid"></div><canvas id="p0" width="540" height="540"></canvas><canvas id="p1" width="540" height="540"></canvas><canvas id="p2" width="540" height="540"></canvas><canvas id="p3" width="540" height="540"></canvas><canvas id="p4" width="540" height="540"></canvas><svg id="cor" viewBox="0 0 186 186"><rect x="1.5" y="1.5" width="183" height="183" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="14 10"/></svg></div></div></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
@@ -125,10 +125,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 285 + drift, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
     var L = lampAt(t), kick = Math.exp(-Math.min(L.since, 9) * 1.6) * 4 * Math.sin(L.since * 5.2);
     var sw = mix(8.5, 3.6, io(P(t, A.leave, A.leave + .9))) * Math.sin(t * 2.4 + .6) * (1 - .35 * win(t, A.see, A.fix + .3, .5)) + (L.since < 9 ? kick : 0);
     $('arm').style.transform = 'translateY(' + L.y.toFixed(1) + 'px) rotate(' + sw.toFixed(2) + 'deg)';
@@ -145,7 +145,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
-    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
     dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
     $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
     var ph = t < A.fix ? 0 : 1, k0 = P(t, A.shadow - .05, A.shadow + .2), k1 = P(t, A.whole - .05, A.whole + .2);
@@ -162,7 +162,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = off > .5 ? 'GLOW OFF' : 'GLOW ' + (bad ? '<b class="r">SQUARE</b>' : '<b class="y">FITS</b>');
     else H = 'CSS <b>1 LINE</b>';
-    $('hud').innerHTML = H;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
