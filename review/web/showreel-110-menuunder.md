@@ -20,7 +20,7 @@ DO NOT SAY: that 1 is always enough (a card with its own number needs a higher o
 SCOUT: DONE 24 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 24 Dec 56 words, 22.13 s, 2.53 w/s (voice pack 1f83b968dca9, af_heart .86)
+SCRIPT: TIMED 24 Dec 56 words, 22.17 s, 2.53 w/s (voice pack 0505066662cb, af_heart .86)
 SCRIPT: Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. / The header has no number, so the card lands on top. / Here's the fix: number the header, not the menu. / Now the header goes up one, and takes the menu along. / Works on dropdowns, popups and banners.
 
 ## GATE (18 items)

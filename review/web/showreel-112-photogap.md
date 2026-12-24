@@ -20,7 +20,7 @@ DO NOT SAY: that it is always 4 px (it grows with the text size; the caption say
 SCOUT: DONE 24 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 24 Dec 57 words, 21.17 s, 2.69 w/s (voice pack 236ba60e144f, af_heart .86)
+SCRIPT: TIMED 24 Dec 57 words, 21.84 s, 2.61 w/s (voice pack 2a5f6053270c, af_heart .86)
 SCRIPT: Why is there a gap underneath your photo? The browser treats a photo like a letter, and stands it on the text line. / The space below is for the tails of g and y. / Here's the fix: make the photo a block. / Now there's no text line, and the gap closes. / Works on pictures, videos and icons.
 
 ## GATE (18 items)

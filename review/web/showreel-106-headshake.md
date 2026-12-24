@@ -22,7 +22,7 @@ DO NOT SAY: that every shrinking header does this; that it flips as slowly as dr
 SCOUT: DONE 24 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 24 Dec 61 words, 23.18 s, 2.63 w/s (voice pack 186762cc3638, af_heart .86)
+SCRIPT: TIMED 24 Dec 61 words, 23.47 s, 2.60 w/s (voice pack 3ae9d4d375df, af_heart .86)
 SCRIPT: Why does your header shake when you scroll? Past a certain line, the header shrinks. / Now the page is shorter, so you slip back above the line, and it grows again. / Shrink, grow, shrink, grow. / Here's the fix: give back the space it lost, as a margin. / Now it shrinks once, and it stays small. / Works on toolbars and search bars.
 
 ## GATE (18 items)
@@ -66,3 +66,4 @@ UI CLEAN: FAIL CUT 1 piece(s) of #scr (div.row) sliced by its edge; CUT 2 piece(
 SCRIPT CLEAR: PASS (showreel-106-headshake; 2026-12-24T06:11Z)
 HERO IDLE: FAIL HERO STILL 5.4-9.8 s
 HERO ACTS: FAIL HERO STANDS 6.3-9.0 s
+PREFLIGHT-ALL: PASS 0e842e56 (showreel-106-headshake, 38 s)

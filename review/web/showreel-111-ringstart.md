@@ -45,7 +45,6 @@ SCRIPT: Why does your progress ring start sideways? You expect it to fill from t
 
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-PREFLIGHT-ALL: FAIL TEXT-CLEAR 10.00s text touches or sits over something at x 622-638, y 896-910 (+5 more)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 224 px at 1080 wide, 4.1x the median word (54 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
@@ -65,3 +64,4 @@ UI CLEAN: FAIL MONO b "rotate
 SCRIPT CLEAR: PASS (showreel-111-ringstart; 2026-12-24T06:20Z)
 HERO IDLE: FAIL HERO STILL 3.2-14.8 s
 HERO ACTS: FAIL HERO STANDS 4.3-8.0 s
+PREFLIGHT-ALL: PASS 5b51f9f8 (showreel-111-ringstart, 28 s)

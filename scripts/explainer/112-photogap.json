@@ -2,7 +2,7 @@
  "name": "showreel-112-photogap",
  "seek": "scripts/explainer/112-photogap.html",
  "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
- "dur": 23.2,
+ "dur": 23.8,
  "fps": 60,
  "grain": 4,
  "vignette": true,
