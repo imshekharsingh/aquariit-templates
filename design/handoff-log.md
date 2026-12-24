@@ -5170,3 +5170,6 @@ The Sun 27 repost (26-longname) showed "Being made" because its expired video wa
 
 ## 24 Dec 2026 ~07:20 IST · Long-name repost: cover pinned, a note before approving
 r2 promote replaces a reel's cover with its 1.0 s frame unless captions.json has a `cover`, so 26-longname's good cover is pinned as `cover.image` before its full-size copy goes in. New captions field `askNote`: one line shown as "Before you approve" on the review sheet, for what the studio could not check itself (here: the voice by ear).
+
+## 24 Dec 2026 ~07:35 IST · Long-name repost released for approval
+showreel-26-longname (Sun 27 Dec repost) is now the full-size render (1080x1920, 21.0 s; Instagram's 720p copy kept as v/study/showreel-26-longname-ig-backup.mp4, which expires in 15 days), cover unchanged, looked OK by the coordinator. The voice has not been checked by ear; the review sheet says so.
