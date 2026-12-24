@@ -14,7 +14,7 @@ on:
         default: test
         type: string
       reel:
-        description: "Reel (showreel-...); its channel picks the Shorts channel. For check: web, tech, c3 or story"
+        description: "Reel (showreel-...); its channel picks the Shorts channel. For check: web, tech, c3, story or toggle"
         required: true
         type: string
       key:

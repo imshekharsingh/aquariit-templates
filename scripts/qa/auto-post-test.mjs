@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, YT_SCOPES, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
 const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
@@ -101,15 +101,17 @@ if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL:
 
 // ---------- part 3b: a fault is "try again", never "not approved" and never "not posted yet" ----------
 { const { createServer } = await import('node:http'), { spawn } = await import('node:child_process');
-  const RL = Object.keys(JSON.parse((await import('node:fs')).readFileSync('templates/showreels/captions.json', 'utf8'))).find((k) => /^showreel-c3-/.test(k));
-  const go = async (review) => { const log = []; let n = 0;
+  const RL = Object.keys(JSON.parse((await import('node:fs')).readFileSync('templates/showreels/captions.json', 'utf8'))).find((k) => /^showreel-c3-/.test(k)), RV = Object.entries(JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8'))).find(([k, m]) => /^showreel-c3-/.test(k) && m.channel === 'c3' && m.caption && !m.hidden)[0];
+  const go = async (review, reel = RL) => { const log = []; let n = 0;
     const srv = createServer((q, a) => { let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
       if (q.url === '/login') { a.writeHead(303, { 'Set-Cookie': 's=1; Path=/' }); return a.end(); }
       if (q.url.startsWith('/api/review/')) { const [code, body] = review(n++); a.writeHead(code); return a.end(JSON.stringify(body)); }
       if (q.url === '/api/post/status') { log.push(JSON.parse(b)); a.writeHead(200); return a.end('{}'); }
+      if (q.url.startsWith('/ig/me?')) { a.writeHead(400); return a.end(JSON.stringify({ error: { message: 'The session has been invalidated', code: 190 } })); }
+      if (q.url.startsWith('/api/perf/token')) { a.writeHead(404); return a.end('{}'); }
       log.push({ other: q.url }); a.writeHead(404); a.end('{}'); }); });
     await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;
-    const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: base, IG_API_BASE: base + '/ig', AUTO: '1', REEL: RL, CHANNEL: 'c3', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ASK_MS: '5' }, stdio: 'ignore' });
+    const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: base, IG_API_BASE: base + '/ig', AUTO: '1', REEL: reel, CHANNEL: 'c3', INSTAGRAM_TOKEN_3: 'TOK', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ASK_MS: '5' }, stdio: 'ignore' });
     await new Promise((r) => c.on('close', r)); srv.close(); return { log, n }; };
   let g = await go(() => [503, { error: 'db-unavailable' }]);
   ok('review answers 503 throughout: asked 6 times, reported as retry, Instagram never called', g.n === 6 && g.log.length === 1 && g.log[0].state === 'failed' && g.log[0].retry === true);
@@ -117,6 +119,9 @@ if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL:
   ok('review answers "unknown": retry too', g.log.length === 1 && g.log[0].retry === true);
   g = await go((i) => i ? [200, { state: 'waiting', valid: false }] : [503, {}]);
   ok('one 503, then a real "waiting": refused for good, not a retry', g.n === 2 && g.log[0].state === 'failed' && !g.log[0].retry && /not approved/.test(g.log[0].error));
+
+  g = await go(() => [200, { state: 'approved', valid: true }], RV);
+  ok('Instagram refuses the key: the approved reel waits for a new one (retry, not counted), nothing is sent', g.log.every((x) => x.state) && g.log.at(-1).state === 'failed' && g.log.at(-1).retry === true && g.log.at(-1).key === true && /INSTAGRAM_TOKEN_3/.test(g.log.at(-1).error));
 
   // the Worker: any table it reads failing ends the tick before a post is started
   const day = '2026-12-24', now = Date.parse(day + 'T20:01:00+05:30'), cp = { [RL]: { channel: 'c3', caption: 'Why x?\nbody', hashtags: [] } }, head = async () => ({ uploaded: new Date('2026-12-23T10:00:00Z') });
@@ -139,7 +144,15 @@ ok('YouTube connect: a non-Turns Out channel as c3 is refused', !ytPickOk('c3', 
 ok('YouTube connect: Turns Out as web is refused', !ytPickOk('web', T3).ok);
 ok('YouTube connect: one YouTube channel for two studio channels is refused', !ytPickOk('tech', TW, { web: 'UCW' }).ok && ytPickOk('web', TW, { web: 'UCW' }).ok);
 ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytPickOk('story', { id: 'UCS', title: 'One Last Thing' }, { web: 'UCW' }).ok && !ytPickOk('x', TW).ok);
-ok('YouTube channels in auto-post.json: web, tech, c3, story', ['web', 'tech', 'c3', 'story'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+{ const live = JSON.parse(readFileSync(new URL('../../design/auto-post.json', import.meta.url), 'utf8')), m5 = { channel: 'toggle', caption: 'Do not disturb' }, yes = { state: 'approved', valid: true };
+  ok('re.toggle: slot 5, its own account and key; config passes', live.channels.toggle.slot === 5 && live.channels.toggle.account === 're.toggle' && live.channels.toggle.secret === 'INSTAGRAM_TOKEN_5' && !configProblems(live).length);
+  ok('re.toggle: switched off = an approved piece is still refused', approvalProblems({ channels: { toggle: { on: false } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).some((x) => /switched off/.test(x)));
+  ok('re.toggle: switched on = goes only with his approval, never as another channel', !approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, yes).length && approvalProblems({ channels: { toggle: { on: true } } }, 'toggle', 'showreel-toggle-1-dnd', m5, null).length === 1 && approvalProblems(live, 'web', 'showreel-toggle-1-dnd', m5, yes).length === 1); }
+const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re.toggle' }, IDS = { toggle: TG.id };
+ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
+  && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
+ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
+ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
 const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
 r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
 ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));
