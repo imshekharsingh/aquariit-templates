@@ -8,6 +8,27 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~14:05 IST · claude/project-thread-qystso · Tech zoom reel: less blur, calmer (client, 24 Dec 13:54)
+- zoom.py: the 10x picture has ~20 squares across instead of 14 and less smear; the stage behind the phone about a third sharper; no stage in the lens test and pig shots. Words, timing and sound unchanged.
+Next: full render (parts 16, at_once 8), then Blender finish with sound=private.
+
+## 24 Dec 2026 ~13:35 IST · claude/project-thread-qystso · Tech Fri 25 Dec: the crying baby reel, longer and with the picked voice
+- cry.py is 764 frames (31.8 s) and adds two shots: engine noise vs voices in two tubes, and ear tips S, M, L. TNEW/TOLD map film time to shot time.
+- Sound: voiced/cry.json + mix_cry.py (private route, sound=private). cry.flac (old voice) is deleted.
+Next: blender.yml scene cry, name tech-crying-baby, 764 frames, 26 samples, parts 16, at_once 8; Blender sound reel cry; Blender finish with cry.captions.json.
+
+## 24 Dec 2026 ~13:20 IST · claude/project-thread-qystso · Blender render can hold back jobs
+- blender.yml has at_once: how many of the parts run together. A slow machine needs ~103 s a frame at full size, so 93 frames a part would pass the 120-minute stop. Long reels: parts 16, at_once 8.
+
+## 24 Dec 2026 ~13:00 IST · claude/project-thread-qystso · Tech Thu 24 Dec: the zoom reel reworked, longer and with the picked voice
+- zoom.py is now 744 frames (31 s): opens on a truly blurry 10x picture, then adds which phones have a real zoom lens, the cover-the-main-lens test and who can skip it. TNEW/TOLD at the top maps film time to shot time.
+- Sound: voiced/zoom.json + mix_zoom.py (private route, finish with sound=private). zoom.flac (old voice) is deleted.
+Next: blender.yml scene zoom, name tech-school-play-zoom, 744 frames, 26 samples; Blender sound reel zoom, same name; then Blender finish with zoom.captions.json.
+
+## 24 Dec 2026 ~12:50 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: power bank with voice C and the rated-capacity shot
+- powerbank.py has a new shot (the bank rolls over, "Rated capacity 13,000 mAh") and follows powerbank.clock.json: film time to shot time, so a new voice only changes the clock, not the shots. 682 frames. powerbank.flac is the old voice: do not use it; finish with sound=private.
+- voiced/sound.py now speaks with the client's pick "Voice C" (one seed per line). Mixes for all four Tech reels of this thread are in voiced/; the .json with the words and the reference comes with each reel.
+
 ## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
 - New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
 - For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.
@@ -80,6 +101,9 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
+
+## 2026-12-24 · claude/one-reupload · A deleted trial goes up again, once
+- design/auto-post.json "again": the client deleted the 13:00 list jump trial and asked for it again. One entry, one more post, only after Instagram says the first is gone. The guard stays on for everything else; the new-look comparison ignores the deleted post.
 
 ## 2026-12-24 · claude/one-upload-per-reel · One reel never goes up twice on Instagram
 - src/post-once.js + POST /api/post/claim: ig-publish takes one row per account and reel right before publishing, and looks at the account's latest 50 posts. Rules in design/auto-post.md "Never twice"; test scripts/qa/post-once-test.mjs in npm run check.
@@ -5331,3 +5355,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~11:55 IST (app): Tech "The school play zoom" up for the client's OK, today 17:45. Colour checked: the stored film, the full-size stills and the cover agree (the low-size cut is a little bluer). The stored film was compared with the passed stills and the low-size cut. Friday's Tech reel is now showreel-tech-crying-baby (placeholder), replacing showreel-tech-roar, which never posted.
 
 - 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.
+
+- 24 Dec 2026 ~14:00 IST (second Tech builder): refurbished phone (Mon 28) re-timed to voice C (27.25 s) with a Battery Health check. Fixed: the battery showed through the glass before the phone opened, the stand cut through the screen in the turn, cards flew over the phone. Client 13:54 IST: calmer, less clutter; the lamp, screws, tools and gift box are out of both the power bank and this reel. Lesson: look at every second frame of a cut, not only a contact sheet of 30. Sound stays private (Blender sound, then Blender finish with sound=private).

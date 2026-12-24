@@ -6,6 +6,10 @@
 // The row keeps the Instagram container: after an unclear answer the next run asks Instagram about THAT container and never makes a second one while
 // the first can still be published (a container publishes once). Any database fault throws, and the caller then posts nothing.
 export const ONCE_LIVE_MS = 25 * 60e3, ONCE_REPOST_MS = 36 * 3600e3;
+// One-off exception (client, 24 Dec 2026: he deleted a post and asked for it again): design/auto-post.json "again": [{ key, reel, gone, before, why }]. It opens
+// the row of that one entry only if the row was posted before `before` and holds the deleted post's link or none, so it works once (the new post is later);
+// ig-publish first asks Instagram that the deleted post is gone.
+export const againFor = (list, key, reel, row) => (row && row.state === 'posted' && (list || []).find((a) => a && a.key === key && a.reel === reel && !!a.gone && Date.parse(row.at) < Date.parse(a.before) && (!row.permalink || row.permalink === a.gone))) || null;
 const DDL = 'CREATE TABLE IF NOT EXISTS ig_once (id TEXT PRIMARY KEY, ch TEXT NOT NULL, reel TEXT NOT NULL, slot TEXT NOT NULL, video TEXT, state TEXT NOT NULL, container TEXT, media_id TEXT, permalink TEXT, run TEXT NOT NULL, at TEXT NOT NULL)';
 const entries = (plan) => [...((plan && plan.queue) || []).filter((q) => q && q.reel).map((q) => ({ ...q, key: q.day })), ...((plan && plan.reposts) || []).filter((q) => q && q.reel).map((q) => ({ ...q, key: q.day + '-r' }))];
 export const plannedTrial = (plan, reel) => entries(plan).some((q) => q.reel === reel);
@@ -24,6 +28,11 @@ export async function onceClaim(db, x) {
   const own = await first('SELECT * FROM ig_once WHERE id = ?1', id);
   if (own) {
     if (own.slot !== slot) return no('twice', own.state === 'posted' ? 'This reel is already on the account.' : 'This reel is already being uploaded under another entry.');
+    if (againFor(x.again, slot, reel, own)) {
+      if (x.dry) return { ok: true, id, repost, resume: null, deleted: own.media_id };
+      const t = await db.prepare("UPDATE ig_once SET run = ?2, state = 'publishing', container = ?3, media_id = NULL, permalink = NULL, at = ?4 WHERE id = ?1 AND state = 'posted' AND at = ?5").bind(id, run, x.container || null, at, own.at).run();
+      return t.meta.changes === 1 ? { ok: true, id, repost, resume: null } : no('running', 'Another job is uploading this reel right now.');
+    }
     if (own.state === 'posted') return no('already', 'This reel is already on the account.', { media_id: own.media_id, permalink: own.permalink });
     if (own.run !== run) {
       if (own.state === 'publishing' && own.at > live) return no('running', 'Another job is uploading this reel right now.');

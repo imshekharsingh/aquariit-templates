@@ -20,6 +20,11 @@ on:
         type: choice
         options: ['1', '4', '8', '12', '16']
         default: '8'
+      at_once:
+        description: 'Jobs allowed to run at the same time (long reels: 16 parts, 8 at once; a part stops at 120 minutes)'
+        type: choice
+        options: ['4', '8', '12', '16']
+        default: '16'
       preview:
         description: 'Also print a small preview into the log. The log is PUBLIC: examples and tests only, never an unposted reel'
         type: boolean
@@ -53,6 +58,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: true
+      max-parallel: ${{ fromJSON(inputs.at_once) }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.list) }}
     env:
