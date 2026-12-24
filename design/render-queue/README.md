@@ -1,0 +1,24 @@
+# Render queue
+One ordered list of reel renders that are ready. `.github/workflows/render-queue.yml` starts the next one when enough machines are free, so nobody starts a big render by hand.
+
+**Join:** add `design/render-queue/<reel>.json` in the push that puts the scene on main, once the coordinator has passed the reel.
+
+    {
+      "workflow": "blender.yml",
+      "posts": "2026-12-26T17:30",
+      "since": "2026-12-24T17:00",
+      "order": 20,
+      "inputs": { "scene": "powerbank", "name": "tech-power-bank", "frames": "682", "samples": "26", "parts": "16", "at_once": "8", "preview": "false" },
+      "finish": { "name": "tech-power-bank", "captions": "powerbank.captions.json", "sound": "private" }
+    }
+
+- `posts`: upload time, IST. The list runs by `order` first (optional, small = early), then by `posts`.
+- `since`: IST. Only runs started after it count, so to render a reel again, set it to now.
+- `ready`: false keeps its place in the list but does not start it.
+- `finish`: optional; the exact inputs of Blender finish, started when the render is done. Leave it out until captions are on main and the sound is ready.
+- `showreel.yml` works too: give its `inputs` plus `machines` and `minutes`.
+- `minutes`: optional; otherwise 90 s a frame is assumed. More than 60 frames a part is refused: a part is stopped at 120 minutes.
+
+**Limits** (settings.json): 16 of the 20 machines for all renders together, 10 from 20 minutes before an upload until 15 after. A render is only started if it will keep to that until its end. Nothing starts between the `no_start` times, or while an upload, an approval or a deploy waits for a machine. A small render may pass a bigger one only if it is over before the bigger one could start.
+**Failures:** the failed parts run once more; after that an issue "Render queue: ... failed twice" is opened and it stops. A run cancelled by hand is not started again.
+**Look:** `node scripts/render-queue.mjs status` (changes nothing). **Stop:** `"on": false`, or disable the workflow in Actions.

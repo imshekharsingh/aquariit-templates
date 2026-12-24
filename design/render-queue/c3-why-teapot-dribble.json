@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "teapot",
+    "name": "c3-why-teapot-dribble",
+    "frames": "528",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-teapot-dribble",
+    "captions": "teapot.captions.json",
+    "sound": "snd_teapot.py",
+    "voice_run": "51571943103"
+  }
+}
