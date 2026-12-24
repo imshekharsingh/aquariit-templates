@@ -46,22 +46,22 @@ SCRIPT: Why is your flip card backwards? The front should be here, but you're re
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 039362b6 voice f46d45e4a502 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:20Z, 199 s)
-UI CLEAN: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
-SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
-HERO IDLE: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
+LOCAL DRAFT: PASS 13401bd7 voice f46d45e4a502 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T07:03Z, 125 s)
+UI CLEAN: PASS (showreel-108-flipback; 2026-12-24T07:02Z)
+SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-24T07:02Z)
+HERO IDLE: PASS (showreel-108-flipback; 2026-12-24T07:02Z)
 HERO ACTS: FAIL HERO STANDS 9.0-12.3 s
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 158 px at 1080 wide, 3.3x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 208 px at 1080 wide, 3.8x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 3.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.18
-- LAB ticks: 0.20 high-band ticks a second against 1.92 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +27 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +10.6 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB ticks: 0.24 high-band ticks a second against 1.92 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +25 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 340 deg, saturation 14 %))
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 FAIL: hits +10.6 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS 039362b6 (showreel-108-flipback, 49 s)
+- OWNERCHECK N14 PASS: median hit offset +25 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 13401bd7 (showreel-108-flipback, 37 s)

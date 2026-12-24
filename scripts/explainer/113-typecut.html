@@ -181,6 +181,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.fix - .05, k: 'tap', take: 'lid', g: .36 }, { t: A.one, k: 'swish', take: 'paper_touch1', d: .5, g: .3 }, { t: A.works - .05, k: 'tap', take: 'lid', g: .36, p: 1 });
     for (c = A.works + 2.3; c < DUR - .5; c += 2.3) Q.push({ t: c - .05, k: 'tap', take: 'lid', g: .28, p: 1 });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.02); });   // each sound a frame early, so it is heard with its move
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }

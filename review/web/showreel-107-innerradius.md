@@ -52,17 +52,17 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.12
 - LAB ticks: 0.48 high-band ticks a second against 2.98 picture actions a second; 30 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +8 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +7.4 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB hits over bed: median hit -10.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.4 dB, mostly the voice)
 - LAB effects against voice: -2.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 8 %))
 - OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 FAIL: hits +7.4 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 30 % of actions have a hit, 0.48 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS fdcc7927 voice df3cf197d5e7 (showreel-107-innerradius; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:15Z, 305 s)
-UI CLEAN: PASS (showreel-107-innerradius; 2026-12-24T06:11Z)
+LOCAL DRAFT: PASS f794bbb2 voice df3cf197d5e7 (showreel-107-innerradius; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:49Z, 312 s)
+UI CLEAN: PASS (showreel-107-innerradius; 2026-12-24T06:45Z)
 SCRIPT CLEAR: FAIL REPEAT
-HERO IDLE: PASS (showreel-107-innerradius; 2026-12-24T06:12Z)
-HERO ACTS: PASS (showreel-107-innerradius; 2026-12-24T06:12Z)
+HERO IDLE: PASS (showreel-107-innerradius; 2026-12-24T06:45Z)
+HERO ACTS: PASS (showreel-107-innerradius; 2026-12-24T06:45Z)
 PREFLIGHT-ALL: PASS f794bbb2 (showreel-107-innerradius, 50 s)

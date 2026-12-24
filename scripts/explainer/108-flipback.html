@@ -188,6 +188,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.hide + .05, k: 'swish', take: 'paper_slide2', d: .7, g: .4 }, { t: A.first, k: 'tap', g: .3, p: 3 });
     flip(A.flip - .1, 2); A.fl.forEach(function(a, i){ if (a < DUR - .7) flip(a, i + 3); });
     [A.flash, A.menus, A.price].forEach(function(a, i){ Q.push({ t: a, k: 'tick', g: .22, p: 3 + i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.03); });   // each sound a frame early, so it is heard with its move
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }

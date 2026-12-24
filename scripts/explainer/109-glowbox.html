@@ -184,10 +184,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.pic, k: 'tick', take: 'glass_tap', g: .22 }, { t: A.glows - .05, k: 'tap', take: 'lid', g: .45 }, { t: A.whole, k: 'tick', g: .24, p: 3 }, { t: A.see, k: 'swish', take: 'paper_slide1', d: .4, g: .32 }, { t: A.never, k: 'thud', g: .34 }, { t: A.inside, k: 'tick', take: 'glass_tap', g: .3, p: -2 }, { t: A.fix - .2, k: 'swish', d: .4, g: .3 });
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.drop, k: 'tap', take: 'lid', g: .45, p: 2 }, { t: A.drop + .6, k: 'tick', take: 'glass_tap', g: .3 }, { t: A.follows, k: 'tick', g: .22, p: 4 });
-    SW.forEach(function(g, i){ if (g[0] > DUR - .6) return; Q.push({ t: g[0] - .14, k: 'swish', d: .35, g: .28, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tap', take: i % 2 ? 'glass_tap' : 'metal_tap', g: .36, p: i % 4 }); });
+    SW.forEach(function(g, i){ if (g[0] > DUR - .6) return; Q.push({ t: g[0] - .06, k: 'tick', take: i % 2 ? 'tap1' : 'metal_tap', g: .24, p: (i + 1) % 3 }, { t: g[0] - .14, k: 'swish', d: .35, g: .28, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tap', take: i % 2 ? 'glass_tap' : 'metal_tap', g: .36, p: i % 4 }); });
     for (var n = 0, te; (te = (Math.PI / 2 - .6 + n * Math.PI) / 2.4) < DUR - .6; n++) Q.push({ t: te - .02, k: 'tick', take: 'metal_tap', g: .13, p: n % 3 - 1 });   // the wire gives a small tick each time the lamp turns back
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .05); });   // each sound just ahead of its move: a swing starts slowly, so the ear needs the lead
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
