@@ -7553,7 +7553,7 @@
  "showreel-91-btnwiggle": {
   "channel": "web",
   "postOn": "2026-12-28",
-  "postAt": "14:00",
+  "postAt": "12:00",
   "hidden": false,
   "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\n\nHas a button ever run from your thumb? yes or never 👇",
   "aiLabel": false,
@@ -7604,7 +7604,7 @@
  "showreel-92-kbcover": {
   "channel": "web",
   "postOn": "2026-12-25",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: why not just use a monospace font?\nSeen this? yes or no 👇",
   "aiLabel": false,
   "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
@@ -7915,7 +7915,7 @@
  "showreel-91-iconwords-nov": {
   "channel": "web",
   "postOn": "2026-12-24",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Buttons showing words like \"shopping_cart\" on a slow page? 🔤 The icon font hasn't loaded yet, so your phone shows the icon's name instead.\n\nIcon fonts like Material Symbols draw each icon from a word. Until the font arrives, the browser falls back to plain text, so the bar reads arrow_back, favorite, shopping_cart, and the words spill over the labels next to them.\n\nLoad the icon font with display block:\n@font-face { font-display: block; }\n(on Google Fonts: add &display=block to the icon font's link)\n\nThe names stay invisible for a short moment while the font loads, then the icons land clean.\n\nSay block, and your buttons stop spelling.\n\nSource: Google Fonts, Material Symbols guide.\n\nSend this to whoever builds your shop's site.\n\nFollow for a one-line fix every day.\nTomorrow: the keyboard that hides your Continue button\n\nSeen words in place of icons? yes or never 👇",
   "aiLabel": false,
@@ -8007,7 +8007,7 @@
  "showreel-93-tabmono": {
   "channel": "web",
   "postOn": "2026-12-26",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
@@ -8069,7 +8069,7 @@
  "showreel-95-spinwobble": {
   "channel": "web",
   "postOn": "2026-12-27",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nTomorrow: the page that jumps sideways when a popup opens\n\nSeen a wobbly spinner? yes or never 👇",
   "aiLabel": false,
@@ -8115,7 +8115,7 @@
  "showreel-97-listsort": {
   "channel": "web",
   "postOn": "2026-12-29",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\n\nSlide or snap: which do you want on sort? 👇",
   "aiLabel": false,
@@ -8161,7 +8161,7 @@
  "showreel-96-popjump": {
   "channel": "web",
   "postOn": "2026-12-28",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": false,
   "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nTomorrow: why your list teleports when you sort it\n\nSeen your page jump? yes or never 👇",
   "aiLabel": false,
@@ -8311,7 +8311,7 @@
   "concept": "Turns Out · Why is it like that? Nº 3: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
   "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': remade in Blender (scripts/blender/manhole.py, words by c3_titles.py, sound by snd_manhole.py). A silent 1.5 s fall opens it, before the question. Uploads only on the client's approval in the app; planned Fri 25 Dec 20:00.",
   "postOn": "2026-12-25",
-  "postAt": "20:00",
+  "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
   "caption": "Why are manhole covers round? Turns out, a square one could fall into its own hole. 🕳️\n\nCorner to corner, a square hole is wider than the lid's side, so a square lid turned on its edge slips straight through. A circle is the same width whichever way you turn it, so a round lid can never fall in, and it goes back on any way round.\n\nSources: New York City's Department of Environmental Protection (via Untapped New York) and Live Science.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
@@ -8364,7 +8364,7 @@
  "showreel-96-ticker": {
   "channel": "web",
   "postOn": "2026-12-25",
-  "postAt": "14:00",
+  "postAt": "12:00",
   "hidden": false,
   "caption": "Ticker jumps back on every loop? 📰 Your news bar slides, runs out, then snaps back to the start.\n\nThe animation moves one copy of the text from 0 to -100 %, so near the end the bar goes empty and the loop restarts with a jump.\n\nWrite the text twice in the track and slide it half way:\n@keyframes tick { to { translate: -50%; } }\n\nA percentage in translate is a share of the track's own width, so -50 % is exactly one copy: the second copy lands where the first began and the seam never shows.\n\nWorks on tickers, logo rows and marquees.\n\nSource: MDN, translate.\n\nSend this to whoever built your news bar.\n\nFollow for a one-line fix every day.\nTomorrow: why monospace isn't the fix for wiggling numbers\n\nSeen a jumpy ticker this week? yes or never 👇",
   "aiLabel": false,
@@ -8415,7 +8415,7 @@
  "showreel-97-toggle": {
   "channel": "web",
   "postOn": "2026-12-26",
-  "postAt": "14:00",
+  "postAt": "12:00",
   "hidden": false,
   "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
   "aiLabel": false,
@@ -8461,7 +8461,7 @@
  "showreel-98-photoflash": {
   "channel": "web",
   "postOn": "2026-12-29",
-  "postAt": "14:00",
+  "postAt": "12:00",
   "hidden": false,
   "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\n\nBlurry preview or a solid colour: which do you use? 👇",
   "aiLabel": false,
@@ -8565,12 +8565,12 @@
   "channel": "c3",
   "engine": "c3-3d",
   "concept": "Turns Out · Why is it like that? Nº 2: why are stop signs eight-sided? One camera move at a snowy junction: a truck shakes the snow off a buried stop sign (you knew it before you could read it); round the post, the other road only sees its blank back; US rules let no other road sign have eight sides; a car stops behind it and the truck crosses.",
-  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-24",
-  "postAt": "20:00",
-  "hidden": false,
+  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app. Off 24 Dec: approved for 14:00, then the client doubted it (09:26 IST). Hidden, no date; its last caption line was changed on purpose so the old approval can never release it.",
+  "postOn": "2099-01-01",
+  "postAt": "14:00",
+  "hidden": true,
   "aiLabel": false,
-  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nYou know a stop sign even when snow hides the word. And from the other road, you only see its blank back: no red, no word, just the shape. US rules don't let any other road sign have eight sides, so even from behind you know the other driver has to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nYou know a stop sign even when snow hides the word. And from the other road, you only see its blank back: no red, no word, just the shape. US rules don't let any other road sign have eight sides, so even from behind you know the other driver has to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? Tell us in one word 👇",
   "keywords": [
    "why are stop signs octagons",
    "stop sign shape",
@@ -8607,9 +8607,9 @@
    "payoff": "fact"
   },
   "looked": {
-   "ok": true,
-   "line": "The stop sign passes: frames of the final looked at, and the stored film matches them",
-   "by": "coordinator 24 Dec 08:20 IST"
+   "ok": false,
+   "line": "Being reworked",
+   "by": "client 24 Dec 09:26 IST"
   },
   "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
@@ -8619,7 +8619,7 @@
   "concept": "One Last Thing Nº 1: a year of texts between a father and a daughter who moved away, told in one chat; the last message turns it.",
   "note": "23 Dec 2026, thread 'Launch a storytelling channel'. The 55.0 s cut the client called beautiful: do not change its picture or timing.",
   "postOn": "2026-12-24",
-  "postAt": "20:00",
+  "postAt": "17:00",
   "hidden": false,
   "aiLabel": false,
   "caption": "He asked how to send a photo. He sent his thumb.\nHe asked what LOL means.\nHe asked a lot of questions that year. 🤍\n\nSend this to the one who still texts in full sentences.",
@@ -8758,9 +8758,9 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 4: why do escalators have brushes? A shoe rubs along the bristles as if they were a shoe brush; behind them is a gap where the moving steps meet the still wall, and a loose lace gets pulled in; the brush slides back over the gap and its touch moves the foot away.",
   "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/escalator.py, words in escalator.captions.json, sound by snd_escalator.py). Uploads only on the client's approval in the app; planned Sat 26 Dec 20:00.",
-  "postOn": "2026-12-26",
+  "postOn": "2026-12-24",
   "status": "finishing",
-  "postAt": "20:00",
+  "postAt": "14:00",
   "hidden": true,
   "aiLabel": false,
   "caption": "Escalator brushes aren't there to clean your shoes. 👟\n\nThe steps move, the wall beside them doesn't, and there's a small gap in between. The brush covers that gap, and when the bristles touch your shoe, that's your cue to move your foot away from the edge.\n\nSo tie your laces, stand in the middle of the step and keep your feet off the sides.\n\nSources: California's escalator rules, the US Consumer Product Safety Commission and Elevator World.\n\nHave you ever polished your shoes on one? Yes or no 👇",
@@ -8819,5 +8819,17 @@
   "status": "finishing",
   "aiLabel": false,
   "caption": "The school play zoom"
+ },
+ "showreel-c3-why-tape-measure": {
+  "channel": "c3",
+  "engine": "blender",
+  "title": "The tape measure",
+  "note": "24 Dec 2026: Turns Out for Sat 26 Dec, made by thread 'Rethink the Turns Out channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-26",
+  "postAt": "17:30",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "The tape measure"
  }
 }
