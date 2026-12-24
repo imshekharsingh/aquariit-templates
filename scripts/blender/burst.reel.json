@@ -1,0 +1,37 @@
+{
+ "name": "showreel-106-photoburst",
+ "engine": "blender",
+ "scene": "scripts/blender/burst.py",
+ "dur": 16.292,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your photo burst out of its card? You point at it, it grows, and it spills over everything. The corners, the words, all of it. Here's the fix: overflow, clip. Now it grows behind the edge, and the card stays neat.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ },
+ "caption": "Why does your photo burst out of its card? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\n\nZoom on hover: yes or no? 👇",
+ "keywords": [
+  "overflow clip css",
+  "image zoom on hover css",
+  "image hover scale overflow",
+  "card image zoom",
+  "overflow hidden border radius",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow",
+   "note": "MDN: overflow (clip cuts content at the edge of the box)"
+  }
+ ],
+ "series": {}
+}

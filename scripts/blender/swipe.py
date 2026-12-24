@@ -31,7 +31,7 @@ PY=3.55
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10.4+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('back',9.6,14,.9,.30,pic('back'),sand,(0,0,TABLE)); top=sheet('page',9.6,14,.9,.14,pic('page'),cream,cream,page,NF,60,90)
+slab('back',9.6,15.4,.9,.30,pic('back'),sand,(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),cream,cream,lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
 for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4),cream,cream,photo(i),NF,50,60)
 cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),deep,deep,code,NF,60,40)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.90,.17,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
