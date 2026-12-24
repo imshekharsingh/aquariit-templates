@@ -5181,3 +5181,6 @@ showreel-26-longname (Sun 27 Dec repost) is now the full-size render (1080x1920,
 
 ## 24 Dec 2026 ~08:00 IST · Studio shots can open one reel review sheet
 studio-shots.yml input "open" = a reel name: prints OPEN REEL lines (row, Approve and Not fit there or not, time, video size, notes) and a screenshot. It never presses either button. Use it after releasing a reel.
+
+## 24 Dec 2026 ~08:20 IST · Before-you-approve note sits above the video
+On a phone the note was below the video, out of view with Approve already showing; it now comes first on the review sheet.

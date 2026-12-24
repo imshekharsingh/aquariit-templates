@@ -1021,9 +1021,9 @@ function untilTxt(d, at){ var ms = Date.parse(d + 'T' + (at || DEFAULT_AT) + ':0
   var h = Math.floor(ms / 36e5), m = Math.round(ms % 36e5 / 6e4); return (h ? h + ' h ' : '') + m + ' min left before ' + relDay(d).toLowerCase() + ' ' + clock(at || DEFAULT_AT); }
 function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), r = x.rv || S.review[key] || null, appr = x.st === 'ready' && r && r.state === 'approved';
   var can = x.st === 'review' || appr || (r && r.state === 'changed');
+  if (capOf(name).askNote && !appr) { var an = el('div', 'rv-note'); an.appendChild(el('b', null, 'Before you approve')); an.appendChild(el('p', null, capOf(name).askNote)); body.appendChild(an); }   // captions.json `askNote`: what the studio could not check itself
   body.appendChild(player(name));
   if (capOf(name).changed) { var ch = el('div', 'rv-note'); ch.appendChild(el('b', null, 'Changed since you watched it')); ch.appendChild(el('p', null, capOf(name).changed)); body.appendChild(ch); }   // captions.json `changed`: one plain line
-  if (capOf(name).askNote && !appr) { var an = el('div', 'rv-note'); an.appendChild(el('b', null, 'Before you approve')); an.appendChild(el('p', null, capOf(name).askNote)); body.appendChild(an); }   // captions.json `askNote`: what the studio could not check itself
   var row = el('div', 'rv-cover'), im = new Image(); im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); var ct = el('div'); ct.appendChild(el('b', null, 'Cover')); ct.appendChild(el('small', null, 'Shown on the grid')); row.appendChild(ct); body.appendChild(row);
   var txt = postText(x); if (txt) { var cp = el('div', 'rv-cap'); cp.appendChild(el('b', null, 'Post text')); cp.appendChild(el('p', null, txt)); body.appendChild(cp); }
   var who = !studioUploads(x) ? 'You post it from Today at that time; the Short goes up with it.' : 'The studio uploads it to Instagram and Shorts at that time.';
