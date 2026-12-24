@@ -2,6 +2,7 @@
  "series": "c3",
  "ep": 5,
  "plain": true,
+ "shade": true,
  "close": [[21.0, 23.6]],
  "end_y": 1440,
  "hook": [["This jar isn’t stuck.", "The air won’t let go."], 0, 2.35],
