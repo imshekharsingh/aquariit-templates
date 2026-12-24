@@ -147,6 +147,7 @@ main { position: relative; }
 .nc.now small, .nc.now strong, .nc-t small.bad { color: #ff7a5e; } .nc.today strong { color: var(--c3); } .nc.saved { cursor: default; } .nc.saved .nc-t strong { font-size: 15px; } .nc.gone { opacity: 0; }
 .oc { padding: 7px 10px 7px 12px; } .plats { display: flex; gap: 6px; } .plat { display: grid; padding: 3px 9px 4px; border-radius: 9px; background: var(--s2); } .plat small, .oc.now .plat small { color: var(--mut); font-size: 10.5px; line-height: 1.3; } .plat b { font-size: 12.5px; line-height: 1.25; white-space: nowrap; } .plat.uploading b, .plat.before b { color: var(--tx2); font-weight: 500; } .plat.failed b { color: #ff7a5e; }
 .oc .nc-x > b { -webkit-line-clamp: 1; } .oc .nc-t { display: grid; justify-items: end; gap: 6px; } .oc .nc-t em.bad { color: #ff7a5e; } .oc .tick { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--mut); color: var(--tx2); } .oc .tick svg { width: 18px; height: 18px; } .oc .undo { height: 40px; padding: 0 4px; font-weight: 600; font-size: 14px; color: var(--tx); text-decoration: underline; text-underline-offset: 3px; }
+.later-r { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); } .later-r:last-child { border-bottom: 0; } .later-r img { width: 36px; height: 64px; border-radius: 8px; object-fit: cover; flex: none; background: var(--s3); } .later-r .nc-t b { font-weight: 600; font-size: 14px; white-space: nowrap; }
 .need-dots { display: flex; gap: 6px; justify-content: center; margin: 12px 0 0; } .need-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--s3); transition: width .2s, background .2s; } .need-dots i.on { width: 18px; background: var(--tx); }
 @media (hover: hover) and (pointer: fine) { .need-h button { display: grid; } .nc:not(.saved):hover { background: var(--s2); } }
 .need-err { margin: 2px 0 18px; color: #ff8a8a; font-size: 13px; } .upd { margin-left: auto; }
@@ -647,7 +648,7 @@ function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body >
   m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN];
   document.getElementById('date').textContent = SCREEN === 'profiles' ? '' : niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN))); });
-  var n = S.caps && !needErr() ? needCards().filter(function(c){ return !c.note; }).length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
+  var n = S.caps && !needErr() ? soonCards().filter(function(c){ return !c.note; }).length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
   var ln = labOpen().length, ld = document.getElementById('lab-dot'); ld.hidden = true; ld.textContent = ''; void ln;   // one thing at a time: a dot, never a count
   ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive, profiles: drawProfiles })[SCREEN](box);
   var i = 0; Array.prototype.forEach.call(box.querySelectorAll('.lineup > *, .lane, .strip > *, .gcard, .lab-card, .cal-day, .wall > button, .tot > div, .archive-list > a, .usage'), function(e){ e.classList.add('rise'); e.style.setProperty('--i', Math.min(i++, 14)); });
@@ -672,7 +673,7 @@ function igCell(L, x, d){
     if (rew) return { st: 'rework', line: titleOf(rew) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
-  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'Uploads ' : 'You post ') + clock(x.at) : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
+  var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? (studioUploads(x) ? 'for ' : 'You post ') + clock(x.at) : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
   return { st: x.st, line: line, link: x.st === 'posted' && x.kind === 'main' && postOf(x.name) ? postOf(x.name).permalink : null }; }
 // YouTube per channel (the Shorts thread's /api/yt, 23 Dec): connected = 'on' (or 'test' while studio.json says its test upload is pending);
 // sign-in set up but this channel not connected = 'connect' (a Connect link in To set up); else studio.json youtube.<ch> ('missing' = being created)
@@ -699,11 +700,11 @@ function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d
   var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);
   var mid = el('div', 'lane-mid'); mid.appendChild(p); mid.appendChild(el('p', 'lane-t', itemTitle(x)));
   var word = function(c){ return (ST[c.st] || [c.st])[0]; };
-  var igl = el('p', 'lane-l t-' + ((ST[ig.st] || ST.none)[1])); igl.appendChild(el('span', 'k', 'Instagram')); igl.appendChild(el('b', null, word(ig))); if (ig.line) igl.appendChild(el('span', null, ig.line)); mid.appendChild(igl);
+  var igl = el('p', 'lane-l t-' + ((ST[ig.st] || ST.none)[1])); igl.appendChild(el('span', 'k', sc.st === 'wait' || sc.st === 'ready' ? 'Instagram + Shorts' : 'Instagram')); igl.appendChild(el('b', null, word(ig))); if (ig.line) igl.appendChild(el('span', null, ig.line)); mid.appendChild(igl);
   var shl = el('p', 'lane-l t-' + (sc.st === 'setup' ? 'none' : (ST[sc.st] || ST.none)[1])); shl.appendChild(el('span', 'k', 'Shorts'));
   if (sc.st === 'setup') shl.appendChild(el('span', null, ig.st === 'posted' ? 'Goes up once connected' : sc.quiet.replace(/^Shorts: /, '')));
   else { shl.appendChild(el('b', null, word(sc))); if (sc.line && sc.line !== '\u2013') shl.appendChild(el('span', null, sc.line)); }
-  // the Shorts line shows only when it says something of its own: while the Short simply follows the Instagram upload, one line is enough (client 24 Dec 2026)
+  // the Shorts line shows only when it says something of its own: while the Short simply follows the Instagram upload, one line names both (24 Dec 2026)
   if (sc.st !== 'wait' && sc.st !== 'ready') mid.appendChild(shl); r.appendChild(mid);
   if (x.st === 'posted') r.classList.add('done');
   var act = x.st === 'review' ? 'Review' : x.st === 'ready' && !studioUploads(x) && d === today() ? 'Post' : null;
@@ -742,9 +743,18 @@ function askCard(a){ var p = el('span', 'pill', a.channel ? chName(a.channel) : 
 function needCards(){ var out = [], P = S.pend; needsYou().forEach(function(x){ if (!P[rkey(x)] && !out.some(function(c){ return c.key === rkey(x); })) out.push(reelCard(x)); });
   (S.asks || []).forEach(function(a){ if (!P['ask:' + a.id]) out.push(askCard(a)); }); Object.keys(P).forEach(function(k){ out.push(P[k]); });
   return out.sort(function(a, b){ return a.due === b.due ? 0 : a.due - b.due; }); }
+// reels due after tomorrow share one last card that opens the list; an ask, a failed save and a decision just made always keep their own card
+function isLater(c){ return !!c.x && !c.note && !S.failed[c.key] && istDay(new Date(c.due).toISOString()) > addDays(today(), 1); }
+function soonCards(){ return needCards().filter(function(c){ return !isLater(c); }); }
+function laterCard(){ var l = needCards().filter(isLater); if (!l.length) return []; var first = new Date(l[0].due).toISOString(), p = el('span', 'pill', 'Later');
+  return [{ key: 'later', later: l, pill: p, title: l.length + (soonCards().length ? ' more' : l.length === 1 ? ' reel' : ' reels') + ' for later', img: l[0].img, by: [niceDay(istDay(first)).split(' ')[0], istTime(first)] }]; }
+function openLater(){ var hd = el('div'), body = el('div', 'later'), l = needCards().filter(isLater); hd.appendChild(el('h2', null, 'For later')); hd.appendChild(el('p', 'sh-meta', 'Approve them now, or when their day comes closer.'));
+  l.forEach(function(c){ var b = el('button', 'later-r'), im = new Image(), m = el('span', 'nc-x'), w = dueTxt(c), t = el('span', 'nc-t'); b.type = 'button'; b.setAttribute('data-key', c.key); im.alt = ''; im.src = c.img; im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im);
+    m.appendChild(c.pill); m.appendChild(el('b', null, c.title)); b.appendChild(m); t.appendChild(el('b', null, w.small)); t.appendChild(el('small', null, w.big)); b.appendChild(t); b.addEventListener('click', function(){ openReview(c.x); }); body.appendChild(b); });
+  openSheet(hd, body, el('div')); }
 // what went out: after the asks, newest first; one that failed is urgent and leads the row, with no Done until it is fixed. S.ticked = ticked just now (Undo shows)
 function outCards(){ return S.outErr ? [] : (S.out || []).filter(function(o){ return !o.seen || S.ticked[o.key]; }).map(function(o){ var x = { ch: o.ch, kind: o.trial ? 'trial' : 'main' }; return { key: 'out:' + o.key, out: o, title: titleOf(o.reel, o.first), pill: pill(x), img: coverUrl(o.reel) }; }); }
-function rowCards(){ var o = outCards(), bad = function(c){ return c.out.bad; }; return o.filter(bad).concat(needErr() ? [] : needCards(), o.filter(function(c){ return !bad(c); })); }
+function rowCards(){ var o = outCards(), bad = function(c){ return c.out.bad; }; return o.filter(bad).concat(needErr() ? [] : soonCards(), o.filter(function(c){ return !bad(c); }), needErr() ? [] : laterCard()); }
 function platEl(name, p){ var up = p.st === 'up' || p.st === 'before', e = el(up && p.url ? 'a' : 'span', 'plat ' + p.st), d = p.at ? istDay(p.at) : ''; if (up && p.url) { e.href = p.url; e.target = '_blank'; e.rel = 'noopener'; e.setAttribute('aria-label', name + ': open the live post'); }
   e.appendChild(el('small', null, name)); e.appendChild(el('b', null, p.st === 'failed' ? 'Not up' : p.st === 'uploading' ? 'Uploading' : p.st === 'before' ? 'Already on' : d === today() ? istTime(p.at) : relDay(d))); return e; }
 function outEl(c){ var o = c.out, w = el('div', 'nc oc' + (o.bad ? ' now' : '')), im = new Image(), mid = el('div', 'nc-x'), t = el('div', 'nc-t'), pl = el('div', 'plats'), un = S.ticked[o.key]; w.setAttribute('data-key', c.key);
@@ -766,11 +776,12 @@ function needRow(box){ if (needErr()) { box.appendChild(el('p', 'need-err', 'Cou
   if (S.outErr) box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what went out.'));
   var cs = rowCards(); if (!cs.length) return; var sec = el('section', 'need'), h = el('div', 'need-h'), n = el('span'), row = el('div', 'need-row'), dots = el('div', 'need-dots'); sec.setAttribute('aria-label', 'For you');
   h.appendChild(el('h2', null, 'For you')); h.appendChild(n); var bs = [-1, 1].map(function(d){ var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', d < 0 ? 'Previous' : 'Next'); b.appendChild(svg(d < 0 ? '<path d="M15 5l-7 7 7 7"/>' : I.right)); b.addEventListener('click', function(){ to(at() + d, true); }); h.appendChild(b); return b; });
-  cs.forEach(function(c){ if (c.out) { row.appendChild(outEl(c)); dots.appendChild(el('i')); return; } var b = el('button', 'nc'), w = dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'); b.type = 'button'; b.setAttribute('data-key', c.key);
+  cs.forEach(function(c){ if (c.out) { row.appendChild(outEl(c)); dots.appendChild(el('i')); return; } var b = el('button', 'nc'), w = c.later ? {} : dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'); b.type = 'button'; b.setAttribute('data-key', c.key);
     if (c.img) { var im = new Image(); im.alt = ''; im.src = c.img; im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im); }
     else { var ic = el('span', 'nc-ic'); if (((c.ask || {}).options || []).some(function(o){ return o.audio; })) for (var k = 0; k < 5; k++) ic.appendChild(el('i')); else ic.appendChild(svg(c.ask && c.ask.kind === 'done' ? I.check : I.right)); b.appendChild(ic); }
     mid.appendChild(c.pill); mid.appendChild(el('b', null, c.title)); b.appendChild(mid);
     if (c.note) { b.classList.add('saved'); t.appendChild(el('strong', null, c.note)); if (c.sub) t.appendChild(el('small', null, c.sub)); }
+    else if (c.later) { t.appendChild(el('em', null, 'First due')); t.appendChild(el('strong', null, c.by[0])); t.appendChild(el('small', null, c.by[1])); b.addEventListener('click', openLater); }
     else { if (w.cls) b.classList.add(w.cls); t.appendChild(el('em', null, 'Needs you')); t.appendChild(el('strong', null, w.big)); t.appendChild(S.failed[c.key] ? el('small', 'bad', 'Not saved') : el('small', null, w.small)); b.addEventListener('click', function(){ c.ask ? openAsk(c) : openReview(c.x); }); }
     b.appendChild(t); row.appendChild(b); dots.appendChild(el('i')); });
   sec.appendChild(h); sec.appendChild(row); if (cs.length > 1) sec.appendChild(dots); box.appendChild(sec);
