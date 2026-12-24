@@ -2,12 +2,40 @@
  "name": "showreel-105-menugap",
  "engine": "blender",
  "scene": "scripts/blender/teagap.py",
- "dur": 17,
+ "dur": 16.417,
  "fps": 24,
  "voice": {
   "text": "Why does the menu close before you get there? There's a tiny gap under the button. The mouse falls in, and the menu thinks you left. Here's the fix: an invisible bridge across the gap. Now the mouse walks over, and the menu stays open.",
   "voice": "af_heart",
   "speed": 0.94,
   "gap": 0.35
- }
+ },
+ "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\n\nMenus that open on hover: keep or ban? 👇",
+ "keywords": [
+  "dropdown closes on hover",
+  "hover menu gap css",
+  "css dropdown hover gap",
+  "menu closes when moving mouse",
+  "before pseudo element bridge",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before",
+   "note": "MDN: ::before (a child of the element, so pointing at it counts as pointing at the menu)"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover",
+   "note": "MDN: :hover (matches while the pointer is over the element)"
+  }
+ ],
+ "series": {}
 }

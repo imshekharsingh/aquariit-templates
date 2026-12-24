@@ -40,7 +40,7 @@ def two(X,Y,t):
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/9+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('page',9.6,14.4,.9,.36,pic('page'),cream,(0,.3,TABLE)); rbox('wall',.16,3.0,.42,.07,navy,.05).location=(LX-.16,RY,0)
+slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE)); rbox('wall',.16,3.0,.42,.07,navy,.05).location=(LX-.16,RY,0)
 ph=sheet('face',D,D,D/2-.001,.26,pic('face',.3,.6),red,red,face,NF,40,60); st=sheet('strip',17,2.6,.5,.16,pic('strip'),sky,sky,strip,NF,150,24); tw=sheet('two',5.6,4.4,.6,.16,pic('two'),sky,sky,two,NF,40,60)
 cod=sheet('code',9,2.4,.4,.14,pic('code',.35,.4),navy,navy,code,NF,60,40)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)

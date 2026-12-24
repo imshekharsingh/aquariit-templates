@@ -2,12 +2,36 @@
  "name": "showreel-104-eggphoto",
  "engine": "blender",
  "scene": "scripts/blender/egg.py",
- "dur": 17,
+ "dur": 18.208,
  "fps": 24,
  "voice": {
   "text": "Why does your photo turn into an egg? The longer the message gets, the harder it pushes. And the photo gives in. Here's the fix: flex shrink, zero. The message pushes, and nothing moves. Now the words take a second line, and the photo stays round.",
   "voice": "af_heart",
   "speed": 0.94,
   "gap": 0.35
- }
+ },
+ "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\n\nSeen an egg in a real app? Name it 👇",
+ "keywords": [
+  "flex-shrink 0",
+  "avatar squished css",
+  "image squashed flexbox",
+  "flexbox shrink image",
+  "round avatar css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink",
+   "note": "MDN: flex-shrink (starts at 1; only items above 0 give up space)"
+  }
+ ],
+ "series": {}
 }

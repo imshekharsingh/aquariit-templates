@@ -22,7 +22,7 @@ def menu(X,Y,t):
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('page',9.6,14.4,.9,.36,pic('page'),cream,(0,.3,TABLE)); button=slab('button',5.2,1.5,.45,.42,pic('button',.35,.4),plum,(BX,BY,.0))
+slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE)); button=slab('button',5.2,1.5,.45,.42,pic('button',.35,.4),plum,(BX,BY,.0))
 mn=sheet('menu',MW,MH,.4,.10,pic('menu'),plum,plum,menu,NF,30,170); cod=sheet('code',10,3.8,.4,.14,pic('code',.35,.4),deep,deep,code,NF,60,40)
 br=rbox('bridge',5.0,1.25,.13,.22,bridge,.05,seg=16)
 A=[(0,0),(0,-2.05),(.47,-1.62),(.80,-2.38),(1.13,-2.24),(.81,-1.50),(1.46,-1.46)]
@@ -49,8 +49,9 @@ light(); cam=camera(60)
 SHOT=[(-3,-1.1,.2,25,42,22,10,.75),(2.6,-1.05,.2,25.5,41,20,9,.7),(6.8,-.9,-.1,27.5,37,16,7,.6),(9.2,-.7,-.1,29,34,13,5,.55),(11.6,-.15,-.2,34.5,27,8,3,.5),(18,-.1,-.2,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); y=tip(t); over=ease(t,B['lay'],B['lay']+.5)
+    # the rolled-up menu slides under the mouse and lifts it (1.15)
     dip=max(0,1-abs(y-(GAPY-.45))/.5)*(1-over)                 # it drops into the gap until the bridge is there
-    mouse.location=(-.55+.05*math.sin(2*t),y,.62-.34*dip+.10*over*(y<GAPY)); mouse.rotation_euler=(.12-.25*dip,-.10,.04*math.sin(1.7*t))
+    mouse.location=(-.55+.05*math.sin(2*t),y,.62-.34*dip+.10*over*(y<GAPY)+1.15*(1-min(1,rolled(t)))); mouse.rotation_euler=(.12-.25*dip,-.10,.04*math.sin(1.7*t))
     br.location=(BX,GAPY-.48+2.0*(1-over)*0,.03+2.2*(1-over)); br.rotation_euler=(.5*(1-over),0,0); br.hide_render=t<B['lay']
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),6.0+1.2*(1-q),.42+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']
     key(cod,f,'location','rotation_euler','hide_render'); key(br,f,'location','rotation_euler','hide_render'); key(mouse,f,'location','rotation_euler')
