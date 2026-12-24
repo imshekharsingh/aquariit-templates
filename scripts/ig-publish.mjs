@@ -185,7 +185,13 @@ async function claim(extra) {
   await refuse(c.why);
 }
 await lookFirst();
-await claim({ dry: true });   // an early no saves the upload; it takes nothing
+{ const c = await claim({ dry: true });   // an early no saves the upload; it takes nothing
+  if (c.deleted) {   // a post he deleted and asked for again: Instagram itself must say that post is gone (design/auto-post.json "again")
+    const g = await ig('/' + c.deleted, { params: { fields: 'id,permalink' } });
+    if (g.ok) await refuse('The earlier post of this reel still exists, so it was not posted again.');
+    if (g.net || !(g.error.status >= 400 && g.error.status < 500) || g.error.code !== 100) await unread('Instagram did not say whether the earlier post is gone: ' + plain(g.error));
+    console.log('The earlier post is gone from Instagram; this reel goes up again, once.');
+  } }
 console.log('DOUBLE-POST GUARD: this reel is not on the account and has no other upload' + (REPOST ? ' in the last 36 h (planned repost)' : ''));
 
 // 5. signed links, then the container
@@ -256,5 +262,6 @@ for (let i = 0; i < 6 && !live; i++) {
 }
 if (!live) await refuse(`Instagram said it published (id ${mediaId}) but the post does not show on ${ACCOUNT} after a minute. Look at the account; the studio will not post it again.`);
 pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
+if (pl.ok && pl.json.permalink) await once('posted', { id: mine.id, media_id: String(mediaId), permalink: pl.json.permalink });   // the row keeps the link too
 console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
 await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });
