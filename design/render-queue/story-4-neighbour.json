@@ -1,0 +1,12 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2026-12-27T13:00",
+  "since": "2026-12-24T17:45",
+  "order": 50,
+  "machines": 3,
+  "minutes": 45,
+  "inputs": {
+    "config": "design/story-samples/showreel-story-4-neighbour.json",
+    "parts": "3"
+  }
+}

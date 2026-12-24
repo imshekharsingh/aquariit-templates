@@ -1,0 +1,22 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-27T17:30",
+  "since": "2026-12-24T17:45",
+  "order": 70,
+  "inputs": {
+    "scene": "swipe",
+    "name": "103-swipeaway",
+    "frames": "408",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "103-swipeaway",
+    "captions": "swipe.captions.json",
+    "sound": "snd_swipe.py",
+    "voice_run": "51505699149"
+  },
+  "minutes": 66
+}

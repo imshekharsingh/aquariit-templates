@@ -266,7 +266,7 @@ main { position: relative; }
 .gbig > .delta { padding-bottom: 4px; }
 .gside { margin-left: auto; text-align: right; display: grid; gap: 3px; }
 .gside b { font: 650 20px/1 var(--disp); } .gside small { color: var(--mut); font-size: 11.5px; }
-.lane-none { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; }
+.lane-none, .lane-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; } .lane-soon { padding-top: 0; }
 .pf-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--s1); border-radius: 18px; padding: 14px 16px; margin: 0 0 16px; } .pf-row > svg { width: 17px; height: 17px; color: var(--mut); }
 .pf-logos { display: flex; } .pf-logos img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--s1); } .pf-logos img + img { margin-left: -10px; }
 .pf-rt { flex: 1; min-width: 0; } .pf-rt b { display: block; font-weight: 600; } .pf-rt small { color: var(--mut); font-size: 13px; }
@@ -828,11 +828,13 @@ function drawToday(box){
   for (var k = 0; k < 7; k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
     var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : niceDay(d))); if (k < 2) dh.appendChild(el('span', null, niceDay(d))); if (!k) { var up = el('span', 'upd', stampTxt()); up.id = 'upd'; dh.appendChild(up); } sec.appendChild(dh);
     // reels in upload-time order (the lane order breaks ties), then the lanes with nothing, one line each
-    var rows = [], empty = [], none = [];   // none: the lanes with nothing chosen share one line
-    lanes().forEach(function(L, li){ var its = laneItems(L, d); if (!its.length) { if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
+    var rows = [], empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
+      // none: the lanes with nothing chosen share one line
+    lanes().forEach(function(L, li){ var its = laneItems(L, d); if (!its.length) { if (L.soon && igCell(L, null, d).st === 'none') { if (!k) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
       its.forEach(function(x){ rows.push({ at: (x.rv && x.rv.state === 'approved' && x.rv.time) || x.at || '99:99', li: li, el: laneRow(L, d, x, !!x.repost) }); }); });
     rows.sort(function(a, b){ return a.at < b.at ? -1 : a.at > b.at ? 1 : a.li - b.li; }).forEach(function(r){ sec.appendChild(r.el); }); empty.forEach(function(e){ sec.appendChild(e); });
     if (none.length) { var nr = el('div', 'lane-none'); nr.appendChild(el('span', 'lane-why', 'Not chosen yet')); none.forEach(function(L){ var np = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); np.setAttribute('data-ch', L.ch); np.setAttribute('data-lane', L.id); np.setAttribute('data-day', d); np.setAttribute('data-ig', 'none'); np.setAttribute('data-shorts', 'none'); nr.appendChild(np); }); sec.appendChild(nr); }
+    soon.forEach(function(L){ var sr = el('div', 'lane-soon'), sp = el('span', 'pill', L.name); sp.setAttribute('data-ch', L.ch); sr.setAttribute('data-lane', L.id); sr.setAttribute('data-day', d); sr.setAttribute('data-ig', 'none'); sr.appendChild(sp); sr.appendChild(el('span', 'lane-why', L.soon)); sec.appendChild(sr); });
     days.appendChild(sec); }
   storiesBlock(box); setupBlock(box);
   var last = recentPosts(8);
@@ -992,7 +994,7 @@ function gStats(k){ var pf = S.perf[k]; if (!pf) return null; var acc = (pf.acco
   var reach = a7.reduce(function(x, m){ return x + (+m.reach || 0); }, 0), ss = a7.reduce(function(x, m){ return x + (+m.saves || 0) + (+m.shares || 0); }, 0);
   var best = media.filter(function(m){ return Date.now() - Date.parse(m.posted_at) < 8 * DAY; }).sort(function(x, y){ return y.views - x.views; })[0] || null;
   return { acc: acc, last: last, wk: wk, v7: med(a7.map(function(m){ return +m.views; })), vp: med(b7.map(function(m){ return +m.views; })), ss1k: reach ? ss / reach * 1000 : null, best: best }; }
-function cadTxt(k){ var cc = CH[k] || {}, cad = cc.cadence, per = cc.perDay > 1 ? cc.perDay + ' a day' : ''; if (cc.home === 'lab') return 'In the Lab'; return (cad === 'daily' || !cad ? 'Daily' + (per ? ', ' + per : '') + (cc.trial ? ' + trial' : '') : cad.join(' \u00b7 ') + (per ? '\n' + per : '')); }
+function cadTxt(k){ var cc = CH[k] || {}, cad = cc.cadence, per = cc.perDay > 1 ? cc.perDay + ' a day' : ''; if (cc.home === 'lab') return 'In the Lab'; return (cad === 'daily' || !cad ? 'Daily' + (per ? ', ' + per : '') + (cc.trial ? ' + trial' : '') : !cad.length ? 'Not started yet' : cad.join(' \u00b7 ') + (per ? '\n' + per : '')); }
 function gTop(k){ var p = prof(k) || {}, top = el('div', 'gtop'), im = new Image(); im.src = p.logo || ''; im.alt = ''; top.appendChild(im); var who = el('div'); who.appendChild(el('b', null, chName(k))); who.appendChild(el('small', null, p.username || '')); top.appendChild(who); top.appendChild(el('div', 'cad', cadTxt(k))); return top; }
 function archRow(box){ var a = el('button', 'arch-row'); a.type = 'button'; a.appendChild(el('span', null, 'Archive: older notes, references, tool reports')); a.appendChild(svg(I.chev)); a.addEventListener('click', function(){ go('archive'); }); box.appendChild(a); }
 function drawGrowth(box){

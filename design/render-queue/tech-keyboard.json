@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-30T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "keyboard",
+    "name": "tech-keyboard",
+    "frames": "597",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-keyboard",
+    "captions": "keyboard.captions.json",
+    "sound": "private"
+  }
+}

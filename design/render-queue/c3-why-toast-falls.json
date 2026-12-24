@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-02T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "toast",
+    "name": "c3-why-toast-falls",
+    "frames": "576",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-toast-falls",
+    "captions": "toast.captions.json",
+    "sound": "snd_toast.py",
+    "voice_run": "51522896290"
+  }
+}

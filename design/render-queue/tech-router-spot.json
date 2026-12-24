@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-06T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "wifispot",
+    "name": "tech-router-spot",
+    "frames": "663",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-router-spot",
+    "captions": "wifispot.captions.json",
+    "sound": "private"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "af",
+    "name": "tech-air-fryer",
+    "frames": "686",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-air-fryer",
+    "captions": "af.captions.json",
+    "sound": "private"
+  }
+}

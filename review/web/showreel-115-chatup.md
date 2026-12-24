@@ -22,4 +22,4 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 8. Sound: PASS: real recordings (paper, cardboard, wood, CC0), one for each visible action, a quiet place underneath, no music; every word at least 5 dB over the effects; about -14 LUFS. Measured, not listened to by a person yet
 10. Facts: PASS: MDN flex-direction (column-reverse and its reading-order note). Tested in Chromium: the box opens on the newest message
 11. Post data: PASS: captions.json entry (channel, postOn 2027-01-03, postAt 13:00, caption, keywords, sources); caption ends with the follow line and a question
-17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames still to be measured on the full render
+17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 4.8 of 255, measured on the moving cut

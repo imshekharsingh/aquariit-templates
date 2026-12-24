@@ -9,7 +9,7 @@ TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull)
 CURRENT DRAFT: #1
 CLIENT NOTES: 0 of 0 hold (draft #1)
 ## LOCKED
-- 1. The opening: the light page is already peeling off at frame 0.
+- 1. The opening: the light page with its logo is clearly seen, then peels off and the logo vanishes.
 - 2. A soft lamp finds the black logo on the black page.
 - 3. With the fix the logo turns over like a tile and is light.
 
@@ -22,4 +22,4 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 8. Sound: PASS: real recordings (paper, cardboard, wood, CC0), one for each visible action, a quiet place underneath, no music; every word at least 5 dB over the effects; about -14 LUFS. Measured, not listened to by a person yet
 10. Facts: PASS: MDN currentColor (the value of the color property). Works for inline SVG, not for an SVG in an img; the caption says so
 11. Post data: PASS: captions.json entry (channel, postOn 2027-01-02, postAt 13:00, caption, keywords, sources); caption ends with the follow line and a question
-17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames still to be measured on the full render
+17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 13.1 of 255, measured on the moving cut
