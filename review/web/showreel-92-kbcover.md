@@ -12,9 +12,9 @@ TRIED AND REJECTED: tap highlight colour (-webkit-tap-highlight-color: viewers d
 24 DEC NUMBERS CHECK (audit note, 06:00 IST): question openings skipped 48 % (88-pinchzoom) and 43 % (92-textjump), fixed-title openings 58-69 % (84-87). Changed ONLY the opening and
   voice lines 1-2: the big question "Why does the keyboard cover your button?" over the lower part of the page at full size, which opens upward as the question leaves (2.3-2.9 s). Topic,
   fix and everything after are the reviewed draft; the CRITIC / BAR lines below judged the old opening (826e4fac).
-STEP: finish render.
+STEP: ready, waiting for the client's approval.
 CURRENT DRAFT: #2, run 51478140067 PASS a561c19d (24 Dec)
-NEXT: finish render (parts 3), item 13, unhide for Fri 25 Dec 20:00 IST.
+NEXT: client's approval in the app (his day and time); posted check Fri 25 Dec ~20:30 IST.
 
 ## CLIENT
 CLIENT NOTES: 0 of 0 hold (posting plan: no Good asked)
@@ -43,7 +43,7 @@ SCRIPT: TIMED 24 Dec 47 words, 18.0 s, 2.6 w/s (voice pack a6bd78bf5e61, voice-o
 10. Facts: PASS: developer.chrome.com/blog/viewport-resize-behavior (read 23 Dec 2026): resizes-visual default from Chrome 108 on Android, fixed elements obscured, resizes-content resizes both viewports; iPhone caveat in the caption
 11. Post data: PASS: captions.json showreel-92-kbcover, channel web, postOn 2026-12-25 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING: finish render (after the Thu 24 12:00 IST numbers check)
+13. After the render: PASS: finish render v1 run 51481527199 (finish=yes, parts=3, 24 Dec, a561c19d), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS +2 ms; 19 of 20 full-size frames opened (t013 cut in the log), all clean; R2 v/showreel-92-kbcover.mp4, v/ver/showreel-92-kbcover-v1.mp4; issue #4837
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page, still camera with one 3.5 % lean; no cuts
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something on the page acts on every line; keep frame: marching mint page edge, caret, sheen
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.0, 0 declared transitions); one page card from 0 to the end; the tag card drops over the page and folds into its own address bar

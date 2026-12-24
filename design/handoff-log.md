@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~07:35 IST · claude/project-thread-xwsulm · Web Fri 25 reel (92-kbcover) rendered, in the app
+- Opening changed after the numbers check: the question "Why does the keyboard cover your button?" over the lower part of the page at full size (clip, not scale: a scaled card fails TEXT-SIZE), then the page opens upward. Finish render 51481527199 PASS; new cover. Waiting for the client's approval.
+- The CRITIC / BAR lines judged the old opening; nobody but the builder has reviewed the new one.
+
 ## 24 Dec 2026 ~06:45 IST · claude/project-thread-qystso · Roar reel: app entry ready, hidden
 captions.json: showreel-tech-roar (hidden, status finishing). The final full HD reel passed the studio review; it goes in the app after the client's yes. Then: add roar.flac and the cover picture, run blender-finish.yml (tech-roar, roar.captions.json, roar.flac), set hidden to false.
 scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blender-finish.yml end to end; roar.flac replaces it.
