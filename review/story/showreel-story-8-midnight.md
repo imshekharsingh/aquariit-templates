@@ -11,4 +11,4 @@ STEP: the coordinator passed the 38 s cut (24 Dec) with three fixes, all in: the
 10. Facts: PASS: original fiction; no real people, places or facts
 11. Post data: PASS: captions.json has channel story, Thu 31 Dec 2026 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (no cut or light change under half a second)
-PREFLIGHT-ALL: PASS c70aeb0f (showreel-story-8-midnight, 46 s)
+PREFLIGHT-ALL: PASS 9731ea8d (showreel-story-8-midnight, 49 s)

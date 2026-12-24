@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~22:55 IST · claude/project-thread-bauu45 · One Last Thing: midnight at nine was too quiet
+- Its render stopped at the sound gate (-15.3 LUFS): a few sharp cracks in the fireworks bed set the level for the whole film. New clip fireworks_far, same recording with the cracks held down; measured -14.0 LUFS, peak -2.2.
+- The queue renders it again (since moved). Door frame, Eaten?, red glove, first night and cat measured with the render's own steps: -13.9 to -14.4, all inside the gate.
 ## 24 Dec 2026 ~22:30 IST · claude/ref-55-notes · Reference 55 studied
 - Done: lines RS-55-1 and RS-55-2 in design/references.md; same scenes as the paper-look reference. "Why do people tap Send twice?" is now planned as a paper-look trial after 6 Jan.
 
