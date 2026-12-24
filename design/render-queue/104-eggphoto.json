@@ -16,5 +16,6 @@
     "captions": "egg.captions.json",
     "sound": "snd_egg.py",
     "voice_run": "51510194112"
-  }
+  },
+  "minutes": 70
 }

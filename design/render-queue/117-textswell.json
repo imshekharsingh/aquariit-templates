@@ -16,5 +16,6 @@
     "captions": "textswell.captions.json",
     "sound": "snd_textswell.py",
     "voice_run": "51568609128"
-  }
+  },
+  "minutes": 69
 }

@@ -16,5 +16,6 @@
     "captions": "teagap.captions.json",
     "sound": "snd_teagap.py",
     "voice_run": "51510194361"
-  }
+  },
+  "minutes": 64
 }

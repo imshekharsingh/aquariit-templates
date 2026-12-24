@@ -16,5 +16,6 @@
     "captions": "pricetear.captions.json",
     "sound": "snd_pricetear.py",
     "voice_run": "51568615164"
-  }
+  },
+  "minutes": 63
 }

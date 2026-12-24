@@ -17,5 +17,6 @@
     "captions": "swipe.captions.json",
     "sound": "snd_swipe.py",
     "voice_run": "51505699149"
-  }
+  },
+  "minutes": 66
 }

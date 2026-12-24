@@ -17,5 +17,6 @@
     "captions": "shycard.captions.json",
     "sound": "snd_shycard.py",
     "voice_run": "51505698982"
-  }
+  },
+  "minutes": 66
 }

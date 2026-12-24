@@ -16,5 +16,6 @@
     "captions": "nightlogo.captions.json",
     "sound": "snd_nightlogo.py",
     "voice_run": "51568592926"
-  }
+  },
+  "minutes": 63
 }

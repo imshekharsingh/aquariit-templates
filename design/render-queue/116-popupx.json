@@ -16,5 +16,6 @@
     "captions": "popupx.captions.json",
     "sound": "snd_popupx.py",
     "voice_run": "51568604042"
-  }
+  },
+  "minutes": 62
 }

@@ -17,5 +17,6 @@
     "captions": "scoop.captions.json",
     "sound": "snd_scoop.py",
     "voice_run": "51504324338"
-  }
+  },
+  "minutes": 73
 }

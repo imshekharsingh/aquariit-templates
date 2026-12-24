@@ -16,5 +16,6 @@
     "captions": "lineup.captions.json",
     "sound": "snd_lineup.py",
     "voice_run": "51517779709"
-  }
+  },
+  "minutes": 63
 }

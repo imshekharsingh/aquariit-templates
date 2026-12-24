@@ -16,5 +16,6 @@
     "captions": "burst.captions.json",
     "sound": "snd_burst.py",
     "voice_run": "51517779398"
-  }
+  },
+  "minutes": 63
 }

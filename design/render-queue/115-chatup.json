@@ -16,5 +16,6 @@
     "captions": "chatup.captions.json",
     "sound": "snd_chatup.py",
     "voice_run": "51568598321"
-  }
+  },
+  "minutes": 64
 }
