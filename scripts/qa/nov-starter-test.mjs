@@ -1,9 +1,9 @@
 // The November web starter (scripts/kit/nov-starter.html, node scripts/starter.mjs web <slug> --nov): the page a new reel is copied from must itself be sound.
 // Checks both deck kinds: no page error, the whole question on screen at frame 0, the fault moving inside the first 2 s, the same frame for the same t, nothing moving
-// after the fix, no small text past the frame edge (the question needs the web font, so it is judged on stills), and a clear error when a script lacks a word the scene keys on.   node scripts/qa/nov-starter-test.mjs
+// after the fix, no small text past the frame edge (the question needs the web font, so it is judged on stills), and a clear error when a script lacks a word the scene keys on.   Needs Playwright's Chromium (SKIP, said aloud, without it).   node scripts/qa/nov-starter-test.mjs
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright')); }
+let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { console.log('nov-starter-test: SKIP (no playwright)'); process.exit(0); }
 const src = readFileSync(new URL('../kit/nov-starter.html', import.meta.url), 'utf8').replace(/<link href="https:[^>]+>/, '');
 const bad = [], ok = (c, m) => { if (!c) bad.push(m); };
 const b = await chromium.launch();
