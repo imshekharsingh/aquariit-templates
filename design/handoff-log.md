@@ -26,6 +26,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
 
+## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
+- Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.
+- A look-alike that is really another reel: add its video id to shorts.json reels.<reel>.notSame.
+
 ## 2026-12-24 · claude/shorts-queue-per-reel · Shorts of different reels no longer cancel each other
 - All Shorts jobs shared one queue, and GitHub keeps one waiting job per queue: a third reel at the same time dropped the second one's Short. The queue is now per reel (ig-publish.yml, yt-publish.yml); yt-backlog.yml has its own. Adding to the playlist tries again when YouTube answers 409 or 5xx.
 

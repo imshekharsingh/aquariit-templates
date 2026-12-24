@@ -1202,6 +1202,40 @@ async function shortsApi(request, env) {
   const { results } = await env.DB.prepare('SELECT * FROM shorts_post').all(); const posted = {}; for (const r of results || []) posted[r.key] = { at: r.at, url: r.url || null };
   return jres({ posted });
 }
+// ---- One reel goes on a YouTube channel once (client, 24 Dec 2026: "a fail-safe mechanism so that one reel doesn't get posted twice on Instagram or Shorts").
+// One row per YouTube channel and reel name (not per app entry: a main reel, a trial and a repost of it are the same reel), and one per channel and video file.
+// scripts/yt-publish.mjs takes the row with one insert before it uploads, so two runs at the same second cannot both get it. POST /api/shorts/claim { op, channel, reel, run, sha }:
+//   look  = what is on record (writes nothing)      take = take it, or say who has it      up = it is on YouTube ({ url })
+//   free  = nothing went up for certain, so a later try may take it      alert = tell him once ({ why }) that this Short did not go up
+// A row left at "uploading" by a run that died is never handed out within the hour (a run lasts 20 min at most); the uploader reads the channel first every time.
+const CLAIM_STALE_MS = 60 * 60e3;
+async function shortsClaim(request, env) {
+  if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+  if (!env.DB) return jres({ error: 'no-db' }, 503);
+  let b = null; try { b = await request.json(); } catch { /* below */ }
+  const sha = b && /^[0-9a-f]{64}$/.test(b.sha || '') ? b.sha : null, run = String((b && b.run) || '').slice(0, 80);
+  if (!b || !/^UC[\w-]{1,40}$/.test(b.channel || '') || !POST_REEL.test(b.reel || '') || !['look', 'take', 'up', 'free', 'alert'].includes(b.op)) return jres({ error: 'bad-request' }, 400);
+  try {
+    if (b.op === 'alert') {
+      const db = await notifyDb(env), day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+      if (!db) return jres({ error: 'no-db' }, 503);
+      return jres({ ok: true, push: await sendType(env, db, 'failed', `short-guard:${b.channel}:${b.reel}:${day}`, { title: 'YouTube Short not uploaded', body: `${await reelTitle(env, b.reel, (await captionsOf(env))[b.reel] || {})}: ${String(b.why || '').slice(0, 160)}`, url: '/', tag: 'short-' + b.reel }) });
+    }
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS yt_once (channel TEXT NOT NULL, reel TEXT NOT NULL, state TEXT NOT NULL, run TEXT, sha TEXT, url TEXT, at TEXT NOT NULL, PRIMARY KEY (channel, reel), UNIQUE (channel, sha))').run();
+    const now = new Date().toISOString(), row = () => env.DB.prepare('SELECT reel, state, run, url, at FROM yt_once WHERE channel = ?1 AND (reel = ?2 OR sha = ?3) ORDER BY state = \'up\' DESC LIMIT 1').bind(b.channel, b.reel, sha).first();
+    if (b.op === 'look') return jres({ ok: true, row: await row() });
+    if (b.op === 'free') { const r = await env.DB.prepare('DELETE FROM yt_once WHERE channel = ?1 AND reel = ?2 AND state = \'uploading\' AND run = ?3').bind(b.channel, b.reel, run).run(); return jres({ ok: r.meta.changes === 1 }); }
+    if (b.op === 'up') {
+      const url = typeof b.url === 'string' && /^https:\/\/(www\.)?youtube\.com\//.test(b.url) ? b.url : null;
+      await env.DB.prepare('INSERT INTO yt_once (channel, reel, state, run, url, at) VALUES (?1, ?2, \'up\', ?3, ?4, ?5) ON CONFLICT(channel, reel) DO UPDATE SET state = \'up\', url = COALESCE(excluded.url, yt_once.url)').bind(b.channel, b.reel, run, url, now).run();
+      return jres({ ok: true, row: await row() });
+    }
+    if (!run) return jres({ error: 'bad-request' }, 400);
+    await env.DB.prepare('DELETE FROM yt_once WHERE channel = ?1 AND (reel = ?2 OR sha = ?3) AND state = \'uploading\' AND at < ?4').bind(b.channel, b.reel, sha, new Date(Date.now() - CLAIM_STALE_MS).toISOString()).run();
+    const got = await env.DB.prepare('INSERT OR IGNORE INTO yt_once (channel, reel, state, run, sha, at) VALUES (?1, ?2, \'uploading\', ?3, ?4, ?5)').bind(b.channel, b.reel, run, sha, now).run();
+    return jres({ ok: got.meta.changes === 1, row: await row() });
+  } catch { return jres({ error: 'unavailable' }, 503); }
+}
 async function captionsOf(env) {
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
   return r.ok ? r.json() : {};
@@ -2427,7 +2461,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
