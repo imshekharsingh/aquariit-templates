@@ -8,6 +8,18 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~14:05 IST · claude/project-thread-qystso · Tech zoom reel: less blur, calmer (client, 24 Dec 13:54)
+- zoom.py: the 10x picture has ~20 squares across instead of 14 and less smear; the stage behind the phone about a third sharper; no stage in the lens test and pig shots. Words, timing and sound unchanged.
+Next: full render (parts 16, at_once 8), then Blender finish with sound=private.
+
+## 24 Dec 2026 ~13:35 IST · claude/project-thread-qystso · Tech Fri 25 Dec: the crying baby reel, longer and with the picked voice
+- cry.py is 764 frames (31.8 s) and adds two shots: engine noise vs voices in two tubes, and ear tips S, M, L. TNEW/TOLD map film time to shot time.
+- Sound: voiced/cry.json + mix_cry.py (private route, sound=private). cry.flac (old voice) is deleted.
+Next: blender.yml scene cry, name tech-crying-baby, 764 frames, 26 samples, parts 16, at_once 8; Blender sound reel cry; Blender finish with cry.captions.json.
+
+## 24 Dec 2026 ~13:20 IST · claude/project-thread-qystso · Blender render can hold back jobs
+- blender.yml has at_once: how many of the parts run together. A slow machine needs ~103 s a frame at full size, so 93 frames a part would pass the 120-minute stop. Long reels: parts 16, at_once 8.
+
 ## 24 Dec 2026 ~13:00 IST · claude/project-thread-qystso · Tech Thu 24 Dec: the zoom reel reworked, longer and with the picked voice
 - zoom.py is now 744 frames (31 s): opens on a truly blurry 10x picture, then adds which phones have a real zoom lens, the cover-the-main-lens test and who can skip it. TNEW/TOLD at the top maps film time to shot time.
 - Sound: voiced/zoom.json + mix_zoom.py (private route, finish with sound=private). zoom.flac (old voice) is deleted.
@@ -83,6 +95,9 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
+
+## 2026-12-24 · claude/one-reupload · A deleted trial goes up again, once
+- design/auto-post.json "again": the client deleted the 13:00 list jump trial and asked for it again. One entry, one more post, only after Instagram says the first is gone. The guard stays on for everything else; the new-look comparison ignores the deleted post.
 
 ## 2026-12-24 · claude/one-upload-per-reel · One reel never goes up twice on Instagram
 - src/post-once.js + POST /api/post/claim: ig-publish takes one row per account and reel right before publishing, and looks at the account's latest 50 posts. Rules in design/auto-post.md "Never twice"; test scripts/qa/post-once-test.mjs in npm run check.
@@ -5340,3 +5355,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~13:20 IST (app): new-look trial 100-timetable up for the client's OK, Fri 25 Dec 17:30. The stored film and cover were compared with the checked copy, one frame a second; the sound is there but nobody has heard it.
 - 24 Dec 2026 ~13:30 IST (app): Turns Out tape measure up for the client's OK, Sat 26 Dec 17:30, with its own cover (r2 action=cover must be run after the deploy).
 - 24 Dec 2026 ~13:45 IST (app): in "For you", reels due after tomorrow share one last card ("9 more for later", opens the list); the number on the Today tab counts only what is due today or tomorrow, plus asks. An approved reel's line reads "Instagram + Shorts · Approved for 2 PM" (one line for both, two once posted).
+- 24 Dec 2026 ~14:00 IST (second Tech builder): refurbished phone (Mon 28) re-timed to voice C (27.25 s) with a Battery Health check. Fixed: the battery showed through the glass before the phone opened, the stand cut through the screen in the turn, cards flew over the phone. Client 13:54 IST: calmer, less clutter; the lamp, screws, tools and gift box are out of both the power bank and this reel. Lesson: look at every second frame of a cut, not only a contact sheet of 30. Sound stays private (Blender sound, then Blender finish with sound=private).
+- 24 Dec 2026 ~14:45 IST (app): the old hidden Tech reel tech-200mp has no date any more (replaced by tech-megapixels, Fri 1 Jan); files kept.

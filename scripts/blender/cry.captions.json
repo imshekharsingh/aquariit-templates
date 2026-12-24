@@ -1,17 +1,199 @@
 [
-  {"from": 0.21, "to": 2.33, "lines": ["Earbuds can hush", "a {u:plane's roar.}"], "ink": true, "y": 1430},
-  {"from": 2.33, "to": 4.01, "lines": ["So why not", "a {o:crying baby?}"], "ink": true, "y": 1430},
-  {"from": 4.01, "to": 5.63, "lines": ["The roar is the", "{u:same hum,}"], "ink": true, "y": 1430},
-  {"from": 5.63, "to": 7.26, "lines": ["{u:over and over.}"], "ink": true, "y": 1430},
-  {"from": 7.26, "to": 8.56, "lines": ["So the earbud", "listens,"], "ink": true, "y": 1430},
-  {"from": 8.56, "to": 10.66, "lines": ["and plays the", "{u:exact opposite.}"], "ink": true, "y": 1430},
-  {"from": 10.66, "to": 11.83, "lines": ["The two", "cancel out,"], "ink": true, "y": 1430},
-  {"from": 11.83, "to": 13.46, "lines": ["and the {u:roar}", "fades away."], "ink": true, "y": 1430},
-  {"from": 13.46, "to": 15.22, "lines": ["But a cry", "{o:keeps changing.}"], "ink": true, "y": 1430},
-  {"from": 15.22, "to": 17.14, "lines": ["By the time the", "earbud answers,"], "ink": true, "y": 1430},
-  {"from": 17.14, "to": 19.1, "lines": ["the cry has", "{o:already moved on.}"], "ink": true, "y": 1430},
-  {"from": 19.1, "to": 20.76, "lines": ["So {o:more of it}", "gets through."], "ink": true, "y": 1430},
-  {"from": 20.76, "to": 22.62, "lines": ["So buy them", "{u:for the flight,}"], "ink": true, "y": 1430},
-  {"from": 22.62, "to": 23.56, "lines": ["not {o:for the baby.}"], "ink": true, "y": 1430},
-  {"from": 23.56, "to": 25.53, "lines": ["That one's", "still on you."], "ink": true, "y": 1430, "shade": true}
+ {
+  "from": 0.15,
+  "to": 2.17,
+  "lines": [
+   "Earbuds can hush",
+   "a {u:plane's roar.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 2.17,
+  "to": 3.95,
+  "lines": [
+   "So why not",
+   "a {o:crying baby?}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 4.05,
+  "to": 5.34,
+  "lines": [
+   "The roar is the",
+   "{u:same hum,}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 5.34,
+  "to": 6.58,
+  "lines": [
+   "{u:over and over.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 6.67,
+  "to": 7.91,
+  "lines": [
+   "So the earbud",
+   "listens,"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 7.91,
+  "to": 9.65,
+  "lines": [
+   "and plays the",
+   "{u:exact opposite.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 9.65,
+  "to": 10.61,
+  "lines": [
+   "The two",
+   "cancel out,"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 10.61,
+  "to": 12.2,
+  "lines": [
+   "and the {u:roar}",
+   "fades away."
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 12.3,
+  "to": 13.7,
+  "lines": [
+   "But a cry",
+   "{o:keeps changing.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 13.8,
+  "to": 15.04,
+  "lines": [
+   "By the time the",
+   "earbud answers,"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 15.04,
+  "to": 16.57,
+  "lines": [
+   "the cry has",
+   "{o:already moved on.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 16.68,
+  "to": 18.45,
+  "lines": [
+   "So {o:more of it}",
+   "gets through."
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 18.55,
+  "to": 20.9,
+  "lines": [
+   "When you buy, look for",
+   "tests with {o:voices,}"
+  ],
+  "ink": true,
+  "y": 1485
+ },
+ {
+  "from": 20.9,
+  "to": 22.45,
+  "lines": [
+   "not just",
+   "engine noise."
+  ],
+  "ink": true,
+  "y": 1485
+ },
+ {
+  "from": 22.55,
+  "to": 23.69,
+  "lines": [
+   "Then play a",
+   "crying video,"
+  ],
+  "ink": true,
+  "y": 1485
+ },
+ {
+  "from": 23.69,
+  "to": 25.15,
+  "lines": [
+   "and try",
+   "{o:every tip size.}"
+  ],
+  "ink": true,
+  "y": 1485
+ },
+ {
+  "from": 25.15,
+  "to": 26.91,
+  "lines": [
+   "A snug fit",
+   "blocks more of it."
+  ],
+  "ink": true,
+  "y": 1485
+ },
+ {
+  "from": 27.01,
+  "to": 28.04,
+  "lines": [
+   "They're {u:for the flight,}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 28.04,
+  "to": 29.28,
+  "lines": [
+   "not {o:for the baby.}"
+  ],
+  "ink": true,
+  "y": 1430
+ },
+ {
+  "from": 29.38,
+  "to": 31.3,
+  "lines": [
+   "That one's",
+   "still on you."
+  ],
+  "ink": true,
+  "y": 1455
+ }
 ]

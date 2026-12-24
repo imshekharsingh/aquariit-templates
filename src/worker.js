@@ -3,7 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
-import { onceClaim, onceMark, plannedTrial, isRepost } from './post-once.js';
+import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
@@ -1557,7 +1557,9 @@ export function autoPostPlan(now, cfg, caps, state) {
   for (const e of autoEntries(state.approvals, caps)) {
     const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
     // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
-    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel, row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel;
+    let row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const again = e.trial ? againFor(cfg.again, e.key, e.reel, row) : null; if (again) row = null;   // he deleted that post and asked for it again (once)
     const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
     if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
     if (!c) { say('skip', 'this channel has no studio upload'); continue; }
@@ -1574,9 +1576,9 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
     const n = state.tries[id] || 0;
     if (n >= AUTO_STOP) { say('skip', 'stopped: it could be a second post of the same reel'); continue; }
-    if (n >= max) { say('warn', `did not post after ${n} tries`); continue; }
+    if (!again && n >= max + ((cfg.again || []).some((a) => a.key === e.key) ? 3 : 0)) { say('warn', `did not post after ${n} tries`); continue; }
     if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
-    say('post', n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
+    say('post', again ? 'he deleted the post and asked for it again' : n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
   }
   return out;
 }
@@ -1640,8 +1642,8 @@ export async function autoPost(env, now = Date.now()) {
     if (x.trial) {   // a trial: claim the day's ig_trial row (the lock), then ig-publish posts it as an Instagram TRIAL reel (never a normal post)
       const tg = reviewTarget(x.key, caps), q = ((/-r$/.test(x.tday) ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue) || []).find((y) => y && y.day === x.tday.slice(0, 10)) || {};
       if (!tg || tg.reel !== x.reel || !tg.first) { done.push(`${x.key} warn: no first line in the trial plan`); continue; }
-      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7)')
-        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale).run();
+      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7) OR (ig_trial.state = \'posted\' AND ig_trial.at < ?8)')
+        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale, ((AUTO_CONFIG.again || []).find((a) => a.key === x.key && a.reel === x.reel) || {}).before || '').run();
       inputs = { reel: x.reel, channel: 'web', auto: '1', trial: TRIAL_PLAN.graduation === 'SS_PERFORMANCE' ? 'SS_PERFORMANCE' : 'MANUAL', first_line: tg.first, trial_day: x.tday };
     } else {
       claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
@@ -2383,7 +2385,7 @@ async function postApi(request, env, p) {
       if (b.act && b.act !== 'claim') return jres({ ok: await onceMark(db, { id: String(b.id || ''), run, act: b.act, container: b.container, media_id: b.media_id, permalink: b.permalink, now: Date.now() }) });
       const vid = env.REELS && (await env.REELS.head('v/' + reel + '.mp4')); if (!vid) return jres({ error: 'no-video' }, 404);
       await trialDb(env); await autoDb(env);   // the tables the check reads
-      return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, now: Date.now(), dry: b.dry === true }));
+      return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, again: AUTO_CONFIG.again, now: Date.now(), dry: b.dry === true }));
     } catch { return jres({ error: 'db-unavailable' }, 503); }
   }
   const row = await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first();

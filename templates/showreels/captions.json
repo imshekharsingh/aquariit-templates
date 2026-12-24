@@ -8521,8 +8521,6 @@
  "showreel-tech-200mp": {
   "channel": "tech",
   "hidden": true,
-  "postOn": "2026-12-26",
-  "postAt": "20:00",
   "aiLabel": false,
   "caption": "Your 200 MP camera saves 12.5 MP at night. 📷\nDepends: buy the 200 MP phone if you zoom a lot; if you don't, skip paying for the number.\n\nThe dots on a 200 MP sensor are tiny, so each one catches little light. In the dark, Samsung (who makes these sensors) says 16 dots join into one big dot, so the photo comes out at 12.5 MP. A 48 MP camera joins 4 into one and lands at 12 MP (Apple). Where 200 MP pays: zooming into a bright photo. Samsung says it keeps 12.5 MP up to 4x; a 48 MP main camera cropped 4x keeps 3 MP. Samsung also says a 200 MP camera can save 12.5 MP photos by default; 200 MP is a setting you pick.\n\nSources: Samsung Semiconductor (200 MP sensor blog and image-sensor page), Xiaomi Redmi Note 15 Pro+ specs, Apple Newsroom (iPhone 14 Pro, 2022); read 23 Dec 2026. Not sponsored, not tested by us. The camera, sensor and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
   "about": "Why a 200 MP phone camera saves 12.5 MP photos at night (16 tiny dots join into one; a 48 MP camera joins 4 and lands at 12 MP) and where 200 MP pays: 4x crops of bright photos (12.5 MP vs 3 MP). Verdict: depends, buy it if you zoom a lot.",
@@ -8568,7 +8566,8 @@
    "hero": "the 200 MP sensor tile and its dots",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "note": "24 Dec 2026: off the calendar, never posted; the topic goes out as showreel-tech-megapixels (Fri 1 Jan). Files kept."
  },
  "showreel-c3-why-stop-sign": {
   "channel": "c3",
@@ -9921,7 +9920,7 @@
    "image": "scripts/cover/art/showreel-tech-refurbished.jpg"
   },
   "style": {
-   "lengthS": 30,
+   "lengthS": 27,
    "wordsPerS": 2.8,
    "shotChanges": 7,
    "hookType": "question",
