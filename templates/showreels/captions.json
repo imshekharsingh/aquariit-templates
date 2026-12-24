@@ -10740,5 +10740,48 @@
    "source": "plan",
    "wordsPerS": 3.1
   }
+ },
+ "showreel-toggle-1-do-not-disturb": {
+  "channel": "toggle",
+  "title": "Do not disturb",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-24",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "One touch, and the water goes still.\n\nWho still gets through when yours is on?\n\nSound on.",
+  "concept": "re.toggle No 1: Rain keeps breaking the moon on dark water. A stone switch turns on Do not disturb, the rain stops and the moon comes back whole.",
+  "about": "Rain keeps breaking the moon on dark water. A stone switch turns on Do not disturb, the rain stops and the moon comes back whole.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#calm",
+   "#minimalism"
+  ],
+  "keywords": [
+   "do not disturb",
+   "ui design",
+   "calm",
+   "satisfying",
+   "moon",
+   "water sounds"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "glass switch with a moon-lit stone knob over dark water",
+   "look": "dark teal water, one warm moon light"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-1-do-not-disturb.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
 }

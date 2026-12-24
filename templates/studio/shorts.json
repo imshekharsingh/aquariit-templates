@@ -109,6 +109,11 @@
       "key": "trial:2026-12-24",
       "title": "Why a Pay button does nothing when you tap it, and the CSS fix #Shorts",
       "description": "The Pay button isn't broken. Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade by putting visibility in the transition too:\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nHas a button ever ignored you like this? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #frontend #Shorts"
+    },
+    "showreel-toggle-1-do-not-disturb": {
+      "key": "showreel-toggle-1-do-not-disturb",
+      "title": "Do not disturb, but the water listens #Shorts",
+      "description": "Rain on dark water. One touch, and the moon comes back whole.\n\nEvery sound is a real recording, so turn yours on. Who still gets through when yours is on? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
     }
   }
 }
