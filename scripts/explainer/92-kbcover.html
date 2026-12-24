@@ -23,7 +23,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
 #hook b{color:#f0603a;font-weight:800}
 #h1w,#h2w{display:inline-grid;justify-items:center}#h1a,#h1b,#h2a,#h2b{grid-area:1/1;display:inline-block;white-space:nowrap}#h1b,#h2b{visibility:hidden}#h2b b{color:#5fd3a0}
 /* the opening question (24 Dec: question openings lose fewer people in the first 3 s): big and left-aligned over the lower part of the page, gone once it is said */
-#ask{left:38px;top:122px;font-family:'Sora',system-ui,sans-serif;font-weight:800;font-size:60px;line-height:62px;letter-spacing:-.035em;color:#f4f2ee;z-index:20}
+#ask{left:0;top:128px;width:540px;text-align:center;font-family:'Sora',system-ui,sans-serif;font-weight:800;font-size:35px;line-height:40px;letter-spacing:-.02em;color:#f4f2ee;z-index:20}
 #ask .ln{display:block;white-space:nowrap}#ask .ln > span{display:inline-block}#ask b{color:#f0603a;font-weight:800}
 #card{left:50px;top:216px;width:440px;height:496px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#262839,#1a1b28);
   box-shadow:inset 0 1px 0 rgba(255,201,181,.26),0 0 0 1px rgba(244,242,238,.07),0 34px 60px rgba(2,2,10,.62),0 10px 20px rgba(2,2,10,.4)}
@@ -69,7 +69,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#08080f}
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"></div>
   <div id="pool"></div>
   <div id="hook" data-hook="1" class="a" data-hook><span id="h1w"><span id="h1a">Keyboard covers</span><span id="h1b">Keyboard up,</span></span><br><span id="h2w"><span id="h2a">your <b>button?</b></span><span id="h2b">button <b>rides above.</b></span></span></div>
-  <div id="ask" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>the</span></span><span class="ln"><span>keyboard</span></span><span class="ln"><span><b>cover</b></span> <span>your</span></span><span class="ln"><span>button?</span></span></div>
+  <div id="ask" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>the</span> <span>keyboard</span></span><span class="ln"><span><b>cover</b></span> <span>your</span> <span>button?</span></span></div>
   <div id="cam" class="a" style="left:0;top:0;width:540px;height:960px;transform-origin:0 0">
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div><div id="cshad" class="a"></div>
@@ -3548,7 +3548,7 @@ if (typeof PL !== 'undefined') PL.install();
     hero: ['#f0603a', '#c8401f'], rim: '#ffc9b5', spec: '#fff3ec', ink: '#ffffff', paper: '#f4f2ee', surface: ['#262839', '#1a1b28'], accent: '#5fd3a0',
     text: '#f4f2ee', soft: '#8a8aa0', shadow: '#02020a' };
   var MINT = '#5fd3a0', MINTR = '95,211,160', VERR = '240,96,58', PAPER = '#f4f2ee';
-  var ASK = [], ASKN = 7, OPC = 174, OPD = 14;   // the opening: when each question word is said; how much of the card's top is still folded away, how far down it sits
+  var ASK = [], ASKN = 7, OPC = 0, OPD = 14;   // the opening: when each question word is said; the whole card stands under a two-line title from frame 0 (client 24 Dec), nothing is folded away
   var st = $('st'), V, A = {}, DUR = 20, KB = null, TY = [], T1 = 'se Lane', T2 = ' East';
   window._A = A;
   var CX = 50, CY = 216, PGT = CY + 50, KBT = CY + 270, PGB = CY + 492, PGH = 446, PGFIX = 220, SC = 76;
@@ -3634,7 +3634,7 @@ if (typeof PL !== 'undefined') PL.install();
     $('cam').style.transform = 'translate(' + ((1 - cz) * 270).toFixed(2) + 'px,' + ((1 - cz) * 226 + OPD * (1 - grow)).toFixed(2) + 'px) scale(' + cz.toFixed(4) + ')';
     var gone = io(P(t, A.leave, A.leave + .3)); $('ask').style.visibility = gone < 1 ? 'visible' : 'hidden';
     [].forEach.call($('ask').querySelectorAll('.ln > span'), function(e, i){ var k = out(P(t, ASK[i] || 0, (ASK[i] || 0) + .22));   // the whole question stands at frame 0, dim; each word lights as it is said
-      e.style.opacity = (mix(.4, 1, k) * (1 - gone)).toFixed(3); e.style.transform = 'translateY(' + (-8 * gone).toFixed(1) + 'px)'; });
+      e.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); e.style.transform = 'translateY(' + (-8 * gone).toFixed(1) + 'px)'; });
     $('hook').style.opacity = P(t, A.leave + .4, A.leave + .65).toFixed(3); $('hook').style.visibility = t > A.leave + .4 ? 'visible' : 'hidden';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(76,70,140,' + (.14 + .02 * Math.sin(t * 1.7) + .05 * P(t, A.rides, A.rides + .8)).toFixed(3) + '),rgba(25,26,46,.12) 55%,rgba(16,17,29,0))';
     $('card').style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)'; $('cshad').style.transform = 'translate(' + dx.toFixed(2) + 'px,0)';

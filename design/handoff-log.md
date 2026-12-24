@@ -16,6 +16,15 @@ Format (at most 6 lines):
 - af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
 - Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
 Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
+## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
+- Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
+- Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
+- Coordinator passed both cuts; the red glove (Sun 3 Jan) follows.
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-oy02ej · New opening on every web reel that has not posted
+- Client 15:45 IST: the title takes too much space and pushes the subject down. Now: the question on two small lines under the badge, the card at full width in the middle of the frame from 0 s, side labels only after the question. In design/nov-look.md and the --nov starter.
+- Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
+- 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
+- The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
 ## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
 - scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
 - swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.

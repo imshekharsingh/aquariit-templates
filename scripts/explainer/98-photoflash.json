@@ -1,4 +1,5 @@
 {
+  "capture": { "noGpu": true },
  "name": "showreel-98-photoflash",
  "seek": "scripts/explainer/98-photoflash.html",
  "dur": 24.9,

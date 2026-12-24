@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-10-eaten",
+ "seek": "design/story-samples/showreel-story-10-eaten.html",
+ "dur": 27.8,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 26.0,
+ "voice": null,
+ "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "mother and son",
+  "text messages",
+  "family",
+  "have you eaten"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#mum",
+  "#family",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 27.8,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the phone and then her tablecloth fill the frame"
+   }
+  ],
+  "textclear_ok": [
+   [
+    8.8,
+    27.8,
+    "the small words on her phone (Delivered, Message) belong to the phone and shrink as the camera steps back; the message that matters is read in close-up"
+   ]
+  ]
+ }
+}

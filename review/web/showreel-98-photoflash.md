@@ -57,11 +57,11 @@ STILLS CHECK: APPROVED (web trial thread, 23 Dec): stills 0-23 s opened at 540x9
 PREMIUM: animation 8/10 (staggered flashes, colour-first boxes, the swap and the prices), cleanliness 8/10 (one screen, one deck, one accent), premium 8/10 (the November winners' type and colour; duotone drawn photos)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 7c4b7c26 voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T16:43Z, 143 s)
-UI CLEAN: PASS (showreel-98-photoflash; 2026-12-23T16:41Z)
-SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-23T16:41Z)
-HERO IDLE: PASS (showreel-98-photoflash; 2026-12-23T16:42Z)
-HERO ACTS: PASS (showreel-98-photoflash; 2026-12-23T16:42Z)
+LOCAL DRAFT: PASS 39e473e5 voice 248ebb9ac04d (showreel-98-photoflash; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:36Z, 287 s)
+UI CLEAN: PASS (showreel-98-photoflash; 2026-12-24T10:33Z)
+SCRIPT CLEAR: PASS (showreel-98-photoflash; 2026-12-24T10:33Z)
+HERO IDLE: PASS (showreel-98-photoflash; 2026-12-24T10:33Z)
+HERO ACTS: PASS (showreel-98-photoflash; 2026-12-24T10:33Z)
 
 ## CRITIC + BAR, local draft ce4a2c3e (independent critic, 23 Dec 2026)
 How I looked: the scene at 1080x1920 (540x960 at 2x, real voice via setVoice, pack 248ebb9ac04d; DUR 24.298 s) at 0, 0.5, 1.5, 3, 3.6, 4.5, 6, 7.2, 8, 9.6, 10,
@@ -214,18 +214,16 @@ BAR: HOLDS vs web-82-signpad + ref-49 (reviewer: independent critic session, not
 CRITIC: READY (independent critic, 2026-12-23, November look local draft 567e69f7)
 HAND-OFF (critic confirm, 23 Dec): READY at 35/50 on 567e69f7; 3 of 3 booked fixes hold; four scrolls read calm, clear of the re-deal; ear check of the finish draft by the owner chat still open; LOCKED: 2 of 2 hold.
 
-## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 158 px at 1080 wide, 2.2x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.14
-- LAB ticks: 0.12 high-band ticks a second against 2.23 picture actions a second; 62 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +12 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -16.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.6 dB, mostly the voice)
-- LAB effects against voice: -6.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+## LAB lines (2026-12-24, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 130 px at 1080 wide, 3.2x the median word (36 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 4.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.14
+- LAB ticks: 0.16 high-band ticks a second against 1.45 picture actions a second; 54 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +23 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -16.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +4.7 dB, mostly the voice)
+- LAB effects against voice: -5.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: not measured (no music bed found or no voice found)
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
-- OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +12 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 FAIL: 0.12 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-
-BUILDER (23 Dec, full-size look at cloud draft 51378822809): the $89 price covered one ear cup of the headphones; all four products now sit left of their price (checked at full size, 22.9 and 24.25 s) and the watch lies flat with a soft shadow. LOCAL DRAFT: PASS 7c4b7c26.
-PREFLIGHT-ALL: PASS 7c4b7c26 (showreel-98-photoflash, 40 s)
+- OWNERCHECK N7 PASS: median move 0.42 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 54 % of actions have a hit, 0.16 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 39e473e5 (showreel-98-photoflash, 63 s)

@@ -21,7 +21,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:74px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -84,7 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">LAYOUT · DESKTOP</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>page</span> <span class="acc">jump</span> <span>on</span></span><span class="ln"><span>every</span> <span>popup?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>page</span></span><span class="ln"><span class="acc">jump</span> <span>on</span> <span>every</span> <span>popup?</span></span></div>
 <div id="scr" class="a" data-subject data-ui>
  <div id="zm" class="a">
   <div id="echo" class="a"><i style="left:0;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:118px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:236px;top:126px;width:104px;height:80px;border-radius:14px"></i><i style="left:0;top:222px;width:124px;height:36px;border-radius:18px"></i></div>
@@ -195,20 +195,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));   // the whole question stands at frame 0, dim; each word lights as it is said
-      sp.style.opacity = (mix(.26, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 80).toFixed(1) + 'px)'; });
+      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
     // ---- the card: small under the question, full for the problem, smaller while the rule types, full again ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), codeK = m1 * (1 - m2);
     var drift = Math.sin(t * .9) * 3 * (1 - rise);
     var S = state(t);
     // the card itself feels each jump while it is loose (a 2 px knock to the right), nothing once stable
     var kick = !S.stable && t < A.open ? (S.shift / (GUT / 2)) * 2 : 0;
-    $('scr').style.opacity = 1; $('scr').style.transform = 'translate(' + kick.toFixed(1) + 'px,' + ((1 - rise) * 340 + drift).toFixed(1) + 'px) scale(' + mix(.62, 1, rise).toFixed(3) + ')';
-    // light lean-ins inside the card, held on the right edge: the whole page, its edge and the scrollbar stay in the same shot
+    $('scr').style.opacity = 1; $('scr').style.transform = 'translate(' + kick.toFixed(1) + 'px,' + ((1 - rise) * 131 + drift).toFixed(1) + 'px)';
+    // the opening is close on the page's left edge, where the jump shows; then light lean-ins held on the right edge: the whole page, its edge and the scrollbar stay in the same shot
     var zk = 0, zf = [234, 143], zg = [234, 143], zs = 1;
-    [[A.locks + .2, A.fix - .5, 1.06, 468, 132, 468, 132], [A.stays - .15, A.moves + .4, 1.06, 468, 132, 468, 132]].forEach(function(z){
+    [[-1, A.leave + .15, 1.5, 34, 93, 0, 0], [A.locks + .2, A.fix - .5, 1.06, 468, 132, 468, 132], [A.stays - .15, A.moves + .4, 1.06, 468, 132, 468, 132]].forEach(function(z){
       var k = io(P(t, z[0], z[0] + .45)) * (1 - io(P(t, z[1], z[1] + .45))); if (k > zk) { zk = k; zs = z[2]; zf = [z[3], z[4]]; zg = [z[5], z[6]]; } });
     var sc = mix(1, zs, zk), tx = mix(0, zg[0] - zf[0] * zs, zk), ty = mix(0, zg[1] - zf[1] * zs, zk);
     $('zm').style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+    var near = 1 - io(P(t, A.leave + .15, A.leave + .6)); document.querySelector('#pg .sub').style.opacity = (1 - near).toFixed(2);   // close up: the popup sits nearer the edge, the line above the photos is out of the shot
     // the page: centred in what is left of the width; the overlays sit in the same box
     var pw = S.stable ? PW : PW + GUT * (1 - S.sb), left = (pw - BW) / 2;
     if (!S.stable) left = (PW - BW) / 2 + S.shift;
@@ -224,7 +225,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('guide').style.opacity = Math.max(S.ghost, S.stable ? .9 * (1 - P(t, A.moves + .6, A.works - .3)) : 0).toFixed(2);
     $('guide').style.borderLeftColor = S.stable ? 'var(--acc)' : 'var(--red)';
     $('dim').style.width = (pw + 80) + 'px'; $('dim').style.opacity = Math.max(S.pop, S.cook * .4).toFixed(2);
-    var pk = S.pop, pp = $('pop'); pp.style.left = (left + 130).toFixed(1) + 'px'; pp.style.opacity = pk.toFixed(2); pp.style.visibility = pk < .02 ? 'hidden' : 'visible'; pp.style.transform = 'translateY(' + ((1 - pk) * 14).toFixed(1) + 'px) scale(' + mix(.94, 1, pk).toFixed(3) + ')';
+    var pk = S.pop, pp = $('pop'); pp.style.left = (left + 130 - 50 * near).toFixed(1) + 'px'; pp.style.opacity = pk.toFixed(2); pp.style.visibility = pk < .02 ? 'hidden' : 'visible'; pp.style.transform = 'translateY(' + ((1 - pk) * 14).toFixed(1) + 'px) scale(' + mix(.94, 1, pk).toFixed(3) + ')';
     var mn = $('menu'); mn.style.left = (left + BW - 140).toFixed(1) + 'px'; mn.style.opacity = S.menu.toFixed(2); mn.style.transform = 'translateY(' + ((1 - S.menu) * -10).toFixed(1) + 'px)';
     var bt = document.querySelector('#pg .btn'); bt.style.opacity = (1 - S.cook).toFixed(2); bt.style.visibility = S.cook > .5 ? 'hidden' : 'visible';
     var ck = $('cook'); ck.style.left = (left).toFixed(1) + 'px'; ck.style.width = BW + 'px'; ck.style.opacity = S.cook.toFixed(2); ck.style.transform = 'translateY(' + ((1 - S.cook) * 30).toFixed(1) + 'px)';
@@ -268,7 +269,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t < A.now - .2) H = 'CSS <b>1 RULE</b>';
     else if (t < A.works - .1) H = 'PAGE SHIFT <b class="y">0 PX</b>';
     else H = '<b class="y">GUTTER: STABLE</b>';
-    $('hud').innerHTML = H;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
     var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
     tg.textContent = t < A.locks - .1 ? 'WATCH THE LEFT EDGE' : t < A.fix - .2 ? 'SCROLL LOCKED' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SPACE KEPT' : 'POPUPS · MENUS · BANNERS';
     // ---- captions (from line 2) ----
