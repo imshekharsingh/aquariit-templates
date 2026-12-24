@@ -5,7 +5,7 @@
   "lines": [
    "Ten times zoom..."
   ],
-  "y": 168
+  "y": 140
  },
  {
   "from": 0.96,
@@ -14,7 +14,7 @@
    "and your kid's",
    "{o:a blur?}"
   ],
-  "y": 168
+  "y": 118
  },
  {
   "from": 2.08,
@@ -22,7 +22,7 @@
   "lines": [
    "On most phones,"
   ],
-  "y": 168
+  "y": 140
  },
  {
   "from": 2.92,
@@ -31,7 +31,7 @@
    "that's just",
    "{o:cropping.}"
   ],
-  "y": 168
+  "y": 118
  },
  {
   "from": 4.18,
@@ -142,7 +142,7 @@
    "To test yours,",
    "zoom in,"
   ],
-  "y": 168
+  "y": 118
  },
  {
   "from": 22.42,
@@ -151,7 +151,7 @@
    "then cover",
    "the {o:main lens.}"
   ],
-  "y": 168
+  "y": 118
  },
  {
   "from": 23.55,
@@ -159,7 +159,7 @@
   "lines": [
    "If it goes dark,"
   ],
-  "y": 168
+  "y": 140
  },
  {
   "from": 24.33,
@@ -168,7 +168,7 @@
    "it's only",
    "{o:cropping.}"
   ],
-  "y": 168
+  "y": 118
  },
  {
   "from": 25.58,
@@ -176,7 +176,7 @@
   "lines": [
    "Mostly film up close?"
   ],
-  "y": 168
+  "y": 62
  },
  {
   "from": 26.95,
@@ -184,7 +184,7 @@
   "lines": [
    "{o:Save your money.}"
   ],
-  "y": 168
+  "y": 62
  },
  {
   "from": 28.42,
@@ -193,6 +193,6 @@
    "Or just",
    "get there early."
   ],
-  "y": 168
+  "y": 118
  }
 ]
