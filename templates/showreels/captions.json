@@ -11184,5 +11184,48 @@
    "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-11-airplane-mode": {
+  "channel": "toggle",
+  "title": "Airplane mode",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Sunday evening. One switch, and nobody can reach you until Monday.\n\nWhere would you be flying right now?",
+  "concept": "re.toggle No 11: A steel cockpit lever over a city at night. Flip it up and the city drops away until there is only moonlit cloud.",
+  "about": "A steel cockpit lever over a city at night. Flip it up and the city drops away until there is only moonlit cloud.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#airplanemode",
+   "#abovetheclouds"
+  ],
+  "keywords": [
+   "airplane mode",
+   "cockpit switch",
+   "above the clouds",
+   "satisfying",
+   "ui design",
+   "city at night"
+  ],
+  "style": {
+   "lengthS": 7.2,
+   "hero": "steel cockpit lever with a blue light ring",
+   "look": "gold city lights turning to moonlit blue cloud, both real photos"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-11-airplane-mode.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 20:58 IST",
+   "at": "2026-12-24T15:28:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
 }
