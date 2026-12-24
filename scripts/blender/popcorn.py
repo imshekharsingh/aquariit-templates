@@ -5,6 +5,7 @@ import bmesh
 FPS_ = 24; e = smooth
 W, D, H = 2.15, 1.45, 5.2          # half width, half depth and height of a kernel; the tip is down
 def prof(a): return math.sin(a) ** .80 * (1 - .34 * math.cos(a)) / 1.05      # 0 at the tip .. 0 at the crown
+CMAX = .985 * D * max(prof(a) for a in np.linspace(0, math.pi, 200))
 def zed(a, x): return H * (.5 - .5 * math.cos(a) ** 1) - .16 * e(a, 1.9, 3.1) * math.exp(-(x / 1.1) ** 2)
 def pt(a, th, y_=1.): x = W * prof(a) * math.cos(th); return Vector((x, D * prof(a) * math.sin(th) * y_, zed(a, x)))
 # ---------- materials
@@ -163,7 +164,7 @@ def state(t):
     w = e(t, T_CUT, T_CUT + 1.25) * (1 - e(t, T_SHUT, T_SHUT + 1.0)); hot = e(t, T_HOT, T_HOT + 3.4) * (t < T_POP2); VAL['M'].node.outputs[0].default_value = hot
     HERO.hide_render = on_
     if not on_:
-        c = round(-D * 1.03 + (D * 1.03) * w, 3); pf = round(.42 * hot * w * (1 + .10 * math.sin(t * 7)), 3); setmesh(HERO, (c, pf) if w > .001 else 0, (lambda: cutmesh(c, pf)) if w > .001 else (lambda: WHOLE))
+        c = round(-CMAX * (1 - w), 3); pf = round(.42 * hot * w * (1 + .10 * math.sin(t * 7)), 3); setmesh(HERO, (c, pf) if w > .001 else 0, (lambda: cutmesh(c, pf)) if w > .001 else (lambda: WHOLE))
     for ps, x, z, s, dl in BEAD:
         vis = w > .985 and not on_; g = e(t, T_CUT + 1.25 + dl * .7, T_CUT + 1.7 + dl * .7) * (1 - e(t, T_SHUT - .55 + dl * .25, T_SHUT - .2 + dl * .25)); v = e(hot, .15 + .45 * dl, .45 + .5 * dl); ps[0].hide_render = not vis or g < .02 or v > .5; ps[1].hide_render = not vis or g < .02 or v <= .5
         S_ = s * g * (1 + .75 * v + .16 * v * math.sin(t * (9 + 5 * dl) + dl * 9)); mv = v * .10; X = x * (1 + .16 * v) + mv * math.sin(t * (5 + 3 * dl) + dl * 20); Z = 2.95 + (z - 2.95) * (1 + .16 * v) + mv * math.cos(t * (6 + 2 * dl) + dl * 11); pf = .42 * hot * (1 + .10 * math.sin(t * 7)) * max(0, 1 - ((X / 1.95) ** 2 + ((Z - 2.8) / 2.4) ** 2)) ** .8

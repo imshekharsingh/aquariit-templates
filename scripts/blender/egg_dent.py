@@ -53,8 +53,8 @@ def topz(p): return H - SH - .025 - .50 * p     # where the white ends under the
 def whiteprof(p, d):
     zt = topz(p); P = [egg(a, d) for a in np.linspace(0, math.pi, 160)]; P = [q for q in P if q[1] < zt - .30 * p]; r0, z0 = P[-1]
     if p > .01:     # a soft shoulder that carries on the egg's own curve, then a shallow dish
-        dr, dz = P[-1][0] - P[-3][0], P[-1][1] - P[-3][1]; L = min(.42 * p + .02, .5) / math.hypot(dr, dz); B = [(r0, z0), (r0 + dr * L, z0 + dz * L), (r0 * .72, zt + .04 * p), (r0 * .50, zt - .06 * p)]
-        P += [tuple(sum(c * q[i] for c, q in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), B)) for i in (0, 1)) for u in np.linspace(.06, 1, 22)]; r1, z1 = P[-1]; P += [(r1 * (1 - u), z1 - .24 * p * math.sin(math.pi / 2 * u)) for u in np.linspace(.05, 1, 22)]
+        dr, dz = P[-1][0] - P[-3][0], P[-1][1] - P[-3][1]; L = min(.42 * p + .02, .5) / math.hypot(dr, dz); B = [(r0, z0), (r0 + dr * L, z0 + dz * L), (r0 * .73, zt + .03 * p), (r0 * .46, zt - .06 * p)]
+        P += [tuple(sum(c * q[i] for c, q in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), B)) for i in (0, 1)) for u in np.linspace(.06, 1, 22)]; r1, z1 = P[-1]; P += [(r1 * (1 - u), z1 - .23 * p * math.sin(math.pi / 2 * u)) for u in np.linspace(.05, 1, 22)]
     P[0] = (0, P[0][1]); P[-1] = (0, P[-1][1]); return P
 YR, YZ = 1.32, 2.95
 def filmm():
