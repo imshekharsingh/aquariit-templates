@@ -3,6 +3,10 @@
 Client, 24 Dec 2026: the new 3D look goes out as one trial a day beside one trial in the previous style. The main reel stays in the previous style.
 Which reel is in which group comes from design/trial-plan.json: `queue` = new look, `reposts` = previous style.
 
+## Where the numbers are
+Every "Instagram collect" run prints them in its "Audit numbers" step: one `LOOK TEST` line per trial and a median per group (scripts/look-test.mjs). Each trial
+is read from the stored reading nearest to its own 48 hours, at most 12 hours off; a trial without one says so.
+
 ## What to compare
 Every trial at **48 hours after it went up**, never at one shared date: skip in the first 3 s, average watch time (seconds and share of the reel),
 reach, and shares per 1,000 reached.
