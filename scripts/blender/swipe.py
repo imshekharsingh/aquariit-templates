@@ -2,7 +2,7 @@
 from paper import *
 S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-swipe'); NF=int(os.environ.get('SW_FRAMES','408'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
-cream=mat('cream',(.95,.92,.85),.5); teal=mat('teal',(.005,.18,.15),.35,coat=.4); deep=mat('deep',(.005,.05,.045),.35,coat=.4); sand=mat('sand',(.86,.66,.42),.55); coral=mat('coral',(.90,.17,.07),.3,coat=.6); counter=mat('counter',(.47,.40,.72),.75,sheen=.2); shell=mat('shell',(.95,.74,.62),.3,coat=.5); black=mat('black',(.03,.03,.035),.45,coat=.2); steel=mat('steel',(.78,.78,.80),.25,1.)
+C=colours(); cream=mat('cream',(.95,.92,.85),.5); teal=mat('teal',(.005,.18,.15),.35,coat=.4); deep=mat('deep',(.005,.05,.045),.35,coat=.4); sand=mat('sand',(.86,.66,.42),.55); coral=mat('coral',(.90,.17,.07),.3,coat=.6); counter=mat('counter',(.47,.40,.72),.75,sheen=.2); shell=mat('shell',(.95,.74,.62),.3,coat=.5); black=mat('black',(.03,.03,.035),.45,coat=.2); steel=mat('steel',(.78,.78,.80),.25,1.)
 # --- when things happen (s), from the word times of the voice take
 B=dict(leave=[-.35,1.15],home=[1.3,1.8],drag=[1.95,2.95],leave2=[4.45,6.1],home2=[8.75,9.32],code=10.1,tug=[12.2],arrow=(6.35,8.62),nudge=(7.45,8.15))
 PW=8.7                                                          # from one photo to the next
@@ -32,12 +32,12 @@ def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10.4+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 # the browser's own idea: a back arrow slides in over the search page and nudges to the left
-back=slab('arrow',2.6,2.6,1.299,.44,pic('arrow',.35,.4),teal)
-slab('back',9.6,15.4,.9,.30,pic('back'),sand,(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),cream,cream,lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
-for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4),cream,cream,photo(i),NF,50,60)
-cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),deep,deep,code,NF,60,40)
+back=slab('arrow',2.6,2.6,1.299,.44,pic('arrow',.35,.4),C['verm'])
+slab('back',9.6,15.4,.9,.30,pic('back'),C['slate'],(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),C['butter'],C['butter'],lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
+for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4),C['white'],C['white'],photo(i),NF,50,60)
+cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,40)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.97,.95,.90),.12,trans=.12,ior=1.3,coat=1.),seg=72,bevel=.03)
-mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
+mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['night']],smooth=False)
 # --- one thing from a holiday
 def at(o,x,y,z=0,rz=0): o.location=(x,y,TABLE+z); o.rotation_euler=(0,0,rz); return o
 cm=empty('camera_'); at(cm,-5.6,9.4,0,.5); cm.scale=(.8,)*3
@@ -46,9 +46,9 @@ for o in(rbox('body',4.6,1.7,2.9,.5,coral,.12),lathe('ring',[(0,0),(1.15,0),(1.1
     if o.name.startswith(('ring','glass')): o.rotation_euler=(math.pi/2,0,0); o.location=(.2,-.85,1.45)
     if o.name.startswith('knob'): o.location=(1.5,0,2.9)
     if o.name.startswith('band'): o.location=(0,0,1.0)
-light()
+dark()
 cam=camera(60)
-SHOT=[(-3,-1.1,.2,24,42,22,10,.75),(1.7,-1.0,.1,24.5,41,20,9,.7),(4.6,-.8,-.5,27.5,37,16,7,.6),(8.6,-.7,-.6,28.5,35,13,5,.55),(11.0,-.1,-.8,34.5,27,8,3,.5),(18,-.05,-.8,34.8,23,6,2,.45)]
+SHOT=[(-3,-1.75,.3,27.5,39,18,8,.7),(1.7,-1.6,.2,27.8,38,17,7.5,.65),(4.6,-1.1,-.4,28.2,36,15,6.5,.6),(8.6,-.7,-.6,28.5,35,13,5,.55),(11.0,-.1,-.8,34.5,27,8,3,.5),(18,-.05,-.8,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT)
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),-2.75+1.2*(1-q),.4+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']

@@ -12,7 +12,7 @@ def start(w=1080,h=1920,spp=32):
 
 def colours():
     return dict(white=mat('white',(.86,.88,.90),.5),verm=mat('verm',(1.,.075,.02),.4,coat=.3),vdeep=mat('vdeep',(.75,.04,.012),.45),butter=mat('butter',(1.,.60,.14),.45,coat=.2),
-                ink=mat('ink',(.012,.028,.045),.35,coat=.4),mist=mat('mist',(.36,.53,.62),.55),table=mat('table',(.40,.55,.62),.75,sheen=.2),wood=mat('wood',(.80,.56,.33),.55))
+                ink=mat('ink',(.012,.028,.045),.35,coat=.4),mist=mat('mist',(.36,.53,.62),.55),table=mat('table',(.40,.55,.62),.75,sheen=.2),night=mat('night',(.0125,.0135,.030),.55,sheen=.1),slate=mat('slate',(.16,.17,.30),.4,coat=.3),wood=mat('wood',(.80,.56,.33),.55))
 
 def tex(path,rough=.45,coat=.25):
     m=mat('t'+os.path.basename(path),(1,1,1),rough,0,coat=coat,coat_r=.2); k=N(m)
@@ -23,6 +23,11 @@ def light():
     o=link(bpy.data.objects.new('sun',sun)); o.rotation_mode='QUATERNION'; o.rotation_quaternion=Vector((.62,-.55,-.72)).to_track_quat('-Z','Y')
     area('key',(-14,14,17),(0,0,0),12,2300,(1,.96,.92)); area('kick',(16,8,5),(0,0,0),7,700,(1,.75,.6))
     b=bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.78,.88,1,1); b.inputs[1].default_value=.55
+
+def dark():
+    """the web channel's dark look (client, 24 Dec 2026): ink desk, one warm lamp from the left, a violet edge light from behind. Use it in place of light(); the desk is C['night']"""
+    area('lamp',(-11,9,13),(.5,0,0),6,3900,(1,.91,.80)); area('edge',(12,15,7),(0,1,0),7,2300,(.72,.70,1.)); area('fill',(3,-16,15),(0,-1,0),14,650,(.85,.88,1))
+    b=bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value=(.40,.42,.60,1); b.inputs[1].default_value=.12
 
 def uvs(o,w,h):
     v=o.data.vertices; co=np.array([(v[l.vertex_index].co.x/w+.5,v[l.vertex_index].co.y/h+.5) for l in o.data.loops],'f')

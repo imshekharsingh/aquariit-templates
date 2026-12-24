@@ -9152,7 +9152,7 @@
   "postOn": "2026-12-25",
   "postAt": "17:30",
   "hidden": false,
-  "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
+  "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: navy; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
   "aiLabel": false,
   "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
   "concept": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
@@ -9181,13 +9181,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a paper timetable that rolls away over the edge with its own station names",
    "hookType": "question",
    "lengthS": 17.417,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9239,13 +9239,13 @@
     "url": "https://web-platform-dx.github.io/web-features-explorer/features/grid-animation"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a stiff menu card that claps open and knocks the order button down the counter",
    "hookType": "question",
    "lengthS": 19.208,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9291,13 +9291,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior-x"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a cabin page that slides off the table under one swipe too many",
    "hookType": "question",
    "lengthS": 17.0,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9339,13 +9339,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a product card that keeps jumping away from the mouse pointer",
    "hookType": "question",
    "lengthS": 17.208,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9387,13 +9387,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a round paper photo squeezed into an egg by the message next to it",
    "hookType": "question",
    "lengthS": 18.208,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9439,13 +9439,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a mouse pointer that drops into the gap under a button while the menu shuts",
    "hookType": "question",
    "lengthS": 16.417,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9487,13 +9487,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "a paper photo that swells out of its card and over the words",
    "hookType": "question",
    "lengthS": 16.292,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
@@ -9535,13 +9535,13 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items"
    }
   ],
-  "palette": "light",
+  "palette": "dark",
   "style": {
    "firstSecondTension": "yes",
    "hero": "strips of words landing on a card and knocking its button down a step",
    "hookType": "question",
    "lengthS": 16.083,
-   "look": "light",
+   "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
