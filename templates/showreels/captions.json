@@ -1137,7 +1137,11 @@
    "firstSecondTension": null,
    "payoff": "fact",
    "source": "config"
-  }
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-26-longname.jpg"
+  },
+  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the voice."
  },
  "showreel-27-keyboard": {
   "postOn": "2026-11-05",
