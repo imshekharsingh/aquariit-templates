@@ -8,6 +8,15 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: four new films as scenes (31 Dec to 5 Jan), six rows in the app
+- tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
+- techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
+- review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
+- Blender render: a part may take 4 hours (was 2; slow machines need twice the time), one stopped part no longer stops the others, and keep_from=<run id> renders only the parts that run did not finish.
+- af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
+- Controller and waterproof phone models fixed at full size (smooth seam, round stick seats, closed seal): small cuts hide this, so draw one full-size still per model before a full render.
+- Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
+Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
 ## 24 Dec 2026 ~20:45 IST · claude/post-on-the-minute · Uploads get ready early and go up at his time
 - ig-publish.yml now starts 10 min before the approved time, prepares the video and waits; src/worker.js autoReady is asked every 30 s and again in the last claim.
 - Not fit, undo, hold, switch-off, changed files or a later time while it waits: stops as if never started. Tests: scripts/qa/post-once-test.mjs part 4.
