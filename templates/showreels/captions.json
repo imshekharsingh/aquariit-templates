@@ -9060,8 +9060,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "They planted one tree together. Then he left.\n\nSend this to someone you should call today.",
   "concept": "One Last Thing Nº 3: a parent and a child plant one tree; the child leaves, and every spring without him is planted beside it.",
@@ -9082,7 +9081,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-3-tree.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed",
+   "by": "coordinator 24 Dec 2026",
+   "at": "2026-12-24T11:17:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-4-neighbour": {
   "channel": "story",
