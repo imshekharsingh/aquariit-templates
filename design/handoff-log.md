@@ -10,7 +10,7 @@ Format (at most 6 lines):
 
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-rc961b · Turns Out: drink can film, golf ball camera
 - New Blender film scripts/blender/can_dent.py (why a drink can's bottom is pushed in, Nº 8) with snd_can_dent.py and can_dent.captions.json; nine more CC0 recordings (recordings/SOURCES.md).
-- jeans_rivets.py (Nº 10) with its sound and words. c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
+- jeans_rivets.py (Nº 10) with its sound and words, told on a FRONT pocket: Levi's covered its back pocket rivets in 1937 and dropped them by 1966 (levistrauss.com). c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
 - golf_dimples.py: closer opening, no grey horizon (haze() gives the camera the table's colour beyond the table), louder mix.
 - All renders together stay under 16 of the 20 GitHub machines, so uploads and deploys never queue.
 ## 24 Dec 2026 ~11:05 IST · claude/project-thread-o6fq6f · Power bank reel in the new Tech look

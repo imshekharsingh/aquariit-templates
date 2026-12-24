@@ -23,7 +23,8 @@ HIT = [dict(kind='rec', hit=True, **c) for c in (
     dict(clip='cloth_rip', at=15.28, g=.07),                                                   # the corner rips
     dict(clip='tap1', at=17.60, g=.05), *rivet(18.46, .16, .96),                               # the post comes through, the cap goes on
     *push(20.20, .16), *push(22.06, .25, 2, .95),                                              # pushed hard again: it holds
-    *push(23.32, .9), *push(24.37, .2, 2, .9))]
+    dict(clip='can_tap2', at=23.56, g=.06, rate=1.5), *push(24.62, .2, 2, .9),                 # a coin, then the phone
+    *push(25.80, .14), *push(26.60, .3, 2, 1.05), *push(27.40, .5, 1, .95))]                   # three tugs it shrugs off
 CUES = HIT
 
 
