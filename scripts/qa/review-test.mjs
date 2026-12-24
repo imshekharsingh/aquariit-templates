@@ -48,6 +48,14 @@ if (DatabaseSync) {
   ok('a visitor (no sign-in) cannot decide', (await post({ reel: 'showreel-88-pinchzoom', act: 'approve', time: '20:00' }, '')).s >= 400);
   ok('reviewOf (the poster\'s read) agrees with the app', (await W.reviewOf(env, 'showreel-c3-why-manhole', caps)).state === 'waiting');
   { const l = await W.listApprovals(env, caps); ok('listApprovals lists approvals with their time', Array.isArray(l) && l.some((x) => x.key === 'showreel-88-pinchzoom' && x.time === '21:30' && x.at)); ok('reviewOf carries the approval time (at)', !!(await W.reviewOf(env, 'showreel-88-pinchzoom', caps)).at); }
+  // asks in the app's "Needs you" row (24 Dec 2026)
+  { const call = async (m, path, b, c = cookie) => { const r = await worker.fetch(new Request('https://t' + path, { method: m, headers: { Cookie: c, 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: b ? JSON.stringify(b) : undefined }), env, ctx); await Promise.all(waits); return { s: r.status, j: await r.json().catch(() => null) }; };
+    const opts = [{ label: 'Voice A', audio: '/reels/study/a.mp4' }, { label: 'Voice B', audio: 'https://elsewhere.example/b.mp4' }], put = await call('PUT', '/api/asks/voice', { question: 'Pick a voice', kind: 'choice', options: opts, due: '2026-12-24T19:00+05:30', channel: 'tech', from: 'Tech thread' }), open = (await call('GET', '/api/asks')).j.asks;
+    ok('ask: a choice with a time and its sounds; only our own store is played', put.s === 200 && open.length === 1 && open[0].kind === 'choice' && open[0].due === '2026-12-24T19:00+05:30' && open[0].options[0].audio === '/reels/study/a.mp4' && open[0].options[1].audio === null);
+    ok('ask: a choice needs two different options', (await call('PUT', '/api/asks/bad', { question: 'x', kind: 'choice', options: [opts[0]] })).s === 400 && (await call('PUT', '/api/asks/bad', { question: 'x', kind: 'choice', options: [opts[0], opts[0]] })).s === 400);
+    ok('ask: a visitor cannot answer', (await call('POST', '/api/asks/voice/answer', { answer: 'Voice A' }, '')).s >= 400);
+    const an = await call('POST', '/api/asks/voice/answer', { answer: 'Voice A: warmer' }), w = wakes[wakes.length - 1]; ok('ask: the answer is stored, leaves the list and wakes the studio with the id only', an.j.stored && !(await call('GET', '/api/asks')).j.asks.length && (await call('GET', '/api/asks?answered=1')).j.asks[0].answer === 'Voice A: warmer' && w.cmd === 'ref' && w.text === 'ASK voice');
+    ok('ask: clear removes it', (await call('DELETE', '/api/asks/voice')).s === 200 && !(await call('GET', '/api/asks?answered=1')).j.asks.length); }
   globalThis.fetch = fetchOrig;
 }
 console.log(fails.length ? `REVIEW TEST: ${fails.length} FAILED` : 'REVIEW TEST: PASS'); process.exit(fails.length ? 1 : 0);
