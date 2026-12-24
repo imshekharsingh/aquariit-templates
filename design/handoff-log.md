@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~21:20 IST · claude/project-thread-bauu45 · One Last Thing: red glove, half pencil, first night, cat
+- Red glove (Sun 3 Jan), First night alone (Tue 5), Is this your cat? (Wed 6): showreel.yml, configs design/story-samples/showreel-story-11-red-glove, -13-first-night, -14-cat, 3 parts each.
+- Half pencil (Mon 4 Jan): Blender film story_pencil.py (724 frames, 16 samples, 1080x1920), sound snd_story_pencil.py. All four are in design/render-queue; the spare key, button and soup now get captions and sound by themselves after their render.
+- Covers, post texts, review files and new CC0 recordings are in. Coordinator passed all four cuts. Nobody has listened to the mixes.
+- The run to Wed 6 Jan is complete; no more mum stories in it.
 ## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: four new films as scenes (31 Dec to 5 Jan), six rows in the app
 - tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
 - techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
@@ -5484,3 +5489,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~19:40 IST: re.toggle Winter (Fri), Pause (Sat), Mute (Sun), Record (Mon), Brightness (Tue) Focus (Wed 30), Snooze (Thu 31), Lock (Fri 1 Jan) and Undo (Sat 2 Jan), all 20:30, are up for the client's approval.
 - 24 Dec 2026 ~20:45 IST (new-look web trials): the dropdown trial (showreel-101-menusnap, Sat 26 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry. Its cover picture changed after the finish run: run r2.yml action cover, dst showreel-101-menusnap, once this is on main and before the client approves it. The other eleven new-look trials are in the render queue and stay hidden until each film is looked at.
 - 24 Dec 2026 ~21:45 IST (Turns Out builder): covers, post texts and hidden entries for golf ball, can, jeans, teapot and tape. The teapot film now opens on the whole pot: the spout alone read as a pipe (coordinator).
+- 24 Dec 2026 ~21:05 IST: the app's 2-minute timer wakes the render queue every 10 minutes (queueTick in src/worker.js), because GitHub's own schedule starts hours late.
+- 24 Dec 2026 ~21:10 IST: re.toggle Airplane mode (Sun 3 Jan, 20:30) is up for the client's approval.

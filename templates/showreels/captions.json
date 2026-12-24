@@ -7645,7 +7645,7 @@
    "by": "coordinator 24 Dec 17:52 IST (frames)",
    "at": "2026-12-24T12:22:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -8019,7 +8019,7 @@
   "postOn": "2026-12-26",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Monospace stops the wiggle. So why not use it? 🔢 Because it swaps every letter, not just the digits, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
+  "caption": "Why does your timer wiggle? 🔢 Monospace stops it, but it swaps every letter, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
@@ -8056,9 +8056,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The timer is now the biggest thing on screen and the wiggling edge shows from the first frame.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "askNote": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken, and nobody has listened to it yet, so please play it with sound."
  },
  "showreel-sheet-01-trim": {
   "channel": "sheet",
@@ -8122,7 +8124,7 @@
    "by": "coordinator 24 Dec 19:47 IST (frames)",
    "at": "2026-12-24T14:17:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-listsort": {
   "channel": "web",
@@ -8166,9 +8168,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The short title leaves room for the whole list, and the jump is easy to follow.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -8216,7 +8220,7 @@
    "by": "coordinator 24 Dec 19:47 IST (frames)",
    "at": "2026-12-24T14:17:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-night-stack": {
   "channel": "tech",
@@ -8418,7 +8422,7 @@
    "by": "coordinator 24 Dec 17:57 IST (frames)",
    "at": "2026-12-24T12:27:00Z"
   },
-  "changed": "Same reel, smaller title and bigger screen, as you asked."
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-toggle": {
   "channel": "web",
@@ -8466,8 +8470,7 @@
    "by": "coordinator 24 Dec 19:10 IST (frames)",
    "at": "2026-12-24T13:40:00Z"
   },
-  "changed": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken.",
-  "askNote": "Play this one with sound. The voice is new, and nobody has listened to it yet."
+  "askNote": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken, and nobody has listened to it yet, so please play it with sound."
  },
  "showreel-98-photoflash": {
   "channel": "web",
@@ -8479,12 +8482,7 @@
   "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why do photos flash",
-    "white as they load?"
-   ],
-   "t": 3.0
+   "image": "scripts/cover/art/showreel-98-photoflash.jpg"
   },
   "hashtags": [
    "#css",
@@ -8516,9 +8514,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Products sit clear of their prices, the flash and the fix both read",
-   "by": "coordinator 23 Dec 23:39 IST (final frames, run 51391701784; pictures only)"
-  }
+   "line": "The white flash is visible in the first second and the calm ending is clear.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "askNote": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-200mp": {
   "channel": "tech",
@@ -9648,7 +9648,7 @@
   "channel": "web",
   "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
@@ -9683,7 +9683,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The header shake shows under a two-line title, and the 40 px gap explains it well.",
+   "by": "coordinator 24 Dec 21:23 IST (frames)",
+   "at": "2026-12-24T15:53:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-107-innerradius": {
   "channel": "web",
@@ -11582,6 +11589,169 @@
    "hero": "two robot vacuums",
    "payoff": "check"
   }
+ },
+ "showreel-story-11-red-glove": {
+  "channel": "story",
+  "title": "The red glove",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices.",
+  "concept": "One Last Thing Nº 11: a red glove is lost in the snow and stood on a park post. A boy with bare hands looks after it for three mornings and leaves it, because it isn't his. The girl who lost it comes back and finds his handprints in the frost.",
+  "hashtags": [
+   "#shortstory",
+   "#kindness",
+   "#winter",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "lost glove",
+   "kindness",
+   "snow",
+   "children"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-11-red-glove.jpg"
+  }
+ },
+ "showreel-story-13-first-night": {
+  "channel": "story",
+  "title": "First night alone",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home.",
+  "concept": "One Last Thing Nº 13: on my first night living alone Mum texts that she is in bed. At midnight I look for her on the map: her house is empty, and her dot is parked across the road.",
+  "hashtags": [
+   "#shortstory",
+   "#firsthome",
+   "#mum",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "chat story",
+   "first night alone",
+   "moving out",
+   "mum",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-13-first-night.jpg"
+  }
+ },
+ "showreel-story-12-pencil": {
+  "channel": "story",
+  "title": "The half pencil",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "He broke his only pencil in half.\nShe still has her half.\n\nSend this to the one who shared.",
+  "concept": "One Last Thing Nº 12: she forgets her pencil on the day of the spelling test, and he breaks his and gives her the half with the point. She writes with it for years, until a box arrives with the other half in it.",
+  "hashtags": [
+   "#shortstory",
+   "#lovestory",
+   "#school",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "half a pencil",
+   "school friends",
+   "love story",
+   "proposal"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-12-pencil.jpg"
+  }
+ },
+ "showreel-story-14-cat": {
+  "channel": "story",
+  "title": "Is this your cat?",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more.",
+  "concept": "One Last Thing Nº 14: a cat eats at an old man's back door every evening, so he ties a note to its collar. The answers come home the same way, and then the cat brings his family.",
+  "hashtags": [
+   "#shortstory",
+   "#cat",
+   "#neighbours",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "cat story",
+   "note on a cat's collar",
+   "neighbours",
+   "lonely old man",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-14-cat.jpg"
+  }
+ },
+ "showreel-toggle-11-airplane-mode": {
+  "channel": "toggle",
+  "title": "Airplane mode",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Sunday evening. One switch, and nobody can reach you until Monday.\n\nWhere would you be flying right now?",
+  "concept": "re.toggle No 11: A steel cockpit lever over a city at night. Flip it up and the city drops away until there is only moonlit cloud.",
+  "about": "A steel cockpit lever over a city at night. Flip it up and the city drops away until there is only moonlit cloud.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#airplanemode",
+   "#abovetheclouds"
+  ],
+  "keywords": [
+   "airplane mode",
+   "cockpit switch",
+   "above the clouds",
+   "satisfying",
+   "ui design",
+   "city at night"
+  ],
+  "style": {
+   "lengthS": 7.2,
+   "hero": "steel cockpit lever with a blue light ring",
+   "look": "gold city lights turning to moonlit blue cloud, both real photos"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-11-airplane-mode.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 20:58 IST",
+   "at": "2026-12-24T15:28:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-c3-why-golf-dimples": {
   "channel": "c3",

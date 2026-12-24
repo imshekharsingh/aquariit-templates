@@ -10,5 +10,10 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "story-6-button",
+    "captions": "story_button.captions.json",
+    "sound": "snd_story_button.py"
   }
 }

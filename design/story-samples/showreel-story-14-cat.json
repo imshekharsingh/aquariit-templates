@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-14-cat",
+ "seek": "design/story-samples/showreel-story-14-cat.html",
+ "dur": 31.7,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 3.9,
+ "voice": null,
+ "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more.",
+ "keywords": [
+  "animated short",
+  "cat story",
+  "note on a cat's collar",
+  "neighbours",
+  "lonely old man",
+  "family"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#cat",
+  "#neighbours",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 31.7,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "a garden drawn to the edges; the bench, the wall and the people run past the frame as the camera moves"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    31.7,
+    "the opening and closing lines sit on plain sky, the notes on their own paper; looked at frame by frame at phone size"
+   ]
+  ]
+ }
+}
