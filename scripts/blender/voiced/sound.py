@@ -1,6 +1,6 @@
 """Makes a reel's finished sound on the machine that finishes the film, so no finished sound is ever published (24 Dec 2026).
-    python sound.py <reel> <out.flac> [--takes <folder of raw line wavs>]
-<reel>.json holds the spoken lines with their seed, the reference words and the reference loudness of the mix that was checked;
+    python sound.py <reel> <out.flac> [--takes <folder with take0.wav, take1.wav ..>]
+<reel>.json holds the spoken lines (text, seed, longest pause), the reference words and the reference loudness of the mix that was checked;
 mix_<reel>.py places the lines and the recordings in rec/. The step stops (exit 1) when a word is missing or moved, or when length or
 loudness is off: then the captions and the picture would no longer fit. Write the reference from a checked take with --learn."""
 import argparse, json, os, re, runpy, subprocess, sys, tempfile
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-MODEL = ('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', '0c0e3051f131929182e2c023b9537f8b1c68adfe')
+MODEL = ('ResembleAI/chatterbox', '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18')
 EARS = ('Systran/faster-whisper-small.en', 'd1d751a5f8271d482d14ca55d9e2deeebbae577f')
 WORD_S, LOUD_DB, LEN_S = .15, 2.5, .05          # a word may start this much off; one second this much louder or softer; the total length
 
@@ -16,16 +16,13 @@ WORD_S, LOUD_DB, LEN_S = .15, 2.5, .05          # a word may start this much off
 def speak(spec, folder):
     import torch
     from huggingface_hub import snapshot_download
-    from qwen_tts import Qwen3TTSModel
+    load = torch.load; torch.load = lambda *a, **k: load(*a, **{**k, 'map_location': 'cpu'})
+    from chatterbox.tts import ChatterboxTTS
     torch.set_num_threads(4)
-    model = Qwen3TTSModel.from_pretrained(snapshot_download(MODEL[0], revision=MODEL[1]), device_map='cpu', dtype=torch.float32)
-    for name, take in spec['takes'].items():
-        lines = take['lines']                     # the whole batch is spoken, unused lines too: the seed only repeats a take in the same batch
-        torch.manual_seed(take['seed'])
-        waves, sr = model.generate_custom_voice(text=[t for t, _ in lines], language=['English'] * len(lines),
-                                                speaker=[spec['speaker']] * len(lines), instruct=[spec['styles'].get(s, s) for _, s in lines])
-        for i, w in enumerate(waves):
-            sf.write(folder / f'{name}_{i}.wav', w, sr)
+    model = ChatterboxTTS.from_local(snapshot_download(MODEL[0], revision=MODEL[1], allow_patterns=['ve.safetensors', 't3_cfg.safetensors', 's3gen.safetensors', 'tokenizer.json', 'conds.pt']), 'cpu')
+    for i, (text, seed, _) in enumerate(spec['lines']):
+        torch.manual_seed(seed); w = model.generate(text, exaggeration=.65, cfg_weight=.4, temperature=.8)      # the client's pick, 24 Dec 2026: "Voice C"
+        sf.write(folder / f'take{i}.wav', w.squeeze(0).numpy(), model.sr)
 
 
 def tighten(src, dst, longest):
@@ -84,8 +81,8 @@ def main():
     work = Path(tempfile.mkdtemp()); raw = Path(a.takes).resolve() if a.takes else work
     if not a.takes: speak(spec, work)
     lines = []
-    for i, (take, longest) in enumerate(spec['use']):
-        lines.append(work / f'line{i}.wav'); tighten(raw / f'{take}.wav', lines[-1], longest)
+    for i, (_, _, longest) in enumerate(spec['lines']):
+        lines.append(work / f'line{i}.wav'); tighten(raw / f'take{i}.wav', lines[-1], longest)
     words = hear(lines)
     os.chdir(work); sys.path.insert(0, str(HERE)); runpy.run_path(str(HERE / f'mix_{a.reel}.py'))
     loud = loudness('mix.flac')

@@ -8,6 +8,15 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~13:00 IST · claude/project-thread-qystso · Tech Thu 24 Dec: the zoom reel reworked, longer and with the picked voice
+- zoom.py is now 744 frames (31 s): opens on a truly blurry 10x picture, then adds which phones have a real zoom lens, the cover-the-main-lens test and who can skip it. TNEW/TOLD at the top maps film time to shot time.
+- Sound: voiced/zoom.json + mix_zoom.py (private route, finish with sound=private). zoom.flac (old voice) is deleted.
+Next: blender.yml scene zoom, name tech-school-play-zoom, 744 frames, 26 samples; Blender sound reel zoom, same name; then Blender finish with zoom.captions.json.
+
+## 24 Dec 2026 ~12:50 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: power bank with voice C and the rated-capacity shot
+- powerbank.py has a new shot (the bank rolls over, "Rated capacity 13,000 mAh") and follows powerbank.clock.json: film time to shot time, so a new voice only changes the clock, not the shots. 682 frames. powerbank.flac is the old voice: do not use it; finish with sound=private.
+- voiced/sound.py now speaks with the client's pick "Voice C" (one seed per line). Mixes for all four Tech reels of this thread are in voiced/; the .json with the words and the reference comes with each reel.
+
 ## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
 - New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
 - For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.
@@ -5328,3 +5337,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 (app): "Needs you" is one swipeable row at the top of Today (client 12:22-12:25 IST: an indicator, slim cards, only the time coloured, hidden when nothing needs him). It replaces the "N reels need your OK" box. A decision shows at once and comes back if the save fails; approvals and asks are read again every minute and on coming back, "Updated 12:21 PM" says when. Other asks (pick a voice, yes/no, a step) go in without a deploy: asks.yml action add, format in scripts/asks.mjs (new: due, choice + options, link, from); an answer comments on PR inbox/references.
 - 24 Dec 2026 (Studio app, claude/went-out): what went out joins the "For you" row (client 12:58, 12:59 IST): one card per reel of today and yesterday, Instagram and Shorts side by side with time and live link, "Uploading" until confirmed, "Not up" in red leads the row and can't be ticked. Done + Undo is stored in out_seen (GET/POST /api/out) and never touches a posted state or the uploader. Posted rows in the day list are smaller and quiet. The live review check prints OUT lines.
+- 24 Dec 2026 ~13:20 IST (app): new-look trial 100-timetable up for the client's OK, Fri 25 Dec 17:30. The stored film and cover were compared with the checked copy, one frame a second; the sound is there but nobody has heard it.
+- 24 Dec 2026 ~13:30 IST (app): Turns Out tape measure up for the client's OK, Sat 26 Dec 17:30, with its own cover (r2 action=cover must be run after the deploy).

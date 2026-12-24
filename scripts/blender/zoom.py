@@ -2,12 +2,17 @@
 python3 zoom.py still <t,..> <pct> [spp]     python3 zoom.py anim 0 N spp part parts   -> $BL_OUT/fr_play"""
 import sys,os,time; ARGV=sys.argv; sys.argv=[ARGV[0]]; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'techlook'))
 from desk import *
-FPS=24; DUR=22.3; N_=round(DUR*FPS); e=lambda t,a,b: float(smooth_np((t-a)/(b-a))); PD=HERE+'/zoom'; CUT=(3.10,5.55,10.65,15.05,20.05)
+FPS=24; DUR=31.0; RT=[0.]; N_=round(DUR*FPS); e=lambda t,a,b: float(smooth_np((t-a)/(b-a))); PD=HERE+'/zoom'; CUT=(3.10,5.55,10.65,15.05,20.05,24.70,30.10,32.70)
+# the reel's own seconds -> the seconds each scene was first drawn in (the voice got quicker, every scene keeps its order)
+TNEW=(0,2.05,4.15,8.60,12.20,15.60,20.85,25.50,28.00,31.00); TOLD=(0,3.10,5.55,10.65,15.05,20.05,24.70,30.10,32.70,35.0)
+def old(t):
+    i=min(max(sum(t>=x-1e-6 for x in TNEW)-1,0),len(TNEW)-2); return TOLD[i]+(t-TNEW[i])*(TOLD[i+1]-TOLD[i])/(TNEW[i+1]-TNEW[i])+1e-6
 def pop(t,a,w_=.45): x=(t-a)/w_; return 0. if x<=0 else 1. if x>=2.2 else 1-math.exp(-4.2*x)*math.cos(6.2*x)
 mix=lambda a,b,k: np.array(a,float)*(1-k)+np.array(b,float)*k
 def names(): return set(s.collection.objects)
 def grab(n0): return [o for o in s.collection.objects if o not in n0]
-def sway(K_,t,k=1.): K_.rotation_euler=(.10*k*math.sin(t*4.2),0,math.radians(-90)+.10*k*math.sin(t*2.1)); K_.location.z=3.14+.10*k*abs(math.sin(t*4.2))
+def sway(K_,t,k=1.):
+    t=RT[0]; K_.rotation_euler=(.10*k*math.sin(t*4.2),0,math.radians(-90)+.10*k*math.sin(t*2.1)); K_.location.z=3.14+.10*k*abs(math.sin(t*4.2))
 def calm(im):
     "the empty desk around the stage, darker, so the sensor glows only where the picture is"
     a=np.asarray(im).astype(float); m_=((a[...,1]>a[...,0]*1.6)&(a[...,1]>a[...,2]*.85)).astype(np.uint8)*255; m_=np.asarray(Image.fromarray(m_).filter(ImageFilter.GaussianBlur(5)))[...,None]/255.; return Image.fromarray((a*(1-.52*m_)).astype(np.uint8))
@@ -17,6 +22,9 @@ FLIP=lambda im: im.transpose(Image.ROTATE_180)
 def crop(z,src=None):
     src=src or STG; W,H=src.size; a=min(1,(1-1/z)/(1-1/Z10)); cx,cy=.5+(CX-.5)*a,.5+(CY-.5)*a; w_,h_=W/z,H/z; x,y=min(max(0,cx*W-w_/2),W-w_),min(max(0,cy*H-h_/2),H-h_); return src.crop((int(x),int(y),int(x+w_),int(y+h_)))
 def soft(im,n,t): q=np.random.default_rng(int(t*12)+1); a=im.resize((n,n*4//3),Image.BOX); return Image.fromarray(np.clip(np.asarray(a).astype(float)+q.normal(0,7,(n*4//3,n,3)),0,255).astype(np.uint8))
+def smear(im,t,n=12):
+    "what a 10x crop really leaves: a dozen squares across, smoothed over by the phone, with a hand shaking behind it"
+    W,H=im.size; dx,dy=.012*W*math.sin(t*9.1),.010*H*math.sin(t*7.3+1); im=im.transform(im.size,Image.AFFINE,(1,0,dx,0,1,dy),Image.BICUBIC); a=im.resize((n,n*4//3),Image.BOX); q=np.random.default_rng(int(t*12)+1); a=Image.fromarray(np.clip(np.asarray(a).astype(float)+q.normal(0,5,(n*4//3,n,3)),0,255).astype(np.uint8)); return Image.blend(a.resize((720,960),Image.NEAREST).filter(ImageFilter.GaussianBlur(7)),a.resize((720,960),Image.BICUBIC),.45)
 def ui(ph,lit,rec=12):
     "a generic camera app in video mode"
     W,H=1080,2300; im=Image.new('RGB',(W,H),(0,0,0)); im.paste(ph.convert('RGB').resize((1080,1440),Image.BICUBIC),(0,290)); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov); F=lambda z:FN('InterDisplay-Bold',z); wt=(255,255,255,255)
@@ -45,8 +53,8 @@ ui(KL[0],'1x').save(f'{HERE}/ui_zoom.png')
 n0=names(); ground(-1.); K_=None
 def _t(): global K_; K_=theatre(0.)
 TG=grouped(_t,(3.7,9.,-.20),.80,-6); lamp((0,0,2),k=1.6); backdrop(24.); area('wallglow',(5,13,16),(3,24,10),4,1100,(1,.62,.32)); edge((-1.4,-5.2,3.6)); a0=grab(n0); PR_=None
-q0=names(); P=phone2(0); P.scale=(1.05,)*3; PH_=grab(q0); st_=lib.rbox('stand',2.6,1.5,.7,.25,brushed('stand',(.75,.60,.42),.3),.12); FG=empty('ticket'); ticket(FG); [bpy.data.objects.remove(o) for o in list(FG.children)]; FG.location=(2.5,-10.4,-.94); FG.rotation_euler=(0,0,math.radians(20)); FG.scale=(1.15,)*3; SCW=[]
-for x,y in((3.4,-6.4),(2.3,-7.2)): o=lathe('screw',[(0,0),(.16,0),(.22,.05),(.22,.16),(.17,.20),(.07,.20),(.05,.15),(0,.15)],seg=40,m=brushed('scr',(.8,.8,.8),.2)); o.location=(x,y,-1.)
+q0=names(); P=phone2(0); P.scale=(1.05,)*3; PH_=grab(q0); st_=lib.rbox('stand',2.6,1.5,.7,.25,brushed('stand',(.75,.60,.42),.3),.12); FG=empty('ticket'); ticket(FG); [bpy.data.objects.remove(o) for o in list(FG.children)]; FG.location=(2.5,-10.4,-.94); FG.rotation_euler=(0,0,math.radians(20)); FG.scale=(1.15,)*3; SCW=[]; SCREW=lambda *a,**k_:(SCW.append(lathe(*a,**k_)),SCW[-1])[1]
+for x,y in((3.4,-6.4),(2.3,-7.2)): o=SCREW('screw',[(0,0),(.16,0),(.22,.05),(.22,.16),(.17,.20),(.07,.20),(.05,.15),(0,.15)],seg=40,m=brushed('scr',(.8,.8,.8),.2)); o.location=(x,y,-1.)
 DESK=grab(n0); scr=[m for m in bpy.data.objects['pscreen'].data.materials][0]; TEX=[q for q in scr.node_tree.nodes if q.type=='TEX_IMAGE'][0]
 def screen(im):
     p=f'/tmp/pscr_{os.getpid()}.png'; im.save(p,compress_level=1); old=TEX.image; TEX.image=bpy.data.images.load(p); TEX.image.pack(); (old and old.users==0) and bpy.data.images.remove(old)
@@ -96,6 +104,7 @@ def b_coil(e_):
         o=lathe('sc',[(0,.0),(.34,0),(.34,.12),(.2,.16),(.2,.06),(0,.06)],seg=40,m=POL); q_=(ax+tx)*4.75; o.location=(q_[0],q_[1],.72)
 def b_filter(e_): plate('fi',rr(0,0,4.35,5.35,.35),[],0,.07,.02,bpy.data.materials.get('irf') or mat('irf',(.10,.42,.62),.02,.0,trans=1.,ior=1.2,coat=1.,film=520.,film_ior=1.8)); plate('fr_',rr(0,0,4.75,5.75,.6),[rr(0,0,4.15,5.15,.3)],0,.14,.04,BLK)
 PARTS=[part('cover',1.95,b_cover),part('l1',1.25,lambda e_:lensel(3.1,1.25,.45)),part('l2',.95,lambda e_:lensel(3.5,.85,.70)),part('l3',.65,lambda e_:lensel(4.0,.70,1.0)),part('barrel',.55,b_barrel),part('coil',.45,b_coil),part('filter',.30,b_filter)]
+TAGT=(.12,1.32,2.42); COVER=2.25; COINT=(.35,1.25)
 LENS=[(glasslens(r_,.62,.42,(0,0,0)),z_) for z_,r_ in((4.0,1.55),(5.7,1.95),(7.6,2.45))]; sw=nbump(mat('sweep',(.016,.205,.205),.45,coat=.2,coat_r=.35),60,.08,.006); th_=np.linspace(0,math.pi/2,24); pf=[(-120.,-5.2)]+[(30+34*math.sin(q),-5.2+34*(1-math.cos(q))) for q in th_]+[(64.,150.)]; mesh('swp',[(x,y,z) for y,z in pf for x in(-170,170)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(pf)-1)],[sw]); lamp((0,0,1),(.62,.40,-.70),3.6,1.5); o=area('strip',(-26,10,20),(0,-6,0),3,5200,(1,.94,.86),30); cells(.45); SENSOR=grab(n0)
 # ---- the box
 n0=names(); FB,FM=[bpy.data.fonts.load(f'{HERE}/../../cover/InterDisplay-Bold.otf') for x in(1,2)]; ground(-5.35); backdrop(22.)
@@ -106,22 +115,71 @@ for x,z in((2.05,-.55),(2.05,-1.65),(2.05,-2.75)): o=lathe('cl',[(0,.06),(.32,.0
 UL=lib.rbox('ul',1,.11,.06,.05,RM,.012,4); UL.rotation_euler=(math.pi/2,0,0)
 BL_=glasslens(1.35,.60,.42,(3.9,-2.6,-3.73)); BL_.rotation_euler=(math.radians(74),0,math.radians(-30)); rb('box2',(-6.4,3.4,-1.9),(2.4,.8,3.4),mat('b2',TAN,.55,coat=.15),.14); rb('box3',(6.8,4.2,-2.4),(2.3,.8,2.9),mat('b3',(.02,.035,.10),.5,coat=.2),.14)
 lamp((0,0,-1),(.62,.66,-.62),3.2,1.2); area('wg2',(3,12,12),(2,22,5),4,900,(1,.62,.32)); SHOP=grab(n0)
+# ---- the back of our own phone: three lenses, the bottom one is the zoom lens
+def backside(P_,k=1.):
+    "lens side for a phone whose screen faces +z; everything hangs off P_"
+    E=empty('bk'); E.parent=P_; E.rotation_euler=(0,math.pi,0); GL_=mat('bglass',(.022,.040,.070),.42,.0,coat=.45,coat_r=.28); ISL=mat('bisl',(.018,.026,.036),.12,.2,coat=1.,coat_r=.04); L=[]; q0=names()
+    plate('bk1',rr(0,0,PW/2+.02,PH/2+.02,.60),[],.345,.012,.035,GL_); plate('bk2',rr(.92,2.35,.86,1.78,.50),[],.42,.05,.045,ISL)
+    for i,y in enumerate((3.48,2.35,1.22)):
+        o=lathe('bl',[(.33,.02),(.35,.16),(.40,.20),(.475,.20),(.50,.16),(.50,0),(.33,0)],seg=128,m=POL,sharp=30); o.location=(.92,y,.48); o=lathe('bg',[(.36,.0),(.36,.02),(.20,.075),(0,.09)],seg=96,m=COAT); o.location=(.92,y,.52); o=lathe('bi',[(.35,.012),(.15,.012),(.15,.0),(.35,.0)],seg=96,m=BLK); o.location=(.92,y,.515)
+        L.append((.92,y,.48))
+    o=lathe('bf',[(0,.03),(.15,.025),(.17,0)],seg=64,m=bpy.data.materials['flash']); o.location=(-.35,3.48,.385); o=lathe('bm',[(0,.004),(.05,.004),(.055,0)],seg=32,m=BLK); o.location=(-.35,3.05,.385)
+    H=lathe('halo',[(.56,.0),(.56,.06),(.64,.06),(.64,0)],seg=128,m=RM,sharp=40); H.location=(.92,1.22,.47)
+    for o in grab(q0): o.parent=E
+    return E,L,H
+def plabel(b,sz,m,par,x,y,z,al='LEFT',f=None):
+    q=bpy.data.curves.new('tx','FONT'); q.body=b; q.font=f or FB; q.size=sz; q.align_x=al; q.align_y='CENTER'; q.extrude=.004; q.offset=.004 if sz<.6 else 0; q.materials.append(m); o=link(bpy.data.objects.new('tx',q)); o.parent=par; o.location=(x,y,z); return o
+# three printed tags on the desk beside the lens side of the phone
+n0=names(); ground(-.35); PB=phone2(0); BK,_L,HALO=backside(PB); PB.rotation_euler=(0,math.pi,math.radians(-3)); PB.location=(-2.30,0,.02); PB_ALL=None
+PAPER=nbump(mat('tagp',(.88,.84,.76),.62),70,.12,.004); TAGS=[]
+for i,(nm,x_) in enumerate((('Galaxy S26 Ultra','5x'),('iPhone 18 Pro','4x'),('Pixel 11 Pro','5x'))):
+    E=empty('tag'); w2,h2=2.02,1.16; plate('tg',[(-w2+.42,-h2),(w2-.12,-h2),(w2,-h2+.12),(w2,h2-.12),(w2-.12,h2),(-w2+.42,h2),(-w2,h2-.42),(-w2,-h2+.42)],[circ(-w2+.30,0,.10)],.0,.030,.012,PAPER).parent=E
+    o=lathe('ey_',[(.10,.02),(.12,.05),(.17,.05),(.19,.0),(.10,0)],seg=64,m=mat('brs',(.92,.62,.24),.22,1.)); o.parent=E; o.location=(-w2+.30,0,.038)
+    plabel(nm,.60,KM,E,-1.36,.72,.043); plabel(x_,1.12,RM,E,-1.40,-.10,.043); plabel('zoom lens',.46,KM,E,-1.36,-.84,.043); TAGS.append(E)
+lamp((0,0,0),(.55,.45,-.70),4.0,1.15); area('tgl',(9,9,10),(1,0,0),6,300,(1.,.9,.78)); TAGSET=grab(n0)
+# the test: the same phone stands on a brass turntable, a rubber cap goes over the main lens
+n0=names(); BK2,LP_,H2B=backside(P); H2B.hide_render=True; TT=lathe('turn',[(0,.22),(2.3,.22),(2.42,.16),(2.46,.06),(2.42,0),(0,0)],seg=200,m=mat('ttm',(.82,.62,.36),.27,1.),sharp=40); TT.location=(0,-5.2,-1.)
+SLOT=lib.rbox('slot',2.5,.95,.17,.08,BLK,.04); SLOT.location=(0,-5.2,-.80)
+CAPR=lathe('capr',[(0,.92),(.30,.90),(.44,.80),(.50,.62),(.52,.10),(.60,.04),(.60,-.02),(.53,-.02),(.44,.02),(.42,.55),(0,.62)],seg=128,m=nbump(mat('capm',(1.,.17,.012),.55,sheen=.3),50,.15,.004),sharp=50); CAPR.parent=BK2
+for i in range(4): o=lathe('capg',[(.505,.14+.11*i),(.53,.165+.11*i),(.505,.19+.11*i)],seg=96,m=bpy.data.materials['capm'],sharp=60); o.parent=CAPR
+TEST=grab(n0); BKALL=[o for o in TEST if o not in(TT,SLOT)]
+# the piggy bank
+n0=names(); GLZ=mat('glaze',(1.,.20,.015),.16,coat=1.,coat_r=.05,sss=.08)
+def pigf(p):
+    b=ell((0,0,0),(1.55,1.18,1.12))(p); h=ell((-1.18,0,.22),(.74,.76,.72))(p); d=_smin(b,h,.55); d=_smin(d,cap((-1.7,0,.10),(-2.06,0,.06),.34,.33)(p),.16); q=p.copy(); q[:,1]=np.abs(q[:,1])
+    d=_smin(d,cap((-.80,.52,-.85),(-.84,.56,-1.42),.30,.27)(q),.22); d=_smin(d,cap((.80,.52,-.85),(.84,.56,-1.42),.30,.27)(q),.22)
+    ear=np.maximum(ell((-1.02,.46,.98),(.20,.30,.36),rot('x',-24)@rot('y',-22))(q),-ell((-1.20,.47,1.00),(.13,.20,.25),rot('x',-24)@rot('y',-22))(q)); d=_smin(d,ear,.12)
+    d=-_smin(-d,ell((-2.44,.13,.06),(.14,.055,.09))(q),.04); return np.maximum(d,-rbox((.10,0,1.2),(.46,.075,.40),.05)(p))
+from sdf import _smin
+PIG=empty('pig'); o=sculpt('pigb',pigf,(-2.6,-1.4,-1.8),(1.8,1.4,1.6),.028,GLZ,PIG)
+for q in(-1,1): o=lathe('pe',[(0,.05),(.05,.045),(.085,.02),(.095,-.03),(0,-.03)],seg=48,m=mat('peye',(.01,.01,.012),.1,coat=1.)); o.parent=PIG; o.location=(-1.66,q*.42,.52); o.rotation_euler=(0,math.radians(-62),math.radians(-q*36))
+o=tube('ptail',[(1.50+.16*u,.16*math.sin(u*9)*min(1,u*3),.22+.16*math.cos(u*9)*min(1,u*3)+.10*u) for u in np.linspace(0,1.3,60)],.055,GLZ); o.parent=PIG
+GOLDC=mat('coinm',(1.,.66,.18),.38,.85,emit=.06,ecol=(1.,.6,.15)); COINS=[]
+for i in range(4):
+    E=empty('coin'); o=lathe('cn',[(0,.028),(.27,.028),(.285,.045),(.33,.045),(.345,.03),(.345,-.03),(.33,-.045),(.285,-.045),(.27,-.028),(0,-.028)],seg=128,m=GOLDC,sharp=40); o.parent=E; o=plabel('1',.40,GOLDC,E,0,0,.026,'CENTER'); COINS.append(E)
+PIGSET=grab(n0)
+def coin(o,t):
+    "drops in through the slot, edge first, with a tiny catch on the way"
+    z=2.75-13*t*t if t<.30 else 1.58-(t-.30)*5.5
+    return z
 def explode(tl):
     "glass, lenses, barrel, coil and filter rise out one after another, hang in order, then clear the way"
     for i,(p_,z0) in enumerate(PARTS):
         u=e(tl,.18+.035*i,1.05+.035*i); v=e(tl,1.30+.03*i,2.1+.03*i); z=z0+u*(24.-3.15*i)+v*v*(46-2*i); p_.location=(-v*v*9,v*v*16,z); p_.rotation_euler=(.0,0,.5*(1-u)); k_=(1,1,.98,.94,.90,.75,.80)[i]; p_.scale=(k_,)*3; [setattr(o,'hide_render',v>.99) for o in p_.children]
 def use(k):
-    for n,L in(('desk',DESK),('sens',SENSOR),('shop',SHOP)):
-        for o in L: o.hide_render=n!=k
+    for L in(DESK,SENSOR,SHOP,TAGSET,TEST,PIGSET):
+        for o in L: o.hide_render=True
+    for o in {'desk':DESK,'sens':SENSOR,'shop':SHOP,'tags':TAGSET,'test':DESK+TEST,'pig':DESK+PIGSET}[k]: o.hide_render=False
 def setphone(loc,rx,rz,sy=0.): P.location=loc; P.rotation_euler=(math.radians(rx),math.radians(sy),math.radians(rz)); st_.location=(loc[0]+.15,loc[1]+.9,-1.); st_.rotation_euler=(0,0,math.radians(rz))
 def frame(t):
+    RT[0]=t; t=old(t)
     if t<CUT[0]:
-        use('desk'); sway(K_,t); z=1+(Z10-1)*(.17*e(t,.45,.72)+.83*e(t,.95,1.45)); im=soft(crop(z),int(28+190*max(0,1-(z-1)/3.2)),t) if t<1.42 else soft(kloop(t),28,t); screen(ui(im,'1x' if t<.55 else '2x' if t<1.05 else '10x',9+int(t)))
-        setphone((-1.35,-5.2,3.62),77,13); k=e(t,-.6,3.6); shoot(mix((1.2,-25.6,6.6),(.5,-23.8,6.1),k),mix((-.38,0,4.35),(-.52,0,4.45),k),43,(-1.5,-5.6,3.8),.075)
+        use('desk'); sway(K_,t); z=1+(Z10-1)*(.17*e(t,.10,.34)+.83*e(t,.48,1.0)); im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if t<.80 else smear(crop(z) if t<1.0 else kloop(t),t,int(round(26-14*e(t,.80,1.10)))); screen(ui(im,'1x' if t<.16 else '2x' if t<.52 else '10x',9+int(t)))
+        setphone((-1.35,-5.2,3.62),77,13); k=e(t,-.6,3.6); shoot(mix((.6,-20.6,5.9),(.1,-19.4,5.5),k),mix((-.72,0,3.98),(-.80,0,4.05),k),43,(-1.5,-5.6,3.8),.075)
     elif t<CUT[1]:      # the phone cuts a small piece out of the picture, then blows it up
         use('desk'); sway(K_,t); tl=t-CUT[0]; im=STG.copy(); W,H=im.size; k=e(tl,.25,.95); d2=e(tl,1.45,1.95); z=Z10; w_,h_=W/z,H/z; bx=np.array((0,0,W,H))*(1-k)+np.array((CX*W-w_/2,CY*H-h_/2,CX*W+w_/2,CY*H+h_/2))*k; dim=ImageEnhance.Brightness(im).enhance(1-.6*k); dim.paste(im.crop(tuple(int(v) for v in bx)),(int(bx[0]),int(bx[1]))); ImageDraw.Draw(dim).rounded_rectangle(tuple(bx),6,outline=(255,112,28),width=10)
-        if d2>0: g=bx*(1-d2)+np.array((0,0,W,H))*d2; c2=soft(crop(z),28,t).resize((int(g[2]-g[0]),int(g[3]-g[1])),Image.BICUBIC); dim.paste(c2,(int(g[0]),int(g[1]))); ImageDraw.Draw(dim).rounded_rectangle(tuple(g),6,outline=(255,112,28),width=int(10*(1-d2))+1)
-        screen(ui(dim,'10x',12)); setphone((-1.5,-5.2,3.62),77,13); k=e(tl,-.3,2.8); shoot(mix((-5.0,-21.6,6.2),(-4.4,-21.0,6.0),k),mix((-1.22,-5.4,4.65),(-1.25,-5.4,4.7),k),43,(-1.5,-5.6,4.1),.06,-3)
+        if d2>0: g=bx*(1-d2)+np.array((0,0,W,H))*d2; c2=smear(crop(z),t).resize((int(g[2]-g[0]),int(g[3]-g[1])),Image.BICUBIC); dim.paste(c2,(int(g[0]),int(g[1]))); ImageDraw.Draw(dim).rounded_rectangle(tuple(g),6,outline=(255,112,28),width=int(10*(1-d2))+1)
+        screen(ui(dim,'10x',12)); setphone((-1.5,-5.2,3.62),77,13); k=e(tl,-.3,2.8); shoot(mix((-4.6,-19.4,5.9),(-4.1,-18.9,5.7),k),mix((-1.20,-5.4,4.52),(-1.23,-5.4,4.56),k),43,(-1.5,-5.6,4.1),.06,-3)
     elif t<CUT[2]:      # the lens throws the picture upside down; the child is a few squares; they lift out, turn the right way up and get stretched
         use('sens'); CELL.rotation_euler=(0,0,0); CELL.location.z=0; tl=t-CUT[1]; yy,xx=np.mgrid[0:ny,0:nx]; r_=np.hypot((xx-nx/2)/nx,(yy-ny/2)/ny*1.33); lit=.05+.95*np.clip((e(tl,.25,1.3)*1.5-r_)/.25,0,1); g=e(tl,1.9,2.5); in_=((xx>=ix)&(xx<ix+n_)&(yy>=iy)&(yy<iy+m_))[::-1,::-1]; pop1=e(tl,2.25,2.95); up=e(tl,3.2,4.45); fr=e(tl,1.6,2.1)
         paint(CELL,FLIP(STGB),nx,ny,lit*np.where(in_,1.-.93*pop1,1.-.55*g))
@@ -140,13 +198,33 @@ def frame(t):
     elif t<CUT[4]:
         use('shop'); tl=t-CUT[3]; k=e(tl,1.95,2.95); C0,T0=np.array((-3.3+.35*tl,-17.8,.4)),np.array((.30,0,-2.35)); C1,T1=np.array((-2.6,-9.4,-3.5)),np.array((-.85,-.7,-4.0)); C_=C0*(1-k)+C1*k; T_=T0*(1-k)+T1*k; shoot(C_,T_,46,mix((0,-.8,-.5),(-1.2,-.8,-4.35),k),.10-.03*k)
         on=tl>3.55; T5.hide_render=on; T5b.hide_render=not on; u=e(tl,3.5,3.9); UL.hide_render=u<=.01; UL.scale=(max(.01,2.05*u),1,1); UL.location=(-2.48+1.03*u,-.84,-4.86)
+    elif t<CUT[5]:      # three phones that have one
+        use('tags'); tl=t-CUT[4]; k=e(tl,-.3,4.6); shoot(mix((-.35,-6.6,20.2),(.10,-5.6,19.4),k),mix((.12,-.85,0),(.14,-.80,0),k),44,(1.2,-.4,0),.14,0)
+        for i,E in enumerate(TAGS):
+            u=tl-TAGT[i]; q=e(u,0,.42); x,y,a=((2.18,2.72,-2.),(2.26,-.02,1.5),(2.16,-2.76,-1.))[i]; E.location=(x+3.2*(1-q),y-.5*(1-q),-.30+3.6*(1-q)**2+.05*math.sin(math.pi*min(1,max(0,(u-.42)/.16)))); E.rotation_euler=(math.radians(-34*(1-q)),math.radians(30*(1-q)),math.radians(a-16*(1-q))); [setattr(o,'hide_render',u<0) for o in E.children]
+        h=pop(tl,.12,.4); HALO.scale=(h*1.,h*1.,1); HALO.hide_render=h<.02
+    elif t<CUT[6]:      # zoom in, cover the main lens, look at the screen
+        use('test'); H2B.hide_render=True; st_.hide_render=True; [setattr(o,'hide_render',True) for o in FG.children+tuple(SCW)] if isinstance(FG.children,tuple) else None; sway(K_,t); tl=t-CUT[5]; TG.location=(3.9,11.,-.20)
+        z=1+(Z10-1)*e(tl,.30,1.05); dark=tl>COVER+.12; im=soft(crop(z),int(26+190*max(0,1-(z-1)/3.2)),t) if tl<.85 else smear(crop(z),t,int(round(26-14*e(tl,.85,1.1)))); im=Image.new('RGB',(720,960),(9,8,9)) if dark else im; screen(ui(im,'1x' if tl<.36 else '10x',3+int(tl)))
+        P.location=(0,-5.2,3.88); P.rotation_euler=(math.radians(90),0,math.radians(12-(180-26)*e(tl,1.0,1.85)-(180+26)*e(tl,COVER+.32,COVER+1.20))); TT.rotation_euler=(0,0,P.rotation_euler[2]); SLOT.rotation_euler=(0,0,P.rotation_euler[2])
+        u=e(tl,COVER-.62,COVER); x,y,zz=LP_[0]; CAPR.location=(x+1.5*(1-u),y+.5*(1-u),zz+.10+3.4*(1-u)**1.5-.05*math.sin(math.pi*min(1,max(0,(tl-COVER)/.18)))); [setattr(o,'hide_render',tl<COVER-.62) for o in [CAPR]+list(CAPR.children)]
+        b=e(tl,.95,1.95)*(1-e(tl,COVER+.27,COVER+1.2)); shoot(mix((-.9,-22.2,6.6),(.8,-18.8,7.6),b),mix((0,-5.2,4.25),(.05,-5.2,5.75),b),43,(0,-5.6,4.),.075)
+    elif t<CUT[7]:      # close up is what every phone does well: keep the money
+        use('pig'); sway(K_,t); tl=t-CUT[6]; [setattr(o,'hide_render',True) for o in list(FG.children)+SCW]; TG.location=(3.9,12.,-.20); screen(ui(kloop(t),'1x',3+int(tl))); setphone((-1.75,-2.6,3.62),77,10); PIG.location=(2.05,-9.9,.56); PIG.scale=(.90,)*3; PIG.rotation_euler=(0,0,math.radians(38)); hit=sum(.035*math.exp(-(tl-c)*9)*math.sin((tl-c)*40) for c in(c_+.38 for c_ in COINT) if tl>c); PIG.location.z+=hit
+        for i,E in enumerate(COINS):
+            if i<len(COINT): z=coin(E,max(0,tl-COINT[i])); v=Matrix.Rotation(math.radians(38),3,'Z')@Vector((.09,0,z)); E.location=(PIG.location.x+v.x,PIG.location.y+v.y,PIG.location.z+z); E.rotation_euler=(math.pi/2,0,math.radians(38)); E.scale=(.9,)*3; [setattr(o,'hide_render',z<.55) for o in E.children]
+            else: [setattr(o,'hide_render',True) for o in E.children]
+        k=e(tl,-.2,2.8); shoot(mix((.7,-24.4,7.4),(.45,-23.2,7.0),k),mix((-.06,-4,3.05),(-.04,-4,3.05),k),43,(1.2,-8.,2.),.13)
     else:               # front row: the same phone at 1x, close to the stage
-        use('desk'); sway(K_,t,1.5); tl=t-CUT[4]; screen(ui(kloop(t*1.5),'1x',3+int(tl))); setphone((-1.35,-5.2,3.62),77,13); [setattr(o,'hide_render',True) for o in FG.children]; TG.location=(3.1,1.6,-.2); shoot((.8,-24.2+.4*tl,6.3),(-.48,0,4.45),43,(-1.5,-5.6,3.8),.075)
+        use('desk'); sway(K_,t,1.5); tl=t-CUT[7]; screen(ui(kloop(t*1.5),'1x',3+int(tl))); setphone((-1.35,-5.2,3.62),77,13); [setattr(o,'hide_render',True) for o in FG.children]; TG.location=(3.1,1.6,-.2); shoot((.8,-24.2+.4*tl,6.3),(-.48,0,4.45),43,(-1.5,-5.6,3.8),.075)
     if t<CUT[4]: TG.location=(3.7,9.,-.20)
+    if t<CUT[1] or t>=CUT[4]:
+        for o in SCW: o.hide_render=True
 if __name__=='__main__':
     a=ARGV; pct=int(os.environ.get('BL_PCT','100')); out=os.environ.get('BL_OUT','/tmp/bl')
     if a[1]=='still': D=out+'/zstill'; shutil.rmtree(D,ignore_errors=True); F=[float(x) for x in a[2].split(',')]; pct=int(a[3]); spp=int(a[4]) if len(a)>4 else 8; jobs=[(x,f'{D}/t{x:06.2f}.png') for x in F]
     else: D=out+'/fr_play'; spp=int(a[4]); jobs=[(f/FPS,f'{D}/f{f:04d}.png') for f in range(int(a[2])+int(a[5]),min(int(a[3]),N_),int(a[6]))]
+    if os.environ.get('BL_HALF') and a[1]!='still': jobs=[(x,p) for i,(x,p) in enumerate(jobs) if not(100<=round(x*FPS)<375 and i%2)]      # quick look: every other frame of the scenes already passed
     os.makedirs(D,exist_ok=True); s.render.resolution_x,s.render.resolution_y=1080,1920; s.render.resolution_percentage=pct; s.cycles.samples=spp
     for t,p in jobs:
         if os.path.exists(p): continue

@@ -9,7 +9,7 @@ CY=-.35; PW,PH,PY=6.6,4.8,CY+1.0; BIG=.42                      # the card's cent
 def grown(t):
     for a,b in zip(B['up'],B['down']):
         more=1+.11*sum(spring(t,x,9,5) for x in B['more'] if a<x<=t)      # and a bit more on "the corners", "all of it"
-        if a<=t<b+.8: return more*(spring(t,a,9,5) if t<b else 1-spring(t,b,9,6))
+        if a<=t<b+1.1: return more*(spring(t,a,9,5) if t<b else math.exp(-9*(t-b))*(1+9*(t-b)))      # shrinks back without dipping into its card
     return 0.
 def clipped(t): return ease(t,B['frame'],B['frame']+.45)
 def photo(X,Y,t):

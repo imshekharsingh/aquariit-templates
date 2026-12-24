@@ -7656,9 +7656,9 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
-  "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day.",
-  "concept": "A real power bank on a teal desk opens up: four cells of 5,000 mAh, a pat of butter melts on the warm circuit, three phones fill and the fourth falls over. Then a day out in the lamp's moving shadow, the smaller bank, and a bow for the send line.",
+  "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nComparing two? Find \"rated capacity\" in the small print, on the bank, its box or the product page. A 20,000 mAh one often says about 13,000. That figure is measured at 5 volts and a phone battery works at just under 4, so 13,000 there still means about three charges, not two and a half.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, Anker support, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
+  "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day. Comparing two? Go by the rated capacity in the small print.",
+  "concept": "A real power bank on a teal desk opens up: four cells of 5,000 mAh, a pat of butter melts on the warm circuit, three phones fill and the fourth falls over. The bank rolls over and its rated capacity is underlined. Then a day out in the lamp's moving shadow, the smaller bank, and a bow for the send line.",
   "keywords": [
    "is a 20000mah power bank worth it",
    "how many charges 20000mah power bank",
@@ -7684,6 +7684,10 @@
     "url": "https://www.mi.com/global/product/redmi-note-14-pro-5g/specs/"
    },
    {
+    "title": "Anker: why the rated capacity is lower than the number on the front",
+    "url": "https://service.anker.com/article-description/Why-is-the-Rated-Capacity-of-Power-Banks-Lower-Than-Expected"
+   },
+   {
     "title": "FAA PackSafe: lithium batteries",
     "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
    }
@@ -7692,7 +7696,7 @@
    "image": "scripts/cover/art/showreel-tech-power-bank.jpg"
   },
   "style": {
-   "lengthS": 26.5,
+   "lengthS": 34,
    "wordsPerS": 2.7,
    "shotChanges": 6,
    "hookType": "question",
@@ -8855,14 +8859,63 @@
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
   "engine": "blender",
-  "title": "The tape measure",
-  "note": "24 Dec 2026: Turns Out for Sat 26 Dec, made by thread 'Rethink the Turns Out channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "concept": "Turns Out · Why is it like that? Nº 4: why does a tape measure's tip move? A pencil flicks the loose metal tip; pushed against a wall the tip counts as part of the length, hooked over a board it doesn't; it slides by exactly its own thickness, shown in orange, so the same wooden block fits both gaps.",
+  "about": "Why a tape measure's metal tip is loose: it slides by its own thickness, so pushing it against a wall and hooking it over a board both measure right.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/tape_measure.py, words in tape_measure.captions.json, sound by snd_tape_measure.py, real recordings only). Uploads only on the client's approval in the app; planned Sat 26 Dec 17:30.",
   "postOn": "2026-12-26",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "The tape measure"
+  "caption": "Your tape measure's tip isn't broken. It's loose on purpose. 📏\n\nPush the tape against a wall and the metal tip counts as part of the length. Hook it over a board and it doesn't. So the tip slides by its own thickness, and both answers come out right.\n\nHammer it tight and one of them will be wrong.\n\nSources: Stanley (via IFLScience), Pro Tool Reviews and This Old House.\n\nDid you think yours was broken? Yes or no 👇",
+  "keywords": [
+   "why is the tape measure tip loose",
+   "tape measure hook moves",
+   "loose tape measure end",
+   "tape measure tip",
+   "how a tape measure works",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#tapemeasure",
+   "#diy",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "IFLScience, quoting Stanley: why the metal bit on the end of a tape measure wobbles",
+    "url": "https://www.iflscience.com/the-real-reason-the-tip-of-your-tape-measure-wiggles-like-that-79969"
+   },
+   {
+    "title": "Pro Tool Reviews: why does a tape measure hook move?",
+    "url": "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/"
+   },
+   {
+    "title": "This Old House: what makes it wiggle?",
+    "url": "https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-tape-measure.jpg"
+  },
+  "style": {
+   "lengthS": 26.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 4,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "the loose metal tip of a tape measure on a sage table",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Eight full-size frames passed, and the stored film matches them (pictures only)",
+   "by": "coordinator 24 Dec 11:24 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-jar-pop": {
   "channel": "c3",
@@ -9049,7 +9102,7 @@
   "engine": "blender",
   "postOn": "2026-12-25",
   "postAt": "17:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
   "aiLabel": false,
   "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
@@ -9090,6 +9143,12 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.6
+  },
+  "askNote": "Play this one from start to end, with sound. The studio compared the finished film with the checked copy, second by second in still pictures, but nobody has listened to the sound yet.",
+  "looked": {
+   "ok": true,
+   "line": "Calm and clear, and nothing overlaps now. Judged on a small copy of the whole reel, without the sound.",
+   "by": "coordinator 24 Dec 11:30 IST"
   }
  },
  "showreel-101-menusnap": {
@@ -9098,7 +9157,7 @@
   "postOn": "2026-12-26",
   "postAt": "17:30",
   "hidden": true,
-  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
+  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
   "concept": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
@@ -9398,7 +9457,7 @@
   "postOn": "2027-01-01",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. In a column, an automatic top margin takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
+  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flex column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
   "concept": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
@@ -9818,9 +9877,9 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a refurbished phone worth it? 📱\n\nFrom the outside you can't tell. What wears out is the battery.\n\nApple puts in a new battery and gives a one-year warranty, and so does Samsung in the US. Samsung's pages for other countries only promise a tested battery, so check yours. On marketplaces the battery may be used: Back Market, for example, promises at least 80% of its original capacity.\n\nBefore you pay, ask two things: is the battery new, and is there a year's warranty? If the seller can't say, skip it.\n\niPhone 12 or later that has been repaired? Settings > General > About lists the replaced parts, and whether they are genuine.\n\nSources: Apple, Samsung and Back Market pages. Not sponsored. The phones in the video are our own models.\n\nSend this to someone about to pay full price. Would you buy refurbished? Yes or no 👇",
+  "caption": "Is a refurbished phone worth it? 📱\n\nFrom the outside you can't tell. What wears out is the battery.\n\nApple puts in a new battery and gives a one-year warranty, and so does Samsung in the US. Samsung's pages for other countries only promise a tested battery, so check yours. On marketplaces the battery may be used: Back Market, for example, promises at least 80% of its original capacity.\n\nBefore you pay, ask two things: is the battery new, and is there a year's warranty? If the seller can't say, skip it.\n\nWhen it arrives, check the battery while you can still send it back. On an iPhone: Settings > Battery > Battery Health.\n\niPhone 12 or later that has been repaired? Settings > General > About lists the replaced parts, and whether they are genuine.\n\nSources: Apple, Samsung and Back Market pages. Not sponsored. The phones in the video are our own models.\n\nSend this to someone about to pay full price. Would you buy refurbished? Yes or no 👇",
   "about": "How to buy a refurbished phone: the battery is what wears out. Apple, and Samsung in the US, put in a new one with a one-year warranty; elsewhere it can be down to 80%. Ask about the battery and the warranty first.",
-  "concept": "Two identical phones are shuffled on a teal desk: which one is refurbished? One opens up, its battery lifts out, a new and a used battery stand side by side, a camera is swapped, and Settings lists the parts.",
+  "concept": "Two identical phones are shuffled on a teal desk: which one is refurbished? One opens up, its battery lifts out, a new and a used battery stand side by side, a camera is swapped, Settings lists the parts, and Battery Health shows 87%.",
   "keywords": [
    "is a refurbished phone worth it",
    "refurbished iphone battery",
@@ -9846,6 +9905,10 @@
     "url": "https://support.apple.com/en-us/HT212878"
    },
    {
+    "title": "Apple Support: iPhone battery and performance (Battery Health)",
+    "url": "https://support.apple.com/en-us/101575"
+   },
+   {
     "title": "Samsung Certified Re-Newed (US): new battery, one-year warranty",
     "url": "https://www.samsung.com/us/CRN"
    },
@@ -9858,7 +9921,7 @@
    "image": "scripts/cover/art/showreel-tech-refurbished.jpg"
   },
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 30,
    "wordsPerS": 2.8,
    "shotChanges": 7,
    "hookType": "question",
