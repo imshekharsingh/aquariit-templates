@@ -167,10 +167,10 @@ def state(t):
     vis(CO,False); POST.hide_render=True; PR.pk=(1.,1.); hitf=lambda q,k=9.,w=30.: math.exp(-k*(t-q))*math.cos(w*(t-q)) if t>q else 0; sw=lambda q: math.exp(-4.5*(t-q))*abs(math.cos(13*(t-q))) if t>q else 0
     op=lambda d,b=.10: b+.75*e(d,-4,0)*(1-.55*e(d,2,9))
     if n==0:
-        # the rivets land, the phone drops in and springs out, the rivets jump off
-        ta,tb,tc=.16,1.05,1.75; d=push(t,tc,FULL,-19.) if t<3.6 else FULL-(FULL+19)*e(t,3.6,4.35); d-=(.8*math.sin((t-2.95)/.34*math.pi) if 2.95<t<3.29 else 0); drop(PH,d,.05*math.exp(-3*max(0,t-tc-.62))); pull=.9*max(0,hitf(tc+.62))+.5*max(0,hitf(3.12))+.25*e(d,0,8); go=[]
+        # your phone drops into your pocket and springs out, the camera goes to the rivets, and they jump off
+        ta,tb,tc=-9.,-9.,.15; d=push(t,tc,FULL,-9.5) if t<2.3 else FULL-(FULL+19)*e(t,2.3,2.95); d-=(.8*math.sin((t-1.75)/.34*math.pi) if 1.75<t<2.09 else 0); drop(PH,d,.05*math.exp(-3*max(0,t-tc-.62))); pull=.9*max(0,hitf(tc+.62))+.5*max(0,hitf(1.92))+.25*e(d,0,8); go=[]
         for i,(k,q) in enumerate((('a',ta),('b',tb))):
-            up=6.*max(0,1-(t/q))**1.3 if t<q else 0; off=t-(5.55-.25*i); go.append(1. if q<t and off<0 else max(0,1-off*7) if off>=0 else 0.); PR.pk=tuple(go+[0.])[:2]; rput(k,up+(off*13-5*off*off if off>0 else 0)*1.2,1-.45*max(0,hitf(q)),t*9*(t<q)+(off*8 if off>0 else 0),off<1.1,pull,op(d))
+            up=0; off=t-(4.75-.25*i); go.append(1. if q<t and off<0 else max(0,1-off*7) if off>=0 else 0.); PR.pk=tuple(go+[0.])[:2]; rput(k,up+(off*13-5*off*off if off>0 else 0)*1.2,1-.45*max(0,hitf(q)),t*9*(t<q)+(off*8 if off>0 else 0),off<1.1,pull,op(d))
             if off>0: RV[k].location.z+=off*2.2-14*off*off; RV[k].location.x+=(1 if k=='a' else -1)*off*2.5
         PR.set(t,op(d)+.05*math.sin(t*1.7),0.,pull); vis(PH,d>-18.9)
     if n==1:
@@ -194,18 +194,20 @@ def state(t):
         pl=.3*e(d,0,8)+.8*sw(23.47)+.6*sum(sw(25.8+.8*i) for i in range(2)); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
     return n
 # camera: position, aim, lens, focus, softness, roll
-CK={0:[(0,(18.8,12.,-7.8),(15.3,0,-8.5),50,(16.,.2,-8.4),.24,-4),(.45,(18.4,13.,-7.7),(15.0,0,-8.5),50,(16.,.2,-8.4),.24,-4),(1.9,(16.5,32,-3.5),(11.4,0,-6.2),46,(12,.8,-7.),.34,-3),(4.2,(8.,33.5,-2.5),(11.4,0,-6.4),46,(12,.8,-7.),.34,1),(5.5,(17.,16.,-8.2),(14.6,0,-9.2),48,(16.,.2,-8.4),.28,-2),(7.0,(18.8,12.6,-8.),(15.2,0,-9.2),49,(16.,.2,-8.4),.24,-4)],
+CK={0:[(0,(15.5,32,-2.5),(11.4,0,-5.4),46,(12,.8,-6.),.34,-3),(1.6,(12.5,32.5,-2.8),(11.4,0,-6.0),46,(12,.8,-7.),.34,-1),(2.35,(12.,31.,-3.2),(11.8,0,-6.5),46,(12,.8,-7.),.34,0),(3.35,(18.,14.,-8.1),(14.9,0,-9.2),48,(16.,.2,-8.4),.28,-2),(5.7,(18.8,12.6,-8.),(15.2,0,-9.2),49,(16.,.2,-8.4),.24,-4)],
  1:[(7.0,(5.,34,-1.),(11.2,0,-6.2),45,(11,.8,-7.),.4,2),(8.4,(9.,31,-2.),(11.9,0,-6.0),46,(12,.8,-7.),.4,1),(10.5,(16.,25,-3.5),(13.4,0,-4.7),48,(15,.8,-7.6),.32,0),(14.6,(18.5,22,-4.),(14.2,0,-6.0),50,(16,1.,-8.4),.32,-1),(16.9,(17.,25,-4.),(13.6,0,-6.4),48,(15,1.3,-8.6),.34,-1)],
  2:[(16.9,(20.,12.5,-7.4),(15.6,0,-9.),52,(16.,.3,-8.4),.24,-3),(18.7,(19.5,13.,-7.6),(15.2,0,-9.),51,(16.,.3,-8.4),.24,-2),(20.2,(17.,25,-4.),(13.4,0,-5.6),48,(15,.8,-8.),.32,-1),(22.6,(13.,31,-3.),(11.8,0,-6.0),46,(14,.8,-8.),.34,0)],
  3:[(22.6,(16.,33,1.),(11.8,0,-1.2),46,(12.6,.4,-4.),.36,-1),(24.4,(12.,36,.5),(10.6,0,-1.6),45,(12.6,.8,-6.),.4,0),(END,(5.,37,-.5),(9.6,0,-1.8),45,(13,.8,-7.),.45,1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[PH,CO,POST,CAM]+list(RV.values())
+FILM=[(0, 0), (5.6, 7.0)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 653 frames, 27.2 s
+def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f)
+    S.frame_set(f); T=clock(f); n=max(i for i in range(4) if T>=CUTS[i]-1e-6)
     for d in(-1,1):
-        g=f+d*.25; n=max(i for i in range(4) if f/FPS_>=CUTS[i]); t=max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_)); state(t); camera_(t,n)
+        g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
         for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')
         cd.dof.keyframe_insert('focus_distance',frame=g); cd.dof.keyframe_insert('aperture_fstop',frame=g); cd.keyframe_insert('lens',frame=g)
     S.frame_set(f); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; q=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)

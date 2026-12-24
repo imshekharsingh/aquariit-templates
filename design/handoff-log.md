@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:25 IST · claude/project-thread-rc961b · Turns Out: manhole final; new openings for golf ball, can and jeans
+- Manhole stored without the hand (Blender finish run 51567199597); the app thread releases it after 18:30.
+- First lines put the viewer in (design hint from our own numbers, not a rule): golf 530 frames, can 601, jeans 653; new voice runs 51566106639, 51566124177, 51566141707.
+- A film can now leave out parts of its scene: FILM = (film second, scene second) in the three scene files. Blender finish prints frame-to-frame steps, to check joins.
+Next: the three renders go through the render queue (thread "Speed up our 3D reel renders"); then Nº 13 teapot (4 Jan) and Nº 15 clear tape (6 Jan).
+
 ## 24 Dec 2026 ~15:30 IST · claude/project-thread-rc961b · Turns Out: manhole without the hand; one stretch of a render can be redone
 - manhole.py: the drawn hand is out; a torch beam crosses the closed lid (17.3-19.7 s). Same timing, words and voice; softer iron bangs.
 - blender.yml: `first` + `frames` redo only that stretch and join it into the stored silent film (the old one is kept as -blender-before); parts can be 2.
