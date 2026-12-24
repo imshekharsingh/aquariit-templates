@@ -39,7 +39,7 @@ def flag(x,y,txt,m):
         for z in(6.1,8.5): v.append((i/nx*4.2,.22*math.sin(i/nx*5),z))
     f=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(nx)]; o=mesh('cloth',v,f,[m]); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.05; o.parent=g
     c=bpy.data.curves.new('txt','FONT'); c.body=txt; c.size=1.7; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.03; c.font=bpy.data.fonts.load(str(HERE.parent/'cover'/'InterDisplay-Bold.otf')); c.materials.append(FOREST); o=link(bpy.data.objects.new('txt',c)); o.location=(2.1,.42,7.3); o.rotation_euler=(math.pi/2,0,math.pi); o.parent=g; return g
-flag(-7.4,D1,'HALF',CREAM); flag(-7.4,D2,'FULL',MARI)
+FL=(flag(-7.4,D1,'HALF',CREAM),flag(-7.4,D2,'FULL',MARI))
 SM=ball('SM',False); DM=ball('DM',True,7); SM.parent=RNG; DM.parent=RNG
 for x in X: t_=tee(x,0,CREAM); t_.parent=RNG
 def club(x):
@@ -104,10 +104,13 @@ for i in range(4):
     o=mesh('bl',v,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(n)],[FOREST]); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.08; o.parent=BLD
 o=lathe('hub',[(0,-.9),(.75,-.9),(.9,-.6),(.9,.9),(.7,1.6),(0,1.7)],m=CREAM,seg=64); o.rotation_euler=(0,math.pi/2,0); o.parent=FAN
 o=lathe('leg',[(0,0),(2.6,0),(2.6,.4),(.4,.7),(.35,HB-.6),(0,HB-.5)],m=CREAM,seg=64); o.parent=FAN; o.location=(.6,0,-HB)
+def haze():
+    "beyond the table the camera sees the table's own colour, not a grey sky; the light in the room stays the same"
+    w=S.world.node_tree; out=next(n for n in w.nodes if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; b=w.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value=(.335,.47,.335,1); b.inputs[1].default_value=1.; lp=w.nodes.new('ShaderNodeLightPath'); mx=w.nodes.new('ShaderNodeMixShader'); w.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); w.links.new(old,mx.inputs[1]); w.links.new(b.outputs[0],mx.inputs[2]); w.links.new(mx.outputs[0],out.inputs[0])
 PROP=empty('prop')
-for x,y,rz,m in((3.4,9.6,.7,CREAM),(4.6,8.3,2.0,MARI),(-9.5,-5.5,1.1,CREAM)):
+for x,y,rz,m in((3.4,9.6,.7,CREAM),(4.6,8.3,2.0,MARI)):
     o=tee(0,0,m); g_=empty('tg',PROP); o.parent=g_; o.location=(0,0,0); g_.rotation_euler=(math.pi/2-.13,0,rz); g_.location=(x,y,.6)
-o=ball('PB',True,6); o.parent=PROP; o.location=(-13.5,-13,R)
+o=ball('PB',True,6); o.parent=PROP; o.location=(9.5,-17,R)
 def state(t):
     n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
     vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); TH.hide_render=PK.hide_render=n not in(2,3); FAN.hide_render=False; vis(FAN,False); vis(PROP,n in(2,3))
@@ -116,23 +119,24 @@ def state(t):
         for o,x,D,T,h in((SM,X[1],D1,1.35,3.2),(DM,X[0],D2,2.35,5.5)):
             y,z=fly(tt,D,T,h); o.location=(x,y,z); o.rotation_euler=(1.1*-y/R*.35,.3,0)
         for c in CL:
-            a=1.05*(1-e(tt,-.25,.38)**1.6)-1.25*e(tt,.34,.95); c.location=(X[CL.index(c)],0,0); L=22.; c.rotation_euler=(a,0,0); c.location=(X[CL.index(c)],R*.55+L*-math.sin(a)*-1+.0,H0+.15+L*(1-math.cos(a)))
+            a=.42*(1-e(tt,-.12,.38)**1.4)-1.25*e(tt,.34,.95); c.location=(X[CL.index(c)],0,0); L=22.; c.rotation_euler=(a,0,0); c.location=(X[CL.index(c)],R*.55+L*-math.sin(a)*-1+.0,H0+.15+L*(1-math.cos(a)))
         for c in CL: vis(c,-1<tt<.62)
+        for g,T in zip(FL,(1.35,2.35)): q=max(0,tt-T+.12); k=max(.001,min(1,q/.16)+.22*math.exp(-9*max(0,q-.16))*math.sin(26*max(0,q-.16))); g.scale=(1,1,k); vis(g,q>0)      # each flag springs up as its ball lands
     else:
         q=0. if n==2 else e(t,19.70,20.95) if n==3 else 1.; morph(q)
         ms=0 if n==1 else 1
         size=0 if n==1 else e(t,10.2,12.0)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,20.75,22.95)
-        th=0 if n==1 else -.05*e(t,10,12)-.17*e(t,16.0,17.3) if n==2 else -.22+.20*e(t,21.6,23.1); th+=0 if n==1 else .008*math.sin(9*t)
+        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,21.6,23.1); th+=0 if n==1 else .008*math.sin(9*t)
         ROD.rotation_euler=(0,th,0); c=(HB*math.sin(th),0,HB*math.cos(th))
         MB.rotation_euler=(0,-th,0) if n!=1 else (0.15,.2,.5+.16*(t-5.95))
         if n!=1: air(t,q2,size,c); PH.outputs[0].default_value=(t*3.4)%1000
         BLD.rotation_euler=(t*17,0,0)
     return n
-CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-11,2.6),42,(0,-9,3),.7,-3),(3.4,(2.2,1.,24.),(-.6,-32,1.5),40,(0,-28,2),1.0,1),(5.95,(1.3,-3.6,28.),(-.8,-34.6,1.),41,(0,-34,2),1.2,2)],
- 1:[(5.95,(3.6,8.8,12.8),(-.1,.2,6.6),60,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,6.6),66,(.4,1.6,7.6),.30,-4)],
+CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,4.6),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,1.5),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
+ 1:[(5.95,(3.6,8.8,12.8),(-.1,.2,8.05),48,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,8.0),50,(.4,1.6,7.6),.30,-4)],
  2:[(8.75,(8.5,20.5,18.5),(-1.4,0,5.6),50,(0,1.5,7),.42,-7),(13.,(3.5,22.5,19.),(-2.9,0,5.4),49,(-1,1.5,7),.45,-4),(18.95,(-.5,22.5,19.),(-3.7,0,5.4),47,(-2,1.5,7),.45,-2)],
  3:[(18.95,(3.4,18.8,16.8),(-3.6,0,5.6),47,(-.6,1.6,7.2),.36,-6),(21.6,(2.4,18.2,16.2),(-3.0,0,5.7),49,(-.8,1.6,7.2),.36,-4),(24.6,(.6,17.,15.2),(-1.5,0,5.9),54,(-1,1.6,7.),.38,-2)],
- 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-15,2.6),42,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-47.5,2.6),46,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-47.8,2.6),46,(-3,-47,2.5),.6,2)]}
+ 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,4.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[SM,DM,ROD,MB,BLD,CAM]+CL
@@ -149,7 +153,7 @@ def frame(f,pct,spp,path_):
         key(CAM,g,'rotation_quaternion'); cd.dof.keyframe_insert('focus_distance',frame=g); cd.dof.keyframe_insert('aperture_fstop',frame=g); cd.keyframe_insert('lens',frame=g)
     S.frame_set(f); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; q=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)
 if __name__=='__main__':
-    light(); bg.inputs[0].default_value=(.86,.92,.90,1); bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'; S.render.use_motion_blur=True; S.render.motion_blur_shutter=.3
+    light(); bg.inputs[0].default_value=(.86,.92,.90,1); haze(); bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'; S.render.use_motion_blur=True; S.render.motion_blur_shutter=.3
     a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w')
     if a[0]=='still': fr=[round(float(x)*FPS_) for x in a[1].split(',')]; pct,spp,o=int(a[2]),int(a[3]),f'{base}/still'
     else: p,m=(int(a[4]),int(a[5])) if len(a)>5 else (0,1); fr=range(int(a[1])+p,int(a[2]),m); pct,spp,o=int(os.environ.get('BL_PCT','100')),int(a[3]),f'{base}/fr_golf'
