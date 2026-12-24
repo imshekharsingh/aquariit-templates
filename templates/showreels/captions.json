@@ -8859,14 +8859,63 @@
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
   "engine": "blender",
-  "title": "The tape measure",
-  "note": "24 Dec 2026: Turns Out for Sat 26 Dec, made by thread 'Rethink the Turns Out channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "concept": "Turns Out · Why is it like that? Nº 4: why does a tape measure's tip move? A pencil flicks the loose metal tip; pushed against a wall the tip counts as part of the length, hooked over a board it doesn't; it slides by exactly its own thickness, shown in orange, so the same wooden block fits both gaps.",
+  "about": "Why a tape measure's metal tip is loose: it slides by its own thickness, so pushing it against a wall and hooking it over a board both measure right.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/tape_measure.py, words in tape_measure.captions.json, sound by snd_tape_measure.py, real recordings only). Uploads only on the client's approval in the app; planned Sat 26 Dec 17:30.",
   "postOn": "2026-12-26",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "The tape measure"
+  "caption": "Your tape measure's tip isn't broken. It's loose on purpose. 📏\n\nPush the tape against a wall and the metal tip counts as part of the length. Hook it over a board and it doesn't. So the tip slides by its own thickness, and both answers come out right.\n\nHammer it tight and one of them will be wrong.\n\nSources: Stanley (via IFLScience), Pro Tool Reviews and This Old House.\n\nDid you think yours was broken? Yes or no 👇",
+  "keywords": [
+   "why is the tape measure tip loose",
+   "tape measure hook moves",
+   "loose tape measure end",
+   "tape measure tip",
+   "how a tape measure works",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#tapemeasure",
+   "#diy",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "IFLScience, quoting Stanley: why the metal bit on the end of a tape measure wobbles",
+    "url": "https://www.iflscience.com/the-real-reason-the-tip-of-your-tape-measure-wiggles-like-that-79969"
+   },
+   {
+    "title": "Pro Tool Reviews: why does a tape measure hook move?",
+    "url": "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/"
+   },
+   {
+    "title": "This Old House: what makes it wiggle?",
+    "url": "https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-tape-measure.jpg"
+  },
+  "style": {
+   "lengthS": 26.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 4,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "the loose metal tip of a tape measure on a sage table",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Eight full-size frames passed, and the stored film matches them (pictures only)",
+   "by": "coordinator 24 Dec 11:24 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-jar-pop": {
   "channel": "c3",
