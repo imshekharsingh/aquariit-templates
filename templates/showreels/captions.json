@@ -1141,7 +1141,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-26-longname.jpg"
   },
-  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the voice."
+  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the voice.",
+  "looked": {
+   "ok": true,
+   "line": "Same words, scenes and ending as the posted version, and sharper",
+   "by": "coordinator 24 Dec 07:15 IST"
+  }
  },
  "showreel-27-keyboard": {
   "postOn": "2026-11-05",
@@ -7600,7 +7605,6 @@
   "channel": "web",
   "postOn": "2026-12-25",
   "postAt": "20:00",
-  "hidden": true,
   "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nTomorrow: why not just use a monospace font?\nSeen this? yes or no 👇",
   "aiLabel": false,
   "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
@@ -7608,10 +7612,10 @@
   "cover": {
    "accent": 1,
    "lines": [
-    "Keyboard covers",
-    "your button?"
+    "One line brings",
+    "your button back"
    ],
-   "t": 0.45
+   "t": 2.1
   },
   "hashtags": [
    "#html",
