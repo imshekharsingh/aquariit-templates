@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~15:30 IST · claude/project-thread-rc961b · Turns Out: manhole without the hand; one stretch of a render can be redone
+- manhole.py: the drawn hand is out; a torch beam crosses the closed lid (17.3-19.7 s). Same timing, words and voice; softer iron bangs.
+- blender.yml: `first` + `frames` redo only that stretch and join it into the stored silent film (the old one is kept as -blender-before); parts can be 2.
+- Never use the R2 frames action on an unposted reel: its pictures land in a public log.
+Next: Blender finish for the manhole, then golf ball, can and jeans in their turn.
+
 ## 24 Dec 2026 ~15:05 IST · claude/project-thread-qystso · Tech: two more reels as scenes (controller Sun 27, waterproof phone Tue 29)
 - pad.py (720 frames) and wet.py (708), their captions and private sound (voiced/pad, wet + mix files; recordings in rec/, all CC0).
 - Calmer shape the client asked for on 24 Dec: one main object a shot, one thing moving at a time.
