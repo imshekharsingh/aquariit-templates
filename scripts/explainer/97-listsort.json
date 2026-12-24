@@ -1,4 +1,5 @@
 {
+  "capture": { "noGpu": true },
  "name": "showreel-97-listsort",
  "seek": "scripts/explainer/97-listsort.html",
  "style": "Main web reel Tue 29 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop list sits under the question \"Why does your list teleport when you sort?\" at frame 0, its rows already jumping slot to slot in one frame; the question leaves and the card rises; a ring (your eye) is left on an empty slot, red ghosts show where rows were; the fix types in a deck, each row gets an amber outline (its own name), then every row slides to its new place and the ring rides along.",

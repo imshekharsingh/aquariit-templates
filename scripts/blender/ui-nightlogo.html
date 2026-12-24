@@ -1,0 +1,13 @@
+<!-- The interface on the sheets of nightlogo.py. Pictures: node scripts/blender/ui-sheets.cjs nightlogo (100 css px = 1 scene unit). -->
+<style>*{box-sizing:border-box;margin:0;font-family:Inter,sans-serif}body{background:transparent}.b{position:relative;overflow:hidden}
+.p{width:960px;height:1060px;--bg:#2b2e44;--ink:#f4f2ee;--box:#363a56;--soft:#d0d1e0;--logo:#222436;background:var(--bg)}#day{--bg:#f7f3ea;--ink:#10111d;--box:#e9e3d5;--soft:#6a6877;--logo:#10111d}
+.l{display:flex;align-items:center;color:var(--logo);width:640px;height:220px;padding-left:20px;background:var(--bg)}.l svg{width:200px;height:180px;fill:currentColor;flex:none}.l b{font-weight:800;font-size:112px;letter-spacing:-4px;margin-left:26px}.p .l{position:absolute;left:50px;top:320px}
+.p h1{position:absolute;left:70px;top:600px;font-weight:700;font-size:84px;letter-spacing:-2.5px;color:var(--ink)}.p p{position:absolute;left:73px;top:705px;font-weight:500;font-size:46px;color:var(--soft)}
+.r{position:absolute;left:70px;top:830px;width:700px;height:170px;border-radius:50px;background:var(--box);display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-weight:600;font-size:60px;color:var(--ink)}.r i{width:176px;height:98px;border-radius:49px;background:#b9b3a6;position:relative}.r i:after{content:"";position:absolute;left:9px;top:9px;width:80px;height:80px;border-radius:50%;background:#fff}#night .r i{background:#e8512c}#night .r i:after{left:87px}
+#dim,#lit{--bg:#2b2e44;--logo:#222436}#lit{--logo:#f4f2ee}
+#code{width:960px;height:240px;background:#f4f2ee;padding:58px 60px}#code div{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:80px;line-height:124px;letter-spacing:-3px;white-space:pre;color:#10111d}#code em{font:inherit;color:#c8401f}
+</style>
+<script>const L='<svg viewBox="0 0 200 180"><path d="M100 48C84 14 40 4 8 14c-6 44 12 82 52 88-14 16-16 40-2 62 24-4 38-24 42-48 4 24 18 44 42 48 14-22 12-46-2-62 40-6 58-44 52-88-32-10-76 0-92 34z"/><path d="M96 52C92 30 82 16 68 8M104 52c4-22 14-36 28-44" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>moth</b>';
+const P=id=>`<div class="b p" id=${id}><div class=l>${L}</div><h1>Lamps that wait</h1><p>Open until late</p><div class=r>Dark mode<i></i></div></div>`;
+document.write(P('day')+P('night')+`<div class="b l" id=dim>${L}</div><div class="b l" id=lit>${L}</div>`)</script>
+<div class=b id=code><div>fill: <em>currentColor</em>;</div></div>

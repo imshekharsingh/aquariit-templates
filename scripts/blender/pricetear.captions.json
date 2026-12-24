@@ -1,0 +1,13 @@
+[
+  {"from": 0, "to": 1.65, "lines": ["Why did your price", "{o:tear in half?}"], "y": 1412},
+  {"from": 2.0, "to": 3.4, "lines": ["The screen", "got narrow,"], "y": 1412},
+  {"from": 3.44, "to": 5.2, "lines": ["and the line had to", "{o:break somewhere.}"], "y": 1412},
+  {"from": 5.6, "to": 6.75, "lines": ["So the number stays,"], "y": 1412},
+  {"from": 6.75, "to": 8.0, "lines": ["and the euro {o:falls.}"], "y": 1412},
+  {"from": 8.4, "to": 9.48, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 9.48, "to": 11.0, "lines": ["tell the price,", "{b:no wrap.}"], "y": 1412},
+  {"from": 11.35, "to": 12.95, "lines": ["Now it stays", "in {b:one piece,}"], "y": 1412},
+  {"from": 12.95, "to": 14.75, "lines": ["and moves", "down {b:together.}"], "y": 1412},
+  {"from": 0.0, "to": 14.75, "pill": "WEB FIX"},
+  {"from": 14.75, "to": 16.18, "pill": "{o:Follow} for a one-line fix every day"}
+]

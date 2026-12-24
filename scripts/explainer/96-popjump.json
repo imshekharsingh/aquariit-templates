@@ -1,4 +1,5 @@
 {
+  "capture": { "noGpu": true },
  "name": "showreel-96-popjump",
  "seek": "scripts/explainer/96-popjump.html",
  "style": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",

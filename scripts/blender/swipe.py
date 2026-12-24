@@ -4,7 +4,7 @@ S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-swipe'
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
 C=colours(); cream=mat('cream',(.95,.92,.85),.5); teal=mat('teal',(.005,.18,.15),.35,coat=.4); deep=mat('deep',(.005,.05,.045),.35,coat=.4); sand=mat('sand',(.86,.66,.42),.55); coral=mat('coral',(.90,.17,.07),.3,coat=.6); counter=mat('counter',(.47,.40,.72),.75,sheen=.2); shell=mat('shell',(.95,.74,.62),.3,coat=.5); black=mat('black',(.03,.03,.035),.45,coat=.2); steel=mat('steel',(.78,.78,.80),.25,1.)
 # --- when things happen (s), from the word times of the voice take
-B=dict(leave=[-.35,1.15],home=[1.3,1.8],drag=[1.95,2.95],leave2=[4.45,6.1],home2=[8.75,9.32],code=10.1,tug=[12.2],arrow=(6.35,8.62),nudge=(7.45,8.15))
+B=dict(leave=[-.35,1.15],home=[1.3,1.8],drag=[1.95,2.95],leave2=[4.45,6.1],home2=[8.75,9.32],code=10.1,tug=[12.2,14.0],arrow=(6.35,8.62),nudge=(7.45,8.15))
 PW=8.7                                                          # from one photo to the next
 def gone(t):
     "0 the page lies here, 1 it has slid off to the right"
@@ -33,7 +33,7 @@ def code(X,Y,t):
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 # the browser's own idea: a back arrow slides in over the search page and nudges to the left
 back=slab('arrow',2.6,2.6,1.299,.44,pic('arrow',.35,.4),C['verm'])
-slab('back',9.6,15.4,.9,.30,pic('back'),C['slate'],(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),C['butter'],C['butter'],lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
+slab('back',9.6,15.4,.9,.30,pic('back'),C['slate'],(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),C['verm'],C['verm'],lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
 for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4),C['white'],C['white'],photo(i),NF,50,60)
 cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,40)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.97,.95,.90),.12,trans=.12,ior=1.3,coat=1.),seg=72,bevel=.03)

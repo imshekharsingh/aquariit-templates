@@ -1,0 +1,37 @@
+{
+ "name": "showreel-115-chatup",
+ "engine": "blender",
+ "scene": "scripts/blender/chatup.py",
+ "dur": 16.417,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your chat open on last Monday? You drag, and drag, and drag, just to reach today. And next time, it starts at the top again. Here's the fix: flip the column. Now the newest message is always the first thing you see.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Why does your chat open on last Monday? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.\n\nA box that scrolls starts at its top, and in a chat the top is the oldest message. Turn the column around and it starts at the bottom, on the newest one.\n\n.chat { display: flex; flex-direction: column-reverse; overflow-y: auto; }\n\nPut the newest message first in the HTML, because the column now runs upwards. A screen reader then reads the newest first too, so check that it still makes sense.\n\nSend this to someone who answers last week's messages.\n\nFollow for a one-line fix every day.\n\nHow many unread messages do you have right now? 👇",
+ "keywords": [
+  "chat scroll to bottom css",
+  "flex-direction column-reverse",
+  "scroll starts at bottom",
+  "chat ui css",
+  "overflow auto bottom",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction",
+   "note": "MDN: flex-direction (column-reverse, and its accessibility note)"
+  }
+ ],
+ "series": {}
+}

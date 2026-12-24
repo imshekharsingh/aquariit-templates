@@ -10129,6 +10129,126 @@
    "payoff": "verdict"
   }
  },
+ "showreel-story-5-key": {
+  "channel": "story",
+  "title": "The spare key",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "One key. One hook. Every time she came home, something new hung on it.\n\nSend this to someone who never has to knock.",
+  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
+  "hashtags": [
+   "#shortstory",
+   "#family",
+   "#home",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "coming home",
+   "mother and daughter",
+   "spare key",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-5-key.jpg"
+  }
+ },
+ "showreel-story-6-button": {
+  "channel": "story",
+  "title": "The wrong button",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "For years, he wore a coat with the wrong button.\nHe could have changed it any day.\n\nSend this to someone who keeps the small things.",
+  "concept": "One Last Thing Nº 6: a good dark coat with one bright red toy button. Snow, a wedding, a patch, and a matching button offered for free; then we go back to the evening it was sewn on.",
+  "hashtags": [
+   "#shortstory",
+   "#dad",
+   "#family",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "father and child",
+   "coat",
+   "button",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-6-button.jpg"
+  }
+ },
+ "showreel-story-9-door-frame": {
+  "channel": "story",
+  "title": "The door frame",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-01",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nSend this to your mum.",
+  "concept": "One Last Thing Nº 9: a mother marks her son's height on the door post every New Year's Day until he is taller than she is; then the pencil changes hands.",
+  "hashtags": [
+   "#shortstory",
+   "#mum",
+   "#newyear",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "mother and son",
+   "growing up",
+   "new year",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-9-door-frame.jpg"
+  }
+ },
+ "showreel-story-8-midnight": {
+  "channel": "story",
+  "title": "Midnight at nine",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group.",
+  "concept": "One Last Thing Nº 8: every New Year's Eve the family moves the clock so Grandpa can have his midnight at nine. At the real midnight, he writes in the group.",
+  "hashtags": [
+   "#newyearseve",
+   "#grandpa",
+   "#family",
+   "#shortstory",
+   "#storytelling"
+  ],
+  "keywords": [
+   "new year's eve",
+   "chat story",
+   "grandpa",
+   "family group chat",
+   "animated short",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
+  }
+ },
  "showreel-c3-why-table-wobbles": {
   "channel": "c3",
   "engine": "blender",

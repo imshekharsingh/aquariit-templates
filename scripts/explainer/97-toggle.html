@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>Why does your toggle switch feel so cheap?</title>
+<title>Why does your toggle feel cheap?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 97 (23 Dec 2026, web TRIAL for Sat 26 Dec 20:00 IST, experiment 6: result first, then rewind to the fault; November look,
@@ -20,7 +20,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.98;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.022em;font-variation-settings:'wdth' 100,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">Nº 97 · FEEL</div>
 <div id="hud" class="a"></div>
 <div id="tag" class="a"></div>
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span></span><span class="ln"><span>your</span> <span>toggle</span></span><span class="ln"><span>switch</span> <span>feel</span></span><span class="ln"><span>so</span> <span class="acc">cheap?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>toggle</span></span><span class="ln"><span>feel</span> <span class="acc">cheap?</span></span></div>
 <div id="scr" class="a" data-subject data-hero>
   <div class="hd" id="hd">SETTINGS</div>
   <div id="lab" class="a">Dark mode</div>
@@ -91,8 +91,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
   var bell = function(t, a, b){ var k = P(t, a, b); return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k); };
-  var TEXT = "Why does your toggle switch feel so cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.";
-  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  var TEXT = "Why does your toggle, feel cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 6;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
   function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
@@ -172,10 +172,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = cl((t - s) * 9) * (1 - gone); sp.style.transform = 'translateY(' + ((1 - k) * 40 - gone * 80) + 'px)'; });
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the screen: small under the title, full for the problem, smaller while the rule is typed, full again ----
     var rise = io(P(t, A.leave + .25, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .45, A.now - .1)), shrink = m1 * (1 - m2);
-    show($('scr'), 1, (1 - rise) * 340, mix(.62, 1, rise) * mix(1, .62, shrink));
+    show($('scr'), 1, (1 - rise) * 125, mix(1, .62, shrink));
     // ---- the rewind (K15 grammar): the picture runs backwards, desaturates and lifts, tracking lines climb ----
     var rb = bell(t, R.t0, R.t1), inR = t >= R.t0 && t < R.t1;
     $('scr').style.filter = rb > 0 ? 'saturate(' + (1 - .55 * rb).toFixed(3) + ') brightness(' + (1 + .08 * rb).toFixed(3) + ')' : 'none';
@@ -241,8 +241,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     else if (t < A.now - .2) H = 'OVERSHOOT <b class="y">+15%</b>';
     else if (t < A.works - .1) H = 'TRAVEL <b class="y">300 MS</b>';
     else H = '<b class="y">LINEAR() SPRING</b>';
-    $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    var tg = $('tag'); tg.style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2);
     tg.textContent = t < A.travel - .1 ? 'TAP THE SWITCH' : t < A.fix - .2 ? 'WATCH THE KNOB' : t < A.now - .2 ? 'THE FIX' : t < A.works - .1 ? 'SLOWED DOWN 5X' : 'SWITCHES · TABS · SLIDERS';
     // ---- captions, then the send line ----
     var ph0 = null;
