@@ -154,6 +154,7 @@ async function studio({ mins = 1, during = null, extra = {}, trial = null } = {}
     return u.pathname === '/C1' ? send({ status_code: 'FINISHED' }) : send({ error: { message: 'nope' } }, 404); });
   const site = await serve(async (q, s) => { const body = await read(q), J = body && q.url.startsWith('/api/post/') ? JSON.parse(body) : {};
     if (q.url.startsWith('/api/perf/token')) { s.writeHead(404); return s.end('{}'); }
+    if (extra.down && q.url === '/api/post/claim' && J.act === extra.down && !J.dry && (J.act === 'claim' || w.asks >= 1)) { w.asks++; s.writeHead(503); return s.end('{}'); }
     if (q.url === '/api/post/claim' && J.act === 'ready' && ++w.asks === 2 && during) await during(w);
     if (q.url === '/api/post/claim' && J.act === 'claim' && !J.dry && extra.atClaim) await extra.atClaim(w);
     if (q.url === '/api/post/status') w.status.push(J);
@@ -178,6 +179,9 @@ w = await studio({ during: async (y) => { y.files.up = new Date('2026-12-21T10:0
 w = await studio({ during: (y) => y.approve(y.at + 120 * MIN), extra: { gap: 60000 } }); ok('early: moved to two hours later: stops, to start again near the new time', stopped(w));
 w = await studio({ mins: 5, during: (y) => y.approve(y.at - 5 * MIN), extra: { gap: 5 * MIN - 100 } }); ok('early: moved to now: goes up at once', w.publishes.length === 1 && w.publishes[0] < w.at - 4 * MIN);
 w = await studio({ extra: { flat: true, env: { DRY: '1', DRY_WAIT_MS: '300' } } }); ok('early: a dry run waits too and publishes nothing', w.code === 0 && w.publishes.length === 0 && /HIS TIME: waited/.test(w.t) && /DRY RUN OK/.test(w.t));
+const silent = (y) => y.publishes.length === 0 && y.code === 1 && y.row.state === 'failed' && y.tries === 0;   // nothing out, tried again by itself, no try used
+w = await studio({ extra: { gap: 3000, down: 'ready' } }); ok('early: the app stops answering while it waits: nothing goes out, it tries again later', silent(w));
+w = await studio({ extra: { gap: 600, down: 'claim' } }); ok('early: the app does not answer the last question: nothing goes out, it tries again later', silent(w));
 w = await studio({ trial: TQ, extra: { gap: 2500 } }); ok('early: a trial waits for its time too and goes up once, as a trial', w.publishes.length === 1 && w.publishes[0] >= w.at && /graduation_strategy/.test(w.form.get('trial_params') || '') && w.row.state === 'posted');
 w = await studio({ trial: TQ, during: away, extra: { gap: 60000 } }); ok('early: Not fit on a waiting trial: stops, nothing goes out', stopped(w));
 console.log(bad ? `POST ONCE TEST: ${bad} FAILED` : 'POST ONCE TEST: all passed'); process.exit(bad ? 1 : 0);
