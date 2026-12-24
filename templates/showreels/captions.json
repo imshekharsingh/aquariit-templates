@@ -7656,9 +7656,9 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
-  "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day.",
-  "concept": "A real power bank on a teal desk opens up: four cells of 5,000 mAh, a pat of butter melts on the warm circuit, three phones fill and the fourth falls over. Then a day out in the lamp's moving shadow, the smaller bank, and a bow for the send line.",
+  "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nComparing two? Find \"rated capacity\" in the small print, on the bank, its box or the product page. A 20,000 mAh one often says about 13,000. That figure is measured at 5 volts and a phone battery works at just under 4, so 13,000 there still means about three charges, not two and a half.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, Anker support, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
+  "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day. Comparing two? Go by the rated capacity in the small print.",
+  "concept": "A real power bank on a teal desk opens up: four cells of 5,000 mAh, a pat of butter melts on the warm circuit, three phones fill and the fourth falls over. The bank rolls over and its rated capacity is underlined. Then a day out in the lamp's moving shadow, the smaller bank, and a bow for the send line.",
   "keywords": [
    "is a 20000mah power bank worth it",
    "how many charges 20000mah power bank",
@@ -7684,6 +7684,10 @@
     "url": "https://www.mi.com/global/product/redmi-note-14-pro-5g/specs/"
    },
    {
+    "title": "Anker: why the rated capacity is lower than the number on the front",
+    "url": "https://service.anker.com/article-description/Why-is-the-Rated-Capacity-of-Power-Banks-Lower-Than-Expected"
+   },
+   {
     "title": "FAA PackSafe: lithium batteries",
     "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
    }
@@ -7692,7 +7696,7 @@
    "image": "scripts/cover/art/showreel-tech-power-bank.jpg"
   },
   "style": {
-   "lengthS": 26.5,
+   "lengthS": 34,
    "wordsPerS": 2.7,
    "shotChanges": 6,
    "hookType": "question",
@@ -9098,7 +9102,7 @@
   "postOn": "2026-12-26",
   "postAt": "17:30",
   "hidden": true,
-  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
+  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
   "concept": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
@@ -9818,9 +9822,9 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a refurbished phone worth it? 📱\n\nFrom the outside you can't tell. What wears out is the battery.\n\nApple puts in a new battery and gives a one-year warranty, and so does Samsung in the US. Samsung's pages for other countries only promise a tested battery, so check yours. On marketplaces the battery may be used: Back Market, for example, promises at least 80% of its original capacity.\n\nBefore you pay, ask two things: is the battery new, and is there a year's warranty? If the seller can't say, skip it.\n\niPhone 12 or later that has been repaired? Settings > General > About lists the replaced parts, and whether they are genuine.\n\nSources: Apple, Samsung and Back Market pages. Not sponsored. The phones in the video are our own models.\n\nSend this to someone about to pay full price. Would you buy refurbished? Yes or no 👇",
+  "caption": "Is a refurbished phone worth it? 📱\n\nFrom the outside you can't tell. What wears out is the battery.\n\nApple puts in a new battery and gives a one-year warranty, and so does Samsung in the US. Samsung's pages for other countries only promise a tested battery, so check yours. On marketplaces the battery may be used: Back Market, for example, promises at least 80% of its original capacity.\n\nBefore you pay, ask two things: is the battery new, and is there a year's warranty? If the seller can't say, skip it.\n\nWhen it arrives, check the battery while you can still send it back. On an iPhone: Settings > Battery > Battery Health.\n\niPhone 12 or later that has been repaired? Settings > General > About lists the replaced parts, and whether they are genuine.\n\nSources: Apple, Samsung and Back Market pages. Not sponsored. The phones in the video are our own models.\n\nSend this to someone about to pay full price. Would you buy refurbished? Yes or no 👇",
   "about": "How to buy a refurbished phone: the battery is what wears out. Apple, and Samsung in the US, put in a new one with a one-year warranty; elsewhere it can be down to 80%. Ask about the battery and the warranty first.",
-  "concept": "Two identical phones are shuffled on a teal desk: which one is refurbished? One opens up, its battery lifts out, a new and a used battery stand side by side, a camera is swapped, and Settings lists the parts.",
+  "concept": "Two identical phones are shuffled on a teal desk: which one is refurbished? One opens up, its battery lifts out, a new and a used battery stand side by side, a camera is swapped, Settings lists the parts, and Battery Health shows 87%.",
   "keywords": [
    "is a refurbished phone worth it",
    "refurbished iphone battery",
@@ -9846,6 +9850,10 @@
     "url": "https://support.apple.com/en-us/HT212878"
    },
    {
+    "title": "Apple Support: iPhone battery and performance (Battery Health)",
+    "url": "https://support.apple.com/en-us/101575"
+   },
+   {
     "title": "Samsung Certified Re-Newed (US): new battery, one-year warranty",
     "url": "https://www.samsung.com/us/CRN"
    },
@@ -9858,7 +9866,7 @@
    "image": "scripts/cover/art/showreel-tech-refurbished.jpg"
   },
   "style": {
-   "lengthS": 24.6,
+   "lengthS": 30,
    "wordsPerS": 2.8,
    "shotChanges": 7,
    "hookType": "question",
