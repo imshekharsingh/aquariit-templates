@@ -5192,3 +5192,6 @@ showreel-99-paytap (Mon 28 Dec 20:00 web trial, finish run 51490672308): looked 
 
 ## 24 Dec 2026 ~08:15 IST · Keyboard reel: cover without the band
 showreel-92-kbcover: the band cut through the keyboard, so its cover is now the full 2.1 s frame (cover.image). The film matches the draft the coordinator watched.
+
+## 24 Dec 2026 ~08:20 IST · Keyboard reel released for approval
+showreel-92-kbcover (Fri 25 Dec 20:00): looked OK by the coordinator (frames of the matching draft; the stored final compared second by second), new cover stored first.
