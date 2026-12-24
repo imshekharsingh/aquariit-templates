@@ -1,0 +1,143 @@
+{
+ "name": "showreel-108-flipback",
+ "seek": "scripts/explainer/108-flipback.html",
+ "style": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
+ "dur": 24.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why is your flip card backwards? The front should be here, but you're reading the back, through the card. Every side is see-through from behind, like print on glass. Here's the fix: hide the side that faces away. Now the front shows first, and when you flip it, the back reads right. Works on flashcards, menus and price cards.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.6
+ },
+ "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a backwards card? yes or no 👇",
+ "keywords": [
+  "flip card backwards text",
+  "backface-visibility",
+  "css flip card",
+  "css 3d card",
+  "mirrored text css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backface-visibility",
+   "note": "MDN: the back face is a mirror image of the front and is visible by default; hidden is for flip cards"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-style",
+   "note": "MDN: preserve-3d on the parent; tested in Chromium 24 Dec: two sides, back last, shows the back mirrored at rest; hidden shows the front"
+  }
+ ],
+ "series": {
+  "n": 90
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 23.323244186046495,
+  "beats": [
+   [
+    0,
+    11.35570930232558,
+    "the back shows, reversed"
+   ],
+   [
+    11.35570930232558,
+    13.854790697674414,
+    "the fix: a side that faces away is hidden"
+   ],
+   [
+    13.854790697674414,
+    23.323244186046495,
+    "one side at a time, both read right"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.9723953488372095
+   ],
+   [
+    6.9723953488372095,
+    11.25570930232558
+   ],
+   [
+    11.25570930232558,
+    23.323244186046495,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    1.8593837209302322,
+    2.409383720930232,
+    "the card rises"
+   ],
+   [
+    7.072395348837209,
+    7.872395348837209,
+    "the two sides come apart"
+   ],
+   [
+    11.781162790697673,
+    12.481162790697672,
+    "the back is hidden"
+   ],
+   [
+    16.384476744186042,
+    17.08447674418604,
+    "the flip"
+   ]
+  ]
+ }
+}

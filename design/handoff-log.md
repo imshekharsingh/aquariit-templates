@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-oy02ej · Main web reels Wed 30 Dec to Sun 3 Jan, built ahead (experiment control, November look)
+- 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
+- Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
+- 108 and 110 are real CSS 3D (preserve-3d) with canvas sides: the browser paints the fault itself, and tilted text can't trip the overlap checks.
 ## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
 - Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
 - Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.

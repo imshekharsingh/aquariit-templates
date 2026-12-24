@@ -1,0 +1,143 @@
+{
+ "name": "showreel-113-typecut",
+ "seek": "scripts/explainer/113-typecut.html",
+ "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). A sheet in a typewriter: the CSS typing effect slides its edge through every letter; real keys strike one letter at a time; steps(13) makes the CSS do the same.",
+ "dur": 24.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your typing effect cut letters in half? The text is uncovered at one smooth speed, so you catch every letter halfway. A typewriter doesn't slide, it jumps one letter at a time. Here's the fix: one step for each letter. Now it jumps from letter to letter, and each one lands whole. Works on typing, clocks and pixel art.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.5
+ },
+ "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\n\nTyping effects: love them or skip them? 👇",
+ "keywords": [
+  "css typing effect",
+  "css typewriter animation",
+  "steps() css",
+  "animation timing function",
+  "monospace ch unit",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#cssanimation",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/easing-function/steps",
+   "note": "MDN steps(): the animation moves in equal jumps instead of smoothly"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/length",
+   "note": "MDN ch: the advance of the 0 glyph, equal for every letter of a monospaced font"
+  }
+ ],
+ "series": {
+  "n": 95
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 23.0735465116279,
+  "beats": [
+   [
+    0,
+    12.35327906976744,
+    "the edge slides through the letters"
+   ],
+   [
+    12.35327906976744,
+    14.571755813953484,
+    "the fix: one step per letter"
+   ],
+   [
+    14.571755813953484,
+    23.0735465116279,
+    "every letter lands whole"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.020267441860465
+   ],
+   [
+    8.020267441860465,
+    12.253279069767439
+   ],
+   [
+    12.253279069767439,
+    23.0735465116279,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.8602906976744182,
+    3.4102906976744185,
+    "the sheet rises"
+   ],
+   [
+    8.135418604651163,
+    8.735418604651162,
+    "back from the cut letter"
+   ],
+   [
+    12.778732558139533,
+    14.090848837209299,
+    "the steps are marked"
+   ],
+   [
+    14.671755813953483,
+    18.143255813953484,
+    "the line is typed"
+   ]
+  ]
+ }
+}

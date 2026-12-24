@@ -171,6 +171,70 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "113-typecut.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-06",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "112-photogap.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-05",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "111-ringstart.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-04",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "110-menuunder.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-03",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "109-glowbox.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-02",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "108-flipback.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-01",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "107-innerradius.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-31",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "106-headshake.html",
+   "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-30",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "97-listsort.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do your rounded corners look off?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 89 (Thu 31 Dec 2026): "Why do your rounded corners look off?" in the November look (design/nov-look.md, house
+   web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: a photo inside a card with the same 60 px radius and a 20 px gap. The two curves have different centres, so the gap is 20 px on the
+   sides and 20 x sqrt(2) = 28 px in the corner. Fix: inner radius = outer radius - gap (60 - 20 = 40): both curves share one centre and the gap is
+   20 px everywhere. A steel ball rolls round the gap: it rattles where the lane is too wide and runs clean when it is even.
+   Drawn at 1.4 px per px of the example. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: a photo in a frame; the gap between them is the lane the ball runs in */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0}
+#cv{position:absolute;left:0;top:0;width:468px;height:306px;overflow:visible}
+#cv text{font:700 20px var(--m);letter-spacing:.02em}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:18px;font:700 64px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">SHAPE</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>your</span></span><span class="ln"><span>rounded</span></span><span class="ln"><span class="acc">corners</span></span><span class="ln"><span>look</span> <span>off?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:28px"></div><div class="n2" id="lA" style="left:30px">On the sides</div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:238px">In the corner</div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Inner = outer &minus; gap</div>
+  <div id="uses" class="lay"><span>Cards</span><span>Buttons</span><span>Photos</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why do your rounded corners look off? The card and the photo have the same radius. But look at the gap: twenty on the sides, twenty-eight in the corner. Here's the fix: take the gap off the inner radius. Sixty minus twenty is forty. Now the gap is even, all the way round. Works on cards, buttons and photos.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 7;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // geometry, 1.4 px per px of the example: radius 60 = 84, gap 20 = 28, corner gap 28.3 = 39.6
+  var W = 468, HH = 306, RO = 84, G = 28, BALL = 12;
+  function rr(x, y, w, h, q){ return 'M' + (x + q) + ' ' + y + 'H' + (x + w - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w) + ' ' + (y + q) + 'V' + (y + h - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w - q) + ' ' + (y + h) + 'H' + (x + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + x + ' ' + (y + h - q) + 'V' + (y + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + q) + ' ' + y + 'Z'; }
+  // the middle of an even lane: a rounded rectangle 14 in, radius 70; u = distance along it from the top left curve's end, clockwise
+  var M = 14, RM0 = RO - M, LW0 = W - 2 * RO, LH0 = HH - 2 * RO, ARC0 = Math.PI / 2 * RM0, LEN0 = 2 * LW0 + 2 * LH0 + 4 * ARC0;
+  function lane(u, R){ var RO = R || 84, RM = RO - M, LW = W - 2 * RO, LH = HH - 2 * RO, ARC = Math.PI / 2 * RM, LEN = 2 * LW + 2 * LH + 4 * ARC; u = (((u / LEN0) % 1) + 1) % 1 * LEN; var c = [[W - RO, RO, -90], [W - RO, HH - RO, 0], [RO, HH - RO, 90], [RO, RO, 180]], L = [LW, LH, LW, LH];
+    for (var i = 0; i < 4; i++) {
+      if (u < L[i]) { var a0 = c[i][2] * Math.PI / 180, n = [Math.cos(a0), Math.sin(a0)], e = [c[i][0] + n[0] * RM, c[i][1] + n[1] * RM], d = [-n[1], n[0]]; return { x: e[0] - d[0] * (L[i] - u), y: e[1] - d[1] * (L[i] - u), nx: n[0], ny: n[1], q: 0, i: i }; }
+      u -= L[i];
+      if (u < ARC) { var a = c[i][2] * Math.PI / 180 + u / RM; return { x: c[i][0] + Math.cos(a) * RM, y: c[i][1] + Math.sin(a) * RM, nx: Math.cos(a), ny: Math.sin(a), q: Math.sin(u / ARC * Math.PI), i: i }; }
+      u -= ARC; }
+    return { x: 0, y: 0, nx: 0, ny: 0, q: 0, i: 0 }; }
+  (function(){
+    $('cv').innerHTML = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7f8f"/><stop offset=".55" stop-color="#b9a48c"/><stop offset="1" stop-color="#d9b98c"/></linearGradient>'
+      + '<radialGradient id="st" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#dedad2"/><stop offset=".35" stop-color="#aeaaa3"/><stop offset=".75" stop-color="#7d7a76"/><stop offset="1" stop-color="#46444a"/></radialGradient><clipPath id="ph"><path id="phc" d=""/></clipPath>'
+      + '<mask id="ln"><rect x="-20" y="-20" width="508" height="346" fill="#000"/><path id="lno" d="' + rr(0, 0, W, HH, RO) + '" fill="#fff"/><path id="lni" d="" fill="#000"/></mask></defs>'
+      + '<path id="crd" d="' + rr(0, 0, W, HH, RO) + '" fill="#34303c"/>'
+      + '<g mask="url(#ln)" id="wide">' + [[0, 0], [1, 0], [1, 1], [0, 1]].map(function(c, i){ return '<rect id="w' + i + '" x="' + (c[0] ? W - RO : 0) + '" y="' + (c[1] ? HH - RO : 0) + '" width="' + RO + '" height="' + RO + '" fill="#ff5a4a"/>'; }).join('') + '<path id="even" d="' + rr(M, M, W - 2 * M, HH - 2 * M, RM0) + '" fill="none" stroke="#ffb547" stroke-width="60"/></g>'
+      + '<g clip-path="url(#ph)"><rect width="468" height="306" fill="url(#sky)"/><circle cx="316" cy="112" r="26" fill="#f6dfae"/><path d="M0 210L70 150 128 190 210 104 296 196 352 158 468 226V306H0Z" fill="#5f6672"/><path d="M210 104l-30 32 16-3 14 12 12-14 18 4z" fill="#c4beb4"/><path d="M0 238Q90 196 190 232T372 226T468 236V306H0Z" fill="#3f4a48"/><path d="M0 264Q120 236 240 262T468 256V306H0Z" fill="#2c3634"/>'
+      + '<g fill="#1f2827"><path d="M92 262l13-44 13 44z"/><path d="M116 266l10-34 10 34z"/><path d="M352 262l14-48 14 48z"/><path d="M378 264l10-36 10 36z"/></g></g>'
+      + '<path id="gho" d="' + rr(G, G, W - 2 * G, HH - 2 * G, RO) + '" fill="none" stroke="#ff5a4a" stroke-width="2.5" stroke-dasharray="7 7" opacity="0"/>'
+      + '<path id="arO" d="" fill="none" stroke="#f2efe8" stroke-width="5" stroke-linecap="round"/><path id="arI" d="" fill="none" stroke="#f2efe8" stroke-width="5" stroke-linecap="round"/>'
+      + '<g id="rad" fill="none" stroke-width="5" stroke-linecap="round"><path id="rk" d="" stroke="#f2efe8"/><path id="rc" d="" stroke="#ff5a4a"/></g><g id="cen"><circle id="cO" r="6" fill="#cfcabf"/><circle id="cI" r="7" fill="#ff5a4a"/></g><g id="lbs"></g>'
+      + '<g id="ball"><ellipse cx="3" cy="6" rx="13" ry="11" fill="#000" opacity=".35"/><circle r="12" fill="url(#st)"/></g>'
+      + '<g id="ma"></g>'; })();
+  var A = {}, PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { card: at('card'), photo: at('photo'), same: at('same'), radius: at('radius'), but: at('but'), gap: at('gap'), n20: at('twenty'), sides: at('sides'), n28: at('twentyeight'), corner: at('corner'),
+      fix: at('fix'), take: at('take'), inner: at('inner'), sixty: at('sixty'), minus: at('minus'), forty: at('forty'), now: at('now'), even: at('even'), all: at('all'), round: at('round'), works: at('works'), cards: at('cards'), buttons: at('buttons'), photos: at('photos') };
+    if (A.n28 > 90) A.n28 = at('twenty', 2);
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.card - .55, A.hookIn + .2);
+    A.codeEnd = A.sixty - .25;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the ball keeps running round an even gap']];
+    // the ball: it knocks once in every corner while the lane is too wide there
+    HIT = []; for (var t = .05, w = 0; t < A.fix - .2; t += .01) { var p = lane(U(t)); if (p.q > .8 && !w) { HIT.push(t); w = 1; } if (p.q < .1) w = 0; }
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 9) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the gap is wider in the corners'], [A.fix - .2, A.now - .1, 'the fix: outer radius minus the gap'], [A.now - .1, DUR, 'the gap is even all the way round']],
+      steps: [[0, A.gap - .3], [A.gap - .3, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the card rises'], [A.gap - .2, A.gap + .5, 'closer on the corner'], [A.forty - .1, A.forty + .6, 'the inner curve tightens']] };
+    buildCues();
+  }
+  // where the ball is: a steady run, slower while the corner is measured, still while the rule is read
+  var REST = 2 * LW0 + 2 * LH0 + 3 * ARC0 + ARC0 * .2;
+  function U(t){ var v = 520, f = A.fix || 99, g = A.but || 99, go = (A.forty || 99) + .75, base = 60;
+    if (t < g) return base + v * t;
+    var u1 = base + v * g, stop = Math.ceil((u1 - REST) / LEN0) * LEN0 + REST;   // it comes to rest in the top left corner
+    if (stop - u1 < 180) stop += LEN0;
+    if (t < go) return mix(u1, stop, (function(q){ return 1 - Math.pow(1 - q, 3); })(P(t, g, g + 1.25 + (stop - u1) / 1400)));
+    var d = t - go; return stop + (d < .8 ? 520 * d * d / 1.6 : 520 * (d - .4)); }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.photo {</span>\n  border-radius:\n    <b>calc(60px - 20px)</b>;';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    var fk = io(P(t, A.forty - .1, A.forty + .55)), fixed = fk >= 1;
+    // at the end the card tries other radii and the photo follows: always the gap less
+    var swing = P(t, A.works - .1, A.works + .3), RO = 84 - 23 * swing * (1 - Math.cos((t - A.works + .1) * 2.4)), RI = mix(RO, RO - G, fk);
+    var op = rr(0, 0, W, HH, RO); $('crd').setAttribute('d', op); $('lno').setAttribute('d', op); $('even').setAttribute('d', rr(M, M, W - 2 * M, HH - 2 * M, RO - M));
+    show($('scr'), 1, (1 - rise) * 340 + drift, mix(.62, 1, rise));
+    // closer on the top left corner while it is measured and fixed; the whole card before and after
+    var zk = io(P(t, A.gap - .25, A.gap + .35)) * (1 - io(P(t, A.now - .15, A.now + .45))), z = mix(1, mix(1.8, 2.45, io(P(t, A.gap, A.forty))), zk);
+    $('cv').setAttribute('viewBox', (0).toFixed(1) + ' 0 ' + (W / z).toFixed(2) + ' ' + (HH / z).toFixed(2));
+    $('cv').style.overflow = zk > .001 ? 'hidden' : 'visible'; $('cv').style.borderRadius = '0 0 ' + (30 * zk) + 'px 0';
+    var ip = rr(G, G, W - 2 * G, HH - 2 * G, RI); $('phc').setAttribute('d', ip); $('lni').setAttribute('d', ip);
+    var pl = .5 + .5 * Math.sin(t * 7), wide = (1 - P(t, A.forty, A.forty + .4));
+    for (var w = 0; w < 4; w++) $('w' + w).setAttribute('opacity', (wide * (t < A.but ? (t < A.leave ? .75 : .55) : .72 + .2 * pl * (t > A.n28 - .1 && t < A.fix ? 1 : 0))).toFixed(2));
+    var ev = io(P(t, A.even - .1, A.all + .7)), eo = ev * 1; $('even').setAttribute('stroke-dasharray', (ev * LEN0 * 1.1).toFixed(1) + ' 4000'); $('even').setAttribute('opacity', (ev > 0 ? eo : 0).toFixed(2));
+    // "the same radius": both curves drawn, each with its own centre; the fix moves the inner centre onto the outer one
+    var s1 = io(P(t, A.card - .05, A.card + .4)), s2 = io(P(t, A.photo - .05, A.photo + .4)), so = 1 - P(t, A.now - .1, A.now + .2);
+    $('arO').setAttribute('d', 'M0 ' + RO + 'A' + RO + ' ' + RO + ' 0 0 1 ' + RO + ' 0'); $('arO').setAttribute('stroke-dasharray', (s1 * 140) + ' 400'); $('arO').setAttribute('opacity', (s1 > 0 ? so : 0).toFixed(2));
+    $('arI').setAttribute('d', 'M' + G + ' ' + (G + RI) + 'A' + RI + ' ' + RI + ' 0 0 1 ' + (G + RI) + ' ' + G); $('arI').setAttribute('stroke-dasharray', (s2 * 140) + ' 400'); $('arI').setAttribute('opacity', (s2 > 0 ? so : 0).toFixed(2));
+    $('arI').setAttribute('stroke', fk > .5 ? '#ffb547' : t > A.gap ? '#ff5a4a' : '#f2efe8');
+    $('gho').setAttribute('opacity', (P(t, A.forty, A.forty + .2) * so * .9).toFixed(2));
+    $('cen').setAttribute('opacity', (P(t, A.fix, A.fix + .3) * so).toFixed(2)); $('cO').setAttribute('cx', RO); $('cO').setAttribute('cy', RO); $('cI').setAttribute('cx', G + RI); $('cI').setAttribute('cy', G + RI); $('cI').setAttribute('fill', fk > .5 ? '#ffb547' : '#ff5a4a');
+    // the inner radius as a line; "minus twenty" cuts the gap's length off it, and what is left is the new radius
+    var ro = P(t, A.take - .1, A.take + .1) * so, rl = io(P(t, A.take - .1, A.take + .5)), ct = io(P(t, A.minus - .05, A.minus + .3)), fall = io(P(t, A.forty - .15, A.forty + .35)), cx = G + RI, yy = G + RI;
+    $('rad').setAttribute('opacity', ro.toFixed(2)); $('rk').setAttribute('d', 'M' + (cx - (fk > 0 ? 0 : G * ct)) + ' ' + yy + 'H' + (cx - RI * rl)); $('rk').setAttribute('stroke', fk > .5 ? '#ffb547' : '#f2efe8');
+    $('rc').setAttribute('d', 'M' + (G + RO) + ' ' + (G + RO) + 'h' + (-G)); $('rc').setAttribute('transform', 'translate(' + (12 * ct * (1 - fall)) + ' ' + (26 * fall) + ')'); $('rc').setAttribute('opacity', (ct * (1 - fall)).toFixed(2));
+    // the measures: across the side, across the corner
+    var mA = io(P(t, A.n20 - .05, A.n20 + .3)) * so, mB = io(P(t, A.n28 - .05, A.n28 + .35)) * so, c0 = RO * (1 - Math.SQRT1_2), c1 = G + RI * (1 - Math.SQRT1_2), cg = (c1 - c0) * Math.SQRT2 / 1.4;
+    function bar(x1, y1, x2, y2, k, col){ var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, l = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / l * 5, ny = (x2 - x1) / l * 5; x1 = mix(mx, x1, k); y1 = mix(my, y1, k); x2 = mix(mx, x2, k); y2 = mix(my, y2, k);
+      return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + (x1 - nx) + ' ' + (y1 - ny) + 'L' + (x1 + nx) + ' ' + (y1 + ny) + 'M' + (x2 - nx) + ' ' + (y2 - ny) + 'L' + (x2 + nx) + ' ' + (y2 + ny) + '" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round" fill="none"/>'; }
+    var bO = t < A.n28 - .3 || t > A.forty + .7 ? 1 : 1 - P(t, A.n28 - .3, A.n28 - .1);
+    var tr = io(P(t, A.n28 - .45, A.n28 + .4));   // the same measure slides along the gap into the corner and has to stretch
+    $('ma').innerHTML = (mA > .02 ? bar(150, 1.5, 150, G - 1.5, mA, '#f2efe8') : '') + (tr > 0 && so > .02 ? (function(){ var s = tr * (66 + RO * Math.PI / 4), ph = s < 66 ? 0 : (s - 66) / RO, x = s < 66 ? 150 - s : RO - Math.sin(ph) * RO, y = s < 66 ? 0 : RO - Math.cos(ph) * RO, gp = mix(G * (Math.cos(ph) + Math.sin(ph)), G, fk), dx = Math.sin(ph), dy = Math.cos(ph);
+      return bar(x + dx * 1.5, y + dy * 1.5, x + dx * (gp - 1.5), y + dy * (gp - 1.5), so, fk > .5 ? '#ffb547' : '#fff'); })() : '');
+    // the ball: loose in the wide corners (it swings out and back), snug once the lane is even
+    var p = lane(U(t), RO), hold = 1 - P(t, A.but, A.but + .8), rest = P(t, A.but + 1.2, A.but + 1.6) * (1 - P(t, A.fix - .5, A.fix - .1));
+    var lx = p.q * 6 * (1 - fk) * hold * Math.sin(t * 34) + rest * (-1.6 + 3.7 * Math.cos((t - A.but) * 10.5)) * (1 - fk);   // at rest in the wide corner it still knocks from wall to wall
+    var bx = p.x + p.nx * lx, by = p.y + p.ny * lx;
+    $('ball').setAttribute('transform', 'translate(' + bx.toFixed(2) + ' ' + by.toFixed(2) + ')'); 
+    var pos = 0, hit = 0;
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var two = t < A.n20 - .12;   // first the two radii, then the two gaps
+    $('nA').textContent = two ? '60 px' : '20 px'; $('nB').textContent = two ? '60 px' : (fk > 0 ? '20 px' : Math.round(20 + 8.28 * io(P(t, A.n28 - .1, A.n28 + .4))) + ' px');
+    $('lA').textContent = two ? 'Card radius' : 'On the sides'; $('lB').textContent = two ? 'Photo radius' : 'In the corner';
+    var oa = two ? P(t, A.card, A.card + .25) : P(t, A.n20 - .05, A.n20 + .2), ob = two ? P(t, A.photo, A.photo + .25) : P(t, A.n28 - .05, A.n28 + .2), sw = 1 - P(t, A.n20 - .3, A.n20 - .14);
+    if (!two && t < A.n20) oa = .0; $('nA').style.opacity = $('lA').style.opacity = (oa * (two ? sw : 1)).toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ob * (two ? sw : 1)).toFixed(2);
+    $('nA').style.color = fk > .3 ? 'var(--acc)' : 'var(--paper)'; $('nB').style.color = fk > .3 ? 'var(--acc)' : two ? 'var(--paper)' : 'var(--red)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.photos + .6 - .15, A.photos + .6))).toFixed(2); var rk = out(P(t, A.photos + .6 + .05, A.photos + .6 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.works - .2, A.buttons, A.photos].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.but ? 'SAME RADIUS, INSIDE AND OUT' : t < A.fix - .12 ? 'THE GAP GROWS IN THE CORNER' : t < A.now - .15 ? 'INNER = OUTER - GAP' : t < A.works - .08 ? 'THE SAME GAP ALL THE WAY ROUND' : t < A.photos + .6 ? 'ANY BOX INSIDE A BOX' : 'SEND TO WHOEVER DRAWS YOUR CARDS';
+    dl2.style.color = t < A.but ? '#f2efe8' : t < A.fix - .12 ? '#ff5a4a' : t < A.photos + .6 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2) H = 'GAP <b class="r">' + Math.round(20 + 8.28 * (t > A.but ? io(P(t, A.n28 - .1, A.n28 + .4)) : p.q)) + ' PX</b>';
+    else if (t < A.forty - .1) H = 'CSS <b>1 LINE</b>';
+    else if (t < A.works) H = 'GAP <b class="y">20 PX</b>';
+    else H = Math.round(RO / 1.4) + ' - 20 = <b class="y">' + (Math.round(RO / 1.4) - 20) + '</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t >= A.works ? 'ANY RADIUS, SAME RULE' : t < A.but ? 'PHOTO IN A CARD' : t < A.fix - .2 ? 'TOP LEFT CORNER' : t < A.now - .15 ? 'THE FIX' : 'ONE CENTRE, TWO CURVES';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(forty|even)/i.test(w.d) ? 'var(--acc)' : /^(gap|twenty-eight)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a steel ball in a tray: it rolls, knocks in every wide corner, rests, then runs clean; keys while the rule types, taps on the uses
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .35 }];
+    HIT.forEach(function(t, i){ if (t < A.but + 1.6) Q.push({ t: t, k: 'tap', take: i % 3 === 2 ? 'jar_tap' : 'metal_tap', g: (t > A.leave ? .34 : .26) - (i % 2) * .06, p: (i * 2) % 5 }); });
+    for (var z = A.but + 1.5; z < A.fix - .4; z += .598) Q.push({ t: z, k: 'tick', take: 'metal_tap', g: .13 + .03 * (Math.round(z * 5) % 2), p: Math.round(z * 5) % 4 });
+    Q.push({ t: A.card, k: 'tick', g: .2, p: 3 }, { t: A.photo, k: 'tick', g: .2, p: 5 }, { t: A.n20, k: 'tick', g: .25, p: 4 }, { t: A.n28 - .3, k: 'swish', d: .6, g: .3 }, { t: A.n28 + .35, k: 'thud', g: .34 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.take, k: 'tick', g: .2, p: 2 }, { t: A.minus, k: 'tap', g: .34, p: 6 }, { t: A.forty + .45, k: 'thud', g: .36, p: 2 }, { t: A.works - .2, k: 'swish', d: .5, g: .25, p: -.2 });
+    [A.buttons, A.photos].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .35, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
