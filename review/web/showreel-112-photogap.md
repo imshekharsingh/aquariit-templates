@@ -58,3 +58,10 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - OWNERCHECK N7 PASS: median move 0.35 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 FAIL: hits +12.3 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.08 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS 1014b0f5 voice 2a5f6053270c (showreel-112-photogap; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:33Z, 154 s)
+UI CLEAN: FAIL 
+SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-24T06:31Z)
+HERO IDLE: PASS (showreel-112-photogap; 2026-12-24T06:31Z)
+HERO ACTS: PASS (showreel-112-photogap; 2026-12-24T06:31Z)
+PREFLIGHT-ALL: PASS 1014b0f5 (showreel-112-photogap, 41 s)
