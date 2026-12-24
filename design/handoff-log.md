@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:50 IST · claude/project-thread-bauu45 · One Last Thing: the tree and the spare key
+- Tree (Sat 26 Dec): every sound is a real recording; in the wide hill shot only the first year board shows, the rest come up close to.
+- Spare key (story_key.py + folder, 756 frames, 24 samples): dorm tag, snd_story_key.py places the recordings (no voice, no music). Next: Blender render name story-5-key, then Blender finish with captions story_key.captions.json and sound snd_story_key.py (snd_story_*.py needs no voice run).
+- text-size.mjs reads the drawn size of SVG text (camera zoom included). foley.py master() levels a Blender story's sound. Nobody has listened to either mix.
+
 ## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
 - Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
 - The tree's year labels and closing line are clear of Instagram's caption; its sound still has to move to real recordings before its render.
@@ -5389,3 +5394,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~15:15 IST (app): a reel marked Not fit and uploaded again waits for the client only when captions.json looked.at (ISO time) is later than his Not fit; until then it stays "Being reworked" (the manhole showed as "Needs you" while its film was still being finished). Set looked.at at every re-release.
 
 - 24 Dec 2026 ~16:05 IST (second Tech builder): all four new Tech reels say their question from the first frame, laid on in Blender finish: power bank "Is a big power bank worth it?" and 200 MP "Do you need 200 megapixels?" in the subtitle place (the product fills the top), refurbished "Which one is refurbished?" as a small top title. finish.py: a cue may have "size". Subtitles under about 0.8 s were joined or held longer.
+- 24 Dec 2026 ~15:50 IST: the repository is public, so are its run logs and attached files. r2.yml frames, studio-shots.yml and app-probe.yml print pictures and sound LOCKED with a one-time key and attach nothing; frames without a key are refused. Ask with node scripts/private-view.mjs frames "<files>" | shots [reel]. Draft, render and Blender output come next. Old logs were left as they are (client told).
