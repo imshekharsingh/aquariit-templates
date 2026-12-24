@@ -14,7 +14,7 @@ def cloth(name, a, b, sc, amt, diag=True):
     w = k.math('SINE', q); h_ = k.math('MULTIPLY', k.math('SINE', k.math('MULTIPLY', v, sc * 1.9)), .5); f = k.math('ADD', w, h_); k.l(k.ramp(k.n('ShaderNodeMapRange', {'Value': f, 'From Min': -1.5, 'From Max': 1.5}).outputs[0], [(.1, b), (.8, a)]), k.b.inputs['Base Color']); k.bump(f, amt, .03); return m
 CANV = cloth('canvas', (.90, .82, .67), (.70, .60, .44), 26., .5); TAPE = cloth('tape', (.020, .085, .058), (.008, .038, .026), 34., .5, False); THREAD = mat('thread', (.62, .50, .32), .7)
 # ---------- how far each row of teeth stands from the middle line
-P_ = .62; Y0, Y1 = -15., 17.
+P_ = .62; Y0, Y1 = -15., 25.
 ST = dict(Y=0., burst=0., loose=0., flare=0.)
 def ahead(d):
     u = max(0., d + .4); return .16 * u * u if u < 2.3 else .846 + .736 * 3. * (1 - math.exp(-(u - 2.3) / 3.)) + .07 * (u - 2.3)
@@ -33,7 +33,7 @@ for sd in (-1, 1):
     for i in range(int((Y1 - Y0) / P_)):
         o = in_(link(bpy.data.objects.new('t', T0.data))); b = o.modifiers.new('b', 'BEVEL'); b.width = .045; b.segments = 3; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(25); TE.append((o, sd, Y0 + P_ * (i + (.5 if sd > 0 else 0.))))
 # ---------- tapes and the two jacket fronts: sheets whose inner edge follows the teeth
-NY = 200; YS = np.linspace(Y0, Y1, NY)
+NY = 250; YS = np.linspace(Y0, Y1, NY)
 def strip(name, prof, m, sd):
     "prof(y) -> list of (x from the middle line, z); one sheet up the y axis"
     n = len(prof(0.)); me = bpy.data.meshes.new(name); f = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(NY - 1) for j in range(n - 1)]; f = f if sd > 0 else [q[::-1] for q in f]
@@ -71,12 +71,16 @@ br = tube('bridge', [(0, y, .50 + .52 * math.sin(math.pi * u) ** .55) for u in n
 PULL = empty('PULL', FRONT); PULL.location = (0, .30, .98)
 def ringpts(w, y0, y1, r, n=12): return rrect(-w, w, y0, y1, r, n)
 pt = plate('pull', [ringpts(.52, -4.3, .28, .42), ringpts(.26, -.62, .06, .2)[::-1], ringpts(.24, -3.95, -2.6, .22)[::-1]], .17, ENAM, .06); in_(pt, PULL); pt.location.z = .0
-# ---------- pliers: only the two jaws come into the picture
-JAW = in_(empty('JAW')); STL = mat('jawsteel', (.46, .48, .50), .32, 1.)
+# ---------- a small pair of pliers: ridged jaws, a pin, coloured grips. It lies along x and opens in z
+JAW = in_(empty('JAW')); STL = mat('jawsteel', (.50, .52, .55), .30, 1.); GRIP = mat('grip', (.95, .42, .02), .42, coat=.3); PX = 3.5       # PX: how far the pin is from the tips
 def jaw(sg):
-    p = empty('J', JAW); L = [(0, .02), (.9, .02), (3.2, .10), (6.5, .30), (12, .5), (12, 1.9), (6.5, 1.55), (3.2, .95), (.9, .52), (.12, .36), (0, .22)]; o = plate('jaw', [[(x, sg * z) for x, z in (L if sg > 0 else L[::-1])]], 1.0, STL, .06); o.rotation_euler = (math.pi / 2, 0, 0); in_(o, p); o.location.y = .5
-    return p
+    "one half: the jaw on one side of the pin, its handle on the other. Turning it about the pin opens the jaw"
+    p = empty('J', JAW); p.location = (PX, 0, 0); edge = [(0, .57)] + [(.13 * i + d, .57 + h_) for i in range(8) for d, h_ in ((.035, .075), (.13, 0))] + [(1.2, .60), (2.95, .06)]
+    L = edge + [(3.5, -.1), (3.9, .5), (3.4, .98), (2.6, 1.22), (1.3, 1.12), (.35, .90), (.06, .80)]; o = plate('jaw', [[(x - PX, sg * z) for x, z in (L if sg > 0 else L[::-1])]], .92, STL, .035); o.rotation_euler = (math.pi / 2, 0, 0); in_(o, p); o.location.y = .46
+    H = [(.0, .0), (.7, -.42), (1.5, -.92), (3., -1.35), (5.5, -1.5), (9., -1.3)]; q = spline(range(6), H); cv = lambda u0, u1, n: [(q(u)[0], 0, sg * q(u)[1]) for u in np.linspace(u0, u1, n)]
+    in_(tube('arm', cv(.1, 2.6, 20), .34, STL, 20), p); in_(tube('grip', cv(1.75, 5, 40), .50, GRIP, 28), p); return p
 JT, JB = jaw(1), jaw(-1)
+for r_, h_ in ((.98, .50), (.42, .60)): o = lathe('pin', [(0, -h_), (r_ - .06, -h_), (r_, -h_ + .06), (r_, h_ - .06), (r_ - .06, h_), (0, h_)], m=STL, seg=96, sharp=40); o.rotation_euler = (math.pi / 2, 0, 0); o.location.x = PX; in_(o, JAW)
 # ---------- time
 T5B = 16.65; T1, T2, T3, T4, T5, T6, END = 0., 3.2, 6.6, 10.5, 14., 19.2, 24.5
 def state(t):
@@ -88,8 +92,8 @@ def state(t):
     elif shot == 4:
         # one side, a small squeeze, away again; then the other side
         side = 1 if t < T5B else -1; q = t - (T5 if side > 0 else T5B); g_ = e(q, 1.15, 1.6); sq = .5 * g_ + (.5 if side < 0 else 0); pull = 1.; ST['Y'] = 0.; spread = .55 * (1 - sq); ST['loose'] = 1.
-        come = e(q, .15, .85) * (1 - e(q, 2.0, 2.5)); o_ = .34 * (1 - e(q, .75, 1.15)) + .30 * e(q, 1.75, 2.05); JAW.location = (side * (.58 + 7 * (1 - come)), -.15, 0); JAW.rotation_euler = (0, 0 if side > 0 else math.pi, 0)
-        for p, s_ in ((JT, 1), (JB, -1)): p.location = (0, 0, s_ * (.57 + spread / 2 + o_)); p.rotation_euler = (0, 0, 0)
+        come = e(q, .15, .85) * (1 - e(q, 2.0, 2.5)); o_ = .34 * (1 - e(q, .75, 1.15)) + .30 * e(q, 1.75, 2.05); JAW.location = (side * (.66 + 9 * (1 - come)), -.15, 0); JAW.rotation_euler = (0, 0 if side > 0 else math.pi, 0)
+        for p, s_ in ((JT, 1), (JB, -1)): p.rotation_euler = (0, s_ * (spread / 2 + o_) / PX, 0)
     else: spread = 0.; ST['Y'] = -9. + 9. * e(t, T6, T6 + 1.6); pull = 1 - e(t, T6 + 1.7, T6 + 2.3); ST['flare'] += .55 * sum(e(t, q, q + .22) - e(t, q + .34, q + .85) for q in (22.0, 23.1))       # two tugs at the jacket: it holds
     SL.location = (0, ST['Y'], 0); FRONT.location = (-6.5 * lift ** 1.5, -.6 * lift, spread / 2 + 3.4 * math.sin(math.pi / 2 * lift)); BACK.location = (0, 0, -spread / 2); FRONT.rotation_euler = (0, -.7 * lift, 0)
     for o in RAILF: o.location = (0, 0, .23) if shot != 2 else (0, 0, .23); o.parent = FRONT if shot != 2 else BACK
@@ -103,9 +107,9 @@ KEYS = {0: [(0, W(-4, -2, 32), W(0, .9, 0), 50, W(0, 0, .5), .5, 3), (3.2, W(-2,
     1: [(3.2, W(-5, -7, 18), W(.1, 1.95, 0), 50, W(0, 0., .2), .35, 3), (6.6, W(-3, -6, 16.5), W(.1, 1.95, 0), 50, W(0, 0., .3), .35, 1)],
     2: [(6.6, W(3, -7, 18), W(0, 1.6, .3), 50, W(0, 0, .2), .3, -3), (10.5, W(1., -7, 17), W(0, 2.8, .3), 50, W(0, 1.2, .1), .3, 0)],
     3: [(10.5, W(6., -11.5, 6.), W(0, 1.7, .2), 48, W(.8, -1.8, .2), .28, 0), (14., W(4.2, -11, 5.2), W(0, 3.1, .2), 48, W(.6, .2, .2), .28, 0)],
-    4: [(14., W(4.6, -12.5, 7.6), W(.95, 2.15, 0), 46, W(1., -.3, .5), .3, 0), (16.65, W(3.8, -12, 7.2), W(.9, 2.1, 0), 46, W(1., -.3, .5), .3, 0)],
+    4: [(14., W(5.2, -17.5, 9.4), W(2.3, 2.5, 0), 46, W(1., -.3, .5), .3, 0), (16.65, W(4.4, -17, 9.), W(2.2, 2.4, 0), 46, W(1., -.3, .5), .3, 0)],
     5: [(19.2, W(3, -4, 31), W(0, .9, 0), 50, W(0, 0, .5), .5, -2), (24.5, W(1, -3, 28), W(0, 1., 0), 50, W(0, 0, .5), .5, 0)],
-    6: [(16.65, W(-4.6, -12.5, 7.6), W(-.95, 2.15, 0), 46, W(-1., -.3, .5), .3, 0), (19.2, W(-3.8, -12, 7.2), W(-.9, 2.1, 0), 46, W(-1., -.3, .5), .3, 0)]}
+    6: [(16.65, W(-5.2, -17.5, 9.4), W(-2.3, 2.5, 0), 46, W(-1., -.3, .5), .3, 0), (19.2, W(-4.4, -17, 9.), W(-2.2, 2.4, 0), 46, W(-1., -.3, .5), .3, 0)]}
 def camera_(t):
     a, b = KEYS[6 if T5B <= t < T6 else sum(t >= x for x in (T2, T3, T4, T5, T6))]; u = (t - a[0]) / (b[0] - a[0]); u = u + .12 * math.sin(2 * math.pi * u) / 2; q = [np.ravel(x) + (np.ravel(y) - np.ravel(x)) * u for x, y in zip(a[1:], b[1:])]; view(q[0], q[1], float(q[2][0]), q[3], float(q[4][0]), float(q[5][0]))
 MOV = [CAM, SL, FRONT, BACK, PULL, JAW, JT, JB] + [q[0] for q in TE] + [q[0] for q in STI]

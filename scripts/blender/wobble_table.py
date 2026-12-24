@@ -80,7 +80,7 @@ def pose(phi, s):
     z = [0] * 4; z[i], z[i + 2], z[j], z[j + 2] = hz[i], hz[i + 2], m + d, m - d; P = [Vector((x, y, q)) for (x, y), q in zip(F, z)]; return P, [q - w for q, w in zip(z, hz)]
 def stand(phi, s):
     P, g = pose(phi, s); u = (P[0] - P[2]).normalized(); v = (P[1] - P[3]).normalized(); n = u.cross(v).normalized(); v = n.cross(u); M = Matrix((u, v, n)).transposed() @ Matrix.Rotation(-math.pi / 4, 3, 'Z'); TB.rotation_mode = 'QUATERNION'; TB.rotation_quaternion = M.to_quaternion(); TB.location = (P[0] + P[1] + P[2] + P[3]) / 4; return g
-T_CLOSE, T_TURN, T_SET, T_TOWER, END = 3.3, 11.2, 14.7, 16.8, 24.5
+T_CLOSE, T_TURN, T_SET, T_TOWER, END = 3.3, 11.2, 14.28, 16.8, 24.5       # T_SET: the last foot comes down
 def rock(t):
     "the wobble: tips over, knocks, tips back; each knock a little shorter"
     w = math.sin(2 * math.pi * t / 1.15 + 1.95); return max(-1, min(1, 1.55 * w))
@@ -88,10 +88,10 @@ def state(t):
     amp = 1 - e(t, 2.7, 3.3) if t < 6.4 else 0; s = rock(t) * amp - (1 - amp)
     if 6.9 < t < T_TURN - .4: s = -1 + 2 * e(t, 7.6, 7.95) - 2 * e(t, 8.7, 9.05)
     if 4.4 < t < 5.9: s = -1 + 2 * e(t, 4.55, 4.92) - 2 * e(t, 5.35, 5.72)       # the loose foot taps the floor once
-    phi = PHI * e(t, T_TURN, T_SET); g = stand(phi, s)
+    phi = PHI * (.80 * e(t, T_TURN, 13.75) + .20 * max(0, min(1, (t - 14.0) / (T_SET - 14.0))) ** 2); g = stand(phi, s)       # a slow turn, a breath, and the last nudge drops the foot
     hang = max(range(4), key=lambda i: g[i]); hot = e(t, 3.0, 3.5) if t < T_SET else 0
     for i, o in enumerate(LEGS): q = min(1, g[i] / .7) * hot if t < T_SET else 0; o.color = tuple(a + (b - a) * q for a, b in zip((.86, .77, .60), TANG)) + (1.,)
-    tilt = TB.rotation_quaternion @ Vector((0, 0, 1)); sl = Vector((-tilt.x * 3.2, -tilt.y * 3.2, 1)).normalized() if t < 3.2 else Vector((0, 0, 1)); cof.rotation_quaternion = TB.rotation_quaternion.inverted() @ Vector((0, 0, 1)).rotation_difference(sl)
+    tilt = TB.rotation_quaternion @ Vector((0, 0, 1)); sl = Vector((-tilt.x * 3.2, -tilt.y * 3.2, 1)).normalized() if t < 3.2 else Vector((.13 * math.cos(16 * (t - T_SET)), .07 * math.sin(16 * (t - T_SET)), 1 / math.exp(-3.4 * (t - T_SET)))).normalized() if T_SET < t < T_SET + 2 else Vector((0, 0, 1)); cof.rotation_quaternion = TB.rotation_quaternion.inverted() @ Vector((0, 0, 1)).rotation_difference(sl)
     bpy.context.view_layer.update(); C = CUP.matrix_world @ Vector((3.4, -1.2, 6.6)); t1 = .30
     for o, a, v, w, z in DROPS: q = t - t1; o.hide_render = not 0 <= q < .7; o.location = C + Vector((v * math.cos(a) * q, v * math.sin(a) * q - 4 * q, w * q - 240 * q * q))
     for i, o in enumerate(CUBE): q = t - T_TOWER - .55 * i; o.hide_render = q < -.22; x = 6.5 * max(0, min(1, -q / .22)) ** 1.6; o.location = (10.5 + .22 * math.sin(i * 2.1), -11.5 + .2 * math.cos(i * 1.7), LEGH + 2.7 + 3.02 * i + x); o.rotation_euler = (0, 0, .35 + .16 * math.sin(i * 3.1))
@@ -99,8 +99,8 @@ def state(t):
     for o in NAP.children: o.hide_render = t < T_NAP - .02
 T_NAP = 22.0
 KEYS = [  # t, camera, target, lens, focus, opening, roll
-    (0, (58, -160, 92), (2, -4, 38), 50, (0, -20, 50), 1.6, -5), (2.6, (50, -164, 86), (1, -3, 35), 50, (0, -20, 48), 1.6, -4), (3.9, (62, -98, 17), (21, -22, 8), 60, (24, -24, 3), 1.3, -3), (6.3, (54, -96, 13), (20, -21, 7.5), 60, (24, -24, 3), 1.3, -2),
-    (7.6, (74, -160, 52), (1, -2, 40), 47, (4, -24, 16), 1.6, -4), (10.2, (60, -166, 58), (0, -2, 40), 47, (0, -24, 16), 1.6, -3), (12.5, (34, -158, 100), (0, 0, 41), 47, (0, -18, 24), 1.6, 0), (15., (30, -168, 40), (0, -4, 40), 46, (0, -26, 10), 1.6, 1),
+    (0, (58, -160, 92), (2, -4, 38), 50, (0, -20, 50), 1.6, -5), (2.95, (50, -164, 86), (1, -3, 35), 50, (0, -20, 48), 1.6, -4), (3.9, (24, -112, 17), (31, -22, 8.5), 60, (24, -24, 3), 1.3, -2), (6.0, (20, -108, 13), (30.5, -21, 8), 60, (24, -24, 3), 1.3, -1),
+    (7.0, (74, -160, 52), (1, -2, 40), 47, (4, -24, 16), 1.6, -4), (10.2, (60, -166, 58), (0, -2, 40), 47, (0, -24, 16), 1.6, -3), (12.5, (36, -160, 98), (0, 0, 40), 47, (0, -18, 24), 1.6, -1), (14.2, (32, -152, 112), (0, -2, 41), 47, (0, -18, 40), 1.6, -1), (15.3, (31, -150, 112), (0, -2, 41.5), 47, (0, -14, 50), 1.6, -1),
     (17.2, (38, -118, 88), (2, -6, 55), 56, (1, -10, 58), 1.4, -2), (19., (40, -112, 82), (6, -8, 60), 56, (8, -10, 60), 1.4, -3), (24.5, (36, -106, 78), (6.5, -8, 62), 56, (8, -10, 62), 1.4, -1)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]
 def camera_(t): p, g, l, f, a, r_ = [k_(t) for k_ in KS]; view(p, g, float(l[0]), f, float(a[0]), float(r_[0]))
