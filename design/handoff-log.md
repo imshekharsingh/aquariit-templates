@@ -8,6 +8,25 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
+- New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
+- For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.
+
+## 24 Dec 2026 ~12:20 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: the power bank reel's sound
+- scripts/blender/powerbank.flac added after the client's yes (24 Dec 12:06 IST, this reel only; no other Tech reel's sound goes in the repo). Finish: blender-finish.yml name=tech-power-bank captions=powerbank.captions.json sound=powerbank.flac.
+
+## 24 Dec 2026 ~12:15 IST · claude/project-thread-o6fq6f · Tech Mon 28 Dec: refurbished phone, scene for the render
+- scripts/blender/refurb.py (stands on powerbank.py), its artwork, captions and cover; hidden row showreel-tech-refurbished. Render: blender.yml scene=refurb frames=590, after the power bank.
+- Cut passed by the coordinator. The mixed sound is not in the repo; it is added once the client has said yes to that.
+
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-oy02ej · Main web reels Wed 30 Dec to Sun 3 Jan, built ahead (experiment control, November look)
+- 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
+- Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
+- 108 and 110 are real CSS 3D (preserve-3d) with canvas sides: the browser paints the fault itself, and tilted text can't trip the overlap checks.
+## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
+scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
+Next: full render with blender.yml (scene cry, name tech-crying-baby, 624 frames), then blender-finish.yml with cry.captions.json and cry.flac.
+
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-rc961b · Turns Out: drink can film, golf ball camera
 - New Blender film scripts/blender/can_dent.py (why a drink can's bottom is pushed in, Nº 8) with snd_can_dent.py and can_dent.captions.json; nine more CC0 recordings (recordings/SOURCES.md).
 - jeans_rivets.py (Nº 10) with its sound and words, told on a FRONT pocket: Levi's covered its back pocket rivets in 1937 and dropped them by 1966 (levistrauss.com). c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
@@ -5302,3 +5321,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec ~10:45 IST (channel branding thread): live profiles read again; templates/studio/profiles.json updated. All four YouTube channels now link to Instagram. Left: Turns Out Instagram name and bio, YouTube handle, public music playlists; four Meta app items.
 
 - 24 Dec 2026 (app): Channel details no longer asks to take "New episodes daily" out of the Turns Out Instagram bio; it is right while the channel is daily (to 6 Jan). channels.json bio matches.
+
+- 24 Dec 2026 ~11:55 IST (app): Tech "The school play zoom" up for the client's OK, today 17:45. Colour checked: the stored film, the full-size stills and the cover agree (the low-size cut is a little bluer). The stored film was compared with the passed stills and the low-size cut. Friday's Tech reel is now showreel-tech-crying-baby (placeholder), replacing showreel-tech-roar, which never posted.
+
+- 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.

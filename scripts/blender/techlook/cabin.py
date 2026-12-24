@@ -5,7 +5,7 @@ s.view_settings.view_transform='Khronos PBR Neutral'; s.view_settings.look='None
 RED,BUT,INK,WHT,SKY=(1.,.17,.012),(.93,.92,.89),(.022,.023,.028),(.90,.89,.87),(.72,.58,.43); BLU=(.012,.07,.62); PAN=(.74,.61,.47) if 'window' in sys.argv else (.80,.72,.61); import os; ROLL=float(os.environ.get('ROLL','-50'))
 def sheen(n,c,r=.40,coat=.35,**k): return mat(n,c,r,coat=coat,coat_r=.2,**k)
 RM,WM,BM,YM,KM=sheen('red',RED),sheen('wht',WHT),sheen('blu',BLU),sheen('but',BUT),sheen('ink',INK)
-SEAT=fabric('seatf',(.018,.06,.36),(.05,.14,.60),13.,.020,sheen=.4); CLOTH=fabric('clothf',(.84,.80,.73),(.95,.93,.88),17.,.008,sheen=.3); KNIT=fabric('sleep',(.80,.80,.78),(.93,.93,.92),24.,.010)
+SEAT=fabric('seatf',(.018,.06,.36),(.05,.14,.60),13.,.020,sheen=.4); CLOTH=fabric('clothf',(.86,.83,.77),(.93,.91,.86),40.,.005,sheen=.35,low=.84); KNIT=fabric('sleep',(.80,.80,.78),(.93,.93,.92),24.,.010)
 SK2=skin('skinB',(.80,.46,.35),(.72,.38,.28),(.88,.42,.33),.10); M['skin2']=SK2; H2=hairmat('hairB',.45,.8,.35); HC=hairmat('lint',0,tint=(.92,.92,.90),rough=.6); HY=hairmat('lintY',0,tint=(.95,.93,.88),rough=.6)
 SUNC=(1,.93,.84); WB=((.86,.91,1,1),.62); WARM=170
 def lightset(sunp=2.8,d=(.45,-.70,-.55),tgt=(0,0,0)):

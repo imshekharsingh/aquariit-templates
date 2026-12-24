@@ -1,0 +1,142 @@
+{
+ "name": "showreel-110-menuunder",
+ "seek": "scripts/explainer/110-menuunder.html",
+ "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
+ "dur": 24.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on dropdowns, popups and banners.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.65
+ },
+ "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on dropdowns, popups and banners.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\n\nWhat's the highest z-index you've ever typed? 👇",
+ "keywords": [
+  "z-index not working",
+  "stacking context",
+  "z-index 9999",
+  "dropdown behind card",
+  "sticky header z-index",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Guides/Positioned_layout/Stacking_context",
+   "note": "MDN: position sticky or fixed makes a stacking context; a child's z-index only has meaning inside its parent's; tested in Chromium 24 Dec: sticky header, menu 9999, later position: relative card paints over the menu; z-index: 1 on the header fixes it"
+  }
+ ],
+ "series": {
+  "n": 92
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 21.75476744186046,
+  "beats": [
+   [
+    0,
+    10.799348837209305,
+    "the menu opens under the card"
+   ],
+   [
+    10.799348837209305,
+    13.593581395348837,
+    "the fix: a number on the header"
+   ],
+   [
+    13.593581395348837,
+    21.75476744186046,
+    "the header and its menu lie on top"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.077558139534883
+   ],
+   [
+    4.077558139534883,
+    10.699348837209303
+   ],
+   [
+    10.699348837209303,
+    21.75476744186046,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.3039302325581397,
+    2.85393023255814,
+    "the page rises"
+   ],
+   [
+    4.277558139534883,
+    5.1775581395348835,
+    "the page tilts, its sheets come apart"
+   ],
+   [
+    14.715999999999998,
+    15.415999999999997,
+    "the header goes above the card"
+   ],
+   [
+    15.67720930232558,
+    16.577209302325578,
+    "flat again"
+   ]
+  ]
+ },
+ "capture": {
+  "noGpu": true
+ }
+}

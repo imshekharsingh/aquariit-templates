@@ -1,0 +1,14 @@
+accelerate==1.12.0
+av==19.1.0
+ctranslate2==4.9.4
+faster-whisper==1.2.1
+huggingface_hub==0.36.2
+librosa==1.1.0
+numpy==2.5.5
+onnxruntime==1.32.0
+qwen-tts==0.1.1
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.16.0
+torchaudio==2.11.1
+transformers==4.57.3

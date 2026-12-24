@@ -1,0 +1,142 @@
+{
+ "name": "showreel-109-glowbox",
+ "seek": "scripts/explainer/109-glowbox.html",
+ "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
+ "dur": 24.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why is your icon glowing in a square? You put a shadow on the picture, and it glows around the whole box. The box is see-through, but box-shadow never looks inside. Here's the fix: use a drop shadow instead. Now the glow follows the shape, every curve and every hole. Works on logos, icons and stickers.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.6
+ },
+ "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\n\nDid you know there were two shadows in CSS? yes or no 👇",
+ "keywords": [
+  "drop-shadow vs box-shadow",
+  "css drop-shadow",
+  "png shadow square",
+  "css glow effect",
+  "svg shadow",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/filter-function/drop-shadow",
+   "note": "MDN: box-shadow makes a rectangular shadow behind the element's box, drop-shadow() conforms to the shape (alpha channel) of the image; no spread"
+  }
+ ],
+ "series": {
+  "n": 91
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 20.99901162790697,
+  "beats": [
+   [
+    0,
+    10.509046511627906,
+    "the glow is a square around the lamp"
+   ],
+   [
+    10.509046511627906,
+    12.78267441860465,
+    "the fix: drop-shadow"
+   ],
+   [
+    12.78267441860465,
+    20.99901162790697,
+    "the glow fits every shape"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.237558139534882
+   ],
+   [
+    4.237558139534882,
+    10.409046511627905
+   ],
+   [
+    10.409046511627905,
+    20.99901162790697,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    1.5221162790697673,
+    2.0721162790697676,
+    "the panel rises"
+   ],
+   [
+    4.337558139534882,
+    4.737558139534882,
+    "the square lights up"
+   ],
+   [
+    11.275104651162788,
+    11.975104651162788,
+    "the square melts onto the shape"
+   ],
+   [
+    14.185697674418602,
+    16.59417441860465,
+    "other shapes"
+   ]
+  ]
+ },
+ "capture": {
+  "noGpu": true
+ }
+}

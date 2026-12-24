@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why is your flip card backwards?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 90 (Fri 1 Jan 2027): "Why is your flip card backwards?" in the November look (design/nov-look.md, house
+   web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: a flip card has two sides in one 3D space, the back turned by 180 degrees. Every side is painted from behind too, as a mirror image, and
+   the back comes last in the HTML, so it covers the front and reads backwards. Fix: backface-visibility: hidden on both sides.
+   The card is real CSS 3D (preserve-3d, two canvases); before the fix the browser itself paints it backwards. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: two canvases in one 3D space */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;perspective:1200px;perspective-origin:50% 45%}
+#shd{position:absolute;left:74px;top:272px;width:320px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0))}
+#c3{position:absolute;left:34px;top:14px;width:400px;height:252px;transform-style:preserve-3d}
+#c3 canvas{position:absolute;left:0;top:0;width:400px;height:252px;border-radius:28px}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">FLIP</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span></span><span class="ln"><span>flip</span> <span>card</span></span><span class="ln"><span class="acc">backwards?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><div id="shd"></div><div id="c3"><canvas id="sF" width="1200" height="756"></canvas><canvas id="sB" width="1200" height="756"></canvas></div></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px">Front</div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:252px">Back</div><div class="n2" id="lB" style="left:256px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Facing away = hidden</div>
+  <div id="uses" class="lay"><span>Flashcards</span><span>Menus</span><span>Prices</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why is your flip card backwards? The front should be here, but you're reading the back, through the card. Every side is see-through from behind, like print on glass. Here's the fix: hide the side that faces away. Now the front shows first, and when you flip it, the back reads right. Works on flashcards, menus and price cards.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 6;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the two sides, drawn once at 3x
+  function side(id, bg, fn){ var c = $(id).getContext('2d'); c.scale(3, 3); var g = c.createLinearGradient(0, 0, 400, 252); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); c.fillStyle = g; c.beginPath(); c.roundRect(0, 0, 400, 252, 28); c.fill(); fn(c); }
+  function cup(c, x, y, r, col){ c.fillStyle = col; c.beginPath(); c.moveTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.quadraticCurveTo(x + r, y + r * .9, x, y + r * .9); c.quadraticCurveTo(x - r, y + r * .9, x - r, y - r * .7); c.fill(); c.strokeStyle = col; c.lineWidth = r * .24; c.beginPath(); c.arc(x + r * 1.02, y - r * .05, r * .42, -1.4, 1.4); c.stroke(); }
+  function paint(){
+    side('sF', ['#ffc268', '#f5a531'], function(c){ c.fillStyle = '#1c1a1f'; c.font = "800 54px 'Bricolage Grotesque'"; c.fillText('Juniper', 28, 76); c.font = "600 20px Inter"; c.fillText('Coffee card', 31, 106); cup(c, 342, 62, 22, '#1c1a1f');
+      for (var i = 0; i < 10; i++) { var x = 50 + (i % 5) * 75, y = 156 + (i > 4 ? 56 : 0); c.beginPath(); c.arc(x, y, 21, 0, 7); if (i < 9) { c.fillStyle = '#1c1a1f'; c.fill(); cup(c, x - 1.5, y, 9, '#ffb547'); } else { c.strokeStyle = '#1c1a1f'; c.lineWidth = 2.5; c.setLineDash([6, 5]); c.stroke(); c.setLineDash([]); } } });
+    side('sB', ['#494358', '#332e40'], function(c){ c.fillStyle = '#f2efe8'; c.font = "800 76px 'Bricolage Grotesque'"; c.fillText('Free cup', 28, 92); c.font = "600 24px Inter"; c.fillStyle = '#cbc4d4'; c.fillText('when all ten are stamped', 31, 130);
+      c.fillStyle = '#f2efe8'; var x = 31; for (var i = 0; i < 34; i++) { var w = [3, 5, 2, 7, 3, 2, 6][i * 5 % 7]; c.fillRect(x, 166, w, 52); x += w + [3, 4, 2, 5][i * 3 % 4]; } cup(c, 348, 194, 20, '#ffb547'); }); }
+  var A = {}, PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { front: at('front'), here: at('here'), but: at('but'), reading: at('reading'), back: at('back'), thr: at('through'), card: at('card', 2), every: at('every'), see: at('seethrough'), behind: at('behind'), print: at('print'), glass: at('glass'),
+      fix: at('fix'), hide: at('hide'), side: at('side', 2), away: at('away'), now: at('now'), front2: at('front', 2), first: at('first'), flip: at('flip', 2), back2: at('back', 2), right: at('right'), works: at('works'), flash: at('flashcards'), menus: at('menus'), price: at('price'), cards: at('cards') };
+    if (A.see > 90) A.see = at('see');
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.front - .6, A.hookIn + .2);
+    A.codeEnd = A.now - .7; A.fl = [];
+    for (var ft = A.works + .1; ft < DUR + 9; ft += 1.35) A.fl.push(ft);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the card keeps flipping and both sides read right']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 9) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the back shows, reversed'], [A.fix - .2, A.now - .1, 'the fix: a side that faces away is hidden'], [A.now - .1, DUR, 'one side at a time, both read right']],
+      steps: [[0, A.every - .1], [A.every - .1, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the card rises'], [A.every, A.every + .8, 'the two sides come apart'], [A.hide, A.hide + .7, 'the back is hidden'], [A.flip, A.flip + .7, 'the flip']] };
+    buildCues();
+  }
+  // the turn of the card in degrees: 0 the front should face you, 180 the back does
+  function flipk(t, a, d){ var q = P(t, a, a + d); return io(q); }
+  function yaw(t){ var y = 0, i;
+    y += 24 * Math.sin(t * 2.3 + .5) * (1 - P(t, A.leave, A.leave + .4));                         // under the question it looks left and right
+    y += 180 * flipk(t, A.reading - .1, .6) + 180 * flipk(t, A.thr - .2, .6);                      // turned over it reads right, turned back it doesn't
+    y += -46 * io(P(t, A.every, A.every + .7)) * (1 - io(P(t, A.hide + .6, A.hide + 1.2))) + 13 * Math.sin((t - A.every) * 2.6) * win(t, A.every + .5, A.hide + 1.1, .4);
+    y += 9 * Math.sin((t - A.hide - 1.1) * 2.1) * win(t, A.hide + 1.5, A.flip - .1, .4);
+    y += 180 * flipk(t, A.flip - .1, .65);
+    for (i = 0; i < A.fl.length; i++) y += 180 * flipk(t, A.fl[i], .7);
+    y += 7 * Math.sin((t - A.front) * 2.2) * win(t, A.leave + .5, A.reading, .3);
+    return y; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.front, .back {</span>\n  <b>backface-visibility:</b>\n    <b>hidden;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 285 + drift, mix(.62, 1, rise));
+    var y = yaw(t), c = Math.cos(y * Math.PI / 180), gapZ = 95 * io(P(t, A.every, A.every + .7)) * (1 - io(P(t, A.hide + .6, A.hide + 1.2)));
+    var cut = io(P(t, A.hide + .05, A.hide + .75)), fixed = cut >= 1, sF = $('sF'), sB = $('sB'), facing = c >= 0;   // facing: the front's own side is towards you
+    var bump = Math.sin(Math.PI * P(t, A.first, A.first + .4)) * .04;
+    $('c3').style.transform = 'rotateX(' + (6 - 2 * Math.sin(t * 1.3)).toFixed(2) + 'deg) rotateY(' + y.toFixed(2) + 'deg) scale(' + (1 + bump - .1 * P(gapZ, 0, 95)).toFixed(3) + ')';
+    sF.style.transform = 'translateZ(' + (gapZ + .01).toFixed(2) + 'px)'; sB.style.transform = 'rotateY(180deg) translateZ(' + gapZ.toFixed(2) + 'px)';
+    // before the fix the last side in the HTML is painted on top, whichever way it faces; pulled apart, both turn to glass
+    sF.style.transform = gapZ > .5 ? sF.style.transform : 'none'; sB.style.transform = gapZ > .5 ? sB.style.transform : 'rotateY(180deg)';
+    var gl = P(gapZ, 0, 60); sF.style.opacity = (t < A.every ? 1 : t < A.hide ? .38 * P(t, A.every, A.every + .45) : 1 - .62 * (1 - cut)).toFixed(2); sB.style.opacity = (1 - .06 * gl).toFixed(2);
+    sF.style.backfaceVisibility = sB.style.backfaceVisibility = fixed ? 'hidden' : 'visible';
+    sB.style.clipPath = cut > 0 && !fixed ? 'inset(0 0 0 ' + (cut * 100).toFixed(1) + '%)' : 'none';
+    var lit = (.74 + .26 * Math.abs(c)) + .1 * Math.max(0, Math.sin(y * Math.PI / 180) * -1); sF.style.filter = sB.style.filter = 'brightness(' + lit.toFixed(3) + ')';
+    var bad = facing && !fixed;
+    sB.style.boxShadow = bad ? '0 0 0 3px #ff5a4a' : 'none';
+    $('shd').style.transform = 'scaleX(' + (.3 + .7 * Math.abs(c)).toFixed(3) + ')';
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var ph = t < A.every - .1 ? 0 : t < A.fix ? 1 : 2, k0 = P(t, A.front - .05, A.front + .2), k1 = P(t, A.back - .05, A.back + .2);
+    $('lA').textContent = ph === 0 ? 'Should show' : ph === 1 ? 'Faces you' : facing ? 'Showing' : 'Hidden'; $('lB').textContent = ph === 0 ? 'What you get' : ph === 1 ? 'Faces away' : facing ? 'Hidden' : 'Showing';
+    $('nA').style.opacity = $('lA').style.opacity = k0.toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
+    $('nA').style.color = ph < 2 ? 'var(--paper)' : facing ? 'var(--acc)' : '#5d5866'; $('nB').style.color = ph < 2 ? 'var(--red)' : facing ? '#5d5866' : 'var(--acc)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 16 + Math.floor((CODE_TXT.length - 16) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.cards + .5 - .15, A.cards + .5))).toFixed(2); var rk = out(P(t, A.cards + .5 + .05, A.cards + .5 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.flash - .1, A.menus, A.price].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.every - .1 ? 'THE BACK, READ FROM BEHIND' : t < A.fix - .12 ? 'BOTH SIDES ARE SEE-THROUGH' : t < A.now - .2 ? 'FACING AWAY = HIDDEN' : t < A.works - .08 ? 'ONE SIDE AT A TIME' : t < A.cards + .5 ? 'ANY CARD THAT TURNS' : 'SEND TO WHOEVER BUILT YOUR CARDS';
+    dl2.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.cards + .5 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'TEXT ' + (bad ? '<b class="r">REVERSED</b>' : '<b class="y">READS RIGHT</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.every - .1 ? 'ONE CARD, TWO SIDES' : t < A.fix - .2 ? 'PULLED APART' : t < A.now - .2 ? 'THE FIX' : 'FLIP IT AS OFTEN AS YOU LIKE';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(hide|right)/i.test(w.d) ? 'var(--acc)' : /^(through|see)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a real card on a table: it slides, turns and lands; paper moves as the two sides come apart; keys while the rule types
+  function buildCues(){
+    var Q = [{ t: .15, k: 'tick', take: 'paper_touch1', g: .3 }, { t: 1.25, k: 'tick', take: 'paper_touch2', g: .26 }, { t: A.leave, k: 'swish', take: 'paper_slide1', d: .5, g: .4 }];
+    function flip(a, n){ Q.push({ t: a - .04, k: 'swish', take: n % 2 ? 'paper_slide2' : 'paper_slide1', d: .5, g: .36, p: n % 3 - 1 }, { t: a + .44, k: 'tap', take: n % 2 ? 'tap2' : 'paper_snap', g: .4, p: n % 4 }); }
+    flip(A.reading - .1, 0); flip(A.thr - .2, 1);
+    Q.push({ t: A.front, k: 'tick', take: 'paper_touch2', g: .24 }, { t: A.every, k: 'swish', take: 'paper_open', d: .7, g: .45 }, { t: A.behind, k: 'tick', take: 'glass_tap', g: .22 }, { t: A.glass, k: 'tap', take: 'glass_tap', g: .4 }, { t: A.hide + 1.1, k: 'thud', g: .34 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.hide + .05, k: 'swish', take: 'paper_slide2', d: .7, g: .4 }, { t: A.first, k: 'tap', g: .3, p: 3 });
+    flip(A.flip - .1, 2); A.fl.forEach(function(a, i){ if (a < DUR - .7) flip(a, i + 3); });
+    [A.flash, A.menus, A.price].forEach(function(a, i){ Q.push({ t: a, k: 'tick', g: .22, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ paint(); window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

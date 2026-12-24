@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why is your menu stuck under the card?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 92 (Sun 3 Jan 2027): "Why is your menu stuck under the card?" in the November look (design/nov-look.md, house
+   web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: a sticky header is a stacking context of its own, so z-index: 9999 on the menu inside it only counts inside the header. The header has
+   no z-index, the card is positioned and comes later in the HTML, so the card is painted on top of both. Fix: header { z-index: 1; }.
+   Four sheets in one 3D space: seen flat they are the page; tilted, you see which sheet lies on which. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the page as four sheets (canvases) in one 3D space */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;perspective:1500px;perspective-origin:50% 40%}
+#w3{position:absolute;left:0;top:0;width:468px;height:306px;transform-style:preserve-3d}
+#w3 canvas{position:absolute;left:0;top:0;width:468px;height:306px}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">LAYERS</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span></span><span class="ln"><span>menu</span> <span class="acc">stuck</span></span><span class="ln"><span>under</span> <span>the</span></span><span class="ln"><span>card?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><div id="w3"><canvas id="q0" width="1404" height="918"></canvas><canvas id="q1" width="1404" height="918"></canvas><canvas id="q2" width="1404" height="918"></canvas><canvas id="q3" width="1404" height="918"></canvas></div></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Number the parent</div>
+  <div id="uses" class="lay"><span>Dropdowns</span><span>Popups</span><span>Banners</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on dropdowns, popups and banners.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the sheets, drawn at 3x; a sheet is only drawn again when what is on it changes
+  var KEY = {};
+  function sheet(i, key, fn){ if (KEY[i] === key) return; KEY[i] = key; var c = $('q' + i).getContext('2d'); c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 468, 306); fn(c); }
+  function box(c, x, y, w, h, q, f, st, lw){ c.beginPath(); c.roundRect(x, y, w, h, q); if (f) { c.fillStyle = f; c.fill(); } if (st) { c.strokeStyle = st; c.lineWidth = lw || 1.5; c.stroke(); } }
+  function txt(c, t, x, y, f, col, al){ c.font = f; c.fillStyle = col; c.textAlign = al || 'left'; c.fillText(t, x, y); c.textAlign = 'left'; }
+  function chip(c, x, y, t, f, col){ c.font = "700 20px 'JetBrains Mono'"; var w = c.measureText(t).width + 22; box(c, x - w, y, w, 32, 16, f); txt(c, t, x - w / 2, y + 23, "700 20px 'JetBrains Mono'", col, 'center'); }
+  function cup(c, x, y, r, col){ c.fillStyle = col; c.beginPath(); c.moveTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.quadraticCurveTo(x + r, y + r * .9, x, y + r * .9); c.quadraticCurveTo(x - r, y + r * .9, x - r, y - r * .7); c.fill(); c.strokeStyle = col; c.lineWidth = r * .24; c.beginPath(); c.arc(x + r * 1.02, y - r * .05, r * .42, -1.4, 1.4); c.stroke(); }
+  var A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { its: at('its'), huge: at('huge'), only: at('only'), counts: at('counts'), inside: at('inside'), header: at('header'), h2: at('header', 2), no: at('no'), number: at('number'), lands: at('lands'), top: at('top'), both: at('top'),
+      fix: at('fix'), num2: at('number', 2), h3: at('header', 3), not: at('not'), now: at('now'), up: at('up'), one: at('one'), takes: at('takes'), along: at('along'), works: at('works'), popups: at('dropdowns'), tooltips: at('popups'), drops: at('banners') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.its - .5, A.hookIn + .2);
+    A.codeEnd = A.now - .7;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    SW = [[.1, 1], [.95, 1], [1.8, 1]]; for (var q = A.popups; q < DUR - 1.2; q += 1.5) SW.push([q, 2]);
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the menu keeps opening on top of the card']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the menu opens under the card'], [A.fix - .2, A.now - .1, 'the fix: a number on the header'], [A.now - .1, DUR, 'the header and its menu lie on top']],
+      steps: [[0, A.only - .2], [A.only - .2, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the page rises'], [A.only, A.only + .9, 'the page tilts, its sheets come apart'], [A.up - .1, A.up + .6, 'the header goes above the card'], [A.takes, A.takes + .9, 'flat again']] };
+    buildCues();
+  }
+  // how far the menu is open: it opens again and again under the question and at the end
+  function open(t){ var k = 1; SW.forEach(function(g){ if (t >= g[0] - .16) k = t < g[0] ? 1 - P(t, g[0] - .16, g[0]) : out(P(t, g[0], g[0] + .3)); }); return k; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">header {</span>\n  position: sticky;\n  <b>z-index: 1;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    var ap = io(P(t, A.only - .1, A.only + .8)) * (1 - io(P(t, A.takes + .1, A.takes + .95))), up = io(P(t, A.up - .1, A.up + .55)), bad = up < .5, sway = Math.sin((t - A.only) * 1.7);
+    $('w3').style.transform = 'translateY(' + (68 * ap).toFixed(1) + 'px) rotateX(' + (57 * ap).toFixed(2) + 'deg) rotateZ(' + ((-24 + 7 * sway) * ap).toFixed(2) + 'deg) scale(' + (1 - .33 * ap).toFixed(3) + ')';
+    // height of each sheet above the page: the card (later in the HTML) over the header, until the header has a number
+    var hop = 12 * Math.sin(Math.PI * P(t, A.lands - .3, A.lands + .12)) * ap;
+    var zH = mix(1, 3, up) + ap * mix(26, 176, up), zM = zH + .5 + ap * 34, zC = 2 + ap * mix(200, 34, up) + hop;
+    var op = open(t), tilt = ap > .02, tray = Math.round(10 * win(t, A.inside, A.takes, .25)) / 10, lit = t >= A.num2;
+    var tries = t < A.leave ? ['1', '99', '999', '9999'][t < .95 ? 1 : t < 1.8 ? 2 : 3] : '9999';
+    [0, zH, zM, zC].forEach(function(z, i){ $('q' + i).style.transform = 'translateZ(' + z.toFixed(2) + 'px)'; });
+    var S1 = "600 20px Inter", S2 = "700 22px Inter";
+    sheet(0, 'a', function(c){ box(c, 1, 1, 466, 304, 26, '#1c1a1f', '#34303c', 2); txt(c, 'Roasted this week', 30, 292, "600 18px Inter", '#8d877c'); });
+    sheet(1, 'h' + tray + lit + (t >= A.h2 && t < A.fix), function(c){
+      if (tray) { c.globalAlpha = tray; c.setLineDash([10, 8]); box(c, 8, 8, 452, 262, 22, null, up > .5 || lit ? '#ffb547' : '#ff5a4a', 3); c.setLineDash([]); c.globalAlpha = 1; }
+      box(c, 16, 16, 436, 62, 18, '#3a3446', '#544d63'); cup(c, 46, 47, 12, '#f2efe8'); txt(c, 'Juniper', 70, 55, "800 26px 'Bricolage Grotesque'", '#f2efe8'); txt(c, 'Menu', 362, 54, S2, '#f2efe8'); c.strokeStyle = '#f2efe8'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(432, 43); c.lineTo(438, 50); c.lineTo(444, 43); c.stroke();
+      if (t >= A.h2) chip(c, 250, 31, lit ? '1' : 'none', lit ? '#ffb547' : '#ff5a4a', '#1c1a1f'); });
+    sheet(2, 'm' + op.toFixed(3) + tries, function(c){ if (op <= .01) return; var h = 178 * op; c.save(); c.beginPath(); c.rect(230, 84, 222, h + 2); c.clip();
+      box(c, 232, 86 - 178 * (1 - op), 218, 176, 18, '#55496b', '#7a6b93', 2); ['Coffee', 'Bakes', 'Gift cards'].forEach(function(n, i){ var y = 86 - 178 * (1 - op) + 44 + i * 50; txt(c, n, 254, y, S2, '#f2efe8'); if (i) { c.fillStyle = 'rgba(242,239,232,.14)'; c.fillRect(250, y - 34, 182, 1.5); } });
+      chip(c, 440, 96 - 178 * (1 - op), tries, '#1c1a1f', '#ffb547'); c.restore(); });
+    sheet(3, 'c', function(c){ var g = c.createLinearGradient(16, 132, 452, 270); g.addColorStop(0, '#ffc268'); g.addColorStop(1, '#f5a531'); c.fillStyle = g; c.beginPath(); c.roundRect(16, 132, 436, 132, 20); c.fill(); txt(c, 'Winter roast', 40, 186, "800 40px 'Bricolage Grotesque'", '#1c1a1f'); txt(c, 'Plum, cocoa, rye', 42, 218, S1, '#1c1a1f'); cup(c, 392, 196, 27, '#1c1a1f'); });
+    // the part of the menu you cannot see, marked while it is under the card
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var ph = t < A.fix ? 0 : 1, k0 = P(t, A.its - .05, A.its + .2), k1 = P(t, A.no - .1, A.no + .15);
+    $('nA').textContent = ph ? '1' : '9999'; $('nB').textContent = ph ? '9999' : 'None'; $('lA').textContent = ph ? 'Header' : 'Menu'; $('lB').textContent = ph ? 'Menu, inside it' : 'Header';
+    $('nA').style.opacity = $('lA').style.opacity = k0.toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
+    $('nA').style.color = ph ? 'var(--acc)' : 'var(--paper)'; $('nB').style.color = ph ? 'var(--paper)' : 'var(--red)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.drops + .8 - .15, A.drops + .8))).toFixed(2); var rk = out(P(t, A.drops + .8 + .05, A.drops + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.popups, A.tooltips, A.drops].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.h2 - .1 ? 'HUGE, BUT ONLY IN THE HEADER' : t < A.fix - .12 ? 'NO NUMBER: LATER GOES ON TOP' : t < A.now - .2 ? 'NUMBER THE PARENT' : t < A.works - .08 ? 'HEADER UP, MENU COMES ALONG' : t < A.drops + .8 ? 'ANYTHING THAT OPENS ON TOP' : 'SEND TO WHOEVER TYPED 9999';
+    dl2.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.drops + .8 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'MENU ' + (bad ? '<b class="r">UNDER</b>' : '<b class="y">ON TOP</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.only - .1 ? 'Z-INDEX: 9999' : t < A.fix - .2 ? 'THE PAGE, PULLED APART' : t < A.up - .1 ? 'THE FIX' : 'THE HEADER IS ON TOP';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(header,|up|one)/i.test(w.d) ? 'var(--acc)' : /^(inside|no|top)$/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: sheets of card on a table: the menu slides open, the page comes apart, the card lands; keys while the rule types
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .35 }];
+    SW.forEach(function(g, i){ if (g[0] < DUR - .5) Q.push({ t: g[0], k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .4, g: .34, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tick', take: i % 2 ? 'paper_touch2' : 'paper_touch1', g: .26, p: i % 4 }); });
+    Q.push({ t: A.huge, k: 'tap', g: .3, p: 2 }, { t: A.only - .05, k: 'swish', take: 'paper_open', d: .8, g: .42 }, { t: A.inside, k: 'tick', take: 'paper_touch1', g: .3, p: 2 }, { t: A.no, k: 'tap', g: .32, p: -1 }, { t: A.lands - .25, k: 'swish', d: .3, g: .28 }, { t: A.lands + .12, k: 'thud', g: .42 }, { t: A.fix - .2, k: 'swish', d: .4, g: .3 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.num2, k: 'tap', g: .34, p: 4 }, { t: A.up - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.up + .5, k: 'tap', take: 'paper_snap', g: .4 }, { t: A.takes + .1, k: 'swish', take: 'paper_open', d: .8, g: .34, p: -1 }, { t: A.takes + .9, k: 'thud', g: .34 });
+    [A.tooltips, A.drops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

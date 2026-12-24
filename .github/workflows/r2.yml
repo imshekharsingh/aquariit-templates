@@ -119,14 +119,16 @@ jobs:
           F_KEY: ${{ inputs.src }}
         run: |
           # src = one or more R2 keys, comma separated: c/<name>-cover.jpg = the exact stored cover; <key>.mp4 = one frame a second, small;
-          # <key>.mp4@1.5 = the full-size frame at 1.5 s; <key>.mp4@audio = its sound, small (AAC), to compare two renders. Each prints FILE and SHEET <key> <base64>.
+          # <key>.mp4@1.5 = the full-size frame at 1.5 s; <key>.mp4@video = every frame, small (VID lines), to find a fault that lasts a few frames; <key>.mp4@audio = its sound, small (AAC), to compare two renders. Each prints FILE and SHEET <key> <base64>.
           need() { command -v ffmpeg >/dev/null && return; for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }; }
           IFS=, read -ra KEYS <<< "$F_KEY"
           for K in "${KEYS[@]}"; do
             if [[ "$K" =~ ^c/showreel-[a-z0-9-]+-cover\.jpg$ ]]; then bash scripts/r2.sh get "$K" sheet.jpg || { echo "::error::$K not found"; continue; }
-            elif [[ "$K" =~ ^((drafts|v)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
+            elif [[ "$K" =~ ^((drafts|v)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio|video))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
               bash scripts/r2.sh get "$F" in.mp4 || { echo "::error::$F not found"; continue; }
               echo "FILE: $F $(stat -c %s in.mp4) bytes, $(ffprobe -v error -show_entries format=duration -of csv=p=0 in.mp4) s, sha256 $(sha256sum in.mp4 | cut -c1-16)"
+              if [ "$T" = video ]; then ffmpeg -y -v error -i in.mp4 -an -vf "fps=30,scale=360:640" -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart small.mp4
+                echo "FILE: $K small $(stat -c %s small.mp4) bytes"; base64 -w0 small.mp4 | fold -w 30000 | awk -v k="$K" '{print "VID " k " " NR " " $0}'; continue; fi
               if [ "$T" = audio ]; then ffmpeg -y -v error -i in.mp4 -vn -ac 1 -ar 16000 -c:a aac -b:a 40k -f adts -movflags +faststart sheet.jpg
               elif [ -n "$T" ]; then ffmpeg -y -v error -ss "$T" -i in.mp4 -frames:v 1 -q:v 2 sheet.jpg
               else ffmpeg -y -v error -i in.mp4 -vf "fps=1:start_time=0:round=down,scale=180:320,tile=8x8" -frames:v 1 -q:v 5 sheet.jpg; fi

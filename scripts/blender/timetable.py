@@ -62,7 +62,7 @@ for f in range(NF):
     for i,(p,y) in enumerate(pins):
         a=B['pin']+.18+.16*i; q=ease(t,a,a+.24); p.scale=(.8,)*3; p.location=(-L+1.75+1.3*i,TY+TH/2-.47,Z+.26+5*(1-q)); p.hide_render=t<a; key(p,f,'location','hide_render')
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),4.62+1.2*(1-q),.30+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']
-    nam.hide_render=t<B['lift']; toy.location=(6.0-t*.25,0,0)
+    nam.hide_render=t<B['lift']; toy.location=(8.2-t*.25-3.8*ease(t,5.7,9.4),0,0)
     for o in(cod,nam): key(o,f,'hide_render')
     for o in(touch,cod,toy): key(o,f,'location')
     key(cod,f,'rotation_euler')

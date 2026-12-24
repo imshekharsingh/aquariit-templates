@@ -1,7 +1,7 @@
 # Review: showreel-100-timetable (web new-look trial, postOn 2026-12-25 postAt 17:30 IST)
 
 IDEA: You scroll a timetable sideways for the fare and the station names roll away with the rest. Fix: the first column sticky.
-STEP: Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render run to come (418 frames, 24 fps, 17.4 s), then Blender finish (timetable.captions.json, snd_timetable.py, voice_run 51503425984).
+STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (418 frames, 24 fps, 17.4 s), then Blender finish (timetable.captions.json, snd_timetable.py, voice_run 51503425984).
 NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_timetable.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/timetable.py, paper.py, ui-timetable.html, snd_timetable.py, snd_paper.py, timetable.captions.json, timetable.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
@@ -22,4 +22,4 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 8. Sound: PASS: real recordings (paper, cardboard, wood, CC0), one for each visible action, a quiet place underneath, no music; every word at least 5 dB over the effects; about -14 LUFS. Measured, not listened to by a person yet
 10. Facts: PASS: MDN position (sticky is offset from the nearest scrolling ancestor, needs an inset). Tested in Chromium in a table with overflow-x: auto: the name cell sits at -198 px plain, 0 px with position: sticky; left: 0; without a background the numbers show through
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-25, postAt 17:30, caption, keywords, sources); caption ends with the follow line and a question
-17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 4.6 of 255, measured on the moving cut
+17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 6.1 of 255, measured on the moving cut
