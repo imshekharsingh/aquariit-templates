@@ -9,7 +9,7 @@ TRIED AND REJECTED: tea as an orange see-through paint (now light really bends t
 CURRENT DRAFT: none (full render to come)
 CLIENT NOTES: 0 of 0 hold
 ## LOCKED
-- 1. The dribble runs back under the spout from the very first frame.
+- 1. The pot with its lid is in the first frame, and the dribble runs back under the spout from the very first frame.
 - 2. The tea is clear amber, one body of liquid with its drop.
 - 3. The clean pour is one smooth arc.
 - 4. No brands and no source line on screen; sources are named in the caption.
