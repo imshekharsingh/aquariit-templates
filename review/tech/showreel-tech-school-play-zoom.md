@@ -14,7 +14,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 3. Safe zone: PASS: SAFE ZONE: ok by eye; captions sit in the top band (from y 118) or at y 1385 to about 1560, clear of the side buttons
 4. No overlap: PASS: OVERLAP: none; TEXT CLEAR: ok by eye on the same frames, no caption touches the phone, the tags or the piggy bank
 6. Subtitles: PASS: bold white, at most 2 lines, every voice line shown
-7. Voice: PASS: VOICE: the client's pick (voice C, 24 Dec); every word checked by transcript against the captions; the client played the small cut with this voice at 13:54 IST, the finished film has not been listened to by a person yet
+7. Voice: PASS: VOICE: every line fits its scene (voiced/zoom.json starts against the stored frames, one a second); the client's pick (voice C, 24 Dec); every word checked by transcript against the captions; the client played the small cut with this voice at 13:54 IST, the finished film has not been listened to by a person yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.1 LUFS, loudest point -2.3 dB (ebur128 peak); the sound runs the whole film
 10. Facts: PASS: Which? and Honor on digital zoom (a crop, enlarged) against optical zoom; Samsung, Apple and Google spec pages for the zoom lenses named (5x, 4x, 5x), read 24 Dec by the maker
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-24, postAt 21:30, caption, keywords, sources)
