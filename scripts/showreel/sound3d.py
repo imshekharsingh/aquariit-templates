@@ -90,15 +90,18 @@ def mix(F, vox, dur):   # F = CUES.fx3d, vox = the voice (2 x n); returns the wh
     ve = np.convolve(np.abs(voice), np.ones(4800) / 4800, 'same'); act = np.clip(np.convolve(np.clip(ve / (ve.max() * .25 + 1e-9), 0, 1), np.ones(9600) / 9600, 'same') * 1.6, 0, 1)
     h = SR // 100; a = act[:N // h * h].reshape(-1, h).max(1); a = np.array([a[max(0, i - 40):i + 8].max() for i in range(len(a))]); act = np.interp(np.arange(N), np.arange(len(a)) * h, a)   # duck 0.08 s before a word, hold 0.4 s after
     w = lp(r.standard_normal(N), 5000); amb = (w - lp(w, 1500)) * .5 + lp(r.standard_normal(N), 160) * 1.5   # the street's own air
+    level = lambda x: np.sqrt((x ** 2).mean())
+    if F.get('room') is not None:   # a recorded room in place of the tone and the made-up air, F['roomDb'] (30) under the voice
+        said = voice[np.abs(voice) > np.abs(voice).max() * .1]; m = np.resize(F['room'], N); bed = np.zeros(N); amb = m / level(m) * level(said) * 10 ** (-F.get('roomDb', 30) / 20) / .012
     g = np.ones(N)
     if F.get('gap'): g = 1 - np.clip((t - F['gap'][0]) / .05, 0, 1) * np.clip((F['gap'][1] - t) / .02, 0, 1)   # a beat of silence before a hit
-    under = bed * .03 * (1 - .85 * act) * g + amb * .012 * (1 - .6 * act) * g * np.clip(t / .3, 0, 1) * np.clip((dur - t) / .6, 0, 1); fx *= 1 - .75 * act   # effects drop 12 dB while words are spoken
+    under = bed * .03 * (1 - .85 * act) * g + amb * .012 * (1 - .6 * act) * g * np.clip(t / .3, 0, 1) * np.clip((dur - t) / .6, 0, 1); fx *= 1 - F.get('duck', .75) * act   # effects drop 12 dB while words are spoken (duck .5 = 6 dB)
     W = SR // 10; k = N // W; rms = lambda x: np.sqrt((x[:k * W].reshape(k, W) ** 2).mean(1)); v = rms(voice); talk = v > v.max() * .1; res = []
     for name, V, O in [('full', voice, fx + under), ('phone', hp(voice), hp(fx + under))]:
         m = np.where(talk, 20 * np.log10(rms(V) / np.maximum(rms(O), 1e-9) + 1e-12), 99); res.append((name, float(m.min()), int(m.argmin()) / 10))
     ok = v.max() < 1e-4 or all(x[1] >= 12 for x in res)
     print('VOICE CLEAR: ' + ('PASS' if ok else 'FAIL') + ' ' + '; '.join(f'{n}: worst {d:.1f} dB under the voice at {s:.1f} s' for n, d, s in res) + ' (needs 12 dB+ in every 0.1 s the voice speaks)')
-    print(f"SOUND SOURCE: 3D-lane effects made for this reel (sound3d.py, {len(F['cues'])} cues: {', '.join(sorted({c['kind'] for c in F['cues']}))})")
+    print(f"SOUND SOURCE: {F.get('source', '3D-lane effects made for this reel')} (sound3d.py, {len(F['cues'])} cues: {', '.join(sorted({c['kind'] for c in F['cues']}))})")
     out = vox + fx + under; out = out * min(1, .8 / (np.abs(out).max() + 1e-9))
     if not ok: sys.exit('::error::VOICE CLEAR: an effect covers the voice')
     return out
