@@ -13,6 +13,11 @@ Format (at most 6 lines):
 - Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
 - 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
 - The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
+## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
+- scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
+- swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.
+- Full renders, in this order: timetable, scoop, swipe, shycard, then the rest as each small film is checked.
+
 ## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
 - Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
 - Midnight at nine (Thu 31 Dec, a family chat) and the door frame (Fri 1 Jan, paper figures with skin and faces): showreel.yml, 3 parts each.

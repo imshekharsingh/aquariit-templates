@@ -2,7 +2,7 @@
  "name": "showreel-116-popupx",
  "engine": "blender",
  "scene": "scripts/blender/popupx.py",
- "dur": 17.5,
+ "dur": 15.792,
  "fps": 24,
  "voice": {
   "text": "Why can't you close this popup? You tap, and there's no X. It's taller than your screen, so the button is stuck above the top. Here's the fix: give it a height it can't pass. Now it rolls up to fit, and the X comes back.",
