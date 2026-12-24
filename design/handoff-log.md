@@ -5190,6 +5190,8 @@ On a phone the note was below the video, out of view with Approve already showin
 ## 24 Dec 2026 ~08:30 IST · Pay button trial: the look recorded
 showreel-99-paytap (Mon 28 Dec 20:00 web trial, finish run 51490672308): looked OK by the coordinator (16 full-size frames of the picture + the cover); the sound was changed after that look and is not checked by ear, so the review sheet asks the client to play it with sound.
 
+## 24 Dec 2026 ~08:15 IST · Turns Out Nº 4, escalator brushes: files ready, render held
+showreel-c3-why-escalator-brushes (planned Tue 29 Dec 20:00, hidden): scripts/blender/escalator.py, snd_escalator.py, escalator.captions.json, cover, captions.json entry, review file. The full render waits until the client has seen the stop sign and the manhole; the exact run inputs are in the review file.
 ## 24 Dec 2026 ~08:15 IST · Keyboard reel: cover without the band
 showreel-92-kbcover: the band cut through the keyboard, so its cover is now the full 2.1 s frame (cover.image). The film matches the draft the coordinator watched.
 
