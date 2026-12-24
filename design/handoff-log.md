@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
+- Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
+- Midnight at nine (Thu 31 Dec, a family chat) and the door frame (Fri 1 Jan, paper figures with skin and faces): showreel.yml, 3 parts each.
+- Covers and post texts for these three and the spare key. The half pencil moves to Mon 4 Jan, Mum's soup comes forward to Wed 30 Dec. Nobody has listened to any mix.
+
 ## 24 Dec 2026 ~17:10 IST · claude/project-thread-bauu45 · One Last Thing: the neighbour upstairs, and opening lines
 - Neighbour (Sun 27 Dec): scene, cover and words in the repository; every sound a real recording, the cello on its own layer (scripts/sound/foley/neighbour_cello.flac). Next: showreel.yml, 3 parts.
 - Tree (Sat 26 Dec) and neighbour open with one short line for viewers with the sound off; the dog and the spare key have none, so the two can be compared on Fri 1 Jan.
