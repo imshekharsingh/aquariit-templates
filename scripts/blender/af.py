@@ -105,7 +105,9 @@ for i in range(5): o=sculpt('b2',rbox((.48,0,0),(.38,.20,.05),.05),(0,-.4,-.2),(
 FN2=d_(); FN2.parent=CAV; FN2.location=(0,3.9,2.45)
 # ---- what each one uses: one block against three
 d_=group('blocks'); BLK=[]
-for i,x in enumerate((-2.55,.45,1.55,2.65)): o=lib.rbox('bk',.92,.92,.92,.10,OR if i==0 else CRM,.05); o.location=(x,-2.2,0); BLK.append((o,x))
+for i in range(4): o=lib.rbox('bk',.90,.90,.90,.10,OR if i==0 else CRM,.05); BLK.append((o,1.22 if i==0 else 3.03,6.04+.91*max(0,i-1)))
+WF=bpy.data.fonts.load(f'{HERE}/../../cover/InterDisplay-Bold.otf'); WI=mat('wink',(.02,.035,.04),.5)
+for w,x in(('Air fryer',1.22),('Oven',3.03)): o=lib.rbox('lc',1.66,.07,.66,.05,CRM,.03); o.location=(x,-.60,5.40); c=bpy.data.curves.new('lb','FONT'); c.body=w; c.font=WF; c.size=.41; c.align_x='CENTER'; c.align_y='CENTER'; c.materials.append(WI); o=link(bpy.data.objects.new('lb',c)); o.rotation_euler=(math.pi/2,0,0); o.location=(x,-.642,5.745)
 BK=d_()
 PT=group('plant'); lathe('pot',[(0,0),(.62,0),(.80,1.15),(.86,1.15),(.86,1.32),(.74,1.32),(.70,1.05),(0,1.05)],m=OR); LEAF=sm('leaf',(.03,.30,.10),.45,.3)
 for i in range(9): a=2*math.pi*i/9+.3; h=1.5+.5*(i%3); o=sculpt('lf',cushion((0,0,.62),(.24,.05,.62),.045),(-.4,-.2,-.2),(.4,.2,1.5),.03,LEAF); o.rotation_mode='XYZ'; o.rotation_euler=(.35+.28*(i%3),0,a); o.location=(0,0,1.0)
@@ -119,7 +121,7 @@ def frame(t):
     elif i==3: show(RK,True); show(CAV,True); k=e(tl,.9,2.3); RK.location=(0,-2.4+4.0*k,.22); FN2.rotation_euler=(math.pi/2,-13*tl,0); far(mix((0,-.8,3.0),(0,-.6,3.0),q),mix(-9,-4,q),mix(19,16,q),mix(7.6,7.2,q),fs=1.2)
     elif i==4:
         show(AF,True); show(OV,True); show(KIT,True); show(BK,True); AF.scale=(.86,)*3; AF.location=(-1.35,1.1,6.04)
-        for j,(o,x) in enumerate(BLK): b=3.3 if j==0 else 3.75+.35*j; u=e(tl,b,b+.3); o.location=(x,-2.2,2.6*(1-u)); o.hide_render=bool(u<=0)
+        for j,(o,x,z) in enumerate(BLK): b=3.3 if j==0 else 3.75+.35*j; u=e(tl,b,b+.3); o.location=(x,.35,z+1.3*(1-u)); o.hide_render=bool(u<=0)
         far((0,0,5.40),mix(-6,-2,q),mix(10,8,q),mix(8.2,7.9,q),fs=1.5)
     else:
         show(OV,True); show(KIT,True); AF.scale=(.86,)*3; k=e(tl,1.2,2.2); show(AF,k<1); show(PT,tl>2.3); AF.location=(-1.35-7*k,1.1,6.04); u=e(tl,2.3,3.3); PT.location=(-.7+6.5*(1-u),1.0,6.04); PT.scale=(1.15,)*3; far((0,0,5.40),mix(4,1,q),mix(10,8,q),mix(8.1,7.8,q),fs=1.5)
