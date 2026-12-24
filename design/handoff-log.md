@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~13:35 IST · claude/project-thread-qystso · Tech Fri 25 Dec: the crying baby reel, longer and with the picked voice
+- cry.py is 764 frames (31.8 s) and adds two shots: engine noise vs voices in two tubes, and ear tips S, M, L. TNEW/TOLD map film time to shot time.
+- Sound: voiced/cry.json + mix_cry.py (private route, sound=private). cry.flac (old voice) is deleted.
+Next: blender.yml scene cry, name tech-crying-baby, 764 frames, 26 samples, parts 16, at_once 8; Blender sound reel cry; Blender finish with cry.captions.json.
+
 ## 24 Dec 2026 ~13:20 IST · claude/project-thread-qystso · Blender render can hold back jobs
 - blender.yml has at_once: how many of the parts run together. A slow machine needs ~103 s a frame at full size, so 93 frames a part would pass the 120-minute stop. Long reels: parts 16, at_once 8.
 
