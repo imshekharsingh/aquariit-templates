@@ -1,0 +1,88 @@
+{
+ "series": "c3",
+ "ep": 10,
+ "plain": true,
+ "hook": [
+  [
+   "Those little dots aren't",
+   "there to look nice."
+  ],
+  0,
+  4.6
+ ],
+ "title": [
+  [
+   "Why do jeans have",
+   "metal dots?"
+  ],
+  4.65,
+  7.1
+ ],
+ "captions": [
+  [
+   7.3,
+   9.2,
+   "Every time you\nstuff something in,"
+  ],
+  [
+   9.25,
+   11.3,
+   "the pocket corner\ntakes the pull."
+  ],
+  [
+   11.85,
+   13.0,
+   "With only thread,"
+  ],
+  [
+   13.0,
+   14.9,
+   "the stitches snap\none by one,"
+  ],
+  [
+   14.9,
+   16.8,
+   "and the corner rips."
+  ],
+  [
+   17.1,
+   17.8,
+   "Turns out,"
+  ],
+  [
+   17.8,
+   19.3,
+   "the dot is a rivet."
+  ],
+  [
+   19.4,
+   21.1,
+   "It clamps the cloth together,"
+  ],
+  [
+   21.1,
+   22.6,
+   "so the corner holds."
+  ],
+  [
+   23.6,
+   26.45,
+   "Send this to the friend\nwith the heaviest pockets."
+  ]
+ ],
+ "close": [
+  [
+   7.0,
+   22.6
+  ]
+ ],
+ "end": [
+  [
+   "Not for show.",
+   "It saves the corner."
+  ],
+  "top",
+  26.55
+ ],
+ "close_y": 236
+}

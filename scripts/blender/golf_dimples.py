@@ -39,7 +39,7 @@ def flag(x,y,txt,m):
         for z in(6.1,8.5): v.append((i/nx*4.2,.22*math.sin(i/nx*5),z))
     f=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(nx)]; o=mesh('cloth',v,f,[m]); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.05; o.parent=g
     c=bpy.data.curves.new('txt','FONT'); c.body=txt; c.size=1.7; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.03; c.font=bpy.data.fonts.load(str(HERE.parent/'cover'/'InterDisplay-Bold.otf')); c.materials.append(FOREST); o=link(bpy.data.objects.new('txt',c)); o.location=(2.1,.42,7.3); o.rotation_euler=(math.pi/2,0,math.pi); o.parent=g; return g
-flag(-7.4,D1,'HALF',CREAM); flag(-7.4,D2,'FULL',MARI)
+FL=(flag(-7.4,D1,'HALF',CREAM),flag(-7.4,D2,'FULL',MARI))
 SM=ball('SM',False); DM=ball('DM',True,7); SM.parent=RNG; DM.parent=RNG
 for x in X: t_=tee(x,0,CREAM); t_.parent=RNG
 def club(x):
@@ -121,6 +121,7 @@ def state(t):
         for c in CL:
             a=.42*(1-e(tt,-.12,.38)**1.4)-1.25*e(tt,.34,.95); c.location=(X[CL.index(c)],0,0); L=22.; c.rotation_euler=(a,0,0); c.location=(X[CL.index(c)],R*.55+L*-math.sin(a)*-1+.0,H0+.15+L*(1-math.cos(a)))
         for c in CL: vis(c,-1<tt<.62)
+        for g,T in zip(FL,(1.35,2.35)): q=max(0,tt-T+.12); k=max(.001,min(1,q/.16)+.22*math.exp(-9*max(0,q-.16))*math.sin(26*max(0,q-.16))); g.scale=(1,1,k); vis(g,q>0)      # each flag springs up as its ball lands
     else:
         q=0. if n==2 else e(t,19.70,20.95) if n==3 else 1.; morph(q)
         ms=0 if n==1 else 1
@@ -132,10 +133,10 @@ def state(t):
         BLD.rotation_euler=(t*17,0,0)
     return n
 CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,4.6),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,1.5),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
- 1:[(5.95,(3.6,8.8,12.8),(-.1,.2,7.3),58,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,7.2),64,(.4,1.6,7.6),.30,-4)],
+ 1:[(5.95,(3.6,8.8,12.8),(-.1,.2,8.05),48,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,8.0),50,(.4,1.6,7.6),.30,-4)],
  2:[(8.75,(8.5,20.5,18.5),(-1.4,0,5.6),50,(0,1.5,7),.42,-7),(13.,(3.5,22.5,19.),(-2.9,0,5.4),49,(-1,1.5,7),.45,-4),(18.95,(-.5,22.5,19.),(-3.7,0,5.4),47,(-2,1.5,7),.45,-2)],
  3:[(18.95,(3.4,18.8,16.8),(-3.6,0,5.6),47,(-.6,1.6,7.2),.36,-6),(21.6,(2.4,18.2,16.2),(-3.0,0,5.7),49,(-.8,1.6,7.2),.36,-4),(24.6,(.6,17.,15.2),(-1.5,0,5.9),54,(-1,1.6,7.),.38,-2)],
- 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,4.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,4.6),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,4.6),44,(-3,-47,2.5),.6,2)]}
+ 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,4.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[SM,DM,ROD,MB,BLD,CAM]+CL

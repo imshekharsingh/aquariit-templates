@@ -1,6 +1,7 @@
 {
  "series": "c3",
  "ep": 8,
+ "plain": true,
  "hook": [
   [
    "The dent isn't there",
@@ -24,7 +25,7 @@
    "The fizz inside pushes hard\non every side."
   ],
   [
-   11.05,
+   11.2,
    12.45,
    "If the bottom were flat,"
   ],
@@ -57,6 +58,12 @@
    21.0,
    26.6,
    "Send this to the friend who\nalways shakes the can."
+  ]
+ ],
+ "close": [
+  [
+   6.85,
+   20.65
   ]
  ],
  "end": [

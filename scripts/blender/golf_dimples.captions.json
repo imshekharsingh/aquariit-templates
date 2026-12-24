@@ -1,6 +1,7 @@
 {
  "series": "c3",
  "ep": 6,
+ "plain": true,
  "hook": [
   [
    "Same hit. The smooth",
@@ -71,5 +72,6 @@
   ],
   null,
   28.0
- ]
+ ],
+ "end_y": 1430
 }
