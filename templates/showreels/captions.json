@@ -9023,5 +9023,305 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-100-timetable": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-25",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "concept": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-100-timetable.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "sticky first column css",
+   "table scroll horizontal mobile",
+   "position sticky left 0",
+   "responsive table css",
+   "freeze column css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: position (sticky: stays in the flow, then holds its offset from the nearest scrolling ancestor)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper timetable that rolls away over the edge with its own station names",
+   "hookType": "question",
+   "lengthS": 17.417,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  }
+ },
+ "showreel-101-menusnap": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-26",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "concept": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-101-menusnap.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "animate height auto css",
+   "dropdown animation css",
+   "grid-template-rows 0fr 1fr",
+   "accordion transition css",
+   "smooth dropdown menu",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: grid-template-rows (animates between lists of the same length)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-rows"
+   },
+   {
+    "title": "Web platform features: animated grid tracks, in every major browser since October 2022",
+    "url": "https://web-platform-dx.github.io/web-features-explorer/features/grid-animation"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a stiff menu card that claps open and knocks the order button down the counter",
+   "hookType": "question",
+   "lengthS": 19.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.8
+  }
+ },
+ "showreel-103-swipeaway": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-27",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\n\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "concept": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-103-swipeaway.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "overscroll-behavior-x contain",
+   "swipe goes back a page",
+   "photo carousel css",
+   "disable swipe back navigation",
+   "horizontal scroll css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "CSS Overscroll Behavior (W3C): contain stops scroll chaining and navigation gestures",
+    "url": "https://drafts.csswg.org/css-overscroll-1/"
+   },
+   {
+    "title": "MDN: overscroll-behavior-x",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior-x"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a cabin page that slides off the table under one swipe too many",
+   "hookType": "question",
+   "lengthS": 17.0,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
+ },
+ "showreel-102-shycard": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-28",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\n\nLift on hover: nice touch or too much? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "concept": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-102-shycard.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css hover flicker",
+   "card shakes on hover",
+   "hover translate flicker",
+   "card hover effect css",
+   "hover wrapper css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: :hover (matches while the pointer is over the element)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a product card that keeps jumping away from the mouse pointer",
+   "hookType": "question",
+   "lengthS": 17.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
+ },
+ "showreel-104-eggphoto": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-29",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\n\nSeen an egg in a real app? Name it 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "concept": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-104-eggphoto.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "flex-shrink 0",
+   "avatar squished css",
+   "image squashed flexbox",
+   "flexbox shrink image",
+   "round avatar css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: flex-shrink (starts at 1; only items above 0 give up space)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a round paper photo squeezed into an egg by the message next to it",
+   "hookType": "question",
+   "lengthS": 18.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  }
+ },
+ "showreel-105-menugap": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\n\nMenus that open on hover: keep or ban? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "concept": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-105-menugap.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "dropdown closes on hover",
+   "hover menu gap css",
+   "css dropdown hover gap",
+   "menu closes when moving mouse",
+   "before pseudo element bridge",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: ::before (a child of the element, so pointing at it counts as pointing at the menu)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before"
+   },
+   {
+    "title": "MDN: :hover (matches while the pointer is over the element)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a mouse pointer that drops into the gap under a button while the menu shuts",
+   "hookType": "question",
+   "lengthS": 16.417,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
  }
 }
