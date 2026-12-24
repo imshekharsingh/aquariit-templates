@@ -1,9 +1,10 @@
 [
  {
-  "from": 0.22,
+  "from": 0,
   "to": 1.5,
   "lines": [
-   "{o:20,000} on the box."
+   "Is a big power bank",
+   "{o:worth it?}"
   ],
   "y": 1470
  },

@@ -1,13 +1,13 @@
 [
-  {"from": 0.0, "to": 1.9, "lines": ["Where did the", "{b:station names} go?"], "ink": true, "y": 1412},
-  {"from": 2.2, "to": 4.0, "lines": ["You scroll across", "{b:for the fare,}"], "ink": true, "y": 1412},
-  {"from": 4.0, "to": 5.36, "lines": ["and the whole", "table {o:moves,}"], "ink": true, "y": 1412},
-  {"from": 5.36, "to": 6.75, "lines": ["{o:names and all.}"], "ink": true, "y": 1412},
-  {"from": 6.92, "to": 9.0, "lines": ["So where does", "the {o:09:15} go?"], "ink": true, "y": 1412},
-  {"from": 9.28, "to": 10.38, "lines": ["Here's the fix:"], "ink": true, "y": 1412},
-  {"from": 10.38, "to": 12.4, "lines": ["make the first", "column {b:sticky.}"], "ink": true, "y": 1412},
-  {"from": 12.6, "to": 14.1, "lines": ["Now the names", "{b:stay put,}"], "ink": true, "y": 1412},
-  {"from": 14.1, "to": 16.0, "lines": ["and the rest", "{b:slides under.}"], "ink": true, "y": 1412},
+  {"from": 0.0, "to": 1.9, "lines": ["Where did the", "{b:station names} go?"], "y": 1412},
+  {"from": 2.2, "to": 4.0, "lines": ["You scroll across", "{b:for the fare,}"], "y": 1412},
+  {"from": 4.0, "to": 5.36, "lines": ["and the whole", "table {o:moves,}"], "y": 1412},
+  {"from": 5.36, "to": 6.75, "lines": ["{o:names and all.}"], "y": 1412},
+  {"from": 6.92, "to": 9.0, "lines": ["So where does", "the {o:09:15} go?"], "y": 1412},
+  {"from": 9.28, "to": 10.38, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 10.38, "to": 12.4, "lines": ["make the first", "column {b:sticky.}"], "y": 1412},
+  {"from": 12.6, "to": 14.1, "lines": ["Now the names", "{b:stay put,}"], "y": 1412},
+  {"from": 14.1, "to": 16.0, "lines": ["and the rest", "{b:slides under.}"], "y": 1412},
   {"from": 0.0, "to": 16.0, "pill": "WEB FIX"},
   {"from": 16.0, "to": 17.5, "pill": "{o:Follow} for a one-line fix every day"}
 ]
