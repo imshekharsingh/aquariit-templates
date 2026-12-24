@@ -12,6 +12,7 @@ Format (at most 6 lines):
 - tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
 - techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
 - review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
+- Blender render: a part may take 4 hours (was 2; slow machines need twice the time), one stopped part no longer stops the others, and keep_from=<run id> renders only the parts that run did not finish.
 Next: Blender sound for pad, wet, tv, bar, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
 ## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
 - Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
