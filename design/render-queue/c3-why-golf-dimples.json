@@ -1,12 +1,12 @@
 {
   "ready": false,
   "workflow": "blender.yml",
-  "posts": "2026-12-28T17:30",
+  "posts": "2026-12-28T13:00",
   "since": "2026-12-24T17:45",
   "inputs": {
     "scene": "golf_dimples",
     "name": "c3-why-golf-dimples",
-    "frames": "734",
+    "frames": "530",
     "samples": "16",
     "parts": "16",
     "at_once": "8",
@@ -16,6 +16,6 @@
     "name": "c3-why-golf-dimples",
     "captions": "golf_dimples.captions.json",
     "sound": "snd_golf_dimples.py",
-    "voice_run": "51508444672"
+    "voice_run": "51566106639"
   }
 }

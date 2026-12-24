@@ -1,12 +1,12 @@
 {
   "ready": false,
   "workflow": "blender.yml",
-  "posts": "2026-12-30T17:30",
+  "posts": "2026-12-30T13:00",
   "since": "2026-12-24T17:45",
   "inputs": {
     "scene": "can_dent",
     "name": "c3-why-can-dent",
-    "frames": "638",
+    "frames": "601",
     "samples": "16",
     "parts": "16",
     "at_once": "8",
@@ -16,6 +16,6 @@
     "name": "c3-why-can-dent",
     "captions": "can_dent.captions.json",
     "sound": "snd_can_dent.py",
-    "voice_run": "51510434244"
+    "voice_run": "51566124177"
   }
 }

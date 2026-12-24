@@ -1,5 +1,4 @@
 {
-  "ready": false,
   "workflow": "blender.yml",
   "posts": "2027-01-01T13:00",
   "since": "2026-12-24T17:45",
@@ -8,7 +7,7 @@
     "name": "107-lineup",
     "frames": "386",
     "samples": "32",
-    "parts": "8",
+    "parts": "16",
     "at_once": "8",
     "preview": "false"
   },
