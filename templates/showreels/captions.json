@@ -8697,7 +8697,7 @@
   "postOn": "2026-12-28",
   "postAt": "20:00",
   "hidden": false,
-  "caption": "Pay button does nothing when you tap it? \ud83d\udcb3 Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade: put visibility in the transition too, or the banner vanishes at once.\n\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nSend this to whoever built the page that ignored you.\n\nFollow for a one-line fix every day.\n\nHas a button ever ignored you like this? Yes or no \ud83d\udc47",
+  "caption": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade: put visibility in the transition too, or the banner vanishes at once.\n\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nSend this to whoever built the page that ignored you.\n\nFollow for a one-line fix every day.\n\nHas a button ever ignored you like this? Yes or no 👇",
   "aiLabel": false,
   "about": "Trial exp 10 (3D look, the client's pick 'web-app-layers is the best'): Pay now ignores every tap because the closed cookie banner still lies over it at opacity 0; the layers lift to show it, and visibility: hidden removes it.",
   "concept": "Trial exp 10 (3D look, the client's pick 'web-app-layers is the best'): Pay now ignores every tap because the closed cookie banner still lies over it at opacity 0; the layers lift to show it, and visibility: hidden removes it.",
@@ -8741,6 +8741,12 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.4
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "You feel the dead tap at once, and the lifted layers show why without a word. Please listen to the sound, because only the picture was checked.",
+   "by": "coordinator 24 Dec 07:55 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  }
 }

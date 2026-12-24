@@ -5186,3 +5186,6 @@ studio-shots.yml input "open" = a reel name: prints OPEN REEL lines (row, Approv
 
 ## 24 Dec 2026 ~08:20 IST · Before-you-approve note sits above the video
 On a phone the note was below the video, out of view with Approve already showing; it now comes first on the review sheet.
+
+## 24 Dec 2026 ~08:30 IST · Pay button trial: the look recorded
+showreel-99-paytap (Mon 28 Dec 20:00 web trial, finish run 51490672308): looked OK by the coordinator (16 full-size frames of the picture + the cover); the sound was changed after that look and is not checked by ear, so the review sheet asks the client to play it with sound.
