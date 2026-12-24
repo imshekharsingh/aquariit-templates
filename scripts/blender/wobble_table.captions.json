@@ -1,0 +1,18 @@
+{
+ "series": "c3",
+ "ep": 12,
+ "plain": true,
+ "end_y": 1440,
+ "hook": [["Table wobbling?", "Put the napkin down."], 0, 3.12],
+ "title": [["Why does a", "table wobble?"], 3.4, 3.41],
+ "captions": [
+  [3.7, 6.1, "Often, it's the floor\nthat isn't flat."],
+  [6.75, 9.0, "Three legs always\nfind the ground."],
+  [9.05, 10.8, "The fourth one hangs."],
+  [11.15, 14.3, "So turn the table, slowly,\nuntil it lands."],
+  [15.35, 17.0, "Turns out,\nthere's proof."],
+  [17.15, 20.3, "If the legs are even,\na quarter turn is enough."],
+  [20.65, 23.0, "Send this to whoever\nfolds the napkin."]
+ ],
+ "end": [["Not a bad table.", "Just a bad spot."], "top", 23.2]
+}
