@@ -5212,3 +5212,6 @@ showreel-c3-why-stop-sign (today 20:00): stored film of run 51483176643 compared
 Decision card: "Keep the sound I heard". `WAIVED: SOUND` in review/story/showreel-story-1-dad-texts.md, this reel only. The file to approve is the stored one, run 51433555809. The recorded-knock standby is not used.
 ## 24 Dec 2026 ~08:55 IST · Icon words: new cover
 showreel-91-iconwords-nov (today 14:00): the client said yes at 08:48 IST to the finished cover (the old one was caught half-typed). Only the cover changes. It cancels his earlier approval, so the app asks him again.
+
+## 24 Dec 2026 ~09:00 IST · A cancelled approval keeps his time
+When a new cover, video or caption cancels an approval, the Today row and the "suggested" line now show the time the client had chosen, not the plan time (icon words said 8 PM; he had chosen 2 PM).
