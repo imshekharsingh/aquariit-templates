@@ -1,6 +1,6 @@
 """Game controller, toy car, stick modules."""
 import sys; ARG_=sys.argv; sys.argv=[ARG_[0]]
-from desk import *
+from desk import *; from sdf import _smin
 sm=lambda n,c,r=.42,coat=.25,**k: nbump(mat(n,c,r,coat=coat,coat_r=.25,**k),90,.06,.003)
 SHELL=sm('shell',(.86,.83,.77),.40); GRIP=nbump(mat('grip',(.030,.034,.044),.62,sheen=.2),110,.35,.006); DARK=sm('dk_',(.028,.031,.040),.38,.3); OR=sm('or_',(1.,.17,.012),.38,.4); STEEL=mat('steel_',(.72,.72,.74),.24,1.); BRASS=mat('brass_',(.95,.62,.25),.24,1.); COPR=mat('copr',(.95,.45,.20),.22,1.)
 PCB=nbump(mat('pcb_',(.012,.10,.12),.35,coat=.5,coat_r=.2),60,.05,.002); CHIP=mat('chip_',(.02,.021,.025),.45,coat=.2); TINM=mat('tin_',(.80,.80,.78),.32,1.)
@@ -23,12 +23,17 @@ def stick(par,loc):
 def controller():
     R=empty('pad'); T=empty('padtop'); T.parent=R; hol=[cyl(SX,SY,.44),cyl(LX,LY_,.44)]
     inner=lambda p: body0(p)+.075
-    top=lambda p: np.maximum.reduce([body0(p),-inner(p),SPLIT-p[:,2]]+[-h(p) for h in hol])
-    bot=lambda p: np.maximum.reduce([body0(p),-inner(p),p[:,2]-SPLIT+.018])
-    sculpt('ptop',top,(-2.95,-2.4,.45),(2.95,1.4,1.4),.022,SHELL,T); sculpt('pbot',bot,(-2.95,-2.4,-.3),(2.95,1.4,.56),.024,DARK,R)
+    rim=lambda d,z: -_smin(-d,-z,.05)          # the seam's edge is rounded a little: a knife edge comes out of the grid as small teeth
+    HZ=.935                                                       # a level round seat for each stick, so its collar never dips under the curved shell
+    seat=lambda x,y:(lambda p:np.maximum(np.hypot(p[:,0]-x,p[:,1]-y)-.57,np.maximum(p[:,2]-HZ,.62-p[:,2])))
+    over=lambda x,y:(lambda p:np.maximum(np.hypot(p[:,0]-x,p[:,1]-y)-.57,HZ-p[:,2]))
+    skin_=sub(.07,U(.07,body0,seat(SX,SY),seat(LX,LY_)),over(SX,SY),over(LX,LY_))
+    top=lambda p: np.maximum.reduce([rim(np.maximum(skin_(p),-inner(p)),SPLIT-p[:,2])]+[-h(p) for h in hol])
+    bot=lambda p: rim(np.maximum(body0(p),-inner(p)),p[:,2]-SPLIT+.018)
+    sculpt('ptop',top,(-2.95,-2.4,.45),(2.95,1.4,1.4),.011,SHELL,T); sculpt('pbot',bot,(-2.95,-2.4,-.3),(2.95,1.4,.56),.012,DARK,R)
     zt=lambda x,y:float(max(z for z in np.linspace(.5,1.2,141) if body0(np.array([[x,y,z]]))[0]<0))
-    for x,y in((SX,SY),(LX,LY_)): o=lathe('rim',[(.42,.0),(.44,.03),(.485,.025),(.50,-.03),(.42,-.03)],seg=96,m=DARK,sharp=50); o.location=(x,y,zt(x,y)-.02); o.parent=T
-    dz=zt(-1.50,.40); d=sculpt('dpad',lambda p:_o(.03,p),(-.4,-.4,-.1),(.4,.4,.2),.012,DARK,T); d.location=(-1.50,.40,dz+.03)
+    for x,y in((SX,SY),(LX,LY_)): o=lathe('rim',[(.42,.0),(.44,.03),(.485,.025),(.50,-.03),(.42,-.03)],seg=128,m=DARK,sharp=50); o.location=(x,y,HZ-.008); o.parent=T
+    dz=zt(-1.33,.41); d=sculpt('dpad',lambda p:_o(.03,p),(-.4,-.4,-.1),(.4,.4,.2),.012,DARK,T); d.location=(-1.33,.41,dz+.02); d.scale=(.84,.84,1)
     for i,(dx,dy) in enumerate(((0,.30),(.30,0),(0,-.30),(-.30,0))):
         x,y=1.50+dx,.40+dy; o=lathe('fb',[(0,.085),(.115,.082),(.145,.06),(.150,0),(.150,-.1),(0,-.1)],seg=64,m=OR if i==1 else DARK,sharp=60); o.location=(x,y,zt(x,y)); o.parent=T
     for x in(-.34,.34): o=lib.rbox('mb',.20,.09,.05,.045,DARK,.012); o.location=(x,.52,zt(x,.52)-.015); o.parent=T
