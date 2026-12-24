@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
+- Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
+- Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
+- Coordinator passed both cuts; the red glove (Sun 3 Jan) follows.
 ## 24 Dec 2026 ~16:20 IST · claude/project-thread-oy02ej · New opening on every web reel that has not posted
 - Client 15:45 IST: the title takes too much space and pushes the subject down. Now: the question on two small lines under the badge, the card at full width in the middle of the frame from 0 s, side labels only after the question. In design/nov-look.md and the --nov starter.
 - Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
@@ -33,6 +37,11 @@ Next: the three renders go through the render queue (thread "Speed up our 3D ree
 - blender.yml: `first` + `frames` redo only that stretch and join it into the stored silent film (the old one is kept as -blender-before); parts can be 2.
 - Never use the R2 frames action on an unposted reel: its pictures land in a public log.
 Next: Blender finish for the manhole, then golf ball, can and jeans in their turn.
+## 24 Dec 2026 ~16:35 IST · claude/project-thread-o6fq6f · Tech: new drive (Mon 4 Jan) and router spot (Wed 6 Jan)
+- Scenes newdrive.py (712 frames) and wifispot.py (663 frames), artwork in gear/nd and gear/rt, words, clocks, captions, sound recipes (voiced/), post text and rows, both hidden.
+- The router's floor light is worked out from distance and walls (gear/rt_ui.py). Speeds in it are examples; the 16 and 47 seconds come from different laptops in one 2019 test paid for by Microsoft. Both are said in the post.
+- Next: Blender render (names tech-new-drive, tech-router-spot, 26 samples), Blender sound, Blender finish with sound=private.
+
 ## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
 - Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
 - Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
