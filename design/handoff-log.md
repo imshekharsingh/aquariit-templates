@@ -5226,6 +5226,7 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: Turns Out's new look starts Friday
 - Client 09:15 IST: start the new 3D look now on web and Turns Out. Manhole covers moves from Sat 26 to Fri 25 Dec 20:00; the escalator reel takes Sat 26 Dec 20:00 (was Tue 29), still being finished. Both need the client's approval.
 - Web dates are untouched: at 09:17 IST the client asked to see the web plan first.
+- 24 Dec ~09:45 IST (web trial thread; client 24 Dec 09:20 IST): two web trials a day. trial-plan.json: queue = new look at 17:30, 13:00 from Mon 28 via the entry's own "at" (today showreel-99-paytap), reposts = previous style at 12:00 (96-ticker Fri 25, 97-toggle Sat 26, 26-longname Sun 27, 91-btnwiggle Mon 28, 98-photoflash Tue 29); this replaces the 20:00 swap noted above. worker.js: a new reel in the second slot is now marked posted with its trial. Comparison plan: design/new-look-test.md.
 
 ## 24 Dec 2026, Studio app: three web reels a day, and today's Tech reel
 - Client 09:19-09:22 IST: each day one main web reel and one trial in the previous style, plus one trial in the new 3D look at 17:30 (his "between 5 to 6 p.m."). Nothing uploads without his approval.
@@ -5240,3 +5241,7 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 
 ## 24 Dec 2026, Studio app: Channel details page
 - Client 09:08 IST: keep the profile details in the app, each with where it goes and what it is for. Growth > Channel details: per channel, what still needs doing (Copy or Save, Open, Done) and what is in place. One source: templates/studio/profiles.json, owned by the thread "Match channel branding across Instagram and YouTube". Never put tokens or passwords there.
+- 24 Dec ~09:55 IST (web trial thread): scripts/look-test.mjs + test: every web trial from 24 Dec read at its own 48 h (skip, watch, reach, shares per 1,000), printed as LOOK TEST lines in the Audit numbers step of each Instagram collect; method in design/new-look-test.md, read on Wed 30 Dec.
+
+## 24 Dec 2026, Studio app: one reel a day on every channel
+- Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".

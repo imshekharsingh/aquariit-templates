@@ -9,6 +9,7 @@
 //   env:  BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE (default https://templates.aquariit.com)
 // Usage: node scripts/audit-numbers.mjs [--fixture file.json]   (a fixture { web: { account, media }, ... } skips the site, for tests)
 import { readFileSync, appendFileSync, readdirSync, existsSync } from 'node:fs';
+import { lookTest } from './look-test.mjs';
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
 const fx = process.argv.indexOf('--fixture'), DAY = 864e5, IST = 5.5 * 36e5;
 const CH = JSON.parse(readFileSync(new URL('../templates/channels/channels.json', import.meta.url), 'utf8'));
@@ -307,5 +308,6 @@ console.log('AUDIT_CHECKS (design/targets.md; design/runbook-daily.md step 2):')
 for (const [k, v] of Object.entries(drv)) if (sig[k]) sig[k].drivers = { last7: v.last7, discovery: v.discovery, reels: v.reels };
 for (const [k, c] of Object.entries(chk)) sig[k].checks = { lines: c.lines, trend: c.trend, experiments: c.experiments, rules: c.rules };
 console.log('AUDIT_REFS (reels with a reference pattern vs without, 30 days; design/runbook-daily.md References):'); for (const k of Object.keys(sig)) { const r = refsCompare(data[k], k, today); console.log(r.line); sig[k].refs = { with: r.with, without: r.without, perPattern: r.perPattern }; }
+try { const plan = JSON.parse(rd('design/trial-plan.json')); if (data.web) { console.log('LOOK_TEST (web trials at 48 h, new look against previous style; design/new-look-test.md):'); lookTest(data.web, plan, durOf, NOW).lines.forEach((l) => console.log(l)); } } catch (e) { console.log('LOOK TEST not read: ' + String((e && e.message) || e).slice(0, 160)); }
 console.log('AUDIT_SIGNALS=' + JSON.stringify(sig));
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Audit numbers, 7 days to ' + today + '\n' + Object.values(chk).flatMap((c) => c.lines).map((l) => '- **' + l + '**').join('\n') + '\n\n' + Object.entries(channels).map(([k, a]) => `**${CH[k].username}**\n` + a.map((l) => '- ' + l).join('\n')).join('\n\n') + '\n');

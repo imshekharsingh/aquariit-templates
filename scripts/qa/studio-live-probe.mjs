@@ -34,7 +34,7 @@ const chOf = (n) => (C[n] && C[n].channel) || (/^showreel-(tech-|t\d)/.test(n) ?
 const firstLine = (c) => { let t = String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '').replace(/\s+#\S+/g, '').trim(); const m = /^(.{12,}?[?!.])(\s|$)/.exec(t); if (m) t = m[1]; return t.length > 90 ? t.slice(0, 89).replace(/\s+\S*$/, '') + '\u2026' : t; };
 const hasVid = (n) => !!(R[n] && (R[n].video || R[n].play));
 const want = [];
-const tq = (T.queue || []).filter((q) => q.day === today).map((q) => ({ q, key: today, at: T.clock || '19:00', repost: false }))
+const tq = (T.queue || []).filter((q) => q.day === today).map((q) => ({ q, key: today, at: q.at || T.clock || '19:00', repost: false }))
   .concat((T.reposts || []).filter((q) => q.day === today).map((q) => ({ q, key: today + '-r', at: q.at || '14:00', repost: true })));
 const trialNames = new Set(tq.map((x) => x.q.reel));
 for (const x of tq) { const row = (T.rows || []).find((r) => r.day === x.key), n = (row && row.reel) || x.q.reel, m = C[n] || {};
