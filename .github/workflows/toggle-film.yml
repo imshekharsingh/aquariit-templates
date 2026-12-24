@@ -44,7 +44,8 @@ jobs:
       - name: Film, mix and compare with the checked film
         run: python scripts/toggle/film.py "$PIECE" film.mp4
       - name: Loudness
-        run: ffmpeg -hide_banner -nostats -i film.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "Duration|I:  |Peak:" | tail -3
+        run: |
+          ffmpeg -hide_banner -nostats -i film.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "Duration|I:  |Peak:" | tail -3
       - name: Keep it in R2 (private)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
