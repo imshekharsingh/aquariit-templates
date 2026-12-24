@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why is there a gap under your photo?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Why is there a gap under your photo?" in the November look (design/nov-look.md, house
+   web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: an img is inline, so it stands on the baseline of a text line, and the line keeps room below for the tails of letters: 4 px at 16 px
+   text. Fix: img { display: block; }. The photo shares its line with real letters, whose tails hang into the gap. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: a photo on a text line */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0}
+#cv{position:absolute;left:0;top:0;width:468px;height:306px;overflow:visible}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">PHOTO</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span></span><span class="ln"><span>a</span> <span class="acc">gap</span></span><span class="ln"><span>under</span> <span>your</span></span><span class="ln"><span>photo?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Photo? display: block</div>
+  <div id="uses" class="lay"><span>Pictures</span><span>Videos</span><span>Icons</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why is there a gap under your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the card: x 24-444, 14 of frame; the photo stands on the baseline at y 246 and the line ends 34 lower
+  var X0 = 24, X1 = 444, Y0 = 14, PAD = 14, BASE = 246, TAIL = 34, G = 'M';
+  function rr(x, y, w, h, q){ q = Math.min(q, w / 2, h / 2); return 'M' + (x + q) + ' ' + y + 'H' + (x + w - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w) + ' ' + (y + q) + 'V' + (y + h - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w - q) + ' ' + (y + h) + 'H' + (x + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + x + ' ' + (y + h - q) + 'V' + (y + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + q) + ' ' + y + 'Z'; }
+  $('cv').innerHTML = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7480"/><stop offset=".62" stop-color="#b9a68c"/></linearGradient><clipPath id="ph"><path id="phc" d=""/></clipPath><clipPath id="tl"><rect x="0" y="246.5" width="468" height="40"/></clipPath><pattern id="hs" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#ff5a4a"/><rect width="7" height="14" fill="#d8483b"/></pattern></defs>'
+    + '<path id="crd" d="" fill="#3a3446"/><rect id="gp" x="38" y="246" width="392" height="34" fill="url(#hs)"/>'
+    + '<g clip-path="url(#ph)"><g id="pic"><rect x="38" y="28" width="392" height="218" fill="url(#sky)"/><circle cx="330" cy="92" r="24" fill="#f6dfae"/><path d="M38 196L104 140 160 180 236 84 316 180 366 142 430 190V246H38Z" fill="#5f6672"/><path d="M236 84l-30 38 16-3 14 12 12-14 20 4z" fill="#c4beb4"/><path d="M38 208Q130 172 220 204T390 198T430 204V246H38Z" fill="#3f4a48"/><path d="M38 228Q150 206 270 228T430 222V246H38Z" fill="#2c3634"/><g fill="#1f2827"><path d="M106 232l13-44 13 44z"/><path d="M130 236l10-34 10 34z"/><path d="M356 230l14-48 14 48z"/></g></g>'
+    + '<g id="vid" opacity="0"><rect x="38" y="28" width="392" height="218" fill="#000" opacity=".35"/><circle cx="234" cy="132" r="44" fill="#ffb547"/><path d="M221 110v44l36-22z" fill="#1c1a1f"/><path d="M62 222h344" stroke="#f2efe8" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path id="bar" d="" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/></g>'
+    + '<g id="ico" opacity="0"><rect x="38" y="28" width="392" height="218" fill="#ffb547"/><path d="M174 88h104q0 88-52 88t-52-88z" fill="#1c1a1f"/><path d="M280 100a24 24 0 0 1-8 46" fill="none" stroke="#1c1a1f" stroke-width="12"/><path d="M168 192h116" stroke="#1c1a1f" stroke-width="10" stroke-linecap="round"/></g></g>'
+    + '<g id="lt" style="font:800 150px \'Bricolage Grotesque\'"><text id="l1" y="246" fill="#f2efe8"></text><text id="l2" y="246" fill="#f2efe8"></text><g clip-path="url(#tl)"><text id="l3" y="246" fill="#ffb547"></text><text id="l4" y="246" fill="#ffb547"></text></g></g><path id="bl" d="" stroke="#f2efe8" stroke-width="3" stroke-dasharray="9 8" fill="none"/>';
+  var A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { the: at('the'), browser: at('browser'), treats: at('treats'), photo: at('photo', 2), letter: at('letter'), stands: at('stands'), line: at('line'), space: at('space'), below: at('below'), tails: at('tails'), g: at('g'), y: at('y'),
+      fix: at('fix'), make: at('make'), block: at('block'), now: at('now'), no: at('no'), text2: at('text', 2), gap: at('gap', 2), closes: at('closes'), works: at('works'), pics: at('pictures'), videos: at('videos'), icons: at('icons') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.browser - .6, A.hookIn + .2);
+    A.codeEnd = A.now - .7;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the card stays closed around whatever is in it']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the gap is room for the tails of letters'], [A.fix - .2, A.now - .1, 'the fix: the photo becomes a block'], [A.now - .1, DUR, 'the gap is closed']],
+      steps: [[0, A.space - .2], [A.space - .2, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.letter + .5, 'the card rises, a letter joins the photo'], [A.g - .3, A.y + .1, 'the tails hang into the gap'], [A.block - .1, A.block + .6, 'the letters leave'], [A.closes - .3, A.closes + .3, 'the gap closes']] };
+    buildCues();
+  }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">img {</span>\n  <b>display: block;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    var inn = io(P(t, A.treats - .1, A.letter + .15)) * (1 - io(P(t, A.block - .1, A.block + .55))), cls = io(P(t, A.closes - .3, A.closes + .2)), bad = cls < .5;
+    var spring = cls >= 1 ? Math.exp(-(t - A.closes - .2) * 5) * 5 * Math.sin((t - A.closes - .2) * 16) : 0;
+    var nod = t < A.leave ? 5 * Math.sin(t * 3.4) : 0, tail = TAIL * (1 - cls) + nod;      // under the question the gap breathes
+    $('crd').setAttribute('d', rr(X0, Y0, X1 - X0, BASE - Y0 + tail + PAD + spring, 30));
+    var w = mix(392, 196, inn), hopk = Math.sin(Math.PI * P(t, A.stands - .05, A.stands + .35)) * 26;
+    // what is in the card: the photo; at the end a video and an icon take its place, each one dropped in
+    var sl = 0, dy = 0; [[A.videos, 1], [A.icons, 2], [A.icons + 1.7, 0], [A.icons + 3.2, 1]].forEach(function(q){ if (t >= q[0]) sl = q[1]; dy += 236 * (t < q[0] ? Math.pow(P(t, q[0] - .14, q[0]), 2) * (t > q[0] - .14 ? 1 : 0) : t < q[0] + .4 ? 1 - out(P(t, q[0], q[0] + .38)) : 0); });
+    var top = 28 - hopk - dy, hh = 218;
+    $('phc').setAttribute('d', dy > 0 ? rr(38, 28, w, Math.max(1, 218 - dy), 16) : rr(38, top, w, hh, 16)); $('cv').querySelector('g').setAttribute('transform', dy > 0 ? '' : '');
+    ['pic', 'vid', 'ico'].forEach(function(n, i){ $(n).setAttribute('transform', 'translate(' + (i ? 0 : -(1 - w / 392) * 110).toFixed(1) + ' ' + (-hopk - dy).toFixed(1) + ')'); });
+    $('vid').setAttribute('opacity', sl === 1 ? 1 : 0); $('ico').setAttribute('opacity', sl === 2 ? 1 : 0); $('bar').setAttribute('d', 'M62 222h' + (40 + ((t * 60) % 290)).toFixed(1));
+    $('gp').setAttribute('height', Math.max(0, tail).toFixed(2)); $('gp').setAttribute('opacity', (tail > .3 ? (.72 + .28 * Math.sin(t * 5)) * (inn > .5 && t > A.tails ? .55 : 1) : 0).toFixed(2));
+    // the letters on the same line: first one without a tail, then g and y, whose tails need the space
+    var isG = t >= A.g - .3, isY = t >= A.y - .1, k1 = out(P(t, A.letter - .1, A.letter + .25)) * (1 - io(P(t, A.block - .1, A.block + .3))), k2 = out(P(t, A.line - .1, A.line + .25)) * (1 - io(P(t, A.block, A.block + .4)));
+    var g1 = Math.sin(Math.PI * P(t, A.g - .3, A.g + .15)) * 30, y1 = Math.sin(Math.PI * P(t, A.y - .1, A.y + .35)) * 30;
+    [['l1', isG ? 'g' : 'n', 252, k1, g1], ['l2', isY ? 'y' : 'o', 338, k2, y1], ['l3', isG ? 'g' : '', 252, k1, g1], ['l4', isY ? 'y' : '', 338, k2, y1]].forEach(function(q){ var e = $(q[0]); e.textContent = q[3] > .01 ? q[1] : ''; e.setAttribute('x', q[2]); e.setAttribute('y', (BASE - q[4]).toFixed(1)); e.setAttribute('opacity', q[3].toFixed(2)); e.setAttribute('transform', 'translate(' + ((1 - q[3]) * 60).toFixed(1) + ' 0)'); });
+    var bk = io(P(t, A.stands, A.line + .2)) * (1 - io(P(t, A.no - .1, A.no + .35)));
+    $('bl').setAttribute('d', bk > .01 ? 'M' + 30 + ' ' + BASE + 'H' + (30 + 408 * bk).toFixed(1) : ''); 
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var ph = t < A.fix ? 0 : 1, k0 = P(t, A.browser - .05, A.browser + .2), k3 = P(t, A.photo - .1, A.photo + .15);
+    $('nA').textContent = '0 px'; $('nB').textContent = ph ? Math.round(4 * (1 - cls)) + ' px' : '4 px'; $('lA').textContent = 'You asked for'; $('lB').textContent = 'You get';
+    $('nA').style.opacity = $('lA').style.opacity = (ph ? 1 : k0).toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k3).toFixed(2);
+    $('nA').style.color = 'var(--paper)'; $('nB').style.color = bad ? 'var(--red)' : 'var(--acc)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.icons + .8 - .15, A.icons + .8))).toFixed(2); var rk = out(P(t, A.icons + .8 + .05, A.icons + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.pics, A.videos, A.icons].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.stands - .1 ? 'A PHOTO IS TREATED AS A LETTER' : t < A.tails - .1 ? 'IT STANDS ON THE TEXT LINE' : t < A.fix - .12 ? 'ROOM FOR TAILS NOBODY TYPED' : t < A.now - .2 ? 'OUT OF THE TEXT LINE' : t < A.works - .08 ? 'NO LINE, NO TAILS, NO GAP' : t < A.icons + .8 ? 'ANYTHING IN A CARD' : 'SEND TO WHOEVER BUILT YOUR CARDS';
+    dl2.style.color = t < A.tails - .1 ? '#f2efe8' : t < A.fix - .12 ? '#ff5a4a' : t < A.icons + .8 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'GAP ' + (bad ? '<b class="r">4 PX</b>' : '<b class="y">0 PX</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.stands ? 'A PHOTO IN A CARD' : t < A.fix - .2 ? 'ONE LINE OF TEXT' : t < A.now - .2 ? 'THE FIX' : 'A PHOTO IN A CARD';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(block|closes)/i.test(w.d) ? 'var(--acc)' : /^(letter|tails|g|y\.)$/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a printed photo and wooden letters on a shelf: the photo is set down, letters are placed, the frame snaps shut; keys while the rule types
+  function buildCues(){
+    var Q = [{ t: .2, k: 'tick', take: 'wood_knock', g: .24 }, { t: 1.1, k: 'tick', take: 'wood_knock2', g: .2 }, { t: A.leave, k: 'swish', take: 'paper_slide1', d: .5, g: .4 }], c, t1;
+    Q.push({ t: A.treats, k: 'swish', take: 'paper_slide2', d: .5, g: .34 }, { t: A.letter + .15, k: 'tap', take: 'wood_knock', g: .36 }, { t: A.stands + .33, k: 'thud', take: 'wood_knock3', g: .42 }, { t: A.line + .15, k: 'tap', take: 'wood_knock2', g: .34 }, { t: A.g + .15, k: 'tap', take: 'wood_knock', g: .38, p: 2 }, { t: A.y + .35, k: 'tap', take: 'wood_knock2', g: .38, p: 3 }, { t: A.tails, k: 'tick', g: .22 });
+    for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.block - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.no, k: 'swish', d: .3, g: .24 }, { t: A.closes + .18, k: 'thud', take: 'lid', g: .46 }, { t: A.pics, k: 'tap', g: .3, p: 3 });
+    [A.videos, A.icons, A.icons + 1.7, A.icons + 3.2].forEach(function(a, i){ if (a < DUR - .5) Q.push({ t: a - .1, k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .35, g: .3 }, { t: a + .22, k: 'tap', take: i % 2 ? 'wood_knock2' : 'paper_snap', g: .36, p: i }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

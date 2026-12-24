@@ -1,0 +1,143 @@
+{
+ "name": "showreel-112-photogap",
+ "seek": "scripts/explainer/112-photogap.html",
+ "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
+ "dur": 23.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why is there a gap under your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.6
+ },
+ "caption": "A thin strip under your photo that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nDid you ever fix it with margin-bottom: -4px? yes or no 👇",
+ "keywords": [
+  "gap under image css",
+  "space below image",
+  "img display block",
+  "inline image baseline",
+  "white space under photo",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#html",
+  "#frontend",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/img",
+   "note": "MDN img: display inline by default, no baseline of its own, so its bottom sits on the text baseline with vertical-align: baseline"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/vertical-align",
+   "note": "MDN vertical-align; measured in Chromium 24 Dec: 4 px under the image at 16 px text, 0 with display: block"
+  }
+ ],
+ "series": {
+  "n": 94
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 20.11174418604651,
+  "beats": [
+   [
+    0,
+    10.569046511627906,
+    "the gap is room for the tails of letters"
+   ],
+   [
+    10.569046511627906,
+    12.677220930232558,
+    "the fix: the photo becomes a block"
+   ],
+   [
+    12.677220930232558,
+    20.11174418604651,
+    "the gap is closed"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.263302325581394
+   ],
+   [
+    7.263302325581394,
+    10.469046511627905
+   ],
+   [
+    10.469046511627905,
+    20.11174418604651,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.138476744186047,
+    4.873313953488371,
+    "the card rises, a letter joins the photo"
+   ],
+   [
+    8.962081395348836,
+    9.702686046511626,
+    "the tails hang into the gap"
+   ],
+   [
+    11.85146511627907,
+    12.551465116279068,
+    "the letters leave"
+   ],
+   [
+    14.741453488372091,
+    15.341453488372093,
+    "the gap closes"
+   ]
+  ]
+ }
+}

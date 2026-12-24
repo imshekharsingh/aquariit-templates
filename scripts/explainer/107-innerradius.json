@@ -1,0 +1,138 @@
+{
+ "name": "showreel-107-innerradius",
+ "seek": "scripts/explainer/107-innerradius.html",
+ "style": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
+ "dur": 24.8,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why do your rounded corners look off? The card and the photo have the same radius. But look at the gap: twenty on the sides, twenty-eight in the corner. Here's the fix: take the gap off the inner radius. Sixty minus twenty is forty. Now the gap is even, all the way round. Works on cards, buttons and photos.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": 0.55
+ },
+ "caption": "Rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\n\nDid you spot the corner before the red showed up? yes or no 👇",
+ "keywords": [
+  "nested border radius",
+  "inner border radius",
+  "rounded corners look wrong",
+  "border-radius calc",
+  "css card design",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius",
+   "note": "MDN border-radius; the 28 px is geometry: equal radii with centres offset by the gap on both axes give a diagonal gap of 20 x sqrt(2) = 28.3 px"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc",
+   "note": "MDN calc()"
+  }
+ ],
+ "series": {
+  "n": 89
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 22.155674418604647,
+  "beats": [
+   [
+    0,
+    10.269046511627906,
+    "the gap is wider in the corners"
+   ],
+   [
+    10.269046511627906,
+    15.052058139534882,
+    "the fix: outer radius minus the gap"
+   ],
+   [
+    15.052058139534882,
+    22.155674418604647,
+    "the gap is even all the way round"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.07663953488372
+   ],
+   [
+    6.07663953488372,
+    10.169046511627904
+   ],
+   [
+    10.169046511627904,
+    22.155674418604647,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.2990813953488374,
+    2.849081395348837,
+    "the card rises"
+   ],
+   [
+    6.176639534883719,
+    6.8766395348837195,
+    "closer on the corner"
+   ],
+   [
+    14.226302325581393,
+    14.926302325581393,
+    "the inner curve tightens"
+   ]
+  ]
+ }
+}

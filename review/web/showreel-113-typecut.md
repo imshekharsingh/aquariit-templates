@@ -1,0 +1,47 @@
+# showreel-113-typecut (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
+
+## REEL CARD (studio-handover)
+IDEA: the CSS typing effect slices letters, because its box widens at a smooth speed. Fix: steps(13), one step per character.
+  Topic: the study's Wed 6 Jan entry (shaking header) moved up to Wed 30 Dec (106). This is a moving fault you see in the first frame, with a one-line fix and a sound of its own.
+CLIENT'S WORDS: 24 Dec 09:41 IST "Don't ask any approval. Make the decisions. Build the right results."; 24 Dec 10:26 IST sound: "Real objects"
+- Scene: scripts/explainer/113-typecut.html, house look web-nov-classic, amber accent.
+TRIED AND REJECTED: none.
+
+## LOCKED
+- the November look; the edge that stops inside a letter; real recorded sounds, no music
+
+## CLIENT
+CLIENT NOTES: 0 of 0 hold (no client notes on this reel)
+OWNER CHAT CALL 2026-12-24: studio decides (design/posting-plan.md 1); the client approves the finished reel in the app
+
+## SCOUT
+SCOUT (24 Dec): MDN steps(): the animation runs in equal jumps instead of smoothly; ch is the advance of the 0 glyph, the same for every character of a monospaced font, so width 0 to 13ch in 13 steps stops exactly between characters. The line on screen is 13 characters with its space and full stop.
+DO NOT SAY: that it works with a proportional font (the caption says monospaced).
+SCOUT: DONE 24 Dec
+
+## SCRIPT
+SCRIPT: TIMED 24 Dec 61 words, 24.06 s, 2.54 w/s (voice pack 7e9df48330e6, af_heart .86)
+SCRIPT: Why does your typing effect cut letters in half? The text is uncovered at one smooth speed, so you catch every letter halfway. / A typewriter doesn't slide, it jumps one letter at a time. / Here's the fix: one step for each letter. / Now it jumps from letter to letter, and each one lands whole. / Works on typing, clocks and pixel art.
+
+## GATE (18 items)
+1. Topic: PASS: a finish fault visible in one glance, one line fixes it
+2. Frame 0: PASS: a red edge slides through letters
+3. Safe zone: PASS: AUTO SAFE ZONE: ok
+4. No overlap: PASS: AUTO OVERLAP: none
+5. Motion: PASS: the edge, the keys, the marks and the new lines act on their words
+6. Subtitles: PASS: scene captions word by word from line 2, 34 px
+7. Voice: PASS: AUTO PREFLIGHT voice: fits; af_heart .86
+8. Sound: PASS: real recorded sounds, no music
+9. Payoff: PASS: every letter lands whole
+10. Facts: PASS: MDN steps() and ch
+11. Post data: PASS: captions.json showreel-113-typecut, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
+12. Review file: PASS: this file
+13. After the render: pending
+14. Cuts: PASS: AUTO FLOW: cuts 0
+15. Dead runs: PASS: AUTO FLOW: dead runs none
+16. Continuity: PASS: one card from 0 to the end
+17. Strobes: PASS: AUTO FLOW: strobes 0
+18. Element sound (web): PASS: every animated element has a cue (buildCues)
+
+STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
+WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
