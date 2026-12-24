@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~20:45 IST · claude/post-on-the-minute · Uploads get ready early and go up at his time
+- ig-publish.yml now starts 10 min before the approved time, prepares the video and waits; src/worker.js autoReady is asked every 30 s and again in the last claim.
+- Not fit, undo, hold, switch-off, changed files or a later time while it waits: stops as if never started. Tests: scripts/qa/post-once-test.mjs part 4.
+- design/auto-post-log.md has the 24 Dec posts and the first 24 h read.
 ## 24 Dec 2026 ~20:05 IST · claude/project-thread-oy02ej · Web reels: new openings go into the app
 - Fri 25 keyboard (92) and ticker trial (96-ticker) swapped 19:28 IST: `r2.yml` promote from `study/<reel>-preview`, old files kept as `study/<reel>-old-open`. A swap (or restoring a backup) always needs a new approval in the app.
 - 93-tabmono: the opening card was 20 px left of centre; centred, cover remade, renders again through the queue. 106 to 113 joined design/render-queue/.
