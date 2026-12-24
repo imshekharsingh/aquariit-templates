@@ -58,7 +58,7 @@ VA=np.arccos(np.clip(VN[:,0],-1,1))      # angle from the front, which faces the
 def morph(q):
     w=np.clip((q*1.35*math.pi-VA)/.55,0,1); w=w*w*(3-2*w)*(1+.0*w); MB.data.vertices.foreach_set('co',(VS+(VD-VS)*w[:,None]).astype('f').ravel()); MB.data.update()
 # threads of air: potential flow round a ball up to where the air lets go, then a free line round the pocket
-NS,NX=14,150; XS=np.linspace(9.5,-15.,NX)
+NS,NX=4,150; XS=np.linspace(9.5,-15.,NX)
 DASH=mat('dash',(1,1,1),.45,coat=.2); k=N(DASH); at=k.n('ShaderNodeAttribute',attribute_name='u').outputs['Fac']; PH=k.n('ShaderNodeValue'); fr=k.math('FRACT',k.math('ADD',at,PH.outputs[0])); k.l(k.ramp(fr,[(.0,(1.,.50,.07)),(.40,(1.,.50,.07)),(.44,(.80,.78,.68)),(.96,(.80,.78,.68)),(1.,(1.,.50,.07))]),k.b.inputs['Base Color'])
 def path(b,q,grow):
     "q: 0 smooth ball, 1 dimpled. Returns the thread's distance from the axis at every XS"
@@ -73,25 +73,47 @@ def path(b,q,grow):
         r[i]=(lo+hi)/2
     r=np.maximum(r,b)
     i0=int(np.argmin(np.abs(XS-xs))); s=(r[i0]-r[i0-2])/(XS[i0-2]-XS[i0]); dl=XS[i0]-XS[i0:]; L=R*.95; tgt=rw+b*.45; f=tgt+((r[i0]-tgt)+(s+(r[i0]-tgt)/L)*dl)*np.exp(-dl/L); r2=r.copy(); r2[i0:]=f; return r+(r2-r)*grow
-SID=6; tv=[(0,0,0)]*(NS*NX*SID); tf=[(s*NX*SID+i*SID+j,s*NX*SID+i*SID+(j+1)%SID,s*NX*SID+(i+1)*SID+(j+1)%SID,s*NX*SID+(i+1)*SID+j) for s in range(NS) for i in range(NX-1) for j in range(SID)]
-TH=mesh('threads',tv,tf,[DASH],sharp=180); UA=TH.data.attributes.new('u','FLOAT','POINT')
-PN,PA=40,72; pf=[(i*PA+j,i*PA+(j+1)%PA,(i+1)*PA+(j+1)%PA,(i+1)*PA+j) for i in range(PN-1) for j in range(PA)]+[tuple(range((PN-1)*PA,PN*PA))]
-PK=mesh('pocket',[(0,0,0)]*(PN*PA),pf,[TANG],sharp=180)
-def air(t,q,size,c):
-    v=[];u=[]
-    for s in range(NS):
-        ph=2*math.pi*(s+.5)/NS; b=.42*R; r=path(b,q,1.); xx=XS+c[0]*np.exp(-(XS/7.)**2); w=np.clip((-XS-R)/9.,0,1)*(.34-.2*q)
-        ang=ph+w*.35*np.sin(1.1*XS+7*t+s*1.7); rr=r*(1+w*.28*np.sin(1.5*XS+9.*t+s*2.3)); P=np.c_[xx,rr*np.cos(ang)+c[1],rr*np.sin(ang)+c[2]]
-        tn=np.gradient(P,axis=0); ln=np.linalg.norm(tn,axis=1); tn/=ln[:,None]; n1=np.cross(tn,np.array([.13,.6,.79])); n1/=np.linalg.norm(n1,axis=1,keepdims=True); n2=np.cross(tn,n1); a=np.cumsum(ln); rad=.062*np.clip((XS+15)/5.,0,1)**.5*np.clip((9.5-XS)/2,0,1)**.5+.002
-        for j in range(SID): pass
-        an=np.arange(SID)*2*math.pi/SID; ring=P[:,None]+rad[:,None,None]*(np.cos(an)[None,:,None]*n1[:,None]+np.sin(an)[None,:,None]*n2[:,None]); v.append(ring.reshape(-1,3)); u.append(np.repeat(-a/2.1+s*.37,SID))
-    TH.data.vertices.foreach_set('co',np.concatenate(v).astype('f').ravel()); UA.data.foreach_set('value',np.concatenate(u).astype('f')); TH.data.update()
-    # the pocket: slow, swirling air behind the ball
-    ts=math.radians(88+34*q); x0=R*math.cos(ts); r0=R*math.sin(ts); L=(3.4-2.3*q)*R*size+.01; z=np.linspace(0,1,PN); ph=np.linspace(0,2*math.pi,PA,endpoint=False)
-    prof=r0*(1+.10*(1-q)*np.sin(np.pi*np.minimum(z*1.6,1)))*np.sqrt(np.clip(1-(z*.995)**2.6,0,1)); prof=np.where(z<.02,r0*.98,prof)*min(1,.25+size)
-    xx=x0-z*L; A=z[:,None]*0+ph[None]; sw=.085*np.sin(4*A+5.5*z[:,None]*L/R*.55-6*t)*np.sin(np.pi*z)[:,None]**.6*(1-.45*q)
-    rr=prof[:,None]*(1+sw)*.985; V=np.stack([np.repeat(xx[:,None],PA,1)+c[0],rr*np.cos(A)+c[1]+.18*np.sin(3*t)*z[:,None]**2,rr*np.sin(A)+c[2]+.18*np.cos(2.6*t)*z[:,None]**2],-1); PK.data.vertices.foreach_set('co',V.astype('f').ravel()); PK.data.update()
-    PK.hide_render=size<.02
+SID=6; UP=np.array([0,-.62,.785]); DEEP=np.array([0,.785,.62])      # across the wind as the camera sees it, and towards the camera
+def soft(name,col,glow):
+    "a thread of smoke: its colour, faded by the 'a' attribute"
+    m=bpy.data.materials.new(name); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); n=t.nodes.new; l=t.links.new; o=n('ShaderNodeOutputMaterial'); tr=n('ShaderNodeBsdfTransparent'); d=n('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(*col,1); em=n('ShaderNodeEmission'); em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=glow; ad=n('ShaderNodeAddShader'); l(d.outputs[0],ad.inputs[0]); l(em.outputs[0],ad.inputs[1])
+    at=n('ShaderNodeAttribute'); at.attribute_name='a'; lp=n('ShaderNodeLightPath'); k=n('ShaderNodeMath'); k.operation='MULTIPLY_ADD'; k.inputs[1].default_value=-.75; k.inputs[2].default_value=1.; l(lp.outputs['Is Shadow Ray'],k.inputs[0]); q=n('ShaderNodeMath'); q.operation='MULTIPLY'; l(at.outputs['Fac'],q.inputs[0]); l(k.outputs[0],q.inputs[1]); mx=n('ShaderNodeMixShader'); l(q.outputs[0],mx.inputs[0]); l(tr.outputs[0],mx.inputs[1]); l(ad.outputs[0],mx.inputs[2]); l(mx.outputs[0],o.inputs[0]); return m
+SMOKE=soft('smoke',(1.,.17,.008),.42); VEIL=soft('veil',(1.,.26,.04),.38); S.cycles.transparent_max_bounces=48
+# the pocket: threads let go from the back of the ball, carried by the wind and rolled up by eddies that break off above and below in turn
+DT,NA,LIFE=.02,130,2.6; SY=np.sin(np.linspace(-1,1,20)*math.pi/2)*.985; SHEETS=np.array([-.78,-.40,0.,.40,.78]); NL=len(SY); TS=1.4
+def swirl(t):
+    "2D threads in radii of the ball: (sheet, thread, age step) positions, and each point's age"
+    K=math.floor(t/DT); frac=t-K*DT; rel=np.arange(NA); P=np.empty((len(SHEETS),NL,NA,2)); src=np.stack([np.sqrt(1-SY**2)*.98,SY],-1); P[:]=src[None,:,None]; lag=(SHEETS*.13)[:,None,None]
+    for i in range(NA):      # step i takes everything already let go one step on
+        live=NA-1-i; tt=(K-NA+1+i)*DT; X,Y=P[:,:,live:,0],P[:,:,live:,1]; tl=tt-lag
+        u=1.05+.30*np.clip((np.abs(Y)-.55)/.6,0,1); v=-2.*np.sign(Y)*np.clip(np.abs(Y)-.8,0,1)
+        k0=np.floor((tl-4.2)/(TS/2)); 
+        for q in range(8):
+            k=k0+q; age=tl-k*TS/2; sg=np.where(np.mod(k,2)<.5,1.,-1.); on=(age>0); g=np.where(on,.85*np.clip(age/.6,0,1)*np.clip((4.2-age)/1.,0,1),0.); xk=.9+1.15*age; yk=sg*.18; dx,dy=X-xk,Y-yk; r2=dx*dx+dy*dy+.14; u=u+sg*g*dy/r2; v=v-sg*g*dx/r2
+        P[:,:,live:,0]=X+u*DT; P[:,:,live:,1]=Y+v*DT
+    return P,(rel+frac/DT)*DT
+class Air:
+    def __init__(s,name):
+        s.TH=mesh(name+'th',[(0,0,0)]*(NS*NX*SID),[(a*NX*SID+i*SID+j,a*NX*SID+i*SID+(j+1)%SID,a*NX*SID+(i+1)*SID+(j+1)%SID,a*NX*SID+(i+1)*SID+j) for a in range(NS) for i in range(NX-1) for j in range(SID)],[DASH],sharp=180); s.UA=s.TH.data.attributes.new('u','FLOAT','POINT')
+        n=len(SHEETS)*NL; s.WK=mesh(name+'wk',[(0,0,0)]*(n*NA*4),[(a*NA*4+i*4+j,a*NA*4+i*4+(j+1)%4,a*NA*4+(i+1)*4+(j+1)%4,a*NA*4+(i+1)*4+j) for a in range(n) for i in range(NA-1) for j in range(4)],[SMOKE],sharp=180); s.WA=s.WK.data.attributes.new('a','FLOAT','POINT')
+        s.VL=mesh(name+'vl',[(0,0,0)]*(n*NA),[((h*NL+a)*NA+i,(h*NL+a)*NA+i+1,(h*NL+a+1)*NA+i+1,(h*NL+a+1)*NA+i) for h in range(len(SHEETS)) for a in range(NL-1) for i in range(NA-1)],[VEIL],sharp=180); s.VA=s.VL.data.attributes.new('a','FLOAT','POINT')
+    def show(s,k):
+        for o in(s.TH,s.WK,s.VL): o.hide_render=not k
+    def set(s,t,q,size,c,lag=0.):
+        c=np.asarray(c,float); v=[];u=[]
+        for a in range(NS):      # the wind itself: a few thin threads over and under the ball, none across its face
+            up=a<NS//2; k=a%(NS//2); ph=(.46 if k%2 else -.30)*(1 if up else -1)+(0 if up else math.pi); b=(.34+.26*k)*R; rr=path(b,q,1.); xx=XS+c[0]*np.exp(-(XS/7.)**2); w=np.clip((-XS-R)/9.,0,1)*(.30-.2*q); rr=rr*(1+w*.30*np.sin(1.5*XS+9.*t+a*2.3)); D=math.cos(ph)*UP+math.sin(ph)*-DEEP*.55; P=np.c_[xx,rr*D[1]+c[1],rr*D[2]+c[2]]
+            tn=np.gradient(P,axis=0); ln=np.linalg.norm(tn,axis=1); tn/=ln[:,None]; n1=np.cross(tn,np.array([.13,.6,.79])); n1/=np.linalg.norm(n1,axis=1,keepdims=True); n2=np.cross(tn,n1); l_=np.cumsum(ln); rad=.036*np.clip((XS+15)/5.,0,1)**.5*np.clip((9.5-XS)/2,0,1)**.5+.001; an=np.arange(SID)*2*math.pi/SID
+            v.append((P[:,None]+rad[:,None,None]*(np.cos(an)[None,:,None]*n1[:,None]+np.sin(an)[None,:,None]*n2[:,None])).reshape(-1,3)); u.append(np.repeat(-l_/2.1+a*.37,SID))
+        s.TH.data.vertices.foreach_set('co',np.concatenate(v).astype('f').ravel()); s.UA.data.foreach_set('value',np.concatenate(u).astype('f')); s.TH.data.update()
+        # the pocket, wide and long behind a smooth ball, small behind a dimpled one
+        P,age=swirl(t+lag); sc=np.sqrt(1-SHEETS**2)[:,None,None]; L=(1.-.66*q)*(.30+.70*size); H=1.-.56*q; X=(P[...,0]*L+(1-L)*.80); X=X*sc+(1-sc)*.25; Y=P[...,1]*H*sc; Q=c+R*(X[...,None]*np.array([-1.,0,0])+Y[...,None]*UP+(SHEETS[:,None,None]*(1-.5*q)*(1+.10*P[...,0]))[...,None]*DEEP)
+        fade=np.clip(age/.10,0,1)*np.clip(1-age/LIFE,0,1)**1.25*min(1,size*2.5); edge=.45+.55*np.abs(SY)[:,None]**2; Q=Q.reshape(-1,NA,3); tn=np.gradient(Q,axis=1); tn/=np.linalg.norm(tn,axis=2,keepdims=True)+1e-9; n1=np.cross(tn,DEEP); n1/=np.linalg.norm(n1,axis=2,keepdims=True)+1e-9; n2=np.cross(tn,n1); rad=(.017+.012*fade)[None,:,None]
+        s.WK.data.vertices.foreach_set('co',np.stack([Q+rad*n1,Q+rad*n2,Q-rad*n1,Q-rad*n2],2).astype('f').ravel()); f=np.broadcast_to(edge*fade*.85,(len(SHEETS),NL,NA)).reshape(-1,NA); s.WA.data.foreach_set('value',np.repeat(f[...,None],4,2).astype('f').ravel()); s.WK.data.update()
+        s.VL.data.vertices.foreach_set('co',Q.astype('f').ravel()); s.VA.data.foreach_set('value',np.broadcast_to(fade*.17,(len(SHEETS),NL,NA)).astype('f').ravel()); s.VL.data.update()
+AIR1,AIR2=Air('a1'),Air('a2')
+# the smooth ball again, on its own stand further back, for the comparison
+Y2=-9.6; WT2=empty('wind2'); WT2.location=(0,Y2,0); ROD2=empty('rod2',WT2); o=lathe('rodm2',[(0,0),(.10,0),(.10,5.3),(0,5.3)],m=BRASS,seg=32); o.parent=ROD2; o=lathe('foot2',[(0,0),(1.9,0),(1.9,.35),(1.7,.5),(.3,.55),(.18,.9),(0,.9)],m=FOREST,seg=96,bevel=.05); o.parent=WT2; SB=ball('SB',False); SB.parent=ROD2; SB.location=(0,0,HB)
 # a small desk fan, soft in the foreground
 FAN=empty('fan',WT); FAN.location=(13.4,0,HB); BLD=empty('blades',FAN)
 for r_ in(4.3,3.2,2.1): o=tube('g',[(0,r_*math.cos(a),r_*math.sin(a)) for a in np.linspace(0,2*math.pi,96,endpoint=False)],.13 if r_>4 else .05,m=CREAM,cyc=True); o.parent=FAN; o.location=(-.8,0,0)
@@ -111,9 +133,13 @@ PROP=empty('prop')
 for x,y,rz,m in((3.4,9.6,.7,CREAM),(4.6,8.3,2.0,MARI)):
     o=tee(0,0,m); g_=empty('tg',PROP); o.parent=g_; o.location=(0,0,0); g_.rotation_euler=(math.pi/2-.13,0,rz); g_.location=(x,y,.6)
 o=ball('PB',True,6); o.parent=PROP; o.location=(9.5,-17,R)
+SLIDE=[WT2,AIR2.TH,AIR2.WK,AIR2.VL]
+def slide(t):      # the smooth ball's stand glides in beside the dimpled one
+    x=17.*(1-e(t,21.2,22.35))
+    for o in SLIDE: o.location.x=x
 def state(t):
     n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
-    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); TH.hide_render=PK.hide_render=n not in(2,3); FAN.hide_render=False; vis(FAN,False); vis(PROP,n in(2,3))
+    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); AIR1.show(n in(2,3)); two=n==3 and t>21.2; AIR2.show(two); vis(WT2,two); FAN.hide_render=False; vis(FAN,False); vis(PROP,False)      # no spare tees or balls on the wind table: calmer (24 Dec)
     if n in(0,4):
         tt=t if n==0 else t-CUTS[4]-.35
         for o,x,D,T,h in((SM,X[1],D1,1.35,3.2),(DM,X[0],D2,2.35,5.5)):
@@ -123,31 +149,33 @@ def state(t):
         for c in CL: vis(c,-1<tt<.62)
         for g,T in zip(FL,(1.35,2.35)): q=max(0,tt-T+.12); k=max(.001,min(1,q/.16)+.22*math.exp(-9*max(0,q-.16))*math.sin(26*max(0,q-.16))); g.scale=(1,1,k); vis(g,q>0)      # each flag springs up as its ball lands
     else:
-        q=0. if n==2 else e(t,19.70,20.95) if n==3 else 1.; morph(q)
+        q=0. if n==2 else e(t,19.45,20.45) if n==3 else 1.; morph(q)
         ms=0 if n==1 else 1
-        size=0 if n==1 else e(t,10.2,12.0)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,20.75,22.95)
-        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,21.6,23.1); th+=0 if n==1 else .008*math.sin(9*t)
+        size=0 if n==1 else e(t,9.3,11.4)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,19.95,22.5)
+        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,20.6,22.5); th+=0 if n==1 else .008*math.sin(9*t)
         ROD.rotation_euler=(0,th,0); c=(HB*math.sin(th),0,HB*math.cos(th))
         MB.rotation_euler=(0,-th,0) if n!=1 else (0.15,.2,.5+.16*(t-5.95))
-        if n!=1: air(t,q2,size,c); PH.outputs[0].default_value=(t*3.4)%1000
+        if n!=1: AIR1.set(t,q2,size,c); PH.outputs[0].default_value=(t*3.4)%1000
+        if n==3: th=-.28+.008*math.sin(9*t+1); ROD2.rotation_euler=(0,th,0); SB.rotation_euler=(0,-th,0); AIR2.set(t,0.,1.,(HB*math.sin(th),Y2,HB*math.cos(th)),.31) if t>21.2 else None
         BLD.rotation_euler=(t*17,0,0)
     return n
-CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,4.6),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,1.5),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
+CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,6.3),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,3.4),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
  1:[(5.95,(3.6,8.8,12.8),(-.1,.2,8.05),48,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,8.0),50,(.4,1.6,7.6),.30,-4)],
- 2:[(8.75,(8.5,20.5,18.5),(-1.4,0,5.6),50,(0,1.5,7),.42,-7),(13.,(3.5,22.5,19.),(-2.9,0,5.4),49,(-1,1.5,7),.45,-4),(18.95,(-.5,22.5,19.),(-3.7,0,5.4),47,(-2,1.5,7),.45,-2)],
- 3:[(18.95,(3.4,18.8,16.8),(-3.6,0,5.6),47,(-.6,1.6,7.2),.36,-6),(21.6,(2.4,18.2,16.2),(-3.0,0,5.7),49,(-.8,1.6,7.2),.36,-4),(24.6,(.6,17.,15.2),(-1.5,0,5.9),54,(-1,1.6,7.),.38,-2)],
- 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,3.2),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,4.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
+ 2:[(8.75,(8.5,20.5,18.5),(-1.6,0,6.4),48,(0,1.5,7),.42,-7),(12.6,(1.8,20.4,17.8),(-3.0,0,6.5),47,(-2,1.5,7),.45,-5),(16.2,(-.6,21.6,18.6),(-3.4,0,6.4),47,(-2,1.5,7),.45,-3),(18.95,(-.5,22.,18.8),(-3.8,0,6.3),47,(-2,1.5,7),.45,-2)],
+ 3:[(18.95,(3.4,19.6,17.4),(-3.5,0,6.5),46,(-.6,1.6,7.2),.36,-6),(21.3,(2.4,19.2,17.4),(-3.2,0,6.4),47,(-.8,1.6,7.2),.36,-4),(23.0,(.2,22.,25.),(-3.2,-4.6,5.0),45,(-1.5,-3,7.),.8,-2),(24.6,(-.4,21.5,25.),(-3.2,-4.7,5.0),46,(-1.5,-3,7.),.8,-1)],
+ 4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,4.3),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,7.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
-MOV=[SM,DM,ROD,MB,BLD,CAM]+CL
+MOV=[SM,DM,ROD,ROD2,MB,BLD,CAM]+CL
 def frame(f,pct,spp,path_):
-    for o in MOV+[cd]: o.animation_data_clear()
+    for o in MOV+SLIDE+[cd]: o.animation_data_clear()
     S.frame_set(f); n=state(f/FPS_)
     for d in(-1,1):
         g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_))
         if n in(0,4): state(t)
         elif n>1: BLD.rotation_euler=(t*17,0,0)
-        camera_(t,n)
+        slide(t); camera_(t,n)
+        for o in SLIDE: key(o,g,'location')
         for o in(SM,DM,CAM,*CL): key(o,g,'location')
         for o in(SM,DM,BLD,*CL): key(o,g,'rotation_euler')
         key(CAM,g,'rotation_quaternion'); cd.dof.keyframe_insert('focus_distance',frame=g); cd.dof.keyframe_insert('aperture_fstop',frame=g); cd.keyframe_insert('lens',frame=g)
