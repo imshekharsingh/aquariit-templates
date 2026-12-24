@@ -3,6 +3,11 @@ name: Studio shots
 # The new studio app preview (/studio/, client 23 Dec 2026 redesign): every screen at iPhone size with the real reels, as screenshots.
 on:
   workflow_dispatch:
+    inputs:
+      open:
+        description: "optional: a reel's name (e.g. showreel-26-longname): its review sheet is opened too, only to look"
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -28,6 +33,7 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+          OPEN_REEL: ${{ inputs.open }}
         run: node scripts/qa/studio-live-shots.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
