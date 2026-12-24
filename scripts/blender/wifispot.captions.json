@@ -1,0 +1,157 @@
+[
+ {
+  "from": 0,
+  "to": 1.84,
+  "lines": [
+   "New router,",
+   "or just a better spot?"
+  ],
+  "y": 1470,
+  "shade": true
+ },
+ {
+  "from": 1.86,
+  "to": 3.66,
+  "lines": [
+   "You may not need",
+   "a {o:new router.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 4.18,
+  "to": 5.52,
+  "lines": [
+   "Wi-Fi spreads out",
+   "like light."
+  ],
+  "y": 1470,
+  "shade": true
+ },
+ {
+  "from": 5.54,
+  "to": 7.14,
+  "lines": [
+   "Every wall",
+   "takes some of it away."
+  ],
+  "y": 1470,
+  "shade": true
+ },
+ {
+  "from": 7.96,
+  "to": 9.1,
+  "lines": [
+   "So don't hide it",
+   "in a corner."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 9.12,
+  "to": 9.76,
+  "lines": [
+   "Put it in {o:the middle,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 9.78,
+  "to": 10.28,
+  "lines": [
+   "{o:up high,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 10.3,
+  "to": 11.36,
+  "lines": [
+   "out {o:in the open.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 14.38,
+  "to": 15.1,
+  "lines": [
+   "{o:Test it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.12,
+  "to": 16.8,
+  "lines": [
+   "Run a speed test",
+   "{o:next to the router,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 16.82,
+  "to": 18.68,
+  "lines": [
+   "then one in",
+   "the {o:bad room.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 18.7,
+  "to": 19.98,
+  "lines": [
+   "Fast here, slow there?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 20.0,
+  "to": 20.8,
+  "lines": [
+   "{o:Move it} first."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 20.82,
+  "to": 21.64,
+  "lines": [
+   "Slow {o:right beside it?}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 21.66,
+  "to": 22.42,
+  "lines": [
+   "Then it's {o:your plan,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 22.44,
+  "to": 24.49,
+  "lines": [
+   "or an {o:old router.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 24.51,
+  "to": 25.31,
+  "lines": [
+   "Send this to whoever"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 25.33,
+  "to": 27.13,
+  "lines": [
+   "hid the router",
+   "behind {o:the TV.}"
+  ],
+  "y": 1470
+ }
+]
