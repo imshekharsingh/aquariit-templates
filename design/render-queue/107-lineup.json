@@ -6,7 +6,7 @@
     "scene": "lineup",
     "name": "107-lineup",
     "frames": "386",
-    "samples": "32",
+    "samples": "20",
     "parts": "16",
     "at_once": "8",
     "preview": "false"

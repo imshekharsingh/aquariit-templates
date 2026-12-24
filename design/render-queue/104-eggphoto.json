@@ -6,7 +6,7 @@
     "scene": "egg",
     "name": "104-eggphoto",
     "frames": "437",
-    "samples": "32",
+    "samples": "20",
     "parts": "16",
     "at_once": "8",
     "preview": "false"

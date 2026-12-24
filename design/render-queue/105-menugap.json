@@ -6,7 +6,7 @@
     "scene": "teagap",
     "name": "105-menugap",
     "frames": "394",
-    "samples": "32",
+    "samples": "20",
     "parts": "16",
     "at_once": "8",
     "preview": "false"
