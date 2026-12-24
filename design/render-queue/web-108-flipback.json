@@ -1,0 +1,13 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-01T14:00",
+  "since": "2026-12-24T19:45",
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/108-flipback.json",
+    "seconds": "24.6",
+    "parts": "3",
+    "finish": "no"
+  }
+}

@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~20:05 IST · claude/project-thread-oy02ej · Web reels: new openings go into the app
+- Fri 25 keyboard (92) and ticker trial (96-ticker) swapped 19:28 IST: `r2.yml` promote from `study/<reel>-preview`, old files kept as `study/<reel>-old-open`. A swap (or restoring a backup) always needs a new approval in the app.
+- 93-tabmono: the opening card was 20 px left of centre; centred, cover remade, renders again through the queue. 106 to 113 joined design/render-queue/.
+- Next: toggle, spinner and page jump after 20:45 IST; then the rest by date, each after the coordinator's look.
+
 ## 24 Dec 2026 ~16:15 IST · claude/project-thread-yk8mhd · Render queue
 - Big reel renders start by themselves from 17:45 IST today: one file per reel in design/render-queue/ (README.md there: how to join, limits, how to stop it).
 - .github/workflows/render-queue.yml runs scripts/render-queue.mjs: 16 machines at most, 10 around uploads, no starts 12:30-14:30, failed parts retried once.
