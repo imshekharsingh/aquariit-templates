@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Eaten?</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* One Last Thing, "Eaten?" (24 Dec 2026). Every evening at eight Mum asks one word, and his answers get shorter. On Saturday he doesn't answer.
+   The camera steps back: it was her phone all along, on her table, beside a plate that she keeps under its lid until he says he has eaten. window.seek(t) is a pure function of t. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#2f5552}
+svg,#paper{position:absolute;left:0;top:0;width:540px;height:960px}
+#sv{font-family:Figtree,sans-serif;letter-spacing:-.01em}
+#paper{mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.endl{font:600 104px/1 'Cormorant Garamond',Georgia,serif;fill:#fff0d2;text-anchor:middle;letter-spacing:.005em}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1920" id="sv"></svg>
+<canvas id="paper" width="540" height="960"></canvas>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, RAD = Math.PI / 180, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, mix = function(a, b, k){ return a + (b - a) * k; }, sm = function(k){ k = cl(k); return k * k * (3 - 2 * k); }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, S = function(t, a, b){ return sm(P(t, a, b)); }, f1 = function(v){ return (+v).toFixed(1); };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, back = function(k){ return 1 + 2.1 * Math.pow(k - 1, 3) + 1.1 * Math.pow(k - 1, 2); };
+  var rect = function(x, y, w, h, c, r, a){ return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="' + c + '"' + (r ? ' rx="' + r + '"' : '') + ' ' + (a || '') + '/>'; }, circ = function(x, y, r, c, a){ return '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="' + c + '" ' + (a || '') + '/>'; }, path = function(d, c, a){ return '<path d="' + d + '" fill="' + c + '" ' + (a || '') + '/>'; }, line = function(d, c, w, a){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" ' + (a || '') + '/>'; }, G = function(s, a){ return '<g ' + (a || '') + '>' + s + '</g>'; };
+  function trk(t, v0, ks){ var v = v0; ks.forEach(function(q){ if (t > q[0]) v = mix(v, q[2], S(t, q[0], q[1])); }); return v; }
+  var tx = function(x, y, s, z, c, a, w){ return '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + z + '" fill="' + c + '" text-anchor="' + (a || 'start') + '" font-weight="' + (w || 500) + '">' + s + '</text>'; };
+
+  // ================= THE STORY. Her phone, every evening at eight. Her word is on the right: it is her phone, but nobody notices that yet =================
+  //          from   day          his answer          asks   answers
+  var DAY = [[-1, 'Monday', 'Yes Mum', -.6, .55], [2.2, 'Tuesday', 'Yes', 2.35, 2.85], [3.65, 'Wednesday', 'Yep', 3.78, 4.18], [4.8, 'Thursday', 'Y', 4.93, 5.28], [5.8, 'Friday', 'up', 5.95, 6.5], [7.9, 'Saturday', '', 8.1, 99]];
+  var OUT = 10.5, RUN = [11.1, 16.2], ANS = 16.8, LIFT = 21.0, LASTL = 23.4, DUR = 27.8;
+  // the phone's time: eight o'clock every day; on Saturday it runs on
+  function timeOf(t){ var m = t < RUN[0] ? 480 : 480 + Math.floor(218 * (function(k){ return k * (.55 + .45 * k); })(P(t, RUN[0], RUN[1]))); if (t < DAY[5][0]) m = 480; return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+
+  // ---- her table from straight above; world units = frame px when the camera is close on the phone (the phone is 1000 x 1960, centred on 540, 960) ----
+  function cloth(){ var s = rect(-2600, -1800, 6400, 8400, '#2f5552'); for (var i = -7; i < 11; i++) s += rect(i * 380 + 60, -1800, 190, 8400, '#fff', 0, 'opacity=".045"') + rect(-2600, i * 380 + 300, 6400, 190, '#fff', 0, 'opacity=".045"'); return s; }
+  function plate(x, y, r){ return circ(x + 26, y + 40, r * 1.01, '#0d2322', 'opacity=".45" filter="url(#b30)"') + circ(x, y, r, '#e9dec6') + circ(x, y, r * .955, 'none', 'stroke="#3f6a8c" stroke-width="16"') + circ(x, y, r * .74, '#ddd0b3') + circ(x + 6, y + 9, r * .715, '#efe6d2'); }
+  function food(x, y){ var s = '', i, a, q; // rice, a dark stew with carrots, greens: what she made for herself, at six
+    s += path('M' + (x - 560) + ' ' + (y - 60) + ' C' + (x - 600) + ' ' + (y - 420) + ' ' + (x - 180) + ' ' + (y - 640) + ' ' + (x + 60) + ' ' + (y - 470) + ' C' + (x + 180) + ' ' + (y - 330) + ' ' + (x + 60) + ' ' + (y - 40) + ' ' + (x - 60) + ' ' + (y + 60) + ' C' + (x - 220) + ' ' + (y + 190) + ' ' + (x - 540) + ' ' + (y + 160) + ' ' + (x - 560) + ' ' + (y - 60) + 'Z', '#f6efe0', 'filter="url(#soft)"');
+    for (i = 0; i < 90; i++){ a = rnd(i) * 6.28; q = Math.sqrt(rnd(i + 200)); s += G(rect(-22, -8, 44, 16, i % 3 ? '#fffaf0' : '#e3d8c0', 8), 'transform="translate(' + f1(x - 230 + Math.cos(a) * q * 270) + ' ' + f1(y - 200 + Math.sin(a) * q * 260) + ') rotate(' + f1(rnd(i + 50) * 180) + ')"'); }
+    s += path('M' + (x + 90) + ' ' + (y - 330) + ' C' + (x + 420) + ' ' + (y - 470) + ' ' + (x + 640) + ' ' + (y - 160) + ' ' + (x + 560) + ' ' + (y + 100) + ' C' + (x + 480) + ' ' + (y + 360) + ' ' + (x + 120) + ' ' + (y + 380) + ' ' + (x - 20) + ' ' + (y + 210) + ' C' + (x - 100) + ' ' + (y + 60) + ' ' + (x + 60) + ' ' + (y - 40) + ' ' + (x + 90) + ' ' + (y - 330) + 'Z', '#8a3d1c', 'filter="url(#soft)"');
+    for (i = 0; i < 13; i++){ a = rnd(i + 300) * 6.28; q = Math.sqrt(rnd(i + 400)); var px = x + 270 + Math.cos(a) * q * 220, py = y - 10 + Math.sin(a) * q * 240; s += i % 3 ? circ(px, py, 40, '#d9742a') + circ(px - 6, py - 8, 26, '#ea9145') : G(rect(-52, -40, 104, 80, '#5b2712', 26) + rect(-40, -34, 70, 26, '#7a3a1e', 13), 'transform="translate(' + f1(px) + ' ' + f1(py) + ') rotate(' + f1(rnd(i) * 180) + ')"'); }
+    for (i = 0; i < 16; i++) s += G(path('M-70 0 Q0 -56 78 0 Q0 48 -70 0Z', i % 2 ? '#4f7a35' : '#6a9443') + line('M-56 0 H60', '#39602a', 6), 'transform="translate(' + f1(x - 220 + rnd(i + 500) * 260 - 130) + ' ' + f1(y + 330 + rnd(i + 520) * 150 - 60) + ') rotate(' + f1(rnd(i + 540) * 360) + ')"');
+    return s; }
+  // a glass lid from above: her dinner is there to be seen. Fogged with steam at eight; by 11:38 the steam is gone and only cold drops are left (w = how warm it still is)
+  function cover(x, y, r, w){ var s = circ(x, y, r, '#dfeeea', 'opacity="' + (.16 + .10 * w).toFixed(3) + '"') + circ(x, y, r * .86, '#fbfaf2', 'opacity="' + (.34 * w).toFixed(3) + '" filter="url(#b80)"'), i, a, q;
+    for (i = 0; i < 70; i++){ a = rnd(i + 700) * 6.28; q = (.35 + .55 * Math.sqrt(rnd(i + 800))) * r; s += circ(x + Math.cos(a) * q, y + Math.sin(a) * q, 7 + rnd(i + 900) * 12, '#ffffff', 'opacity="' + (.18 + .32 * (1 - w) * rnd(i + 950)).toFixed(3) + '"'); }
+    return s + circ(x, y, r * .985, 'none', 'stroke="#c3cdc4" stroke-width="34"') + circ(x, y, r * .985, 'none', 'stroke="#f7fbf6" stroke-width="9" opacity=".8"') + circ(x, y, r * .74, 'none', 'stroke="#ffffff" stroke-width="8" opacity=".3"') +
+      circ(x + 14, y + 22, r * .16, '#0d2322', 'opacity=".4" filter="url(#b30)"') + circ(x, y, r * .15, '#26302e') + circ(x - 8, y - 12, r * .105, '#3d4a47') + path('M' + (x - r * .84) + ' ' + (y - r * .2) + ' A' + r * .87 + ' ' + r * .87 + ' 0 0 1 ' + (x - r * .2) + ' ' + (y - r * .84), 'none', 'stroke="#ffffff" stroke-width="54" stroke-linecap="round" opacity=".5"') + path('M' + (x + r * .62) + ' ' + (y + r * .58) + ' A' + r * .85 + ' ' + r * .85 + ' 0 0 1 ' + (x + r * .3) + ' ' + (y + r * .8), 'none', 'stroke="#ffffff" stroke-width="30" stroke-linecap="round" opacity=".32"'); }
+  function cutlery(x, y, k){ var s = '', c = '#b9bdb4', d = '#8b918a'; if (!k){ s = rect(-17, -60, 34, 640, c, 17) + path('M-62 -420 V-240 Q-62 -90 0 -60 Q62 -90 62 -240 V-420 H40 V-250 H12 V-420 H-12 V-250 H-40 V-420Z', c) + line('M-6 0 V520', '#e3e5de', 6, 'opacity=".8"'); } else s = rect(-17, -40, 34, 620, c, 17) + '<ellipse cx="0" cy="-230" rx="96" ry="190" fill="' + c + '"/><ellipse cx="6" cy="-222" rx="72" ry="158" fill="' + d + '"/><ellipse cx="-14" cy="-250" rx="34" ry="96" fill="#d9dcd4" opacity=".7"/>' + line('M-6 0 V520', '#e3e5de', 6, 'opacity=".8"'); return G(s, 'transform="translate(' + x + ' ' + y + ')" filter="url(#soft)"'); }
+  function glass(x, y, t){ return circ(x + 40, y + 60, 300, '#0d2322', 'opacity=".35" filter="url(#b30)"') + circ(x, y, 290, '#7fa6a2', 'opacity=".35"') + circ(x, y, 286, 'none', 'stroke="#dfeeea" stroke-width="14" opacity=".75"') + circ(x, y, 238, '#5d8985', 'opacity=".55"') + '<ellipse cx="' + f1(x - 60 + 8 * Math.sin(t)) + '" cy="' + (y - 80) + '" rx="92" ry="40" fill="#eef8f4" opacity=".5" transform="rotate(-32 ' + x + ' ' + y + ')"/>'; }
+
+  // ---- the phone ----
+  var INKC = '#22302e', ME = '#c9553a', HIM = '#ffffff';
+  function bubble(x, y, s, me, k, big){ var w = big ? big[0] : s.length * 52 + 130, h = big ? big[1] : 176, x0 = me ? x - w : x, z = k < 1 ? .78 + .22 * back(k) : 1, ox = me ? x : x; if (k <= 0) return ''; var b = '<path d="' + (me ? 'M' + (x0 + 80) + ' ' + y + ' H' + (x - 80) + ' a80 80 0 0 1 80 80 V' + (y + h - 22) + ' a22 22 0 0 1 -22 22 H' + (x0 + 80) + ' a80 80 0 0 1 -80 -80 V' + (y + 80) + ' a80 80 0 0 1 80 -80Z' : 'M' + (x0 + 80) + ' ' + y + ' H' + (x0 + w - 80) + ' a80 80 0 0 1 80 80 V' + (y + h - 80) + ' a80 80 0 0 1 -80 80 H' + (x0 + 22) + ' a22 22 0 0 1 -22 -22 V' + (y + 80) + ' a80 80 0 0 1 80 -80Z') + '" fill="' + (me ? ME : HIM) + '"/>';
+    if (s === 'up') b += G('<path d="M-46 -4 h26 v62 h-26z" fill="#22302e"/><path d="M-10 -4 L14 -52 q22 0 18 26 l-4 20 h34 q18 2 14 20 l-12 38 q-4 10 -16 10 h-58z" fill="#e0a02f"/>', 'transform="translate(' + (x0 + w / 2) + ' ' + (y + h / 2 + 2) + ') scale(1.0)"');
+    else (big ? big[2] : [s]).forEach(function(q, i){ b += tx(x0 + 65, y + 118 + i * 108, q, 92, me ? '#fff6ea' : INKC); });
+    return G(b, 'transform="translate(' + ox + ' ' + (y + h) + ') scale(' + z.toFixed(4) + ') translate(' + -ox + ' ' + -(y + h) + ')" opacity="' + cl(k * 3.4).toFixed(3) + '"'); }
+  function phone(t, on, z){ var sml = S(z, .64, .7), s = circ(0, 0, 0, 'none') + rect(66, 20, 1000, 1990, '#081817', 120, 'opacity=".5" filter="url(#b30)"') + rect(40, -20, 1000, 1960, '#1a1d1f', 120) + '<clipPath id="scr"><rect x="66" y="6" width="948" height="1908" rx="96"/></clipPath>', q = '';
+    q += rect(66, 6, 948, 1908, '#eadfc9') + rect(66, 6, 948, 420, '#f4ecdb') + rect(66, 424, 948, 4, '#d8caad') + circ(210, 318, 62, '#6f9a94') + circ(210, 300, 24, '#f4ecdb') + path('M160 362 a50 42 0 0 1 100 0Z', '#f4ecdb') + tx(300, 346, 'Leo', 92, INKC, 'start', 700) + tx(930, 342, timeOf(t), 88, ME, 'end', 700);
+    DAY.forEach(function(d, i){ var end = i < 5 ? DAY[i + 1][0] : 99, o = Math.min(d[0] < 0 ? 1 : S(t, d[0], d[0] + .22), 1 - S(t, end - .16, end + .06)); if (o < .004) return; var y = 780;
+      var b = (sml < .01 ? '' : G(tx(540, y - 60, d[1], 58, '#7d705a', 'middle', 600), 'opacity="' + sml.toFixed(3) + '"')) + bubble(944, y + 20, 'Eaten?', 1, P(t, d[3], d[3] + .3));
+      if (i < 5) b += bubble(136, y + 290, d[2], 0, P(t, d[4], d[4] + .3), d[2] === 'up' ? [230, 176] : d[2] === 'Y' ? [190, 176, ['Y']] : null);
+      else { b += (z < .81 || t < 8.8 ? '' : tx(930, y + 262, 'Delivered', 46, '#8b7d65', 'end', 600).replace('<text', '<text opacity="' + (S(t, 8.8, 9.1) * S(z, .81, .9)).toFixed(3) + '"')) + bubble(136, y + 290, '', 0, P(t, ANS, ANS + .32), [640, 392, ['Sorry Mum.', 'Long day.', 'Yes, I ate.']]); }
+      s0 = o; q += G(b, 'opacity="' + o.toFixed(3) + '"'); });
+    q += rect(110, 1690, 700, 130, '#f8f2e4', 65) + (sml < .01 ? '' : G(tx(170, 1774, 'Message', 54, '#a3967c'), 'opacity="' + sml.toFixed(3) + '"')) + circ(910, 1755, 65, ME) + line('M910 1782 V1732 M886 1752 L910 1728 L934 1752', '#fff6ea', 11);
+    s += G(q, 'clip-path="url(#scr)"') + rect(66, 6, 948, 1908, '#0a1a1c', 96, 'opacity="' + (.62 * (1 - on)).toFixed(3) + '"'); return s; }
+  var s0;
+  function defs(){ return '<defs><filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter><filter id="b80" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="120"/></filter><filter id="soft" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="12" dy="18" stdDeviation="14" flood-color="#0d2322" flood-opacity=".45"/></filter><radialGradient id="lampG" gradientUnits="userSpaceOnUse" cx="760" cy="620" r="1500"><stop offset="0" stop-color="#ffd58c" stop-opacity=".34"/><stop offset=".6" stop-color="#ffb65c" stop-opacity=".08"/><stop offset="1" stop-color="#04100f" stop-opacity=".62"/></radialGradient></defs>'; }
+  // camera: close on the screen, a slow step back while nobody answers, in to read, back again for the plate
+  var CAM = [[-1, 1.1, 540, 900], [0, DAY[5][0], 1.13, 540, 905], [OUT, 15.5, .405, 800, 2080], [ANS + .1, ANS + 1.4, .72, 640, 1080], [LIFT - 1.1, LIFT + .9, .405, 800, 2230], [LIFT + 1, DUR, .413, 800, 2230]];
+  function cam(i, t){ return trk(t, CAM[0][i], CAM.slice(1).map(function(q){ return [q[0], q[1], q[i + 1]]; })); }
+  var PX = 820, PY = 3360, PR = 950;
+  window.seek = window.render = function(t){ t = Math.max(0, Math.min(DUR, t)); var z = Math.exp(trk(t, Math.log(CAM[0][1]), CAM.slice(1).map(function(q){ return [q[0], q[1], Math.log(q[2])]; }))), cx = cam(2, t), cy = cam(3, t);
+    var on = 1 - S(t, 12.5, 13.3) * (1 - S(t, ANS - .05, ANS + .12)), lf = S(t, LIFT, LIFT + 1.5), late = S(t, RUN[0], RUN[1]);
+    var s = cloth() + glass(1660, 1240, t) + cutlery(-285, 3330, 0) + cutlery(1935, 3330, 1) + plate(PX, PY, PR) + G(food(0, 0), 'transform="translate(' + (PX - 15) + ' ' + PY + ') scale(1.02)"');
+    if (lf < 1) s += G(circ(PX + 26 + 160 * lf, PY + 40 + 260 * lf, PR * .93, '#0d2322', 'opacity="' + (.26 * (1 - lf * .6)).toFixed(3) + '" filter="url(#b30)"'), '') + G(cover(PX, PY, PR * .93, 1 - S(t, RUN[0] + 1.2, RUN[1])), 'transform="translate(' + f1(2350 * lf) + ' ' + f1(-420 * lf * (1 - .4 * lf)) + ') translate(' + PX + ' ' + PY + ') scale(' + (1 + .10 * Math.sin(Math.PI * cl(lf * 1.2))).toFixed(4) + ') translate(' + -PX + ' ' + -PY + ')"');
+    s += (on < .99 ? '' : '') + rect(-60, -120, 1200, 2160, '#ffeec9', 200, 'opacity="' + (.20 * on * S(t, OUT, OUT + 2)).toFixed(3) + '" filter="url(#b80)"') + phone(t, on, z);
+    var dk = .16 * late - .16 * S(t, LIFT, LIFT + 1.6), e = S(t, LASTL, LASTL + .8), o = '';
+    if (e > .003) o = '<g opacity="' + e.toFixed(3) + '" transform="translate(0 ' + f1((1 - e) * 12) + ')"><text class="endl" x="540" y="952">She never ate first.</text></g>';
+    $('sv').innerHTML = defs() + '<g transform="translate(540 960) scale(' + z.toFixed(5) + ') translate(' + f1(-cx) + ' ' + f1(-cy) + ')">' + s + '</g><rect width="1080" height="1920" fill="url(#lampG)" opacity="' + S(t, OUT, OUT + 3).toFixed(3) + '"/><rect width="1080" height="1920" fill="#04100f" opacity="' + Math.max(0, dk).toFixed(3) + '"/>' + o; };
+  window.DURATION = DUR; window.HOLDS = [[LASTL + .8, DUR]]; window.COVER = 26; window.setVoice = function(){};
+  // ================= SOUND: real recordings only (scripts/showreel/foley.py): her thumb on the glass, his answers buzzing on the table, the clock while nobody answers, the plate =================
+  (function(){ var Q = [{ clip: 'room', bed: true, at: 0, len: DUR, db: -47 }, { clip: 'night', bed: true, at: 9.3, len: DUR - 9.3, db: -48, lp: 2800, fin: 2.5, fout: .6, pan: -.4 }], n = 0, TY = [.1, .9, 1.76, 3.15, 3.8, 4.6, 5.5, 6.5, 7.6];
+    DAY.forEach(function(d, i){ if (d[3] > 0) for (var j = 0; j < 3; j++) Q.push({ clip: 'phone_type', at: +(d[3] - .1 + j * .11).toFixed(2), from: TY[n++ % 9], len: .12, db: -20 - j % 2, lp: 5000, pan: .12 }); if (d[3] > 0) Q.push({ clip: 'tap1', at: +(d[3] + .26).toFixed(2), from: 0, len: .12, rate: 1 + .02 * i, db: -19, lp: 5500 }); if (i < 5) Q.push({ clip: 'phone_buzz', at: d[4], from: [0, 1.98, 4.05][i % 3], len: .32 - .02 * i, rate: .97 + .015 * i, db: -26, lp: 3000, fin: .02, fout: .12 }); });
+    for (var i = 0; i < 6; i++) Q.push({ clip: 'clock_tick', at: 10.1 + i, from: i % 2 ? 1 : 0, len: .3, db: -29 + i * .5, lp: 5000, pan: .45 });
+    Q.push({ clip: 'phone_buzz', at: ANS, from: 1.98, len: .42, db: -20, lp: 3200, fin: .02, fout: .14 });                                                     // at last
+    Q.push({ clip: 'cloth1', at: LIFT - .7, from: .03, len: .45, db: -27, lp: 4200, fin: .06, fout: .2 }, { clip: 'plate_lift', at: LIFT + .02, from: 2.24, len: 1.1, db: -20, lp: 6500, fout: .3 }, { clip: 'plate_down', at: LIFT + 1.55, from: 2.14, len: .4, db: -20, rate: .95, lp: 3400, pan: .5, fin: .004 }, { clip: 'spoon_mug', at: LIFT + 3.0, from: .7, len: .5, db: -24, lp: 5500, pan: .4 }, { clip: 'spoon_mug', at: LIFT + 4.5, from: 1.75, len: .5, db: -25, lp: 5500, rate: .95, pan: .3 });
+    Q.sort(function(a, b){ return a.at - b.at; }); window.CUES = { dur: DUR, foley: Q }; })();
+
+  (function(){ var c = $('paper'), x = c.getContext('2d'), im = x.createImageData(540, 960); for (var i = 0; i < im.data.length; i += 4){ var v = 128 + (rnd(i * .37) - .5) * 110; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); })();
+  Promise.all(['500 60px Figtree', '600 60px Figtree', '700 60px Figtree', "600 100px 'Cormorant Garamond'"].map(function(f){ return document.fonts.load(f); })).then(function(){ return document.fonts.ready; }).then(function(){ window.seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
