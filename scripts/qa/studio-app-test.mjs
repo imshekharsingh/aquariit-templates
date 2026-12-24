@@ -17,8 +17,9 @@ const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf
 caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt: '20:00', hidden: true, caption: 'Test rework reel?', looked: { ok: false, line: 'Being reworked', by: 'test' } };
 // a fixed evening: tonight's web reel ready, tonight's trial ready, a hidden reel with no note, a remade Thursday slot, Turns Out ready (Lab channel)
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
-Object.assign(caps['showreel-92-textjump'], { hidden: false });
+Object.assign(caps['showreel-92-textjump'], { hidden: false }); Object.assign(caps['showreel-91-btnwiggle'], { postOn: '2026-12-24' });   // the fixture's own dates, whatever the live plan says
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
+for (const n of ['showreel-story-2-bus-stop', 'showreel-story-3-tree']) if (caps[n]) caps[n].postOn = null;   // undated here, so the Stories strip shows them
 const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
@@ -98,21 +99,27 @@ await page.waitForFunction(() => document.querySelectorAll('.lineup .card, .line
 await page.waitForTimeout(400);
 // Today = the day view: what needs him, then each day with one row per lane, Instagram and Shorts side by side
 await page.waitForFunction(() => document.querySelectorAll('.lane').length > 0, null, { timeout: 8000 }).catch(() => {});
-const lane = async (id, d = TODAY) => page.$(`.lane[data-lane="${id}"][data-day="${d}"]`);
+const lane = async (id, d = TODAY) => page.$(`[data-lane="${id}"][data-day="${d}"]`);
 const attr = async (id, a, d = TODAY) => { const e = await lane(id, d); return e ? e.getAttribute(a) : null; };
-ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 5, 'Today: a row for every lane (web, web trial, Tech, Turns Out, storytelling)');
+ok((await page.$$(`[data-lane][data-day="${TODAY}"]`)).length >= 6, 'Today: a row for every lane (web, web trial, web new look, Tech, Turns Out, storytelling)');
 ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') === 'showreel-88-pinchzoom', 'Today: web main approved (' + await attr('web', 'data-ig') + ')');
 ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
-ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
-ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()) && /No reel planned/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
+ok(await attr('tech', 'data-ig') === 'none' && !!(await page.$(`[data-day="${TODAY}"] .lane-none [data-lane="tech"]`)), 'Today: Tech, with nothing chosen, is in the shared line');
+ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
 ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
 ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && !(await page.$('.setup-row[data-id="setup-ig-story"]')), 'Today: To set up lists each missing channel once with Add');
-ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
-ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
+ok((await page.$$(`[data-day="${TODAY}"] .lane-none`)).length === 1 && /Not chosen yet/.test(await page.textContent(`[data-day="${TODAY}"] .lane-none`)), 'Today: lanes with nothing chosen share one line');
+ok(!/With the Instagram OK|With Instagram/.test(await page.textContent('main')), 'Today: no Shorts line while the Short only follows Instagram');
+{ const d = await page.evaluate(() => { const seen = {}, dup = []; document.querySelectorAll('.lane[data-reel]').forEach((l) => { const k = l.getAttribute('data-day') + ' ' + l.getAttribute('data-reel'); if (seen[k]) dup.push(k); seen[k] = 1; }); return { dup, cards: document.querySelectorAll('.lane[data-ig="review"]').length, top: parseInt((document.querySelector('.needs b') || {}).textContent, 10) || 0 }; });
+  ok(!d.dup.length && d.cards === d.top, 'Today: each reel has one card a day and the count matches the cards (' + JSON.stringify(d) + ')'); }
+{ await page.click('#refresh'); await page.waitForTimeout(900); ok(/Updated \d/.test(await page.textContent('#toast')) && !(await page.$('#refresh.spin')), 'Refresh: loads again and says when (' + await page.textContent('#toast') + ')');
+  const inp = await page.$('#main input'); if (inp) { await inp.fill('55'); await page.click('#refresh'); await page.waitForTimeout(200); ok(await inp.evaluate((e) => e.isConnected && e.value) === '55' && /typing/.test(await page.textContent('#toast')), 'Refresh: never loses something half typed'); await inp.fill(''); } }
+ok(await attr('web-new', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-new', 'data-ig', '2026-12-24') + ')');
+ok(await attr('web-new', 'data-reel', '2026-12-24') === 'showreel-91-btnwiggle' && await attr('web-trial', 'data-reel', '2026-12-24') === 'showreel-35-list', 'Two trials a day: the plan queue sits in the new look row, the other trial in the Web trial row');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
-{ const st = await page.$$('[data-story]'); const cfgS = JSON.parse(readFileSync(join(ROOT, 'studio/studio.json'), 'utf8')).stories.items; ok(st.length === cfgS.filter((x) => x.video).length && (await st[0].textContent()).includes('1. ' + cfgS[0].title) && !(await page.$('.stories .btn')) && /No dates yet/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); await st[0].click(); await page.waitForTimeout(400); ok(await page.$eval('.viewer video', (v) => v.getAttribute('src')) === cfgS[0].video, 'Stories: a tap plays its video'); await page.click('.viewer .vx'); await page.waitForTimeout(400); }
+{ const st = await page.$$('[data-story]'); const cfgS = JSON.parse(readFileSync(join(ROOT, 'studio/studio.json'), 'utf8')).stories.items; ok(st.length === cfgS.filter((x) => x.video).length && (await st[0].textContent()).includes('1. ' + cfgS[0].title) && !(await page.$('.stories .btn')) && (await page.textContent("main")).includes(JSON.parse(readFileSync(join(ROOT, "studio/studio.json"), "utf8")).stories.line), 'Stories: only a story whose video is stored shows, with the waiting line'); await st[0].click(); await page.waitForTimeout(400); ok(await page.$eval('.viewer video', (v) => v.getAttribute('src')) === cfgS[0].video, 'Stories: a tap plays its video'); await page.click('.viewer .vx'); await page.waitForTimeout(400); }
 { const why = await page.$$eval('.lane.empty[data-ig=rework]', (l) => l.map((e) => e.textContent)); ok(why.some((t) => /Being reworked · Test rework reel/.test(t)), 'A planned reel being reworked shows on its day with its title, not "No reel planned" (' + why.join(' | ') + ')'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
@@ -166,8 +173,8 @@ if (rvBtn) { await rvBtn.click(); await page.waitForTimeout(450); const rs = awa
   ok(await page.$('#sheet .rv-day') && (await page.$$('#sheet .rv-day option')).length >= 2, 'Not fit: keep the day or move it');
   await shot('6b-review-sheet', true);
   ok(await page.$('#sheet [data-act=notfit]') && await page.$('#sheet [data-act=approve]'), 'Review: Not fit and Approve side by side');
-  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
-  ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*too slow/.test(c)), 'Send back posts the note');
+  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.click('#sheet .rv-tags .chip:nth-child(1)'); await page.click('#sheet .rv-tags .chip:nth-child(4)'); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await shot('6c-notfit'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
+  ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*"Sound, Too slow: The opening is too slow"/.test(c)), 'Send back posts the quick taps and the note');
   ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="rework"]'), 'After send back: the reel shows "Sent back"');
   await page.click('.cal-reel[data-reel="showreel-91-btnwiggle"]'); await page.waitForTimeout(450);
   ok(/The opening is too slow/.test(await page.textContent('#sheet')), 'The sheet shows his note');
@@ -187,7 +194,18 @@ ok((await page.$$('.wall button')).length >= 40, 'Library: wall of posts'); { co
 await page.click('.wall button'); await page.waitForTimeout(450); ok(/views/.test(await page.textContent('#sheet')), 'Library: post detail with numbers'); await shot('7b-post-detail'); await page.click('#sh-x'); await page.waitForTimeout(350);
 await page.click('.tab[data-s=growth]'); await page.waitForTimeout(300);
 ok((await page.$$('.gcard')).length === JSON.parse(readFileSync(join(ROOT, 'studio/studio.json'), 'utf8')).channels.length, 'Growth: one card per channel'); await shot('8-growth'); await shot('8-growth-full', true);
-await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
+// Channel details (24 Dec 2026): from Growth and from Today; copy, where it goes, what it is for; Done moves an item to "in place" and Not done yet brings it back
+{ const PFJ = JSON.parse(readFileSync(join(ROOT, 'studio/profiles.json'), 'utf8')), groups = [...PFJ.channels, { key: 'other', platforms: PFJ.other }], its = (c) => c.platforms.flatMap((x) => x.items.map((i) => ({ ...i, id: `${c.key}-${x.key}-${i.id}` }))), todo = (c) => its(c).filter((i) => i.state !== 'ok'), all = groups.flatMap(todo).length;
+  const ids = groups.flatMap((c) => its(c).map((i) => i.id)); ok(new Set(ids).size === ids.length && ids.every((i) => /^[a-z0-9-]{1,40}$/.test(i)), 'profiles.json: ids are unique and short');
+  ok(groups.flatMap(its).every((i) => i.label && i.where && i.use && /^(ok|check|todo)$/.test(i.state) && (i.state === 'ok' || i.note) && (!i.file || existsSync(join(ROOT, i.file)))), 'profiles.json: every item has a label, where, use and state, and its picture exists');
+  const cj = JSON.parse(readFileSync(join(ROOT, 'channels/channels.json'), 'utf8')); for (const c of PFJ.channels) { const v = Object.fromEntries(c.platforms[0].items.map((i) => [i.id, i.text])), o = cj[c.key]; ok(!o || (o.name === v.name && o.bio === v.bio && o.username === v.handle), 'channels.json says the same as profiles.json: ' + c.key); }
+  await page.click('.pf-row'); await page.waitForTimeout(300); const c = groups.find((x) => todo(x).length); await shot('11-details'); await shot('11-details-full', true);
+  if (c) { const n = todo(c), first = n.find((i) => i.text) || n[0], card = `.pf-it[data-id=${first.id}]`, line = `.pf-ln[data-id=${first.id}]`; ok((await page.$$('.pf-it')).length === n.length, 'Details: one card per thing to check'); if (first.text) { await page.click(card + ' .btn:has-text("Copy")'); ok((await page.evaluate(() => window.__copied)) === first.text, 'Details: Copy gives the exact text'); }
+    await page.click(card + ' .btn:has-text("Done")'); await page.waitForTimeout(400); ok(!(await page.$(card)) && !!(await page.$(line)), 'Details: Done moves it to in place');
+    await page.click(line + ' summary'); await page.waitForTimeout(150); await shot('11-details-line'); await page.click(line + ' .btn:has-text("Not done yet")'); await page.waitForTimeout(400); ok(!!(await page.$(card)), 'Details: Not done yet brings it back'); }
+  for (let k = 0; k < groups.length; k++) { await page.click(`.pf-chips .chip:nth-child(${k + 1})`); await page.waitForTimeout(150); ok((await page.$$('.pf-it, .pf-ln')).length === its(groups[k]).length && (await page.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Details: ' + groups[k].key + ' shows every item and fits'); await shot('12-details-' + groups[k].key, true); }
+  await page.click('.tab[data-s=today]'); await page.waitForTimeout(200); ok(!all || /Channel details: \d+ thing/.test(await page.textContent('.setup')), 'Today: To set up points to the channel details'); }
+await page.click('.tab[data-s=growth]'); await page.waitForTimeout(200); await shot('8-growth-details'); await page.click('.arch-row'); await page.waitForTimeout(200); ok((await page.$$('.archive-list a')).length >= 3, 'Archive: links to the classic app'); await shot('9-archive');
 for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(120); const sw = await page.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 390, t + ': no sideways overflow mid-transition (' + sw + ')'); }
 await page.goto('http://studio.test/studio/#reel=showreel-91-btnwiggle'); await page.waitForTimeout(1500); ok(/Button jumps|btnwiggle/i.test(await page.textContent('#sheet')) && await page.$('#sheet.on'), 'Notification link #reel=<name> opens that reel');
 // Add reference (24 Dec 2026): one button on every tab; a link, a screenshot and a big clip all reach /api/refs; a failure keeps what was typed

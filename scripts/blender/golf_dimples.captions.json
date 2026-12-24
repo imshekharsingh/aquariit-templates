@@ -1,0 +1,75 @@
+{
+ "series": "c3",
+ "ep": 6,
+ "hook": [
+  [
+   "Same hit. The smooth",
+   "ball goes half as far."
+  ],
+  0,
+  2.95
+ ],
+ "title": [
+  [
+   "Why do golf balls",
+   "have dimples?"
+  ],
+  3.0,
+  5.9
+ ],
+ "captions": [
+  [
+   6.25,
+   8.2,
+   "So what do the\ndimples do?"
+  ],
+  [
+   8.8,
+   10.35,
+   "A flying ball drags"
+  ],
+  [
+   10.35,
+   13.1,
+   "a pocket of swirling air\nbehind it."
+  ],
+  [
+   13.7,
+   16.2,
+   "On a smooth ball,\nthat pocket is big,"
+  ],
+  [
+   16.2,
+   18.3,
+   "and it pulls the ball back."
+  ],
+  [
+   18.8,
+   19.55,
+   "Turns out,"
+  ],
+  [
+   19.55,
+   21.6,
+   "dimples make the air\nhug the ball,"
+  ],
+  [
+   21.6,
+   23.8,
+   "so the pocket shrinks."
+  ],
+  [
+   24.35,
+   30.6,
+   "Send this to the friend\nwho blames their clubs."
+  ]
+ ],
+ "end": [
+  [
+   "Not decoration.",
+   "They cut the drag."
+  ],
+  null,
+  28.0
+ ]
+}

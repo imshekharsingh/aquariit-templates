@@ -61,7 +61,7 @@ const TA = { ...OK, key: 'trial:2026-12-23', reel: W }, cfgT = { ...cfg, trials:
 ok('a trial approval while "trials" is false: skip (he posts it)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfg, { [W]: WM }).act === 'skip');
 ok('a trial approval with "trials" on: post, as a trial of that day', (() => { const x = act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: WM }); return x.act === 'post' && x.trial && x.tday === '2026-12-23'; })());
 ok('a repost key keeps its -r day', act(due + 60e3, S({ approvals: [{ ...TA, key: 'trial:2026-12-23-r' }], video: { [W]: true } }), cfgT, { [W]: WM }).tday === '2026-12-23-r');
-ok('a trial of a reel posted long ago as a main reel still posts', act(due + 60e3, S({ approvals: [TA], uploaded: new Set([W]), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
+ok('a planned winner repost of a reel posted long ago still posts', act(due + 60e3, S({ approvals: [TA], plan: { queue: [{ day: '2026-12-23', reel: W, kind: 'winner' }] }, uploaded: new Set([W]), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'post');
 ok('a trial whose day is already posted: skip', act(due + 60e3, S({ approvals: [TA], trials: { '2026-12-23': { state: 'posted', at: new Date(due).toISOString() } }, video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
 ok('a trial of a hidden reel still posts (trial reels stay off the main schedule)', act(due + 60e3, S({ approvals: [TA], video: { [W]: true } }), cfgT, { [W]: { ...WM, hidden: true } }).act === 'post');
 ok('a trial held in the app (by its key): skip', act(due + 60e3, S({ approvals: [TA], holds: new Set(['trial:2026-12-23']), video: { [W]: true } }), cfgT, { [W]: WM }).act === 'skip');
@@ -85,8 +85,9 @@ ok('two approved reels on one channel at one time: both post (each checked again
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
-let r = run({ AUTO: '1', REEL: 'showreel-story-x', CHANNEL: 'story' });
-ok('ig-publish AUTO=1 on a channel switched off (story): refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+const offCh = Object.entries(loadCfg().channels).find(([, c]) => !c.on);   // only while some channel is off; the rule itself is tested in part 1
+let r = offCh ? run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: offCh[0] }) : null;
+if (r) ok(`ig-publish AUTO=1 on a channel switched off (${offCh[0]}): refused`, r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
 ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24', FIRST_LINE: 'x' });

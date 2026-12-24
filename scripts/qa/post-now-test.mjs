@@ -97,6 +97,7 @@ async function scenario(name, { channel = 'web', secrets = {}, ig: igBehaviour =
     if (u.pathname === '/reels/showreel-1-demo.json') return send({ caption: 'Fix this?\nBody line.', keywords: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], hashtags: ['#1', '#2', '#3', '#4', '#5', '#6'] });
     if (u.pathname === '/showreels/captions.json') return send({ 'showreel-1-demo': {} });
     if (u.pathname === '/api/post/sign') return send({ video: 'https://signed.test/v.mp4', cover: 'https://signed.test/c.jpg', exp: 1 });
+    if (u.pathname === '/api/post/claim') { log.claims = (log.claims || []).concat(JSON.parse(body)); return send({ ok: true, id: 'x', resume: null }); }
     if (u.pathname === '/api/post/status') { log.status.push(JSON.parse(body)); return send({ ok: true }); }
     s.writeHead(404); s.end(); });
   const env2 = { PATH: process.env.PATH, REEL: 'showreel-1-demo', CHANNEL: channel, BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ...secrets,

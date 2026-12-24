@@ -101,9 +101,14 @@
       "description": "On a slow page the cart button spells out shopping_cart, then flips to an icon.\n\nIcon fonts such as Material Symbols draw each icon from a word. Until the font arrives, your phone shows the word.\n\nHide it while the font loads:\n@font-face { font-display: block; }\n\nUsing Google Fonts? Add &display=block to the icon font's link.\n\nSource: Google Fonts, Material Symbols guide.\n\nSeen words where icons should be? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #webdesign #Shorts"
     },
     "showreel-91-btnwiggle": {
-      "key": "trial:2026-12-24",
+      "key": "trial:2026-12-28-r",
       "title": "Stop buttons jumping when the label changes: one CSS grid trick #Shorts",
       "description": "You tap Add to cart, it says Adding, and the plus button runs from your thumb.\n\nA button is as wide as its text, so a shorter label makes a narrower button and everything beside it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nHidden labels still take up their room, so the widest one sets the width.\n\nSource: MDN, grid-area and visibility.\n\nHas a button ever moved as you tapped it? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
+    },
+    "showreel-99-paytap": {
+      "key": "trial:2026-12-24",
+      "title": "Why a Pay button does nothing when you tap it, and the CSS fix #Shorts",
+      "description": "The Pay button isn't broken. Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade by putting visibility in the transition too:\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nHas a button ever ignored you like this? Yes or no in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #frontend #Shorts"
     }
   }
 }

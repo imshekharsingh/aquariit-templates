@@ -18,7 +18,11 @@ reached 53, 327 and 1,058). At most TWO draft rounds; the second is the finish d
 If a reel fails 1-3 after two rounds, it is held, reported in one line with the reason, and the channel posts nothing that day.
 Never: auto-posting to Instagram (client 19 Dec). The client posts every reel himself from the app.
 
-## 2. One post time: 20:00 IST, every channel (replaces 14:00)
+## 2. Post times: 12:00 to 14:00 IST, every channel (client, 24 Dec 2026; replaces 20:00)
+From Mon 28 Dec: web trial in the previous style 12:00, web new-look trial 13:00, Turns Out and One Last Thing 13:00, web main and Tech 14:00.
+Until then the new look, Tech and late reels go out 17:00 to 17:45. The studio uploads; each reel needs his approval first. Our own numbers show the post
+hour made almost no difference to reach, so this is his choice of routine, not a growth fix.
+Before 24 Dec 2026:
 From Mon 21 Dec, `postAt` is 20:00 for every main reel (design/slots.json). Why: followers are most online 17:30-22:30 IST, and 20:00 IST is
 afternoon in Europe and morning in the US (reach: India ~5,900, USA ~2,100, Germany ~2,000, Indonesia ~1,400, UK ~1,000 a day). Hour is a
 small effect next to topic, so we stop moving it. The client posts in one sitting at 20:00, in this order: web, Turns Out, Tech, then the
@@ -51,6 +55,9 @@ week, so daily posts build nothing toward collabs; the spend moves to web. The p
 hydroplane Tue 22, mirror-closer Wed 23, Fri 25, Sun 27. Back to daily only if shares per 1,000 rise above 0 and followers grow.
 
 ## 4. Trials: 2 winner reposts + 5 experiments a week
+**From Thu 24 Dec (client, 24 Dec 09:20 IST; wins over the lines below where they differ):** each day has one main reel (previous design), one
+trial in the previous style at 12:00 IST (a winner repost or a new reel) and one trial in the new 3D look, at 17:30 IST up to Sun 27 and 13:00 from Mon 28 Dec. Each goes out as an Instagram
+trial, only on his approval in the app. Which list holds which: `slots` in design/trial-plan.json. Read on Wed 30 Dec: design/new-look-test.md.
 The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 reach, hold 59 %, skip 41 %); the new reel that day reached
 407. So the web trial queue (design/trial-plan.json) runs 5 one-variable experiments (client 20 Dec: trials are how we learn) and 2 reposts
 of 10k+ or 2,000+ winners a week, with a fresh first line. Cheapest experiment to add: the same day's main reel with a second

@@ -171,7 +171,7 @@ let trialId = null, trialToday = null, repostId = null, repostToday = null;   //
 try {
   const plan = JSON.parse(readFileSync(process.env.TRIAL_PLAN_FILE || new URL('../design/trial-plan.json', import.meta.url), 'utf8')), today = istDay(new Date(NOW).toISOString());
   trialToday = CHANNEL === (plan.channel || 'web') ? (plan.queue || []).find((q) => q && q.day === today) || null : null;
-  if (trialToday) trialToday.clock = plan.clock || '19:00';
+  if (trialToday) trialToday.clock = trialToday.at || plan.clock || '19:00';
   const key = trialToday ? norm(trialToday.first_line) : '';
   if (key.length >= 12) trialId = (items.find((m) => m.timestamp && istDay(m.timestamp) === today && norm(m.caption).startsWith(key)) || {}).id || null;
   repostToday = CHANNEL === (plan.channel || 'web') ? (plan.reposts || []).find((q) => q && q.day === today && q.reel) || null : null;
