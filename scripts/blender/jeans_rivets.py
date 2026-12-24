@@ -185,13 +185,13 @@ def state(t):
         rput('a',9.*(1-e(t,17.7,tc)) if t<tc else 0,1-.45*h,(tc-t)*7*(t<tc),True,pull,op(d)); rput('b',0,1,0,True,pull,op(d)); PR.set(t,op(d),1.9*heal,pull-.5*h)
         c,_=PR.at(RA,.1,0.,0.); POST.location=(c[0],c[1]-1.0+1.0*e(t,tp,tp+.3),c[2]); POST.hide_render=not(tp<t<tc); vis(PH,d>-14.9)
     if n==3:
-        # a coin into the coin pocket, then the phone, and three hard tugs that the corner shrugs off
-        tk=23.0; f=min(1,max(0,(t-tk)/.55)); z=8.-9.6*f*f; CO.scale=(1,.55,1); CO.location=(12.7,float(field(12.7,-3))+1.3-1.27*e(f,.80,1.),z if f<1 else -1.6-2.7*e(t,tk+.55,tk+.85)); CO.rotation_euler=(9*(1-f),0,.6*(1-f)); vis(CO,tk<t<tk+.85)
+        # the phone goes in, and two hard tugs that the corner shrugs off
+        tk=23.0; f=min(1,max(0,(t-tk)/.55)); z=8.-9.6*f*f; CO.scale=(1,.55,1); CO.location=(12.7,float(field(12.7,-3))+1.3-1.27*e(f,.80,1.),z if f<1 else -1.6-2.7*e(t,tk+.55,tk+.85)); CO.rotation_euler=(9*(1-f),0,.6*(1-f)); vis(CO,False)      # no coin: one thing at a time (24 Dec)
         d=push(t,24.0,FULL,-17.)
-        for i in range(3):
+        for i in range(2):
             q=25.3+.8*i
             if q<t<q+.5: d-=1.5*math.sin((t-q)/.5*math.pi)
-        pl=.3*e(d,0,8)+.8*sw(24.62)+.6*sum(sw(25.8+.8*i) for i in range(3)); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
+        pl=.3*e(d,0,8)+.8*sw(24.62)+.6*sum(sw(25.8+.8*i) for i in range(2)); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
     return n
 # camera: position, aim, lens, focus, softness, roll
 CK={0:[(0,(18.8,12.,-7.8),(15.3,0,-8.5),50,(16.,.2,-8.4),.24,-4),(.45,(18.4,13.,-7.7),(15.0,0,-8.5),50,(16.,.2,-8.4),.24,-4),(1.9,(16.5,32,-3.5),(11.4,0,-6.2),46,(12,.8,-7.),.34,-3),(4.2,(8.,33.5,-2.5),(11.4,0,-6.4),46,(12,.8,-7.),.34,1),(5.5,(17.,16.,-8.2),(14.6,0,-9.2),48,(16.,.2,-8.4),.28,-2),(7.0,(18.8,12.6,-8.),(15.2,0,-9.2),49,(16.,.2,-8.4),.24,-4)],

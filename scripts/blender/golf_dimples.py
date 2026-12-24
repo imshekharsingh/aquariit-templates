@@ -58,7 +58,7 @@ VA=np.arccos(np.clip(VN[:,0],-1,1))      # angle from the front, which faces the
 def morph(q):
     w=np.clip((q*1.35*math.pi-VA)/.55,0,1); w=w*w*(3-2*w)*(1+.0*w); MB.data.vertices.foreach_set('co',(VS+(VD-VS)*w[:,None]).astype('f').ravel()); MB.data.update()
 # threads of air: potential flow round a ball up to where the air lets go, then a free line round the pocket
-NS,NX=8,150; XS=np.linspace(9.5,-15.,NX)
+NS,NX=4,150; XS=np.linspace(9.5,-15.,NX)
 DASH=mat('dash',(1,1,1),.45,coat=.2); k=N(DASH); at=k.n('ShaderNodeAttribute',attribute_name='u').outputs['Fac']; PH=k.n('ShaderNodeValue'); fr=k.math('FRACT',k.math('ADD',at,PH.outputs[0])); k.l(k.ramp(fr,[(.0,(1.,.50,.07)),(.40,(1.,.50,.07)),(.44,(.80,.78,.68)),(.96,(.80,.78,.68)),(1.,(1.,.50,.07))]),k.b.inputs['Base Color'])
 def path(b,q,grow):
     "q: 0 smooth ball, 1 dimpled. Returns the thread's distance from the axis at every XS"
@@ -139,7 +139,7 @@ def slide(t):      # the smooth ball's stand glides in beside the dimpled one
     for o in SLIDE: o.location.x=x
 def state(t):
     n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
-    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); AIR1.show(n in(2,3)); two=n==3 and t>21.2; AIR2.show(two); vis(WT2,two); FAN.hide_render=False; vis(FAN,False); vis(PROP,n in(2,3))
+    vis(RNG,n in(0,4)); vis(WT,n in(1,2,3)); AIR1.show(n in(2,3)); two=n==3 and t>21.2; AIR2.show(two); vis(WT2,two); FAN.hide_render=False; vis(FAN,False); vis(PROP,False)      # no spare tees or balls on the wind table: calmer (24 Dec)
     if n in(0,4):
         tt=t if n==0 else t-CUTS[4]-.35
         for o,x,D,T,h in((SM,X[1],D1,1.35,3.2),(DM,X[0],D2,2.35,5.5)):

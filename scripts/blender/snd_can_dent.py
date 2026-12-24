@@ -18,7 +18,7 @@ HIT = [dict(kind='rec', hit=True, **c) for c in (
     dict(clip='can_squeeze1', at=11.62, g=.06, rate=.9), dict(clip='can_squeeze2', at=12.80, g=.16, rate=.8),                                     # the bottom goes flat, then bulges
     *[dict(clip=('can_tap1', 'can_tap2')[i % 2], at=13.50 + .604 * i, g=.10 + .02 * (i % 3), rate=.84 + .03 * (i % 3)) for i in range(5)],         # it rocks
     dict(clip='can_squeeze1', at=16.86, g=.30, rate=.82), dict(clip='can_knock', at=17.02, g=.20, rate=.8),                                       # the dent pops back in
-    *[dict(clip=('can_tap2', 'can_tap1')[i % 2], at=20.99 + .683 * i, g=.045, rate=.86 + .03 * (i % 2)) for i in range(5)],                        # the bulged can rocks on
+    *[dict(clip=('can_tap2', 'can_tap1')[i % 2], at=t_, g=.045, rate=.86 + .03 * (i % 2)) for i, t_ in enumerate((20.99, 21.67, 24.86, 25.54))],                        # the bulged can rocks on
     dict(clip='can_tap1', at=22.40, g=.06), dict(clip='can_knock', at=24.0, g=.26, rate=.92))]                                                    # shaken, then set down
 LONG = [dict(kind='rec', clip='metal_roll', at=.34, g=.10, rate=.8), dict(kind='rec', clip='metal_roll', at=2.45, g=.05, rate=.72),
         dict(kind='rec', clip='fizz_open', at=7.0, g=.14), dict(kind='rec', clip='hiss', at=7.45, g=.05), dict(kind='rec', clip='hiss', at=16.98, g=.045, rate=1.06),

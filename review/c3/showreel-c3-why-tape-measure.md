@@ -22,6 +22,6 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 6. Subtitles: PASS: white with a soft shadow, at most 2 lines, every voice line shown in full; the first line is the hook, the question is the title (3.05-6.3 s)
 7. Voice: PASS: VOICE: every line fits its scene; Kokoro af_heart, voice pack 8df4a5440ade
 8. Sound: PASS: a real tape hook knocking, pin taps, the wooden block landing, the tape running back; one sound for each action; VOICE CLEAR PASS (effects 15.2 dB+ under the voice); -14.0 LUFS, peak -3.0 dB. Measured, not listened to by a person yet
-10. Facts: PASS: Stanley, quoted by IFLScience (the hook moves by its own thickness on purpose); Pro Tool Reviews; This Old House
+10. Facts: PASS: Stanley, quoted by IFLScience (the hook moves by its own thickness on purpose), iflscience.com/the-real-reason-the-tip-of-your-tape-measure-wiggles-like-that-79969; Pro Tool Reviews, protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr; This Old House, thisoldhouse.com/tools/21015038/what-makes-it-wiggle
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-26, postAt 17:30, caption, keywords); sources named in the caption
 17. Strobes: PASS: FLOW: strobes 0 by the scene's timing: plain cuts, no flashes
