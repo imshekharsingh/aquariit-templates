@@ -1,6 +1,9 @@
 {
  "series": "c3",
  "ep": 4,
+ "plain": true,
+ "shade": 0.5,
+ "end_y": 1430,
  "hook": [
   [
    "This tip is loose.",
@@ -55,8 +58,13 @@
   ],
   [
    21.5,
+   22.75,
+   "Send this to the friend"
+  ],
+  [
+   22.75,
    26.4,
-   "Send this to the friend who\nhammered theirs tight."
+   "who hammered theirs tight."
   ]
  ],
  "end": [

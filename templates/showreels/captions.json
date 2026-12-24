@@ -8923,8 +8923,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/jar_pop.py, words in jar_pop.captions.json, sound by snd_jar_pop.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-27",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does a new jar pop? 🍓\n\nJam goes in hot, with steam on top. As the jar cools, the steam turns back into water and leaves almost nothing under the lid. The air outside keeps pressing down, with about 20 kilos on a jam jar lid. The pop is air rushing back in.\n\nStuck jar? Slip a spoon under the edge of the lid and lean on it gently until you hear the pop. Then it twists off.\n\nIf a new jar's button is already up and it doesn't pop, the seal was broken, so don't eat it.\n\nSources: USDA Food Safety and Inspection Service and Tasting Table. The 20 kilos is our own sum for a 6 cm lid.\n\nSend this to whoever always gets handed the jar.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
@@ -8965,7 +8964,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-jar-pop.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looks real, easy to follow, and the ending earns the share.",
+   "by": "coordinator 24 Dec 14:56 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-story-2-bus-stop": {
   "channel": "story",

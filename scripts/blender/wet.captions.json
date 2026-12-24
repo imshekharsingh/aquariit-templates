@@ -1,0 +1,141 @@
+[
+ {
+  "from": 0.12,
+  "to": 1.42,
+  "lines": [
+   "Phones can take",
+   "a dunk now."
+  ],
+  "y": 1510
+ },
+ {
+  "from": 1.42,
+  "to": 2.48,
+  "lines": [
+   "So why doesn't",
+   "the warranty cover"
+  ],
+  "y": 110
+ },
+ {
+  "from": 2.48,
+  "to": 3.75,
+  "lines": [
+   "{o:water damage?}"
+  ],
+  "y": 110
+ },
+ {
+  "from": 3.85,
+  "to": 7.1,
+  "lines": [
+   "Water stays out because",
+   "of {o:thin rubber seals.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 7.1,
+  "to": 8.81,
+  "lines": [
+   "But every drop,",
+   "and every year,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 8.81,
+  "to": 10.45,
+  "lines": [
+   "{o:wears them down}",
+   "a little."
+  ],
+  "y": 130
+ },
+ {
+  "from": 10.55,
+  "to": 13.15,
+  "lines": [
+   "And they were tested",
+   "in {o:clean, still water.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.23,
+  "to": 14.0,
+  "lines": [
+   "{o:Not the sea.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 14.08,
+  "to": 15.15,
+  "lines": [
+   "{o:Not your shower.}"
+  ],
+  "y": 1620
+ },
+ {
+  "from": 15.25,
+  "to": 17.28,
+  "lines": [
+   "To check yours, look along",
+   "the edge of the screen,"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 17.28,
+  "to": 18.9,
+  "lines": [
+   "under a {o:bright light.}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 18.9,
+  "to": 21.4,
+  "lines": [
+   "See a gap? {o:Keep it dry,}",
+   "{o:and get it checked.}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 21.5,
+  "to": 23.87,
+  "lines": [
+   "Buying used? Treat it like",
+   "it {o:isn't waterproof.}"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 23.87,
+  "to": 25.7,
+  "lines": [
+   "You don't know how many",
+   "times it's been {o:dropped.}"
+  ],
+  "y": 1480
+ },
+ {
+  "from": 25.8,
+  "to": 27.57,
+  "lines": [
+   "So think of it as",
+   "{o:a raincoat,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 27.57,
+  "to": 29.2,
+  "lines": [
+   "{o:not a submarine.}"
+  ],
+  "y": 130
+ }
+]

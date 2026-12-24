@@ -8,6 +8,19 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~15:05 IST · claude/project-thread-sibtsj · Turns Out Nº 5 jar pop is in the app
+- Finished film stored (Blender finish 51556100438, voice run 51552249430); row unhidden for Sun 27 Dec 17:30, waits for the client's approval with sound. Nobody has listened to it.
+- Egg (Nº 7), popcorn (Nº 9) and toast (Nº 11): scenes, voices, covers and review files ready; only the full renders are left, in date order.
+
+## 24 Dec 2026 ~15:05 IST · claude/project-thread-qystso · Tech: two more reels as scenes (controller Sun 27, waterproof phone Tue 29)
+- pad.py (720 frames) and wet.py (708), their captions and private sound (voiced/pad, wet + mix files; recordings in rec/, all CC0).
+- Calmer shape the client asked for on 24 Dec: one main object a shot, one thing moving at a time.
+Next: Blender sound for each, then blender.yml (parts 16, at_once 8, samples 26) in due-date order, then Blender finish with sound=private.
+
+## 24 Dec 2026 ~12:55 IST · claude/project-thread-rc961b · Turns Out Fri 25 Dec: manhole reworked after the client's note
+- "The start feels a bit off, the transcript is not clear": opens on the street with the question over a moving round lid (no view from below, no black frame), new voice line "a square lid can fall into its own hole", larger words, more light, real recorded sounds, new cover. 605 frames, 25.2 s, voice run 51530828113.
+- c3_titles.py: "size" (larger captions) and "dim" (a soft dark band behind the top words). recordings/: iron_plate, iron_ring, rock_splash, road_plates.
+- Client 24 Dec 13:54 IST, reels calmer and less cluttered: golf (half the air lines, no spare balls or tees), can (one can in the opening, half the bubbles, the two cans move in turn), jeans (no coin, two tugs), all three with larger words. Tape measure: new cover.
 ## 24 Dec 2026 ~11:40 IST · claude/project-thread-sibtsj · Turns Out Nº 11 toast scene; popcorn ending reworked
 - scripts/blender/toast.py (24 s, 576 frames), toast.captions.json, snd_toast.py for Sat 2 Jan; hidden row showreel-c3-why-toast-falls (render name c3-why-toast-falls).
 - popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
@@ -5361,6 +5374,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.
 
 - 24 Dec 2026 (app): "Needs you" is one swipeable row at the top of Today (client 12:22-12:25 IST: an indicator, slim cards, only the time coloured, hidden when nothing needs him). It replaces the "N reels need your OK" box. A decision shows at once and comes back if the save fails; approvals and asks are read again every minute and on coming back, "Updated 12:21 PM" says when. Other asks (pick a voice, yes/no, a step) go in without a deploy: asks.yml action add, format in scripts/asks.mjs (new: due, choice + options, link, from); an answer comments on PR inbox/references.
+- 24 Dec 2026 (Studio app, claude/went-out): what went out joins the "For you" row (client 12:58, 12:59 IST): one card per reel of today and yesterday, Instagram and Shorts side by side with time and live link, "Uploading" until confirmed, "Not up" in red leads the row and can't be ticked. Done + Undo is stored in out_seen (GET/POST /api/out) and never touches a posted state or the uploader. Posted rows in the day list are smaller and quiet. The live review check prints OUT lines.
 - 24 Dec 2026 ~13:20 IST (app): new-look trial 100-timetable up for the client's OK, Fri 25 Dec 17:30. The stored film and cover were compared with the checked copy, one frame a second; the sound is there but nobody has heard it.
 - 24 Dec 2026 ~13:30 IST (app): Turns Out tape measure up for the client's OK, Sat 26 Dec 17:30, with its own cover (r2 action=cover must be run after the deploy).
 - 24 Dec 2026 ~13:45 IST (app): in "For you", reels due after tomorrow share one last card ("9 more for later", opens the list); the number on the Today tab counts only what is due today or tomorrow, plus asks. An approved reel's line reads "Instagram + Shorts · Approved for 2 PM" (one line for both, two once posted).
@@ -5368,3 +5382,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~14:45 IST (app): the old hidden Tech reel tech-200mp has no date any more (replaced by tech-megapixels, Fri 1 Jan); files kept.
 
 - 24 Dec 2026 ~15:10 IST (second Tech builder): keyboard (Wed 30, showreel-tech-keyboard, 24.9 s) and 200 MP (Fri 1 Jan, showreel-tech-megapixels, 31 s) are in: scenes, artwork, clocks, captions, post text, covers, sound recipes. Both hidden until rendered and looked at. After "calmer, less clutter" (client, 13:54 IST) each has six shots with one thing moving at a time; "counts halfway" and hot-swap moved to the keyboard caption. Refurbished phone: phones show from the first frame, new cover. Lesson: run() in powerbank.py skips frames that already exist, so delete changed frames before making a cut again.
+- 24 Dec 2026 ~15:15 IST (app): a reel marked Not fit and uploaded again waits for the client only when captions.json looked.at (ISO time) is later than his Not fit; until then it stays "Being reworked" (the manhole showed as "Needs you" while its film was still being finished). Set looked.at at every re-release.
