@@ -46,11 +46,11 @@ SCRIPT: Why is your flip card backwards? The front should be here, but you're re
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 82c77cd6 voice f46d45e4a502 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:16Z, 169 s)
-UI CLEAN: PASS (showreel-108-flipback; 2026-12-24T06:14Z)
-SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-24T06:14Z)
-HERO IDLE: PASS (showreel-108-flipback; 2026-12-24T06:14Z)
-HERO ACTS: FAIL HERO ACTS 72 %; HERO STANDS 9.0-12.3 s
+LOCAL DRAFT: PASS 039362b6 voice f46d45e4a502 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:20Z, 199 s)
+UI CLEAN: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
+SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
+HERO IDLE: PASS (showreel-108-flipback; 2026-12-24T06:17Z)
+HERO ACTS: FAIL HERO STANDS 9.0-12.3 s
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 158 px at 1080 wide, 3.3x the median word (44 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)

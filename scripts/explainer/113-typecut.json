@@ -79,7 +79,14 @@
    ],
    "from": 2.6,
    "to": 8.6
-  }
+  },
+  "textclear_ok": [
+   [
+    0,
+    24.9,
+    "a typing cursor stands right after (or, in the fault, through) the last letter: that is the subject; the row of step marks sits under the letters on purpose"
+   ]
+  ]
  },
  "max_len": 25,
  "sound": "real",

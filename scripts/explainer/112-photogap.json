@@ -2,16 +2,16 @@
  "name": "showreel-112-photogap",
  "seek": "scripts/explainer/112-photogap.html",
  "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
- "dur": 23.2,
+ "dur": 23.8,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why is there a gap under your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.",
+  "text": "Why is there a gap underneath your photo? The browser treats a photo like a letter, and stands it on the text line. The space below is for the tails of g and y. Here's the fix: make the photo a block. Now there's no text line, and the gap closes. Works on pictures, videos and icons.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.6
+  "gap": 0.68
  },
  "caption": "A thin strip under your photo that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nDid you ever fix it with margin-bottom: -4px? yes or no 👇",
  "keywords": [
@@ -79,7 +79,14 @@
    ],
    "from": 2.6,
    "to": 8.6
-  }
+  },
+  "textclear_ok": [
+   [
+    3.5,
+    14,
+    "the letters n, o, g and y stand on the dashed text line on purpose: that line and the room under it are the fault the reel explains"
+   ]
+  ]
  },
  "max_len": 25,
  "sound": "real",
