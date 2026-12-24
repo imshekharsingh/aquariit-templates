@@ -8,6 +8,15 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
+- New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
+- Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.
+- Escalator goes out before manhole (Nº 3), so its number changed from 4 to 2; its review file has the lean checks from the sixteen full-size frames.
+## 24 Dec 2026 ~10:10 IST · claude/project-thread-qystso · Tech's new look: the zoom reel
+scripts/blender/zoom.py (scene), techlook/ (shared Tech pieces: teal desk and lamp, phone, camera app screen, camera module that opens part by part, earbud, cabin), zoom.captions.json, zoom.flac. Pictures the phone films: `python3 techlook/zoom_pictures.py`.
+finish.py: a caption line can carry "y" (its height at 1080 x 1920) when the default spot would cover the picture.
+Sound: only CC0 recordings (list in the project folder tech-new-look/sound/SOUNDS.md), no synth, no music. App entry is added by the Studio app thread as showreel-tech-school-play-zoom.
+
 ## 24 Dec 2026 ~07:35 IST · claude/project-thread-xwsulm · Web Fri 25 reel (92-kbcover) rendered, in the app
 - Opening changed after the numbers check: the question "Why does the keyboard cover your button?" over the lower part of the page at full size (clip, not scale: a scaled card fails TEXT-SIZE), then the page opens upward. Finish render 51481527199 PASS; new cover. Waiting for the client's approval.
 - The CRITIC / BAR lines judged the old opening; nobody but the builder has reviewed the new one.
@@ -29,6 +38,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
+## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
+- Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.
+- A look-alike that is really another reel: add its video id to shorts.json reels.<reel>.notSame.
 
 ## 2026-12-24 · claude/shorts-queue-per-reel · Shorts of different reels no longer cancel each other
 - All Shorts jobs shared one queue, and GitHub keeps one waiting job per queue: a third reel at the same time dropped the second one's Short. The queue is now per reel (ig-publish.yml, yt-publish.yml); yt-backlog.yml has its own. Adding to the playlist tries again when YouTube answers 409 or 5xx.
