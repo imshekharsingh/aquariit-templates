@@ -1,7 +1,7 @@
 // Upload watch test (24 Dec 2026): a refused key is caught an hour before an approved reel with ONE alert; anything else stays quiet. No network.
 // Run: node scripts/qa/upload-watch-test.mjs
 import { watchList, askAgain, uploadWatch, checkInstagram, checkYouTube, alertFor } from '../../src/upload-watch.js';
-import { accessWatch, reviewSig } from '../../src/worker.js';
+import { accessWatch, queueTick, reviewSig } from '../../src/worker.js';
 let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
 const MIN = 60e3, due = Date.parse('2026-12-24T20:00:00+05:30'), cfg = { youtube: { channels: { web: { on: true }, tech: { on: false } } } }, W = { ch: 'web', act: 'wait', due };
 ok('an hour before: Instagram and YouTube are both asked', watchList(due - 59 * MIN, [W], cfg).map((x) => x.site).join() === 'ig,yt');
@@ -14,6 +14,10 @@ const run = async (answers, chs = ['web']) => { const mem = {}, sent = []; let i
   for (let t = due - 60 * MIN; t < due; t += 2 * MIN) { const s = answers[Math.min(i++, answers.length - 1)];
     await uploadWatch(t, watchList(t, chs.map((ch) => ({ ...W, ch })), { youtube: {} }), { check: async () => ({ state: s, why: '' }), send: async (key, p) => { sent.push({ key, ...p, t }); }, store: { get: async (k) => mem[k], put: async (k, r) => { mem[k] = r; } } }); }
   return sent; };
+// the render queue's heartbeat (24 Dec 2026): once in every 10 minutes of the 2-minute timer, and nothing without a key
+{ let n = 0; const f = async (u, o) => { if (/render-queue\.yml\/dispatches$/.test(u) && JSON.parse(o.body).inputs.cmd === 'tick') n++; return { status: 204 }; };
+  for (let t = due; t < due + 60 * MIN; t += 2 * MIN) await queueTick({ GH_WAKE_TOKEN: 'x' }, t, f); ok('render queue: woken 6 times an hour', n === 6);
+  ok('render queue: no key, no call', await queueTick({}, due, f) === false && n === 6); }
 let s = await run(['bad']);
 ok('refused all hour: exactly one alert, within 5 min of the first check', s.length === 1 && s[0].t <= due - 55 * MIN);
 ok('refused once, then fine: no alert', (await run(['bad', 'ok'])).length === 0);

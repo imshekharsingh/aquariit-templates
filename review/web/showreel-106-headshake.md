@@ -38,7 +38,7 @@ SCRIPT: Why does your header shake when you scroll? Past a certain line, the hea
 10. Facts: PASS: MDN scroll anchoring + own Chromium test 24 Dec 2026
 11. Post data: PASS: captions.json showreel-106-headshake, channel web, postOn 2026-12-30 14:00, hidden true until the finish render; series Nº 88
 12. Review file: PASS: this file
-13. After the render: PASS: finish render run 51553877394 (finish=yes, parts=3, 24 Dec), Output QA PASS, N14 PASS -0 ms; every frame compared with a clean capture, no wrong patch; R2 v/showreel-106-headshake.mp4
+13. After the render: PASS: new opening rendered as a preview (run 51612946703, 24 Dec), sound gate -14.0 LUFS, peak -2.9 dBTP, 61 of 61 words heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-106-headshake.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end

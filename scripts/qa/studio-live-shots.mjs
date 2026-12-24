@@ -32,6 +32,8 @@ for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
 const rvb = await page.$('.nc[data-key^="showreel-"], .nc[data-key^="trial:"], .needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(600); const go = await page.$('#sheet [data-act=reel]'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+// a card of a reel that went out, opened (24 Dec 2026): both links and Done are only looked at, never pressed
+const outc = await page.$('.nc[data-key^="out:"]'); if (outc) { await outc.click(); await page.waitForTimeout(900); console.log('SHOT out-open ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('OUT CARD:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('OUT CARD: none');
 // one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
 const openName = process.env.OPEN_REEL || '';
 if (openName) {
