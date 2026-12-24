@@ -22,7 +22,7 @@
   [
    7.3,
    10.4,
-   "The fizz inside pushes hard\non every side."
+   "The fizz inside pushes\nhard on every side."
   ],
   [
    11.2,
@@ -56,13 +56,22 @@
   ],
   [
    21.0,
-   26.6,
-   "Send this to the friend who\nalways shakes the can."
+   24.35,
+   "Send this to the friend\nwho always shakes the can."
   ]
  ],
  "close": [
   [
    6.85,
+   12.45
+  ],
+  [
+   12.45,
+   15.93,
+   250
+  ],
+  [
+   15.93,
    20.65
   ]
  ],
@@ -73,5 +82,8 @@
   ],
   null,
   24.4
- ]
+ ],
+ "size": 1.2,
+ "shade": 0.7,
+ "end_y": 1470
 }
