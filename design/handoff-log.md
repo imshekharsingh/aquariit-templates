@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
+- Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
+- Midnight at nine (Thu 31 Dec, a family chat) and the door frame (Fri 1 Jan, paper figures with skin and faces): showreel.yml, 3 parts each.
+- Covers and post texts for these three and the spare key. The half pencil moves to Mon 4 Jan, Mum's soup comes forward to Wed 30 Dec. Nobody has listened to any mix.
 ## 24 Dec 2026 ~16:25 IST · claude/project-thread-rc961b · Turns Out: manhole final; new openings for golf ball, can and jeans
 - Manhole stored without the hand (Blender finish run 51567199597); the app thread releases it after 18:30.
 - First lines put the viewer in (design hint from our own numbers, not a rule): golf 530 frames, can 601, jeans 653; new voice runs 51566106639, 51566124177, 51566141707.

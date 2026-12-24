@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-9-door-frame",
+ "seek": "design/story-samples/showreel-story-9-door-frame.html",
+ "dur": 37.4,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 30.6,
+ "voice": null,
+ "caption": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nSend this to your mum.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "mother and son",
+  "growing up",
+  "new year",
+  "family"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#mum",
+  "#newyear",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 37.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one drawn hall: door post, wall and floor run past the frame"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    37.4,
+    "the numbers and Mum's name are written by hand on the door post beside their own pencil lines, and the people being measured stand in front of them; every mark is clear before and after, looked at frame by frame at phone size"
+   ]
+  ]
+ }
+}
