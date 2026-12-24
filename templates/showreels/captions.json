@@ -9949,5 +9949,125 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-toast-falls.jpg"
   }
+ },
+ "showreel-tech-keyboard": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is a mechanical keyboard worth it?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/keyboard.py, artwork in gear/, words in keyboard.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Is a mechanical keyboard worth it, or is it just louder? ⌨️\n\nUnder most cheap keyboards there's a rubber dome under each key, and you have to press it all the way down. A mechanical key has its own switch with a metal spring. Many count the press halfway: a Cherry MX2A Red, for example, reacts after 2 mm of its 4 mm travel.\n\nThey also last longer. Cherry rates that switch for over 100 million presses, and rubber dome keys for up to 10 million.\n\nWorth it: you type for hours every day.\nSkip it: a few emails a day. Keep what you have.\nWhich switch? Red is smooth, brown has a small bump, blue clicks. Shared office? Not blue; silent ones exist.\nWant easy repairs: look for \"hot-swap\", so a dead switch just pulls out.\n\nSources: Cherry and HP. Not sponsored. The keyboard in the video is our own model.\n\nSend this to the loudest typist you know. Mechanical or quiet? One word 👇",
+  "about": "Is a mechanical keyboard worth it: each key has its own switch and metal spring, instead of a rubber dome you press to the bottom. Worth it if you type for hours; for a few emails a day, keep what you have.",
+  "concept": "A cream keyboard types on a teal desk, a rubber dome is squashed flat, one mechanical switch comes apart in the air, red, brown and blue switches are pressed in turn, and fast typing gives way to a calm desk.",
+  "keywords": [
+   "is a mechanical keyboard worth it",
+   "mechanical vs membrane keyboard",
+   "how mechanical keyboard switches work",
+   "hot swappable keyboard",
+   "silent mechanical switches",
+   "best keyboard for typing"
+  ],
+  "hashtags": [
+   "#mechanicalkeyboard",
+   "#keyboard",
+   "#techtips",
+   "#gadgets",
+   "#desksetup"
+  ],
+  "sources": [
+   {
+    "title": "Cherry MX2A Red: 2 mm pre-travel, 4 mm total travel, over 100 million presses",
+    "url": "https://www.cherry.de/en-us/product/mx2a-red"
+   },
+   {
+    "title": "Cherry: how rubber dome keyboards work",
+    "url": "https://www.cherry.de/en-us/company/cherry-technologies/membrane-technology"
+   },
+   {
+    "title": "HP: mechanical vs membrane keyboard",
+    "url": "https://www.hp.com/us-en/shop/tech-takes/mechanical-vs-membrane-keyboard"
+   },
+   {
+    "title": "Cherry: MX switches at a glance (red, brown, blue)",
+    "url": "https://www.cherry.de/en-gb/company/news/cherry-blog/article/cherry-mx-switches-at-a-glance"
+   },
+   {
+    "title": "Cherry MX2A Silent Red",
+    "url": "https://www.cherry.de/en-us/product/mx2a-silent-red"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-keyboard.jpg"
+  },
+  "style": {
+   "lengthS": 25,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a cream mechanical keyboard and one switch taken apart",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-tech-megapixels": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Do you need 200 megapixels?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/megapixels.py, artwork in gear/, words in megapixels.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-01",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "A 200 megapixel phone, so why are its photos 12? 📸\n\nThe sensor really has 200 million pixels, but each one is tiny and catches very little light. So sixteen of them work together as one bigger pixel: brighter, cleaner photos at about 12 megapixels. Samsung's Galaxy Ultra phones shoot 12 MP by default.\n\nThe full 200 is worth switching on in bright daylight, when you want to crop in or print big. The files are much larger too.\n\nBuying? Take the same indoor photo in the shop at 12 and at 200, then zoom in. If you can't see a difference, don't pay extra for it.\n\nSources: Samsung Semiconductor, SamMobile. Not sponsored. The phone in the video is our own model.\n\nSend this to someone who buys phones by the megapixel. What does yours shoot at? 👇",
+  "about": "Why a 200 megapixel phone usually saves 12 megapixel photos: sixteen tiny pixels work as one to catch more light. The full 200 is for bright daylight, cropping and big prints, so the number alone isn't worth paying for.",
+  "concept": "A phone marked 200 turns round and its photo says 12. Its sensor is a tray of little cups that catch drops of light; the walls between sixteen cups sink and the drops roll together into one big cup. Then two phones zoom into the same indoor photo.",
+  "keywords": [
+   "do you need 200 megapixels",
+   "200mp camera phone",
+   "why are 200mp photos 12mp",
+   "pixel binning explained",
+   "is more megapixels better",
+   "best camera phone"
+  ],
+  "hashtags": [
+   "#smartphonecamera",
+   "#200mp",
+   "#techtips",
+   "#phonephotography",
+   "#howitworks"
+  ],
+  "sources": [
+   {
+    "title": "Samsung: ISOCELL HP2, 16 pixels into one 12.5 MP image",
+    "url": "https://news.samsung.com/us/samsung-introduces-the-200-megapixel-image-sensor-for-the-ultimate-high-resolution-experience-in-flagship-smartphones/"
+   },
+   {
+    "title": "Samsung Semiconductor: remosaic and pixel binning",
+    "url": "https://semiconductor.samsung.com/technologies/image-sensor/remosaic-technology"
+   },
+   {
+    "title": "SamMobile: Galaxy S26 Ultra shoots 12 MP by default",
+    "url": "https://www.sammobile.com/news/samsung-galaxy-s26-ultra-200mp-camera-24mp-mode-explained/"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-megapixels.jpg"
+  },
+  "style": {
+   "lengthS": 31,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone and its sensor as a tray of cups",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
  }
 }
