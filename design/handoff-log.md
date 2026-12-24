@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~06:20 IST · claude/project-thread-o3arpa · Morning audit: November web starter, trials out of the alarm
+- `node scripts/starter.mjs web <slug> --nov [--trial]` starts a web reel with the question opening (kit K16, design/nov-look.md); motion-style rotation repaired.
+- scripts/audit-numbers.mjs: the web alarm reads main reels only (646, not 246); trials are listed apart. Numbers in design/archive/grade-ledger.md, saves finding in core-proposals.md.
+
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
 
@@ -5150,3 +5154,5 @@ Run 51433555809: every blocking check passed except SOUND ("no cue used a record
 
 ## 24 Dec 2026 ~05:35 IST · claude/project-thread-rc961b · Blender reels can mix their sound in the job
 blender-finish.yml: `sound` may be a snd_*.py with `voice_run` (the Draft run whose log holds the voice take); the first is snd_manhole.py. No sound file is published before the client approves, and a clang changes with one edit and a re-run. The manhole's review file describes the Blender version (Sat 26 Dec 20:00, final frames passed). `looked` stays false until the finished film is in the app's storage, which still holds the older version.
+- 24 Dec ~06:30 IST, thread 'Build the 3D Pay button web trial': snd_paytap.py now writes the finished mix (-14 LUFS) so Blender finish makes it in the job (voice_run 51424791812); no sound file in the repo. Render waits for the stop sign.
+- 24 Dec ~06:30 IST, same thread: blender-finish.yml downloads the voice run's log itself (the first manhole finish found no voice take in it) and prints its size; c3_titles.py: the hook may be two lines.

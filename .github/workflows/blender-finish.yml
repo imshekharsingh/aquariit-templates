@@ -55,7 +55,13 @@ jobs:
           bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" silent.mp4
           mix="scripts/blender/$SOUND"
           if [[ "$SOUND" == *.py ]]; then
-            node scripts/voice-pack.mjs from-log "$VOICE_RUN"
+            api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions"
+            : > voice.log
+            for id in $(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$api/runs/$VOICE_RUN/jobs" | jq '.jobs[] | select(.conclusion == "success") | .id'); do
+              curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$api/jobs/$id/logs" >> voice.log
+            done
+            echo "voice log: $(wc -c < voice.log) bytes, $(grep -c 'VPACK' voice.log || true) voice lines"
+            node scripts/voice-pack.mjs from-log --file voice.log
             takes=(out/voice/showreel-"$NAME"/*/narration.wav)
             [[ ${#takes[@]} == 1 && -s "${takes[0]}" ]] || { echo "::error::run $VOICE_RUN has no single voice take of showreel-$NAME"; exit 1; }
             /usr/bin/python3 "$mix" "${takes[0]}" mix.flac

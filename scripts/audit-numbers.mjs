@@ -18,6 +18,19 @@ const dm = (d) => new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en
 const fmt = (n) => Math.round(n).toLocaleString('en-IN'), one = (n) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10).toString();
 const med = (a) => { const v = a.filter((x) => x != null).sort((x, y) => x - y); if (!v.length) return null; const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
 
+// Trials go to non-followers first and are one-variable tests, so they are read on their own and never set the channel's alarm (24 Dec 2026: four trials among
+// the last 7 web posts made the median 246 when the main reels stood at 646). A post is a trial when design/trial-plan.json has it: an experiment by its reel
+// name (that reel is never a main post), a repost by reel or first caption line within a day of its plan day (reposts go out near midnight).
+const PLAN = (() => { try { const p = JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')); return [...(p.queue || []), ...(p.reposts || []), ...(p.history || [])]; } catch { return []; } })();
+const plain = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export const isTrial = (m, plan = PLAN) => !!m.trial || !!m.repost || plan.some((e) => {
+  if (m.template_id && m.template_id === e.reel && e.kind === 'experiment') return true;
+  const near = m.posted_at && Math.abs(Date.parse(istDay(m.posted_at)) - Date.parse(e.day)) <= DAY; if (!near) return false;
+  const line = plain(e.first_line).slice(0, 40); return m.template_id === e.reel || (line.length >= 12 && plain(m.caption).startsWith(line)); });
+// the channel's main posts: no trials, and of two posts of one reel within 3 days only the one that reached more (a deleted or re-uploaded copy stays in the store)
+export const mains = (media) => media.filter((m) => !isTrial(m) && !media.some((x) => x !== m && x.template_id && x.template_id === m.template_id && !isTrial(x) && (x.reach || 0) > (m.reach || 0)
+  && Math.abs(Date.parse(x.posted_at) - Date.parse(m.posted_at)) < 3 * DAY));
+
 // what one channel did in the 7 days to `today` (IST): the bullets for the card
 export function week({ account = [], media = [] }, today) {
   const from = new Date(Date.parse(today + 'T00:00:00Z') - 7 * DAY).toISOString().slice(0, 10), out = [];
@@ -48,12 +61,13 @@ export function drivers({ media = [], runs = [], insights = [] }) {
   const skip = {};
   runs.forEach((r) => { let x = null; try { x = r.extra ? JSON.parse(r.extra) : null; } catch { /* not json */ }
     if (x && typeof x.reels_skip_rate === 'number' && (!skip[r.ig_id] || r.at > skip[r.ig_id].at)) skip[r.ig_id] = { at: r.at, v: x.reels_skip_rate }; });
-  const reels = media.filter((m) => m.posted_at && m.reach).sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at)).slice(0, 7).map((m) => {
+  const row = (m) => {
     const dur = durOf(m), w = watchS(m), sk = skip[m.ig_id] ? skip[m.ig_id].v : null;
     return { reel: name(m), day: istDay(m.posted_at), reach: m.reach, watchS: w != null ? +one(w) : null, lenS: dur, holdPct: w != null && dur ? Math.round((100 * w) / dur) : null,
       skipPct: sk == null ? null : Math.round(sk <= 1 ? sk * 100 : sk), savesPer1k: +one((1000 * (m.saves || 0)) / m.reach), sharesPer1k: +one((1000 * (m.shares || 0)) / m.reach) };
-  });
-  const out = { reels };
+  };
+  const newest = (l) => l.filter((m) => m.posted_at && m.reach).sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at)).slice(0, 7).map(row);
+  const reels = newest(mains(media)), out = { reels, trials: newest(media.filter((m) => isTrial(m))) };
   if (reels.length) out.last7 = { reels: reels.length, medianReach: Math.round(med(reels.map((r) => r.reach))), holdPct: med(reels.map((r) => r.holdPct)), skipPct: med(reels.map((r) => r.skipPct)),
     savesPer1k: med(reels.map((r) => r.savesPer1k)), sharesPer1k: med(reels.map((r) => r.sharesPer1k)) };
   const days = [...new Set(insights.filter((r) => /^reach_wk_/.test(r.metric)).map((r) => r.day))].sort(), day = days[days.length - 1];
@@ -62,7 +76,7 @@ export function drivers({ media = [], runs = [], insights = [] }) {
     out.discovery = { day, reach: tot, nonFollowerPct: nf != null && nf + (fo || 0) > 0 ? Math.round((100 * nf) / (nf + (fo || 0))) : null,
       follows: fw, unfollows: uf, followsPer1k: fw != null && tot ? +one((1000 * fw) / tot) : null }; }
   const b = [], L = out.last7, D = out.discovery;
-  if (L) b.push(`last ${L.reels} reels (median): ${L.holdPct != null ? `hold ${Math.round(L.holdPct)}% of the reel, ` : ''}${L.skipPct != null ? `${Math.round(L.skipPct)}% skip in 3 s, ` : ''}${one(L.savesPer1k)} saves and ${one(L.sharesPer1k)} shares per 1,000 reached`);
+  if (L) b.push(`last ${L.reels} main reels (median): ${L.holdPct != null ? `hold ${Math.round(L.holdPct)}% of the reel, ` : ''}${L.skipPct != null ? `${Math.round(L.skipPct)}% skip in 3 s, ` : ''}${one(L.savesPer1k)} saves and ${one(L.sharesPer1k)} shares per 1,000 reached`);
   if (D) b.push(`discovery, 7 days: ${D.nonFollowerPct != null ? `${D.nonFollowerPct}% of ${fmt(D.reach)} reached were non-followers` : `${fmt(D.reach)} reached`}${D.follows != null ? `; ${one(D.followsPer1k || 0)} follows per 1,000 reached (+${D.follows}${D.unfollows != null ? `, -${D.unfollows}` : ''})` : ''}`);
   out.bullets = b;
   return out;
@@ -124,7 +138,7 @@ export function early({ media = [], runs = [], daily = [] }, today) {
 }
 
 // ---- Results checks (owner, 7 Nov 2026: "Who is going to check all of this?"): run inside every Instagram collect, so nobody has to remember.
-// 1. TREND ALARM: the last 7 posted reels (24 h old or more) vs the channel target (design/targets.md) and the best 7-reel window of the
+// 1. TREND ALARM: the last 7 main reels (no trials; 24 h old or more) vs the channel target (design/targets.md) and the best 7-reel window of the
 //    last 30 days. "ALARM <ch>: ..." when any target is missed, else "OK <ch>: ...". ESCALATE when it was already ALARM a day earlier
 //    (the same check on the reels posted by then, with each reel's reach as read by then): the daily run must change topic type or format.
 // 2. EXPERIMENT verdicts: a reel's config (or its captions.json entry, or a planned row in design/targets.md) carries
@@ -176,9 +190,10 @@ const name = (m) => m.template_id || (m.caption || '').split('\n')[0].slice(0, 4
 export function checks(d, k, now = Date.now(), T = targets()) {
   const tg = T.t[k] || {}, at = readings(d), out = { lines: [] };
   const posted = (d.media || []).filter((m) => m.posted_at && m.reach != null).sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at));
-  // 1. trend alarm
+  // 1. trend alarm (main reels only)
+  const main = mains(posted);
   const judge = (t, reachOf) => {
-    const pool = posted.filter((m) => Date.parse(m.posted_at) <= t - DAY), last = pool.slice(-7);
+    const pool = main.filter((m) => Date.parse(m.posted_at) <= t - DAY), last = pool.slice(-7);
     if (!last.length) return null;
     const r = med(last.map(reachOf)), w = med(last.map(watchS)), s = med(last.map(saveP));
     const win = pool.filter((m) => Date.parse(m.posted_at) > t - 30 * DAY); let best = null;
@@ -284,8 +299,8 @@ const data = await load(), today = istDay(new Date(NOW).toISOString()), channels
 const drv = {}; for (const k of Object.keys(CH)) if (data[k]) { drv[k] = drivers(data[k]); channels[k] = week(data[k], today).concat(drv[k].bullets); }
 for (const [k, a] of Object.entries(channels)) { console.log(`AUDIT ${k} (${CH[k].username}), 7 days to ${today}:`); a.forEach((l) => console.log('  - ' + l)); }
 console.log('AUDIT_CHANNELS=' + JSON.stringify(channels));
-console.log('AUDIT_REELS (last 7 per channel: reach | hold % of the reel | skip % in 3 s | saves and shares per 1,000 reached):');
-for (const [k, v] of Object.entries(drv)) v.reels.forEach((r) => console.log(`REEL ${k} ${r.day} ${r.reel}: reach ${fmt(r.reach)} | hold ${r.holdPct != null ? r.holdPct + '%' : '–'}${r.watchS != null ? ` (${r.watchS} of ${r.lenS || '?'} s)` : ''} | skip ${r.skipPct != null ? r.skipPct + '%' : '–'} | ${r.savesPer1k} saves, ${r.sharesPer1k} shares per 1,000`));
+console.log('AUDIT_REELS (last 7 main reels per channel, then its trials: reach | hold % of the reel | skip % in 3 s | saves and shares per 1,000 reached):');
+for (const [k, v] of Object.entries(drv)) for (const [tag, list] of [['REEL', v.reels], ['TRIAL', v.trials]]) list.forEach((r) => console.log(`${tag} ${k} ${r.day} ${r.reel}: reach ${fmt(r.reach)} | hold ${r.holdPct != null ? r.holdPct + '%' : '–'}${r.watchS != null ? ` (${r.watchS} of ${r.lenS || '?'} s)` : ''} | skip ${r.skipPct != null ? r.skipPct + '%' : '–'} | ${r.savesPer1k} saves, ${r.sharesPer1k} shares per 1,000`));
 const sig = {}, chk = {}; for (const k of Object.keys(CH)) if (data[k]) { sig[k] = signals(data[k], today); chk[k] = checks(data[k], k, NOW); }
 // the results checks lead (the daily run's audit card opens with them and acts on every ALARM, ESCALATE, PROMOTE and DROP the same day)
 console.log('AUDIT_CHECKS (design/targets.md; design/runbook-daily.md step 2):'); Object.values(chk).forEach((c) => c.lines.forEach((l) => console.log(l)));
