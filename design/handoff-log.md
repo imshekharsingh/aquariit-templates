@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
+- Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
+- Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
+
 ## 24 Dec 2026 ~17:10 IST · claude/project-thread-bauu45 · One Last Thing: the neighbour upstairs, and opening lines
 - Neighbour (Sun 27 Dec): scene, cover and words in the repository; every sound a real recording, the cello on its own layer (scripts/sound/foley/neighbour_cello.flac). Next: showreel.yml, 3 parts.
 - Tree (Sat 26 Dec) and neighbour open with one short line for viewers with the sound off; the dog and the spare key have none, so the two can be compared on Fri 1 Jan.
