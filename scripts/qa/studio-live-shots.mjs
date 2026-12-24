@@ -25,6 +25,23 @@ for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
 const rvb = await page.$('.needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+// one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
+const openName = process.env.OPEN_REEL || '';
+if (openName) {
+  let hit = null;
+  for (const r of await page.$$('.lane[data-day]')) if ((await r.innerHTML()).includes(openName + '-cover')) { hit = r; break; }
+  if (!hit) console.log('OPEN REEL ' + openName + ': no row in the next 7 days');
+  else {
+    console.log('OPEN REEL ' + openName + ' (' + await hit.getAttribute('data-day') + ', ' + await hit.getAttribute('data-lane') + '):', (await hit.textContent()).trim());
+    await hit.click(); await page.waitForTimeout(4000);
+    const has = async (s) => !!(await page.$('#sheet.on ' + s));
+    const time = await page.$eval('#sheet.on input[type=time]', (i) => i.value).catch(() => 'none');
+    const vid = await page.$eval('#sheet.on video', (v) => v.videoWidth + 'x' + v.videoHeight + ', ' + v.duration + ' s').catch(() => 'none');
+    console.log('OPEN REEL SHEET: Approve', await has('[data-act=approve]'), '| Not fit', await has('[data-act=notfit]'), '| time', time, '| video', vid, '| notes', (await txt('#sheet.on .rv-note')).join(' / ') || 'none');
+    console.log('SHOT open-reel ' + (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64'));
+    await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(500);
+  }
+}
 const post = await page.$('.lane .lane-go');
 if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
 await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
