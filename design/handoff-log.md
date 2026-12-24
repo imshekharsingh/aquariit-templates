@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
+finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
+Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
+
 ## 24 Dec 2026 ~10:10 IST · claude/project-thread-qystso · Tech's new look: the zoom reel
 scripts/blender/zoom.py (scene), techlook/ (shared Tech pieces: teal desk and lamp, phone, camera app screen, camera module that opens part by part, earbud, cabin), zoom.captions.json, zoom.flac. Pictures the phone films: `python3 techlook/zoom_pictures.py`.
 finish.py: a caption line can carry "y" (its height at 1080 x 1920) when the default spot would cover the picture.
