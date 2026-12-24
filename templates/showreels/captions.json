@@ -8316,9 +8316,9 @@
  },
  "showreel-c3-why-manhole": {
   "channel": "c3",
-  "engine": "c3-3d",
-  "concept": "Turns Out · Why is it like that? Nº 3: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
-  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': remade in Blender (scripts/blender/manhole.py, words by c3_titles.py, sound by snd_manhole.py). A silent 1.5 s fall opens it, before the question. Uploads only on the client's approval in the app; planned Fri 25 Dec 20:00.",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 3: why are manhole covers round? On a wet night street a round lid knocks round its rim and drops into its seat; a tyre flips a loose square lid and it falls into its own hole; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams and can't fall in on the people working below.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': reworked after the client's Not fit (start and words). Uploads only on the client's approval in the app; planned Fri 25 Dec 13:00.",
   "postOn": "2026-12-25",
   "postAt": "13:00",
   "hidden": false,
@@ -8356,7 +8356,7 @@
   "style": {
    "lengthS": 25.2,
    "wordsPerS": 2.4,
-   "shotChanges": 0,
+   "shotChanges": 5,
    "hookType": "question",
    "look": "dark",
    "hero": "a square and a round iron manhole lid over their holes",
@@ -8365,10 +8365,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "The manhole’s frames pass",
-   "by": "coordinator 24 Dec 05:23 IST (final frames, run 51478674540; pictures only)"
+   "line": "Torch shot without the hand passed; the stored film's sound and joins checked",
+   "by": "coordinator 24 Dec, checked on the stored film by the Studio app thread",
+   "at": "2026-12-24T10:45:00Z"
   },
-  "changed": "Remade in 3D from start to finish, with a new cover. Please watch it with sound on and listen to the clangs."
+  "changed": "New start: it opens on the street with the question and a moving lid. Clearer words, said and shown: \"a square lid can fall into its own hole\". Bigger text, more light, real metal sounds and a new cover.",
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-96-ticker": {
   "channel": "web",
