@@ -1,8 +1,8 @@
 # Review: showreel-c3-why-egg-dent (c3, postOn 2026-12-29 postAt 13:00 IST)
 
-IDEA: Why does a boiled egg have a dent? The shell bursts off and shows the dent. Cut-away: as an egg cools the inside shrinks and air slips in at the wide end; boiling sets the white round that pocket. The payoff: crack the wide end first and the shell lets go.
+IDEA: Why does a boiled egg have a dent? The shell bursts off and shows the dent. Cut-away: as an egg cools the inside shrinks and air slips in at the wide end; boiling sets the white round that pocket. The payoff: crack the wide end first and the shell lets go. New first line (24 Dec): "Peeling wrecks your egg? Start at this dent."
 STEP: Stills and a moving cut passed by the coordinator (24 Dec). Full-size render not made yet.
-NEXT: blender.yml scene=egg_dent name=c3-why-egg-dent frames=588 (24 fps, 24.5 s), then blender-finish.yml with egg_dent.captions.json, snd_egg_dent.py, voice_run 51515567814. The coordinator sees the finished file before the app; the client approves it in the app.
+NEXT: blender.yml scene=egg_dent name=c3-why-egg-dent frames=588 (24 fps, 24.5 s), then blender-finish.yml with egg_dent.captions.json, snd_egg_dent.py, voice_run 51567025912. The coordinator sees the finished file before the app; the client approves it in the app.
 FILES: scripts/blender/egg_dent.py, egg_dent.captions.json, snd_egg_dent.py, realsound.py (recordings only), c3_table.py.
 ## CLIENT
 CURRENT DRAFT: #1
@@ -13,5 +13,5 @@ CURRENT DRAFT: #1
 - 3. Real recordings only, no music.
 
 Items 3, 4, 6, 7, 8, 11 and 17 are filled in from the finished file, not from the moving cut.
-- Measured so far: effects at least 16.4 dB under the voice in the local mix. Nobody has listened to it yet.
-10. Facts: PASS: USDA FSIS egg biology (air cell forms at the large end as the egg cools); NC State (peeling from the large end). Voice says "most boiled eggs", not "every"; sources named in the caption
+- Measured so far: effects at least 11.2 dB under the voice in the local mix. Nobody has listened to it yet.
+10. Facts: PASS: USDA FSIS egg biology (air cell forms at the large end as the egg cools); NC State (peeling from the large end). The tip in the first line (start at the dent, the wide end) is NC State's own advice; sources named in the caption
