@@ -66,6 +66,14 @@ Ref 46 (18 Dec 2026, owner upload: AI-news "1 billion free tokens?" launch expla
 - RS-46-5 one-line contrast swap on the same card (chatbot answers -> agent does the work) -> rules-tech L5.5; RS-45-8 headline swap timing
 - RS-46-6 two clean colour worlds (white cards, navy #13162e + one blue accent), contrast 92 % -> rules-tech L5.6; K3 colour set
 - RS-46-7 follow-card ending: channel card, series promise, Follow presses into Following -> rules-tech L5.7; SC.press
+Refs 52, 53, 54 (24 Dec 2026, owner uploads, "super clean"; read from stills 0.25-1 s apart, sound not judged, views hidden). Common to all: one main object, one accent colour, a change you can follow without words; none teaches a fix, so we borrow the finish and keep our problem-and-fix story:
+- RS-52-1 one touch changes the whole scene: a glass day/night switch slides in ~2-2.5 s, the knob moves first, the room is dark within ~1 s, dark closes in from the edges, the light curves never move -> planned web reel "Why does your dark mode snap on?" (~14 Jan)
+- RS-52-2 one shape turns into the next (sun, eclipse ring, moon), with a slow moment at the ring and a ~2 s rest after -> PB.plan `become`
+- RS-53-1 the main card never moves, only its content changes, one field at a time; the accent marks only active or done -> layout rule, no code
+- RS-53-2 the button turns into its own loading ring and the result closes as a full circle with a tick -> planned web reel "Why do people tap Send twice?" (after 14 Jan)
+- RS-54-1 whole screen first, then the camera glides to one part and never leaves that screen; values fill in as it arrives -> Tech reels started after 2 Jan, one or two panels, light blur
+- RS-54-2 one highlighted value among grey ones -> any comparison of numbers
+- Not taken: grey-on-grey text (~2.7:1), ten panels of tiny text, fast blurred moves, a title under Instagram's header, a black logo ending that breaks the loop
 
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.

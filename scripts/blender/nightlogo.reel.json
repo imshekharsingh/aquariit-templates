@@ -1,0 +1,37 @@
+{
+ "name": "showreel-114-nightlogo",
+ "engine": "blender",
+ "scene": "scripts/blender/nightlogo.py",
+ "dur": 17.5,
+ "fps": 24,
+ "voice": {
+  "text": "Where does your logo go at night? You tap dark mode, and it's gone. It's still there: black ink on a black page. Here's the fix: let the logo take the colour of the words. Now the page turns dark, and the logo turns light.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Where does your logo go at night? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.\n\nThe logo is still there, black on black. Its colour was typed in by hand, so it never hears that the page has changed. Let it take the text colour instead and it turns light with everything else.\n\n.logo svg { fill: currentColor; }\n\nThis needs the logo as inline SVG. An SVG inside an <img> can't see the colour of the page around it.\n\nSend this to whoever forgot the logo after sunset.\n\nFollow for a one-line fix every day.\n\nDark mode or light mode? 👇",
+ "keywords": [
+  "currentcolor css",
+  "logo dark mode svg",
+  "svg fill currentcolor",
+  "dark mode logo invisible",
+  "inline svg css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value#currentcolor_keyword",
+   "note": "MDN: currentColor (the value of the element's color property)"
+  }
+ ],
+ "series": {}
+}

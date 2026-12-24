@@ -1,5 +1,14 @@
 [
  {
+  "from": 0,
+  "to": 2.86,
+  "lines": [
+   "Which one is {o:refurbished?}"
+  ],
+  "y": 190,
+  "size": 66
+ },
+ {
   "from": 0.12,
   "to": 1.46,
   "lines": [
@@ -27,14 +36,14 @@
  },
  {
   "from": 4.08,
-  "to": 4.8,
+  "to": 4.95,
   "lines": [
    "You can't."
   ],
   "y": 1470
  },
  {
-  "from": 4.82,
+  "from": 4.97,
   "to": 5.96,
   "lines": [
    "What {o:wears out}",
@@ -70,18 +79,10 @@
  },
  {
   "from": 9.46,
-  "to": 9.86,
-  "lines": [
-   "Elsewhere,"
-  ],
-  "y": 1470
- },
- {
-  "from": 9.88,
   "to": 11.43,
   "lines": [
-   "it can be down",
-   "to {o:80%.}"
+   "Elsewhere, it can",
+   "be down to {o:80%.}"
   ],
   "y": 1470
  },
@@ -113,17 +114,9 @@
  },
  {
   "from": 15.73,
-  "to": 16.59,
-  "lines": [
-   "And check",
-   "{o:Battery Health}"
-  ],
-  "y": 1470
- },
- {
-  "from": 16.61,
   "to": 17.17,
   "lines": [
+   "Check {o:Battery Health}",
    "on day one,"
   ],
   "y": 1470
@@ -172,14 +165,14 @@
  },
  {
   "from": 24.38,
-  "to": 25.14,
+  "to": 25.34,
   "lines": [
    "Send this to someone"
   ],
   "y": 1470
  },
  {
-  "from": 25.16,
+  "from": 25.36,
   "to": 26.77,
   "lines": [
    "about to pay",

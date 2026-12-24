@@ -27,6 +27,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 /* 24 Dec: Instagram's caption covers y > 1570 (of 1920) and its buttons x > 960: the year sits on the dark ground just under the feet, the closing line in the open sky */
 #yr{top:696px;font:italic 500 40px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em}
 #yr small{display:block;margin:11px auto 0;width:46px;height:1.5px;background:#fbe7c6;opacity:.7}
+#open1{top:753px;font:italic 500 31px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
 #endl{top:140px;font:italic 500 36px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
 .ink{fill:#0a171d}
 #house .ink{fill:var(--house,#13232b)}
@@ -92,6 +93,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 </svg>
 <canvas id="paper" width="270" height="480"></canvas>
 <div id="yr" class="cap" data-key="year"><span id="yrT">1961</span><small></small></div>
+<div id="open1" class="cap" data-key="opening line">They planted one tree together.</div>
 <div id="endl" class="cap" data-key="closing line">One for every spring<br>you didn't come home.</div>
 <script src="../../scripts/kit/figures.js"></script>
 <script>
@@ -946,6 +948,7 @@ var FIG2 = (function(){
     var yl = story(t, L, S); particles(t, L);
     var yo = yl ? win(t, yl[1], yl[2], .45) : 0;
     $('yrT').textContent = yl ? yl[0] : ''; $('yr').style.opacity = yo; $('yr').style.transform = 'translateY(' + ((1 - yo) * 8).toFixed(1) + 'px)';
+    $('open1').style.opacity = Math.min(sm(P(t, 1.12, 1.4)), 1 - sm(P(t, 4.0, 4.4))).toFixed(3);   // who this is about, for a viewer with the sound off (24 Dec)
     var eo = sm(P(t, T.endLine, T.endLine + 1.2)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
   }
 

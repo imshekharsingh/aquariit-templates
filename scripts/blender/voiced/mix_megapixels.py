@@ -2,6 +2,7 @@
 from mixlib import *
 m=reel('megapixels'); h,p,s=m.hit,m.put,m.smp      # times are on the shots' own clock
 K=('406271','406273','406278'); tap=lambda t,i,g,**k: h(t,K[i%3],g,pre=.01,d=.16,rate=1.5+.09*((i*5)%6),hi=5200,pan=((i*37)%9-4)*.09,**k)
+p(0,s('14186',.6,.9,1.,lo=250,fi=.04,fo=.45),.11)      # the phone turns to us
 p(2.6,s('14186',.6,.6,1.,lo=250,fi=.15,fo=.25),.13); h(3.42,'422649',.30,pre=.05,d=.35)
 for k in range(28): tap(5.1+4.0*k/28,k,.17)
 p(10.55,s('418229',.0,.5,.8,lo=150,fi=.1),.14); 
