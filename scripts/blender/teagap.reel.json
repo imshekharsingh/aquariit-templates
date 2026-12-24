@@ -1,0 +1,13 @@
+{
+ "name": "showreel-105-menugap",
+ "engine": "blender",
+ "scene": "scripts/blender/teagap.py",
+ "dur": 17,
+ "fps": 24,
+ "voice": {
+  "text": "Why does the menu close before you get there? There's a tiny gap under the button. The mouse falls in, and the menu thinks you left. Here's the fix: an invisible bridge across the gap. Now the mouse walks over, and the menu stays open.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ }
+}

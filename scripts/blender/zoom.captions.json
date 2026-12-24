@@ -1,14 +1,15 @@
 [
-  {"from": 0.31, "to": 1.83, "lines": ["Ten times zoom,"], "y": 205},
-  {"from": 1.83, "to": 3.08, "lines": ["and your kid's", "{o:a blur.}"], "y": 205},
-  {"from": 3.28, "to": 4.36, "lines": ["On most phones,"], "y": 205},
-  {"from": 4.36, "to": 5.56, "lines": ["that's just", "{o:cropping.}"], "y": 205},
-  {"from": 5.6, "to": 6.44, "lines": ["From back here,"], "y": 1385},
-  {"from": 6.44, "to": 8.48, "lines": ["your kid lands on", "a {o:tiny patch} of the sensor"], "y": 1385},
-  {"from": 8.48, "to": 10.62, "lines": ["and the phone", "{o:just stretches it.}"], "y": 1385},
-  {"from": 10.7, "to": 13.36, "lines": ["A real zoom lens", "bends the light first,"], "y": 1385},
-  {"from": 13.36, "to": 15.05, "lines": ["so your kid fills", "the {o:whole thing.}"], "y": 1385},
-  {"from": 15.12, "to": 18.23, "lines": ["So before you pay for", "a big zoom number,"], "y": 1385},
-  {"from": 18.23, "to": 19.76, "lines": ["look for the word", "{o:optical.}"], "y": 1385},
-  {"from": 20.31, "to": 22.07, "lines": ["Or just", "get there early."], "y": 205}
+  {"from": 0.31, "to": 1.83, "lines": ["Ten times zoom,"], "y": 168},
+  {"from": 1.83, "to": 3.08, "lines": ["and your kid's", "{o:a blur.}"], "y": 168},
+  {"from": 3.28, "to": 4.36, "lines": ["On most phones,"], "y": 168},
+  {"from": 4.36, "to": 5.56, "lines": ["that's just", "{o:cropping.}"], "y": 168},
+  {"from": 5.6, "to": 6.44, "lines": ["From back here,"], "y": 1385, "shade": true},
+  {"from": 6.44, "to": 7.46, "lines": ["your kid lands on"], "y": 1385, "shade": true},
+  {"from": 7.46, "to": 8.48, "lines": ["a {o:tiny patch}", "of the sensor"], "y": 1385, "shade": true},
+  {"from": 8.48, "to": 10.62, "lines": ["and the phone", "{o:just stretches it.}"], "y": 1385, "shade": true},
+  {"from": 10.7, "to": 13.36, "lines": ["A real zoom lens", "bends the light first,"], "y": 1385, "shade": true},
+  {"from": 13.36, "to": 15.05, "lines": ["so your kid fills", "the {o:whole thing.}"], "y": 1385, "shade": true},
+  {"from": 15.12, "to": 18.23, "lines": ["So before you pay for", "a big zoom number,"], "y": 1385, "shade": true},
+  {"from": 18.23, "to": 19.76, "lines": ["look for the word", "{o:optical.}"], "y": 1385, "shade": true},
+  {"from": 20.31, "to": 22.07, "lines": ["Or just", "get there early."], "y": 168}
 ]

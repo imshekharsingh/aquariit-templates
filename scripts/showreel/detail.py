@@ -56,10 +56,10 @@ def onset_lead(t):
     return max(0.0, float(t) - LEAD_S)
 
 
-def shape(s):
+def shape(s, lpf=LPF_HZ):
     """Warm and soft: high-pass 250 Hz and low-pass LPF_HZ (2nd order, magnitude), no transient lift, silent lead-in trimmed, soft attack."""
     s = np.atleast_2d(np.asarray(s, float)); n = s.shape[1]; L = 1 << int(np.ceil(np.log2(n + 2048)))
-    fr = np.fft.rfftfreq(L, 1 / SR); h = 1 / np.sqrt(1 + (HPF_HZ / np.maximum(fr, 1e-3)) ** 4) / np.sqrt(1 + (fr / LPF_HZ) ** 4)
+    fr = np.fft.rfftfreq(L, 1 / SR); h = 1 / np.sqrt(1 + (HPF_HZ / np.maximum(fr, 1e-3)) ** 4) / np.sqrt(1 + (fr / lpf) ** 4)
     return trim(np.fft.irfft(np.fft.rfft(s, L) * h, L)[:, :n])
 
 

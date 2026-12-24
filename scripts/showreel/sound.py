@@ -36,11 +36,13 @@ import say   # noqa: E402  the shared lexicon (scripts/voice/say.json): the hook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ceiling   # noqa: E402  the N14 ceiling (12 Dec 2026): each effect hit stays at most 6.0 dB over the local bed, up to 2 marked accents at 8.0
 import detail   # noqa: E402  the element-detail bus (8 Nov 2026): ticks, blips, snaps, touches heard, not buried under the voice
+import realsound   # noqa: E402  "sound": "real" in the reel config (24 Dec 2026): real recorded objects, no bed and no music
 import samples   # noqa: E402  recorded CC0 effects (12 Nov 2026): each effect kind plays a real recorded sample; synthesized only as a fallback
 # SOUND_DETAIL=off renders the old routing (details on the effects bus at their cue gain) and still prints the gate line: a before/after check
 LEGACY = os.environ.get('SOUND_DETAIL') == 'off'
 # SAY_CONFIG=<reel config.json> (set by the Showreel workflow) adds the config's own "say" on top of the lexicon
-SAY = json.load(open(os.environ['SAY_CONFIG'])).get('say') if os.environ.get('SAY_CONFIG') else None
+CONFIG = json.load(open(os.environ['SAY_CONFIG'])) if os.environ.get('SAY_CONFIG') else {}
+SAY = CONFIG.get('say')
 SAY_USED = []
 
 SR = 48000
@@ -421,7 +423,10 @@ def reverb(x, sec=1.4, mix=.18):
 
 
 def main(cues_path, out_path, narration=None):
-    C = json.load(open(cues_path)); dur = float(C['dur']); n = int(dur * SR)
+    C = json.load(open(cues_path)); dur = float(C['dur']); n = int(dur * SR); real = realsound.on(CONFIG) and not C.get('fx3d')
+    if real:
+        C, left = realsound.prepare(C)
+        print(f'REAL OBJECTS: recorded sounds and a recorded room, no bed, no music; {left} musical cues left out')
     if SAY:   # a config "say" entry that matches no word of the narration or the hook voice stops the run, as in voice.py and techreel
         v = json.load(open(os.environ['SAY_CONFIG'])).get('voice')
         texts = [c['text'] for c in C['cues'] if c['k'] == 'voice'] + ([v['text']] if isinstance(v, dict) and v.get('text') else [])
@@ -448,10 +453,11 @@ def main(cues_path, out_path, narration=None):
     raw = sum(1 for c in C['cues'] if c.get('k') in detail.KINDS)
     stems = []   # every effect cue as its own stem, so the ceiling can set one hit's level without touching the others
     dpeak = detail.level(cues, detail.speech_peaks(vox[:, :n])[2], fx_db=(C.get('mix') or {}).get('fx_db')); hits = []
+    bpeak = realsound.big(cues, detail.speech_peaks(vox[:, :n])[2], C['mix']['fx_db'], detail.KINDS) if real else None
     def _detail(s, k, g, t):   # a detail cue: shaped and set to its level on its own bus (the old routing: as is, on the effects bus at .75)
-        if k not in detail.KINDS: return s
+        if k not in detail.KINDS: return s / (np.abs(s).max() + 1e-9) * bpeak(k, g) if real else s
         if LEGACY: hits.append((t, .75 * float(np.abs(s).max()))); return s
-        s = detail.shape(s); s = s / (np.abs(s).max() + 1e-9) * dpeak(g); hits.append((t, dpeak(g))); return s
+        s = detail.shape(s, realsound.LPF_HZ) if real else detail.shape(s); s = s / (np.abs(s).max() + 1e-9) * dpeak(g); hits.append((t, dpeak(g))); return s
     for c in cues:
         k, t, g, p = c['k'], float(c['t']), c.get('g', 1), c.get('p', 0)
         if t >= dur or k == 'voice': continue
@@ -497,20 +503,21 @@ def main(cues_path, out_path, narration=None):
     tone = None
     if M and M.get('tone') is not None:   # kit sound: the room tone under everything, half-ducked under the voice
         ref = detail.speech_peaks(vox)[2] or .9
-        tone = room_tone(n) * ref * 10 ** (float(M['tone']) / 20)
+        tone = (realsound.room(n) if real else room_tone(n)) * ref * 10 ** (float(M['tone']) / 20)
         print(f"ROOM TONE: {float(M['tone']):.0f} dB under the voice's speech peak (RMS), half-ducked under the voice")
     if M:   # sample 2: sidechain-style ducking (attack / release) instead of the smoothed level below
         duck = sidechain(vox, n, M.get('duck', 9), M.get('attack', .02), M.get('release', .3))
     else:
         duck = np.convolve(np.abs(vox[0]), np.ones(2400) / 2400, 'same'); duck = 1 - .55 * np.clip(duck / (duck.max() + 1e-9) * 3, 0, 1)
+    fx_duck = sidechain(vox, n, realsound.FX_DUCK_DB, .02, .2) if real else 1
     def assemble(scale):   # the whole mix with each effect stem at its own scale (1.0 = as placed); the ceiling below re-runs this
         sfx_, det_, wet_ = np.zeros((2, n + SR * 2)), np.zeros((2, n + SR * 2)), np.zeros((2, n + SR * 2))
         for st, sc in zip(stems, scale):
             put(det_ if st['bus'] is det0 else sfx_, st['s'] * sc, st['t'])
             if st['c'].get('r'): put(wet_, st['s'] * sc * float(st['c']['r']), st['t'])
         sfx_, det_, wet_ = sfx_[:, :n], det_[:, :n], wet_[:, :n]
-        mix = B.get('gain', .5) * b * duck + .75 * reverb(sfx_) + 1.0 * vox if B else .75 * reverb(sfx_) + 1.0 * vox
-        mix = mix + det_   # the detail bus: its own level against the voice, no voice duck
+        mix = B.get('gain', .5) * b * duck + .75 * reverb(sfx_) + 1.0 * vox if B else .75 * (sfx_ * fx_duck if real else reverb(sfx_)) + 1.0 * vox
+        mix = mix + (det_ * fx_duck if real else det_)   # the detail bus: its own level against the voice, no voice duck (real objects step back 6 dB while words are spoken)
         if tone is not None: mix = mix + tone * np.sqrt(duck)   # half the bed's duck (in dB) under the voice
         if np.abs(wet_).max() > 0: mix = mix + .45 * room(wet_, (M or {}).get('room', .55))   # the room tail on transitions (cues with r)
         return np.tanh(1.3 * mix) * .8

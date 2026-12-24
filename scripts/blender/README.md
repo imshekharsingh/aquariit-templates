@@ -54,8 +54,23 @@ Frames are dealt out in turn (part 3 of 16 takes frames 3, 19, 35 ...), so slow 
 - Measured 23 Dec (pen, 1080x1920, 8 samples, 140 frames, 16 parts): 24-28 s a frame on the newer machines, 43-49 s on the older ones; each part 5-8.5 min including the install. So a 27 s reel (650 frames) is about 35-40 min on 16 parts and 70-75 min on 8. Use 8 when web renders or drafts are due.
 
 ## Sound and captions
+The sound of every new reel is real recordings and no music (design/BRIEF.md "Sound"): start the snd_*.py from snd_golf_dimples.py, which uses recorded.py. The older snd_web, snd_pen and snd_paytap generate their sounds; don't copy them.
+
 Actions -> Blender finish (.github/workflows/blender-finish.yml) takes the silent master from the private bucket, adds captions (<scene>.captions.json) and sound (finish.py) and stores the video and cover the app plays as showreel-<name>. finish.py runs the same way on a session machine. Sound can also be a snd_*.py taking <narration.wav> <out.flac> (snd_manhole.py): give voice_run, the Draft run whose log holds the voice take, and the mix is made in the job, so no sound file enters this public repository and an effect changes with one edit and a re-run. Bright scenes: `"ink": true` on a cue gives dark words. Web reels: `"pill"` cues draw the series tag and the follow line.
 A session has no private way to hand a file to a GitHub job, so the sound file has to be committed: do it only after the client has approved the reel (he can watch the session's own file before that).
+
+## Paper look (web's new-look trials)
+App screens as soft sheets on a pale table (paper.py; scenes timetable.py and scoop.py). The client's bar for finish, 24 Dec 2026.
+1. Draw every sheet as a `.b` block in ui-<name>.html (100 css px = 1 scene unit), then `NODE_PATH=$(npm root -g) node scripts/blender/ui-sheets.cjs <name>`.
+2. `sheet(name, w, h, corner, thickness, front, side, back, fn, frames)` moves one: `fn(X, Y, t)` returns where every point of the sheet is at time t. Roll, bend and overshoot live in that function, so motion blur follows them. `slab()` is for thick parts that stay stiff.
+3. `start()` sets 24 fps, a short shutter and the Khronos PBR Neutral view, which keeps brand colours clean. Finals need 32 samples: at 8, small moving text breaks into stripes.
+4. Camera: shot() with a list of keys. Open close and tilted so the one paper action fills the frame, ease back to the whole page when there is something to read. One slow move, no returns.
+5. Nothing crosses the page unless that is the action. A few props at the top and the edges, softly blurred, in the reel's own world. One thing moves at a time, then a short rest.
+6. Keep the code and the faulty part between y 240 and 1390 of 1920: the tag sits above, the captions below. Code about as large as the page's headings.
+7. Change the table colour, the props and the hero colour for every reel. Keep the light.
+8. Sound: snd_paper.py cuts real recordings (sounds/, all CC0) into pulls, thuds, slaps and taps; snd_<name>.py puts one on each visible action and calls mix(). No synth, no music. Speech stays at least 5 dB over the effects at every word.
+9. Cover: `python cover_paper.py <scene> <seconds> <out.jpg> "First line" "Second line"`.
+Rough cut first: `BL_W=540 BL_H=960 python scripts/blender/<scene>.py anim 0 <frames> 6` (about 5 s a frame here), then finish.py.
 
 ## Objects and rooms to reuse
 Saved scenes: /mnt/project-files/animation-examples/library/{pen,web,tech}.blend (or make one: `v/bin/python web.py save web.blend`). In a new scene:
