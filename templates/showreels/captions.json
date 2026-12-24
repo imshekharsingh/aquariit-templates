@@ -10308,5 +10308,297 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-7-soup.jpg"
   }
+ },
+ "showreel-tech-stick-drift": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Why does your controller drift?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-27",
+  "postAt": "17:30",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Why does your game move when nobody's touching the controller? 🎮\n\nIt's called stick drift. Inside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\nDrift or no drift? Comment one word.",
+  "about": "What stick drift is, how to check your controller in a minute, and what to look for on the box of the next one.",
+  "keywords": [
+   "stick drift",
+   "controller drift test",
+   "hall effect controller",
+   "tmr sticks",
+   "how to check controller drift"
+  ],
+  "hashtags": [
+   "#gaming",
+   "#controller",
+   "#stickdrift",
+   "#gadgets",
+   "#techin20sec"
+  ],
+  "sources": [
+   {
+    "title": "hardwaretest.app",
+    "url": "https://hardwaretest.app/guides/how-to-calibrate-a-controller-on-pc/"
+   },
+   {
+    "title": "ifixit.com",
+    "url": "https://www.ifixit.com/News/48944"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-stick-drift.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a game controller on a desk",
+   "payoff": "check"
+  }
+ },
+ "showreel-tech-waterproof-phone": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is your phone really waterproof?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Is your phone really waterproof? 🌧️\nIt survived one swim. That doesn't mean it survives the next one.\n\nPhones keep water out with thin rubber seals. Drops, heat and age wear them down, and nothing on the screen tells you when that happens. So most warranties don't cover water damage.\n\nCheck yours:\n1. Turn the screen off and hold it under a bright light.\n2. Look along the edge, all the way round.\n3. See a gap, or a screen that's lifting? Keep it away from water, switch it off and have it checked. A lifting screen can also mean a swollen battery.\n\nNo gap doesn't prove it's still water resistant. It only means you didn't find a problem.\n\nBuying used? Treat it like it isn't waterproof, whatever the listing says.\n\nNot sponsored. The phone is our own model.\nSources: Apple, Samsung and iFixit support pages, read 24 Dec 2026.\n\nSend this to someone who films underwater.\nRaincoat or submarine? Comment one word.",
+  "about": "Why a water resistant phone stops being one, and a check for a lifting screen you can do at home.",
+  "keywords": [
+   "is my phone waterproof",
+   "water resistant phone",
+   "ip68 meaning",
+   "phone water damage warranty",
+   "phone screen lifting"
+  ],
+  "hashtags": [
+   "#smartphone",
+   "#waterproofphone",
+   "#techtips",
+   "#gadgets",
+   "#techin20sec"
+  ],
+  "sources": [
+   {
+    "title": "ifixit.com",
+    "url": "https://www.ifixit.com/News/11211/what-to-do-with-a-swollen-iphone-battery"
+   },
+   {
+    "title": "honor.com",
+    "url": "https://www.honor.com/uk/blog/phone-battery-swelling-up/"
+   },
+   {
+    "title": "support.apple.com",
+    "url": "https://support.apple.com/en-ae/108039"
+   },
+   {
+    "title": "samsung.com",
+    "url": "https://www.samsung.com/uk/support/mobile-devices/galaxy-phone-water-resistance/"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-waterproof-phone.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone and a bowl of water",
+   "payoff": "check"
+  }
+ },
+ "showreel-tech-4k-couch": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is a 4K TV worth it?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Is a 4K TV worth it? It depends on how far away you sit.\n\nOn a 55 inch TV, the average eye stops seeing the difference between 4K and plain HD at about 11 feet (3.4 m).\n\nTry it before you buy:\n1. Measure from your eyes on the couch to the screen.\n2. Closer than about 11 feet on a 55 inch? You can see the extra detail.\n3. Further away? Put the money into a bigger screen or a better picture.\n\nMost TVs this size are 4K already, so this matters most when you're asked to pay extra, for 8K for example, or when you're picking a size. And detail isn't everything: contrast, brightness and colour count too.\n\nHow far do you sit from your TV?\n\nFollow for a gadget question before you buy it.\n\nWhere the number comes from: a 2025 University of Cambridge and Meta study measured the average eye at 94 pixels per degree for black and white detail. We worked out 11 feet from that for a 55 inch HD screen. Sharp eyes can see a little further, and the study used very fine test patterns, not films.",
+  "about": "How far you sit decides whether you can see 4K, and how to measure it before you buy.",
+  "keywords": [
+   "is 4k worth it",
+   "4k tv distance",
+   "tv size for distance",
+   "4k vs 1080p",
+   "tv buying guide"
+  ],
+  "hashtags": [
+   "#4KTV",
+   "#TVBuyingGuide",
+   "#TechTips",
+   "#HomeTheater",
+   "#TechIn20Sec"
+  ],
+  "sources": [
+   {
+    "title": "cam.ac.uk",
+    "url": "https://www.cam.ac.uk/research/news/is-your-ultra-hd-tv-worth-it-scientists-measure-the-resolution-limit-of-the-human-eye"
+   },
+   {
+    "title": "cl.cam.ac.uk",
+    "url": "https://www.cl.cam.ac.uk/research/rainbow/projects/display_calc/"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-4k-couch.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a TV and a couch",
+   "payoff": "check"
+  }
+ },
+ "showreel-tech-soundbar-walls": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Can a soundbar sound like it's behind you?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Can one soundbar sound like speakers behind you? It can, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nWould it work in your room? Comment yes or no.\n\nFollow for a gadget question before you buy it.",
+  "about": "How a soundbar bounces sound off walls and ceiling, and how to check your room before you buy one.",
+  "keywords": [
+   "is a soundbar worth it",
+   "dolby atmos soundbar",
+   "soundbar for open room",
+   "soundbar vs surround sound",
+   "soundbar ceiling height"
+  ],
+  "hashtags": [
+   "#Soundbar",
+   "#DolbyAtmos",
+   "#HomeTheater",
+   "#TechTips",
+   "#TechIn20Sec"
+  ],
+  "sources": [
+   {
+    "title": "professional.dolby.com",
+    "url": "https://professional.dolby.com/siteassets/tv/home/dolby-atmos/dolby-atmos-for-sound-bar-applications.pdf"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-soundbar-walls.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a soundbar in a room",
+   "payoff": "check"
+  }
+ },
+ "showreel-tech-air-fryer": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Air fryer, or your own oven?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Thinking of an air fryer? Check your oven first. 🍟\n\nAn air fryer is a small oven with a strong fan. If your oven has a fan setting, you can get close to the same crisp:\n1. Look for the fan symbol on the dial or in the menu.\n2. Put the food on a wire rack over a tray, so the air gets underneath.\n3. One layer only. A pile steams.\n\nCooking for one or two? The air fryer still wins on time and energy. In one Which? test, a portion of chips took 23 minutes and 0.29 kWh in an air fryer, against 33 minutes and 0.86 kWh in an oven.\n\nCooking for a family, or several dishes at once? The oven does it in one go.\n\nNot sponsored. The air fryer and the oven are our own models.\nSources: Which?, CHOICE and Breville, read 24 Dec 2026.\n\nSend this to someone with no counter space left.\nAir fryer or oven? Comment one word.",
+  "about": "What an air fryer really is, how to get close to it with an oven fan and a wire rack, and who should still buy one.",
+  "keywords": [
+   "is an air fryer worth it",
+   "air fryer vs oven",
+   "oven fan symbol",
+   "crispy fries in oven",
+   "air fryer energy use"
+  ],
+  "hashtags": [
+   "#airfryer",
+   "#kitchentech",
+   "#oven",
+   "#buyingguide",
+   "#techin20sec"
+  ],
+  "sources": [
+   {
+    "title": "which.co.uk",
+    "url": "https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5"
+   },
+   {
+    "title": "choice.com.au",
+    "url": "https://www.choice.com.au/home-and-living/kitchen/benchtop-cooking/articles/will-an-air-fryer-save-you-money"
+   },
+   {
+    "title": "breville.com",
+    "url": "https://www.breville.com/us/en/blog/cooking/air-fryer-vs-convection-oven.html"
+   },
+   {
+    "title": "which.co.uk",
+    "url": "https://www.which.co.uk/reviews/built-in-ovens/article/oven-symbols-and-controls-explained"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-air-fryer.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "an air fryer and an oven",
+   "payoff": "check"
+  }
+ },
+ "showreel-tech-robot-vacuum": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is a stronger robot vacuum worth it?",
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-05",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Is a stronger robot vacuum worth it? 🧦\n\n20,000 pascals sounds better than 8,000. But the number only says how hard it pulls, not how much dirt comes out.\n\nIn one PCMag carpet test with sand, a vacuum with 8,000 Pa picked up about 46%, and one with 20,000 Pa about 21%. That's one pair in one test, not a rule. The brush, the airflow and the wheels matter too.\n\nBefore you pay more:\n1. Mostly hard floors? You can skip the big number.\n2. Thick carpet or pets? Look for a test on carpet, not only the number on the box.\n3. Look at the brush. It has to lift the dirt before the suction can take it.\n\nNot sponsored. The robots are our own models.\nSources: PCMag, TechRadar and eufy, read 24 Dec 2026.\n\nSend this to someone whose robot eats socks.\nCarpet or hard floor? Comment one word.",
+  "about": "What the pascal number on a robot vacuum says, what it leaves out, and how to choose by your floor.",
+  "keywords": [
+   "robot vacuum suction pa",
+   "is a robot vacuum worth it",
+   "best robot vacuum for carpet",
+   "8000 pa vs 20000 pa",
+   "robot vacuum hard floor"
+  ],
+  "hashtags": [
+   "#robotvacuum",
+   "#smarthome",
+   "#buyingguide",
+   "#cleaningtips",
+   "#techin20sec"
+  ],
+  "sources": [
+   {
+    "title": "tech.yahoo.com",
+    "url": "https://tech.yahoo.com/articles/suction-power-unreliable-measure-robot-130000730.html"
+   },
+   {
+    "title": "techradar.com",
+    "url": "https://www.techradar.com/home/robot-vacuums/how-much-suction-should-my-robot-vacuum-have"
+   },
+   {
+    "title": "eufy.com",
+    "url": "https://www.eufy.com/au/blogs/robovac/robot-vacuum-suction-pa-floor-type"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-robot-vacuum.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "two robot vacuums",
+   "payoff": "check"
+  }
  }
 }
