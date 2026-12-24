@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~15:05 IST · claude/project-thread-sibtsj · Turns Out Nº 5 jar pop is in the app
+- Finished film stored (Blender finish 51556100438, voice run 51552249430); row unhidden for Sun 27 Dec 17:30, waits for the client's approval with sound. Nobody has listened to it.
+- Egg (Nº 7), popcorn (Nº 9) and toast (Nº 11): scenes, voices, covers and review files ready; only the full renders are left, in date order.
+
 ## 24 Dec 2026 ~15:05 IST · claude/project-thread-qystso · Tech: two more reels as scenes (controller Sun 27, waterproof phone Tue 29)
 - pad.py (720 frames) and wet.py (708), their captions and private sound (voiced/pad, wet + mix files; recordings in rec/, all CC0).
 - Calmer shape the client asked for on 24 Dec: one main object a shot, one thing moving at a time.
