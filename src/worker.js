@@ -349,7 +349,7 @@ async function asksApi(request, env, p, url, ctx) {
     return jres({ ok: true, stored });
   }
   if (request.method === 'PUT' && !m[2]) {   // a new item (or a rewrite of an open one); kind picks the buttons
-    const q = b && nStr(b.question, 300), kind = b && ['yesno', 'done', 'text', 'choice'].includes(b.kind) ? b.kind : 'text';
+    const q = b && nStr(b.question, 300), kind = b && ['yesno', 'done', 'read', 'text', 'choice'].includes(b.kind) ? b.kind : 'text';
     if (!q || !q.trim()) return jres({ error: 'bad-request' }, 400);
     const NAME = /^showreel-[a-z0-9-]{1,70}$/;   // task 12 (owner, 27 Nov 2026): an ask may name the reel or preview it is about, so the app shows its cover and player beside the question
     // 24 Dec 2026 (the app's "Needs you" row): due = when it is needed by; choice = 2 to 4 options, each with a sound or a clip from our own store; link = where to do it
@@ -1230,7 +1230,7 @@ export function outItems({ posts = [], trials = [], ticks = [], media = {}, shor
     if (s) yt = { st: 'up', at: s.at, url: s.url || null };
     else if (row && row.state === 'up') yt = { st: 'before', at: row.at, url: row.url || null };   // this reel is on that channel already, and goes there once
     else if (g.st === 'up' && studio && c && ytOn[ch]) yt = { st: alerts.some((k) => k.startsWith(`short-guard:${c}:${reel}:`)) || now - Date.parse(g.at) > OUT_LATE_MS ? 'failed' : 'uploading', at: null, url: null };
-    const bad = g.st === 'failed' || !!(yt && yt.st === 'failed'); out.push({ key, reel, ch, trial, first: first || null, ig: g, yt, bad, seen: !bad && seen.includes(key) }); };
+    const bad = g.st === 'failed' || !!(yt && yt.st === 'failed'); out.push({ key, reel, ch, trial, hand: !studio, first: first || null, ig: g, yt, bad, seen: !bad && seen.includes(key) }); };
   posts.forEach((r) => add(r.reel, r.reel, r.ch, false, null, ig(r), true));
   trials.forEach((r) => add('trial:' + r.day, r.reel, r.ch || 'web', true, r.first_line, ig(r), !/by hand/i.test(r.line || '')));
   const has = new Set(out.map((x) => x.reel)); ticks.forEach((r) => { if (!has.has(r.id) && !posts.some((x) => x.reel === r.id)) add(r.id, r.id, chOf(r.id), false, null, { st: 'up', at: r.at, url: media[r.id] || null }, false); });   // posted by hand and marked

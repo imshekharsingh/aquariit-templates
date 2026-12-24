@@ -1,8 +1,8 @@
 # Review: showreel-101-menusnap (web new-look trial, postOn 2026-12-26 postAt 17:30 IST)
 
 IDEA: A dropdown claps open in one frame and kicks the button away. Fix: open a grid row from 0fr to 1fr.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (461 frames, 24 fps, 19.2 s), then Blender finish (scoop.captions.json, snd_scoop.py, voice_run 51504324338).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_scoop.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED 24 Dec (render run 51598522019, finish run 51609256953: 461 frames, 1080x1920, -13.8 LUFS, peak -2.3 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (461 frames, 24 fps, 19.2 s), then Blender finish (scoop.captions.json, snd_scoop.py, voice_run 51504324338).
+NEXT: put the new cover in the store (r2.yml, action cover: the old one has a sprinkle on a letter), then the client approves it in the app. To change a sound, edit snd_scoop.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/scoop.py, paper.py, ui-scoop.html, snd_scoop.py, snd_paper.py, scoop.captions.json, scoop.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

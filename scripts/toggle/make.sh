@@ -9,7 +9,7 @@ gunzip -f ./*.raw.gz
 for id in $(grep -ohE "\b[0-9]{5,6}\b" mix.py wind 2>/dev/null | sort -u); do [ -f "$here/snd/$id.flac" ] && ffmpeg -v error -y -i "$here/snd/$id.flac" -c:a pcm_s16le "$id.wav"; done
 [ ! -f before.sh ] || bash -euo pipefail before.sh
 gcc -O3 -march=native -ffast-math -fopenmp film.c -o film -lm
-./film $(cat args) | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -vf scale=out_color_matrix=bt709 -c:v libx264 -crf 14 -preset medium -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart silent.mp4
+./film $(cat args) | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -vf scale=out_color_matrix=bt709 -c:v libx264 $(cat encode 2>/dev/null || echo -crf 14 -preset medium) -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart silent.mp4
 python3 -W ignore mix.py >/dev/null
 ffmpeg -v error -y -i silent.mp4 -i mix.wav -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$out"
 ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv "$out"
