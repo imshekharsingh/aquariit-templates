@@ -8890,6 +8890,9 @@
    "hero": "a jam jar, cut open",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-jar-pop.jpg"
   }
  },
  "showreel-story-2-bus-stop": {
@@ -8974,6 +8977,9 @@
    "hero": "a boiled egg losing its shell",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-egg-dent.jpg"
   }
  },
  "showreel-c3-why-popcorn-pops": {
@@ -9022,6 +9028,9 @@
    "hero": "a popcorn kernel, cut open",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-popcorn-pops.jpg"
   }
  },
  "showreel-100-timetable": {
@@ -9834,6 +9843,9 @@
    "hero": "a buttered slice of toast falling off a table",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-toast-falls.jpg"
   }
  }
 }
