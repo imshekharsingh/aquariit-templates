@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~00:55 IST · claude/project-thread-o6fq6f · Power bank render resumes where it stopped
+- Run 51608270846 lost 6 of 16 parts to the old 2-hour limit per part (it started before the 4-hour limit). The queue read that as "stopped by hand". Its file now keeps the 10 finished parts (`keep_from`) and renders the other 6.
+- The kept parts expire about 21:40 IST on 25 Dec. Posts Sat 26 Dec 17:30 IST.
+
 ## 24 Dec 2026 ~23:20 IST · claude/project-thread-o6fq6f · 200 MP reel: clearer take of one line
 - Line 6 ("Can't see the difference?") uses seed 11: GitHub's word check heard "and" for "can't" twice in the old take. Length, clock and captions unchanged. The queue file has its finish now.
 - Next: Blender sound megapixels / tech-megapixels has to pass before the queue renders it (posts 1 Jan).
