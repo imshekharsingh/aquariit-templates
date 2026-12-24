@@ -1064,6 +1064,13 @@ export function reviewStale(row, plan = TRIAL_PLAN) {
   const q = ((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel), s = Date.parse((q && q.since) || '');
   return Number.isFinite(s) && Date.parse(row.at || '') < s;
 }
+// a new reel waiting for its trial slot is approved only as that trial ("trial:<day>" or "-r"): under its own name it could go out a second time as a
+// normal post (24 Dec 2026). -> the trial's key, or null
+export function trialOnly(name, plan = TRIAL_PLAN, now = Date.now()) {
+  const day = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 10);
+  for (const [l, x] of [[plan.queue, ''], [plan.reposts, '-r']]) { const q = (l || []).find((y) => y && y.reel === name && y.kind === 'experiment' && y.day >= day); if (q) return 'trial:' + q.day + x; }
+  return null;
+}
 export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
   if (!REVIEW_KEY.test(key || '')) return null;
   const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
@@ -1090,7 +1097,7 @@ export async function reviewSig(env, reel, m, first = '') {
 // { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
 async function reviewRows(db, names) {
   const { results } = await db.prepare('SELECT * FROM reel_review').all();   // a read fault throws (503 / next tick): it must never look like "not approved"
-  const out = {}; for (const r of results || []) if ((!names || names.includes(r.reel)) && !reviewStale(r)) out[r.reel] = r; return out;
+  const out = {}; for (const r of results || []) if ((!names || names.includes(r.reel)) && !reviewStale(r) && !trialOnly(r.reel)) out[r.reel] = r; return out;
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
 // replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
@@ -1162,6 +1169,7 @@ async function reviewApi(request, env, p, ctx) {
   if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
   if (b.act === 'approve') {
+    if (trialOnly(key)) return jres({ error: 'trial-only', why: 'this reel goes out as a trial: refresh the app and approve it there' }, 409);
     const day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
     if (!REVIEW_DAY.test(day || '') || !REVIEW_TIME.test(time)) return jres({ error: 'bad-request', why: 'a day and a time (HH:MM) are needed' }, 400);
     const sig = await reviewSig(env, tg.reel, m, tg.first); if (!sig) return jres({ error: 'no-video', why: 'the video is not in the store yet' }, 409);
