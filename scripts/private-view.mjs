@@ -4,6 +4,7 @@
 //   node scripts/private-view.mjs frames "v/showreel-x.mp4,v/showreel-x.mp4@3.5,c/showreel-x-cover.jpg"   asks, waits, writes the files to out/view/<id>/
 //        (<key>.mp4 = one picture a second, @1.5 = the full-size frame at 1.5 s, @video = every frame small, @audio = the sound small)
 //   node scripts/private-view.mjs shots [showreel-x]   the live app's screens (and that reel's review page)
+//   node scripts/private-view.mjs refs ['{"full":[52]}']   the client's new references with previews; study '{"ids":[52],"sheets":true}' = asks.yml refs-study
 //   node scripts/private-view.mjs open <run id> [dir]  opens a run that was started with this machine's key
 //   In a workflow: <command> 2>&1 | VIEW_KEY=... node scripts/private-view.mjs lock
 //        every line that carries a file as text (300+ base64 characters in a row) is locked; with no key it is left out, never printed.
@@ -69,7 +70,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else if (cmd === 'need') { if (!goodKey(pub)) { console.log('::error::These pictures would be public. Ask with: node scripts/private-view.mjs frames "<files>"'); process.exit(1); } }
     else if (cmd === 'frames' && a) await ask('r2.yml', { action: 'frames', src: a });
     else if (cmd === 'shots') await ask('studio-shots.yml', a ? { open: a } : {});
+    else if (cmd === 'refs' || (cmd === 'study' && a)) await ask('asks.yml', { action: cmd === 'refs' ? 'refs' : 'refs-study', asks: a || '{}' });
     else if (cmd === 'open' && /^\d+$/.test(a || '')) openRun(a, b || 'out/view/' + a);
-    else { console.error('private-view.mjs frames "<files>" | shots [reel] | open <run id> [dir] | lock | need'); process.exit(1); }
+    else { console.error('private-view.mjs frames "<files>" | shots [reel] | refs [json] | study <json> | open <run id> [dir] | lock | need'); process.exit(1); }
   } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
 }

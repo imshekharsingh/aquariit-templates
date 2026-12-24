@@ -16,9 +16,8 @@ look (design/safety.md rule 1). A reference is never a grading anchor: the grade
 
 ## Steps
 1. Read the last 5 entries of design/handoff-log.md and the "Daily reference study" section of design/references.md (ids already studied).
-2. **New references?** Dispatch "Owner answers" with action `refs`
-   (`gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/asks.yml/dispatches -f ref=main -f 'inputs[action]=refs'`), wait for
-   the run, read its log through `gh api .../actions/jobs/<job>/logs` (REF lines: id, date, state, file). A reference is NEW when its state is
+2. **New references?** Run `node scripts/private-view.mjs refs` (24 Dec 2026: the logs are public, so pictures come locked
+   and open only on your machine, in out/view/<id>/; a plain dispatch prints no pictures) and read its log.txt (REF lines: id, date, state, file). A reference is NEW when its state is
    `new` and its id has no RS line yet. None: stop here (one line in the run's reply: "no new reference").
    **Sent from the app (24 Dec 2026):** the "+ Reference" button promises the client that a reference whose alert failed is picked up at this 06:00
    check. So list EVERY new reference, not only the one you study: one with no reply yet and no RS line was missed. Set each of those at once with
@@ -26,9 +25,9 @@ look (design/safety.md rule 1). A reference is never a grading anchor: the grade
    reference about a look goes to the thread "Find out if we can make this reel style", one about a topic to that channel's own thread. One whose
    reply is already "Being studied" has a thread on it: leave it to that thread, unless it is over 2 days old. When studied, the `refs-done` note
    opens with one or two plain lines on what we took from it: he reads exactly that in the app.
-3. **Measure** (skill reverse-any-video, "Study with the lab"): `refs-study` with
+3. **Measure** (skill reverse-any-video, "Study with the lab"): `node scripts/private-view.mjs study` with
    `{"ids":[<id>],"probe":true,"sheets":true,"lab":true,"reels":["<newest web reel>.mp4"]}`, then
-   `node scripts/media/from-log.mjs <run id> out/ref-study/ref-<id>` for the sheets and the lab's key-moment strips. Pick 4-6 moments where the
+   open out/view/<id>/ for the sheets and the lab's key-moment strips. Pick 4-6 moments where the
    picture changes form (an arrival, a hand-over, a scene change, a caption switch, the payoff) and ask a second run for them:
    `{"ids":[<id>],"strips":[[t0,t1],...],"fps":15,"seq":[[t0,t1],...]}` (strips: up to 6, 3 s each, time-stamped, 15 fps at most; seq: up to 4,
    2 s each, every frame at 30 fps for easing and overshoot) and `"frames":[t,...]` for native-size crops of type and edges.

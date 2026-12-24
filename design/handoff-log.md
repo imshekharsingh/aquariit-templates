@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~15:55 IST · claude/project-thread-ho3apy · References are looked at privately too
+- Done: asks.yml refs / refs-study print pictures LOCKED (nothing without a key). Ask with node scripts/private-view.mjs refs | study '<json>'; design/ref-study.md follows.
+- In progress: the client's three references of 24 Dec (52, 53, 54) are studied one at a time in "Study my new references one by one"; leave them to that thread.
+
 ## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
 - Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
 - The tree's year labels and closing line are clear of Instagram's caption; its sound still has to move to real recordings before its render.
