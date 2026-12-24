@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
+- Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
+- Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
+- 18 more CC0 recordings in scripts/blender/recordings. Nobody has listened to a full web reel in this mix yet: the first one needs the client's ear.
+
 ## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
 - New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
 - Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.

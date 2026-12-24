@@ -79,7 +79,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
   name and status only, never "ready". The reviewer writes `CRITIC: READY (vN)` (design/archive/critic.md).
 - Cover (owner, 23 Nov 2026: an automatic cover caught "7 GB" mid-count): give each reel a designed cover in its captions.json entry, `"cover": {"t": seconds, "lines": ["one or two lines"], "accent": 1}` (or a finished 1080x1920 picture made from the reel's own scene, `"cover": {"image": "scripts/cover/art/<reel>.jpg"}`, for a scene whose subject sits where the band goes; keep title and subject inside y 420-1500); pick a frame where the hook number or word is complete, never mid-count. The render builds it (scripts/cover.mjs; no "cover" = the old automatic frame); for a reel already in the app: Actions -> R2 -> cover (dst = the reel's name).
 - Sound: reels carry their own sound (owner, 23 Oct: audio supports the hook): effects, bed and hook voice made in code from the scene's
-  window.CUES (scripts/showreel/sound.py, on GitHub); the owner may add an Instagram track under it.
+  window.CUES (scripts/showreel/sound.py, on GitHub); from 24 Dec 2026 new reels set `"sound": "real"`: recorded objects, no bed, no music (BRIEF.md "Sound"); the owner may add an Instagram track under it.
 - Workflows: read the workflow file first (which ref it checks out, its inputs, what it uploads). Most check out main, so a branch must be
   merged before a run can test it; never dispatch to test code that is not on the ref the workflow runs.
 - After a render, one `node scripts/reel-status.mjs <config> <scratch dir>` (about 25 minutes after the dispatch) gives the run's result,

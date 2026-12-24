@@ -1,4 +1,4 @@
-"""Real recordings for a snd_*.py: a cue of kind 'rec' plays recordings/<clip>.wav (sources in recordings/SOURCES.md).
+"""Real recordings for a snd_*.py: a cue of kind 'rec' plays recordings/<clip>.wav (sources in recordings/SOURCES.md; web reels use the same files, scripts/showreel/realsound.py).
     dict(kind='rec', clip='wood_knock', at=20.5, g=.3)      optional: rate (1.1 = higher and shorter), hit=True puts the loudest moment, not the start, at `at`
 mix() lays the recorded room 30 dB under the voice and lowers effects by 6 dB while words are spoken; there is no tone or chime anywhere."""
 import sys

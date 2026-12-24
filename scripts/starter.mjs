@@ -161,7 +161,7 @@ if (ch === 'web' && args.includes('--nov')) {
   put(`scripts/explainer/${slug}.json`, JSON.stringify({ name: `showreel-NN-${slug}`, seek: `scripts/explainer/${slug}.html`,
     _starter: { from: ['scripts/kit/nov-starter.html'], change: ['name (next Nº)', 'style', 'voice.text (= TEXT in the scene; the question first, then the words fix, now and works)', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene',
       `design/colour-ledger.json web line: { "scene": "${slug}.html", "house": "web-nov-classic" }`] },
-    style: `${TODO}one line`, dur: 22, fps: 60, grain: 4, vignette: true, cover: 2.6, voice: { text: `${TODO}${text}`, voice: 'af_heart', speed: 0.9, gap: 0.55 },
+    style: `${TODO}one line`, dur: 22, fps: 60, grain: 4, vignette: true, cover: 2.6, voice: { text: `${TODO}${text}`, voice: 'af_heart', speed: 0.9, gap: 0.55 }, sound: 'real',   // real recorded objects, no music (scripts/showreel/realsound.py)
     caption: `${TODO}the question in the viewer's words\n\n<why it happens, the rule, where it applies>\n\nSend this to <who has this problem>.\n\nFollow for a one-line fix every day.\nTomorrow: <next web topic>`,
     keywords: [], hashtags: [], sources: [], series: args.includes('--trial') ? {} : { n: hi + 1 },
     qa: { subject: c.qa.subject, palette: c.qa.palette }, max_len: 24.5 }, null, 1) + '\n');
@@ -204,7 +204,7 @@ if (ch === 'web' && !args.includes('--gold46')) {
     _starter: { bar: B, from: [F, 'scripts/explainer/82-signpad.json'],
       change: ['name (next Nº)', 'style (one line: this reel)', 'voice.text (= TEXT in the scene)', 'qa.focus boxes if the hero moved', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene', 'design/colour-ledger.json line'],
       keep: 'the bar frame (hook, one big hero card, code card ending, keep frame), the house look, every kit block; UI CLEAN: PASS (hero UI from pu-* and PP parts) and a BAR: HOLDS line before render (design/bar-gate.md)' },
-    style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
+    style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])), sound: 'real' };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}\n\nFollow for a one-line fix every day.\nTomorrow: <next web topic>`;
   // follow fix (client yes, 23 Dec 2026; design/follow-fix.md): the series tag + follow line. Next Nº = highest "series.n" in scripts/explainer + 1 (82 first).
   // A TRIAL sets "series": {} (no number); a held reel keeps its number.
@@ -239,7 +239,7 @@ if (ch === 'web') {
     _starter: { gold: gold.name, from: ['scripts/explainer/tabwiggle.html', 'scripts/explainer/tabwiggle.json'],
       change: ['name (next Nº)', 'style (one line: this reel)', 'voice.text (= TEXT in the scene)', 'qa.focus boxes if the demo moved', 'qa.mute "say" words', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene', 'scripts/qa/demo-hues.json line after the render'],
       keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
-    style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
+    style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])), sound: 'real' };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
   out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE }; out.look = LOOKCFG;
   put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
