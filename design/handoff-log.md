@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~13:20 IST · claude/project-thread-qystso · Blender render can hold back jobs
+- blender.yml has at_once: how many of the parts run together. A slow machine needs ~103 s a frame at full size, so 93 frames a part would pass the 120-minute stop. Long reels: parts 16, at_once 8.
+
 ## 24 Dec 2026 ~13:00 IST · claude/project-thread-qystso · Tech Thu 24 Dec: the zoom reel reworked, longer and with the picked voice
 - zoom.py is now 744 frames (31 s): opens on a truly blurry 10x picture, then adds which phones have a real zoom lens, the cover-the-main-lens test and who can skip it. TNEW/TOLD at the top maps film time to shot time.
 - Sound: voiced/zoom.json + mix_zoom.py (private route, finish with sound=private). zoom.flac (old voice) is deleted.
