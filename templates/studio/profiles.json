@@ -1,6 +1,6 @@
 {
  "_doc": "Every channel profile item, for the app page and for sessions: exact text or file, where it goes, what it is for. state: ok = in place, check = differed or was missing when last read, he may have changed it since, todo = still to do. Content owner: thread \"Match channel branding across Instagram and YouTube\". Public repo: no keys or passwords.",
- "asOf": "24 Dec, 09:15",
+ "asOf": "24 Dec, 10:45",
  "channels": [
   {
    "key": "web",
@@ -80,7 +80,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15. Keep it until 5 Jan, when the follow test ends."
+       "note": "Read 24 Dec, 10:45. Keep it until 5 Jan, when the follow test ends."
       },
       {
        "id": "handle",
@@ -89,7 +89,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "description",
@@ -98,7 +98,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "link",
@@ -106,8 +106,8 @@
        "text": "https://www.instagram.com/webin20sec/",
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
-       "state": "check",
-       "note": "Missing at 01:35. Tap Done if you have added it."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "playlist",
@@ -200,7 +200,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "handle",
@@ -209,7 +209,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "description",
@@ -218,7 +218,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "link",
@@ -226,8 +226,8 @@
        "text": "https://www.instagram.com/techin20sec/",
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
-       "state": "check",
-       "note": "Missing at 01:35. Tap Done if you have added it."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "playlist",
@@ -266,8 +266,8 @@
        "text": "Turns Out",
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
-       "state": "check",
-       "note": "Was \"Turns Out • Design Tips\" at 01:35. Tap Done if you have changed it."
+       "state": "todo",
+       "note": "Still \"Turns Out • Design Tips\" at 10:45."
       },
       {
        "id": "handle",
@@ -281,11 +281,11 @@
       {
        "id": "bio",
        "label": "Bio",
-       "text": "Why is it like that? The real reason behind everyday things, checked.",
+       "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily.",
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
-       "state": "check",
-       "note": "At 01:35 it ended with \"New episodes daily.\" Remove that part if it is still there."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45. Daily until 6 Jan, when the experiment ends; look at this line again then."
       },
       {
        "id": "link",
@@ -320,7 +320,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "handle",
@@ -329,16 +329,16 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "check",
-       "note": "Still @itturns.out2019 at 09:15. Try itturns.out; if YouTube refuses it, keep the old one."
+       "note": "Still @itturns.out2019 at 10:45. Try itturns.out; if YouTube refuses it, keep the old one and tap Done."
       },
       {
        "id": "description",
        "label": "Description",
        "text": "Why is it like that? The real reason behind everyday things, checked.",
        "where": "YouTube Studio > Customization > Profile > Description",
-       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "use": "The Instagram bio without the daily promise, so it stays true after 6 Jan.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "link",
@@ -346,8 +346,8 @@
        "text": "https://www.instagram.com/itturns.out/",
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
-       "state": "check",
-       "note": "Missing at 01:35. Tap Done if you have added it."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "playlist",
@@ -363,8 +363,8 @@
        "label": "Your own music playlists",
        "where": "YouTube Studio > Content > Playlists > each one > Visibility: Private",
        "use": "Seven personal playlists showed on the channel page.",
-       "state": "check",
-       "note": "Public at 01:35."
+       "state": "todo",
+       "note": "Still public at 10:45."
       }
      ]
     }
@@ -448,7 +448,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "handle",
@@ -457,7 +457,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "description",
@@ -466,7 +466,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 09:15"
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "link",
@@ -474,8 +474,8 @@
        "text": "https://www.instagram.com/onelastthing.stories/",
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
-       "state": "check",
-       "note": "Missing at 01:35. Tap Done if you have added it."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
       },
       {
        "id": "playlist",
