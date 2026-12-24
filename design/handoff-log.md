@@ -23,6 +23,9 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
 
+## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
+- design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
 ## 2026-12-24 · claude/shorts-queue-per-reel · Shorts of different reels no longer cancel each other
 - All Shorts jobs shared one queue, and GitHub keeps one waiting job per queue: a third reel at the same time dropped the second one's Short. The queue is now per reel (ig-publish.yml, yt-publish.yml); yt-backlog.yml has its own. Adding to the playlist tries again when YouTube answers 409 or 5xx.
 

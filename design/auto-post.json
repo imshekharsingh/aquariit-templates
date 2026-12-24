@@ -25,11 +25,11 @@
       "secret": "INSTAGRAM_TOKEN_3"
     },
     "story": {
-      "on": false,
+      "on": true,
       "slot": 4,
       "account": "onelastthing.stories",
       "secret": "INSTAGRAM_TOKEN_4",
-      "why": "account + token 24 Dec 00:26 IST (client); switched on after the token check, a dry run of a story reel, and its approval row in the app"
+      "why": "On from 24 Dec 2026: token check 51419133821 and dry run 51504790254 OK (client 24 Dec 01:26 IST: start today). His approval in the app is still the only release."
     }
   },
   "window_min": 45,
