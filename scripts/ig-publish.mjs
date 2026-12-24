@@ -185,7 +185,13 @@ async function claim(extra) {
   await refuse(c.why);
 }
 await lookFirst();
-await claim({ dry: true });   // an early no saves the upload; it takes nothing
+{ const c = await claim({ dry: true });   // an early no saves the upload; it takes nothing
+  if (c.deleted) {   // a post he deleted and asked for again: Instagram itself must say that post is gone (design/auto-post.json "again")
+    const g = await ig('/' + c.deleted, { params: { fields: 'id,permalink' } });
+    if (g.ok) await refuse('The earlier post of this reel still exists, so it was not posted again.');
+    if (g.net || !(g.error.status >= 400 && g.error.status < 500) || g.error.code !== 100) await unread('Instagram did not say whether the earlier post is gone: ' + plain(g.error));
+    console.log('The earlier post is gone from Instagram; this reel goes up again, once.');
+  } }
 console.log('DOUBLE-POST GUARD: this reel is not on the account and has no other upload' + (REPOST ? ' in the last 36 h (planned repost)' : ''));
 
 // 5. signed links, then the container

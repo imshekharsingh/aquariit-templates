@@ -96,6 +96,9 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
 
+## 2026-12-24 · claude/one-reupload · A deleted trial goes up again, once
+- design/auto-post.json "again": the client deleted the 13:00 list jump trial and asked for it again. One entry, one more post, only after Instagram says the first is gone. The guard stays on for everything else; the new-look comparison ignores the deleted post.
+
 ## 2026-12-24 · claude/one-upload-per-reel · One reel never goes up twice on Instagram
 - src/post-once.js + POST /api/post/claim: ig-publish takes one row per account and reel right before publishing, and looks at the account's latest 50 posts. Rules in design/auto-post.md "Never twice"; test scripts/qa/post-once-test.mjs in npm run check.
 - A reel in design/trial-plan.json cannot go up as a normal post. Planned reposts must have kind "winner".
