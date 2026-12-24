@@ -18,7 +18,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
 #hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
@@ -49,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <body>
 <div id="lbl" class="a">LIGHT</div>
 <div id="hud" class="a"></div>
-<div id="tag" class="a"></div>
+
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span></span><span class="ln"><span>icon</span> <span>glowing</span></span><span class="ln"><span>in</span> <span>a</span> <span class="acc">square?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><div id="arm"><div id="wire"></div><div id="bx"><div id="grid"></div><canvas id="p0" width="540" height="540"></canvas><canvas id="p1" width="540" height="540"></canvas><canvas id="p2" width="540" height="540"></canvas><canvas id="p3" width="540" height="540"></canvas><canvas id="p4" width="540" height="540"></canvas><svg id="cor" viewBox="0 0 186 186"><rect x="1.5" y="1.5" width="183" height="183" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="14 10"/></svg></div></div></div>
 <div id="deck" class="a">
@@ -96,8 +95,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.you - .5, A.hookIn + .2);
     A.codeEnd = A.now - .7;
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(20, lastW.e + 1.9); window.DURATION = DUR;
-    SW = [[A.shape + .12, 3], [A.curve + .12, 1], [A.hole + .12, 2], [A.logos + .12, 4], [A.icons + .12, 3], [A.stickers + .12, 0]];
-    for (var q = A.stickers + 1.75, qi = 1; q < DUR - 1.9; q += 1.45) SW.push([q, qi++ % 5]);
+    SW = [[A.shape + .12, 3], [A.curve + .12, 1], [A.hole + .12, 2], [A.icons + .12, 0]];
+    for (var q = A.stickers + 1.75, qi = 1; q < DUR - 1.9; q += 2.4) SW.push([q, qi++ % 5]);
     window.COVER = +(A.hookIn + .1).toFixed(2);
     window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the lamps keep changing and the glow fits each one']];
     PH = []; var cur = [];
@@ -130,18 +129,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     show($('scr'), 1, (1 - rise) * 285 + drift, mix(.62, 1, rise));
-    var L = lampAt(t), kick = Math.exp(-Math.min(L.since, 9) * 1.6) * 7 * Math.sin(L.since * 5.2);
-    var sw = mix(8.5, 10.5, io(P(t, A.drop, A.drop + .8))) * Math.sin(t * 2.4 + .6) * (1 - .35 * win(t, A.see, A.fix + .3, .5)) + (L.since < 9 ? kick : 0);
+    var L = lampAt(t), kick = Math.exp(-Math.min(L.since, 9) * 1.6) * 4 * Math.sin(L.since * 5.2);
+    var sw = mix(8.5, 3.6, io(P(t, A.leave, A.leave + .9))) * Math.sin(t * 2.4 + .6) * (1 - .35 * win(t, A.see, A.fix + .3, .5)) + (L.since < 9 ? kick : 0);
     $('arm').style.transform = 'translateY(' + L.y.toFixed(1) + 'px) rotate(' + sw.toFixed(2) + 'deg)';
     var off = P(t, A.leave + .1, A.leave + .4) * (1 - out(P(t, A.glows - .05, A.glows + .2)));                          // the glow is switched on by the word "glows"
-    var drop = io(P(t, A.drop, A.drop + .7)), pu = .5 + .5 * Math.sin(t * 3.2), sq = (1 - off) * (1 - drop), bad = drop < .5;
+    var drop = io(P(t, A.drop, A.drop + .7)), pu = .5 + .5 * Math.sin(t * 3.2) * (1 - P(t, A.leave, A.leave + .5)), sq = (1 - off) * (1 - drop), bad = drop < .5;
     var fit = drop * (1 + .35 * Math.sin(Math.PI * P(t, A.follows, A.follows + .5)));
     var bx = $('bx'), cv = $('p' + L.id); for (var n = 0; n < 5; n++) $('p' + n).style.display = n === L.id ? 'block' : 'none';
     // the two shadows are the browser's own: box-shadow before, filter: drop-shadow after
     cv.style.boxShadow = sq > .01 ? '0 0 ' + (38 + 8 * pu).toFixed(1) + 'px ' + (9 - 22 * drop).toFixed(1) + 'px rgba(255,165,40,' + (.9 * sq).toFixed(3) + ')' : 'none';
     cv.style.filter = fit > .01 ? 'drop-shadow(0 0 ' + (20 * fit).toFixed(1) + 'px rgba(255,165,0,' + Math.min(1, fit * 1).toFixed(3) + '))' : 'none';
     $('grid').style.opacity = (win(t, A.see, A.drop + .1, .3) * 1).toFixed(2);
-    var ck = P(t, A.whole - .1, A.whole + .2) * (1 - P(t, A.drop - .1, A.drop + .2)); $('cor').style.opacity = ck.toFixed(2); $('cor').firstElementChild.style.strokeDashoffset = (-t * 40).toFixed(1);
+    var ck = P(t, A.whole - .1, A.whole + .2) * (1 - P(t, A.drop - .1, A.drop + .2)); $('cor').style.opacity = ck.toFixed(2); $('cor').firstElementChild.style.strokeDashoffset = (-Math.min(t, A.leave) * 40).toFixed(1);
     $('cor').style.transform = 'scale(' + (1 + .07 * Math.sin(Math.PI * P(t, A.never, A.never + .45))).toFixed(3) + ')';
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
@@ -158,15 +157,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.stickers + .7 - .15, A.stickers + .7))).toFixed(2); var rk = out(P(t, A.stickers + .7 + .05, A.stickers + .7 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.logos, A.icons, A.stickers].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
-    dl2.textContent = t < A.box2 ? 'A GLOW ON A CUT-OUT PICTURE' : t < A.fix - .12 ? 'EMPTY PIXELS, STILL A BOX' : t < A.now - .2 ? 'IT READS THE PICTURE' : t < A.works - .08 ? 'THE GLOW FITS THE SHAPE' : t < A.stickers + .7 ? 'ANYTHING CUT OUT' : 'SEND TO WHOEVER MADE YOUR LOGO';
-    dl2.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.stickers + .7 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    dl2.textContent = 'SEND TO WHOEVER MADE YOUR LOGO'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.stickers + .7 + .05, A.stickers + .7 + .4);   // one label under the deck, and only at the end
     // ---- the readout top right ----
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = off > .5 ? 'GLOW OFF' : 'GLOW ' + (bad ? '<b class="r">SQUARE</b>' : '<b class="y">FITS</b>');
     else H = 'CSS <b>1 LINE</b>';
     $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
-    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.box2 ? 'ONE LAMP, ONE SHADOW' : t < A.fix - .2 ? 'WHAT THE PICTURE IS' : t < A.now - .2 ? 'THE FIX' : 'ANY SHAPE';
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
@@ -185,8 +181,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.drop, k: 'tap', take: 'lid', g: .45, p: 2 }, { t: A.drop + .6, k: 'tick', take: 'glass_tap', g: .3 }, { t: A.follows, k: 'tick', g: .22, p: 4 });
     SW.forEach(function(g, i){ if (g[0] > DUR - .6) return; Q.push({ t: g[0] - .06, k: 'tick', take: i % 2 ? 'tap1' : 'metal_tap', g: .24, p: (i + 1) % 3 }, { t: g[0] - .14, k: 'swish', d: .35, g: .28, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tap', take: i % 2 ? 'glass_tap' : 'metal_tap', g: .36, p: i % 4 }); });
-    for (var n = 0, te; (te = (Math.PI / 2 - .6 + n * Math.PI) / 2.4) < DUR - .6; n++) Q.push({ t: te - .02, k: 'tick', take: 'metal_tap', g: .13, p: n % 3 - 1 });   // the wire gives a small tick each time the lamp turns back
-    Q.forEach(function(q){ q.t = Math.max(0, q.t - .05); });   // each sound just ahead of its move: a swing starts slowly, so the ear needs the lead
+    for (var n = 0, te; (te = (Math.PI / 2 - .6 + n * Math.PI) / 2.4) < A.leave; n++) Q.push({ t: te - .02, k: 'tick', take: 'metal_tap', g: .13, p: n % 3 - 1 });   // the wire gives a small tick each time the lamp turns back
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .08); });   // each sound just ahead of its move: a swing starts slowly, so the ear needs the lead
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }

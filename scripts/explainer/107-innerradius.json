@@ -11,7 +11,14 @@
   "text": "Why do your rounded corners look off? The card and the photo have the same radius. But look at the gap: twenty on the sides, twenty-eight in the corner. Here's the fix: take the gap off the inner radius. Sixty minus twenty is forty. Now the gap is even, all the way round. Works on cards, buttons and photos.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.55
+  "gap": [
+   0.54,
+   0.46,
+   0.87,
+   0.36,
+   0.38,
+   0.62
+  ]
  },
  "caption": "Rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\n\nDid you spot the corner before the red showed up? yes or no 👇",
  "keywords": [

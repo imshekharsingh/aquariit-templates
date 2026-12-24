@@ -17,7 +17,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
 #hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
@@ -43,7 +42,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <body>
 <div id="lbl" class="a">PHOTO</div>
 <div id="hud" class="a"></div>
-<div id="tag" class="a"></div>
+
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span></span><span class="ln"><span>a</span> <span class="acc">gap</span></span><span class="ln"><span>underneath</span></span><span class="ln"><span>your</span> <span>photo?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
 <div id="deck" class="a">
@@ -116,16 +115,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
     var inn = io(P(t, A.treats - .1, A.letter + .15)) * (1 - io(P(t, A.block - .1, A.block + .55))), cls = io(P(t, A.closes - .3, A.closes + .2)), bad = cls < .5;
     var spring = cls >= 1 ? Math.exp(-(t - A.closes - .2) * 5) * 5 * Math.sin((t - A.closes - .2) * 16) : 0;
-    var nod = t < A.leave ? 5 * Math.sin(t * 3.4) : 0, tail = TAIL * (1 - cls) + nod;      // under the question the gap breathes
+    var nod = 5 * Math.sin(t * 3.4) * (1 - P(t, A.leave - .15, A.leave + .15)), tail = TAIL * (1 - cls) + nod;      // under the question the gap breathes
     $('crd').setAttribute('d', rr(X0, Y0, X1 - X0, BASE - Y0 + tail + PAD + spring, 30));
-    var w = mix(392, 196, inn), hopk = Math.sin(Math.PI * P(t, A.stands - .05, A.stands + .35)) * 26;
+    var w = mix(392, 196, inn), hopk = Math.sin(Math.PI * P(t, A.stands - .05, A.stands + .35)) * 14;
     // what is in the card: the photo; at the end a video and an icon take its place, each one dropped in
-    var sl = 0, dy = 0; [[A.videos, 1], [A.icons, 2], [A.icons + 1.7, 0], [A.icons + 3.2, 1]].forEach(function(q){ if (t >= q[0]) sl = q[1]; dy += 236 * (t < q[0] ? Math.pow(P(t, q[0] - .14, q[0]), 2) * (t > q[0] - .14 ? 1 : 0) : t < q[0] + .4 ? 1 - out(P(t, q[0], q[0] + .38)) : 0); });
+    var sl = 0, dy = 0; [[A.videos, 1], [A.icons, 2], [A.icons + 1.7, 0]].forEach(function(q){ if (t >= q[0]) sl = q[1]; dy += 236 * (t < q[0] ? Math.pow(P(t, q[0] - .14, q[0]), 2) * (t > q[0] - .14 ? 1 : 0) : t < q[0] + .4 ? 1 - out(P(t, q[0], q[0] + .38)) : 0); });
     var top = 28 - hopk - dy, hh = 218;
     $('phc').setAttribute('d', dy > 0 ? rr(38, 28, w, Math.max(1, 218 - dy), 16) : rr(38, top, w, hh, 16)); $('cv').querySelector('g').setAttribute('transform', dy > 0 ? '' : '');
     ['pic', 'vid', 'ico'].forEach(function(n, i){ $(n).setAttribute('transform', 'translate(' + (i ? 0 : -(1 - w / 392) * 110).toFixed(1) + ' ' + (-hopk - dy).toFixed(1) + ')'); });
     $('vid').setAttribute('opacity', sl === 1 ? 1 : 0); $('ico').setAttribute('opacity', sl === 2 ? 1 : 0); $('bar').setAttribute('d', 'M62 222h' + (40 + ((t * 60) % 290)).toFixed(1));
-    $('gp').setAttribute('height', Math.max(0, tail).toFixed(2)); $('gp').setAttribute('opacity', (tail > .3 ? (.72 + .28 * Math.sin(t * 5)) * (inn > .5 && t > A.tails ? .55 : 1) : 0).toFixed(2));
+    $('gp').setAttribute('height', Math.max(0, tail).toFixed(2)); $('gp').setAttribute('opacity', (tail > .3 ? (.72 + .28 * (t < A.leave ? Math.sin(t * 5) : 1)) * (inn > .5 && t > A.tails ? .55 : 1) : 0).toFixed(2));
     // the letters on the same line: first one without a tail, then g and y, whose tails need the space
     var isG = t >= A.g - .3, isY = t >= A.y - .1, k1 = out(P(t, A.letter - .1, A.letter + .25)) * (1 - io(P(t, A.block - .1, A.block + .3))), k2 = out(P(t, A.line - .1, A.line + .25)) * (1 - io(P(t, A.block, A.block + .4)));
     var g1 = Math.sin(Math.PI * P(t, A.g - .3, A.g + .15)) * 30, y1 = Math.sin(Math.PI * P(t, A.y - .1, A.y + .35)) * 30;
@@ -147,15 +146,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.icons + .8 - .15, A.icons + .8))).toFixed(2); var rk = out(P(t, A.icons + .8 + .05, A.icons + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.pics, A.videos, A.icons].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
-    dl2.textContent = t < A.stands - .1 ? 'A PHOTO IS TREATED AS A LETTER' : t < A.tails - .1 ? 'IT STANDS ON THE TEXT LINE' : t < A.fix - .12 ? 'ROOM FOR TAILS NOBODY TYPED' : t < A.now - .2 ? 'OUT OF THE TEXT LINE' : t < A.works - .08 ? 'NO LINE, NO TAILS, NO GAP' : t < A.icons + .8 ? 'ANYTHING IN A CARD' : 'SEND TO WHOEVER BUILT YOUR CARDS';
-    dl2.style.color = t < A.tails - .1 ? '#f2efe8' : t < A.fix - .12 ? '#ff5a4a' : t < A.icons + .8 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    dl2.textContent = 'SEND TO WHOEVER BUILT YOUR CARDS'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.icons + .8 + .05, A.icons + .8 + .4);   // one label under the deck, and only at the end
     // ---- the readout top right ----
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'GAP ' + (bad ? '<b class="r">4 PX</b>' : '<b class="y">0 PX</b>');
     else H = 'CSS <b>1 LINE</b>';
     $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
-    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.stands ? 'A PHOTO IN A CARD' : t < A.fix - .2 ? 'ONE LINE OF TEXT' : t < A.now - .2 ? 'THE FIX' : 'A PHOTO IN A CARD';
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
@@ -170,13 +166,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   // sound: a printed photo and wooden letters on a shelf: the photo is set down, letters are placed, the frame snaps shut; keys while the rule types
   function buildCues(){
     var Q = [{ t: .2, k: 'tick', take: 'wood_knock', g: .24 }, { t: 1.1, k: 'tick', take: 'wood_knock2', g: .2 }, { t: A.leave, k: 'swish', take: 'paper_slide1', d: .5, g: .4 }], c, t1;
-    Q.push({ t: A.treats, k: 'swish', take: 'paper_slide2', d: .5, g: .34 }, { t: A.letter + .15, k: 'tap', take: 'wood_knock', g: .36 }, { t: A.stands + .33, k: 'thud', take: 'wood_knock3', g: .42 }, { t: A.line + .15, k: 'tap', take: 'wood_knock2', g: .34 }, { t: A.g + .15, k: 'tap', take: 'wood_knock', g: .38, p: 2 }, { t: A.y + .35, k: 'tap', take: 'wood_knock2', g: .38, p: 3 }, { t: A.tails, k: 'tick', g: .22 });
+    Q.push({ t: A.treats, k: 'swish', take: 'paper_slide2', d: .5, g: .34 }, { t: A.treats + .32, k: 'tick', take: 'paper_touch1', g: .24 }, { t: A.letter, k: 'tap', take: 'wood_knock', g: .36 }, { t: A.stands + .33, k: 'thud', take: 'wood_knock3', g: .42 }, { t: A.line + .15, k: 'tap', take: 'wood_knock2', g: .34 }, { t: A.g + .15, k: 'tap', take: 'wood_knock', g: .38, p: 2 }, { t: A.y + .35, k: 'tap', take: 'wood_knock2', g: .38, p: 3 }, { t: A.tails, k: 'tick', g: .22 });
     for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
-    Q.push({ t: A.block - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.no, k: 'swish', d: .3, g: .24 }, { t: A.closes + .18, k: 'thud', take: 'lid', g: .46 }, { t: A.pics, k: 'tap', g: .3, p: 3 });
-    [A.videos, A.icons, A.icons + 1.7, A.icons + 3.2].forEach(function(a, i){ if (a < DUR - .5) Q.push({ t: a - .1, k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .35, g: .3 }, { t: a + .22, k: 'tap', take: i % 2 ? 'wood_knock2' : 'paper_snap', g: .36, p: i }); });
-    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.03); });   // each sound a frame early, so it is heard with its move
+    Q.push({ t: A.block - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.closes - .06, k: 'tick', take: 'wood_knock2', g: .24 }, { t: A.no, k: 'swish', d: .3, g: .24 }, { t: A.closes + .18, k: 'thud', take: 'lid', g: .46 }, { t: A.pics, k: 'tap', g: .3, p: 3 });
+    [A.videos, A.icons, A.icons + 1.7].forEach(function(a, i){ if (a < DUR - .5) Q.push({ t: a - .02, k: 'tick', take: 'paper_touch2', g: .22 }, { t: a - .1, k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .35, g: .3 }, { t: a + .22, k: 'tap', take: i % 2 ? 'wood_knock2' : 'paper_snap', g: .36, p: i }); });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.06); });   // each sound a frame early, so it is heard with its move
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })

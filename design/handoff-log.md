@@ -27,6 +27,7 @@ Format (at most 6 lines):
 - 12:15 IST: the first finish render of 107 (run 51527039476) held patches of other screen parts inside the photo: the GPU capture fault of 11 Dec. "capture": {"noGpu": true} is now in 106-113; the older cloud drafts and that render are void.
 - New: r2.yml action=frames takes <key>.mp4@video and prints every frame of a stored reel, small (VID lines). Compared with a clean capture, 91-iconwords, 92-kbcover, 95-spinwobble, 96-ticker, 96-popjump, 97-toggle, 97-listsort and 98-photoflash are clean.
 - A direction card's GO line needs its date as YYYY-MM-DD, or the mixer leaves out "N14 STEMS" and the final render fails N14 on the voice.
+- 14:00 IST, client: calmer, less clutter. 106-113 lost the two small label lines (above the picture and under the deck; only the send line stays), the idle wobbles and pulses after the opening, and side props; the picture stands still in a longer pause before "Here's the fix" (voice.gap is a list per line). The opening and the November look are as they were.
 
 ## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
 scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
