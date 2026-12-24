@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~14:05 IST · claude/project-thread-qystso · Tech zoom reel: less blur, calmer (client, 24 Dec 13:54)
+- zoom.py: the 10x picture has ~20 squares across instead of 14 and less smear; the stage behind the phone about a third sharper; no stage in the lens test and pig shots. Words, timing and sound unchanged.
+Next: full render (parts 16, at_once 8), then Blender finish with sound=private.
+
 ## 24 Dec 2026 ~13:35 IST · claude/project-thread-qystso · Tech Fri 25 Dec: the crying baby reel, longer and with the picked voice
 - cry.py is 764 frames (31.8 s) and adds two shots: engine noise vs voices in two tubes, and ear tips S, M, L. TNEW/TOLD map film time to shot time.
 - Sound: voiced/cry.json + mix_cry.py (private route, sound=private). cry.flac (old voice) is deleted.
