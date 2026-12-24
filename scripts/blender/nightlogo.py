@@ -3,7 +3,7 @@ from paper import *
 S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-nightlogo'); NF=int(os.environ.get('NL_FRAMES','391'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours(); cream=mat('cream',(.93,.90,.82),.5)
 # --- when things happen (s), from the word times of the voice take
-B=dict(taps=[2.3,11.75],turn=[(-.3,1.1),(2.5,3.85),(11.95,13.25)],back=[(1.68,2.32),(10.35,11.05)],shine=(4.7,6.7),code=8.4,flip=13.35)      # turn: day peels off; back: it rolls out again
+B=dict(taps=[2.3,11.75],turn=[(-.3,1.1),(2.5,3.85),(11.95,13.25)],back=[(1.5,2.32),(10.35,11.05)],shine=(4.7,6.7),code=8.4,flip=13.35)      # turn: day peels off; back: it rolls out again
 W,H=9.6,10.6; N=Vector((.93,.37)).normalized(); LY=7.5-4.3            # the turn runs along N, from the right and a little from the top; the logo's place on the page
 KU=spline([-1,*sum([[a,b] for a,b in sorted(B['turn']+B['back'])],[]),40],[0,0,1,1,0,0,1,1,0,0,1,1])
 def turned(t): return float(KU(t))
