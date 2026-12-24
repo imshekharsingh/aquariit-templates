@@ -8573,7 +8573,7 @@
   "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': episode Nº 2, tests proving the answer on the viewer before the question is asked. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-24",
   "postAt": "20:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why are stop signs eight-sided? Turns out, the shape is for the drivers who only see its back. 🛑\n\nYou know a stop sign even when snow hides the word. And from the other road, you only see its blank back: no red, no word, just the shape. US rules don't let any other road sign have eight sides, so even from behind you know the other driver has to stop.\n\nSources: the US Federal Highway Administration's sign manual (MUTCD) and the Virginia State Highway Commission's 1925 report.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
@@ -8611,7 +8611,12 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   },
-  "status": "finishing"
+  "looked": {
+   "ok": true,
+   "line": "The stop sign passes: frames of the final looked at, and the stored film matches them",
+   "by": "coordinator 24 Dec 08:20 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-story-1-dad-texts": {
   "channel": "story",

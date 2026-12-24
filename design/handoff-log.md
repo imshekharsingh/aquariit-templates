@@ -5201,3 +5201,6 @@ showreel-92-kbcover (Fri 25 Dec 20:00): looked OK by the coordinator (frames of 
 ## 24 Dec 2026 ~08:25 IST · Escalator brushes: lace fix, cut locked
 The loose lace in the opening now comes from the shoe's lacing (coordinator's note); cover remade from the new frame. The coordinator locked the cut; the render is still held.
 Stop sign (Nº 2): render 51483176643 stored; the coordinator accepted its one failed line (overall pace 2.71 against 2.70, a hyphenated word counted twice). See its review file.
+
+## 24 Dec 2026 ~08:35 IST · Stop sign released for approval
+showreel-c3-why-stop-sign (today 20:00): stored film of run 51483176643 compared with ep3-stopsign-final-2.mp4 every second plus 8 full-size frames, same film; cover identical to its art file. The run is red on one line, overall pace 2.71 words/s against 2.70 (the checker counts "eight-sided" as two words; the script gives 2.67); the coordinator accepted it. The check itself is unchanged.
