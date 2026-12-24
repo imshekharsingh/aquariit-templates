@@ -211,7 +211,7 @@ def frame(t):
         u=e(tl,COVER-.62,COVER); x,y,zz=LP_[0]; CAPR.location=(x+1.5*(1-u),y+.5*(1-u),zz+.10+3.4*(1-u)**1.5-.05*math.sin(math.pi*min(1,max(0,(tl-COVER)/.18)))); [setattr(o,'hide_render',tl<COVER-.62) for o in [CAPR]+list(CAPR.children)]
         b=e(tl,.95,1.95)*(1-e(tl,COVER+.27,COVER+1.2)); shoot(mix((-.9,-22.2,6.6),(.8,-18.8,7.6),b),mix((0,-5.2,4.25),(.05,-5.2,5.75),b),43,(0,-5.6,4.),.075)
     elif t<CUT[7]:      # close up is what every phone does well: keep the money
-        use('pig'); sway(K_,t); tl=t-CUT[6]; [setattr(o,'hide_render',True) for o in list(FG.children)+SCW]; nostage(); screen(ui(kloop(t),'1x',3+int(tl))); setphone((-1.75,-2.6,3.62),77,10); PIG.location=(2.05,-9.9,.56); PIG.scale=(.90,)*3; PIG.rotation_euler=(0,0,math.radians(38)); hit=sum(.035*math.exp(-(tl-c)*9)*math.sin((tl-c)*40) for c in(c_+.38 for c_ in COINT) if tl>c); PIG.location.z+=hit
+        use('pig'); [setattr(o,'visible_glossy',False) for o in PIGSET]; sway(K_,t); tl=t-CUT[6]; [setattr(o,'hide_render',True) for o in list(FG.children)+SCW]; nostage(); screen(ui(kloop(t),'1x',3+int(tl))); setphone((-1.75,-2.6,3.62),77,10); PIG.location=(2.05,-9.9,.56); PIG.scale=(.90,)*3; PIG.rotation_euler=(0,0,math.radians(38)); hit=sum(.035*math.exp(-(tl-c)*9)*math.sin((tl-c)*40) for c in(c_+.38 for c_ in COINT) if tl>c); PIG.location.z+=hit
         for i,E in enumerate(COINS):
             if i<len(COINT): z=coin(E,max(0,tl-COINT[i])); v=Matrix.Rotation(math.radians(38),3,'Z')@Vector((.09,0,z)); E.location=(PIG.location.x+v.x,PIG.location.y+v.y,PIG.location.z+z); E.rotation_euler=(math.pi/2,0,math.radians(38)); E.scale=(.9,)*3; [setattr(o,'hide_render',z<.55) for o in E.children]
             else: [setattr(o,'hide_render',True) for o in E.children]
