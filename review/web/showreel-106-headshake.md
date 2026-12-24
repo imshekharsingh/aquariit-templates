@@ -23,7 +23,7 @@ SCOUT: DONE 24 Dec
 
 ## SCRIPT
 SCRIPT: TIMED 24 Dec 61 words, 23.18 s, 2.63 w/s (voice pack 186762cc3638, af_heart .86)
-SCRIPT: Why does your header shake when you scroll? Scroll past a line, and it shrinks. / Now the page is shorter, so you slip back above the line, and it grows again. / Shrink, grow, shrink, grow. / Here's the fix: give back the space it lost, as a margin. / Now it shrinks once, and it stays small. / Works on toolbars and search bars.
+SCRIPT: Why does your header shake when you scroll? Past a certain line, the header shrinks. / Now the page is shorter, so you slip back above the line, and it grows again. / Shrink, grow, shrink, grow. / Here's the fix: give back the space it lost, as a margin. / Now it shrinks once, and it stays small. / Works on toolbars and search bars.
 
 ## GATE (18 items)
 1. Topic: PASS: visible moving fault (shake) on a common part of a page; one line fixes it

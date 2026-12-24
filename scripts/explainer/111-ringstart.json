@@ -79,7 +79,14 @@
    ],
    "from": 2.6,
    "to": 8.6
-  }
+  },
+  "textclear_ok": [
+   [
+    0,
+    23.3,
+    "the only text over a shape is the dial's own numbers and time, inside the empty middle of the ring; looked at at 10.25, 11.25, 18 and 22.25 s: nothing touches"
+   ]
+  ]
  },
  "max_len": 25,
  "sound": "real",

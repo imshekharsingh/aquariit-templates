@@ -79,7 +79,14 @@
    ],
    "from": 2.6,
    "to": 8.6
-  }
+  },
+  "textclear_ok": [
+   [
+    0,
+    9.5,
+    "the red cursor cuts the typed letters in half on purpose: that is the fault, shown smooth, then enlarged past the paper's edge"
+   ]
+  ]
  },
  "max_len": 25,
  "sound": "real",
