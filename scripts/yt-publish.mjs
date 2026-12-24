@@ -138,7 +138,7 @@ console.log(`Video: ${(bytes.length / 1e6).toFixed(1)} MB, ${mp4Seconds(bytes).t
 const channelVideos = async () => {
   const c = await api('/youtube/v3/channels?part=contentDetails&mine=true'), up = c.ok && c.j.items && c.j.items[0] ? c.j.items[0].contentDetails.relatedPlaylists.uploads : null, out = [];
   if (!up) return null;
-  for (let page = '', n = 0; n < 40; n++) {
+  for (let page = '', n = 0; n < 200; n++) {
     const p = await api(`/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${up}${page ? '&pageToken=' + page : ''}`);
     if (!p.ok) return p.status === 404 && !page ? [] : null;   // a channel with no upload yet answers 404: that is an empty channel, not a fault
     const ids = (p.j.items || []).map((x) => x.contentDetails.videoId);
@@ -146,7 +146,7 @@ const channelVideos = async () => {
       let d = await get('snippet,status,contentDetails,fileDetails'); if (!d.ok) d = await get('snippet,status,contentDetails'); if (!d.ok) return null;   // file sizes are extra; the rest is a must
       for (const x of d.j.items || []) out.push({ id: x.id, title: x.snippet.title, tags: x.snippet.tags || [], privacy: (x.status || {}).privacyStatus || '?', bytes: Number((x.fileDetails || {}).fileSize) || 0, seconds: Number((x.fileDetails || {}).durationMs) / 1e3 || isoSeconds((x.contentDetails || {}).duration) }); }
     page = p.j.nextPageToken; if (!page) return out; }
-  return null; };   // more than 2,000 videos: not read to the end, so not known
+  return null; };   // more than 10,000 videos: not read to the end, so not known
 const claim = async (op, more = {}) => { let why = ''; for (let i = 0; i < 5; i++) { if (i) await wait(6e3);
   try { const r = await site('/api/shorts/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, channel: CHAN, reel: REEL, run: RUN, sha, ...more }) }); if (r.ok) return await r.json(); why = 'HTTP ' + r.status; } catch (e) { why = String(e.message || e); } }
   return { error: why }; };

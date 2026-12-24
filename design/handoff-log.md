@@ -13,6 +13,19 @@ Format (at most 6 lines):
 - popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
 - Both captions files use "plain": true, which needs the plain style in c3_titles.py on main before Blender finish.
 
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-oy02ej · Main web reels Wed 30 Dec to Sun 3 Jan, built ahead (experiment control, November look)
+- 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
+- Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
+- 108 and 110 are real CSS 3D (preserve-3d) with canvas sides: the browser paints the fault itself, and tilted text can't trip the overlap checks.
+## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
+scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
+Next: full render with blender.yml (scene cry, name tech-crying-baby, 624 frames), then blender-finish.yml with cry.captions.json and cry.flac.
+
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-rc961b · Turns Out: drink can film, golf ball camera
+- New Blender film scripts/blender/can_dent.py (why a drink can's bottom is pushed in, Nº 8) with snd_can_dent.py and can_dent.captions.json; nine more CC0 recordings (recordings/SOURCES.md).
+- jeans_rivets.py (Nº 10) with its sound and words, told on a FRONT pocket: Levi's covered its back pocket rivets in 1937 and dropped them by 1966 (levistrauss.com). c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
+- golf_dimples.py: closer opening, no grey horizon (haze() gives the camera the table's colour beyond the table), louder mix.
+- All renders together stay under 16 of the 20 GitHub machines, so uploads and deploys never queue.
 ## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
 - Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
 - Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
@@ -25,9 +38,9 @@ Format (at most 6 lines):
 scripts/blender/powerbank.py (scene, also the parts box for the next two gadget reels), gear/ (prints and screens, drawn by gear/pb_ui.py), powerbank.captions.json. The sound (voice + CC0 recordings, no music) is not in this public repo: it is added once the client has approved the reel. App row showreel-tech-power-bank rewritten, hidden until it has been reviewed.
 Facts corrected: about a quarter of the energy is lost, so about three charges of a 5,000 mAh phone (Xiaomi's own lab: 2.9). The old row said a third and five.
 
-## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, first six scenes
-- scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap (100 to 105), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
-- One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap. Nothing is in the app yet; each needs the coordinator's look, a final render and the client's approval.
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, eight scenes
+- scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap, burst, lineup (100 to 107), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
+- One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap, photo that bursts out, buttons that don't line up (Fri 1 Jan). Their captions.json entries are hidden; each needs the coordinator's look, a final render and the client's approval.
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
 finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
 Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
@@ -62,6 +75,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
+## 2026-12-24 · claude/shorts-guard-long-channels · Sharp originals of good reels are kept
+- Reposts had only Instagram's 720p copy: scripts/keep-winners.sh kept reels at 10,000+ views, which none reached before its file expired. Now 1,500+ views, and never Instagram's own copy (under 2.5 MB). A redrawn old reel can differ (kit changes): compare with the posted one before a swap.
+- The Shorts guard reads channels of up to 10,000 videos (Turns Out has 1,738).
 
 ## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
 - Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.

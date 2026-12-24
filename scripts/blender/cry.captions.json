@@ -1,0 +1,17 @@
+[
+  {"from": 0.21, "to": 2.33, "lines": ["Earbuds can hush", "a {u:plane's roar.}"], "ink": true, "y": 1430},
+  {"from": 2.33, "to": 4.01, "lines": ["So why not", "a {o:crying baby?}"], "ink": true, "y": 1430},
+  {"from": 4.01, "to": 5.63, "lines": ["The roar is the", "{u:same hum,}"], "ink": true, "y": 1430},
+  {"from": 5.63, "to": 7.26, "lines": ["{u:over and over.}"], "ink": true, "y": 1430},
+  {"from": 7.26, "to": 8.56, "lines": ["So the earbud", "listens,"], "ink": true, "y": 1430},
+  {"from": 8.56, "to": 10.66, "lines": ["and plays the", "{u:exact opposite.}"], "ink": true, "y": 1430},
+  {"from": 10.66, "to": 11.83, "lines": ["The two", "cancel out,"], "ink": true, "y": 1430},
+  {"from": 11.83, "to": 13.46, "lines": ["and the {u:roar}", "fades away."], "ink": true, "y": 1430},
+  {"from": 13.46, "to": 15.22, "lines": ["But a cry", "{o:keeps changing.}"], "ink": true, "y": 1430},
+  {"from": 15.22, "to": 17.14, "lines": ["By the time the", "earbud answers,"], "ink": true, "y": 1430},
+  {"from": 17.14, "to": 19.1, "lines": ["the cry has", "{o:already moved on.}"], "ink": true, "y": 1430},
+  {"from": 19.1, "to": 20.76, "lines": ["So {o:more of it}", "gets through."], "ink": true, "y": 1430},
+  {"from": 20.76, "to": 22.62, "lines": ["So buy them", "{u:for the flight,}"], "ink": true, "y": 1430},
+  {"from": 22.62, "to": 23.56, "lines": ["not {o:for the baby.}"], "ink": true, "y": 1430},
+  {"from": 23.56, "to": 25.53, "lines": ["That one's", "still on you."], "ink": true, "y": 1430, "shade": true}
+]

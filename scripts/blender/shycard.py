@@ -21,7 +21,7 @@ def paper_(X,Y,t):
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('page',9.6,14.4,.9,.36,pic('page'),cream,(0,.3,TABLE)); slot=slab('slot',7.6,7.2,.55,.10,pic('slot'),mist,(0,CY,.0),.04)
+slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE)); slot=slab('slot',7.6,7.2,.55,.10,pic('slot'),mist,(0,CY,.0),.04)
 card=sheet('card',W,H,.42,.13,pic('card',.35,.4),cream,cream,paper_,NF,30,60); cod=sheet('code',10,3.0,.4,.14,pic('code',.35,.4),navy,navy,code,NF,60,40)
 # the mouse pointer: a thick arrow, tip at the origin
 A=[(0,0),(0,-2.05),(.47,-1.62),(.80,-2.38),(1.13,-2.24),(.81,-1.50),(1.46,-1.46)]

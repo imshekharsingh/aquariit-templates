@@ -1,0 +1,37 @@
+{
+ "name": "showreel-107-lineup",
+ "engine": "blender",
+ "scene": "scripts/blender/lineup.py",
+ "dur": 16.083,
+ "fps": 24,
+ "voice": {
+  "text": "Why don't your buttons line up? One card has more to say, so it pushes its button down. And the row looks like broken stairs. Here's the fix: margin top, auto. Now each button drops to the bottom, and they land in one line.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ },
+ "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. In a column, an automatic top margin takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
+ "keywords": [
+  "margin-top auto",
+  "align buttons in cards css",
+  "buttons not aligned cards",
+  "flexbox push button to bottom",
+  "pricing cards css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items",
+   "note": "MDN: Aligning items in a flex container (an auto margin takes all the space it can)"
+  }
+ ],
+ "series": {}
+}

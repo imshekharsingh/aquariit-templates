@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your progress ring start sideways?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 93 (Mon 4 Jan 2027): "Why does your progress ring start sideways?" in the November look (design/nov-look.md, house
+   web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: a progress ring is an SVG circle with a dash, and an SVG circle starts at three o'clock. Fix: rotate: -90deg on the ring.
+   A coffee timer: the ring is a real SVG circle with pathLength 100 and a stroke-dasharray, so it starts where the browser starts it. Every frame a
+   pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the timer: a real SVG circle on a clock face */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);box-shadow:inset 0 0 0 1px var(--rule)}
+#rg{position:absolute;left:0;top:0;width:468px;height:306px;overflow:visible}
+#rg text{font:700 24px var(--u);fill:#8d877c;text-anchor:middle}
+#rg #mid{font:700 44px var(--u);letter-spacing:-.02em;fill:#f2efe8;font-variant-numeric:tabular-nums}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">TIMER</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>progress</span></span><span class="ln"><span>ring</span> <span>start</span></span><span class="ln"><span class="acc">sideways?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="rg" viewBox="0 0 468 306"><g transform="translate(234 153)"><g id="tk"></g><path id="wd" fill="none" stroke="#ff5a4a" stroke-width="26" opacity="0"/><g id="rot"><circle r="116" fill="none" stroke="#34303c" stroke-width="26"/><circle id="arc" r="116" fill="none" stroke="#ffb547" stroke-width="26" pathLength="100" stroke-dasharray="0 100"/><g id="st"><circle cx="116" r="17" fill="#121110"/><circle id="sd" cx="116" r="11" fill="#ff5a4a"/></g></g><g id="nm"></g><text id="mid" y="15"></text></g></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">rotate: &minus;90deg</div>
+  <div id="uses" class="lay"><span>Timers</span><span>Scores</span><span>Loaders</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your progress ring start sideways? You expect it to fill from the top, like a clock. But an SVG circle starts on the right, at three o'clock. Here's the fix: turn the ring back by ninety degrees. Now it starts at twelve, and fills like a clock. Works on timers, scores and loaders.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 7;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  (function(){ var h = '', n = ''; for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 137 : 135, r2 = i % 5 ? 141 : 146; h += '<path d="M' + (Math.sin(a) * r1).toFixed(2) + ' ' + (-Math.cos(a) * r1).toFixed(2) + 'L' + (Math.sin(a) * r2).toFixed(2) + ' ' + (-Math.cos(a) * r2).toFixed(2) + '" stroke="' + (i % 5 ? '#4a4553' : '#8d877c') + '" stroke-width="' + (i % 5 ? 2 : 3.5) + '" stroke-linecap="round"/>'; }
+    [['12', 0, -78], ['3', 84, 0], ['6', 0, 78], ['9', -84, 0]].forEach(function(q, i){ n += '<text id="n' + i + '" x="' + q[1] + '" y="' + (q[2] + 9) + '">' + q[0] + '</text>'; }); $('tk').innerHTML = h; $('nm').innerHTML = n; })();
+  var A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { you: at('you'), expect: at('expect'), fill: at('fill'), top: at('top'), clock: at('clock'), but: at('but'), svg: at('svg'), starts: at('starts'), right: at('right'), three: at('three'), oc: at('oclock'),
+      fix: at('fix'), turn: at('turn'), back: at('back'), ninety: at('ninety'), deg: at('degrees'), now: at('now'), twelve: at('twelve'), fills: at('fills'), works: at('works'), timers: at('timers'), scores: at('scores'), loaders: at('loaders') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.you - .5, A.hookIn + .2);
+    A.codeEnd = A.now - .7;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the ring keeps filling from the top']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the ring starts at three'], [A.fix - .2, A.now - .1, 'the fix: a quarter turn back'], [A.now - .1, DUR, 'the ring starts at twelve']],
+      steps: [[0, A.but - .1], [A.but - .1, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the timer rises'], [A.starts, A.starts + .8, 'the missing quarter'], [A.turn, A.ninety + .4, 'the ring turns back'], [A.fills, A.fills + 1.4, 'it fills from the top']] };
+    buildCues();
+  }
+  // how full the ring is, 0..1
+  function level(t){
+    if (t < A.leave) return .08 + .84 * io(P((t + .5) % 1.9, 0, 1.55));
+    if (t < A.but) return 0;                                                       // empty while the top is pointed out
+    if (t < A.fix) return .42 * io(P(t, A.starts, A.three + .5)) + .03 * Math.sin((t - A.three) * 3) * P(t, A.three + .5, A.three + .8);
+    if (t < A.now) return .42;
+    if (t < A.works) return .42 * (1 - io(P(t, A.now - .05, A.now + .3))) + io(P(t, A.twelve, A.works - .15));
+    var d = t - A.works; return .06 + .94 * io(P(d % 2.1, 0, 1.75)); }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.ring {</span>\n  <b>rotate: -90deg;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    var tn = io(P(t, A.turn - .05, A.ninety + .35)), ov = 7 * Math.sin(Math.PI * P(t, A.ninety + .3, A.ninety + .75)), lv = level(t), bad = tn < .5;
+    $('rot').setAttribute('transform', 'rotate(' + (-90 * tn - ov * (1 - P(t, A.ninety + .3, A.ninety + .75))).toFixed(2) + ')');
+    $('arc').setAttribute('stroke-dasharray', (lv * 100).toFixed(2) + ' 200');
+    var pu = .5 + .5 * Math.sin(t * 6); $('sd').setAttribute('r', (10 + 2.2 * pu).toFixed(2)); $('sd').setAttribute('fill', bad ? '#ff5a4a' : '#f2efe8');
+    // the quarter it leaves out: from twelve, where you look, to three, where it starts
+    var ws = io(P(t, A.fill - .1, A.clock)) , wq = io(P(t, A.right - .1, A.three + .2)), gone = io(P(t, A.turn - .05, A.turn + .35));
+    var ghost = t < A.but - .1;   // first: a pale trail from the top all the way round, the way you expect it
+    var g0 = 0, g1 = ghost ? ws * 352 : wq * 78, a0 = (g0 - 90) * Math.PI / 180, a1 = (Math.max(.1, g1) - 90) * Math.PI / 180;
+    $('wd').setAttribute('d', 'M' + (116 * Math.cos(a0)).toFixed(2) + ' ' + (116 * Math.sin(a0)).toFixed(2) + 'A116 116 0 ' + (g1 > 180 ? 1 : 0) + ' 1 ' + (116 * Math.cos(a1)).toFixed(2) + ' ' + (116 * Math.sin(a1)).toFixed(2));
+    $('wd').setAttribute('stroke', ghost ? '#f2efe8' : '#ff5a4a'); $('wd').setAttribute('stroke-width', ghost ? 4 : 26);
+    $('wd').setAttribute('stroke-dasharray', ghost ? '2 12' : '5 7'); $('wd').setAttribute('stroke-linecap', ghost ? 'round' : 'butt');
+    $('wd').setAttribute('opacity', (ghost ? P(t, A.fill - .1, A.fill + .1) * (1 - P(t, A.but - .35, A.but - .12)) : wq > 0 ? .9 * (1 - gone) : 0).toFixed(2)); $('scr').querySelector('g').appendChild($('wd')); $('scr').querySelector('g').appendChild($('nm')); $('scr').querySelector('g').appendChild($('mid'));
+    var nk = rise * 1; ['12', '3', '6', '9'].forEach(function(n, i){ var e = $('n' + i), hot = i === 0 ? win(t, A.top - .05, A.but, .2) + P(t, A.twelve - .1, A.twelve + .1) : i === 1 ? win(t, A.three - .1, A.turn, .2) : 0; e.setAttribute('opacity', nk.toFixed(2)); e.style.fill = hot > .4 ? (i === 1 ? '#ff5a4a' : t > A.fix ? '#ffb547' : '#f2efe8') : '#8d877c'; });
+    var sec = Math.round(180 * (1 - lv)), md = t < A.scores - .05 || t < A.works ? Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) : t < A.loaders - .05 ? String(Math.round(lv * 100)) : Math.round(lv * 100) + '%';
+    if (t >= A.leave && t < A.but) md = '3:00'; $('mid').textContent = md;
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var ph = t < A.fix ? 0 : 1, k0 = P(t, A.top - .05, A.top + .2), k1 = P(t, A.three - .1, A.three + .15);
+    $('nA').textContent = '12:00'; $('nB').textContent = ph ? Math.round(lv * 100) + '%' : '3:00'; $('lA').textContent = ph ? 'It starts' : 'You expect'; $('lB').textContent = ph ? 'Full' : 'It starts';
+    $('nA').style.opacity = $('lA').style.opacity = (ph ? 1 : k0).toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
+    $('nA').style.color = ph ? 'var(--acc)' : 'var(--paper)'; $('nB').style.color = ph ? 'var(--paper)' : 'var(--red)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.loaders + .8 - .15, A.loaders + .8))).toFixed(2); var rk = out(P(t, A.loaders + .8 + .05, A.loaders + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.timers, A.scores, A.loaders].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.but - .1 ? 'FROM THE TOP, LIKE A CLOCK' : t < A.fix - .12 ? 'A CIRCLE STARTS ON THE RIGHT' : t < A.now - .2 ? 'A QUARTER TURN BACK' : t < A.works - .08 ? 'FROM TWELVE, ALL THE WAY ROUND' : t < A.loaders + .8 ? 'ANY RING THAT FILLS' : 'SEND TO WHOEVER DREW YOUR RING';
+    dl2.style.color = t < A.but - .1 ? '#f2efe8' : t < A.fix - .12 ? '#ff5a4a' : t < A.loaders + .8 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'STARTS AT ' + (bad ? '<b class="r">3</b>' : '<b class="y">12</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.fix - .2 ? 'COFFEE TIMER' : t < A.now - .2 ? 'THE FIX' : 'STARTS WHERE YOU LOOK';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(turn|back|twelve)/i.test(w.d) ? 'var(--acc)' : /^(right|three|o'clock)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a kitchen timer: it ticks while the ring fills, the dial turns back, a cup of glass rings when it is full; keys while the rule types
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .35 }], c, tk = function(t, g, i){ Q.push({ t: t, k: 'tick', take: i % 2 ? 'tape_knock2' : 'tape_knock1', g: g, p: i % 2 ? 1 : 0 }); };
+    for (c = 0; .1 + c * .3 < A.leave - .1; c++) tk(.1 + c * .3, .2, c);
+    Q.push({ t: A.top, k: 'tap', g: .3, p: 4 }, { t: A.clock, k: 'tick', take: 'metal_tap', g: .22, p: 2 }, { t: A.three, k: 'thud', g: .38 });
+    for (c = 0; A.starts + c * .22 < A.three; c++) tk(A.starts + c * .22, .2, c);
+    var t1; for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.turn - .05, k: 'swish', take: 'tape_back1', d: .7, g: .4 }, { t: A.ninety + .35, k: 'tap', take: 'lid', g: .42 }, { t: A.twelve, k: 'tap', g: .3, p: 4 });
+    for (c = 0; A.twelve + .2 + c * .24 < A.works - .3; c++) tk(A.twelve + .2 + c * .24, .22, c);
+    Q.push({ t: A.works - .18, k: 'tap', take: 'glass_clink', g: .34 });
+    for (var d = A.works; d < DUR - .8; d += 2.1) { for (c = 0; c < 6; c++) if (d + .3 + c * .24 < DUR - .5) tk(d + .3 + c * .24, .16, c); if (d + 1.75 < DUR - .6) Q.push({ t: d + 1.75, k: 'tap', take: 'glass_clink', g: .28, p: 2 }); }
+    [A.timers, A.scores, A.loaders].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

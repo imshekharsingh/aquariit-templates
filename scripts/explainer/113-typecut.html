@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your typing effect cut letters in half?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 95 (Wed 6 Jan 2027): "Why does your typing effect cut letters in half?" in the November look (design/nov-look.md,
+   house web-nov-classic; type and layout from 106-headshake.html, its own scene).
+   The fault: the CSS typing effect widens a box at a smooth speed, so its edge passes through every letter. Fix: steps(13), one step per letter of a
+   monospaced line. A sheet in a typewriter: before the fix the edge slides over the line, after it every letter lands whole. Every frame a pure
+   function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the sheet in a typewriter */
+#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#cv{position:absolute;left:0;top:0;width:468px;height:306px}
+#cv text{font-family:var(--m);font-weight:700}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">TYPING</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>typing</span> <span>effect</span></span><span class="ln"><span>cut</span> <span>letters</span></span><span class="ln"><span>in</span> <span class="acc">half?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">One step per letter</div>
+  <div id="uses" class="lay"><span>Typing</span><span>Clocks</span><span>Pixel art</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your typing effect cut letters in half? The text is uncovered at one smooth speed, so you catch every letter halfway. A typewriter doesn't slide, it jumps one letter at a time. Here's the fix: one step for each letter. Now it jumps from letter to letter, and each one lands whole. Works on typing, clocks and pixel art.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the sheet: a line of 13 letters, each 32.4 wide, on a sheet held by a roller
+  var N = 13, CW = 32.4, LX = 24, LY = 206, LINES = ['good morning.', 'one by one, x', 'tick tock ok.', 'hello, world.'];
+  LINES[1] = 'key after key';
+  $('cv').innerHTML = '<defs><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbd98"/><stop offset="1" stop-color="#b8a67e"/></linearGradient><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5866"/><stop offset=".3" stop-color="#3a3446"/><stop offset="1" stop-color="#17151a"/></linearGradient><clipPath id="rv"><rect id="rvr" x="0" y="150" height="80" width="0"/></clipPath></defs>'
+    + '<g id="cam"><g id="sh"><path d="M10 20h448v240H10z" fill="url(#pp)"/><text x="26" y="66" font-size="24" fill="#6b5d3f">Dear reader,</text><path d="M26 92h300M26 116h240" stroke="#8f7e58" stroke-width="5" stroke-linecap="round"/>'
+    + '<g id="tkz"></g><g clip-path="url(#rv)"><text id="ln" y="206" font-size="54" fill="#1c1a1f"></text></g><g id="pop"></g></g>'
+    + '<path id="cur" d="M0 154V222" stroke="#e2402f" stroke-width="5" stroke-linecap="round"/>'
+    + '<rect x="0" y="248" width="468" height="70" fill="url(#rl)"/><rect x="0" y="246" width="468" height="4" fill="#8d877c"/></g>';
+  function word(id, txt, fill){ var h = ''; for (var i = 0; i < txt.length; i++) if (txt[i] !== ' ') h += '<tspan x="' + (LX + i * CW).toFixed(1) + '">' + txt[i] + '</tspan>'; $(id).innerHTML = h; }
+  var A = {}, SW = [], KEYS = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { the: at('the'), unc: at('uncovered'), smooth: at('smooth'), catch_: at('catch'), every: at('every'), half2: at('halfway'), a: at('a'), tw: at('typewriter'), slide: at('slide'), jumps: at('jumps'), time: at('time'),
+      fix: at('fix'), one: at('one', 3), step: at('step'), each: at('each'), letter: at('letter', 3), now: at('now'), j2: at('jumps', 2), lands: at('lands'), whole: at('whole'), works: at('works'), typing: at('typing', 2), clocks: at('clocks'), pixel: at('pixel'), art: at('art') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.the - .5, A.hookIn + .2);
+    A.codeEnd = A.now - .7;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: new lines keep typing, letter by letter']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    KEYS = []; for (var kk = 6; kk <= N; kk++) KEYS.push([mix(A.tw + .1, A.time + .15, (kk - 6) / (N - 6)), kk, 0]);
+    for (kk = 1; kk <= N; kk++) KEYS.push([mix(A.now + .15, A.whole + .1, (kk - 1) / (N - 1)), kk, 1]);
+    for (var ln = 0, t0 = A.works; t0 < DUR + 3; t0 += 2.3, ln++) for (kk = 1; kk <= N; kk++) KEYS.push([t0 + .12 + (kk - 1) * .13, kk, 2 + ln]);
+    KEYS = KEYS.filter(function(q){ return q[2] !== 0 || q[0] < A.fix - .1; });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the edge slides through the letters'], [A.fix - .2, A.now - .1, 'the fix: one step per letter'], [A.now - .1, DUR, 'every letter lands whole']],
+      steps: [[0, A.a - .1], [A.a - .1, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the sheet rises'], [A.tw - .1, A.tw + .5, 'back from the cut letter'], [A.one, A.letter + .3, 'the steps are marked'], [A.now, A.whole + .2, 'the line is typed']] };
+    buildCues();
+  }
+  // how many letters are uncovered, and when the last one landed
+  function letters(t){
+    if (t < A.leave) return { n: 13.4 * P((t + .55) % 2.6, 0, 2.3), at: -9, line: 0 };
+    if (t < A.tw + .05) return { n: 5.47 * (P(t, A.leave + .3, A.catch_ + .1) * .72 + .28 * out(P(t, A.catch_ + .1, A.half2))), at: -9, line: 0 };
+    if (t < A.fix - .05) { var q = { n: 5, at: A.tw + .05, line: 0 }; KEYS.forEach(function(k){ if (!k[2] && k[0] <= t) { q.n = k[1]; q.at = k[0]; } }); return q; }
+    var o = { n: 0, at: -9, line: t < A.works ? 1 : 2 + Math.floor((t - A.works) / 2.3) }; KEYS.forEach(function(k){ if (k[2] === o.line && k[0] <= t) { o.n = k[1]; o.at = k[0]; } }); return o; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.type {</span>\n  animation: type 2s\n    <b>steps(13);</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    var L = letters(t), bad = t < A.now - .1, soft = t < A.tw + .05, txt = LINES[L.line < 2 ? 0 : 1 + (L.line - 2) % 3], hit = 1 - P(t, L.at, L.at + .16);
+    word('ln', txt); var ex = LX + L.n * CW;
+    var zk = io(P(t, A.catch_ - .1, A.half2 + .1)) * (1 - io(P(t, A.tw - .15, A.tw + .4))), z = mix(1, 2.5, zk), fx = LX + 5.5 * CW, fy = 188;
+    $('cam').setAttribute('transform', 'translate(' + mix(0, 234 - fx * 2.5, zk).toFixed(2) + ' ' + mix(0, 150 - fy * 2.5, zk).toFixed(2) + ') scale(' + z.toFixed(3) + ')');
+    $('sh').setAttribute('transform', 'translate(0 ' + (soft ? 0 : 3.5 * hit).toFixed(2) + ')');   // every key gives the sheet a small knock
+    $('rvr').setAttribute('width', Math.max(0, soft ? ex : LX + L.n * CW - .5).toFixed(2));
+    // the newest letter is struck: it lands a little larger and darker
+    var last = Math.round(L.n) - 1, ch = !soft && last >= 0 ? txt[last] : '';
+    $('pop').innerHTML = ch && ch !== ' ' && hit > .02 ? '<text font-size="' + (54 + 16 * hit).toFixed(1) + '" x="' + (LX + last * CW - 4.8 * hit).toFixed(1) + '" y="' + (LY + 5 * hit).toFixed(1) + '" fill="#a8620c" opacity="' + hit.toFixed(2) + '">' + ch + '</text>' : '';
+    // the steps: one cell under every letter, drawn on "one step for each letter"
+    var cells = '', st = t >= A.fix ? P(t, A.one - .05, A.letter + .25) * N : 0; for (var c = 0; c < N; c++) { var k = cl(st - c); if (k > 0) cells += '<rect x="' + (LX + c * CW + 2).toFixed(1) + '" y="' + (224 - 0).toFixed(1) + '" width="' + ((CW - 4) * k).toFixed(1) + '" height="9" rx="3" fill="' + (c < L.n ? '#1c1a1f' : '#a8620c') + '"/>'; }
+    $('tkz').innerHTML = cells;
+    $('cur').setAttribute('transform', 'translate(' + (soft ? ex : LX + L.n * CW + 2).toFixed(2) + ' ' + (soft ? 0 : 3.5 * hit).toFixed(2) + ')'); $('cur').setAttribute('stroke', bad && soft ? '#e2402f' : '#1c1a1f'); $('cur').setAttribute('opacity', L.n >= N ? .0 : 1);
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var k0 = P(t, A.leave + .35, A.leave + .6);
+    $('nA').textContent = soft ? L.n.toFixed(1) : String(Math.round(L.n)); $('nB').textContent = '13'; $('lA').textContent = 'Typed'; $('lB').textContent = 'Characters';
+    $('nA').style.opacity = $('lA').style.opacity = $('nB').style.opacity = $('lB').style.opacity = k0.toFixed(2);
+    $('nA').style.color = soft ? 'var(--red)' : bad ? 'var(--paper)' : 'var(--acc)'; $('nB').style.color = 'var(--paper)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.art + .7 - .15, A.art + .7))).toFixed(2); var rk = out(P(t, A.art + .7 + .05, A.art + .7 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.typing, A.clocks, A.pixel].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.a - .1 ? 'NOBODY TYPES HALF A LETTER' : t < A.fix - .12 ? 'A TYPEWRITER JUMPS' : t < A.now - .2 ? '13 CHARACTERS, 13 STEPS' : t < A.works - .08 ? 'ONE LETTER AT A TIME' : t < A.art + .7 ? 'ANYTHING THAT SHOULD JUMP' : 'SEND TO WHOEVER ANIMATED YOURS';
+    dl2.style.color = t < A.a - .1 ? '#ff5a4a' : t < A.fix - .12 ? '#f2efe8' : t < A.art + .7 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'LETTERS ' + (soft ? '<b class="r">CUT</b>' : '<b class="y">WHOLE</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.tw ? 'TYPING IN CSS' : t < A.fix - .2 ? 'A REAL TYPEWRITER' : t < A.now - .2 ? 'THE FIX' : 'TYPING IN CSS';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(step|whole)/i.test(w.d) ? 'var(--acc)' : /^(smooth|halfway)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a real key for every letter that lands, a sheet of paper that slides while the edge does, a lid as the carriage returns
+  function buildCues(){
+    var Q = [{ t: .1, k: 'swish', take: 'paper_slide1', d: .9, g: .3 }, { t: A.leave, k: 'swish', take: 'paper_slide2', d: .5, g: .4 }, { t: A.unc, k: 'swish', take: 'paper_slide1', d: .9, g: .26 }, { t: A.half2, k: 'thud', g: .34 }], c, t1;
+    KEYS.forEach(function(q, i){ if (q[0] > DUR - .5) return; Q.push({ t: q[0], k: q[2] < 2 ? 'tap' : 'tick', take: i % 2 ? 'key2' : 'key1', g: q[2] < 2 ? .42 : .24, p: (i * 3) % 5 - 1 }); });
+    for (c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.fix - .05, k: 'tap', take: 'lid', g: .36 }, { t: A.one, k: 'swish', take: 'paper_touch1', d: .5, g: .3 }, { t: A.works - .05, k: 'tap', take: 'lid', g: .36, p: 1 });
+    for (c = A.works + 2.3; c < DUR - .5; c += 2.3) Q.push({ t: c - .05, k: 'tap', take: 'lid', g: .28, p: 1 });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

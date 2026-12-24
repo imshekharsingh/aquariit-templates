@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your header shake when you scroll?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 88 (Wed 30 Dec 2026): "Why does your header shake when you scroll?" in the November look
+   (design/nov-look.md, house web-nov-classic; type and layout from 97-listsort.html, its own scene).
+   The fault: a sticky header that gets shorter past a scroll line. 40 px leave the page, the browser moves the scroll position back 40 px (scroll
+   anchoring), that is above the line again, the header grows, the position moves forward, and it starts over with nobody touching the page.
+   Measured in Chromium 24 Dec 2026: 80 switches in 80 frames; with margin-bottom: 40px on the short header, one switch.
+   The switches are drawn slower than they happen so they can be seen. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the card: a cafe menu page under a sticky header */
+#scr{left:36px;top:206px;width:468px;height:306px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#pg{position:absolute;left:0;top:0;width:468px;height:1000px}
+.row{position:absolute;left:16px;width:436px;height:60px;border-radius:14px;background:var(--row)}
+.row svg{position:absolute;left:8px;top:8px;width:44px;height:44px}
+.row .n{position:absolute;left:66px;top:10px;font:600 19px/1 var(--u);white-space:nowrap}
+.row .s{position:absolute;left:66px;top:33px;font:500 18px/1 var(--u);color:var(--dim);white-space:nowrap}
+.row .p{position:absolute;right:18px;top:20px;font:600 20px/1 var(--u);white-space:nowrap;font-variant-numeric:tabular-nums}
+#gap{position:absolute;left:0;top:64px;width:468px;height:40px;opacity:0;overflow:hidden}
+#gap b{position:absolute;left:0;right:0;top:9px;text-align:center;font:700 21px/22px var(--u);white-space:nowrap}
+#hdr{position:absolute;left:0;top:0;width:468px;height:104px;background:#34303c;box-shadow:0 10px 22px rgba(0,0,0,.38)}
+#hdr .mk{position:absolute;left:22px;top:0;width:56px;height:56px;transform-origin:0 0}
+#hdr .nm{position:absolute;left:0;top:0;font:700 32px/1 var(--u);letter-spacing:-.025em;white-space:nowrap;transform-origin:0 0}
+#hdr .sb{position:absolute;left:92px;top:62px;font:500 18px/1 var(--u);color:#aaa396;white-space:nowrap}
+#hdr .ct{position:absolute;right:22px;top:0;height:38px;padding:0 16px;border-radius:19px;background:#4a4553;font:600 18px/38px var(--u);white-space:nowrap}
+#hdr .ed{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red)}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .tr{position:absolute;left:28px;top:41px;width:412px;height:10px;border-radius:5px;background:#34303c}
+#sp .fl{position:absolute;left:28px;top:41px;height:10px;border-radius:5px;background:var(--red)}
+#sp .ln2{position:absolute;top:16px;width:0;height:60px;border-left:3px dashed var(--paper)}
+#sp .dt{position:absolute;top:28px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--surface)}
+#sp .w{position:absolute;top:88px;font:600 20px/1 var(--u);white-space:nowrap;color:var(--dim)}
+#cd{padding:17px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">SCROLL</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>header</span> <span class="acc">shake</span></span><span class="ln"><span>when</span> <span>you</span></span><span class="ln"><span>scroll?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+  <div id="pg"></div>
+  <div id="gap"><b></b></div>
+  <div id="hdr"><svg class="mk" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#f2efe8"/><path d="M15 22h21v10a9 9 0 0 1-9 9h-3a9 9 0 0 1-9-9z" fill="#1c1a1f"/><path d="M36 25h3a4.5 4.5 0 0 1 0 9h-4" fill="none" stroke="#1c1a1f" stroke-width="3"/><path d="M21 12q3 3 0 6M29 12q3 3 0 6" fill="none" stroke="#1c1a1f" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="nm">Juniper</div><div class="sb">Coffee and bakes</div><div class="ct">Cart 2</div><div class="ed"></div></div>
+</div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="tr"></div><div class="fl"></div><div class="ln2"></div><div class="dt"></div><div class="w" id="wl">Tall</div><div class="w" id="wr2">Short</div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Margin = tall &minus; short</div>
+  <div id="uses" class="lay"><span>Headers</span><span>Toolbars</span><span>Search bars</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your header shake when you scroll? Scroll past a line, and it shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the menu page: name, note, price, colour of the picture
+  var ITEMS = [['Flat white', 'Double shot', '4.20', '#b98a5e', 0], ['Oat cortado', 'Small and strong', '3.90', '#8f7a66', 0], ['Cinnamon bun', 'Baked at seven', '3.50', '#c49a6c', 1], ['Filter coffee', 'Refill for one', '3.00', '#6d5848', 0], ['Lemon tea', 'Hot or iced', '3.20', '#a7a35f', 0],
+    ['Banana bread', 'Toasted, butter', '4.00', '#b89763', 1], ['Hot chocolate', 'Whole milk', '4.50', '#7a5547', 0], ['Rye cookie', 'Sea salt', '2.80', '#8c6a4b', 1], ['Mocha', 'Dark cocoa', '4.60', '#6b4b40', 0], ['Almond bun', 'Weekends', '3.90', '#bfa57c', 1]];
+  var TALL = 104, SHORT = 64, LOST = 40, LINE = 80, STEP = 68;
+  (function(){ var h = ''; ITEMS.forEach(function(it, i){
+      var pic = it[4] ? '<path d="M8 29q0-14 14-14t14 14q0 4-4 4H12q-4 0-4-4z" fill="' + it[3] + '"/><path d="M15 24q3-4 7-4M23 28q3-4 7-3" fill="none" stroke="#f2efe8" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>'
+        : '<circle cx="21" cy="22" r="13" fill="#e9e4da"/><circle cx="21" cy="22" r="9.5" fill="' + it[3] + '"/><path d="M33 19h4a3.4 3.4 0 0 1 0 6.8h-4" fill="none" stroke="#e9e4da" stroke-width="3"/>';
+      h += '<div class="row" style="top:' + (28 + i * STEP) + 'px"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="11" fill="#17161a"/>' + pic + '</svg><span class="n">' + it[0] + '</span><span class="s">' + it[1] + '</span><span class="p">$' + it[2] + '</span></div>'; });
+    $('pg').innerHTML = h; })();
+  var A = {}, PH = [], TG = [], HOOKN = 0;   // TG: every switch of the header { t, short, slow }
+  function anchors(){
+    align();
+    A = { scr: at('scroll', 2), line: at('line'), line2: at('line', 2), shrinks: at('shrinks'), page: at('page'), shorter: at('shorter'), slip: at('slip'), grows: at('grows'),
+      s1: at('shrink'), g1: at('grow'), s2: at('shrink', 2), g2: at('grow', 2), fix: at('fix'), give: at('give'), space: at('space'), margin: at('margin'),
+      now: at('now', 2), once: at('once'), shr2: at('shrinks', 2), stays: at('stays'), works: at('works'), toolbars: at('toolbars'), search: at('search'), too: at('bars') + .2 };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.scr - .5, A.hookIn + .2);
+    A.codeEnd = Math.min(A.margin + .3, A.now - .6);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the page keeps scrolling under a steady header']];
+    TG = []; var t, sh = true;
+    for (t = .12; t < A.leave - .12; t += .36) { TG.push({ t: t, short: sh }); sh = !sh; }
+    HOOKN = TG.length;
+    TG.push({ t: A.leave, short: false });
+    TG.push({ t: A.shrinks + .05, short: true, n: 1 }, { t: A.line2, short: false, n: 1, d: Math.max(.5, A.grows + .15 - A.line2) });
+    TG.push({ t: A.s1, short: true, n: 2 }, { t: A.g1, short: false, n: 2 }, { t: A.s2, short: true, n: 3 }, { t: A.g2, short: false, n: 3 });
+    var n = 4; sh = true; for (t = A.g2 + .34; t < A.fix - .3; t += .3) { TG.push({ t: t, short: sh, n: n }); if (!sh) n++; sh = !sh; }
+    if (sh) TG.push({ t: Math.max(TG[TG.length - 1].t + .3, A.fix - .1), short: true, n: n });
+    TG.push({ t: A.now - .5, short: false, slow: 1 });
+    // fixed: the page is scrolled down, up and down again; the header changes once each way as it crosses the line
+    A.go = A.now + .02; A.fixT = [];
+    for (t = A.go; t < DUR + 4; t += .02) { var a = scrollFixed(t - .02), b = scrollFixed(t); if (a < LINE && b >= LINE) { TG.push({ t: t, short: true, slow: 1 }); A.fixT.push(t); } if (a >= LINE && b < LINE) TG.push({ t: t, short: false, slow: 1 }); }
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 9) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the header shrinks and grows by itself'], [A.fix - .2, A.now - .5, 'the fix: a margin as big as the space it lost'], [A.now - .5, DUR, 'it shrinks once and stays']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the card rises'], [A.space - .1, A.space + .5, 'the space comes back'], [A.now - .5, A.now + .9, 'the page scrolls past the line once']] };
+    buildCues();
+  }
+  // where the page would be if nothing pushed it (S); the browser's own number is S minus what the short header took away
+  function scrollFixed(t){ var d = t - A.go, up = A.shr2 + .1 - A.go;   // passes the line on "shrinks"
+    if (d <= 0) return 14; if (d < up + 1.5) { var q = d / (up + 1.5); return 14 + 300 * (q < up / (up + 1.5) ? .22 * io(q * (up + 1.5) / up) : .22 + .78 * io((q - up / (up + 1.5)) / (1 - up / (up + 1.5)))); }
+    return 218 + 96 * Math.cos((d - up - 1.5) * 1.3); }   // stays past the line to the end
+  function S(t){
+    if (t < A.leave) return 92; if (t < A.scr) return mix(92, 14, io(P(t, A.leave, A.leave + .45)));
+    if (t < A.now - .5) return mix(14, 92, io(P(t, A.scr - .05, A.shrinks + .3)));
+    if (t < A.go) return mix(92, 14, io(P(t, A.now - .5, A.now)));
+    return scrollFixed(t); }
+  function hk(t){ var k = 0; for (var i = 0; i < TG.length; i++) { var g = TG[i]; if (g.t > t) break; var to = g.short ? 1 : 0, q = P(t, g.t, g.t + (g.d || (g.slow ? .3 : .16))); k = mix(k, to, g.slow || g.d ? io(q) : out(q)); } return k; }   // 0 tall .. 1 short
+  function last(t){ var g = null; for (var i = 0; i < TG.length; i++) if (TG[i].t <= t) g = TG[i]; return g; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">header.short {</span>\n  height: 64px;\n  <b>margin-bottom: 40px;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
+    var fixed = t >= A.now - .5, k = hk(t), g = last(t), h = mix(TALL, SHORT, k), s = S(t);
+    // the first time it is slowed down: the slip waits for its word, then the place follows the header a moment later
+    var sk = t < A.leave || t >= A.s1 ? hk(t - .12) : io(P(t, A.slip, A.slip + .4)) * (1 - io(P(t, A.grows + .2, A.grows + .5)));
+    var back = io(P(t, A.space, A.space + .4));                       // the fix gives the 40 px back
+    var pos = fixed ? s : s - LOST * sk * (1 - back);
+    var hit = g && !g.slow && !g.d && t > A.leave + .3 ? 1 - P(t, g.t, g.t + .18) : 0;
+    show($('scr'), 1, (1 - rise) * 340 + drift + hit * 4, mix(.62, 1, rise));
+    $('pg').style.transform = 'translateY(' + (TALL - s).toFixed(2) + 'px)';
+    [].forEach.call($('pg').children, function(e, i){ var y = TALL - s + 28 + i * STEP; e.style.visibility = y > 304 || y < -58 ? 'hidden' : 'visible'; });
+    var H0 = $('hdr'), mk = H0.querySelector('.mk'), nm = H0.querySelector('.nm'), ct = H0.querySelector('.ct'), ms = mix(1, .7, k);
+    H0.style.height = h.toFixed(2) + 'px';
+    mk.style.transform = 'translateY(' + ((h - 56 * ms) / 2).toFixed(2) + 'px) scale(' + ms.toFixed(3) + ')';
+    nm.style.transform = 'translate(' + mix(92, 74, k).toFixed(2) + 'px,' + mix(24, 20, k).toFixed(2) + 'px) scale(' + mix(1, .78, k).toFixed(3) + ')';
+    H0.querySelector('.sb').style.opacity = cl(1 - k * 2.4).toFixed(2);
+    ct.style.transform = 'translateY(' + ((h - 38) / 2).toFixed(2) + 'px)';
+    H0.querySelector('.ed').style.background = t < A.space ? 'var(--red)' : 'var(--acc)';
+    // the space it lost: red and empty while broken, amber once the margin fills it
+    var gp = $('gap'), gb = gp.firstElementChild, amber = t >= A.space - .02, o;
+    if (!fixed) o = t < A.leave + .4 ? 0 : t < A.s1 - .1 ? P(t, A.page - .15, A.page + .2) : 1;
+    else { var lt = 99; A.fixT.forEach(function(x){ if (x <= t) lt = t - x; }); o = cl(1 - P(lt, 1.0, 1.15)); }
+    gp.style.top = h.toFixed(2) + 'px'; gp.style.height = Math.max(0, TALL - h).toFixed(2) + 'px'; gp.style.opacity = (k > .02 ? o : 0).toFixed(2);
+    var fw = amber && !fixed ? back : 1;
+    gp.style.background = amber ? 'linear-gradient(90deg,#ffb547 ' + (fw * 100).toFixed(1) + '%,#3a1f1f ' + (fw * 100).toFixed(1) + '%)' : (function(o){ return 'repeating-linear-gradient(135deg,#4a2423 ' + o + 'px ' + (o + 9) + 'px,#351b1c ' + (o + 9) + 'px ' + (o + 18) + 'px)'; })(+((t * 22) % 18).toFixed(1));
+    gb.style.color = amber ? '#1c1a1f' : '#ff8a7d'; gb.style.opacity = cl(k * 3 - 2).toFixed(2); gb.style.top = ((TALL - h - 22) / 2).toFixed(1) + 'px';
+    gb.textContent = amber ? (t < A.margin - .1 ? '+ 40 px' : '40 px margin') : (t < A.leave ? 40 : Math.round(40 * io(P(t, A.page, A.shorter + .25)))) + ' px gone';
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .55, A.now - .2)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 526, dH = 124 + 14 * codeK - 34 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    var sp = $('sp'), max = fixed ? 330 : 150, X = function(v){ return 28 + 412 * cl(v / max); }, past = pos >= LINE;
+    sp.style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .3, A.works - .1, .12));
+    var hot = fixed ? 'var(--acc)' : 'var(--red)', xl = X(LINE);
+    sp.querySelector('.fl').style.width = (X(pos) - 28).toFixed(1) + 'px'; sp.querySelector('.fl').style.background = hot;
+    var dt = sp.querySelector('.dt'); dt.style.left = X(pos).toFixed(1) + 'px'; dt.style.background = hot;
+    dt.style.transform = 'scale(' + (1 + .18 * hit).toFixed(3) + ')';
+    sp.querySelector('.ln2').style.left = xl + 'px';
+    $('wl').style.left = '28px'; $('wr2').style.left = (xl + 16) + 'px'; $('wl').textContent = 'Tall'; $('wr2').textContent = 'Short past the line';
+    $('wl').style.color = past ? 'var(--dim)' : 'var(--paper)'; $('wr2').style.color = past ? 'var(--paper)' : 'var(--dim)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .35, .12);
+    $('cd').innerHTML = typed(CODE, 14 + Math.floor((CODE_TXT.length - 14) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.too + .3 - .15, A.too + .3))).toFixed(2); var rk = out(P(t, A.too + .3 + .05, A.too + .3 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.works - .2, A.toolbars, A.search].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = t < A.slip - .1 ? 'IT SWITCHES AT THIS LINE' : t < A.fix - .12 ? 'YOU SLIP BACK OVER THE LINE' : t < A.now - .35 ? '104 - 64 = 40 PX TO GIVE BACK' : t < A.works - .08 ? 'OVER THE LINE, AND IT STAYS' : t < A.too + .3 ? 'ANY BAR THAT SHRINKS' : 'SEND TO WHOEVER BUILT YOUR HEADER';
+    dl2.style.color = t < A.fix - .12 ? '#ff5a4a' : t < A.too + .3 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    // ---- the readout top right ----
+    var H;
+    var cnt = 0; TG.forEach(function(q){ if (q.t <= t && q.short && (t < A.leave ? 1 : q.n)) cnt = q.n || cnt + 1; });
+    if (t < A.leave + .2) H = 'SHRINKS <b class="r">' + (t < A.leave ? cnt : 0) + '\u00d7</b>';
+    else if (t < A.fix - .2) H = 'SHRINKS <b class="r">' + cnt + '\u00d7</b>';
+    else if (t < A.now - .5) H = 'CSS <b>1 LINE</b>';
+    else H = 'SHRINKS <b class="y">' + (t >= A.fixT[0] ? 1 : 0) + '\u00d7</b>';
+    $('hud').innerHTML = H;
+    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
+    tg.textContent = t < A.fix - .2 ? 'NOBODY IS SCROLLING NOW' : t < A.now - .5 ? 'THE FIX' : 'ONE SCROLL, ONE SHRINK';
+    if (t < A.shrinks + .4) tg.textContent = 'ONE SCROLL DOWN';
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(margin|once|stays)/i.test(w.d) ? 'var(--acc)' : /^(slip|shorter|shrink,|grow,|grow\.)/i.test(w.d) ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: the header closes and opens (one per switch), a finger on the page for each scroll, keys while the rule types, taps on the uses
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .4 }, { t: A.scr, k: 'swish', d: .5, g: .4, p: .1 }];
+    TG.forEach(function(e, i){ if (e.t > DUR - .6 || e.t === A.leave) return; Q.push(e.slow ? { t: e.t, k: 'tap', g: .3, p: e.short ? 4 : 2 } : { t: e.t, k: 'thud', g: e.t > A.leave ? .34 : .22, p: e.short ? 1 : -1 }); });
+    Q.push({ t: A.slip, k: 'swish', d: .35, g: .3, p: -.4 }, { t: A.fix - .2, k: 'swish', d: .5, g: .4, p: .2 });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.space + .35, k: 'tap', g: .4, p: 5 }, { t: A.go, k: 'swish', d: .6, g: .35, p: .3 }, { t: A.works - .2, k: 'swish', d: .35, g: .35, p: -.2 });
+    [A.toolbars, A.search].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .35, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

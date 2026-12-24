@@ -9024,6 +9024,770 @@
    "payoff": "fact"
   }
  },
+ "showreel-100-timetable": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-25",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "concept": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-100-timetable.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "sticky first column css",
+   "table scroll horizontal mobile",
+   "position sticky left 0",
+   "responsive table css",
+   "freeze column css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: position (sticky: stays in the flow, then holds its offset from the nearest scrolling ancestor)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper timetable that rolls away over the edge with its own station names",
+   "hookType": "question",
+   "lengthS": 17.417,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  }
+ },
+ "showreel-101-menusnap": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-26",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\n\nSnap or slide: which one do you prefer? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "concept": "New-look trial (bending paper, ice cream counter): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-101-menusnap.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "animate height auto css",
+   "dropdown animation css",
+   "grid-template-rows 0fr 1fr",
+   "accordion transition css",
+   "smooth dropdown menu",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: grid-template-rows (animates between lists of the same length)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-rows"
+   },
+   {
+    "title": "Web platform features: animated grid tracks, in every major browser since October 2022",
+    "url": "https://web-platform-dx.github.io/web-features-explorer/features/grid-animation"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a stiff menu card that claps open and knocks the order button down the counter",
+   "hookType": "question",
+   "lengthS": 19.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.8
+  }
+ },
+ "showreel-103-swipeaway": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-27",
+  "postAt": "17:30",
+  "hidden": true,
+  "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\n\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "concept": "New-look trial (bending paper, holiday things on a lilac table): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-103-swipeaway.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "overscroll-behavior-x contain",
+   "swipe goes back a page",
+   "photo carousel css",
+   "disable swipe back navigation",
+   "horizontal scroll css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "CSS Overscroll Behavior (W3C): contain stops scroll chaining and navigation gestures",
+    "url": "https://drafts.csswg.org/css-overscroll-1/"
+   },
+   {
+    "title": "MDN: overscroll-behavior-x",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior-x"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a cabin page that slides off the table under one swipe too many",
+   "hookType": "question",
+   "lengthS": 17.0,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
+ },
+ "showreel-102-shycard": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-28",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\n\nLift on hover: nice touch or too much? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "concept": "New-look trial (bending paper, a potter's table): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-102-shycard.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css hover flicker",
+   "card shakes on hover",
+   "hover translate flicker",
+   "card hover effect css",
+   "hover wrapper css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: :hover (matches while the pointer is over the element)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a product card that keeps jumping away from the mouse pointer",
+   "hookType": "question",
+   "lengthS": 17.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
+ },
+ "showreel-104-eggphoto": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-29",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\n\nSeen an egg in a real app? Name it 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "concept": "New-look trial (bending paper, breakfast table): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-104-eggphoto.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "flex-shrink 0",
+   "avatar squished css",
+   "image squashed flexbox",
+   "flexbox shrink image",
+   "round avatar css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: flex-shrink (starts at 1; only items above 0 give up space)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a round paper photo squeezed into an egg by the message next to it",
+   "hookType": "question",
+   "lengthS": 18.208,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  }
+ },
+ "showreel-105-menugap": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\n\nMenus that open on hover: keep or ban? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "concept": "New-look trial (bending paper, tea table): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-105-menugap.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "dropdown closes on hover",
+   "hover menu gap css",
+   "css dropdown hover gap",
+   "menu closes when moving mouse",
+   "before pseudo element bridge",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: ::before (a child of the element, so pointing at it counts as pointing at the menu)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before"
+   },
+   {
+    "title": "MDN: :hover (matches while the pointer is over the element)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a mouse pointer that drops into the gap under a button while the menu shuts",
+   "hookType": "question",
+   "lengthS": 16.417,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
+ },
+ "showreel-106-photoburst": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-31",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why does your photo burst out of its card? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\n\nZoom on hover: yes or no? 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
+  "concept": "New-look trial (bending paper): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-106-photoburst.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "overflow clip css",
+   "image zoom on hover css",
+   "image hover scale overflow",
+   "card image zoom",
+   "overflow hidden border radius",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: overflow (clip cuts content at the edge of the box)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper photo that swells out of its card and over the words",
+   "hookType": "question",
+   "lengthS": 16.292,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  }
+ },
+ "showreel-107-lineup": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2027-01-01",
+  "postAt": "13:00",
+  "hidden": true,
+  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. In a column, an automatic top margin takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
+  "aiLabel": false,
+  "about": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
+  "concept": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-107-lineup.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "margin-top auto",
+   "align buttons in cards css",
+   "buttons not aligned cards",
+   "flexbox push button to bottom",
+   "pricing cards css",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: Aligning items in a flex container (an auto margin takes all the space it can)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "strips of words landing on a card and knocking its button down a step",
+   "hookType": "question",
+   "lengthS": 16.083,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.8
+  }
+ },
+ "showreel-106-headshake": {
+  "channel": "web",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
+  "aiLabel": false,
+  "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
+  "concept": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "sticky header shaking",
+   "sticky header flickers on scroll",
+   "shrinking header css",
+   "header jumps when scrolling",
+   "scroll anchoring",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a sticky header that flips between tall and short by itself until a margin gives back the 40 px it lost",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Header shakes",
+    "when you scroll?"
+   ]
+  }
+ },
+ "showreel-107-innerradius": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\n\nDid you spot the corner before the red showed up? yes or no 👇",
+  "aiLabel": false,
+  "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Thu 31 Dec.",
+  "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "nested border radius",
+   "inner border radius",
+   "rounded corners look wrong",
+   "border-radius calc",
+   "css card design",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a photo in a rounded card with a steel ball running round the gap, which is too wide in the corners until the inner radius is outer minus gap",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Rounded corners",
+    "look off?"
+   ]
+  }
+ },
+ "showreel-108-flipback": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a backwards card? yes or no 👇",
+  "aiLabel": false,
+  "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "flip card backwards text",
+   "backface-visibility",
+   "css flip card",
+   "css 3d card",
+   "mirrored text css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a coffee stamp card in real CSS 3D that reads backwards, comes apart into two glass sides, and flips cleanly once each side hides when it faces away",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why is your flip card",
+    "backwards?"
+   ]
+  }
+ },
+ "showreel-109-glowbox": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\n\nDid you know there were two shadows in CSS? yes or no 👇",
+  "aiLabel": false,
+  "about": "A glow on a cut-out picture shows up as a square, because box-shadow only knows the element's box. Fix: filter: drop-shadow(), which reads the transparent pixels. Main web reel for Sat 2 Jan.",
+  "concept": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "drop-shadow vs box-shadow",
+   "css drop-shadow",
+   "png shadow square",
+   "css glow effect",
+   "svg shadow",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glowing bulb on a wire inside a square glow; the glow melts onto the bulb, then fits a moon, a ring, a star and a heart",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why is your glow",
+    "a square?"
+   ]
+  }
+ },
+ "showreel-110-menuunder": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\n\nWhat's the highest z-index you've ever typed? 👇",
+  "aiLabel": false,
+  "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#webdesign"
+  ],
+  "keywords": [
+   "z-index not working",
+   "stacking context",
+   "z-index 9999",
+   "dropdown behind card",
+   "sticky header z-index",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop page as four paper sheets that tilts apart to show which sheet lies on which; the header rises above the card and takes the menu along",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why is your menu",
+    "stuck under the card?"
+   ]
+  }
+ },
+ "showreel-111-ringstart": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Progress ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
+  "aiLabel": false,
+  "about": "A progress ring fills from the side, because an SVG circle is drawn from three o'clock. Fix: rotate: -90deg on the ring. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee timer ring that starts filling at three o'clock; the missing quarter is marked, the ring turns back by 90 degrees, and it fills from twelve.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#svg",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "svg progress ring",
+   "circular progress bar css",
+   "stroke-dasharray start at top",
+   "svg circle start position",
+   "progress ring rotate",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a coffee timer whose ring starts at three; the missing quarter is marked, the ring turns back and fills from twelve",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why does your progress",
+    "ring start sideways?"
+   ]
+  }
+ },
+ "showreel-112-photogap": {
+  "channel": "web",
+  "postOn": "2027-01-05",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "A thin strip under your photo that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nDid you ever fix it with margin-bottom: -4px? yes or no 👇",
+  "aiLabel": false,
+  "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#html",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "gap under image css",
+   "space below image",
+   "img display block",
+   "inline image baseline",
+   "white space under photo",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a photo in a card with a red striped gap below it; letters join it on the same line, their tails hang into the gap, then the photo leaves the line and the card closes",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why is there a gap",
+    "under your photo?"
+   ]
+  }
+ },
+ "showreel-113-typecut": {
+  "channel": "web",
+  "postOn": "2027-01-06",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\n\nTyping effects: love them or skip them? 👇",
+  "aiLabel": false,
+  "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(13), one step per character. Main web reel for Wed 6 Jan.",
+  "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). A sheet in a typewriter: the CSS typing effect slides its edge through every letter; real keys strike one letter at a time; steps(13) makes the CSS do the same.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#cssanimation",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css typing effect",
+   "css typewriter animation",
+   "steps() css",
+   "animation timing function",
+   "monospace ch unit",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a sheet in a typewriter; the edge slides through the letters, then real keys strike them one at a time",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "t": 2.6,
+   "accent": 1,
+   "lines": [
+    "Why does your typing",
+    "cut letters in half?"
+   ]
+  }
+ },
  "showreel-c3-why-toast-falls": {
   "channel": "c3",
   "engine": "blender",
