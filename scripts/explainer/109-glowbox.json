@@ -2,7 +2,7 @@
  "name": "showreel-109-glowbox",
  "seek": "scripts/explainer/109-glowbox.html",
  "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
- "dur": 24.5,
+ "dur": 24.6,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -11,7 +11,13 @@
   "text": "Why is your icon glowing in a square? You put a shadow on the picture, and it glows around the whole box. The box is see-through, but box-shadow never looks inside. Here's the fix: use a drop shadow instead. Now the glow follows the shape, every curve and every hole. Works on logos, icons and stickers.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.6
+  "gap": [
+   0.46,
+   0.56,
+   0.92,
+   0.42,
+   0.78
+  ]
  },
  "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\n\nDid you know there were two shadows in CSS? yes or no 👇",
  "keywords": [

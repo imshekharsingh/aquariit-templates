@@ -9491,12 +9491,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Header shakes",
-    "when you scroll?"
-   ]
+   "image": "scripts/cover/art/showreel-106-headshake.jpg"
   }
  },
  "showreel-107-innerradius": {
@@ -9537,12 +9532,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Rounded corners",
-    "look off?"
-   ]
+   "image": "scripts/cover/art/showreel-107-innerradius.jpg"
   }
  },
  "showreel-108-flipback": {
@@ -9583,12 +9573,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why is your flip card",
-    "backwards?"
-   ]
+   "image": "scripts/cover/art/showreel-108-flipback.jpg"
   }
  },
  "showreel-109-glowbox": {
@@ -9629,12 +9614,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why is your icon",
-    "glowing in a square?"
-   ]
+   "image": "scripts/cover/art/showreel-109-glowbox.jpg"
   }
  },
  "showreel-110-menuunder": {
@@ -9675,12 +9655,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why is your menu",
-    "stuck under the card?"
-   ]
+   "image": "scripts/cover/art/showreel-110-menuunder.jpg"
   }
  },
  "showreel-111-ringstart": {
@@ -9721,12 +9696,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why does your progress",
-    "ring start sideways?"
-   ]
+   "image": "scripts/cover/art/showreel-111-ringstart.jpg"
   }
  },
  "showreel-112-photogap": {
@@ -9767,12 +9737,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why is there a gap",
-    "underneath your photo?"
-   ]
+   "image": "scripts/cover/art/showreel-112-photogap.jpg"
   }
  },
  "showreel-113-typecut": {
@@ -9813,12 +9778,7 @@
    "wordsPerS": 2.4
   },
   "cover": {
-   "t": 2.6,
-   "accent": 1,
-   "lines": [
-    "Why does your typing",
-    "cut letters in half?"
-   ]
+   "image": "scripts/cover/art/showreel-113-typecut.jpg"
   }
  },
  "showreel-tech-refurbished": {

@@ -48,6 +48,12 @@ Next: blender.yml scene zoom, name tech-school-play-zoom, 744 frames, 26 samples
 - 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
 - Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
 - 108 and 110 are real CSS 3D (preserve-3d) with canvas sides: the browser paints the fault itself, and tilted text can't trip the overlap checks.
+- Also built: 111-ringstart (Nº 93, Mon 4 Jan), 112-photogap (Nº 94, Tue 5), 113-typecut (Nº 95, Wed 6).
+- 12:15 IST: the first finish render of 107 (run 51527039476) held patches of other screen parts inside the photo: the GPU capture fault of 11 Dec. "capture": {"noGpu": true} is now in 106-113; the older cloud drafts and that render are void.
+- New: r2.yml action=frames takes <key>.mp4@video and prints every frame of a stored reel, small (VID lines). Compared with a clean capture, 91-iconwords, 92-kbcover, 95-spinwobble, 96-ticker, 96-popjump, 97-toggle, 97-listsort and 98-photoflash are clean.
+- A direction card's GO line needs its date as YYYY-MM-DD, or the mixer leaves out "N14 STEMS" and the final render fails N14 on the voice.
+- 14:00 IST, client: calmer, less clutter. 106-113 lost the two small label lines (above the picture and under the deck; only the send line stays), the idle wobbles and pulses after the opening, and side props; the picture stands still in a longer pause before "Here's the fix" (voice.gap is a list per line). The opening and the November look are as they were.
+
 ## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
 scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
 Next: full render with blender.yml (scene cry, name tech-crying-baby, 624 frames), then blender-finish.yml with cry.captions.json and cry.flac.
