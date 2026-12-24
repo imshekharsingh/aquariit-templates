@@ -1,0 +1,41 @@
+{
+ "name": "showreel-117-textswell",
+ "engine": "blender",
+ "scene": "scripts/blender/textswell.py",
+ "dur": 17.5,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your text grow when you turn your phone? Upright, it's fine. Sideways, the words swell and push each other off the screen. Your phone is trying to help. Here's the fix: tell it to keep the text at one hundred percent. Now you turn it, and nothing jumps.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.35
+ },
+ "caption": "Why does your text grow when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\n\nDo you ever read with the phone sideways? Yes or no 👇",
+ "keywords": [
+  "text-size-adjust",
+  "iphone landscape text bigger",
+  "webkit-text-size-adjust 100%",
+  "font size changes on rotate",
+  "mobile text inflation",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/web/css/text-size-adjust",
+   "note": "MDN: text-size-adjust (controls the text inflation of some phones)"
+  },
+  {
+   "url": "https://caniuse.com/text-size-adjust",
+   "note": "Can I use: text-size-adjust"
+  }
+ ],
+ "series": {}
+}

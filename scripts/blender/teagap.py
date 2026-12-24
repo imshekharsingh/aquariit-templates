@@ -23,7 +23,7 @@ def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 slab('page',9.6,15.6,.9,.36,pic('page'),C['slate'],(0,-.3,TABLE)); button=slab('button',5.2,1.5,.45,.42,pic('button',.35,.4),C['verm'],(BX,BY,.0))
-mn=sheet('menu',MW,MH,.4,.10,pic('menu'),C['butter'],C['butter'],menu,NF,30,170); cod=sheet('code',10,3.8,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,40)
+mn=sheet('menu',MW,MH,.4,.10,pic('menu'),C['peach'],C['peach'],menu,NF,30,170); cod=sheet('code',10,3.8,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,40)
 br=rbox('bridge',5.0,1.25,.13,.22,bridge,.05,seg=16)
 A=[(0,0),(0,-2.05),(.47,-1.62),(.80,-2.38),(1.13,-2.24),(.81,-1.50),(1.46,-1.46)]
 def arrow(name,g,z0,z1,m):
@@ -35,7 +35,7 @@ mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TAB
 cup=empty('cup'); cup.location=(-7.0,9.7,TABLE)
 for o in(lathe('saucer',[(0,0),(1.4,0),(2.5,.38),(2.55,.46),(2.45,.48),(1.4,.14),(0,.12)],m=milk,seg=160),lathe('bowl',[(0,.12),(.8,.12),(1.45,.9),(1.7,1.75),(1.62,1.78),(1.36,.95),(.7,.3),(0,.26)],m=plum,seg=160),lathe('drink',[(0,1.42),(1.50,1.42),(1.50,1.44),(0,1.45)],m=tea,seg=96),tube('ear',[(1.52+.62*math.sin(a),0,1.12+.42*math.cos(a)) for a in np.linspace(.1,2.9,20)],.11,plum)): o.parent=cup
 cup.rotation_euler=(0,0,.6)
-dark(); cam=camera(60)
+dark(-1); cam=camera(60)
 SHOT=[(-3,-1.8,.4,27.5,39,18,8,.7),(2.6,-1.7,.4,27.7,38,17,7.5,.65),(6.8,-1.0,-.1,28,36,15,6.5,.6),(9.2,-.7,-.1,29,34,13,5,.55),(11.6,-.15,-.2,34.5,27,8,3,.5),(18,-.1,-.2,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); y=tip(t); over=ease(t,B['lay'],B['lay']+.5)
