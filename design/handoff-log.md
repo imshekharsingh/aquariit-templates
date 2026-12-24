@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: 4K TV (Thu 31 Dec) and soundbar (Sat 2 Jan) as scenes
+- tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
+- techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
+- review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
+Next: Blender sound for pad, wet, tv, bar, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
+
 ## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
 - Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
 - The tree's year labels and closing line are clear of Instagram's caption; its sound still has to move to real recordings before its render.

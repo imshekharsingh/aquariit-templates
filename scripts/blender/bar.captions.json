@@ -1,0 +1,107 @@
+[
+ {
+  "from": 0.0,
+  "to": 3.65,
+  "lines": [
+   "Can one bar really sound",
+   "like it's {o:behind you?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 3.9,
+  "to": 5.47,
+  "lines": [
+   "It can, with {o:a trick shot.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 5.47,
+  "to": 7.95,
+  "lines": [
+   "It {o:bounces} sound",
+   "off your {o:walls.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 8.15,
+  "to": 9.26,
+  "lines": [
+   "Some goes {o:up,} too,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 9.26,
+  "to": 11.55,
+  "lines": [
+   "so rain sounds like",
+   "it's {o:over your head.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 11.75,
+  "to": 13.44,
+  "lines": [
+   "So before you buy,",
+   "{o:look up.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.44,
+  "to": 14.92,
+  "lines": [
+   "{o:Flat, hard} ceiling?",
+   "Good."
+  ],
+  "y": 130
+ },
+ {
+  "from": 14.92,
+  "to": 17.55,
+  "lines": [
+   "{o:A steep one} can throw",
+   "the sound away."
+  ],
+  "y": 130
+ },
+ {
+  "from": 17.7,
+  "to": 19.07,
+  "lines": [
+   "Then look {o:left and right.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 19.07,
+  "to": 21.11,
+  "lines": [
+   "{o:No wall there,}",
+   "and the sound just leaves."
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.11,
+  "to": 23.85,
+  "lines": [
+   "So you want a {o:bare wall}",
+   "{o:on both sides.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 24.0,
+  "to": 28.4,
+  "lines": [
+   "Otherwise, your {o:kitchen}",
+   "gets the best seat."
+  ],
+  "y": 130
+ }
+]

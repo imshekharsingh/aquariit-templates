@@ -1,0 +1,90 @@
+[
+ {
+  "from": 0.12,
+  "to": 1.7,
+  "lines": [
+   "Is a {o:4K TV} worth it?"
+  ],
+  "y": 130
+ },
+ {
+  "from": 1.7,
+  "to": 3.4,
+  "lines": [
+   "That depends on",
+   "{o:your couch.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 3.55,
+  "to": 6.45,
+  "lines": [
+   "Up close, every screen",
+   "is just {o:tiny squares.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 6.45,
+  "to": 9.55,
+  "lines": [
+   "Move back far enough,",
+   "and your eye {o:blends them.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 9.7,
+  "to": 12.29,
+  "lines": [
+   "On a 55-inch, that's",
+   "about {o:11 feet (3.4 m).}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 12.29,
+  "to": 15.2,
+  "lines": [
+   "Past that, the average eye",
+   "{o:can't tell} 4K from plain HD."
+  ],
+  "y": 130
+ },
+ {
+  "from": 15.35,
+  "to": 18.25,
+  "lines": [
+   "So measure to your couch,",
+   "{o:before you pay extra.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 18.4,
+  "to": 21.55,
+  "lines": [
+   "Sit far away? A {o:bigger}",
+   "{o:screen} will do more."
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.7,
+  "to": 23.69,
+  "lines": [
+   "Or just {o:move the couch.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 23.69,
+  "to": 25.7,
+  "lines": [
+   "Or just {o:move the couch.}",
+   "That's free."
+  ],
+  "y": 130
+ }
+]

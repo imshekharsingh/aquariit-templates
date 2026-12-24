@@ -29,6 +29,7 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 333404: "Cheer 2.wav" by jayfrosting, https://freesound.org/s/333404/
 - 336487: "Boom_01.wav" by Faulkin, https://freesound.org/s/336487/
 - 338254: "theater_audience_mincing.wav" by leo153, https://freesound.org/s/338254/
+- 345092: "tape measure sounds.wav" by metrostock99, https://freesound.org/s/345092/
 - 362759: "coins dropping on ceramic plate.wav" by tec studios, https://freesound.org/s/362759/
 - 364106: "Wooden_Drawer_open_close_1 (of 2)" by Rudmer_Rotteveel, https://freesound.org/s/364106/
 - 367273: "Counting coins into a bowl.wav" by tec studios, https://freesound.org/s/367273/
@@ -56,8 +57,10 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 406278: "hit - wooden 09.wav" by Anthousai, https://freesound.org/s/406278/
 - 406664: "Head dunk into bathtub_deeper water splash.wav" by tlcolbe, https://freesound.org/s/406664/
 - 413566: "Refrigerator Hum" by p0lter, https://freesound.org/s/413566/
+- 415236: "rain_tin_roof.flac" by Cheeseness, https://freesound.org/s/415236/
 - 416619: "clock ticking fast" by davidqr, https://freesound.org/s/416619/
 - 417995: "Food in a frying pan" by derjuli, https://freesound.org/s/417995/
 - 418229: "Spring loaded release" by KieranKeegan, https://freesound.org/s/418229/
 - 418385: "Inside Airplane.wav" by Mrthenoronha, https://freesound.org/s/418385/
 - 422649: "SFX Player Action: Phone Put Down" by trullilulli, https://freesound.org/s/422649/
+- 426363: "Fridge Door Closing" by pbharri, https://freesound.org/s/426363/
