@@ -5275,3 +5275,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
 - src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
 - Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
+- 24 Dec ~10:45 IST (channel branding thread): live profiles read again; templates/studio/profiles.json updated. All four YouTube channels now link to Instagram. Left: Turns Out Instagram name and bio, YouTube handle, public music playlists; four Meta app items.
