@@ -146,6 +146,7 @@ r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom' });
 ok('yt-publish post refuses while the channel switch is off', AUTO_YT.channels.web.on || (r.status === 1 && /switched off/.test(r.stderr)));
 r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
 ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
+ok('Shorts jobs queue per reel, so three uploads at once never cancel one another', ['ig-publish', 'yt-publish'].every((f) => /group: yt-publish-\$\{\{ inputs\.reel \}\}\n/.test(readFileSync(`.github/workflows/${f}.yml`, 'utf8'))));
 const { ytWords, sameShort } = await import('../yt-words.mjs');
 const OURS = 'Why is there a tiny hole in a plane window? #Shorts';
 ok('Shorts: a hand upload with a longer title counts as the same Short', sameShort("Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️ #Shorts", OURS) && sameShort(OURS, OURS));

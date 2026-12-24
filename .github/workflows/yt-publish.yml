@@ -37,7 +37,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: yt-publish
+  group: yt-publish-${{ inputs.reel }}
   cancel-in-progress: false
 
 jobs:

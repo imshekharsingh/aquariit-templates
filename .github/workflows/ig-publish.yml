@@ -112,7 +112,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: yt-publish
+      group: yt-publish-${{ inputs.reel }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
