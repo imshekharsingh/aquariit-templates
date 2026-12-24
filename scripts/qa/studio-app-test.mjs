@@ -19,6 +19,7 @@ caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt:
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
 Object.assign(caps['showreel-92-textjump'], { hidden: false }); Object.assign(caps['showreel-91-btnwiggle'], { postOn: '2026-12-24' });   // the fixture's own dates, whatever the live plan says
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
+for (const n of ['showreel-story-2-bus-stop', 'showreel-story-3-tree']) if (caps[n]) caps[n].postOn = null;   // undated here, so the Stories strip shows them
 const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
 const ticks = { 'showreel-87-autofill': '2026-12-22T14:35:00Z', 'showreel-86-jumptop': '2026-12-22T14:33:00Z', 'showreel-c3-hydroplane': '2026-12-22T14:36:00Z', 'showreel-85-jumpbar': '2026-12-21T14:32:00Z', 'showreel-84-growbox': '2026-12-21T14:31:00Z' };
@@ -98,17 +99,22 @@ await page.waitForFunction(() => document.querySelectorAll('.lineup .card, .line
 await page.waitForTimeout(400);
 // Today = the day view: what needs him, then each day with one row per lane, Instagram and Shorts side by side
 await page.waitForFunction(() => document.querySelectorAll('.lane').length > 0, null, { timeout: 8000 }).catch(() => {});
-const lane = async (id, d = TODAY) => page.$(`.lane[data-lane="${id}"][data-day="${d}"]`);
+const lane = async (id, d = TODAY) => page.$(`[data-lane="${id}"][data-day="${d}"]`);
 const attr = async (id, a, d = TODAY) => { const e = await lane(id, d); return e ? e.getAttribute(a) : null; };
-ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 6, 'Today: a row for every lane (web, web trial, web new look, Tech, Turns Out, storytelling)');
+ok((await page.$$(`[data-lane][data-day="${TODAY}"]`)).length >= 6, 'Today: a row for every lane (web, web trial, web new look, Tech, Turns Out, storytelling)');
 ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') === 'showreel-88-pinchzoom', 'Today: web main approved (' + await attr('web', 'data-ig') + ')');
 ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
-ok(await attr('tech', 'data-ig') === 'none' && /Reel not chosen yet/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
-ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()) && /Reel not chosen yet/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
+ok(await attr('tech', 'data-ig') === 'none' && !!(await page.$(`[data-day="${TODAY}"] .lane-none [data-lane="tech"]`)), 'Today: Tech, with nothing chosen, is in the shared line');
+ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
 ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
 ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && !(await page.$('.setup-row[data-id="setup-ig-story"]')), 'Today: To set up lists each missing channel once with Add');
-ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
+ok((await page.$$(`[data-day="${TODAY}"] .lane-none`)).length === 1 && /Not chosen yet/.test(await page.textContent(`[data-day="${TODAY}"] .lane-none`)), 'Today: lanes with nothing chosen share one line');
+ok(!/With the Instagram OK|With Instagram/.test(await page.textContent('main')), 'Today: no Shorts line while the Short only follows Instagram');
+{ const d = await page.evaluate(() => { const seen = {}, dup = []; document.querySelectorAll('.lane[data-reel]').forEach((l) => { const k = l.getAttribute('data-day') + ' ' + l.getAttribute('data-reel'); if (seen[k]) dup.push(k); seen[k] = 1; }); return { dup, cards: document.querySelectorAll('.lane[data-ig="review"]').length, top: parseInt((document.querySelector('.needs b') || {}).textContent, 10) || 0 }; });
+  ok(!d.dup.length && d.cards === d.top, 'Today: each reel has one card a day and the count matches the cards (' + JSON.stringify(d) + ')'); }
+{ await page.click('#refresh'); await page.waitForTimeout(900); ok(/Updated \d/.test(await page.textContent('#toast')) && !(await page.$('#refresh.spin')), 'Refresh: loads again and says when (' + await page.textContent('#toast') + ')');
+  const inp = await page.$('#main input'); if (inp) { await inp.fill('55'); await page.click('#refresh'); await page.waitForTimeout(200); ok(await inp.evaluate((e) => e.isConnected && e.value) === '55' && /typing/.test(await page.textContent('#toast')), 'Refresh: never loses something half typed'); await inp.fill(''); } }
 ok(await attr('web-new', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-new', 'data-ig', '2026-12-24') + ')');
 ok(await attr('web-new', 'data-reel', '2026-12-24') === 'showreel-91-btnwiggle' && await attr('web-trial', 'data-reel', '2026-12-24') === 'showreel-35-list', 'Two trials a day: the plan queue sits in the new look row, the other trial in the Web trial row');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');

@@ -5245,3 +5245,9 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 
 ## 24 Dec 2026, Studio app: one reel a day on every channel
 - Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
+
+## 24 Dec 2026, Studio app: no repeats on Today, a refresh button
+- Client 09:43 IST: every trial showed twice. Cause: his phone still ran the page from before the third web row while it loaded the new settings. The app now checks for a newer page when he comes back to it (and every 3 min) and reloads, never while a sheet or video is open or something is typed.
+- Refresh button in the top bar on every tab (client 09:45 IST): newest page and data, then "Updated 9:43 AM".
+- Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
+- src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.

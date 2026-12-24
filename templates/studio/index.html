@@ -90,7 +90,8 @@ main { position: relative; }
 .sec-h .more { color: var(--mut); font-size: 13px; }
 
 /* Add reference (24 Dec 2026) */
-.top .date + .ref-add { margin-left: 2px; } .ref-add { flex: none; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; background: var(--s2); color: var(--tx); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; } .ref-add svg { width: 15px; height: 15px; } .ref-add:active { transform: scale(.96); }
+.top { gap: 10px; } .refresh { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--s2); color: var(--tx); display: inline-grid; place-items: center; position: relative; } .refresh::after { content: ''; position: absolute; inset: -5px; } .refresh svg { width: 16px; height: 16px; } .refresh.spin svg { animation: rfspin .8s linear infinite; } @keyframes rfspin { to { transform: rotate(360deg); } }
+ .ref-add { flex: none; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; background: var(--s2); color: var(--tx); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; } .ref-add svg { width: 15px; height: 15px; } .ref-add:active { transform: scale(.96); }
 .ref { display: grid; gap: 14px; } .ref > label, .ref-f { display: grid; gap: 7px; } .ref label > span, .ref-f > span { font-size: 13px; color: var(--mut); }
 .ref input[type=url], .ref textarea { width: 100%; min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; } .ref input[type=url] { height: 48px; }
 .ref > .ref-file { display: flex; height: 48px; border-radius: 14px; border: 1.5px dashed var(--line); color: var(--tx2); font-weight: 600; align-items: center; justify-content: center; gap: 8px; cursor: pointer; position: relative; overflow: hidden; padding: 0 14px; } .ref-file svg { width: 18px; height: 18px; flex: none; } .ref-file input { position: absolute; inset: 0; opacity: 0; font-size: 100px; cursor: pointer; }
@@ -250,6 +251,7 @@ main { position: relative; }
 .gbig > .delta { padding-bottom: 4px; }
 .gside { margin-left: auto; text-align: right; display: grid; gap: 3px; }
 .gside b { font: 650 20px/1 var(--disp); } .gside small { color: var(--mut); font-size: 11.5px; }
+.lane-none { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; }
 .pf-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--s1); border-radius: 18px; padding: 14px 16px; margin: 0 0 16px; } .pf-row > svg { width: 17px; height: 17px; color: var(--mut); }
 .pf-logos { display: flex; } .pf-logos img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--s1); } .pf-logos img + img { margin-left: -10px; }
 .pf-rt { flex: 1; min-width: 0; } .pf-rt b { display: block; font-weight: 600; } .pf-rt small { color: var(--mut); font-size: 13px; }
@@ -444,6 +446,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   <div class="mark" aria-hidden="true">S</div>
   <h1 id="title">Today</h1>
   <span class="date" id="date"></span>
+  <button type="button" class="refresh" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg></button>
   <button type="button" class="ref-add" id="ref-add" aria-label="Add a reference"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Reference</span></button>
 
 </header>
@@ -680,7 +683,8 @@ function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d
   var shl = el('p', 'lane-l t-' + (sc.st === 'setup' ? 'none' : (ST[sc.st] || ST.none)[1])); shl.appendChild(el('span', 'k', 'Shorts'));
   if (sc.st === 'setup') shl.appendChild(el('span', null, ig.st === 'posted' ? 'Goes up once connected' : sc.quiet.replace(/^Shorts: /, '')));
   else { shl.appendChild(el('b', null, word(sc))); if (sc.line && sc.line !== '\u2013') shl.appendChild(el('span', null, sc.line)); }
-  mid.appendChild(shl); r.appendChild(mid);
+  // the Shorts line shows only when it says something of its own: while the Short simply follows the Instagram upload, one line is enough (client 24 Dec 2026)
+  if (sc.st !== 'wait' && sc.st !== 'ready') mid.appendChild(shl); r.appendChild(mid);
   if (x.st === 'posted') r.classList.add('done');
   var act = x.st === 'review' ? 'Review' : x.st === 'ready' && !studioUploads(x) && d === today() ? 'Post' : null;
   if (act) { var bt = el('button', 'btn go lane-go', act); bt.type = 'button'; bt.addEventListener('click', function(e){ e.stopPropagation(); act === 'Post' ? openPost(x) : openReview(x); }); r.appendChild(bt); }
@@ -703,7 +707,7 @@ function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filt
   box.appendChild(w); }
 // Stories (23 Dec 2026): finished films of a channel whose account does not exist yet, only to watch: covers in posting order, a tap plays.
 // studio.json stories { line, items: [{ reel, title, video, cover }] }: video = a stored preview (/reels/study/...), else the reel's own; no video = not shown
-function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)); }); if (!l.length) return;
+function storiesBlock(box){ var c = (S.cfg && S.cfg.stories) || {}, l = (c.items || []).filter(function(x){ return x && (x.video || x.reel && videoUrl(x.reel)) && !(capOf(x.reel).postOn >= today()); });   // a story with its own day has its row above if (!l.length) return;
   secH(box, 'Stories'); if (c.line) box.appendChild(el('p', 'setup-sub', c.line)); var st = el('div', 'strip stories'); box.appendChild(st);
   l.forEach(function(x, i){ var w = el('button', 'mini'); w.type = 'button'; w.setAttribute('data-story', x.reel); var cv = cover(x.reel, { ch: 'story', src: x.cover }); badge(cv, 'play', 'Play'); w.appendChild(cv); w.appendChild(el('p', null, (i + 1) + '. ' + x.title)); w.addEventListener('click', function(){ viewer(x.reel, x.video, x.cover); }); st.appendChild(w); }); }
 function needsYou(){ var out = []; for (var k = 0; k < 7; k++) out = out.concat(dayItems(addDays(today(), k)).filter(function(x){ return x.st === 'review'; })); return out; }
@@ -720,10 +724,11 @@ function drawToday(box){
   for (var k = 0; k < 7; k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
     var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : niceDay(d))); if (k < 2) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh);
     // reels in upload-time order (the lane order breaks ties), then the lanes with nothing, one line each
-    var rows = [], empty = [];
-    lanes().forEach(function(L, li){ var its = laneItems(L, d); if (!its.length) { empty.push(laneRow(L, d, null)); return; }
+    var rows = [], empty = [], none = [];   // none: the lanes with nothing chosen share one line
+    lanes().forEach(function(L, li){ var its = laneItems(L, d); if (!its.length) { if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
       its.forEach(function(x){ rows.push({ at: (x.rv && x.rv.state === 'approved' && x.rv.time) || x.at || '99:99', li: li, el: laneRow(L, d, x, !!x.repost) }); }); });
     rows.sort(function(a, b){ return a.at < b.at ? -1 : a.at > b.at ? 1 : a.li - b.li; }).forEach(function(r){ sec.appendChild(r.el); }); empty.forEach(function(e){ sec.appendChild(e); });
+    if (none.length) { var nr = el('div', 'lane-none'); nr.appendChild(el('span', 'lane-why', 'Not chosen yet')); none.forEach(function(L){ var np = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); np.setAttribute('data-ch', L.ch); np.setAttribute('data-lane', L.id); np.setAttribute('data-day', d); np.setAttribute('data-ig', 'none'); np.setAttribute('data-shorts', 'none'); nr.appendChild(np); }); sec.appendChild(nr); }
     days.appendChild(sec); }
   storiesBlock(box); setupBlock(box);
   var last = recentPosts(8);
@@ -1172,7 +1177,29 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('me
   if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
   try { navigator.serviceWorker.register('/sw.js').catch(function(){}); } catch (e) {} }
 ENTER = 'enter'; paint(); load();
-document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+// an app left open keeps its old page while its data moves on (client 24 Dec 2026: every trial showed twice on a phone that still ran the page from before
+// the third web row). Coming back to it, and every 3 min while it is open, the page asks for itself and reloads when the server's copy is different;
+// never while a sheet is open or something is being typed.
+var OWN = (document.currentScript && document.currentScript.textContent) || '';
+function typing(){ return Array.prototype.some.call(document.querySelectorAll('#main input, #main textarea'), function(i){ return !/^(checkbox|radio|file)$/.test(i.type) && i.value !== i.defaultValue; }); }
+function playing(){ return Array.prototype.some.call(document.querySelectorAll('video'), function(v){ return !v.paused && !v.ended; }); }
+function busy(){ return sheet.classList.contains('on') || !!document.querySelector('.viewer') || playing() || typing(); }
+// -> true when the page is reloading. The quiet check reloads at most once in 10 min, so a stale copy in between can never make it loop.
+function fresh(asked){ if (!OWN || document.hidden) return Promise.resolve(false); return fetch(location.pathname, { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.ok && !r.redirected ? r.text() : ''; })
+  .then(function(t){ if (t.indexOf('window.__studio') < 0 || t.indexOf(OWN) >= 0 || busy()) return false;
+    var k = 'studio-reload', last = +(sessionStorage.getItem(k) || 0); if (!asked && Date.now() - last < 6e5) return false;
+    sessionStorage.setItem(k, String(Date.now())); if (asked) sessionStorage.setItem('studio-asked', '1'); location.reload(); return true; }).catch(function(){ return false; }); }
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && !typing()) { load(); fresh(); } });
+setInterval(fresh, 18e4, false);
+// the refresh button (client 24 Dec 2026): the newest page and the newest data on any tab, then a short "Updated 9:43 AM"
+function updated(){ toast('Updated ' + istTime(new Date().toISOString())); }
+var refreshBtn = document.getElementById('refresh');
+refreshBtn.addEventListener('click', function(){ if (refreshBtn.classList.contains('spin')) return;
+  if (typing()) { toast('Send or clear what you\u2019re typing first, then refresh.', true); return; }
+  if (playing()) { toast('Pause the video first, then refresh.', true); return; }
+  refreshBtn.classList.add('spin'); var stop = function(){ refreshBtn.classList.remove('spin'); };
+  fresh(true).then(function(going){ if (going) return; return load().then(function(){ stop(); if (S.reviewErr) toast('Couldn\u2019t refresh everything. Try again in a minute.', true); else updated(); }); }).catch(stop); });
+if (sessionStorage.getItem('studio-asked')) { sessionStorage.setItem('studio-asked', ''); updated(); }
 window.__studio = { S: S, dayItems: dayItems, allPosts: allPosts, go: go };   // for scripts/qa/studio-app-test.mjs
 })();
 </script>
