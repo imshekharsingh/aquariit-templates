@@ -1,0 +1,52 @@
+name: Blender sound
+
+# Makes a Blender reel's finished sound on this machine and keeps it only in the private R2 bucket (v/ver/showreel-<name>-sound.flac), so the
+# public repository, the log and the artifacts never hold it (24 Dec 2026, the client's answer on the power bank covered that reel only).
+# scripts/blender/voiced/sound.py speaks the lines with an open voice model, mixes them with the CC0 recordings in rec/ and stops when the
+# words, their times, the length or the loudness differ from the mix that was checked. Then run "Blender finish" with sound=private.
+run-name: "Blender sound · ${{ inputs.name }}"
+on:
+  workflow_dispatch:
+    inputs:
+      reel: { description: 'The reel in scripts/blender/voiced, e.g. refurb', required: true }
+      name: { description: 'Name given to Blender render, e.g. tech-refurbished', required: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-sound-${{ inputs.name }}
+  cancel-in-progress: false
+
+jobs:
+  sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REEL: ${{ inputs.reel }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the inputs
+        run: |
+          [[ "$REEL" =~ ^[a-z0-9_]{1,40}$ && "$NAME" =~ ^[a-z0-9-]{1,40}$ ]] || { echo "::error::bad input"; exit 1; }
+          for f in "$REEL.json" "mix_$REEL.py"; do [ -s "scripts/blender/voiced/$f" ] || { echo "::error::scripts/blender/voiced/$f is not in the repository"; exit 1; }; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg sox >/dev/null
+          pip install -q -r scripts/blender/voiced/requirements.txt          # the same builds the checked take was made with
+      - name: Speak, mix and compare with the checked mix
+        run: python scripts/blender/voiced/sound.py "$REEL" sound.flac
+      - name: Keep it in R2 (private)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash scripts/r2.sh put sound.flac "v/ver/showreel-$NAME-sound.flac"
