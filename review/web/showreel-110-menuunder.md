@@ -59,9 +59,9 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - OWNERCHECK N14 FAIL: hits +9.2 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 26 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL bdac8836 DRAFT CHECKS did not finish
-UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:29Z)
-SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:29Z)
-HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:30Z)
+LOCAL DRAFT: FAIL 541d83b4 DRAFT CHECKS did not finish
+UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
+SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
+HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
 HERO ACTS: FAIL HERO ACTS 73 %; HERO STANDS 11.0-15.3 s
-PREFLIGHT-ALL: PASS bdac8836 (showreel-110-menuunder, 58 s)
+PREFLIGHT-ALL: PASS 541d83b4 (showreel-110-menuunder, 51 s)
