@@ -9,7 +9,7 @@ TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull)
 CURRENT DRAFT: #1
 CLIENT NOTES: 0 of 0 hold (draft #1)
 ## LOCKED
-- 1. The opening: the phone is already turning.
+- 1. The opening: the phone is already turning at frame 0 and the words grow within half a second.
 - 2. Each line swells on its own and pushes the next.
 - 3. With the fix the phone turns and nothing jumps.
 
