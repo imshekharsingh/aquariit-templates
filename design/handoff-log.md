@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
+- Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
+- Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
+- Coordinator passed both cuts; the red glove (Sun 3 Jan) follows.
 ## 24 Dec 2026 ~16:20 IST · claude/project-thread-oy02ej · New opening on every web reel that has not posted
 - Client 15:45 IST: the title takes too much space and pushes the subject down. Now: the question on two small lines under the badge, the card at full width in the middle of the frame from 0 s, side labels only after the question. In design/nov-look.md and the --nov starter.
 - Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).

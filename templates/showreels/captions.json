@@ -10248,5 +10248,65 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
   }
+ },
+ "showreel-story-10-eaten": {
+  "channel": "story",
+  "title": "Eaten?",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten.",
+  "concept": "One Last Thing Nº 10: every evening at eight a mother texts one word, and her son's answers shrink to a thumb, then nothing. The camera steps back to her table, where her own dinner is waiting under its lid.",
+  "hashtags": [
+   "#shortstory",
+   "#mum",
+   "#family",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "mother and son",
+   "text messages",
+   "family",
+   "have you eaten"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-10-eaten.jpg"
+  }
+ },
+ "showreel-story-7-soup": {
+  "channel": "story",
+  "title": "Mum's soup",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nSend this to the best cook you know.",
+  "concept": "One Last Thing Nº 7: he cooks from his mother's recipe card again and again and it is never right. He spills soup on the card, picks it up, and finds what she wrote on the back.",
+  "hashtags": [
+   "#shortstory",
+   "#mum",
+   "#soup",
+   "#family",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "mum's recipe",
+   "soup",
+   "family",
+   "phone home"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-7-soup.jpg"
+  }
  }
 }
