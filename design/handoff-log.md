@@ -11,7 +11,7 @@ Format (at most 6 lines):
 ## 24 Dec 2026 ~18:30 IST · claude/fifth-slot-retoggle · re.toggle (fifth channel) joins the Instagram and Shorts uploaders, both switched off
 - Channel key "toggle", @re.toggle, slot 5, secret INSTAGRAM_TOKEN_5, reels showreel-toggle-<n>-<name>. design/auto-post.json channels.toggle and youtube.channels.toggle are off: nothing uploads until the key check, a dry run and his approval.
 - /yt/connect?ch=toggle takes only re.toggle's own YouTube channel. Connecting any channel now also asks for comments and numbers; connected channels are untouched.
-- The app row comes with the Studio app thread's part (memory auto-posting.md).
+- App (Studio app thread's part): the re.toggle row says "Not started yet" on today only, Channel details and logos added.
 ## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
 - Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
 - Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
