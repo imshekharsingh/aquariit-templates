@@ -5255,6 +5255,9 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: stop sign off, uploads 12 to 2 PM
 - Client 09:26 IST: doubts the stop sign after approving it, and wants every channel to upload between 12 and 2 PM. Stop sign is hidden with no date; its last caption line was changed on purpose, so the old approval can't release it.
 - Today: icon words 14:00, One Last Thing 17:00, Pay button 17:30, Tech 17:45, Turns Out = escalator (14:00 if approved in time, else 17:00). Fri to Tue dates in captions.json; the rule from Mon 28 Dec is in posting-plan 2.
+
+## 24 Dec 2026, Studio app: Channel details page
+- Client 09:08 IST: keep the profile details in the app, each with where it goes and what it is for. Growth > Channel details: per channel, what still needs doing (Copy or Save, Open, Done) and what is in place. One source: templates/studio/profiles.json, owned by the thread "Match channel branding across Instagram and YouTube". Never put tokens or passwords there.
 - 24 Dec ~09:55 IST (web trial thread): scripts/look-test.mjs + test: every web trial from 24 Dec read at its own 48 h (skip, watch, reach, shares per 1,000), printed as LOOK TEST lines in the Audit numbers step of each Instagram collect; method in design/new-look-test.md, read on Wed 30 Dec.
 
 ## 24 Dec 2026, Studio app: one reel a day on every channel
@@ -5262,3 +5265,9 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 
 ## 24 Dec 2026, Studio app: escalator up for approval, Turns Out today 14:00
 showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,633,307 bytes): the stored film matches the coordinator's sixteen passed frames (only the number changed, Nº 4 to Nº 2). Sound not listened to by a person; the app says so. It uploads only on the client's approval.
+## 24 Dec 2026, Studio app: no repeats on Today, a refresh button
+- Client 09:43 IST: every trial showed twice. Cause: his phone still ran the page from before the third web row while it loaded the new settings. The app now checks for a newer page when he comes back to it (and every 3 min) and reloads, never while a sheet or video is open or something is typed.
+- Refresh button in the top bar on every tab (client 09:45 IST): newest page and data, then "Updated 9:43 AM".
+- Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
+- src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
+- Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
