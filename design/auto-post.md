@@ -77,6 +77,11 @@ stopped: Web, Tech". No answer, a limit or a server error is not a refusal and s
 2. Token check `channel=web` (dry=check) and one web dry run.
 3. Set web `"on": true`, push, write a log line, tell him web is now uploaded by the studio and how to stop it.
 
+## When Instagram refuses a channel's key
+Making or adding an Instagram account, a password change or a security reset can end EVERY channel's key at once (23 and 24 Dec, error 190). An approved
+reel then waits: tried again about every 10 min for up to 24 h, never counted as a failed try, one push asking for the key, and it goes up once when the
+new key is in. New key: same GitHub secret, then ig-publish.yml auto=1 dry=check for that channel, then ig-collect.yml post_check=true (the app stores it).
+
 ## Storytelling channel (One Last Thing)
 Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. Before it is switched on: token check, a dry run of its first reel, that
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.

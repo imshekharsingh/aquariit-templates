@@ -1587,9 +1587,9 @@ export function autoPostPlan(now, cfg, caps, state) {
 // an approved reel nor hide that one is already posted, held or switched off.
 const autoApprovals = (env, caps = null) => listApprovals(env, caps);
 // a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
-async function autoUncount(env, db, id, title) {
+async function autoUncount(env, db, id, title, key = false) {   // key: Instagram refused the channel's key, which only he can replace
   await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
-  try { await notifyDb(env); await sendType(env, db, 'failed', 'auto-later:' + id, { title: `${title}: upload delayed`, body: 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
+  try { await notifyDb(env); await sendType(env, db, 'failed', (key ? 'auto-key:' : 'auto-later:') + id, { title: `${title}: upload delayed`, body: key ? 'Instagram wants a new key for this channel. Once it is saved, the reel goes up by itself, once.' : 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
 }
 const autoStop = (db, id) => db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, ?2, ?3, \'double-post guard\') ON CONFLICT(reel) DO UPDATE SET n = excluded.n, at = excluded.at, why = excluded.why').bind(id, AUTO_STOP, new Date().toISOString()).run();
 async function autoDb(env) {
@@ -2410,7 +2410,7 @@ async function postApi(request, env, p) {
     await db.prepare('UPDATE ig_publish SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE reel = ?1')
       .bind(reel, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at).run();
     if (state === 'posted') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(reel, at).run();   // same as "I posted it"
-    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel])); return jres({ ok: true }); }
+    if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel]), b.key === true); return jres({ ok: true }); }
     if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, reel); }
     if (state === 'posted' || state === 'failed') await notifyPostResult(env, db, reel, state, await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first());   // "Posted ✓" or the plain reason
     return jres({ ok: true });
@@ -2479,7 +2479,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300);
     await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
       .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
-    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel'); return jres({ ok: true }); }
+    if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel', b.key === true); return jres({ ok: true }); }
     if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, 'trial:' + day); }
     if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: ${b.stop === true ? 'not posted' : 'post it by hand'}`, body: b.stop === true ? String(b.error || '').slice(0, 160) : '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
     return jres({ ok: true });

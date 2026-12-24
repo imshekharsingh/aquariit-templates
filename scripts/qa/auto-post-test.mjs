@@ -101,15 +101,17 @@ if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL:
 
 // ---------- part 3b: a fault is "try again", never "not approved" and never "not posted yet" ----------
 { const { createServer } = await import('node:http'), { spawn } = await import('node:child_process');
-  const RL = Object.keys(JSON.parse((await import('node:fs')).readFileSync('templates/showreels/captions.json', 'utf8'))).find((k) => /^showreel-c3-/.test(k));
-  const go = async (review) => { const log = []; let n = 0;
+  const RL = Object.keys(JSON.parse((await import('node:fs')).readFileSync('templates/showreels/captions.json', 'utf8'))).find((k) => /^showreel-c3-/.test(k)), RV = Object.entries(JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8'))).find(([k, m]) => /^showreel-c3-/.test(k) && m.channel === 'c3' && m.caption && !m.hidden)[0];
+  const go = async (review, reel = RL) => { const log = []; let n = 0;
     const srv = createServer((q, a) => { let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
       if (q.url === '/login') { a.writeHead(303, { 'Set-Cookie': 's=1; Path=/' }); return a.end(); }
       if (q.url.startsWith('/api/review/')) { const [code, body] = review(n++); a.writeHead(code); return a.end(JSON.stringify(body)); }
       if (q.url === '/api/post/status') { log.push(JSON.parse(b)); a.writeHead(200); return a.end('{}'); }
+      if (q.url.startsWith('/ig/me?')) { a.writeHead(400); return a.end(JSON.stringify({ error: { message: 'The session has been invalidated', code: 190 } })); }
+      if (q.url.startsWith('/api/perf/token')) { a.writeHead(404); return a.end('{}'); }
       log.push({ other: q.url }); a.writeHead(404); a.end('{}'); }); });
     await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;
-    const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: base, IG_API_BASE: base + '/ig', AUTO: '1', REEL: RL, CHANNEL: 'c3', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ASK_MS: '5' }, stdio: 'ignore' });
+    const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: base, IG_API_BASE: base + '/ig', AUTO: '1', REEL: reel, CHANNEL: 'c3', INSTAGRAM_TOKEN_3: 'TOK', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ASK_MS: '5' }, stdio: 'ignore' });
     await new Promise((r) => c.on('close', r)); srv.close(); return { log, n }; };
   let g = await go(() => [503, { error: 'db-unavailable' }]);
   ok('review answers 503 throughout: asked 6 times, reported as retry, Instagram never called', g.n === 6 && g.log.length === 1 && g.log[0].state === 'failed' && g.log[0].retry === true);
@@ -117,6 +119,9 @@ if (!loadCfg().trials) { r = run({ AUTO: '1', REEL: 'showreel-35-list', CHANNEL:
   ok('review answers "unknown": retry too', g.log.length === 1 && g.log[0].retry === true);
   g = await go((i) => i ? [200, { state: 'waiting', valid: false }] : [503, {}]);
   ok('one 503, then a real "waiting": refused for good, not a retry', g.n === 2 && g.log[0].state === 'failed' && !g.log[0].retry && /not approved/.test(g.log[0].error));
+
+  g = await go(() => [200, { state: 'approved', valid: true }], RV);
+  ok('Instagram refuses the key: the approved reel waits for a new one (retry, not counted), nothing is sent', g.log.every((x) => x.state) && g.log.at(-1).state === 'failed' && g.log.at(-1).retry === true && g.log.at(-1).key === true && /INSTAGRAM_TOKEN_3/.test(g.log.at(-1).error));
 
   // the Worker: any table it reads failing ends the tick before a post is started
   const day = '2026-12-24', now = Date.parse(day + 'T20:01:00+05:30'), cp = { [RL]: { channel: 'c3', caption: 'Why x?\nbody', hashtags: [] } }, head = async () => ({ uploaded: new Date('2026-12-23T10:00:00Z') });

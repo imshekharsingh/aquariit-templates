@@ -59,8 +59,8 @@ async function report(state, extra = {}) {
   await tell('/api/post/status', { reel: REEL, state, ...extra });
   console.log(`[${state}] ${extra.line || extra.error || extra.permalink || ''}`);
 }
-// studio upload only: the app did not answer, so nobody knows yet. Nothing was sent; the Worker tries again and this try is not counted.
-const later = async (message) => { await report('failed', { error: (message + ' Nothing was sent; the studio tries again by itself.').slice(0, 400), retry: true }); console.error('✗ TRY AGAIN LATER: ' + message); process.exit(1); };
+// studio upload only: the app or Instagram's sign-in did not answer yes. Nothing was sent; the Worker tries again and this try is not counted.
+const later = async (message, extra = {}) => { await report('failed', { error: (message + ' Nothing was sent; the studio tries again by itself.').slice(0, 400), retry: true, ...extra }); console.error('✗ TRY AGAIN LATER: ' + message); process.exit(1); };
 const REVIEW_STATES = ['waiting', 'approved', 'changed', 'rework', 'back'], ASK_MS = +(process.env.ASK_MS || 10e3);
 // ask the app up to 6 times (about a minute); null = no real answer (anything but a 200 that ok() accepts), which is never read as "no"
 async function ask(path, ok) {
@@ -122,7 +122,8 @@ const candidates = [...new Set([stored, ENV_TOKEN].filter(Boolean))];
 if (!candidates.length) await fail(`The Instagram token for ${ACCOUNT} is missing: add the GitHub secret ${SECRET}.`);
 let me = null;
 for (const c of candidates) { TOKEN = c; me = await ig('/me', { params: { fields: 'user_id,username' } }); if (me.ok) break; if (!(me.error.code === 190 || me.error.status === 401)) break; }
-if (!me.ok) await fail(plain(me.error));
+// 24 Dec 2026: Instagram ended every key while a new account was being made. An approved reel waits for the new key (tried again for 24 h) and goes up once.
+if (!me.ok) await (AUTO && !CHECK && !DRY ? later(plain(me.error), me.error.code === 190 || me.error.status === 401 ? { key: true } : {}) : fail(plain(me.error)));
 console.log(`Account: @${me.json.username}`);
 // the token must open the channel's own account (24 Dec 2026, fourth account): a token pasted in the wrong secret would post a reel on another channel
 if ((AUTO || CHECK) && String(me.json.username || '').toLowerCase() !== ACCOUNT.slice(1).toLowerCase()) await fail(`The key in ${SECRET} opens @${me.json.username}, not ${ACCOUNT}, so nothing was posted. Make a new key while signed in as ${ACCOUNT}.`);
