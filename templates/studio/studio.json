@@ -15,6 +15,7 @@
       "key": "c3",
       "name": "Turns Out",
       "colour": "#f2be4a",
+      "cadence": "daily",
       "perDay": 1,
       "shorts": true,
       "home": "lab"
@@ -23,6 +24,7 @@
       "key": "tech",
       "name": "Tech",
       "colour": "#6b93ff",
+      "cadence": "daily",
       "perDay": 1,
       "home": "lab"
     },
@@ -32,7 +34,7 @@
       "colour": "#b79bff",
       "perDay": 1,
       "shorts": true,
-      "cadence": [],
+      "cadence": "daily",
       "username": "@onelastthing.stories",
       "logo": "/channels/onelastthing-logo.png"
     }
@@ -48,13 +50,13 @@
     "c3": {
       "working": "Reach holds near 1,000 a post.",
       "notWorking": "Almost no shares and only 12 followers, so it isn't building an audience yet.",
-      "changing": "Paused, then back on 28 Dec with a new plan from the research.",
+      "changing": "One reel a day from 24 Dec, made in 3D: an everyday question, answered by showing it.",
       "status": "In the Lab"
     },
     "tech": {
       "working": "Buyer questions (\"is X worth it?\") reach 1,000-1,450, about ten times the other Tech reels.",
       "notWorking": "Everything else stays near 110 reach, with 15 followers after 63 posts.",
-      "changing": "Paused, then back on 28 Dec with buyer questions only.",
+      "changing": "One reel a day from 24 Dec, made in 3D, about what your phone and gadgets really do.",
       "status": "In the Lab"
     }
   },
@@ -82,20 +84,21 @@
       "ch": "tech",
       "kind": "main",
       "name": "Tech",
-      "empty": "Paused while the channel is rethought"
+      "empty": "Reel not chosen yet"
     },
     {
       "id": "c3",
       "ch": "c3",
       "kind": "main",
-      "name": "Turns Out"
+      "name": "Turns Out",
+      "empty": "Reel not chosen yet"
     },
     {
       "id": "story",
       "ch": "story",
       "kind": "main",
       "name": "One Last Thing",
-      "empty": "No reel planned"
+      "empty": "Reel not chosen yet"
     }
   ],
   "youtube": {
@@ -105,7 +108,7 @@
     "story": "on"
   },
   "stories": {
-    "line": "No dates yet.",
+    "line": "The dog is planned for Fri 25 Dec and the tree for Sat 26 Dec, once you approve them.",
     "items": [
       {
         "reel": "showreel-story-2-bus-stop",
