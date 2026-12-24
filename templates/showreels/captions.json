@@ -8118,9 +8118,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Icons match the words, the tick ending works",
-   "by": "coordinator 23 Dec 23:12 IST (final frames, run 51392153440; pictures only)"
-  }
+   "line": "The big wobbling arc shows the fault from the first moment, the question fits two lines, and the clean spin after the fix is easy to see.",
+   "by": "coordinator 24 Dec 19:47 IST (frames)",
+   "at": "2026-12-24T14:17:00Z"
+  },
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-listsort": {
   "channel": "web",
@@ -8178,12 +8180,7 @@
   "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
   "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your page",
-    "jump on every popup?"
-   ],
-   "t": 2.6
+   "image": "scripts/cover/art/showreel-96-popjump.jpg"
   },
   "hashtags": [
    "#css",
@@ -8215,9 +8212,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Page readable, the slide is obvious now",
-   "by": "coordinator 23 Dec 23:02 IST (final frames, run 51389830540; pictures only)"
-  }
+   "line": "The popup opens and the shop visibly shifts under the question, the red strip shows why, and nothing moves after the fix.",
+   "by": "coordinator 24 Dec 19:47 IST (frames)",
+   "at": "2026-12-24T14:17:00Z"
+  },
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-night-stack": {
   "channel": "tech",
