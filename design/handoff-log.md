@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, first six scenes
+- scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap (100 to 105), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
+- One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap. Nothing is in the app yet; each needs the coordinator's look, a final render and the client's approval.
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
 finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
 Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
