@@ -173,8 +173,8 @@ if (rvBtn) { await rvBtn.click(); await page.waitForTimeout(450); const rs = awa
   ok(await page.$('#sheet .rv-day') && (await page.$$('#sheet .rv-day option')).length >= 2, 'Not fit: keep the day or move it');
   await shot('6b-review-sheet', true);
   ok(await page.$('#sheet [data-act=notfit]') && await page.$('#sheet [data-act=approve]'), 'Review: Not fit and Approve side by side');
-  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
-  ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*too slow/.test(c)), 'Send back posts the note');
+  await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(300); await page.click('#sheet .rv-tags .chip:nth-child(1)'); await page.click('#sheet .rv-tags .chip:nth-child(4)'); await page.fill('#sheet .rv-back textarea', 'The opening is too slow'); await shot('6c-notfit'); await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(600);
+  ok(calls.some((c) => /POST \/api\/review .*"key":"trial:2026-12-24".*"act":"notfit".*"Sound, Too slow: The opening is too slow"/.test(c)), 'Send back posts the quick taps and the note');
   ok(await page.$('.cal-reel[data-reel="showreel-91-btnwiggle"][data-st="rework"]'), 'After send back: the reel shows "Sent back"');
   await page.click('.cal-reel[data-reel="showreel-91-btnwiggle"]'); await page.waitForTimeout(450);
   ok(/The opening is too slow/.test(await page.textContent('#sheet')), 'The sheet shows his note');

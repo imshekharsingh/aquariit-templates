@@ -5251,3 +5251,4 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 - Refresh button in the top bar on every tab (client 09:45 IST): newest page and data, then "Updated 9:43 AM".
 - Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
 - src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
+- Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
