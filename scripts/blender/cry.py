@@ -2,7 +2,11 @@
 python3 cry.py still <t,..> <pct> [spp]     python3 cry.py anim 0 N spp part parts   -> $BL_OUT/fr_cry"""
 import sys,os,time; ARGV=sys.argv; sys.argv=[ARGV[0]]; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'techlook'))
 from tank import *
-FPS=24; DUR=26.0; N_=round(DUR*FPS); e=lambda t,a,b: float(smooth_np((t-a)/(b-a))); mix=lambda a,b,k: np.array(a,float)*(1-k)+np.array(b,float)*k
+HERE=os.path.dirname(os.path.abspath(__file__))
+FPS=24; DUR=764/24;
+# reel seconds -> the seconds each scene was first drawn in; None = a new scene
+TNEW=(0,4.0,6.625,12.25,13.75,16.625,18.5,22.5,26.958,29.333,31.834); TOLD=((0,4.01),(4.01,7.26),(7.26,13.46),(13.46,15.22),(15.22,19.10),(19.10,20.75),'buy','tip',(21.6,23.45),(23.45,26.0))
+N_=round(DUR*FPS); e=lambda t,a,b: float(smooth_np((t-a)/(b-a))); mix=lambda a,b,k: np.array(a,float)*(1-k)+np.array(b,float)*k
 CUT=(4.01,7.26,13.46,15.22,19.10); V_=1.05; VC=2.3; F_=V_/LAM          # waves run toward the duck at V_ units a second
 # ---- the set
 B=cabin('cry'); z0=TZ+.01; ZW=z0+HW
@@ -32,6 +36,26 @@ def baby_(t,mood):
         for o in L: o.hide_render=q!=k
     h=B['head']; h.rotation_euler={'sleep':(.30,.10+.02*math.sin(t*1.5),.30),'cry':(.14+.03*math.sin(t*9),-.06+.04*math.sin(t*13),.30+.05*math.sin(t*5)),'laugh':(.10+.03*math.sin(t*8),-.02+.07*abs(math.sin(t*11)),.34)}[mood]; h.location=(0,0,{'sleep':-.05,'cry':.02*math.sin(t*11),'laugh':.05*abs(math.sin(t*11))}[mood])
     for q in(-1,1): B[f'tear{q}'].hide_render=mood!='cry'; B[f'shut{q}'].rotation_euler=(math.pi if mood=='sleep' else 0,0,0)
+# ---- what to look for, and what to try: everything stands on the same tray table
+def names_(): return set(s.collection.objects)
+MAIN=[o for o in s.collection.objects if o.name.split('.')[0] in('tw','trim','trimb','tve','tf','tbk')]+[W]
+n0=names_(); FB_=bpy.data.fonts.load(HERE+'/../cover/InterDisplay-Bold.otf'); PAP=nbump(mat('papc',(.88,.84,.76),.62),70,.12,.004); BRS=mat('brsc',(.92,.62,.24),.24,1.)
+def word(b,sz,m,loc,rot_,par=None,al='CENTER'): q=bpy.data.curves.new('tx','FONT'); q.body=b; q.font=FB_; q.size=sz; q.align_x=al; q.align_y='CENTER'; q.extrude=.002; q.offset=.0015; q.materials.append(m); o=link(bpy.data.objects.new('tx',q)); o.location=loc; o.rotation_euler=rot_; o.parent=par; return o
+TB_=[]; TR,TH_=.46,1.75; INKM=mat('inkc',(.02,.03,.05),.6)
+def tentcard(b,x,y,m=None,w=1.16):
+    E=empty('tent'); o=lib.rbox('tc',.03,w,.34,.02,PAP,.008); o.parent=E; o.location=(0,0,0); word(b,.175,m or INKM,(-.019,0,.17),(math.pi/2,0,-math.pi/2),E); E.location=(x,y,TZ+.012); E.rotation_euler=(0,math.radians(12),0); return E
+for i,(y,b) in enumerate(((.68,'Engine noise'),(-.68,'Voices'))):
+    x=-1.35; o=lathe('cyl',[(TR,.03),(TR,TH_),(TR+.02,TH_+.012),(TR+.04,TH_),(TR+.04,.03)],seg=128,m=TNK,sharp=40); o.location=(x,y,TZ+.01)
+    for z in(.03,TH_): q=tube('cylr',[(x+(TR+.02)*math.cos(a),y+(TR+.02)*math.sin(a),TZ+.01+z) for a in np.linspace(0,2*math.pi,97)[:-1]],.017,RIMG,seg=12,cyc=True)
+    o=lathe('cylb',[(0,.03),(TR+.10,.03),(TR+.12,.015),(TR+.12,0),(0,0)],seg=128,m=BRS,sharp=40); o.location=(x,y,TZ+.01)
+    w_=lathe('cylw',[(0,0),(TR-.006,0),(TR-.006,.97),(TR-.03,1.),(0,1.)],seg=128,m=WAT,sharp=40); w_.location=(x,y,TZ+.045); TB_.append(w_); tentcard(b,x-.80,y,RM if i else INKM)
+TUBES=[o for o in s.collection.objects if o not in n0]
+n0=names_(); SIL=mat('silt',(.86,.88,.89),.36,sss=.3,coat=.3,coat_r=.25); TIPS=[]
+for y,k_,b in((.95,.70,'S'),(0,.86,'M'),(-.95,1.04,'L')):
+    E=empty('tipE'); q0=names_(); lathe('tipm',[(.34,.12),(.52,.14),(.66,.10),(.725,.0),(.715,-.12),(.64,-.34),(.53,-.54),(.45,-.635),(.40,-.66),(.355,-.65),(.325,-.60),(.31,-.30),(.34,.12)],seg=160,m=SIL,sharp=70); lathe('tipi',[(.335,.10),(.335,-.55),(.30,-.55),(.30,.10)],seg=96,m=mat('tipin',(1.,.20,.02),.45) if b=='M' else SIL,sharp=40)
+    for o in names_()-q0: o.parent=E
+    E.rotation_euler=(math.pi,0,0); E.scale=(.56*k_,)*3; E['y']=y; E['k']=k_; E.location=(-1.35,y,TZ+.02+.14*.56*k_); TIPS.append(E); tentcard(b,-2.05,y,RM if b=='M' else INKM,.42)
+TIPSET=[o for o in s.collection.objects if o not in n0]; BUDO=[o for o in s.collection.objects if o.parent and (o.parent.name.startswith(('bud2','btip')))]; BTIP=[o for o in BUDO if o.name.startswith('bT')]
 # ---- what the water does.  s = distance from the far end, everything travels toward the duck
 SB=X1-XB; Kq=np.cumsum(np.random.default_rng(5).uniform(.22,.62,170))-62.; g5=np.random.default_rng(6); Hq=g5.uniform(.35,1.,170)*g5.choice([1,1,-.8],170); Wq=g5.uniform(.075,.14,170)
 def onoff(t,L):
@@ -55,13 +79,36 @@ SEG=[(0,CUT[0],[(0,*WIDE(0),(-1.5,-.1,TZ+.7),.20),(4.1,*WIDE(.6),(-1.4,-.1,TZ+.8
  (CUT[1],CUT[2],[(CUT[1],(-5.0,-3.5,.35),(-1.12,-.05,-1.74),47,(XB,-.3,ZW+.2),.30),(8.6,(-5.0,-3.3,.38),(-1.15,-.05,-1.76),48,(XB,-.3,ZW+.2),.30),(11.2,(-5.1,-3.0,.42),(-1.22,-.05,-1.76),47,(XB,-.3,ZW+.2),.30),(CUT[2],(-5.5,-2.6,.50),(-1.42,-.05,-1.76),45,(DX,-.1,ZW+.2),.28)]),
  (CUT[2],CUT[3],[(CUT[2],*WIDE(.9),(1.8,-.1,.4),.30),(CUT[3],*WIDE(1.3),(1.2,-.1,.2),.30)]),
  (CUT[3],CUT[4],[(CUT[3],(-5.3,-3.1,.45),(-1.25,-.05,-1.78),46,(XB,-.3,ZW+.2),.30),(CUT[4],(-5.5,-2.8,.55),(-1.42,-.05,-1.76),45,(-1.5,-.1,ZW+.2),.30)]),
- (CUT[4],99,[(CUT[4],*WIDE(.2),(DX,-.1,ZW),.20),(23.2,*WIDE(.8),(DX,-.1,ZW),.20),(24.6,(-6.3,-2.5,2.2),(1.1,.04,-.56),37,(2.0,-.1,1.0),.22),(26,(-6.2,-2.45,2.2),(1.1,.04,-.55),37,(2.0,-.1,1.0),.22)])]
+ (CUT[4],99,[(CUT[4],*WIDE(.2),(DX,-.1,ZW),.20),(23.2,*WIDE(.8),(DX,-.1,ZW),.20),(24.6,(-7.15,-3.25,3.0),(-.16,-.10,-1.44),34.5,(2.0,-.1,1.0),.22),(26,(-7.05,-3.25,2.95),(-.14,-.10,-1.44),34,(2.0,-.1,1.0),.22)])]
+def look(t,K):
+    for p,q in zip(K,K[1:]):
+        if t<=q[0] or q is K[-1]: k=e(t,p[0],q[0]); return shoot(mix(p[1],q[1],k),mix(p[2],q[2],k),p[3]*(1-k)+q[3]*k,mix(p[4],q[4],k),p[5]*(1-k)+q[5]*k)
+def buyscene(tl,L):
+    "two tubes of noise: the earbud's test pushes engine noise nearly flat, voices only part of the way"
+    show(TUBES); a=e(tl,1.25,2.1); b=e(tl,2.3,3.2); wob=lambda q:.012*math.sin(tl*9+q)
+    TB_[0].scale=(1,1,1.42*(1-.88*b)+wob(0)*(1-b)); TB_[1].scale=(1,1,1.42*(1-.36*a)+wob(2)*1.6); look(tl,[(0,(-7.2,-.8,.60),(-1.2,-.02,-1.0),41,(-1.6,0,-1.1),.22),(L,(-6.9,-.5,.45),(-1.2,-.02,-1.02),41,(-1.6,0,-1.1),.22)])
+def tipscene(tl,L):
+    "small, medium, large: the earbud lifts one, then the snug one"
+    show(TIPSET+[o for o in BUDO if o not in BTIP]); y=.95*(1-e(tl,1.45,1.95)); h=1.05*(1-e(tl,.15,.75)) if tl<1.1 else 0
+    dn=e(tl,.25,.85)*(1-e(tl,1.15,1.5))+e(tl,1.95,2.45); BUD.rotation_euler=(0,0,math.radians(20)); q=Vector((-.60,-.10,-.79)).normalized(); BUD.rotation_mode='QUATERNION'; BUD.rotation_quaternion=q.rotation_difference(Vector((0,0,-1))); up=e(tl,2.6,3.2)
+    tip=np.array(BUD.rotation_quaternion@(Vector((-.30,-.02,-.42))+q*.66))*BUD.scale[0]; P_=np.array((-1.35,y,TZ+.62-.30*dn+.62*up)); BUD.location=P_-tip
+    for E in TIPS:
+        g=up if E['k']==.86 else 0; E.location=(-1.35,E['y'],TZ+.02+.14*.56*E['k']+(.62+.0)*g)
+    look(tl,[(0,(-7.3,-.9,.75),(-1.3,-.06,-1.05),44,(-1.6,0,-1.6),.22),(2.4,(-7.0,-.7,.60),(-1.3,-.06,-1.05),44,(-1.5,0,-1.5),.22),(L,(-7.0,-.62,.60),(-1.3,-.06,-1.0),44.5,(-1.5,0,-1.3),.22)])
+def show(L):
+    for o in EXTRA: o.hide_render=o not in L
+    for o in MAIN+list(D_.children)+DROP+BUDO: o.hide_render=o not in L
+EXTRA=TUBES+TIPSET
 def camera_(t):
     for a,b,K in SEG:
         if a<=t<b:
             for p,q in zip(K,K[1:]):
                 if t<=q[0] or q is K[-1]: k=e(t,p[0],q[0]); return shoot(mix(p[1],q[1],k),mix(p[2],q[2],k),p[3]*(1-k)+q[3]*k,mix(p[4],q[4],k),p[5]*(1-k)+q[5]*k)
 def frame(t):
+    i=min(max(sum(t>=x-1e-6 for x in TNEW)-1,0),len(TOLD)-1); L=TNEW[i+1]-TNEW[i]; tl=t-TNEW[i]; q=TOLD[i]
+    BUD.rotation_mode='XYZ'
+    if q in('buy','tip'): baby_(t,'cry'); return (buyscene if q=='buy' else tipscene)(tl,L)
+    show(MAIN+BUDO+list(D_.children)+DROP); t=q[0]+tl*(q[1]-q[0])/L+1e-6
     Z=surf(XG,YG,t); co=CO.copy(); co[:NX*NY,2]=(ZW+Z).ravel(); rim=co[NX*NY:]; W.data.vertices.foreach_set('co',co.ravel()); W.data.update()
     baby_(t,'cry' if 2.45<=t<CUT[0] or CUT[2]+.15<=t<23.95 else 'laugh' if t>=23.95 else 'sleep')
     # the earbud: up out of the way, down to work, then a small push against every wave
