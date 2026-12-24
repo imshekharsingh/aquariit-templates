@@ -20,7 +20,7 @@ DO NOT SAY: that 1 is always enough (a card with its own number needs a higher o
 SCOUT: DONE 24 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 24 Dec 56 words, 22.13 s, 2.53 w/s (voice pack 1f83b968dca9, af_heart .86)
+SCRIPT: TIMED 24 Dec 56 words, 22.17 s, 2.53 w/s (voice pack 0505066662cb, af_heart .86)
 SCRIPT: Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. / The header has no number, so the card lands on top. / Here's the fix: number the header, not the menu. / Now the header goes up one, and takes the menu along. / Works on dropdowns, popups and banners.
 
 ## GATE (18 items)
@@ -59,8 +59,9 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - OWNERCHECK N14 FAIL: hits +9.2 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 26 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL c0339f24 STRAY 21.2s words after the script ends: "drop" 21.2 s (1.00), "-downs." 21.5 s (0.84) (+1 more)
-UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:24Z)
-SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:24Z)
-HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:24Z)
+LOCAL DRAFT: FAIL 541d83b4 DRAFT CHECKS did not finish
+UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
+SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
+HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
 HERO ACTS: FAIL HERO ACTS 73 %; HERO STANDS 11.0-15.3 s
+PREFLIGHT-ALL: PASS 541d83b4 (showreel-110-menuunder, 51 s)

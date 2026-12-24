@@ -180,7 +180,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.num2, k: 'tap', g: .34, p: 4 }, { t: A.up - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.up + .5, k: 'tap', take: 'paper_snap', g: .4 }, { t: A.takes + .1, k: 'swish', take: 'paper_open', d: .8, g: .34, p: -1 }, { t: A.takes + .9, k: 'thud', g: .34 });
     [A.tooltips, A.drops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })

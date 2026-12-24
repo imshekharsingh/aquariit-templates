@@ -2,7 +2,7 @@
  "name": "showreel-110-menuunder",
  "seek": "scripts/explainer/110-menuunder.html",
  "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
- "dur": 24.1,
+ "dur": 24.2,
  "fps": 60,
  "grain": 4,
  "vignette": true,
