@@ -6,9 +6,9 @@
   {"from": 5.3, "to": 6.4, "lines": ["So it {o:drops.}"], "y": 1412},
   {"from": 6.8, "to": 8.4, "lines": ["And there's", "the mouse {o:again.}"], "y": 1412},
   {"from": 8.79, "to": 9.88, "lines": ["Here's the fix:"], "y": 1412},
-  {"from": 9.88, "to": 11.9, "lines": ["put the hover on", "the {b:slot} around it."], "y": 1412},
-  {"from": 12.22, "to": 13.65, "lines": ["Now the card", "can {b:jump,}"], "y": 1412},
-  {"from": 13.65, "to": 15.8, "lines": ["and the slot {b:stays}", "under the mouse."], "y": 1412},
+  {"from": 9.88, "to": 11.9, "lines": ["put the hover on", "the {o:slot} around it."], "y": 1412},
+  {"from": 12.22, "to": 13.65, "lines": ["Now the card", "can {o:jump,}"], "y": 1412},
+  {"from": 13.65, "to": 15.8, "lines": ["and the slot {o:stays}", "under the mouse."], "y": 1412},
   {"from": 0.0, "to": 15.8, "pill": "WEB FIX"},
   {"from": 15.8, "to": 17.2, "pill": "{o:Follow} for a one-line fix every day"}
 ]

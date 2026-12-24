@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-31T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "popcorn",
+    "name": "c3-why-popcorn-pops",
+    "frames": "576",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-popcorn-pops",
+    "captions": "popcorn.captions.json",
+    "sound": "snd_popcorn.py",
+    "voice_run": "51522893339"
+  }
+}

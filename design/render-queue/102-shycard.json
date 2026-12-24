@@ -1,0 +1,22 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-28T13:00",
+  "since": "2026-12-24T17:45",
+  "order": 100,
+  "inputs": {
+    "scene": "shycard",
+    "name": "102-shycard",
+    "frames": "413",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "102-shycard",
+    "captions": "shycard.captions.json",
+    "sound": "snd_shycard.py",
+    "voice_run": "51505698982"
+  },
+  "minutes": 66
+}

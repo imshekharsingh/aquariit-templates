@@ -5,9 +5,9 @@
   {"from": 4.98, "to": 6.25, "lines": ["The mouse", "{o:falls in,}"], "y": 1412},
   {"from": 6.25, "to": 7.8, "lines": ["and the menu", "thinks {o:you left.}"], "y": 1412},
   {"from": 8.26, "to": 9.35, "lines": ["Here's the fix:"], "y": 1412},
-  {"from": 9.35, "to": 11.4, "lines": ["an {b:invisible bridge}", "across the gap."], "y": 1412},
-  {"from": 11.83, "to": 13.35, "lines": ["Now the mouse", "{b:walks over,}"], "y": 1412},
-  {"from": 13.35, "to": 15.0, "lines": ["and the menu", "{b:stays open.}"], "y": 1412},
+  {"from": 9.35, "to": 11.4, "lines": ["an {o:invisible bridge}", "across the gap."], "y": 1412},
+  {"from": 11.83, "to": 13.35, "lines": ["Now the mouse", "{o:walks over,}"], "y": 1412},
+  {"from": 13.35, "to": 15.0, "lines": ["and the menu", "{o:stays open.}"], "y": 1412},
   {"from": 0.0, "to": 15.0, "pill": "WEB FIX"},
   {"from": 15.0, "to": 16.4, "pill": "{o:Follow} for a one-line fix every day"}
 ]

@@ -1,0 +1,14 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-30T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "story_soup",
+    "name": "story-7-soup",
+    "frames": "636",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}

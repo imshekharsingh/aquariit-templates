@@ -6,10 +6,10 @@
   {"from": 7.33, "to": 8.96, "lines": ["The browser can't", "slide to a height"], "y": 1412},
   {"from": 8.96, "to": 9.95, "lines": ["it {o:doesn't know.}"], "y": 1412},
   {"from": 10.3, "to": 11.4, "lines": ["Here's the fix:"], "y": 1412},
-  {"from": 11.4, "to": 12.95, "lines": ["open a {b:grid row}", "instead,"], "y": 1412},
-  {"from": 12.95, "to": 14.2, "lines": ["{b:from zero to one.}"], "y": 1412},
-  {"from": 14.6, "to": 15.7, "lines": ["Now it {b:rolls out}"], "y": 1412},
-  {"from": 15.7, "to": 17.8, "lines": ["and {b:gently} moves", "the button along."], "y": 1412},
+  {"from": 11.4, "to": 12.95, "lines": ["open a {o:grid row}", "instead,"], "y": 1412},
+  {"from": 12.95, "to": 14.2, "lines": ["{o:from zero to one.}"], "y": 1412},
+  {"from": 14.6, "to": 15.7, "lines": ["Now it {o:rolls out}"], "y": 1412},
+  {"from": 15.7, "to": 17.8, "lines": ["and {o:gently} moves", "the button along."], "y": 1412},
   {"from": 0.0, "to": 17.8, "pill": "WEB FIX"},
   {"from": 17.8, "to": 19.2, "pill": "{o:Follow} for a one-line fix every day"}
 ]

@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-02T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "nightlogo",
+    "name": "114-nightlogo",
+    "frames": "391",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "114-nightlogo",
+    "captions": "nightlogo.captions.json",
+    "sound": "snd_nightlogo.py",
+    "voice_run": "51568592926"
+  },
+  "minutes": 63
+}
