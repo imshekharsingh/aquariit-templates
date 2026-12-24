@@ -2,7 +2,7 @@
 from paper import *
 S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-scoop'); NF=int(os.environ.get('SC_FRAMES','461'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
-cream=mat('cream',(.93,.87,.76),.5); rasp=mat('rasp',(.62,.018,.07),.38,coat=.35); wafer=mat('wafer',(.86,.50,.20),.6); dark=mat('dark',(.034,.008,.024),.35,coat=.4); pist=mat('pist',(.36,.50,.16),.55); counter=mat('counter',(.33,.45,.34),.7,sheen=.2)
+cream=mat('cream',(.93,.87,.76),.5); C=colours()
 # --- when things happen (s), from the word times of the voice take
 B=dict(open=[.08,2.56,5.42,8.95],shut=[1.75,4.9,7.16,10.0],code=11.45,roll=14.85,rolled=16.5)
 W,MH,TOP=8.0,3.9,2.2; REST=TOP-.98; OPEN=TOP-MH-.98       # menu width, height and top edge; where the button waits, closed and open
@@ -25,26 +25,26 @@ def front(t): u=rolled(t)*MH; return TOP-u-(.60-.42*rolled(t))*(.15+.85*ease(t,B
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE))
-field=slab('field',W,1.4,.42,.36,pic('field',.35,.4),cream,(0,TOP+.95,.1)); button=slab('button',W,1.5,.5,.46,pic('button',.35,.4),rasp)
-hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),cream,cream,soft,NF,40,160)
-cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
-touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.62,.018,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
-mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
+slab('page',9.6,15.6,.9,.36,pic('page'),C['slate'],(0,-.3,TABLE))
+field=slab('field',W,1.4,.42,.36,pic('field',.35,.4),C['slate'],(0,TOP+.95,.1)); button=slab('button',W,1.5,.5,.46,pic('button',.35,.4),C['verm'])
+hard=sheet('hard',W,MH,.4,.12,pic('menu'),C['butter'],C['butter'],stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),C['butter'],C['butter'],soft,NF,40,160)
+cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,120)
+touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
+mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['night']],smooth=False)
 # --- sprinkles on the ice cream counter: they show the jolt
-rng=np.random.default_rng(4)
-SP=[]; hue=[rasp,cream,pist,wafer]
-for i in range(14):
-    side=rng.choice([-1,1]); x=side*rng.uniform(5.2,6.4); y=rng.uniform(-9,9)
+rng=np.random.default_rng(9)
+SP=[]; hue=[C['verm'],cream,C['butter'],cream]
+for i in range(7):
+    side=rng.choice([-1,1]); x=side*rng.uniform(5.2,6.4); y=rng.uniform(-1.5,9)      # none beside or under the captions
     o=tube('sprinkle',[(-.26,0,0),(.26,0,0)],.09,hue[i%4],seg=12); o.data.use_fill_caps=True; o.location=(x,y,TABLE+.09); o.rotation_euler=(0,0,rng.uniform(0,3.1)); SP.append((o,rng.uniform(.5,1.),o.rotation_euler.z,rng.uniform(-4,4)))
 def hop(t,g):
     "height of a loose sprinkle after the last slam"
     a=max([q for q in B['open'] if q<=t],default=None)
     if a is None: return 0.,0.
     k=t-a; T=.42*g; return (max(0,3.2*g*(k/T)*(1-k/T)),min(k/T,1)) if k<T*1 else (.35*g*max(0,math.sin(math.pi*min(1,(k-T)/(.4*T)))),1.)
-light()
+dark()
 cam=camera(60)
-SHOT=[(-3,-.9,-.5,24.5,42,22,10,.75),(2.4,-.85,-.5,25,41,20,9,.7),(6.5,-.6,-.5,27.5,37,16,7,.6),(10,-.5,-.3,29,34,13,5,.55),(12.2,-.25,.1,34.5,27,8,3,.5),(20,-.2,.1,34.8,23,6,2,.45)]
+SHOT=[(-3,-1.75,-.2,28,38,18,8,.7),(2.4,-1.65,-.2,28.2,37.5,17,7.5,.65),(6.5,-1.0,-.3,28.6,36,15,6.5,.6),(10,-.5,-.3,29.4,34,13,5,.55),(12.2,-.25,.1,34.5,27,8,3,.5),(20,-.2,.1,34.8,23,6,2,.45)]
 TAPS=[*B['open'],*B['shut'],B['roll']-.05]
 for f in range(NF):
     t=f/FPS; j=jolt(t); shot(cam,f,SHOT)
