@@ -8306,7 +8306,7 @@
   "channel": "c3",
   "engine": "c3-3d",
   "concept": "Turns Out · Why is it like that? Nº 3: why are manhole covers round? Night street after rain: a square lid tips up, turns onto its hole's diagonal and drops down its own hole with a clang; corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams on the lip and lies back down.",
-  "note": "23 Dec 2026, thread 'Rethink the Turns Out channel': night rework (cut 4 + framing fixes) after the coordinator sent build 3 back; tests a silent 2.6 s action opening before the question. Uploads only on the client's approval in the app; suggested Thu 24 Dec 20:00.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': remade in Blender (scripts/blender/manhole.py, words by c3_titles.py, sound by snd_manhole.py). A silent 1.5 s fall opens it, before the question. Uploads only on the client's approval in the app; planned Sat 26 Dec 20:00.",
   "postOn": "2026-12-26",
   "postAt": "20:00",
   "hidden": false,
@@ -8342,7 +8342,7 @@
    "image": "scripts/cover/art/showreel-c3-why-manhole.jpg"
   },
   "style": {
-   "lengthS": 24.2,
+   "lengthS": 25.2,
    "wordsPerS": 2.4,
    "shotChanges": 0,
    "hookType": "question",
