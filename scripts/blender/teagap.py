@@ -32,11 +32,11 @@ def arrow(name,g,z0,z1,m):
 mouse=empty('mouse'); mouse.scale=(.8,)*3; arrow('rim',1.17,0,.30,C['ink']).parent=mouse; arrow('body',.90,.10,.40,C['white']).parent=mouse
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['night']],smooth=False)
 # --- a cup of tea
-cup=empty('cup'); cup.location=(-5.9,8.4,TABLE)
+cup=empty('cup'); cup.location=(-7.0,9.7,TABLE)
 for o in(lathe('saucer',[(0,0),(1.4,0),(2.5,.38),(2.55,.46),(2.45,.48),(1.4,.14),(0,.12)],m=milk,seg=160),lathe('bowl',[(0,.12),(.8,.12),(1.45,.9),(1.7,1.75),(1.62,1.78),(1.36,.95),(.7,.3),(0,.26)],m=plum,seg=160),lathe('drink',[(0,1.42),(1.50,1.42),(1.50,1.44),(0,1.45)],m=tea,seg=96),tube('ear',[(1.52+.62*math.sin(a),0,1.12+.42*math.cos(a)) for a in np.linspace(.1,2.9,20)],.11,plum)): o.parent=cup
 cup.rotation_euler=(0,0,.6)
 dark(); cam=camera(60)
-SHOT=[(-3,-1.1,.2,25,42,22,10,.75),(2.6,-1.05,.2,25.5,41,20,9,.7),(6.8,-.9,-.1,27.5,37,16,7,.6),(9.2,-.7,-.1,29,34,13,5,.55),(11.6,-.15,-.2,34.5,27,8,3,.5),(18,-.1,-.2,34.8,23,6,2,.45)]
+SHOT=[(-3,-1.8,.4,27.5,39,18,8,.7),(2.6,-1.7,.4,27.7,38,17,7.5,.65),(6.8,-1.0,-.1,28,36,15,6.5,.6),(9.2,-.7,-.1,29,34,13,5,.55),(11.6,-.15,-.2,34.5,27,8,3,.5),(18,-.1,-.2,34.8,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); y=tip(t); over=ease(t,B['lay'],B['lay']+.5)
     # the rolled-up menu slides under the mouse and lifts it (1.15)
