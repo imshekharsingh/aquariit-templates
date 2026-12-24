@@ -8974,7 +8974,6 @@
  },
  "showreel-story-2-bus-stop": {
   "channel": "story",
-  "engine": "blender",
   "title": "The dog at the bus stop",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-25",
@@ -8982,11 +8981,29 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "The dog at the bus stop"
+  "caption": "Every morning, half a sandwich. Every morning, the same bus.\nHe thought he knew why the dog was there.\n\nSend this to someone who'd notice.",
+  "concept": "One Last Thing Nº 2: an old man shares his sandwich with a dog at the bus stop every morning; one winter the dog is gone, and we see who was looking after whom.",
+  "hashtags": [
+   "#shortstory",
+   "#dog",
+   "#wordless",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "dog story",
+   "guide dog",
+   "kindness",
+   "bus stop"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-2-bus-stop.jpg"
+  }
  },
  "showreel-story-3-tree": {
   "channel": "story",
-  "engine": "blender",
   "title": "The tree by the gate",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
@@ -8994,7 +9011,26 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "The tree by the gate"
+  "caption": "They planted one tree together. Then he left.\n\nSend this to someone you should call today.",
+  "concept": "One Last Thing Nº 3: a parent and a child plant one tree; the child leaves, and every spring without him is planted beside it.",
+  "hashtags": [
+   "#shortstory",
+   "#wordless",
+   "#family",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "life story",
+   "parents",
+   "coming home",
+   "trees"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-3-tree.jpg"
+  }
  },
  "showreel-story-4-neighbour": {
   "channel": "story",
@@ -9516,7 +9552,7 @@
   "channel": "web",
   "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\n\nShrinking header or fixed size: which do you prefer? 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
@@ -9551,7 +9587,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The fault is clear without sound, the slider explains it simply, and the fix is one line you can paste. Judged from the sheet and the cover, without the sound.",
+   "by": "coordinator 24 Dec 15:07 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-107-innerradius": {
   "channel": "web",
