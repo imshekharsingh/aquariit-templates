@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "popupx",
+    "name": "116-popupx",
+    "frames": "379",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "116-popupx",
+    "captions": "popupx.captions.json",
+    "sound": "snd_popupx.py",
+    "voice_run": "51568604042"
+  },
+  "minutes": 62
+}

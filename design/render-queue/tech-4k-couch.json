@@ -1,0 +1,20 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2026-12-31T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "tv",
+    "name": "tech-4k-couch",
+    "frames": "624",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-4k-couch",
+    "captions": "tv.captions.json",
+    "sound": "private"
+  }
+}

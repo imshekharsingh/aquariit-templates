@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:15 IST · claude/project-thread-yk8mhd · Render queue
+- Big reel renders start by themselves from 17:45 IST today: one file per reel in design/render-queue/ (README.md there: how to join, limits, how to stop it).
+- .github/workflows/render-queue.yml runs scripts/render-queue.mjs: 16 machines at most, 10 around uploads, no starts 12:30-14:30, failed parts retried once.
+- Don't start blender.yml for a full reel by hand while it is on.
 ## 24 Dec 2026 ~18:55 IST · claude/retoggle-uploads-on · re.toggle uploads on (Instagram + Shorts)
 - Client 18:49 IST: first piece today. Instagram key check 51592954717 and Shorts check 51592842341 OK; his approval in the app is still the only release.
 ## 24 Dec 2026 ~18:30 IST · claude/fifth-slot-retoggle · re.toggle (fifth channel) joins the Instagram and Shorts uploaders, both switched off
