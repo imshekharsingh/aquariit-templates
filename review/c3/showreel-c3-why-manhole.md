@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-manhole (c3, postOn 2026-12-26 postAt 20:00 IST)
+# Review: showreel-c3-why-manhole (c3, postOn 2026-12-25 postAt 20:00 IST)
 
 IDEA: Why are manhole covers round? Cold open seen from below: a square lid tips over its hole, turns corner to corner and falls through at the camera. Clang, dark. Then the question on a wet night street, and "One big reason: a square one can do that." A circle is the same width every way, so the round lid jams in its hole and cannot fall in on the people working below.
 STEP: Remade in Blender on the client's word (24 Dec 01:40 IST). Stills, a rough cut and the full-size final frames were passed by the coordinator (24 Dec 05:23 IST).
@@ -7,7 +7,7 @@ FILES: scripts/blender/manhole.py, manhole.captions.json, snd_manhole.py. script
 TRIED AND REJECTED: the older three.js versions (flat, "not good enough"); a long question shot (nothing moved until the car); a cut from black straight to the street; the source on screen; a two-line end card over the lid.
 ## CLIENT
 CURRENT DRAFT: #1
-- OWNER CHAT CALL 2026-12-24: studio decides (design/posting-plan.md; the coordinator passed the final frames for Sat 26 Dec 20:00)
+- OWNER CHAT CALL 2026-12-24: studio decides (design/posting-plan.md; the coordinator passed the final frames for Sat 26 Dec 20:00, moved to Fri 25 Dec 20:00 on the client's 24 Dec 09:15 IST ask)
 CLIENT NOTES: 0 of 0 hold (draft #1)
 ## LOCKED
 - 1. The opening: the square lid falls through its own hole towards the camera; clang; dark; only then the question.
@@ -22,7 +22,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene; Kokoro af_heart at 0.85, voice pack 1f989f203068; every line falls on its picture
 8. Sound: PASS: scrape, a beat of silence, the clang at 1.51 s; quieter clangs at 7.44 and 11.12; the round lid jams at 16.2 between lines; VOICE CLEAR PASS (effects 14 dB+ under the voice); -14.0 LUFS, peak -1.9 dB. Measured, not listened to by a person yet
 10. Facts: PASS: NYC Department of Environmental Protection via Untapped New York (round covers can't fall in, fit any way); Live Science (a square cover can fall through diagonally); "one big reason", because there are others
-11. Post data: PASS: captions.json entry (channel, postOn 2026-12-26, postAt 20:00, caption, keywords); sources named in the caption, not on screen
+11. Post data: PASS: captions.json entry (channel, postOn 2026-12-25, postAt 20:00, caption, keywords); sources named in the caption, not on screen
 17. Strobes: PASS: FLOW: strobes 0 by the scene's timing: one fall to dark at 1.5 s and one slow fade up at 2.0 s, headlights sweep over 0.4 s or more, no flashes
 
 # Earlier three.js version (23 Dec, replaced)
