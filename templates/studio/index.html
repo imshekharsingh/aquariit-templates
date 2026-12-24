@@ -1249,7 +1249,7 @@ function untilTxt(d, at){ var ms = Date.parse(d + 'T' + (at || DEFAULT_AT) + ':0
 // where he is: "2 of 7 on Sat 26 Dec", or "2 of 5 in this row" while one row is picked; the count is of all its reels, so it holds still while he approves
 function rowOf(x){ var r = SCREEN === 'today' ? rowPick() : ''; return r && rowId(x) === r ? r : ''; }
 function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEAD : 1); k++) l = l.concat(dayItems(row ? addDays(today(), k) : x.day).filter(function(y){ return y.name && /^(ready|posted|review|rework)$/.test(y.st) && (!row || rowId(y) === row); }));
-  var i = l.map(rkey).indexOf(rkey(x)), at = relDay(x.day) + (x.at ? ', ' + clock(x.at) : ''); return at + (i >= 0 && l.length > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + l.length + (row ? '' : ' that day') : ''); }
+  var i = l.map(rkey).indexOf(rkey(x)), at = relDay(x.day) + (x.at ? ', ' + clock(x.at) : ''); return at + (i >= 0 && l.length > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + l.length + (row ? ' ' + chLabel(x) : ' that day') : ''); }
 // after his answer the sheet says what was decided and names the next reel on a button; nothing opens by itself (client 24 Dec 2026: "I click on the next one,
 // and then I realize that I just approved web trial, now I'm at turns out"). after(null) = saving, after(true) = saved, after(false) = not saved
 function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey(x), rest = list.filter(function(y){ return rkey(y) !== k; }), nx = rest.filter(function(y){ return y.day > x.day || (y.day === x.day && rowIx(y) > rowIx(x)); })[0] || rest[0], mine = null;
