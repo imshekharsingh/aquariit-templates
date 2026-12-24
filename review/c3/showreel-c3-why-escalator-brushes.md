@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-escalator-brushes (c3, postOn 2026-12-29 postAt 20:00 IST)
+# Review: showreel-c3-why-escalator-brushes (c3, postOn 2026-12-26 postAt 20:00 IST)
 
 IDEA: Why do escalators have brushes? Opens on the habit: a red sneaker polishing itself on the brush. "These brushes aren't for cleaning your shoes." The brush slides away and shows the gap between the moving step and the still wall; a loose lace is pulled in. The brush comes back over the gap, its bristles touch the shoe, and the foot moves away. End card: "Not a shoe brush. A warning."
 STEP: Made in Blender (24 Dec). Stills, then three rough cuts; the coordinator passed the second one for a final with three fixes, made in the third (a new opening from the front, a shorter middle, the brush arrives on its word).
@@ -17,4 +17,4 @@ CLIENT NOTES: 0 of 0 hold
 Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md) are filled in from the full-size frames after the render. Until then:
 
 10. Facts: PASS: California Title 8 section 3126.2 (skirt brushes guard against entrapment); US CPSC (tie shoes, stand in the centre of the step, avoid the sides); Elevator World (a soft barrier over the small gap and a warning to passengers, not for cleaning shoes)
-11. Post data: PASS: captions.json entry (channel, postOn 2026-12-29, postAt 20:00, caption, keywords); sources named in the caption
+11. Post data: PASS: captions.json entry (channel, postOn 2026-12-26, postAt 20:00, caption, keywords); sources named in the caption
