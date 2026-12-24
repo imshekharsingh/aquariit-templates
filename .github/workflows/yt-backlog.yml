@@ -44,4 +44,4 @@ jobs:
           REEL: ${{ steps.next.outputs.reel }}
           DRY: ${{ github.event_name == 'schedule' && '0' || inputs.dry }}
         run: |
-          for i in 1 2 3; do node scripts/yt-publish.mjs && exit 0; [ $i = 3 ] || sleep 60; done; exit 1
+          for i in 1 2 3; do LAST=$([ $i = 3 ] && echo 1 || echo 0) RUN="$GITHUB_RUN_ID-$i" node scripts/yt-publish.mjs && exit 0; [ $? = 2 ] && exit 2; [ $i = 3 ] || sleep 60; done; exit 1

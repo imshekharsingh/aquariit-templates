@@ -14,5 +14,10 @@ console.log(`UPLOADER LIST ${new Date().toISOString()}: ${auto.reels.length} app
 for (const r of auto.reels) { const rv = await read('/api/review/' + encodeURIComponent(r.key));
   console.log(`UPLOAD ${r.postOn} ${r.postAt} IST ${r.trial ? 'TRIAL' : 'NORMAL'} ${r.ch} ${r.reel} key=${r.key} state=${r.state} why="${r.why}" approval=${rv.state}/${rv.valid === true ? 'valid' : 'NOT VALID'} tries=${r.tries}${r.permalink ? ' ' + r.permalink : ''}${r.error ? ' ERROR ' + r.error : ''}`);
   console.log(`  SHORT ${shorts[r.key] ? 'already up ' + (shorts[r.key].url || '') : 'follows the Instagram post'}`); }
+// everything else with a decision or a slot from today to two days ahead, and why the uploader does not have it
+const day = (n) => new Date(Date.now() + 5.5 * 36e5 + n * 864e5).toISOString().slice(0, 10), caps = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')), all = (await read('/api/review')).reviews || {};
+const near = Object.keys(caps).filter((n) => caps[n] && !caps[n].hidden && !caps[n].sample && caps[n].postOn >= day(0) && caps[n].postOn <= day(2)), listed = new Set(auto.reels.map((r) => r.key));
+for (const k of new Set([...near, ...Object.keys(all)])) { if (listed.has(k)) continue; const rv = await read('/api/review/' + encodeURIComponent(k));
+  console.log(`NOT IN LIST ${k}: ${rv.state || 'no decision'}${rv.day ? ' ' + rv.day + ' ' + (rv.time || '') : ''}${rv.why ? ' (' + rv.why + ')' : ''}${rv.at ? ' at ' + rv.at : ''}`); }
 console.log('SHORTS SWITCHES ' + JSON.stringify(ycfg.channels || ycfg).slice(0, 700));
 console.log('YOUTUBE CONNECTED ' + JSON.stringify(yt).slice(0, 1200));
