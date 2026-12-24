@@ -73,6 +73,13 @@
       "kind": "experiment",
       "first_line": "Photos flash white as they load? 📷",
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle"
+    },
+    {
+      "day": "2026-12-28",
+      "reel": "showreel-99-paytap",
+      "kind": "experiment",
+      "first_line": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.",
+      "why": "Experiment 10: the 3D look of the clip the client picked 24 Dec (web-app-layers), on a new topic (a closed cookie banner at opacity 0 still takes the taps); judge skip < 50 % and reach > 1,140 against 97-toggle and 98-photoflash"
     }
   ],
   "history": [

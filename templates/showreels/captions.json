@@ -8690,5 +8690,57 @@
    "payoff": "fact"
   },
   "status": "finishing"
+ },
+ "showreel-99-paytap": {
+  "channel": "web",
+  "engine": "blender",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
+  "hidden": false,
+  "caption": "Pay button does nothing when you tap it? \ud83d\udcb3 Something you closed may still be lying on top of it.\n\nA banner faded to opacity: 0 can't be seen, but it's still there and still takes every tap. Add visibility: hidden to the closed state and taps go through again. It also stops the keyboard and screen readers from landing on a banner nobody can see.\n\nKeep your fade: put visibility in the transition too, or the banner vanishes at once.\n\n.banner { transition: opacity .3s, visibility .3s; }\n.banner.closed { opacity: 0; visibility: hidden; }\n\nSend this to whoever built the page that ignored you.\n\nFollow for a one-line fix every day.\n\nHas a button ever ignored you like this? Yes or no \ud83d\udc47",
+  "aiLabel": false,
+  "about": "Trial exp 10 (3D look, the client's pick 'web-app-layers is the best'): Pay now ignores every tap because the closed cookie banner still lies over it at opacity 0; the layers lift to show it, and visibility: hidden removes it.",
+  "concept": "Trial exp 10 (3D look, the client's pick 'web-app-layers is the best'): Pay now ignores every tap because the closed cookie banner still lies over it at opacity 0; the layers lift to show it, and visibility: hidden removes it.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-99-paytap.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uxdesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "button not working on mobile",
+   "opacity 0 still clickable",
+   "visibility hidden css",
+   "cookie banner blocking clicks",
+   "invisible overlay",
+   "css tips",
+   "web design"
+  ],
+  "sources": [
+   {
+    "title": "MDN: opacity (an element at 0 still registers pointer events)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity"
+   },
+   {
+    "title": "MDN: visibility (hidden can't take focus and leaves the accessibility tree; animates as a discrete step)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility"
+   }
+  ],
+  "palette": "light",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone whose app layers lift off the desk to show the invisible banner over the Pay button",
+   "hookType": "statement",
+   "lengthS": 16.9,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  }
  }
 }
