@@ -9,7 +9,7 @@ Format (at most 6 lines):
 
 
 ## 24 Dec 2026 ~10:20 IST · claude/project-thread-sibtsj · Turns Out Nº 5: jar pop scene, real recorded sounds
-- scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pops frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
+- scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pop frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
 - scripts/blender/realsound.py: a mix from CC0 recordings only (FSD50K, fetched by number at mix time): room 30 dB under the voice, effects down 6 dB under words, -14 LUFS. Reusable by any snd_*.py.
 - egg_dent.py (why a boiled egg has a dent, Nº 7, Tue 29 Dec, 588 frames) and popcorn.py (why popcorn pops, Nº 9, Thu 31 Dec, 576 frames), each with captions and the egg's sound file, in the same way.
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
