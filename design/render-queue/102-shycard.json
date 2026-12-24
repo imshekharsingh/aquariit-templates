@@ -11,5 +11,11 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "102-shycard",
+    "captions": "shycard.captions.json",
+    "sound": "snd_shycard.py",
+    "voice_run": "51505698982"
   }
 }

@@ -11,5 +11,11 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "114-nightlogo",
+    "captions": "nightlogo.captions.json",
+    "sound": "snd_nightlogo.py",
+    "voice_run": "51568592926"
   }
 }

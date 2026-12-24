@@ -10,5 +10,11 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "116-popupx",
+    "captions": "popupx.captions.json",
+    "sound": "snd_popupx.py",
+    "voice_run": "51568604042"
   }
 }

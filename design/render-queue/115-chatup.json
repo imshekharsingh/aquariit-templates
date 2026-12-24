@@ -10,5 +10,11 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "115-chatup",
+    "captions": "chatup.captions.json",
+    "sound": "snd_chatup.py",
+    "voice_run": "51568598321"
   }
 }

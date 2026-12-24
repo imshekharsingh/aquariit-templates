@@ -10,5 +10,11 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "107-lineup",
+    "captions": "lineup.captions.json",
+    "sound": "snd_lineup.py",
+    "voice_run": "51517779709"
   }
 }
