@@ -113,3 +113,11 @@ REQUIRED for new scenes (design/kit-upgrades.json K14; every scene that existed 
 82-signpad (hook, one big hero card at 38 % of the frame, code-card ending, keep frame) with the hero UI in Inter and every kit block (--gold46 keeps the
 old gold). Tech and Turns Out starters stay on their golds until a bar reel of theirs is built on the current kit (skydive-mac is provisional,
 parking-signs predates K12): the morning audit moves them when one is. Test scripts/qa/parts-kit-test.mjs (npm run check).
+
+## K16 November web starter (24 Dec 2026, morning audit)
+The two reels that went back to the November question opening kept more viewers in the first 3 s (88-pinchzoom 48 % skipped, 92-textjump 43 %) than the four on the fixed title
+(58-69 %), but the starter still copied the fixed-title page, so every builder rebuilt the opening by hand from an old reel. `node scripts/starter.mjs web <slug> --nov [--trial]`
+now writes the scene from scripts/kit/nov-starter.html (question lit word by word, small card already broken, card rises) and its config. Two deck kinds (`var DECK = 'number'` or
+`'split'`) so reels in a row need not look the same. Topic parts are marked CHANGE:. Also repaired: design/kit-styles.json held objects in its rotation, so the starter printed
+"[object Object]" as the motion style. Test scripts/qa/nov-starter-test.mjs (npm run check). It is a starting page, not a required look. Before/after: project files
+kit-upgrades/K16-nov-starter/.

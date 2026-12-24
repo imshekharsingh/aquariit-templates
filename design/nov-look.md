@@ -11,6 +11,9 @@ Frames: review/bar/web-19-numbers.jpg, /mnt/project-files/nov-look/ (old-vs-now-
 Wed 23 main web reel and Wed 23 web trial (reworked today for 20:00), Thu 24 main web reel, Fri 25 web trial. Every other reel keeps
 web-ink-vermilion until the numbers say otherwise (read: 3 s skip under 50 % and reach over 1,140 at 24 h, then confirm on the next few).
 
+**Start from the starter (24 Dec):** `node scripts/starter.mjs web <slug> --nov` (add `--trial` for a trial) writes this opening and look with an example topic; replace the parts
+marked CHANGE:. Pick the deck the last two reels did not use.
+
 ## The look (stage 540 x 960; double every px for 1080 x 1920)
 - Ground: flat near-black `#111214` (Nº 04/08: `#121110`), NO gradient, no navy, no purple lift, no glow pools. Light grain (config grain 4) +
   vignette true. Nothing else in the room.

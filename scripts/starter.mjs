@@ -8,6 +8,9 @@
 //                                          techreel/topics/gold3d-sample.json -> techkit/scenes/<slug>.html, techreel/topics/<slug>.json
 //   node scripts/starter.mjs web <slug>    scripts/explainer/tabwiggle.html/.json -> scripts/explainer/<slug>.html/.json
 //                                          (also: node scripts/explainer/newweb.mjs <slug> --gold)
+//   node scripts/starter.mjs web <slug> --nov [--trial]
+//                                          the November opening (24 Dec 2026, design/nov-look.md): scripts/kit/nov-starter.html -> scripts/explainer/<slug>.html
+//                                          + its config; --trial = no series number. Test: scripts/qa/nov-starter-test.mjs
 //   node scripts/starter.mjs c3 <slug>     scripts/channel3/design/contrast2.js -> scripts/channel3/design/<slug>.js, scripts/channel3/grey-text.json
 //                                          -> scripts/channel3/<slug>.json (then node scripts/channel3/design/build.mjs <slug>)
 //   [--force] overwrites existing files.
@@ -63,7 +66,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), force = args.includes('--force');
 const [ch, slug] = args.filter((a) => !a.startsWith('--'));
 if (!['tech', 'tech3d', 'web', 'c3'].includes(ch) || !/^[a-z0-9-]{2,40}$/.test(slug || '')) {
-  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
+  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--nov [--trial]: web in the November look] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
 }
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 const put = (p, s) => {
@@ -149,6 +152,20 @@ if (ch === 'tech3d') {
   put(`techreel/topics/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 
+// THE NOVEMBER OPENING (24 Dec 2026, morning audit): the reels that went back to it held their first 3 s (88-pinchzoom 48 % skipped, 92-textjump 43 %)
+// against 58-69 % on the four before them; until now each builder rebuilt it from a finished reel. Written out as its own page, topic parts marked CHANGE:.
+if (ch === 'web' && args.includes('--nov')) {
+  put(`scripts/explainer/${slug}.html`, rd('scripts/kit/nov-starter.html'));
+  const c = JSON.parse(rd('scripts/explainer/96-popjump.json')), text = rd('scripts/kit/nov-starter.html').match(/var TEXT = "([^"]+)"/)[1];
+  let hi = 81; for (const f of readdirSync(join(root, 'scripts/explainer'))) if (f.endsWith('.json')) { const n = JSON.parse(rd('scripts/explainer/' + f)).series?.n; if (n > hi) hi = n; }
+  put(`scripts/explainer/${slug}.json`, JSON.stringify({ name: `showreel-NN-${slug}`, seek: `scripts/explainer/${slug}.html`,
+    _starter: { from: ['scripts/kit/nov-starter.html'], change: ['name (next Nº)', 'style', 'voice.text (= TEXT in the scene; the question first, then the words fix, now and works)', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene',
+      `design/colour-ledger.json web line: { "scene": "${slug}.html", "house": "web-nov-classic" }`] },
+    style: `${TODO}one line`, dur: 22, fps: 60, grain: 4, vignette: true, cover: 2.6, voice: { text: `${TODO}${text}`, voice: 'af_heart', speed: 0.9, gap: 0.55 },
+    caption: `${TODO}the question in the viewer's words\n\n<why it happens, the rule, where it applies>\n\nSend this to <who has this problem>.\n\nFollow for a one-line fix every day.\nTomorrow: <next web topic>`,
+    keywords: [], hashtags: [], sources: [], series: args.includes('--trial') ? {} : { n: hi + 1 },
+    qa: { subject: c.qa.subject, palette: c.qa.palette }, max_len: 24.5 }, null, 1) + '\n');
+} else
 // WEB STARTS AT THE BAR (21 Dec 2026; client 20 Dec 15:27 IST: "whether I look at it or not, kit should advance to provide that constant
 // experience"; design/bar-reels.json, design/bar-gate.md): a new web reel is a copy of the channel's BAR reel (web-82-signpad: posted 20 Dec, client
 // Good), not of the 25 Nov gold (46-tabwiggle fails UI CLEAN and sits below today's posts). The copy keeps the bar's frame: hook top-centre at
@@ -260,6 +277,7 @@ if (ch === 'c3') {
   put(cardPath(ch === 'tech3d' ? 'tech' : ch, name), cardTemplate(ch === 'tech3d' ? 'tech' : ch, name));
   if (ch === 'web') console.log(`  (web: rename ${cardPath(ch, name)} with the reel's Nº once it has one)`); }
 { const name = ch === 'tech' || ch === 'tech3d' ? `showreel-tech-${slug}` : ch === 'c3' ? `showreel-c3-${slug}` : `showreel-NN-${slug}`;
+  if (!args.includes('--nov')) {   // the November page does not use the beats kit, so it takes no turn in the rotation
   STY.k.used.push({ reel: name, style: STY.pick, date: new Date().toISOString().slice(0, 10) }); writeFileSync(styleFile, JSON.stringify(STY.k, null, 1) + '\n');
-  console.log(`  motion style: ${STY.pick} (least recently used; recorded in design/kit-styles.json)`); }
-console.log(`starter: ${ch} ${slug} from ${ch === 'web' && !args.includes('--gold46') ? 'the bar reel showreel-82-signpad' : 'gold ' + gold.name}. Fill every "CHANGE:" (grep -n CHANGE: on the new files), delete "_starter", then the captions.json entry and review file.`);
+  console.log(`  motion style: ${STY.pick} (least recently used; recorded in design/kit-styles.json)`); } }
+console.log(`starter: ${ch} ${slug} from ${args.includes('--nov') ? 'scripts/kit/nov-starter.html (the November opening)' : ch === 'web' && !args.includes('--gold46') ? 'the bar reel showreel-82-signpad' : 'gold ' + gold.name}. Fill every "CHANGE:" (grep -n CHANGE: on the new files), delete "_starter", then the captions.json entry and review file.`);
