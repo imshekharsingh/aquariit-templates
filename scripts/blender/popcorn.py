@@ -151,9 +151,12 @@ def setmesh(o, key, f):
     if CUR.get(o.name) == key: return
     CUR[o.name] = key; old = o.data; o.data = f()
     if old.users == 0 and old is not WHOLE: bpy.data.meshes.remove(old)
-_c = sorted((b for b in BED if math.hypot(b['x'] - DUD_AT.x, b['y'] - DUD_AT.y) < 15 and b['n'] > 5.2), key=lambda b: b['r'])
+_c = sorted((b for b in BED if math.hypot(b['x'] - DUD_AT.x, b['y'] - DUD_AT.y) < 27 and b['n'] > 5.2 and not (b['n'] > 13 and b['at'] < .16)), key=lambda b: b['r'])
 for b in BED: b['late'] = 0
-for i, b in enumerate(_c): b['late'] = 17.9 + 5.0 * (i + .5) / len(_c); b['at'] = max(.02, b['at'] * .5)
+_v = [b for b in _c if b['y'] > DUD_AT.y and abs(b['x'] - 4.9) < 3.4 + .26 * (b['y'] - DUD_AT.y)]      # the ones in the picture take turns until the end
+for q in (_v, [b for b in _c if b not in _v]):
+    for i, b in enumerate(q): b['late'] = 18.15 + 5.25 * (i + .2) / len(q)
+if os.environ.get('BL_DEBUG'): print('LATE', [(round(b['late'], 2), round(b['x'], 1), round(b['y'], 1)) for b in _v])
 def flyer(b, t, t0):
     "one neighbour: kernel until t0, then it jumps, turns and lands as a flake"
     u = t - t0; b['k'].hide_render = u >= 0; b['p'].hide_render = u < 0
