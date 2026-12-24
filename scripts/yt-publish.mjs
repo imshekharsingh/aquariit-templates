@@ -90,7 +90,9 @@ const dress = async (id) => {
     if (!hit) { console.log(`PLAYLIST: none called "${ycfg.playlist}" on the channel (there: ${(pls.j.items || []).map((x) => '"' + x.snippet.title + '"').join(', ') || 'none'}).`); return; }
     const there = await api(`/youtube/v3/playlistItems?part=id&playlistId=${hit.id}&videoId=${id}`);
     if (there.ok && (there.j.items || []).length) { console.log(`PLAYLIST: already in "${hit.snippet.title}".`); return; }
-    const add = await api('/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { playlistId: hit.id, resourceId: { kind: 'youtube#video', videoId: id } } }) });
+    const put = () => api('/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { playlistId: hit.id, resourceId: { kind: 'youtube#video', videoId: id } } }) });
+    // two Shorts on one channel can reach the playlist at the same moment; YouTube then answers 409 (or 5xx) to one of them, so it tries again
+    let add = await put(); for (let i = 0; i < 4 && !add.ok && (add.status === 409 || add.status >= 500); i++) { await new Promise((r) => setTimeout(r, 4e3 + Math.random() * 6e3)); add = await put(); }
     console.log(add.ok ? `PLAYLIST: added to "${hit.snippet.title}".` : add.status === 403 ? 'PLAYLIST: not allowed yet; the channel must be connected again (the first connect did not ask for playlists).' : `PLAYLIST: YouTube refused it (HTTP ${add.status}).`);
   } catch (e) { console.log('PLAYLIST: ' + String(e.message || e).slice(0, 160)); }
 };
