@@ -17,12 +17,12 @@ def probe(path, stream, field):
     return subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', stream, '-show_entries', field, '-of', 'csv=p=0', path], text=True).strip()
 
 
-def caption(lines, w, h, ink=False):
+def caption(lines, w, h, ink=False, top=TOP):
     k = h / 1920
     font = ImageFont.truetype(FONT, round(SIZE * k))
     text = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(text)
-    y = TOP * k + (0 if len(lines) > 1 else LEADING / 2 * k)
+    y = top * k + (0 if len(lines) > 1 else LEADING / 2 * k)
     for line in lines:
         runs = [(m[2] or m[3], (INK if ink else COLOURS).get(m[1] or '', '#ffffff')) for m in re.finditer(r'\{(\w):([^}]*)\}|([^{}]+)', line)]
         x = (w - sum(d.textlength(t, font=font) for t, _ in runs)) / 2
@@ -65,7 +65,7 @@ def main(video, captions, sound, out):
     titles = Titles(rows, w, h) if isinstance(rows, dict) and rows.get('series') == 'c3' else None      # the Turns Out series has its own type (c3_titles.py)
     if titles:
         rows = []
-    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'))) for c in rows if ('pill' in c) == p] for p in (False, True)]
+    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'), c.get('y', TOP))) for c in rows if ('pill' in c) == p] for p in (False, True)]
     src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     dst = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-', '-i', sound,
                             '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
