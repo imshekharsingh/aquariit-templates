@@ -5230,3 +5230,7 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 - App: a third web row, "Web new look" (studio.json lane web-new); "repost" is said only for kind winner. A new reel in the -r slot is watched and marked like the daily trial.
 - Dates: Pay button today 17:30; ticker Fri 25, toggle Sat 26, button jump Mon 28, photo flash Tue 29, all 14:00. "Tomorrow:" lines that would now be wrong removed from button jump, photo flash and list sort.
 - Tech posts at 17:45 from today (client 09:24 IST: 5 to 6 PM, not 8). Today = the school play zoom reel (hidden, being finished); the crying baby reel is off, no date.
+
+## 24 Dec 2026, Studio app: stop sign off, uploads 12 to 2 PM
+- Client 09:26 IST: doubts the stop sign after approving it, and wants every channel to upload between 12 and 2 PM. Stop sign is hidden with no date; its last caption line was changed on purpose, so the old approval can't release it.
+- Today: icon words 14:00, One Last Thing 17:00, Pay button 17:30, Tech 17:45, Turns Out = escalator (14:00 if approved in time, else 17:00). Fri to Tue dates in captions.json; the rule from Mon 28 Dec is in posting-plan 2.

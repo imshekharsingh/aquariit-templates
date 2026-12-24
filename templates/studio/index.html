@@ -464,7 +464,7 @@ function setChannels(list){ if (!Array.isArray(list) || !list.length) return; CH
 setChannels(CHLIST);
 function trialCh(){ var c = CHLIST.filter(function(x){ return x.trial; })[0]; return c ? c.key : 'web'; }
 var IST = 5.5 * 36e5, DAY = 864e5;
-var DEFAULT_AT = '20:00';
+var DEFAULT_AT = '14:00';
 function istNow(){ return new Date(Date.now() + IST); }
 function today(){ return istNow().toISOString().slice(0, 10); }
 function addDays(d, n){ return new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10); }
@@ -563,7 +563,7 @@ function mainsOn(d){ var c = S.caps || {}, out = [];
 // new look (key trial:<day>, at the plan's clock), its reposts are the previous style (key trial:<day>-r, own time; kind 'winner' = an old reel again)
 var NEW_LOOK_FROM = '2026-12-24';
 function trialsOn(d){ var j = S.trial; if (!j) return []; var out = [], rows = j.rows || [];
-  var plan = (j.queue || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d, at: j.clock || '19:00' }; })
+  var plan = (j.queue || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d, at: q.at || j.clock || '19:00' }; })
     .concat((j.reposts || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d + '-r', at: q.at || '14:00' }; }));
   var hist = rows.filter(function(r){ return String(r.day).slice(0, 10) === d; });
   hist.forEach(function(r){ if (!plan.some(function(p){ return p.day === r.day; })) plan.push({ q: { reel: r.reel, first_line: r.first_line, kind: r.kind, why: r.why }, day: r.day, at: /-r$/.test(r.day) ? '14:00' : (j.clock || '19:00') }); });
