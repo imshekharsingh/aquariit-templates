@@ -27,7 +27,7 @@ def code(X,Y,t):
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE))
 field=slab('field',W,1.4,.42,.36,pic('field',.35,.4),cream,(0,TOP+.95,.1)); button=slab('button',W,1.5,.5,.46,pic('button',.35,.4),rasp)
-hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),rasp,rasp,soft,NF,40,160)
+hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),cream,cream,soft,NF,40,160)
 cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.62,.018,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
