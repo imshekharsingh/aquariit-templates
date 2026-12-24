@@ -1,11 +1,11 @@
 """Web reel: a chat opens on last week's messages and you drag all the way down to today; column-reverse opens it on the newest one. Look: paper.py."""
 from paper import *
-S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-chatup'); NF=int(os.environ.get('CH_FRAMES','420'))
+S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-chatup'); NF=int(os.environ.get('CH_FRAMES','394'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours()
 # --- when things happen (s), from the word times of the voice take
-B=dict(pull=[(2.3,3.0),(3.4,4.1),(4.5,5.3)],reset=7.2,code=9.6,flip=10.8,flipped=12.4)
-W,H=8.2,21.5; L=3.55; MY=-.65; Z=.18; END=H-2*L                    # the long strip of messages; half of what shows; how far down the newest is
-a,b,c=B['pull']; KS=spline([0,a[0],a[1],b[0],b[1],c[0],c[1],B['reset'],B['reset']+.55,B['flip'],B['flipped'],40],[0,0,4.8,4.8,9.8,9.8,END,END,0,0,END,END])
+B=dict(first=(.1,1.15),pull=[(2.62,3.2),(3.38,3.82),(3.96,4.85)],reset=7.15,code=9.55,flip=11.5,flipped=12.85)
+W,H=8.2,21.5; L=3.55; MY=-.35; Z=.18; END=H-2*L                    # the long strip of messages; half of what shows; how far down the newest is
+a,b,c=B['pull']; KS=spline([0,*B['first'],a[0],a[1],b[0],b[1],c[0],c[1],B['reset'],B['reset']+.55,B['flip'],B['flipped'],40],[END,END,0,0,4.8,4.8,9.8,9.8,END,END,0,0,END,END])
 def scroll(t): return float(KS(t))
 def strip(X,Y,t):
     s=(H/2-Y)-scroll(t)-L; y=s.copy(); z=np.full_like(X,Z); v=min(4.5,abs(scroll(t+.03)-scroll(t-.03))/.06)

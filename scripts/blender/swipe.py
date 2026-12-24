@@ -4,7 +4,7 @@ S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-swipe'
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
 C=colours(); cream=mat('cream',(.95,.92,.85),.5); teal=mat('teal',(.005,.18,.15),.35,coat=.4); deep=mat('deep',(.005,.05,.045),.35,coat=.4); sand=mat('sand',(.86,.66,.42),.55); coral=mat('coral',(.90,.17,.07),.3,coat=.6); counter=mat('counter',(.47,.40,.72),.75,sheen=.2); shell=mat('shell',(.95,.74,.62),.3,coat=.5); black=mat('black',(.03,.03,.035),.45,coat=.2); steel=mat('steel',(.78,.78,.80),.25,1.)
 # --- when things happen (s), from the word times of the voice take
-B=dict(leave=[-.35,1.15],home=[1.3,1.8],drag=[1.95,2.95],leave2=[4.45,6.1],home2=[8.75,9.32],code=10.1,tug=[12.2],arrow=(6.35,8.62),nudge=(7.45,8.15))
+B=dict(leave=[-.35,1.15],home=[1.3,1.8],drag=[1.95,2.95],leave2=[4.45,6.1],home2=[8.75,9.32],code=10.1,tug=[12.2,14.0],arrow=(6.35,8.62),nudge=(7.45,8.15))
 PW=8.7                                                          # from one photo to the next
 def gone(t):
     "0 the page lies here, 1 it has slid off to the right"

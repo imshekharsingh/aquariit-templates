@@ -1,0 +1,12 @@
+[
+  {"from": 0, "to": 1.75, "lines": ["Why can't you", "{o:close} this popup?"], "y": 1412},
+  {"from": 2.12, "to": 3.95, "lines": ["You tap, and", "there's {o:no X.}"], "y": 1412},
+  {"from": 4.2, "to": 5.85, "lines": ["It's {o:taller} than", "your screen,"], "y": 1412},
+  {"from": 5.85, "to": 7.75, "lines": ["so the button is stuck", "{o:above the top.}"], "y": 1412},
+  {"from": 8.15, "to": 9.2, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 9.22, "to": 10.8, "lines": ["give it a height", "it {b:can't pass.}"], "y": 1412},
+  {"from": 11.2, "to": 12.58, "lines": ["Now it {b:rolls up}", "{b:to fit,}"], "y": 1412},
+  {"from": 12.58, "to": 14.3, "lines": ["and the X", "{b:comes back.}"], "y": 1412},
+  {"from": 0.0, "to": 14.3, "pill": "WEB FIX"},
+  {"from": 14.3, "to": 15.89, "pill": "{o:Follow} for a one-line fix every day"}
+]

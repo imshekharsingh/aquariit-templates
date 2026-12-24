@@ -2,7 +2,7 @@
  "name": "showreel-117-textswell",
  "engine": "blender",
  "scene": "scripts/blender/textswell.py",
- "dur": 17.5,
+ "dur": 18.083,
  "fps": 24,
  "voice": {
   "text": "Why does your text grow when you turn your phone? Upright, it's fine. Sideways, the words swell and push each other off the screen. Your phone is trying to help. Here's the fix: tell it to keep the text at one hundred percent. Now you turn it, and nothing jumps.",
