@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-oy02ej · New opening on every web reel that has not posted
+- Client 15:45 IST: the title takes too much space and pushes the subject down. Now: the question on two small lines under the badge, the card at full width in the middle of the frame from 0 s, side labels only after the question. In design/nov-look.md and the --nov starter.
+- Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
+- 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
+- The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
+
 ## 24 Dec 2026 ~16:50 IST · claude/project-thread-bauu45 · One Last Thing: the tree and the spare key
 - Tree (Sat 26 Dec): every sound is a real recording; in the wide hill shot only the first year board shows, the rest come up close to.
 - Spare key (story_key.py + folder, 756 frames, 24 samples): dorm tag, snd_story_key.py places the recordings (no voice, no music). Next: Blender render name story-5-key, then Blender finish with captions story_key.captions.json and sound snd_story_key.py (snd_story_*.py needs no voice run).

@@ -17,12 +17,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
 /* the card: a photo on a text line */
-#scr{left:36px;top:206px;width:468px;height:306px;transform-origin:50% 0}
+#scr{left:36px;top:240px;width:468px;height:306px;transform-origin:50% 0}
 #cv{position:absolute;left:0;top:0;width:468px;height:306px;overflow:visible}
 /* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
 #deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -35,7 +35,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
-#cap{left:36px;right:60px;top:703px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
 </head>
@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="lbl" class="a">PHOTO</div>
 <div id="hud" class="a"></div>
 
-<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span></span><span class="ln"><span>a</span> <span class="acc">gap</span></span><span class="ln"><span>underneath</span></span><span class="ln"><span>your</span> <span>photo?</span></span></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>there</span> <span>a</span> <span class="acc">gap</span></span><span class="ln"><span>underneath</span> <span>your</span> <span>photo?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 306"></svg></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
@@ -109,10 +109,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.34 + .66 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 80) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 345 + drift, mix(.62, 1, rise));
+    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
     var inn = io(P(t, A.treats - .1, A.letter + .15)) * (1 - io(P(t, A.block - .1, A.block + .55))), cls = io(P(t, A.closes - .3, A.closes + .2)), bad = cls < .5;
     var spring = cls >= 1 ? Math.exp(-(t - A.closes - .2) * 5) * 5 * Math.sin((t - A.closes - .2) * 16) : 0;
     var nod = 5 * Math.sin(t * 3.4) * (1 - P(t, A.leave - .15, A.leave + .15)), tail = TAIL * (1 - cls) + nod;      // under the question the gap breathes
@@ -134,7 +134,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the deck: the line and where you are, the rule, once, uses ----
     var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
-    var dTop = 526, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
     dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
     $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
     var ph = t < A.fix ? 0 : 1, k0 = P(t, A.browser - .05, A.browser + .2), k3 = P(t, A.photo - .1, A.photo + .15);
@@ -151,7 +151,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'GAP ' + (bad ? '<b class="r">4 PX</b>' : '<b class="y">0 PX</b>');
     else H = 'CSS <b>1 LINE</b>';
-    $('hud').innerHTML = H;
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }

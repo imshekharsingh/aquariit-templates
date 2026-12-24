@@ -1,16 +1,27 @@
 {
+ "capture": {
+  "noGpu": true
+ },
  "name": "showreel-97-toggle",
  "seek": "scripts/explainer/97-toggle.html",
- "dur": 24.2,
+ "dur": 24.8,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.1,
  "voice": {
-  "text": "Why does your toggle switch feel so cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.",
+  "text": "Why does your toggle, feel cheap? You tap it, and the knob just teleports across. No travel, no give, so it feels broken. Here's the fix: slide it over a third of a second, on a spring curve that overshoots a touch. It travels, lands, and settles. Works on switches, tabs and sliders.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.55
+  "gap": 0.63,
+  "speeds": [
+   0.79,
+   0.85,
+   0.85,
+   0.85,
+   0.85,
+   0.85
+  ]
  },
  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nSnappy or springy: which do you like? 👇",
  "keywords": [

@@ -47,21 +47,21 @@ STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 188 px at 1080 wide, 3.0x the median word (70 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.10
-- LAB ticks: 0.33 high-band ticks a second against 2.24 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 218 px at 1080 wide, 2.8x the median word (73 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.07
+- LAB ticks: 0.33 high-band ticks a second against 2.94 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +13 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -14.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.3 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 13 %))
-- OWNERCHECK N7 PASS: median move 0.60 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 9 %))
+- OWNERCHECK N7 PASS: median move 0.52 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +13 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 29 % of actions have a hit, 0.33 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 34 % of actions have a hit, 0.33 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 9fd11eeb voice 9d5db4ecca8e (showreel-109-glowbox; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T08:56Z, 137 s)
+LOCAL DRAFT: PASS 1a0e3a62 voice 9d5db4ecca8e (showreel-109-glowbox; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:45Z, 148 s)
 UI CLEAN: FAIL MONO b "filter
-SCRIPT CLEAR: PASS (showreel-109-glowbox; 2026-12-24T08:54Z)
-HERO IDLE: PASS (showreel-109-glowbox; 2026-12-24T08:55Z)
-HERO ACTS: FAIL HERO STANDS 14.8-18.5 s
-PREFLIGHT-ALL: PASS 9fd11eeb (showreel-109-glowbox, 38 s)
+SCRIPT CLEAR: PASS (showreel-109-glowbox; 2026-12-24T10:43Z)
+HERO IDLE: PASS (showreel-109-glowbox; 2026-12-24T10:43Z)
+HERO ACTS: FAIL HERO STANDS 14.8-17.5 s
+PREFLIGHT-ALL: PASS 1a0e3a62 (showreel-109-glowbox, 35 s)
