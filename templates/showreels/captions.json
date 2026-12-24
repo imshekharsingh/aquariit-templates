@@ -8653,54 +8653,17 @@
    "by": "coordinator 24 Dec 08:47 IST"
   }
  },
- "showreel-tech-roar": {
+ "showreel-tech-crying-baby": {
   "channel": "tech",
   "engine": "blender",
-  "note": "24 Dec 2026, thread 'Rethink the Tech channel': the first Tech reel made in Blender (scripts/blender/roar.py, words in roar.captions.json). Uploads only on the client's approval in the app. Moved from Thu 24 to Fri 25 Dec 17:30: the client wants the sound drawn better (09:33 IST), a new version is being made.",
+  "title": "Earbuds, a plane and a crying baby",
+  "note": "24 Dec 2026: Fri 25 Dec Tech reel, the new version made by thread 'Rethink the Tech channel' after the client's note on the drawn sound; replaces showreel-tech-roar, which never posted. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-25",
   "postAt": "17:30",
   "hidden": true,
-  "aiLabel": false,
-  "caption": "Why can earbuds hush a plane, but not a crying baby? ✈️👶\n\nA plane's roar is a low, steady hum. The earbud hears it, plays the exact opposite, and the two cancel out. A cry is higher and keeps changing, so much more of it gets through. Earbuds still soften it. They just can't erase it.\n\nBuying a pair? Buy them for the flight, not for the baby.\n\nSources: Sonos and Bose, on how noise cancelling works. Not sponsored.\n\nFlying home this week? Send this to whoever has the seat next to you.\nWhat sound still gets through your earbuds? One word 👇",
-  "about": "Why noise-cancelling earbuds hush a plane's steady roar but let much of a baby's cry through.",
-  "concept": "A plane cabin: the roar is a string of blue beads from the engine to his ear, the cry a jagged orange string from the baby. Cut-open earbud: a white opposite string cancels the blue one, but the orange one has already changed. Ending: he pulls a silly face and the baby laughs.",
-  "keywords": [
-   "noise cancelling earbuds plane",
-   "do earbuds block crying baby",
-   "how does noise cancelling work",
-   "best earbuds for flights",
-   "active noise cancellation explained",
-   "anc earbuds"
-  ],
-  "hashtags": [
-   "#noisecancelling",
-   "#earbuds",
-   "#travelhacks",
-   "#howitworks",
-   "#techinsimplewords"
-  ],
-  "sources": [
-   {
-    "title": "Sonos: how does noise cancelling work",
-    "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work"
-   },
-   {
-    "title": "Bose: how do noise cancelling headphones work",
-    "url": "https://www.bose.com/stories/how-do-noise-cancelling-headphones-work"
-   }
-  ],
-  "style": {
-   "lengthS": 26.6,
-   "wordsPerS": 2.4,
-   "shotChanges": 6,
-   "hookType": "question",
-   "look": "dark",
-   "hero": "a passenger with earbuds and a crying baby in a plane cabin",
-   "firstSecondTension": "yes",
-   "payoff": "fact"
-  },
   "status": "finishing",
-  "title": "Earbuds, a plane and a crying baby"
+  "aiLabel": false,
+  "caption": "Earbuds, a plane and a crying baby"
  },
  "showreel-99-paytap": {
   "channel": "web",
@@ -8827,10 +8790,66 @@
   "note": "24 Dec 2026: today's Tech reel, made by thread 'Rethink the Tech channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-24",
   "postAt": "17:45",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "The school play zoom"
+  "caption": "Do you need the phone with the bigger zoom? 🔭\nOnly if you film from far away. And then one word on the box matters more than the number: optical.\n\nDigital zoom crops the picture and stretches what's left. An optical zoom lens bends the light first, so your kid fills the whole sensor.\n\nPhones with a real long zoom, from the makers' own pages:\n📱 Galaxy S26 Ultra: 5x optical (the 100x is digital)\n📱 iPhone 18 Pro: 4x telephoto (8x \"optical-quality\")\n📱 Pixel 11 Pro: 5x optical\n\nUp close, or at the dinner table? Save your money.\n\nNot sponsored. The phone in the video is our own model, and its sensor has far fewer squares than a real one.\nSources: Which?, Samsung, Apple and Google spec pages, read 24 Dec 2026.\n\nSend this to someone choosing a phone before the next school play.\nFront row or back row? Comment one word.",
+  "about": "Why 10x zoom on most phones is just a crop, what a real zoom lens does differently, and which word to look for before paying for a big zoom number.",
+  "keywords": [
+   "do i need optical zoom",
+   "optical zoom vs digital zoom",
+   "phone with best zoom",
+   "100x zoom phone",
+   "telephoto camera phone",
+   "how phone zoom works",
+   "best phone for school play"
+  ],
+  "hashtags": [
+   "#techtips",
+   "#phonecamera",
+   "#smartphone",
+   "#opticalzoom",
+   "#gadgets"
+  ],
+  "sources": [
+   {
+    "title": "Which?",
+    "url": "https://www.which.co.uk/news/article/should-you-ever-use-digital-zoom-on-a-mobile-phone-aNnBw5e1yStB"
+   },
+   {
+    "title": "Honor (optical vs digital zoom)",
+    "url": "https://www.honor.com/uk/blog/optical-zoom-vs-digital-zoom"
+   },
+   {
+    "title": "Samsung Galaxy S26 Ultra",
+    "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+   },
+   {
+    "title": "Apple iPhone 18 Pro specs",
+    "url": "https://support.apple.com/en-us/148590"
+   },
+   {
+    "title": "Google Pixel 11 Pro specs",
+    "url": "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-school-play-zoom.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "The full cut, four full-size stills and the cover passed, and the stored film matches them",
+   "by": "coordinator 24 Dec 11:47 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "style": {
+   "lengthS": 22.3,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone with a zoom lens filming a school play",
+   "payoff": "verdict"
+  },
+  "format": "xray",
+  "device": "camera"
  },
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
