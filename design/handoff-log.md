@@ -13,6 +13,21 @@ Format (at most 6 lines):
 - Done as scenes (local drafts): 92, 93, 95, 96-popjump, 97-listsort, 106 to 113, trials 96-ticker, 97-toggle, 98-photoflash; new covers to match. After the opening the already approved ones are unchanged (picture and sound cues compared).
 - 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
 - The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
+## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
+- Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
+- Midnight at nine (Thu 31 Dec, a family chat) and the door frame (Fri 1 Jan, paper figures with skin and faces): showreel.yml, 3 parts each.
+- Covers and post texts for these three and the spare key. The half pencil moves to Mon 4 Jan, Mum's soup comes forward to Wed 30 Dec. Nobody has listened to any mix.
+## 24 Dec 2026 ~16:25 IST · claude/project-thread-rc961b · Turns Out: manhole final; new openings for golf ball, can and jeans
+- Manhole stored without the hand (Blender finish run 51567199597); the app thread releases it after 18:30.
+- First lines put the viewer in (design hint from our own numbers, not a rule): golf 530 frames, can 601, jeans 653; new voice runs 51566106639, 51566124177, 51566141707.
+- A film can now leave out parts of its scene: FILM = (film second, scene second) in the three scene files. Blender finish prints frame-to-frame steps, to check joins.
+Next: the three renders go through the render queue (thread "Speed up our 3D reel renders"); then Nº 13 teapot (4 Jan) and Nº 15 clear tape (6 Jan).
+
+## 24 Dec 2026 ~15:30 IST · claude/project-thread-rc961b · Turns Out: manhole without the hand; one stretch of a render can be redone
+- manhole.py: the drawn hand is out; a torch beam crosses the closed lid (17.3-19.7 s). Same timing, words and voice; softer iron bangs.
+- blender.yml: `first` + `frames` redo only that stretch and join it into the stored silent film (the old one is kept as -blender-before); parts can be 2.
+- Never use the R2 frames action on an unposted reel: its pictures land in a public log.
+Next: Blender finish for the manhole, then golf ball, can and jeans in their turn.
 ## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
 - Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
 - Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
