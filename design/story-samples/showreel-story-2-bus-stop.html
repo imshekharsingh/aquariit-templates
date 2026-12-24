@@ -21,16 +21,16 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0a1a22}
 svg{position:absolute;left:0;top:0;width:540px;height:960px}
 #paper{position:absolute;left:0;top:0;width:540px;height:960px;mix-blend-mode:overlay;opacity:.22;pointer-events:none}
-#endl{position:absolute;left:4px;right:4px;top:701px;padding:34px 0 36px;text-align:center;color:#fff1da;opacity:0;
-  background:radial-gradient(closest-side,rgba(6,13,17,.8) 0%,rgba(6,13,17,.7) 55%,rgba(6,13,17,.35) 80%,rgba(6,13,17,0) 100%);
-  text-shadow:0 1px 2px rgba(4,9,12,.95),0 2px 12px rgba(4,9,12,.9);
+#endl{position:absolute;left:4px;right:4px;top:104px;padding:34px 0 36px;text-align:center;color:#fff6e4;opacity:0;
+  text-shadow:0 1px 3px rgba(20,12,6,.85),0 0 16px rgba(24,14,8,.55),0 0 34px rgba(24,14,8,.4);   /* a soft shadow that follows the letters, no patch behind them */
   font:500 34px/1.28 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em}
+#endl span{display:inline-block}   /* the words' own box: stands in the evening sky above the stop sign, clear of the paving lines and of Instagram's caption */
 .ink{fill:#0a171d}
 .busn{font:700 22px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;fill:#ffcf6a}
 </style>
 </head>
 <body>
-<svg viewBox="0 0 540 960" id="sv">
+<svg viewBox="0 0 540 960" id="sv" data-subject data-ui>
   <defs>
     <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".58"/><stop id="s2" offset="1"/></linearGradient>
     <radialGradient id="sunG"><stop offset="0" stop-color="#fff2d6"/><stop offset=".35" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb366" stop-opacity="0"/></radialGradient>
@@ -83,7 +83,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
   <g id="parts"></g>
   </svg>
 <canvas id="paper" width="270" height="480"></canvas>
-<div id="endl">He thought he was the one<br>looking after the dog.</div>
+<div id="endl"><span data-key="closing line">He thought he was the one<br>looking after the dog.</span></div>
 <script src="../../scripts/kit/figures.js"></script>
 <script>
 (function(){
@@ -244,7 +244,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
     // windscreen + number box
     s += '<path d="M' + pt(fx + 5, top + 52 + rideBob) + ' L' + pt(fx + 6, top + 24 + rideBob) + ' L' + pt(fx + 18, top + 16 + rideBob) + ' L' + pt(fx + 18, top + 52 + rideBob) + ' Z" fill="#ffd79a" opacity=".75"/>';
     s += '<rect x="' + f1(fx + 8) + '" y="' + y(top + 2) + '" width="' + (num > 9 ? 40 : 30) + '" height="17" rx="2" fill="#141414"/>';
-    s += '<text class="busn" x="' + f1(fx + 8 + (num > 9 ? 20 : 15)) + '" y="' + y(top + 17.4) + '" text-anchor="middle" font-size="16">' + num + '</text>';
+    s += '<text class="busn"' + (fx === BUSSTOP ? '' : ' data-fit="free"') + ' x="' + f1(fx + 8 + (num > 9 ? 20 : 15)) + '" y="' + y(top + 17.4) + '" text-anchor="middle" font-size="16">' + num + '</text>';
     // the door: two panels slide apart over a lit interior
     var dx0 = fx + DOORX - 15, dw = 30, dt = top + 18, db = bot;
     s += '<rect x="' + f1(dx0) + '" y="' + y(dt) + '" width="' + dw + '" height="' + f1(db - dt) + '" fill="#ffcf86"/>';
@@ -558,17 +558,17 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 
   // ---------------- camera: keys [t, zoom, world x at the centre, where the pavement line sits on screen] ----------------
   // hard cuts = two keys 0.01 s apart. Opening + limp-in: the centre follows the dog (see cam()).
-  var CAMG = [[0, 2.1, KX - 230, 650], [1.9, 2.15, KX - 40, 652], [2.5, 2.35, KX - 40, 656], [4.0, 2.3, KX - 38, 652], [4.7, 1.95, KX + 8, 628], [T.d2 - .01, 1.95, KX - 2, 628],
+  var CAMG = [[0, 2.1, KX - 230, 650], [1.9, 2.15, KX - 26, 652], [2.5, 2.35, KX - 26, 656], [4.0, 2.3, KX - 26, 652], [4.7, 1.95, KX + 8, 628], [T.d2 - .01, 1.95, KX - 2, 628],
     [T.d2, 2.05, KX - 34, 634], [8.0, 2.5, KX - 46, 658], [8.8, 2.45, KX - 42, 655], [9.8, 1.9, KX + 4, 626], [12.2, 1.9, KX + 4, 626], [T.d5 - .01, 1.95, KX + 6, 628],
     [T.d5, 1.6, KX - 100, 610], [16.4, 1.8, KX - 52, 620], [17.8, 2.3, KX - 42, 646], [19.2, 2.25, KX - 40, 644], [20.6, 1.85, KX + 8, 624], [22.8, 1.9, KX + 0, 626],
     [24.2, 2.0, KX - 40, 632], [25.8, 2.7, KX - 26, 668], [26.9, 2.6, KX - 16, 664], [T.dogRun0 - .01, 2.5, KX - 20, 662],
     [T.dogRun0, 2.3, KX - 200, 652], [T.dogRun1 - .6, 2.3, KX - 60, 652], [T.press + .6, 2.25, KX - 40, 646], [32.2, 1.9, KX + 8, 626], [T.coda - .01, 1.95, KX + 4, 628],
-    [T.coda, 2.15, KX - 34, 600], [DUR, 1.9, KX - 34, 588]];
+    [T.coda, 2.15, KX - 34, 654], [DUR, 1.9, KX - 34, 614]];
   var CAM = CAMG.map(function(k){ var z = k[1] * 1.32, gs = Math.min(745, k[3] + 70); return [k[0], z, k[2], GY - (gs - 480) / z]; });
   function cam(t){ var i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; var a = CAM[i], b = CAM[i + 1];
     var k = io(P(t, a[0], b[0])), r = [mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)];
     // follow shots: the dog stays left of centre with room to run into; the frame catches up with the stop as he arrives
-    if (t < T.run1 + .6){ var f = Math.min(runX(t) + 45, KX - 40); r[1] = mix(f, r[1], sm(P(t, T.run1, T.run1 + .6))); }
+    if (t < T.run1 + .6){ var f = Math.min(runX(t) + 45, KX - 26); r[1] = mix(f, r[1], sm(P(t, T.run1, T.run1 + .6))); }
     if (t >= T.dogRun0 && t < T.dogRun1 + .4){ var dx = mix(KX - 250, KX - 26, P(t, T.dogRun0, T.dogRun1)), f2 = Math.min(dx + 55, KX - 40); r[1] = mix(f2, r[1], sm(P(t, T.dogRun1 - .2, T.dogRun1 + .4))); }
     return r; }
   function place(id, c, depth){
@@ -704,46 +704,66 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
     var eo = sm(P(t, T.endLine, T.endLine + 1.1)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
   }
 
-  // ---------------- sound: the studio's audio kit only (scripts/showreel/sound.py), scored like the tree: bed.score 'resolve' parts only (soft pad),
-  //   a music-box theme of synth blips, soft 'move' air for footsteps and the bus at low gain, one short blip per bark (the kit has no clean bark),
-  //   a dip when the stop is empty and before the end line. No rustle, no tense, no lift. ----------------
+  // ---------------- sound: real recordings only, no music (client, 24 Dec 2026: "Real objects"; scripts/showreel/foley.py) ----------------
+  // One close sound per visible action: claws, sandwich paper, the bus, rain, snow. The winter without the dog is almost silent, so the missing
+  // paws are felt; they come back 0.6 s before the picture shows the dog.
   function buildCues(){
-    var Q = [], TH = [-7, -3, 0, 5, 4, 0];
-    var note = function(t, p, g, r){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .24, p: p, r: r || .55, synth: true }); };
-    var bark = function(t, g){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .2, p: 9, r: .18, synth: true }); };
-    var steps = function(a, b, n, g){ for (var i = 0; i < n; i++) Q.push({ t: +(a + (b - a) * (i + .5) / n).toFixed(2), k: 'move', d: .18, g: g || .03, p: -.6, synth: true }); };
-    var busIn = function(t0, t1){ Q.push({ t: +t0.toFixed(2), k: 'move', d: Math.min(1.8, t1 - t0), g: .07, p: -1.3, synth: true }); };
-    var busOut = function(t0){ Q.push({ t: +t0.toFixed(2), k: 'move', d: 1.2, g: .06, p: -1.2, synth: true }); };
-    // day 1: the race (quick paws, the bus pulling in), the arrival, the routine
-    busIn(0, T.bus1stop); for (var r = 0; r < 9; r++) Q.push({ t: +(0.08 + r * .19).toFixed(2), k: 'move', d: .1, g: .035, p: -.2, synth: true });
-    note(T.run1 + .05, TH[0], .24); note(T.run1 + .05, TH[0] - 12, .12);
-    note(T.half, TH[1], .2); note(T.eat, TH[2], .2);
-    note(T.back1 + .15, TH[3], .2); bark(T.bark1); note(T.board1 + .9, TH[2], .16); busOut(T.bus1out);
-    // day 2 (rain): the 12 comes and goes in silence; the 7 gets the bark
-    note(T.d2 + .2, TH[0], .2); busIn(T.bus12in, T.bus12stop); busOut(T.bus12out);
-    busIn(T.bus2in, T.bus2stop); note(T.back2 + .15, TH[3], .2); bark(T.bark2); busOut(T.bus2out);
-    // day 3: the empty stop (the bed dips), the bus he does not take, the cane, the taps; the dog; the bus; the bark
-    steps(T.walk5, T.at5, 5, .028);
-    note(T.hold5 + .5, TH[0] - 12, .14);
-    busIn(T.bus5in, T.bus5stop); busOut(T.bus5out);
-    [0, 1, 2, 3].forEach(function(i){ note(T.unfold0 + .6 + (T.unfold1 - T.unfold0 - .6) * (i + .3) / 4, TH[i] + 12, .13, .22); });
-    [0, 1].forEach(function(i){ note(T.tap0 + .6 + .55 * (i + .5), -10, .09, .14); });
-    bark(T.dogRun0 + .1, .12); steps(T.dogRun0, T.dogRun1, 7, .025);
-    Q.push({ t: T.press, k: 'swell', d: 1.4, g: .12, p: 0 });
-    Q.push({ t: T.handBack + .1, k: 'resolve', g: .26, notes: [62, 66, 69, 74], r: .6 });
-    busIn(T.bus6in, T.bus6stop); bark(T.bark6); note(T.board6 + .9, TH[3], .2); busOut(T.bus6out);
-    // coda
-    note(T.coda + .3, TH[0], .2); note(T.coda + .3, TH[0] - 12, .12);
-    note(T.endLine + .3, TH[3], .22); note(T.endLine + .3, TH[0], .14);
-    Q.sort(function(a, b){ return a.t - b.t; });
-    var D = [[50, 62, 66, 69], [47, 62, 66, 71], [43, 59, 62, 67], [45, 61, 64, 69]],
-        B = [[43, 59, 62, 67], [42, 57, 62, 66], [40, 55, 59, 64], [45, 57, 61, 64]],
-        Mi = [[47, 59, 62, 66], [43, 55, 59, 62], [40, 55, 59, 64], [42, 54, 57, 61]],
-        Hh = [[50, 62, 66, 69, 74], [43, 59, 62, 67, 71], [47, 62, 66, 69, 71], [45, 61, 64, 69, 73]],
-        E = [[50, 62, 66, 69, 74], [55, 62, 67, 71, 74]];
-    window.CUES = { dur: DUR, cues: Q, mix: { tone: -42, room: .9 },
-      bed: { bpm: 60, origin: 0, gain: .55, dips: [[T.d5 + .4, T.bus5in, 12], [T.unfold0, T.dogRun0 - .2, 9], [T.coda + .2, T.endLine + .2, 8]],
-        score: [[0, 'resolve', D], [T.d2, 'resolve', B], [T.d5, 'resolve', Mi], [T.press - .2, 'resolve', Hh], [T.coda, 'resolve', E]] } };
+    var F = [], n = 0, buses = 0;
+    var add = function(clip, at, from, len, db, o){ var c = { clip: clip, at: +at.toFixed(3), from: from, len: len, db: db }; for (var k in o || {}) c[k] = o[k]; F.push(c); };
+    var CLAW = [.40, .755, 1.09, 1.44, 1.76, 2.5, 2.88, 3.27, 3.65, 4.56], DEEP = [.82, 1.62, 2.28, 3.16, 3.95, 4.72, 5.55], SNOW = [1.05, 1.72, 3.08, 4.52, 5.88];
+    // paws: a claw on stone each time a foot lands (the picture's own gait: phase per foot), never the same take twice in a row
+    var land = function(ph, off, a, b){ var r = [], last = null; for (var t = a; t <= b; t += .004){ var c = Math.floor((ph(t) + off) / (2 * Math.PI)); if (last !== null && c > last) r.push(t); last = c; } return r; };
+    var paws = function(ph, offs, a, b, db, o){ var ts = []; offs.forEach(function(q){ ts = ts.concat(land(ph, q, a, b)); }); ts.sort(function(x, y){ return x - y; });
+      ts.filter(function(t, i){ return !i || t - ts[i - 1] > .035; }).forEach(function(t, i){ add('dog_claws', t, CLAW[n++ % CLAW.length], .11, db + 2.5 * Math.sin(i * 2.4), Object.assign({ lp: 6500, hp: 180, rate: 1 + .05 * Math.sin(i * 1.7) }, o)); }); };
+    var RUN = [0, Math.PI * .85, Math.PI * .15, Math.PI], WALK = [Math.PI * .5, Math.PI * 1.5, 0, Math.PI];
+    // a bus: it rolls in and brakes at "stop", the door opens and shuts, it pulls away
+    var bus = function(i, stop, out, open, shut, db, pan, end){
+      var pre = Math.min(3.2, stop - i + .4), a = Math.max(0, stop - pre), rate = [1, 1.07, .97, 1.04, .94][buses++ % 5];   // every bus sounds a little different
+      add('bus_arrive', a, 7.35 - (stop - a), Math.min(end, out + .3) - a, db, { lp: 5200, hp: 90, fin: Math.min(.9, pre * .4), fout: .5, pan: pan, env: [[a, 0], [stop + .3, 0], [stop + 1, -7], [out + .3, -9]] });
+      if (open != null) add('bus_open', open - .06, 1.44, .5, db + 1, { lp: 6000, pan: pan * .7, fout: .15, rate: rate });
+      if (shut != null) add('bus_close', shut - .02, 1.1, .8, db + 1, { lp: 5000, pan: pan * .7, fout: .2, rate: rate });
+      add('bus_leave', out - .1, .05, Math.max(.4, end - out + .1), db - 3, { lp: 2600, hp: 110, fin: .3, fout: Math.min(.8, (end - out) * .7), pan: pan, rate: rate }); };
+    // the places
+    add('room', 0, 0, DUR, -56, { bed: true });
+    add('birds', 0, .2, T.d2 + .1, -51, { bed: true, lp: 6000, hp: 700, fout: .3 });
+    add('rain', T.d2 - .08, 0, T.d5 - T.d2 + .2, -38, { bed: true, hp: 250, fin: .12, fout: .25 });
+    add('wind', T.d5 - .1, 0, T.coda - T.d5 + .2, -49, { bed: true, lp: 520, hp: 70, fin: .4, fout: .4, env: [[T.d5, 0], [T.at5, 0], [T.at5 + .5, -5], [T.bus5in, -5], [T.unfold0, 0], [T.dogRun0 - 1, -4], [T.coda, 0]] });
+    add('birds', T.coda - .1, .2, DUR - T.coda + .1, -49, { bed: true, lp: 6000, hp: 700, fin: .3 });
+    // day 1: the race to the stop, the shared sandwich, the bark, on they go
+    paws(function(t){ return runDog(t).ph; }, RUN, T.run0, T.run1, -9); add('dog_claws', .02, 1.44, .11, -11, { lp: 6500, hp: 180 });
+    bus(-.9, T.bus1stop, T.bus1out, T.bus1stop + .15, T.bus1out - .3, -15, .35, T.d2 + .1);
+    add('paper_wrap', T.sand0, .25, .55, -15, { lp: 7000 }); add('paper_fold', T.half - .05, .15, .3, -15, { lp: 7000 });
+    add('dog_eat', T.eat - .02, .15, .8, -17, { hp: 480, lp: 5000, pan: .1 });
+    paws(function(t){ return DPH(18 * sm(P(t, T.edge0, T.edge1)), 'walk'); }, WALK, T.edge0, T.edge1, -16);
+    add('bark1', T.bark1, 0, .36, -9, { lp: 5000 });
+    add('wood1', T.board1 + .62, 0, .3, -21, { lp: 900, rate: .8 });
+    // day 2, rain: paper, a bus that is not theirs, then the right one
+    add('paper_wrap', T.give2 - .05, .95, .5, -16, { lp: 7000 }); add('dog_eat', T.give2 + .48, .55, .7, -18, { hp: 480, lp: 5000, pan: .1 });
+    bus(T.bus12in, T.bus12stop, T.bus12out, T.bus12stop + .2, T.bus12out - .3, -17, .35, T.bus2in + .7);
+    bus(T.bus2in, T.bus2stop, T.bus2out, T.bus2stop + .2, T.bus2out - .3, -15, .35, T.d5 + .1);
+    add('bark2', T.bark2, 0, .42, -9, { lp: 5000 });
+    // winter, no dog: his own steps, the paper held out to nobody, a bus he does not take; almost nothing else
+    [0, 1, 2, 3, 4].forEach(function(i){ add('snow_step', T.walk5 + (T.at5 - T.walk5) * (i + .5) / 5 - .05, SNOW[i], .32, -19 + (i % 2), { lp: 6000, hp: 120, fout: .12, pan: -.4 + .08 * i }); });
+    add('paper_wrap', T.hold5 + .05, .25, .5, -20, { lp: 6500 }); add('paper_fold', T.hold5b - .35, .45, .45, -24, { lp: 6000 });
+    bus(T.bus5in, T.bus5stop, T.bus5out, T.bus5stop + .2, T.bus5out - .3, -19, .35, T.unfold0);
+    add('snow_deep', T.turn0 + .1, 3.1, .3, -26, { lp: 5000, fout: .12 }); add('snow_deep', T.step5 + .2, 4.72, .3, -25, { lp: 5000, fout: .12 });
+    // the white cane opens joint by joint, then finds the kerb
+    [[.75, 1.70], [1.05, 3.28], [1.38, 1.71], [1.72, 3.53]].forEach(function(q, i){ add('clicks', T.unfold0 + q[0], q[1], .12, -19 + i, { lp: 5200, hp: 250, rate: .82 + .03 * i }); });
+    [0, 1].forEach(function(i){ add(i ? 'wood2' : 'wood1', T.tap0 + .6 + .55 * i, 0, .35, -15 - i, { lp: 3600, rate: i ? 1.04 : .95, pan: .15 }); });
+    // paws in the snow, first unseen and far, then here
+    var back = []; for (var t = T.dogRun0 - .62, g = 0; t < T.dogRun1 - .05; t += g % 3 === 2 ? .27 : .19, g++) back.push(t);   // three good legs and a sore one: a limping beat
+    back.forEach(function(t, i){ var k = i / (back.length - 1); add('snow_deep', t, DEEP[i % DEEP.length], .2, -29 + 14 * k, { lp: 3500 + 4500 * k, hp: 150, rate: 1.22 + .05 * (i % 3), fout: .09, pan: -.7 + .65 * k }); });
+    add('dog_pant', T.dogRun0 + 1.2, .15, 2.6, -21, { fin: .9, fout: .7, lp: 5000, hp: 200, pan: -.2 });
+    add('snow_step', T.press, 4.52, .3, -24, { lp: 2600, fout: .15 });
+    // the bus, one bark, home
+    bus(T.bus6in, T.bus6stop, T.bus6out, T.bus6stop + .2, T.bus6out - .3, -15, .35, T.coda + .3);
+    add('bark3', T.bark6, .05, .38, -8.5, { lp: 5000 });
+    [[T.edge6 + .15, 1], [T.edge6 + .42, 3], [T.board6 + .2, 2], [T.board6 + .5, 4]].forEach(function(q){ add('snow_step', q[0], SNOW[q[1]], .28, -21, { lp: 6000, hp: 120, fout: .12, pan: .1 }); });
+    add('wood2', T.board6 + .75, 0, .3, -22, { lp: 900, rate: .8 });
+    // the morning after: birds, his dog breathing beside him, one happy sniff on the last line
+    add('dog_pant', T.coda + .15, 3.3, 2.2, -19, { fin: .5, fout: .6, lp: 4500, hp: 200 });
+    add('dog_eat', T.endLine + 2.9, .1, .75, -21, { hp: 480, lp: 5000 });
+    window.CUES = { dur: DUR, cues: [], foley: F };
   }
 
   (function(){ var c = $('paper'), x = c.getContext('2d'), im = x.createImageData(270, 480);
@@ -754,7 +774,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
   window.setVoice = function(){ /* wordless: no narration */ };
   buildCues();
   window.seek = seek; window.render = seek; window.DURATION = DUR;
-  Promise.all([document.fonts.load("500 34px 'Cormorant Garamond'"), document.fonts.load("700 16px 'Cormorant Garamond'")]).then(function(){ return document.fonts.ready; })
+  Promise.all([document.fonts.load("500 34px 'Cormorant Garamond'"), document.fonts.load("700 16px 'Cormorant Garamond'")]).then(function(got){ if (got.some(function(f){ return !f.length || f[0].status !== 'loaded'; })) throw new Error('a font did not load: the scene never gets ready, so the render stops'); return document.fonts.ready; })
     .then(function(){ seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>

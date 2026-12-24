@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
+- Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
+- The tree's year labels and closing line are clear of Instagram's caption; its sound still has to move to real recordings before its render.
+- Nobody has listened to the dog's mix: read on meters and spectrograms only.
 ## 24 Dec 2026 ~15:05 IST · claude/project-thread-sibtsj · Turns Out Nº 5 jar pop is in the app
 - Finished film stored (Blender finish 51556100438, voice run 51552249430); row unhidden for Sun 27 Dec 17:30, waits for the client's approval with sound. Nobody has listened to it.
 - Egg (Nº 7), popcorn (Nº 9) and toast (Nº 11): scenes, voices, covers and review files ready; only the full renders are left, in date order.
