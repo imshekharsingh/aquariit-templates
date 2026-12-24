@@ -4,7 +4,7 @@ import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(
 import refurb as rf; from refurb import *
 pb=rf.pb; pb.UI=os.path.join(HERE,'gear','mp')
 SH=dict(hook=(0,4.65),tray=(4.65,9.8),join=(9.8,15.55),day=(15.55,20.85),send=(23.0,26.5),shop=(100.,107.1)); END=26.5
-T=dict(turn=(2.55,3.45),rain=(5.1,9.1),sink=(10.55,11.35),roll=(10.8,12.2),glow=(13.4,14.0),pour=(15.9,18.7),crop=(18.7,19.4),back=(23.9,24.8),cards=(101.6,102.4),pinch=(103.0,104.8))
+T=dict(open=1.9,turn=(2.55,3.45),rain=(5.1,9.1),sink=(10.55,11.35),roll=(10.8,12.2),glow=(13.4,14.0),pour=(15.9,18.7),crop=(18.7,19.4),back=(23.9,24.8),cards=(101.6,102.4),pinch=(103.0,104.8))
 def back_():
     M=pb.M; m=tmat('bk','back',.38,.5); b=slab('bk',W_-.10,L_-.10,.10,1.12,M['cream'],m,.04); b.rotation_euler=(0,math.pi,0); b.location=(0,0,.06); c=camera_mod('alu'); c.rotation_euler=(0,math.pi,0); c.location=(1.7,5.35,-.02); c.scale=(1.12,)*3; [setattr(o,'hide_render',True) for o in c.children if o.name.startswith('fx')]; return b,c
 def twoface(pic='photo',em=.5):
@@ -14,10 +14,11 @@ def twoface(pic='photo',em=.5):
     R.rotation_euler=(math.radians(-90),0,0); R.location=(0,-H_/2,L_/2); R.rotation_euler=(math.radians(90),0,math.pi); R.location=(0,H_/2*-1,L_/2); return H
 def foot(x,y,w=4.4): b=rbox('foot',w,1.9,.5,.2,pb.M['wood'],.1); b.location=(x,y,0); return b
 def s_hook():
-    scene(); light(k=1.1); H=twoface(); foot(0,0)
+    scene(); light(k=1.1); H=twoface(); foot(0,0); pb.area('sweep',(0,-14,15),(0,0,10),2.2,900,(1.,.95,.86)); W=bpy.data.objects['sweep']
     def f(t):
-        q=e(t,*T['turn']); H.location=(0,0,.42+.5*math.sin(math.pi*q)); H.rotation_euler=(0,0,math.radians(-16+4*t)+math.pi*q)
-        shoot((-3+1.8*e(t,*SH['hook']),-35,13.5),(0,0,7.6),60,(0,-1,8),.45,-3); return [cam_(),H],[]
+        q=e(t,*T['turn']); o=(1-min(1,t/T['open']))**3; H.location=(0,0,.42+.5*math.sin(math.pi*q)); H.rotation_euler=(0,0,math.radians(-16+4*t-52*o)+math.pi*q)
+        W.location=(-15+30*e(t,.5,2.3),-14,15)      # a small light runs across the lenses while the number is said
+        shoot((-3+1.8*e(t,*SH['hook']),-35,13.5),(0,0,7.6),60,(0,-1,8),.45,-3); return [cam_(),H,W],[]
     return f
 # ---- the sensor as a tray of cups: 8 x 8 little ones, or 2 x 2 big ones
 N_,CP,CH=8,1.5,.95; XY=lambda i,j:((i-3.5)*CP,(j-3.5)*CP)
