@@ -28,7 +28,7 @@
  },
  {
   "from": 4.5,
-  "to": 5.24,
+  "to": 5.64,
   "lines": [
    "there's a",
    "{o:rubber dome.}"
@@ -36,7 +36,7 @@
   "y": 1470
  },
  {
-  "from": 5.26,
+  "from": 5.66,
   "to": 6.94,
   "lines": [
    "You have to squash it",
@@ -97,14 +97,14 @@
  },
  {
   "from": 15.19,
-  "to": 15.89,
+  "to": 16.14,
   "lines": [
    "{o:Blue} clicks,"
   ],
   "y": 1470
  },
  {
-  "from": 15.91,
+  "from": 16.16,
   "to": 17.43,
   "lines": [
    "so not in a",
@@ -123,22 +123,22 @@
  },
  {
   "from": 19.27,
-  "to": 19.79,
+  "to": 20.09,
   "lines": [
    "{o:Worth it.}"
   ],
   "y": 1470
  },
  {
-  "from": 19.81,
-  "to": 20.79,
+  "from": 20.11,
+  "to": 20.94,
   "lines": [
    "Just a few emails?"
   ],
   "y": 1470
  },
  {
-  "from": 20.81,
+  "from": 20.96,
   "to": 21.89,
   "lines": [
    "Keep what you have."
