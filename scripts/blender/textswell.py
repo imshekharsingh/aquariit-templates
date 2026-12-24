@@ -1,10 +1,10 @@
 """Web reel: you turn the phone sideways and the words swell until they push each other off the screen; text-size-adjust: 100% keeps them as they were. Look: paper.py."""
 from paper import *
-S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-textswell'); NF=int(os.environ.get('TS_FRAMES','400'))
+S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-textswell'); NF=int(os.environ.get('TS_FRAMES','434'))
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours()
 # --- when things happen (s), from the word times of the voice take
-B=dict(turns=[(.75,1.5,1),(4.2,4.9,-1),(6.2,6.9,1)],swell=[1.75,7.15],calm=[4.1],code=9.4,fix=11.2)
-CY,Z=1.0,.02; PH=.36
+B=dict(turns=[(.45,1.15,1),(2.35,3.05,-1),(4.4,5.1,1),(13.35,14.0,-1),(14.6,15.3,1)],swell=[1.2,5.4],calm=[2.3],code=11.1,fix=12.75)
+CY,Z=1.35,.02; PH=.36
 def side(t):
     "0 upright, 1 on its side"
     v=0.
@@ -23,7 +23,7 @@ rim=rbox('rim',5.6*1.12+.34,9.8+.34,.30,1.08,C['ink'],.10,seg=24,z0=TABLE)
 words=[slab(f'w{i}',4.7,1.2,.26,.16,pic(f'w{i}',.5,.1),C['butter'] if i==0 else C['slate'],b=.03) for i in range(4)]
 cod=codecard(f'{UI}/code.png',10,2.4,B['code'],NF,C)
 dark(-1); cam=camera(60)
-SHOT=[(-3,-.2,.2,28.5,34,13,6,.6),(3.0,-.2,.2,28.8,33,12,5.5,.6),(7.5,-.15,.2,30,31,10,4.5,.55),(9.4,-.1,0,31,29,9,4,.5),(11.2,0,.2,33.5,25,7,3,.5),(18,0,.2,33.8,21,5,2,.45)]
+SHOT=[(-3,-.2,.2,28.5,34,13,6,.6),(3.0,-.2,.2,28.8,33,12,5.5,.6),(8.5,-.15,.2,30,31,10,4.5,.55),(11.0,-.1,0,31,29,9,4,.5),(12.6,0,.2,33.5,25,7,3,.5),(18,0,.2,33.8,21,5,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); place(cod,f,y=6.2,z=.7); s=side(t); up=math.sin(math.pi*min(1,max(0,s)))
     for o,z in((phone,TABLE+.03),(rim,0)): o.location=(0,CY,z+.9*up); o.rotation_euler=(0,0,-math.pi/2*s); key(o,f,'location','rotation_euler')
