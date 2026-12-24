@@ -43,6 +43,14 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
   the real video; the container is never published and expires in 24 h).
 - After each post: read the run, look at the post on the account, write a line in design/auto-post-log.md.
 
+## Upload watch (24 Dec 2026)
+From 60 to 4 minutes before each approved reel that is all set, the Worker asks Instagram (/me, /me/content_publishing_limit) and YouTube (channels.list) whether
+the saved keys still work: src/upload-watch.js, called by runCron after autoPost. Read-only; it never posts and never changes the upload path. Good: asked again
+30 min later. Refused twice in a row (error 190, a 401, a missing permission, the wrong account): ONE push per site naming the channels, e.g. "Instagram access
+stopped: Web, Tech". No answer, a limit or a server error is not a refusal and sends nothing.
+- When he reports the push: run the token check above for each channel first (the uploader also tries the GitHub secret). Ask him for a new token only if it fails.
+- By hand: upload-watch.yml mode=now (every channel's real keys) or mode=test (made-up keys must be refused and must make one alert per site; nothing is sent).
+
 ## Off switches
 - Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
 - Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.

@@ -5141,6 +5141,8 @@ captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, statu
 - 24 Dec ~01:40 IST (thread "Match channel branding across Instagram and YouTube"): all 8 live profiles read; one record of names, handles, bios, logos and links in design/brand/accounts/profiles.md (One Last Thing logo added there). Changes are for the client to make; open-items 92.
 - 24 Dec ~01:50 IST, thread "Read comments on each post": client's screenshot shows the Meta app "aquarii-templates" is In development. Public /privacy now covers Instagram; new public /terms and /data-deletion (src/worker.js PUBLIC), needed before the app can go Live. If the tool starts storing comments or using them another way, update /privacy the same day.
 
+## 24 Dec 2026 ~02:00 IST · claude/project-thread-t2amde · Upload watch: a refused Instagram or YouTube key is caught an hour before the reel
+New src/upload-watch.js (called last in runCron), /api/upload-watch, upload-watch.yml (now / test), scripts/qa/upload-watch-test.mjs in npm run check. Read-only; uploads unchanged. Runbook: design/auto-post.md "Upload watch". Next in the social media manager plan: the Monday report for 28 Dec.
 ## 24 Dec 2026 ~01:50 IST · Dad learns to text is today (client, 01:26 IST)
 captions.json showreel-story-1-dad-texts: postOn 2026-12-24 20:00, hidden, status "finishing" until the new cut (message bar higher), its review record and the coordinator's look are in; then hidden false, status removed, looked set. The live review check compares decisions key by key (order alone failed it once real approvals existed) and prints each DECISION.
 

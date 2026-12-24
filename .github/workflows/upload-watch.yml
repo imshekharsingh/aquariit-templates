@@ -1,0 +1,34 @@
+name: Upload watch check
+
+# Read-only (24 Dec 2026): asks the app whether each channel's Instagram and YouTube key works (now), or proves that a refused key is caught (test).
+# The watch itself runs in the Worker from an hour before each approved reel (src/upload-watch.js); this is only for checking it by hand.
+run-name: "Upload watch · ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "now (real keys) or test (made-up keys must be caught)"
+        required: true
+        default: now
+        type: choice
+        options: [now, test]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/upload-watch.mjs "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
