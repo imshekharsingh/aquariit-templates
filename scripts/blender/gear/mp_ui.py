@@ -10,7 +10,7 @@ def photo():
     im=Image.new('RGB',(W,H),(10,13,17)); p=os.path.join(O,'shot.jpg'); im.paste(Image.open(p).convert('RGB'),(0,330)); d=ImageDraw.Draw(im)
     d.text((W/2,2250),'12 MP',font=F('InterDisplay-Bold',290),fill=(255,122,48),anchor='mm'); d.text((W/2,2470),'4000 × 3000',font=F('InterDisplay-Medium',110),fill=(170,176,184),anchor='mm'); d.rounded_rectangle((W/2-210,H-60,W/2+210,H-44),8,fill=(255,250,244)); im.save(f'{O}/photo.png')
 def tag(n,a,b=None):
-    w,h=1400,700; im=Image.new('RGB',(w,h),CR); d=ImageDraw.Draw(im); d.text((w/2,h/2-(70 if b else 0)),a,font=F('InterDisplay-Bold',225),fill=INK,anchor='mm'); b and d.text((w/2,h/2+170),b,font=F('InterDisplay-SemiBold',120),fill=INK,anchor='mm'); im.save(f'{O}/{n}.png')
+    w,h=1400,700; im=Image.new('RGB',(w,h),CR); d=ImageDraw.Draw(im); d.text((w/2,h/2-(70 if b else 0)),a,font=F('InterDisplay-Bold',360),fill=INK,anchor='mm'); b and d.text((w/2,h/2+170),b,font=F('InterDisplay-SemiBold',120),fill=INK,anchor='mm'); im.save(f'{O}/{n}.png')
 back(); photo();
 
 tag('t_12mp','12 MP'); tag('t_200mp','200 MP')

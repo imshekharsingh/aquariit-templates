@@ -35,16 +35,6 @@ mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TAB
 cup=empty('cup'); cup.location=(-3.3,-9.9,TABLE)
 for o in(lathe('saucer',[(0,0),(1.4,0),(2.5,.38),(2.55,.46),(2.45,.48),(1.4,.14),(0,.12)],m=milk,seg=160),lathe('bowl',[(0,.12),(.8,.12),(1.45,.9),(1.7,1.75),(1.62,1.78),(1.36,.95),(.7,.3),(0,.26)],m=plum,seg=160),lathe('drink',[(0,1.42),(1.50,1.42),(1.50,1.44),(0,1.45)],m=tea,seg=96),tube('ear',[(1.52+.62*math.sin(a),0,1.12+.42*math.cos(a)) for a in np.linspace(.1,2.9,20)],.11,plum)): o.parent=cup
 cup.rotation_euler=(0,0,.6)
-for x,y,r in((3.0,-10.4,.3),(4.0,-10.9,.9)): o=rbox('cube',.95,.95,.95,.12,sugar,.08); o.location=(x,y,TABLE); o.rotation_euler=(0,0,r)
-def leaf(x,y,r,s):
-    v=[];f=[]
-    for i in range(21):
-        u=i/20; w=.42*math.sin(math.pi*u**.8)
-        for j in range(9): k=(j-4)/4; v.append((u*2*s,w*k*s*1.3,s*(.16*abs(k)+.25*math.sin(math.pi*u)*.6)))
-    for i in range(20):
-        for j in range(8): f.append((i*9+j,(i+1)*9+j,(i+1)*9+j+1,i*9+j+1))
-    o=mesh('leaf',v,f,[mint],sharp=180); o.modifiers.new('s','SOLIDIFY').thickness=.04; o.location=(x,y,TABLE+.03); o.rotation_euler=(0,0,r)
-leaf(1.0,-9.6,.5,.8); leaf(.9,-9.7,2.0,.65); leaf(5.0,-9.2,1.9,.6); leaf(-5.6,8.6,.9,.9); leaf(-5.7,8.5,2.2,.7)
 light(); cam=camera(60)
 SHOT=[(-3,-1.1,.2,25,42,22,10,.75),(2.6,-1.05,.2,25.5,41,20,9,.7),(6.8,-.9,-.1,27.5,37,16,7,.6),(9.2,-.7,-.1,29,34,13,5,.55),(11.6,-.15,-.2,34.5,27,8,3,.5),(18,-.1,-.2,34.8,23,6,2,.45)]
 for f in range(NF):

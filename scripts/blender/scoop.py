@@ -31,39 +31,10 @@ hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=shee
 cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.62,.018,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
-# --- the ice cream counter
+# --- sprinkles on the ice cream counter: they show the jolt
 rng=np.random.default_rng(4)
-def ice(name,c,r):
-    "one scoop: a rough ball with the ragged skirt a scoop leaves"
-    m=mat('ice'+name,c,.55,sss=.15); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; nz=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':3.2/r,'Detail':6.,'Roughness':.65}).outputs[0]; k.bump(nz,.55,.22*r)
-    v=[];f=[];A,H=72,40; ph=rng.uniform(0,6,5)
-    for i in range(H+1):
-        th=math.pi*i/H
-        for j in range(A):
-            a=2*math.pi*j/A; q=r*(1+.025*math.sin(3*a+ph[0])*math.sin(th*2+ph[1])+.02*math.sin(7*a+ph[2]+th*5)); sk=math.exp(-((th-2.0)/.16)**2)*(.16+.07*math.sin(9*a+ph[3])+.05*math.sin(17*a+ph[4]))*r
-            v.append(((q*math.sin(th)+sk)*math.cos(a),(q*math.sin(th)+sk)*math.sin(a),q*math.cos(th)*(1 if th<2.1 else .8)))
-    for i in range(H):
-        for j in range(A): f.append((i*A+j,(i+1)*A+j,(i+1)*A+(j+1)%A,i*A+(j+1)%A))
-    return mesh('scoop',v,f,[m],sharp=180)
-def cone(x,y,rz,flavour,s=1.):
-    "a waffle cone lying on the counter, scoop towards +x before it is turned"
-    o=empty('cone'); v=[];f=[];n,h=64,40
-    for i in range(h+1):
-        u=i/h
-        for j in range(n):
-            a=2*math.pi*j/n; g=.055*u*max(abs(math.sin(4*a+9*u)),abs(math.sin(4*a-9*u)))**6; r=.05+1.15*u+g; v.append((4.6*u,r*math.cos(a),r*math.sin(a)))
-    for i in range(h):
-        for j in range(n): f.append((i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j))
-    c=mesh('waffle',v,f,[wafer],sharp=180); c.parent=o; b=ice(flavour[0],flavour[1],1.45); b.parent=o; b.location=(5.1,0,0); b.rotation_euler=(0,math.pi/2,0)
-    o.location=(x,y,TABLE+1.18*s); o.rotation_euler=(0,.17,rz); o.scale=(s,)*3; return o
-RASP,PIST,VAN=('r',(.80,.10,.20)),('p',(.50,.60,.24)),('v',(.95,.84,.60))
-cone(-6.6,-10.6,.12,PIST,.85)
-cup=empty('cup'); cup.location=(4.1,-11.2,TABLE); paper_=mat('cupp',(.93,.87,.76),.6)
-lathe('cupw',[(0,0),(1.75,0),(2.35,2.3),(2.5,2.35),(2.45,2.45),(2.28,2.4),(1.68,.1),(0,.1)],m=paper_,seg=96).parent=cup; lathe('band',[(1.94,.75),(2.20,1.72),(2.24,1.72),(1.98,.75)],m=rasp,seg=96).parent=cup
-for (n,x,y,z,r) in((RASP,-.7,-.3,2.55,1.45),(VAN,.95,.35,2.5,1.35)): b=ice(n[0],n[1],r); b.parent=cup; b.location=(x,y,z)
-stick=rbox('spoon',.5,4.2,.12,.24,mat('stick',(.80,.60,.38),.6),.04); stick.parent=cup; stick.location=(1.4,1.6,3.6); stick.rotation_euler=(.9,.1,-.5)
 SP=[]; hue=[rasp,cream,pist,wafer]
-for i in range(34):
+for i in range(14):
     side=rng.choice([-1,1]); x=side*rng.uniform(5.2,6.4); y=rng.uniform(-9,9)
     o=tube('sprinkle',[(-.26,0,0),(.26,0,0)],.09,hue[i%4],seg=12); o.data.use_fill_caps=True; o.location=(x,y,TABLE+.09); o.rotation_euler=(0,0,rng.uniform(0,3.1)); SP.append((o,rng.uniform(.5,1.),o.rotation_euler.z,rng.uniform(-4,4)))
 def hop(t,g):

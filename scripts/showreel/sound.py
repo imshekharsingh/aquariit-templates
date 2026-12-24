@@ -36,6 +36,7 @@ import say   # noqa: E402  the shared lexicon (scripts/voice/say.json): the hook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ceiling   # noqa: E402  the N14 ceiling (12 Dec 2026): each effect hit stays at most 6.0 dB over the local bed, up to 2 marked accents at 8.0
 import detail   # noqa: E402  the element-detail bus (8 Nov 2026): ticks, blips, snaps, touches heard, not buried under the voice
+import foley   # noqa: E402  a scene's own list of placed recordings (24 Dec 2026)
 import realsound   # noqa: E402  "sound": "real" in the reel config (24 Dec 2026): real recorded objects, no bed and no music
 import samples   # noqa: E402  recorded CC0 effects (12 Nov 2026): each effect kind plays a real recorded sample; synthesized only as a fallback
 # SOUND_DETAIL=off renders the old routing (details on the effects bus at their cue gain) and still prints the gate line: a before/after check
@@ -424,6 +425,7 @@ def reverb(x, sec=1.4, mix=.18):
 
 def main(cues_path, out_path, narration=None):
     C = json.load(open(cues_path)); dur = float(C['dur']); n = int(dur * SR); real = realsound.on(CONFIG) and not C.get('fx3d')
+    if C.get('foley'): foley.main(C, out_path); return   # a wordless story: real recordings placed one by one (scripts/showreel/foley.py)
     if real:
         C, left = realsound.prepare(C)
         print(f'REAL OBJECTS: recorded sounds and a recorded room, no bed, no music; {left} musical cues left out')
