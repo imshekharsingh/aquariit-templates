@@ -2285,7 +2285,8 @@ async function postApi(request, env, p) {
 
 // a NEW reel made for a trial day (kind experiment, client 20 Dec 2026) is that day's main post too: when the trial is marked posted, so is the reel
 async function trialExpPosted(db, day, at) {
-  const q = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((x) => x && x.day === day && x.kind === 'experiment' && x.reel);
+  // from 24 Dec 2026 a new reel can also sit in the day's second trial slot (key <day>-r, the plan's reposts list)
+  const second = /-r$/.test(day), q = ((TRIAL_PLAN && (second ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue)) || []).find((x) => x && x.day === day.slice(0, 10) && x.kind === 'experiment' && x.reel);
   if (!q) return;
   try { await db.prepare('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)').run(); await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(q.reel, at).run(); } catch { /* the trial row is what counts */ }
 }

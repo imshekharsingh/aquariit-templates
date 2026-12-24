@@ -1,7 +1,8 @@
 {
   "note": "Daily trial reel (client, 19 Dec 2026). One past web reel a day is lined up as an Instagram TRIAL reel (shown to non-followers first, off the grid). THE CLIENT POSTS IT HIMSELF (client 19 Dec 13:12 IST: no permission for the studio to post by itself): the app shows it in the Web block under its day with the video, cover, post text (fresh first line), Save buttons and 'I posted the trial'. .github/workflows/trial-daily.yml only PREPARES (09:30 IST: videos + covers of today's and the next 2 days' trials back in the store) and lists candidates; its post mode runs only on the client's explicit go. The morning audit keeps 'queue' 3+ days ahead with a FRESH first line per entry. 'history' lists trials posted before the app slot. 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
-  "clock": "20:00",
+  "clock": "17:30",
+  "slots": "Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (14:00 IST; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
   "graduation": "MANUAL",
   "minAgeDays": 14,
   "repeatAfterDays": 45,
@@ -51,35 +52,8 @@
       "reel": "showreel-99-paytap",
       "kind": "experiment",
       "first_line": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.",
-      "why": "Experiment 10: the 3D look of the clip the client picked 24 Dec (web-app-layers), on a new topic (a closed cookie banner at opacity 0 still takes the taps); judge skip < 50 % and reach > 1,140 against 92-textjump and 96-ticker. Moved up from Mon 28 to Thu 24 Dec (client 24 Dec: start the new look today)"
-    },
-    {
-      "day": "2026-12-25",
-      "reel": "showreel-96-ticker",
-      "kind": "experiment",
-      "first_line": "Ticker jumps back on every loop? 📰",
-      "why": "Experiment 9: the November look on a new topic (news ticker, web study's 31 Dec slot); judge skip < 50 % and reach > 1,140 against 92-textjump"
-    },
-    {
-      "day": "2026-12-26",
-      "reel": "showreel-97-toggle",
-      "kind": "experiment",
-      "first_line": "Switch feels cheap when you tap it? 🎚️",
-      "why": "Experiment 6: result first, then rewind (K15) in the November look on a new topic (springy toggle, web study's Fri 8 Jan slot); judge skip < 50 % and reach > 1,140 against 96-ticker"
-    },
-    {
-      "day": "2026-12-27",
-      "reel": "showreel-98-photoflash",
-      "kind": "experiment",
-      "first_line": "Photos flash white as they load? 📷",
-      "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle"
-    },
-    {
-      "day": "2026-12-28",
-      "reel": "showreel-91-btnwiggle",
-      "kind": "experiment",
-      "first_line": "Button jumps when you tap it? 🛒",
-      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s). Moved from Thu 24 to Mon 28 Dec (client 24 Dec: the new look starts today)"
+      "why": "Experiment 10: the 3D look of the clip the client picked 24 Dec (web-app-layers), on a new topic (a closed cookie banner at opacity 0 still takes the taps); judge skip < 50 % and reach > 1,140 against 92-textjump and 96-ticker. Moved up from Mon 28 to Thu 24 Dec, 17:30 (client 24 Dec: new look from today, trials between 5 and 6 PM)",
+      "since": "2026-12-24T03:50:00Z"
     }
   ],
   "history": [
@@ -157,7 +131,7 @@
         "n": 10,
         "variable": "look (3D)",
         "test": "the 3D app-screen look of the clip the client picked 24 Dec ('web-app-layers is the best'): a phone screen's layers lift apart to show the fault, then click back into place",
-        "when": "first one Thu 24 Dec 2026, 20:00 IST (showreel-99-paytap; client 24 Dec: 'Let's do it from today itself'), then one trial a week in this look"
+        "when": "from Thu 24 Dec 2026, one a day at 17:30 IST (first: showreel-99-paytap). Judged Wed 30 Dec against the previous-style trials at 48 h (design/new-look-test.md)"
       }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."
@@ -171,7 +145,7 @@
       "Sun"
     ],
     "at": "14:00",
-    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts.",
+    "why": "Client 22 Dec (yes to 'two reposts, starting Thursday'): 2 winner reposts a week as their own trial posts, beside the daily experiment trial. 14:00 IST (coordinator 22 Dec): the client posts by hand and 23:00 is too late to ask; the post hour made almost no difference to reach in our data, and 14:00 keeps 6 h from the 20:00 posts. 24 Dec: the 14:00 slot now runs daily (see 'slots'); the 2 winner reposts a week stay on Thu + Sun.",
     "pick": "Best web reels by reach not trialled in repeatAfterDays (node scripts/trial-pick.mjs --list): 10k+ kept masters first, then 2,000+ reach. Each with a fresh first line. The morning audit adds next week's two by Sunday.",
     "app": "Each repost is its own row on its day (D1 key <day>-r), marked Repost · Trial ON · Auto-share OFF, at 'at'. The client posts it himself; nothing posts by itself."
   },
@@ -185,12 +159,44 @@
       "why": "Repost 1 of week 52: 13 Nov reel, 3,870 views / 2,796 reach (best free web reel after 19-numbers, 18-overscroll, 29-flash; 14-stagger has no file)"
     },
     {
+      "day": "2026-12-25",
+      "at": "14:00",
+      "reel": "showreel-96-ticker",
+      "kind": "experiment",
+      "first_line": "Ticker jumps back on every loop? 📰",
+      "why": "Experiment 9: the November look on a new topic (news ticker, web study's 31 Dec slot); judge skip < 50 % and reach > 1,140 against 92-textjump"
+    },
+    {
+      "day": "2026-12-26",
+      "at": "14:00",
+      "reel": "showreel-97-toggle",
+      "kind": "experiment",
+      "first_line": "Switch feels cheap when you tap it? 🎚️",
+      "why": "Experiment 6: result first, then rewind (K15) in the November look on a new topic (springy toggle, web study's Fri 8 Jan slot); judge skip < 50 % and reach > 1,140 against 96-ticker"
+    },
+    {
       "day": "2026-12-27",
       "at": "14:00",
       "reel": "showreel-26-longname",
       "kind": "winner",
       "first_line": "One long name, and the button gets shoved right out of the card. Why? 💳",
       "why": "Repost 2 of week 52: 7 Nov reel, 3,805 views / 2,776 reach"
+    },
+    {
+      "day": "2026-12-28",
+      "at": "14:00",
+      "reel": "showreel-91-btnwiggle",
+      "kind": "experiment",
+      "first_line": "Button jumps when you tap it? 🛒",
+      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s). Moved from Thu 24 to Mon 28 Dec (client 24 Dec: the new look starts today)"
+    },
+    {
+      "day": "2026-12-29",
+      "at": "14:00",
+      "reel": "showreel-98-photoflash",
+      "kind": "experiment",
+      "first_line": "Photos flash white as they load? 📷",
+      "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
     }
   ]
 }
