@@ -10,5 +10,10 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "tech-megapixels",
+    "captions": "megapixels.captions.json",
+    "sound": "private"
   }
 }
