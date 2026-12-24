@@ -1,6 +1,7 @@
 {
  "series": "c3",
  "ep": 5,
+ "plain": true,
  "hook": [["This jar isn’t stuck.", "The air won’t let go."], 0, 2.35],
  "title": [["Why does a", "new jar pop?"], 2.4, 5.6],
  "captions": [

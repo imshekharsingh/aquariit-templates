@@ -16,21 +16,25 @@ def shellm():
 SHELL = shellm(); INNER = mat('inner', (.93, .88, .79), .5); WMAT = {}
 def whitem(name, face):
     "egg white: clear and wet when raw, solid once boiled. The change runs in from the outside. value B: 0 raw .. 1 boiled"
-    m = mat(name, (.95, .92, .85), .16, coat=.9, coat_r=.09, sss=.25); k = N(m); B = k.n('ShaderNodeValue').outputs[0]; WMAT[name] = B; k.b.inputs['Subsurface Radius'].default_value = (.5, .35, .22)
+    m = mat(name, (.95, .92, .85), .30 if not face else .16, coat=.5 if not face else .9, coat_r=.20 if not face else .09, sss=.7 if not face else .25); k = N(m); B = k.n('ShaderNodeValue').outputs[0]; WMAT[name] = B; k.b.inputs['Subsurface Radius'].default_value = (.5, .35, .22) if face else (1.1, .85, .65)
     g = k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeTexCoord').outputs['Object'], 1: (0, 0, H / 2)}, operation='SUBTRACT').outputs[0], 1: (1 / RM, 1 / RM, 2 / H)}, operation='MULTIPLY').outputs[0]
     r = k.n('ShaderNodeVectorMath', {0: g}, operation='LENGTH').outputs['Value']; nz = k.n('ShaderNodeTexNoise', {'Vector': g, 'Scale': 2.2, 'Detail': 2.}).outputs[0]
     f = k.math('ADD', r, k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .35)); edge = k.math('SUBTRACT', 1.15, k.math('MULTIPLY', B, 1.35))
     s = k.n('ShaderNodeMapRange', {'Value': k.math('SUBTRACT', f, edge), 'From Min': -.07, 'From Max': .07}, interpolation_type='SMOOTHSTEP').outputs[0]
-    mx = k.n('ShaderNodeMix', data_type='RGBA'); k.l(s, mx.inputs[0]); k.l(k.ramp(k.math('ADD', r, k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .25)), [(.45, (.93, .80, .40)), (.62, (.95, .86, .55)), (.80, (.90, .78, .42)), (.95, (.95, .87, .60))]), mx.inputs[6]); mx.inputs[7].default_value = (.95, .92, .85, 1); k.l(mx.outputs[2], k.b.inputs['Base Color'])
-    if face: k.l(k.math('SUBTRACT', .20, k.math('MULTIPLY', s, .06)), k.b.inputs['Roughness']); k.bump(nz, .35, .06)
+    mx = k.n('ShaderNodeMix', data_type='RGBA'); k.l(s, mx.inputs[0]); k.l(k.ramp(k.math('ADD', r, k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .25)), [(.45, (.95, .80, .42)), (.62, (.96, .87, .62)), (.80, (.93, .82, .52)), (.90, (.95, .87, .66)), (1.0, (.93, .88, .76))]), mx.inputs[6]); k.l(k.ramp(r, [(.80, (.96, .93, .87)), (.93, (.93, .91, .86)), (1., (.84, .85, .82))]), mx.inputs[7]); k.l(mx.outputs[2], k.b.inputs['Base Color'])
+    if face:        # raw: wet and uneven, so it catches the window; boiled: smooth satin
+        k.l(k.math('ADD', .05, k.math('MULTIPLY', s, .20)), k.b.inputs['Roughness']); w_ = k.n('ShaderNodeTexNoise', {'Vector': g, 'Scale': 1.5, 'Detail': 0.}).outputs[0]
+        k.bump(k.math('MULTIPLY', w_, k.math('SUBTRACT', 1., k.math('MULTIPLY', s, .93))), .25, .4)
     return m
 WHITE_ = whitem('eggwhite', False); WCUT = whitem('whitecut', True)
 YC = 2.95
 def yolkm():
     m = mat('yolk', (1., .42, .03), .18, coat=.8, coat_r=.08, sss=.2); k = N(m); B = k.n('ShaderNodeValue').outputs[0]; WMAT['yolk'] = B; k.b.inputs['Subsurface Radius'].default_value = (.5, .25, .05)
     nz = k.n('ShaderNodeTexNoise', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object'], 'Scale': 3., 'Detail': 3.}).outputs[0]
-    mx = k.n('ShaderNodeMix', data_type='RGBA'); k.l(B, mx.inputs[0]); mx.inputs[6].default_value = (1., .30, .012, 1); rr_ = k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeTexCoord').outputs['Object'], 1: (0, 0, YC)}, operation='SUBTRACT').outputs[0]}, operation='LENGTH').outputs['Value']; k.l(k.ramp(k.math('ADD', k.math('DIVIDE', rr_, 1.32), k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .35)), [(.25, (1., .31, .012)), (.62, (1., .42, .04)), (.95, (1., .58, .15))]), mx.inputs[7]); k.l(mx.outputs[2], k.b.inputs['Base Color'])
-    rr = k.math('ADD', .10, k.math('MULTIPLY', B, .32)); k.l(rr, k.b.inputs['Roughness']); return m
+    mx = k.n('ShaderNodeMix', data_type='RGBA'); k.l(B, mx.inputs[0]); mx.inputs[6].default_value = (1., .30, .012, 1); rr_ = k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeVectorMath', {0: k.n('ShaderNodeTexCoord').outputs['Object'], 1: (0, 0, YC)}, operation='SUBTRACT').outputs[0], 1: (1, 0, 1)}, operation='MULTIPLY').outputs[0]}, operation='LENGTH').outputs['Value']; k.l(k.ramp(k.math('ADD', k.math('DIVIDE', rr_, 1.32), k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .35)), [(.25, (1., .31, .012)), (.62, (1., .42, .04)), (.95, (1., .58, .15))]), mx.inputs[7]); k.l(mx.outputs[2], k.b.inputs['Base Color'])
+    k.l(k.math('ADD', .10, k.math('MULTIPLY', B, .52)), k.b.inputs['Roughness']); k.l(k.math('SUBTRACT', .8, k.math('MULTIPLY', B, .7)), k.b.inputs['Coat Weight'])
+    tc = k.n('ShaderNodeTexCoord').outputs['Object']; c1 = k.n('ShaderNodeTexVoronoi', {'Vector': tc, 'Scale': 7.}).outputs['Distance']; c2 = k.n('ShaderNodeTexNoise', {'Vector': tc, 'Scale': 16., 'Detail': 4.}).outputs[0]     # crumbly once boiled
+    k.bump(k.math('MULTIPLY', k.math('ADD', c1, k.math('MULTIPLY', c2, .8)), B), .9, .10); return m
 YOLK = yolkm(); CUPM = mat('cup', (.88, .80, .64), .30, coat=.7, coat_r=.1); CUPC = mat('cupcut', (.80, .70, .54), .5)
 EGG = empty('EGG'); CUPZ = 1.35; EGG.location = (0, 0, CUPZ)
 def span(w): return (0, 360) if w < .5 else (270 + w / 2, 630 - w / 2)
@@ -45,12 +49,19 @@ def shell(w):
     a0, a1 = span(w); A = np.linspace(0, math.pi, 90); p = [egg(a) for a in A] + [egg(a, SH) for a in A[::-1]]; p[0] = (0, p[0][1]); p[89] = (0, p[89][1]); p[90] = (0, p[90][1]); p[-1] = (0, p[-1][1])
     o = lathe('shell', p, a0, a1, m=SHELL, cut=INNER, seg=160, sharp=60); o.parent = EGG
     q = [egg(a, SH + .002) for a in A] + [egg(a, SH + .012) for a in A[::-1]]; [q.__setitem__(i, (0, q[i][1])) for i in (0, 89, 90, -1)]; u = lathe('lining', q, a0, a1, m=INNER, seg=160, sharp=60); u.parent = EGG; return [o, u]
-def topz(p): return H - SH - .025 - 1.02 * p     # where the white ends under the wide end, p = size of the pocket
+def topz(p): return H - SH - .025 - .50 * p     # where the white ends under the wide end, p = size of the pocket
 def whiteprof(p, d):
-    zt = topz(p); P = [egg(a, d) for a in np.linspace(0, math.pi, 120)]; P = [q for q in P if q[1] < zt - .10 * p] ; r0, z0 = P[-1]; n = 26
-    if p > .01: P += [(r0 * (1 - .10 * (1 - math.cos(math.pi / 2 * u))), z0 + .10 * p * math.sin(math.pi / 2 * u)) for u in np.linspace(.12, 1, 9)]; r1, z1 = P[-1]; P += [(r1 * (1 - u), z1 - .36 * p * (1 - (1 - u) ** 2) ** 1.7) for u in np.linspace(.06, 1, n)]
+    zt = topz(p); P = [egg(a, d) for a in np.linspace(0, math.pi, 160)]; P = [q for q in P if q[1] < zt - .30 * p]; r0, z0 = P[-1]
+    if p > .01:     # a soft shoulder that carries on the egg's own curve, then a shallow dish
+        dr, dz = P[-1][0] - P[-3][0], P[-1][1] - P[-3][1]; L = min(.42 * p + .02, .5) / math.hypot(dr, dz); B = [(r0, z0), (r0 + dr * L, z0 + dz * L), (r0 * .72, zt + .04 * p), (r0 * .50, zt - .06 * p)]
+        P += [tuple(sum(c * q[i] for c, q in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), B)) for i in (0, 1)) for u in np.linspace(.06, 1, 22)]; r1, z1 = P[-1]; P += [(r1 * (1 - u), z1 - .24 * p * math.sin(math.pi / 2 * u)) for u in np.linspace(.05, 1, 22)]
     P[0] = (0, P[0][1]); P[-1] = (0, P[-1][1]); return P
 YR, YZ = 1.32, 2.95
+def filmm():
+    "a clear wet skin: see-through, with only the reflections of the window"
+    m = mat('film', (1, 1, 1), .05); T = m.node_tree; n = T.nodes; g = n.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = .05; t = n.new('ShaderNodeBsdfTransparent'); f = n.new('ShaderNodeFresnel'); f.inputs[0].default_value = 1.9
+    x = n.new('ShaderNodeMixShader'); q = n.new('ShaderNodeNewGeometry'); d = n.new('ShaderNodeMath'); d.operation = 'SUBTRACT'; d.use_clamp = True; T.links.new(f.outputs[0], d.inputs[0]); T.links.new(q.outputs['Backfacing'], d.inputs[1]); T.links.new(d.outputs[0], x.inputs[0]); T.links.new(t.outputs[0], x.inputs[1]); T.links.new(g.outputs[0], x.inputs[2]); T.links.new(x.outputs[0], next(q for q in n if q.type == 'OUTPUT_MATERIAL').inputs[0]); return m
+FILM = filmm()
 def inside(w, p, peeled):
     a0, a1 = span(w); P = whiteprof(p, SH + .02); L = []
     if w > .5:      # leave room for the yolk, so its cut face is real
@@ -59,10 +70,11 @@ def inside(w, p, peeled):
         for sg in ((0,) if w > 179.9 else (-1, 1)):          # the yolk stands a hair proud of each open face
             q = lathe('yolk', y, *((0, 180) if not sg else ((90, 180) if sg < 0 else (0, 90))), m=YOLK, seg=96, sharp=60); q.rotation_euler = (0, 0, 0); q.location = (0, 0, 0); q['sg'] = sg; L.append(q)
     else: L.append(lathe('white', P, 0, 360, m=WHITE_, seg=160, sharp=60))
+    if w == 180 and not peeled: f = lathe('film', whiteprof(p, SH + .03), 0, 180, m=FILM, seg=96, sharp=180); f.location = (0, -.015, 0); f.visible_shadow = False; L.append(f)
     for o in L: o.parent = EGG
     if w > .5:
         k = math.radians((180 - w) / 2)
-        for q in L[1:]:
+        for q in [q for q in L if q.name.startswith('yolk')]:
             q.location = (0, 0, 0); q.scale = (1, 1, 1)
             # half ball behind the face, pushed .02 out of it
             q.rotation_euler = (0, 0, q['sg'] * -k); n = Vector((0, -1, 0)); n.rotate(q.rotation_euler); q.location = n * .02
@@ -124,7 +136,7 @@ AIRM = mat('airdot', (.95, .97, .95), .2, coat=1., emit=.55, ecol=(1., 1., .97))
 for i in range(170):
     a = math.pi - r.uniform(.05, .85); th = math.radians(r.uniform(-8, 188)); o = lathe('air', [(0, -1), (.7, -.7), (1, 0), (.7, .7), (0, 1)], m=AIRM, seg=16, sharp=180); o.parent = EGG; o.visible_shadow = False; AIR.append((o, a, th, r.random(), r.uniform(.016, .034)))
 SALTM = mat('pepper', (.035, .026, .02), .6); SALT = []; r = random.Random(9)
-for i in range(80): o = rbox('g', .05 + .05 * r.random(), .05, .035, .008, SALTM, .006, seg=2); o.parent = EGG; SALT.append((o, r.uniform(-1.5, 1.5), r.uniform(-.55, 1.0), r.random(), r.uniform(0, 3)))
+for i in range(60): o = rbox('g', .03 + .035 * r.random(), .032, .024, .006, SALTM, .005, seg=2); o.parent = EGG; SALT.append((o, r.uniform(-1.0, 1.0), r.uniform(-.5, .8), r.random(), r.uniform(0, 3)))
 # ---------- table
 def cloth(x0, x1, y0, y1, rz, at):
     nx, ny = 90, 70; v = [(x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny) for i in range(nx + 1) for j in range(ny + 1)]; v = [(x, y, .22 + .16 * math.sin(x * .55 + y * .22) * math.sin(y * .33 - .4) + .10 * math.sin(x * 1.1 - y * .7)) for x, y in v]
@@ -157,12 +169,16 @@ def state(t):
     p = round(p, 3); first = t < T_OPEN - .05; peel = t > T_TAP - .01
     b = 0. if T_OPEN - .05 <= t < T_BOIL else (1. if first else e(t, T_BOIL, T_BOIL + 2.3) * .97 + .03); b = 1. if t > T_BOIL + 2.3 else b
     for k, v in WMAT.items(): v.node.outputs[0].default_value = b
-    dm = .30 * e(t, T_OPEN + 1.2, T_OPEN + 1.9) * (1 - .8 * b) * (1 - e(t, T_CLOSE - .5, T_CLOSE)); DOME.scale = (1, max(.001, dm), 1); DOME.hide_render = not (w == 180 and dm > .003 and t < T_CLOSE)
-    wc = w; w = max(w, 180 * e(t, T_SLICE, T_SLICE + 1.1)); w = 180 if w > 179.6 else round(w, 2)
+    jg = max(0, t - T_OPEN - 1.2); dm = .34 * (1 + .45 * math.exp(-1.5 * jg) * math.sin(9 * jg)) * e(t, T_OPEN + 1.15, T_OPEN + 1.6) * (1 - .8 * b) * (1 - e(t, T_CLOSE - .5, T_CLOSE)); DOME.scale = (1, max(.001, dm), 1); DOME.hide_render = not (w == 180 and dm > .003 and t < T_CLOSE)
+    wc = w; ws = max(w, 180 * e(t, T_SLICE, T_SLICE + 1.1)); gl = .24 * (1 - e(ws, 60, 165)) * (ws > 0)      # light gets into the narrow slit, so the white and the yolk show all the way in
+    for m_, c_ in ((WCUT, (.95, .90, .78, 1)), (YOLK, (1., .42, .04, 1)), (INNER, (.93, .85, .72, 1)), (CUPC, (.80, .68, .50, 1))): b_ = m_.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Color'].default_value = c_; b_.inputs['Emission Strength'].default_value = gl
+    w = max(w, 180 * e(t, T_SLICE, T_SLICE + 1.1)); w = 180 if w > 179.6 else round(w, 2)
     # opening: the cap flies off, and at 2.2 s it all runs back
     back = e(t, 1.95, T_OPEN - .05)
     brk = first or peel
     build('shell', (wc, brk), lambda: [] if brk else shell(wc)); build('in', (w, p), lambda: inside(w, p, brk)); build('cup', wc, lambda: cup(wc))
+    for o in DYN['in']:
+        if o.name.startswith('film'): h_ = .20 * e(t, T_OPEN + 1.15, T_OPEN + 1.7) * (1 - e(b, .05, .75)); o.scale = (1, max(.001, h_), 1); o.hide_render = h_ < .004
     if first: loosen(1 - back, lambda k: (e((t + .16) / 1.35, k * 1.6, k * 1.6 + .55) if k < .42 else 0) * (1 - back))
     elif peel: loosen(e(t, T_TAP, T_TAP + .55), lambda k: e((t - T_PEEL) / 3.0, k * .72, k * .72 + .28))
     for i, o in enumerate(PC):
@@ -171,16 +187,16 @@ def state(t):
         u = (t - T_COOL - .1 - dl * 2.3) / 1.1; on_ = 0 < u < 1 and w > 170; o.hide_render = not on_
         if on_:
             q, z = egg(a, -1.5 + 2.3 * u); wob = .12 * math.sin(6 * u + dl * 20); o.location = (q * math.cos(th), max(.05, q * math.sin(th)), z + wob); o.scale = (s * math.sin(math.pi * u) ** .5,) * 3
-    zt = topz(1.) - .22
+    dish = whiteprof(1., SH + .02)[-46:][::-1]; dr_, dz_ = [max(0, q[0]) for q in dish], [q[1] for q in dish]
     for o, x, y, dl, a in SALT:
-        u = t - T_SLICE - 1.1 - dl * 1.1; o.hide_render = u < 0; q = max(zt - .16 * math.exp(-(x * x + y * y)), zt + 6 - 20 * u - 60 * u * u); o.location = (x, abs(y) + .05, q); o.rotation_euler = (a + min(u, .4) * 9, a * 2, a)
+        u = t - T_SLICE - 1.1 - dl * 1.1; o.hide_render = u < 0; zt = float(np.interp(math.hypot(x, abs(y) + .05), dr_, dz_)) + .015; q = max(zt, zt + 6 - 20 * u - 60 * u * u); o.location = (x, abs(y) + .05, q); o.rotation_euler = (a + min(u, .4) * 9, a * 2, a)
     # the spoon taps the wide end twice
     hit = max(math.exp(-((t - T_TAP) / .10) ** 2), .8 * math.exp(-((t - T_TAP - .42) / .10) ** 2)); far_ = 1 - e(t, T_TAP - 1.0, T_TAP - .25) * (1 - e(t, T_TAP + .6, T_TAP + 1.2))
     SPOON.location = Vector((.5, -.25, CUPZ + H + .55 + 1.7 * (1 - hit))) + Vector((9, -5, 5)) * far_; SPOON.rotation_euler = (0, -.30 + .22 * hit, -.5); SPOON.children[0].hide_render = not T_TAP - 1.05 < t < T_TAP + 1.25
 KEYS = [  # t, camera, target, lens, focus, opening, roll
     (0, (2.6, -13.0, 14.6), (.25, -.2, 5.5), 58, (.1, -1., 6.9), .42, -7), (2.3, (2.0, -14.4, 13.6), (.1, -.2, 5.0), 57, (.1, -1., 6.6), .4, -4),
-    (4.2, (1.8, -16.2, 9.2), (0, 0, 4.7), 58, (0, 0, 5.4), .36, -2), (6.6, (1.4, -14.6, 8.6), (0, 0, 5.3), 62, (0, 0, 6.2), .34, -2), (9.7, (.9, -12.6, 8.2), (0, 0, 5.8), 66, (0, 0, 6.6), .32, -1),
-    (11.6, (1.8, -15.6, 9.0), (0, 0, 4.9), 60, (0, 0, 5.2), .36, 1), (13.6, (2.0, -15.4, 9.6), (0, 0, 4.9), 60, (0, 0, 5.4), .36, 0),
+    (4.2, (4.6, -15.2, 11.4), (0, 0, 4.7), 58, (0, 0, 5.4), .36, -5), (6.6, (5.4, -13.2, 11.0), (0, 0, 5.2), 61, (0, 0, 6.2), .34, -6), (9.7, (3.2, -12.2, 11.0), (0, 0, 5.6), 63, (0, 0, 6.4), .32, -4),
+    (11.6, (-3.4, -14.8, 11.0), (0, 0, 4.9), 60, (0, 0, 5.2), .36, 4), (13.6, (-1.6, -14.8, 11.6), (0, 0, 4.9), 60, (0, 0, 5.4), .36, 0),
     (16.2, (2.6, -14.4, 13.6), (.3, -.2, 5.2), 56, (.1, -1., 6.6), .42, -5), (18.2, (2.6, -14.8, 13.8), (.2, -.2, 4.9), 55, (.1, -1.3, 6.0), .42, -6),
     (20.8, (2.4, -16.2, 13.0), (.1, -.3, 4.4), 54, (0, -1.6, 5.4), .4, -4), (22.4, (1.8, -14.0, 11.6), (.1, -.2, 4.9), 57, (0, -.3, 5.6), .36, -2), (24.5, (1.5, -13.2, 11.0), (.1, -.2, 5.0), 57, (0, -.3, 5.6), .36, -1)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]
