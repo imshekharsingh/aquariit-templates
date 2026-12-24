@@ -7610,12 +7610,7 @@
   "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
   "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~20 s: opens on the question 'Why does the keyboard cover your button?' over the checkout; the keyboard covers Continue; you close it to tap; it comes back; the page edge tries to rise and is pulled back; the viewport tag card drops in, 'resizes-content' flies to the page edge; the page shrinks in place and the button rides above the keyboard; formula 'Let the keyboard resize the page.' + send pill.",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "One line brings",
-    "your button back"
-   ],
-   "t": 2.1
+   "image": "scripts/cover/art/showreel-92-kbcover.jpg"
   },
   "hashtags": [
    "#html",
