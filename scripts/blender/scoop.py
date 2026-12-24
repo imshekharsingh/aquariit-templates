@@ -25,7 +25,7 @@ def front(t): u=rolled(t)*MH; return TOP-u-(.60-.42*rolled(t))*(.15+.85*ease(t,B
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
-slab('page',9.6,14.4,.9,.36,pic('page'),cream,(0,.3,TABLE))
+slab('page',9.6,15.6,.9,.36,pic('page'),cream,(0,-.3,TABLE))
 field=slab('field',W,1.4,.42,.36,pic('field',.35,.4),cream,(0,TOP+.95,.1)); button=slab('button',W,1.5,.5,.46,pic('button',.35,.4),rasp)
 hard=sheet('hard',W,MH,.4,.12,pic('menu'),cream,cream,stiff,NF,30,40); easy=sheet('easy',W,MH,.4,.10,pic('menu'),rasp,rasp,soft,NF,40,160)
 cod=sheet('code',10,4.0,.4,.14,pic('code',.35,.4),dark,dark,code,NF,60,120)
