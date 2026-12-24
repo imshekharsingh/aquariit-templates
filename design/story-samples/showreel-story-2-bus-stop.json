@@ -29,5 +29,20 @@
    "note": "Original fiction: no real people, places or facts. On screen only bus numbers 7 and 12 and one closing line."
   }
  ],
- "max_len": 44
+ "max_len": 44,
+ "qa": {
+  "textclear_ok": [
+   [0, 14.1, "declared: the route number (7, 12) sits inside the bus's own number box, a real bus layout; the box is the bus, not another element, and the number reads whenever the bus stands still"],
+   [19, 23.6, "declared: the same number box on the bus he does not take"],
+   [31, 35.3, "declared: the same number box on the last bus"]
+  ],
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 41.5,
+    "sides": ["left", "right"],
+    "why": "one drawn street: the shelter, houses, road and buses run past the frame; the closing line and the figures at rest stay inside"
+   }
+  ]
+ }
 }

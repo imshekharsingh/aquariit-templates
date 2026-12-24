@@ -31,7 +31,7 @@ def arrow(name,g,z0,z1,m):
     o=mesh(name,v,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],[m],smooth=False); bev(o,.07,4,30); return o
 mouse=empty('mouse'); mouse.scale=(.72,)*3; arrow('rim',1.17,0,.30,milk).parent=mouse; arrow('body',.90,.10,.40,deep).parent=mouse
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
-# --- a ball of wool and a felt mouse
+# --- a ball of wool
 rng=np.random.default_rng(6)
 def ball(x,y,r):
     o=empty('ball'); o.location=(x,y,TABLE+r); core=lathe('core',[(0,-r*.94),*[(r*.94*math.sin(a),-r*.94*math.cos(a)) for a in np.linspace(.1,3.04,30)],(0,r*.94)],m=wool,seg=64,sharp=180); core.parent=o
@@ -40,10 +40,6 @@ def ball(x,y,r):
         c=tube('yarn',[tuple(n*h+(u*math.cos(a)+w*math.sin(a))*q) for a in np.linspace(0,2*math.pi,48,endpoint=False)],.085,wool,seg=8,cyc=True); c.parent=o
     return o
 ball(-6.0,8.3,1.45); tube('tail',[(-5.2+.9*i,7.4-.0*i+.55*math.sin(i*1.1)-1.0,TABLE+.09) for i in np.linspace(-1.6,.1,14)],.085,wool,seg=8)
-fm=empty('felt'); fm.location=(3.3,-10.7,TABLE); fm.rotation_euler=(0,0,.5)
-b=lathe('body',[(0,-1.5),*[(1.0*math.sin(a)**.8,-1.5*math.cos(a)) for a in np.linspace(.15,3.0,30)],(0,1.55)],m=grey,seg=64,sharp=180); b.parent=fm; b.rotation_euler=(0,math.pi/2,0); b.scale=(.72,1,1); b.location=(0,0,.66)
-for y in(-.62,.62): e=lathe('ear',[(0,0),(.42,.02),(.46,.08),(0,.05)],m=pink,seg=40); e.parent=fm; e.location=(.55,y,1.1); e.rotation_euler=(.5*(1 if y<0 else -1),-.5,0)
-tube('string',[(-1.4-.35*i,.35*math.sin(i*.9),.12) for i in np.linspace(0,7,24)],.06,pink,seg=8).parent=fm
 light(); cam=camera(60)
 SHOT=[(-3,-.7,-.4,24,42,22,10,.75),(2.8,-.65,-.4,24.8,41,20,9,.7),(7.0,-.4,-.5,28,37,16,7,.6),(9.0,-.3,-.4,29.5,34,13,5,.55),(11.2,0,-.1,34,27,8,3,.5),(18,0,-.1,34.4,23,6,2,.45)]
 for f in range(NF):
