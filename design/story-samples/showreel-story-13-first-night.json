@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-13-first-night",
+ "seek": "design/story-samples/showreel-story-13-first-night.html",
+ "dur": 31.4,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 19.0,
+ "voice": null,
+ "caption": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home.",
+ "keywords": [
+  "animated short",
+  "chat story",
+  "first night alone",
+  "moving out",
+  "mum",
+  "family"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#firsthome",
+  "#mum",
+  "#animation",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 31.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "a phone map fills the frame; streets run past it"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    31.4,
+    "words sit on a phone map with roofs and street lamps under them; each message has its own bubble and each line a darkened sky, looked at frame by frame at phone size"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "name": "showreel-story-11-red-glove",
+ "seek": "design/story-samples/showreel-story-11-red-glove.html",
+ "dur": 32.1,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 26.2,
+ "voice": null,
+ "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices.",
+ "keywords": [
+  "wordless story",
+  "animated short",
+  "lost glove",
+  "kindness",
+  "snow",
+  "children"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#kindness",
+  "#winter",
+  "#wordless",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 32.1,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one drawn park path: railing, snow and sky run past the frame, and people walk in and out of it"
+   }
+  ]
+ }
+}

@@ -13,8 +13,10 @@ All CC0 1.0 (public domain), from Freesound through FSD50K (licence read in its 
 - pencil_line 428338, pencil_write 387926, step_wood 405114 (the door frame)
 - clock_tick 418896, phone_type 428634, phone_buzz 369839, fireworks 394175 and firework1 394174, snore 419783, mug_lift 365519 (midnight at nine)
 - spoon_stir 322393, spoon_mug 366205, spoon_drop 419972, phone_bell 431669, door_in 424160, cup_down 220959 (Mum's soup)
+- wood_snap 400653, cafe 363712, pencil_case 391344 (the half pencil)
 - breath_out 398944 (the red glove)
 - plate_lift 418513, plate_down 418523 (Eaten?)
 - neighbour_cello: an original tune played from single recorded notes of the Karoryfer x bigcat cello (Kamila Borowiak; CC0 1.0, github.com/sfzinstruments/karoryfer-bigcat.cello, commit 6fd75fbf); it is the cello in the picture, on a layer of its own
+- cat_whirr 415107 and cat_eat 415060 (steffcaffrey), cat_meow 110010 (tuberatanka), cat_purr 401825 (jochen1988) (Is this your cat?)
 
 Each number opens at https://freesound.org/s/<number>/.

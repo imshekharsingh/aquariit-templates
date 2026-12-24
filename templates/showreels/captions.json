@@ -11582,5 +11582,125 @@
    "hero": "two robot vacuums",
    "payoff": "check"
   }
+ },
+ "showreel-story-11-red-glove": {
+  "channel": "story",
+  "title": "The red glove",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices.",
+  "concept": "One Last Thing Nº 11: a red glove is lost in the snow and stood on a park post. A boy with bare hands looks after it for three mornings and leaves it, because it isn't his. The girl who lost it comes back and finds his handprints in the frost.",
+  "hashtags": [
+   "#shortstory",
+   "#kindness",
+   "#winter",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "lost glove",
+   "kindness",
+   "snow",
+   "children"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-11-red-glove.jpg"
+  }
+ },
+ "showreel-story-13-first-night": {
+  "channel": "story",
+  "title": "First night alone",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home.",
+  "concept": "One Last Thing Nº 13: on my first night living alone Mum texts that she is in bed. At midnight I look for her on the map: her house is empty, and her dot is parked across the road.",
+  "hashtags": [
+   "#shortstory",
+   "#firsthome",
+   "#mum",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "chat story",
+   "first night alone",
+   "moving out",
+   "mum",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-13-first-night.jpg"
+  }
+ },
+ "showreel-story-12-pencil": {
+  "channel": "story",
+  "title": "The half pencil",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "He broke his only pencil in half.\nShe still has her half.\n\nSend this to the one who shared.",
+  "concept": "One Last Thing Nº 12: she forgets her pencil on the day of the spelling test, and he breaks his and gives her the half with the point. She writes with it for years, until a box arrives with the other half in it.",
+  "hashtags": [
+   "#shortstory",
+   "#lovestory",
+   "#school",
+   "#wordless",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "half a pencil",
+   "school friends",
+   "love story",
+   "proposal"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-12-pencil.jpg"
+  }
+ },
+ "showreel-story-14-cat": {
+  "channel": "story",
+  "title": "Is this your cat?",
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more.",
+  "concept": "One Last Thing Nº 14: a cat eats at an old man's back door every evening, so he ties a note to its collar. The answers come home the same way, and then the cat brings his family.",
+  "hashtags": [
+   "#shortstory",
+   "#cat",
+   "#neighbours",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "cat story",
+   "note on a cat's collar",
+   "neighbours",
+   "lonely old man",
+   "family"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-14-cat.jpg"
+  }
  }
 }

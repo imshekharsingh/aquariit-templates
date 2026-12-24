@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~21:20 IST · claude/project-thread-bauu45 · One Last Thing: red glove, half pencil, first night, cat
+- Red glove (Sun 3 Jan), First night alone (Tue 5), Is this your cat? (Wed 6): showreel.yml, configs design/story-samples/showreel-story-11-red-glove, -13-first-night, -14-cat, 3 parts each.
+- Half pencil (Mon 4 Jan): Blender film story_pencil.py (724 frames, 16 samples, 1080x1920), sound snd_story_pencil.py. All four are in design/render-queue; the spare key, button and soup now get captions and sound by themselves after their render.
+- Covers, post texts, review files and new CC0 recordings are in. Coordinator passed all four cuts. Nobody has listened to the mixes.
+- The run to Wed 6 Jan is complete; no more mum stories in it.
 ## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: four new films as scenes (31 Dec to 5 Jan), six rows in the app
 - tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
 - techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
