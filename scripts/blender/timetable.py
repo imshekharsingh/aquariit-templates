@@ -6,8 +6,8 @@ ease=smooth
 # --- when things happen (s), from the word times of the voice take
 B=dict(q=7.7,fix=9.25,lift=10.6,pin=11.3,code=11.95,slide=12.9)      # q: "the nine fifteen", lift: "first column", pin: "sticky", slide: "stay put"
 # --- the timetable: one long sheet wound on two rolls. scroll(t) = how far it has moved to the left
-L=4.05; NAME=3.6; TW,TH=11.7,7.45; TY=-1.0; Z=.16
-KS=spline([0,1.35,1.75,2.3,2.6,5.7,B['fix'],B['fix']+.95,B['slide'],B['slide']+2.4,40],[.9,3.6,3.6,0,0,3.6,3.6,0,0,3.6,3.6])      # gone; back; one slow pull across; back for the fix; the slide under the names
+L=4.05; NAME=3.8; TW,TH=12.0,6.15; TY=-.35; Z=.16
+KS=spline([0,1.35,1.75,2.3,2.6,5.7,B['fix'],B['fix']+.95,B['slide'],B['slide']+2.4,40],[.9,3.75,3.75,0,0,3.75,3.75,0,0,2.95,2.95])      # gone; back; one slow pull across; back for the fix; the slide under the names
 def scroll(t): return float(KS(t))
 def table(X,Y,t):
     s=X+TW/2-scroll(t)-L; x=s.copy(); z=np.full_like(X,Z); v=min(4.5,abs(scroll(t+.03)-scroll(t-.03))/.06)
@@ -48,9 +48,9 @@ def train(o):
     for i,m in enumerate((C['butter'],C['white'],C['butter'])):
         x=3.75+i*3.6; part(rbox('floor',3.1,1.35,.35,.2,C['ink'],.08),x,0,.75); part(rbox('car',2.95,1.3,1.5,.25,m,.12),x,0,1.1); part(rbox('hook',.5,.2,.12,.05,C['ink'],.02),x-1.8,0,.9); wheels(x)
         for k in range(3): part(rbox('window',.55,.05,.6,.08,C['ink'],.02),x-.85+k*.85,-.655,1.6)
-line=empty('line'); put(line,0,10.0,rz=.10,s=.8); track(line); toy=empty('toy',line); train(toy)
+line=empty('line'); put(line,-5.5,8.6,rz=.62,s=.8); track(line); toy=empty('toy',line); train(toy)
 gold=mat('coin',(.95,.62,.20),.28,1)
-for x,y,z,k in((-6.3,-2.0,0,1.),(-6.1,-3.9,0,.8),(-6.2,-1.9,.2,1.),(5.6,-8.9,0,1.)): put(lathe('coin',[(0,0),(.70,0),(.76,.05),(.76,.15),(.70,.20),(.62,.20),(.60,.16),(0,.16)],m=gold,seg=72,bevel=.015),x,y,TABLE+z,0,k)
+for x,y,z,k in((-6.3,-2.0,0,1.),(-6.2,-1.9,.2,1.),(5.6,-8.9,0,1.)): put(lathe('coin',[(0,0),(.70,0),(.76,.05),(.76,.15),(.70,.20),(.62,.20),(.60,.16),(0,.16)],m=gold,seg=72,bevel=.015),x,y,TABLE+z,0,k)
 light()
 cam=camera(60)
 SHOT=[(-3,-2.25,-1.5,22.5,44,26,12,.85),(2.2,-2.1,-1.45,23.5,43,24,11,.8),(5.7,-.8,-1.2,28,37,17,7,.65),(9.6,-.85,-1.1,28,35,16,7,.6),(12.4,-.15,-.7,32,25,8,3,.5),(18,0,-.7,32.5,22,6,2,.45)]
@@ -60,9 +60,9 @@ for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT)
     d=down(t); touch.location=(3.3-scroll(t)*.72,TY-TH/2-.5,Z+.05+1.2*(1-d)); touch.hide_render=d<.03; touch.scale=(.72*d+.001,)*3; key(touch,f,'hide_render','scale')
     for i,(p,y) in enumerate(pins):
-        a=B['pin']+.18+.16*i; q=ease(t,a,a+.24); p.location=(-L+NAME-.42,y,Z+.26+5*(1-q)); p.hide_render=t<a; key(p,f,'location','hide_render')
+        a=B['pin']+.18+.16*i; q=ease(t,a,a+.24); p.scale=(.8,)*3; p.location=(-L+1.75+1.3*i,TY+TH/2-.47,Z+.26+5*(1-q)); p.hide_render=t<a; key(p,f,'location','hide_render')
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),4.62+1.2*(1-q),.30+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']
-    nam.hide_render=t<B['lift']; toy.location=(1.5-t*.42,0,0)
+    nam.hide_render=t<B['lift']; toy.location=(6.0-t*.25,0,0)
     for o in(cod,nam): key(o,f,'hide_render')
     for o in(touch,cod,toy): key(o,f,'location')
     key(cod,f,'rotation_euler')
