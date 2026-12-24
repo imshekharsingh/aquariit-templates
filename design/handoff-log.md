@@ -5259,3 +5259,6 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 
 ## 24 Dec 2026, Studio app: one reel a day on every channel
 - Client 09:33 IST: Tech, Turns Out and One Last Thing post one reel each a day (not 3 a week), and the crying baby reel's sound needs a better picture. Hidden "being finished" rows are in captions.json until the files arrive: Tech Fri 25 crying baby (new version) and Sat 26 power bank; Turns Out Sun 27 jar pop; One Last Thing Fri 25 dog, Sat 26 tree, Sun 27 neighbour. Days with no reel named say "Reel not chosen yet".
+
+## 24 Dec 2026, Studio app: escalator up for approval, Turns Out today 14:00
+showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,633,307 bytes): the stored film matches the coordinator's sixteen passed frames (only the number changed, Nº 4 to Nº 2). Sound not listened to by a person; the app says so. It uploads only on the client's approval.
