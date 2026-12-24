@@ -27,6 +27,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 /* 24 Dec: Instagram's caption covers y > 1570 (of 1920) and its buttons x > 960: the year sits on the dark ground just under the feet, the closing line in the open sky */
 #yr{top:696px;font:italic 500 40px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em}
 #yr small{display:block;margin:11px auto 0;width:46px;height:1.5px;background:#fbe7c6;opacity:.7}
+#open1{top:753px;font:italic 500 31px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
 #endl{top:140px;font:italic 500 36px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
 .ink{fill:#0a171d}
 #house .ink{fill:var(--house,#13232b)}
@@ -92,6 +93,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 </svg>
 <canvas id="paper" width="270" height="480"></canvas>
 <div id="yr" class="cap" data-key="year"><span id="yrT">1961</span><small></small></div>
+<div id="open1" class="cap" data-key="opening line">They planted one tree together.</div>
 <div id="endl" class="cap" data-key="closing line">One for every spring<br>you didn't come home.</div>
 <script src="../../scripts/kit/figures.js"></script>
 <script>
@@ -941,69 +943,66 @@ var FIG2 = (function(){
     // a year tag never sits cut at the frame edge: within 20 px (40 px at full size) of an edge it fades out
     if (t > T.run0) ROW.forEach(function(r){ var l = 270 + (r.tx - r.bw / 2 - c[1]) * c[0], rr = 270 + (r.tx + r.bw / 2 - c[1]) * c[0];
       // (24 Dec) on the right it fades in only once it is clear of Instagram's buttons (x 960 of 1080)
-      r.tag.style.opacity = Math.min(cl(l / (r.yr === 1977 ? 5 : 20)), cl((490 - rr) / 12)).toFixed(3); });
+      // (24 Dec, calmer) in the wide shot only the first year shows; the others arrive as the camera comes close enough to read them
+      r.tag.style.opacity = Math.min(cl(l / (r.yr === 1977 ? 5 : 20)), cl((490 - rr) / 12), r.yr === 1977 || r.yr === 1993 ? 1 : cl((c[0] - 1.45) / .15)).toFixed(3); });
     var yl = story(t, L, S); particles(t, L);
     var yo = yl ? win(t, yl[1], yl[2], .45) : 0;
     $('yrT').textContent = yl ? yl[0] : ''; $('yr').style.opacity = yo; $('yr').style.transform = 'translateY(' + ((1 - yo) * 8).toFixed(1) + 'px)';
+    $('open1').style.opacity = Math.min(sm(P(t, 1.12, 1.4)), 1 - sm(P(t, 4.0, 4.4))).toFixed(3);   // who this is about, for a viewer with the sound off (24 Dec)
     var eo = sm(P(t, T.endLine, T.endLine + 1.2)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
   }
 
-  // ---------------- sound: the studio's audio kit only (scripts/showreel/sound.py). No rustle (paper crackle), no hats
-  //   (bed.score uses only 'resolve' parts = soft pad), no 'touch' glints. A music-box theme of kit blips (synth) for the planting, the
-  //   growing and the reveal; 'move' air (synth, <= .08) for the scarf and the wind; near silence at the empty bench and before the row;
-  //   a resolve hit on the 1993 tag; room tone at -42. ----------------
+  // ---------------- sound: real recordings only, no music (client, 24 Dec 2026: "Real objects"; scripts/showreel/foley.py) ----------------
+  // One sound per visible action on the scene's clock: hands on soil, water, the swing, his steps going away; then crickets, a light switched off and
+  // almost nothing at the empty bench. The earth sound of the first planting comes back behind the hedge in 1977 (a fair clue) and at the last one.
   function buildCues(){
-    var Q = [], TH = [-7, -3, 0, 5, 4, 0];   // D5 F#5 A5 D6 C#6 A5 (blip p: semitones from A5)
-    var note = function(t, p, g){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .26, p: p, r: .55, synth: true }); };
-    // (24 Dec) five recorded CC0 sounds on physical contacts (scripts/showreel/samples.py). Earth, the same soft low thump each time a tree goes in: the first
-    // sapling, behind the hedge in 1977, the last one (tuned to the score's A; the exact times pick the soft low tom take). Wood, the repo's knock pitched
-    // down: the mailbox lid and the suitcase set down. They replace the low octave notes that doubled the theme there (those were merged away in the mix).
-    var earth = function(t, g){ Q.push({ t: +t.toFixed(2), k: 'thud', g: g, p: 1.5, tuned: true }); }, wood = function(t, take, p, g){ Q.push({ t: +t.toFixed(2), k: 'thud', g: g, p: p, tuned: true, take: take }); };
-    earth(T.sapUp - .03, .6); earth(T.bend0 + .25, .45); earth(T.newSap + .22, .6);
-    wood(T.mail + 1.14, 'knock/knock-2', -6, .3); wood(T.arrive1 + .42, 'knock/knock-1', -9, .7);
-    // 1: the theme, one note as the sapling goes in, one per pat
-    note(.12, TH[0] - 12, .2); note(T.sapUp + .3, TH[0], .26);
-    [0, 1, 2, 3].forEach(function(i){ note(T.pat0 + .5 + i * .5, TH[i], .24); });
-    note(T.unfurl + .6, TH[3], .2); note(T.unfurl + .6, TH[0] - 12, .12);
-    // 2: growing: the theme climbs with each stage
-    [[T.water + .4, TH[1]], [T.climb + .4, TH[2]], [T.swing + .4, TH[3]]].forEach(function(n){ note(n[0], n[1], .24); note(n[0] + .45, n[1] + 2, .16); });
-    // 3: the scarf (soft air), one warm low note in the hug, the theme falls as they part
-    Q.push({ t: T.scarf, k: 'move', d: .8, g: .07, p: -.4, synth: true });
-    note(T.hug1, TH[0], .22); note(T.hug1, TH[0] - 12, .16); note(T.hug1 + .55, TH[4], .14);
-    note(T.go, TH[2], .22); note(T.go + .55, TH[1], .2); note(T.go + 1.1, TH[0], .18);
-    // 4: one quiet note as the parent bends behind the hedge (the same note as the planting: a fair clue); the window: the theme falling; the light out: one low note
-    note(T.mail + 1.0, TH[1], .16); note(T.bend0 + .3, TH[0], .2);
-    note(T.night1 + .3, TH[2], .16); note(T.night1 + .9, TH[1], .14); note(T.night1 + 1.5, TH[0], .12);
-    note(T.dark, TH[0] - 12, .14);
-    // 5: the empty winter: only a thin wind
-    Q.push({ t: T.empty + .2, k: 'move', d: 1.9, g: .05, p: -1.1, synth: true });
-    // 6: the return
-    note(T.arrive0 + .4, TH[0], .2); note(T.trunk + .4, TH[1], .22); note(T.trunk + .9, TH[2], .2);
-    // 7: into the crane: a swell that ends as the row is seen; then the theme on the trunks as they are touched
-    Q.push({ t: T.crane1, k: 'swell', d: 2.4, g: .16, p: 0 });
-    var steps = [0, 4, 8, 12, 16];
-    steps.forEach(function(i, j){ var tt = T.walk0; while (tt < T.walk1 && rowX(tt) < ROW[i].x - 18) tt += .02; note(Math.max(T.walk0, tt), TH[j % 4], .2); });
-    Q.push({ t: T.tag, k: 'resolve', g: .3, notes: [62, 66, 69, 74], r: .6 });   // the 1993 tag
-    // 8: the next one
-    note(T.newSap + .2, TH[0], .22); note(T.pats + .2, TH[1], .2); note(T.pats + .7, TH[2], .2);
-    note(T.join, TH[2], .22); note(T.homeLight + .2, TH[3], .22); note(T.join, TH[0] - 12, .14);
-    note(T.endLine + .2, TH[3], .22); note(T.endLine + .2, TH[0], .14);
-    Q.sort(function(a, b){ return a.t - b.t; });
-    var D = [[50, 62, 66, 69], [47, 62, 66, 71], [43, 59, 62, 67], [45, 61, 64, 69]],
-        B = [[43, 59, 62, 67], [42, 57, 62, 66], [40, 55, 59, 64], [45, 57, 61, 64]],
-        M = [[47, 59, 62, 66], [43, 55, 59, 62], [40, 55, 59, 64], [42, 54, 57, 61]],
-        H = [[50, 62, 66, 69, 74], [43, 59, 62, 67, 71], [47, 62, 66, 69, 71], [45, 61, 64, 69, 73]],
-        E = [[50, 62, 66, 69, 74], [55, 62, 67, 71, 74]];
-    // the bed's shape: nested dips make slow ramps (down in 2-3 dB steps); a negative dip lifts. Almost silent at the empty bench and as the camera
-    // leaves the gate; then the score opens on the row of trees
-    var DIP = [[0, T.arrive0 - .2, 1.5]], i;
-    for (i = 0; i < 9; i++) DIP.push([T.dark + .05 + i * .08, T.arrive0 - .3 + i * .16, 2.6]);
-    for (i = 0; i < 8; i++) DIP.push([T.run1 - .9 + i * .12, T.crane1 - .55 + i * .05, 2.6]);
-    for (i = 0; i < 4; i++) DIP.push([T.crane1 - .15 + i * .14, DUR + 1, -1.1]);
-    Q.forEach(function(q){ q.t = +toReel(q.t).toFixed(2); }); DIP = DIP.map(function(x){ return [+toReel(x[0]).toFixed(2), +toReel(x[1]).toFixed(2), x[2]]; });
-    window.CUES = { dur: DUR - SKIP, cues: Q, mix: { tone: -42, room: .9 },
-      bed: { bpm: 60, origin: 0, gain: .55, dips: DIP,
-        score: [[0, 'resolve', D], [T.grown, 'resolve', B], [T.night1, 'resolve', M], [T.arrive0, 'resolve', D], [T.crane1 - .2, 'resolve', H], [T.tag - .1, 'resolve', E]].map(function(x){ x[0] = +toReel(x[0]).toFixed(2); return x; }) } };
+    var F = [], n = 0, m0 = 0;
+    var add = function(clip, at, from, len, db, o){ var c = { clip: clip, at: +toReel(at).toFixed(3), from: from, len: len, db: db }; for (var q in o || {}) c[q] = q === 'env' ? o[q].map(function(x){ return [+toReel(x[0]).toFixed(3), x[1]]; }) : o[q]; F.push(c); };
+    var bed = function(clip, a, b, db, o){ add(clip, a, 0, toReel(b) - toReel(a), db, Object.assign({ bed: true }, o)); };
+    var STEP = [1.27, 1.97, 2.65, 3.37, 4.09, 4.79, 5.49, 6.19, 6.87];
+    var step = function(t, db, o){ add('grass', t - .06, STEP[n++ % STEP.length], .3, db, Object.assign({ lp: 5000, hp: 110, fout: .14, rate: 1 + .06 * Math.sin(n * 2.1) }, o)); };
+    var pat = function(t, i, db, o){ o = o || {}; o.rate = (o.rate || .82 + .05 * ((i * 7) % 4)) + .013 * (m0++ % 5); add(['soil', 'grass_step', 'soil2'][i % 3], t, 0, .42, db, Object.assign({ lp: 1500, fout: .2 }, o)); };
+    // the places: a spring morning, crickets by the lit window, a thin winter wind, spring again
+    bed('room', 0, DUR, -56);
+    bed('birds2', 0, T.scarf, -50, { lp: 6000, hp: 700, fout: 1.5 });
+    bed('wind', T.grown - .6, T.night1, -47, { lp: 380, hp: 70, fin: 1.2, fout: .8 });
+    bed('night', T.night1 - .1, CUT + .05, -44, { hp: 1500, fin: .4, fout: .25, env: [[T.night1, 0], [T.dark, 0], [T.dark + .3, -4]] });
+    bed('wind', T.empty, T.arrive0 + 1, -45, { lp: 380, hp: 70, fin: .3, fout: 1.2 });
+    bed('birds2', T.arrive0 - .3, DUR, -51, { lp: 6000, hp: 700, fin: 1.6, env: [[T.crane0, 0], [T.crane1, 2], [T.tag - .8, 2], [T.tag - .4, -9], [T.tag + .9, -9], [T.tag + 1.8, 0]] });
+    bed('wind', T.crane0 - .4, T.walk1, -45, { lp: 420, hp: 70, fin: 1.6, fout: 1.2 });
+    // 1961: loose earth, the sapling goes in, four hands pat it down
+    add('earth', 0, .55, 1.7, -17, { lp: 3800, hp: 120, fin: .03, fout: .5 });
+    pat(T.sapUp + .05, 0, -5, { lp: 700, rate: .72 });
+    for (var i = 0, t = T.pat0 + .62; t < T.pat1; t += .5, i++) pat(t, i + 1, -13 - (i % 2));
+    // growing up: the can, the climb, the swing and one laugh
+    add('pour', T.water + .55, 1, 1.75, -25, { lp: 5200, hp: 300, fin: .25, fout: .3 });
+    add('leaves', T.climb + .15, 0, .95, -19, { lp: 7000, hp: 250, fout: .3 }); add('cloth1', T.climb + .75, 0, .4, -24, { lp: 4000 });
+    [0, 1, 2].forEach(function(q){ add('hinge', T.swing + .5 + q * .8, .05 + q * .1, .55, -30 - q, { lp: 1700, hp: 160, rate: .62 + .05 * q, fin: .12, fout: .2, pan: q % 2 ? .25 : -.25 }); });
+    add('giggle', T.swing + 1.15, 0, .42, -17, { hp: 150, lp: 6500, pan: -.15 });
+    // 1976: the scarf, the hug, the case, and his steps getting smaller
+    add('cloth1', T.scarf + .1, 0, .42, -20, { lp: 4500, rate: .9 }); add('cloth2', T.hug0 + .3, 0, .4, -23, { lp: 3000, rate: .8, fout: .2 });
+    step(T.step + .1, -19); add('drawer', T.pick + .28, .15, .3, -20, { lp: 2800, rate: .9 });
+    for (i = 0, t = T.go + .2; t < T.out - .1; t += .46, i++) step(t, -15 - 1.9 * i, { lp: 5000 - 480 * i, pan: Math.min(.7, .1 + .13 * i) });
+    // 1977: the letterbox, then hands on soil behind the hedge
+    step(T.mail + .2, -20); step(T.mail + .66, -20); add('letterbox', T.mail + 1.12, .52, .55, -19, { lp: 3200, rate: .9 });
+    add('leaves', T.bend0 + .1, .1, .5, -25, { lp: 5000 }); pat(T.bend0 + .4, 0, -9, { lp: 700, rate: .72 }); pat(T.bend0 + .82, 1, -18);
+    // the window goes dark
+    add('clicks', T.dark - .02, 3.53, .12, -17, { lp: 2600, rate: .72 });
+    // winter: the swing stirs once
+    add('hinge', T.empty + 1.05, .3, .6, -36, { lp: 1500, hp: 160, rate: .6, fin: .15, fout: .25, pan: -.35 });
+    // 1994: two pairs of feet, the case is set down, a hand on the bark
+    for (i = 0, t = T.arrive0 + .25; t < T.arrive1; t += .5, i++){ step(t, -21 + .9 * i, { pan: .5 - .08 * i }); if (i % 2 === 0) step(t + .24, -25 + .9 * i, { rate: 1.4, pan: .6 - .08 * i }); }
+    add('wood1', T.arrive1 + .42, 0, .4, -13, { lp: 1100, rate: .62 }); add('dry_grass', T.trunk + .35, .55, .5, -20, { lp: 3500, fin: .08, fout: .2 });
+    for (i = 0, t = T.run0 + .1; t < T.run1; t += .21, i++) step(t, -17 - .5 * i, { rate: 1.45, lp: 6000, pan: .1 + .07 * i });
+    add('giggle', T.run0 + .75, 0, .42, -21, { hp: 200, lp: 5000, rate: 1.12, pan: .35 });
+    // the row: his slow steps and a palm on every fourth trunk
+    for (i = 0, t = T.walk0 + .1; t < T.walk1; t += .55, i++) step(t, -20, { pan: -.3 + .06 * i });
+    [0, 4, 8, 12, 16].forEach(function(q, m){ var tt = T.walk0; while (tt < T.walk1 && rowX(tt) < ROW[q].x - 18) tt += .02; add('dry_grass', Math.max(T.walk0, tt) + .12, .5 + .06 * m, .28, -22, { lp: 2600, rate: .9 + .04 * m, fin: .05, fout: .14 }); });
+    // 1993: he bends to the last tag, everything steps back; then the next one goes in, the first sound of the story again
+    add('cloth2', T.tag - .15, 0, .38, -24, { lp: 2600, rate: .85 });
+    pat(T.newSap + .22, 0, -5, { lp: 700, rate: .72 }); pat(T.pats + .25, 1, -16); pat(T.pats + .75, 2, -16);
+    step(T.near + .1, -23, { rate: 1.4 }); step(T.near + .34, -23, { rate: 1.4 }); add('cloth1', T.join - .05, 0, .36, -21, { lp: 3000, rate: .85 });
+    window.CUES = { dur: DUR - SKIP, cues: [], foley: F };
   }
 
   (function(){ var c = $('paper'), x = c.getContext('2d'), im = x.createImageData(270, 480);

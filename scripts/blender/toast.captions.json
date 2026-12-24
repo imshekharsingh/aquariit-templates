@@ -5,10 +5,11 @@
  "shade": true,
  "end_y": 1440,
  "hook": [["Toast usually lands", "butter side down."], 0, 2.6],
- "title": [["Why does toast land", "butter side down?"], 2.65, 5.1],
+ "title": [["Why does toast land", "butter side down?"], 2.62, 4.05],
  "close": [[6.8, 8.52]],
  "captions": [
-  [5.1, 6.5, "and starts to tip."],
+  [4.1, 4.95, "It slides off\nthe edge,"],
+  [4.95, 6.5, "and starts to tip."],
   [6.9, 8.52, "But a table is only\nhigh enough"],
   [8.55, 9.95, "for half a turn."],
   [10.55, 12.6, "So the butter\nhits the floor."],

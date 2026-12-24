@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>The door frame</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* One Last Thing, "The door frame" (24 Dec 2026). Every New Year's Day a mother marks her son's height on the door post. At five he cheats on his toes and she lets him.
+   He outgrows her and leaves. Then he holds the pencil and her marks go down; the third time he draws the line where it was last year. window.seek(t) is a pure function of t.
+   Figures: the joints and paper shapes of "The neighbour upstairs", in their own clothes and proportions. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#b9c7a4}
+svg,#paper{position:absolute;left:0;top:0;width:540px;height:960px}
+#paper{mix-blend-mode:overlay;opacity:.26;pointer-events:none}
+#sv{isolation:isolate}
+.mul{mix-blend-mode:multiply}.sof{mix-blend-mode:soft-light}
+.open1{font:600 74px/1 'Cormorant Garamond',Georgia,serif;fill:#2c3326;text-anchor:middle}
+.endl{font:600 96px/1 'Cormorant Garamond',Georgia,serif;fill:#2c3326;text-anchor:middle}
+.pen{font-family:'Caveat',cursive;font-weight:700}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1920" id="sv"></svg>
+<canvas id="paper" width="540" height="960"></canvas>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var f1 = function(v){ return (+v).toFixed(1); }, pt = function(p){ return f1(p.x) + ' ' + f1(p.y); }, V = function(x, y){ return { x: x, y: y }; };
+  var add = function(p, v, s){ return V(p.x + v.x * s, p.y + v.y * s); }, dv = function(a){ return V(Math.sin(a), Math.cos(a)); }, up = function(b){ return V(Math.sin(b), -Math.cos(b)); }, nrm = function(b){ return V(Math.cos(b), Math.sin(b)); };
+  var RAD = Math.PI / 180, SKIN = '#c08258', SKIN2 = '#9c6440', INK = '#0a171d';
+  // ---- svg string helpers ----
+  function path(d, fill, more){ return '<path d="' + d + '" fill="' + (fill || 'none') + '" ' + (more || '') + '/>'; }
+  function line(d, c, w, more){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" ' + (more || '') + '/>'; }
+  function rect(x, y, w, h, fill, rx, more){ return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '" ' + (more || '') + '/>'; }
+  function ell(x, y, rx, ry, fill, more){ return '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(rx) + '" ry="' + f1(ry) + '" fill="' + fill + '" ' + (more || '') + '/>'; }
+  function G(s, more){ return '<g ' + (more || '') + '>' + s + '</g>'; }
+  function at(x, y, r, sx, sy){ return 'transform="translate(' + (+x).toFixed(2) + ' ' + (+y).toFixed(2) + ') rotate(' + (+r || 0).toFixed(2) + ') scale(' + (sx || 1) + ' ' + (sy || sx || 1) + ')"'; }
+  // ---- paper shapes (from story-wordless-v3) ----
+  function smooth(pts){ var n = pts.length, m = function(a, b){ return V((a.x + b.x) / 2, (a.y + b.y) / 2); };
+    var d = 'M' + pt(m(pts[n - 1], pts[0])); for (var i = 0; i < n; i++) d += ' Q' + pt(pts[i]) + ' ' + pt(m(pts[i], pts[(i + 1) % n])); return d + 'Z'; }
+  function ik(S, T, a, b, sgn){ var dx = T.x - S.x, dy = T.y - S.y, D = Math.hypot(dx, dy); D = Math.max(Math.abs(a - b) + 1e-3, Math.min(a + b - 1e-3, D));
+    var phi = Math.atan2(dx, dy), al = Math.acos(Math.max(-1, Math.min(1, (a * a + D * D - b * b) / (2 * a * D)))); return add(S, dv(phi + sgn * al), a); }
+  function limb(A, B, wa, wb, bl, br, c, more){ var dx = B.x - A.x, dy = B.y - A.y, ln = Math.hypot(dx, dy) || 1, n = V(-dy / ln, dx / ln), mid = V((A.x + B.x) / 2, (A.y + B.y) / 2), wm = (wa + wb) / 4;
+    var ra = f1(wa / 2), rb = f1(wb / 2);
+    return path('M' + pt(add(A, n, wa / 2)) + ' Q' + pt(add(mid, n, wm * (1 + bl))) + ' ' + pt(add(B, n, wb / 2)) + ' A' + rb + ' ' + rb + ' 0 0 0 ' + pt(add(B, n, -wb / 2)) + ' Q' + pt(add(mid, n, -wm * (1 + br))) + ' ' + pt(add(A, n, -wa / 2)) + ' A' + ra + ' ' + ra + ' 0 0 0 ' + pt(add(A, n, wa / 2)) + 'Z', c, more); }
+  // a bent limb as ONE piece of cloth (no ball at the joint), then a crease at the bend
+  function sleeve(S, E, W, w0, w1, w2, c, crease){ var o = limb(S, E, w0, w1, .12, .06, c) + limb(E, W, w1, w2, .06, .1, c);
+    var a = Math.atan2(W.x - E.x, W.y - E.y), b = Math.atan2(S.x - E.x, S.y - E.y), m = V(Math.sin(a) + Math.sin(b), Math.cos(a) + Math.cos(b)), l = Math.hypot(m.x, m.y) || 1; m = V(m.x / l, m.y / l);
+    if (l > .12) o += line('M' + pt(add(E, m, w1 * .5)) + ' Q' + pt(add(add(E, m, w1 * .2), V(-m.y, m.x), w1 * .12)) + ' ' + pt(add(E, m, -w1 * .1)), crease, 2.2, 'opacity=".7"'); return o; }
+  // a mitten hand: palm + folded fingers + thumb. ang = pointing direction (0 = down, + toward +x), th = thumb side, curl 0..1 (closed round a thing)
+  function hand(W, ang, s, th, curl, c){ var d = -ang / RAD, k = curl || 0; c = c || SKIN;
+    return G(path('M-8 -14 Q-12 4 -12 ' + f1(16 - k * 3) + ' Q-10 ' + f1(34 - k * 10) + ' 1 ' + f1(35 - k * 11) + ' Q12 ' + f1(33 - k * 9) + ' 12 ' + f1(15 - k * 2) + ' Q12 4 8 -14Z', c) +
+      path('M' + 8 * th + ' 2 Q' + 20 * th + ' 6 ' + 19 * th + ' 17 Q' + 17 * th + ' 25 ' + 12 * th + ' 21 Q' + 11 * th + ' 14 ' + 5 * th + ' 14Z', c), at(W.x, W.y, d, s)); }
+  function cuff(W, a, w, c){ var A = add(W, dv(a), -9), B = add(W, dv(a), 6), n = V(-Math.cos(a), Math.sin(a)); return path('M' + pt(add(A, n, w / 2)) + ' L' + pt(add(B, n, w * .47)) + ' Q' + pt(add(add(W, dv(a), 10), n, 0)) + ' ' + pt(add(B, n, -w * .47)) + ' L' + pt(add(A, n, -w / 2)) + ' Q' + pt(add(W, dv(a), -5)) + ' ' + pt(add(A, n, w / 2)) + 'Z', c); }
+  // head: the egg + hair as its own paper. a = tilt of the crown (deg, + toward +x), dir = where the face points
+  // clean side view: forehead, nose, lips, chin; bun behind. Local units: 100 = head radius, +x = forward, y down
+  var FACE = 'M-20 -98 C28 -108 70 -90 79 -50 C82 -38 80 -28 78 -20 C84 -8 98 8 107 22 C110 31 98 35 88 35 C89 40 97 44 95 50 C94 54 89 55 88 57 C94 61 94 69 87 73 C83 77 85 82 87 88 C89 101 74 110 58 106 C40 102 20 96 6 100 L-44 100 C-92 74 -104 20 -100 -20 C-96 -70 -60 -96 -20 -98Z';
+  function head(N, a, dir, r, kind, o){ o = o || {}; var H = add(N, up(a * RAD), r * .95), s = '', hc = o.hair || '#4e2a1c', hs = o.shade || '#2a1510';
+    if (kind === 'her') // a low neck knot of hair, tied with the orange band: the same head in every shot
+      s += line('M-70 50 Q-86 78 -74 100 M-62 56 Q-66 78 -56 92', hc, 5) + path('M-128 -118 C-96 -132 -70 -104 -78 -72 C-84 -40 -122 -26 -150 -40 C-182 -56 -186 -96 -162 -114 C-152 -122 -140 -122 -128 -118Z', hc) + line('M-94 -102 Q-140 -118 -160 -84 Q-162 -58 -132 -56 Q-108 -62 -114 -82 Q-124 -94 -138 -84', o.lite || '#8d5233', 5) + line('M-150 -114 Q-168 -134 -160 -148', hc, 5);
+    s += path(FACE, SKIN) + (o.face ? o.face(kind) : '');
+    if (kind === 'her'){
+      s += path('M70 -72 C52 -112 -6 -124 -54 -106 C-92 -90 -112 -50 -106 -8 C-102 20 -88 44 -68 58 C-58 60 -50 50 -46 38 C-42 22 -36 8 -20 -4 C0 -14 14 -26 26 -44 C38 -58 56 -62 70 -72Z', hc) + line('M52 -76 Q0 -92 -76 -78 M26 -58 Q-24 -66 -82 -64 M2 -24 Q-40 -34 -86 -52 M-34 14 Q-70 -8 -94 -46 M-60 44 Q-88 12 -100 -30', o.lite || '#8d5233', 3.6, 'opacity=".9"') + line('M-70 -108 Q-90 -84 -98 -46', o.band || '#f0a13a', 17) + line('M-76 -98 Q-90 -80 -95 -56', '#ffd089', 3.5);
+      s += ell(-26, 14, 13, 19, SKIN) + line('M-30 4 Q-18 2 -18 14 Q-20 22 -27 24', SKIN2, 3.4) + line('M-24 34 V46', '#e39a3f', 5) + '<circle cx="-24" cy="55" r="9" fill="#f0b45c"/>';
+    } else { // swept back from a clear hairline, longer at the nape, the ear in front of it
+      s += path('M50 -92 C30 -126 -40 -134 -84 -106 C-122 -82 -138 -36 -132 6 C-130 30 -138 46 -148 56 C-128 62 -116 58 -108 54 C-110 68 -114 76 -120 84 C-96 88 -72 80 -58 62 C-46 46 -48 28 -40 14 C-32 4 -16 4 -4 6 C0 -14 -2 -30 12 -46 C24 -60 48 -66 50 -92Z', hc) + line('M40 -92 Q-24 -112 -78 -76 Q-112 -46 -116 6 M20 -66 Q-30 -88 -72 -52 Q-98 -24 -98 28 M0 -38 Q-34 -58 -62 -24 Q-80 2 -78 48 M-40 -114 Q-70 -106 -92 -82', hs, 4.4, 'opacity=".85"') + line('M46 -100 Q20 -122 -28 -122', o.shine || '#ffffff', 4, 'opacity=".8"');
+      s += ell(-22, 20, 17, 25, SKIN) + line('M-28 6 Q-10 2 -10 20 Q-12 32 -24 36 M-26 16 Q-18 16 -20 26', SKIN2, 3.6); }
+    return G(s, 'transform="translate(' + f1(H.x) + ' ' + f1(H.y) + ') rotate(' + f1(a) + ') scale(' + (dir * r / 100).toFixed(4) + ' ' + (r / 100).toFixed(4) + ')"'); }
+
+  // ================= THE FIGURE, dressed: figure() of the neighbour film with its own clothes and a child's proportions =================
+  // K: top, top2 (far arm), crease, hem, tr, tr2, shoe, hair, shade, bun; hs = head size (a child's is bigger)
+  // a very simple face in profile: brow, eye, a warm cheek, the corner of the mouth. o.eye 1 open .. 0 closed, o.smile 0..1, o.gaze (deg, + down)
+  function face(k, o){ var e = o.eye === undefined ? 1 : o.eye, m = o.smile === undefined ? .45 : o.smile, old = o.K.old || 0, g = (o.gaze || 0);
+    var s = '<ellipse cx="46" cy="34" rx="21" ry="15" fill="#d9694a" opacity=".3"/>' + line('M44 -34 Q58 -44 72 -34', o.K.old ? '#a3a69f' : o.K.shade, 5.5);
+    s += e > .5 ? '<ellipse cx="' + (61 + (g ? 1 : 2)) + '" cy="' + (-10 + g * .3) + '" rx="5.6" ry="8.2" fill="#2a1712"/>' + line('M48 -14 Q60 -26 72 -15', '#5a3320', 3.6) : line('M48 -10 Q60 0 72 -9', '#4a2a1c', 4.4);
+    s += line('M91 56 Q78 ' + (58 + m * 6) + ' ' + (72 - m * 8) + ' ' + (57 - m * 12), '#7a3a2a', 4.6);
+    if (old) s += line('M40 -8 L30 -13 M40 -2 L29 0 M62 ' + (30 - 0) + ' Q58 44 64 52', SKIN2, 3);
+    return s; }
+  function figure(o){ var h = o.h, L = function(k){ return k * h; }, th = L(.25), sn = L(.245), fh = L(.034), ft = L(.1), K = o.K, hs = o.hs || 1, s = '', lean = o.lean || 0, cv = o.curve || 0, k7 = h / 760;
+    var H = V(o.hip.x + (o.ht || 0) * 9, o.hip.y), HB = V(o.hip.x - 4 - (o.ht || 0) * 9, H.y + 2);
+    var ank = function(f){ var p = f.p || 0; return V(f.x + .62 * ft * (1 - Math.cos(p)), -fh - .62 * ft * Math.sin(Math.max(0, p)) - (f.l || 0)); };
+    var leg = function(H0, f, c, shc){ var A0 = ank(f), dx = A0.x - H0.x, dy = A0.y - H0.y, dd = Math.hypot(dx, dy); if (dd > th + sn){ MISS = Math.max(MISS, dd - th - sn); } var K = ik(H0, A0, th, sn, 1), p = f.p || 0, R = function(a, b){ return V(A0.x + a * ft * Math.cos(p) - b * fh * Math.sin(p), A0.y + a * ft * Math.sin(p) + b * fh * Math.cos(p)); };
+      return path(smooth([R(-.16, -.5), R(-.32, .4), R(-.28, 1), R(.6, 1.02), R(.86, .8), R(.66, .1), R(.2, -.4)]), shc) + line('M' + pt(R(-.24, .95)) + ' L' + pt(R(.68, .97)), '#070505', 3) + limb(H0, K, L(.112), L(.084), .1, .06, c) + limb(K, A0, L(.082), L(.06), .16, .06, c) + line('M' + pt(add(K, V(4, 0), 1)) + ' L' + pt(add(A0, V(5, -6), 1)), '#0a1216', 2, 'opacity=".7"'); };
+    var u = up(lean), n = nrm(lean), M = add(H, u, L(.15)), u2 = up(lean + cv), n2 = nrm(lean + cv), Sh = add(M, u2, L(.145)), tw = (o.tw || 0) * L(.022), SA = add(add(Sh, u2, -L(.028)), n2, -L(.012) + tw), SB = add(add(Sh, u2, -L(.03)), n2, L(.03) - tw);
+    var arm = function(S0, tg, near){ var a = tg.a, W = add(V(tg.x, tg.y), dv(a), -16 * k7), U = L(.172), F = L(.158), dd = Math.hypot(W.x - S0.x, W.y - S0.y); if (dd > U + F - 1){ MISS = Math.max(MISS, dd - U - F + 1); W = add(S0, V((W.x - S0.x) / dd, (W.y - S0.y) / dd), U + F - 1); }
+      var E = ik(S0, W, U, F, tg.s || -1), fa = Math.atan2(W.x - E.x, W.y - E.y), c = near ? K.top : K.top2, cr = K.crease, W2 = add(W, dv(fa), -L(.012));
+      return { s: G(sleeve(S0, E, W2, L(.074), L(.06), L(.042), c, cr), near ? 'filter="url(#soft)"' : '') + cuff(W2, fa, L(.048), K.hem), W: W, a: a }; };
+    var A = arm(SA, o.hA, true), B = arm(SB, o.hB, false), TR = K.tr, TR2 = K.tr2, shc = K.shoe;
+    s += (o.prop ? o.prop(add(B.W, dv(B.a), 16 * k7)) : '') + hand(B.W, B.a, k7, o.thB || 1, o.curlB || 0) + B.s;
+    s += leg(HB, o.fB, TR2, shc) + leg(H, o.fA, TR, shc);
+    var Q = function(a, b, up2){ var bs = up2 ? Sh : H, uu = up2 ? u2 : u, nn = up2 ? n2 : n; return add(add(bs, uu, b * h), nn, a * h); };
+    var tor = function(e){ return smooth([Q(-.07 - e, -.045), Q(-.066 - e, .03), Q(-.05 - e, .1), Q(-.066 - e, -.07, 1), Q(-.058 - e, -.01, 1), Q(-.02, .014, 1), Q(.03, .008, 1), Q(.058 + e, -.03, 1), Q(.068 + e, -.08, 1), Q(.054 + e, .1), Q(.058 + e, .03), Q(.058 + e, -.045)]); };
+    var N0 = Q(.004, 0, 1), Nk = add(N0, up(lean + cv + (o.neck || 0)), L(.05));
+    // a skirt to the calf, over the legs
+    if (K.skirt){ var w = V(Math.max(o.fA.x, o.fB.x) + L(.05), -L(.2)), v = V(Math.min(o.fA.x, o.fB.x) - L(.03), -L(.2)); s += path('M' + pt(Q(-.064, .06)) + ' L' + pt(Q(.056, .06)) + ' Q' + pt(V(H.x + L(.1), H.y + L(.12))) + ' ' + pt(w) + ' Q' + pt(V((w.x + v.x) / 2, w.y + L(.022))) + ' ' + pt(v) + ' Q' + pt(V(H.x - L(.105), H.y + L(.1))) + ' ' + pt(Q(-.064, .06)) + 'Z', K.skirt) + line('M' + pt(Q(-.01, .02)) + ' Q' + pt(V(H.x + L(.01), H.y + L(.15))) + ' ' + pt(V(mix(v.x, w.x, .55), w.y - 4)) + ' M' + pt(Q(.03, .02)) + ' Q' + pt(V(H.x + L(.06), H.y + L(.15))) + ' ' + pt(V(mix(v.x, w.x, .82), w.y - 4)), K.skirt2, 4); }
+    s += limb(N0, Nk, L(.048 * Math.sqrt(hs)), L(.044 * Math.sqrt(hs)), 0, 0, SKIN2) + path(tor(.008), K.top) + line('M' + pt(Q(-.07, -.03)) + ' Q' + pt(Q(0, -.05)) + ' ' + pt(Q(.064, -.03)), K.hem, 5) + path(smooth([Q(-.036, -.004, 1), Q(-.026, .026, 1), Q(.022, .024, 1), Q(.04, -.002, 1), Q(.006, -.012, 1)]), K.top2);
+    s += head(Nk, (lean + cv) / RAD + (o.headA || 0), 1, L(.063) * hs, K.bun ? 'her' : 'him', { hair: K.hair, shade: K.shade, lite: K.shade, band: K.band, shine: K.shade, face: function(k){ return face(k, o); } });
+    s += (o.front || '') + hand(A.W, A.a, k7, o.thA || 1, o.curlA || 0) + A.s;
+    return s; }
+  // where the top of the head is for a given h and head size, standing straight
+  var FL = 1560, JX = 330, JW = 236, topOf = function(h, hs){ return h * (.879 + .1225 * hs); }, hFor = function(top, hs){ return top / (.879 + .1225 * hs); };
+  var P = function(t, a, b){ return cl((t - a) / (b - a)); }, sm = function(k){ k = cl(k); return k * k * (3 - 2 * k); }, S = function(t, a, b){ return sm(P(t, a, b)); };
+  function trk(t, v0, ks){ var v = v0; ks.forEach(function(q){ if (t > q[0]) v = mix(v, q[2], S(t, q[0], q[1])); }); return v; }
+  var BOY = { top: '#d59a3c', top2: '#a87526', crease: '#8a5c1a', hem: '#f0c574', tr: '#31475a', tr2: '#22343f', shoe: '#6b2f1c', hair: '#3a241a', shade: '#7a5238' };
+  var MAN = { top: '#d59a3c', top2: '#a87526', crease: '#8a5c1a', hem: '#f0c575', tr: '#2a3b49', tr2: '#1d2b36', shoe: '#4a2416', hair: '#3a241a', shade: '#7a5238' };
+  var MUM = { top: '#2f7774', top2: '#215856', crease: '#164341', hem: '#5fa39c', tr: '#7a3a34', tr2: '#5c2a26', shoe: '#3a1c12', hair: '#4e2a1c', shade: '#8d5233', bun: 1, skirt: '#8c443b', skirt2: '#6f332c', band: '#f0a13a' };
+  var GRAN = Object.assign({}, MUM, { hair: '#d9d6cb', shade: '#a3a69f', top: '#5d8f8a', top2: '#456f6b', crease: '#33544f', hem: '#8fbcb4', band: '#c9803a', old: 1 });
+
+  // ================= THE STORY: one film, one place. Every stage is one New Year's Day =================
+  //        from, age, how tall he stands (px), head size
+  var AGE = [[-1, 5, 560, 1.5], [6.4, 7, 632, 1.42], [7.9, 9, 700, 1.34], [9.3, 11, 768, 1.26], [10.6, 13, 838, 1.18], [11.9, 15, 908, 1.1], [13.2, 17, 968, 1.03]], GONE = 16.0;
+  var OLD = [[20.0, 874], [23.3, 826], [26.6, 778]], MUMH = 880, SONH = 972, CUT = .42, DUR = 37.4;
+  var MARKA = [1.25, 1.8], TIP = 34;                                   // at five he stands on his toes, and she draws the line there all the same
+  var CHILD = AGE.map(function(q, i){ return { t: i ? q[0] + .62 : MARKA[0], d: i ? .3 : .55, y: FL - q[2] - (i ? 0 : TIP), n: String(q[1]) }; });
+  var HERS = OLD.map(function(q, i){ return { t: q[0] + [1.0, 1.0, 5.15][i], d: i === 2 ? .75 : .4, y: FL - q[1] - 2, i: i }; }); HERS[2].y = HERS[1].y;       // the third line goes over the second
+  var LASTL = 34.2;
+
+  // ---- the hall: a pale wall, a white door post, the bright room behind it ----
+  function hall(t){ var s = rect(-200, -200, 1500, 2300, 'url(#wallD)') + rect(-200, -200, 1500, 2300, 'url(#stripe)');
+    s += rect(-200, 420, 530, 1140, 'url(#roomB)') + rect(-60, 560, 250, 420, '#e6dcc2', 4) + rect(-60, 560, 250, 420, 'url(#skyW)', 4) + path('M-60 900 Q20 850 90 880 T190 860 V980 H-60Z', '#e9eef0') + line('M65 560 V980 M-60 760 H190', '#d9ccae', 14) + rect(-90, 980, 310, 22, '#d9ccae', 3) + rect(-200, 1400, 530, 160, '#d9b98a') + ell(60, 1450, 260, 40, '#efdba6', 'opacity=".7" filter="url(#b16)"');
+    s += rect(-200, FL, 1500, 500, 'url(#floorD)'); for (var i = -4; i < 16; i++) s += line('M' + (540 + (i - 6) * 118) + ' ' + FL + ' L' + (540 + (i - 6) * 190) + ' 1960', '#8a5a30', 2.4, 'opacity=".45"');
+    s += rect(-200, FL, 1500, 26, '#5a3a20', 0, 'opacity=".22" filter="url(#b10)"');
+    s += rect(566, 1476, 800, 84, '#d8cbad') + rect(566, 1476, 800, 7, '#f1e8d2') + rect(566, 1470, 800, 6, '#8f9a78', 0, 'opacity=".5"');                                    // skirting
+    s += G(rect(-200, 392, 766, 76, '#d9ccae') + rect(-200, 392, 766, 8, '#f1e8d2') + rect(-200, 456, 540, 12, '#b7a886') + rect(-200, 374, 790, 20, '#e2d7bc', 3), 'filter="url(#soft)"');  // lintel
+    s += G(rect(JX, 392, JW, FL - 392 + 10, '#dfd3b7') + rect(JX, 392, 12, FL - 382, '#b7a886') + rect(JX + 12, 392, 4, FL - 382, '#f1e8d2') + rect(JX + JW - 14, 392, 14, FL - 382, '#c9bb98') + rect(JX + JW - 20, 392, 5, FL - 382, '#f1e8d2') + rect(JX - 8, 1440, JW + 16, 130, '#d8cbad', 3) + rect(JX - 8, 1440, JW + 16, 8, '#f1e8d2', 3), 'filter="url(#soft)"');
+    for (var g = 0; g < 9; g++) s += line('M' + (JX + 40 + rnd(g) * 160) + ' ' + (470 + g * 108) + ' q4 60 -2 ' + (60 + rnd(g * 3) * 60), '#c2b492', 1.6, 'opacity=".7"');
+    return s; }
+  // a pencil line, drawn by hand from right to left, then its number
+  function mark(m, t, hers){ var k = P(t, m.t, m.t + m.d); if (k <= 0) return ''; var e = sm(k), x1 = hers ? JX + JW - 22 : JX + 118, x0 = hers ? JX + JW - 116 : JX + 68, c = hers ? '#2f5f8f' : '#5b5450', w = hers && m.i === 2 ? 6.4 : 4.6, y = m.y;
+    var s = line('M' + x1 + ' ' + y + ' Q' + (x1 - (x1 - x0) * .5 * e) + ' ' + (y - 2.4) + ' ' + (x1 - (x1 - x0) * e) + ' ' + (y + 1.4), c, w, 'opacity=".92"');
+    var o = S(t, m.t + m.d, m.t + m.d + .3); if (m.i === 2) return s;
+    return s + '<text class="pen" x="' + (hers ? x1 - 12 : x0 - 8) + '" y="' + (hers ? y - 7 : y + 14) + '" text-anchor="end" fill="' + c + '" opacity="' + o.toFixed(2) + '" font-size="' + (hers ? 45 : 46) + '">' + (hers ? 'Mum' : m.n) + '</text>'; }
+  function pencil(gx, gy, tx, ty, c){ var a = Math.atan2(ty - gy, tx - gx), l = 92; return G(rect(-l, -5.5, l - 16, 11, c, 2) + rect(-l, -5.5, l - 16, 3.4, '#fff', 2, 'opacity=".35"') + rect(-l - 9, -5.5, 11, 11, '#d98a84', 3) + path('M-17 -5.5 L0 0 L-17 5.5Z', '#ecd3a2') + path('M-5 -1.7 L0 0 L-5 1.7Z', '#2a2626'), 'transform="translate(' + f1(tx) + ' ' + f1(ty) + ') rotate(' + (a / RAD).toFixed(1) + ')"'); }
+
+  // the one being measured: back to the post, facing right (toward the other), arms down
+  function measured(o){ var h = o.h, tp = o.tip || 0, b = o.br || 0, K = o.K, x = o.x;
+    return G(figure({ h: h, K: K, hs: o.hs, hip: V(o.hx || 0, -h * .5235 - tp + (o.bend || 0)), eye: o.eye, smile: o.smile, gaze: o.gaze, lean: o.lean || 0, curve: o.cv || 0, neck: o.nk || 0, headA: o.ha || 0, fA: { x: -h * .014, p: tp ? Math.asin(Math.min(1, tp / (.062 * h))) : 0 }, fB: { x: h * .03, p: tp ? Math.asin(Math.min(1, tp / (.062 * h))) : 0 },
+      hA: { x: h * (.03 + (o.hug || 0)), y: -h * .455 - tp + b, a: .12, s: -1 }, hB: { x: h * .066, y: -h * .46 - tp + b, a: .16, s: -1 } }), 'transform="translate(' + x + ' ' + FL + ')"'); }
+  // the one who measures: on the right, facing left; far hand flat on the head, near hand holds the pencil to the post
+  function measurer(o){ var h = o.h, x = o.x, L = function(px, py){ return V(x - px, py - FL + (o.up || 0)); }, tip = L(o.px, o.py), g = V(tip.x - 58, tip.y - 40 + (o.gy || 0)), r = o.rest || 0, rx = sm(r * 1.2), ry = sm((r - .16) / .84), gr = V(mix(g.x, h * .05, rx), mix(g.y, -h * .45, ry)), fl = L(o.fx, o.fy), fr = V(mix(fl.x, h * .07, o.restB || 0), mix(fl.y, -h * .46, o.restB || 0));
+    var pn = function(){ var G0 = gr, T = r > 0 ? V(mix(tip.x, G0.x + 30, rx), mix(tip.y, G0.y + 64, ry)) : tip; return pencil(G0.x, G0.y, T.x, T.y, o.K === MAN ? '#2f6fb0' : '#c8452f'); };
+    return G(figure({ h: h, K: o.K, hs: o.hs || 1, eye: o.eye, smile: o.smile, gaze: o.gaze, hip: V(o.hx || 0, -h * .5235 + (o.bend || 0) - (o.tip || 0)), lean: o.lean || 0, curve: o.cv || .04, neck: o.nk || .05, headA: o.ha || 0, fA: { x: -h * .06, p: (o.tip || 0) * .02 }, fB: { x: h * .05, p: (o.tip || 0) * .02 },
+      hA: { x: gr.x, y: gr.y, a: mix(1.75, .15, r), s: -1 }, hB: { x: fr.x, y: fr.y, a: mix(1.6, .12, o.restB || 0), s: -1 }, curlA: .8, front: pn() }), 'transform="translate(' + x + ' ' + (FL - (o.up || 0)) + ') scale(-1 1)"'); }
+
+  // the little step she needs once he is taller than she is
+  function stool(x, h){ var y = FL - h; return G(path('M' + (x - 62) + ' ' + (y + 14) + ' L' + (x - 80) + ' ' + FL + ' h22 L' + (x - 40) + ' ' + (y + 14) + 'Z M' + (x + 62) + ' ' + (y + 14) + ' L' + (x + 80) + ' ' + FL + ' h-22 L' + (x + 40) + ' ' + (y + 14) + 'Z', '#a8683a') + rect(x - 66, y + h * .52, 132, 13, '#8a5230', 3) + rect(x - 92, y, 184, 20, '#c98a52', 6) + rect(x - 92, y, 184, 6, '#e3ab74', 4), 'filter="url(#soft)"'); }
+  var BX = 512, MUMX = [800, 780, 768, 748, 716, 742, 736], SONX = [806, 818, 826], LIFT = 128;
+  function childStage(i, t){ var q = AGE[i], h = hFor(q[2], q[3]), m = CHILD[i], a = i ? AGE[i][0] : -1, tp = 0, look = 0, r, y = m.y;
+    if (!i){ tp = TIP * (S(t, .2, .55) * (1 - S(t, 3.05, 3.35)) ); tp += tp > 5 ? Math.sin(t * 9) * 1.3 : 0; look = S(t, .5, .85) * (1 - S(t, 1.9, 2.3)); }
+    r = i ? 1 - S(t, a + .12, a + .56) + S(t, m.t + m.d + .05, m.t + m.d + .5) : 1 - S(t, .15, .95) + S(t, 1.95, 2.6); r = cl(r);
+    var px = JX + 118 - 50 * sm(P(t, m.t, m.t + m.d)), hd = 60 * q[3], up17 = i === 6 ? 1 : 0;
+    var mumHead = i ? mix(-4, 12, cl((900 - q[2]) / 350)) : 14 + 16 * look;
+    var bl = function(p){ return ((t + p) % 3.1) < .13 ? 0 : 1; };
+    var kid = measured({ eye: !i && t > .95 && t < 1.95 ? 0 : bl(1), smile: i ? .4 : .3 + .7 * S(t, .3, .8), x: BX, h: h, hs: q[3], K: BOY, tip: tp, ha: i ? 0 : -3 * (1 - look) + 4 * S(t, 2.1, 2.5), nk: 0 });
+    var headTop = FL - q[2] - tp;
+    var mum = (i > 4 ? stool(MUMX[i], LIFT) : '') + measurer({ up: i > 4 ? LIFT : 0, eye: bl(2.2), gaze: 8, smile: i ? .5 : .3 + .7 * look, x: MUMX[i], h: MUMH, K: MUM, px: px, py: y, fx: BX + 34, fy: headTop - 6, rest: r, restB: cl(r * 1.1), ha: mumHead, lean: .05 + .1 * cl((880 - q[2]) / 330) + (i > 2 ? .06 * (1 - r) : 0), bend: 0, tip: (i === 4 ? 24 : up17 ? 22 : 0) * (1 - r) });
+    return kid + mum; }
+  function oldStage(i, t){ var a = OLD[i][0], q = OLD[i][1], hs = 1.02, stoop = [.03, .07, .12][i], h = hFor(q, hs) * (1 + stoop * .1), m = HERS[i], hy = FL - q, k3 = i === 2, r, py, proud = k3 ? S(t, 32.5, 33.6) : 0;
+    r = 1 - S(t, a + .2, a + .8) + S(t, m.t + m.d + .15, m.t + m.d + .8); r = cl(r); py = m.y;
+    var wait = 0; if (k3){ py = mix(hy, m.y, S(t, a + 3.2, a + 4.5)); wait = S(t, a + 1.3, a + 1.9) * (1 - S(t, a + 5.0, a + 5.6)); }
+    var px = JX + JW - 24 - 92 * sm(P(t, m.t, m.t + m.d));
+    var bl = function(p){ return ((t + p) % 3.3) < .13 ? 0 : 1; };
+    var mum = measured({ eye: k3 && t > a + 1.2 && t < 32.4 ? 0 : bl(1), smile: .35 + .65 * proud, x: BX + 26, h: h, hs: hs, K: GRAN, lean: -.01, cv: stoop * (1 - .55 * proud), nk: stoop * .6 * (1 - proud), ha: -stoop * 40 + (k3 ? -5 * proud : 0), hug: 0, bend: 1.5 * i });
+    var son = measurer({ eye: bl(2), gaze: 8 * (1 - proud), smile: k3 ? .45 - .45 * wait + .4 * S(t, m.t + .4, m.t + 1.4) : .4, x: SONX[i], h: SONH, K: MAN, px: px, py: py, fx: BX + 60, fy: hy - 6, rest: r, restB: cl(r * 1.1 + (k3 ? S(t, a + 2.6, a + 3.3) : 0)), ha: (k3 ? 10 - 9 * wait * S(t, a + 2.2, a + 3.0) + 7 * S(t, m.t + .9, m.t + 1.5) : 9), lean: .07, gy: 0 });
+    return mum + son; }
+
+  // the light: New Year's morning; while the hall is empty, days go over it
+  function light(t){ var s = '', e = P(t, GONE + .3, OLD[0][0] - .1), on = e > 0 && e < 1 ? Math.sin(Math.PI * e) : 0, x = 640 + 260 * Math.cos(t * .05);
+    s += path('M' + (700 + (on ? 300 * (e * 2 % 1) : 0)) + ' ' + FL + ' l150 -520 h210 l-90 520Z', '#fff2c4', 'class="sof" opacity="' + (.5 - .2 * on).toFixed(2) + '" filter="url(#b16)"');
+    if (on) s += rect(-200, -200, 1500, 2300, '#1d3a5c', 0, 'class="mul" opacity="' + (.62 * on * Math.pow(Math.sin(e * Math.PI * 3), 2)).toFixed(3) + '"');
+    for (var i = 0; i < 26; i++){ var yy = (rnd(i) * 1500 + 200 - t * (6 + rnd(i * 3) * 9)); yy = 200 + ((yy - 200) % 1400 + 1400) % 1400; s += '<circle cx="' + f1(620 + rnd(i * 7) * 460 + Math.sin(t * .6 + i) * 14) + '" cy="' + f1(yy) + '" r="' + f1(1.4 + rnd(i * 5) * 2) + '" fill="#fffbe6" opacity="' + (.25 + .35 * rnd(i * 9)).toFixed(2) + '"/>'; }
+    return s; }
+  function defs(){ var bl = function(n){ return '<filter id="b' + n + '" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="' + n + '"/></filter>'; }, lg = function(id, a, b, v){ return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (v ? 1 : 0) + '" y2="' + (v ? 0 : 1) + '"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; };
+    return '<defs>' + [6, 10, 16, 30].map(bl).join('') + '<filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="6" stdDeviation="6" flood-color="#3a2a14" flood-opacity=".32"/></filter><filter id="cutF" x="-30%" y="-10%" width="160%" height="130%"><feDropShadow dx="7" dy="9" stdDeviation="9" flood-color="#3a2a14" flood-opacity=".34"/></filter>' +
+      lg('wallD', '#c9d3b4', '#aebd98') + lg('roomB', '#eedcae', '#dfc084') + lg('skyW', '#b4d0dc', '#dfe3d4') + lg('floorD', '#c08a54', '#8f5f35') + '<pattern id="stripe" width="92" height="40" patternUnits="userSpaceOnUse"><rect width="46" height="40" fill="#fff" opacity=".07"/></pattern>' +
+      '<radialGradient id="vigD" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#3a2a14" stop-opacity="0"/><stop offset="1" stop-color="#3a2a14" stop-opacity=".42"/></radialGradient></defs>'; }
+  // the camera: close on the two of them at five, a slow step back as he grows, in again on the pencil at the end
+  var CAM = [[-1, 1.26, 690, 992], [4.5, 7.3, 1.14, 590, 1010], [9.0, 14.4, 1.0, 540, 960], [16.2, 19.4, 1.12, 500, 930], [19.9, 21.0, 1.18, 580, 940], [27.6, 29.6, 1.9, 590, 775], [33.5, 36.2, 1.5, 600, 860]];
+  var cam = function(i){ return function(t){ return trk(t, CAM[0][i], CAM.slice(1).map(function(q){ return [q[0], q[1], q[i + 1]]; })); }; }, Z = cam(1), CXY = function(t){ return V(cam(2)(t), cam(3)(t)); };
+  var MISS = 0, TT = 0;
+  window.seek = window.render = function(t){ t = Math.max(0, Math.min(DUR, t)); t += P(t, 3.4, 4.4); TT = t;          // the first year needs one second less once the line is drawn
+    MISS = 0; var z = Z(t), c = CXY(t), s = hall(t);
+    CHILD.forEach(function(m){ s += mark(m, t); }); HERS.forEach(function(m){ s += mark(m, t, 1); });
+    var all = AGE.map(function(q, i){ return [q[0], i < 6 ? AGE[i + 1][0] : GONE, childStage, i]; }).concat(OLD.map(function(q, i){ return [q[0], i < 2 ? OLD[i + 1][0] : 99, oldStage, i]; }));
+    all.forEach(function(q){ var o = Math.min(q[0] < 0 ? 1 : S(t, q[0] - CUT * .5, q[0] + CUT * .5), 1 - S(t, q[1] - CUT * .5, q[1] + CUT * .5)); if (o > .003) s += G(q[2](q[3], t), 'opacity="' + o.toFixed(3) + '" filter="url(#cutF)"'); });
+    s += light(t);
+    var a = 1 - S(t, 4.3, 5.0), e = S(t, LASTL, LASTL + .8), tx = '';
+    if (a > .003) tx += '<g opacity="' + a.toFixed(3) + '"><text class="open1" x="678" y="300">Every New</text><text class="open1" x="678" y="380">Year’s Day,</text><text class="open1" x="678" y="460">she measured him.</text></g>';
+    if (e > .003) tx += '<g opacity="' + e.toFixed(3) + '" transform="translate(0 ' + f1((1 - e) * 12) + ')"><text class="endl" x="764" y="318">“Same as</text><text class="endl" x="764" y="412">last year,</text><text class="endl" x="764" y="506">Mum.”</text></g>';
+    $('sv').innerHTML = defs() + '<g transform="translate(540 960) scale(' + z.toFixed(4) + ') translate(' + f1(-c.x) + ' ' + f1(-c.y) + ')">' + s + '</g><rect width="1080" height="1920" fill="url(#vigD)"/>' + tx; return MISS; };
+  window.DURATION = DUR; window.HOLDS = [[LASTL - .2, DUR]]; window.COVER = 1.75; window.setVoice = function(){};
+  // ================= SOUND: real recordings only, one for each thing that moves (scripts/showreel/foley.py) =================
+  (function(){ var Q = [{ clip: 'room', bed: true, at: 0, len: DUR, db: -48 }, { clip: 'birds2', bed: true, at: 0, len: DUR, db: -40, lp: 3600, pan: -.5, env: [[0, 0], [15, 0], [17, 3], [19.6, 3], [21, 0], [27.4, 0], [28.6, -12], [32.6, -12], [34.4, 3], [DUR, 3]] }], n = 0, PL = [[.2, .42], [1.34, .5]], WR = [.3, 1.9, 2.9, 4.0, 6.05, 7.5, 9.1], ST = [.07, .96, 2.34, 3.49, 4.61];
+    var line1 = function(m, db){ var p = PL[n++ % 2]; Q.push({ clip: 'pencil_line', at: m.t - .02, from: p[0], len: p[1], rate: Math.max(.6, Math.min(1.3, p[1] / (m.d + .06))), db: db, lp: 7000, pan: -.15 }); };
+    var write = function(at, i, db){ Q.push({ clip: 'pencil_write', at: at, from: WR[i % 7], len: .34, db: db, pan: -.15 }); };
+    var step = function(at, db, pan, r, i){ Q.push({ clip: 'step_wood', at: at, from: ST[i % 5], len: .26, rate: r, db: db, lp: 3200, pan: pan }); };
+    var rustle = function(at, db, i, pan){ Q.push({ clip: i % 2 ? 'cloth2' : 'cloth1', at: at, from: .02 + .03 * (i % 4), len: .4, rate: .94 + .03 * (i % 5) + .01 * (at % 3), db: db, lp: 5000, pan: pan, fin: .06, fout: .16 }); };
+    step(.04, -20, -.2, 1.25, 0); Q.push({ clip: 'wood2', at: .24, from: .02, len: .4, db: -21, rate: 1.1, pan: -.2 }); rustle(.4, -25, 0, .15);          // the heels come up: the boards answer
+    CHILD.forEach(function(m, i){ if (i){ step(AGE[i][0] - .1, -19 + i * .5, -.15, 1.3 - i * .07, i); step(AGE[i][0] + .12, -23, .15, 1.12 + (i % 2) * .05, i + 2); rustle(AGE[i][0] + .26, -27, i, .15); } line1(m, i ? -15 : -12); write(m.t + m.d + .04, i, -19); });
+    step(3.24, -15, -.2, 1.2, 3);                                                                                                                       // and down again
+    [0, 1, 2, 3].forEach(function(i){ step(GONE - .15 + i * .46, -19 - i * 3, -.2 - i * .18, .95 + (i % 2) * .05, i + 1); }); Q.push({ clip: 'door_shut', at: 18.05, from: 0, len: 1.4, db: -19, lp: 3000, pan: -.6 });                                     // he goes
+    OLD.forEach(function(q, i){ step(q[0] - .12, -21, -.15, 1.08 + i * .04, i); step(q[0] + .16, -18, .2, .9 - i * .03, i + 3); rustle(q[0] + .34, -25, i, .2); if (i < 2){ line1(HERS[i], -14); write(HERS[i].t + HERS[i].d + .04, i + 3, -19); } });
+    rustle(29.75, -24, 1, .1); line1(HERS[2], -11); rustle(33.0, -26, 2, .2);                                                                               // the pencil moves up; the line lands where it was
+    Q.forEach(function(c){ if (c.at > 4.4) c.at -= 1; }); Q.sort(function(a, b){ return a.at - b.at; }); window.CUES = { dur: DUR, foley: Q }; })();
+  (function(){ var c = $('paper'), x = c.getContext('2d'), W = 540, H = 960, im = x.createImageData(W, H);
+    for (var y = 0; y < H; y++) for (var q = 0; q < W; q++){ var i = (y * W + q) * 4, v = 128 + (rnd(i * .37) - .5) * 80 + (rnd((y >> 1) * 541 + (q >> 1) * 1.7) - .5) * 60 + (rnd(y * 1.3) - .5) * 14; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); })();
+  Promise.all([document.fonts.load("600 84px 'Cormorant Garamond'"), document.fonts.load("700 50px 'Caveat'", '5Mum')]).then(function(){ return document.fonts.ready; }).then(function(){ window.seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

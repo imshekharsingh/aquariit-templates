@@ -1,5 +1,7 @@
 # Daily reference study (client, 13 Dec 2026)
 
+**24 Dec 2026: run logs are public, so ask for references with `node scripts/private-view.mjs refs [ids]` (new ones) and `... study '<json>'` (action refs-study): it dispatches, waits and writes the files to out/view/. A plain dispatch prints no pictures.**
+
 Client, 13 Dec: "Option A with ref study on daily basis and if things go as planned we'll drop the frequency" and "we have to ensure that ref studies
 are thorough like how you did today and followed it in reels." Today's model is the Ref 42 motion read (review/refs/ref-42/, design/references.md
 "Ref 42", /mnt/project-files/download-reel/motion-read-ref42.md): strips at 30 fps around each moment, a table "the reference does / ours does /
@@ -28,7 +30,7 @@ look (design/safety.md rule 1). A reference is never a grading anchor: the grade
    opens with one or two plain lines on what we took from it: he reads exactly that in the app.
 3. **Measure** (skill reverse-any-video, "Study with the lab"): `refs-study` with
    `{"ids":[<id>],"probe":true,"sheets":true,"lab":true,"reels":["<newest web reel>.mp4"]}`, then
-   `node scripts/media/from-log.mjs <run id> out/ref-study/ref-<id>` for the sheets and the lab's key-moment strips. Pick 4-6 moments where the
+   `node scripts/private-view.mjs open <run id> out/ref-study/ref-<id>` for the sheets and the lab's key-moment strips. Pick 4-6 moments where the
    picture changes form (an arrival, a hand-over, a scene change, a caption switch, the payoff) and ask a second run for them:
    `{"ids":[<id>],"strips":[[t0,t1],...],"fps":15,"seq":[[t0,t1],...]}` (strips: up to 6, 3 s each, time-stamped, 15 fps at most; seq: up to 4,
    2 s each, every frame at 30 fps for easing and overshoot) and `"frames":[t,...]` for native-size crops of type and edges.

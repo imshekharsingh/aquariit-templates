@@ -8,8 +8,8 @@ import realsound
 CLIPS = {244736: 'dev', 336625: 'dev', 336615: 'dev', 336619: 'dev', 395423: 'dev', 398764: 'dev', 248295: 'dev', 398077: 'dev', 389685: 'dev', 418527: 'dev', 398880: 'dev', 413566: 'dev'}
 c = lambda at, clip, t0, dur, db, **k: dict(at=at, clip=clip, t0=t0, dur=dur, db=db, **k)
 CUES = [
-    c(.04, 244736, .12, .62, -8), c(.55, 336625, .26, .5, -18),                                              # the shell comes off
-    c(2.02, 336619, .0, .62, -19), c(2.72, 389685, .74, .62, -28),                                            # it runs back; the egg opens
+    c(.0, 244736, .12, .62, -11), c(.55, 336625, .26, .5, -18),                                              # the shell comes off
+    c(2.62, 336619, .0, .62, -19), c(3.22, 389685, .74, .62, -28),                                            # it runs back; the egg opens
     c(6.75, 398077, 1.0, 3.2, -36, hp=1400, fin=.8, fout=1.2),                                               # air slips in
     c(10.45, 248295, 3.2, 2.5, -24, fin=.3, fout=.7),                                                        # it boils
     c(14.55, 389685, 1.05, .5, -31),                                                                         # the egg closes

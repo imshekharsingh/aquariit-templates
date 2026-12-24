@@ -26,7 +26,8 @@ for (let t = 0; t <= end + 1e-6; t += step) {
     while ((n = tw.nextNode())) { const txt = n.textContent.trim(); if (!txt) continue; const el = n.parentElement; if (!el || /^(SCRIPT|STYLE)$/.test(el.tagName)) continue;
       if (el.closest('[data-small=decor],[data-pl=probe]') || vis(el) < .5) continue;
       const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || !r.width) continue;
-      const sc = el.offsetWidth ? r.width / el.offsetWidth : 1, px = parseFloat(getComputedStyle(el).fontSize) * sc * k;
+      const m = el.offsetWidth === undefined && el.getScreenCTM ? el.getScreenCTM() : null;   // SVG text has no layout width: its drawn scale is its matrix (camera zoom included)
+      const sc = m ? Math.hypot(m.a, m.b) : el.offsetWidth ? r.width / el.offsetWidth : 1, px = parseFloat(getComputedStyle(el).fontSize) * sc * k;
       const id = el.id || (el.closest('[id]') || {}).id || el.tagName.toLowerCase(); out.push([id + ' "' + txt.slice(0, 20) + '"', Math.round(px)]); }
     return out; }, t);
   const now = {}; for (const [who, px] of f) if (px < min) { now[who] = px; if (prev[who] !== undefined) { const x = found[who] ||= { who, px, from: +(t - step).toFixed(2), to: 0 }; x.px = Math.min(x.px, px, prev[who]); x.to = +t.toFixed(2); } }

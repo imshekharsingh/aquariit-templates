@@ -112,10 +112,10 @@ def state(t):
         d=1e-3; sl=(dome(r+d)-dome(max(0,r-d)))/(2*d); nz=1/math.sqrt(1+sl*sl); nr=-sl*nz; zc=H-dome(r)+.8*nz+.05; rc=max(0,r-.8*abs(nr)*.9)
         drop=9*max(0,.22-t)**1*1.6; hop=.55*abs(math.sin(u*11))*math.exp(-6*u) if u>0 else 0
         BEAD.location=(rc*math.cos(a),rc*math.sin(a),zc+drop+hop); BEAD.rotation_euler=(3*a,2*a,0)
-        f=e(t,4.95,6.05); up=t-4.95; w_=min(1,max(0,up/1.10)); G1.rotation_euler=(math.pi*(1-f),0,.4); hgt=4.2*4*w_*(1-w_)
+        f=e(t,3.5,4.6); up=t-3.5; w_=min(1,max(0,up/1.10)); G1.rotation_euler=(math.pi*(1-f),0,.4); hgt=4.2*4*w_*(1-w_)
         c=5.925; G1.location=(0,-c*math.sin(math.pi*(1-f))*-1,c+hgt-c*math.cos(math.pi*(1-f)))
         if up>0: v=min(up,1.4); BEAD.location=(rc*math.cos(a)+3.2*v,rc*math.sin(a)+4.2*v,max(.8,zc+4.5*v-19*v*v)); 
-        if t>6.05: q=t-6.05; G1.rotation_euler=(.05*math.exp(-6*q)*math.sin(26*q),0,.4)
+        if t>4.6: q=t-4.6; G1.rotation_euler=(.05*math.exp(-6*q)*math.sin(26*q),0,.4)
     if n in(1,2):
         A=1.25*(1-e(t,11.25,12.2))-.95*e(t,12.55,13.25)+2.20*e(t,16.72,17.02); A+=.10*math.exp(-7*max(0,t-17.02))*math.sin(34*max(0,t-17.02)) if t>17.02 else 0
         push=e(t,8.2,9.0)*(.55+.45*math.sin(t*6.5)**2); fill=.18+.82*e(t,7.0,9.2)
@@ -126,18 +126,20 @@ def state(t):
         s_=e(t,22.35,22.6)*(1-e(t,23.75,24.0)); G4.location=(-4.3,0,1.6*s_+.7*s_*math.sin(t*32)); G4.rotation_euler=(0,.10*s_*math.sin(t*32+1),2.6)
     return n
 from mathutils import Matrix
-CK={0:[(0,(4.4,12.6,22.0),(0,0,12.4),52,(0,1.0,12.),.36,-9),(3.0,(3.0,12.2,21.6),(0,0,12.5),56,(0,1.0,12.),.36,-5),(4.7,(3.2,17.5,22.),(0,0,11.9),48,(0,1.0,11.),.45,-4),(5.6,(3.6,27,18.),(0,0,11.9),42,(0,2.5,7.),.6,-3),(6.85,(3.6,27.6,16.6),(0,0,9.2),44,(0,2.5,7.),.6,-3)],
+CK={0:[(0,(4.4,12.6,22.0),(0,0,12.4),52,(0,1.0,12.),.36,-9),(2.3,(3.0,12.2,21.6),(0,0,12.5),56,(0,1.0,12.),.36,-5),(3.25,(3.2,17.5,22.),(0,0,11.9),48,(0,1.0,11.),.45,-4),(4.15,(3.6,27,18.),(0,0,11.9),42,(0,2.5,7.),.6,-3),(5.4,(3.6,27.6,16.6),(0,0,9.2),44,(0,2.5,7.),.6,-3)],
  1:[(6.85,(7.5,30.,13.),(0,0,4.9),49,(0,.4,6),.5,-6),(10.2,(4.6,29.,11.),(0,0,4.8),49,(0,.4,4),.5,-4),(12.4,(2.6,16.6,4.4),(0,0,2.1),47,(0,.6,1.4),.36,-2),(13.5,(2.2,17.,4.4),(0,0,2.1),47,(0,.6,1.4),.36,-2),(15.2,(0.,29.,9.4),(0,0,5.2),43.5,(0,.6,2.6),.5,0),(17.65,(-1.,28.5,9.),(0,0,4.9),43.5,(0,.6,2.6),.5,1)],
  2:[(17.65,(3.4,14.5,6.4),(0,0,.95),53,(0,.6,1.6),.36,-6),(20.65,(1.6,13.4,5.6),(0,0,1.0),55,(0,.6,1.6),.36,-2)],
  3:[(20.65,(3.5,35.,16.),(0,0,6.9),34.5,(0,2.5,5),.7,-4),(END,(1.0,34.,14.),(0,0,6.6),34.5,(0,2.5,5),.7,-1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[BEAD,G1,G2,G3,G4,CAM]
+FILM=[(0, 0), (5.3, 6.85)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 601 frames, 25.05 s
+def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f)
+    S.frame_set(f); T=clock(f); n=max(i for i in range(4) if T>=CUTS[i]-1e-6)
     for d in(-1,1):
-        g=f+d*.25; n=max(i for i in range(4) if f/FPS_>=CUTS[i]); t=max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_)); state(t); camera_(t,n)
+        g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
         for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')
         cd.dof.keyframe_insert('focus_distance',frame=g); cd.dof.keyframe_insert('aperture_fstop',frame=g); cd.keyframe_insert('lens',frame=g)
     S.frame_set(f); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; q=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)

@@ -40,7 +40,7 @@ jobs:
         run: |
           [[ "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$CAPTIONS" =~ ^[a-z0-9_.-]+\.json$ && "$SOUND" =~ ^(private|[a-z0-9_.-]+\.(flac|m4a|wav|py))$ && "$VOICE_RUN" =~ ^[0-9]*$ ]] || { echo "::error::bad input"; exit 1; }
           for f in "$CAPTIONS" "$SOUND"; do [[ "$f" == private || -s "scripts/blender/$f" ]] || { echo "::error::scripts/blender/$f is not in the repository"; exit 1; }; done
-          [[ "$SOUND" != *.py || -n "$VOICE_RUN" ]] || { echo "::error::a snd_*.py needs voice_run"; exit 1; }
+          [[ "$SOUND" != *.py || "$SOUND" == snd_story_*.py || -n "$VOICE_RUN" ]] || { echo "::error::a snd_*.py needs voice_run"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,7 +55,10 @@ jobs:
         run: |
           bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" silent.mp4
           mix="scripts/blender/$SOUND"
-          if [[ "$SOUND" == *.py ]]; then
+          if [[ "$SOUND" == snd_story_*.py ]]; then          # a wordless story: no voice take, only the recordings in the repository
+            /usr/bin/python3 "$mix" mix.wav
+            mix=mix.wav
+          elif [[ "$SOUND" == *.py ]]; then
             api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions"
             : > voice.log
             for id in $(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$api/runs/$VOICE_RUN/jobs" | jq '.jobs[] | select(.conclusion == "success") | .id'); do
@@ -73,6 +76,8 @@ jobs:
           fi
           /usr/bin/python3 scripts/blender/finish.py silent.mp4 "scripts/blender/$CAPTIONS" "$mix" final.mp4
           ffmpeg -hide_banner -nostats -i final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):'
+          # how much each frame differs from the one before (numbers only, no picture): a cut is one tall number; a bad join shows as a tall number where there is no cut
+          ffmpeg -hide_banner -loglevel error -i final.mp4 -an -vf "scale=270:-2,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=-" -f null - | awk -F= '/YDIF/{v[n++]=$2} END{printf "STEP PER FRAME:"; for(i=0;i<n;i++) printf " %.1f",v[i]; print ""; printf "TALL STEPS:"; for(i=1;i<n-1;i++) if(v[i]>.5 && v[i]>2.5*v[i-1] && v[i]>2.5*v[i+1]) printf " %d=%.1f",i,v[i]; print ""}'
           ls -l final.mp4
       - name: Keep it in R2 (private), where the app plays it from
         run: |

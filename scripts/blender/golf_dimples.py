@@ -24,7 +24,7 @@ def tee(x,y,m=TANG):
     o=lathe('tee',[(0,0),(.05,.1),(.17,.9),(.22,3.2),(.34,3.75),(.62,4.15),(.62,4.25),(.52,4.24),(.30,4.05),(0,3.98)],m=m,seg=64); o.location=(x,y,-1.2); return o
 
 STEELD=mat('steeld',(.55,.57,.60),.3,1.); MARI=mat('mari',(1.,.56,.10),.42,coat=.25); LINEM=mat('line',(.86,.84,.76),.8)
-FPS_=24; END=30.6; CUTS=[0,5.95,8.75,18.95,24.6,END]; e=lambda x,a,b: smooth(x,a,b)
+FPS_=24; END=30.6; CUTS=[0,6.35,8.75,18.95,24.6,END]; e=lambda x,a,b: smooth(x,a,b)
 def ico(name,sub,m): 
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1); o=bpy.context.object; o.name=name; o.data.materials.append(m); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); return o
 # ---- the range: two lanes going away from the camera (towards -y), one smooth ball, one dimpled
@@ -151,27 +151,29 @@ def state(t):
     else:
         q=0. if n==2 else e(t,19.45,20.45) if n==3 else 1.; morph(q)
         ms=0 if n==1 else 1
-        size=0 if n==1 else e(t,9.3,11.4)*(.55+.45*e(t,14.3,15.6)) if n==2 else 1.; q2=0 if n==2 else e(t,19.95,22.5)
-        th=0 if n==1 else -.05*e(t,10,12)-.23*e(t,16.0,17.3) if n==2 else -.28+.26*e(t,20.6,22.5); th+=0 if n==1 else .008*math.sin(9*t)
+        size=0 if n==1 else e(t,9.0,10.9) if n==2 else 1.; q2=0 if n==2 else e(t,19.95,22.5)
+        th=0 if n==1 else -.05*e(t,9.4,10.8)-.23*e(t,11.6,12.8) if n==2 else -.28+.26*e(t,20.6,22.5); th+=0 if n==1 else .008*math.sin(9*t)
         ROD.rotation_euler=(0,th,0); c=(HB*math.sin(th),0,HB*math.cos(th))
         MB.rotation_euler=(0,-th,0) if n!=1 else (0.15,.2,.5+.16*(t-5.95))
         if n!=1: AIR1.set(t,q2,size,c); PH.outputs[0].default_value=(t*3.4)%1000
         if n==3: th=-.28+.008*math.sin(9*t+1); ROD2.rotation_euler=(0,th,0); SB.rotation_euler=(0,-th,0); AIR2.set(t,0.,1.,(HB*math.sin(th),Y2,HB*math.cos(th)),.31) if t>21.2 else None
         BLD.rotation_euler=(t*17,0,0)
     return n
-CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,6.3),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,3.4),37,(0,-28,2),1.0,1),(5.95,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
+CK={0:[(0,(4.6,17.5,12.2),(.1,-1.5,3.7),42,(0,0,4.6),.50,-6),(1.3,(3.6,14.5,15.5),(-.1,-14,6.3),41,(0,-9,3),.7,-3),(3.2,(2.2,1.,25.),(-.6,-41,3.4),37,(0,-28,2),1.0,1),(6.35,(1.3,-3.,28.5),(-.8,-44,1.),37,(0,-34,2),1.2,2)],
  1:[(5.95,(3.6,8.8,12.8),(-.1,.2,8.05),48,(.5,1.6,7.6),.30,-10),(8.75,(1.8,7.0,11.8),(0,.2,8.0),50,(.4,1.6,7.6),.30,-4)],
- 2:[(8.75,(8.5,20.5,18.5),(-1.6,0,6.4),48,(0,1.5,7),.42,-7),(12.6,(1.8,20.4,17.8),(-3.0,0,6.5),47,(-2,1.5,7),.45,-5),(16.2,(-.6,21.6,18.6),(-3.4,0,6.4),47,(-2,1.5,7),.45,-3),(18.95,(-.5,22.,18.8),(-3.8,0,6.3),47,(-2,1.5,7),.45,-2)],
+ 2:[(8.75,(8.5,20.5,18.5),(-1.6,0,6.4),48,(0,1.5,7),.42,-7),(10.9,(1.8,20.4,17.8),(-3.0,0,6.5),47,(-2,1.5,7),.45,-5),(12.6,(-.6,21.6,18.6),(-3.4,0,6.4),47,(-2,1.5,7),.45,-3),(14.6,(-.5,22.,18.8),(-3.8,0,6.3),47,(-2,1.5,7),.45,-2)],
  3:[(18.95,(3.4,19.6,17.4),(-3.5,0,6.5),46,(-.6,1.6,7.2),.36,-6),(21.3,(2.4,19.2,17.4),(-3.2,0,6.4),47,(-.8,1.6,7.2),.36,-4),(23.0,(.2,22.,25.),(-3.2,-4.6,5.0),45,(-1.5,-3,7.),.8,-2),(24.6,(-.4,21.5,25.),(-3.2,-4.7,5.0),46,(-1.5,-3,7.),.8,-1)],
  4:[(24.6,(4.6,17.5,12.2),(.1,-1.5,4.3),43,(0,0,4.6),.50,-6),(26.1,(3.4,9.,16.),(-.2,-19,7.),41,(0,-12,3),.7,-3),(28.4,(1.6,-24.,17.),(-2.6,-48,5.1),44,(-3,-47,2.5),.6,2),(END,(1.0,-26.,16.),(-2.8,-48.3,5.15),44,(-3,-47,2.5),.6,2)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[SM,DM,ROD,ROD2,MB,BLD,CAM]+CL
+FILM=[(0, 0), (6.35, 8.75), (11.15, 18.95), (16.1, 24.6)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 530 frames, 22.1 s
+def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+SLIDE+[cd]: o.animation_data_clear()
-    S.frame_set(f); n=state(f/FPS_)
+    S.frame_set(f); T=clock(f); n=state(T)
     for d in(-1,1):
-        g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_))
+        g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_))
         if n in(0,4): state(t)
         elif n>1: BLD.rotation_euler=(t*17,0,0)
         slide(t); camera_(t,n)
