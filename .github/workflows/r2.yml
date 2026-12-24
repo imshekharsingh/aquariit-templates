@@ -131,7 +131,7 @@ jobs:
           IFS=, read -ra KEYS <<< "$F_KEY"
           { for K in "${KEYS[@]}"; do
             if [[ "$K" =~ ^c/showreel-[a-z0-9-]+-cover\.jpg$ ]]; then bash scripts/r2.sh get "$K" sheet.jpg || { echo "::error::$K not found"; continue; }
-            elif [[ "$K" =~ ^((drafts|v)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio|video))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
+            elif [[ "$K" =~ ^((drafts|v|c/refs)/[a-z0-9/-]+\.mp4)(@([0-9]+(\.[0-9]+)?|audio|video))?$ ]]; then F="${BASH_REMATCH[1]}"; T="${BASH_REMATCH[4]}"; need
               bash scripts/r2.sh get "$F" in.mp4 || { echo "::error::$F not found"; continue; }
               echo "FILE: $F $(stat -c %s in.mp4) bytes, $(ffprobe -v error -show_entries format=duration -of csv=p=0 in.mp4) s, sha256 $(sha256sum in.mp4 | cut -c1-16)"
               if [ "$T" = video ]; then ffmpeg -y -v error -i in.mp4 -an -vf "fps=30,scale=360:640" -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart small.mp4
