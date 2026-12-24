@@ -224,19 +224,6 @@ def below(on):
     head.hide_render=not on; well.hide_render=on; front.hide_render=on; strip.hide_render=on
     [setattr(o,'hide_render',on) for o in bpy.data.objects if o.name.split('.')[0] in('pole','lh','lb')]
     if on: p,t,l=BELOW; head.location=(p[0]+.4,p[1],p[2]+.3); head.rotation_quaternion=(Vector(t)-Vector(p)+Vector((0,1.5,0))).to_track_quat('-Z','Y'); view(p,t,l,19,1.8,up=(0,1,0))
-# hand torch shadow: a thumbs-up on the closed lid at the end
-def thumb():
-    r=empty('hand')
-    def part(p):
-        o=mesh('thumb',[(x,y,0) for x,y in p],[tuple(range(len(p)))],[DARK],smooth=False); o.parent=r; o.visible_camera=False; o.visible_glossy=False
-    def cap(ax,ay,bx,by,ra,rb):
-        d=math.atan2(by-ay,bx-ax); part([(ax+ra*math.cos(d+math.pi/2+math.pi*i/16),ay+ra*math.sin(d+math.pi/2+math.pi*i/16)) for i in range(17)]+[(bx+rb*math.cos(d-math.pi/2+math.pi*i/16),by+rb*math.sin(d-math.pi/2+math.pi*i/16)) for i in range(17)])
-    part([(x*1.0-.05,y*.82) for x,y in sq(1.7,.45)])                     # palm
-    for i in range(4): cap(-.2,.47-i*.33,.86-.05*abs(i-1),.47-i*.33,.17,.17)      # curled fingers
-    cap(-.5,.35,-.28,1.02,.36,.27); cap(-.28,1.0,-.36,1.62,.25,.20)    # thumb, bent back a little
-    cap(-.5,-.15,-9.,-3.4,.50,.95)                                       # wrist and sleeve
-    return r
-HAND=thumb()
 GLOW=rings('glow',[(ci(LID+.10),-.2),(ci(LID-.02),-.2)],emis('gl',LAMPW,3.)); 
 BEAM=area('beam',(26,2,3.4),(-10,0,0),1.6,12000,(1.,.93,.78),.9); BEAM.data.spread=math.radians(70)
 def ease(t,a,b): return smooth(t,a,b)
@@ -246,6 +233,7 @@ CUTS=dict(SHOTS); TILL=dict((n,e) for (n,_),e in zip(SHOTS,[c for _,c in SHOTS[1
 FPS_=24; N_FR=round(END*FPS_)
 def cut(t): return max((c,n) for n,c in SHOTS if t>=c-1e-6)[1]
 def stand(L,z,ax,dx=0,dy=0,tilt=90,spin=None): pose(L,(dx,dy,z),tilt,ax,(90-ax if tilt<0 else ax) if spin is None else spin)
+SWEEP=2.5      # seconds into shot 6
 def setup(n):
     "what is there in this shot (does not change inside a shot)"
     below(n==6); show('sq' if n in(3,4) else 'ci'); SHOTB[0]=n==6
@@ -253,7 +241,7 @@ def setup(n):
     for o in WINS+[o for o in bpy.data.objects if o.name.split('.')[0]=='tl']: o.visible_camera=n not in(3,7)      # dark walls behind the words; the wet road still mirrors every window
     for o in cone.children_recursive: o.hide_render=n!=6
     cone.location=(-4.6,3.4,0) if n==6 else (4.3,9.,0)      # beside the lid, clear of the words at top left
-    [setattr(o,'hide_render',n!=6) for o in HAND.children]; GLOW.hide_render=True; tail.hide_render=True; BEAM.hide_render=n!=2; key_.visible_glossy=n!=2; S.view_settings.exposure=.25 if n==6 else EXPO
+    GLOW.hide_render=True; tail.hide_render=True; BEAM.hide_render=n!=2; key_.visible_glossy=n!=2; S.view_settings.exposure=.25 if n==6 else EXPO
 def state(t,n):
     AMB[3](1,45,.1,False); TEAL[3](1,0,.3,False)
     if n==2:           # the question, over a round lid that rattles round its rim like a dropped coin and settles
@@ -283,13 +271,14 @@ def state(t,n):
             q=ease(s_,1.0,1.75)**1.5; ax=125; tl=90*(1-q); z=J+(REST-J)*q+.10*abs(math.sin((s_-1.75)*16))*math.exp(-(s_-1.75)*7)*(s_>1.75)
         pose(LC,(0,0,z),tl,ax,ax); GLOW.hide_render=s_<1.75
         p,tg,l=BELOW; hs=sum(.09*math.sin((s_-h)*85)*math.exp(-(s_-h)*11) for h in(h1,h2) if s_>h); c=1-.10*ease(s_,2.2,5.); view((p[0]+hs,p[1],p[2]+hs+2.2*ease(s_,1.8,5.)),tg,l,19,1.8,up=(0,1,0))
-        w=ease(s_,2.7,3.15); HP=Vector(head.location); T=Vector((.1,-.3,-1.)); d=(T-HP).normalized(); HAND.location=HP+d*11.+Vector((3.2*(1-w),-3.6*(1-w),0)); HAND.scale=(.68,)*3; HAND.rotation_euler=(0,0,math.radians(-14*(1-w)+3*math.sin(s_*5)*w))
+        e=lambda a,b: ease(s_,SWEEP+a,SWEEP+b); swing=-1*e(0,.7)+2*e(.7,1.8)-1*e(1.8,2.45)      # the torch swings aside, then its light crosses the closed lid once
+        p,to,_=BELOW; head.location.x=p[0]+.4+1.5*swing; head.rotation_quaternion=(Vector(to)-Vector(p)+Vector((5.2*swing,1.5,0))).to_track_quat('-Z','Y')
     if n==7:           # and it holds a car
         s_=t-CUTS[7]; x=10.5-34*(s_ if s_<1.9 else s_-3.45);      # two cars: one at the start, one under the last line
         TY.location=(x,1.0,3.32); TY.rotation_quaternion=Quaternion((1,0,0),math.pi/2)@Quaternion((0,0,1),-(10.5-x)/3.3); CR.location=(x,1.0,3.55)
         q=s_-.3 if s_<1.9 else s_-3.75; b=.05*math.sin(q*50)*math.exp(-q*9) if q>0 else 0; pose(LC,(0,0,REST+b),0,0,20)
         u=s_/5.5; view((4.6-.3*u,-13.4-1.2*u,4.6+2.2*u),(0,0,.55+.5*u),41,14.5,1.)
-MOV=[LS,LC,TY,CR,CAM,HAND,BEAM]
+MOV=[LS,LC,TY,CR,CAM,BEAM]
 def frame(f,pct,spp,path):
     n=cut(f/FPS_); s=S; setup(n); q=MOV
     for o in q:
@@ -299,8 +288,7 @@ def frame(f,pct,spp,path):
     for df in(-1,1):     # half a frame of real motion inside this shot only, so nothing smears across a cut
         g=f+df*.25; state(max(CUTS[n],min(TILL[n]-1e-3,g/FPS_)),n)
         for o in q: 
-            if o is HAND: key(o,g,'location','rotation_euler')
-            else: key(o,g,'location','rotation_quaternion')
+            key(o,g,'location','rotation_quaternion')
         cd.dof.keyframe_insert('focus_distance',frame=g)
     s.frame_set(f); s.render.resolution_percentage=pct; s.cycles.samples=spp; s.render.filepath=path; t0=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-t0,1),flush=True)
 if __name__=='__main__':

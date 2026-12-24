@@ -2,7 +2,7 @@
  "name": "showreel-114-nightlogo",
  "engine": "blender",
  "scene": "scripts/blender/nightlogo.py",
- "dur": 17.5,
+ "dur": 16.292,
  "fps": 24,
  "voice": {
   "text": "Where does your logo go at night? You tap dark mode, and it's gone. It's still there: black ink on a black page. Here's the fix: let the logo take the colour of the words. Now the page turns dark, and the logo turns light.",

@@ -4,64 +4,54 @@
  "plain": true,
  "hook": [
   [
-   "Same hit. The smooth",
-   "ball goes half as far."
+   "Same hit. The dented ball",
+   "flies about twice as far."
   ],
   0,
-  2.95
+  4.45
  ],
  "title": [
   [
    "Why do golf balls",
    "have dimples?"
   ],
-  3.0,
-  5.9
+  4.5,
+  6.35
  ],
  "captions": [
   [
-   6.25,
-   8.2,
-   "So what do the\ndimples do?"
+   6.6,
+   8.12,
+   "Behind a smooth ball,"
   ],
   [
-   8.8,
-   10.35,
-   "A flying ball drags"
+   8.12,
+   9.25,
+   "a big swirl of air"
   ],
   [
-   10.35,
-   13.1,
-   "a pocket of swirling air\nbehind it."
+   9.25,
+   10.9,
+   "pulls it back."
   ],
   [
-   13.7,
-   16.2,
-   "On a smooth ball,\nthat pocket is big,"
-  ],
-  [
-   16.2,
-   18.3,
-   "and it pulls the ball back."
-  ],
-  [
-   18.8,
-   19.55,
+   11.4,
+   12.1,
    "Turns out,"
   ],
   [
-   19.55,
-   21.6,
-   "dimples make the air\nhug the ball,"
+   12.1,
+   13.0,
+   "the dents keep"
   ],
   [
-   21.6,
-   23.8,
-   "so the pocket shrinks."
+   13.0,
+   15.3,
+   "that swirl small."
   ],
   [
-   24.35,
-   27.95,
+   16.4,
+   19.4,
    "Send this to the friend\nwho blames their clubs."
   ]
  ],
@@ -71,7 +61,7 @@
    "They cut the drag."
   ],
   null,
-  28.0
+  19.5
  ],
  "end_y": 1430,
  "size": 1.2,

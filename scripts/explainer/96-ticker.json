@@ -1,4 +1,5 @@
 {
+  "capture": { "noGpu": true },
  "name": "showreel-96-ticker",
  "seek": "scripts/explainer/96-ticker.html",
  "dur": 23.4,

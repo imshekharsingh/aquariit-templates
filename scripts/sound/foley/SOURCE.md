@@ -9,6 +9,12 @@ All CC0 1.0 (public domain), from Freesound through FSD50K (licence read in its 
 - birds2 431748 (0b111), grass 429802 (Camilo_Vargas13), giggle 427718, night 248103, grass_step 274679, dry_grass 319206, soil and soil2 386007, earth 432686, pour 423488, hinge 398919, letterbox 136544, leaves 422963, drawer 389682; cloth1 and cloth2 396429 (SoundEffEcks, from scripts/blender/recordings)
 - keys1 411179, keys2 405698, keys3 402298, key_touch 432913, door_shut 389699, drip 386437, rain_window 243774 (the spare key)
 - wood3 406278 (Anthousai), thud 336487 (Faulkin), frame_fall 156578, door_knock 413270 (the neighbour upstairs)
+- metal_tap, tap1, tap2, paper_slide1, paper_slide2, cloth_push1 and cloth_push2: the same cuts as scripts/blender/recordings (makers in its SOURCES.md); sewing_box 390152 (Justine Quiquempois), tin_drop 184738 (the wrong button)
+- pencil_line 428338, pencil_write 387926, step_wood 405114 (the door frame)
+- clock_tick 418896, phone_type 428634, phone_buzz 369839, fireworks 394175 and firework1 394174, snore 419783, mug_lift 365519 (midnight at nine)
+- spoon_stir 322393, spoon_mug 366205, spoon_drop 419972, phone_bell 431669, door_in 424160, cup_down 220959 (Mum's soup)
+- breath_out 398944 (the red glove)
+- plate_lift 418513, plate_down 418523 (Eaten?)
 - neighbour_cello: an original tune played from single recorded notes of the Karoryfer x bigcat cello (Kamila Borowiak; CC0 1.0, github.com/sfzinstruments/karoryfer-bigcat.cello, commit 6fd75fbf); it is the cello in the picture, on a layer of its own
 
 Each number opens at https://freesound.org/s/<number>/.

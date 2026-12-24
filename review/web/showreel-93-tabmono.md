@@ -23,9 +23,9 @@ SCOUT: DONE 23 Dec
 - no drawn hands (client 16 Dec).
 
 ## SCRIPT
-SCRIPT: Monospace stops the wiggle. So why not just use it, then? / It swaps every letter, not just the digits. / Your timer turns into code. / Here's the fix: font variant numeric, tabular nums. / Your font stays, only the digits share one width. / Now it holds still, and still looks like yours. / Send this to whoever says, just use monospace.
+SCRIPT: TIMED 24 Dec 52 words, 22.18 s, 2.34 w/s (voice pack 8ebcab1e4b0c, af_heart .86)
+SCRIPT: Why does your timer wiggle? / Monospace stops it. / But it swaps every letter. / Your timer turns into code. / Here's the fix: font variant numeric, tabular nums. / Your font stays, only the digits share one width. / Now it holds still, and still looks like yours. / Send this to whoever says, just use monospace.
 
-SCRIPT: TIMED 23 Dec 55 words, 22.71 s, 2.42 w/s (voice pack 8ed73b2a7aa8, af_heart all lines .85; spoken 0.38-23.09 s, reel ~24.8 s, last word 1.6 s+ before the end)
 
 ## MANDATORY GATE (design/mandatory.md; builder's plan, filled from PREFLIGHT-ALL and the draft)
 1. Topic: PASS: wiggle family (Nº 09 number wiggle, ~105k): sequel answering its top comment (monospace, 161 likes); one fix; MDN font-variant-numeric
@@ -52,27 +52,29 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 8/10 (builder)
 
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS b2b72ca4 voice 366914da40ef (showreel-93-tabmono; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-23T05:52Z, 122 s)
-UI CLEAN: PASS (showreel-93-tabmono; 2026-12-23T05:50Z)
-SCRIPT CLEAR: PASS (showreel-93-tabmono; 2026-12-23T05:50Z)
-HERO IDLE: PASS (showreel-93-tabmono; 2026-12-23T05:51Z)
-HERO ACTS: PASS (showreel-93-tabmono; 2026-12-23T05:51Z)
-
-## LAB lines (2026-12-23, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 260 px at 1080 wide, 6.0x the median word (48 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
-- LAB ticks: 0.08 high-band ticks a second against 2.84 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +11 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -14.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.7 dB, mostly the voice)
-- LAB effects against voice: -5.5 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
-- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 16 %))
-- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +11 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: 0.08 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+LOCAL DRAFT: PASS 25d60e56 voice 8ebcab1e4b0c (showreel-93-tabmono; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:37Z, 196 s)
+UI CLEAN: PASS (showreel-93-tabmono; 2026-12-24T10:34Z)
+SCRIPT CLEAR: PASS (showreel-93-tabmono; 2026-12-24T10:34Z)
+HERO IDLE: PASS (showreel-93-tabmono; 2026-12-24T10:34Z)
+HERO ACTS: PASS (showreel-93-tabmono; 2026-12-24T10:34Z)
 
 ## CRITIC + BAR, November look, local draft b2b72ca4 on fd2856b (craft thread, 23 Dec 2026 ~11:30 IST)
 Round 1 (f1fb695d) checked on all 25 one-second frames + full size at 13, 16.5, 18.2, 23.5 s: three finish faults (brownish smudge highlight on the code line, tight doubled width boxes on the digits, send pill on the code card's border). Round 2 checked at full size 13, 16.5, 17.5, 23.5 s: flat mint line bar, one equal bracket under each digit with room, send pill on its own row inside the card. Look by eye vs web-19-numbers: flat ground, one mint accent, red only on the wiggle and the monospace swap. The timer, its labels and the deck change on every voice line; every spoken word reads at phone size.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-93-tabmono.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft b2b72ca4 on fd2856b)
-PREFLIGHT-ALL: PASS b2b72ca4 (showreel-93-tabmono, 35 s)
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/aquariit-templates/out/preflight/showreel-93-tabmono/textclear/A_34.png'
+
+## LAB lines (2026-12-24, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 248 px at 1080 wide, 5.5x the median word (42 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.00
+- LAB ticks: 0.04 high-band ticks a second against 3.21 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +17 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.4 dB, mostly the voice)
+- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
+- LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 16 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +17 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 FAIL: 0.04 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+PREFLIGHT-ALL: PASS 25d60e56 (showreel-93-tabmono, 52 s)

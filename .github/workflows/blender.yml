@@ -12,13 +12,14 @@ on:
       scene: { description: 'Scene script in scripts/blender, without .py', default: pen }
       name: { description: 'Output name (a-z, 0-9, -)', default: pen }
       frames: { description: 'Number of frames (24 a second)', default: '140' }
+      first: { description: 'Redo one stretch only: its first frame (frames = the frame after its last). The new frames replace the same ones in the stored silent film', default: '0' }
       samples: { description: Samples per pixel, default: '8' }
       width: { description: Width, default: '1080' }
       height: { description: Height, default: '1920' }
       parts:
         description: Parallel jobs
         type: choice
-        options: ['1', '4', '8', '12', '16']
+        options: ['1', '2', '4', '8', '12', '16']
         default: '8'
       at_once:
         description: 'Jobs allowed to run at the same time (long reels: 16 parts, 8 at once; a part stops at 120 minutes)'
@@ -37,6 +38,7 @@ env:
   SCENE: ${{ inputs.scene }}
   NAME: ${{ inputs.name }}
   FRAMES: ${{ inputs.frames }}
+  FIRST: ${{ inputs.first }}
   SAMPLES: ${{ inputs.samples }}
   PARTS: ${{ inputs.parts }}
 
@@ -49,7 +51,7 @@ jobs:
     steps:
       - id: p
         run: |
-          [[ "$SCENE" =~ ^[a-z0-9_-]+$ && "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$FRAMES" =~ ^[0-9]+$ && "$SAMPLES" =~ ^[0-9]+$ && "$PARTS" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          [[ "$SCENE" =~ ^[a-z0-9_-]+$ && "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$FRAMES" =~ ^[0-9]+$ && "$FIRST" =~ ^[0-9]+$ && "$FIRST" -lt "$FRAMES" && "$SAMPLES" =~ ^[0-9]+$ && "$PARTS" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
           echo "list=[$(seq -s, 0 $((PARTS - 1)))]" >> "$GITHUB_OUTPUT"
 
   frames:
@@ -79,7 +81,7 @@ jobs:
           set -o pipefail
           export BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"; lscpu | grep 'Model name'
           START=$(date +%s)
-          python scripts/blender/"$SCENE".py anim 0 "$FRAMES" "$SAMPLES" "$PART" "$PARTS" 2>&1 | tee run.log | grep -E '^FR|Error|line '
+          python scripts/blender/"$SCENE".py anim "$FIRST" "$FRAMES" "$SAMPLES" "$PART" "$PARTS" 2>&1 | tee run.log | grep -E '^FR|Error|line '
           awk -v p="$PART" -v w=$(( $(date +%s) - START )) '/^FR/{s+=$3;n++}END{if(!n)exit 1; printf "PART %s: %d frames, %.1f s a frame, %d s wall\n",p,n,s/n,w}' run.log | tee -a "$GITHUB_STEP_SUMMARY"
           mv "$BL_OUT"/fr_* frames
       - uses: actions/upload-artifact@v4
@@ -107,10 +109,25 @@ jobs:
       - name: Join
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-          n=$(ls frames | wc -l); [ "$n" = "$FRAMES" ] || { echo "::error::$n of $FRAMES frames"; exit 1; }
+          n=$(ls frames | wc -l); [ "$n" = "$((FRAMES - FIRST))" ] || { echo "::error::$n of $((FRAMES - FIRST)) frames"; exit 1; }
           mkdir -p out
-          ffmpeg -hide_banner -loglevel error -framerate 24 -i frames/f%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 -movflags +faststart "out/showreel-$NAME-blender.mp4"
+          ffmpeg -hide_banner -loglevel error -framerate 24 -start_number "$FIRST" -i frames/f%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 -movflags +faststart "out/showreel-$NAME-blender.mp4"
           ls -l out
+      - name: Put the new stretch into the stored film
+        if: inputs.first != '0'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci --no-audit --no-fund >/dev/null
+          count() { ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$1"; }
+          new="out/showreel-$NAME-blender.mp4"
+          bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" old.mp4 && [ -s old.mp4 ] || { echo "::error::no stored silent film for $NAME"; exit 1; }
+          bash scripts/r2.sh put old.mp4 "v/ver/showreel-$NAME-blender-before.mp4"
+          total=$(count old.mp4); [ "$FRAMES" -lt "$total" ] || { echo "::error::the stretch ends at $FRAMES, the stored film has $total frames"; exit 1; }
+          ffmpeg -hide_banner -loglevel error -i old.mp4 -framerate 24 -start_number "$FIRST" -i frames/f%04d.png -filter_complex "[0:v]split[a][b];[a]trim=end_frame=$FIRST,setpts=PTS-STARTPTS[a1];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setpts=PTS-STARTPTS[n];[b]trim=start_frame=$FRAMES,setpts=PTS-STARTPTS[b1];[a1]setsar=1[a2];[b1]setsar=1[b2];[a2][n][b2]concat=n=3:v=1[v]" -map '[v]' -r 24 -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart joined.mp4
+          got=$(count joined.mp4); [ "$got" = "$total" ] || { echo "::error::joined film has $got frames, not $total"; exit 1; }
+          mv joined.mp4 "$new"; echo "JOINED: frames $FIRST to $((FRAMES - 1)) replaced, $got frames in all"
       - name: Small preview into the log
         if: inputs.preview
         run: |

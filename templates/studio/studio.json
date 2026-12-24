@@ -1,5 +1,5 @@
 {
-  "note": "Settings for the studio app (templates/studio/index.html). channels: one line per channel, in posting order. key = captions.json channel; name = shown everywhere; colour = its dot, stripe and glow; cadence = 'daily' or a list of days (Mon..Sun; a Lab channel without one has no fixed slots); perDay = reels a day; trial = has a daily trial reel; shorts = gets YouTube Shorts text; pausedUntil = no empty slots shown before that day; home = 'lab' puts the channel's work in the Lab screen instead of Today; profile = key in /channels/channels.json (defaults to key). growth: per channel a short status (one line on the card) and working / notWorking / changing, rewritten by the morning audit. live: true makes this app the home page (old app at /classic/); false = the preview at /studio/ only. lanes: the rows of the Today day view (client 23 Dec: web main, web trial, Tech, Turns Out, storytelling; Instagram and Shorts side by side); empty = what a lane with no reel says; instagram = placeholder while the account does not exist. youtube: per channel 'missing' (placeholder 'Channel: Prashant is creating it' with an Add button), 'test' (connected, uploads after one test), 'on'.",
+  "note": "Settings for the studio app (templates/studio/index.html). channels: one line per channel, in posting order. key = captions.json channel; name = shown everywhere; colour = its dot, stripe and glow; cadence = 'daily' or a list of days (Mon..Sun; a Lab channel without one has no fixed slots, [] = no fixed days yet); perDay = reels a day; trial = has a daily trial reel; shorts = gets YouTube Shorts text; pausedUntil = no empty slots shown before that day; home = 'lab' puts the channel's work in the Lab screen instead of Today; profile = key in /channels/channels.json (defaults to key). growth: per channel a short status (one line on the card) and working / notWorking / changing, rewritten by the morning audit. live: true makes this app the home page (old app at /classic/); false = the preview at /studio/ only. lanes: the rows of the Today day view (client 23 Dec: web main, web trial, Tech, Turns Out, storytelling; Instagram and Shorts side by side); empty = what a lane with no reel says; soon = a channel that has not started: one quiet word on today only, no row and no gap until a reel has a date; instagram = placeholder while the account does not exist. youtube: per channel 'missing' (placeholder 'Channel: Prashant is creating it' with an Add button), 'test' (connected, uploads after one test), 'on'.",
   "live": true,
   "defaultAt": "14:00",
   "channels": [
@@ -37,6 +37,16 @@
       "cadence": "daily",
       "username": "@onelastthing.stories",
       "logo": "/channels/onelastthing-logo.png"
+    },
+    {
+      "key": "toggle",
+      "name": "re.toggle",
+      "colour": "#f3dfb8",
+      "perDay": 1,
+      "shorts": true,
+      "cadence": [],
+      "username": "@re.toggle",
+      "logo": "/channels/retoggle-logo.png"
     }
   ],
   "growth": {
@@ -99,13 +109,21 @@
       "kind": "main",
       "name": "One Last Thing",
       "empty": "Reel not chosen yet"
+    },
+    {
+      "id": "toggle",
+      "ch": "toggle",
+      "kind": "main",
+      "name": "re.toggle",
+      "soon": "Not started yet"
     }
   ],
   "youtube": {
     "web": "on",
     "tech": "on",
     "c3": "on",
-    "story": "on"
+    "story": "on",
+    "toggle": "soon"
   },
   "stories": {
     "line": "The dog is planned for Fri 25 Dec and the tree for Sat 26 Dec, once you approve them.",

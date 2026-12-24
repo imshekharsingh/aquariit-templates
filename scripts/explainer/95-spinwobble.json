@@ -1,4 +1,5 @@
 {
+  "capture": { "noGpu": true },
  "name": "showreel-95-spinwobble",
  "seek": "scripts/explainer/95-spinwobble.html",
  "style": "Main web reel Sun 27 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the loose arc. A checkout card sits small under the question \"Why does your loading spinner wobble?\" at frame 0, its spinner arc already swinging off its ring; the question leaves and the card rises; the drawing's box and both middles show, the rule types in a deck, the box shrinks onto the arc and it spins in place; the order completes.",
