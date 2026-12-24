@@ -83,8 +83,8 @@ async function main(cmd) {
   const say = (id, s) => console.log(`QUEUE ${id}: ${s}`), failed = [], wait = [];
   const busy = [];
   for (const [w, runs] of Object.entries(all)) for (const r of runs.filter((x) => x.status !== 'completed')) {
-    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), left = jobsOf(r.id).filter((j) => j.name.startsWith('frames') && j.status !== 'completed');
-    const on = left.filter((j) => j.status === 'in_progress').length, cap = own ? machines(own.e) : 8, n = r.run_attempt > 1 ? left.length : Math.max(on, Math.min(cap, left.length || cap));
+    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobsOf(r.id).filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
+    const on = left.filter((j) => j.status === 'in_progress').length, cap = own ? machines(own.e) : 8, n = frames.length ? Math.max(on, Math.min(cap, left.length), 1) : cap;   // no frame jobs listed yet: count what it will take; all done: joining, one machine
     const until = Math.max(now + 20 * MIN, Date.parse(r.run_started_at || r.created_at) + (own ? minutes(own.e) : 150) * MIN);
     busy.push({ machines: n, until }); console.log(`RUNNING ${r.display_title}: ${on} machines now, up to ${n}, about until ${ist(until)} IST (run ${r.id})`);
   }
