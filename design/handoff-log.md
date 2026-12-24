@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~20:45 IST · claude/post-on-the-minute · Uploads get ready early and go up at his time
+- ig-publish.yml now starts 10 min before the approved time, prepares the video and waits; src/worker.js autoReady is asked every 30 s and again in the last claim.
+- Not fit, undo, hold, switch-off, changed files or a later time while it waits: stops as if never started. Tests: scripts/qa/post-once-test.mjs part 4.
+- design/auto-post-log.md has the 24 Dec posts and the first 24 h read.
 ## 24 Dec 2026 ~16:15 IST · claude/project-thread-yk8mhd · Render queue
 - Big reel renders start by themselves from 17:45 IST today: one file per reel in design/render-queue/ (README.md there: how to join, limits, how to stop it).
 - .github/workflows/render-queue.yml runs scripts/render-queue.mjs: 16 machines at most, 10 around uploads, no starts 12:30-14:30, failed parts retried once.
