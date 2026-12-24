@@ -185,6 +185,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.drop, k: 'tap', take: 'lid', g: .45, p: 2 }, { t: A.drop + .6, k: 'tick', take: 'glass_tap', g: .3 }, { t: A.follows, k: 'tick', g: .22, p: 4 });
     SW.forEach(function(g, i){ if (g[0] > DUR - .6) return; Q.push({ t: g[0] - .14, k: 'swish', d: .35, g: .28, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tap', take: i % 2 ? 'glass_tap' : 'metal_tap', g: .36, p: i % 4 }); });
+    for (var n = 0, te; (te = (Math.PI / 2 - .6 + n * Math.PI) / 2.4) < DUR - .6; n++) Q.push({ t: te - .02, k: 'tick', take: 'metal_tap', g: .13, p: n % 3 - 1 });   // the wire gives a small tick each time the lamp turns back
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }

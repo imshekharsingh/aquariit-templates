@@ -134,5 +134,8 @@
     "the inner curve tightens"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

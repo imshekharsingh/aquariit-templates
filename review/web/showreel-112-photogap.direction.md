@@ -1,5 +1,5 @@
 # Direction card: showreel-112-photogap
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a photo in a card with a red strip breathing under it, below "Why is there / a gap / under your / photo?" | Why: every builder has met that strip
 2. Pacing curve: 3-7 s the photo makes room and letters stand beside it on one line; 7-11 s slow, n and o turn into g and y and their tails fill the strip; 11-15 s the rule types, the letters leave; 15 s on, the card snaps shut and stays shut round a video and an icon. | Why: slow where it is explained, quick where it pays off

@@ -135,5 +135,8 @@
     "other shapes"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

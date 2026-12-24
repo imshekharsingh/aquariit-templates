@@ -1,5 +1,5 @@
 # Direction card: showreel-108-flipback
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a card with its words mirrored, turning left and right under "Why is your / flip card / backwards?" | Why: mirrored words are odd at one glance
 2. Pacing curve: 3-7 s one full turn (reads right from behind, wrong again); 7-11 s the two sides pulled apart, slow; 11-15 s the reversed side is wiped away as the rule types; 15 s on, clean flips. | Why: slow where it is explained, quick where it pays off

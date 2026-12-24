@@ -146,5 +146,8 @@
     "it fills from the top"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

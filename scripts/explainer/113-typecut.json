@@ -146,5 +146,8 @@
     "the line is typed"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

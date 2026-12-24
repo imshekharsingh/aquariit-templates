@@ -1,5 +1,5 @@
 # Direction card: showreel-110-menuunder
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a menu sliding open under an amber card, again and again, its number going 99, 999, 9999, under "Why is your / menu stuck / under the / card?" | Why: every builder has typed that number
 2. Pacing curve: 3-5 s the page flat; 5-11 s the page tilts and its sheets come apart, slow; 11-15 s the rule types; 15-18 s the header rises over the card, then flat again; 18 s on, the menu opens on top. | Why: slow where it is explained, quick where it pays off
