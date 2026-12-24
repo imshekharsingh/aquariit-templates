@@ -18,9 +18,9 @@ Format (at most 6 lines):
 - 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
 - The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
 ## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
-- scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
+- scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Covers and hidden app entries are in.
 - swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.
-- Full renders, in this order: timetable, scoop, swipe, shycard, then the rest as each small film is checked.
+- Full renders: timetable first (32 samples); all others 20 samples (compared on 8 full-size dark frames: no difference, no shimmer), 16 parts, 8 at once.
 
 ## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
 - Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
