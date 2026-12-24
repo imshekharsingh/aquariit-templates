@@ -7,7 +7,7 @@ covered: web, Tech, Turns Out and the storytelling channel. Each channel also ha
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
-- story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; OFF until its first reel has an approval row and a clean dry run.
+- story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries

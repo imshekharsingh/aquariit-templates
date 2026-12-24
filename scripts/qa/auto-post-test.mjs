@@ -85,8 +85,9 @@ ok('two approved reels on one channel at one time: both post (each checked again
 
 // ---------- part 3: ig-publish.mjs refuses before any network ----------
 const run = (env) => spawnSync(process.execPath, ['scripts/ig-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', IG_API_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
-let r = run({ AUTO: '1', REEL: 'showreel-story-x', CHANNEL: 'story' });
-ok('ig-publish AUTO=1 on a channel switched off (story): refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
+const offCh = Object.entries(loadCfg().channels).find(([, c]) => !c.on);   // only while some channel is off; the rule itself is tested in part 1
+let r = offCh ? run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: offCh[0] }) : null;
+if (r) ok(`ig-publish AUTO=1 on a channel switched off (${offCh[0]}): refused`, r.status === 1 && /AUTO POST REFUSED/.test(r.stderr) && /switched off/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-x', CHANNEL: 'nope' });
 ok('ig-publish AUTO=1 on an unknown channel: refused', r.status === 1 && /AUTO POST REFUSED/.test(r.stderr));
 r = run({ AUTO: '1', REEL: 'showreel-c3-x', CHANNEL: 'c3', TRIAL: 'MANUAL', TRIAL_DAY: '2026-12-24', FIRST_LINE: 'x' });
