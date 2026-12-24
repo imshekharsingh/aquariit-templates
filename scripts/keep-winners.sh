@@ -18,17 +18,19 @@ case "${1:-}" in
   scan)
     W=$(winners "$2"); [ -n "$W" ] || { echo "KEEP: no reel at ${KEEP_VIEWS}+ views"; exit 0; }
     T=$(mktemp -d); bash "$D/r2.sh" get c/keep/index.json "$T/index.json" >/dev/null 2>&1 || echo '{}' > "$T/index.json"; changed=0
-    while read -r n v; do
+    while read -r n v <&3; do   # fd 3: wrangler reads stdin
       if node -e 'const i=require(process.argv[1]);process.exit(i[process.argv[2]]?0:1)' "$T/index.json" "$n"; then
         node -e 'const f=process.argv[1],i=require(f);i[process.argv[2]].views=Math.max(+process.argv[3],i[process.argv[2]].views||0);require("fs").writeFileSync(f,JSON.stringify(i,null,1))' "$T/index.json" "$n" "$v"; changed=1
         echo "KEEP HAVE $n ($v views)"; continue; fi
+      # first posted over 15 days ago: the file it was posted from has expired, so whatever is under v/ now is a redraw or Instagram's copy
+      if ! node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]))[process.argv[2]];process.exit(c&&c.postOn&&Date.now()-Date.parse(c.postOn)<15*864e5?0:1)' "$D/../templates/showreels/captions.json" "$n"; then echo "KEEP OLD $n ($v views): its original has expired"; continue; fi
       if bash "$D/r2.sh" get "v/$n.mp4" "$T/$n.mp4" >/dev/null 2>&1 && [ -s "$T/$n.mp4" ]; then
         if [ "$(stat -c%s "$T/$n.mp4")" -lt "$MIN_BYTES" ]; then echo "KEEP SMALL $n ($v views): the stored file is Instagram's copy, not kept"; rm -f "$T/$n.mp4"; continue; fi
         bash "$D/r2.sh" put "$T/$n.mp4" "c/keep/$n.mp4" >/dev/null || { echo "::warning::KEEP: upload of $n failed"; continue; }
         node -e 'const f=process.argv[1],i=require(f);i[process.argv[2]]={views:+process.argv[3],kept:new Date().toISOString().slice(0,10)};require("fs").writeFileSync(f,JSON.stringify(i,null,1))' "$T/index.json" "$n" "$v"; changed=1
         echo "KEEP NEW $n ($v views): c/keep/$n.mp4"
       else echo "KEEP MISSING $n ($v views): v/$n.mp4 has expired; run reel-study.yml restore=\"$n <posted YYYY-MM-DD>\" and the next collect keeps it"; fi
-    done <<<"$W"
+    done 3<<<"$W"
     [ "$changed" = 1 ] && bash "$D/r2.sh" put "$T/index.json" c/keep/index.json >/dev/null; rm -rf "$T" ;;
   restore)
     n=${2:-}; [[ "$n" =~ ^showreel-[a-z0-9-]{1,60}$ ]] || { echo "::error::restore <showreel-name>"; exit 1; }
