@@ -2,7 +2,7 @@
 
 IDEA: Why are manhole covers round? It opens on a wet night street with the question on screen and a round lid knocking round its rim until it drops into its seat. "One big reason: a square lid can fall into its own hole": a tyre flips a loose square lid, it drops through and the camera looks down the shaft after it. Corner to corner the hole is wider than the lid; a circle is the same width every way, so the round lid jams and cannot fall in on the people working below.
 STEP: Reworked after the client's note of 24 Dec 12:17 IST ("Look at the start of the reel. It feels bit off and again transcript is not clear enough"): new opening on the street, no black frame, a clearer second line in the voice, larger white words without boxes, more light, real recorded sounds, a new cover.
-NEXT: full Blender render (605 frames, 24 fps, 25.2 s), then Blender finish (captions manhole.captions.json, sound snd_manhole.py, voice_run 51530828113); four full-size frames to the coordinator; the client approves the new version in the app and is asked to play it with sound.
+NEXT: picture rendered 24 Dec 14:52 IST (run 51537463273, 605 frames, 25.2 s); Blender finish (captions manhole.captions.json, sound snd_manhole.py, voice_run 51530828113). The client approves the new version in the app and is asked to play it with sound.
 FILES: scripts/blender/manhole.py, manhole.captions.json, snd_manhole.py. scripts/channel3/why-manhole.html and .json are the older three.js version: do not render them, they would replace this film in the app.
 TRIED AND REJECTED: the older three.js versions (flat, "not good enough"); a cold open seen from below with a black beat before the question (three places in two seconds: "feels a bit off"); "a square one can do that" (unclear); small words in black boxes; the source on screen.
 ## CLIENT
@@ -21,7 +21,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 4. No overlap: PASS: OVERLAP: none; TEXT CLEAR: ok by eye on stills across the film and on the first 6.6 s moving; the friend line leaves (23.35 s) before the end line comes in (23.45 s)
 6. Subtitles: PASS: large white words with a soft shadow, at most 2 lines, every voice line shown in full and in the same words
 7. Voice: PASS: VOICE: every line fits its scene; Kokoro af_heart at 0.85, voice pack 528675225521; "fall" is said as the lid falls (4.7 s)
-8. Sound: PASS: real CC0 recordings only (a steel plate, a big lid, a stone in water, a car over steel plates); VOICE CLEAR PASS (12.5 dB or more under the voice); -13.7 LUFS, peak -3.0 dB. Measured, not listened to by a person yet
+8. Sound: PASS: real CC0 recordings only (a steel plate, a big lid, a stone in water, a car over steel plates); VOICE CLEAR PASS (12.5 dB or more under the voice); about -14 LUFS, peaks under -3 dB. Measured, not listened to by a person yet
 10. Facts: PASS: NYC Department of Environmental Protection via Untapped New York (round covers can't fall in, fit any way); Live Science (a square cover can fall through diagonally); "one big reason", because there are others
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-25, postAt 13:00, caption, keywords); sources named in the caption, not on screen
 17. Strobes: PASS: FLOW: strobes 0 by the scene's timing: no black frame, no flashes, headlights sweep over 0.4 s or more
