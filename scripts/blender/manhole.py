@@ -153,11 +153,11 @@ LAMPW=(1,.62,.28)
 def lamp(x,y,h=62,arm=16,e=6):
     p=mat('pole',(.03,.032,.036),.4,.8); tube('pole',[(x,y,0),(x,y,h-4),(x,y-2,h-1),(x,y-arm*.6,h),(x,y-arm,h)],.8,p,12); q=rbox('lh',4,9,1.3,.8,p,.2,4,0); q.location=(x,y-arm,h-1.2); b=rbox('lb',3.2,8,.3,.7,emis('bulb',LAMPW,e),.05,4,0); b.location=(x,y-arm,h-1.6)
 lamp(15,38,60,30,14); lamp(95,118); lamp(-120,118)
-key_=area('key',(-6.5,3.5,56),(0,0,0),6,80000,LAMPW,9); moon=area('moon',(90,-60,120),(0,0,0),60,90000,(.42,.6,1)); rim=area('rim',(-60,110,40),(0,0,0),30,60000,(.5,.68,1)); front=area('front',(-14,-26,16),(0,0,2),10,9000,(.72,.85,1.))
+key_=area('key',(-6.5,3.5,56),(0,0,0),6,80000,(1,.78,.52),9); moon=area('moon',(90,-60,120),(0,0,0),60,90000,(.42,.6,1)); rim=area('rim',(-60,110,40),(0,0,0),30,60000,(.5,.68,1)); front=area('front',(-14,-26,16),(0,0,2),10,9000,(.72,.85,1.))
 for l in(moon,rim,front): l.visible_glossy=False
 strip=area('strip',(-4,-30,30),(0,0,4),46,5200,(.8,.88,1.),2.2); strip.visible_diffuse=False
 well=area('well',(0,-2,-5),(0,1,-14),3,260,(1,.75,.5)); head=area('head',(0,0,-13),(0,0,0),.35,720,(.88,.94,1.)); head.data.spread=math.radians(50)
-W=S.world.node_tree.nodes['Background']; W.inputs[0].default_value=(.012,.022,.05,1); W.inputs[1].default_value=1.4
+W=S.world.node_tree.nodes['Background']; W.inputs[0].default_value=(.030,.052,.105,1); W.inputs[1].default_value=2.2; EXPO=.75
 for x,c in((40,(1,.06,.02)),(46,(1,.32,.03)),(-38,(.1,1,.5))):   # traffic lights far away, soft
     q=lathe('tl',[(0,-1.1),(1.1,-1.1),(1.1,1.1),(0,1.1)],m=emis('t',c,14),seg=24); q.location=(x,140,34); q.rotation_euler=(math.pi/2,0,0)
 pm=mat('paint',(.62,.60,.54),.35,coat=.5,coat_r=.1); k_=N(pm); tc_=k_.n('ShaderNodeTexCoord').outputs['Object']
@@ -195,7 +195,7 @@ def rainat(t):
     for o in DR:
         x,y,u=o['p']; 
         if o['in']: o.location=(x*.55,y*.55,30-((u+t*.95)%1)*60); o.hide_render=o.location.z<-9 and SHOTB[0]     # through the opening, down the shaft
-        else: z=62-((u+t*1.05)%1)*62; o.location=(x,y,z); o.hide_render=math.hypot(x,y)<3.4
+        else: z=62-((u+t*1.05)%1)*62; o.location=(x,y,z); o.hide_render=math.hypot(x,y)<3.4 or (Vector((x,y,z))-CAM.location).length<11      # none so close that it smears down the picture
 def bar(name,col,L,w,h):
     r=empty('B_'+name); m=emis(name,col,1.5); o=rbox(name+'_b',1,w,h,.03,m,0,2,0); o.parent=r; ends=[]
     for sg in(-1,1):
@@ -207,6 +207,7 @@ def bar(name,col,L,w,h):
     return r,o,ends,put
 AMB=bar('amber',(1,.22,.01),8.75,.2,.1); TEAL=bar('teal',(.0,.75,.48),LID-.1,.26,.12)
 CAM=camera(35); cd=CAM.data; cd.dof.use_dof=True; cd.dof.aperture_blades=8
+WINS=[o for o in bpy.data.objects if o.name.split('.')[0]=='win' and o.location.z>20]
 def show(kind):
     for g,on in((HS,kind=='sq'),(HC,kind=='ci'),(LS,kind=='sq'),(LC,kind=='ci')):
         for o in [g]+list(g.children_recursive): o.hide_render=not on
@@ -215,7 +216,7 @@ def pose(L,loc,tilt=0,ax=0,spin=0):
     L.location=loc; L.rotation_quaternion=Quaternion((math.cos(math.radians(ax)),math.sin(math.radians(ax)),0),math.radians(tilt))@Quaternion((0,0,1),math.radians(spin))
 def view(pos,tgt,lens,foc,fst,up=(0,0,1),roll=0):
     aim(CAM,pos,tgt,roll,up); cd.lens=lens; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fst
-REST=-LIP+TH/2+.02
+REST=-LIP+TH/2+.02; DROP3=2.35
 BELOW=((.45,-2.3,-19.5),(-.05,.95,0),39)
 def below(on):
     SHOTB[0]=on
@@ -240,41 +241,40 @@ GLOW=rings('glow',[(ci(LID+.10),-.2),(ci(LID-.02),-.2)],emis('gl',LAMPW,3.));
 BEAM=area('beam',(26,2,3.4),(-10,0,0),1.6,12000,(1.,.93,.78),.9); BEAM.data.spread=math.radians(70)
 def ease(t,a,b): return smooth(t,a,b)
 def fall(t,t0,z0,g=75.): return z0-(.5*g*(t-t0)**2 if t>t0 else 0)
-CUTS=[0,1.5,1.98,3.8,7.7,11.5,15.92,20.92,25.2]      # below sq | black | title | tyre | diagonal | round turns | below round | tyre holds
-FPS_=24; N_FR=round(CUTS[-1]*FPS_)
-def cut(t): return max(i for i,c in enumerate(CUTS[:-1]) if t>=c-1e-6)
+SHOTS=[(2,0),(3,2.35),(4,6.35),(5,10.0),(6,14.75),(7,19.7)]; END=25.2      # (shot, its start): 2 the lid rattles into its seat | 3 a tyre flips the square one | 4 diagonal | 5 round turns | 6 round lid from below | 7 it holds a car
+CUTS=dict(SHOTS); TILL=dict((n,e) for (n,_),e in zip(SHOTS,[c for _,c in SHOTS[1:]]+[END]))
+FPS_=24; N_FR=round(END*FPS_)
+def cut(t): return max((c,n) for n,c in SHOTS if t>=c-1e-6)[1]
 def stand(L,z,ax,dx=0,dy=0,tilt=90,spin=None): pose(L,(dx,dy,z),tilt,ax,(90-ax if tilt<0 else ax) if spin is None else spin)
 def setup(n):
     "what is there in this shot (does not change inside a shot)"
-    below(n in(0,6)); show('sq' if n in(0,3,4) else 'ci'); SHOTB[0]=n in(0,6)
+    below(n==6); show('sq' if n in(3,4) else 'ci'); SHOTB[0]=n==6
     for o in CR.children_recursive+[TY]+list(TY.children_recursive): o.hide_render=n not in(3,7)
-    for o in cone.children_recursive: o.hide_render=n not in(0,6)
-    cone.location=(-4.6,3.4,0) if n in(0,6) else (4.3,9.,0)      # beside the lid, clear of the words at top left
-    [setattr(o,'hide_render',n!=6) for o in HAND.children]; GLOW.hide_render=True; tail.hide_render=True; BEAM.hide_render=n!=2; S.view_settings.exposure=0 if n in(0,1,6) else .55
+    for o in WINS+[o for o in bpy.data.objects if o.name.split('.')[0]=='tl']: o.visible_camera=n not in(3,7)      # dark walls behind the words; the wet road still mirrors every window
+    for o in cone.children_recursive: o.hide_render=n!=6
+    cone.location=(-4.6,3.4,0) if n==6 else (4.3,9.,0)      # beside the lid, clear of the words at top left
+    [setattr(o,'hide_render',n!=6) for o in HAND.children]; GLOW.hide_render=True; tail.hide_render=True; BEAM.hide_render=n!=2; key_.visible_glossy=n!=2; S.view_settings.exposure=.25 if n==6 else EXPO
 def state(t,n):
     AMB[3](1,45,.1,False); TEAL[3](1,0,.3,False)
-    if n in(0,1):      # from below: the lid turns onto the diagonal and falls through its own hole at us
-        u=ease(t,0,.62); ax=8+37*u; z=fall(t,.74,2.3-.55*u,55.); tl=58+32*u-(ease(t,1.15,1.75)*70)
-        stand(LS,z,ax,.25*ease(t,1.0,1.6),.35*ease(t,1.0,1.6),tl,ax+40*ease(t,1.15,1.66))
-        p,tg,l=BELOW; sh=.0; view((p[0],p[1],p[2]),tg,l,19-11*ease(t,.9,1.6),1.8,up=(0,1,0))
-    if n==2:           # the question, over a round lid lying where it should
-        s_=t-CUTS[2]; pose(LC,(0,0,REST),0,0,20); BEAM.location=(26-20*s_,2.,3.4)      # headlights of the car that is about to come
-        u=s_/1.82; view((6.8-1.9*u,-17+3.0*u,8.8-1.2*u),(0,0,2.6-.5*u),46,19-2.6*u,1.)
+    if n==2:           # the question, over a round lid that rattles round its rim like a dropped coin and settles
+        s_=t; T0=1.94; tl=33*max(0,1-s_/T0)**.62; ph=math.radians(300)+sum(4.6/math.sqrt(max(.03,math.radians(33)*max(0,1-q/T0)**.62))*.01 for q in np.arange(0,min(s_,T0),.01))
+        pose(LC,(0,0,REST+LID/2*math.sin(math.radians(tl))),tl,math.degrees(ph),20-math.degrees(ph)*.06); BEAM.location=(26-20*max(0,s_-1.1),2.,3.4)      # then the headlights of the car that is about to come
+        u=s_/2.35; view((6.2-1.3*u,-17.8+1.9*u,9.6-1.0*u),(0,0,2.75-.35*u),46,19.8-1.9*u,1.4)
     if n==3:           # low by the road: a back tyre rolls off the loose lid and flips it
         s_=t-CUTS[3]; x=8.5-26*s_; TY.location=(x,1.2,3.32); TY.rotation_quaternion=Quaternion((1,0,0),math.pi/2)@Quaternion((0,0,1),-(8.5-x)/3.3); CR.location=(x,1.2,3.55)
         if s_<.46: k=ease(s_,.30,.46); pose(LS,(0,0,REST+.05+.35*k),-7*k,90,0)
         else:
-            u=ease(s_,.46,1.25); v=ease(s_,1.15,1.95); ax=90+45*v; hop=1.9*math.sin(math.pi*min(1,(s_-.46)/.95))
-            z=REST+.4+(3.15-REST-.4)*u+hop*.55; wob=3.*math.sin((s_-1.2)*9)*math.exp(-(s_-1.2)*1.5) if s_>1.2 else 0
-            z=fall(s_,2.95,z,90.); pose(LS,(.5*(1-v)*u,0,z),-(7+83*u)+wob,ax,90-ax)
-        u=s_/3.9; view((4.6-.8*u,-12.6+.8*u,3.4+1.5*ease(s_,.6,2.0)),(.1,0,1.2+1.5*ease(s_,.5,1.4)-1.5*ease(s_,2.83,3.33)),36,13.6,1.)
+            u=ease(s_,.46,1.1); v=ease(s_,1.0,1.65); ax=90+45*v; hop=.9*math.sin(math.pi*min(1,(s_-.46)/.8))
+            z=REST+.4+(3.15-REST-.4)*u+hop*.55; wob=3.*math.sin((s_-1.05)*9)*math.exp(-(s_-1.05)*1.5) if s_>1.05 else 0
+            z=fall(s_,DROP3,z,90.); pose(LS,(.5*(1-v)*u,0,z),-(7+83*u)+wob,ax,90-ax)
+        u=s_/4.15; k=ease(s_,DROP3-.05,DROP3+1.9); view((4.6-.8*u-2.6*k,-13.4+1.2*u+4.6*k,3.6+1.5*ease(s_,.6,1.8)+7.2*k),(.1,.2*k,1.7+2.6*ease(s_,.42,1.)-3.0*k),36,14.2-1.2*k,1.)      # then it looks down after the lid
     if n==4:           # two lengths: the lid (green) and the hole corner to corner (orange)
         s_=t-CUTS[4]; r=ease(s_,1.55,2.5); ax=45*r; z=fall(s_,2.95,4.15-.35*r,85.); stand(LS,z,ax)
         TEAL[3](ease(s_,-.3,.35),ax,.34,z>1.); AMB[3](ease(s_,.45,1.25),45,.12,s_>.45)
-        u=s_/3.8; view((5.5-.9*u,-17.7+.6*u,15.6),(0,0,2.75),46.5,22.8,1.4)
+        u=s_/3.8; view((5.5-.9*u,-17.7+.6*u,15.6),(0,0,3.55),44.5,22.8,1.4)
     if n==5:           # the round lid: the same width whichever way it turns
         s_=t-CUTS[5]; ax=-10+290*ease(s_,.55,4.05); pose(LC,(0,0,4.0),90,ax,ax); TEAL[3](1,ax,.34)
-        u=s_/4.4; view((4.6+.9*u,-17.1-.6*u,15.6),(0,0,2.75),46.5,22.8,1.4)
+        u=s_/4.4; view((4.6+.9*u,-17.1-.6*u,15.6),(0,0,3.55),44.5,22.8,1.4)
     if n==6:           # from below again: it tries twice, bangs on the rim, and closes
         s_=t-CUTS[6]; J=.82; h1,h2=.28,.83
         if s_<h1: z=max(J,3.3-.5*63*s_**2); ax=45; tl=90
@@ -285,21 +285,19 @@ def state(t,n):
         p,tg,l=BELOW; hs=sum(.09*math.sin((s_-h)*85)*math.exp(-(s_-h)*11) for h in(h1,h2) if s_>h); c=1-.10*ease(s_,2.2,5.); view((p[0]+hs,p[1],p[2]+hs+2.2*ease(s_,1.8,5.)),tg,l,19,1.8,up=(0,1,0))
         w=ease(s_,2.7,3.15); HP=Vector(head.location); T=Vector((.1,-.3,-1.)); d=(T-HP).normalized(); HAND.location=HP+d*11.+Vector((3.2*(1-w),-3.6*(1-w),0)); HAND.scale=(.68,)*3; HAND.rotation_euler=(0,0,math.radians(-14*(1-w)+3*math.sin(s_*5)*w))
     if n==7:           # and it holds a car
-        s_=t-CUTS[7]; x=10.5-34*(s_ if s_<1.6 else s_-1.75);      # two cars, one after the other
+        s_=t-CUTS[7]; x=10.5-34*(s_ if s_<1.9 else s_-3.45);      # two cars: one at the start, one under the last line
         TY.location=(x,1.0,3.32); TY.rotation_quaternion=Quaternion((1,0,0),math.pi/2)@Quaternion((0,0,1),-(10.5-x)/3.3); CR.location=(x,1.0,3.55)
-        q=s_-.3 if s_<1.9 else s_-2.05; b=.05*math.sin(q*50)*math.exp(-q*9) if q>0 else 0; pose(LC,(0,0,REST+b),0,0,20)
-        u=s_/4.3; view((4.6-.3*u,-13.4-1.2*u,4.6+2.2*u),(0,0,.55+.5*u),41,14.5,1.)
+        q=s_-.3 if s_<1.9 else s_-3.75; b=.05*math.sin(q*50)*math.exp(-q*9) if q>0 else 0; pose(LC,(0,0,REST+b),0,0,20)
+        u=s_/5.5; view((4.6-.3*u,-13.4-1.2*u,4.6+2.2*u),(0,0,.55+.5*u),41,14.5,1.)
 MOV=[LS,LC,TY,CR,CAM,HAND,BEAM]
 def frame(f,pct,spp,path):
     n=cut(f/FPS_); s=S; setup(n); q=MOV
     for o in q:
         o.animation_data_clear()
     cd.animation_data_clear(); s.frame_set(f)
-    if n==1: # black
-        s.render.resolution_percentage=pct; import PIL.Image as I; I.new('RGB',(s.render.resolution_x*pct//100,s.render.resolution_y*pct//100),(3,4,6)).save(path); return
-    rainat(f/FPS_)
+    state(f/FPS_,n); rainat(f/FPS_)
     for df in(-1,1):     # half a frame of real motion inside this shot only, so nothing smears across a cut
-        g=f+df*.25; state(max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_)),n)
+        g=f+df*.25; state(max(CUTS[n],min(TILL[n]-1e-3,g/FPS_)),n)
         for o in q: 
             if o is HAND: key(o,g,'location','rotation_euler')
             else: key(o,g,'location','rotation_quaternion')
