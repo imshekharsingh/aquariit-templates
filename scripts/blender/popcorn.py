@@ -21,6 +21,7 @@ def facem():
     d = k.n('ShaderNodeAttribute', attribute_name='d').outputs['Fac']; tc = k.n('ShaderNodeTexCoord').outputs['Object']; nz = k.n('ShaderNodeTexNoise', {'Vector': tc, 'Scale': 1.3, 'Detail': 3.}).outputs[0]; f = k.math('ADD', d, k.math('MULTIPLY', k.math('SUBTRACT', nz, .5), .16))
     cold = k.ramp(f, [(.40, (.95, .90, .78)), (.60, (.94, .84, .62)), (.68, (.95, .60, .16)), (.93, (.92, .46, .06)), (.965, (.45, .13, .01))]); hot = k.ramp(f, [(.15, (1., .60, .16)), (.60, (1., .42, .05)), (.93, (.95, .28, .02)), (.965, (.42, .11, .01))])
     mx = k.n('ShaderNodeMix', data_type='RGBA'); k.l(M, mx.inputs[0]); k.l(cold, mx.inputs[6]); k.l(hot, mx.inputs[7]); k.l(mx.outputs[2], k.b.inputs['Base Color']); k.l(mx.outputs[2], k.b.inputs['Emission Color']); k.l(k.math('MULTIPLY', k.math('MULTIPLY', M, .38), k.math('SUBTRACT', 1., k.math('MULTIPLY', d, .7))), k.b.inputs['Emission Strength'])
+    R = k.n('ShaderNodeValue').outputs[0]; VAL['R'] = R; st = k.b.inputs['Emission Strength'].links[0].from_socket; k.l(k.math('ADD', st, k.math('MULTIPLY', R, k.n('ShaderNodeMapRange', {'Value': d, 'From Min': .90, 'From Max': .96}).outputs[0])), k.b.inputs['Emission Strength'])      # the shell lights up when it is named
     k.l(k.math('SUBTRACT', .55, k.math('MULTIPLY', M, .45)), k.b.inputs['Roughness']); k.bump(k.n('ShaderNodeTexNoise', {'Vector': tc, 'Scale': 9., 'Detail': 4.}).outputs[0], .22, .05); return m
 FACE = facem()
 def flakem():
@@ -41,14 +42,16 @@ def wholemesh():
 WHOLE = wholemesh()
 def cutmesh(c, puff):
     "the kernel with everything in front of y = c sliced off; the face carries d for its colours. puff = how far the hot middle swells out"
-    v, f, ix, dd = [], [], [], []; n = 72; AA = [a for a in np.linspace(0, math.pi, 90) if D * prof(a) > abs(c) + 1e-3]; rows = []
+    v, f, ix, dd = [], [], [], []; n = 72; fa = np.linspace(0, math.pi, 1500); fd = np.array([D * prof(a) for a in fa]) - abs(c) - 1.1e-3; cr = [fa[i] if fd[i] > 0 else fa[i + 1] for i in range(1499) if (fd[i] > 0) != (fd[i + 1] > 0)]; AA = np.unique(np.concatenate([np.linspace(0, math.pi, 90), cr])); rows = []; edge = []      # rings the plane does not reach stay whole
     for a in AA:
-        t0 = math.asin(max(-1, min(1, c / (D * prof(a))))); row = []
+        dp = max(1e-6, D * prof(a)); t0 = math.asin(max(-1, min(1, c / dp))); row = []; edge.append(dp > abs(c) + 1e-3)
         for j in range(n + 1): row.append(len(v)); v.append(pt(a, t0 + (math.pi - 2 * t0) * j / n)); dd.append(1.)
         rows.append(row)
     for x, y in zip(rows, rows[1:]):
         for j in range(n): f.append((x[j], x[j + 1], y[j + 1], y[j])); ix.append(0)
-    out = [v[r[0]] for r in rows] + [v[r[-1]] for r in rows[::-1]]; mid = Vector((0, c, sum(q.z for q in out) / len(out))); m = len(out); base = len(v); S_ = [1, .985, .96, .93] + list(np.linspace(.88, .06, 22))
+    for i in range(len(rows) - 1):      # close the sliver where the plane first touches the shell
+        if edge[i] != edge[i + 1]: x, y = (rows[i], rows[i + 1]) if edge[i + 1] else (rows[i + 1], rows[i]); f.append((x[0], y[0], y[-1]) if edge[i + 1] else (x[0], y[-1], y[0])); ix.append(0)
+    on_ = [r for r, q in zip(rows, edge) if q]; out = [v[r[0]] for r in on_] + [v[r[-1]] for r in on_[::-1]]; mid = Vector((0, c, sum(q.z for q in out) / len(out))); m = len(out); base = len(v); S_ = [1, .985, .96, .93] + list(np.linspace(.88, .06, 22))
     for s in S_:
         for q in out: g = mid + (q - mid) * s; v.append(Vector((g.x, c - puff * max(0, 1 - (s / .93) ** 2) ** .8, g.z))); dd.append(s)
     for i in range(len(S_) - 1):
@@ -159,15 +162,15 @@ def state(t):
     K.location = (jx, 0, .06 + abs(tremble * calm * am * 2.2 * math.sin(t * 24)) + jump + rest * -.35); K.rotation_mode = 'QUATERNION'; lean = Quaternion((1, 0, 0), -.10) @ Quaternion((0, 1, 0), .10 + jr)
     K.rotation_quaternion = lean
     if spin: sp = Quaternion(Vector((.55, .25, .8)).normalized(), spin); mid = Vector((0, 0, H * .52)); K.rotation_quaternion = sp @ lean; K.location += lean @ mid - sp @ lean @ mid
-    swell = 1 + .035 * e(t, T_HOT + 1.5, T_POP2) * (t < T_POP2); K.scale = (swell, swell, swell)
+    swell = 1 + .065 * e(t, T_HOT + 1.5, T_POP2) * (t < T_POP2); K.scale = (swell, swell, swell)
     # the slice: front of the kernel wipes away, and later wipes back
-    w = e(t, T_CUT, T_CUT + 1.25) * (1 - e(t, T_SHUT, T_SHUT + 1.0)); hot = e(t, T_HOT, T_HOT + 3.4) * (t < T_POP2); VAL['M'].node.outputs[0].default_value = hot
+    w = e(t, T_CUT, T_CUT + 1.25) * (1 - e(t, T_SHUT, T_SHUT + 1.0)); hot = e(t, T_HOT, T_HOT + 3.4) * (t < T_POP2); VAL['R'].node.outputs[0].default_value = 1.5 * e(t, 5.45, 5.8) * (1 - e(t, 6.6, 7.2)); VAL['M'].node.outputs[0].default_value = hot
     HERO.hide_render = on_
     if not on_:
         c = round(-CMAX * (1 - w), 3); pf = round(.42 * hot * w * (1 + .10 * math.sin(t * 7)), 3); setmesh(HERO, (c, pf) if w > .001 else 0, (lambda: cutmesh(c, pf)) if w > .001 else (lambda: WHOLE))
     for ps, x, z, s, dl in BEAD:
         vis = w > .985 and not on_; g = e(t, T_CUT + 1.25 + dl * .7, T_CUT + 1.7 + dl * .7) * (1 - e(t, T_SHUT - .55 + dl * .25, T_SHUT - .2 + dl * .25)); v = e(hot, .15 + .45 * dl, .45 + .5 * dl); ps[0].hide_render = not vis or g < .02 or v > .5; ps[1].hide_render = not vis or g < .02 or v <= .5
-        S_ = s * g * (1 + .75 * v + .16 * v * math.sin(t * (9 + 5 * dl) + dl * 9)); mv = v * .10; X = x * (1 + .16 * v) + mv * math.sin(t * (5 + 3 * dl) + dl * 20); Z = 2.95 + (z - 2.95) * (1 + .16 * v) + mv * math.cos(t * (6 + 2 * dl) + dl * 11); pf = .42 * hot * (1 + .10 * math.sin(t * 7)) * max(0, 1 - ((X / 1.95) ** 2 + ((Z - 2.8) / 2.4) ** 2)) ** .8
+        S_ = s * g * (1 + .60 * v + .50 * e(t, 9.4, 11.8) + .05 * math.sin(t * 5 + dl * 20) + .16 * v * math.sin(t * (9 + 5 * dl) + dl * 9)); mv = .045 + v * .07 + .05 * e(t, 9.4, 11.8); X = x * (1 + .16 * v) + mv * math.sin(t * (5 + 3 * dl) + dl * 20); Z = 2.95 + (z - 2.95) * (1 + .16 * v) + mv * math.cos(t * (6 + 2 * dl) + dl * 11); pf = .42 * hot * (1 + .10 * math.sin(t * 7)) * max(0, 1 - ((X / 1.95) ** 2 + ((Z - 2.8) / 2.4) ** 2)) ** .8
         for o in ps: o.location = (X, -.02 - pf, Z); o.scale = (max(.001, S_), max(.001, S_ * (.75 - .2 * v)), max(.001, S_))
     FL.hide_render = not on_; FL.location = (0, 0, H * .52)
     if on_: setmesh(FL, round(pu, 3), lambda: flakemesh(HL, pu, .09))
@@ -177,6 +180,7 @@ def state(t):
     # the others
     for b in BED:
         if t < T_BACK + .7: t0 = .62 + 1.25 * b['at']; run = t if t < T_BACK else T_BACK - (t - T_BACK) * 3.6
+        elif b['n'] > 13 and b['at'] < .16: t0 = 9.7 + 14 * b['at']; run = t       # the far ones start first
         else: t0 = (15.0 + 2.2 * b['at'] ** .8) if b['n'] > 7 else 15.7 + 1.5 * b['at']; run = t
         flyer(b, run, t0)
         if b['at'] and not b['k'].hide_render: j = (.03 * e(t, T_HOT + 1, T_POP2)) * (t < T_POP2 + 4); b['k'].location = b['loc'] + Vector((j * math.sin(t * 60 + b['r'] * 9), 0, j * abs(math.sin(t * 23 + b['r'] * 5))))
