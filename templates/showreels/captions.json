@@ -8974,7 +8974,6 @@
  },
  "showreel-story-2-bus-stop": {
   "channel": "story",
-  "engine": "blender",
   "title": "The dog at the bus stop",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-25",
@@ -8982,11 +8981,29 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "The dog at the bus stop"
+  "caption": "Every morning, half a sandwich. Every morning, the same bus.\nHe thought he knew why the dog was there.\n\nSend this to someone who'd notice.",
+  "concept": "One Last Thing Nº 2: an old man shares his sandwich with a dog at the bus stop every morning; one winter the dog is gone, and we see who was looking after whom.",
+  "hashtags": [
+   "#shortstory",
+   "#dog",
+   "#wordless",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "dog story",
+   "guide dog",
+   "kindness",
+   "bus stop"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-2-bus-stop.jpg"
+  }
  },
  "showreel-story-3-tree": {
   "channel": "story",
-  "engine": "blender",
   "title": "The tree by the gate",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
@@ -8994,7 +9011,26 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "The tree by the gate"
+  "caption": "They planted one tree together. Then he left.\n\nSend this to someone you should call today.",
+  "concept": "One Last Thing Nº 3: a parent and a child plant one tree; the child leaves, and every spring without him is planted beside it.",
+  "hashtags": [
+   "#shortstory",
+   "#wordless",
+   "#family",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "life story",
+   "parents",
+   "coming home",
+   "trees"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-3-tree.jpg"
+  }
  },
  "showreel-story-4-neighbour": {
   "channel": "story",
