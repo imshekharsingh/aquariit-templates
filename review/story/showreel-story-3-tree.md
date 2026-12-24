@@ -6,10 +6,10 @@ Changed since the cut the coordinator passed: every sound is a real recording (s
 
 3. Safe zone: PASS: SAFE ZONE: ok (25 stills; years at y 1392-1495, the closing line in the sky at y 280-460; the wide shot's tags stay left of Instagram's buttons)
 4. No overlap: PASS: OVERLAP: none (25 stills)
-6. Subtitles: PASS: no narration, so no subtitles; the words on screen are the years, the tags and one closing line
+6. Subtitles: PASS: no narration, so no subtitles; the words on screen are the opening line, the years, the tags and one closing line
 7. Voice: PASS: no narrator, so nothing to pace; the closing line fits its 4 s
 8. Sound: PASS: 79 recorded CC0 sounds placed on the picture (soil, water, the swing, a child's laugh, steps, crickets, the light switch, birds); almost nothing at the empty winter bench. Read on meters and spectrograms; nobody has listened yet
-10. Facts: PASS: original fiction; no real people, places or facts; on screen only years and one closing line
+10. Facts: PASS: original fiction; no real people, places or facts; on screen only years, one opening line and one closing line
 11. Post data: PASS: captions.json has channel story, Sat 26 Dec 2026 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover (scripts/cover/art/showreel-story-3-tree.jpg)
 17. Strobes: PASS: FLOW: strobes 0
-PREFLIGHT-ALL: PASS 698404e2 (showreel-story-3-tree, 195 s)
+PREFLIGHT-ALL: PASS 6df3b6eb (showreel-story-3-tree, 337 s)

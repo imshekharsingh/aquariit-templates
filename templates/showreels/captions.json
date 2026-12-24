@@ -9034,15 +9034,33 @@
  },
  "showreel-story-4-neighbour": {
   "channel": "story",
-  "engine": "blender",
-  "title": "The neighbour",
+  "title": "The neighbour upstairs",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-27",
   "postAt": "13:00",
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "The neighbour"
+  "caption": "Every night she played, he banged on the floor.\nThen one night, she stopped.\n\nSend this to someone who should hear \"don't stop\".",
+  "concept": "One Last Thing Nº 4: a woman's cello playing is met by banging from the floor above every evening until she gives up; then we see the room upstairs, and what the stick was doing.",
+  "hashtags": [
+   "#shortstory",
+   "#cello",
+   "#wordless",
+   "#animation",
+   "#storytelling"
+  ],
+  "keywords": [
+   "wordless story",
+   "animated short",
+   "cello",
+   "neighbours",
+   "loneliness",
+   "kindness"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-4-neighbour.jpg"
+  }
  },
  "showreel-c3-why-egg-dent": {
   "channel": "c3",

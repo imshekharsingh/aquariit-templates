@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~17:10 IST · claude/project-thread-bauu45 · One Last Thing: the neighbour upstairs, and opening lines
+- Neighbour (Sun 27 Dec): scene, cover and words in the repository; every sound a real recording, the cello on its own layer (scripts/sound/foley/neighbour_cello.flac). Next: showreel.yml, 3 parts.
+- Tree (Sat 26 Dec) and neighbour open with one short line for viewers with the sound off; the dog and the spare key have none, so the two can be compared on Fri 1 Jan.
+
 ## 24 Dec 2026 ~16:50 IST · claude/project-thread-bauu45 · One Last Thing: the tree and the spare key
 - Tree (Sat 26 Dec): every sound is a real recording; in the wide hill shot only the first year board shows, the rest come up close to.
 - Spare key (story_key.py + folder, 756 frames, 24 samples): dorm tag, snd_story_key.py places the recordings (no voice, no music). Next: Blender render name story-5-key, then Blender finish with captions story_key.captions.json and sound snd_story_key.py (snd_story_*.py needs no voice run).
