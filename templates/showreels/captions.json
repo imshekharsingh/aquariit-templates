@@ -11184,5 +11184,111 @@
    "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-c3-why-table-wobbles": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 12: why does a table wobble? A small table rocks on a cut-out piece of uneven floor and its coffee spills; three legs always stand, the fourth hangs; turned less than a quarter it lands on all four, and a tower of sugar cubes stays up on it.",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Table wobbling? Put the napkin down and turn it. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nSend this to whoever folds the napkin.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why does my table wobble",
+   "how to fix a wobbly table",
+   "wobbly table trick",
+   "wobbly table maths",
+   "turn the table",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#lifehack",
+   "#didyouknow",
+   "#everydayscience"
+  ],
+  "sources": [
+   {
+    "title": "Smithsonian Magazine: a foolproof way to fix a wobbly table (a quarter turn)",
+    "url": "https://www.smithsonianmag.com/smart-news/foolproof-way-fix-wobbly-table-180953264/"
+   },
+   {
+    "title": "Baritompa, Löwen, Polster, Ross: Mathematical Table Turning Revisited (2005)",
+    "url": "https://arxiv.org/abs/math/0511490"
+   }
+  ],
+  "style": {
+   "lengthS": 24.5,
+   "wordsPerS": 2.4,
+   "shotChanges": 3,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a small round table with one leg in the air",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-table-wobbles.jpg"
+  }
+ },
+ "showreel-c3-why-zip-splits": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 14: why does a zip split open again? A jacket zips up and bursts open behind the slider; with its front plate off you see two walls press the teeth together; worn, it lets them slip past; a gentle squeeze on each side with pliers brings it back and the zip holds.",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/zip_split.py, words in zip_split.captions.json, sound by snd_zip_split.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Zipped it up, and it split open again? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nSend this to whoever is about to bin that jacket.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "how to fix a zipper that splits",
+   "zipper splits open",
+   "zipper won't stay closed",
+   "fix a broken zip",
+   "zip repair pliers",
+   "why is it like that",
+   "how zippers work"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#zipper",
+   "#repair",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "Nike: how to fix a broken zipper (squeeze each opening of the slider back to size)",
+    "url": "https://www.nike.com/a/how-to-fix-a-broken-zipper"
+   },
+   {
+    "title": "iFixit: coil zipper issue diagnosis (a loose slider won't keep the teeth together)",
+    "url": "https://www.ifixit.com/Guide/Coil+Zipper+Issue+Diagnosis/19454"
+   },
+   {
+    "title": "HowStuffWorks: how zippers work",
+    "url": "https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm"
+   }
+  ],
+  "style": {
+   "lengthS": 24.5,
+   "wordsPerS": 2.4,
+   "shotChanges": 6,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a brass zip with an orange slider",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-zip-splits.jpg"
+  }
  }
 }

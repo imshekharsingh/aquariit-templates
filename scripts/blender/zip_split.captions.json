@@ -1,0 +1,19 @@
+{
+ "series": "c3",
+ "ep": 14,
+ "plain": true,
+ "shade": true,
+ "hook": [["Zipped it up, and it", "split open again?"], 0, 3.15],
+ "title": [["Why does a zip", "split open?"], 3.2, 3.21],
+ "captions": [
+  [3.25, 4.8, "Don't blame\nthe teeth."],
+  [4.85, 6.5, "It's often\nthe slider."],
+  [6.65, 9.8, "Inside it, two walls\npress the teeth together."],
+  [10.55, 12.1, "With wear, they spread,"],
+  [12.1, 13.8, "and the teeth\nslip past."],
+  [14.05, 16.9, "Turns out, a gentle\nsqueeze can fix it."],
+  [16.95, 19.1, "Each side,\na little at a time."],
+  [20.25, 23.2, "Send this to whoever is\nabout to bin that jacket."]
+ ],
+ "end": [["Not a broken zip.", "Just a loose grip."], "top", 23.4]
+}
