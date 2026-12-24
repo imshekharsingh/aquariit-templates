@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:55 IST · claude/project-thread-rc961b · Turns Out Fri 25 Dec: manhole reworked after the client's note
+- "The start feels a bit off, the transcript is not clear": opens on the street with the question over a moving round lid (no view from below, no black frame), new voice line "a square lid can fall into its own hole", larger words, more light, real recorded sounds, new cover. 605 frames, 25.2 s, voice run 51530828113.
+- c3_titles.py: "size" (larger captions) and "dim" (a soft dark band behind the top words). recordings/: iron_plate, iron_ring, rock_splash, road_plates.
+
 ## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
 - New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
 - For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.

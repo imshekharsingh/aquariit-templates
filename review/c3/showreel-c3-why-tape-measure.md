@@ -2,7 +2,7 @@
 
 IDEA: Why does a tape measure's tip move? Opens on the habit: a pencil flicks the loose metal tip. "This tip is loose. It isn't broken." Pushed against a wall the tip counts as part of the length; hooked over a board it doesn't. The tip slides by exactly its own thickness (shown in orange), so the same 8 cm block fits both gaps. End line: "Not broken. Loose on purpose."
 STEP: Made in Blender (24 Dec). Stills, one rough cut, then full-size frames; the coordinator passed all three ("no changes", 24 Dec 11:24 IST) and called it the picture later Turns Out reels are compared with.
-NEXT: Blender render run 51517063648 (scene tape_measure, name c3-why-tape-measure, 634 frames, 16 samples, 8 parts), then Blender finish (captions tape_measure.captions.json, sound snd_tape_measure.py, voice_run 51503784520); the client approves it in the app and is asked to listen.
+NEXT: finished film stored 24 Dec 12:21 IST (render run 51517063648, finish run 51530032427: 634 frames, 26.4 s, -14.1 LUFS, VOICE CLEAR PASS 15.2 dB). It matches the passed frames (Studio app thread). The client approves it in the app and is asked to listen.
 FILES: scripts/blender/tape_measure.py, tape_blade.py (the printed scale), workbench.py, tape_measure.captions.json, snd_tape_measure.py.
 TRIED AND REJECTED: captions in black boxes (the send line touched the tape's case); a synthetic room tone (real recordings only).
 ## CLIENT
