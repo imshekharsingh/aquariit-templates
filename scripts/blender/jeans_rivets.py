@@ -10,7 +10,7 @@ def denim(name,a,b,wear=(.50,.62,.80)):
     "twill: fine slanted lines of white and blue thread, laid on in centimetres; 'wear' pales the ridges"
     m=mat(name,a,.88,sheen=.25); k=N(m); uv=k.n('ShaderNodeSeparateXYZ',{'Vector':k.n('ShaderNodeUVMap',uv_map='uv').outputs[0]}); u,v=uv.outputs[0],uv.outputs[1]; vec=k.n('ShaderNodeUVMap',uv_map='uv').outputs[0]
     n=lambda sc,det=2.: k.n('ShaderNodeTexNoise',{'Vector':k.n('ShaderNodeMapping',{'Vector':vec,'Scale':sc}).outputs[0],'Scale':1.,'Detail':det}).outputs[0]
-    ph=k.math('ADD',k.math('MULTIPLY',u,6.2),k.math('MULTIPLY',v,5.2)); calm=k.math('MAXIMUM',k.math('SUBTRACT',1.,k.math('MULTIPLY',k.n('ShaderNodeLayerWeight',{'Blend':.5}).outputs['Facing'],1.6)),.30)      # the weave calms down where the cloth turns away, or it reads as ribs
+    ph=k.math('ADD',k.math('MULTIPLY',u,6.2),k.math('MULTIPLY',v,5.2)); calm=k.math('MAXIMUM',k.math('SUBTRACT',1.,k.math('MULTIPLY',k.n('ShaderNodeLayerWeight',{'Blend':.5}).outputs['Facing'],1.1)),.72)      # the weave calms down where the cloth turns away, or it reads as ribs
     tw=k.math('ADD',k.math('MULTIPLY',k.math('SINE',k.math('MULTIPLY',ph,6.2832)),k.math('MULTIPLY',calm,.55)),.5)
     fl=n((14.,3.,1.)); sl=n((5.,.35,1.)); f=k.math('ADD',k.math('MULTIPLY',tw,.42),k.math('ADD',k.math('MULTIPLY',fl,.34),k.math('MULTIPLY',sl,.34)))
     col=k.ramp(f,[(.28,a),(.62,b),(.92,wear)]); w=k.n('ShaderNodeAttribute',attribute_name='wear').outputs['Fac']; mx=k.n('ShaderNodeMix',data_type='RGBA'); k.l(k.math('MULTIPLY',w,k.math('ADD',.35,k.math('MULTIPLY',fl,.9))),mx.inputs[0]); k.l(col,mx.inputs[6]); mx.inputs[7].default_value=(*wear,1); k.l(mx.outputs[2],k.b.inputs['Base Color']); k.bump(k.math('ADD',tw,k.math('MULTIPLY',fl,.6)),.35,.02); return m
@@ -108,7 +108,11 @@ class Panel:
         return np.stack([X,y,Z],-1)
     def at(s,p,*a): x,z=np.array([p[0],p[0]+.3,p[0]]),np.array([p[1],p[1],p[1]+.3]); q=s.surf(x,z,edge(x,z),*a); n=-np.cross(q[1]-q[0],q[2]-q[0]); return q[0],n/np.linalg.norm(n)
     def set(s,t,open_=.1,curl=0.,pull=0.,snap=None):
-        setco(s.o,s.surf(s.X,s.Z,s.E,open_,curl,pull)); h=.03; R=np.stack([-s.Q[:,1],s.Q[:,0]],1)/np.hypot(*s.Q.T)[:,None]*h; F=[]
+        P=s.surf(s.X,s.Z,s.E,open_,curl,pull); setco(s.o,P); flat=P if curl<=.01 else s.surf(s.X,s.Z,s.E,open_,0.,pull)
+        # the weave follows the slope of the cloth, so it is not stretched thin beside the phone
+        dx=np.diff(s.X,axis=1); ex=np.hypot(dx,np.diff(flat[...,1],axis=1))-dx; ex=np.concatenate([np.cumsum(ex[:,::-1],1)[:,::-1],0*s.X[:,:1]],1); me=s.o.data
+        if not hasattr(s,'li'): s.li=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',s.li)
+        me.uv_layers['uv'].data.foreach_set('uv',np.stack([(s.X+3.7-ex).ravel(),(s.Z+1.3).ravel()],1)[s.li].astype('f').ravel()); h=.03; R=np.stack([-s.Q[:,1],s.Q[:,0]],1)/np.hypot(*s.Q.T)[:,None]*h; F=[]
         for j,dp in enumerate((0*s.Q,s.Q,-s.Q,R,-R)):
             p=s.P+dp; s.EP.setdefault(j,edge(p[:,0],p[:,1])); F.append(s.surf(p[:,0],p[:,1],s.EP[j],open_,curl,pull))
         C=F[0]; T=F[1]-F[2]; T/=np.linalg.norm(T,axis=1)[:,None]; Nn=np.cross(F[3]-F[4],T); Nn/=np.linalg.norm(Nn,axis=1)[:,None]; Nn=np.where((Nn[:,1:2]<0)&(curl<.01),-Nn,Nn); C=C+Nn*.035; sc=np.ones(s.n)
@@ -132,9 +136,9 @@ def rput(k,up=0.,sq=1.,spin=0.,show=True,pull=0.,open_=.1):
 # ---- things for the pocket
 PHM=mat('phone',(.010,.075,.050),.28,coat=.7,coat_r=.12); COIN=mat('coin',(.80,.52,.20),.30,1.)      # dark, so the white words stay clear while it passes behind them
 def phone():
-    g=empty('phone'); b=rbox('pb',7.0,13.6,.95,1.15,PHM,.16,12); b.parent=g; b.rotation_euler=(-math.pi/2,0,0); b.location=(0,0,0); f=rbox('pf',7.06,13.66,.42,1.17,CREAM,.05,12); f.parent=g; f.rotation_euler=(-math.pi/2,0,0); f.location=(0,.26,0)
-    m=rbox('pc',2.5,2.4,.22,.72,PHM,.08,10); m.rotation_euler=(-math.pi/2,0,0); m.location=(1.8,.90,5.3); m.parent=g
-    for dx,dz in((-.55,.55),(.55,.0),(-.55,-.55)): c=lathe('ln',[(0,0),(.46,0),(.46,.14),(.40,.17),(0,.17)],m=GLASS,seg=64); c.rotation_euler=(-math.pi/2,0,0); c.location=(1.8+dx,1.10,5.3+dz); c.parent=g; q=lathe('lr',[(.43,0),(.54,0),(.54,.17),(.50,.20),(.43,.20)],m=BRASS,seg=64); q.rotation_euler=(-math.pi/2,0,0); q.location=c.location; q.parent=g
+    g=empty('phone'); b=rbox('pb',7.0,13.6,.78,1.15,PHM,.16,12); b.parent=g; b.rotation_euler=(-math.pi/2,0,0); b.location=(0,0,0); f=rbox('pf',7.06,13.66,.34,1.17,CREAM,.05,12); f.parent=g; f.rotation_euler=(-math.pi/2,0,0); f.location=(0,.22,0)
+    m=rbox('pc',2.5,2.4,.22,.72,PHM,.08,10); m.rotation_euler=(-math.pi/2,0,0); m.location=(1.8,.73,5.3); m.parent=g
+    for dx,dz in((-.55,.55),(.55,.0),(-.55,-.55)): c=lathe('ln',[(0,0),(.46,0),(.46,.14),(.40,.17),(0,.17)],m=GLASS,seg=64); c.rotation_euler=(-math.pi/2,0,0); c.location=(1.8+dx,0.93,5.3+dz); c.parent=g; q=lathe('lr',[(.43,0),(.54,0),(.54,.17),(.50,.20),(.43,.20)],m=BRASS,seg=64); q.rotation_euler=(-math.pi/2,0,0); q.location=c.location; q.parent=g
     return g
 PH=phone()
 def coin(): g=empty('coin'); o=lathe('cc',[(0,0),(.88,0),(.95,.03),(.95,.17),(.88,.20),(.80,.16),(0,.16)],m=COIN,seg=96); bev(o,.01,2,30); o.rotation_euler=(-math.pi/2,0,0); o.location=(0,-.1,0); o.parent=g; return g
@@ -142,7 +146,7 @@ CO=coin()
 PX,MZ=10.75,-6.      # where the phone goes in, and the height its depth is counted from
 def drop(o,d,tilt=0.):
     "d = how far the phone's foot is below MZ. It leans out over the waistband until it is nearly in"
-    h=13.6; k=1-e(d,5.8,9.6); ln=.15*k; zc=MZ-d+h/2; y=.27+1.05*k; o.location=(PX,y+float(field(PX,-8)),zc); o.rotation_euler=(-ln,tilt,0); yy=o.location.y; PR.top=(PX,3.6+6*abs(tilt),zc-h/2-3*abs(tilt),lambda z: yy+ln*(z-zc)+1.14) if d>-3.2 else None
+    h=13.6; k=1-e(d,5.8,9.6); ln=.15*k; zc=MZ-d+h/2; y=.27+1.05*k; o.location=(PX,y+float(field(PX,-8)),zc); o.rotation_euler=(-ln,tilt,0); yy=o.location.y; PR.top=(PX,3.6+6*abs(tilt),zc-h/2-3*abs(tilt),lambda z: yy+ln*(z-zc)+.97) if d>-3.2 else None
 def haze():
     "the picture's empty space is sage; metal sees a dark room with two bright windows, so it reads as metal"
     w=S.world.node_tree; N_,l=w.nodes,w.links.new; out=next(n for n in N_ if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; lp=N_.new('ShaderNodeLightPath')

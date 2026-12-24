@@ -2,6 +2,7 @@
  "series": "c3",
  "ep": 10,
  "plain": true,
+ "shade": true,
  "hook": [
   [
    "Those little dots aren't",
