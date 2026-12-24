@@ -20,7 +20,7 @@ export function check(id, e) {      // -> the problem in words, or ''
   if (e.workflow === 'blender.yml' && e.inputs.preview === 'true') return 'preview prints pictures in a public log';
   if (e.workflow === 'showreel.yml' && !(e.inputs.config && e.machines && e.minutes)) return 'a showreel render needs inputs.config, machines and minutes';
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.posts || '') || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.since || '')) return 'posts and since: YYYY-MM-DDTHH:MM (IST)';
-  if (e.workflow === 'blender.yml' && e.inputs.frames / e.inputs.parts > 60) return 'more than 60 frames a part can pass the 120-minute limit: use parts 16 with at_once 8';
+  if (e.workflow === 'blender.yml' && e.inputs.frames / e.inputs.parts > 60) return 'more than 60 frames a part can take too long on a slow machine: use parts 16 with at_once 8';
   if (machines(e) > 16) return 'at most 16 machines';
   return '';
 }
@@ -74,6 +74,10 @@ function gh(path, body, method) {
 const runsOf = (wf) => [1, 2].flatMap((p) => gh(`actions/workflows/${wf}/runs?per_page=100&page=${p}`).workflow_runs);
 const jobsOf = (id) => gh(`actions/runs/${id}/jobs?per_page=100`).jobs;
 
+// GitHub calls a run whose parts hit the time limit "cancelled", like one stopped by hand; only the parts' notes tell them apart (power bank, 25 Dec 2026)
+export const timeLimitNote = (notes) => notes.some((n) => /exceeded the maximum execution time/i.test(n.message || ''));
+const ranOutOfTime = (id) => jobsOf(id).filter((j) => j.conclusion === 'cancelled').some((j) => timeLimitNote(gh(`check-runs/${j.id}/annotations`)));
+
 async function main(cmd) {
   const dir = 'design/render-queue', cfg = JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), now = Date.now(), act = cmd === 'tick' && cfg.on;
   const uploads = (process.env.UPLOADS_FILE && existsSync(process.env.UPLOADS_FILE) ? readFileSync(process.env.UPLOADS_FILE, 'utf8') : '')
@@ -97,7 +101,7 @@ async function main(cmd) {
     if (!r) { wait.push(item); continue; }
     if (r.status !== 'completed') { say(id, 'running'); continue; }
     if (r.conclusion !== 'success') {
-      if (r.conclusion === 'cancelled') { say(id, `STOPPED by hand (run ${r.id}); a newer "since" starts it again`); continue; }
+      if (r.conclusion === 'cancelled' && !ranOutOfTime(r.id)) { say(id, `STOPPED by hand (run ${r.id}); a newer "since" starts it again`); continue; }
       if (r.run_attempt > 1) { say(id, `FAILED TWICE, needs its owner (run ${r.id})`); failed.push([id, r.id]); continue; }
       wait.push({ ...item, retry: r.id, order: -1, need: Math.min(item.need, jobsOf(r.id).filter((j) => j.conclusion && j.conclusion !== 'success').length || 1) }); continue;
     }
@@ -116,9 +120,11 @@ async function main(cmd) {
     const q = wait.find((x) => x.id === id), what = `${q.retry ? 'retry of the failed parts' : 'start'} on ${q.need} machines, about ${q.mins} min`;
     if (held.length) { say(id, `held: ${held[0].name} is waiting for a machine`); continue; }
     if (!act) { say(id, `would ${what}`); continue; }
-    if (q.retry) gh(`actions/runs/${q.retry}/rerun-failed-jobs`, null, 'POST');
-    else {
-      gh(`actions/workflows/${q.e.workflow}/dispatches`, { ref: 'main', inputs: q.e.inputs });
+    try {
+      if (q.retry) gh(`actions/runs/${q.retry}/rerun-failed-jobs`, null, 'POST');
+      else gh(`actions/workflows/${q.e.workflow}/dispatches`, { ref: 'main', inputs: q.e.inputs });
+    } catch (err) { say(id, `NOT STARTED, GitHub refused it: ${err.message}`); continue; }      // one bad entry must not stop the others
+    if (!q.retry) {
       let seen = false; for (let i = 0; i < 15 && !seen; i++) { execFileSync('sleep', ['4']); seen = gh(`actions/workflows/${q.e.workflow}/runs?per_page=10`).workflow_runs.some((r) => isRunOf(q.e, r)); }
       if (!seen) { say(id, 'started, but its run is not listed yet: stopping here so nothing starts twice'); break; }
     }

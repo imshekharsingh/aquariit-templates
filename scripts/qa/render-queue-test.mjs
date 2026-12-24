@@ -1,7 +1,7 @@
 // The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst } from '../render-queue.mjs';
+import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, timeLimitNote } from '../render-queue.mjs';
 const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
 const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
 let w = guards(cfg, [], T('17:45'));
@@ -22,5 +22,6 @@ assert.ok(isRunOf(e, run('Blender render · timetable · 100-timetable (1080x192
 assert.ok(!isRunOf(e, run('Blender render · timetable · speed-test (1080x1920)'))); assert.ok(!isRunOf(e, run('Blender render · timetable (1080x1920)', '2026-12-24T06:00:00Z')), 'an older render does not count');
 const pv = { workflow: 'showreel.yml', inputs: { config: 'a/b.json', seconds: '24.1' }, since: e.since }; assert.ok(isRunOf(pv, run('Showreel · a/b.json (preview)', '2026-12-24T13:00:00Z')) && !isRunOf(pv, run('Showreel · a/b.json', '2026-12-24T13:00:00Z')));
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
+assert.ok(timeLimitNote([{ message: 'The operation was canceled.' }, { message: 'The job has exceeded the maximum execution time of 2h0m0s' }]) && !timeLimitNote([{ message: 'The operation was canceled.' }]), 'out of time is a failure, stopped by hand is not');
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
 console.log('render queue: rules hold');

@@ -18,5 +18,6 @@ All CC0 1.0 (public domain), from Freesound through FSD50K (licence read in its 
 - plate_lift 418513, plate_down 418523 (Eaten?)
 - neighbour_cello: an original tune played from single recorded notes of the Karoryfer x bigcat cello (Kamila Borowiak; CC0 1.0, github.com/sfzinstruments/karoryfer-bigcat.cello, commit 6fd75fbf); it is the cello in the picture, on a layer of its own
 - cat_whirr 415107 and cat_eat 415060 (steffcaffrey), cat_meow 110010 (tuberatanka), cat_purr 401825 (jochen1988) (Is this your cat?)
+- fireworks_far: the same recording as fireworks, heard from indoors: low-passed at 1.5 kHz and its cracks held down (midnight at nine)
 
 Each number opens at https://freesound.org/s/<number>/.
