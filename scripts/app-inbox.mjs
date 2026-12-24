@@ -80,6 +80,9 @@ async function lab(t) {
 }
 // Add reference (client 24 Dec 2026): each new reference is a comment on the pull request inbox/references (never swept). The repo is public: no link, no note.
 async function ref(t) {
+  const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
+  if (ask) { const p = await findPr('references') || await open('references'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
+    if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
   const m = /^REF (\d{1,9}) (web|tech|c3|app|story|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
   const pr = await findPr('references') || await open('references');
   const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
