@@ -83,7 +83,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
-  var TEXT = "Why does your header shake when you scroll? Scroll past a line, and it shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.";
+  var TEXT = "Why does your header shake when you scroll? Past a certain line, the header shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.";
   var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -102,7 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var A = {}, PH = [], TG = [], HOOKN = 0;   // TG: every switch of the header { t, short, slow }
   function anchors(){
     align();
-    A = { scr: at('scroll', 2), line: at('line'), line2: at('line', 2), shrinks: at('shrinks'), page: at('page'), shorter: at('shorter'), slip: at('slip'), grows: at('grows'),
+    A = { scr: at('past'), line: at('line'), line2: at('line', 2), shrinks: at('shrinks'), page: at('page'), shorter: at('shorter'), slip: at('slip'), grows: at('grows'),
       s1: at('shrink'), g1: at('grow'), s2: at('shrink', 2), g2: at('grow', 2), fix: at('fix'), give: at('give'), space: at('space'), margin: at('margin'),
       now: at('now', 2), once: at('once'), shr2: at('shrinks', 2), stays: at('stays'), works: at('works'), toolbars: at('toolbars'), search: at('search'), too: at('bars') + .2 };
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.scr - .5, A.hookIn + .2);

@@ -8,7 +8,7 @@
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why does your header shake when you scroll? Scroll past a line, and it shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.",
+  "text": "Why does your header shake when you scroll? Past a certain line, the header shrinks. Now the page is shorter, so you slip back above the line, and it grows again. Shrink, grow, shrink, grow. Here's the fix: give back the space it lost, as a margin. Now it shrinks once, and it stays small. Works on toolbars and search bars.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": 0.5
