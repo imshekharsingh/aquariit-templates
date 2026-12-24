@@ -4,7 +4,7 @@ name: Instagram publish
 # Studio upload (client, 23 Dec 2026 20:27 IST: he approves every reel and sets its time in the app; the studio uploads): also started by the Worker's
 # 2-minute cron at his approved time (design/auto-post.json, design/auto-post.md) with auto=1; each channel has a studio switch there (web off until tested). Posts that one reel to its channel's Instagram account (scripts/ig-publish.mjs) and reports
 # each stage back to the app. No GitHub schedule here (GitHub's crons start hours late).
-# Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), INSTAGRAM_TOKEN_4 (One Last Thing), BASIC_AUTH_USER, BASIC_AUTH_PASS.
+# Needs the GitHub secrets INSTAGRAM_TOKEN (web), INSTAGRAM_TOKEN_2 (tech), INSTAGRAM_TOKEN_3 (Turns Out), INSTAGRAM_TOKEN_4 (One Last Thing), INSTAGRAM_TOKEN_5 (re.toggle), BASIC_AUTH_USER, BASIC_AUTH_PASS.
 # The token that starts it (GH_DISPATCH_TOKEN, Actions write on this repo only) lives in the Worker, never here.
 run-name: "Instagram publish · ${{ inputs.auto == '1' && (inputs.dry == '1' && 'DRY RUN ' || 'AUTO ') || '' }}${{ inputs.dry == 'check' && 'TOKEN CHECK ' || '' }}${{ inputs.trial != '' && 'TRIAL ' || '' }}${{ inputs.channel }} ${{ inputs.reel }} ${{ inputs.trial_day }}"
 on:
@@ -69,7 +69,7 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           TRIAL: ${{ inputs.trial }}
         run: |
-          case "$CHANNEL" in web|tech|c3|story) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' has no studio upload"; exit 1;; esac
+          case "$CHANNEL" in web|tech|c3|story|toggle) ;; *) echo "::error::AUTO POST REFUSED: channel '$CHANNEL' has no studio upload"; exit 1;; esac
           [ -z "$TRIAL" ] || [ "$CHANNEL" = web ] || { echo "::error::AUTO POST REFUSED: trials are web only"; exit 1; }
           node scripts/auto-post-gate.mjs
       - name: Token check (posts nothing)
@@ -82,6 +82,7 @@ jobs:
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
+          INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/ig-publish.mjs
@@ -100,6 +101,7 @@ jobs:
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
+          INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/ig-publish.mjs

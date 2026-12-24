@@ -16,6 +16,11 @@ Format (at most 6 lines):
 - af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
 - Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
 Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
+## 24 Dec 2026 ~18:30 IST · claude/fifth-slot-retoggle · re.toggle (fifth channel) joins the Instagram and Shorts uploaders, both switched off
+- Channel key "toggle", @re.toggle, slot 5, secret INSTAGRAM_TOKEN_5, reels showreel-toggle-<n>-<name>. design/auto-post.json channels.toggle and youtube.channels.toggle are off: nothing uploads until the key check, a dry run and his approval.
+- /yt/connect?ch=toggle takes only re.toggle's own YouTube channel. Connecting any channel now also asks for comments and numbers; connected channels are untouched.
+- Instagram ended all four keys ~18:08 IST while the account was being made. An approved reel now waits for the new key and goes up once, instead of failing after 2 tries (design/auto-post.md).
+- App (Studio app thread's part): the re.toggle row says "Not started yet" on today only, Channel details and logos added.
 ## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
 - Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
 - Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
@@ -26,9 +31,9 @@ Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in du
 - 93 has a new first line (voice too), 97-toggle a shorter question, 95 opens on the big spinner, 96-popjump close on the page edge.
 - The stored, approved videos are NOT replaced yet: each is rendered to study/<reel>-preview first, then promoted once passed (memory web-reels-106-113.md).
 ## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
-- scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
+- scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Covers and hidden app entries are in.
 - swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.
-- Full renders, in this order: timetable, scoop, swipe, shycard, then the rest as each small film is checked.
+- Full renders: timetable first (32 samples); all others 20 samples (compared on 8 full-size dark frames: no difference, no shimmer), 16 parts, 8 at once.
 
 ## 24 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · One Last Thing: wrong button, midnight at nine, door frame
 - Wrong button (Tue 29 Dec): Blender film story_button.py (792 frames, 16 samples), sound snd_story_button.py. Next: Blender render name story-6-button, then Blender finish.
@@ -45,6 +50,11 @@ Next: the three renders go through the render queue (thread "Speed up our 3D ree
 - blender.yml: `first` + `frames` redo only that stretch and join it into the stored silent film (the old one is kept as -blender-before); parts can be 2.
 - Never use the R2 frames action on an unposted reel: its pictures land in a public log.
 Next: Blender finish for the manhole, then golf ball, can and jeans in their turn.
+## 24 Dec 2026 ~16:35 IST · claude/project-thread-o6fq6f · Tech: new drive (Mon 4 Jan) and router spot (Wed 6 Jan)
+- Scenes newdrive.py (712 frames) and wifispot.py (663 frames), artwork in gear/nd and gear/rt, words, clocks, captions, sound recipes (voiced/), post text and rows, both hidden.
+- The router's floor light is worked out from distance and walls (gear/rt_ui.py). Speeds in it are examples; the 16 and 47 seconds come from different laptops in one 2019 test paid for by Microsoft. Both are said in the post.
+- Next: Blender render (names tech-new-drive, tech-router-spot, 26 samples), Blender sound, Blender finish with sound=private.
+
 ## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
 - Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
 - Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
@@ -5444,3 +5454,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~16:00 IST (web new-look trials): the client sent the timetable back for a dark look ("aligns with web channels theme"). All eight scenes (100 to 107) are dark now: README "Paper look" 7 has the colours. Lessons: an all-dark roll can't be seen, so rolling sheets have a warm yellow back; the page must be a step lighter than the desk; glossy sheets reflect the lamp over their words. The timetable renders again tonight at 17:45 IST, then the dropdown.
 - 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.
+- 24 Dec 2026 18:35 IST: the reworked zoom reel (Tech, tonight 21:30) is up for the client's approval; the crying baby reel has its words and cover, still hidden.
