@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>The red glove</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* One Last Thing, "The red glove" (24 Dec 2026). A child's glove is lost in the snow and put on a post. Every cold morning a boy with bare hands looks after it and leaves it, because it isn't his.
+   The girl comes back for it and finds his handprints melted into the frost. The next morning there are two. window.seek(t) is a pure function of t.
+   Figures: the joints and paper shapes of "The neighbour upstairs", in winter clothes. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#cfdde7}
+svg,#paper{position:absolute;left:0;top:0;width:540px;height:960px}
+#paper{mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+#sv{isolation:isolate}
+.ol{font:600 100px/1 'Cormorant Garamond',Georgia,serif;fill:#1f3346;text-anchor:middle}
+.tag{font:700 44px/1 'Caveat',cursive;fill:#a02a22}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1920" id="sv"></svg>
+<canvas id="paper" width="540" height="960"></canvas>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var f1 = function(v){ return (+v).toFixed(1); }, pt = function(p){ return f1(p.x) + ' ' + f1(p.y); }, V = function(x, y){ return { x: x, y: y }; };
+  var add = function(p, v, s){ return V(p.x + v.x * s, p.y + v.y * s); }, dv = function(a){ return V(Math.sin(a), Math.cos(a)); }, up = function(b){ return V(Math.sin(b), -Math.cos(b)); }, nrm = function(b){ return V(Math.cos(b), Math.sin(b)); };
+  var RAD = Math.PI / 180, SKIN = '#c08258', SKIN2 = '#9c6440', INK = '#0a171d';
+  // ---- svg string helpers ----
+  function path(d, fill, more){ return '<path d="' + d + '" fill="' + (fill || 'none') + '" ' + (more || '') + '/>'; }
+  function line(d, c, w, more){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" ' + (more || '') + '/>'; }
+  function rect(x, y, w, h, fill, rx, more){ return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '" ' + (more || '') + '/>'; }
+  function ell(x, y, rx, ry, fill, more){ return '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(rx) + '" ry="' + f1(ry) + '" fill="' + fill + '" ' + (more || '') + '/>'; }
+  function G(s, more){ return '<g ' + (more || '') + '>' + s + '</g>'; }
+  function at(x, y, r, sx, sy){ return 'transform="translate(' + (+x).toFixed(2) + ' ' + (+y).toFixed(2) + ') rotate(' + (+r || 0).toFixed(2) + ') scale(' + (sx || 1) + ' ' + (sy || sx || 1) + ')"'; }
+  // ---- paper shapes (from story-wordless-v3) ----
+  function smooth(pts){ var n = pts.length, m = function(a, b){ return V((a.x + b.x) / 2, (a.y + b.y) / 2); };
+    var d = 'M' + pt(m(pts[n - 1], pts[0])); for (var i = 0; i < n; i++) d += ' Q' + pt(pts[i]) + ' ' + pt(m(pts[i], pts[(i + 1) % n])); return d + 'Z'; }
+  function ik(S, T, a, b, sgn){ var dx = T.x - S.x, dy = T.y - S.y, D = Math.hypot(dx, dy); D = Math.max(Math.abs(a - b) + 1e-3, Math.min(a + b - 1e-3, D));
+    var phi = Math.atan2(dx, dy), al = Math.acos(Math.max(-1, Math.min(1, (a * a + D * D - b * b) / (2 * a * D)))); return add(S, dv(phi + sgn * al), a); }
+  function limb(A, B, wa, wb, bl, br, c, more){ var dx = B.x - A.x, dy = B.y - A.y, ln = Math.hypot(dx, dy) || 1, n = V(-dy / ln, dx / ln), mid = V((A.x + B.x) / 2, (A.y + B.y) / 2), wm = (wa + wb) / 4;
+    var ra = f1(wa / 2), rb = f1(wb / 2);
+    return path('M' + pt(add(A, n, wa / 2)) + ' Q' + pt(add(mid, n, wm * (1 + bl))) + ' ' + pt(add(B, n, wb / 2)) + ' A' + rb + ' ' + rb + ' 0 0 0 ' + pt(add(B, n, -wb / 2)) + ' Q' + pt(add(mid, n, -wm * (1 + br))) + ' ' + pt(add(A, n, -wa / 2)) + ' A' + ra + ' ' + ra + ' 0 0 0 ' + pt(add(A, n, wa / 2)) + 'Z', c, more); }
+  // a bent limb as ONE piece of cloth (no ball at the joint), then a crease at the bend
+  function sleeve(S, E, W, w0, w1, w2, c, crease){ var o = limb(S, E, w0, w1, .12, .06, c) + limb(E, W, w1, w2, .06, .1, c);
+    var a = Math.atan2(W.x - E.x, W.y - E.y), b = Math.atan2(S.x - E.x, S.y - E.y), m = V(Math.sin(a) + Math.sin(b), Math.cos(a) + Math.cos(b)), l = Math.hypot(m.x, m.y) || 1; m = V(m.x / l, m.y / l);
+    if (l > .12) o += line('M' + pt(add(E, m, w1 * .5)) + ' Q' + pt(add(add(E, m, w1 * .2), V(-m.y, m.x), w1 * .12)) + ' ' + pt(add(E, m, -w1 * .1)), crease, 2.2, 'opacity=".7"'); return o; }
+  // a mitten hand: palm + folded fingers + thumb. ang = pointing direction (0 = down, + toward +x), th = thumb side, curl 0..1 (closed round a thing)
+  function hand(W, ang, s, th, curl, c){ var d = -ang / RAD, k = curl || 0; c = c || SKIN; if (k < 0) return G(G('<g stroke="' + c + '" stroke-linecap="round" fill="none"><path d="M-13 -10 L-19 -31 M-4 -13 L-6 -39 M6 -13 L7 -38 M15 -9 L20 -30" stroke-width="10"/><path d="M15 6 L30 -6" stroke-width="10.5"/></g><path d="M-18 -10 Q0 -20 19 -9 Q22 12 13 22 Q1 34 -11 22 Q-21 10 -18 -10Z" fill="' + c + '"/>' + (c === RED ? '<rect x="-14" y="24" width="28" height="18" rx="6" fill="' + RED2 + '"/>' + line('M0 -6 V14 M-8 -1 L8 9 M8 -1 L-8 9', '#f6e7dc', 2.6) : ''), 'transform="translate(0 16) rotate(180) scale(' + -th * 1.12 + ' 1.12)"'), at(W.x, W.y, d, s));
+    return G(path('M-8 -14 Q-12 4 -12 ' + f1(16 - k * 3) + ' Q-10 ' + f1(34 - k * 10) + ' 1 ' + f1(35 - k * 11) + ' Q12 ' + f1(33 - k * 9) + ' 12 ' + f1(15 - k * 2) + ' Q12 4 8 -14Z', c) +
+      path('M' + 8 * th + ' 2 Q' + 20 * th + ' 6 ' + 19 * th + ' 17 Q' + 17 * th + ' 25 ' + 12 * th + ' 21 Q' + 11 * th + ' 14 ' + 5 * th + ' 14Z', c) + (c === RED ? '<rect x="-12" y="-20" width="24" height="14" rx="5" fill="' + RED2 + '"/>' + line('M0 4 V20 M-7 8 L7 16 M7 8 L-7 16', '#f6e7dc', 2.2) : ''), at(W.x, W.y, d, s)); }
+  function cuff(W, a, w, c){ var A = add(W, dv(a), -9), B = add(W, dv(a), 6), n = V(-Math.cos(a), Math.sin(a)); return path('M' + pt(add(A, n, w / 2)) + ' L' + pt(add(B, n, w * .47)) + ' Q' + pt(add(add(W, dv(a), 10), n, 0)) + ' ' + pt(add(B, n, -w * .47)) + ' L' + pt(add(A, n, -w / 2)) + ' Q' + pt(add(W, dv(a), -5)) + ' ' + pt(add(A, n, w / 2)) + 'Z', c); }
+  // head: the egg + hair as its own paper. a = tilt of the crown (deg, + toward +x), dir = where the face points
+  // clean side view: forehead, nose, lips, chin; bun behind. Local units: 100 = head radius, +x = forward, y down
+  var FACE = 'M-20 -98 C28 -108 70 -90 79 -50 C82 -38 80 -28 78 -20 C84 -8 98 8 107 22 C110 31 98 35 88 35 C89 40 97 44 95 50 C94 54 89 55 88 57 C94 61 94 69 87 73 C83 77 85 82 87 88 C89 101 74 110 58 106 C40 102 20 96 6 100 L-44 100 C-92 74 -104 20 -100 -20 C-96 -70 -60 -96 -20 -98Z';
+  function head(N, a, dir, r, kind, o){ o = o || {}; var H = add(N, up(a * RAD), r * .95), s = '', hc = o.hair || '#4e2a1c', hs = o.shade || '#2a1510';
+    if (kind === 'her') // a low neck knot of hair, tied with the orange band: the same head in every shot
+      s += line('M-70 50 Q-86 78 -74 100 M-62 56 Q-66 78 -56 92', hc, 5) + path('M-128 -118 C-96 -132 -70 -104 -78 -72 C-84 -40 -122 -26 -150 -40 C-182 -56 -186 -96 -162 -114 C-152 -122 -140 -122 -128 -118Z', hc) + line('M-94 -102 Q-140 -118 -160 -84 Q-162 -58 -132 -56 Q-108 -62 -114 -82 Q-124 -94 -138 -84', o.lite || '#8d5233', 5) + line('M-150 -114 Q-168 -134 -160 -148', hc, 5);
+    s += path(FACE, SKIN) + (o.face ? o.face(kind) : '');
+    if (kind === 'her'){
+      s += path('M70 -72 C52 -112 -6 -124 -54 -106 C-92 -90 -112 -50 -106 -8 C-102 20 -88 44 -68 58 C-58 60 -50 50 -46 38 C-42 22 -36 8 -20 -4 C0 -14 14 -26 26 -44 C38 -58 56 -62 70 -72Z', hc) + line('M52 -76 Q0 -92 -76 -78 M26 -58 Q-24 -66 -82 -64 M2 -24 Q-40 -34 -86 -52 M-34 14 Q-70 -8 -94 -46 M-60 44 Q-88 12 -100 -30', o.lite || '#8d5233', 3.6, 'opacity=".9"') + line('M-70 -108 Q-90 -84 -98 -46', o.band || '#f0a13a', 17) + line('M-76 -98 Q-90 -80 -95 -56', '#ffd089', 3.5);
+      s += ell(-26, 14, 13, 19, SKIN) + line('M-30 4 Q-18 2 -18 14 Q-20 22 -27 24', SKIN2, 3.4) + line('M-24 34 V46', '#e39a3f', 5) + '<circle cx="-24" cy="55" r="9" fill="#f0b45c"/>';
+    } else { // swept back from a clear hairline, longer at the nape, the ear in front of it
+      s += path('M50 -92 C30 -126 -40 -134 -84 -106 C-122 -82 -138 -36 -132 6 C-130 30 -138 46 -148 56 C-128 62 -116 58 -108 54 C-110 68 -114 76 -120 84 C-96 88 -72 80 -58 62 C-46 46 -48 28 -40 14 C-32 4 -16 4 -4 6 C0 -14 -2 -30 12 -46 C24 -60 48 -66 50 -92Z', hc) + line('M40 -92 Q-24 -112 -78 -76 Q-112 -46 -116 6 M20 -66 Q-30 -88 -72 -52 Q-98 -24 -98 28 M0 -38 Q-34 -58 -62 -24 Q-80 2 -78 48 M-40 -114 Q-70 -106 -92 -82', hs, 4.4, 'opacity=".85"') + line('M46 -100 Q20 -122 -28 -122', o.shine || '#ffffff', 4, 'opacity=".8"');
+      s += ell(-22, 20, 17, 25, SKIN) + line('M-28 6 Q-10 2 -10 20 Q-12 32 -24 36 M-26 16 Q-18 16 -20 26', SKIN2, 3.6); }
+    s += o.over || '';
+    return G(s, 'transform="translate(' + f1(H.x) + ' ' + f1(H.y) + ') rotate(' + f1(a) + ') scale(' + (dir * r / 100).toFixed(4) + ' ' + (r / 100).toFixed(4) + ')"'); }
+
+  // ================= THE FIGURE, dressed: figure() of the neighbour film, in winter clothes. K.skin, K.over (a hat, in head units), o.gA / o.gB = a glove on that hand =================
+  function face(k, o){ var e = o.eye === undefined ? 1 : o.eye, m = o.smile === undefined ? .3 : o.smile, g = o.gaze || 0;
+    var s = '<ellipse cx="46" cy="34" rx="23" ry="16" fill="#d9574a" opacity="' + (o.K.cheek || .34) + '"/>' + line('M44 -34 Q58 ' + (-44 - 5 * (o.brow || 0)) + ' 72 -34', o.K.shade, 5.5);
+    s += e > .5 ? '<ellipse cx="' + (61 + (g ? 1 : 2)) + '" cy="' + (-10 + g * .3) + '" rx="5.8" ry="8.6" fill="#2a1712"/>' + line('M48 -14 Q60 -26 72 -15', '#4a2a1c', 3.6) : line('M48 -10 Q60 0 72 -9', '#4a2a1c', 4.4);
+    return s + line('M91 56 Q78 ' + (58 + m * 6) + ' ' + (72 - m * 8) + ' ' + (57 - m * 12), '#7a3a2a', 4.6); }
+  function figure(o){ var h = o.h, L = function(k){ return k * h; }, th = L(.25 * (o.lg || 1)), sn = L(.245 * (o.lg || 1)), fh = L(.034), ft = L(.1), K = o.K, hs = o.hs || 1, s = '', lean = o.lean || 0, cv = o.curve || 0, k7 = h / 760 * (o.hk || 1);
+    var H = V(o.hip.x + (o.ht || 0) * 9, o.hip.y), HB = V(o.hip.x - 4 - (o.ht || 0) * 9, H.y + 2);
+    var ank = function(f){ var p = f.p || 0; return V(f.x + .62 * ft * (1 - Math.cos(p)), -fh - .62 * ft * Math.sin(Math.max(0, p)) - (f.l || 0)); };
+    var leg = function(H0, f, c, shc){ var A0 = ank(f), dx = A0.x - H0.x, dy = A0.y - H0.y, dd = Math.hypot(dx, dy); if (dd > th + sn){ MISS = Math.max(MISS, dd - th - sn); } var K = ik(H0, A0, th, sn, 1), p = f.p || 0, R = function(a, b){ return V(A0.x + a * ft * Math.cos(p) - b * fh * Math.sin(p), A0.y + a * ft * Math.sin(p) + b * fh * Math.cos(p)); };
+      return path(smooth([R(-.16, -.5), R(-.32, .4), R(-.28, 1), R(.6, 1.02), R(.86, .8), R(.66, .1), R(.2, -.4)]), shc) + line('M' + pt(R(-.24, .95)) + ' L' + pt(R(.68, .97)), '#070505', 3) + limb(H0, K, L(.112), L(.084), .1, .06, c) + limb(K, A0, L(.082), L(.06), .16, .06, c) + line('M' + pt(add(K, V(4, 0), 1)) + ' L' + pt(add(A0, V(5, -6), 1)), '#0a1216', 2, 'opacity=".7"'); };
+    var u = up(lean), n = nrm(lean), M = add(H, u, L(.15)), u2 = up(lean + cv), n2 = nrm(lean + cv), Sh = add(M, u2, L(.145)), tw = (o.tw || 0) * L(.022), SA = add(add(Sh, u2, -L(.028)), n2, -L(.012) + tw), SB = add(add(Sh, u2, -L(.03)), n2, L(.03) - tw);
+    var arm = function(S0, tg, near){ var a = tg.a, W = add(V(tg.x, tg.y), dv(a), -16 * k7), U = L(.172), F = L(.158), dd = Math.hypot(W.x - S0.x, W.y - S0.y); if (dd > U + F - 1){ MISS = Math.max(MISS, dd - U - F + 1); W = add(S0, V((W.x - S0.x) / dd, (W.y - S0.y) / dd), U + F - 1); }
+      var E = ik(S0, W, U, F, tg.s || -1), fa = Math.atan2(W.x - E.x, W.y - E.y), c = near ? K.top : K.top2, cr = K.crease, W2 = add(W, dv(fa), -L(.012));
+      return { s: G(sleeve(S0, E, W2, L(.074), L(.06), L(.042), c, cr), near ? 'filter="url(#soft)"' : '') + cuff(W2, fa, L(.048), K.hem), W: W, a: a }; };
+    var A = arm(SA, o.hA, true), B = arm(SB, o.hB, false), TR = K.tr, TR2 = K.tr2, shc = K.shoe;
+    s += (o.prop ? o.prop(add(B.W, dv(B.a), 16 * k7)) : '') + hand(B.W, B.a, o.gB ? k7 * 1.22 : k7, o.thB || 1, o.curlB || 0, o.gB) + B.s;
+    s += leg(HB, o.fB, TR2, shc) + leg(H, o.fA, TR, shc);
+    var Q = function(a, b, up2){ var bs = up2 ? Sh : H, uu = up2 ? u2 : u, nn = up2 ? n2 : n; return add(add(bs, uu, b * h), nn, a * h * (o.wd || 1)); };
+    var tor = function(e){ return smooth([Q(-.07 - e, -.045), Q(-.066 - e, .03), Q(-.05 - e, .1), Q(-.066 - e, -.07, 1), Q(-.058 - e, -.01, 1), Q(-.02, .014, 1), Q(.03, .008, 1), Q(.058 + e, -.03, 1), Q(.068 + e, -.08, 1), Q(.054 + e, .1), Q(.058 + e, .03), Q(.058 + e, -.045)]); };
+    var N0 = Q(.004, 0, 1), Nk = add(N0, up(lean + cv + (o.neck || 0)), L(.05));
+    // a skirt to the calf, over the legs
+    if (K.skirt){ var w = V(Math.max(o.fA.x, o.fB.x) + L(.05), -L(.2)), v = V(Math.min(o.fA.x, o.fB.x) - L(.03), -L(.2)); s += path('M' + pt(Q(-.064, .06)) + ' L' + pt(Q(.056, .06)) + ' Q' + pt(V(H.x + L(.1), H.y + L(.12))) + ' ' + pt(w) + ' Q' + pt(V((w.x + v.x) / 2, w.y + L(.022))) + ' ' + pt(v) + ' Q' + pt(V(H.x - L(.105), H.y + L(.1))) + ' ' + pt(Q(-.064, .06)) + 'Z', K.skirt) + line('M' + pt(Q(-.01, .02)) + ' Q' + pt(V(H.x + L(.01), H.y + L(.15))) + ' ' + pt(V(mix(v.x, w.x, .55), w.y - 4)) + ' M' + pt(Q(.03, .02)) + ' Q' + pt(V(H.x + L(.06), H.y + L(.15))) + ' ' + pt(V(mix(v.x, w.x, .82), w.y - 4)), K.skirt2, 4); }
+    s += limb(N0, Nk, L(.048 * Math.sqrt(hs)), L(.044 * Math.sqrt(hs)), 0, 0, SKIN2) + path(tor(.008), K.top) + line('M' + pt(Q(-.07, -.03)) + ' Q' + pt(Q(0, -.05)) + ' ' + pt(Q(.064, -.03)), K.hem, 5) + path(smooth([Q(-.036, -.004, 1), Q(-.026, .026, 1), Q(.022, .024, 1), Q(.04, -.002, 1), Q(.006, -.012, 1)]), K.top2);
+    s += head(Nk, (lean + cv) / RAD + (o.headA || 0), 1, L(.063) * hs, K.bun ? 'her' : 'him', { hair: K.hair, shade: K.shade, lite: K.shade, band: K.band, shine: K.shade, face: function(k){ return face(k, o); }, over: K.over });
+    s += (o.front || '') + hand(A.W, A.a, o.gA ? k7 * 1.22 : k7, o.thA || 1, o.curlA || 0, o.gA) + A.s;
+    return s; }
+  var P = function(t, a, b){ return cl((t - a) / (b - a)); }, sm = function(k){ k = cl(k); return k * k * (3 - 2 * k); }, S = function(t, a, b){ return sm(P(t, a, b)); };
+  function trk(t, v0, ks){ var v = v0; ks.forEach(function(q){ if (t > q[0]) v = mix(v, q[2], S(t, q[0], q[1])); }); return v; }
+  var RED = '#d23a2e', RED2 = '#a02a22', FL = 1500, DUR = 32.1, WAIT = [9.68, .7], LASTL = 27.6;
+  function beanie(c, c2, bob){ return path('M-120 -34 C-134 -124 -84 -172 -22 -170 C42 -168 78 -124 74 -62 Q-20 -84 -120 -34Z', c) + line('M-86 -140 L-90 -70 M-54 -160 L-58 -80 M-22 -166 L-24 -84 M12 -160 L12 -84 M44 -140 L46 -78', c2, 4, 'opacity=".5"') + line('M-112 -28 Q-22 -84 66 -66', c2, 38) + line('M-94 -52 l6 26 M-66 -64 l5 27 M-36 -73 l4 28 M-6 -78 l2 28 M24 -80 l0 27 M50 -78 l-1 26', c, 4, 'opacity=".6"') + (bob ? '<circle cx="-24" cy="-190" r="36" fill="' + bob + '"/>' + line('M-46 -204 q10 10 4 26 M-22 -220 q2 14 -4 24 M-2 -200 q-8 8 -4 22', c2, 4, 'opacity=".45"') : ''); }
+  var BOY = { skin: '#dfa27a', skin2: '#b87b56', top: '#7d8c63', top2: '#5f6d4b', crease: '#4a5639', hem: '#a5b189', tr: '#3a4a5c', tr2: '#2b3846', shoe: '#5a3422', hair: '#6b4326', shade: '#462a17', cheek: .5 };
+  var GIRL = { skin: '#9a6340', skin2: '#7a4a2d', top: '#2f7f93', top2: '#22616f', crease: '#184852', hem: '#e9d9b0', tr: '#6b4a63', tr2: '#523749', shoe: '#7a4326', hair: '#2a1a14', shade: '#170d09', bun: 1, band: '#e2b04a', skirt: '#2f7f93', skirt2: '#22616f', over: beanie('#f1e3c4', '#d9b45c', '#fbf4e2') };
+  var MAN = { skin: '#d09a74', skin2: '#a9724e', top: '#4a4f5e', top2: '#383c49', crease: '#2a2d38', hem: '#6d7384', tr: '#2c3440', tr2: '#20262f', shoe: '#2b1a12', hair: '#d5d6d2', shade: '#9fa2a0', skirt: '#4a4f5e', skirt2: '#383c49', over: beanie('#6b7486', '#525a6b') };
+
+  // ---- a glove, standing fingers up; its wrist is at 0,0 ----
+  function glove(x, y, r, z, flip){ var f = function(px, py, w, h, a){ return '<rect x="' + (px - w / 2) + '" y="' + (py - h) + '" width="' + w + '" height="' + (h + 14) + '" rx="' + w / 2 + '" fill="' + RED + '" transform="rotate(' + a + ' ' + px + ' ' + py + ')"/>'; };
+    var s = f(-29, -84, 19, 42, -9) + f(-10, -88, 20, 53, -2) + f(10, -88, 20, 50, 4) + f(28, -82, 18, 38, 12) + f(32, -40, 21, 44, 52) + path('M-38 -92 Q0 -100 38 -90 L36 -26 Q0 -16 -34 -26Z', RED) + rect(-33, -30, 66, 34, RED2, 9);
+    s += line('M-22 -26 V0 M-11 -25 V1 M0 -25 V1 M11 -25 V1 M22 -26 V0', '#7f1f19', 3.4, 'opacity=".6"') + line('M-1 -76 V-44 M-15 -68 L13 -52 M13 -68 L-15 -52', '#f6e7dc', 4) + line('M-29 -118 V-92 M-11 -134 V-96', '#ec6a5a', 4, 'opacity=".55"');
+    return G(s, 'transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(r || 0) + ') scale(' + ((flip ? -1 : 1) * (z || 1)).toFixed(3) + ' ' + (z || 1).toFixed(3) + ')" filter="url(#soft)"'); }
+  // a small bare hand melted into the frost, palm in the middle
+  function print(x, y, r, o){ return o <= 0 ? '' : G('<g stroke="#5e7180" stroke-linecap="round" fill="none"><path d="M-13 -10 L-19 -31 M-4 -13 L-6 -39 M6 -13 L7 -38 M15 -9 L20 -30" stroke-width="8.6"/><path d="M15 6 L30 -6" stroke-width="9.4"/></g><path d="M-18 -10 Q0 -20 19 -9 Q22 12 12 22 Q0 28 -11 22 Q-21 10 -18 -10Z" fill="#5e7180"/>', 'transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" opacity="' + (o * .92).toFixed(3) + '"'); }
+
+  // ---- walking: x is a function of time, the feet follow the ground covered, so nothing slides ----
+  // o: x(t) world, dir, h, K, pose
+  function gait(d, h, run, lg){ var st = h * (run ? .5 : .33) * lg, c = d / (2 * st), ft = function(c){ var f = c - Math.floor(c), k = f < .5 ? 0 : (f - .5) * 2; return f < .5 ? { x: st * (.5 - 2 * f), p: Math.max(0, (f - .36) / .14) * .45, l: 0 } : { x: st * (-.5 + sm(k)), p: .45 * (1 - k) + (run ? .5 * Math.sin(Math.PI * k) : 0), l: Math.sin(Math.PI * k) * h * (run ? .13 : .03) }; };
+    return { A: ft(c), B: ft(c + .5), bob: Math.cos(c * 4 * Math.PI), sw: Math.sin(c * 2 * Math.PI + .6) }; }
+  function kid(o){ var h = o.h, w = o.w === undefined ? 0 : o.w, lg = o.K === MAN ? 1 : LEG, ar = -h * (.46 - .49 * (1 - lg)), g = gait(o.d || 0, h, o.run, lg), F = function(q, sx){ return { x: mix(sx * h, q.x, w), p: q.p * w, l: q.l * w }; }, dr = w * h * lg * (o.run ? .052 : .032);
+    var hA = o.hA || { x: h * (.04 - .11 * g.sw * w), y: ar + h * .02 * Math.abs(g.sw) * w, a: .12 - .3 * g.sw * w, s: -1 }, hB = o.hB || { x: h * (.05 + .11 * g.sw * w), y: ar + h * .02 * Math.abs(g.sw) * w, a: .12 + .3 * g.sw * w, s: -1 };
+    SKIN = o.K.skin; SKIN2 = o.K.skin2;
+    var s = figure({ h: h, K: o.K, hs: o.hs || 2.15, lg: lg, wd: lg < 1 ? 1.22 : 1, hk: lg < 1 ? 1.3 : 1, eye: o.eye, smile: o.smile, gaze: o.gaze, brow: o.brow, hip: V((o.hx || 0), -h * (.034 + .4895 * lg) + dr + g.bob * w * h * .008 + (o.dip || 0) - (o.tip || 0)), lean: (o.lean || 0) + w * (o.run ? .2 : .04), curve: o.cv || 0, neck: o.nk || 0, headA: o.ha || 0,
+      fA: Object.assign(F(g.A, -.02), o.tip ? { p: Math.asin(Math.min(1, o.tip / (.062 * h))) } : {}), fB: Object.assign(F(g.B, .035), o.tip ? { p: Math.asin(Math.min(1, o.tip / (.062 * h))) } : {}), hA: hA, hB: hB, gA: o.gA, gB: o.gB, curlA: o.cA, curlB: o.cB, thA: o.thA, thB: o.thB, front: o.front });
+    return '<ellipse cx="' + f1(o.x) + '" cy="' + (FL + 6) + '" rx="' + f1(h * .15) + '" ry="11" fill="#6f8ba3" opacity=".38"/>' + G(s, 'transform="translate(' + f1(o.x) + ' ' + FL + ') scale(' + (o.dir || 1) * (o.z || 1) + ' ' + (o.z || 1) + ')"'); }
+
+  // ================= THE PLACE: a snowy park path, a railing, one stone post white with frost =================
+  var LEG = .70, PX = 560, PT = FL - 396, PW = 176;                               // the post: middle, top, width
+  function tree(x, y, z, c){ return G(path('M-15 0 Q-9 -180 -14 -330 L16 -330 Q11 -170 19 0Z', c) + line('M0 -300 Q-10 -420 -90 -520 M-6 -250 Q-70 -320 -150 -360 M4 -310 Q30 -430 20 -570 M8 -280 Q80 -350 140 -470 M40 -330 Q110 -370 180 -380 M-50 -470 Q-90 -480 -130 -540 M100 -400 Q120 -470 110 -540', c, 13) + line('M-150 -368 Q-110 -346 -72 -330 M140 -478 Q110 -410 72 -358 M-90 -528 Q-40 -460 -20 -420', '#f7fafb', 7, 'opacity=".9"'), at(x, y, 0, z)); }
+  function place(t){ var s = rect(-600, -400, 2400, 2400, 'url(#sky)') + '<circle cx="846" cy="965" r="74" fill="#fff6e0" opacity=".9"/><circle cx="846" cy="965" r="260" fill="url(#sun)"/>';
+    s += path('M-600 1290 Q-300 1130 60 1220 T760 1180 T1800 1230 V1700 H-600Z', '#c3d3df') + tree(70, 1300, 1.0, '#93a9ba') + '' + tree(360, 1290, .62, '#a9bccb') + path('M-600 1370 Q-100 1270 380 1330 T1200 1310 T1800 1340 V1800 H-600Z', '#dbe6ed') + tree(960, 1430, 1.0, '#7f97a9') + '<!--mid-->';
+    var top = FL - 338, i; for (i = -12; i < 22; i++){ var x = PX + 58 * i + 29; if (Math.abs(x - PX) < 96) continue; s += rect(x - 5.5, top - 34, 11, 372, '#3f4f60', 3) + path('M' + (x - 8) + ' ' + (top - 32) + ' L' + x + ' ' + (top - 62) + ' L' + (x + 8) + ' ' + (top - 32) + 'Z', '#3f4f60'); }
+    s += rect(-600, top, 2400, 15, '#36454f', 3) + rect(-600, FL - 74, 2400, 15, '#36454f', 3) + path('M-600 ' + (top + 2) + ' V' + (top - 9) + ' Q-300 ' + (top - 19) + ' 0 ' + (top - 11) + ' T600 ' + (top - 12) + ' T1200 ' + (top - 10) + ' T1800 ' + (top - 12) + ' V' + (top + 2) + 'Z', '#f5f9fb');
+    // the post: stone, its face white with frost
+    s += G(rect(PX - PW / 2, PT + 26, PW, 380, '#8496a5', 4) + rect(PX - PW / 2 + 10, PT + 40, PW - 20, 350, 'url(#frost)', 8) + rect(PX - PW / 2 - 16, PT, PW + 32, 34, '#75889a', 5) + path('M' + (PX - PW / 2 - 18) + ' ' + (PT + 6) + ' Q' + (PX - PW / 2 - 14) + ' ' + (PT - 20) + ' ' + (PX - 40) + ' ' + (PT - 19) + ' T' + (PX + 60) + ' ' + (PT - 18) + ' Q' + (PX + PW / 2 + 16) + ' ' + (PT - 16) + ' ' + (PX + PW / 2 + 18) + ' ' + (PT + 7) + ' Q' + PX + ' ' + (PT + 14) + ' ' + (PX - PW / 2 - 18) + ' ' + (PT + 6) + 'Z', '#fbfdfe'), 'filter="url(#soft)"');
+    for (i = 0; i < 26; i++){ var fx = PX - 66 + rnd(i + 20) * 132, fy = PT + 58 + rnd(i + 60) * 300; s += line('M' + f1(fx - 5) + ' ' + f1(fy) + ' h10 M' + f1(fx) + ' ' + f1(fy - 5) + ' v10', '#ffffff', 1.8, 'opacity=".75"'); }
+    s += rect(-600, FL - 14, 2400, 700, 'url(#gnd)') + path('M-600 ' + (FL - 6) + ' Q-200 ' + (FL - 30) + ' 200 ' + (FL - 12) + ' T' + PX + ' ' + (FL - 22) + ' T1000 ' + (FL - 12) + ' T1800 ' + (FL - 16) + ' V' + (FL + 40) + ' H-600Z', '#eef4f7') + path('M-600 ' + (FL + 120) + ' Q0 ' + (FL + 84) + ' 500 ' + (FL + 118) + ' T1800 ' + (FL + 100) + ' V2300 H-600Z', '#e2ebf1');
+    return s; }
+  function snow(t, w){ var s = ''; for (var i = 0; i < 46; i++){ var z = .5 + rnd(i) * .9, y = (rnd(i + 90) * 2000 + t * (70 + 70 * z)) % 2000 - 60, x = rnd(i + 200) * 1120 - 20 + Math.sin(t * .8 + i) * 16; s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(2.2 + z * 3) + '" fill="#fff" opacity="' + ((.35 + .4 * z) * (1 - w * S(y, 200, 250) * (1 - S(y, 500, 550)))).toFixed(2) + '"/>'; } return s; }
+  function puff(x, y, k, d){ if (k <= 0 || k >= 1) return ''; var o = Math.sin(Math.PI * Math.sqrt(k)) * .75; return G('<circle cx="0" cy="0" r="20" fill="#fff"/><circle cx="21" cy="-9" r="16" fill="#fff"/><circle cx="37" cy="3" r="11" fill="#fff"/>', at(x + d * 50 * k, y - 30 * k, 0, d * (.5 + k * .9), .5 + k * .9) + ' opacity="' + o.toFixed(3) + '" filter="url(#b6)"'); }
+
+  // ================= THE STORY =================
+  // cuts between days: a soft dissolve
+  var DAY = [0, 6.3, 10.6, 13.7, 16.4, 22.2, 99], C2 = .22, BX = 436;      // BX: where the boy stops
+  var PRN = [[526, PT + 96, -8, 9.2], [578, PT + 108, 7, 13.05], [530, PT + 170, -3, 15.95]];
+  function xs(t, x0, ks){ return trk(t, x0, ks); }
+  var bl = function(t, p){ return ((t + p) % 3.1) < .13 ? 0 : 1; };
+  function blow(h, t){ var q = Math.sin(t * 9) * 1.6; return { hA: { x: h * .165, y: -h * .705 + q, a: 2.5, s: -1 }, hB: { x: h * .185, y: -h * .715 + q, a: 2.55, s: -1 }, cA: .5, cB: .5 }; }
+  function lerpH(a, b, k){ return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), a: mix(a.a, b.a, k), s: k > .5 ? b.s : a.s }; }
+  var BH = 500, REST = { x: BH * .05, y: -BH * .315, a: .12, s: -1 }, RESTB = { x: BH * .07, y: -BH * .315, a: .14, s: -1 };
+  // the boy: he comes, one hand on the cold post, the other does what it does (act), he goes
+  function boy(t, a, o){ var stop = a + o.in, go = o.go, x = go && t > go ? BX + 700 * Math.pow(P(t, go, go + 1.7), 1.35) : mix(-90, BX, function(k){ return k < .8 ? k * 1.1 : .88 + .12 * (1 - Math.pow(1 - (k - .8) / .2, 1.8)); }(P(t, a, stop))), d = x + 90 + 34;
+    var w = go && t > go ? S(t, go, go + .25) : 1 - S(t, stop - .3, stop), B = blow(BH, t), tch = S(t, stop - .05, stop + .4) * (1 - S(t, o.off - .1, o.off + .3)), k = 1 - tch, hot = go && t > go ? S(t, go + .2, go + .6) : 1 - S(t, stop - .15, stop + .2);
+    var p = o.pr, pal = V(p[0] - BX - 0, p[1] - FL + 24), A = lerpH(lerpH(REST, B.hA, hot), { x: pal.x, y: pal.y, a: 2.95, s: -1 }, tch), b0 = lerpH(RESTB, B.hB, hot), act = o.act(t), Bh = lerpH(b0, act.h, act.k);
+    var pu = '', j; for (j = 0; j < 3; j++){ var t0 = a + .25 + j * .62; if (t0 < stop) pu += puff(mix(-90, BX, P(t0 + .3, a, stop)) + 110, FL - 392, P(t, t0, t0 + .8), 1); }
+    return { back: '', s: kid({ K: BOY, h: BH, x: x, d: d, w: w, hA: A, hB: Bh, cA: tch > .7 ? -1 : mix(.1, .5, hot), cB: act.k > .3 ? .15 : .5, eye: bl(t, 1), smile: act.smile || .15, gaze: act.gaze || 0, brow: act.brow || 0, dip: (o.dip || 0) * tch, lean: (o.ln || .06) * tch + (act.lean || 0), ha: (act.ha || 0) + 6 * hot, thA: -1 }) + pu, x: x }; }
+  var none = function(){ return { k: 0, h: RESTB }; };
+
+  function scene(i, t){ var a = DAY[i], s = '', gl = '', W = function(x, y){ return V(x, y); };
+    if (i === 0){                                                      // she runs by, a glove falls; an old man finds it a home
+      var gx = 330 + (t + .28) * 520, HG = 480; var k = P(t, .32, .86), gy = mix(FL - 212, FL - 8, k * k), gxx = mix(gx0(), 452, k);
+      if (t < 2.4) s += kid({ K: GIRL, h: HG, x: gx, d: gx, w: 1, run: 1, smile: .9, eye: 1, gA: null, gB: RED });
+      var mh = 880, stop = 3.05, mx = t > 5.35 ? 392 + 900 * Math.pow(P(t, 5.35, 7.4), 1.3) : mix(-240, 392, function(k){ return 1 - Math.pow(1 - k, 1.35); }(P(t, 1.35, stop))), mw = t > 5.35 ? S(t, 5.35, 5.6) : 1 - S(t, stop - .4, stop);
+      var bend = S(t, 2.95, 3.45) * (1 - S(t, 3.6, 4.15)), put = S(t, 4.1, 4.65), left = S(t, 5.0, 5.4), low = V(452 - 392, -46), up1 = V(150, -520), on = V(PX - 392 - 4, PT - FL - 38), rest = V(mh * .04, -mh * .46);
+      var hp = t < 3.55 ? V(mix(rest.x, low.x, S(t, 2.95, 3.45)), mix(rest.y, low.y, S(t, 2.95, 3.45))) : t < 4.1 ? V(mix(low.x, up1.x, S(t, 3.55, 4.1)), mix(low.y, up1.y, S(t, 3.55, 4.1))) : t < 5.0 ? V(mix(up1.x, on.x, put), mix(up1.y, on.y, put) - 40 * Math.sin(Math.PI * put)) : V(mix(on.x, rest.x, left), mix(on.y, rest.y, left));
+      var ang = t < 4.1 ? .15 + .9 * S(t, 3.55, 4.1) : t < 5 ? mix(1.05, 1.45, put) : mix(1.45, .12, left), held = t > 3.5 && t < 4.72;
+      var gw = held ? V(mx + hp.x, FL + hp.y + 22) : null;
+      if (t > .32 && t <= 3.5) gl = glove(gxx, gy, -38 + 122 * k, .62); if (t <= .32) gl = glove(gx - 48, FL - 212 + Math.sin(t * 20) * 4, -30, .62);
+      if (held) gl = glove(mix(gw.x, PX, put), mix(gw.y, PT - 14, put), 84 * (1 - S(t, 3.55, 4.4)), .62); if (t >= 4.72) gl = glove(PX, PT - 14, 0, .62);
+      if (t > 1.35) s += kid({ K: MAN, h: mh, hs: 1, x: mx, d: mx + 240, w: mw, hA: t < 2.9 || t > 5.45 ? null : { x: hp.x, y: hp.y, a: ang, s: -1 }, cA: held ? .8 : .2, dip: bend * mh * .265, hB: bend > .02 ? lerpH({ x: mh * .06, y: -mh * .46, a: .14, s: -1 }, { x: mh * .10, y: -mh * .27, a: .5, s: -1 }, bend) : null, hx: -bend * mh * .075, lean: bend * .98, cv: bend * .3, ha: bend * 4, eye: bl(t, .6), smile: .25 + .5 * S(t, 4.6, 5), gaze: bend * 10 });
+      return held && t < 4.5 ? s + gl : t < 4.72 && t > 1.35 ? gl + s : t > 5.5 ? gl + s : s + gl; }
+    if (i === 1){                                                      // day one: he wants it, and leaves it
+      s = boy(t, a, { in: 1.35, off: 9.15, go: 9.7, pr: PRN[0], act: function(t){ var r = S(t, 8.05, 8.4) * (1 - S(t, 9.1, 9.4)); return { k: 0, h: RESTB, brow: 1.4 * r, ha: -5 * r, smile: .1 + .25 * r }; } }).s; gl = glove(PX, PT - 14, 0, .62); return t < 9.7 ? s + gl : gl + s; }
+    if (i === 2){                                                      // day two: snow on it; he brushes it clean
+      var br = S(t, 12.0, 12.35) * (1 - S(t, 12.75, 13.05)), wv = t > 12.25 && t < 12.85 ? Math.sin((t - 12.25) * 21) : 0, off = P(t, 12.3, 12.75);
+      s = boy(t, a, { in: 1.2, off: 12.95, go: 13.15, pr: PRN[1], ln: .16, act: function(t){ return { k: br, h: { x: PX - BX - 34 + wv * 20, y: PT - FL - 96 - 10 * Math.abs(wv), a: 1.7, s: -1 }, smile: .35, ha: -2 }; } }).s;
+      gl = glove(PX, PT - 14, wv * 3, .62) + (off < 1 ? G(path('M-34 -76 Q-34 -112 -14 -108 Q-6 -124 8 -112 Q30 -112 32 -74 Q20 -62 6 -68 Q-14 -58 -34 -76Z', '#fbfdfe') + path('M-46 -6 Q-40 -30 -20 -22 Q0 -34 20 -22 Q42 -28 46 -4Z', '#fbfdfe'), at(PX + off * 30, PT - 14 + off * off * 90, off * 40, 1) + ' opacity="' + (1 - S(off, .55, 1)).toFixed(3) + '"') : '');
+      for (var j = 0; j < 12; j++){ var u = P(t, 12.3 + j * .03, 12.95 + j * .03); if (u > 0 && u < 1) gl += '<circle cx="' + f1(PX + (rnd(j) - .3) * 110 * u) + '" cy="' + f1(PT - 80 - 50 * u * rnd(j + 9) + 190 * u * u) + '" r="' + f1(4 + 4 * rnd(j + 5)) + '" fill="#fff" opacity="' + (1 - u).toFixed(2) + '"/>'; }
+      return gl + s; }
+    if (i === 3){                                                      // day three: the wind has bent it over; he stands it up again
+      var fx = S(t, 15.0, 15.45), r3 = S(t, 14.65, 15.0) * (1 - S(t, 15.5, 15.8));
+      s = boy(t, a, { in: 1.05, off: 15.85, go: 16.0, pr: PRN[2], ln: .08, act: function(t){ return { k: r3, h: { x: PX - BX + mix(44, -26, fx), y: PT - FL - mix(40, 58, fx), a: 1.55, s: -1 }, smile: .55, ha: -2 }; } }).s; gl = glove(PX, PT - 14, mix(68, 0, fx) + 6 * Math.sin((t - 15.45) * 16) * S(t, 15.4, 15.5) * (1 - S(t, 15.5, 16)), .62); return t < 16 ? s + gl : gl + s; }
+    if (i === 4){                                                      // she comes back for it, and sees whose hands have been here
+      var GX = 700, HG2 = 480, st = a + 1.0, x4 = mix(1220, GX, 1 - Math.pow(1 - P(t, a - .1, st), 1.5)), w4 = 1 - S(t, st - .35, st), hop = Math.max(0, Math.sin((t - 17.45) * 11)) * (t > 17.45 && t < 18.02 ? 15 : 0), cmp = S(t, 17.2, 17.55), tk = S(t, 18.05, 18.35), tk2 = S(t, 18.4, 18.85), lay = S(t, 19.3, 19.85) * (1 - S(t, 21.1, 21.5));
+      var L = function(x, y){ return V(GX - x, y - FL); }, pg = L(PX + 24, PT - 36), ph = V(62, -HG2 * .43), pc = L(PX + 50, PT - 24), h4 = tk < 1 ? V(mix(mix(HG2 * .05, pc.x, cmp), pg.x, tk), mix(mix(-HG2 * .315, pc.y, cmp), pg.y, tk)) : V(mix(pg.x, ph.x, tk2), mix(pg.y, ph.y, tk2));
+      var pr = PRN[1], lh = L(pr[0] + 2, pr[1] + 24), has = t > 18.37, gg = V(GX - h4.x, FL + h4.y);
+      s = kid({ K: GIRL, h: HG2, x: x4, dir: -1, d: 1220 - x4, w: w4, tip: hop, gB: null, gA: RED, hB: { x: mix(HG2 * .05, lh.x, lay), y: mix(-HG2 * .315, lh.y, lay), a: mix(.14, 2.9, lay), s: -1 }, hA: { x: h4.x, y: h4.y, a: mix(mix(.12, 2.95, cmp), 1.5, tk), s: -1 }, cA: tk > .8 ? .7 : .2, cB: lay > .6 ? -1 : 0, eye: bl(t, .4), smile: 1 - .8 * S(t, 18.8, 19.1) + .7 * S(t, 20.6, 21.1), gaze: 14 * S(t, 18.7, 19), brow: S(t, 18.8, 19.1), ha: 9 * S(t, 18.7, 19.1), lean: .10 * lay });
+      return has ? s + glove(gg.x - 6, gg.y + 30, -8, .62) : glove(PX, PT - 14, 0, .62) + s; }
+    // the next morning: two
+    var tk5 = S(t, 24.0, 24.4), on = t > 24.62, sh = S(t, 24.65, 25.15), BX5 = 424, look = S(t, 23.35, 23.6), h5 = function(b){ var pk = { x: PX - BX5 + (b ? 24 : -34), y: PT - FL - 40, a: 1.5, s: -1 }, top5 = { x: BH * (b ? .325 : .225), y: -BH * (.735 + (b ? .02 : 0)) + 5 * Math.sin((t - 25.2) * (b ? 7 : 6.2)), a: 3.0, s: -1 }; return { pk: pk, up: top5 }; };
+    var B5 = blow(BH, t), hot5 = 1 - S(t, a + 1.05, a + 1.35), mk = function(b){ var q = h5(b), r0 = lerpH(b ? RESTB : REST, b ? B5.hB : B5.hA, hot5); var ck = { x: BH * (b ? .185 : .155), y: -BH * .715 + 1.5 * Math.sin(t * 5), a: 2.7, s: -1 }; return lerpH(lerpH(lerpH(r0, q.pk, tk5), q.up, sh), ck, S(t, 26.3, 26.8)); }, st5 = a + 1.25, x5 = mix(-90, BX5, function(k){ return k < .8 ? k * 1.1 : .88 + .12 * (1 - Math.pow(1 - (k - .8) / .2, 1.8)); }(P(t, a, st5)));
+    if (!on) gl = glove(PX - 40, PT - 14, -5, .62) + glove(PX + 40, PT - 14, 5, .62, 1);
+    var pk = S(t, 26.2, 26.7);                                          // she looks out from behind the far tree, her own hands up her sleeves
+    var peek = G(kid({ K: GIRL, h: 430, x: 0, dir: -1, d: 0, w: 0, smile: 1, eye: bl(t, .9), hA: { x: 52, y: -258, a: 2.2, s: -1 }, hB: { x: 66, y: -254, a: 2.2, s: -1 }, ha: 4 }).replace(/<ellipse cx="0.0"[^>]*>/, ''), 'transform="translate(' + f1(mix(925, 838, pk)) + ' ' + (FL - 72) + ') translate(0 ' + -FL * .92 + ') scale(.92)"');
+    return '§' + peek + '§' + gl + kid({ K: BOY, h: BH, x: x5, d: x5 + 124, w: 1 - S(t, st5 - .3, st5), hA: mk(0), hB: mk(1), gA: on ? RED : null, gB: on ? RED : null, cA: on ? (t > 24.9 && t < 26.45 ? -1 : .1) : .5, cB: on ? (t > 24.95 && t < 26.5 ? -1 : .1) : .5, eye: t > 26.6 && t < 28.2 ? 0 : bl(t, 1), smile: .15 + .85 * S(t, 24.7, 25.2), brow: look, ha: -4 * sh, thA: -1, thB: -1 }) + [0, 1].map(function(j){ return puff(mix(-90, BX5, P(t, a, st5)) + 110, FL - 392, P(t, a + .2 + j * .6, a + 1 + j * .6), 1); }).join('') + puff(BX5 + 100, FL - 392, P(t, 25.2, 26.1), 1); }
+  function gx0(){ return 330 + .6 * 520 - 48; }
+
+  // the frost, and what his hands left in it
+  function prints(t){ return PRN.map(function(p, i){ return print(p[0], p[1], p[2], t < p[3] - .06 ? 0 : S(t, p[3] - .06, p[3] + .14)); }).join(''); }
+  function defs(){ var b = function(n){ return '<filter id="b' + n + '" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="' + n + '"/></filter>'; }, lg = function(id, a, c, e){ return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="' + (e || 1) + '" stop-color="' + c + '"/></linearGradient>'; };
+    return '<defs>' + b(6) + '<filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#2a4258" flood-opacity=".32"/></filter>' + lg('sky', '#9fbdd0', '#f1e6d6', .78) + lg('gnd', '#f3f7f9', '#cfdde7') + lg('frost', '#eef5f9', '#cfdde8') + '<radialGradient id="sun"><stop offset="0" stop-color="#fff1cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff1cf" stop-opacity="0"/></radialGradient><radialGradient id="vig" cx=".5" cy=".5" r=".8"><stop offset=".6" stop-color="#1d3449" stop-opacity="0"/><stop offset="1" stop-color="#1d3449" stop-opacity=".3"/></radialGradient></defs>'; }
+  // camera: near the ground for the glove, a step back for the people, in on the prints, in on the pair, back for the end
+  var CAM = [[-1, 1.6, 480, 1200], [1.4, 2.9, 1.22, 520, 1130], [6.2, 6.4, 1.62, 500, 1180], [7.3, 8.2, 2.35, 520, 1140], [8.95, 9.55, 3.3, 545, 1165], [9.75, 10.6, 1.62, 520, 1180], [12.9, 14.6, 1.72, 525, 1185], [16.3, 17.2, 1.62, 590, 1180], [18.8, 19.7, 2.9, 580, 1175], [20.7, 21.6, 1.65, 600, 1180], [22.1, 22.3, 1.62, 520, 1180], [22.9, 23.9, 1.8, 505, 1160], [24.6, 25.2, 2.5, 510, 1120], [25.9, 27.0, 1.58, 600, 1150]];
+  function cam(i, t){ return trk(t, CAM[0][i], CAM.slice(1).map(function(q){ return [q[0], q[1], q[i + 1]]; })); }
+  var MISS = 0;
+  window.seek = window.render = function(T0){ T0 = Math.max(0, Math.min(DUR, T0)); var t = T0 - Math.max(0, Math.min(WAIT[1], T0 - WAIT[0])); MISS = 0; var z = cam(1, t), cx = cam(2, t), cy = cam(3, t), bk = '', fr = '';
+    for (var i = 0; i < 6; i++){ var o = Math.min(i ? S(t, DAY[i] - C2, DAY[i] + C2) : 1, 1 - S(t, DAY[i + 1] - C2, DAY[i + 1] + C2)); if (o < .004) continue; var s = scene(i, t), q = s.split('§'); if (q.length > 1){ bk += G(q[1], 'opacity="' + o.toFixed(3) + '"'); s = q[2]; } fr += G(s, 'opacity="' + o.toFixed(3) + '"'); }
+    var bg = place(t).split('<!--mid-->'), nt = 0; for (i = 1; i < 6; i++) nt = Math.max(nt, 1 - Math.abs(t - DAY[i]) / .55); nt = Math.max(0, nt);
+    var a = 1 - S(t, 1.95, 2.35), e = S(T0, LASTL, LASTL + .7), e2 = S(T0, LASTL + 1.3, LASTL + 2.0), tx = '';
+    if (a > .003) tx += '<g opacity="' + a.toFixed(3) + '"><text class="ol" x="540" y="372">Somebody lost</text><text class="ol" x="540" y="472">a glove.</text></g>';
+    if (e > .003) tx += '<text class="ol" x="540" y="356" opacity="' + e.toFixed(3) + '">She came back for one.</text>'; if (e2 > .003) tx += '<text class="ol" x="540" y="462" opacity="' + e2.toFixed(3) + '">She left two.</text>';
+    $('sv').innerHTML = defs() + '<g transform="translate(540 960) scale(' + z.toFixed(4) + ') translate(' + f1(-cx) + ' ' + f1(-cy) + ')">' + bg.join(bk) + prints(t) + fr + '</g>' + snow(T0, Math.max(a, S(T0, LASTL - .5, LASTL))) + '<rect width="1080" height="1920" fill="#22405c" opacity="' + (.30 * sm(nt)).toFixed(3) + '"/><rect width="1080" height="1920" fill="url(#vig)"/>' + tx; window.__miss = MISS; };
+  window.DURATION = DUR; window.HOLDS = [[LASTL + 2.0, DUR]]; window.COVER = 26.2; window.setVoice = function(){};
+  // ================= SOUND: real recordings only (scripts/showreel/foley.py): boots in snow, wool, breath on cold hands, snow brushed off, her giggle =================
+  (function(){ var ST = [.62, 1.7, 2.42, 3.6, 4.58, 5.72], Q = [{ clip: 'wind', bed: true, at: 0, len: DUR, db: -43, lp: 1400, env: [[0, 0], [13.3, 0], [14.7, 4], [16.7, 0], [22.7, -3], [DUR, -5]] }, { clip: 'birds2', bed: true, at: 22.2, len: DUR - 22.2, db: -40, lp: 4200, fin: 2, fout: .8, pan: .4 }], n = 0, nb = 0;
+    var st = function(at, db, pan, rate){ Q.push({ clip: 'snow_step', at: +at.toFixed(2), from: ST[n % 6], len: .3, rate: (rate || 1) + .03 * (n % 4), db: db, lp: 5600, hp: 110, fout: .12, pan: pan }); n++; };
+    var walk = function(a, b, k, db, p0, p1, rate){ for (var i = 0; i < k; i++) st(a + (b - a) * (i + .5) / k, db - (i % 2), p0 + (p1 - p0) * i / k, rate); };
+    var wool = function(at, db, len, pan, i){ Q.push({ clip: i % 2 ? 'cloth2' : 'cloth1', at: at, from: .02 + .03 * (i % 4), len: len, rate: .95 + .02 * (i % 6), db: db, lp: 5200, pan: pan, fin: .05, fout: .15 }); };
+    var breath = function(at, db, i){ Q.push({ clip: 'breath_out', at: at, from: .42, len: .5, rate: 1.08 + .04 * (nb++ % 5), db: db, lp: 5200, fin: .1, fout: .2, pan: -.2 }); };
+    walk(0, 1.1, 5, -17, -.1, .7, 1.2); Q.push({ clip: 'giggle', at: .12, from: 0, len: .5, db: -21, pan: .1 }); Q.push({ clip: 'snow_deep', at: .84, from: 1.62, len: .3, db: -19, lp: 3600, fout: .15 });                 // she runs by; the glove lands
+    walk(1.5, 3.0, 4, -19, -.6, -.15, .86); wool(3.05, -23, .5, -.1, 0); Q.push({ clip: 'snow_deep', at: 3.42, from: 3.26, len: .25, db: -21, lp: 4600, fout: .12 }); wool(3.68, -24, .45, -.05, 1); wool(4.62, -20, .3, 0, 2); walk(5.4, 6.7, 4, -20, .1, .8, .88);
+    [[6.3, 7.55], [10.6, 11.7], [13.7, 14.65]].forEach(function(q, i){ walk(q[0], q[1], 4, -20, -.7, -.15, 1.1); breath(q[0] + .35, -22, i); if (!i) breath(q[0] + 1.0, -24, i + 1); });
+    Q.push({ clip: 'snow_deep', at: 7.9, from: 2.36, len: .3, db: -22, lp: 3000, fout: .16 }); wool(8.3, -26, .4, 0, 3); walk(9.75, 10.6, 3, -21, 0, .6, 1.12);                                                     // his palm on the frost
+    [12.3, 12.46, 12.62].forEach(function(a, i){ Q.push({ clip: 'snow_deep', at: a, from: [1.62, 2.46, 4.76][i], len: .2, db: -18 - i, lp: 6500, fout: .08 }); }); walk(13.2, 13.9, 3, -21, 0, .6, 1.12);
+    wool(15.02, -21, .4, 0, 4); walk(16.05, 16.5, 2, -21, .1, .5, 1.12);
+    walk(16.45, 17.3, 4, -19, .8, .25, 1.16); st(17.62, -20, .2, 1.2); st(17.92, -21, .2, 1.25); Q.push({ clip: 'giggle', at: 17.56, from: .1, len: .4, db: -24, pan: .25, rate: 1.03 }); wool(18.06, -20, .35, .1, 5); Q.push({ clip: 'snow_deep', at: 19.72, from: 3.26, len: .3, db: -23, lp: 2800, fout: .16, rate: .94 });
+    walk(22.25, 23.4, 4, -20, -.7, -.15, 1.1); breath(22.5, -22, 1); breath(23.05, -25, 2);
+    wool(24.02, -22, .35, 0, 6); wool(24.6, -17, .5, 0, 7); wool(24.98, -19, .4, 0, 8); breath(25.25, -23, 0); wool(26.35, -20, .5, 0, 9); Q.push({ clip: 'giggle', at: 26.75, from: 0, len: .5, db: -25, pan: .6, lp: 4200, rate: .97 });
+    Q.forEach(function(c){ if (!c.bed && c.at > 9.6) c.at = +(c.at + .7).toFixed(2); else if (c.bed && c.at > 9.6) { c.at += .7; c.len = DUR - c.at; } }); Q.sort(function(a, b){ return a.at - b.at; }); window.CUES = { dur: DUR, foley: Q }; })();
+  (function(){ var c = $('paper'), x = c.getContext('2d'), W = 540, H = 960, im = x.createImageData(W, H);
+    for (var y = 0; y < H; y++) for (var q = 0; q < W; q++){ var i = (y * W + q) * 4, v = 128 + (rnd(i * .37) - .5) * 80 + (rnd((y >> 1) * 541 + (q >> 1) * 1.7) - .5) * 60 + (rnd(y * 1.3) - .5) * 14; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); })();
+  Promise.all([document.fonts.load("600 84px 'Cormorant Garamond'"), document.fonts.load("700 40px 'Caveat'")]).then(function(){ return document.fonts.ready; }).then(function(){ window.seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

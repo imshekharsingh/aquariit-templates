@@ -8,6 +8,20 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~21:20 IST · claude/project-thread-bauu45 · One Last Thing: red glove, half pencil, first night, cat
+- Red glove (Sun 3 Jan), First night alone (Tue 5), Is this your cat? (Wed 6): showreel.yml, configs design/story-samples/showreel-story-11-red-glove, -13-first-night, -14-cat, 3 parts each.
+- Half pencil (Mon 4 Jan): Blender film story_pencil.py (724 frames, 16 samples, 1080x1920), sound snd_story_pencil.py. All four are in design/render-queue; the spare key, button and soup now get captions and sound by themselves after their render.
+- Covers, post texts, review files and new CC0 recordings are in. Coordinator passed all four cuts. Nobody has listened to the mixes.
+- The run to Wed 6 Jan is complete; no more mum stories in it.
+## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: four new films as scenes (31 Dec to 5 Jan), six rows in the app
+- tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
+- techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
+- review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
+- Blender render: a part may take 4 hours (was 2; slow machines need twice the time), one stopped part no longer stops the others, and keep_from=<run id> renders only the parts that run did not finish.
+- af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
+- Controller and waterproof phone models fixed at full size (smooth seam, round stick seats, closed seal): small cuts hide this, so draw one full-size still per model before a full render.
+- Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
+Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
 ## 24 Dec 2026 ~20:45 IST · claude/post-on-the-minute · Uploads get ready early and go up at his time
 - ig-publish.yml now starts 10 min before the approved time, prepares the video and waits; src/worker.js autoReady is asked every 30 s and again in the last claim.
 - Not fit, undo, hold, switch-off, changed files or a later time while it waits: stops as if never started. Tests: scripts/qa/post-once-test.mjs part 4.
@@ -5466,6 +5480,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~16:00 IST (web new-look trials): the client sent the timetable back for a dark look ("aligns with web channels theme"). All eight scenes (100 to 107) are dark now: README "Paper look" 7 has the colours. Lessons: an all-dark roll can't be seen, so rolling sheets have a warm yellow back; the page must be a step lighter than the desk; glossy sheets reflect the lamp over their words. The timetable renders again tonight at 17:45 IST, then the dropdown.
 - 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.
+- 24 Dec 2026 ~17:10 IST (Turns Out builder): small moving cuts of golf ball (Mon 28), drink can (Wed 30), jeans (Fri 1 Jan) and teapot (Mon 4 Jan, new, Nº 13) checked frame by frame with the words on. Fixed: words no longer jump between top and bottom without a reason, the jeans words are off the belt seam, the teapot's tea is real clear tea (light bends through it, amber grows with depth; the stream and its drop are one body of liquid: a voxel remesh in teapot.py). Also ready: Nº 15 clear tape that tears to a point (Wed 6 Jan), tape_split.py. All five post at 13:00. All full renders go through the render queue.
+- 24 Dec 2026 ~16:45 IST (second Turns Out builder): two new hidden Turns Out reels, scenes, words, sounds, covers and post text in: Nº 12 wobbling table (Sun 3 Jan, c3-why-table-wobbles, 588 frames, voice_run 51569917114) and Nº 14 zip that splits open (Tue 5 Jan, c3-why-zip-splits, 588 frames, voice_run 51569945827). Both wait for the shared render queue. The egg cover now says "Peeling wrecks your egg?" to match its opening.
 - 24 Dec 2026 18:35 IST: the reworked zoom reel (Tech, tonight 21:30) is up for the client's approval; the crying baby reel has its words and cover, still hidden.
 - 24 Dec 2026 ~18:50 IST: up for the client's approval: manhole (Fri 25, 13:00), dog at the bus stop (Fri 25, 13:00), tree by the gate (Sat 26, 13:00).
 - 24 Dec 2026 ~19:05 IST: re.toggle films are made by toggle-film.yml from scripts/toggle/<piece> (source, lettering, CC0 recordings), compared with the film that was looked at, and kept only in R2 as v/<reel>.mp4.

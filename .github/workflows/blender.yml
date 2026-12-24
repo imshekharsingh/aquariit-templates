@@ -22,10 +22,11 @@ on:
         options: ['1', '2', '4', '8', '12', '16']
         default: '8'
       at_once:
-        description: 'Jobs allowed to run at the same time (long reels: 16 parts, 8 at once; a part stops at 120 minutes)'
+        description: 'Jobs allowed to run at the same time (long reels: 16 parts, 8 at once; a part stops at 240 minutes; the slowest machines need twice the time of the fastest)'
         type: choice
         options: ['4', '8', '12', '16']
         default: '16'
+      keep_from: { description: 'Run id of a stopped render of the SAME scene, frames and parts, at most a day old: its finished parts are kept and only the rest is rendered', default: '' }
       preview:
         description: 'Also print a small preview into the log. The log is PUBLIC: examples and tests only, never an unposted reel'
         type: boolean
@@ -33,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   SCENE: ${{ inputs.scene }}
@@ -41,6 +43,7 @@ env:
   FIRST: ${{ inputs.first }}
   SAMPLES: ${{ inputs.samples }}
   PARTS: ${{ inputs.parts }}
+  KEEP: ${{ inputs.keep_from }}
 
 jobs:
   plan:
@@ -52,14 +55,20 @@ jobs:
       - id: p
         run: |
           [[ "$SCENE" =~ ^[a-z0-9_-]+$ && "$NAME" =~ ^[a-z0-9-]{1,40}$ && "$FRAMES" =~ ^[0-9]+$ && "$FIRST" =~ ^[0-9]+$ && "$FIRST" -lt "$FRAMES" && "$SAMPLES" =~ ^[0-9]+$ && "$PARTS" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
-          echo "list=[$(seq -s, 0 $((PARTS - 1)))]" >> "$GITHUB_OUTPUT"
+          [[ "$KEEP" =~ ^[0-9]*$ ]] || { echo "::error::bad run id"; exit 1; }
+          have=''; [ -z "$KEEP" ] || have=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$KEEP/artifacts?per_page=100" --jq '.artifacts[] | select(.expired | not) | .name | select(startswith("blender-frames-")) | ltrimstr("blender-frames-")')
+          list=$(for p in $(seq 0 $((PARTS - 1))); do grep -qx "$p" <<<"$have" || echo "$p"; done | paste -sd,)
+          [ -n "$list" ] || { echo "::error::nothing left to render"; exit 1; }
+          echo "parts to render: $list"; echo "list=[$list]" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   frames:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
-      fail-fast: true
+      fail-fast: false      # a part that stops must not take the others with it: finished parts are kept (keep_from, or re-run the failed jobs)
       max-parallel: ${{ fromJSON(inputs.at_once) }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.list) }}
@@ -106,6 +115,14 @@ jobs:
           pattern: blender-frames-*
           merge-multiple: true
           path: frames
+      - uses: actions/download-artifact@v4
+        if: inputs.keep_from != ''
+        with:
+          pattern: blender-frames-*
+          merge-multiple: true
+          path: frames
+          run-id: ${{ inputs.keep_from }}
+          github-token: ${{ github.token }}
       - name: Join
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null

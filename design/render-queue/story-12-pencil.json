@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "story_pencil",
+    "name": "story-12-pencil",
+    "frames": "724",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-12-pencil",
+    "captions": "story_pencil.captions.json",
+    "sound": "snd_story_pencil.py"
+  }
+}

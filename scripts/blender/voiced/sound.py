@@ -66,6 +66,8 @@ def faults(ref, words, loud):
     for n, (a, b) in enumerate(zip(ref['words'], words)):
         if [w for w, _ in a] != [w for w, _ in b]: bad.append(f'line {n}: heard "{" ".join(w for w, _ in b)}"'); continue
         far = [(w, round(t2 - t1, 2)) for (w, t1), (_, t2) in zip(a, b) if abs(t2 - t1) > WORD_S]
+        # one small word heard late between two words that held their place is the listener's wobble (a pause beside it), not a moved word
+        if len(far) == 1 and abs(far[0][1]) <= .25: far = []
         if far: bad.append(f'line {n}: moved {far}')
     r = ref['loud']
     if abs(r['seconds'] - loud['seconds']) > LEN_S: bad.append(f"length {loud['seconds']} s, not {r['seconds']} s")

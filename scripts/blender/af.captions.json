@@ -1,0 +1,152 @@
+[
+ {
+  "from": 0.0,
+  "to": 3.25,
+  "pill": "Air fryer, or {o:your own oven?}",
+  "y": 112,
+  "size": 46
+ },
+ {
+  "from": 0.0,
+  "to": 1.49,
+  "lines": [
+   "Thinking of an {o:air fryer?}"
+  ],
+  "y": 222
+ },
+ {
+  "from": 1.49,
+  "to": 3.25,
+  "lines": [
+   "Check your {o:oven} first."
+  ],
+  "y": 222
+ },
+ {
+  "from": 3.55,
+  "to": 6.28,
+  "lines": [
+   "An air fryer is just a",
+   "{o:small oven} with a",
+   "{o:strong fan.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 6.28,
+  "to": 7.22,
+  "lines": [
+   "{o:Hot air} rushes",
+   "round the food,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 7.22,
+  "to": 9.35,
+  "lines": [
+   "so it goes {o:crisp.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 9.65,
+  "to": 11.16,
+  "lines": [
+   "Your oven may",
+   "have {o:a fan, too.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 11.16,
+  "to": 13.15,
+  "lines": [
+   "Look for {o:this symbol.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.45,
+  "to": 14.1,
+  "lines": [
+   "Got it?"
+  ],
+  "y": 130
+ },
+ {
+  "from": 14.1,
+  "to": 15.5,
+  "lines": [
+   "Then put your fries",
+   "on a {o:wire rack,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 15.5,
+  "to": 16.14,
+  "lines": [
+   "in {o:one layer,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 16.14,
+  "to": 18.35,
+  "lines": [
+   "so the {o:air} gets",
+   "{o:underneath.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 18.65,
+  "to": 19.76,
+  "lines": [
+   "Cooking for {o:one or two?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 19.76,
+  "to": 21.2,
+  "lines": [
+   "The {o:air fryer} still wins."
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.2,
+  "to": 24.15,
+  "lines": [
+   "In one test, it used",
+   "{o:a third} of the energy."
+  ],
+  "y": 130
+ },
+ {
+  "from": 24.45,
+  "to": 25.38,
+  "lines": [
+   "Feeding {o:a family?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 25.38,
+  "to": 25.86,
+  "lines": [
+   "Keep the {o:oven,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 25.86,
+  "to": 28.6,
+  "lines": [
+   "and keep {o:your counter.}"
+  ],
+  "y": 130
+ }
+]
