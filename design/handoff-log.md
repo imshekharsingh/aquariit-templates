@@ -8,6 +8,13 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~18:55 IST · claude/retoggle-uploads-on · re.toggle uploads on (Instagram + Shorts)
+- Client 18:49 IST: first piece today. Instagram key check 51592954717 and Shorts check 51592842341 OK; his approval in the app is still the only release.
+## 24 Dec 2026 ~18:30 IST · claude/fifth-slot-retoggle · re.toggle (fifth channel) joins the Instagram and Shorts uploaders, both switched off
+- Channel key "toggle", @re.toggle, slot 5, secret INSTAGRAM_TOKEN_5, reels showreel-toggle-<n>-<name>. design/auto-post.json channels.toggle and youtube.channels.toggle are off: nothing uploads until the key check, a dry run and his approval.
+- /yt/connect?ch=toggle takes only re.toggle's own YouTube channel. Connecting any channel now also asks for comments and numbers; connected channels are untouched.
+- Instagram ended all four keys ~18:08 IST while the account was being made. An approved reel now waits for the new key and goes up once, instead of failing after 2 tries (design/auto-post.md).
+- App (Studio app thread's part): the re.toggle row says "Not started yet" on today only, Channel details and logos added.
 ## 24 Dec 2026 ~17:20 IST · claude/project-thread-bauu45 · One Last Thing: Mum's soup, Eaten?
 - Mum's soup (Wed 30 Dec): Blender film story_soup.py (636 frames, 16 samples), sound snd_story_soup.py. Next: Blender render name story-7-soup, then Blender finish.
 - Eaten? (Sat 2 Jan 2027): showreel-story-10-eaten, showreel.yml, 3 parts. Covers and post texts for both; new recordings in scripts/sound/foley. Nobody has listened to either mix.
@@ -179,6 +186,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
+## 2026-12-24 · claude/shorts-backlog-on · Older web reels start on YouTube
+- Client yes (24 Dec 15:40 IST): seven older web reels, one each morning ~09:07 IST, Fri 25 to Thu 31 Dec. Judge the views Fri 8 Jan. YouTube allowance: a Short costs 130-220 units of 10,000 a day; 100 uploads a day.
+- yt-publish.yml mode=check also names the permissions a channel's YouTube sign-in gave.
 
 ## 2026-12-24 · claude/shorts-guard-long-channels · Sharp originals of good reels are kept
 - Reposts had only Instagram's 720p copy: scripts/keep-winners.sh kept reels at 10,000+ views, which none reached before its file expired. Now 1,500+ views, and never Instagram's own copy (under 2.5 MB). A redrawn old reel can differ (kit changes): compare with the posted one before a swap.
@@ -5444,3 +5455,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.
 - 24 Dec 2026 18:35 IST: the reworked zoom reel (Tech, tonight 21:30) is up for the client's approval; the crying baby reel has its words and cover, still hidden.
 - 24 Dec 2026 ~18:50 IST: up for the client's approval: manhole (Fri 25, 13:00), dog at the bus stop (Fri 25, 13:00), tree by the gate (Sat 26, 13:00).
+- 24 Dec 2026 ~19:05 IST: re.toggle films are made by toggle-film.yml from scripts/toggle/<piece> (source, lettering, CC0 recordings), compared with the film that was looked at, and kept only in R2 as v/<reel>.mp4.

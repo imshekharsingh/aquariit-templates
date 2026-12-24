@@ -111,6 +111,7 @@ ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') ==
 ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
 ok(await attr('tech', 'data-ig') === 'none' && !!(await page.$(`[data-day="${TODAY}"] .lane-none [data-lane="tech"]`)), 'Today: Tech, with nothing chosen, is in the shared line');
 ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
+ok((await page.$$('[data-lane="toggle"]')).length === 1 && /re\.toggleNot started yet/.test(await (await lane('toggle')).textContent()), 'Today: re.toggle, not started, is one quiet word on today only, no gap on the other days');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
 ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
 ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && !(await page.$('.setup-row[data-id="setup-ig-story"]')), 'Today: To set up lists each missing channel once with Add');
