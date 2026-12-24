@@ -8789,8 +8789,8 @@
   "title": "The school play zoom",
   "note": "24 Dec 2026: today's Tech reel, made by thread 'Rethink the Tech channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-24",
-  "postAt": "17:45",
-  "hidden": false,
+  "postAt": "21:30",
+  "hidden": true,
   "aiLabel": false,
   "caption": "Do you need the phone with the bigger zoom? 🔭\nOnly if you film from far away. And then one word on the box matters more than the number: optical.\n\nDigital zoom crops the picture and stretches what's left. An optical zoom lens bends the light first, so your kid fills the whole sensor.\n\nPhones with a real long zoom, from the makers' own pages:\n📱 Galaxy S26 Ultra: 5x optical (the 100x is digital)\n📱 iPhone 18 Pro: 4x telephoto (8x \"optical-quality\")\n📱 Pixel 11 Pro: 5x optical\n\nUp close, or at the dinner table? Save your money.\n\nNot sponsored. The phone in the video is our own model, and its sensor has far fewer squares than a real one.\nSources: Which?, Samsung, Apple and Google spec pages, read 24 Dec 2026.\n\nSend this to someone choosing a phone before the next school play.\nFront row or back row? Comment one word.",
   "about": "Why 10x zoom on most phones is just a crop, what a real zoom lens does differently, and which word to look for before paying for a big zoom number.",
@@ -8836,11 +8836,10 @@
    "image": "scripts/cover/art/showreel-tech-school-play-zoom.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "The full cut, four full-size stills and the cover passed, and the stored film matches them",
-   "by": "coordinator 24 Dec 11:47 IST"
+   "ok": false,
+   "line": "Being reworked",
+   "by": "client 24 Dec 12:08 IST"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "style": {
    "lengthS": 22.3,
    "hookType": "question",
@@ -8849,7 +8848,9 @@
    "payoff": "verdict"
   },
   "format": "xray",
-  "device": "camera"
+  "device": "camera",
+  "slotNote": "24 Dec 2026: one-off late slot, the reel is being reworked today after the client's note on the voice",
+  "noReminder": true
  },
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
