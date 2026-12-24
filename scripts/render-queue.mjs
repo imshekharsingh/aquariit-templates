@@ -31,7 +31,7 @@ export const minutes = (e) => e.minutes || Math.ceil(e.inputs.frames * 90 / mach
 export function isRunOf(e, run) {
   if (Date.parse(run.created_at) < parseIst(e.since)) return false;
   const t = run.display_title;
-  if (e.workflow === 'showreel.yml') return t.startsWith(`Showreel · ${e.inputs.config}`) && !t.includes('(preview)');
+  if (e.workflow === 'showreel.yml') return t.startsWith(`Showreel · ${e.inputs.config}`) && t.includes('(preview)') === !!e.inputs.seconds;
   const m = t.match(/^Blender render · ([\w-]+)(?: · ([\w-]+))? \(/);
   return !!m && m[1] === e.inputs.scene && (!m[2] || m[2] === e.inputs.name);
 }

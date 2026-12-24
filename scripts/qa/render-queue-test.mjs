@@ -20,6 +20,7 @@ assert.equal(check('x', e), ''); assert.equal(machines(e), 8); assert.ok(minutes
 const run = (t, at = '2026-12-24T12:00:00Z') => ({ display_title: t, created_at: at });
 assert.ok(isRunOf(e, run('Blender render · timetable · 100-timetable (1080x1920)'))); assert.ok(isRunOf(e, run('Blender render · timetable (1080x1920)')));
 assert.ok(!isRunOf(e, run('Blender render · timetable · speed-test (1080x1920)'))); assert.ok(!isRunOf(e, run('Blender render · timetable (1080x1920)', '2026-12-24T06:00:00Z')), 'an older render does not count');
+const pv = { workflow: 'showreel.yml', inputs: { config: 'a/b.json', seconds: '24.1' }, since: e.since }; assert.ok(isRunOf(pv, run('Showreel · a/b.json (preview)', '2026-12-24T13:00:00Z')) && !isRunOf(pv, run('Showreel · a/b.json', '2026-12-24T13:00:00Z')));
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
 console.log('render queue: rules hold');
