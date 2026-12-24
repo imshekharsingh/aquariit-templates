@@ -58,6 +58,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
 
+## 2026-12-24 · claude/shorts-guard-long-channels · Sharp originals of good reels are kept
+- Reposts had only Instagram's 720p copy: scripts/keep-winners.sh kept reels at 10,000+ views, which none reached before its file expired. Now 1,500+ views, and never Instagram's own copy (under 2.5 MB). A redrawn old reel can differ (kit changes): compare with the posted one before a swap.
+- The Shorts guard reads channels of up to 10,000 videos (Turns Out has 1,738).
+
 ## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
 - Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.
 - A look-alike that is really another reel: add its video id to shorts.json reels.<reel>.notSame.
