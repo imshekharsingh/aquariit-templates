@@ -8,12 +8,14 @@ Format (at most 6 lines):
 
 
 
-## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: 4K TV (Thu 31 Dec) and soundbar (Sat 2 Jan) as scenes
+## 24 Dec 2026 ~17:45 IST · claude/project-thread-qystso · Tech: four new films as scenes (31 Dec to 5 Jan), six rows in the app
 - tv.py (624 frames) and bar.py (689), captions, private sound (voiced/tv, bar + mix files; three new CC0 recordings in rec/). Both passed the coordinator's review on small cuts and stills.
 - techlook/soft.py: woven cloth, piping and cushions for anything upholstered; smooth couches read as plastic.
 - review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
 - Blender render: a part may take 4 hours (was 2; slow machines need twice the time), one stopped part no longer stops the others, and keep_from=<run id> renders only the parts that run did not finish.
-Next: Blender sound for pad, wet, tv, bar, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
+- af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
+- Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
+Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
 ## 24 Dec 2026 ~16:55 IST · claude/project-thread-g1rbg8 · Web new-look trials: five January reels, swipe and shaking card fixed
 - scripts/blender: nightlogo, chatup, popupx, textswell, pricetear (Sat 2 to Wed 6 Jan, 13:00): scene, captions, sound script, voice text. Small films, covers and app entries still to come.
 - swipe.py pulls the row twice at the end; shycard.py: the card's lower half no longer dips under its slot (seen at 13.0 s), the code card sits a little higher; new dark covers for both.

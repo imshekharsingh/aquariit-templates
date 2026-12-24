@@ -1,0 +1,146 @@
+[
+ {
+  "from": 0.0,
+  "to": 5.35,
+  "pill": "Stronger robot vacuum: {o:worth it?}",
+  "y": 112,
+  "size": 46
+ },
+ {
+  "from": 0.0,
+  "to": 1.45,
+  "lines": [
+   "This robot vacuum claims"
+  ],
+  "y": 222
+ },
+ {
+  "from": 1.45,
+  "to": 3.45,
+  "lines": [
+   "{o:20,000} pascals",
+   "of suction."
+  ],
+  "y": 222
+ },
+ {
+  "from": 3.45,
+  "to": 5.35,
+  "lines": [
+   "This one, {o:8,000.}"
+  ],
+  "y": 222
+ },
+ {
+  "from": 5.6,
+  "to": 7.97,
+  "lines": [
+   "But with sand, in",
+   "{o:one carpet test,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 7.97,
+  "to": 8.63,
+  "lines": [
+   "the {o:small number}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 8.63,
+  "to": 10.85,
+  "lines": [
+   "picked up",
+   "{o:twice as much.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 11.1,
+  "to": 13.01,
+  "lines": [
+   "The number only tells you",
+   "{o:how hard it pulls.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.01,
+  "to": 15.35,
+  "lines": [
+   "A {o:brush} has to",
+   "lift the dirt first."
+  ],
+  "y": 130
+ },
+ {
+  "from": 15.6,
+  "to": 17.51,
+  "lines": [
+   "So before you pay for",
+   "a {o:bigger number,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 17.51,
+  "to": 18.45,
+  "lines": [
+   "look at {o:your floor.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 18.65,
+  "to": 19.78,
+  "lines": [
+   "Mostly {o:hard floors?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 19.78,
+  "to": 20.56,
+  "lines": [
+   "You can {o:skip it.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 20.56,
+  "to": 21.92,
+  "lines": [
+   "{o:Thick carpet?} Look for",
+   "a carpet test,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.92,
+  "to": 23.65,
+  "lines": [
+   "and a {o:good brush.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 23.95,
+  "to": 25.22,
+  "lines": [
+   "And pick up",
+   "{o:your socks.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 25.22,
+  "to": 28.1,
+  "lines": [
+   "No number",
+   "helps with that."
+  ],
+  "y": 130
+ }
+]

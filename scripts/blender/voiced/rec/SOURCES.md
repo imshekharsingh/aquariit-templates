@@ -2,14 +2,13 @@
 
 All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datasets/Fhrozen/FSD50k), licence read from its metadata on 24 Dec 2026.
 
+- 116608: "MrM_OldAutoFocus_Nikon2020.wav" by mrmccormack, https://freesound.org/s/116608/
 - 14060: "7.wav" by adcbicycle, https://freesound.org/s/14060/
 - 14186: "38.wav" by adcbicycle, https://freesound.org/s/14186/
-- 16031: "toycarwheels.wav" by hookhead, https://freesound.org/s/16031/
-- 46629: "quick lines with marker on paper.wav" by 123jorre456, https://freesound.org/s/46629/
-- 97437: "Video Game Controller.aiff" by spudwaffle, https://freesound.org/s/97437/
-- 116608: "MrM_OldAutoFocus_Nikon2020.wav" by mrmccormack, https://freesound.org/s/116608/
+- 144873: "ZOOM0148~(3).WAV" by firefighterlintz, https://freesound.org/s/144873/
 - 146977: "Desk Thud.wav" by JWMalahy, https://freesound.org/s/146977/
 - 154695: "SHOWER_ON_1-2.aif" by mistorcaveman, https://freesound.org/s/154695/
+- 16031: "toycarwheels.wav" by hookhead, https://freesound.org/s/16031/
 - 162865: "3 Glass Hits FF321.aif" by martinimeniscus, https://freesound.org/s/162865/
 - 201285: "Rubber duck toy squeaking.wav" by panmaterac, https://freesound.org/s/201285/
 - 211246: "PageRustle" by Tomoyo Ichijouji, https://freesound.org/s/211246/
@@ -22,6 +21,7 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 270360: "Pencil.wav" by asuli513, https://freesound.org/s/270360/
 - 270871: "Nikon D800 Shutter 1_125 Sec noLens.mp3" by spy15, https://freesound.org/s/270871/
 - 272065: "Thrown Object" by Bexhillcollege, https://freesound.org/s/272065/
+- 28013: "Vacuum_Power.wav" by Konamiuss, https://freesound.org/s/28013/
 - 320786: "QF23 QANTAS A330 to Bangkok 3.WAV" by freesoundjon01, https://freesound.org/s/320786/
 - 324332: "water gurgle.wav" by noahspidey2, https://freesound.org/s/324332/
 - 330523: "Ball dropping on bench.wav" by casemundy, https://freesound.org/s/330523/
@@ -29,7 +29,9 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 333404: "Cheer 2.wav" by jayfrosting, https://freesound.org/s/333404/
 - 336487: "Boom_01.wav" by Faulkin, https://freesound.org/s/336487/
 - 338254: "theater_audience_mincing.wav" by leo153, https://freesound.org/s/338254/
+- 344553: "Salt Shaker;Shaken.wav" by dster777, https://freesound.org/s/344553/
 - 345092: "tape measure sounds.wav" by metrostock99, https://freesound.org/s/345092/
+- 352266: "Hand Dryer 4 (no hand movement) .wav" by 1chris.murray1, https://freesound.org/s/352266/
 - 362759: "coins dropping on ceramic plate.wav" by tec studios, https://freesound.org/s/362759/
 - 364106: "Wooden_Drawer_open_close_1 (of 2)" by Rudmer_Rotteveel, https://freesound.org/s/364106/
 - 367273: "Counting coins into a bowl.wav" by tec studios, https://freesound.org/s/367273/
@@ -42,6 +44,7 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 386426: "Water + glass bottle, sloshing 2" by giddster, https://freesound.org/s/386426/
 - 389690: "Small Knife Whoosh.wav" by meggiepie, https://freesound.org/s/389690/
 - 391181: "newborn baby crying" by gumballworld, https://freesound.org/s/391181/
+- 391767: "METAL SFX & FOLEY, Fast light metal scrapes on sand paper.wav" by Alexbuk, https://freesound.org/s/391767/
 - 391948: "small splash" by ssierra1202, https://freesound.org/s/391948/
 - 398039: "water splash 2" by swordofkings128, https://freesound.org/s/398039/
 - 400699: "Typing (Cherry MX Blue Switches)" by jameslovescode, https://freesound.org/s/400699/
@@ -57,6 +60,7 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 406278: "hit - wooden 09.wav" by Anthousai, https://freesound.org/s/406278/
 - 406664: "Head dunk into bathtub_deeper water splash.wav" by tlcolbe, https://freesound.org/s/406664/
 - 413566: "Refrigerator Hum" by p0lter, https://freesound.org/s/413566/
+- 414467: "Kitchen drawer opening" by giddster, https://freesound.org/s/414467/
 - 415236: "rain_tin_roof.flac" by Cheeseness, https://freesound.org/s/415236/
 - 416619: "clock ticking fast" by davidqr, https://freesound.org/s/416619/
 - 417995: "Food in a frying pan" by derjuli, https://freesound.org/s/417995/
@@ -64,3 +68,5 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 418385: "Inside Airplane.wav" by Mrthenoronha, https://freesound.org/s/418385/
 - 422649: "SFX Player Action: Phone Put Down" by trullilulli, https://freesound.org/s/422649/
 - 426363: "Fridge Door Closing" by pbharri, https://freesound.org/s/426363/
+- 46629: "quick lines with marker on paper.wav" by 123jorre456, https://freesound.org/s/46629/
+- 97437: "Video Game Controller.aiff" by spudwaffle, https://freesound.org/s/97437/
