@@ -5218,3 +5218,7 @@ When a new cover, video or caption cancels an approval, the Today row and the "s
 
 ## 24 Dec 2026 ~09:15 IST · Dad learns to text up for approval
 showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s) and its cover. The run is red on the sound-source line only. The client answered "Yes, show it in the app" (24 Dec 09:09 IST) on a card that named the failed sound check, after choosing "Keep the sound I heard" (08:46 IST). Look: the coordinator. It uploads only if the client approves it in the app.
+
+## 24 Dec 2026, Studio app: Turns Out's new look starts Friday
+- Client 09:15 IST: start the new 3D look now on web and Turns Out. Manhole covers moves from Sat 26 to Fri 25 Dec 20:00; the escalator reel takes Sat 26 Dec 20:00 (was Tue 29), still being finished. Both need the client's approval.
+- Web dates are untouched: at 09:17 IST the client asked to see the web plan first.
