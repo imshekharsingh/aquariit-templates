@@ -10308,5 +10308,125 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-7-soup.jpg"
   }
+ },
+ "showreel-tech-new-drive": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "New laptop, or just a new drive?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/newdrive.py, artwork in gear/, words in newdrive.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Slow laptop? Check what's inside before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nSend this to someone about to buy a new laptop. HDD or SSD, what does yours say? 👇",
+  "about": "New laptop or new drive: an old laptop with a hard drive starts slowly because an arm has to wait for a spinning disk. Check Task Manager > Performance > Disk; if it says HDD, an SSD may be all it needs.",
+  "concept": "A laptop is stuck on its loading ring. A hard drive with its lid off shows an arm waiting for orange spots to come round. Two laptops start together, one ready at 16 seconds, one at 47. Then the check in Task Manager and the drive swapped.",
+  "keywords": [
+   "slow laptop fix",
+   "new laptop or ssd upgrade",
+   "hdd vs ssd laptop",
+   "how to check if you have an ssd",
+   "replace hard drive with ssd",
+   "make old laptop faster"
+  ],
+  "hashtags": [
+   "#laptop",
+   "#ssd",
+   "#techtips",
+   "#windows11",
+   "#savemoney"
+  ],
+  "sources": [
+   {
+    "title": "Principled Technologies (paid for by Microsoft): 38 laptops, start-up with a hard drive and an SSD",
+    "url": "https://www.principledtechnologies.com/Microsoft/Windows10-SSD-productivity-0119-v5.pdf"
+   },
+   {
+    "title": "Which?: will an SSD improve my laptop?",
+    "url": "https://www.which.co.uk/news/article/will-an-ssd-improve-my-laptop-aa0kg8q9gjZw"
+   },
+   {
+    "title": "Winaero: find out if a drive is SSD or HDD in Windows 11",
+    "url": "https://winaero.com/how-to-find-out-ssd-nvme-or-hdd-in-a-windows-11-computer"
+   },
+   {
+    "title": "Dell: Windows 11 requirements and PC Health Check",
+    "url": "https://www.dell.com/support/kbdoc/en-ba/000189820/windows-11-scope-of-support-and-system-requirements-for-tpm"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-new-drive.jpg"
+  },
+  "style": {
+   "lengthS": 30,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a laptop and an open hard drive",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
+ },
+ "showreel-tech-router-spot": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "New router, or just a better spot?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/wifispot.py, artwork in gear/, words in wifispot.captions.json). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Bad Wi-Fi in one room? You may not need a new router. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV. Where is yours? One word 👇",
+  "about": "New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.",
+  "concept": "A small open house where Wi-Fi is light on the floor. It is bright in the corner and dim behind each wall. The router moves to the middle, the light runs out to the bed and the phone's number climbs. Then two speed tests, and the router comes out from behind the TV.",
+  "keywords": [
+   "best place for wifi router",
+   "bad wifi in one room",
+   "do i need a new router",
+   "how to improve wifi signal",
+   "wifi speed test",
+   "router placement"
+  ],
+  "hashtags": [
+   "#wifi",
+   "#router",
+   "#techtips",
+   "#homewifi",
+   "#internet"
+  ],
+  "sources": [
+   {
+    "title": "nbn: get the most from your Wi-Fi",
+    "url": "https://prod-aemcs.nbnco.com.au/learn/optimisation/wi-fi"
+   },
+   {
+    "title": "Sky: where to put your router",
+    "url": "https://www.sky.com/hello-sky/broadband/router-placement"
+   },
+   {
+    "title": "Netgear: best router location",
+    "url": "https://netgear.com/hub/wifi/routers/best-wifi-router-location"
+   },
+   {
+    "title": "Yahoo Tech: is it the router or the plan?",
+    "url": "https://tech.yahoo.com/articles/slow-internet-tell-time-router-085300963.html"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-router-spot.jpg"
+  },
+  "style": {
+   "lengthS": 30,
+   "wordsPerS": 2.8,
+   "shotChanges": 5,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a small open house lit by Wi-Fi",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
  }
 }
