@@ -1,0 +1,558 @@
+{
+ "_doc": "Every channel profile item, for the app page and for sessions: exact text or file, where it goes, what it is for. state: ok = in place, check = differed or was missing when last read, he may have changed it since, todo = still to do. Content owner: thread \"Match channel branding across Instagram and YouTube\". Public repo: no keys or passwords.",
+ "asOf": "24 Dec, 10:45",
+ "channels": [
+  {
+   "key": "web",
+   "name": "Web",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/webin20sec/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/webin20sec-logo.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "One-line web fixes",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@webin20sec",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "Why does your phone do that? 📱 The everyday web bugs, and the one line of code that fixes each. New fix daily.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "link",
+       "label": "Link to YouTube",
+       "text": "https://www.youtube.com/@webin20sec",
+       "where": "Instagram app > your profile > Edit profile > Links > Add external link",
+       "use": "Sends Instagram visitors to the Shorts channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UC5U8633TtQMlLqXNyIpEi0w",
+     "view": "https://www.youtube.com/@webin20sec",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/webin20sec-logo.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "One-line web fixes",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45. Keep it until 5 Jan, when the follow test ends."
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@webin20sec",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "Why does your phone do that? 📱 The everyday web bugs, and the one line of code that fixes each. New fix daily.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "link",
+       "label": "Link to Instagram",
+       "text": "https://www.instagram.com/webin20sec/",
+       "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
+       "use": "Sends YouTube visitors to Instagram.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "webin20sec",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tech",
+   "name": "Tech",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/techin20sec/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/techin20sec-logo.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Tech in 20 Sec",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@techin20sec",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "How everyday tech actually works.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "link",
+       "label": "Link to YouTube",
+       "text": "https://www.youtube.com/@techin20sec",
+       "where": "Instagram app > your profile > Edit profile > Links > Add external link",
+       "use": "Sends Instagram visitors to the Shorts channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UCnwb4Ysapp872-O_2eb8b5A",
+     "view": "https://www.youtube.com/@techin20sec",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/techin20sec-logo.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Tech in 20 Sec",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@techin20sec",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "How everyday tech actually works.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "link",
+       "label": "Link to Instagram",
+       "text": "https://www.instagram.com/techin20sec/",
+       "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
+       "use": "Sends YouTube visitors to Instagram.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "techin20sec",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "ok",
+       "note": "Shows on the channel after its first Short"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "name": "Turns Out",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/itturns.out/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/turnsout-logo.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Turns Out",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "todo",
+       "note": "Still \"Turns Out • Design Tips\" at 10:45."
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@itturns.out",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "Why is it like that? The real reason behind everyday things, checked.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "todo",
+       "note": "Still ends with \"New episodes daily.\" at 10:45. Take that part out."
+      },
+      {
+       "id": "link",
+       "label": "Link to YouTube",
+       "text": "https://www.youtube.com/@itturns.out2019",
+       "where": "Instagram app > your profile > Edit profile > Links > Add external link",
+       "use": "Sends Instagram visitors to the Shorts channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35. Change it if the YouTube handle changes."
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UCxSqhv7RA5HgpNE9MGta8fw",
+     "view": "https://www.youtube.com/@itturns.out2019",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/turnsout-logo.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Turns Out",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@itturns.out",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "check",
+       "note": "Still @itturns.out2019 at 10:45. Try itturns.out; if YouTube refuses it, keep the old one and tap Done."
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "Why is it like that? The real reason behind everyday things, checked.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "link",
+       "label": "Link to Instagram",
+       "text": "https://www.instagram.com/itturns.out/",
+       "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
+       "use": "Sends YouTube visitors to Instagram.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "Turns Out",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "music",
+       "label": "Your own music playlists",
+       "where": "YouTube Studio > Content > Playlists > each one > Visibility: Private",
+       "use": "Seven personal playlists showed on the channel page.",
+       "state": "todo",
+       "note": "Still public at 10:45."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "story",
+   "name": "One Last Thing",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/onelastthing.stories/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/onelastthing-logo-1080.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "One Last Thing",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@onelastthing.stories",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "Short stories with an ending you won't see coming. Send it to the person it reminds you of.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "link",
+       "label": "Link to YouTube",
+       "text": "https://www.youtube.com/@onelastthing.stories",
+       "where": "Instagram app > your profile > Edit profile > Links > Add external link",
+       "use": "Sends Instagram visitors to the Shorts channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UCVHzkgUD8WMlF7_omwnw7-w",
+     "view": "https://www.youtube.com/@onelastthing.stories",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/onelastthing-logo-1080.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 01:35"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "One Last Thing",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@onelastthing.stories",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "Short stories with an ending you won't see coming. Send it to the person it reminds you of.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "link",
+       "label": "Link to Instagram",
+       "text": "https://www.instagram.com/onelastthing.stories/",
+       "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
+       "use": "Sends YouTube visitors to Instagram.",
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "One Last Thing",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "ok",
+       "note": "Checked 24 Dec by the upload job"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "other": [
+  {
+   "key": "studio",
+   "name": "Studio app",
+   "items": [
+    {
+     "id": "icon",
+     "label": "App icon",
+     "file": "/icons/icon-512.png",
+     "where": "Used by itself when you add this app to your home screen",
+     "use": "The icon on your phone and in notifications.",
+     "state": "ok",
+     "note": "In use"
+    }
+   ]
+  },
+  {
+   "key": "meta",
+   "name": "Meta app (aquarii-templates)",
+   "open": "https://developers.facebook.com/apps/",
+   "items": [
+    {
+     "id": "icon",
+     "label": "App icon, 1024 px",
+     "file": "/channels/meta-app-icon.png",
+     "where": "App settings > Basic > App icon",
+     "use": "Meta asks for it before the app can go Live. No viewer sees it.",
+     "state": "check",
+     "note": "Only needed before the comments app goes Live."
+    },
+    {
+     "id": "privacy",
+     "label": "Privacy policy address",
+     "text": "https://templates.aquariit.com/privacy",
+     "where": "App settings > Basic > Privacy policy URL",
+     "use": "Meta needs it before the app can go Live.",
+     "state": "check",
+     "note": "Only needed before the comments app goes Live."
+    },
+    {
+     "id": "terms",
+     "label": "Terms address",
+     "text": "https://templates.aquariit.com/terms",
+     "where": "App settings > Basic > Terms of Service URL",
+     "use": "Meta needs it before the app can go Live.",
+     "state": "check",
+     "note": "Only needed before the comments app goes Live."
+    },
+    {
+     "id": "deletion",
+     "label": "Data deletion address",
+     "text": "https://templates.aquariit.com/data-deletion",
+     "where": "App settings > Basic > User data deletion",
+     "use": "Tells people how to have their comment removed from our copy.",
+     "state": "check",
+     "note": "Only needed before the comments app goes Live."
+    }
+   ]
+  }
+ ],
+ "notUsed": [
+  "YouTube banner: none of the four channels has one, and none is made yet.",
+  "Rejected or old pictures (Pay or Skip stamp, Fix the Sheet, the P.S. letter, the \"?\" Turns Out picture): never use them."
+ ]
+}

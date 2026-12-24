@@ -1,22 +1,22 @@
 {
  "web": {
-  "name": "Web in 20 Sec",
+  "name": "One-line web fixes",
   "username": "@webin20sec",
-  "bio": "One Web fix a day, in 20 seconds. Save it, ship it.",
+  "bio": "Why does your phone do that? 📱 The everyday web bugs, and the one line of code that fixes each. New fix daily.",
   "slot": "13:00–21:00 IST",
   "logo": "/channels/webin20sec-logo.png"
  },
  "tech": {
   "name": "Tech in 20 Sec",
   "username": "@techin20sec",
-  "bio": "How everyday tech actually works, in 20 seconds.",
+  "bio": "How everyday tech actually works.",
   "slot": "13:00–21:00 IST",
   "logo": "/channels/techin20sec-logo.png"
  },
  "c3": {
-  "name": "Turns Out · Design Tips",
+  "name": "Turns Out",
   "username": "@itturns.out",
-  "bio": "Design fixes you can use today. Menus, posters, slides, invites. One a day.",
+  "bio": "Why is it like that? The real reason behind everyday things, checked.",
   "slot": "13:00–21:00 IST",
   "logo": "/channels/turnsout-logo.png"
  }

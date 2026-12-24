@@ -1,0 +1,41 @@
+{
+ "name": "showreel-103-swipeaway",
+ "engine": "blender",
+ "scene": "scripts/blender/swipe.py",
+ "dur": 17.0,
+ "fps": 24,
+ "voice": {
+  "text": "Where did your page go? You swipe back to the first photo. One swipe more, and the whole page leaves. The browser thinks you meant: go back. Here's the fix: contain the swipe. Now the photos stop at the end, and the page stays put.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ },
+ "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\n\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
+ "keywords": [
+  "overscroll-behavior-x contain",
+  "swipe goes back a page",
+  "photo carousel css",
+  "disable swipe back navigation",
+  "horizontal scroll css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://drafts.csswg.org/css-overscroll-1/",
+   "note": "CSS Overscroll Behavior (W3C): contain stops scroll chaining and navigation gestures"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior-x",
+   "note": "MDN: overscroll-behavior-x"
+  }
+ ],
+ "series": {}
+}
