@@ -4,7 +4,7 @@ S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-scoop'
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
 cream=mat('cream',(.93,.87,.76),.5); rasp=mat('rasp',(.62,.018,.07),.38,coat=.35); wafer=mat('wafer',(.86,.50,.20),.6); dark=mat('dark',(.034,.008,.024),.35,coat=.4); pist=mat('pist',(.36,.50,.16),.55); counter=mat('counter',(.33,.45,.34),.7,sheen=.2)
 # --- when things happen (s), from the word times of the voice take
-B=dict(open=[.08,2.56,5.42],shut=[1.75,4.9,10.0],code=11.45,roll=14.85,rolled=16.5)
+B=dict(open=[.08,2.56,5.42,8.95],shut=[1.75,4.9,7.16,10.0],code=11.45,roll=14.85,rolled=16.5)
 W,MH,TOP=8.0,3.9,2.2; REST=TOP-.98; OPEN=TOP-MH-.98       # menu width, height and top edge; where the button waits, closed and open
 def slammed(t):
     "how long the menu has been standing open after a slam, or None"
