@@ -3,6 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
+import { onceClaim, onceMark, plannedTrial, isRepost } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
@@ -1439,7 +1440,7 @@ async function postWatch(env, now = Date.now()) {
 // ig-publish.mjs reads his approval again, checks Instagram does not already show the reel (no double post), publishes, confirms it is live and marks it
 // Posted (or reports why not: a push at once). An hour before his time a reel that would not go out gets one push with the reason.
 // Trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet. Runbook design/auto-post.md; learning log design/auto-post-log.md.
-const AUTO_PRE_MS = 60 * 60e3, AUTO_RETRY_MS = 10 * 60e3;
+const AUTO_PRE_MS = 60 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
 const autoDue = (e) => Date.parse(`${e.postOn}T${e.postAt}:00+05:30`);
 // his approvals -> one line per reel { reel, ch, postOn, postAt, at, key } (trials kept apart: { trial: true })
 export function autoEntries(approvals, caps) {
@@ -1458,8 +1459,19 @@ export const autoWindow = (e, cfg) => { const due = autoDue(e), at = Date.parse(
   return { due, from: due - AUTO_PRE_MS, to: (at > due ? at : due) + late }; };
 // one decision per approved reel near its time. state: { approvals: [...], uploaded: Set, holds: Set, off: Set (channels switched off in the app),
 // rows: {reel: ig_publish row}, tries: {reel: n}, video: {reel: bool} }. -> [{ reel, ch, due, act: 'post' | 'wait' | 'skip' | 'warn', why }]
+// one reel goes up once (24 Dec 2026: the app showed the same reel as a main reel and as a trial, and each card has its own approval). This is the
+// first look; the firm one is src/post-once.js, asked by ig-publish.mjs right before Instagram publishes. -> '' or [act, why]
+function autoTwice(e, now, state, taken) {
+  const plan = state.plan || TRIAL_PLAN || {}, repost = e.trial && isRepost(plan, e.reel, e.tday);
+  if (!e.trial && plannedTrial(plan, e.reel)) return ['warn', 'it is planned as a trial, so it only goes up from its trial card'];
+  const live = (r) => !!r && r.state !== 'failed' && (!repost || now - Date.parse(r.at) < 36 * 3600e3);
+  if (e.trial && live(state.rows[e.reel])) return ['skip', 'the same reel already went up as a normal post'];
+  if (e.trial && !repost && state.uploaded.has(e.reel)) return ['skip', 'this reel is already posted'];
+  if (taken.has(e.reel) || Object.entries(state.trials || {}).some(([d, r]) => d !== e.tday && r && r.reel === e.reel && live(r))) return ['skip', 'the same reel already goes up from another trial slot'];
+  return '';
+}
 export function autoPostPlan(now, cfg, caps, state) {
-  const out = [], max = cfg.max_attempts || 2;
+  const out = [], max = cfg.max_attempts || 2, taken = new Set();
   for (const e of autoEntries(state.approvals, caps)) {
     const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
     // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
@@ -1474,9 +1486,12 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (state.holds.has(id)) { say('skip', 'held in the app'); continue; }
     if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
     if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
+    const twice = autoTwice(e, now, state, taken); if (twice) { say(...twice); continue; }
+    if (e.trial) taken.add(e.reel);
     if (pre) { say('wait', 'all set'); continue; }
     if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
     const n = state.tries[id] || 0;
+    if (n >= AUTO_STOP) { say('skip', 'stopped: it could be a second post of the same reel'); continue; }
     if (n >= max) { say('warn', `did not post after ${n} tries`); continue; }
     if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
     say('post', n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
@@ -1492,6 +1507,7 @@ async function autoUncount(env, db, id, title) {
   await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
   try { await notifyDb(env); await sendType(env, db, 'failed', 'auto-later:' + id, { title: `${title}: upload delayed`, body: 'The studio is trying again by itself. Nothing for you to do.', url: '/', tag: 'later-' + id }); } catch { /* a missing notification never breaks posting */ }
 }
+const autoStop = (db, id) => db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, ?2, ?3, \'double-post guard\') ON CONFLICT(reel) DO UPDATE SET n = excluded.n, at = excluded.at, why = excluded.why').bind(id, AUTO_STOP, new Date().toISOString()).run();
 async function autoDb(env) {
   const db = await postDbOf(env); if (!db) return null;
   await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL)'),
@@ -2277,6 +2293,17 @@ async function postApi(request, env, p) {
     const cover = await env.REELS.head('c/' + reel + '-cover.jpg') ? await link(reel + '-cover.jpg') : null;
     return jres({ video: await link(reel + '.mp4'), cover, exp, dry: true });
   }
+  // the last question before Instagram publishes (src/post-once.js). A fault is a 503, which the job reads as "do not post"
+  if (p === '/api/post/claim') {
+    const tday = b.trial_day == null || b.trial_day === '' ? null : TRIAL_DAY.test(b.trial_day) ? b.trial_day : undefined, run = String(b.run || '').slice(0, 60), ch = String(b.channel || '');
+    if (tday === undefined || !run || !AUTO_CONFIG.channels[ch]) return jres({ error: 'bad-request' }, 400);
+    try {
+      if (b.act && b.act !== 'claim') return jres({ ok: await onceMark(db, { id: String(b.id || ''), run, act: b.act, container: b.container, media_id: b.media_id, permalink: b.permalink, now: Date.now() }) });
+      const vid = env.REELS && (await env.REELS.head('v/' + reel + '.mp4')); if (!vid) return jres({ error: 'no-video' }, 404);
+      await trialDb(env); await autoDb(env);   // the tables the check reads
+      return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, now: Date.now(), dry: b.dry === true }));
+    } catch { return jres({ error: 'db-unavailable' }, 503); }
+  }
   const row = await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first();
   if (!row || row.state === 'posted' || row.state === 'failed') return jres({ error: 'not-running', message: 'No post is running for this reel.' }, 409);
   if (p === '/api/post/sign') {   // links for the workflow to hand to Instagram (a reel being posted only)
@@ -2292,6 +2319,7 @@ async function postApi(request, env, p) {
       .bind(reel, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at).run();
     if (state === 'posted') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at').bind(reel, at).run();   // same as "I posted it"
     if (state === 'failed' && b.retry === true) { await autoDb(env); const cp = await captionsOf(env); await autoUncount(env, db, reel, pushWho(reel, cp[reel])); return jres({ ok: true }); }
+    if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, reel); }
     if (state === 'posted' || state === 'failed') await notifyPostResult(env, db, reel, state, await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first());   // "Posted ✓" or the plain reason
     return jres({ ok: true });
   }
@@ -2360,7 +2388,8 @@ async function trialApi(request, env, p) {
     await db.prepare('UPDATE ig_trial SET state = ?2, line = ?3, error = ?4, media_id = COALESCE(?5, media_id), permalink = COALESCE(?6, permalink), at = ?7 WHERE day = ?1')
       .bind(day, state, clip(b.line, 120) || POST_LINE[state], state === 'failed' ? clip(b.error, 400) || 'Something went wrong.' : null, clip(b.media_id, 40), permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, now).run();
     if (state === 'failed' && b.retry === true) { await autoDb(env); await autoUncount(env, db, 'trial:' + day, 'Web \u00b7 Trial reel'); return jres({ ok: true }); }
-    if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: post it by hand`, body: '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
+    if (state === 'failed' && b.stop === true) { await autoDb(env); await autoStop(db, 'trial:' + day); }
+    if (state === 'failed') { try { await notifyDb(env); await sendType(env, db, 'failed', 'trial-failed:' + day + ':' + cur.started, { title: `${CH_SHORT[cur.ch] || 'Web'} \u00b7 Trial reel: ${b.stop === true ? 'not posted' : 'post it by hand'}`, body: b.stop === true ? String(b.error || '').slice(0, 160) : '', url: '/#trial', tag: 'trial-' + day }); } catch { /* a missing notification never breaks posting */ } }
     return jres({ ok: true });
   }
   if (p === '/api/trial/sign') {   // links for the workflow to hand to Instagram (the day's trial, while it runs)

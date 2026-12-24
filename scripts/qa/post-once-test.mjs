@@ -1,0 +1,113 @@
+// Double-post guard test (client, 24 Dec 2026: one reel never goes up twice). Nothing is posted for real.
+// Part 1: src/post-once.js on an in-memory SQLite. Part 2: the Worker's plan. Part 3: scripts/ig-publish.mjs, two and more real runs of it, against the
+// real Worker code (same SQLite) and a mock Instagram that counts what it published. Run: node scripts/qa/post-once-test.mjs
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('POST ONCE TEST: skipped (this Node has no node:sqlite)'); process.exit(0); }
+const { default: worker, autoPostPlan } = await import('../../src/worker.js'), { onceClaim, onceMark } = await import('../../src/post-once.js');
+let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
+const mkDb = () => { const sql = new DatabaseSync(':memory:');
+  const stmt = (q) => { let a = []; const o = { bind(...x) { a = x; return o; }, async run() { const p = sql.prepare(q); return { meta: { changes: Number(p.run(...a).changes) } }; },
+    async first() { return sql.prepare(q).get(...a) || null; }, async all() { return { results: sql.prepare(q).all(...a) }; } }; return o; };
+  sql.exec("CREATE TABLE reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL); CREATE TABLE ig_publish (reel TEXT PRIMARY KEY, ch TEXT NOT NULL, state TEXT NOT NULL, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT NOT NULL, started TEXT NOT NULL); CREATE TABLE ig_trial (day TEXT PRIMARY KEY, ch TEXT, reel TEXT, first_line TEXT, kind TEXT, why TEXT, state TEXT, line TEXT, error TEXT, media_id TEXT, permalink TEXT, at TEXT, started TEXT)");
+  return { sql, DB: { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l) => { for (const x of l) await x.run(); } } }; };
+
+// ---------- part 1: the row ----------
+const NOW = Date.parse('2027-01-05T14:00:00+05:30'), H = 3600e3, iso = (t) => new Date(t).toISOString();
+const plan = { queue: [{ day: '2027-01-05', reel: 'showreel-new', kind: 'experiment' }, { day: '2027-01-06', reel: 'showreel-new', kind: 'experiment' }],
+  reposts: [{ day: '2027-01-05', reel: 'showreel-old', kind: 'winner' }, { day: '2027-01-12', reel: 'showreel-old', kind: 'winner' }, { day: '2027-01-06', reel: 'showreel-old', kind: 'winner' }] };
+const x = (o = {}) => ({ ch: 'web', reel: 'showreel-main', tday: null, video: 'e-main', container: 'C', run: 'r1', plan, now: NOW, ...o });
+const T = (o = {}) => x({ reel: 'showreel-new', tday: '2027-01-05', video: 'e-new', ...o }), O = (o = {}) => x({ reel: 'showreel-old', tday: '2027-01-05-r', video: 'e-old', ...o });
+let { sql, DB } = mkDb(), c;
+ok('a first upload gets the row', (await onceClaim(DB, x())).ok);
+ok('the same job asking again (lost answer) still holds it', (await onceClaim(DB, x())).ok);
+ok('a second job while the first is uploading: refused', (await onceClaim(DB, x({ run: 'r2' }))).code === 'running');
+ok('the same video file under another reel name: refused', (await onceClaim(DB, x({ reel: 'showreel-copy', run: 'r3' }))).code === 'twice');
+ok('the same reel on another channel is its own upload', (await onceClaim(DB, x({ ch: 'tech', run: 'r4' }))).ok);
+await onceMark(DB, { id: 'web|showreel-main', run: 'r1', act: 'unsure', now: NOW });
+c = await onceClaim(DB, x({ run: 'r5', container: 'C2' })); ok('after an unclear answer the next job gets the row AND the first upload to ask about', c.ok && c.resume === 'C');
+await onceMark(DB, { id: 'web|showreel-main', run: 'r5', act: 'posted', media_id: 'M', permalink: 'p', now: NOW });
+c = await onceClaim(DB, x({ run: 'r6' })); ok('once posted: never again, and it says where it is', !c.ok && c.code === 'already' && c.media_id === 'M');
+ok('a posted row cannot be released', !(await onceMark(DB, { id: 'web|showreel-main', run: 'r5', act: 'release', now: NOW })) && !(await onceClaim(DB, x({ run: 'r7' }))).ok);
+ok('a year later: still refused', !(await onceClaim(DB, x({ run: 'r8', now: NOW + 365 * 24 * H }))).ok);
+({ sql, DB } = mkDb());
+ok('a reel in the trial plan as a normal post: refused', (await onceClaim(DB, T({ tday: null }))).code === 'trial-only');
+ok('a trial slot that holds another reel: refused', (await onceClaim(DB, x({ tday: '2027-01-05' }))).code === 'not-planned');
+ok('the trial itself goes', (await onceClaim(DB, T())).ok);
+ok('the same new reel in a second trial slot: refused', (await onceClaim(DB, T({ tday: '2027-01-06', run: 'r2' }))).code === 'twice');
+({ sql, DB } = mkDb());
+sql.prepare('INSERT INTO reel_uploaded VALUES (?, ?)').run('showreel-main', iso(NOW - 40 * 24 * H)); sql.prepare('INSERT INTO reel_uploaded VALUES (?, ?)').run('showreel-old', iso(NOW - 40 * 24 * H));
+ok('marked posted weeks ago (by hand): refused', (await onceClaim(DB, x())).code === 'twice');
+ok('a planned repost of an old winner goes', (await onceClaim(DB, O())).ok);
+ok('dry question after it: refused, and it takes nothing', !(await onceClaim(DB, O({ run: 'r2', dry: true }))).ok);
+await onceMark(DB, { id: 'web|showreel-old|repost|2027-01-05', run: 'r1', act: 'posted', media_id: 'M', now: NOW });
+ok('the repost a second time on its date: refused', !(await onceClaim(DB, O({ run: 'r2', now: NOW + 2 * H }))).ok);
+ok('the repost in the next day\'s slot, under 36 h later: refused', !(await onceClaim(DB, O({ run: 'r2', tday: '2027-01-06-r', now: NOW + 24 * H }))).ok);
+ok('the planned repost a week later goes', (await onceClaim(DB, O({ run: 'r3', tday: '2027-01-12-r', now: NOW + 7 * 24 * H }))).ok);
+({ sql, DB } = mkDb());
+sql.prepare("INSERT INTO ig_publish (reel, ch, state, at, started) VALUES ('showreel-new', 'web', 'processing', ?1, ?1)").run(iso(NOW - 60e3));
+ok('a normal post of the trial\'s reel is running: the trial is refused', !(await onceClaim(DB, T())).ok);
+({ sql, DB } = mkDb());
+{ const rs = await Promise.all(Array.from({ length: 20 }, (_, i) => onceClaim(DB, x({ run: 'p' + i })))); ok('20 jobs in the same instant: exactly one gets the row', rs.filter((r) => r.ok).length === 1); }
+ok('a database fault throws (the job then posts nothing)', await onceClaim({ prepare() { throw new Error('D1'); } }, x()).then(() => false, () => true));
+
+// ---------- part 2: the Worker's plan ----------
+{ const cfg = { trials: true, late_hours: 24, max_attempts: 2, channels: { web: { on: true } } }, cap = { channel: 'web', caption: 'x' }, caps = { 'showreel-new': cap, 'showreel-old': cap, 'showreel-main': cap };
+  const ap = (key, reel) => ({ key, reel, state: 'approved', valid: true, day: '2027-01-05', time: '14:00', at: iso(NOW - 5 * H) });
+  const go = (approvals, st = {}) => autoPostPlan(NOW + 60e3, cfg, caps, { approvals, plan, uploaded: new Set(), holds: new Set(), off: new Set(), rows: {}, trials: {}, tries: {}, video: { 'showreel-new': true, 'showreel-old': true, 'showreel-main': true }, ...st }).map((p) => p.key + ' ' + p.act);
+  ok('one reel approved as a main reel and as a trial: only the trial starts', go([ap('showreel-new', 'showreel-new'), ap('trial:2027-01-05', 'showreel-new')]).join() === 'showreel-new warn,trial:2027-01-05 post');
+  ok('one reel approved in both trial slots: one starts', go([ap('trial:2027-01-05', 'showreel-new'), ap('trial:2027-01-06', 'showreel-new')]).filter((k) => / post$/.test(k)).length === 1);
+  ok('a planned winner repost starts although the reel is posted', go([ap('trial:2027-01-05-r', 'showreel-old')], { uploaded: new Set(['showreel-old']) }).join() === 'trial:2027-01-05-r post');
+  ok('a new trial reel that is already posted does not', go([ap('trial:2027-01-05', 'showreel-new')], { uploaded: new Set(['showreel-new']) }).join() === 'trial:2027-01-05 skip');
+  ok('a reel the guard refused is not tried again and pushes nothing more', go([ap('showreel-main', 'showreel-main')], { tries: { 'showreel-main': 99 } }).join() === 'showreel-main skip'); }
+
+// ---------- part 3: the real job, several times over ----------
+const R = 'showreel-tech-once-demo', CAP = 'Is a wireless charger worth the money?\nThe whole answer in one short body line.';
+const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); }), read = (q) => new Promise((res) => { let b = ''; q.on('data', (d) => (b += d)); q.on('end', () => res(b)); });
+async function world() {
+  const d = mkDb(), w = { sql: d.sql, posts: [], containers: {}, publishes: 0, status: [], mode: {}, n: 0 };
+  const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB: d.DB, REELS: { head: async (k) => (k === `v/${R}.mp4` ? { size: 3, etag: 'E1', uploaded: new Date() } : null) },
+    ASSETS: { fetch: async (r) => (/captions\.json$/.test(new URL(r.url).pathname) ? new Response(JSON.stringify({ [R]: { channel: 'tech', caption: CAP } })) : new Response('x', { status: 404 })) } };
+  const row = () => d.sql.prepare("INSERT INTO ig_publish (reel, ch, state, at, started) VALUES (?1, 'tech', 'queued', ?2, ?2) ON CONFLICT(reel) DO UPDATE SET state = 'queued'").run(R, new Date().toISOString());
+  w.ig = await serve(async (q, s) => { const u = new URL(q.url, 'http://x'), b = new URLSearchParams(await read(q)), send = (o, k = 200) => { s.writeHead(k, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
+    if (u.pathname === '/me') return send({ user_id: '1', username: 'techin20sec' });
+    if (u.pathname === '/me/media' && q.method === 'GET') return w.mode.listDown ? send({ error: { message: 'down', code: 2 } }, 500) : send({ data: w.mode.hideNew ? [] : w.posts });
+    if (u.pathname === '/me/media') { const id = 'C' + (++w.n); w.containers[id] = { st: 'FINISHED', caption: b.get('caption') }; return send({ id }); }
+    if (u.pathname === '/me/media_publish') { const k = w.containers[b.get('creation_id')];
+      if (w.mode.dropBefore) { w.mode.dropBefore = false; return q.socket.destroy(); }   // the request is lost: nothing published
+      if (!k || k.st !== 'FINISHED') return send({ error: { message: 'already published', code: 9007 } }, 400);
+      if (w.mode.clearNo) { w.mode.clearNo = false; return send({ error: { message: 'no', code: 10 } }, 403); }
+      k.st = 'PUBLISHED'; w.publishes++; const id = 'M' + w.publishes; w.posts.unshift({ id, caption: k.caption, permalink: 'https://www.instagram.com/reel/' + id + '/', timestamp: new Date().toISOString() });
+      if (w.mode.dropAfter) { w.mode.dropAfter = false; return q.socket.destroy(); }   // published, but the answer is lost
+      return send({ id }); }
+    const m = /^\/(C\d+)$/.exec(u.pathname); if (m) return w.mode.statusDown ? send({ error: { message: 'down' } }, 500) : send({ status_code: (w.containers[m[1]] || { st: 'ERROR' }).st });
+    const p = w.posts.find((y) => '/' + y.id === u.pathname); return p ? send({ permalink: p.permalink }) : send({ error: { message: 'nope' } }, 404); });
+  w.site = await serve(async (q, s) => { const body = await read(q);
+    if (w.mode.claimDown && q.url === '/api/post/claim') { s.writeHead(503); return s.end('{}'); }
+    if (q.url === '/api/post/status') w.status.push(JSON.parse(body));
+    if (w.mode.dieAt && q.url === '/api/post/status' && JSON.parse(body).state === w.mode.dieAt) { w.mode.dieAt = null; w.child.kill('SIGKILL'); }
+    if (q.url.startsWith('/api/perf/token')) { s.writeHead(404); return s.end('{}'); }
+    const r = await worker.fetch(new Request('https://t' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? body : undefined }), env, { waitUntil() {} });
+    const h = {}; r.headers.forEach((v, k) => { h[k] = v; }); s.writeHead(r.status, h); s.end(Buffer.from(await r.arrayBuffer())); });
+  w.start = () => new Promise((res) => { row(); const e = { PATH: process.env.PATH, REEL: R, CHANNEL: 'tech', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', INSTAGRAM_TOKEN_2: 'T', SITE_BASE: `http://127.0.0.1:${w.site.address().port}`, IG_API_BASE: `http://127.0.0.1:${w.ig.address().port}`, POLL_MS: '10', ASK_MS: '10' };
+    const k = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: e }); w.child = k; let t = ''; k.stdout.on('data', (z) => (t += z)); k.stderr.on('data', (z) => (t += z)); k.on('close', (code) => res({ code, t })); });
+  w.last = () => w.status.at(-1) || {}; w.end = () => { w.ig.close(); w.site.close(); }; return w; }
+let w = await world(), o = await w.start();
+ok('job: a normal upload publishes once', o.code === 0 && w.publishes === 1 && w.last().state === 'posted');
+o = await w.start(); ok('job: started again after it posted: still one post', w.publishes === 1 && o.code === 0);
+w.mode.hideNew = true; o = await w.start(); ok('job: again, with the account not showing the post: still one post, told as posted', w.publishes === 1 && w.last().state === 'posted'); w.end();
+w = await world(); await Promise.all([w.start(), w.start(), w.start()]); ok('job: three jobs in the same second: one post', w.publishes === 1); w.end();
+w = await world(); w.mode.dropAfter = true; o = await w.start(); ok('job: published but the answer was lost: found, not posted again', w.publishes === 1 && w.last().state === 'posted' && o.code === 0); w.end();
+w = await world(); w.mode.dropAfter = true; w.mode.hideNew = true; o = await w.start(); ok('job: answer lost and the account does not show it: stops for good', w.publishes === 1 && w.last().stop === true);
+w.mode.hideNew = false; o = await w.start(); ok('job: and a retry never posts a second one', w.publishes === 1); w.end();
+w = await world(); w.mode.dropAfter = true; w.mode.statusDown = false; { const p = w.start(); w.mode.lateDown = 1; o = await p; } ok('job: timeout, then a full retry: one post', (await w.start(), w.publishes === 1)); w.end();
+w = await world(); w.mode.dropBefore = true; o = await w.start(); ok('job: the request was lost before Instagram: reported, nothing out', w.publishes === 0 && w.last().state === 'failed' && !w.last().stop);
+o = await w.start(); ok('job: its retry publishes the first upload, once', w.publishes === 1 && w.containers.C1.st === 'PUBLISHED' && w.last().state === 'posted'); w.end();
+w = await world(); w.mode.clearNo = true; o = await w.start(); ok('job: a clear no from Instagram frees the row', w.publishes === 0 && w.last().state === 'failed'); o = await w.start(); ok('job: and the retry posts once', w.publishes === 1); w.end();
+w = await world(); w.mode.listDown = true; o = await w.start(); ok('job: the account cannot be read: nothing is posted', w.publishes === 0 && w.last().state === 'failed'); w.end();
+w = await world(); w.mode.claimDown = true; o = await w.start(); ok('job: our own record cannot be read: nothing is posted', w.publishes === 0 && w.last().state === 'failed'); w.end();
+w = await world(); w.posts.push({ id: 'OLD', caption: 'Edited opening\nThe whole answer in one short body line.', permalink: 'https://www.instagram.com/reel/OLD/', timestamp: iso(Date.now() - 20 * 24 * H) }); o = await w.start();
+ok('job: the same reel on the account three weeks ago: refused for good, with one alert', w.publishes === 0 && w.last().stop === true && w.sql.prepare('SELECT n FROM auto_try WHERE reel = ?').get(R).n === 99); w.end();
+w = await world(); w.mode.dieAt = 'publishing'; await w.start(); o = await w.start(); ok('job: killed right before publishing, a new job inside 25 min waits', w.publishes === 0);
+w.sql.prepare('UPDATE ig_once SET at = ?').run(iso(Date.now() - 40 * 60e3)); o = await w.start(); ok('job: 40 min later it goes up, once', w.publishes === 1); w.end();
+console.log(bad ? `POST ONCE TEST: ${bad} FAILED` : 'POST ONCE TEST: all passed'); process.exit(bad ? 1 : 0);
