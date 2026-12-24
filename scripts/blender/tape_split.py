@@ -1,12 +1,12 @@
 """Why clear tape tears to a point (Turns Out). Moves are timed in state(), the camera in CK, the voice in snd_tape_split.py. 1 unit = 1 cm
     python tape_split.py still 0,5.3,13.5 30 6      python tape_split.py anim 0 552 16 0 8"""
 from workbench import *
-SAGE=mat('sage',(.27,.40,.27),.78,sheen=.2); bpy.data.objects['table'].data.materials[0]=SAGE; CARD=mat('card',(.50,.30,.155),.82); INSIDE=mat('inside',(.10,.055,.026),.9); PAPER=mat('paper',(.88,.86,.80),.6); PRINT=mat('print',(.02,.03,.03),.6)
+SAGE=mat('sage',(.27,.40,.27),.78,sheen=.2); bpy.data.objects['table'].data.materials[0]=SAGE; CARD=mat('card',(.50,.30,.155),.82); SIDE=mat('side',(.62,.29,.13),.85); INSIDE=mat('inside',(.10,.055,.026),.9); PAPER=mat('paper',(.88,.86,.80),.6); PRINT=mat('print',(.02,.03,.03),.6)
 k=N(CARD); tc=k.n('ShaderNodeTexCoord').outputs['Object']; mp=k.n('ShaderNodeMapping'); k.l(tc,mp.inputs[0]); mp.inputs['Scale'].default_value=(1.,.16,1.); w_=k.n('ShaderNodeTexNoise',{'Vector':mp.outputs[0],'Scale':9.,'Detail':5.}).outputs[0]; f_=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':34.,'Detail':2.}).outputs[0]      # brown board: long paper fibres, faint ribs, small dark specks
 k.l(k.ramp(k.math('ADD',k.math('MULTIPLY',w_,.75),k.math('MULTIPLY',f_,.25)),[(.25,(.40,.225,.110)),(.45,(.50,.300,.155)),(.62,(.57,.355,.195)),(.80,(.42,.240,.120))]),k.b.inputs['Base Color']); wv=k.n('ShaderNodeTexWave',{'Vector':tc,'Scale':1.1}); wv.bands_direction='Y'; k.bump(k.math('ADD',k.math('MULTIPLY',wv.outputs[1],.35),f_),.10,.10); k.b.inputs['Specular IOR Level'].default_value=.2
 FPS_=24; END=24.; e=lambda x,a,b: smooth(x,a,b); S.cycles.transparent_max_bounces=24
 # ---------- one box, closed with a strip of clear tape that runs away from us (+y) ----------
-TOP=8.; plate('body',[rrect(-6.5,6.5,-9.5,9.5,.12)],TOP-.45,CARD,.06); plate('dark',[rrect(-6.1,6.1,-9.1,9.1,.1)],.02,INSIDE,.004).location.z=TOP-.43
+TOP=8.; plate('body',[rrect(-6.5,6.5,-9.5,9.5,.12)],TOP-.45,SIDE,.06); plate('dark',[rrect(-6.1,6.1,-9.1,9.1,.1)],.02,INSIDE,.004).location.z=TOP-.43
 FLAP=[]
 for sg in(-1,1): o=plate(f'flap{sg}',[rrect(*((0,6.51) if sg<0 else (-6.51,0)),-9.56,9.56,.10)],.36,CARD,.05); o.location=(sg*6.56,0,TOP-.18); FLAP.append(o)      # two flaps that meet under the tape, hinged at the box's sides
 def on_flap(o): o.parent=FLAP[1]; o.location=(o.location.x-6.56,o.location.y,.18+o.location.z); return o
@@ -54,9 +54,10 @@ def state(t):
     if n==0: f=-4.2+9.6*e(t,-.6,1.9)+30*max(0,t-1.62)**2; set_tape(f,-4.,4.6,.30,2.72)                      # the tears are already running; the point snaps free
     if n==1: f=-3.4+1.1*e(t,3.6,5.8)+4.6*e(t,6.9,9.6); set_tape(f,-2.0,4.9,1.1-.80*e(t,3.9,5.3),2.62,fold=e(t,4.6,5.4))      # the fold, and the way it shrinks
     if n==2:
-        f=-6.6+.5*e(t,11.2,12.6)+14.9*e(t,12.7,15.5); f=min(f,Y1-.03) if t<15.45 else Y1+.0001; fr=e(t,15.4,16.5); set_tape(f,99,100,.95,3.02,tail=f-Y0,free=fr,turn=max(0,t-16.))
-    if n==3: f=-5.6+.5*e(t,18.2,18.9)+10.4*e(t,19.0,20.4)+30*max(0,t-20.15)**2; set_tape(f,-4.6,4.9,.32,2.72)      # and the friend rips it again, beside the whole strip
-    WHOLE.o.hide_render=n!=3; op=math.radians(13)*e(t,16.3,17.6) if n==2 else 0.
+        u=min(1,max(0,(t-12.1)/4.05)); f=-6.6+15.4*(.72*u+.28*u*u*(3-2*u));      # slowly, one even pull
+        f=min(f,Y1-.03) if t<16.14 else Y1+.0001; fr=e(t,16.1,17.0); set_tape(f,99,100,.95,3.02,tail=f-Y0,free=fr,turn=max(0,t-16.6))
+    if n==3: f=-5.6+.5*e(t,18.3,19.3)+10.4*e(t,19.55,20.3)+30*max(0,t-20.2)**2; set_tape(f,-4.6,4.9,.32,2.72)      # and the friend rips it again, beside the whole strip
+    WHOLE.o.hide_render=n!=3; op=math.radians(13)*e(t,16.7,17.75) if n==2 else 0.
     for sg,o in zip((-1,1),FLAP): o.rotation_euler=(0,sg*op,0)
     GL.location=(-5,24+[5*math.sin(t*.9),4-3*(t-3.4)/2,9-14*e(t,10.2,17.),6*math.sin((t-18)*.8)][n],30); GL.rotation_mode='QUATERNION'; GL.rotation_quaternion=(Vector((0,0,TOP))-GL.location).to_track_quat('-Z','Y')
     return n

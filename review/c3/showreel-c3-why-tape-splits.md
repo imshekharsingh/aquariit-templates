@@ -2,7 +2,7 @@
 
 IDEA: Why does clear tape tear to a point? "You peel the tape. It tears to a point." The tears are already running in the first frame. Close up, a hard pull folds the tape tight (orange); that fold wants to shrink, so the two tears run inward. "Turns out, you're pulling too fast": pulled slowly, the whole strip comes away in one piece and the parcel opens a little. Then somebody rips it again beside the whole strip. End line, over both results: "It's not bad tape. You're in a rush."
 STEP: Made in Blender (24 Dec). The coordinator passed the look and the words on 24 Dec and asked for a real cardboard parcel, tape that is easier to see, the whole strip as the payoff and both results at the end; all four are in.
-NEXT: small moving cut checked, then Blender render (scene tape_split, name c3-why-tape-splits, 576 frames, 24 s, 16 samples, 16 parts), then Blender finish (captions tape_split.captions.json, sound snd_tape_split.py, voice_run 51575610261); the coordinator sees the finished film first, then the client approves it in the app.
+NEXT: Blender render (scene tape_split, name c3-why-tape-splits, 576 frames, 24 s, 16 samples, 16 parts), then Blender finish (captions tape_split.captions.json, sound snd_tape_split.py, voice_run 51575610261); the coordinator sees the finished film first, then the client approves it in the app.
 FILES: scripts/blender/tape_split.py, workbench.py, tape_split.captions.json, snd_tape_split.py; voice pack 42e04ffc414e.
 TRIED AND REJECTED: a dark green box (nobody could say what it was); tape pulled straight up behind the words; an empty box as the payoff.
 ## CLIENT
