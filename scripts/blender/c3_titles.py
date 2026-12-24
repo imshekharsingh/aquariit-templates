@@ -2,7 +2,7 @@
 the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
   {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
 "plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words (0.5 = half of that);
-"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] for one of them).
+"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] for one of them).
 The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
 import os
 from functools import lru_cache
@@ -33,7 +33,7 @@ class Titles:
         k, w = self.k, self.w; im = Image.new('RGBA', (w, self.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); px = lambda v: round(v * k); kind = key[0]
         if kind == 'hook':
             f = font(px(78)); s = self.s['hook'][0]
-            for i, line in enumerate(s if isinstance(s, list) else [s]): d.text(((w - d.textlength(line, font=f)) / 2, px(246 + 88 * i)), line, font=f, fill=PAPER)      # one line, or a list of two
+            for i, line in enumerate(s if isinstance(s, list) else [s]): d.text(((w - d.textlength(line, font=f)) / 2, px(self.s.get('hook_y', 246) + 88 * i)), line, font=f, fill=PAPER)      # one line, or a list of two
             im = shadowed(im, k, *self.deep)
         if kind == 'head':
             f = font(px(36)); spaced(d, px(86), px(252), 'WHY IS IT LIKE THAT?', f, PAPER, px(2)); d.text((px(880), px(252)), f"Nº {self.s['ep']}", font=f, fill=PAPER if self.s.get('plain') else '#c3ced1'); im = shadowed(im, k, *self.deep)
