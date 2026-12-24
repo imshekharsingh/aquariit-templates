@@ -67,3 +67,18 @@ def shot(cam,f,keys,side=-1):
     x,y,d,lean,turn,roll,blur=(k[i]+(k[i+1]-k[i])*u)[1:]; a,b=math.radians(lean),math.radians(turn); c=Vector((x,y,0))
     aim(cam,c+Vector((side*math.sin(a)*math.sin(b),-math.sin(a)*math.cos(b),math.cos(a)))*d,c,side*roll); key(cam,f,'location','rotation_quaternion')
     k=cam.data.dof; k.use_dof=True; k.focus_distance=d-.2; k.aperture_fstop=cam.data.lens/1000/blur; k.keyframe_insert('focus_distance',frame=f); k.keyframe_insert('aperture_fstop',frame=f)
+
+# --- parts every dark reel uses
+def desk(): return mesh('desk',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[mat('desk',(.0125,.0135,.030),.55,sheen=.1)],smooth=False)
+
+def finger(): return lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
+
+def codecard(path,w,h,at,frames,C):
+    "the white code card: it flops down from the right at `at`; place() it on every frame"
+    def fn(X,Y,t):
+        a=at+.55; k=max(0,t-a); s=X/w+.5
+        return X,Y,.8*(1-smooth(t,at,a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
+    o=sheet('code',w,h,.4,.14,tex(path,.35,.4),C['white'],C['verm'],fn,frames,60,40); o['at']=at; return o
+
+def place(cod,f,x=0,y=5.6,z=.42):
+    t=f/FPS; q=smooth(t,cod['at'],cod['at']+.55); cod.location=(x+9*(1-q),y+1.2*(1-q),z+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<cod['at']; key(cod,f,'location','rotation_euler','hide_render')

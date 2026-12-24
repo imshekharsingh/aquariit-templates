@@ -1,0 +1,34 @@
+"""Web reel: you turn the phone sideways and the words swell until they push each other off the screen; text-size-adjust: 100% keeps them as they were. Look: paper.py."""
+from paper import *
+S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-textswell'); NF=int(os.environ.get('TS_FRAMES','400'))
+pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth; C=colours()
+# --- when things happen (s), from the word times of the voice take
+B=dict(turns=[(.25,1.0,1),(3.2,3.9,-1),(5.6,6.3,1)],swell=[1.05,6.35],calm=[3.1],code=9.4,fix=11.2)
+CY,Z=1.0,.02; PH=.36
+def side(t):
+    "0 upright, 1 on its side"
+    v=0.
+    for a,b,d in B['turns']: v+=d*ease(t,a,b)
+    return v
+def big(i,t):
+    "how much the words have grown: 0 as written, 1 swollen; each pops a little after the one above"
+    v=0.
+    for a in B['swell']:
+        q=t-a-.09*i; v+=0 if q<0 else 1-math.exp(-8*q)*math.cos(13*q)
+    for a in B['calm']: v-=ease(t,a,a+.4)
+    q=t-B['fix']-.11*i; v-=0 if q<0 else 1-math.exp(-9*q)*math.cos(12*q)
+    return max(-.2,v)
+phone=slab('phone',5.6*1.12,9.8*1.0,.95,PH,pic('phone'),C['slate'],(0,CY,TABLE+.03),.10); desk()
+rim=rbox('rim',5.6*1.12+.34,9.8+.34,.30,1.08,C['ink'],.10,seg=24,z0=TABLE)
+words=[slab(f'w{i}',4.7,1.2,.26,.16,pic(f'w{i}',.5,.1),C['butter'] if i==0 else C['slate'],b=.03) for i in range(4)]
+cod=codecard(f'{UI}/code.png',10,2.4,B['code'],NF,C)
+dark(); cam=camera(60)
+SHOT=[(-3,-.2,.2,28.5,34,13,6,.6),(3.0,-.2,.2,28.8,33,12,5.5,.6),(7.5,-.15,.2,30,31,10,4.5,.55),(9.4,-.1,0,31,29,9,4,.5),(11.2,0,.2,33.5,25,7,3,.5),(18,0,.2,33.8,21,5,2,.45)]
+for f in range(NF):
+    t=f/FPS; shot(cam,f,SHOT); place(cod,f,y=6.2,z=.7); s=side(t); up=math.sin(math.pi*min(1,max(0,s)))
+    for o,z in((phone,TABLE+.03),(rim,0)): o.location=(0,CY,z+.9*up); o.rotation_euler=(0,0,-math.pi/2*s); key(o,f,'location','rotation_euler')
+    y=[2.9-1.45*i for i in range(4)]; g=[1+.5*big(i,t)*s for i in range(4)]; gap=[(1.24*k+.10) for k in g]; Y=1.85+.0
+    for i,o in enumerate(words):
+        lx=-4.45+2.35*g[i]; ly=2.6-sum(gap[:i])-.6*g[i]                                       # lying: from the left edge, one under the other
+        x,yy=0+(lx-0)*s,y[i]+(ly-y[i])*s; o.location=(x,CY+yy,Z+.9*up+.10*i*max(0,big(i,t))*s); o.scale=(g[i],g[i],1); o.rotation_euler=(0,0,.0); key(o,f,'location','scale')
+if __name__=='__main__': main(None,'textswell')
