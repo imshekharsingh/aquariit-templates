@@ -135,7 +135,7 @@ PAPER=nbump(mat('tagp',(.88,.84,.76),.62),70,.12,.004); TAGS=[]
 for i,(nm,x_) in enumerate((('Galaxy S26 Ultra','5x'),('iPhone 18 Pro','4x'),('Pixel 11 Pro','5x'))):
     E=empty('tag'); w2,h2=2.02,1.16; plate('tg',[(-w2+.42,-h2),(w2-.12,-h2),(w2,-h2+.12),(w2,h2-.12),(w2-.12,h2),(-w2+.42,h2),(-w2,h2-.42),(-w2,-h2+.42)],[circ(-w2+.30,0,.10)],.0,.030,.012,PAPER).parent=E
     o=lathe('ey_',[(.10,.02),(.12,.05),(.17,.05),(.19,.0),(.10,0)],seg=64,m=mat('brs',(.92,.62,.24),.22,1.)); o.parent=E; o.location=(-w2+.30,0,.038)
-    plabel(nm,.415,KM,E,-1.36,.80,.043); plabel(x_,1.22,RM,E,-1.40,.02,.043); plabel('zoom lens',.46,KM,E,-1.36,-.78,.043); TAGS.append(E)
+    plabel(nm,.60,KM,E,-1.36,.72,.043); plabel(x_,1.12,RM,E,-1.40,-.10,.043); plabel('zoom lens',.46,KM,E,-1.36,-.84,.043); TAGS.append(E)
 lamp((0,0,0),(.55,.45,-.70),4.0,1.15); area('tgl',(9,9,10),(1,0,0),6,300,(1.,.9,.78)); TAGSET=grab(n0)
 # the test: the same phone stands on a brass turntable, a rubber cap goes over the main lens
 n0=names(); BK2,LP_,H2B=backside(P); H2B.hide_render=True; TT=lathe('turn',[(0,.22),(2.3,.22),(2.42,.16),(2.46,.06),(2.42,0),(0,0)],seg=200,m=mat('ttm',(.82,.62,.36),.27,1.),sharp=40); TT.location=(0,-5.2,-1.)
