@@ -37,6 +37,13 @@ If you watch your reel at phone size and don't feel all three, it isn't done, wh
 - **Never re-upload a body we posted in the last few days.** 84-growbox copy: 84 reach. 87-autofill re-post: 47.
 - **Judge us on follows and sends per 1,000 reached, not on grades.** Web's follower growth: +320 a week in early November, +17 a week now.
 
+## Sound: real objects (client, 24 Dec 2026)
+- Every sound is a real recording of what is on screen. No generated clicks, whooshes, pads or chimes, and no music. An instrument that is part of the picture may play.
+- A quiet recorded room lies about 30 dB under the voice. Effects drop about 6 dB while words are spoken, and nothing sharp lands on a key word.
+- One sound per visible action. Leave 0.3-0.5 s nearly silent before the key moment. Change the take when a sound comes back.
+- Blender reels: scripts/blender/recorded.py. Web kit reels: `"sound": "real"` in the config (the web starter writes it); a cue names a better fit with `take: 'shutter'`. Recordings and licences: scripts/blender/recordings/SOURCES.md.
+- Only CC0 recordings, each checked on its own page. Never re-mix a reel the client has approved: it cancels his approval.
+
 ## How to work: make it, watch it, remake it
 1. **Pick the topic first.** It's a fault the viewer has had, or a question they'd ask before buying. One sentence says who feels it.
 2. **Make the whole reel quickly.** Use the starter (`node scripts/starter.mjs`) and the kit wherever they help. A kit piece is a tool, not a requirement.

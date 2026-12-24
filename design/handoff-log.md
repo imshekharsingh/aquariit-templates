@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
+- Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
+- Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
+- 18 more CC0 recordings in scripts/blender/recordings. Nobody has listened to a full web reel in this mix yet: the first one needs the client's ear.
 ## 24 Dec 2026 ~10:20 IST · claude/project-thread-sibtsj · Turns Out Nº 5: jar pop scene, real recorded sounds
 - scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pop frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
 - scripts/blender/realsound.py: a mix from CC0 recordings only (FSD50K, fetched by number at mix time): room 30 dB under the voice, effects down 6 dB under words, -14 LUFS. Reusable by any snd_*.py.

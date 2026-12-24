@@ -124,6 +124,19 @@ with tempfile.TemporaryDirectory() as tmp:
     r7 = subprocess.run([sys.executable, os.path.join(HERE, 'sound.py'), cp, os.path.join(tmp, 'o7.wav')], capture_output=True, text=True)
     check('SOUND MOMENTS: 5 of 6 on-screen moments carry a sound (83%)' in r7.stdout, 'the kit\'s moment count is printed for the draft report')
 
+    # (8) real objects (24 Dec 2026, realsound.py): a config with "sound": "real" drops the bed and the musical cues and plays recordings only
+    import realsound
+    every = sorted(set(realsound.TAKES) | realsound.MUSICAL)
+    C = {'dur': 24.0, 'cues': [{'k': k, 't': 1.0 + i, 'g': .3} for i, k in enumerate(every)] + [{'k': 'chime', 't': 23.0, 'take': 'shutter'}],
+         'bed': {'bpm': 100, 'origin': 0, 'chords': [[45, 57, 64, 67, 71]]}, 'mix': {'duck': 8}}
+    done = realsound.prepare(C)[0]
+    check(done['bed'] is None and not any(c['k'] in realsound.MUSICAL for c in done['cues']) and all(os.path.exists(os.path.join(realsound.DIR, c['take'] + '.wav')) for c in done['cues']), 'real objects: no bed, no musical cue, and every take exists')
+    cp, kp, op = (os.path.join(tmp, f) for f in ('c8.json', 'k8.json', 'o8.wav')); json.dump(C, open(cp, 'w')); json.dump({'name': 'x', 'sound': 'real'}, open(kp, 'w'))
+    env = dict(os.environ, SAY_CONFIG=kp); env.pop('SFX_SAMPLES', None)
+    r8 = subprocess.run([sys.executable, os.path.join(HERE, 'sound.py'), cp, op], capture_output=True, text=True, env=env)
+    src = next((l for l in r8.stdout.splitlines() if l.startswith('SOUND SOURCE')), r8.stderr[-200:])
+    check(r8.returncode == 0 and 'recorded CC0 samples (scripts/blender/recordings)' in src and 'synthesized' not in src and ', bed' not in r8.stdout, 'real objects: the mix renders from recordings only: ' + src[:110])
+
 # (4) the gate
 vox = voice_band(6.0)[None]
 dense = [(1.0 + i * .2, .02) for i in range(5)]
