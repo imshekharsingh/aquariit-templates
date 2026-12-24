@@ -13,6 +13,7 @@ const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? process.a
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const TODAY = '2026-12-23', NOW = Date.parse('2026-12-23T19:30:00+05:30');
 const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf8'));
+for (const k in caps) if (caps[k].channel === 'toggle') delete caps[k];   // the fifth channel as it was before its first reel
 // the furthest day of the week view, on a channel with nothing planned that day
 for (const k in caps) if (caps[k] && caps[k].channel === 'c3' && caps[k].postOn === '2026-12-29') delete caps[k];   // the day must be free for the test reel, whatever is planned
 caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt: '20:00', hidden: true, caption: 'Test rework reel?', looked: { ok: false, line: 'Being reworked', by: 'test' } };

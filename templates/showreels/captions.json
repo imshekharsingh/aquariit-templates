@@ -7641,10 +7641,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The question lands while the keyboard is already covering the button, and the fix is easy to see. Please play it with sound.",
-   "by": "coordinator 24 Dec 08:09 IST"
+   "line": "The page is big and in the middle from the first moment, and the question reads in one glance.",
+   "by": "coordinator 24 Dec 17:52 IST (frames)",
+   "at": "2026-12-24T12:22:00Z"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -8382,12 +8383,7 @@
   "about": "A news ticker on a phone slides one copy of its text, runs out, and snaps back to the start on every loop. Fix: the text twice in the track, slide it -50 % (MDN translate: a percentage is of the element's own box). Web TRIAL for Fri 25 Dec 20:00 IST, experiment 9 (the November look, design/nov-look.md).",
   "concept": "November look (web-nov-classic), ~22 s: 'Why does your ticker jump on every loop?' over a small news card whose ticker is already running out and snapping back; the card rises; the bar goes empty (red), snaps (red flash, ghost), the deck reads '1 copy · then it runs out'; 'Here's the fix:' types @keyframes tick { to { translate: -50%; } } under '/* the text, written twice */'; the second copy joins (amber), its seam passes with no snap; 'Works on tickers, logo rows and marquees.'",
   "cover": {
-   "accent": 1,
-   "lines": [
-    "Why does your ticker",
-    "jump on every loop?"
-   ],
-   "t": 2.7
+   "image": "scripts/cover/art/showreel-96-ticker.jpg"
   },
   "hashtags": [
    "#csstips",
@@ -8419,9 +8415,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The question takes two lines, the card is clear, and the jump shows from the first second.",
+   "by": "coordinator 24 Dec 17:57 IST (frames)",
+   "at": "2026-12-24T12:27:00Z"
+  },
+  "changed": "Same reel, smaller title and bigger screen, as you asked."
  },
  "showreel-97-toggle": {
   "channel": "web",
@@ -8465,9 +8463,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The two-line question is clear, the full-width card is on screen from the start, the jump and the slide read easily, and nothing is cut off or overlapping.",
+   "by": "coordinator 24 Dec 19:10 IST (frames)",
+   "at": "2026-12-24T13:40:00Z"
+  },
+  "changed": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken.",
+  "askNote": "Play this one with sound. The voice is new, and nobody has listened to it yet."
  },
  "showreel-98-photoflash": {
   "channel": "web",
@@ -10740,5 +10741,48 @@
    "source": "plan",
    "wordsPerS": 3.1
   }
+ },
+ "showreel-toggle-1-do-not-disturb": {
+  "channel": "toggle",
+  "title": "Do not disturb",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-24",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "One touch, and the water goes still.\n\nWho still gets through when yours is on?\n\nSound on.",
+  "concept": "re.toggle No 1: Rain keeps breaking the moon on dark water. A stone switch turns on Do not disturb, the rain stops and the moon comes back whole.",
+  "about": "Rain keeps breaking the moon on dark water. A stone switch turns on Do not disturb, the rain stops and the moon comes back whole.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#calm",
+   "#minimalism"
+  ],
+  "keywords": [
+   "do not disturb",
+   "ui design",
+   "calm",
+   "satisfying",
+   "moon",
+   "water sounds"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "glass switch with a moon-lit stone knob over dark water",
+   "look": "dark teal water, one warm moon light"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-1-do-not-disturb.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
 }
