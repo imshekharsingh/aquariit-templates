@@ -7,8 +7,10 @@
 //   env: REEL, CHANNEL (or --reel / --channel), INSTAGRAM_TOKEN[_2|_3], BASIC_AUTH_USER / BASIC_AUTH_PASS,
 //        SITE_BASE (default https://templates.aquariit.com), IG_API_BASE (default https://graph.instagram.com), POLL_MS (default 6000), POLL_MAX_MS (default 12 min)
 // Exit code 1 on any failure (the app already shows the reason). Never prints a token.
+import { readFileSync } from 'node:fs';
 import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
 import { AUTO_CHANNELS, approvalProblems, loadCfg, loadCaps } from './auto-post-gate.mjs';
+import { isRepost } from '../src/post-once.js';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
@@ -66,6 +68,8 @@ async function ask(path, ok) {
     try { const r = await site(path); if (r.ok) { const j = await r.json(); if (ok(j)) return j; } } catch { /* again */ } }
   return null;
 }
+// the double-post guard said no: one push, and the Worker does not try this one again
+const refuse = async (message) => { await report('failed', { error: message.slice(0, 400), stop: true }); console.error('✗ DOUBLE-POST GUARD: ' + message); process.exit(1); };
 const fail = async (message) => { await report('failed', { error: message.slice(0, 400) }); console.error('✗ ' + message); process.exit(1); };
 
 // plain words for what Instagram says (owner: no code names on screen)
@@ -145,23 +149,44 @@ if (m.keywords && m.keywords.length) caption += '\n\n' + m.keywords.slice(0, 6).
 if (m.hashtags && m.hashtags.length) caption += '\n\n' + m.hashtags.slice(0, 5).join(' ');
 if (caption.length > 2200) await fail('The post text is longer than Instagram allows (2,200 characters).');
 
-// 4. never post twice: if the account already shows this post (the owner posted it by hand, or an earlier run went through), mark it and stop
-async function alreadyThere() {
-  const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '15' } });
-  if (!l.ok) { if (AUTO && TRIAL && !DRY && lastState !== 'publishing') await fail('Could not read ' + ACCOUNT + ' to make sure the trial is not already there, so nothing was posted (' + plain(l.error) + ')'); return null; }
-  const head = norm(caption), orig = norm(m.caption);
-  // a trial never goes out twice (19 Dec 2026): the client may have posted it by hand, with the trial's first line or the reel's own
-  return (l.json.data || []).find((x) => x.caption && Date.now() - Date.parse(x.timestamp) < (TRIAL ? 20 : 36) * 3600e3 && (norm(x.caption) === head || (TRIAL && norm(x.caption) === orig))) || null;
+// 4. never post twice (client, 24 Dec 2026). Two looks, both again right before publishing: the account's latest 50 posts, and the app's one row per reel
+// (src/post-once.js). Neither can be read = nothing is posted. A planned repost of an old winner only looks 36 h back; any other reel goes up once, ever.
+const RUN = (process.env.GITHUB_RUN_ID || 'local-' + process.pid + '-' + Date.now()) + '.' + (process.env.GITHUB_RUN_ATTEMPT || '1'), RECENT_MS = 36 * 3600e3;
+const REPOST = !!TRIAL && isRepost(JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')), REEL, TRIAL_DAY);
+const bodyOf = (t) => norm(String(t || '').split('\n').slice(1).join('\n'));
+function sameReel(c) {   // this reel's post: its first line (as posted, or the reel's own), or the same words below it
+  const n = norm(c), mine = [norm(caption), norm(m.caption)], b = bodyOf(m.caption);
+  return mine.some((k) => n === k || (n.length >= 20 && k.length >= 20 && (n.startsWith(k) || k.startsWith(n)))) || (b.length >= 20 && bodyOf(c) === b);
 }
-{ const dup = await alreadyThere();
-  if (!dup && AUTO && !TRIAL) {   // (a trial's own check is alreadyThere: its first line, or the reel's) the studio is careful: a first line edited by hand still counts (the same opening, or the same words below it)
-    const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '10' } });
-    if (!l.ok) await fail('Could not read ' + ACCOUNT + ' to make sure the reel is not already there, so nothing was posted (' + plain(l.error) + ')');
-    const body = (t) => norm(String(t || '').split('\n').slice(1).join('\n')), k = norm(m.caption), kb = body(m.caption);
-    const near = (l.json.data || []).find((x) => { const c = norm(x.caption), cb = body(x.caption); return Date.now() - Date.parse(x.timestamp) < 36 * 3600e3 && ((c.length >= 12 && (c.startsWith(k) || k.startsWith(c))) || (kb.length >= 20 && cb === kb)); });
-    if (near) { if (!DRY) await report('posted', { line: 'Posted by hand', media_id: near.id, permalink: near.permalink }); console.log('Already on the account (caption match); marked as posted, nothing sent.'); process.exit(0); }
-  }
-  if (dup) { if (!DRY) await report('posted', { line: 'Posted', media_id: dup.id, permalink: dup.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); } }
+// -> { read: false } | { read: true, post: the newest post of this reel, or null, old: true when it is older than 36 h }
+async function onAccount() {
+  let l = null; for (let i = 0; i < 3 && !(l && l.ok); i++) { if (i) await new Promise((r) => setTimeout(r, ASK_MS)); l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '50' } }); }
+  if (!l.ok || !Array.isArray(l.json.data)) return { read: false, why: l.ok ? 'no list' : plain(l.error) };
+  const age = (x) => Date.now() - Date.parse(x.timestamp), post = l.json.data.find((x) => x.caption && sameReel(x.caption) && (!REPOST || !(age(x) >= RECENT_MS))) || null;
+  return { read: true, post, old: !!post && age(post) >= RECENT_MS };
+}
+const unread = async (why) => (AUTO ? later : fail)(`Could not make sure the reel is not already on ${ACCOUNT} (${why}).`);
+async function lookFirst() {
+  const a = await onAccount(); if (!a.read) await unread(a.why);
+  if (a.post && a.old) await refuse(`This reel is already on ${ACCOUNT}: ${a.post.permalink || a.post.id}. It was not posted again.`);
+  if (a.post) { await report('posted', { line: 'Already on the account', media_id: a.post.id, permalink: a.post.permalink }); console.log('Already on the account; marked as posted, nothing sent.'); process.exit(0); }
+}
+async function once(act, extra = {}) {   // null = the app gave no answer
+  for (let i = 0; i < 6; i++) { if (i) await new Promise((r) => setTimeout(r, ASK_MS));
+    try { const r = await site('/api/post/claim', { method: 'POST', body: JSON.stringify({ act, reel: REEL, channel: CH, trial_day: TRIAL ? TRIAL_DAY : null, run: RUN, ...extra }) }); if (r.ok) { const j = await r.json(); if (typeof j.ok === 'boolean') return j; } } catch { /* again */ } }
+  return null;
+}
+async function claim(extra) {
+  const c = await once('claim', extra);
+  if (!c) await unread('the app did not answer');
+  if (c.ok) return c;
+  if (c.code === 'running') { console.log('Another job is uploading this reel right now; this one stops and sends nothing.'); process.exit(0); }
+  if (c.code === 'already' && !DRY) { await report('posted', { line: 'Posted by the studio', media_id: c.media_id || undefined, permalink: c.permalink || undefined }); console.log('Already posted by the studio; nothing sent.'); process.exit(0); }
+  await refuse(c.why);
+}
+await lookFirst();
+await claim({ dry: true });   // an early no saves the upload; it takes nothing
+console.log('DOUBLE-POST GUARD: this reel is not on the account and has no other upload' + (REPOST ? ' in the last 36 h (planned repost)' : ''));
 
 // 5. signed links, then the container
 const sr = TRIAL && !DRY ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify(DRY ? { reel: REEL, dry: true } : { reel: REEL }) });
@@ -193,15 +218,35 @@ for (;;) {
 
 if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
 
-// 7. publish (once). If the answer is lost, look at the account before saying it failed.
-await report('publishing', { line: 'Publishing' });
-let pub = await ig('/me/media_publish', { method: 'POST', params: { creation_id: cid } });
-let mediaId = pub.ok ? pub.json.id : null;
-if (!pub.ok) {
-  const dup = pub.net ? await alreadyThere() : null;
-  if (!dup) await fail(pub.net ? 'Instagram did not confirm the post. Check the account before trying again.' : plain(pub.error));
-  mediaId = dup.id;
+// 7. publish (once): the account again, then the app's row for this reel, then Instagram
+await lookFirst();
+const mine = await claim({ container: cid });
+let pubId = cid, mediaId = null;
+const status = async (id) => { const s = await ig('/' + id, { params: { fields: 'status_code' } }); return s.ok ? s.json.status_code : ''; };
+const unsure = async (message) => { await once('unsure', { id: mine.id }); await fail(message); };
+if (mine.resume && mine.resume !== cid) {   // an earlier try ended unclear: Instagram knows whether THAT upload went out
+  const st = await status(mine.resume);
+  if (st === 'PUBLISHED') await foundIt('An earlier try did publish this reel');
+  else if (st === 'FINISHED') pubId = mine.resume;   // the same upload can only be published once, so this can never make a second post
+  else if (st === 'ERROR' || st === 'EXPIRED') { const k = await once('container', { id: mine.id, container: cid }); if (!k || !k.ok) await unsure('The app did not answer before publishing, so nothing was sent.'); }
+  else await unsure('Instagram did not say whether an earlier try went out, so nothing was sent.');
 }
+async function foundIt(what) {   // published, but the answer was lost: find the post, never publish again
+  for (let i = 0; i < 6 && !mediaId; i++) { if (i) await new Promise((r) => setTimeout(r, POLL_MS * 2)); const a = await onAccount(); if (a.read && a.post && !a.old) mediaId = a.post.id; }
+  if (!mediaId) { await once('posted', { id: mine.id }); await refuse(`${what}, but the post does not show on ${ACCOUNT} yet. Look at the account; the studio will not post it again.`); }
+}
+if (!mediaId) {
+  await report('publishing', { line: 'Publishing' });
+  const pub = await ig('/me/media_publish', { method: 'POST', params: { creation_id: pubId } });
+  if (pub.ok && pub.json.id) mediaId = pub.json.id;
+  else {
+    let st = ''; for (let i = 0; i < 5 && st !== 'PUBLISHED'; i++) { if (i) await new Promise((r) => setTimeout(r, POLL_MS)); st = await status(pubId); }
+    if (st === 'PUBLISHED') await foundIt('Instagram published this reel');
+    else if (!pub.net && !pub.ok && pub.error.status >= 400 && pub.error.status < 500 && st) { await once('release', { id: mine.id }); await fail(plain(pub.error)); }   // a clear no
+    else await unsure('Instagram did not confirm the post. The studio looks at the account before it tries again.');
+  }
+}
+await once('posted', { id: mine.id, media_id: String(mediaId) });   // from here nothing can post it a second time
 // 8. confirm it is live (23 Dec 2026, studio auto-post): the post must show on the account itself before the app is told "Posted"
 let live = null, pl = null;
 for (let i = 0; i < 6 && !live; i++) {
@@ -209,7 +254,7 @@ for (let i = 0; i < 6 && !live; i++) {
   const l = await ig('/me/media', { params: { fields: 'id,permalink,timestamp,media_product_type', limit: '5' } });
   live = l.ok ? (l.json.data || []).find((x) => String(x.id) === String(mediaId)) || null : null;
 }
-if (!live) await fail(`Instagram said it published (id ${mediaId}) but the post does not show on ${ACCOUNT} after a minute. Look at the account before trying again.`);
+if (!live) await refuse(`Instagram said it published (id ${mediaId}) but the post does not show on ${ACCOUNT} after a minute. Look at the account; the studio will not post it again.`);
 pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
 console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
 await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });
