@@ -47,21 +47,21 @@ STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 216 px at 1080 wide, 5.9x the median word (36 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.22
-- LAB ticks: 0.29 high-band ticks a second against 2.96 picture actions a second; 26 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +33 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit +9.2 dB over the median level - OVER the rule (at most about 6 dB)
-- LAB effects against voice: -1.9 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB keyword jump: largest word 148 px at 1080 wide, 4.5x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.23
+- LAB ticks: 0.25 high-band ticks a second against 3.00 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +18 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit +8.7 dB over the median level - OVER the rule (at most about 6 dB)
+- LAB effects against voice: -2.1 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 320 deg, saturation 14 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 FAIL: hits +9.2 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 26 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 FAIL: hits +8.7 dB over the bed (rule at most 6.5) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.25 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: FAIL 541d83b4 DRAFT CHECKS did not finish
-UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
-SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
-HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:32Z)
+LOCAL DRAFT: PASS 8d65b512 voice 0505066662cb (showreel-110-menuunder; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T06:37Z, 199 s)
+UI CLEAN: PASS (showreel-110-menuunder; 2026-12-24T06:34Z)
+SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-24T06:34Z)
+HERO IDLE: PASS (showreel-110-menuunder; 2026-12-24T06:34Z)
 HERO ACTS: FAIL HERO ACTS 73 %; HERO STANDS 11.0-15.3 s
-PREFLIGHT-ALL: PASS 541d83b4 (showreel-110-menuunder, 51 s)
+PREFLIGHT-ALL: PASS 8d65b512 (showreel-110-menuunder, 45 s)
