@@ -23,10 +23,11 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0a1a22}
 svg{position:absolute;left:0;top:0;width:540px;height:960px}
 #paper{position:absolute;left:0;top:0;width:540px;height:960px;mix-blend-mode:overlay;opacity:.22;pointer-events:none}
-.cap{position:absolute;left:0;right:0;text-align:center;color:#fbe7c6;text-shadow:0 2px 14px rgba(10,20,28,.6);opacity:0}
-#yr{top:812px;font:italic 500 40px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em}
-#yr small{display:block;margin:14px auto 0;width:46px;height:1.5px;background:#fbe7c6;opacity:.7}
-#endl{top:742px;font:italic 500 36px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
+.cap{position:absolute;left:0;right:0;width:max-content;margin:0 auto;text-align:center;color:#fbe7c6;text-shadow:0 2px 14px rgba(10,20,28,.6);opacity:0}
+/* 24 Dec: Instagram's caption covers y > 1570 (of 1920) and its buttons x > 960: the year sits on the dark ground just under the feet, the closing line in the open sky */
+#yr{top:696px;font:italic 500 40px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em}
+#yr small{display:block;margin:11px auto 0;width:46px;height:1.5px;background:#fbe7c6;opacity:.7}
+#endl{top:140px;font:italic 500 36px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
 .ink{fill:#0a171d}
 #house .ink{fill:var(--house,#13232b)}
 .lim{fill:none;stroke:#0a171d;stroke-linecap:round;stroke-linejoin:round}
@@ -34,7 +35,7 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
 </style>
 </head>
 <body>
-<svg viewBox="0 0 540 960" id="sv">
+<svg viewBox="0 0 540 960" id="sv" data-subject data-ui>
   <defs>
     <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
       <stop id="s0" offset="0"/><stop id="s1" offset=".55"/><stop id="s2" offset="1"/>
@@ -90,8 +91,8 @@ svg{position:absolute;left:0;top:0;width:540px;height:960px}
   <g id="L4"><path id="fg"/><path id="grass"/></g>
 </svg>
 <canvas id="paper" width="270" height="480"></canvas>
-<div id="yr" class="cap"><span id="yrT">1961</span><small></small></div>
-<div id="endl" class="cap">One for every spring<br>you didn't come home.</div>
+<div id="yr" class="cap" data-key="year"><span id="yrT">1961</span><small></small></div>
+<div id="endl" class="cap" data-key="closing line">One for every spring<br>you didn't come home.</div>
 <script src="../../scripts/kit/figures.js"></script>
 <script>
 // ---- FIG2 (23 Dec rework): this scene's own paper-cut PEOPLE (a local copy; scripts/kit/figures.js is left as it is for other scenes).
@@ -876,13 +877,15 @@ var FIG2 = (function(){
   }
 
   // ---------------- camera: keys [t, zoom, cx, where the ground under cx sits on screen]; world (cx, cy) maps to screen (270, 480) ----------------
-  var CAMG = [[0, 14.5, SOIL - 3.5, 850], [.3, 14.1, SOIL - 3.5, 846], [2.0, 5.85, SOIL + 11, 740], [6.6, 3.05, TX + 6, 708], [7.2, 2.15, TX + 20, 730], [9.6, 2.0, TX + 26, 735], [12.1, 1.95, TX + 20, 738], [14.4, 1.85, TX + 40, 735],
-    [14.9, 2.2, TX + 136, 752], [T.step, 2.45, TX + 138, 768], [T.hug1, 2.95, TX + 140, 800], [T.hug2, 3.05, TX + 140, 804], [T.go, 2.2, TX + 160, 758], [T.out - .6, 1.8, 412, 745], [T.mail, 1.78, 414, 745],
-    [T.mail, 2.1, 432, 760], [T.bend0 + .1, 2.7, MBX - 34, 778], [T.night1, 2.85, MBX - 28, 782],
-    [T.night1, 2.5, 446, 762], [T.empty - .001, 3.15, 456, 776],
-    [T.empty, 2.12, 280, 762], [34.3, 2.3, 284, 768],
-    [35.2, 1.85, 438, 748], [38.4, 2.0, TX + 60, 752], [39.7, 2.35, TX + 40, 772], [40.4, 2.25, TX + 60, 768], [42.1, 2.0, MBX - 55, 760],
-    [43.2, 1.45, MBX + 20, 640], [T.crane1, 1.07, 833, 600], [T.walk0 - .7, 1.08, 833, 602], [T.walk1, 1.08, 833, 602], [T.walk1, 2.6, ROW[NROW - 1].x - 6, 680], [T.plant0 + .2, 2.6, ROW[NROW - 1].x - 2, 682],
+  // (24 Dec) the ground line stands higher (about y 1360 of 1920) whenever a year is on screen, so the year fits under the feet and above Instagram's caption;
+  // the wide of the row holds all 17 tags inside x < 960, clear of the buttons
+  var CAMG = [[0, 14.5, SOIL - 3.5, 850], [.3, 14.1, SOIL - 3.5, 846], [2.0, 5.1, SOIL + 11, 645], [6.6, 3.05, TX + 6, 690], [7.2, 2.15, TX + 20, 715], [9.6, 2.0, TX + 26, 720], [12.1, 1.95, TX + 20, 712], [14.4, 1.85, TX + 40, 690],
+    [14.9, 2.2, TX + 136, 680], [T.step, 2.45, TX + 138, 676], [T.hug1, 2.95, TX + 140, 674], [T.hug2, 3.05, TX + 140, 674], [T.go, 2.2, TX + 160, 680], [T.out - .6, 1.8, 412, 690], [T.mail, 1.78, 414, 690],
+    [T.mail, 2.1, 432, 678], [T.bend0 + .1, 2.7, MBX - 34, 678], [T.night1, 2.85, MBX - 28, 678],
+    [T.night1, 2.5, 446, 678], [T.empty - .001, 3.15, 456, 678],
+    [T.empty, 2.12, 280, 690], [34.3, 2.3, 284, 690],
+    [35.2, 1.85, 438, 680], [38.4, 2.0, TX + 60, 680], [39.7, 2.35, TX + 40, 700], [40.4, 2.25, TX + 60, 700], [42.1, 2.0, MBX - 55, 696],
+    [43.2, 1.45, MBX + 20, 620], [T.crane1, 1.01, 857, 600], [T.walk0 - .7, 1.02, 857, 602], [T.walk1, 1.02, 857, 602], [T.walk1, 2.6, ROW[NROW - 1].x - 6, 680], [T.plant0 + .2, 2.6, ROW[NROW - 1].x - 2, 682],
     [T.join0, 2.55, NEWX - 38, 672], [T.join + .2, 2.52, NEWX - 42, 666], [T.pull1 + .4, 2.3, NEWX - 66, 590], [DUR, 2.34, NEWX - 65, 591]];
   var CAM = CAMG.map(function(k){ return [k[0], k[1], k[2], gy(k[2]) - (k[3] - 480) / k[1]]; });
   function cam(t){ var i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; var a = CAM[i], b = CAM[i + 1];
@@ -891,7 +894,9 @@ var FIG2 = (function(){
     // after the wide of all the trees, the camera goes in with him and travels down the row close enough to read the years
     if (t > T.walk0 - .7 && t < T.walk1 + .9){ var fk = sm(P(t, T.walk0 - .7, T.walk0 + .75)), mx = rowX(t), z = mix(2.45, 2.6, sm(P(t, T.walk1 - 1.6, T.walk1 + .4))), cx = Math.max(700, mx + mix(46, 14, sm(P(t, T.walk1 - 1.6, T.walk1 + .4))));
       var q = [z, cx, gy(cx) - (mix(640, 680, sm(P(t, T.walk1 - 1.6, T.walk1 + .4))) - 480) / z], w = fk; if (t > T.walk1) w = 1 - sm(P(t, T.walk1, T.walk1 + .9));
-      c = [Math.exp(mix(Math.log(c[0]), Math.log(q[0]), w)), mix(c[1], q[1], w), mix(c[2], q[2], w)]; }
+      var z2 = Math.exp(mix(Math.log(c[0]), Math.log(q[0]), w)), x2 = mix(c[1], q[1], w), e0 = ROW0 - 16;
+      if (t < T.walk1) x2 = e0 + mix((c[1] - e0) * c[0], (q[1] - e0) * q[0], w) / z2;   // going in, the first tag (1977) keeps its place on screen instead of slipping off the left edge and back
+      c = [z2, x2, mix(c[2], q[2], w)]; }
     return c; }
   function place(id, c, depth){
     var z = 1 + (c[0] - 1) * depth, ex = 270 + (c[1] - 270) * depth, ey = 620 + (c[2] - 620) * depth;
@@ -935,22 +940,29 @@ var FIG2 = (function(){
     var S = sceneProps(t, L);
     // a year tag never sits cut at the frame edge: within 20 px (40 px at full size) of an edge it fades out
     if (t > T.run0) ROW.forEach(function(r){ var l = 270 + (r.tx - r.bw / 2 - c[1]) * c[0], rr = 270 + (r.tx + r.bw / 2 - c[1]) * c[0];
-      var m = Math.min(l, 540 - rr); r.tag.style.opacity = cl(m / (r.yr === 1977 ? 5 : 20)).toFixed(3); });
+      // (24 Dec) on the right it fades in only once it is clear of Instagram's buttons (x 960 of 1080)
+      r.tag.style.opacity = Math.min(cl(l / (r.yr === 1977 ? 5 : 20)), cl((490 - rr) / 12)).toFixed(3); });
     var yl = story(t, L, S); particles(t, L);
     var yo = yl ? win(t, yl[1], yl[2], .45) : 0;
     $('yrT').textContent = yl ? yl[0] : ''; $('yr').style.opacity = yo; $('yr').style.transform = 'translateY(' + ((1 - yo) * 8).toFixed(1) + 'px)';
     var eo = sm(P(t, T.endLine, T.endLine + 1.2)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
   }
 
-  // ---------------- sound: the studio's audio kit only (scripts/showreel/sound.py). No rustle (paper crackle), no drums or hats
+  // ---------------- sound: the studio's audio kit only (scripts/showreel/sound.py). No rustle (paper crackle), no hats
   //   (bed.score uses only 'resolve' parts = soft pad), no 'touch' glints. A music-box theme of kit blips (synth) for the planting, the
   //   growing and the reveal; 'move' air (synth, <= .08) for the scarf and the wind; near silence at the empty bench and before the row;
   //   a resolve hit on the 1993 tag; room tone at -42. ----------------
   function buildCues(){
     var Q = [], TH = [-7, -3, 0, 5, 4, 0];   // D5 F#5 A5 D6 C#6 A5 (blip p: semitones from A5)
     var note = function(t, p, g){ Q.push({ t: +t.toFixed(2), k: 'blip', g: g || .26, p: p, r: .55, synth: true }); };
+    // (24 Dec) five recorded CC0 sounds on physical contacts (scripts/showreel/samples.py). Earth, the same soft low thump each time a tree goes in: the first
+    // sapling, behind the hedge in 1977, the last one (tuned to the score's A; the exact times pick the soft low tom take). Wood, the repo's knock pitched
+    // down: the mailbox lid and the suitcase set down. They replace the low octave notes that doubled the theme there (those were merged away in the mix).
+    var earth = function(t, g){ Q.push({ t: +t.toFixed(2), k: 'thud', g: g, p: 1.5, tuned: true }); }, wood = function(t, take, p, g){ Q.push({ t: +t.toFixed(2), k: 'thud', g: g, p: p, tuned: true, take: take }); };
+    earth(T.sapUp - .03, .6); earth(T.bend0 + .25, .45); earth(T.newSap + .22, .6);
+    wood(T.mail + 1.14, 'knock/knock-2', -6, .3); wood(T.arrive1 + .42, 'knock/knock-1', -9, .7);
     // 1: the theme, one note as the sapling goes in, one per pat
-    note(.12, TH[0] - 12, .2); note(T.sapUp + .3, TH[0], .26); note(T.sapUp + .3, TH[0] - 12, .14);
+    note(.12, TH[0] - 12, .2); note(T.sapUp + .3, TH[0], .26);
     [0, 1, 2, 3].forEach(function(i){ note(T.pat0 + .5 + i * .5, TH[i], .24); });
     note(T.unfurl + .6, TH[3], .2); note(T.unfurl + .6, TH[0] - 12, .12);
     // 2: growing: the theme climbs with each stage
@@ -960,7 +972,7 @@ var FIG2 = (function(){
     note(T.hug1, TH[0], .22); note(T.hug1, TH[0] - 12, .16); note(T.hug1 + .55, TH[4], .14);
     note(T.go, TH[2], .22); note(T.go + .55, TH[1], .2); note(T.go + 1.1, TH[0], .18);
     // 4: one quiet note as the parent bends behind the hedge (the same note as the planting: a fair clue); the window: the theme falling; the light out: one low note
-    note(T.mail + 1.0, TH[1], .16); note(T.bend0 + .3, TH[0], .2); note(T.bend0 + .3, TH[0] - 12, .1);
+    note(T.mail + 1.0, TH[1], .16); note(T.bend0 + .3, TH[0], .2);
     note(T.night1 + .3, TH[2], .16); note(T.night1 + .9, TH[1], .14); note(T.night1 + 1.5, TH[0], .12);
     note(T.dark, TH[0] - 12, .14);
     // 5: the empty winter: only a thin wind
@@ -1002,7 +1014,8 @@ var FIG2 = (function(){
   window.setVoice = function(){ /* wordless: no narration */ };
   buildCues();
   window.seek = window.render = function(t){ seek(toStory(t)); }; window.DURATION = DUR - SKIP;
-  Promise.all([document.fonts.load("italic 500 40px 'Cormorant Garamond'"), document.fonts.load("700 12px 'Caveat'"), document.fonts.load("700 12px 'Amatic SC'", '1977')]).then(function(){ return document.fonts.ready; })
+  Promise.all([document.fonts.load("italic 500 40px 'Cormorant Garamond'"), document.fonts.load("700 12px 'Caveat'"), document.fonts.load("700 12px 'Amatic SC'", '1977')])
+    .then(function(got){ if (got.some(function(f){ return !f.length || f[0].status !== 'loaded'; })) throw new Error('a font did not load: the scene never gets ready, so the render stops'); return document.fonts.ready; })
     .then(function(){ window.seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>

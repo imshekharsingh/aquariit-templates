@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
+- Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
+- The tree's year labels and closing line are clear of Instagram's caption; its sound still has to move to real recordings before its render.
+- Nobody has listened to the dog's mix: read on meters and spectrograms only.
+
 ## 24 Dec 2026 ~15:05 IST · claude/project-thread-qystso · Tech: two more reels as scenes (controller Sun 27, waterproof phone Tue 29)
 - pad.py (720 frames) and wet.py (708), their captions and private sound (voiced/pad, wet + mix files; recordings in rec/, all CC0).
 - Calmer shape the client asked for on 24 Dec: one main object a shot, one thing moving at a time.
