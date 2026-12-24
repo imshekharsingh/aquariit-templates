@@ -1,0 +1,157 @@
+[
+ {
+  "from": 0.17,
+  "to": 1.71,
+  "lines": [
+   "Is a {o:mechanical}",
+   "keyboard worth it?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 1.73,
+  "to": 3.03,
+  "lines": [
+   "Or is it just",
+   "{o:louder?}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 3.3,
+  "to": 4.48,
+  "lines": [
+   "Under most cheap",
+   "keyboards,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 4.5,
+  "to": 5.24,
+  "lines": [
+   "there's a",
+   "{o:rubber dome.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 5.26,
+  "to": 6.94,
+  "lines": [
+   "You have to squash it",
+   "{o:all the way down.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 7.41,
+  "to": 8.95,
+  "lines": [
+   "A mechanical one",
+   "gives every key"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 8.97,
+  "to": 9.97,
+  "lines": [
+   "its {o:own switch,}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 9.99,
+  "to": 11.71,
+  "lines": [
+   "with a real",
+   "{o:metal spring.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 12.23,
+  "to": 13.17,
+  "lines": [
+   "Which switch?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 13.19,
+  "to": 14.05,
+  "lines": [
+   "{o:Red} is smooth."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 14.07,
+  "to": 15.17,
+  "lines": [
+   "{o:Brown} has",
+   "a small bump."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.19,
+  "to": 15.89,
+  "lines": [
+   "{o:Blue} clicks,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 15.91,
+  "to": 17.43,
+  "lines": [
+   "so not in a",
+   "shared office."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 17.95,
+  "to": 19.25,
+  "lines": [
+   "Type for hours",
+   "every day?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 19.27,
+  "to": 19.79,
+  "lines": [
+   "{o:Worth it.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 19.81,
+  "to": 20.79,
+  "lines": [
+   "Just a few emails?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 20.81,
+  "to": 21.89,
+  "lines": [
+   "Keep what you have."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 22.21,
+  "to": 24.39,
+  "lines": [
+   "Send this to the",
+   "{o:loudest typist} you know."
+  ],
+  "y": 1470
+ }
+]
