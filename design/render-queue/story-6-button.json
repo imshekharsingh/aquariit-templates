@@ -1,0 +1,15 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2026-12-29T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "story_button",
+    "name": "story-6-button",
+    "frames": "792",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}
