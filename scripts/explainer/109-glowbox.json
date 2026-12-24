@@ -2,13 +2,13 @@
  "name": "showreel-109-glowbox",
  "seek": "scripts/explainer/109-glowbox.html",
  "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
- "dur": 23.8,
+ "dur": 24.5,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why is your glow a square? You put a shadow on the picture, and it glows around the whole box. The box is see-through, but box-shadow never looks inside. Here's the fix: use a drop shadow instead. Now the glow follows the shape, every curve and every hole. Works on logos, icons and stickers.",
+  "text": "Why is your icon glowing in a square? You put a shadow on the picture, and it glows around the whole box. The box is see-through, but box-shadow never looks inside. Here's the fix: use a drop shadow instead. Now the glow follows the shape, every curve and every hole. Works on logos, icons and stickers.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": 0.6

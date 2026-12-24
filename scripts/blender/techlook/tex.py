@@ -6,11 +6,11 @@ def skin(name,col,deep,flush,scale=.10):
     tc=k.n('ShaderNodeTexCoord').outputs['Object']; n1=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':2.6,'Detail':4.}).outputs[0]; n2=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':34.,'Detail':3.}).outputs[0]
     c=k.ramp(n1,[(.36,deep),(.52,col),(.68,flush)]); mx=k.n('ShaderNodeMix',data_type='RGBA'); k.l(k.ramp(n2,[(.58,(0,0,0)),(.75,(.35,)*3)]),mx.inputs[0]); k.l(c,mx.inputs[6]); mx.inputs[7].default_value=(*deep,1); k.l(mx.outputs[2],b.inputs['Base Color'])
     k.l(k.ramp(n2,[(.3,(.36,)*3),(.7,(.56,)*3)]),b.inputs['Roughness']); v=k.n('ShaderNodeTexVoronoi',{'Vector':tc,'Scale':30.}).outputs[0]; k.bump(k.math('ADD',k.math('MULTIPLY',v,.6),n2),.32,.012); return m
-def fabric(name,col,col2,sc=26.,depth=.012,rough=.9,sheen=.5):
+def fabric(name,col,col2,sc=26.,depth=.012,rough=.9,sheen=.5,low=.45):
     "woven cloth: over-under threads"
     m=mat(name,col,rough,sheen=sheen); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; sp=k.n('ShaderNodeSeparateXYZ',{0:tc}); a=k.math('MULTIPLY',k.math('ADD',sp.outputs[0],sp.outputs[1]),sc); z=k.math('MULTIPLY',sp.outputs[2],sc)
     s1=k.math('SINE',k.math('MULTIPLY',a,3.1416)); s2=k.math('SINE',k.math('MULTIPLY',z,3.1416)); w=k.math('MULTIPLY',s1,s2); g=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':1.3,'Detail':5.}).outputs[0]; f=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':95.,'Detail':2.}).outputs[0]
-    k.l(k.ramp(k.math('ADD',k.math('MULTIPLY',w,.25),k.math('ADD',k.math('MULTIPLY',g,.55),k.math('MULTIPLY',f,.25))),[(.22,tuple(.45*x for x in col)),(.42,col),(.66,col2)]),k.b.inputs['Base Color']); k.bump(k.math('ADD',w,f),.7,depth); return m
+    k.l(k.ramp(k.math('ADD',k.math('MULTIPLY',w,.25),k.math('ADD',k.math('MULTIPLY',g,.55),k.math('MULTIPLY',f,.25))),[(.22,tuple(low*x for x in col)),(.42,col),(.66,col2)]),k.b.inputs['Base Color']); k.bump(k.math('ADD',w,f),.7,depth); return m
 def hairmat(name,melanin,red=.5,rough=.35,tint=None):
     m=bpy.data.materials.new(name); m.use_nodes=True; k=N(m); t=k.t; out=t.nodes['Material Output']; t.nodes.remove(t.nodes['Principled BSDF']); h=k.n('ShaderNodeBsdfHairPrincipled')
     if tint: h.parametrization='COLOR'; h.inputs['Color'].default_value=(*tint,1)
