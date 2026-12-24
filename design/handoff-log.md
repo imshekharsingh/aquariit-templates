@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~06:45 IST · claude/project-thread-qystso · Roar reel: app entry ready, hidden
+captions.json: showreel-tech-roar (hidden, status finishing). The final full HD reel passed the studio review; it goes in the app after the client's yes. Then: add roar.flac and the cover picture, run blender-finish.yml (tech-roar, roar.captions.json, roar.flac), set hidden to false.
+scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blender-finish.yml end to end; roar.flac replaces it.
+
 ## 24 Dec 2026 ~06:20 IST · claude/project-thread-o3arpa · Morning audit: November web starter, trials out of the alarm
 - `node scripts/starter.mjs web <slug> --nov [--trial]` starts a web reel with the question opening (kit K16, design/nov-look.md); motion-style rotation repaired.
 - scripts/audit-numbers.mjs: the web alarm reads main reels only (646, not 246); trials are listed apart. Numbers in design/archive/grade-ledger.md, saves finding in core-proposals.md.
