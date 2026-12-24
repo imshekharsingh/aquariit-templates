@@ -60,14 +60,14 @@ Actions -> Blender finish (.github/workflows/blender-finish.yml) takes the silen
 A session has no private way to hand a file to a GitHub job, so the sound file has to be committed: do it only after the client has approved the reel (he can watch the session's own file before that).
 
 ## Paper look (web's new-look trials)
-App screens as soft sheets on a pale table (paper.py; scenes timetable.py and scoop.py). The client's bar for finish, 24 Dec 2026.
+App screens as soft sheets on a dark ink desk (paper.py; scenes timetable.py and scoop.py). The client's bar for finish, and dark to match the web channel (his note on the timetable, 24 Dec 2026).
 1. Draw every sheet as a `.b` block in ui-<name>.html (100 css px = 1 scene unit), then `NODE_PATH=$(npm root -g) node scripts/blender/ui-sheets.cjs <name>`.
 2. `sheet(name, w, h, corner, thickness, front, side, back, fn, frames)` moves one: `fn(X, Y, t)` returns where every point of the sheet is at time t. Roll, bend and overshoot live in that function, so motion blur follows them. `slab()` is for thick parts that stay stiff.
 3. `start()` sets 24 fps, a short shutter and the Khronos PBR Neutral view, which keeps brand colours clean. Finals need 32 samples: at 8, small moving text breaks into stripes.
 4. Camera: shot() with a list of keys. Open close and tilted so the one paper action fills the frame, ease back to the whole page when there is something to read. One slow move, no returns.
-5. Nothing crosses the page unless that is the action. A few props at the top and the edges, softly blurred, in the reel's own world. One thing moves at a time, then a short rest.
+5. Nothing crosses the page unless that is the action. One prop (or one kind) beside the page, softly blurred, in the reel's own world, and nothing under the captions (client, 24 Dec: calmer, less clutter). One thing moves at a time, then a short rest.
 6. Keep the code and the faulty part between y 240 and 1390 of 1920: the tag sits above, the captions below. Code about as large as the page's headings.
-7. Change the table colour, the props and the hero colour for every reel. Keep the light.
+7. Colours: `dark()` for the light, C['night'] for the desk, C['slate'] edges. In the pictures: page #2b2e44 (lighter than the desk, or its lower half disappears), sheets #363a56 to #454a6d, words #f4f2ee, small grey #d0d1e0, code dark on a #f4f2ee card with #c8401f. A sheet that bends or rolls has a C['butter'] back: an all-dark roll can't be seen. One vermilion part. Matt pictures (`pic(name,.6,.04)`) where the lamp's reflection would wash out words. Captions without `"ink": true`. Props and the picture in the reel give it its own colour; `light()` is the older daylight.
 8. Sound: snd_paper.py cuts real recordings (sounds/, all CC0) into pulls, thuds, slaps and taps; snd_<name>.py puts one on each visible action and calls mix(). No synth, no music. Speech stays at least 5 dB over the effects at every word.
 9. Cover: `python cover_paper.py <scene> <seconds> <out.jpg> "First line" "Second line"`.
 Rough cut first: `BL_W=540 BL_H=960 python scripts/blender/<scene>.py anim 0 <frames> 6` (about 5 s a frame here), then finish.py.
