@@ -181,7 +181,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   // sound: a real card on a table: it slides, turns and lands; paper moves as the two sides come apart; keys while the rule types
   function buildCues(){
     var Q = [{ t: .15, k: 'tick', take: 'paper_touch1', g: .3 }, { t: 1.25, k: 'tick', take: 'paper_touch2', g: .26 }, { t: A.leave, k: 'swish', take: 'paper_slide1', d: .5, g: .4 }];
-    function flip(a, n){ Q.push({ t: a, k: 'swish', take: n % 2 ? 'paper_slide2' : 'paper_slide1', d: .5, g: .36, p: n % 3 - 1 }, { t: a + .5, k: 'tap', take: n % 2 ? 'tap2' : 'paper_snap', g: .4, p: n % 4 }); }
+    function flip(a, n){ Q.push({ t: a - .04, k: 'swish', take: n % 2 ? 'paper_slide2' : 'paper_slide1', d: .5, g: .36, p: n % 3 - 1 }, { t: a + .44, k: 'tap', take: n % 2 ? 'tap2' : 'paper_snap', g: .4, p: n % 4 }); }
     flip(A.reading - .1, 0); flip(A.thr - .2, 1);
     Q.push({ t: A.front, k: 'tick', take: 'paper_touch2', g: .24 }, { t: A.every, k: 'swish', take: 'paper_open', d: .7, g: .45 }, { t: A.behind, k: 'tick', take: 'glass_tap', g: .22 }, { t: A.glass, k: 'tap', take: 'glass_tap', g: .4 }, { t: A.hide + 1.1, k: 'thud', g: .34 });
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });

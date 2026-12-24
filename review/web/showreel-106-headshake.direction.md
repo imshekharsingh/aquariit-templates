@@ -1,5 +1,5 @@
 # Direction card: showreel-106-headshake
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay of the client's 09:41 and 10:26 IST messages: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay of the client's 09:41 and 10:26 IST messages: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a cafe menu page whose header is already flipping between tall and short under "Why does your / header shake / when you / scroll?"; each word lights with the voice; the question leaves on "Scroll past" and the card rises. | Why: the fault is moving before a word is read
 2. Pacing curve: 3-5 s one slow scroll to the line and one shrink; 5-12 s the 40 px that went missing, the slip back, the header growing; 12-14 s fast flips on "shrink, grow"; 14-18 s still while the gap fills; 18 s on, one smooth scroll, one shrink. | Why: slow where the cause has to be understood, fast where it is funny, calm at the end

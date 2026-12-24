@@ -1,5 +1,5 @@
 # Direction card: showreel-113-typecut
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a line typing itself on a sheet, its edge half way through a letter, under "Why does your / typing effect / cut letters / in half?" | Why: a sliced letter is wrong at one glance
 2. Pacing curve: 3-8 s the edge slows down and stops inside the m, up close; 8-12 s real keys finish the line; 12-15 s one mark per character as the rule types; 15 s on, whole letters, line after line. | Why: slow on the cut letter, quick where it pays off

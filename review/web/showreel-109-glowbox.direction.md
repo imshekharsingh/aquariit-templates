@@ -1,5 +1,5 @@
 # Direction card: showreel-109-glowbox
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a bulb swinging on a wire inside a square glow under "Why is your / glow a / square?" | Why: a light that shines in a square is wrong at one glance
 2. Pacing curve: 3-7 s the lamp unlit, then the square lights up; 7-11 s slow, the empty pixels shown; 11-15 s the square melts onto the bulb as the rule types; 15 s on, five lamps in turn. | Why: slow where it is explained, quick where it pays off

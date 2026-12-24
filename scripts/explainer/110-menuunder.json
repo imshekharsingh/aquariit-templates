@@ -135,5 +135,8 @@
     "flat again"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }
