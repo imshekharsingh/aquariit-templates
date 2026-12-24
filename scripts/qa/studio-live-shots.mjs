@@ -14,17 +14,24 @@ await page.fill('input[name=username]', U); await page.fill('input[name=password
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
 if (!/\/studio\//.test(page.url())) await page.goto(B + '/studio/');
 await page.waitForTimeout(9000);
+// how long Today takes to show fresh data (client 24 Dec 2026: "optimal enough to show anything that's latest"): opened, and come back to; medians of 3
+{ const med = (l) => l.sort((a, c) => a - c)[l.length >> 1], open = [], back = [], calls = {};
+  const isFresh = () => { const w = window.__studio, S = w && w.S; return !!(S && S.caps && S.trial && S.reviewSeen && !S.reviewErr && document.querySelector('.lane')); };
+  for (let k = 0; k < 3; k++) { await page.goto('about:blank'); await page.goto(B + '/studio/', { waitUntil: 'commit' }); await page.waitForFunction(isFresh, null, { polling: 20, timeout: 30000 }); open.push(await page.evaluate(() => Math.round(performance.now()))); await page.waitForTimeout(4000);
+    (await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\/api\/|captions\.json|studio\.json/.test(r.name)).map((r) => [new URL(r.name).pathname, Math.round(r.duration), Math.round(r.transferSize / 1024)]))).forEach(([p, d, kb]) => { (calls[p] = calls[p] || { d: [], kb }).d.push(d); });
+    back.push(await page.evaluate(async () => { const S = window.__studio.S, old = S.review, t = performance.now(); document.dispatchEvent(new Event('visibilitychange')); while (S.review === old && performance.now() - t < 20000) await new Promise((r) => setTimeout(r, 10)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); })); await page.waitForTimeout(3000); }
+  console.log(`FRESH opened ${med(open)} ms, come back to ${med(back)} ms`); console.log('FRESH reads: ' + Object.entries(calls).map(([p, c]) => `${p} ${med(c.d)} ms ${c.kb} KB`).join(' | ')); }
 const txt = async (sel) => page.$$eval(sel, (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 140)));
 for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
   await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500);
   await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
   // the artifact store is not reachable from every session: each screen also goes to the log as a JPEG (read-only look, nothing tapped that writes)
   console.log(`SHOT ${s} ` + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64'));
-  console.log(`SCREEN ${s}:`, (await txt('main .needs, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
+  console.log(`SCREEN ${s}:`, (await txt('main .nc, main .need-err, main #upd, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
 }
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
-const rvb = await page.$('.needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+const rvb = await page.$('.nc[data-key^="showreel-"], .nc[data-key^="trial:"], .needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
 // one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
 const openName = process.env.OPEN_REEL || '';
 if (openName) {

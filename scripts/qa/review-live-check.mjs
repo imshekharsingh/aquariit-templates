@@ -34,7 +34,7 @@ const tomorrow = new Date(Date.now() + 5.5 * 36e5 + 864e5).toISOString().slice(0
 for (const n of tm) { const g = await call('/api/review/' + n); console.log(`TOMORROW ${n}: ${g.j && g.j.state}, valid ${g.j && g.j.valid}${listed.includes(n) ? ' · IN UPLOADER LIST' : ''}`); if (g.s !== 200 || auto.s !== 200) ok(false, `${n}: could not be checked (review ${g.s}, uploader ${auto.s})`); else if (!g.j.valid) ok(!listed.includes(n), `${n} is not approved, so the uploader does not have it`); }
 waiting.forEach((k) => ok(!listed.includes(k), `${k} (${after.j.reviews[k].state}) is not in the uploader list`));
 // the sheet: open the first reel waiting for his OK, open Not fit and cancel it, never press Approve or Send back
-const rv = await page.$('.needs .btn.go');
+const rv = await page.$('.nc[data-key^="showreel-"], .nc[data-key^="trial:"], .needs .btn.go');
 if (rv) { await rv.click(); await page.waitForTimeout(2500);
   ok(!!(await page.$('#sheet [data-act=notfit]')) && !!(await page.$('#sheet [data-act=approve]')) && !!(await page.$('#sheet input[type=time]')), 'review sheet: time, Not fit and Approve together');
   await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(500);

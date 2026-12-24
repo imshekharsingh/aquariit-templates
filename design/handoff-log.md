@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-sibtsj · Turns Out Nº 11 toast scene; popcorn ending reworked
+- scripts/blender/toast.py (24 s, 576 frames), toast.captions.json, snd_toast.py for Sat 2 Jan; hidden row showreel-c3-why-toast-falls (render name c3-why-toast-falls).
+- popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
+- Both captions files use "plain": true, which needs the plain style in c3_titles.py on main before Blender finish.
 ## 24 Dec 2026 ~14:05 IST · claude/project-thread-qystso · Tech zoom reel: less blur, calmer (client, 24 Dec 13:54)
 - zoom.py: the 10x picture has ~20 squares across instead of 14 and less smear; the stage behind the phone about a third sharper; no stage in the lens test and pig shots. Words, timing and sound unchanged.
 Next: full render (parts 16, at_once 8), then Blender finish with sound=private.
@@ -5356,4 +5360,9 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.
 
+- 24 Dec 2026 (app): "Needs you" is one swipeable row at the top of Today (client 12:22-12:25 IST: an indicator, slim cards, only the time coloured, hidden when nothing needs him). It replaces the "N reels need your OK" box. A decision shows at once and comes back if the save fails; approvals and asks are read again every minute and on coming back, "Updated 12:21 PM" says when. Other asks (pick a voice, yes/no, a step) go in without a deploy: asks.yml action add, format in scripts/asks.mjs (new: due, choice + options, link, from); an answer comments on PR inbox/references.
+- 24 Dec 2026 ~13:20 IST (app): new-look trial 100-timetable up for the client's OK, Fri 25 Dec 17:30. The stored film and cover were compared with the checked copy, one frame a second; the sound is there but nobody has heard it.
+- 24 Dec 2026 ~13:30 IST (app): Turns Out tape measure up for the client's OK, Sat 26 Dec 17:30, with its own cover (r2 action=cover must be run after the deploy).
+- 24 Dec 2026 ~13:45 IST (app): in "For you", reels due after tomorrow share one last card ("9 more for later", opens the list); the number on the Today tab counts only what is due today or tomorrow, plus asks. An approved reel's line reads "Instagram + Shorts · Approved for 2 PM" (one line for both, two once posted).
 - 24 Dec 2026 ~14:00 IST (second Tech builder): refurbished phone (Mon 28) re-timed to voice C (27.25 s) with a Battery Health check. Fixed: the battery showed through the glass before the phone opened, the stand cut through the screen in the turn, cards flew over the phone. Client 13:54 IST: calmer, less clutter; the lamp, screws, tools and gift box are out of both the power bank and this reel. Lesson: look at every second frame of a cut, not only a contact sheet of 30. Sound stays private (Blender sound, then Blender finish with sound=private).
+- 24 Dec 2026 ~14:45 IST (app): the old hidden Tech reel tech-200mp has no date any more (replaced by tech-megapixels, Fri 1 Jan); files kept.

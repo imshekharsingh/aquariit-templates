@@ -8521,8 +8521,6 @@
  "showreel-tech-200mp": {
   "channel": "tech",
   "hidden": true,
-  "postOn": "2026-12-26",
-  "postAt": "20:00",
   "aiLabel": false,
   "caption": "Your 200 MP camera saves 12.5 MP at night. 📷\nDepends: buy the 200 MP phone if you zoom a lot; if you don't, skip paying for the number.\n\nThe dots on a 200 MP sensor are tiny, so each one catches little light. In the dark, Samsung (who makes these sensors) says 16 dots join into one big dot, so the photo comes out at 12.5 MP. A 48 MP camera joins 4 into one and lands at 12 MP (Apple). Where 200 MP pays: zooming into a bright photo. Samsung says it keeps 12.5 MP up to 4x; a 48 MP main camera cropped 4x keeps 3 MP. Samsung also says a 200 MP camera can save 12.5 MP photos by default; 200 MP is a setting you pick.\n\nSources: Samsung Semiconductor (200 MP sensor blog and image-sensor page), Xiaomi Redmi Note 15 Pro+ specs, Apple Newsroom (iPhone 14 Pro, 2022); read 23 Dec 2026. Not sponsored, not tested by us. The camera, sensor and street in the video are our own drawings.\n\nSend this to someone who's buying a phone.\nBuy or skip? Comment one word.",
   "about": "Why a 200 MP phone camera saves 12.5 MP photos at night (16 tiny dots join into one; a 48 MP camera joins 4 and lands at 12 MP) and where 200 MP pays: 4x crops of bright photos (12.5 MP vs 3 MP). Verdict: depends, buy it if you zoom a lot.",
@@ -8568,7 +8566,8 @@
    "hero": "the 200 MP sensor tile and its dots",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "note": "24 Dec 2026: off the calendar, never posted; the topic goes out as showreel-tech-megapixels (Fri 1 Jan). Files kept."
  },
  "showreel-c3-why-stop-sign": {
   "channel": "c3",
@@ -8859,14 +8858,63 @@
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
   "engine": "blender",
-  "title": "The tape measure",
-  "note": "24 Dec 2026: Turns Out for Sat 26 Dec, made by thread 'Rethink the Turns Out channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "concept": "Turns Out · Why is it like that? Nº 4: why does a tape measure's tip move? A pencil flicks the loose metal tip; pushed against a wall the tip counts as part of the length, hooked over a board it doesn't; it slides by exactly its own thickness, shown in orange, so the same wooden block fits both gaps.",
+  "about": "Why a tape measure's metal tip is loose: it slides by its own thickness, so pushing it against a wall and hooking it over a board both measure right.",
+  "note": "24 Dec 2026, thread 'Rethink the Turns Out channel': made in Blender (scripts/blender/tape_measure.py, words in tape_measure.captions.json, sound by snd_tape_measure.py, real recordings only). Uploads only on the client's approval in the app; planned Sat 26 Dec 17:30.",
   "postOn": "2026-12-26",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "The tape measure"
+  "caption": "Your tape measure's tip isn't broken. It's loose on purpose. 📏\n\nPush the tape against a wall and the metal tip counts as part of the length. Hook it over a board and it doesn't. So the tip slides by its own thickness, and both answers come out right.\n\nHammer it tight and one of them will be wrong.\n\nSources: Stanley (via IFLScience), Pro Tool Reviews and This Old House.\n\nDid you think yours was broken? Yes or no 👇",
+  "keywords": [
+   "why is the tape measure tip loose",
+   "tape measure hook moves",
+   "loose tape measure end",
+   "tape measure tip",
+   "how a tape measure works",
+   "why is it like that",
+   "everyday design"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#tapemeasure",
+   "#diy",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "IFLScience, quoting Stanley: why the metal bit on the end of a tape measure wobbles",
+    "url": "https://www.iflscience.com/the-real-reason-the-tip-of-your-tape-measure-wiggles-like-that-79969"
+   },
+   {
+    "title": "Pro Tool Reviews: why does a tape measure hook move?",
+    "url": "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/"
+   },
+   {
+    "title": "This Old House: what makes it wiggle?",
+    "url": "https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-tape-measure.jpg"
+  },
+  "style": {
+   "lengthS": 26.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 4,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "the loose metal tip of a tape measure on a sage table",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Eight full-size frames passed, and the stored film matches them (pictures only)",
+   "by": "coordinator 24 Dec 11:24 IST"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-jar-pop": {
   "channel": "c3",
@@ -8914,6 +8962,9 @@
    "hero": "a jam jar, cut open",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-jar-pop.jpg"
   }
  },
  "showreel-story-2-bus-stop": {
@@ -8998,6 +9049,9 @@
    "hero": "a boiled egg losing its shell",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-egg-dent.jpg"
   }
  },
  "showreel-c3-why-popcorn-pops": {
@@ -9046,6 +9100,9 @@
    "hero": "a popcorn kernel, cut open",
    "firstSecondTension": "yes",
    "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-popcorn-pops.jpg"
   }
  },
  "showreel-100-timetable": {
@@ -9053,7 +9110,7 @@
   "engine": "blender",
   "postOn": "2026-12-25",
   "postAt": "17:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
   "aiLabel": false,
   "about": "New-look trial (experiment 11, bending paper): a timetable scrolls sideways and the station names roll away with it; the first column is lifted off, pinned, and the rest slides under it.",
@@ -9094,6 +9151,12 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.6
+  },
+  "askNote": "Play this one from start to end, with sound. The studio compared the finished film with the checked copy, second by second in still pictures, but nobody has listened to the sound yet.",
+  "looked": {
+   "ok": true,
+   "line": "Calm and clear, and nothing overlaps now. Judged on a small copy of the whole reel, without the sound.",
+   "by": "coordinator 24 Dec 11:30 IST"
   }
  },
  "showreel-101-menusnap": {
@@ -9402,7 +9465,7 @@
   "postOn": "2027-01-01",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. In a column, an automatic top margin takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
+  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flex column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
   "concept": "New-look trial (bending paper): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
@@ -9834,6 +9897,57 @@
    "hero": "two identical phones, one opened up",
    "firstSecondTension": "yes",
    "payoff": "verdict"
+  }
+ },
+ "showreel-c3-why-toast-falls": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 11: why does toast land butter side down? It opens on the splat and runs back up; the slice slides off a kitchen table, tips, and the frozen steps of the fall show there is only height for half a turn; pushed off fast with a knife it has no time to tip and lands butter side up.",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/toast.py, words in toast.captions.json, sound by snd_toast.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Why does toast land butter side down? 🍞\n\nIt isn't bad luck. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor.\n\nThe fix sounds wrong: when it starts to slip, push it off fast. It has less time to tip, so it usually lands butter side up.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nSend this to whoever always drops breakfast.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why does toast land butter side down",
+   "buttered toast phenomenon",
+   "toast physics",
+   "murphy's law toast",
+   "falling toast slow motion",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#toast",
+   "#didyouknow",
+   "#everydayscience"
+  ],
+  "sources": [
+   {
+    "title": "Robert A. J. Matthews, Tumbling toast, Murphy's Law and the fundamental constants, European Journal of Physics 16 (1995)",
+    "url": "https://fermatslibrary.com/s/tumbling-toast-murphy-s-law-and-i-i-the-fundamental-constants"
+   },
+   {
+    "title": "Indiana Public Media, A Moment of Science: Murphy's toast",
+    "url": "https://www.ipm.org/show/amomentofscience/2019-09-18/murphys-toast"
+   }
+  ],
+  "style": {
+   "lengthS": 24.0,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a buttered slice of toast falling off a table",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-toast-falls.jpg"
   }
  }
 }
