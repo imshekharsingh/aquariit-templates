@@ -48,10 +48,10 @@
     },
     {
       "day": "2026-12-24",
-      "reel": "showreel-91-btnwiggle",
+      "reel": "showreel-99-paytap",
       "kind": "experiment",
-      "first_line": "Button jumps when you tap it? 🛒",
-      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s)"
+      "first_line": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.",
+      "why": "Experiment 10: the 3D look of the clip the client picked 24 Dec (web-app-layers), on a new topic (a closed cookie banner at opacity 0 still takes the taps); judge skip < 50 % and reach > 1,140 against 92-textjump and 96-ticker. Moved up from Mon 28 to Thu 24 Dec (client 24 Dec: start the new look today)"
     },
     {
       "day": "2026-12-25",
@@ -76,10 +76,10 @@
     },
     {
       "day": "2026-12-28",
-      "reel": "showreel-99-paytap",
+      "reel": "showreel-91-btnwiggle",
       "kind": "experiment",
-      "first_line": "Pay button does nothing when you tap it? 💳 Something you closed may still be lying on top of it.",
-      "why": "Experiment 10: the 3D look of the clip the client picked 24 Dec (web-app-layers), on a new topic (a closed cookie banner at opacity 0 still takes the taps); judge skip < 50 % and reach > 1,140 against 97-toggle and 98-photoflash"
+      "first_line": "Button jumps when you tap it? 🛒",
+      "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s). Moved from Thu 24 to Mon 28 Dec (client 24 Dec: the new look starts today)"
     }
   ],
   "history": [
@@ -153,7 +153,12 @@
         "test": "the November package (design/nov-look.md, house look web-nov-classic): flat near-black, Bricolage + JetBrains Mono, one accent, question hook over the fault moving at frame 0, ~2.3 w/s. Client 23 Dec: Wed 23 main + trial, Thu 24 main, Fri 25 trial. Judge: 3 s skip < 50 % and reach > 1,140 at 24 h, confirm on the next few.",
         "when": "from 2026-12-23"
       },
-      {"n": 10, "variable": "look (3D)", "test": "the 3D app-screen look of the clip the client picked 24 Dec ('web-app-layers is the best'): a phone screen's layers lift apart to show the fault, then click back into place", "when": "Mon 28 Dec 2026, 20:00 IST: RESERVED, built by the thread 'Show what our animation can do' (then one trial a week in this look). Do not queue another reel on this day; that thread adds the queue entry with its reel name"}
+      {
+        "n": 10,
+        "variable": "look (3D)",
+        "test": "the 3D app-screen look of the clip the client picked 24 Dec ('web-app-layers is the best'): a phone screen's layers lift apart to show the fault, then click back into place",
+        "when": "first one Thu 24 Dec 2026, 20:00 IST (showreel-99-paytap; client 24 Dec: 'Let's do it from today itself'), then one trial a week in this look"
+      }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."
   },
