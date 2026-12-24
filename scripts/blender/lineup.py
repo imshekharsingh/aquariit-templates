@@ -43,12 +43,11 @@ for i,n in enumerate(('one','two','three')): slab(n,CW,CH,.45,.20,pic(n),lilac,(
 buy=[slab('buy',2.32,1.12,.36,.40,pic('buy',.35,.4),violet) for _ in CX]; cod=sheet('code',9,2.4,.4,.14,pic('code',.35,.4),night,night,code,NF,60,40)
 line=[slab('words',2.44,.62,.16,.13,pic(f'w{c}{p}',.4,.3),cream,b=.03) for c,p,_,_ in WORDS]
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[olive],smooth=False)
-# --- pencils, a rubber, clips
+# --- a pencil
 def pencil(x,y,rz,m):
     o=empty('pencil'); o.location=(x,y,TABLE+.34); o.rotation_euler=(0,0,rz)
     for q in(lathe('shaft',[(0,0),(.34,0),(.34,5.2),(.33,5.25),(.10,6.1),(0,6.1)],m=m,seg=6,sharp=20),lathe('tip',[(0,5.95),(.13,5.98),(.02,6.4),(0,6.4)],m=lead,seg=24),lathe('band',[(.35,-.5),(.37,-.45),(.37,0),(.35,.05)],m=steel,seg=48),lathe('rubber',[(0,-1.0),(.28,-1.0),(.33,-.94),(.33,-.45),(0,-.45)],m=rub,seg=48)): q.parent=o; q.rotation_euler=(0,math.pi/2,0)
-pencil(-7.4,6.6,.95,yolk); pencil(1.4,-10.9,.12,violet)
-e=rbox('eraser',1.9,1.1,.7,.2,rub,.1); e.location=(-3.4,-10.6,TABLE); e.rotation_euler=(0,0,-.35)
+pencil(-7.4,6.6,.95,yolk)
 light(); cam=camera(60)
 SHOT=[(-3,-1.05,-.5,25,42,22,10,.75),(2.4,-1.0,-.5,25.5,41,20,9,.7),(6.0,-.7,-.6,28,37,16,7,.6),(8.8,-.3,-.5,29.5,34,13,5,.55),(11.0,0,-.1,34,27,8,3,.5),(18,0,-.1,34.4,23,6,2,.45)]
 hopper=lathe('ball',[(RB*math.sin(a),-RB*math.cos(a)) for a in np.linspace(0,math.pi,40)],m=yolk,seg=64)
