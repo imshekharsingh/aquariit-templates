@@ -7,7 +7,7 @@ covered: web, Tech, Turns Out and the storytelling channel. Each channel also ha
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
-- story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; OFF until its first reel has an approval row and a clean dry run.
+- story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
@@ -20,9 +20,22 @@ A trial reel may stay hidden in captions.json. While `"trials"` is false he post
 3. captions.json: same channel, hidden false, a caption. His day and time win over postOn/postAt.
 4. The video is in the store at v/<reel>.mp4 (cover c/<reel>-cover.jpg optional).
 5. It is not marked posted, no post of it is running, and it has not used its 2 tries.
-6. Instagram does not already show it: the same first line (or the same words below an edited first line) in the last 36 h = marked Posted, nothing sent.
+6. Instagram does not already show it: the same first line (or the same words below an edited first line) in the last 36 h = marked Posted, nothing sent;
+   older = refused (see Never twice).
 The Worker checks 1-5 (autoPostPlan in src/worker.js); scripts/ig-publish.mjs (AUTO=1) reads his approval again from /api/review/<reel> at post time,
 then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mjs configProblems).
+
+## Never twice (client, 24 Dec 2026)
+One reel goes up once on an account, ever, however it was approved. Code: src/post-once.js (table ig_once, POST /api/post/claim), scripts/ig-publish.mjs
+steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (runs the real job against a mock Instagram).
+- Before the upload and again right before publishing: the account's latest 50 posts, then our record. Refused if the same reel is posted, or going up,
+  under any other entry, date or trial slot, or if the same video file is under another reel name. The record is one row per account and reel, so of two
+  jobs in the same second one gets it.
+- A reel in design/trial-plan.json never goes up as a normal post. To make it a main reel, take it out of the plan first.
+- Only exception: `"kind": "winner"` in the plan (a planned repost): once per date, and not within 36 h of another upload of that reel.
+- Account or record not readable: nothing is posted; it tries again later, one push. A refusal: one push, no more tries.
+- Unclear answer from Instagram: the row stays and keeps the upload's id. The next try asks Instagram about that upload, and publishes the same one if it
+  did not go out. Instagram publishes one upload only once, so this cannot make a second post.
 
 ## Timeline of one post
 - His time - 60 min: the Worker's 2-minute cron looks at it. Anything that would stop it (hidden, no video, a trial) = one push

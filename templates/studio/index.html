@@ -464,7 +464,7 @@ function setChannels(list){ if (!Array.isArray(list) || !list.length) return; CH
 setChannels(CHLIST);
 function trialCh(){ var c = CHLIST.filter(function(x){ return x.trial; })[0]; return c ? c.key : 'web'; }
 var IST = 5.5 * 36e5, DAY = 864e5;
-var DEFAULT_AT = '20:00';
+var DEFAULT_AT = '14:00';
 function istNow(){ return new Date(Date.now() + IST); }
 function today(){ return istNow().toISOString().slice(0, 10); }
 function addDays(d, n){ return new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10); }
@@ -559,15 +559,18 @@ function mainsOn(d){ var c = S.caps || {}, out = [];
     var st = posted ? 'posted' : m.hidden ? 'remake' : videoUrl(n) ? 'ready' : 'coming';
     out.push(reviewed({ kind: 'main', name: n, ch: k, day: d, at: m.postAt || DEFAULT_AT, st: st, note: m.heldNote || '' })); });
   return out; }
-// trial reels of one day (the daily trial at the plan's clock, plus winner reposts): /api/trial
+// trial reels of one day: /api/trial. Two slots from 24 Dec 2026 (client: one trial in the previous style, one in the new look): the plan's queue is the
+// new look (key trial:<day>, at the plan's clock), its reposts are the previous style (key trial:<day>-r, own time; kind 'winner' = an old reel again)
+var NEW_LOOK_FROM = '2026-12-24';
 function trialsOn(d){ var j = S.trial; if (!j) return []; var out = [], rows = j.rows || [];
-  var plan = (j.queue || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d, at: j.clock || '19:00', repost: false }; })
-    .concat((j.reposts || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d + '-r', at: q.at || '14:00', repost: true }; }));
+  var plan = (j.queue || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d, at: q.at || j.clock || '19:00' }; })
+    .concat((j.reposts || []).filter(function(q){ return q.day === d; }).map(function(q){ return { q: q, day: d + '-r', at: q.at || '14:00' }; }));
   var hist = rows.filter(function(r){ return String(r.day).slice(0, 10) === d; });
-  hist.forEach(function(r){ if (!plan.some(function(p){ return p.day === r.day; })) plan.push({ q: { reel: r.reel, first_line: r.first_line, kind: r.kind, why: r.why }, day: r.day, at: /-r$/.test(r.day) ? '14:00' : (j.clock || '19:00'), repost: /-r$/.test(r.day) }); });
+  hist.forEach(function(r){ if (!plan.some(function(p){ return p.day === r.day; })) plan.push({ q: { reel: r.reel, first_line: r.first_line, kind: r.kind, why: r.why }, day: r.day, at: /-r$/.test(r.day) ? '14:00' : (j.clock || '19:00') }); });
+  plan.forEach(function(p){ p.look = !/-r$/.test(p.day) && d >= NEW_LOOK_FROM; p.repost = /-r$/.test(p.day) && (!p.q.kind || p.q.kind === 'winner'); });
   plan.forEach(function(p){ var row = rows.filter(function(r){ return r.day === p.day; })[0] || null, reel = (row && row.reel) || p.q.reel, m = capOf(reel);
     var st = row && row.state === 'posted' ? 'posted' : !reel ? 'coming' : (m.hidden && m.heldNote && !p.repost) ? 'remake' : (videoUrl(reel) && (!m.hidden || p.repost)) ? 'ready' : 'coming';
-    out.push(reviewed({ kind: 'trial', name: reel, ch: trialCh(), trialDay: p.day, day: d, at: p.at, st: st, repost: p.repost, first: (row && row.first_line) || p.q.first_line || '', row: row, q: p.q, note: m.heldNote || '' })); });
+    out.push(reviewed({ kind: 'trial', name: reel, ch: trialCh(), trialDay: p.day, day: d, at: p.at, st: st, repost: p.repost, look: p.look, first: (row && row.first_line) || p.q.first_line || '', row: row, q: p.q, note: m.heldNote || '' })); });
   return out.sort(function(a, b){ return a.at < b.at ? -1 : 1; }); }
 // one day in posting order: by time, then channel order, a channel's main reel before its trial
 function homeItems(d){ return dayItems(d).filter(function(x){ return !(CH[x.ch] && CH[x.ch].home === 'lab'); }); }
@@ -586,7 +589,7 @@ function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title) re
   var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
 function itemTitle(x){ return titleOf(x.name, x.kind === 'trial' ? x.first : null); }
 function chName(k){ return (CH[k] && CH[k].name) || k; }
-function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' repost' : ' trial') : chName(x.ch); }
+function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' repost' : x.look ? ' new look' : ' trial') : chName(x.ch); }
 
 // ---------- pieces ----------
 function pill(x){ var p = el('span', 'pill' + (x.kind === 'trial' ? ' trial' : ''), chLabel(x)); p.setAttribute('data-ch', x.ch); return p; }
@@ -616,11 +619,11 @@ function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body >
 // TODAY = the day view (client 23 Dec 2026: "It should be easy for me to look at it and understand where we stand for the day. There shouldn't be any
 // gaps"): one line on what needs him, then each day of the coming week with one row per lane (web main, web trial, Tech, Turns Out, storytelling) and
 // Instagram and YouTube Shorts side by side. An empty row still shows, saying what is missing and who has it. One main button per reel.
-var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
+var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'web-new', ch: 'web', kind: 'trial', look: 'new', name: 'Web new look' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
 function lanes(){ return (S.cfg && Array.isArray(S.cfg.lanes) && S.cfg.lanes.length) ? S.cfg.lanes : LANES_DEF; }
 function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st[id].answer ? st[id].answer : null; }
-// the items of one lane on one day (a trial lane also holds a winner repost)
-function laneItems(L, d){ return dayItems(d).filter(function(x){ return x.ch === L.ch && x.kind === L.kind; }); }
+// the items of one lane on one day (the trial lane also holds a winner repost; the new look has its own lane)
+function laneItems(L, d){ return dayItems(d).filter(function(x){ return x.ch === L.ch && x.kind === L.kind && (L.kind !== 'trial' || !!x.look === (L.look === 'new')); }); }
 // Instagram cell: [state word, detail, tone]
 var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], unknown: ['Can\u2019t check right now', 'none'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
@@ -653,7 +656,7 @@ function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[
   return w; }
 // one row per lane and day. A lane with no reel is one quiet line (the channel and why), so gaps show without taking a card's room.
 // A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
-function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id + (extra ? '-r' : '')); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
+function laneRow(L, d, x, extra){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
   var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), extra ? 'Web repost' : L.name); p.setAttribute('data-ch', L.ch);
   if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' || ig.st === 'rework' ? ST[ig.st][0] + ' \u00b7 ' + ig.line : ig.line)); return r; }
   var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);

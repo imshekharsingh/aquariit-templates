@@ -4,21 +4,26 @@
 //   MODE=test  REEL=<a reel of that channel>  uploads it UNLISTED, then reads back its status: if Google forced it to private (the lock on uploads from
 //              unaudited API projects), prints YT LOCKED, else YT OPEN. The test video stays unlisted (delete it in YouTube Studio if you like).
 //   MODE=post  REEL=<reel>                    a public Short, released ONLY by his approval in the app (GET /api/review/<key>, valid) or by an "ok" line
-//              in templates/studio/shorts.json (catch-ups he asked for by name), and only when design/auto-post.json youtube.channels.<ch>.on. Never twice: same
-//              title in the channel's last 50 uploads, or the app already marks the key uploaded. After the upload it marks the key in the app (/api/shorts).
+//              in templates/studio/shorts.json (catch-ups he asked for by name), and only when design/auto-post.json youtube.channels.<ch>.on. Never twice
+//              (scripts/yt-guard.mjs): it reads every video on the channel (the studio's mark, title, file size, length) and takes the reel's one row in the app
+//              (POST /api/shorts/claim) before the upload. If either cannot be read, nothing goes up and he gets one alert. Then it marks the key (/api/shorts).
 //   MODE=dress REEL=<reel> [VIDEO=<id>]      no upload: puts the reel's cover on a Short already up (VIDEO, else the link the app keeps) and adds it to the
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
 //   MODE=check REEL=<web|tech|c3|story>     no upload, no change: names the connected channel, its newest 50 uploads with their views, and whether its playlist exists. For a new channel
 //              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
+//   LAST=0: another try follows, so a failure sends no alert yet. RUN: names this run on the upload lock.
 //   DRY=1: everything up to the upload (sign-in, access, words, the double check), then stops.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE (default https://templates.aquariit.com), YT_API (default https://www.googleapis.com)
 import { readFileSync, existsSync } from 'node:fs';
 import { loadCfg, loadCaps } from './auto-post-gate.mjs';
-import { ytWords, sameShort } from './yt-words.mjs';
+import { createHash } from 'node:crypto';
+import { ytWords } from './yt-words.mjs';
+import { onChannel, reelTag, mp4Seconds, isoSeconds } from './yt-guard.mjs';
 const MODE = String(process.env.MODE || '').trim(), REEL = String(process.env.REEL || '').trim(), DRY = process.env.DRY === '1', CHAIN = process.env.CHAIN === '1', VIDEO = String(process.env.VIDEO || '').trim();
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = (process.env.YT_API || 'https://www.googleapis.com').replace(/\/$/, '');
+const RUN = `${String(process.env.RUN || '').trim() || 'hand'}-${process.pid}-${Date.now()}`, LAST = process.env.LAST !== '0', wait = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.WAIT_SCALE || 1)));
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 const CHECK = MODE === 'check';
 if (!['test', 'post', 'dress', 'check'].includes(MODE)) die('MODE is test, post, dress or check.');
@@ -47,16 +52,22 @@ const cookie = (l.headers.getSetCookie ? l.headers.getSetCookie() : []).map((c) 
 if (l.status !== 303 || !cookie) die(`The site refused the sign-in (HTTP ${l.status}).`);
 const site = (path, init = {}) => fetch(SITE + path, { ...init, headers: { Cookie: cookie, 'X-Requested-With': 'reel', ...(init.headers || {}) } });
 
+// a post that does not go up: said in the log and, on the last try, to him once (one alert per reel and day). code 2 = another try cannot help
+let CHAN = null;
+const halt = async (m, code = 1) => { console.error('\u2717 ' + m);
+  if (MODE === 'post' && !DRY && (LAST || code === 2)) { const r = await site('/api/shorts/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'alert', channel: CHAN || 'UCunknown', reel: REEL, why: m }) }).then((x) => x.json(), () => null); console.log('ALERT: ' + JSON.stringify((r && (r.push || r.error)) || 'the app did not take it')); }
+  process.exit(code); };
+
 // a read we decide on: a real 200 answer, asked up to 5 times; a fault is never read as "not approved" or "not uploaded yet"
-const read = async (path, init) => { let why = ''; for (let i = 0; i < 5; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
-  try { const r = await site(path, init); if (r.ok) return await r.json(); why = 'HTTP ' + r.status; if (r.status === 409) { const j = await r.json().catch(() => ({})); die(j.message || why); } } catch (e) { why = String(e.message || e); } }
-  die(`The app did not answer ${path.split('?')[0]} (${why}). Nothing was uploaded.`); };
+const read = async (path, init) => { let why = ''; for (let i = 0; i < 5; i++) { if (i) await wait(6e3);
+  try { const r = await site(path, init); if (r.ok) return await r.json(); why = 'HTTP ' + r.status; if (r.status === 409) { const j = await r.json().catch(() => ({})); await halt(j.message || why); } } catch (e) { why = String(e.message || e); } }
+  await halt(`The app did not answer ${path.split('?')[0]} (${why}). Nothing was uploaded.`); };
 
 // release: his approval in the app, or a catch-up he asked for by name (shorts.json ok)
 if (MODE === 'post') {
   const rv = await read('/api/review/' + encodeURIComponent(KEY));
   const approved = rv.state === 'approved' && rv.valid === true;
-  if (!approved && !words.ok) die(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in templates/studio/shorts.json. Nothing was uploaded.`);
+  if (!approved && !words.ok) await halt(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in templates/studio/shorts.json. Nothing was uploaded.`);
   console.log(`Released by: ${approved ? `his approval in the app (${rv.day} ${rv.time})` : words.ok}`);
   const sh = await read('/api/shorts');
   const done = sh.posted && sh.posted[KEY];
@@ -64,19 +75,19 @@ if (MODE === 'post') {
 }
 
 const acc = await read('/api/yt/access?ch=' + CH, { method: 'POST' });
-if (!acc.access_token) die(acc.message || `The app gave no YouTube access for ${CH} (is that channel connected?).`);
+if (!acc.access_token) await halt(acc.message || `The app gave no YouTube access for ${CH} (is that channel connected?).`);
 const auth = { Authorization: 'Bearer ' + acc.access_token };
-console.log(`Channel: ${acc.channel} (${acc.channel_id}) for ${CH}`);
-const api = async (path, init = {}) => { const r = await fetch(API + path, { ...init, headers: { ...auth, Accept: 'application/json', ...(init.headers || {}) } }); const j = await r.json().catch(() => ({})); return { ok: r.ok && !j.error, status: r.status, j }; };
+CHAN = acc.channel_id; console.log(`Channel: ${acc.channel} (${CHAN}) for ${CH}`);
+const api = async (path, init = {}) => { const r = await fetch(API + path, { ...init, headers: { ...auth, Accept: 'application/json', ...(init.headers || {}) } }).catch(() => null); if (!r) return { ok: false, status: 0, j: {} }; const j = await r.json().catch(() => ({})); return { ok: r.ok && !j.error, status: r.status, j }; };
 
-const mark = async (url) => { let st = 0; for (let i = 0; i < 5; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
+const mark = async (url) => { let st = 0; for (let i = 0; i < 5; i++) { if (i) await wait(6e3);
   try { const r = await site('/api/shorts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, url }) }); st = r.status; if (r.ok) { console.log(`Marked ${KEY} uploaded in the app.`); return; } } catch { /* again */ } }
   console.log(`Could not mark ${KEY} in the app (HTTP ${st || '?'}): mark it by hand.`); };
 
 // cover + playlist. Neither ever fails the upload: a problem is one printed line, starting COVER: or PLAYLIST:
 const dress = async (id) => {
   try { // thumbnails.set takes Shorts since 3 Nov 2026, only once the video is processed; the cover is the reel's approved Instagram cover
-    let done = false; for (let i = 0; i < 12 && !done; i++) { if (i) await new Promise((r) => setTimeout(r, 10e3)); const r = await api(`/youtube/v3/videos?part=processingDetails&id=${id}`); done = !!(r.ok && r.j.items && r.j.items[0] && (r.j.items[0].processingDetails || {}).processingStatus === 'succeeded'); }
+    let done = false; for (let i = 0; i < 12 && !done; i++) { if (i) await wait(10e3); const r = await api(`/youtube/v3/videos?part=processingDetails&id=${id}`); done = !!(r.ok && r.j.items && r.j.items[0] && (r.j.items[0].processingDetails || {}).processingStatus === 'succeeded'); }
     const c = await fetch(`${SITE}/reels/${REEL}-cover.jpg`, { headers: { Cookie: cookie } });
     if (!c.ok) console.log(`COVER: no cover in the store (HTTP ${c.status}); YouTube keeps its own frame.`);
     else if (!done) console.log('COVER: not set, YouTube was still processing the video.');
@@ -92,13 +103,13 @@ const dress = async (id) => {
     if (there.ok && (there.j.items || []).length) { console.log(`PLAYLIST: already in "${hit.snippet.title}".`); return; }
     const put = () => api('/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { playlistId: hit.id, resourceId: { kind: 'youtube#video', videoId: id } } }) });
     // two Shorts on one channel can reach the playlist at the same moment; YouTube then answers 409 (or 5xx) to one of them, so it tries again
-    let add = await put(); for (let i = 0; i < 4 && !add.ok && (add.status === 409 || add.status >= 500); i++) { await new Promise((r) => setTimeout(r, 4e3 + Math.random() * 6e3)); add = await put(); }
+    let add = await put(); for (let i = 0; i < 4 && !add.ok && (add.status === 409 || add.status >= 500); i++) { await wait(4e3 + Math.random() * 6e3); add = await put(); }
     console.log(add.ok ? `PLAYLIST: added to "${hit.snippet.title}".` : add.status === 403 ? 'PLAYLIST: not allowed yet; the channel must be connected again (the first connect did not ask for playlists).' : `PLAYLIST: YouTube refused it (HTTP ${add.status}).`);
   } catch (e) { console.log('PLAYLIST: ' + String(e.message || e).slice(0, 160)); }
 };
 if (CHECK) {
   const c = await api('/youtube/v3/channels?part=contentDetails&mine=true'), u = c.ok && c.j.items && c.j.items[0] ? c.j.items[0].contentDetails.relatedPlaylists.uploads : null;
-  if (!u) die(`Could not read the channel (HTTP ${c.status}).`);
+  if (!u) await halt(`Could not read the channel (HTTP ${c.status}).`);
   const l5 = await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId=${u}`), up5 = (l5.ok && l5.j.items) || [];
   const st5 = up5.length ? await api(`/youtube/v3/videos?part=statistics&id=${up5.map((x) => x.snippet.resourceId.videoId).join(',')}`) : null, by = Object.fromEntries(((st5 && st5.ok && st5.j.items) || []).map((x) => [x.id, x.statistics || {}]));
   if (!up5.length) console.log(`On the channel: ${l5.ok || l5.status === 404 ? 'nothing yet' : `could not read (HTTP ${l5.status})`}`);
@@ -109,56 +120,101 @@ if (CHECK) {
 }
 if (MODE === 'dress') {
   const sh = await read('/api/shorts'), rec = sh.posted && sh.posted[KEY], id = VIDEO || (/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec((rec && rec.url) || '') || [])[1];
-  if (!id) die(`No Short on record for ${KEY}; give VIDEO.`);
+  if (!id) await halt(`No Short on record for ${KEY}; give VIDEO.`);
   const own = await api(`/youtube/v3/videos?part=snippet&id=${id}`), v0 = own.ok && own.j.items && own.j.items[0];
-  if (!v0 || v0.snippet.channelId !== acc.channel_id) die(`${id} is not on ${acc.channel}. Nothing was changed.`);
+  if (!v0 || v0.snippet.channelId !== acc.channel_id) await halt(`${id} is not on ${acc.channel}. Nothing was changed.`);
   console.log(`Title: ${v0.snippet.title}`);
   if (DRY) { console.log('DRY: stopped before any change.'); process.exit(0); }
   await dress(id); process.exit(0);
 }
 
-// never twice: the channel's last 50 uploads, same Short (sameShort: also a hand upload with a longer title) = done
-const chj = await api(`/youtube/v3/channels?part=contentDetails&mine=true`);
-const up = chj.ok && chj.j.items && chj.j.items[0] ? chj.j.items[0].contentDetails.relatedPlaylists.uploads : null;
-const pl = up ? await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId=${up}`) : { ok: false };
-// a channel with no upload yet answers 404 for its uploads list: that is an empty channel, not a fault
-const items = pl.ok ? pl.j.items || [] : up && pl.status === 404 ? [] : null;
-if (items) { console.log(`On the channel (newest ${Math.min(5, items.length)}): ${items.slice(0, 5).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'nothing yet'}`);
-  const hit = items.find((x) => x.snippet && (MODE === 'test' ? x.snippet.title === title : sameShort(x.snippet.title, title)));
-  if (hit) { const url = `https://youtube.com/shorts/${hit.snippet.resourceId.videoId}`, priv = (hit.status && hit.status.privacyStatus) || '?';
-    console.log(`YT ALREADY: "${hit.snippet.title}" is already on the channel (${url}, ${priv}); nothing uploaded.`);
-    if (MODE === 'post' && !DRY && priv === 'public') await mark(url);
-    process.exit(0); } }
-else if (MODE === 'post') die('Could not read the channel\'s uploads to make sure this is not a double. Nothing was uploaded.');
+// the video, from the app's store
+const v = await site(`/reels/${REEL}.mp4`).catch(() => ({ ok: false, status: 'no answer' }));
+if (!v.ok) await halt(`The video is not in the store (HTTP ${v.status}). Nothing was uploaded.`);
+const bytes = new Uint8Array(await v.arrayBuffer()), sha = createHash('sha256').update(bytes).digest('hex');
+console.log(`Video: ${(bytes.length / 1e6).toFixed(1)} MB, ${mp4Seconds(bytes).toFixed(1)} s`);
+
+// never twice, 1: every video on the channel (null = could not be read, so nothing goes up)
+const channelVideos = async () => {
+  const c = await api('/youtube/v3/channels?part=contentDetails&mine=true'), up = c.ok && c.j.items && c.j.items[0] ? c.j.items[0].contentDetails.relatedPlaylists.uploads : null, out = [];
+  if (!up) return null;
+  for (let page = '', n = 0; n < 40; n++) {
+    const p = await api(`/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${up}${page ? '&pageToken=' + page : ''}`);
+    if (!p.ok) return p.status === 404 && !page ? [] : null;   // a channel with no upload yet answers 404: that is an empty channel, not a fault
+    const ids = (p.j.items || []).map((x) => x.contentDetails.videoId);
+    if (ids.length) { const get = (part) => api(`/youtube/v3/videos?part=${part}&maxResults=50&id=${ids.join(',')}`);
+      let d = await get('snippet,status,contentDetails,fileDetails'); if (!d.ok) d = await get('snippet,status,contentDetails'); if (!d.ok) return null;   // file sizes are extra; the rest is a must
+      for (const x of d.j.items || []) out.push({ id: x.id, title: x.snippet.title, tags: x.snippet.tags || [], privacy: (x.status || {}).privacyStatus || '?', bytes: Number((x.fileDetails || {}).fileSize) || 0, seconds: Number((x.fileDetails || {}).durationMs) / 1e3 || isoSeconds((x.contentDetails || {}).duration) }); }
+    page = p.j.nextPageToken; if (!page) return out; }
+  return null; };   // more than 2,000 videos: not read to the end, so not known
+const claim = async (op, more = {}) => { let why = ''; for (let i = 0; i < 5; i++) { if (i) await wait(6e3);
+  try { const r = await site('/api/shorts/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, channel: CHAN, reel: REEL, run: RUN, sha, ...more }) }); if (r.ok) return await r.json(); why = 'HTTP ' + r.status; } catch (e) { why = String(e.message || e); } }
+  return { error: why }; };
+const ours = { reel: REEL, bytes: bytes.length, seconds: mp4Seconds(bytes), titles: [title, ytWords(m).title, ...(words.titles || [])], not: words.notSame || [] };
+const shortUrl = (id) => `https://youtube.com/shorts/${id}`;
+// already there: write it down, so the app and the next run know; nothing is uploaded
+const already = async (hit) => { console.log(`YT ALREADY: "${hit.title}" is already on the channel (${shortUrl(hit.id)}, ${hit.privacy}): ${hit.why}. Nothing uploaded.`);
+  if (hit.sure && !DRY) { await claim('up', { url: shortUrl(hit.id) }); if (hit.privacy === 'public') await mark(shortUrl(hit.id)); }
+  if (!hit.sure) await halt(`It looks like "${hit.title}", which is already on the channel. Nothing was uploaded.`, 2);
+  if (hit.privacy !== 'public') await halt(`It is already on the channel but not public (${hit.privacy}). Nothing was uploaded.`, 2);
+  process.exit(0); };
+if (MODE === 'post') {
+  const list = await channelVideos();
+  if (!list) await halt('Could not read the channel to make sure this is not a double. Nothing was uploaded.');
+  console.log(`On the channel: ${list.length} videos read${list.length ? ', newest "' + list[0].title + '"' : ''}`);
+  const hit = onChannel(ours, list); if (hit) await already(hit);
+}
 
 console.log(`Title: ${title}\nDescription (${description.length} chars): ${description.split('\n')[0]} ...`);
+// never twice, 2: the reel's one row in the app. Taken = another run is uploading it, or has
+const held = async (c) => { const r = c.row || {};
+  if (r.state === 'up') { console.log(`YT ALREADY: on record as uploaded${r.url ? ' (' + r.url + ')' : ''}${r.reel && r.reel !== REEL ? ', the same video file as ' + r.reel : ''}; nothing uploaded.`);
+    if (r.reel && r.reel !== REEL) await halt(`This is the same video as ${r.reel}, which is already on the channel. Nothing was uploaded.`, 2);
+    if (!DRY && r.url) await mark(r.url); process.exit(0); }
+  await halt(`Another upload of this reel started at ${r.at || '?'} and its end is not known yet. Nothing was uploaded.`); };
+if (MODE === 'post') { const c = await claim(DRY ? 'look' : 'take');
+  if (c.error) await halt(`Could not take this reel's upload lock in the app (${c.error}). Nothing was uploaded.`);
+  if (DRY ? c.row : !c.ok && (c.row || {}).run !== RUN) {   // another run has it: give it a few minutes to finish, so its success is not told as a failure
+    let o = c; for (let i = 0; i < 12 && !DRY && (o.row || {}).state === 'uploading'; i++) { await wait(15e3); const n = await claim('look'); if (!n.error) o = n; }
+    await held(o.row ? o : c); }
+  console.log(DRY ? 'GUARD: not on the channel, not on record, no upload running.' : 'GUARD: not on the channel; upload lock taken.'); }
 if (DRY) { console.log('DRY: stopped before the upload.'); process.exit(0); }
 
-// the video, from the app's store
-const v = await fetch(`${SITE}/reels/${REEL}.mp4`, { headers: { Cookie: cookie } });
-if (!v.ok) die(`The video is not in the store (HTTP ${v.status}). Nothing was uploaded.`);
-const bytes = new Uint8Array(await v.arrayBuffer());
-console.log(`Video: ${(bytes.length / 1e6).toFixed(1)} MB`);
 const privacy = MODE === 'test' ? 'unlisted' : 'public';
-const meta = { snippet: { title, description, categoryId: { c3: '27', story: '24' }[CH] || '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
-const start = await fetch(`${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify(meta) });
+const meta = { snippet: { title, description, ...(MODE === 'post' ? { tags: [reelTag(REEL)] } : {}), categoryId: { c3: '27', story: '24' }[CH] || '28', defaultLanguage: 'en' }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: m.aiLabel === true } };
+const free = async (msg) => { if (MODE === 'post') await claim('free'); await halt(msg); };   // only when it is certain that nothing went up
+const start = await fetch(`${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify(meta) }).catch((e) => ({ ok: false, status: String(e.message || e), headers: new Headers(), json: async () => ({}) }));
 const loc = start.headers.get('location');
-if (!start.ok || !loc) { const j = await start.json().catch(() => ({})); die(`YouTube would not start the upload: ${String((j.error && j.error.message) || start.status).slice(0, 200)}`); }
-const put = await fetch(loc, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length) }, body: bytes });
-const vj = await put.json().catch(() => ({}));
-if (!put.ok || !vj.id) die(`The upload failed: ${String((vj.error && vj.error.message) || put.status).slice(0, 200)}`);
-const link = `https://youtube.com/shorts/${vj.id}`;
+if (!start.ok || !loc) { const j = await start.json().catch(() => ({})); await free(`YouTube would not start the upload: ${String((j.error && j.error.message) || start.status).slice(0, 200)}`); }
+// send it. No clear answer (a timeout, a 5xx) is never read as "failed": the same upload is asked how far it got (308 = send the rest, 200 = it is up)
+let vj = {}, from = 0;
+for (let i = 0; i < 6 && !vj.id; i++) {
+  if (i) { await wait(8e3); const q = await fetch(loc, { method: 'PUT', headers: { 'Content-Range': `bytes */${bytes.length}` } }).catch(() => null);
+    if (!q) continue;
+    if (q.ok) { vj = await q.json().catch(() => ({})); break; }
+    if (q.status !== 308) { if (q.status >= 500) continue; break; }
+    from = Number((/-(\d+)$/.exec(q.headers.get('range') || '') || [])[1] ?? -1) + 1; }
+  const p = await fetch(loc, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', ...(from ? { 'Content-Range': `bytes ${from}-${bytes.length - 1}/${bytes.length}` } : {}) }, body: bytes.subarray(from) }).catch((e) => { console.log(`No clear answer from YouTube (${String(e.message || e).slice(0, 80)}); asking the same upload how far it got.`); return null; });
+  if (!p) continue;
+  const j = await p.json().catch(() => ({}));
+  if (p.ok) { vj = j; break; }
+  console.log(`YouTube answered HTTP ${p.status} to the upload.`);
+  if (i === 0 && p.status < 500 && p.status !== 308 && p.status !== 408 && p.status !== 429) await free(`The upload failed: ${String((j.error && j.error.message) || p.status).slice(0, 200)}`); }
+if (!vj.id && MODE === 'post') for (let i = 0; i < 3 && !vj.id; i++) { await wait(10e3); const hit = onChannel(ours, (await channelVideos()) || []); if (hit && hit.sure) vj = { id: hit.id }; }   // the last word is the channel itself
+if (!vj.id) await halt('YouTube never said whether the upload arrived. The upload lock stays on, so it cannot go up twice.');
+const link = shortUrl(vj.id);
+if (MODE === 'post') { const c = await claim('up', { url: link }); if (c.error) console.log(`Could not write the upload on record (${c.error}); the lock and the mark on the video still stop a double.`); }
 console.log(`Uploaded: ${link} (asked ${privacy})`);
 
 // read back: is it what we asked for, or did Google lock it to private?
 let st = null;
-for (let i = 0; i < 6; i++) { if (i) await new Promise((r) => setTimeout(r, 10e3));
+for (let i = 0; i < 6; i++) { if (i) await wait(10e3);
   const r = await api(`/youtube/v3/videos?part=status,processingDetails&id=${vj.id}`); st = r.ok && r.j.items && r.j.items[0] ? r.j.items[0] : st;
   if (st && st.status && st.status.uploadStatus !== 'uploaded') break; }
 const s = (st && st.status) || {};
 console.log(`STATUS: privacy=${s.privacyStatus} upload=${s.uploadStatus} rejection=${s.rejectionReason || '-'} failure=${s.failureReason || '-'} processing=${(st && st.processingDetails && st.processingDetails.processingStatus) || '-'}`);
-if (s.privacyStatus && s.privacyStatus !== privacy) { console.log(`YT LOCKED: asked ${privacy}, Google set ${s.privacyStatus}. Public Shorts from the studio need Google's API audit; until then upload by hand.`); process.exit(2); }
-if (s.uploadStatus === 'rejected' || s.uploadStatus === 'failed') die(`YouTube ${s.uploadStatus} it: ${s.rejectionReason || s.failureReason}`);
+if (s.privacyStatus && s.privacyStatus !== privacy) { if (MODE === 'post') await halt(`Google set the Short to ${s.privacyStatus}: it is on the channel but nobody can see it.`, 2); console.log(`YT LOCKED: asked ${privacy}, Google set ${s.privacyStatus}. Public Shorts from the studio need Google's API audit; until then upload by hand.`); process.exit(2); }
+if (s.uploadStatus === 'rejected' || s.uploadStatus === 'failed') await halt(`YouTube ${s.uploadStatus} it: ${s.rejectionReason || s.failureReason}`);
 if (MODE === 'test') { console.log(`YT OPEN: the test kept "${privacy}" (no private lock).`); process.exit(0); }
 await mark(link);
 await dress(vj.id);

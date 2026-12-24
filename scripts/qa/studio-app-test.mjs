@@ -17,7 +17,7 @@ const caps = JSON.parse(readFileSync(join(ROOT, 'showreels/captions.json'), 'utf
 caps['showreel-c3-test-rework'] = { channel: 'c3', postOn: '2026-12-29', postAt: '20:00', hidden: true, caption: 'Test rework reel?', looked: { ok: false, line: 'Being reworked', by: 'test' } };
 // a fixed evening: tonight's web reel ready, tonight's trial ready, a hidden reel with no note, a remade Thursday slot, Turns Out ready (Lab channel)
 Object.assign(caps['showreel-88-pinchzoom'], { hidden: false }); delete caps['showreel-88-pinchzoom'].heldNote;
-Object.assign(caps['showreel-92-textjump'], { hidden: false });
+Object.assign(caps['showreel-92-textjump'], { hidden: false }); Object.assign(caps['showreel-91-btnwiggle'], { postOn: '2026-12-24' });   // the fixture's own dates, whatever the live plan says
 caps['showreel-c3-mirror-closer'].hidden = false; caps['showreel-88-accordion'].hidden = true; delete caps['showreel-88-accordion'].heldNote;
 const ready = ['showreel-88-pinchzoom', 'showreel-92-textjump', 'showreel-c3-mirror-closer', 'showreel-91-btnwiggle', 'showreel-87-autofill', 'showreel-86-jumptop', 'showreel-85-jumpbar', 'showreel-84-growbox', 'showreel-c3-hydroplane', 'showreel-83-email', 'showreel-82-signpad'];
 const showreels = ready.map((n) => ({ name: n, video: `/reels/${n}.mp4?v=1`, cover: `/reels/${n}-cover.jpg?v=1`, uploaded: '2026-12-23T08:00:00Z', at: '2026-12-23T08:00:00Z' }));
@@ -100,19 +100,20 @@ await page.waitForTimeout(400);
 await page.waitForFunction(() => document.querySelectorAll('.lane').length > 0, null, { timeout: 8000 }).catch(() => {});
 const lane = async (id, d = TODAY) => page.$(`.lane[data-lane="${id}"][data-day="${d}"]`);
 const attr = async (id, a, d = TODAY) => { const e = await lane(id, d); return e ? e.getAttribute(a) : null; };
-ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 5, 'Today: a row for every lane (web, web trial, Tech, Turns Out, storytelling)');
+ok((await page.$$(`.lane[data-day="${TODAY}"]`)).length >= 6, 'Today: a row for every lane (web, web trial, web new look, Tech, Turns Out, storytelling)');
 ok(await attr('web', 'data-ig') === 'ready' && await attr('web', 'data-reel') === 'showreel-88-pinchzoom', 'Today: web main approved (' + await attr('web', 'data-ig') + ')');
 ok(await attr('web-trial', 'data-ig') === 'ready' && await attr('web-trial', 'data-reel') === 'showreel-92-textjump', 'Today: web trial approved');
-ok(await attr('tech', 'data-ig') === 'none' && /Paused/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
-ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()) && /No reel planned/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
+ok(await attr('tech', 'data-ig') === 'none' && /Reel not chosen yet/.test(await (await lane('tech')).textContent()), 'Today: Tech row says why it is empty');
+ok(await attr('story', 'data-ig') === 'none' && /One Last Thing/.test(await (await lane('story')).textContent()) && /Reel not chosen yet/.test(await (await lane('story')).textContent()), 'Today: the One Last Thing row is one line when nothing is planned');
 ok(!/Prashant/.test(await page.textContent('main')), 'Today: speaks to him as you, never by name');
 ok(await attr('web', 'data-shorts') === 'setup' && /Shortschannelnotconnectedyet/.test((await (await lane('web')).textContent()).replace(/\s+/g, '')) && !(await (await lane('web')).$('button.cell-add')), 'Today: a missing Shorts channel is one quiet line, no button in the row');
 ok(await page.$('.setup-row[data-id="setup-yt-web"] a.cell-add[href="/yt/connect?ch=web"]') && !(await page.$('.setup-row[data-id="setup-ig-story"]')), 'Today: To set up lists each missing channel once with Add');
 ok((await page.$$('.lane.empty')).length >= 2, 'Today: empty lanes are one line each');
-ok(await attr('web-trial', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-trial', 'data-ig', '2026-12-24') + ')');
+ok(await attr('web-new', 'data-ig', '2026-12-24') === 'review', 'Tomorrow: the checked trial waits for his OK (' + await attr('web-new', 'data-ig', '2026-12-24') + ')');
+ok(await attr('web-new', 'data-reel', '2026-12-24') === 'showreel-91-btnwiggle' && await attr('web-trial', 'data-reel', '2026-12-24') === 'showreel-35-list', 'Two trials a day: the plan queue sits in the new look row, the other trial in the Web trial row');
 ok(/1 reel needs your OK/.test(await page.textContent('.needs')), 'Top line: what needs him (' + (await page.textContent('.needs')) + ')');
 ok(!(await page.textContent('main')).includes('accordion'), 'Today: hidden reel without a note never shows');
-{ const st = await page.$$('[data-story]'); const cfgS = JSON.parse(readFileSync(join(ROOT, 'studio/studio.json'), 'utf8')).stories.items; ok(st.length === cfgS.filter((x) => x.video).length && (await st[0].textContent()).includes('1. ' + cfgS[0].title) && !(await page.$('.stories .btn')) && /No dates yet/.test(await page.textContent('main')), 'Stories: only a story whose video is stored shows, with the waiting line'); await st[0].click(); await page.waitForTimeout(400); ok(await page.$eval('.viewer video', (v) => v.getAttribute('src')) === cfgS[0].video, 'Stories: a tap plays its video'); await page.click('.viewer .vx'); await page.waitForTimeout(400); }
+{ const st = await page.$$('[data-story]'); const cfgS = JSON.parse(readFileSync(join(ROOT, 'studio/studio.json'), 'utf8')).stories.items; ok(st.length === cfgS.filter((x) => x.video).length && (await st[0].textContent()).includes('1. ' + cfgS[0].title) && !(await page.$('.stories .btn')) && (await page.textContent("main")).includes(JSON.parse(readFileSync(join(ROOT, "studio/studio.json"), "utf8")).stories.line), 'Stories: only a story whose video is stored shows, with the waiting line'); await st[0].click(); await page.waitForTimeout(400); ok(await page.$eval('.viewer video', (v) => v.getAttribute('src')) === cfgS[0].video, 'Stories: a tap plays its video'); await page.click('.viewer .vx'); await page.waitForTimeout(400); }
 { const why = await page.$$eval('.lane.empty[data-ig=rework]', (l) => l.map((e) => e.textContent)); ok(why.some((t) => /Being reworked · Test rework reel/.test(t)), 'A planned reel being reworked shows on its day with its title, not "No reel planned" (' + why.join(' | ') + ')'); }
 await shot('1-today'); await shot('1-today-full', true);
 if (MAC) { await b.close(); console.log('STUDIO APP: MAC SHOTS'); process.exit(0); }
