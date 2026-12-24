@@ -5319,3 +5319,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 (app): Channel details no longer asks to take "New episodes daily" out of the Turns Out Instagram bio; it is right while the channel is daily (to 6 Jan). channels.json bio matches.
 
 - 24 Dec 2026 ~11:55 IST (app): Tech "The school play zoom" up for the client's OK, today 17:45. Colour checked: the stored film, the full-size stills and the cover agree (the low-size cut is a little bluer). The stored film was compared with the passed stills and the low-size cut. Friday's Tech reel is now showreel-tech-crying-baby (placeholder), replacing showreel-tech-roar, which never posted.
+
+- 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.

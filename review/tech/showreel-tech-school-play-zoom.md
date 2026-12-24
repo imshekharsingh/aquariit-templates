@@ -1,7 +1,7 @@
-# Review: showreel-tech-school-play-zoom (tech, postOn 2026-12-24 postAt 17:45 IST)
+# Review: showreel-tech-school-play-zoom (tech, postOn 2026-12-24 postAt 21:30 IST)
 
 IDEA: Do you need the phone with the bigger zoom? A parent films a school play from the back: ten times zoom, and the kid is a blur. The camera opens up: the kid lands on a tiny patch of the sensor and the phone just stretches it; a real zoom lens bends the light first, so the kid fills the sensor. Look for the word "optical". Or just get there early.
-STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The coordinator passed the full cut, four full-size stills and the cover.
+STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The client sent it back at 12:08 IST: the voice is lousy and does not connect; being reworked (new voice, no piano, stronger first 5.6 s), planned 21:30. The coordinator passed the full cut, four full-size stills and the cover.
 NEXT: the client approves it in the app and is asked to listen.
 FILES: scripts/blender/zoom.py, zoom.captions.json, zoom.flac.
 ## CLIENT
