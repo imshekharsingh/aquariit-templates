@@ -20,7 +20,7 @@ DO NOT SAY: that it works on a shape inside the SVG without transform-box and tr
 SCOUT: DONE 24 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 24 Dec 55 words, 21.34 s, 2.58 w/s (voice pack 316d6513b0c3, af_heart .86)
+SCRIPT: TIMED 24 Dec 55 words, 20.84 s, 2.64 w/s (voice pack f382432bf095, af_heart .86)
 SCRIPT: Why does your progress ring start sideways? You expect it to fill from the top, like a clock. / But an SVG circle starts on the right, at three o'clock. / Here's the fix: turn the ring back by ninety degrees. / Now it starts at twelve, and fills like a clock. / Works on timers, scores and loaders.
 
 ## GATE (18 items)
@@ -64,4 +64,4 @@ UI CLEAN: FAIL MONO b "rotate
 SCRIPT CLEAR: PASS (showreel-111-ringstart; 2026-12-24T06:27Z)
 HERO IDLE: FAIL HERO STILL 3.2-14.8 s
 HERO ACTS: FAIL HERO STANDS 4.3-8.0 s
-PREFLIGHT-ALL: PASS 5b51f9f8 (showreel-111-ringstart, 28 s)
+PREFLIGHT-ALL: PASS 03f25343 (showreel-111-ringstart, 35 s)
