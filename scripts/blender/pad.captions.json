@@ -1,0 +1,157 @@
+[
+ {
+  "from": 0.12,
+  "to": 1.7,
+  "lines": [
+   "Nobody's touching",
+   "this controller."
+  ],
+  "y": 130
+ },
+ {
+  "from": 1.7,
+  "to": 3.6,
+  "lines": [
+   "So why is the car",
+   "{o:still moving?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 3.6,
+  "to": 4.77,
+  "lines": [
+   "Inside most sticks,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 4.77,
+  "to": 5.55,
+  "lines": [
+   "a tiny metal arm",
+   "{o:rubs along a strip.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 5.55,
+  "to": 7.1,
+  "lines": [
+   "a tiny metal arm",
+   "{o:rubs along a strip.}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 7.1,
+  "to": 8.7,
+  "lines": [
+   "Every push",
+   "{o:wears a little away,}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 8.78,
+  "to": 11.95,
+  "lines": [
+   "until {o:standing still}",
+   "looks like a nudge."
+  ],
+  "y": 130
+ },
+ {
+  "from": 12.05,
+  "to": 14.12,
+  "lines": [
+   "Some sticks use",
+   "a {o:magnet} instead."
+  ],
+  "y": 1430
+ },
+ {
+  "from": 14.12,
+  "to": 16.5,
+  "lines": [
+   "Nothing rubs, so there's",
+   "{o:no strip to wear out.}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 16.6,
+  "to": 17.74,
+  "lines": [
+   "So before you buy,"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 17.74,
+  "to": 19.7,
+  "lines": [
+   "look for {o:Hall effect,}",
+   "or {o:TMR.}"
+  ],
+  "y": 1430
+ },
+ {
+  "from": 19.8,
+  "to": 20.88,
+  "lines": [
+   "Already have one?"
+  ],
+  "y": 130
+ },
+ {
+  "from": 20.88,
+  "to": 22.9,
+  "lines": [
+   "Put it down, and",
+   "open a {o:stick test.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 22.9,
+  "to": 24.23,
+  "lines": [
+   "If the dot {o:creeps}",
+   "{o:off center,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 24.23,
+  "to": 25.45,
+  "lines": [
+   "it's {o:drifting.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 25.55,
+  "to": 26.54,
+  "lines": [
+   "If it stays still,"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 26.54,
+  "to": 27.56,
+  "lines": [
+   "and you still lose?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 27.56,
+  "to": 29.6,
+  "lines": [
+   "That's {o:just you.}"
+  ],
+  "y": 1470
+ }
+]

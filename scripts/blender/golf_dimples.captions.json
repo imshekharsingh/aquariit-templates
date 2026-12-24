@@ -61,7 +61,7 @@
   ],
   [
    24.35,
-   30.6,
+   27.95,
    "Send this to the friend\nwho blames their clubs."
   ]
  ],
@@ -73,5 +73,7 @@
   null,
   28.0
  ],
- "end_y": 1430
+ "end_y": 1430,
+ "size": 1.2,
+ "shade": 0.9
 }
