@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-tape-splits (c3, postOn 2027-01-06 postAt 17:30 IST)
+# Review: showreel-c3-why-tape-splits (c3, postOn 2027-01-06 postAt 13:00 IST)
 
 IDEA: Why does clear tape tear to a point? "You peel the tape. It tears to a point." The tears are already running in the first frame. Close up, a hard pull folds the tape tight (orange); that fold wants to shrink, so the two tears run inward. "Turns out, you're pulling too fast": pulled slowly, the whole strip comes away in one piece and the parcel opens a little. Then somebody rips it again beside the whole strip. End line, over both results: "It's not bad tape. You're in a rush."
 STEP: Made in Blender (24 Dec). The coordinator passed the look and the words on 24 Dec and asked for a real cardboard parcel, tape that is easier to see, the whole strip as the payoff and both results at the end; all four are in.
