@@ -54,7 +54,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45   # it starts 10 min before his time and waits for it
     steps:
       - uses: actions/checkout@v4
         with:

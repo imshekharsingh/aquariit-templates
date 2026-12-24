@@ -13,7 +13,7 @@
 //                  "lab": true (owner, 28 Nov 2026) runs the reference lab instead (scripts/qa/ref-lab.py): CROP, MOVES (ease, overshoot), sound HITS by kind, the 5 KEY moments
 //                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Lab v2 (28 Nov): CAMERA (actions with the camera removed), SYNC (sound within 40/80 ms of an action), BALANCE (estimates), COLOUR and SAMENESS against the channel's last 3 reels (fetched here from captions.json postOn order), SCORECARD 2. Default off keeps the fast path
 //   refs-done:     (also "checklist", "stills", "replies", "close": true, see below) ASKS = {"ids": [3], "state": "studied" | "used", "note": "what was taken, or the reel it went into"}; the app shows the note
-//   add:   ASKS = [{ "id": "tech-bio", "question": "plain English", "why": "why it matters", "kind": "yesno" | "done" | "text", "channel": "web"|"tech"|"c3" }]
+//   add:   ASKS = [{ "id": "tech-bio", "question": "plain English", "why": "why it matters", "kind": "yesno" | "done" | "read" (only to read: Mark as read) | "text", "channel": "web"|"tech"|"c3" }]
 //          optional "reel": "showreel-..." or "preview": "showreel-pv-..." (task 12, 27 Nov 2026): the app shows that reel's cover and player beside the question,
 //          at the top of Today (owner-chat messages say "on Today, top")
 //          "due": "2026-12-24T19:00+05:30" (24 Dec 2026): when it is needed by; the "Needs you" row on Today sorts by it and shows it (red within 2 hours)
@@ -40,7 +40,7 @@ if (ACTION !== 'read' && ACTION !== 'list' && ACTION !== 'tidy' && ACTION !== 'f
 if (ACTION !== 'mark' && (!Array.isArray(items) || !items.length)) die('ASKS must be a non-empty list'); }
 if (ACTION === 'mark') { if (!items || Array.isArray(items) || typeof items !== 'object' || !Object.keys(items).length) die('mark: ASKS is {"showreel-...": "ISO time"}'); for (const [id, at] of Object.entries(items)) if (!/^showreel-[a-z0-9-]{1,60}$/.test(id) || isNaN(Date.parse(at))) die(`mark: bad entry ${id}`); }
 const ID = /^[a-z0-9-]{1,60}$/;
-if (ACTION === 'add') for (const a of items) { if (!a || !ID.test(a.id || '') || !a.question) die('each item needs an id (lowercase, dashes) and a question'); if (a.kind && !['yesno', 'done', 'text', 'choice'].includes(a.kind)) die('kind is yesno, done, text or choice');
+if (ACTION === 'add') for (const a of items) { if (!a || !ID.test(a.id || '') || !a.question) die('each item needs an id (lowercase, dashes) and a question'); if (a.kind && !['yesno', 'done', 'read', 'text', 'choice'].includes(a.kind)) die('kind is yesno, done, read, text or choice');
   if (a.kind === 'choice' && !(Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 4 && a.options.every((o) => o && o.label))) die('choice needs "options": 2 to 4 of { "label", "audio" or "video": "/reels/study/<name>.mp4" }');
   if (a.due && !/T\d{2}:\d{2}(:\d{2})?(\+05:30|Z)$/.test(a.due)) die('due is a time with its zone, e.g. 2026-12-24T19:00+05:30'); }
 if (ACTION === 'clear') for (const id of items) if (!ID.test(String(id))) die(`bad id ${id}`);

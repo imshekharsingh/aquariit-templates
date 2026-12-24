@@ -1,0 +1,13 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2026-12-30T14:00",
+  "since": "2026-12-24T19:45",
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/106-headshake.json",
+    "seconds": "24.9",
+    "parts": "3",
+    "finish": "no"
+  }
+}

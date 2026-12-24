@@ -125,4 +125,63 @@ w = await world(); w.posts.push({ id: 'OLD', caption: 'Edited opening\nThe whole
 ok('job: the same reel on the account three weeks ago: refused for good, with one alert', w.publishes === 0 && w.last().stop === true && w.sql.prepare('SELECT n FROM auto_try WHERE reel = ?').get(R).n === 99); w.end();
 w = await world(); w.mode.dieAt = 'publishing'; await w.start(); o = await w.start(); ok('job: killed right before publishing, a new job inside 25 min waits', w.publishes === 0);
 w.sql.prepare('UPDATE ig_once SET at = ?').run(iso(Date.now() - 40 * 60e3)); o = await w.start(); ok('job: 40 min later it goes up, once', w.publishes === 1); w.end();
+
+// ---------- part 4: ready early, published at his time (24 Dec 2026) ----------
+// the real job (AUTO) against the real Worker: a reel of the repo that can go up, his approval in the same SQLite, a changed file = another upload date
+const { readFileSync } = await import('node:fs'), { reviewSig } = await import('../../src/worker.js'), CAPS = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')), TP = JSON.parse(readFileSync('design/trial-plan.json', 'utf8'));
+const planned = new Set([...(TP.queue || []), ...(TP.reposts || [])].map((q) => q.reel)), MAIN = Object.keys(CAPS).find((k) => /^showreel-c3-/.test(k) && CAPS[k].channel === 'c3' && CAPS[k].caption && !CAPS[k].hidden && !CAPS[k].sample && !planned.has(k));
+const ist = (t) => { const z = new Date(t + 5.5 * H).toISOString(); return [z.slice(0, 10), z.slice(11, 16)]; }, MIN = 60e3;
+const TQ = (TP.queue || []).filter((q) => q.reel && CAPS[q.reel] && q.first_line).at(-1) || null;
+async function studio({ mins = 1, during = null, extra = {}, trial = null } = {}) {
+  const AR = trial ? trial.reel : MAIN, KEY = trial ? 'trial:' + trial.day : AR, first = trial ? trial.first_line : '';
+  const d = mkDb(), files = { up: new Date('2026-12-20T10:00:00Z') }, w = { sql: d.sql, posts: [], publishes: [], status: [], asks: 0, sent: 0 };
+  const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB: d.DB, REELS: { head: async (k) => (k === `v/${AR}.mp4` ? { size: 3, etag: 'E1', uploaded: files.up } : null) },
+    ASSETS: { fetch: async (r) => (/captions\.json$/.test(new URL(r.url).pathname) ? new Response(JSON.stringify(CAPS)) : new Response('x', { status: 404 })) } };
+  // the clock: his time is a whole minute, so the approval is written for a minute boundary and the Worker's clock is moved to `gap` ms before it
+  const at = Math.ceil(Date.now() / MIN) * MIN + mins * MIN, real = Date.now; let skew = 0; const gap = extra.gap ?? 700; skew = extra.flat ? 0 : at - gap - real();
+  Date.now = () => real() + skew;
+  d.sql.exec('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_switch (ch TEXT PRIMARY KEY, off INTEGER NOT NULL, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_try (reel TEXT PRIMARY KEY, n INTEGER NOT NULL, at TEXT NOT NULL, why TEXT)');
+  w.approve = async (t) => { const [day, time] = ist(t); d.sql.prepare("INSERT INTO reel_review (reel, state, day, time, sig, at) VALUES (?1, 'approved', ?2, ?3, ?4, ?5) ON CONFLICT(reel) DO UPDATE SET state = 'approved', day = ?2, time = ?3, sig = ?4").run(KEY, day, time, await reviewSig(env, AR, CAPS[AR], first), iso(real())); };
+  await w.approve(at); w.at = at; w.now = () => Date.now(); w.skewBy = (ms) => { skew += ms; }; w.files = files;
+  if (trial) d.sql.prepare("INSERT INTO ig_trial (day, ch, reel, first_line, state, line, at, started) VALUES (?1, 'web', ?2, ?3, 'queued', 'Starting (studio)', ?4, ?4)").run(trial.day, AR, first, iso(Date.now()));
+  else d.sql.prepare("INSERT INTO ig_publish (reel, ch, state, line, at, started) VALUES (?1, 'c3', 'queued', 'Starting (studio)', ?2, ?2)").run(AR, iso(Date.now()));
+  d.sql.prepare("INSERT INTO auto_try (reel, n, at) VALUES (?1, 1, 'x')").run(KEY);
+  const ig = await serve(async (q, s) => { const u = new URL(q.url, 'http://x'); const b = new URLSearchParams(await read(q)); const send = (o, k = 200) => { s.writeHead(k, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
+    if (u.pathname === '/me') return send({ user_id: '1', username: trial ? 'webin20sec' : 'itturns.out' });
+    if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: w.posts });
+    if (u.pathname === '/me/media') { w.sent++; w.form = b; return send({ id: 'C1' }); }
+    if (u.pathname === '/me/media_publish') { w.publishes.push(Date.now()); w.posts.unshift({ id: 'M1', caption: CAPS[AR].caption, permalink: 'https://www.instagram.com/reel/M1/', timestamp: new Date(real()).toISOString() }); return send({ id: 'M1' }); }
+    return u.pathname === '/C1' ? send({ status_code: 'FINISHED' }) : send({ error: { message: 'nope' } }, 404); });
+  const site = await serve(async (q, s) => { const body = await read(q), J = body && q.url.startsWith('/api/post/') ? JSON.parse(body) : {};
+    if (q.url.startsWith('/api/perf/token')) { s.writeHead(404); return s.end('{}'); }
+    if (extra.down && q.url === '/api/post/claim' && J.act === extra.down && !J.dry && (J.act === 'claim' || w.asks >= 1)) { w.asks++; s.writeHead(503); return s.end('{}'); }
+    if (q.url === '/api/post/claim' && J.act === 'ready' && ++w.asks === 2 && during) await during(w);
+    if (q.url === '/api/post/claim' && J.act === 'claim' && !J.dry && extra.atClaim) await extra.atClaim(w);
+    if (q.url === '/api/post/status') w.status.push(J);
+    const r = await worker.fetch(new Request('https://t' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? body : undefined }), env, { waitUntil() {} });
+    const h = {}; r.headers.forEach((v, k) => { h[k] = v; }); s.writeHead(r.status, h); s.end(Buffer.from(await r.arrayBuffer())); });
+  const e = { PATH: process.env.PATH, AUTO: '1', REEL: AR, CHANNEL: trial ? 'web' : 'c3', ...(trial ? { TRIAL: 'MANUAL', TRIAL_DAY: trial.day, FIRST_LINE: first, INSTAGRAM_TOKEN: 'T' } : {}), BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', INSTAGRAM_TOKEN_3: 'T', SITE_BASE: `http://127.0.0.1:${site.address().port}`, IG_API_BASE: `http://127.0.0.1:${ig.address().port}`, POLL_MS: '10', ASK_MS: '10', WAIT_STEP_MS: '60', ...(extra.env || {}) };
+  await new Promise((res) => { const k = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: e }); let t = ''; k.stdout.on('data', (z) => (t += z)); k.stderr.on('data', (z) => (t += z)); k.on('close', (code) => { w.code = code; w.t = t; res(); }); });
+  ig.close(); site.close(); Date.now = real; w.row = trial ? d.sql.prepare('SELECT state, line FROM ig_trial WHERE day = ?').get(trial.day) : d.sql.prepare('SELECT state, line FROM ig_publish WHERE reel = ?').get(AR); w.tries = d.sql.prepare('SELECT n FROM auto_try WHERE reel = ?').get(KEY).n; w.pushes = (() => { try { return d.sql.prepare('SELECT COUNT(*) AS n FROM notif_log').get().n; } catch { return 0; } })(); return w; }
+ok('early: the test has a reel to use', !!MAIN && !!TQ);
+w = await studio({ extra: { gap: 2500 } });
+ok('early: ready before his time, published at it, never before, once', w.code === 0 && w.publishes.length === 1 && w.publishes[0] >= w.at && w.publishes[0] < w.at + 2000 && w.asks > 3 && w.row.state === 'posted');
+ok('early: while it waits the app reads "Ready, waiting for his time"', w.status.some((y) => y.state === 'processing' && y.line === 'Ready, waiting for his time'));
+w = await studio({ extra: { gap: -5000 } }); ok('early: his time already passed (late approval): no waiting', w.publishes.length === 1 && w.asks === 1);
+const stopped = (y) => y.publishes.length === 0 && y.sent === 1 && y.code === 1 && !y.row && y.tries === 0 && y.pushes === 0;   // nothing out, no Short after it, no failed mark, no try used, no push
+const away = (y) => y.sql.prepare("UPDATE reel_review SET state = 'rework'").run();
+w = await studio({ during: away, extra: { gap: 60000 } }); ok('early: Not fit while it waits: stops at once, nothing goes out', stopped(w));
+w = await studio({ extra: { gap: 600, atClaim: away } }); ok('early: Not fit in the last second, after the wait: still nothing goes out', stopped(w) && w.sql.prepare('SELECT COUNT(*) AS n FROM ig_once').get().n === 0);
+w = await studio({ during: (y) => y.sql.prepare('DELETE FROM reel_review').run(), extra: { gap: 60000 } }); ok('early: approval undone while it waits: stops', stopped(w));
+w = await studio({ during: (y) => y.sql.prepare("INSERT INTO auto_hold VALUES (?, 'x')").run(MAIN), extra: { gap: 60000 } }); ok('early: held in the app: stops', stopped(w));
+w = await studio({ during: (y) => y.sql.prepare("INSERT INTO auto_switch VALUES ('c3', 1, 'x')").run(), extra: { gap: 60000 } }); ok('early: channel switched off in the app: stops', stopped(w));
+w = await studio({ during: async (y) => { y.files.up = new Date('2026-12-21T10:00:00Z'); await y.approve(y.at); }, extra: { gap: 60000 } }); ok('early: a new video, approved again: the old one never goes out', stopped(w));
+w = await studio({ during: (y) => y.approve(y.at + 120 * MIN), extra: { gap: 60000 } }); ok('early: moved to two hours later: stops, to start again near the new time', stopped(w));
+w = await studio({ mins: 5, during: (y) => y.approve(y.at - 5 * MIN), extra: { gap: 5 * MIN - 100 } }); ok('early: moved to now: goes up at once', w.publishes.length === 1 && w.publishes[0] < w.at - 4 * MIN);
+w = await studio({ extra: { flat: true, env: { DRY: '1', DRY_WAIT_MS: '300' } } }); ok('early: a dry run waits too and publishes nothing', w.code === 0 && w.publishes.length === 0 && /HIS TIME: waited/.test(w.t) && /DRY RUN OK/.test(w.t));
+const silent = (y) => y.publishes.length === 0 && y.code === 1 && y.row.state === 'failed' && y.tries === 0;   // nothing out, tried again by itself, no try used
+w = await studio({ extra: { gap: 3000, down: 'ready' } }); ok('early: the app stops answering while it waits: nothing goes out, it tries again later', silent(w));
+w = await studio({ extra: { gap: 600, down: 'claim' } }); ok('early: the app does not answer the last question: nothing goes out, it tries again later', silent(w));
+w = await studio({ trial: TQ, extra: { gap: 2500 } }); ok('early: a trial waits for its time too and goes up once, as a trial', w.publishes.length === 1 && w.publishes[0] >= w.at && /graduation_strategy/.test(w.form.get('trial_params') || '') && w.row.state === 'posted');
+w = await studio({ trial: TQ, during: away, extra: { gap: 60000 } }); ok('early: Not fit on a waiting trial: stops, nothing goes out', stopped(w));
 console.log(bad ? `POST ONCE TEST: ${bad} FAILED` : 'POST ONCE TEST: all passed'); process.exit(bad ? 1 : 0);
