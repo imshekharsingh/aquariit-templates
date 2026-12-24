@@ -5177,6 +5177,7 @@ r2 promote replaces a reel's cover with its 1.0 s frame unless captions.json has
 
 ## 24 Dec 2026 ~07:35 IST · Long-name repost released for approval
 showreel-26-longname (Sun 27 Dec repost) is now the full-size render (1080x1920, 21.0 s; Instagram's 720p copy kept as v/study/showreel-26-longname-ig-backup.mp4, which expires in 15 days), cover unchanged, looked OK by the coordinator. The voice has not been checked by ear; the review sheet says so.
+- 24 Dec ~08:00 IST, thread 'Build the 3D Pay button web trial': showreel-99-paytap rendered (run 51480895980) and entered for the Mon 28 Dec 20:00 web trial (trial-plan exp 10). No `looked` line yet: the coordinator records its own look, then the app asks the client.
 
 ## 24 Dec 2026 ~08:00 IST · Studio shots can open one reel review sheet
 studio-shots.yml input "open" = a reel name: prints OPEN REEL lines (row, Approve and Not fit there or not, time, video size, notes) and a screenshot. It never presses either button. Use it after releasing a reel.
