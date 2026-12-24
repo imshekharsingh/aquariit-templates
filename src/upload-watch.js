@@ -5,7 +5,7 @@
 //   A key refused twice in a row = alert. No answer, a limit or a server error = "unsure": looked at again, never an alert (the upload reports its own failures).
 const MIN = 60e3;
 export const WATCH_FROM = 60 * MIN, WATCH_TO = 4 * MIN;   // minutes before the reel's time
-const CH = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing' }, SITE = { ig: 'Instagram', yt: 'YouTube' };
+const CH = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle' }, SITE = { ig: 'Instagram', yt: 'YouTube' };
 const ask = async (url, init = {}) => {
   let r; try { r = await fetch(url, { ...init, signal: AbortSignal.timeout(8000) }); } catch { return { status: 0, j: null }; }
   return { status: r.status, j: await r.json().catch(() => null) };
