@@ -1,6 +1,6 @@
 """Sound for paytap.py: voice, the objects' own sounds and a very quiet room; no music bed.
-    python snd_paytap.py <narration.wav> <out.wav>"""
-import sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
+    python snd_paytap.py <narration.wav> <out.flac>"""
+import subprocess, sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 sr=48000; D=406/24; n=round(sr*D); L=np.zeros(n+sr); R=np.zeros(n+sr); rng=np.random.default_rng(3)
 def put(x,t,g=1.,pan=0.):
     i=max(0,int(t*sr)); m=min(len(x),len(L)-i); L[i:i+m]+=x[:m]*g*np.cos((pan+1)*np.pi/4)*1.2; R[i:i+m]+=x[:m]*g*np.sin((pan+1)*np.pi/4)*1.2
@@ -31,7 +31,7 @@ for i,t in enumerate((0,.55,1.12,2.0)): put(dull(1-.03*i),t+.01,.55)
 put(noise(.7,2500,9000,([0,.4,1],[0,1,0])),2.68,.045,.2); put(sum(modes([f],[.35],[.3],.9) for f in(1318,1976,2637)),2.76,.07,.2)     # the banner catches the light
 put(sw(1.1,220,1500),3.14,.17,-.1); put(sw(.9,1500,6000),3.3,.035,.25)
 for q,g in((3.8,.045),(3.9,.035),(4.0,.02)): put(modes([3120,4870,7350],[.05,.035,.02],[.5,.35,.2],.35),q,g,-.3)            # the cup trembles
-for i,t in enumerate((7.75,8.4,9.02)): put(glass(1+.05*i),t,.25,.15)
+for i,t in enumerate((7.75,8.4,9.02)): put(glass(1+.05*i),t,.20,.15)
 put(sw(.75,300,2200),9.7,.13,-.2); put(clack(.9,.9),10.4,.26,-.1)
 put(sw(.42,600,3600),10.65,.08,.4); put(clack(1.3,.7),11.05,.42,.1); put(note(392),11.05,.05)
 put(noise(.95,1800,9500,([0,.75,1],[.15,1,0])),12.5,.075); put(sum(modes([f],[.12],[.3],.5) for f in(2093,2637,3136)),13.3,.06,.2)       # the banner goes
@@ -43,4 +43,5 @@ S=np.stack([L,R]); S=(S+np.stack([sg.fftconvolve(S[i],bp(ir[i],250,6000))[:len(L
 _,v=wf.read(sys.argv[1]); v=v.astype(float).T/32768; v=np.pad(v,((0,0),(0,max(0,n-v.shape[1]))))[:,:n]
 env=sg.sosfiltfilt(sg.butter(1,6,fs=sr,output='sos'),np.abs(v).mean(0)); S*=1-.45*np.clip(env/.04,0,1)                      # the objects step back under the words
 S=S*1.0+v*(.16/np.sqrt((v[np.abs(v)>.02]**2).mean())); S*=np.interp(np.arange(n)/sr,[0,D-.4,D],[1,1,0]); S=np.tanh(S*1.15)/1.15
-wf.write(sys.argv[2],sr,(np.clip(S*.8/np.abs(S).max(),-1,1).T*32767).astype('int16'))
+S=np.clip(S*.8/np.abs(S).max(),-1,1).T.astype(np.float32)
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','2','-i','-','-af','volume=2.2dB,alimiter=limit=.82:attack=3:release=60:level=false','-c:a','flac','-sample_fmt','s32',sys.argv[2]],input=S.tobytes(),check=True)
