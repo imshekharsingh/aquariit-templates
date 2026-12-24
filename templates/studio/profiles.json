@@ -518,8 +518,7 @@
      "file": "/channels/meta-app-icon.png",
      "where": "App settings > Basic > App icon",
      "use": "Meta asks for it before the app can go Live. No viewer sees it.",
-     "state": "check",
-     "note": "Owner thread: Read comments on each post"
+     "state": "check"
     },
     {
      "id": "privacy",
@@ -527,8 +526,7 @@
      "text": "https://templates.aquariit.com/privacy",
      "where": "App settings > Basic > Privacy policy URL",
      "use": "Meta needs it before the app can go Live.",
-     "state": "check",
-     "note": "The page is public"
+     "state": "check"
     },
     {
      "id": "terms",
@@ -536,8 +534,7 @@
      "text": "https://templates.aquariit.com/terms",
      "where": "App settings > Basic > Terms of Service URL",
      "use": "Meta needs it before the app can go Live.",
-     "state": "check",
-     "note": "The page is public"
+     "state": "check"
     },
     {
      "id": "deletion",
@@ -545,8 +542,7 @@
      "text": "https://templates.aquariit.com/data-deletion",
      "where": "App settings > Basic > User data deletion",
      "use": "Tells people how to have their comment removed from our copy.",
-     "state": "check",
-     "note": "The page is public"
+     "state": "check"
     }
    ]
   }
