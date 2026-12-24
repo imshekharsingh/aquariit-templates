@@ -5,11 +5,11 @@
   {"from": 3.9, "to": 5.3, "lines": ["the harder", "it {o:pushes.}"], "y": 1412},
   {"from": 5.62, "to": 7.2, "lines": ["And the photo", "{o:gives in.}"], "y": 1412},
   {"from": 7.6, "to": 8.62, "lines": ["Here's the fix:"], "y": 1412},
-  {"from": 8.62, "to": 10.0, "lines": ["{b:flex-shrink: 0}"], "y": 1412},
+  {"from": 8.62, "to": 10.0, "lines": ["{o:flex-shrink: 0}"], "y": 1412},
   {"from": 10.3, "to": 11.47, "lines": ["The message", "pushes,"], "y": 1412},
-  {"from": 11.47, "to": 12.7, "lines": ["and {b:nothing moves.}"], "y": 1412},
+  {"from": 11.47, "to": 12.7, "lines": ["and {o:nothing moves.}"], "y": 1412},
   {"from": 13.05, "to": 14.95, "lines": ["Now the words take", "a second line,"], "y": 1412},
-  {"from": 14.95, "to": 16.8, "lines": ["and the photo", "stays {b:round.}"], "y": 1412},
+  {"from": 14.95, "to": 16.8, "lines": ["and the photo", "stays {o:round.}"], "y": 1412},
   {"from": 0.0, "to": 16.8, "pill": "WEB FIX"},
   {"from": 16.8, "to": 18.2, "pill": "{o:Follow} for a one-line fix every day"}
 ]
