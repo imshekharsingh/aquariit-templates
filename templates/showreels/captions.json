@@ -8463,9 +8463,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "OK to show",
-   "by": "coordinator 23 Dec 21:35 IST (frames)"
-  }
+   "line": "The two-line question is clear, the full-width card is on screen from the start, the jump and the slide read easily, and nothing is cut off or overlapping.",
+   "by": "coordinator 24 Dec 19:10 IST (frames)",
+   "at": "2026-12-24T13:40:00Z"
+  },
+  "changed": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken.",
+  "askNote": "Play this one with sound. The voice is new, and nobody has listened to it yet."
  },
  "showreel-98-photoflash": {
   "channel": "web",
