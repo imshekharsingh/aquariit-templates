@@ -1,4 +1,5 @@
 name: Studio shots
+run-name: "Studio shots ${{ inputs.key }}"
 
 # The new studio app preview (/studio/, client 23 Dec 2026 redesign): every screen at iPhone size with the real reels, as screenshots.
 on:
@@ -6,6 +7,10 @@ on:
     inputs:
       open:
         description: "optional: a reel's name (e.g. showreel-26-longname): its review sheet is opened too, only to look"
+        type: string
+        default: ''
+      key:
+        description: "the one-time public key that locks the pictures (scripts/private-view.mjs shots makes it); without it only the text lines are printed"
         type: string
         default: ''
 
@@ -28,15 +33,13 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
-        run: node scripts/qa/review-live-check.mjs
+          VIEW_KEY: ${{ inputs.key }}
+        run: set -o pipefail; node scripts/qa/review-live-check.mjs | node scripts/private-view.mjs lock
       - name: Studio shots
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
           OPEN_REEL: ${{ inputs.open }}
-        run: node scripts/qa/studio-live-shots.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: studio-shots
-          path: probe-studio/
+          VIEW_KEY: ${{ inputs.key }}
+        # the repository is public, so are its logs and attached files (24 Dec 2026): pictures are locked, nothing is attached
+        run: set -o pipefail; node scripts/qa/studio-live-shots.mjs | node scripts/private-view.mjs lock | tee shots.txt; grep -v '^LOCK ' shots.txt >> "$GITHUB_STEP_SUMMARY"
