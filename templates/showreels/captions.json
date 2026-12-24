@@ -10957,5 +10957,91 @@
    "at": "2026-12-24T13:34:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-6-brightness": {
+  "channel": "toggle",
+  "title": "Brightness",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Morning, on a string.\n\nBlinds open or closed when you wake up?",
+  "concept": "re.toggle No 6: A dim room with thin slivers of light. One pull on a red cord opens the blind, and sunlight and leaf shadows cross the wall; a second pull closes it.",
+  "about": "A dim room with thin slivers of light. One pull on a red cord opens the blind, and sunlight and leaf shadows cross the wall; a second pull closes it.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#morninglight",
+   "#minimalism"
+  ],
+  "keywords": [
+   "brightness",
+   "window blinds",
+   "sunlight",
+   "ui design",
+   "satisfying",
+   "morning light"
+  ],
+  "style": {
+   "lengthS": 6.8,
+   "hero": "large red lacquered blind pull on a cotton cord",
+   "look": "light piece: cream plaster, warm sun, leaf shadows"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-6-brightness.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 19:28 IST",
+   "at": "2026-12-24T13:58:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-7-focus": {
+  "channel": "toggle",
+  "title": "Focus",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Turn the ring until the city makes sense.\n\nHow long before you saw the umbrella? Listen for the rain.",
+  "concept": "re.toggle No 7: A camera lens looks at blurred city lights. One turn of the ring brings a rainy street and an umbrella into sharp focus, and the rain is heard clearly with it.",
+  "about": "A camera lens looks at blurred city lights. One turn of the ring brings a rainy street and an umbrella into sharp focus, and the rain is heard clearly with it.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#photography",
+   "#minimalism"
+  ],
+  "keywords": [
+   "focus",
+   "camera lens",
+   "rain sounds",
+   "city lights",
+   "ui design",
+   "satisfying"
+  ],
+  "style": {
+   "lengthS": 7.0,
+   "hero": "black metal camera lens with a ribbed focus ring",
+   "look": "near black, blue and warm city light"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-7-focus.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 19:24 IST",
+   "at": "2026-12-24T13:54:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
 }
