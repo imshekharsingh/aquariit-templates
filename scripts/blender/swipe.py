@@ -36,7 +36,7 @@ back=slab('arrow',2.6,2.6,1.299,.44,pic('arrow',.35,.4),teal)
 slab('back',9.6,15.4,.9,.30,pic('back'),sand,(0,-.7,TABLE)); top=sheet('page',9.6,15.4,.9,.14,pic('page'),cream,cream,lambda X,Y,t: page(X,Y-.7,t),NF,60,90)
 for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4),cream,cream,photo(i),NF,50,60)
 cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),deep,deep,code,NF,60,40)
-touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.90,.17,.07),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
+touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.97,.95,.90),.12,trans=.12,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
 # --- things from a holiday
 def at(o,x,y,z=0,rz=0): o.location=(x,y,TABLE+z); o.rotation_euler=(0,0,rz); return o
