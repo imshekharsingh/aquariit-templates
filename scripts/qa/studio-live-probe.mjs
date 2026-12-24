@@ -38,7 +38,7 @@ const tq = (T.queue || []).filter((q) => q.day === today).map((q) => ({ q, key: 
   .concat((T.reposts || []).filter((q) => q.day === today).map((q) => ({ q, key: today + '-r', at: q.at || '14:00', repost: true })));
 const trialNames = new Set(tq.map((x) => x.q.reel));
 for (const x of tq) { const row = (T.rows || []).find((r) => r.day === x.key), n = (row && row.reel) || x.q.reel, m = C[n] || {};
-  const st = row && row.state === 'posted' ? 'posted' : !n ? 'coming' : m.hidden && m.heldNote && !x.repost ? 'remake' : hasVid(n) && (!m.hidden || x.repost) ? 'ready' : 'coming';
+  const st = row && row.state === 'posted' ? 'posted' : !n ? 'coming' : m.hidden && m.heldNote && !(x.repost && x.q.kind !== 'experiment') ? 'remake' : hasVid(n) && (!m.hidden || (x.repost && x.q.kind !== 'experiment')) ? 'ready' : 'coming';
   want.push({ n, kind: 'trial', ch: trialCh, at: x.at, st, title: st === 'remake' ? m.heldNote : firstLine((row && row.first_line) || x.q.first_line || m.caption) }); }
 for (const [n, m] of Object.entries(C)) { if (!m || m.postOn !== today || m.sample || trialNames.has(n)) continue; const k = chOf(n); if (!order.includes(k)) continue;
   const posted = !!ticks[n]; if (m.hidden && !posted && !m.heldNote) continue;
@@ -60,7 +60,7 @@ const lanesCfg = Array.isArray(cfg.lanes) ? cfg.lanes : [];
 if (lanesCfg.length && new Set(shown.map((x) => x.lane.replace(/-r$/, ''))).size < lanesCfg.length) fails.push('a lane is missing from today');
 shown.forEach((x, i) => console.log(`TODAY LANE ${i + 1}: ${x.lane} · ${x.reel || '-'} · IG ${x.ig} · Shorts ${x.shorts} · ${x.text}`));
 const n = want.length, istMin = (Date.now() + 5.5 * 36e5) % 864e5 / 6e4;
-for (let i = 0; i < n; i++) { const w = want[i], s = shown.find((x) => x.reel === w.n && (w.kind === 'trial') === /^web-trial/.test(x.lane));
+for (let i = 0; i < n; i++) { const w = want[i], s = shown.find((x) => x.reel === w.n && (w.kind === 'trial') === /^web-(trial|new)/.test(x.lane));
   const key = w.kind === 'trial' ? `trial:${today}${tq.find((t) => t.q.reel === w.n && t.repost) ? '-r' : ''}` : w.n, r = rv[key];
   const line = `${s ? `${s.lane} · ${s.title} · IG ${s.ig}` : '(no row)'} | sources: ${w.n} ${w.at} ${w.st}${r ? ` review ${r.state}${r.time ? ' ' + r.time : ''}` : ' no review'}${w.n && R[w.n] ? ` video ${R[w.n].video || R[w.n].play} uploaded ${R[w.n].uploaded || '-'}` : ''}`;
   // the app also counts a post it matched on Instagram (no mark yet in /api/uploaded), so Posted is right for a reel the sources call ready

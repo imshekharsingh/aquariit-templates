@@ -72,6 +72,12 @@
       "name": "Web trial"
     },
     {
+      "id": "web-new",
+      "ch": "web",
+      "kind": "trial", "look": "new",
+      "name": "Web new look"
+    },
+    {
       "id": "tech",
       "ch": "tech",
       "kind": "main",

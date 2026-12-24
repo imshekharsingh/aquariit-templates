@@ -5223,3 +5223,10 @@ showreel-story-1-dad-texts (today 20:00): stored film of run 51433555809 (55.0 s
 ## 24 Dec 2026, Studio app: Turns Out's new look starts Friday
 - Client 09:15 IST: start the new 3D look now on web and Turns Out. Manhole covers moves from Sat 26 to Fri 25 Dec 20:00; the escalator reel takes Sat 26 Dec 20:00 (was Tue 29), still being finished. Both need the client's approval.
 - Web dates are untouched: at 09:17 IST the client asked to see the web plan first.
+
+## 24 Dec 2026, Studio app: three web reels a day, and today's Tech reel
+- Client 09:19-09:22 IST: each day one main web reel and one trial in the previous style, plus one trial in the new 3D look at 17:30 (his "between 5 to 6 p.m."). Nothing uploads without his approval.
+- design/trial-plan.json (daily trial thread): `queue` = the new look (key trial:<day>), `reposts` = the previous style (key trial:<day>-r, own time). Both post as Instagram trials. When another reel takes a slot, set `since` (ISO time): approvals made before it never count or show (src/worker.js reviewStale).
+- App: a third web row, "Web new look" (studio.json lane web-new); "repost" is said only for kind winner. A new reel in the -r slot is watched and marked like the daily trial.
+- Dates: Pay button today 17:30; ticker Fri 25, toggle Sat 26, button jump Mon 28, photo flash Tue 29, all 14:00. "Tomorrow:" lines that would now be wrong removed from button jump, photo flash and list sort.
+- Tech posts at 17:45 from today (client 09:24 IST: 5 to 6 PM, not 8). Today = the school play zoom reel (hidden, being finished); the crying baby reel is off, no date.

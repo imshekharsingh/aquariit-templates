@@ -10,6 +10,8 @@ const plan = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', imp
 ok('a trial key names the day\'s trial reel and its first line', (() => { const q = (plan.queue || []).find((x) => x.reel && x.first_line); if (!q) return true; const t = W.reviewTarget('trial:' + q.day, { [q.reel]: { caption: 'c' } }); return t && t.reel === q.reel && t.first === q.first_line && t.postOn === q.day; })());
 ok('bad keys are refused', W.reviewTarget('../x', caps) === null && W.reviewTarget('showreel-nope', caps) === null);
 ok('the caption is part of what he approved', W.capSig(caps['showreel-91-btnwiggle']) !== W.capSig({ ...caps['showreel-91-btnwiggle'], caption: 'other' }) && W.capSig(caps['showreel-91-btnwiggle'], 'A') !== W.capSig(caps['showreel-91-btnwiggle'], 'B'));
+{ const pl = { queue: [{ day: '2026-12-24', reel: 'b', since: '2026-12-24T03:50:00Z' }], reposts: [{ day: '2026-12-24', reel: 'c' }] }, st = (reel, at) => W.reviewStale({ reel, at }, pl);
+  ok('an approval made before another reel took the trial slot never counts', st('trial:2026-12-24', '2026-12-23T19:55:00Z') && !st('trial:2026-12-24', '2026-12-24T04:10:00Z') && !st('trial:2026-12-24-r', '2026-12-23T19:55:00Z') && !st('showreel-x', '2026-12-23T19:55:00Z')); }
 let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('REVIEW TEST: worker part skipped (no node:sqlite)'); }
 if (DatabaseSync) {
   const sql = new DatabaseSync(':memory:');
