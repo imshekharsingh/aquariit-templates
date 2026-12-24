@@ -37,3 +37,7 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - fizz: "Steam.wav" (a soda bottle opening) by SukritSen, https://freesound.org/s/398077/
 - lid: "Tea Pot Lid; Opening.wav" by meggiepie, https://freesound.org/s/389685/
 - snow_step: "walking in the deep snow" by 13F_Panska_Petruzelova_Anna, https://freesound.org/s/379212/
+- iron_plate: "Anvil - Lokomo 125 kg - Hammer on 16mm steel 1 time" by ldezem, https://freesound.org/s/386108/
+- iron_ring: "lid02.wav" by Necrosensual, https://freesound.org/s/33919/
+- rock_splash: "Water splash" by nilbul, https://freesound.org/s/404829/
+- road_plates (a car over steel plates in the road): "Raod Noise Over Steel Plates Bangkok.WAV" by freesoundjon01, https://freesound.org/s/321077/

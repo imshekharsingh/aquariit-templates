@@ -84,10 +84,10 @@ BA=math.pi*(1+rg.random(NB)); BQ=np.sqrt(rg.random(NB)); BZ=rg.random(NB); BV=(.
 def fizz(t,A,fill,push,up=(0,0,1),slosh=0.):
     "up = which way is up inside a tilted can, so the drink's surface stays level"
     top=1.7+(ZT-1.7)*fill; pr=lprof(A,top); V=np.stack([pr[None,:,0]*np.cos(LA)[:,None],pr[None,:,0]*np.sin(LA)[:,None],np.repeat(pr[None,:,1],NL,0)],-1); lev=lambda x,y,z: z+(-(up[0]/up[2]-slosh)*x-up[1]/up[2]*(y+1.4))*np.clip((z-2.6)/max(.1,top-2.6),0,1); V[...,2]=lev(V[...,0],V[...,1],V[...,2]); LQ.data.vertices.foreach_set('co',V.astype('f').ravel()); LQ.data.update()
-    # push swells every bubble and presses it toward the wall
+    # push swells every bubble (every second one is hidden: calmer) and presses it toward the wall
     B=BR*(1+.35*push); rmax=RC-.13-B; q=np.clip(BQ*(.80+.34*push),0,1); x=rmax*q*np.cos(BA); y=np.where(FRONT,-B*.9-.02,np.minimum(-B-.02,rmax*q*np.sin(BA))); x=np.where(FRONT,rmax*(2*BQ**2-1)*(.88+.12*push),x); x=x+.06*np.sin(PHI[:,0]+t*3.1); r=np.hypot(x,y)
     lo=np.where(r<RB,.12+A*np.clip(1-(r/RB)**2,0,1)**(.80 if A>0 else 1.),.12+1.1*np.clip((r-RB)/(RC-RB),0,1)**2.2)+B+.03; hi=top-B*.4; u=(BZ+BV*t/9.)%1.; z=lo+(hi-lo)*u; z=np.where(FOAM,top+.02+B*.35*np.abs(np.sin(PHI[:,1]))+.03*np.sin(PHI[:,0]+5*t),z); x=np.where(FOAM,rmax*np.cos(BA)*BQ,x); y=np.where(FOAM,np.minimum(-B*.6,rmax*np.sin(BA)*BQ),y)
-    sc=B*np.clip(u/.10,.25,1)*np.clip((1-u)/.03,0,1)*np.clip((fill*1.6+.25-KEY)/.12,0,1); sc=np.maximum(np.where(FOAM,B*.8,sc),2e-3); z=lev(x,y,z); P=np.stack([x,y,z],-1)
+    sc=B*np.clip(u/.10,.25,1)*np.clip((1-u)/.03,0,1)*np.clip((fill*1.6+.25-KEY)/.12,0,1); sc=sc*(np.arange(NB)%2); sc=np.maximum(np.where(FOAM,B*.8,sc),2e-3); z=lev(x,y,z); P=np.stack([x,y,z],-1)
     FZ.data.vertices.foreach_set('co',(P[:,None]+SV[None]*sc[:,None,None]).astype('f').ravel()); FZ.data.update()
 # ---- set 1: a can on its lid, a bead in the dent; it flips and stands
 G1=empty('G1'); body(G1,name='c1'); B1=Bottom(G1,ALU); B1.set(1.25)
@@ -104,14 +104,15 @@ CUTS=[0,6.85,17.65,20.65,END]
 def dome(r): return .05+1.25*max(0,1-(r/RB)**2)**.80
 def state(t):
     n=max(i for i in range(4) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
-    vis(G1,n==0); vis(G1B,n==0); BEAD.hide_render=n!=0; vis(G2,n in(1,2)); vis(G3,n==3); vis(G4,n==3)
+    vis(G1,n==0); vis(G1B,False)      # calmer without the second can behind (24 Dec)
+    BEAD.hide_render=n!=0; vis(G2,n in(1,2)); vis(G3,n==3); vis(G4,n==3)
     if n==0:
         u=max(0,t-.22); H=11.85-.03; r=1.5*math.exp(-u/5.); a=.6+34*(1-math.exp(-u/5.))
         # the dent's floor, seen upside down; the bead's centre sits off the slope
         d=1e-3; sl=(dome(r+d)-dome(max(0,r-d)))/(2*d); nz=1/math.sqrt(1+sl*sl); nr=-sl*nz; zc=H-dome(r)+.8*nz+.05; rc=max(0,r-.8*abs(nr)*.9)
         drop=9*max(0,.22-t)**1*1.6; hop=.55*abs(math.sin(u*11))*math.exp(-6*u) if u>0 else 0
         BEAD.location=(rc*math.cos(a),rc*math.sin(a),zc+drop+hop); BEAD.rotation_euler=(3*a,2*a,0)
-        f=e(t,4.95,6.05); up=t-4.95; w_=min(1,max(0,up/1.10)); G1.rotation_euler=(math.pi*(1-f),0,.4); hgt=5.2*4*w_*(1-w_)
+        f=e(t,4.95,6.05); up=t-4.95; w_=min(1,max(0,up/1.10)); G1.rotation_euler=(math.pi*(1-f),0,.4); hgt=4.2*4*w_*(1-w_)
         c=5.925; G1.location=(0,-c*math.sin(math.pi*(1-f))*-1,c+hgt-c*math.cos(math.pi*(1-f)))
         if up>0: v=min(up,1.4); BEAD.location=(rc*math.cos(a)+3.2*v,rc*math.sin(a)+4.2*v,max(.8,zc+4.5*v-19*v*v)); 
         if t>6.05: q=t-6.05; G1.rotation_euler=(.05*math.exp(-6*q)*math.sin(26*q),0,.4)
@@ -121,14 +122,14 @@ def state(t):
         if n==2: A-=.10*max(0,math.sin((t-17.9)*5.6))**3; push=1.
         B2.set(A); amp=.30*e(t,13.2,14.0)*(1-e(t,16.72,17.05)); G2['x']=0.; rock(G2,min(0,A),amp*math.sin((t-13.2)*5.2),.25+.25*math.sin((t-13)*1.3)); u_=G2.rotation_quaternion.inverted()@Vector((0,0,1)); fizz(t,A,fill,push,u_,.22*amp*math.cos((t-13.2)*5.2+.6))
     if n==3:
-        tt=t-20.65; B3.set(-.95); rock(G3,-.95,.30*math.cos(tt*4.6)*math.exp(-tt*.10),1.35+.5*math.sin(tt*1.7)); G3.location.x+=0
-        s_=e(t,22.35,22.6)*(1-e(t,23.75,24.0)); G4.location=(-4.3,0,3.0*s_+.9*s_*math.sin(t*32)); G4.rotation_euler=(0,.10*s_*math.sin(t*32+1),2.6)
+        tt=t-20.65; B3.set(-.95); env=1-e(t,21.9,22.35)+e(t,24.15,24.6); rock(G3,-.95,.30*env*math.cos(tt*4.6)*math.exp(-tt*.10),1.35+.5*math.sin(tt*1.7)); G3.location.x+=0
+        s_=e(t,22.35,22.6)*(1-e(t,23.75,24.0)); G4.location=(-4.3,0,1.6*s_+.7*s_*math.sin(t*32)); G4.rotation_euler=(0,.10*s_*math.sin(t*32+1),2.6)
     return n
 from mathutils import Matrix
-CK={0:[(0,(4.4,12.6,22.0),(0,0,12.4),52,(0,1.0,12.),.36,-9),(3.0,(3.0,12.2,21.6),(0,0,12.5),56,(0,1.0,12.),.36,-5),(4.7,(3.2,17.5,22.),(0,0,11.9),48,(0,1.0,11.),.45,-4),(5.6,(3.6,27,18.),(0,0,10.6),42,(0,2.5,7.),.6,-3),(6.85,(3.6,27.6,16.6),(0,0,8.4),44,(0,2.5,7.),.6,-3)],
+CK={0:[(0,(4.4,12.6,22.0),(0,0,12.4),52,(0,1.0,12.),.36,-9),(3.0,(3.0,12.2,21.6),(0,0,12.5),56,(0,1.0,12.),.36,-5),(4.7,(3.2,17.5,22.),(0,0,11.9),48,(0,1.0,11.),.45,-4),(5.6,(3.6,27,18.),(0,0,11.9),42,(0,2.5,7.),.6,-3),(6.85,(3.6,27.6,16.6),(0,0,9.2),44,(0,2.5,7.),.6,-3)],
  1:[(6.85,(7.5,30.,13.),(0,0,4.9),49,(0,.4,6),.5,-6),(10.2,(4.6,29.,11.),(0,0,4.8),49,(0,.4,4),.5,-4),(12.4,(2.6,16.6,4.4),(0,0,2.1),47,(0,.6,1.4),.36,-2),(13.5,(2.2,17.,4.4),(0,0,2.1),47,(0,.6,1.4),.36,-2),(15.2,(0.,29.,9.4),(0,0,5.2),43.5,(0,.6,2.6),.5,0),(17.65,(-1.,28.5,9.),(0,0,4.9),43.5,(0,.6,2.6),.5,1)],
  2:[(17.65,(3.4,14.5,6.4),(0,0,.95),53,(0,.6,1.6),.36,-6),(20.65,(1.6,13.4,5.6),(0,0,1.0),55,(0,.6,1.6),.36,-2)],
- 3:[(20.65,(3.5,35.,16.),(0,0,5.4),34.5,(0,2.5,5),.7,-4),(END,(1.0,34.,14.),(0,0,5.1),34.5,(0,2.5,5),.7,-1)]}
+ 3:[(20.65,(3.5,35.,16.),(0,0,6.9),34.5,(0,2.5,5),.7,-4),(END,(1.0,34.,14.),(0,0,6.6),34.5,(0,2.5,5),.7,-1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[BEAD,G1,G2,G3,G4,CAM]

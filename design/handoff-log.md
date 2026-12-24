@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:55 IST · claude/project-thread-rc961b · Turns Out Fri 25 Dec: manhole reworked after the client's note
+- "The start feels a bit off, the transcript is not clear": opens on the street with the question over a moving round lid (no view from below, no black frame), new voice line "a square lid can fall into its own hole", larger words, more light, real recorded sounds, new cover. 605 frames, 25.2 s, voice run 51530828113.
+- c3_titles.py: "size" (larger captions) and "dim" (a soft dark band behind the top words). recordings/: iron_plate, iron_ring, rock_splash, road_plates.
+- Client 24 Dec 13:54 IST, reels calmer and less cluttered: golf (half the air lines, no spare balls or tees), can (one can in the opening, half the bubbles, the two cans move in turn), jeans (no coin, two tugs), all three with larger words. Tape measure: new cover.
 ## 24 Dec 2026 ~11:40 IST · claude/project-thread-sibtsj · Turns Out Nº 11 toast scene; popcorn ending reworked
 - scripts/blender/toast.py (24 s, 576 frames), toast.captions.json, snd_toast.py for Sat 2 Jan; hidden row showreel-c3-why-toast-falls (render name c3-why-toast-falls).
 - popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
