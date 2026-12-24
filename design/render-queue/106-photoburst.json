@@ -10,11 +10,5 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
-  },
-  "finish": {
-    "name": "106-photoburst",
-    "captions": "burst.captions.json",
-    "sound": "snd_burst.py",
-    "voice_run": "51517779398"
   }
 }

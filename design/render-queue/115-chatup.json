@@ -1,0 +1,14 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "chatup",
+    "name": "115-chatup",
+    "frames": "394",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}

@@ -11,11 +11,5 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
-  },
-  "finish": {
-    "name": "101-menusnap",
-    "captions": "scoop.captions.json",
-    "sound": "snd_scoop.py",
-    "voice_run": "51504324338"
   }
 }

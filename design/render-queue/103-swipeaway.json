@@ -11,11 +11,5 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
-  },
-  "finish": {
-    "name": "103-swipeaway",
-    "captions": "swipe.captions.json",
-    "sound": "snd_swipe.py",
-    "voice_run": "51505699149"
   }
 }

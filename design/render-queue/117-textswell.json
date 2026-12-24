@@ -1,0 +1,14 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-05T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "textswell",
+    "name": "117-textswell",
+    "frames": "434",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}

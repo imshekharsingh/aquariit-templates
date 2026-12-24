@@ -11,11 +11,5 @@
     "parts": "8",
     "at_once": "8",
     "preview": "false"
-  },
-  "finish": {
-    "name": "100-timetable",
-    "captions": "timetable.captions.json",
-    "sound": "snd_timetable.py",
-    "voice_run": "51503425984"
   }
 }

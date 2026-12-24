@@ -1,0 +1,14 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-06T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "pricetear",
+    "name": "118-pricetear",
+    "frames": "386",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}
