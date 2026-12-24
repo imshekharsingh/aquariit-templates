@@ -143,11 +143,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1b2140}
     for (var i = 0; i < 15; i++) Q.push({ clip: 'clock_tick', at: .5 + i, from: i % 2 ? 1.0 : 0, len: .3, db: -27 - (i > 11 ? 0 : 0), lp: 5200, pan: .25 });
     for (i = 0; i < 22; i++){ var k = i / 21, at = 6.85 + 1.8 * (.5 - Math.cos(Math.PI * k) / 2); Q.push({ clip: 'clock_tick', at: +at.toFixed(3), from: i % 2 ? 1.0 : 0, len: .09, rate: 1.3 + .012 * i, db: -23, lp: 6000, pan: .1 }); }        // she winds the hand on
     for (i = 0; i < 17; i++) Q.push({ clip: 'clock_tick', at: +(15.75 + 2.5 * Math.pow(i / 16, .75)).toFixed(2), from: i % 2 ? 1.0 : 0, len: .12, rate: 1.05 + .01 * i, db: -30 + i * .4, lp: 5200, pan: .25 });   // nine to twelve
-    [.35, 3.7].forEach(function(at, i){ Q.push({ clip: 'snore', at: at, from: SN[i], len: .8, db: -20, lp: 4200, pan: -.2, fin: .08, fout: .25 }); });
-    S.forEach(function(m, i){ if (m.pop < 0) return; if (m.w === 'R'){ for (var j = 0; j < 4; j++) Q.push({ clip: 'phone_type', at: +(m.pop - .72 + j * .17).toFixed(2), from: TY[n++ % 9], len: .15, db: -21 + (j % 2) * 2, lp: 5000, pan: .15 }); Q.push({ clip: 'tap1', at: m.pop, from: 0, len: .12, rate: +(1 + .012 * i).toFixed(3), db: -20, lp: 6000 }); }
+    [.35, 3.7].forEach(function(at, i){ Q.push({ clip: 'snore', at: at, from: SN[i], len: .8, db: -17.5, lp: 4200, pan: -.2, fin: .08, fout: .25 }); });
+    S.forEach(function(m, i){ if (m.pop < 0) return; if (m.w === 'R'){ for (var j = 0; j < 4; j++) Q.push({ clip: 'phone_type', at: +(m.pop - .72 + j * .17).toFixed(2), from: TY[n++ % 9], len: .15, db: -23 + (j % 2) * 2, lp: 4600, pan: .15 }); Q.push({ clip: 'tap1', at: m.pop, from: 0, len: .12, rate: +(1 + .012 * i).toFixed(3), db: -21.5, lp: 5200 }); }
       else Q.push({ clip: 'phone_buzz', at: m.pop, from: [0, 1.98, 4.05][i % 3], len: .34, rate: .96 + .02 * (i % 4), db: m.last ? -24 : -27, lp: 3600, pan: -.1, fin: .02, fout: .12 }); });
-    Q.push({ clip: 'giggle', at: 9.95, from: 0, len: 1.1, db: -20, lp: 6500, pan: -.25, fout: .3 }, { clip: 'cloth2', at: 11.95, from: .02, len: .5, db: -24, lp: 4600, fout: .2 });
-    Q.push({ clip: 'fireworks', bed: true, at: 19.2, len: DUR - 19.2, db: -35, lp: 1500, hp: 80, fin: 2, env: [[19.2, 0], [20.4, 2], [23.5, 2], [25.5, -3], [32.4, -5], [33.5, -12], [35.5, -8], [DUR, -4]] });
+    Q.push({ clip: 'giggle', at: 9.95, from: 0, len: 1.1, db: -18.5, lp: 6500, pan: -.25, fout: .3 }, { clip: 'cloth2', at: 11.95, from: .02, len: .5, db: -24, lp: 4600, fout: .2 });
+    Q.push({ clip: 'fireworks_far', bed: true, at: 19.2, len: DUR - 19.2, db: -35, lp: 1500, hp: 80, fin: 2, env: [[19.2, 0], [20.4, 2], [23.5, 2], [25.5, -3], [32.4, -5], [33.5, -12], [35.5, -8], [DUR, -4]] });
     [[20.5, -17], [21.7, -20], [22.8, -21]].forEach(function(q, i){ Q.push({ clip: 'firework1', at: q[0], from: 0, len: 1.3, rate: 1 - .09 * i, db: q[1], lp: 2200, pan: [-.3, .35, 0][i] }); });
     Q.push({ clip: 'mug_lift', at: 23.0, from: 1.4, len: .5, db: -25, lp: 5200, pan: .3 });
     Q.sort(function(a, b){ return a.at - b.at; }); window.CUES = { dur: DUR, foley: Q }; })();
