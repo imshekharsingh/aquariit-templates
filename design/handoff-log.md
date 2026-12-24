@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:20 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: the power bank reel's sound
+- scripts/blender/powerbank.flac added after the client's yes (24 Dec 12:06 IST, this reel only; no other Tech reel's sound goes in the repo). Finish: blender-finish.yml name=tech-power-bank captions=powerbank.captions.json sound=powerbank.flac.
+
 ## 24 Dec 2026 ~12:15 IST · claude/project-thread-o6fq6f · Tech Mon 28 Dec: refurbished phone, scene for the render
 - scripts/blender/refurb.py (stands on powerbank.py), its artwork, captions and cover; hidden row showreel-tech-refurbished. Render: blender.yml scene=refurb frames=590, after the power bank.
 - Cut passed by the coordinator. The mixed sound is not in the repo; it is added once the client has said yes to that.
