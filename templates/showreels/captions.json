@@ -7648,28 +7648,17 @@
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
+  "engine": "blender",
+  "title": "Is a big power bank worth it?",
+  "note": "24 Dec 2026, thread 'Build the power bank Tech reel': remade in Blender (scripts/blender/powerbank.py, artwork in gear/, words in powerbank.captions.json). The old version said a third of the charge turns to heat and promised five charges; both were wrong and are gone. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
   "postAt": "17:30",
   "hidden": true,
+  "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a 20,000 mAh power bank worth it? Only if you're away from a plug all day. 🔋\n\nThe 20,000 on the box is counted at the cells inside, at about 3.7 V. Stepping that up for your phone and charging it loses energy as heat, so in real use you get about 60-70% of it: around 3-4 full charges for most phones, 2-3 for the biggest ones. Not five.\n\nWorth it if: you're away from a plug all day, or charge two phones.\nSkip it if: you need one top-up a day. A 10,000 mAh bank is lighter (a 20,000 mAh one weighs about 350-530 g).\n\nFlying? Power banks go in your cabin bag, never in checked luggage. A 20,000 mAh bank is about 74 Wh, under the usual 100 Wh limit.\n\nSources: Anker Support (rated capacity) and Anker's power bank guide; FAA PackSafe, read 23 Dec 2026. The power bank and phone in the video are our own drawings.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
-  "about": "Why a 20,000 mAh power bank gives about three phone charges, not five: the number is counted at its 3.7 V cells, and about a third is lost as heat on the way to the phone (Anker: 60-70% delivered).",
-  "concept": "our own power bank charging our own phone that expects five full charges; the shell turns to glass and the box number moves onto the cells; a third of the charge peels off as heat; three slots fill, two go quiet; keep frame: verdict card + send line.",
-  "cover": {
-   "t": 0.4,
-   "lines": [
-    "20,000 mAh on the box.",
-    "Five phone charges?"
-   ],
-   "accent": 1
-  },
-  "hashtags": [
-   "#powerbank",
-   "#batterylife",
-   "#techtips",
-   "#gadgets",
-   "#smartphone"
-  ],
+  "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas. How many charges does yours give? 👇",
+  "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day.",
+  "concept": "A real power bank on a teal desk opens up: four cells of 5,000 mAh, a pat of butter melts on the warm circuit, three phones fill and the fourth falls over. Then a day out in the lamp's moving shadow, the smaller bank, and a bow for the send line.",
   "keywords": [
    "is a 20000mah power bank worth it",
    "how many charges 20000mah power bank",
@@ -7678,26 +7667,40 @@
    "power bank on a plane",
    "20000 vs 10000 mah power bank"
   ],
-  "palette": "black",
-  "format": "quickmyth",
-  "device": "charging",
-  "refs": [
-   "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
-   "Ref 49 in-place fix (posting-plan 7)",
-   "verdict card recipe (design study 22 Dec)"
+  "hashtags": [
+   "#powerbank",
+   "#batterylife",
+   "#techtips",
+   "#gadgets",
+   "#smartphone"
   ],
-  "style": {
-   "lengthS": null,
-   "wordsPerS": null,
-   "shotChanges": null,
-   "hookType": "number",
-   "look": "dark",
-   "hero": "a power bank whose shell turns to glass and whose charge loses a third as heat",
-   "firstSecondTension": "yes",
-   "payoff": "fact"
+  "sources": [
+   {
+    "title": "Xiaomi Power Bank 20000: capacity, rated output and lab charge counts",
+    "url": "https://www.mi.com/global/product/xiaomi-power-bank-20000/"
+   },
+   {
+    "title": "Redmi Note 14 Pro 5G specs: 5110 mAh battery",
+    "url": "https://www.mi.com/global/product/redmi-note-14-pro-5g/specs/"
+   },
+   {
+    "title": "FAA PackSafe: lithium batteries",
+    "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-power-bank.jpg"
   },
-  "status": "finishing",
-  "title": "Is a big power bank worth it?"
+  "style": {
+   "lengthS": 26.5,
+   "wordsPerS": 2.7,
+   "shotChanges": 6,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a cream 20,000 mAh power bank that opens to show four cells",
+   "firstSecondTension": "yes",
+   "payoff": "verdict"
+  }
  },
  "showreel-tech-fast-charge": {
   "channel": "tech",
