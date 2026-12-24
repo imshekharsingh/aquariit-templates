@@ -13,6 +13,14 @@ Format (at most 6 lines):
 - jeans_rivets.py (Nº 10) with its sound and words, told on a FRONT pocket: Levi's covered its back pocket rivets in 1937 and dropped them by 1966 (levistrauss.com). c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
 - golf_dimples.py: closer opening, no grey horizon (haze() gives the camera the table's colour beyond the table), louder mix.
 - All renders together stay under 16 of the 20 GitHub machines, so uploads and deploys never queue.
+## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
+- Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
+- Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
+- 18 more CC0 recordings in scripts/blender/recordings. Nobody has listened to a full web reel in this mix yet: the first one needs the client's ear.
+## 24 Dec 2026 ~10:20 IST · claude/project-thread-sibtsj · Turns Out Nº 5: jar pop scene, real recorded sounds
+- scripts/blender/jar_pop.py (25 s, 600 frames), jar_pop.captions.json, snd_jar_pop.py; c3_table.py = the sage table shared by new Turns Out scenes. Voice pack run 51510925919. Render: blender.yml scene=jar_pop name=c3-why-jar-pop frames=600, then blender-finish.yml. Planned Sun 27 Dec, on the client's approval.
+- scripts/blender/realsound.py: a mix from CC0 recordings only (FSD50K, fetched by number at mix time): room 30 dB under the voice, effects down 6 dB under words, -14 LUFS. Reusable by any snd_*.py.
+- egg_dent.py (why a boiled egg has a dent, Nº 7, Tue 29 Dec, 588 frames) and popcorn.py (why popcorn pops, Nº 9, Thu 31 Dec, 576 frames), each with captions and the egg's sound file, in the same way.
 ## 24 Dec 2026 ~11:05 IST · claude/project-thread-o6fq6f · Power bank reel in the new Tech look
 scripts/blender/powerbank.py (scene, also the parts box for the next two gadget reels), gear/ (prints and screens, drawn by gear/pb_ui.py), powerbank.captions.json. The sound (voice + CC0 recordings, no music) is not in this public repo: it is added once the client has approved the reel. App row showreel-tech-power-bank rewritten, hidden until it has been reviewed.
 Facts corrected: about a quarter of the energy is lost, so about three charges of a 5,000 mAh phone (Xiaomi's own lab: 2.9). The old row said a third and five.
@@ -54,6 +62,10 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 
 ## 2026-12-24 · claude/story-on-now · One Last Thing: studio uploads on
 - design/auto-post.json channels.story.on = true after a clean token check and dry run. Every story reel still needs his approval in the app. auto-post-test's "switched off" case now runs only while some channel is off.
+
+## 2026-12-24 · claude/shorts-guard-long-channels · Sharp originals of good reels are kept
+- Reposts had only Instagram's 720p copy: scripts/keep-winners.sh kept reels at 10,000+ views, which none reached before its file expired. Now 1,500+ views, and never Instagram's own copy (under 2.5 MB). A redrawn old reel can differ (kit changes): compare with the posted one before a swap.
+- The Shorts guard reads channels of up to 10,000 videos (Turns Out has 1,738).
 
 ## 2026-12-24 · claude/shorts-double-guard · One reel goes on a YouTube channel once
 - Client, 24 Dec: a fail-safe so one reel never posts twice. scripts/yt-guard.mjs + yt-publish.mjs read every video on the channel (our mark sent as a tag, title, file size, length) and take one row per channel and reel in the app (POST /api/shorts/claim, table yt_once) before the upload. Cannot check = no upload, one alert a day per reel. An unclear upload error asks the same upload how far it got. Test: scripts/qa/yt-guard-test.mjs.

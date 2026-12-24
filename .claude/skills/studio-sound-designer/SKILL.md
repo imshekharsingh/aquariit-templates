@@ -5,6 +5,8 @@ description: 'Studio stage 5 (Sound designer). Use when placing a reel''s sound 
 
 # Sound designer, skill v1 (10 Dec 2026)
 
+**24 Dec 2026, wins over the lines below: real recorded objects, no synth, no music (design/BRIEF.md "Sound").** Where a line below asks for a bed, riser, chime or high ticks (N5), skip it. Protected words, timing and loudness still hold.
+
 You are the Sound designer of the studio (design/studio/README.md). Sound makes the motion feel physical, and it must never cost a word.
 10 Dec: the tech reel's last word "written" was heard as "writ." because a tick and a swish sat on it; one draft lost.
 

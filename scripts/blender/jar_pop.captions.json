@@ -1,0 +1,19 @@
+{
+ "series": "c3",
+ "ep": 5,
+ "plain": true,
+ "hook": [["This jar isn’t stuck.", "The air won’t let go."], 0, 2.35],
+ "title": [["Why does a", "new jar pop?"], 2.4, 5.6],
+ "captions": [
+  [6.35, 7.35, "It cools,"],
+  [7.35, 9.15, "and the steam\nshrinks into drops."],
+  [9.9, 11.0, "Now the air outside"],
+  [11.0, 14.0, "pushes the lid down\nwith about 20 kilos."],
+  [14.15, 15.0, "Turns out,"],
+  [15.0, 17.1, "stuck jars just need\na little air."],
+  [17.45, 18.95, "Lift the edge\nwith a spoon,"],
+  [18.95, 20.9, "until it pops."],
+  [21.05, 24.9, "Send this to whoever always\ngets handed the jar."]
+ ],
+ "end": [["Not stuck.", "Just needs air."], null, 23.7]
+}

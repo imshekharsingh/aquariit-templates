@@ -1,4 +1,4 @@
-# Recordings used by recorded.py
+# Recordings used by recorded.py and scripts/showreel/realsound.py
 
 All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from its metadata on 24 Dec 2026. Cut, resampled to 48 kHz and levelled; nobody has listened to them yet.
 
@@ -23,3 +23,17 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - snap1, snap2, snap3: "Tearing Cotton Cloth.wav" by krnash, https://freesound.org/s/389805/
 - cloth_rip: "Fabric Rip.wav" by fotoshop, https://freesound.org/s/93346/
 - cloth_push1, cloth_push2: "ClothingEquip.mp3" by SoundEffEcks, https://freesound.org/s/396429/
+- key1, key2: "Mouse & Keyboard Computer Work" by diniunicorn, https://freesound.org/s/330301/
+- glass_tap: "Glass Tap" by zembacraftworks, https://freesound.org/s/427389/
+- glass_clink: "Glassy bits 07" by cabled_mess, https://freesound.org/s/352066/
+- paper_slide1, paper_slide2: "PageRustle" by Tomoyo Ichijouji, https://freesound.org/s/211246/
+- paper_touch1, paper_touch2: "paper - crumple 02.wav" by Anthousai, https://freesound.org/s/398897/
+- paper_open, paper_snap: "newspaper_open_point.wav" by rambler52, https://freesound.org/s/332112/
+- wood_knock2: "hit - wooden 03.wav" by Anthousai, https://freesound.org/s/406271/
+- wood_knock3: "hit - wooden 01.wav" by Anthousai, https://freesound.org/s/406273/
+- shutter: "Kamera.wav" by ZhorbE, https://freesound.org/s/403069/
+- jar_tap: "coffee jar 2" by arseniiv, https://freesound.org/s/211393/
+- cork: "Cork pop.wav" by mfearnley, https://freesound.org/s/434143/
+- fizz: "Steam.wav" (a soda bottle opening) by SukritSen, https://freesound.org/s/398077/
+- lid: "Tea Pot Lid; Opening.wav" by meggiepie, https://freesound.org/s/389685/
+- snow_step: "walking in the deep snow" by 13F_Panska_Petruzelova_Anna, https://freesound.org/s/379212/
