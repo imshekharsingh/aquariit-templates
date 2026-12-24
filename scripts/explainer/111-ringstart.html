@@ -18,7 +18,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
 #hook{left:34px;top:236px;font-weight:800;font-size:72px;line-height:.97;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
@@ -46,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <body>
 <div id="lbl" class="a">TIMER</div>
 <div id="hud" class="a"></div>
-<div id="tag" class="a"></div>
+
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>progress</span></span><span class="ln"><span>ring</span> <span>start</span></span><span class="ln"><span class="acc">sideways?</span></span></div>
 <div id="scr" class="a" data-subject data-ui><svg id="rg" viewBox="0 0 468 306"><g transform="translate(234 153)"><g id="tk"></g><path id="wd" fill="none" stroke="#ff5a4a" stroke-width="26" opacity="0"/><g id="rot"><circle r="116" fill="none" stroke="#34303c" stroke-width="26"/><circle id="arc" r="116" fill="none" stroke="#ffb547" stroke-width="26" pathLength="100" stroke-dasharray="0 100"/><g id="st"><circle cx="116" r="17" fill="#121110"/><circle id="sd" cx="116" r="11" fill="#ff5a4a"/></g></g><g id="nm"></g><text id="mid" y="15"></text></g></svg></div>
 <div id="deck" class="a">
@@ -70,7 +69,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
   function align(){ var T = TEXT.split(/\s+/), j = 0;
     WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
-  (function(){ var h = '', n = ''; for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 137 : 135, r2 = i % 5 ? 141 : 146; h += '<path d="M' + (Math.sin(a) * r1).toFixed(2) + ' ' + (-Math.cos(a) * r1).toFixed(2) + 'L' + (Math.sin(a) * r2).toFixed(2) + ' ' + (-Math.cos(a) * r2).toFixed(2) + '" stroke="' + (i % 5 ? '#4a4553' : '#8d877c') + '" stroke-width="' + (i % 5 ? 2 : 3.5) + '" stroke-linecap="round"/>'; }
+  (function(){ var h = '', n = ''; for (var i = 0; i < 60; i += 5) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 137 : 135, r2 = i % 5 ? 141 : 146; h += '<path d="M' + (Math.sin(a) * r1).toFixed(2) + ' ' + (-Math.cos(a) * r1).toFixed(2) + 'L' + (Math.sin(a) * r2).toFixed(2) + ' ' + (-Math.cos(a) * r2).toFixed(2) + '" stroke="' + (i % 5 ? '#4a4553' : '#8d877c') + '" stroke-width="' + (i % 5 ? 2 : 3.5) + '" stroke-linecap="round"/>'; }
     [['12', 0, -78], ['3', 84, 0], ['6', 0, 78], ['9', -84, 0]].forEach(function(q, i){ n += '<text id="n' + i + '" x="' + q[1] + '" y="' + (q[2] + 9) + '">' + q[0] + '</text>'; }); $('tk').innerHTML = h; $('nm').innerHTML = n; })();
   var A = {}, SW = [], PH = [], HIT = [];
   function anchors(){
@@ -97,10 +96,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function level(t){
     if (t < A.leave) return .08 + .84 * io(P((t + .5) % 1.9, 0, 1.55));
     if (t < A.but) return 0;                                                       // empty while the top is pointed out
-    if (t < A.fix) return .42 * io(P(t, A.starts, A.three + .5)) + .03 * Math.sin((t - A.three) * 3) * P(t, A.three + .5, A.three + .8);
+    if (t < A.fix) return .42 * io(P(t, A.starts, A.three + .5));
     if (t < A.now) return .42;
     if (t < A.works) return .42 * (1 - io(P(t, A.now - .05, A.now + .3))) + io(P(t, A.twelve, A.works - .15));
-    var d = t - A.works; return .06 + .94 * io(P(d % 2.1, 0, 1.75)); }
+    var d = t - A.works; return .06 + .94 * io(P(d % 2.9, 0, 1.75)); }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
   var CODE = '<span class="dim">.ring {</span>\n  <b>rotate: -90deg;</b>\n<span class="dim">}</span>';
   var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
@@ -121,7 +120,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var tn = io(P(t, A.turn - .05, A.ninety + .35)), ov = 7 * Math.sin(Math.PI * P(t, A.ninety + .3, A.ninety + .75)), lv = level(t), bad = tn < .5;
     $('rot').setAttribute('transform', 'rotate(' + (-90 * tn - ov * (1 - P(t, A.ninety + .3, A.ninety + .75))).toFixed(2) + ')');
     $('arc').setAttribute('stroke-dasharray', (lv * 100).toFixed(2) + ' 200');
-    var pu = .5 + .5 * Math.sin(t * 6); $('sd').setAttribute('r', (10 + 2.2 * pu).toFixed(2)); $('sd').setAttribute('fill', bad ? '#ff5a4a' : '#f2efe8');
+    var pu = .5 + .5 * Math.sin(t * 6) * (1 - P(t, A.leave, A.leave + .5)); $('sd').setAttribute('r', (10 + 2.2 * pu).toFixed(2)); $('sd').setAttribute('fill', bad ? '#ff5a4a' : '#f2efe8');
     // the quarter it leaves out: from twelve, where you look, to three, where it starts
     var ws = io(P(t, A.fill - .1, A.clock)) , wq = io(P(t, A.right - .1, A.three + .2)), gone = io(P(t, A.turn - .05, A.turn + .35));
     var ghost = t < A.but - .1;   // first: a pale trail from the top all the way round, the way you expect it
@@ -148,15 +147,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.loaders + .8 - .15, A.loaders + .8))).toFixed(2); var rk = out(P(t, A.loaders + .8 + .05, A.loaders + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.timers, A.scores, A.loaders].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
-    dl2.textContent = t < A.but - .1 ? 'FROM THE TOP, LIKE A CLOCK' : t < A.fix - .12 ? 'A CIRCLE STARTS ON THE RIGHT' : t < A.now - .2 ? 'A QUARTER TURN BACK' : t < A.works - .08 ? 'FROM TWELVE, ALL THE WAY ROUND' : t < A.loaders + .8 ? 'ANY RING THAT FILLS' : 'SEND TO WHOEVER DREW YOUR RING';
-    dl2.style.color = t < A.but - .1 ? '#f2efe8' : t < A.fix - .12 ? '#ff5a4a' : t < A.loaders + .8 ? '#ffb547' : '#f2efe8'; dl2.style.opacity = dIn * rise;
+    dl2.textContent = 'SEND TO WHOEVER DREW YOUR RING'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.loaders + .8 + .05, A.loaders + .8 + .4);   // one label under the deck, and only at the end
     // ---- the readout top right ----
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'STARTS AT ' + (bad ? '<b class="r">3</b>' : '<b class="y">12</b>');
     else H = 'CSS <b>1 LINE</b>';
     $('hud').innerHTML = H;
-    var tg = $('tag'); tg.style.opacity = t >= A.leave + .2 ? 1 : 0;
-    tg.style.opacity = P(t, A.leave + .35, A.leave + .5); tg.textContent = t < A.fix - .2 ? 'COFFEE TIMER' : t < A.now - .2 ? 'THE FIX' : 'STARTS WHERE YOU LOOK';
     // ---- captions (from line 2), then the send line in the deck label ----
     var ph0 = null;
     for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
@@ -178,10 +174,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.turn - .05, k: 'swish', take: 'tape_back1', d: .7, g: .4 }, { t: A.ninety + .35, k: 'tap', take: 'lid', g: .42 }, { t: A.twelve, k: 'tap', g: .3, p: 4 });
     for (c = 0; A.twelve + .2 + c * .24 < A.works - .3; c++) tk(A.twelve + .2 + c * .24, .22, c);
     Q.push({ t: A.works - .18, k: 'tap', take: 'glass_clink', g: .34 });
-    for (var d = A.works; d < DUR - .8; d += 2.1) { for (c = 0; c < 6; c++) if (d + .3 + c * .24 < DUR - .5) tk(d + .3 + c * .24, .16, c); if (d + 1.75 < DUR - .6) Q.push({ t: d + 1.75, k: 'tap', take: 'glass_clink', g: .28, p: 2 }); }
+    for (var d = A.works; d < DUR - .8; d += 2.9) { for (c = 0; c < 6; c++) if (d + .3 + c * .24 < DUR - .5) tk(d + .3 + c * .24, .16, c); if (d + 1.75 < DUR - .6) Q.push({ t: d + 1.75, k: 'tap', take: 'glass_clink', g: .28, p: 2 }); }
     [A.timers, A.scores, A.loaders].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
     Q.sort(function(a, b){ return a.t - b.t; });
-    window.CUES = { dur: DUR, cues: Q, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
   }
   window.seek = seek; window.render = seek; window.DURATION = DUR;
   document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })

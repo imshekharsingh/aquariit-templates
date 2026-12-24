@@ -11,7 +11,13 @@
   "text": "Why does your typing effect cut letters in half? The text is uncovered at one smooth speed, so you catch every letter halfway. A typewriter doesn't slide, it jumps one letter at a time. Here's the fix: one step for each letter. Now it jumps from letter to letter, and each one lands whole. Works on typing, clocks and pixel art.",
   "voice": "af_heart",
   "speed": 0.86,
-  "gap": 0.5
+  "gap": [
+   0.33,
+   0.25,
+   0.96,
+   0.27,
+   0.51
+  ]
  },
  "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\n\nTyping effects: love them or skip them? 👇",
  "keywords": [
