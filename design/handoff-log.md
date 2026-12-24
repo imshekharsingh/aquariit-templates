@@ -5507,3 +5507,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~21:10 IST: re.toggle Airplane mode (Sun 3 Jan, 20:30) is up for the client's approval.
 - 24 Dec 2026 ~21:55 IST: a trial the studio posted keeps its own line when the posted check finds it, so its card no longer says "Posted by hand" (src/worker.js).
 - 24 Dec 2026 ~22:40 IST: Today shows the same row order every day, chips to pick one row, large channel names, and after an answer the sheet names the next reel (templates/studio/index.html rowBar, afterSheet; studio.json lanes gains web-repost). References show their number.
+- 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.

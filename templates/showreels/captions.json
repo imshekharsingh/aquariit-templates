@@ -9359,7 +9359,7 @@
   "engine": "blender",
   "postOn": "2026-12-27",
   "postAt": "17:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\n\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
@@ -9404,7 +9404,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.7
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 25 Dec 04:04 IST",
+   "at": "2026-12-24T22:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-102-shycard": {
   "channel": "web",
