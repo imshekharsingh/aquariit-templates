@@ -5204,3 +5204,6 @@ Stop sign (Nº 2): render 51483176643 stored; the coordinator accepted its one f
 
 ## 24 Dec 2026 ~08:35 IST · Stop sign released for approval
 showreel-c3-why-stop-sign (today 20:00): stored film of run 51483176643 compared with ep3-stopsign-final-2.mp4 every second plus 8 full-size frames, same film; cover identical to its art file. The run is red on one line, overall pace 2.71 words/s against 2.70 (the checker counts "eight-sided" as two words; the script gives 2.67); the coordinator accepted it. The check itself is unchanged.
+
+## 24 Dec 2026 ~08:55 IST · Icon words: new cover
+showreel-91-iconwords-nov (today 14:00): the client said yes at 08:48 IST to the finished cover (the old one was caught half-typed). Only the cover changes. It cancels his earlier approval, so the app asks him again.
