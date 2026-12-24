@@ -16,7 +16,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 
 3. Safe zone: PASS: SAFE ZONE: ok; words end above y 1610 of 1920, the tag sits at y 160-224
 4. No overlap: PASS: OVERLAP: none; TEXT CLEAR: ok; clear page between the moving part and the captions, nothing under the tag
-6. Subtitles: PASS: dark words on a pale page, at most 2 lines, every voice line shown in full
+6. Subtitles: PASS: white words on a dark page, at most 2 lines, every voice line shown in full
 7. Voice: PASS: VOICE: every line fits its scene; Kokoro af_heart at 0.94, voice run 51517779398, 41 words in 14.9 s (2.8 a second); the recogniser heard every word as written
 8. Sound: PASS: real recordings (paper, cardboard, wood, CC0), one for each visible action, a quiet place underneath, no music; every word at least 5 dB over the effects; about -14 LUFS. Measured, not listened to by a person yet
 10. Facts: PASS: MDN overflow (clip). Tested in Chromium: the scaled photo spills without it and is cut at the box with it

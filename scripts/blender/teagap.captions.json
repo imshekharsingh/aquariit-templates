@@ -1,13 +1,13 @@
 [
-  {"from": 0.0, "to": 1.13, "lines": ["Why does the", "menu {o:close}"], "ink": true, "y": 1412},
-  {"from": 1.13, "to": 2.3, "lines": ["before you", "get there?"], "ink": true, "y": 1412},
-  {"from": 2.66, "to": 4.6, "lines": ["There's a {o:tiny gap}", "under the button."], "ink": true, "y": 1412},
-  {"from": 4.98, "to": 6.25, "lines": ["The mouse", "{o:falls in,}"], "ink": true, "y": 1412},
-  {"from": 6.25, "to": 7.8, "lines": ["and the menu", "thinks {o:you left.}"], "ink": true, "y": 1412},
-  {"from": 8.26, "to": 9.35, "lines": ["Here's the fix:"], "ink": true, "y": 1412},
-  {"from": 9.35, "to": 11.4, "lines": ["an {b:invisible bridge}", "across the gap."], "ink": true, "y": 1412},
-  {"from": 11.83, "to": 13.35, "lines": ["Now the mouse", "{b:walks over,}"], "ink": true, "y": 1412},
-  {"from": 13.35, "to": 15.0, "lines": ["and the menu", "{b:stays open.}"], "ink": true, "y": 1412},
+  {"from": 0.0, "to": 1.13, "lines": ["Why does the", "menu {o:close}"], "y": 1412},
+  {"from": 1.13, "to": 2.3, "lines": ["before you", "get there?"], "y": 1412},
+  {"from": 2.66, "to": 4.6, "lines": ["There's a {o:tiny gap}", "under the button."], "y": 1412},
+  {"from": 4.98, "to": 6.25, "lines": ["The mouse", "{o:falls in,}"], "y": 1412},
+  {"from": 6.25, "to": 7.8, "lines": ["and the menu", "thinks {o:you left.}"], "y": 1412},
+  {"from": 8.26, "to": 9.35, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 9.35, "to": 11.4, "lines": ["an {b:invisible bridge}", "across the gap."], "y": 1412},
+  {"from": 11.83, "to": 13.35, "lines": ["Now the mouse", "{b:walks over,}"], "y": 1412},
+  {"from": 13.35, "to": 15.0, "lines": ["and the menu", "{b:stays open.}"], "y": 1412},
   {"from": 0.0, "to": 15.0, "pill": "WEB FIX"},
   {"from": 15.0, "to": 16.4, "pill": "{o:Follow} for a one-line fix every day"}
 ]

@@ -8,9 +8,18 @@ Format (at most 6 lines):
 
 
 
-## 24 Dec 2026 ~15:55 IST · claude/project-thread-ho3apy · References are looked at privately too
-- Done: asks.yml refs / refs-study print pictures LOCKED (nothing without a key). Ask with node scripts/private-view.mjs refs | study '<json>'; design/ref-study.md follows.
-- In progress: the client's three references of 24 Dec (52, 53, 54) are studied one at a time in "Study my new references one by one"; leave them to that thread.
+## 24 Dec 2026 ~16:20 IST · claude/project-thread-ho3apy · Three references studied
+- Done: refs 52, 53, 54 studied and marked in the app; lines RS-52-1 to RS-54-2 in design/references.md. The client left the choices to us (24 Dec 16:08 IST).
+- Planned: web "Why does your dark mode snap on?" (~14 Jan), then "Why do people tap Send twice?"; Tech reels started after 2 Jan use RS-54-1.
+
+## 24 Dec 2026 ~17:10 IST · claude/project-thread-bauu45 · One Last Thing: the neighbour upstairs, and opening lines
+- Neighbour (Sun 27 Dec): scene, cover and words in the repository; every sound a real recording, the cello on its own layer (scripts/sound/foley/neighbour_cello.flac). Next: showreel.yml, 3 parts.
+- Tree (Sat 26 Dec) and neighbour open with one short line for viewers with the sound off; the dog and the spare key have none, so the two can be compared on Fri 1 Jan.
+
+## 24 Dec 2026 ~16:50 IST · claude/project-thread-bauu45 · One Last Thing: the tree and the spare key
+- Tree (Sat 26 Dec): every sound is a real recording; in the wide hill shot only the first year board shows, the rest come up close to.
+- Spare key (story_key.py + folder, 756 frames, 24 samples): dorm tag, snd_story_key.py places the recordings (no voice, no music). Next: Blender render name story-5-key, then Blender finish with captions story_key.captions.json and sound snd_story_key.py (snd_story_*.py needs no voice run).
+- text-size.mjs reads the drawn size of SVG text (camera zoom included). foley.py master() levels a Blender story's sound. Nobody has listened to either mix.
 
 ## 24 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · One Last Thing: the dog with real sounds, wordless stories place recordings one by one
 - Done: scripts/showreel/foley.py: a scene's window.CUES.foley places CC0 recordings (scripts/sound/foley, SOURCE.md) on what the picture shows; no bed, no music. showreel-story-2-bus-stop uses it; its closing line moved into the evening sky; review record, cover, post text (Fri 25 Dec 13:00).
@@ -5391,4 +5400,9 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~15:10 IST (second Tech builder): keyboard (Wed 30, showreel-tech-keyboard, 24.9 s) and 200 MP (Fri 1 Jan, showreel-tech-megapixels, 31 s) are in: scenes, artwork, clocks, captions, post text, covers, sound recipes. Both hidden until rendered and looked at. After "calmer, less clutter" (client, 13:54 IST) each has six shots with one thing moving at a time; "counts halfway" and hot-swap moved to the keyboard caption. Refurbished phone: phones show from the first frame, new cover. Lesson: run() in powerbank.py skips frames that already exist, so delete changed frames before making a cut again.
 - 24 Dec 2026 ~15:15 IST (app): a reel marked Not fit and uploaded again waits for the client only when captions.json looked.at (ISO time) is later than his Not fit; until then it stays "Being reworked" (the manhole showed as "Needs you" while its film was still being finished). Set looked.at at every re-release.
+
+- 24 Dec 2026 ~16:05 IST (second Tech builder): all four new Tech reels say their question from the first frame, laid on in Blender finish: power bank "Is a big power bank worth it?" and 200 MP "Do you need 200 megapixels?" in the subtitle place (the product fills the top), refurbished "Which one is refurbished?" as a small top title. finish.py: a cue may have "size". Subtitles under about 0.8 s were joined or held longer.
 - 24 Dec 2026 ~15:50 IST: the repository is public, so are its run logs and attached files. r2.yml frames, studio-shots.yml and app-probe.yml print pictures and sound LOCKED with a one-time key and attach nothing; frames without a key are refused. Ask with node scripts/private-view.mjs frames "<files>" | shots [reel]. Draft, render and Blender output come next. Old logs were left as they are (client told).
+
+- 24 Dec 2026 ~16:00 IST (web new-look trials): the client sent the timetable back for a dark look ("aligns with web channels theme"). All eight scenes (100 to 107) are dark now: README "Paper look" 7 has the colours. Lessons: an all-dark roll can't be seen, so rolling sheets have a warm yellow back; the page must be a step lighter than the desk; glossy sheets reflect the lamp over their words. The timetable renders again tonight at 17:45 IST, then the dropdown.
+- 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.

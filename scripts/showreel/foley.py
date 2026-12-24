@@ -61,3 +61,16 @@ def main(C, out_path):
     print('REAL OBJECTS: recorded sounds only, no bed, no music')
     print(f"SOUND SOURCE: recorded CC0 samples (scripts/sound/foley): {len(cues)} placed, {len(names)} recordings: {', '.join(names)}")
     print(f'wrote {out_path}: {dur:.2f} s')
+
+
+def master(src, dst, target=-15.):
+    "for a Blender reel, which has no render step to level it: soft knee on the hits, then one gain to `target` LUFS with peaks under -1.5 dBFS"
+    def loud(f):
+        log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', f + 'ebur128', '-f', 'null', '-'], stderr=subprocess.PIPE, text=True, check=True).stderr
+        return float([r for r in log.splitlines() if r.strip().startswith('I:')][-1].split()[1])
+    fx = 'highpass=f=45,acompressor=threshold=-24dB:ratio=2:attack=3:release=120:knee=6,'; g = 0.
+    end = lambda: fx + f'volume={g:.2f}dB,alimiter=limit=0.7:attack=3:release=80:level=false,'
+    for _ in range(4): g += target - loud(end())
+    tmp = dst + '.tmp.wav'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', end().rstrip(','), '-ar', str(SR), '-c:a', 'pcm_s16le', tmp], check=True); os.replace(tmp, dst)
+    print(f'levelled to {target} LUFS (gain {g:.1f} dB)')

@@ -2,7 +2,7 @@ name: Owner answers
 
 # The app's "Needs you" list (owner, 1 Nov 2026). A Claude session dispatches this to read the owner's replies (action read: prints
 # "ANSWER <id> ..." lines), add questions (add), clear replies it has acted on (clear), mark reels uploaded (mark) or clear a mark tapped by mistake (unmark); read also prints the owner's new Feedback items ("FEEDBACK <id> ..."), feedback-done marks them done with a note. Format in scripts/asks.mjs. A few seconds.
-run-name: "Owner answers: ${{ inputs.action }} ${{ inputs.key }}"   # the public key names the run, so its asker finds it
+run-name: "Owner answers: ${{ inputs.action }} ${{ inputs.key }}"
 on:
   workflow_dispatch:
     inputs:
@@ -16,7 +16,7 @@ on:
         type: string
         required: false
       key:
-        description: "refs and refs-study: the one-time public key that locks the pictures (scripts/private-view.mjs refs | study makes it; the log is public)"
+        description: "refs and refs-study: the one-time public key that locks the pictures (node scripts/private-view.mjs refs makes it); without it no picture is printed"
         type: string
         default: ''
 
@@ -50,8 +50,8 @@ jobs:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
           VIEW_KEY: ${{ inputs.key }}
-        # the log is public: a reference is someone else's film, so its pictures are printed locked, or not at all without a key (24 Dec 2026)
-        run: node scripts/asks.mjs 2>&1 | node scripts/private-view.mjs lock | tee >(grep -v '^LOCK ' >> "$GITHUB_STEP_SUMMARY")
+        # the log is public (24 Dec 2026): the client's reference pictures are printed locked, never in the clear
+        run: set -o pipefail; node scripts/asks.mjs 2>&1 | node scripts/private-view.mjs lock | tee asks.txt; grep -v '^LOCK ' asks.txt >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/setup-node@v4
         if: inputs.action == 'refs-study' && contains(inputs.asks, '"fetch"')
         with:
@@ -64,9 +64,4 @@ jobs:
         run: |
           npm ci --ignore-scripts
           find out/refs -type f | sort | while read -r f; do k="c/refs/${f#out/refs/}"; bash scripts/r2.sh put "$f" "$k" && echo "R2 $k" || exit 1; done
-      - uses: actions/upload-artifact@v4
-        if: inputs.action == 'refs-study' && contains(inputs.asks, '"fetch"')
-        with:
-          name: refs-fetch
-          path: out/refs
-          retention-days: 3
+      # no attached files: they would be public. Read the clip with: node scripts/private-view.mjs frames "c/refs/ref-<id>/ref-<id>-source.mp4@video"

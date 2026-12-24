@@ -4,7 +4,8 @@
 //   node scripts/private-view.mjs frames "v/showreel-x.mp4,v/showreel-x.mp4@3.5,c/showreel-x-cover.jpg"   asks, waits, writes the files to out/view/<id>/
 //        (<key>.mp4 = one picture a second, @1.5 = the full-size frame at 1.5 s, @video = every frame small, @audio = the sound small)
 //   node scripts/private-view.mjs shots [showreel-x]   the live app's screens (and that reel's review page)
-//   node scripts/private-view.mjs refs ['{"full":[52]}']   the client's new references with previews; study '{"ids":[52],"sheets":true}' = asks.yml refs-study
+//   node scripts/private-view.mjs refs [52,53]          the client's new references (all lines; the listed clips whole, one frame a second)
+//   node scripts/private-view.mjs study '{"ids":[52],"sheets":true,"frames":[1.5]}'   asks.yml refs-study (scripts/asks.mjs lists the options)
 //   node scripts/private-view.mjs open <run id> [dir]  opens a run that was started with this machine's key
 //   In a workflow: <command> 2>&1 | VIEW_KEY=... node scripts/private-view.mjs lock
 //        every line that carries a file as text (300+ base64 characters in a row) is locked; with no key it is left out, never printed.
@@ -47,7 +48,7 @@ const ext = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'jpg' : b[0] === 0x89 ? 'pn
 // opened lines "<TAG> <name> [part] <base64>" -> { file name: bytes }
 export function filesOf(lines) {
   const out = {}; for (const l of lines) { const m = /^(\S+) (\S+)(?: (\d+))? ([A-Za-z0-9+/=]{300,})\s*$/.exec(l); if (!m) continue; const k = m[2].replace(/[^\w.-]+/g, '_'); (out[k] ||= []).push([+(m[3] || 0), m[4]]); }
-  return Object.fromEntries(Object.entries(out).map(([k, v]) => { const b = Buffer.from(v.sort((a, c) => a[0] - c[0]).map((x) => x[1]).join(''), 'base64'); return [`${k}.${ext(b)}`, b]; }));
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => { const b = Buffer.from(v.sort((a, c) => a[0] - c[0]).map((x) => x[1]).join(''), 'base64'); return [/\.(jpg|png|mp4|aac)$/.test(k) && !/\.mp4$/.test(k) ? k : `${k}.${ext(b)}`, b]; }));
 }
 const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 1 << 30 }), wait = (s) => new Promise((r) => setTimeout(r, s * 1e3));
 function openRun(id, dir) {
@@ -70,8 +71,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else if (cmd === 'need') { if (!goodKey(pub)) { console.log('::error::These pictures would be public. Ask with: node scripts/private-view.mjs frames "<files>"'); process.exit(1); } }
     else if (cmd === 'frames' && a) await ask('r2.yml', { action: 'frames', src: a });
     else if (cmd === 'shots') await ask('studio-shots.yml', a ? { open: a } : {});
-    else if (cmd === 'refs' || (cmd === 'study' && a)) await ask('asks.yml', { action: cmd === 'refs' ? 'refs' : 'refs-study', asks: a || '{}' });
+    else if (cmd === 'refs') await ask('asks.yml', { action: 'refs', asks: JSON.stringify({ full: (a || '').split(',').map(Number).filter(Boolean) }) });
+    else if (cmd === 'study' && a) { JSON.parse(a); await ask('asks.yml', { action: 'refs-study', asks: a }); }
     else if (cmd === 'open' && /^\d+$/.test(a || '')) openRun(a, b || 'out/view/' + a);
-    else { console.error('private-view.mjs frames "<files>" | shots [reel] | refs [json] | study <json> | open <run id> [dir] | lock | need'); process.exit(1); }
+    else { console.error('private-view.mjs frames "<files>" | shots [reel] | refs [ids] | study '<json>' | open <run id> [dir] | lock | need'); process.exit(1); }
   } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
 }

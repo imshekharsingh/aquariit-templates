@@ -31,6 +31,9 @@
  ],
  "max_len": 65,
  "qa": {
+  "textclear_ok": [
+   [38, 57.4, "the years are painted on little wooden boards standing in the grass under each tree: numerals on their own board, dark on pale; looked at full size at 38, 42, 43, 44 and 50 s, nothing covers them"]
+  ],
   "edges_ok": [
    {
     "from": 0,

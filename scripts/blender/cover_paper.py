@@ -10,11 +10,12 @@ import bpy
 from mathutils import Vector
 from PIL import Image, ImageDraw, ImageFont
 from finish import FONT, INK
+DARK='\ndark()' in open(m.__file__).read()      # a scene on the dark desk: light headline
 S,cam=m.S,m.cam; S.frame_set(round(float(t)*24)); cam.animation_data_clear(); back=cam.matrix_world.to_quaternion()@Vector((0,0,1))
 cam.location=cam.location+back*5+Vector((0,3.6,0)); cam.data.animation_data_clear(); cam.data.dof.focus_distance+=5
 for o in bpy.data.objects:
     if os.environ.get('HIDE') and (o.name==os.environ['HIDE'] or any(p.name==os.environ['HIDE'] for p in (o.parent,o.parent and o.parent.parent) if p)): o.animation_data_clear(); o.hide_render=True
 S.cycles.samples=32; RAW=f'/tmp/cover-{name}.png'; S.render.filepath=RAW; bpy.ops.render.render(write_still=True)
 im=Image.open(RAW).convert('RGB'); k=im.width/1080; d=ImageDraw.Draw(im); f=ImageFont.truetype(FONT,round(124*k))
-for i,s in enumerate(lines): d.text((540*k,(330+i*138)*k),s,font=f,fill='#981707' if i==len(lines)-1 else INK[''],anchor='mm')
+for i,s in enumerate(lines): d.text((540*k,(330+i*138)*k),s,font=f,fill=(('#ff7a52','#f4f2ee') if DARK else ('#981707',INK['']))[i<len(lines)-1],anchor='mm')
 im.save(out,quality=92)
