@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~12:50 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: power bank with voice C and the rated-capacity shot
+- powerbank.py has a new shot (the bank rolls over, "Rated capacity 13,000 mAh") and follows powerbank.clock.json: film time to shot time, so a new voice only changes the clock, not the shots. 682 frames. powerbank.flac is the old voice: do not use it; finish with sound=private.
+- voiced/sound.py now speaks with the client's pick "Voice C" (one seed per line). Mixes for all four Tech reels of this thread are in voiced/; the .json with the words and the reference comes with each reel.
+
 ## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
 - New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
 - For a new reel: add <reel>.json (lines, seed, pauses) and mix_<reel>.py, then once `python sound.py <reel> out.flac --takes <folder> --learn`.
