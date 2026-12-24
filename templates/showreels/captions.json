@@ -10784,5 +10784,177 @@
    "at": "2026-12-24T13:34:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-2-winter": {
+  "channel": "toggle",
+  "title": "Winter",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-25",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Turn it down to zero, and winter comes in.\n\nWhat's your perfect temperature?\n\nSound on.",
+  "concept": "re.toggle No 2: A steel dial turns from 24 degrees to zero. The warm room goes cold and real frost grows in from the corners of the window, then it turns back and thaws.",
+  "about": "A steel dial turns from 24 degrees to zero. The warm room goes cold and real frost grows in from the corners of the window, then it turns back and thaws.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#winter",
+   "#minimalism"
+  ],
+  "keywords": [
+   "thermostat",
+   "frost",
+   "winter",
+   "ui design",
+   "satisfying",
+   "ice sounds"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "knurled steel thermostat dial",
+   "look": "dark blue glass, real window frost, warm room behind"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-2-winter.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-3-pause": {
+  "channel": "toggle",
+  "title": "Pause",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-26",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Press pause, and the rain waits for you.\n\nWhat would you pause today?\n\nSound on.",
+  "concept": "re.toggle No 3: Rain falls behind a glass player button. One press, and every drop stops in mid-air; press again and it falls.",
+  "about": "Rain falls behind a glass player button. One press, and every drop stops in mid-air; press again and it falls.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#rain",
+   "#minimalism"
+  ],
+  "keywords": [
+   "pause button",
+   "rain sounds",
+   "ui design",
+   "satisfying",
+   "slow motion",
+   "glass button"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "round glass play and pause button",
+   "look": "dark rain, coral light in the glass"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-3-pause.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-4-mute": {
+  "channel": "toggle",
+  "title": "Mute",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-27",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Nine strings, one slider, then nothing.\n\nWhich sound would you mute first?\n\nSound on.",
+  "concept": "re.toggle No 4: Nine harp strings glow and ring. A steel volume slider stills them one by one until the room is dark and silent, then wakes them again.",
+  "about": "Nine harp strings glow and ring. A steel volume slider stills them one by one until the room is dark and silent, then wakes them again.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#harp",
+   "#minimalism"
+  ],
+  "keywords": [
+   "mute",
+   "volume slider",
+   "harp strings",
+   "ui design",
+   "satisfying",
+   "silence"
+  ],
+  "style": {
+   "lengthS": 7.4,
+   "hero": "steel volume slider",
+   "look": "black, nine amber strings"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-4-mute.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-5-record": {
+  "channel": "toggle",
+  "title": "Record",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Drop the needle and watch the light play.\n\nWhich record goes on first?\n\nSound on.",
+  "concept": "re.toggle No 5: One press on a glass button lands the needle on a black record, and violet light runs through the grooves.",
+  "about": "One press on a glass button lands the needle on a black record, and violet light runs through the grooves.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#vinyl",
+   "#minimalism"
+  ],
+  "keywords": [
+   "vinyl",
+   "record player",
+   "needle drop",
+   "ui design",
+   "satisfying",
+   "vinyl crackle"
+  ],
+  "style": {
+   "lengthS": 8.5,
+   "hero": "glass button in the middle of a vinyl record",
+   "look": "black vinyl, violet light"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-5-record.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 24 Dec 19:04 IST",
+   "at": "2026-12-24T13:34:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
 }
