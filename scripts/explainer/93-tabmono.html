@@ -3648,7 +3648,7 @@ if (typeof PL !== 'undefined') PL.install();
     var rise = io(P(t, A.leave + .25, A.leave + .7)), drift = Math.sin(t * .9) * 3 * (1 - rise);
     var bump = 0; [A.swap, A.every, A.code, A.fix, A.tab, A.stays, A.digits, A.width, A.now, A.holds, A.still2, A.yours].concat(A.k).forEach(function(b, q){ bump = Math.max(bump, (q % 2 ? -.6 : 1) * pop(t, b - .05, .55)); });
     var push = io(P(t, A.code - .3, A.code + .3)) * (1 - io(P(t, A.fix - .1, A.fix + .4))) + io(P(t, A.now - .2, A.now + .4)) * (1 - io(P(t, A.end - .4, A.end + .1)));
-    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translateY(' + ((1 - rise) * 100 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
+    $('scr').style.opacity = 1; $('scr').style.height = (304 + 44 * (1 - rise)).toFixed(1) + 'px'; $('scr').style.transform = 'translate(' + ((1 - rise) * 10).toFixed(1) + 'px,' + ((1 - rise) * 100 + drift).toFixed(1) + 'px) scale(' + ((1 + .12 * (1 - rise)) * (1 + .07 * push) * (1 + .02 * bump)).toFixed(4) + ')';
     // ---- the timer and its right edge: the last six edges as a trail (red while it moves; one line once it holds) ----
     var v = lap(t), num = $('num'), x0 = 26;
     num.style.fontVariantNumeric = tab ? 'tabular-nums' : 'normal'; if (num.textContent !== v) num.textContent = v;

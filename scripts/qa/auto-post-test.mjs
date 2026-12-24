@@ -40,6 +40,8 @@ ok('nothing before his time - 60 min', act(due - 61 * 60e3).act === 'none');
 ok('an hour before: all set (wait)', act(due - 30 * 60e3).act === 'wait');
 ok('an hour before, video missing: warn (push before his time)', act(due - 30 * 60e3, S({ video: {} })).act === 'warn');
 ok('at his time: post', act(due + 60e3).act === 'post');
+ok('10 min before: the job starts, to be ready at his time', act(due - 9 * 60e3).act === 'post' && act(due - 11 * 60e3).act === 'wait');
+ok('10 min before, sent back / held / already posted: nothing starts', act(due - 9 * 60e3, S({ approvals: [{ ...OK, state: 'rework' }] })).act === 'none' && act(due - 9 * 60e3, S({ holds: new Set([R]) })).act === 'skip' && act(due - 9 * 60e3, S({ uploaded: new Set([R]) })).act === 'skip');
 ok('his day and time win over captions.json', act(Date.parse('2026-12-25T09:31:00+05:30'), S({ approvals: [{ ...OK, day: '2026-12-25', time: '09:30' }] })).act === 'post');
 ok('missed (e.g. a failed run), 20 h later: still posts', act(due + 20 * 3600e3).act === 'post');
 ok('approved long before, time passed 25 h ago: nothing', act(due + 25 * 3600e3).act === 'none');

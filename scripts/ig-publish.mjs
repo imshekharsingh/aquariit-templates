@@ -104,10 +104,12 @@ if (!U || !P) { console.error('✗ BASIC_AUTH_USER / BASIC_AUTH_PASS are missing
 { const l = await fetch(SITE + '/login', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: U, password: P }) });
   cookie = (l.headers.getSetCookie ? l.headers.getSetCookie() : []).map((c) => c.split(';')[0]).join('; ');
   if (l.status !== 303 || !cookie) { console.error(`✗ The site refused the sign-in (HTTP ${l.status}).`); process.exit(1); } }
+let SIG = '';   // the files this run gets ready (video, cover, words): he must still approve exactly these when it is published
 if (AUTO && !CHECK) {
   let review = null;
   if (!DRY) { review = await ask('/api/review/' + encodeURIComponent(REVIEW_KEY), (j) => j && REVIEW_STATES.includes(j.state));
     if (!review) await later('The app did not answer whether this reel is approved.'); }
+  SIG = (review && review.currentSig) || '';
   const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY, trial: !!TRIAL });
   if (review && review.reel && review.reel !== REEL) pr.push(`his approval ${REVIEW_KEY} is for ${review.reel}, not ${REEL}`);
   if (pr.length) { console.error('✗ AUTO GATE: FAIL\n  ' + pr.join('\n  ')); await fail('Not posted by the studio: ' + pr.join('; ')); }   // reported to the app (and pushed): never silent
@@ -177,10 +179,15 @@ async function once(act, extra = {}) {   // null = the app gave no answer
     try { const r = await site('/api/post/claim', { method: 'POST', body: JSON.stringify({ act, reel: REEL, channel: CH, trial_day: TRIAL ? TRIAL_DAY : null, run: RUN, ...extra }) }); if (r.ok) { const j = await r.json(); if (typeof j.ok === 'boolean') return j; } } catch { /* again */ } }
   return null;
 }
+// studio upload: he sent it back, held it, moved it or a file changed while this run got it ready. Nothing was sent and no try is used; the app shows it as not
+// started. Exit 1, so the Short does not go up either.
+const quiet = async (why) => { await report('failed', { error: why.slice(0, 400), quiet: true }); console.error('✗ STOPPED BEFORE PUBLISHING: ' + why + '. Nothing was sent.'); process.exit(1); };
 async function claim(extra) {
   const c = await once('claim', extra);
   if (!c) await unread('the app did not answer');
   if (c.ok) return c;
+  if (c.code === 'stop') await quiet(c.why);
+  if (c.code === 'wait') return c;
   if (c.code === 'running') { console.log('Another job is uploading this reel right now; this one stops and sends nothing.'); process.exit(0); }
   if (c.code === 'already' && !DRY) { await report('posted', { line: 'Posted by the studio', media_id: c.media_id || undefined, permalink: c.permalink || undefined }); console.log('Already posted by the studio; nothing sent.'); process.exit(0); }
   await refuse(c.why);
@@ -223,11 +230,29 @@ for (;;) {
   await new Promise((r) => setTimeout(r, POLL_MS));
 }
 
+// 6b. ready early: wait for his time (24 Dec 2026). The app is asked every half minute, so a Not fit, a hold, a new time or a changed file counts at once.
+const nap = (ms) => new Promise((r) => setTimeout(r, ms)), WAIT_STEP_MS = +(process.env.WAIT_STEP_MS || 30e3), WAIT_MAX_MS = 20 * 60e3;
+async function hisTime(ask) {
+  const from = Date.now(); let due = 0;
+  for (;;) {
+    const g = await once('ready', ask);
+    if (!g) { if (Date.now() < due - 60e3) continue; await later('The app did not answer whether this reel may go up now.'); }
+    if (g.ok) { console.log(due ? `HIS TIME: waited ${Math.round((Date.now() - from) / 1000)} s, ready ${((Date.now() - due) / 1000).toFixed(1)} s after it` : 'HIS TIME: already here'); return; }
+    if (g.code !== 'wait') await quiet(g.why || 'the app said no');
+    if (Date.now() - from > WAIT_MAX_MS) await quiet('his time keeps moving; it starts again closer to it');
+    if (!due) await report('processing', { line: 'Ready, waiting for his time' });
+    due = Date.now() + g.ms; await nap(Math.min(g.ms + 50, WAIT_STEP_MS));
+  }
+}
+if (AUTO) await hisTime(DRY ? { dry: true, until: Date.now() + +(process.env.DRY_WAIT_MS || 60e3) } : { auto: { sig: SIG } });
+
 if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
 
 // 7. publish (once): the account again, then the app's row for this reel, then Instagram
 await lookFirst();
-const mine = await claim({ container: cid });
+let mine = await claim({ container: cid, ...(AUTO ? { auto: { sig: SIG } } : {}) });
+if (mine.code === 'wait') { await hisTime({ auto: { sig: SIG } }); await lookFirst(); mine = await claim({ container: cid, auto: { sig: SIG } }); }   // he moved it later in that very second
+if (mine.code === 'wait') await quiet('his time keeps moving; it starts again closer to it');
 let pubId = cid, mediaId = null;
 const status = async (id) => { const s = await ig('/' + id, { params: { fields: 'status_code' } }); return s.ok ? s.json.status_code : ''; };
 const unsure = async (message) => { await once('unsure', { id: mine.id }); await fail(message); };
