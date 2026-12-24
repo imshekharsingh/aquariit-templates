@@ -19,6 +19,11 @@ def settings():
     y=1540; d.rounded_rectangle((70,y,W-70,y+750),64,fill=(20,24,29))
     for i,(a,b) in enumerate((('Storage','256 GB'),('Colour','Silver'),('Songs','214'))): yy=y+125+i*250; d.text((140,yy),a,font=F('InterDisplay-Medium',90),fill=(96,102,110),anchor='lm'); d.text((W-140,yy),b,font=F('InterDisplay-Medium',90),fill=(76,82,90),anchor='rm'); i<2 and d.line((140,yy+125,W-70,yy+125),fill=(34,39,46),width=4)
     im.save(f'{O}/settings.png')
+def health():
+    W,H=1290,2796; im=Image.new('RGB',(W,H),(9,12,16)); d=ImageDraw.Draw(im); INK=(242,240,234); g=(170,176,184)
+    d.text((W/2,300),'Battery Health',font=F('InterDisplay-SemiBold',92),fill=INK,anchor='mm'); d.rounded_rectangle((70,520,W-70,1640),64,fill=(26,31,37))
+    d.text((140,690),'Maximum Capacity',font=F('InterDisplay-SemiBold',98),fill=g,anchor='lm'); d.text((130,1010),'87%',font=F('InterDisplay-Bold',430),fill=INK,anchor='lm'); d.rounded_rectangle((140,1370,W-140,1450),40,fill=(58,64,72))
+    x=140+1010*.8; d.line((x,1335,x,1485),fill=INK,width=7); d.text((x,1550),'80%',font=F('InterDisplay-SemiBold',84),fill=g,anchor='mm'); im.save(f'{O}/health.png')
 def board():
     g=random.Random(3); K=260; W,H=int(2.7*K),int(8.6*K); im=Image.new('RGB',(W,H),(12,20,26)); d=ImageDraw.Draw(im)
     for i in range(90):
@@ -28,6 +33,8 @@ def board():
     for i in range(160): x,y=g.uniform(0,W),g.uniform(0,H); d.ellipse((x-7,y-7,x+7,y+7),fill=(190,150,84))
     im.save(f'{O}/board.png')
 def tag(n,a,b=None):
-    W,H=1400,700; im=Image.new('RGB',(W,H),CR); d=ImageDraw.Draw(im); z=270 if len(a)<8 else 200; d.text((W/2,H/2-(70 if b else 0)),a,font=F('InterDisplay-Bold',z),fill=INK,anchor='mm'); b and d.text((W/2,H/2+150),b,font=F('InterDisplay-SemiBold',110),fill=INK,anchor='mm'); im.save(f'{O}/{n}.png')
+    W,H=1400,700; im=Image.new('RGB',(W,H),CR); d=ImageDraw.Draw(im); z=270 if len(a)<8 else 200; d.text((W/2,H/2-(95 if b else 0)),a,font=F('InterDisplay-Bold',z),fill=INK,anchor='mm'); b and d.text((W/2,H/2+160),b,font=F('InterDisplay-Bold',185),fill=INK,anchor='mm'); im.save(f'{O}/{n}.png')
 tag('t_new','new'); tag('t_ref','refurbished'); tag('t_year','1 year','warranty'); tag('t_q','?')
 batt('b_new','100%','new',OR,(255,250,240)); batt('b_new_e','100%','new',INK,(255,250,240)); batt('b_old','80%','used',OR,(255,250,240)); batt('b_old_e','80%','used',(150,154,156),(255,250,240)); batt('b_in','','',INK,(170,176,180)); home('home',0); settings(); board()
+
+health()
