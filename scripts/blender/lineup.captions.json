@@ -1,12 +1,12 @@
 [
-  {"from": 0, "to": 1.75, "lines": ["Why don't your", "buttons {o:line up?}"], "ink": true, "y": 1412},
-  {"from": 2.03, "to": 3.64, "lines": ["One card has", "more to say,"], "ink": true, "y": 1412},
-  {"from": 3.64, "to": 5.4, "lines": ["so it {o:pushes}", "its button down."], "ink": true, "y": 1412},
-  {"from": 5.7, "to": 7.8, "lines": ["And the row looks", "like {o:broken stairs.}"], "ink": true, "y": 1412},
-  {"from": 8.23, "to": 9.25, "lines": ["Here's the fix:"], "ink": true, "y": 1412},
-  {"from": 9.25, "to": 10.8, "lines": ["{b:margin-top: auto}"], "ink": true, "y": 1412},
-  {"from": 11.0, "to": 12.94, "lines": ["Now each button", "{b:drops} to the bottom,"], "ink": true, "y": 1412},
-  {"from": 12.94, "to": 14.75, "lines": ["and they land", "in {b:one line.}"], "ink": true, "y": 1412},
+  {"from": 0, "to": 1.75, "lines": ["Why don't your", "buttons {o:line up?}"], "y": 1412},
+  {"from": 2.03, "to": 3.64, "lines": ["One card has", "more to say,"], "y": 1412},
+  {"from": 3.64, "to": 5.4, "lines": ["so it {o:pushes}", "its button down."], "y": 1412},
+  {"from": 5.7, "to": 7.8, "lines": ["And the row looks", "like {o:broken stairs.}"], "y": 1412},
+  {"from": 8.23, "to": 9.25, "lines": ["Here's the fix:"], "y": 1412},
+  {"from": 9.25, "to": 10.8, "lines": ["{b:margin-top: auto}"], "y": 1412},
+  {"from": 11.0, "to": 12.94, "lines": ["Now each button", "{b:drops} to the bottom,"], "y": 1412},
+  {"from": 12.94, "to": 14.75, "lines": ["and they land", "in {b:one line.}"], "y": 1412},
   {"from": 0.0, "to": 14.75, "pill": "WEB FIX"},
   {"from": 14.75, "to": 16.0, "pill": "{o:Follow} for a one-line fix every day"}
 ]

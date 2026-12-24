@@ -10,7 +10,7 @@
   "speed": 0.92,
   "gap": 0.4
  },
- "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: white; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
+ "caption": "Where did the station names go? 🚉 You scroll across for the fare and the first column leaves with the rest.\n\nA wide table scrolls as one piece, so by the time you reach the price you can't tell which row it belongs to. Make the first cell of every row sticky and it waits at the left edge while the other columns slide under it.\n\nGive it a background, or the numbers show through the names.\n\n.table-wrap { overflow-x: auto; }\nth:first-child, td:first-child { position: sticky; left: 0; background: navy; }\n\nSend this to whoever built the last table you got lost in.\n\nFollow for a one-line fix every day.\n\nWhich table loses you most: fares, sizes or football? 👇",
  "keywords": [
   "sticky first column css",
   "table scroll horizontal mobile",
