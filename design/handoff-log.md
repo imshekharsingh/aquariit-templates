@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
+scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
+Next: full render with blender.yml (scene cry, name tech-crying-baby, 624 frames), then blender-finish.yml with cry.captions.json and cry.flac.
+
 ## 24 Dec 2026 ~10:40 IST · claude/project-thread-rc961b · Turns Out: drink can film, golf ball camera
 - New Blender film scripts/blender/can_dent.py (why a drink can's bottom is pushed in, Nº 8) with snd_can_dent.py and can_dent.captions.json; nine more CC0 recordings (recordings/SOURCES.md).
 - jeans_rivets.py (Nº 10) with its sound and words, told on a FRONT pocket: Levi's covered its back pocket rivets in 1937 and dropped them by 1966 (levistrauss.com). c3_titles.py: "plain": true = white words with a soft shadow, no boxes, centred end line: the standard for Turns Out reels rendered from now on.
