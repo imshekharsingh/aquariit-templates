@@ -18,7 +18,11 @@ reached 53, 327 and 1,058). At most TWO draft rounds; the second is the finish d
 If a reel fails 1-3 after two rounds, it is held, reported in one line with the reason, and the channel posts nothing that day.
 Never: auto-posting to Instagram (client 19 Dec). The client posts every reel himself from the app.
 
-## 2. One post time: 20:00 IST, every channel (replaces 14:00)
+## 2. Post times: 12:00 to 14:00 IST, every channel (client, 24 Dec 2026; replaces 20:00)
+From Mon 28 Dec: web trial in the previous style 12:00, web new-look trial 13:00, Turns Out and One Last Thing 13:00, web main and Tech 14:00.
+Until then the new look, Tech and late reels go out 17:00 to 17:45. The studio uploads; each reel needs his approval first. Our own numbers show the post
+hour made almost no difference to reach, so this is his choice of routine, not a growth fix.
+Before 24 Dec 2026:
 From Mon 21 Dec, `postAt` is 20:00 for every main reel (design/slots.json). Why: followers are most online 17:30-22:30 IST, and 20:00 IST is
 afternoon in Europe and morning in the US (reach: India ~5,900, USA ~2,100, Germany ~2,000, Indonesia ~1,400, UK ~1,000 a day). Hour is a
 small effect next to topic, so we stop moving it. The client posts in one sitting at 20:00, in this order: web, Turns Out, Tech, then the
