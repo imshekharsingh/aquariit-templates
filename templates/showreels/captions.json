@@ -9023,5 +9023,53 @@
    "firstSecondTension": "yes",
    "payoff": "fact"
   }
+ },
+ "showreel-c3-why-toast-falls": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 11: why does toast land butter side down? It opens on the splat and runs back up; the slice slides off a kitchen table, tips, and the frozen steps of the fall show there is only height for half a turn; pushed off fast with a knife it has no time to tip and lands butter side up.",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/toast.py, words in toast.captions.json, sound by snd_toast.py, real recordings only). Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Why does toast land butter side down? 🍞\n\nIt isn't bad luck. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor.\n\nThe fix sounds wrong: when it starts to slip, push it off fast. It has less time to tip, so it usually lands butter side up.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nSend this to whoever always drops breakfast.\n\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "keywords": [
+   "why does toast land butter side down",
+   "buttered toast phenomenon",
+   "toast physics",
+   "murphy's law toast",
+   "falling toast slow motion",
+   "why is it like that",
+   "everyday science"
+  ],
+  "hashtags": [
+   "#turnsout",
+   "#whyisitlikethat",
+   "#toast",
+   "#didyouknow",
+   "#everydayscience"
+  ],
+  "sources": [
+   {
+    "title": "Robert A. J. Matthews, Tumbling toast, Murphy's Law and the fundamental constants, European Journal of Physics 16 (1995)",
+    "url": "https://fermatslibrary.com/s/tumbling-toast-murphy-s-law-and-i-i-the-fundamental-constants"
+   },
+   {
+    "title": "Indiana Public Media, A Moment of Science: Murphy's toast",
+    "url": "https://www.ipm.org/show/amomentofscience/2019-09-18/murphys-toast"
+   }
+  ],
+  "style": {
+   "lengthS": 24.0,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a buttered slice of toast falling off a table",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }

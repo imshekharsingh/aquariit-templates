@@ -116,15 +116,24 @@ while len(spots) < 120 and tries < 60000:
 for i, (x, y) in enumerate(spots):
     o = link(bpy.data.objects.new('k', WHOLE)); rz = r.uniform(0, 6.28); s = r.uniform(.86, 1.02); o.scale = (s,) * 3; q = Quaternion((0, 0, 1), rz) @ Quaternion((1, 0, 0), math.pi / 2 + r.uniform(-.12, .12)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q; c = q @ Vector((0, 0, H / 2 * s)); o.location = (x - c.x, y - c.y, D * s * 1.02)
     p = link(bpy.data.objects.new('p', VAR[i % 5])); p.rotation_mode = 'QUATERNION'; p.hide_render = True; near = math.hypot(x, y); BED.append(dict(k=o, p=p, x=x, y=y, q=q, z=o.location.z, at=r.random(), s=r.uniform(.82, 1.0), r=r.uniform(0, 6.28), n=near, loc=o.location.copy()))
-# the one that never pops: a hairline split near its tip lets the steam out
-DUD = empty('DUD'); q = link(bpy.data.objects.new('dud', WHOLE)); q.parent = DUD; DUD.location = DUD_AT + Vector((.8, -2.3, .55)); DUD.rotation_euler = (math.radians(-66), 0, .35)
-def crack():
-    r = random.Random(8); P = []; a, th, n = 1.12, -math.pi / 2 + .20, 26
-    for i in range(n): P.append((a, th)); a += r.uniform(.018, .065); th += r.choice((-1, 1, 1)) * r.uniform(.01, .075) * (1.6 if i % 6 == 3 else .8)
-    v = []; w = [(.004 + .026 * math.sin(math.pi * i / (n - 1)) ** .7) * r.uniform(.6, 1.3) for i in range(n)]
-    for (a, th), q in zip(P, w): v += [pt(a, th - q) + Vector((0, -.012, 0)), pt(a, th + q) + Vector((0, -.012, 0))]
-    o = mesh('crack', v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], [mat('crackm', (.05, .012, .003), .9)], sharp=180); o.parent = DUD
-crack()
+# the one that never pops: a fine split in its shell, with lifted lips, lets the steam out
+C0, C1 = 1.10, 2.02          # where the split starts and ends, tip to crown
+def dudmesh():
+    r = random.Random(8); jag = np.cumsum([r.uniform(-1, 1) for _ in range(60)]); jag = (jag - np.linspace(jag[0], jag[-1], 60)) * .022; ka = np.linspace(C0, C1, 60); wob = np.convolve([r.uniform(.45, 1.35) for _ in range(66)], np.ones(7) / 7, 'valid')
+    AA = np.concatenate([np.linspace(0, C0, 40)[:-1], np.linspace(C0, C1, 420), np.linspace(C1, math.pi, 40)[1:]]); near = np.array([0, .25, .5, .75, .95, 1.05, 1.3, 1.7, 2.3, 3.2, 4.5, 6.5, 10]) * .013
+    U = np.concatenate([near, np.linspace(.17, math.pi, 44)]); U = np.concatenate([-U[::-1][1:-1], U[:-1]]); U = np.unique(np.round(U, 5)); n = len(U); v, f, ix = [], [], []
+    for a in AA:
+        q = max(0, min(1, (a - C0) / (C1 - C0))); w = math.sin(math.pi * q) ** .6 * float(np.interp(a, ka, wob)) if 0 < q < 1 else 0; mid = -math.pi / 2 + .22 + .10 * (q - .5); jg = float(np.interp(a, ka, jag)) * math.sin(math.pi * q) ** .4 if 0 < q < 1 else 0      # the split zigzags, its lips stay smooth
+        for u in U:
+            x = abs(u) / .013; o = u * (.35 + .65 * w) if x <= 1.3 else u; th = mid + o + jg * math.exp(-x / 5.5); g = pt(a, th); nr = Vector((math.cos(th) / W, math.sin(th) / D, 0)).normalized()
+            lip = .06 * max(0, math.sin(math.pi * q)) ** .8 * (0 < q < 1) * math.exp(-max(0, x - 1.05) / 4.2) if x > 1 else -.16 * w * (1 - x * x) ** .5; v.append(g + nr * lip)
+    for i in range(len(AA) - 1):
+        for j in range(n): f.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j)); a = (AA[i] - C0) / (C1 - C0); ix.append(1 if 0 < a < 1 and max(abs(U[j]), abs(U[(j + 1) % n])) < .0127 else 0)
+    return newmesh('dud', v, f, [HULL, mat('split', (.16, .045, .008), .8)], ix)
+DUD = empty('DUD'); q = link(bpy.data.objects.new('dud', dudmesh())); q.parent = DUD; DUD.location = DUD_AT + Vector((.4, -1.6, .12)); TILT = -46
+def leak():
+    "the middle of the split, in the world"
+    return DUD.location + Euler((math.radians(TILT), 0, .30)).to_matrix() @ pt(1.70, -math.pi / 2 + .16)
 def puffm():
     m = bpy.data.materials.new('puff'); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); k = N.__new__(N); k.m = m; k.t = t; k.b = None; tc = k.n('ShaderNodeTexCoord'); u, v = k.n('ShaderNodeSeparateXYZ', {'Vector': tc.outputs['UV']}).outputs[:2]; tv, am = k.n('ShaderNodeValue').outputs[0], k.n('ShaderNodeValue').outputs[0]; VAL['pt'], VAL['pa'] = tv, am
     bend = k.math('MULTIPLY', k.math('SINE', k.math('ADD', k.math('MULTIPLY', v, 6.), k.math('MULTIPLY', tv, -3.))), k.math('MULTIPLY', v, .12)); uu = k.math('SUBTRACT', k.math('SUBTRACT', u, .5), bend); wd = k.math('ADD', .035, k.math('MULTIPLY', v, .30))
@@ -132,7 +141,7 @@ def puffm():
     P = k.n('ShaderNodeCombineXYZ', {'X': k.math('MULTIPLY', uu, 7.), 'Y': k.math('SUBTRACT', k.math('MULTIPLY', v, 4.), k.math('MULTIPLY', tv, 3.2)), 'Z': k.math('MULTIPLY', tv, .5)}).outputs[0]; nz = k.n('ShaderNodeTexNoise', {'Vector': P, 'Scale': 1.2, 'Detail': 3.5, 'Distortion': 1.}).outputs[0]
     d = k.n('ShaderNodeMapRange', {'Value': nz, 'From Min': .36, 'From Max': .72}, interpolation_type='SMOOTHSTEP').outputs[0]; fade = k.math('MULTIPLY', k.n('ShaderNodeMapRange', {'Value': v, 'From Min': 1., 'From Max': .25}, interpolation_type='SMOOTHSTEP').outputs[0], k.n('ShaderNodeMapRange', {'Value': v, 'From Min': 0., 'From Max': .06}).outputs[0])
     al = k.math('MULTIPLY', k.math('MULTIPLY', core, d), k.math('MULTIPLY', fade, am)); em = k.n('ShaderNodeEmission', {'Color': (1, .99, .95, 1), 'Strength': .95}); tr = k.n('ShaderNodeBsdfTransparent'); mx = k.n('ShaderNodeMixShader', {0: al}); k.l(tr.outputs[0], mx.inputs[1]); k.l(em.outputs[0], mx.inputs[2]); o = k.n('ShaderNodeOutputMaterial'); k.l(mx.outputs[0], o.inputs[0]); return m
-PUFF = mesh('puff', [(-3, 0, 0), (3, 0, 0), (3, 0, 7), (-3, 0, 7)], [(0, 1, 2, 3)], [puffm()], smooth=False); u_ = PUFF.data.uv_layers.new()
+PUFF = mesh('puff', [(-2.4, 0, 0), (2.4, 0, 0), (2.4, 0, 5.6), (-2.4, 0, 5.6)], [(0, 1, 2, 3)], [puffm()], smooth=False); u_ = PUFF.data.uv_layers.new()
 for l_, c_ in zip(u_.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l_.uv = c_
 PUFF.visible_shadow = False
 # ---------- the film
@@ -142,11 +151,14 @@ def setmesh(o, key, f):
     if CUR.get(o.name) == key: return
     CUR[o.name] = key; old = o.data; o.data = f()
     if old.users == 0 and old is not WHOLE: bpy.data.meshes.remove(old)
+_c = sorted((b for b in BED if math.hypot(b['x'] - DUD_AT.x, b['y'] - DUD_AT.y) < 15 and b['n'] > 5.2), key=lambda b: b['r'])
+for b in BED: b['late'] = 0
+for i, b in enumerate(_c): b['late'] = 17.9 + 5.0 * (i + .5) / len(_c); b['at'] = max(.02, b['at'] * .5)
 def flyer(b, t, t0):
     "one neighbour: kernel until t0, then it jumps, turns and lands as a flake"
     u = t - t0; b['k'].hide_render = u >= 0; b['p'].hide_render = u < 0
     if u < 0: return
-    T = .62; h = 5.5 + 5 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
+    T = .62; h = 2.4 + 1.6 * b['at'] if t0 > 17.5 else 5.5 + 5 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
     if u > T: v = (u - T) / .22; z += .9 * max(0, 4 * v * (1 - v)) if v < 1 else 0
     s = b['s'] * (.30 + .70 * min(1, (u / .11)) ** .6); b['p'].scale = (s,) * 3; b['p'].location = (b['x'] + .5 * math.cos(b['r']) * a, b['y'] + .5 * math.sin(b['r']) * a, z); b['p'].rotation_quaternion = Quaternion(Vector((math.cos(b['r']), math.sin(b['r']), .3)).normalized(), (a + .06 * math.sin(min(1, max(0, u - T) / .22) * math.pi)) * 5.2 + b['r']) 
 def grow(u): return u
@@ -181,15 +193,16 @@ def state(t):
     for b in BED:
         if t < T_BACK + .7: t0 = .62 + 1.25 * b['at']; run = t if t < T_BACK else T_BACK - (t - T_BACK) * 3.6
         elif b['n'] > 13 and b['at'] < .16: t0 = 9.7 + 14 * b['at']; run = t       # the far ones start first
+        elif b['late']: t0 = b['late']; run = t      # the ones round the quiet kernel burst one after another
         else: t0 = (15.0 + 2.2 * b['at'] ** .8) if b['n'] > 7 else 15.7 + 1.5 * b['at']; run = t
         flyer(b, run, t0)
         if b['at'] and not b['k'].hide_render: j = (.03 * e(t, T_HOT + 1, T_POP2)) * (t < T_POP2 + 4); b['k'].location = b['loc'] + Vector((j * math.sin(t * 60 + b['r'] * 9), 0, j * abs(math.sin(t * 23 + b['r'] * 5))))
-    VAL['pt'].node.outputs[0].default_value = t; VAL['pa'].node.outputs[0].default_value = .85 * e(t, T_DUD - .2, T_DUD + .8) * (1 - .75 * e(t, 20.4, 22.5)); PUFF.location = DUD_AT + Vector((.62, -.15, 2.5)); PUFF.rotation_euler = (-.12, .10, .15); PUFF.hide_render = t < T_DUD - .3
-    DUD.rotation_euler = (math.radians(-66) + .01 * math.sin(t * 40) * e(t, T_DUD, T_DUD + .5) * (1 - e(t, 20, 21)), 0, .35)
+    VAL['pt'].node.outputs[0].default_value = t; VAL['pa'].node.outputs[0].default_value = 1.25 * e(t, T_DUD - .2, T_DUD + .8) * (.80 + .28 * math.sin(t * 4.1) * math.sin(t * 1.7 + 1)) * (1 - .35 * e(t, 21.5, 23.5)); PUFF.location = leak() + Vector((0, -.05, -.05)); PUFF.rotation_euler = (0, .10, .1); PUFF.hide_render = t < T_DUD - .3
+    DUD.rotation_euler = (math.radians(TILT) + .01 * math.sin(t * 40) * e(t, T_DUD, T_DUD + .5) * (1 - e(t, 20, 21)), 0, .30)
 KEYS = [  # t, camera, target, lens, focus, opening, roll
     (0, (3.4, -16.5, 13.0), (.2, 0, 3.9), 50, (0, -.8, 3.4), .45, -5), (1.1, (3.0, -18.0, 13.6), (.1, 0, 4.6), 47, (0, -1.4, 4.4), .45, -4), (2.6, (2.8, -15.4, 10.2), (.1, 0, 3.4), 55, (0, -1., 3.2), .42, -3),
     (4.4, (3.4, -14.2, 9.2), (.25, 0, 3.6), 52, (0, 0, 3.2), .36, -4), (6.8, (2.4, -13.0, 8.4), (.25, 0, 3.6), 53, (0, 0, 3.1), .32, -3), (11.0, (-1.6, -12.2, 8.2), (.1, 0, 3.6), 54, (0, -.2, 3.1), .32, 2), (13.4, (-.8, -13.0, 8.4), (.1, 0, 3.9), 53, (0, -1., 3.2), .36, 1),
-    (14.6, (.6, -16.4, 9.6), (0, 0, 6.0), 52, (0, -1.8, 6.), .42, -1), (16.4, (2.8, -17.0, 10.6), (.6, 0, 4.4), 50, (0, -2., 4.), .42, -3), (18.0, (6.8, -19.0, 11.6), (5.2, -2.4, 3.4), 60, (5.2, -3.6, 1.8), .36, -3), (20.4, (5.4, -17.6, 11.0), (5.2, -2.4, 3.4), 60, (5.2, -3.6, 1.8), .36, 0), (24.0, (4.6, -20.5, 15.6), (3.4, -1.0, 3.0), 50, (5.0, -3.4, 1.8), .45, 3)]
+    (14.6, (.6, -16.4, 9.6), (0, 0, 6.0), 52, (0, -1.8, 6.), .42, -1), (16.4, (2.8, -17.0, 10.6), (.6, 0, 4.4), 50, (0, -2., 4.), .42, -3), (18.0, (7.4, -19.4, 4.4), (5.5, -3.6, 3.7), 52, (5.6, -5.4, 2.), .36, -2), (20.4, (5.0, -18.6, 3.9), (5.4, -3.6, 3.6), 52, (5.6, -5.4, 2.), .36, 0), (22.4, (3.4, -24.4, 4.6), (5.0, -3.6, 3.1), 52, (5.6, -5.4, 2.), .40, 1), (24.0, (2.4, -25.4, 4.8), (4.9, -3.4, 3.1), 52, (5.6, -5.4, 2.), .42, 2)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]
 def camera_(t):
     p, g, l, f, a, r = [k(t) for k in KS]; sh = .10 * math.exp(-max(0, t - T_POP) * 7) * (t >= T_POP) + .14 * math.exp(-max(0, t - T_POP2) * 6) * (t >= T_POP2); g = np.array(g) + sh * np.array((math.sin(t * 90), 0, math.cos(t * 77))); view(p, g, float(l[0]), f, float(a[0]), float(r[0]))

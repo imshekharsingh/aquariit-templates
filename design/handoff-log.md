@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-sibtsj · Turns Out Nº 11 toast scene; popcorn ending reworked
+- scripts/blender/toast.py (24 s, 576 frames), toast.captions.json, snd_toast.py for Sat 2 Jan; hidden row showreel-c3-why-toast-falls (render name c3-why-toast-falls).
+- popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
+- Both captions files use "plain": true, which needs the plain style in c3_titles.py on main before Blender finish.
+
 ## 24 Dec 2026 ~11:00 IST · claude/project-thread-lj5mq9 · Real object sounds are the standard on every channel
 - Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
 - Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.

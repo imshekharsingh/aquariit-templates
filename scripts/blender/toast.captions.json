@@ -1,0 +1,20 @@
+{
+ "series": "c3",
+ "ep": 11,
+ "plain": true,
+ "hook": [["Toast usually lands", "butter side down."], 0, 2.6],
+ "title": [["Why does toast land", "butter side down?"], 2.65, 5.1],
+ "close": [[6.8, 8.52]],
+ "captions": [
+  [5.1, 6.5, "and starts to tip."],
+  [6.9, 8.52, "But a table is only\nhigh enough"],
+  [8.55, 9.95, "for half a turn."],
+  [10.55, 12.6, "So the butter\nhits the floor."],
+  [12.85, 14.75, "Turns out, there is a fix."],
+  [14.78, 17.0, "If it slips,\npush it off fast."],
+  [17.1, 18.35, "No time to tip,"],
+  [18.35, 20.7, "so it usually lands\nbutter side up."],
+  [20.9, 23.9, "Send this to whoever\nalways drops breakfast."]
+ ],
+ "end": [["Not bad luck.", "Just half a turn."], null, 22.9]
+}
