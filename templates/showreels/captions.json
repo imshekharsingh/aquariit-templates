@@ -8665,8 +8665,7 @@
   "note": "24 Dec 2026: Fri 25 Dec Tech reel, the new version made by thread 'Rethink the Tech channel' after the client's note on the drawn sound; replaces showreel-tech-roar, which never posted. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-25",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why can earbuds hush a plane but not a crying baby? 👶✈️\n\nA plane's roar is a low, steady hum. The earbud hears it, plays the exact opposite, and the two cancel out.\n\nA cry is higher and keeps changing. By the time the earbud answers, the cry has moved on. So it gets softer, but it doesn't disappear.\n\nBuying a pair for travel?\n1. Look for tests that play voices, not just engine noise. Engines are the easy part, voices are harder.\n2. At home, play a crying baby video and try every ear tip in the box. A snug tip blocks sound before the electronics do anything.\n3. Try each ear on its own. Yours may need two different sizes.\n\nNot sponsored. The earbud is our own model.\nSources: Sonos, Bose, Sennheiser and Apple support pages, read 24 Dec 2026.\n\nSend this to someone who is about to fly.\nWhat sound still gets through your earbuds? Comment one word.",
   "hashtags": [
@@ -8707,7 +8706,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-tech-crying-baby.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Every second and the cover pass, judged on frames, not on sound.",
+   "by": "coordinator 24 Dec 20:23 IST",
+   "at": "2026-12-24T14:53:00Z"
+  },
+  "askNote": "Please listen with the sound on, mainly from 22 to 27 seconds. The studio could only measure the sound, not hear it."
  },
  "showreel-99-paytap": {
   "channel": "web",
