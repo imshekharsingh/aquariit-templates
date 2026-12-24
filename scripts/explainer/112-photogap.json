@@ -146,5 +146,8 @@
     "the gap closes"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

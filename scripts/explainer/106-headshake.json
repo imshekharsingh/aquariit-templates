@@ -130,5 +130,8 @@
     "the page scrolls past the line once"
    ]
   ]
+ },
+ "capture": {
+  "noGpu": true
  }
 }

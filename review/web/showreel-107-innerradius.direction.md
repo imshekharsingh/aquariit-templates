@@ -1,5 +1,5 @@
 # Direction card: showreel-107-innerradius
-GO: builder, thread "Web reel build, a day ahead (11:00)", 24 Dec 2026 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
+GO: builder, thread "Web reel build, a day ahead (11:00)", 2026-12-24 (coordinator relay: build ahead, make the decisions); house look web-nov-classic (design/nov-look.md)
 
 1. Hook: frame 0 a photo in a card, its four corners marked red, a steel ball already running round the gap under "Why do your / rounded / corners / look off?" | Why: the eye goes straight to the corners
 2. Pacing curve: 3-6 s both curves drawn, 60 and 60; 6-11 s close on one corner, 20 and 28 measured, everything still; 11-16 s the radius line loses 20 and the inner curve tightens; 17 s on, back to the whole card, the gap fills amber and the ball runs clean. | Why: slow where it is measured, moving where it pays off

@@ -66,4 +66,4 @@ UI CLEAN: FAIL CUT 1 piece(s) of #scr (div.row) sliced by its edge; CUT 2 piece(
 SCRIPT CLEAR: PASS (showreel-106-headshake; 2026-12-24T06:29Z)
 HERO IDLE: FAIL HERO STILL 5.6-9.9 s
 HERO ACTS: FAIL HERO STANDS 6.5-9.3 s
-PREFLIGHT-ALL: PASS 0e842e56 (showreel-106-headshake, 38 s)
+PREFLIGHT-ALL: PASS 9a81186d (showreel-106-headshake, 51 s)
