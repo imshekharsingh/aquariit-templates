@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
+- New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
+- Sound: scripts/blender/recorded.py plays real CC0 recordings over a quiet recorded room (no tones or chimes); sound3d.mix takes room, duck and source for it. Tape measure and golf ball dimples (Mon 28 Dec) use it.
+- Escalator goes out before manhole (Nº 3), so its number changed from 4 to 2; its review file has the lean checks from the sixteen full-size frames.
 ## 24 Dec 2026 ~10:10 IST · claude/project-thread-qystso · Tech's new look: the zoom reel
 scripts/blender/zoom.py (scene), techlook/ (shared Tech pieces: teal desk and lamp, phone, camera app screen, camera module that opens part by part, earbud, cabin), zoom.captions.json, zoom.flac. Pictures the phone films: `python3 techlook/zoom_pictures.py`.
 finish.py: a caption line can carry "y" (its height at 1080 x 1920) when the default spot would cover the picture.
