@@ -7904,7 +7904,7 @@
   ],
   "palette": "black",
   "format": "verdict",
-  "device": "earbuds",
+  "device": "audio",
   "refs": [
    "house look tech-graphite-cobalt (client pick B, colour board 19 Dec)",
    "Ref 49 in-place fix (posting-plan 7)",
@@ -8676,7 +8676,7 @@
    "#gadgets"
   ],
   "format": "xray",
-  "device": "earbuds",
+  "device": "audio",
   "about": "Why earbuds hush a plane's steady roar but only soften a crying baby: the cry keeps changing, so the opposite sound comes too late. What to check before buying a pair for travel.",
   "keywords": [
    "why noise cancelling does not block crying",
@@ -11046,6 +11046,135 @@
    "line": "Film passed on frames",
    "by": "coordinator 24 Dec 19:24 IST",
    "at": "2026-12-24T13:54:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-8-snooze": {
+  "channel": "toggle",
+  "title": "Snooze",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "The last alarm of 2026. Go on, five more minutes.\n\nHow many times did you press snooze this morning? Be honest.",
+  "concept": "re.toggle No 8: An alarm clock on a stone sill at dawn. Press the orange bar and the sun itself goes back behind the mountain.",
+  "about": "An alarm clock on a stone sill at dawn. Press the orange bar and the sun itself goes back behind the mountain.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#alarmclock",
+   "#fivemoreminutes"
+  ],
+  "keywords": [
+   "snooze",
+   "alarm clock",
+   "satisfying",
+   "ui design",
+   "sunrise",
+   "five more minutes"
+  ],
+  "style": {
+   "lengthS": 7.4,
+   "hero": "white alarm clock with an orange snooze bar",
+   "look": "dawn gold turning to deep blue night, a real mountain photo"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-8-snooze.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 20:11 IST",
+   "at": "2026-12-24T14:41:00Z"
+  },
+  "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-9-lock": {
+  "channel": "toggle",
+  "title": "Lock",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-01",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Whatever last year was, it's outside now.\n\nWhat are you locking out of 2027? One word is enough.",
+  "concept": "re.toggle No 9: A brass turn in a blue door. Eight bolts slide home one after another, each one puts out its stretch of cold light, and the room warms up.",
+  "about": "A brass turn in a blue door. Eight bolts slide home one after another, each one puts out its stretch of cold light, and the room warms up.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#lock",
+   "#newyear"
+  ],
+  "keywords": [
+   "lock",
+   "door bolts",
+   "satisfying",
+   "ui design",
+   "brass",
+   "new year"
+  ],
+  "style": {
+   "lengthS": 6.8,
+   "hero": "brass door turn and eight brass bolts",
+   "look": "cold storm light turning to charcoal, blue and lamplit brass"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-9-lock.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 20:31 IST",
+   "at": "2026-12-24T15:01:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-toggle-10-undo": {
+  "channel": "toggle",
+  "title": "Undo",
+  "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "If only everything went back in the bottle.\n\nWhat's the last thing you wished you could undo?",
+  "concept": "re.toggle No 10: A squeeze of a dropper lets crimson ink bloom through dark water. Let go, and the whole cloud folds back into the glass.",
+  "about": "A squeeze of a dropper lets crimson ink bloom through dark water. Let go, and the whole cloud folds back into the glass.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#inkinwater",
+   "#minimalism"
+  ],
+  "keywords": [
+   "undo",
+   "ink in water",
+   "satisfying",
+   "ui design",
+   "reverse",
+   "dropper"
+  ],
+  "style": {
+   "lengthS": 6.6,
+   "hero": "black rubber dropper with a glass tube",
+   "look": "slate grey water, crimson ink"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-10-undo.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames",
+   "by": "coordinator 24 Dec 20:11 IST",
+   "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  }
