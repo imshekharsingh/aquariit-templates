@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2026-12-29T14:00",
+  "since": "2026-12-24T17:45",
+  "order": 36,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/97-listsort.json",
+    "seconds": "23.7",
+    "parts": "3",
+    "finish": "no"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-06T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "tape_split",
+    "name": "c3-why-tape-splits",
+    "frames": "576",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-tape-splits",
+    "captions": "tape_split.captions.json",
+    "sound": "snd_tape_split.py",
+    "voice_run": "51575610261"
+  }
+}

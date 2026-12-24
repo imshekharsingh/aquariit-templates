@@ -1,0 +1,20 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2027-01-02T14:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "bar",
+    "name": "tech-soundbar-walls",
+    "frames": "689",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-soundbar-walls",
+    "captions": "bar.captions.json",
+    "sound": "private"
+  }
+}

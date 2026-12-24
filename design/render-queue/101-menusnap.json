@@ -1,0 +1,22 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-26T17:30",
+  "since": "2026-12-24T17:45",
+  "order": 30,
+  "inputs": {
+    "scene": "scoop",
+    "name": "101-menusnap",
+    "frames": "461",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "101-menusnap",
+    "captions": "scoop.captions.json",
+    "sound": "snd_scoop.py",
+    "voice_run": "51504324338"
+  },
+  "minutes": 73
+}

@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-06T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "pricetear",
+    "name": "118-pricetear",
+    "frames": "386",
+    "samples": "20",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "118-pricetear",
+    "captions": "pricetear.captions.json",
+    "sound": "snd_pricetear.py",
+    "voice_run": "51568615164"
+  },
+  "minutes": 63
+}

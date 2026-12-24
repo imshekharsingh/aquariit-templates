@@ -1,0 +1,15 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-25T17:30",
+  "since": "2026-12-24T17:45",
+  "order": 10,
+  "inputs": {
+    "scene": "timetable",
+    "name": "100-timetable",
+    "frames": "418",
+    "samples": "32",
+    "parts": "8",
+    "at_once": "8",
+    "preview": "false"
+  }
+}
