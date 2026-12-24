@@ -281,11 +281,11 @@
       {
        "id": "bio",
        "label": "Bio",
-       "text": "Why is it like that? The real reason behind everyday things, checked.",
+       "text": "Why is it like that? The real reason behind everyday things, checked. New episodes daily.",
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
-       "state": "todo",
-       "note": "Still ends with \"New episodes daily.\" at 10:45. Take that part out."
+       "state": "ok",
+       "note": "Read 24 Dec, 10:45. Daily until 6 Jan, when the experiment ends; look at this line again then."
       },
       {
        "id": "link",
@@ -336,7 +336,7 @@
        "label": "Description",
        "text": "Why is it like that? The real reason behind everyday things, checked.",
        "where": "YouTube Studio > Customization > Profile > Description",
-       "use": "The same words as the Instagram bio, so both feel like one channel.",
+       "use": "The Instagram bio without the daily promise, so it stays true after 6 Jan.",
        "state": "ok",
        "note": "Read 24 Dec, 10:45"
       },
