@@ -3,7 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
-import { onceClaim, onceMark, plannedTrial, isRepost } from './post-once.js';
+import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
@@ -326,7 +326,7 @@ async function asksDb(env) {
   return env.DB;
 }
 const ASK_ID = /^\/api\/asks\/([a-z0-9-]{1,60})(\/answer)?$/;
-async function asksApi(request, env, p, url) {
+async function asksApi(request, env, p, url, ctx) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ asks: [] }) : jres({ error: 'forbidden' }, 403);
   let db;
   try { db = await asksDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -345,13 +345,19 @@ async function asksApi(request, env, p, url) {
     const answer = b && nStr(b.answer, 1000);
     if (!answer || !answer.trim()) return jres({ error: 'bad-request' }, 400);
     const r = await db.prepare('UPDATE owner_asks SET answer = ?2, answered_at = ?3 WHERE id = ?1 AND answer IS NULL').bind(m[1], answer.trim(), new Date().toISOString()).run();
-    return jres({ ok: true, stored: !!(r.meta && r.meta.changes) });
+    const stored = !!(r.meta && r.meta.changes); if (stored && ctx) ctx.waitUntil(refWake(env, 0, null, null, fetch, 4000, `ASK ${m[1]}`));   // the studio hears it at once (the id only: the repo is public)
+    return jres({ ok: true, stored });
   }
   if (request.method === 'PUT' && !m[2]) {   // a new item (or a rewrite of an open one); kind picks the buttons
-    const q = b && nStr(b.question, 300), kind = b && ['yesno', 'done', 'text'].includes(b.kind) ? b.kind : 'text';
+    const q = b && nStr(b.question, 300), kind = b && ['yesno', 'done', 'text', 'choice'].includes(b.kind) ? b.kind : 'text';
     if (!q || !q.trim()) return jres({ error: 'bad-request' }, 400);
     const NAME = /^showreel-[a-z0-9-]{1,70}$/;   // task 12 (owner, 27 Nov 2026): an ask may name the reel or preview it is about, so the app shows its cover and player beside the question
-    const body = JSON.stringify({ question: q.trim(), why: nStr(b.why, 300) || '', kind, channel: ['web', 'tech', 'c3'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
+    // 24 Dec 2026 (the app's "Needs you" row): due = when it is needed by; choice = 2 to 4 options, each with a sound or a clip from our own store; link = where to do it
+    const FILE = /^\/reels\/[a-z0-9][a-z0-9/._-]{1,150}\.mp4$/, options = kind === 'choice' ? (Array.isArray(b.options) ? b.options : []).slice(0, 4).filter((o) => o && nStr(o.label, 60) && o.label.trim())
+      .map((o) => ({ label: o.label.trim().slice(0, 60), audio: FILE.test(o.audio || '') ? o.audio : null, video: FILE.test(o.video || '') ? o.video : null })) : undefined;
+    if (options && (options.length < 2 || new Set(options.map((o) => o.label)).size < options.length)) return jres({ error: 'bad-request', why: 'choice needs 2 to 4 options with different labels' }, 400);
+    const body = JSON.stringify({ question: q.trim(), why: nStr(b.why, 300) || '', kind, options, due: isFinite(Date.parse(b.due || '')) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(b.due) ? b.due : null, from: nStr(b.from, 80) || null,
+      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
       reel: NAME.test(b.reel || '') ? b.reel : null, preview: NAME.test(b.preview || '') ? b.preview : null });
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body, answer = NULL, answered_at = NULL').bind(m[1], body, new Date().toISOString()).run();
     return jres({ ok: true, id: m[1] });
@@ -556,12 +562,12 @@ const refOut = (r) => ({ id: r.id, created: r.created, channel: r.channel, url: 
 // reference starts app-verdict.yml cmd=ref, which comments on the pull request inbox/references; the studio session subscribed to it wakes and studies it.
 // The repo is public, so the wake carries the number, channel and kind only, never the link, the file name or the note. The app is told whether it worked (woke).
 const REF_CH = ['web', 'tech', 'c3', 'app', 'story'];
-export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000) {
+export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000, text = `REF ${id} ${ch || 'any'} ${kind}`) {
   const token = wakeToken(env); if (!token) return false;
   const go = async () => { for (let k = 0; k < 2; k++) {
     const s = await fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { cmd: 'ref', reel: '', text: `REF ${id} ${ch || 'any'} ${kind}` } }) }).then((r) => r.status, () => 0);
+      body: JSON.stringify({ ref: 'main', inputs: { cmd: 'ref', reel: '', text } }) }).then((r) => r.status, () => 0);
     if (s >= 200 && s < 300) return true; } return false; };
   let tm; const late = new Promise((r) => { tm = setTimeout(() => r(false), waitMs); });
   try { return await Promise.race([go(), late]); } finally { clearTimeout(tm); }
@@ -1509,7 +1515,9 @@ export function autoPostPlan(now, cfg, caps, state) {
   for (const e of autoEntries(state.approvals, caps)) {
     const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
     // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
-    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel, row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const pre = now < w.due, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel;
+    let row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const again = e.trial ? againFor(cfg.again, e.key, e.reel, row) : null; if (again) row = null;   // he deleted that post and asked for it again (once)
     const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
     if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
     if (!c) { say('skip', 'this channel has no studio upload'); continue; }
@@ -1526,9 +1534,9 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
     const n = state.tries[id] || 0;
     if (n >= AUTO_STOP) { say('skip', 'stopped: it could be a second post of the same reel'); continue; }
-    if (n >= max) { say('warn', `did not post after ${n} tries`); continue; }
+    if (!again && n >= max + ((cfg.again || []).some((a) => a.key === e.key) ? 3 : 0)) { say('warn', `did not post after ${n} tries`); continue; }
     if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
-    say('post', n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
+    say('post', again ? 'he deleted the post and asked for it again' : n ? `try ${n + 1}` : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
   }
   return out;
 }
@@ -1592,8 +1600,8 @@ export async function autoPost(env, now = Date.now()) {
     if (x.trial) {   // a trial: claim the day's ig_trial row (the lock), then ig-publish posts it as an Instagram TRIAL reel (never a normal post)
       const tg = reviewTarget(x.key, caps), q = ((/-r$/.test(x.tday) ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue) || []).find((y) => y && y.day === x.tday.slice(0, 10)) || {};
       if (!tg || tg.reel !== x.reel || !tg.first) { done.push(`${x.key} warn: no first line in the trial plan`); continue; }
-      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7)')
-        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale).run();
+      claim = await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, \'web\', ?2, ?3, ?4, ?5, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = \'failed\' OR (ig_trial.state <> \'posted\' AND ig_trial.at < ?7) OR (ig_trial.state = \'posted\' AND ig_trial.at < ?8)')
+        .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale, ((AUTO_CONFIG.again || []).find((a) => a.key === x.key && a.reel === x.reel) || {}).before || '').run();
       inputs = { reel: x.reel, channel: 'web', auto: '1', trial: TRIAL_PLAN.graduation === 'SS_PERFORMANCE' ? 'SS_PERFORMANCE' : 'MANUAL', first_line: tg.first, trial_day: x.tday };
     } else {
       claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting (studio)\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting (studio)\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
@@ -2335,7 +2343,7 @@ async function postApi(request, env, p) {
       if (b.act && b.act !== 'claim') return jres({ ok: await onceMark(db, { id: String(b.id || ''), run, act: b.act, container: b.container, media_id: b.media_id, permalink: b.permalink, now: Date.now() }) });
       const vid = env.REELS && (await env.REELS.head('v/' + reel + '.mp4')); if (!vid) return jres({ error: 'no-video' }, 404);
       await trialDb(env); await autoDb(env);   // the tables the check reads
-      return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, now: Date.now(), dry: b.dry === true }));
+      return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, again: AUTO_CONFIG.again, now: Date.now(), dry: b.dry === true }));
     } catch { return jres({ error: 'db-unavailable' }, 503); }
   }
   const row = await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(reel).first();
@@ -2498,7 +2506,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

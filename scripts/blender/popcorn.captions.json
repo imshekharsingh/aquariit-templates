@@ -2,6 +2,7 @@
  "series": "c3",
  "ep": 9,
  "plain": true,
+ "end_y": 1440,
  "hook": [["Popcorn is a seed,", "turned inside out."], 0, 2.6],
  "title": [["Why does", "popcorn pop?"], 2.65, 5.3],
  "captions": [
@@ -15,8 +16,8 @@
   [15.4, 16.8, "puffs out into foam."],
   [17.0, 17.78, "Turns out,"],
   [17.78, 19.1, "the ones that never pop"],
-  [19.1, 20.6, "have a leaky shell."],
-  [20.8, 23.9, "Send this to whoever eats\nthe ones at the bottom."]
+  [19.1, 20.6, "often have a leaky shell."],
+  [20.8, 22.58, "Send this to whoever eats\nthe ones at the bottom."]
  ],
  "end": [["Not a bad seed.", "Just a small leak."], null, 22.7]
 }

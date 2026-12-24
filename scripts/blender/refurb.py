@@ -3,8 +3,8 @@ python refurb.py still <t,..> <pct> <spp>   |   python refurb.py anim <first> <e
 import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import powerbank as pb; from powerbank import *
 pb.UI=os.path.join(HERE,'gear','rf')
-SH=dict(hook=(0,3.5),open=(3.5,6.85),batt=(6.85,12.95),parts=(12.95,15.05),list=(15.05,17.45),worth=(17.45,20.1),skip=(20.1,21.6),send=(21.6,24.6)); END=24.6
-T=dict(swaps=[.42,1.0,1.58],len=.5,lift=3.72,pull=5.45,b1=7.12,fill=(8.95,9.75),b2=10.3,drain=(11.3,12.1),camout=13.1,camin=14.35,row=16.3,drop=17.68,close=18.5,tag=18.92,go=20.85,tags=(22.2,22.55))
+SH=dict(hook=(0,3.5),open=(3.5,6.85),batt=(6.85,12.95),parts=(12.95,15.05),list=(15.05,17.45),worth=(17.45,20.1),skip=(20.1,21.6),send=(21.6,24.6),health=(100.,104.6)); END=24.6
+T=dict(swaps=[.42,1.0,1.58],len=.5,lift=3.72,pull=5.45,b1=7.12,fill=(8.95,9.75),b2=10.3,drain=(11.3,12.1),camout=13.1,camin=14.35,row=16.3,drop=17.68,close=18.5,tag=18.92,go=20.85,tags=(22.2,22.55),turn=(100.,100.9),bar=(101.3,102.5))
 W_,L_,H_=7.2,15.0,.74
 def sm(): return pb.M
 def tray2(*a,**k): return tray(*a,**k)
@@ -54,15 +54,15 @@ def place(o,*loc): o.location=loc
 def card(pic,w=5.2,d=2.6):
     o=slab('card',w,d,.10,.28,pb.M['cream'],tmat('tg'+pic,pic,.55,.05),.03); return o
 def scene(x=-13,y=36,spot=(1,-1)):
-    "desk, lamp, and the lamp's warm pool of light falling across it"
-    desk(); desklamp((x,y,0),1.15); l=bpy.data.lights.new('pool','SPOT'); l.energy=26000; l.color=(1.,.74,.46); l.spot_size=math.radians(38); l.spot_blend=.85; l.shadow_soft_size=1.6; o=link(bpy.data.objects.new('pool',l)); o.location=(-20,20,30); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(Vector((*spot,0))-o.location).to_track_quat('-Z','Y')
+    "desk and the lamp's warm pool of light falling across it"
+    desk(); l=bpy.data.lights.new('pool','SPOT'); l.energy=26000; l.color=(1.,.74,.46); l.spot_size=math.radians(38); l.spot_blend=.85; l.shadow_soft_size=1.6; o=link(bpy.data.objects.new('pool',l)); o.location=(-20,20,30); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(Vector((*spot,0))-o.location).to_track_quat('-Z','Y')
 def tools(x,y,rz=.5,k=.95): driver((x,y,.62*k),rz,k); screw(x+1.9,y-1.2,.8); screw(x+2.9,y-.1,.8,(math.pi/2,0,2.),.32)
 def giftbox(x,y,rz=0,w=9.,d=17.):
     "the phone's own box, lid leaning against it"
     m=pb.mat('card',(.83,.80,.74),.78,sheen=.25); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; f1=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':9.,'Detail':6.}).outputs[0]; f2=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':1.1,'Detail':3.}).outputs[0]; k.bump(f1,.55,.02); k.l(k.ramp(k.math('ADD',k.math('MULTIPLY',f1,.4),k.math('MULTIPLY',f2,.6)),[(.35,(.74,.70,.63)),(.65,(.86,.83,.77))]),k.b.inputs['Base Color']); b=slab('box',w,d,1.7,.5,m,None,.16); b.location=(x,y,1.0); b.rotation_euler=(0,0,rz); a=slab('boxb',w-.22,d-.22,1.,.45,pb.M['inkm'],None,.04); a.location=(x,y,0); a.rotation_euler=(0,0,rz); return b
 def closed(pic='home',em=.45): R=shell(); G=front(pic,em); G.parent=R; G.location=(0,0,H_-.02); return R
 def s_hook():
-    scene(); light(k=1.15); A,B=closed(),closed(); giftbox(7.5,21,.35)
+    scene(); light(k=1.15); A,B=closed(),closed();
     def f(t):
         sl=T['swaps']; n=sum(t>=a for a in sl); u=e(t,sl[n-1],sl[n-1]+T['len']) if n else 0.; m=max(0,n-1); flip=-1 if m%2 else 1; x=3.85*math.cos(math.pi*u); hi=math.sin(math.pi*u); g=1-min(1,max(0,t+.04)/.34); g=g*g
         for O,sg in((A,1),(B,-1)): up=sg*flip>0; O.location=(sg*flip*x+sg*20*g,(1.6 if up else -1.6)*hi,(2.4 if up else 0)*hi); O.rotation_euler=(0,(-.14 if up else 0)*hi*flip*sg,(-.16 if up else .16)*hi+.5*sg*g)
@@ -70,13 +70,13 @@ def s_hook():
     return f
 def cam_(): return pb.cam
 def s_open():
-    scene(); light(k=1.); R=shell(); C=guts(R); G=front('home'); G.parent=R; tools(-9.2,3.5,-.35); pk=spline([3.5,4.9,6.85],[(-3.8,-28,27),(-3.,-24,26.5),(-2.3,-23,25.5)]); tk=spline([3.5,4.9,6.85],[(0,.3,.5),(.2,-.1,.9),(.35,.0,1.5)])
+    scene(); light(k=1.); R=shell(); C=guts(R); G=front('home'); G.parent=R; pk=spline([3.5,4.9,6.85],[(-3.8,-28,27),(-3.,-24,26.5),(-2.3,-23,25.5)]); tk=spline([3.5,4.9,6.85],[(0,.3,.5),(.2,-.1,.9),(.35,.0,1.5)])
     def f(t):
-        q=e(t,T['lift'],T['lift']+1.0); G.location=(-1.*q*q,7*q**3,H_-.02+18*q*q); G.rotation_euler=(.75*q,0,0); u=spring(t,T['pull'],7,4.2); B=C['bat']; B.location=(BAT[0]-.6*u,BAT[1],BAT[2]+3.6*u+.08*math.sin(t*3)*min(1,u)); B.rotation_euler=(.20*u,-.10*u,-.05*u)
+        q=e(t,T['lift'],T['lift']+1.0); p=e(t,T['lift'],T['lift']+.42); q=e(t,T['lift']+.2,T['lift']+1.05); G.location=(-1.*q*q,7*q**3,H_-.02+2.6*p+16*q*q+L_/2*math.sin(.75*q)); G.rotation_euler=(.75*q,0,0); u=spring(t,T['pull'],7,4.2); B=C['bat']; B.location=(BAT[0]-.6*u,BAT[1],BAT[2]+3.6*u+.08*math.sin(t*3)*min(1,u)); B.rotation_euler=(.20*u,-.10*u,-.05*u)
         shoot(pk(t),tk(t),60,(.8,-1.5,1+2*min(1,u)),.5,-6); return [cam_(),G,B],[]
     return f
 def s_batt():
-    scene(); light(k=1.); N_,ln=battery('new',.55); O_,lo=battery('old',.55); s1=[]; RR=shell(); guts(RR,bat=False); RR.location=(1.5,13.5,0); RR.rotation_euler=(0,0,.5); tools(-9.5,6.,.6)
+    scene(); light(k=1.); N_,ln=battery('new',.55); O_,lo=battery('old',.55); s1=[];
     for x in(-2.75,2.75): b=rbox('foot',4.2,1.5,.45,.18,pb.M['wood'],.08); b.location=(x,0,0); s1.append(b)
     H1,H2=empty('h1'),empty('h2'); N_.parent=H1; O_.parent=H2
     for B in(N_,O_): B.rotation_euler=(math.radians(82),0,0); B.location=(0,.3,4.6)
@@ -85,39 +85,49 @@ def s_batt():
         shoot((-5+2.4*e(t,*SH['batt']),-33,13.2),(-.35,0,4.7),62,(0,-1,5),.42,-3); return [cam_(),H1,H2],[ln,lo]
     return f
 def s_parts():
-    scene(); light(k=.8); R=shell(); C=guts(R); K=C['cam']; K2=camera_mod('alu'); K2.parent=R; R.rotation_euler=(0,0,math.pi); tools(-9.5,.5,-.3)
+    scene(); light(k=.8); R=shell(); C=guts(R); K=C['cam']; K2=camera_mod('alu'); K2.parent=R; R.rotation_euler=(0,0,math.pi)
     def f(t):
         u=e(t,T['camout'],T['camout']+.6); K.location=(CAM[0]-7*u*u,CAM[1]+3*u*u,CAM[2]+7*u); K.rotation_euler=(.3*u,-.9*u,0); K2.location=(CAM[0],CAM[1],CAM[2]+drop(t,T['camin'],14,.15,.42)); 
         shoot((-4.6+1.2*e(t,*SH['parts']),-19.5,15.),(-.6,-3.2,.8),52,(-1.5,-5.2,.7),.40,-5); return [cam_(),K,K2],[]
     return f
 def s_list():
-    scene(); light(k=1.); giftbox(9.,16.,.3); R=closed('settings',.35); H=empty('t'); R.parent=H; R.location=(0,0,L_/2); R.rotation_euler=(math.radians(90),0,0); H.rotation_euler=(math.radians(-12),0,math.radians(-12)); st=rbox('st',3.6,2.2,3.2,.3,pb.M['wood'],.12); st.location=(-.5,2.4,0)
+    scene(); light(k=1.); R=closed('settings',.35); H=empty('t'); R.parent=H; R.location=(0,0,L_/2); R.rotation_euler=(math.radians(90),0,0); H.rotation_euler=(math.radians(-12),0,math.radians(-12)); st=rbox('st',3.6,2.2,3.2,.3,pb.M['wood'],.12); st.location=(-.5,2.4,0)
     def f(t):
         q=e(t,SH['list'][0],T['row']+.3); shoot((-6+1.5*q,-39.5+3.5*q,14.5+.5*q),(.0,0,7.3+.3*q),62,(0,-1.2,10),.42,-3); return [cam_()],[]
     return f
-def s_worth():
-    scene(); light(k=1.); giftbox(8.,19.,.3); R=shell(); C=guts(R,bat=False); B,L=battery('new',.46); B.parent=R; L.default_value=1.; G=front('home'); G.parent=R; c=card('t_year',5.6,2.8)
+def s_health():
+    "the phone turns to us with its Battery Health screen, the bar runs up past the 80 % mark"
+    scene(13,36,(-1,-1)); light(k=1.); R=closed('health',.35); H=empty('t'); R.parent=H; R.location=(0,0,L_/2); R.rotation_euler=(math.radians(90),0,0); st=rbox('st',3.6,2.2,3.2,.3,pb.M['wood'],.12); st.location=(.5,2.4,0)
+    m=pb.mat('bar',(1.,.18,.02),.3,emit=.55,ecol=(1.,.20,.02)); u=6.78/1290; b=slab('br',1010*.87*u,80*u,.012,.2,m,None,0); B=empty('B'); B.parent=R; b.parent=B; b.location=(1010*.87*u/2,0,0); B.location=((140-645)*u,(1398-1410)*u,H_-.02+.104)
     def f(t):
-        B.location=(BAT[0],BAT[1],BAT[2]+drop(t,T['drop'],20,.2,.42)); q=1-e(t,T['close']-.55,T['close']); G.location=(-1.*q*q,6*q**2,H_-.02+16*q); G.rotation_euler=(.7*q,0,0); c.location=(0,-9.9,drop(t,T['tag'],18,.3,.40)); c.rotation_euler=(0,0,.03)
+        q=1-(1-min(1,max(0,(t-T['turn'][0])/(T['turn'][1]-T['turn'][0]))))**3; H.rotation_euler=(math.radians(-12),0,math.radians(12+75*(1-q))); a=math.radians(75*(1-q)); st.location=(.5*math.cos(a)-2.4*math.sin(a),.5*math.sin(a)+2.4*math.cos(a),0); st.rotation_euler=(0,0,a); B.scale=(max(.05,e(t,*T['bar'])),1,1); v=e(t,SH['health'][0],SH['health'][1]-.4); shoot((5.5-1.6*v,-39.5+5*v,14.5+.5*v),(0,0,7.3+.5*v),62,(0,-1.2,10),.42,3); return [cam_(),H,B,st],[]
+    return f
+def slide(t,a,x,y,side,d=.42):
+    "a card comes in low from the side and touches down at time a, never over the phone"
+    u=min(1,max(0,1-(a-t)/d)); k=(1-u)**1.6; return (x+side*17*k,y,1.7*(1-u)+(drop(t,a,0,.12) if t>=a else 0))
+def s_worth():
+    scene(); light(k=1.); R=shell(); C=guts(R,bat=False); B,L=battery('new',.46); B.parent=R; L.default_value=1.; G=front('home'); G.parent=R; c=card('t_year',5.6,2.8)
+    def f(t):
+        B.location=(BAT[0],BAT[1],BAT[2]+drop(t,T['drop'],20,.2,.42)); q=1-e(t,T['close']-.55,T['close']); G.location=(-1.*q*q,6*q**2,H_-.02+16*q); G.rotation_euler=(.7*q,0,0); c.location=slide(t,T['tag'],0,-9.9,1); c.rotation_euler=(0,0,.03+.05*(c.location.x/17))
         shoot((-3.4+1.6*e(t,*SH['worth']),-33,31),(.25,-1.6,.4),66,(0,-3,.8),.5,-5); return [cam_(),B,G,c],[]
     return f
 def s_skip():
-    scene(); light(k=1.); giftbox(8.,19.,.3); R=closed(); c=card('t_q',2.8,1.4) if 0 else card('t_q',5.6,2.8)
+    scene(); light(k=1.); R=closed(); c=card('t_q',2.8,1.4) if 0 else card('t_q',5.6,2.8)
     def f(t):
         q=max(0,(t-T['go'])/.95); x=min(1.6,q*q); R.location=(0-24*x,0,0); R.rotation_euler=(0,0,-.12*min(1,x)); c.location=(-24*x,-9.9,0); c.rotation_euler=(0,0,.10)
         shoot((2.4-1.2*e(t,*SH['skip']),-33,31),(.0,-1.6,.4),66,(0,-3,.8),.5,4); return [cam_(),R,c],[]
     return f
 def s_send():
-    scene(); light(k=1.15); giftbox(7.5,21,.35); A,B=closed(),closed(); A.location=(-4.1,1.8,0); B.location=(4.1,1.8,0); c1,c2=card('t_new',6.4,3.2),card('t_ref',6.4,3.2)
+    scene(); light(k=1.15); A,B=closed(),closed(); A.location=(-4.1,1.8,0); B.location=(4.1,1.8,0); c1,c2=card('t_new',6.4,3.2),card('t_ref',6.4,3.2)
     def f(t):
-        for c,x,a in((c1,-4.1,T['tags'][0]),(c2,4.1,T['tags'][1])): c.location=(x,-8.1,drop(t,a,22,.3,.40)); c.rotation_euler=(0,0,-.04 if x<0 else .03)
+        for c,x,a in((c1,-4.1,T['tags'][0]),(c2,4.1,T['tags'][1])): c.location=slide(t,a,x,-8.1,-1 if x<0 else 1); c.rotation_euler=(0,0,-.04 if x<0 else .03)
         shoot((-2.4+1.6*e(t,*SH['send']),-41.5,37),(.55,-1.3,.4),62,(0,-2,1),.5,-3); return [cam_(),c1,c2],[]
     return f
-pb.UP.update(hook=.05,open=.11,batt=.09,parts=.13,list=.13,worth=.105,skip=.105,send=.06)
+pb.UP.update(hook=.05,open=.11,batt=.09,parts=.13,list=.13,worth=.105,skip=.105,send=.06,health=.13)
 pb.SH=SH; pb.T=T
 for n_ in SH: setattr(pb,'s_'+n_,globals()['s_'+n_])
 pb.LIVE=('batt',)
 if __name__=='__main__':
-    a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w2')
+    pb.clock_from(os.path.splitext(os.path.abspath(__file__))[0]+'.clock.json'); a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w2')
     if a[0]=='still': shutil.rmtree(f'{base}/still',ignore_errors=True); run([round(float(x)*FPS) for x in a[1].split(',')],f'{base}/still',int(a[2]),int(a[3]))
     else: p,n=(int(a[4]),int(a[5])) if len(a)>5 else (0,1); run(range(int(a[1])+p,int(a[2]),n),f'{base}/fr_refurb',int(os.environ.get('BL_PCT','100')),int(a[3]))

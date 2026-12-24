@@ -17,7 +17,7 @@ def strip(k,t):
     return 1-ease(t,LIFT,LIFT+.35) if t<b else min(1,(t-b)/FALL)**2
 def seat(i,t):
     "how far below the card's top the button sits: under its words, or at the bottom once the margin is auto"
-    k=HEAD+STEP+.20
+    k=HEAD+STEP+.42
     for n,(c,p,a,b) in enumerate(WORDS):
         if c==i and p:
             if t<LIFT: q=t-a-FALL*.8

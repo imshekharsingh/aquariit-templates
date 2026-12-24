@@ -16,6 +16,10 @@
 //   add:   ASKS = [{ "id": "tech-bio", "question": "plain English", "why": "why it matters", "kind": "yesno" | "done" | "text", "channel": "web"|"tech"|"c3" }]
 //          optional "reel": "showreel-..." or "preview": "showreel-pv-..." (task 12, 27 Nov 2026): the app shows that reel's cover and player beside the question,
 //          at the top of Today (owner-chat messages say "on Today, top")
+//          "due": "2026-12-24T19:00+05:30" (24 Dec 2026): when it is needed by; the "Needs you" row on Today sorts by it and shows it (red within 2 hours)
+//          "kind": "choice" with "options": [{ "label": "Voice A", "audio": "/reels/study/zoom-voice-a.mp4" }, ...] (2 to 4; "video" for a clip): each gets a player, he
+//          picks one and may add a note. The files go in the private store first: bash scripts/r2.sh put <file> v/study/<name>.mp4 (a sound too: AAC in an .mp4)
+//          "link" + "linkText": where to do it; "from": the thread that asks (printed by read). An answer wakes the Studio app thread at once.
 //   clear: ASKS = ["tech-bio", ...] (after acting on the replies; removes them for good)
 //   mark:  ASKS = {"showreel-19-numbers": "2026-10-31T07:51:00Z", ...} marks reels uploaded at their real post time (an answer such as
 //          "these are already on Instagram"); a reel already marked keeps its own time (POST /api/uploaded/import, insert-or-ignore)
@@ -36,7 +40,9 @@ if (ACTION !== 'read' && ACTION !== 'list' && ACTION !== 'tidy' && ACTION !== 'f
 if (ACTION !== 'mark' && (!Array.isArray(items) || !items.length)) die('ASKS must be a non-empty list'); }
 if (ACTION === 'mark') { if (!items || Array.isArray(items) || typeof items !== 'object' || !Object.keys(items).length) die('mark: ASKS is {"showreel-...": "ISO time"}'); for (const [id, at] of Object.entries(items)) if (!/^showreel-[a-z0-9-]{1,60}$/.test(id) || isNaN(Date.parse(at))) die(`mark: bad entry ${id}`); }
 const ID = /^[a-z0-9-]{1,60}$/;
-if (ACTION === 'add') for (const a of items) { if (!a || !ID.test(a.id || '') || !a.question) die('each item needs an id (lowercase, dashes) and a question'); if (a.kind && !['yesno', 'done', 'text'].includes(a.kind)) die('kind is yesno, done or text'); }
+if (ACTION === 'add') for (const a of items) { if (!a || !ID.test(a.id || '') || !a.question) die('each item needs an id (lowercase, dashes) and a question'); if (a.kind && !['yesno', 'done', 'text', 'choice'].includes(a.kind)) die('kind is yesno, done, text or choice');
+  if (a.kind === 'choice' && !(Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 4 && a.options.every((o) => o && o.label))) die('choice needs "options": 2 to 4 of { "label", "audio" or "video": "/reels/study/<name>.mp4" }');
+  if (a.due && !/T\d{2}:\d{2}(:\d{2})?(\+05:30|Z)$/.test(a.due)) die('due is a time with its zone, e.g. 2026-12-24T19:00+05:30'); }
 if (ACTION === 'clear') for (const id of items) if (!ID.test(String(id))) die(`bad id ${id}`);
 let fbDone = null;
 if (ACTION === 'feedback-done') { try { fbDone = JSON.parse(process.env.ASKS || '{}'); } catch (e) { die('ASKS is not valid JSON: ' + e.message); }
@@ -58,7 +64,7 @@ const H = { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cook
 if (ACTION === 'read') {
   const get = async (q) => { const r = await fetch(SITE + '/api/asks' + q, { headers: { Cookie: cookie } }); if (!r.ok) die(`could not read the list (HTTP ${r.status})`); return (await r.json()).asks || []; };
   const done = await get('?answered=1'), open = await get('');
-  for (const a of done) console.log(`ANSWER ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)} | Q: ${a.question}`);
+  for (const a of done) console.log(`ANSWER ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)} | Q: ${a.question}${a.from ? ` | from: ${a.from}` : ''}`);
   console.log(`${done.length} answered, waiting for Claude; ${open.length} still open in the app${open.length ? ': ' + open.map((a) => a.id).join(', ') : ''}`);
 }
 if (ACTION === 'read' || ACTION === 'feedback') {

@@ -54,7 +54,7 @@ want.sort((a, c) => a.at !== c.at ? (a.at < c.at ? -1 : 1) : (order.indexOf(a.ch
 // ---- what the app shows: the day view (23 Dec 2026), one row per lane with Instagram and Shorts; a finished reel shows Approved only once he approved it ----
 const rv = ((await g('/api/review')) || {}).reviews || {};
 const shown = await page.evaluate((d) => [...document.querySelectorAll(`[data-lane][data-day="${d}"]`)].map((c) => ({ lane: c.getAttribute('data-lane'), reel: c.getAttribute('data-reel') || '', ig: c.getAttribute('data-ig'), shorts: c.getAttribute('data-shorts'), title: ((c.querySelector('.lane-t') || {}).textContent || '').trim(), text: [...c.querySelectorAll('.cell')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join(' | ') })), today);
-const top = await page.evaluate(() => ((document.querySelector('.needs') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+const top = await page.evaluate(() => ((document.querySelector('.need, .need-err') || { textContent: 'nothing needs him' }).textContent || '').replace(/\s+/g, ' ').trim());
 console.log(`TODAY: ${top}`);
 const lanesCfg = Array.isArray(cfg.lanes) ? cfg.lanes : [];
 if (lanesCfg.length && new Set(shown.map((x) => x.lane.replace(/-r$/, ''))).size < lanesCfg.length) fails.push('a lane is missing from today');

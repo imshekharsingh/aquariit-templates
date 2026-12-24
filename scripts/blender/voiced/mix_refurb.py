@@ -1,7 +1,6 @@
 "Sound for the refurbished phone reel (refurb.py): one recorded object per action."
 from mixlib import *
-m=Mix(24.6); h,p,s=m.hit,m.put,m.smp
-for i,t in enumerate((.15,3.6,6.9,13.0,17.5,21.65)): m.voice(f'line{i}.wav',t)
+m=reel('refurb'); h,p,s=m.hit,m.put,m.smp      # times are on the shots' own clock
 # both phones slide in and stop; then three quick swaps, each put down
 p(0,s('14186',.6,.32,1.,lo=250,fo=.1),.16); h(.30,'422649',.34,pre=.05,d=.35); h(.32,'422649',.2,pre=.03,d=.3,rate=1.12,pan=.3)
 for i,(a,r) in enumerate(((.42,1.),(1.0,.92),(1.58,1.08))): p(a+.02,s('14186',(4.6,.6,4.6)[i],.4,1.+.1*i,lo=250,fi=.1,fo=.2),.09,(-.2,.2,-.1)[i]); h(a+.49,'422649',.30,pre=.05,d=.35,rate=r,pan=(-.3,.3,-.2)[i]); h(a+.53,'422649',.16,pre=.03,d=.3,rate=r*1.12,pan=(.3,-.3,.2)[i])
@@ -12,4 +11,6 @@ h(16.3,'422649',.12,pre=.02,d=.2,rate=1.5)
 h(17.68,'336487',.26,d=.4,rate=1.3,hi=3500); h(18.48,'265755',.34,pre=.12,d=.22,rate=.9); h(18.5,'422649',.24,pre=.03,d=.3,rate=.95); h(18.92,'406278',.16,d=.3,rate=.9,hi=4000)
 p(20.88,s('416619',.05,.7,1.,lo=250,fi=.05,fo=.25),.22,-.3)
 h(22.2,'406278',.15,d=.3,rate=.95,hi=4000,pan=-.3); h(22.55,'406278',.15,d=.3,rate=1.08,hi=4000,pan=.3)
+# Battery Health: the phone is turned to us, set down, and the bar runs up
+p(100.05,s('14186',.6,.6,1.,lo=250,fi=.12,fo=.25),.12,.2); h(100.85,'422649',.26,pre=.05,d=.35,rate=.95); h(102.5,'406278',.10,d=.25,rate=1.1,hi=4000)
 m.out('mix.flac')

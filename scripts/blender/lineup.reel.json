@@ -10,7 +10,7 @@
   "speed": 0.94,
   "gap": 0.35
  },
- "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. In a column, an automatic top margin takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
+ "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flex column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\n\nDid you ever fix this with a pile of empty lines? Yes or no 👇",
  "keywords": [
   "margin-top auto",
   "align buttons in cards css",

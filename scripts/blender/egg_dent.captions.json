@@ -14,7 +14,7 @@
   [14.36, 16.6, "the dent is where\nto start peeling."],
   [16.95, 18.6, "Crack the wide\nend first,"],
   [18.6, 20.5, "and the shell\nlets go."],
-  [20.8, 24.4, "Send this to whoever ruins\nevery egg they peel."]
+  [20.8, 23.18, "Send this to whoever ruins\nevery egg they peel."]
  ],
- "end": [["Not a bad egg.", "Just a pocket of air."], null, 23.3]
+ "end": [["Not a bad egg.", "Just a pocket of air."], "top", 23.3]
 }

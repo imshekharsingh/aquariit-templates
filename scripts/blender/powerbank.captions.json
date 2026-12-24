@@ -1,24 +1,24 @@
 [
  {
-  "from": 0.2,
-  "to": 1.72,
+  "from": 0.22,
+  "to": 1.5,
   "lines": [
    "{o:20,000} on the box."
   ],
   "y": 1470
  },
  {
-  "from": 1.75,
-  "to": 3.6,
+  "from": 1.52,
+  "to": 3.22,
   "lines": [
-   "That's {o:four} phone",
-   "charges, right?"
+   "That's {o:four}",
+   "phone charges, right?"
   ],
   "y": 1470
  },
  {
-  "from": 4.15,
-  "to": 6.1,
+  "from": 3.94,
+  "to": 6.2,
   "lines": [
    "And there really are",
    "{o:four cells} in there."
@@ -26,16 +26,16 @@
   "y": 1470
  },
  {
-  "from": 6.75,
-  "to": 7.9,
+  "from": 6.22,
+  "to": 7.6,
   "lines": [
    "{o:5,000} each."
   ],
   "y": 1470
  },
  {
-  "from": 8.15,
-  "to": 9.75,
+  "from": 8.02,
+  "to": 9.38,
   "lines": [
    "But moving that power",
    "to your phone"
@@ -43,25 +43,25 @@
   "y": 1470
  },
  {
-  "from": 9.75,
-  "to": 10.8,
+  "from": 9.4,
+  "to": 10.3,
   "lines": [
    "makes {o:heat.}"
   ],
   "y": 1470
  },
  {
-  "from": 10.83,
-  "to": 12.75,
+  "from": 10.32,
+  "to": 11.59,
   "lines": [
-   "About {o:a quarter}",
+   "About a {o:quarter}",
    "is gone."
   ],
   "y": 1470
  },
  {
-  "from": 12.95,
-  "to": 15.35,
+  "from": 12.23,
+  "to": 13.99,
   "lines": [
    "So count on",
    "{o:three} full charges."
@@ -69,16 +69,42 @@
   "y": 1470
  },
  {
-  "from": 15.7,
-  "to": 16.8,
+  "from": 14.01,
+  "to": 14.94,
   "lines": [
    "Not four."
   ],
   "y": 1470
  },
  {
-  "from": 17.05,
-  "to": 19.15,
+  "from": 15.36,
+  "to": 16.2,
+  "lines": [
+   "Comparing two?"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 16.22,
+  "to": 17.28,
+  "lines": [
+   "Check the",
+   "small print."
+  ],
+  "y": 1470
+ },
+ {
+  "from": 17.3,
+  "to": 18.75,
+  "lines": [
+   "Go by the",
+   "{o:rated capacity.}"
+  ],
+  "y": 1470
+ },
+ {
+  "from": 19.82,
+  "to": 21.28,
   "lines": [
    "Out all day",
    "with no plug?"
@@ -86,40 +112,41 @@
   "y": 1470
  },
  {
-  "from": 19.3,
-  "to": 20.05,
+  "from": 21.3,
+  "to": 22.04,
   "lines": [
    "{o:Worth it.}"
   ],
   "y": 1470
  },
  {
-  "from": 20.1,
-  "to": 21.75,
+  "from": 22.41,
+  "to": 23.73,
   "lines": [
-   "Just one top-up a day?"
+   "Just one",
+   "top-up a day?"
   ],
   "y": 1470
  },
  {
-  "from": 21.85,
-  "to": 23.0,
+  "from": 23.75,
+  "to": 24.76,
   "lines": [
-   "Buy a {o:smaller one.}"
+   "Buy a {o:smaller} one."
   ],
   "y": 1470
  },
  {
-  "from": 23.3,
-  "to": 24.55,
+  "from": 25.03,
+  "to": 25.99,
   "lines": [
    "Send this to whoever"
   ],
   "y": 1470
  },
  {
-  "from": 24.55,
-  "to": 26.3,
+  "from": 26.01,
+  "to": 27.91,
   "lines": [
    "just got one",
    "for {o:Christmas.}"

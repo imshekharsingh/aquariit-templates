@@ -12,6 +12,30 @@ Format (at most 6 lines):
 - "The start feels a bit off, the transcript is not clear": opens on the street with the question over a moving round lid (no view from below, no black frame), new voice line "a square lid can fall into its own hole", larger words, more light, real recorded sounds, new cover. 605 frames, 25.2 s, voice run 51530828113.
 - c3_titles.py: "size" (larger captions) and "dim" (a soft dark band behind the top words). recordings/: iron_plate, iron_ring, rock_splash, road_plates.
 - Client 24 Dec 13:54 IST, reels calmer and less cluttered: golf (half the air lines, no spare balls or tees), can (one can in the opening, half the bubbles, the two cans move in turn), jeans (no coin, two tugs), all three with larger words. Tape measure: new cover.
+## 24 Dec 2026 ~11:40 IST · claude/project-thread-sibtsj · Turns Out Nº 11 toast scene; popcorn ending reworked
+- scripts/blender/toast.py (24 s, 576 frames), toast.captions.json, snd_toast.py for Sat 2 Jan; hidden row showreel-c3-why-toast-falls (render name c3-why-toast-falls).
+- popcorn.py: the last seven seconds now move (steam from a real split, neighbours bursting); line says "often have a leaky shell", so it needs the NEW voice pack, not run 51515571303.
+- Both captions files use "plain": true, which needs the plain style in c3_titles.py on main before Blender finish.
+## 24 Dec 2026 ~14:05 IST · claude/project-thread-qystso · Tech zoom reel: less blur, calmer (client, 24 Dec 13:54)
+- zoom.py: the 10x picture has ~20 squares across instead of 14 and less smear; the stage behind the phone about a third sharper; no stage in the lens test and pig shots. Words, timing and sound unchanged.
+Next: full render (parts 16, at_once 8), then Blender finish with sound=private.
+
+## 24 Dec 2026 ~13:35 IST · claude/project-thread-qystso · Tech Fri 25 Dec: the crying baby reel, longer and with the picked voice
+- cry.py is 764 frames (31.8 s) and adds two shots: engine noise vs voices in two tubes, and ear tips S, M, L. TNEW/TOLD map film time to shot time.
+- Sound: voiced/cry.json + mix_cry.py (private route, sound=private). cry.flac (old voice) is deleted.
+Next: blender.yml scene cry, name tech-crying-baby, 764 frames, 26 samples, parts 16, at_once 8; Blender sound reel cry; Blender finish with cry.captions.json.
+
+## 24 Dec 2026 ~13:20 IST · claude/project-thread-qystso · Blender render can hold back jobs
+- blender.yml has at_once: how many of the parts run together. A slow machine needs ~103 s a frame at full size, so 93 frames a part would pass the 120-minute stop. Long reels: parts 16, at_once 8.
+
+## 24 Dec 2026 ~13:00 IST · claude/project-thread-qystso · Tech Thu 24 Dec: the zoom reel reworked, longer and with the picked voice
+- zoom.py is now 744 frames (31 s): opens on a truly blurry 10x picture, then adds which phones have a real zoom lens, the cover-the-main-lens test and who can skip it. TNEW/TOLD at the top maps film time to shot time.
+- Sound: voiced/zoom.json + mix_zoom.py (private route, finish with sound=private). zoom.flac (old voice) is deleted.
+Next: blender.yml scene zoom, name tech-school-play-zoom, 744 frames, 26 samples; Blender sound reel zoom, same name; then Blender finish with zoom.captions.json.
+
+## 24 Dec 2026 ~12:50 IST · claude/project-thread-o6fq6f · Tech Sat 26 Dec: power bank with voice C and the rated-capacity shot
+- powerbank.py has a new shot (the bank rolls over, "Rated capacity 13,000 mAh") and follows powerbank.clock.json: film time to shot time, so a new voice only changes the clock, not the shots. 682 frames. powerbank.flac is the old voice: do not use it; finish with sound=private.
+- voiced/sound.py now speaks with the client's pick "Voice C" (one seed per line). Mixes for all four Tech reels of this thread are in voiced/; the .json with the words and the reference comes with each reel.
 
 ## 24 Dec 2026 ~12:30 IST · claude/project-thread-o6fq6f · Blender reels: the finished sound is made privately
 - New workflow "Blender sound" (blender-sound.yml reel=refurb name=tech-refurbished): scripts/blender/voiced/sound.py speaks the lines, mixes them with CC0 recordings (rec/), compares words, times, length and loudness with the checked mix, stops on a difference, and keeps the sound only in the private bucket. Then blender-finish.yml with sound=private.
@@ -28,6 +52,12 @@ Format (at most 6 lines):
 - 106-headshake (Nº 88, header shakes on scroll), 107-innerradius (89, nested corners), 108-flipback (90, flip card reads backwards), 109-glowbox (91, square glow), 110-menuunder (92, z-index under the card). All `"sound": "real"`, hidden until rendered, looked at by the coordinator and approved by the client.
 - Topics moved: the study's dropdown, card flicker, back swipe and ticker are trials, so new faults took those days; its Wed 6 Jan header is now Wed 30.
 - 108 and 110 are real CSS 3D (preserve-3d) with canvas sides: the browser paints the fault itself, and tilted text can't trip the overlap checks.
+- Also built: 111-ringstart (Nº 93, Mon 4 Jan), 112-photogap (Nº 94, Tue 5), 113-typecut (Nº 95, Wed 6).
+- 12:15 IST: the first finish render of 107 (run 51527039476) held patches of other screen parts inside the photo: the GPU capture fault of 11 Dec. "capture": {"noGpu": true} is now in 106-113; the older cloud drafts and that render are void.
+- New: r2.yml action=frames takes <key>.mp4@video and prints every frame of a stored reel, small (VID lines). Compared with a clean capture, 91-iconwords, 92-kbcover, 95-spinwobble, 96-ticker, 96-popjump, 97-toggle, 97-listsort and 98-photoflash are clean.
+- A direction card's GO line needs its date as YYYY-MM-DD, or the mixer leaves out "N14 STEMS" and the final render fails N14 on the voice.
+- 14:00 IST, client: calmer, less clutter. 106-113 lost the two small label lines (above the picture and under the deck; only the send line stays), the idle wobbles and pulses after the opening, and side props; the picture stands still in a longer pause before "Here's the fix" (voice.gap is a list per line). The opening and the November look are as they were.
+
 ## 24 Dec 2026 ~11:35 IST · claude/project-thread-qystso · Crying baby reel in the new look
 scripts/blender/cry.py (624 frames, `cry.py still 8.4 100 26`), techlook/tank.py (tank, water, earbud), cry.captions.json, cry.flac (real CC0 recordings, no music). The studio passed the low-size cut; the earbud, tank glass, framing and one line changed after it.
 Next: full render with blender.yml (scene cry, name tech-crying-baby, 624 frames), then blender-finish.yml with cry.captions.json and cry.flac.
@@ -79,6 +109,9 @@ scripts/blender/silence-roar-test.flac is 26.65 s of silence, only to prove blen
 
 ## 24 Dec 2026 ~04:10 IST · claude/project-thread-qystso · Roar scene: eyelids that hug the eye
 scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left a white patch of eyeball above it; it is now cut fresh for each angle, and the glint stays below it. Next: a new silent master from blender.yml (name tech-roar), then blender-finish.yml once the client approves the reel.
+
+## 2026-12-24 · claude/one-reupload · A deleted trial goes up again, once
+- design/auto-post.json "again": the client deleted the 13:00 list jump trial and asked for it again. One entry, one more post, only after Instagram says the first is gone. The guard stays on for everything else; the new-look comparison ignores the deleted post.
 
 ## 2026-12-24 · claude/one-upload-per-reel · One reel never goes up twice on Instagram
 - src/post-once.js + POST /api/post/claim: ig-publish takes one row per account and reel right before publishing, and looks at the account's latest 50 posts. Rules in design/auto-post.md "Never twice"; test scripts/qa/post-once-test.mjs in npm run check.
@@ -5330,3 +5363,10 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~11:55 IST (app): Tech "The school play zoom" up for the client's OK, today 17:45. Colour checked: the stored film, the full-size stills and the cover agree (the low-size cut is a little bluer). The stored film was compared with the passed stills and the low-size cut. Friday's Tech reel is now showreel-tech-crying-baby (placeholder), replacing showreel-tech-roar, which never posted.
 
 - 24 Dec 2026 ~12:12 IST (app): Tech "The school play zoom" is back for rework (the client does not like the voice; new voice, no piano, stronger opening). It was never approved. Planned 21:30 tonight, a one-off slot; page, caption and cover stay.
+
+- 24 Dec 2026 (app): "Needs you" is one swipeable row at the top of Today (client 12:22-12:25 IST: an indicator, slim cards, only the time coloured, hidden when nothing needs him). It replaces the "N reels need your OK" box. A decision shows at once and comes back if the save fails; approvals and asks are read again every minute and on coming back, "Updated 12:21 PM" says when. Other asks (pick a voice, yes/no, a step) go in without a deploy: asks.yml action add, format in scripts/asks.mjs (new: due, choice + options, link, from); an answer comments on PR inbox/references.
+- 24 Dec 2026 ~13:20 IST (app): new-look trial 100-timetable up for the client's OK, Fri 25 Dec 17:30. The stored film and cover were compared with the checked copy, one frame a second; the sound is there but nobody has heard it.
+- 24 Dec 2026 ~13:30 IST (app): Turns Out tape measure up for the client's OK, Sat 26 Dec 17:30, with its own cover (r2 action=cover must be run after the deploy).
+- 24 Dec 2026 ~13:45 IST (app): in "For you", reels due after tomorrow share one last card ("9 more for later", opens the list); the number on the Today tab counts only what is due today or tomorrow, plus asks. An approved reel's line reads "Instagram + Shorts · Approved for 2 PM" (one line for both, two once posted).
+- 24 Dec 2026 ~14:00 IST (second Tech builder): refurbished phone (Mon 28) re-timed to voice C (27.25 s) with a Battery Health check. Fixed: the battery showed through the glass before the phone opened, the stand cut through the screen in the turn, cards flew over the phone. Client 13:54 IST: calmer, less clutter; the lamp, screws, tools and gift box are out of both the power bank and this reel. Lesson: look at every second frame of a cut, not only a contact sheet of 30. Sound stays private (Blender sound, then Blender finish with sound=private).
+- 24 Dec 2026 ~14:45 IST (app): the old hidden Tech reel tech-200mp has no date any more (replaced by tech-megapixels, Fri 1 Jan); files kept.
