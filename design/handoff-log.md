@@ -5197,3 +5197,7 @@ showreel-92-kbcover: the band cut through the keyboard, so its cover is now the 
 
 ## 24 Dec 2026 ~08:20 IST · Keyboard reel released for approval
 showreel-92-kbcover (Fri 25 Dec 20:00): looked OK by the coordinator (frames of the matching draft; the stored final compared second by second), new cover stored first.
+
+## 24 Dec 2026 ~08:25 IST · Escalator brushes: lace fix, cut locked
+The loose lace in the opening now comes from the shoe's lacing (coordinator's note); cover remade from the new frame. The coordinator locked the cut; the render is still held.
+Stop sign (Nº 2): render 51483176643 stored; the coordinator accepted its one failed line (overall pace 2.71 against 2.70, a hyphenated word counted twice). See its review file.

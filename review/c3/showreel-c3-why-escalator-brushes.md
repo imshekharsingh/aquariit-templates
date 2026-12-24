@@ -9,7 +9,7 @@ TRIED AND REJECTED: a high view down on the step (the brush was a small dark str
 CURRENT DRAFT: none yet
 CLIENT NOTES: 0 of 0 hold
 ## LOCKED
-- 1. The opening: the shoe rubs along the brush, both filling the frame, moving from the first frame.
+- 1. The opening: the shoe rubs along the brush, both filling the frame, moving from the first frame; the loose lace visibly comes from the shoe's lacing and trails on the step.
 - 2. The gap is black inside; the lace goes into it before "Turns out".
 - 3. The touch is the closest shot: the bristles bend before the foot moves.
 - 4. No brands and no source line on screen; sources are named in the caption.

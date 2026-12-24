@@ -2,7 +2,7 @@
 
 IDEA: Why are stop signs eight-sided? A stop sign buried in snow: you know what it is before you can read it. A truck shakes the snow off, then the camera walks round the post to the side the other road sees: a blank back, just the shape. US rules let no other road sign have eight sides, so even from behind you know the other driver has to stop.
 STEP: Rebuilt from scratch on 23 Dec as one unbroken camera move in a full street (builds 1-2 were a sign on a pale stage: washed out, 6 s of still grey back). The coordinator cleared the opening stills and the rough cut with six fixes, all in: shorter middle, camera moves during "before the snow came off", the car stops behind the post, no orange glow on the bonnet, uneven cracks, the truck passes before the end card.
-NEXT: Local draft, render (parts 3), full-size compare, final file to the coordinator; it uploads only on Prashant's approval in the app.
+NEXT: Render run 51483176643 is stored (66,926,654 bytes, 29.2 s, -14.0 LUFS). The Studio app thread compares it with the reviewed file and shows it in the app; it uploads only on Prashant's approval there.
 TRIED AND REJECTED: a line-up of other sign shapes (a diagram, slow); regular cracks (a football); a hard headlight flash on the sign (burns out); the car stopping level with the camera (looks as if it ran the sign).
 ## CLIENT
 CURRENT DRAFT: #1
@@ -17,7 +17,7 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs 23 Dec); title and captions in the top band (y 250-520), end card at x 64-880, clear of Instagram's right-side buttons
 4. No overlap: PASS: OVERLAP: none; captions sit on open sky above the sign; the truck passes before the end card appears
 6. Subtitles: PASS: 46 px bold white on a dark pill, at most 2 lines, every voice line shown in full; the hook line (74 px) at 0-1.6 s, the question as the title (78 px) at 1.7-4.1
-7. Voice: PASS: every line fits its scene; Kokoro af_heart at 0.85, voice pack 9e30bbbc76f2; 67 words, lines at 1.8 / 4.15 / 7.15 / 10.75 / 13.95 / 19.05 / 23.8 (two re-timed after render 51467276725: the last pause was 1.44 s, limit 1.2)
+7. Voice: PASS: every line fits its scene; Kokoro af_heart at 0.85, voice pack 9e30bbbc76f2; 66 words (67 when "eight-sided" is counted as two), lines at 1.8 / 4.15 / 7.15 / 10.75 / 13.95 / 19.05 / 23.8 (two re-timed after render 51467276725: the last pause was 1.44 s, limit 1.2)
 8. Sound: PASS: truck pass, crack, three snow falls before the voice; the last snow lands at 6.88 s in a pause; quiet ticks on the eight numbers; tyres crunch to a stop; local mix VOICE CLEAR: PASS (effects 16.5 dB+ under the voice)
 10. Facts: PASS: US sign manual (MUTCD 2009) section 2A.09 "shall be used exclusively for specific signs" and Table 2A-4, octagon: Stop, "This sign shall be exclusively the shape shown"; the voice and caption say "US rules"
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-24, postAt 20:00, caption, keywords); source on the end card, no brands on screen
@@ -36,4 +36,5 @@ SCRIPT: TIMED 23 Dec 2026 66 words, 24.5 s, 2.69 w/s (real voice pack d9c8639b75
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 not measured: no audio hits or no actions
 - OWNERCHECK N5 not measured: no audio hits or no actions
+ACCEPTED BY THE COORDINATOR (24 Dec 08:20 IST; not a decision by the client): the render's Output QA failed on one line, overall pace 2.71 words a second against the limit of 2.70. The checker counts "eight-sided" as two words (67 words in 24.7 s); by the script it is 66 words, 2.67. Every sentence and pause passes, and so does every other blocking check. The check itself is unchanged.
 PREFLIGHT-ALL: PASS 44252788 (showreel-c3-why-stop-sign, 1317 s)

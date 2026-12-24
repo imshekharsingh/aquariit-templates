@@ -220,7 +220,10 @@ def polish(t):      # the foot is lifted along the slope and its side pressed in
     w=(t+.2)*2*math.pi/.85; p=Vector((SHOE.x,SHOE.y,0)); r=Euler((SL,0,0)).to_matrix().to_4x4()@Euler((0,ROLL,0)).to_matrix().to_4x4()
     return Matrix.Translation(p+Vector((FX+.02*math.cos(w),-.25,FZ))+ds*.42*math.sin(w))@r@Matrix.Translation(-p)
 FX,FZ,ROLL=.52,.22,-.10
-smoothw=np.clip((np.arange(49)/48-.38)/.30,0,1); smoothw=smoothw*smoothw*(3-2*smoothw)      # the lace hangs from the lifted shoe and trails on the step
+def trail(t):      # while polishing, the loose lace runs from the knot over the toe cap and drags on the step
+    m=polish(t); p=[m@(on(u,q)+SHOE+Vector((0,.02,h))) for u,q,h in((.53,1.62,.03),(.59,1.30,.09),(.68,1.08,.07),(.80,1.20,.05),(.91,1.42,.05))]
+    e=m@(Vector((.04,3.04,.30))+SHOE); sw=.09*math.sin((t+.05)*2*math.pi/.85); p+=[e,Vector((e.x-.10+sw,e.y*.5+1.72,e.z*.45)),Vector((-.72+sw*.4,3.42,.05)),Vector((-.98,3.46,.05)),Vector((-1.16,3.20,.05))]
+    f=spline(np.linspace(0,1,10),[list(x) for x in p]); return [f(u/48) for u in range(49)]
 EXP0=S.view_settings.exposure
 OFF=lambda t: 2.9 if t>=CUTS[2] else 0      # the second brush is nearer after the cut, so it slides in on its word
 def state(t,n):
@@ -235,7 +238,7 @@ def frame(f,pct,spp,path):
     t=f/FPS_; n=bisect.bisect_right(CUTS,t+1e-6)-1
     for o in MOV+[cd]: o.animation_data_clear()
     S.view_settings.exposure=EXP0-(.85 if n==0 else 0); S.frame_set(f); a,_=feet(t); me.vertices.foreach_set('co',bristles(WALL(t)+OFF(t),a[0],a[1],polish(t) if t<CUTS[1] else None).ravel()); me.update()
-    tie=ease(t,V[5]+.35,V[5]+.8); BOW1.scale=(max(.001,tie*(1+.25*math.sin(math.pi*tie))),)*3 if n<4 else (1,1,1); BACK.hide_render=n in(1,3); GL.hide_render=n not in(0,4); LC.hide_render=n==4 or tie>.5; pts=lace(t,*(a if t>=CUTS[1] else (0,0,0))); pts=[np.array(polish(t)@Vector(map(float,p)))*w_+np.array(p,float)*(1-w_) for p,w_ in zip(pts,1-smoothw)] if t<CUTS[1] else pts; LC.data.splines[0].points.foreach_set('co',[x for p in pts for x in(*map(float,p),1.)])
+    tie=ease(t,V[5]+.35,V[5]+.8); BOW1.scale=(max(.001,tie*(1+.25*math.sin(math.pi*tie))),)*3 if n<4 else (1,1,1); BACK.hide_render=n in(1,3); GL.hide_render=n not in(0,4); LC.hide_render=n==4 or tie>.5; pts=trail(t) if t<CUTS[1] else lace(t,*a); LC.data.splines[0].points.foreach_set('co',[x for p in pts for x in(*map(float,p),1.)])
     for df in(-1,1):
         g=f+df*.25; state(max(CUTS[n],min(CUTS[n+1]-1e-3,g/FPS_)),n)
         for o in MOV: key(o,g,'location','rotation_quaternion') if o is CAM else key(o,g,'location')
