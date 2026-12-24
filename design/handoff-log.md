@@ -12,6 +12,12 @@ Format (at most 6 lines):
 - Client's pick, 24 Dec 10:26 IST: real recorded objects and a quiet room, no music. Rule in design/BRIEF.md "Sound".
 - Web kit reels: `"sound": "real"` in the config (starter.mjs writes it) makes sound.py use realsound.py: no bed, score or chimes. A reel without the key keeps its old sound, so nothing approved changes. Don't add it to an approved reel.
 - 18 more CC0 recordings in scripts/blender/recordings. Nobody has listened to a full web reel in this mix yet: the first one needs the client's ear.
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-g1rbg8 · Paper look for web's new-look trials, first six scenes
+- scripts/blender: paper.py (sheets, light, camera), timetable, scoop, swipe, shycard, egg, teagap (100 to 105), each with its interface page, captions and sound script; sounds/ holds CC0 recordings. How to: README.md "Paper look".
+- One trial a day from Fri 25 Dec: timetable, dropdown, swiped-away page, shaking card, squeezed photo, menu gap. Nothing is in the app yet; each needs the coordinator's look, a final render and the client's approval.
+## 24 Dec 2026 ~10:40 IST · claude/project-thread-qystso · Zoom reel: caption fixes and cover
+finish.py: a caption line can carry "shade": true, a wide quiet dark fade behind the words for bright metal, and {u:..} is blue on "ink" lines. zoom.captions.json: raised off the stage lights, the long line split in two. Cover picture scripts/cover/art/showreel-tech-school-play-zoom.jpg.
+Next: when the full render (blender.yml run 51511113377) is stored, run blender-finish.yml with zoom.captions.json and zoom.flac.
 
 ## 24 Dec 2026 ~10:00 IST · claude/project-thread-rc961b · Turns Out: tape measure film, escalator is now Nº 2
 - New Blender film scripts/blender/tape_measure.py (Sat 26 Dec, Nº 4) on a shared table kit, workbench.py; blade print in tape_blade.py, sound snd_tape_measure.py, words tape_measure.captions.json. The coordinator passed the rough cut.
@@ -5276,3 +5282,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - Cards drop the Shorts line while the Short only follows Instagram; slots with nothing chosen share one "Not chosen yet" line; a story with its own day is not repeated in Stories.
 - src/worker.js trialOnly: a new reel with a trial slot ahead is approved only as that trial; an approval under its own reel name is refused and ignored.
 - Not fit (client 09:53 IST: "small feedback option"): optional quick taps (Sound, Look, Hard to follow, Too slow, Topic) and a short note; empty still sends. It reaches the reel's inbox, and a copy goes to PR inbox/references so the app thread tells the coordinator.
+- 24 Dec ~10:45 IST (channel branding thread): live profiles read again; templates/studio/profiles.json updated. All four YouTube channels now link to Instagram. Left: Turns Out Instagram name and bio, YouTube handle, public music playlists; four Meta app items.

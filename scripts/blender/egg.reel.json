@@ -1,0 +1,13 @@
+{
+ "name": "showreel-104-eggphoto",
+ "engine": "blender",
+ "scene": "scripts/blender/egg.py",
+ "dur": 17,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your photo turn into an egg? The longer the message gets, the harder it pushes. And the photo gives in. Here's the fix: flex shrink, zero. The message pushes, and nothing moves. Now the words take a second line, and the photo stays round.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ }
+}

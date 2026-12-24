@@ -1,0 +1,37 @@
+{
+ "name": "showreel-102-shycard",
+ "engine": "blender",
+ "scene": "scripts/blender/shycard.py",
+ "dur": 17.208,
+ "fps": 24,
+ "voice": {
+  "text": "Why does your card shake when you point at it? It jumps up, out from under the mouse. So it drops. And there's the mouse again. Here's the fix: put the hover on the slot around it. Now the card can jump, and the slot stays under the mouse.",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "gap": 0.35
+ },
+ "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\n\nLift on hover: nice touch or too much? 👇",
+ "keywords": [
+  "css hover flicker",
+  "card shakes on hover",
+  "hover translate flicker",
+  "card hover effect css",
+  "hover wrapper css",
+  "css tips",
+  "web design"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uxdesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover",
+   "note": "MDN: :hover (matches while the pointer is over the element)"
+  }
+ ],
+ "series": {}
+}

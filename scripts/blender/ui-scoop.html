@@ -1,0 +1,13 @@
+<!-- The interface on the sheets of scoop.py. Pictures: node scripts/blender/ui-sheets.cjs scoop (100 css px = 1 scene unit). -->
+<style>*{box-sizing:border-box;margin:0;font-family:Inter,sans-serif;color:#33142b}body{background:transparent}.b{position:relative;overflow:hidden}
+#page{width:960px;height:1440px;background:#fbf6ee}#page h1{position:absolute;left:80px;top:96px;font-weight:700;font-size:104px;letter-spacing:-3px}#page p{position:absolute;left:85px;top:226px;font-weight:500;font-size:46px;color:#7b6473}
+#field{width:800px;height:140px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px;font-weight:600;font-size:60px}#field svg{width:50px}
+#menu{width:800px;height:390px;background:#fff}#menu div{height:130px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:60px;border-top:3px solid #eee3dc}#menu div:first-child{border:0}#menu span{font-weight:500;font-size:46px;color:#7b6473}
+#button{width:800px;height:150px;background:#c21f45;color:#fff;font-weight:700;font-size:62px;display:flex;align-items:center;justify-content:center}
+#code{width:1000px;height:400px;background:#33142b;padding:42px 46px}#code div{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:68px;line-height:105px;letter-spacing:-2.5px;white-space:pre;color:#fff}#code em{font:inherit;color:#ffc98f}
+</style>
+<div class=b id=page><h1>Your cone</h1><p>One scoop, any flavour</p></div>
+<div class=b id=field>Pick a flavour<svg viewBox="0 0 24 24" fill=none stroke=#33142b stroke-width=3 stroke-linecap=round stroke-linejoin=round><path d="M4 8l8 8 8-8"/></svg></div>
+<div class=b id=menu><div>Raspberry<span>3.20</span></div><div>Pistachio<span>3.60</span></div><div>Salted caramel<span>3.60</span></div></div>
+<div class=b id=button>Add to order</div>
+<div class=b id=code><div>display: <em>grid</em>;</div><div>grid-template-rows: <em>1fr</em>;</div><div>transition: <em>.4s</em>;</div></div>
