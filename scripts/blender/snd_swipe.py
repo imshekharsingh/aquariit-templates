@@ -8,5 +8,5 @@ for t,g in((1.78,.30),(2.93,.22),(9.3,.30)): put(thup(),t,g,-.1)
 put(paper(.5),6.4,.13,-.4); put(paper(.3),8.62,.11,-.4)           # the back arrow slides in and out
 for t in(7.45,8.15): put(tick(1.2),t+.1,.16,-.3)                 # and nudges
 put(slap(.9),10.64,.22,.05)                                     # the code card lands
-put(paper(.5),12.2,.18,0); put(thup(1.3),12.88,.30,0)           # pulled at the end of the row, falls back
+put(paper(.5),12.2,.18,0); put(thup(1.3),12.88,.30,0); put(paper(.5),14.0,.15,0); put(thup(1.2),14.68,.26,0)      # pulled twice at the end of the row, falls back
 room('morning'); mix(D,sys.argv[1],sys.argv[2],1.6,hush=(4.45,))

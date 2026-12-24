@@ -17,7 +17,7 @@ def lift(t):
 def rise(t): return .12*ease(t,B['slot'],B['slot']+.4)      # the slot is named: it comes up a little, card and all
 def paper_(X,Y,t):
     s=.5-Y/H; q=np.array([lift(max(0,t-.075*i/8)) for i in range(9)]); l=np.interp(s*8,np.arange(9),q)      # the lower edge follows a little later
-    return X,CY+Y+UP*l-.12*l*s,.06+rise(t)+1.2*l+.5*(l-q[0])
+    return X,CY+Y+UP*l-.12*l*s,.06+rise(t)+np.maximum(0,1.2*l+.5*(l-q[0]))
 def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/10+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
@@ -34,14 +34,14 @@ mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TAB
 def pot(x,y,prof,m,s=1.,seg=160):
     o=lathe('pot',[(r*s,z*s) for r,z in prof],m=m,seg=seg); o.location=(x,y,TABLE); return o
 JUG=[(0,0),(1.0,0),(1.15,.12),(1.75,1.3),(1.9,2.2),(1.6,3.2),(.95,4.0),(.85,4.5),(1.1,5.0),(1.0,5.02),(.75,4.5),(.8,4.0),(1.4,3.1),(1.7,2.2),(1.5,1.3),(.9,.3),(0,.3)]
-pot(-6.6,8.0,JUG,cobalt,.75)
+pot(-6.6,8.0,JUG,cobalt,.75).name="vase"
 dark(-1)
 cam=camera(60)
 SHOT=[(-3,.7,-1.1,24,42,22,10,.75),(2.4,.65,-1.1,24.5,41,20,9,.7),(5.6,.5,-1.1,27,37,16,7,.6),(8.6,.4,-1.0,28.5,35,13,5,.55),(10.8,.15,-.9,34,27,8,3,.5),(18,.1,-.9,34.5,23,6,2,.45)]
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT,1)
     mouse.location=(1.15+.10*math.sin(2.1*t),CY-H/2+.95+.07*math.sin(3.3*t),.55+.25*lift(t)); mouse.rotation_euler=(.12,-.10,.05*math.sin(1.7*t))
-    q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),5.65+1.2*(1-q),.4+2.4*(1-q)); cod.rotation_euler=(0,0,.4*(1-q)); cod.hide_render=t<B['code']
+    q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),6.0+1.2*(1-q),.4+2.4*(1-q)); cod.rotation_euler=(0,0,.4*(1-q)); cod.hide_render=t<B['code']
     slot.location.z=-.09+rise(t)
     key(cod,f,'location','rotation_euler','hide_render'); key(mouse,f,'location','rotation_euler'); key(slot,f,'location')
 if __name__=='__main__': main(None,'shycard')

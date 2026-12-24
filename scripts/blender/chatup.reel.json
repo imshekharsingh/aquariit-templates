@@ -2,7 +2,7 @@
  "name": "showreel-115-chatup",
  "engine": "blender",
  "scene": "scripts/blender/chatup.py",
- "dur": 17.5,
+ "dur": 16.417,
  "fps": 24,
  "voice": {
   "text": "Why does your chat open on last Monday? You drag, and drag, and drag, just to reach today. And next time, it starts at the top again. Here's the fix: flip the column. Now the newest message is always the first thing you see.",
