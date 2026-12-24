@@ -1,10 +1,10 @@
 [
  {
-  "from": 0.17,
+  "from": 0,
   "to": 2.53,
   "lines": [
-   "This camera says",
-   "{o:200 megapixels.}"
+   "Do you need",
+   "{o:200 megapixels?}"
   ],
   "y": 1470
  },
