@@ -9,12 +9,13 @@ def denim(name,a,b,wear=(.50,.62,.80)):
     "twill: fine slanted lines of white and blue thread, laid on in centimetres; 'wear' pales the ridges"
     m=mat(name,a,.88,sheen=.25); k=N(m); uv=k.n('ShaderNodeSeparateXYZ',{'Vector':k.n('ShaderNodeUVMap',uv_map='uv').outputs[0]}); u,v=uv.outputs[0],uv.outputs[1]; vec=k.n('ShaderNodeUVMap',uv_map='uv').outputs[0]
     n=lambda sc,det=2.: k.n('ShaderNodeTexNoise',{'Vector':k.n('ShaderNodeMapping',{'Vector':vec,'Scale':sc}).outputs[0],'Scale':1.,'Detail':det}).outputs[0]
-    ph=k.math('ADD',k.math('MULTIPLY',u,6.2),k.math('MULTIPLY',v,5.2)); tw=k.math('ADD',k.math('MULTIPLY',k.math('SINE',k.math('MULTIPLY',ph,6.2832)),.5),.5)
+    ph=k.math('ADD',k.math('MULTIPLY',u,6.2),k.math('MULTIPLY',v,5.2)); calm=k.math('MAXIMUM',k.math('SUBTRACT',1.,k.math('MULTIPLY',k.n('ShaderNodeLayerWeight',{'Blend':.5}).outputs['Facing'],1.6)),.08)      # the weave calms down where the cloth turns away, or it reads as ribs
+    tw=k.math('ADD',k.math('MULTIPLY',k.math('SINE',k.math('MULTIPLY',ph,6.2832)),k.math('MULTIPLY',calm,.55)),.5)
     fl=n((14.,3.,1.)); sl=n((5.,.35,1.)); f=k.math('ADD',k.math('MULTIPLY',tw,.42),k.math('ADD',k.math('MULTIPLY',fl,.34),k.math('MULTIPLY',sl,.34)))
     col=k.ramp(f,[(.28,a),(.62,b),(.92,wear)]); w=k.n('ShaderNodeAttribute',attribute_name='wear').outputs['Fac']; mx=k.n('ShaderNodeMix',data_type='RGBA'); k.l(k.math('MULTIPLY',w,k.math('ADD',.35,k.math('MULTIPLY',fl,.9))),mx.inputs[0]); k.l(col,mx.inputs[6]); mx.inputs[7].default_value=(*wear,1); k.l(mx.outputs[2],k.b.inputs['Base Color']); k.bump(k.math('ADD',tw,k.math('MULTIPLY',fl,.6)),.35,.02); return m
 DEN=denim('denim',(.011,.038,.125),(.040,.105,.26),(.42,.55,.74)); BACKD=denim('back',(.16,.25,.40),(.36,.47,.62),(.70,.76,.82)); DARK=denim('dark',(.008,.026,.085),(.025,.07,.18),(.20,.28,.42))
 W0=17.9
-def width(z): return W0+np.clip(-z,0,20)*.10-np.clip(-z-20,0,60)*.055
+def width(z): return W0+2.*np.sin(np.clip(-z/20,0,1)*math.pi/2)-.0011*np.clip(-z-20,0,60)**2
 def field(x,z):
     "the seat of the jeans: a gentle body that curls away at the hips, a soft fold or two"
     x=np.asarray(x,float); z=np.asarray(z,float); w=width(z); q=np.clip(np.abs(x)/w,0,1.)
