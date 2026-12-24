@@ -26,13 +26,13 @@ def code(X,Y,t):
     a=B['code']+.55; k=max(0,t-a); s=X/8.8+.5
     return X,Y,.8*(1-ease(t,B['code'],a))*s**2+(.26*math.exp(-k*6)*abs(math.cos(k*13)) if t>a else 0)*np.clip((s-.7)/.3,0,1)**2
 # --- the page and its sheets
-page=slab('page',9.2,13.8,.9,.36,pic('page'),C['white'],(0,-.4,TABLE))
+page=slab('page',9.2,13.8,.9,.36,pic('page'),C['slate'],(0,-.4,TABLE))
 tab=sheet('tab',TW,TH,.12,.05,pic('tab'),C['butter'],C['butter'],table,NF,280,30)
-nam=sheet('names',NAME,TH,.2,.09,pic('names'),C['butter'],C['verm'],names,NF,40,200)
-cod=sheet('code',8.8,3.72,.4,.14,pic('code',.35,.4),C['ink'],C['ink'],code,NF,60,120)
+nam=sheet('names',NAME,TH,.2,.09,pic('names',.55,.08),C['butter'],C['verm'],names,NF,40,200)
+cod=sheet('code',8.8,3.72,.4,.14,pic('code',.35,.4),C['white'],C['verm'],code,NF,60,120)
 pins=[(lathe('pin',[(0,-.5),(.05,-.5),(.05,0),(.34,.02),(.40,.12),(.30,.24),(.24,.5),(.36,.62),(.36,.74),(0,.80)],m=C['verm'],seg=64,bevel=.02),y) for y in(TY+TH/2-.46,TY-TH/2+.5)]
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
-mesh('table',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['table']],smooth=False)
+mesh('table',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[C['night']],smooth=False)
 # --- things that belong to a journey
 def put(o,x,y,z=TABLE,rz=0,s=1): o.location=(x,y,z); o.rotation_euler=(0,0,rz); o.scale=(s,)*3; return o
 def track(o):
@@ -49,9 +49,7 @@ def train(o):
         x=3.75+i*3.6; part(rbox('floor',3.1,1.35,.35,.2,C['ink'],.08),x,0,.75); part(rbox('car',2.95,1.3,1.5,.25,m,.12),x,0,1.1); part(rbox('hook',.5,.2,.12,.05,C['ink'],.02),x-1.8,0,.9); wheels(x)
         for k in range(3): part(rbox('window',.55,.05,.6,.08,C['ink'],.02),x-.85+k*.85,-.655,1.6)
 line=empty('line'); put(line,-5.5,8.6,rz=.62,s=.8); track(line); toy=empty('toy',line); train(toy)
-gold=mat('coin',(.95,.62,.20),.28,1)
-for x,y,z,k in((-6.3,-2.0,0,1.),(-6.2,-1.9,.2,1.),(5.6,-8.9,0,1.)): put(lathe('coin',[(0,0),(.70,0),(.76,.05),(.76,.15),(.70,.20),(.62,.20),(.60,.16),(0,.16)],m=gold,seg=72,bevel=.015),x,y,TABLE+z,0,k)
-light()
+dark()
 cam=camera(60)
 SHOT=[(-3,-2.25,-1.5,22.5,44,26,12,.85),(2.2,-2.1,-1.45,23.5,43,24,11,.8),(5.7,-.8,-1.2,28,37,17,7,.65),(9.6,-.85,-1.1,28,35,16,7,.6),(12.4,-.15,-.7,32,25,8,3,.5),(18,0,-.7,32.5,22,6,2,.45)]
 GRIP=[(-1,1.5),(1.7,5.9),(B['fix']-.15,B['fix']+1.0),(B['slide']-.2,B['slide']+2.6)]      # when the finger is down
