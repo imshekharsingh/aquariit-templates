@@ -11,5 +11,10 @@
     "parts": "16",
     "at_once": "8",
     "preview": "false"
+  },
+  "finish": {
+    "name": "tech-refurbished",
+    "captions": "refurb.captions.json",
+    "sound": "private"
   }
 }
