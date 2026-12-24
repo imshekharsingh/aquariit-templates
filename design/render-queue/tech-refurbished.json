@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-28T14:00",
+  "since": "2026-12-24T17:45",
+  "order": 90,
+  "inputs": {
+    "scene": "refurb",
+    "name": "tech-refurbished",
+    "frames": "654",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-refurbished",
+    "captions": "refurb.captions.json",
+    "sound": "private"
+  }
+}

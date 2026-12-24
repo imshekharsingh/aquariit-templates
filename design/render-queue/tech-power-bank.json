@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-26T17:30",
+  "since": "2026-12-24T17:45",
+  "order": 20,
+  "inputs": {
+    "scene": "powerbank",
+    "name": "tech-power-bank",
+    "frames": "682",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-power-bank",
+    "captions": "powerbank.captions.json",
+    "sound": "private"
+  }
+}

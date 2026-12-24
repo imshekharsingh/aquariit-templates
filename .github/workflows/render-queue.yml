@@ -1,0 +1,48 @@
+name: Render queue
+
+# Starts the next ready reel render when GitHub machines are free (24 Dec 2026). The list: design/render-queue/<id>.json, one file per render; the
+# rules and limits: design/render-queue/README.md and settings.json; the code: scripts/render-queue.mjs. Runs when a render or an upload ends and
+# every 10 minutes. By hand with cmd=status it only prints. To stop it: "on": false in settings.json, or disable this workflow in Actions.
+on:
+  schedule:
+    - cron: '4-59/10 * * * *'
+  workflow_run:
+    workflows: ['Blender render', 'Showreel', 'Blender finish']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'status = only print; tick = start what is due'
+        type: choice
+        options: ['status', 'tick']
+        default: 'status'
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: render-queue
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Upload times from the app
+        continue-on-error: true
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: timeout 90 node scripts/uploader-list.mjs > "$RUNNER_TEMP/uploads.txt"
+      - name: Queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOADS_FILE: ${{ runner.temp }}/uploads.txt
+          CMD: ${{ inputs.cmd || 'tick' }}
+        run: node scripts/render-queue.mjs "$CMD" | tee -a "$GITHUB_STEP_SUMMARY"

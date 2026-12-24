@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-05T13:00",
+  "since": "2026-12-24T17:45",
+  "inputs": {
+    "scene": "zip_split",
+    "name": "c3-why-zip-splits",
+    "frames": "588",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-zip-splits",
+    "captions": "zip_split.captions.json",
+    "sound": "snd_zip_split.py",
+    "voice_run": "51569945827"
+  }
+}

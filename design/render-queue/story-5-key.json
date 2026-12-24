@@ -1,0 +1,15 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-28T13:00",
+  "since": "2026-12-24T17:45",
+  "order": 80,
+  "inputs": {
+    "scene": "story_key",
+    "name": "story-5-key",
+    "frames": "756",
+    "samples": "24",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "workflow": "blender.yml",
+  "posts": "2026-12-27T17:30",
+  "since": "2026-12-24T17:45",
+  "order": 60,
+  "inputs": {
+    "scene": "pad",
+    "name": "tech-stick-drift",
+    "frames": "720",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-stick-drift",
+    "captions": "pad.captions.json",
+    "sound": "private"
+  }
+}
