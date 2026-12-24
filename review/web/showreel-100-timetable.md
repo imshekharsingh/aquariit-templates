@@ -22,4 +22,4 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 8. Sound: PASS: real recordings (paper, cardboard, wood, CC0), one for each visible action, a quiet place underneath, no music; every word at least 5 dB over the effects; about -14 LUFS. Measured, not listened to by a person yet
 10. Facts: PASS: MDN position (sticky is offset from the nearest scrolling ancestor, needs an inset). Tested in Chromium in a table with overflow-x: auto: the name cell sits at -198 px plain, 0 px with position: sticky; left: 0; without a background the numbers show through
 11. Post data: PASS: captions.json entry (channel, postOn 2026-12-25, postAt 17:30, caption, keywords, sources); caption ends with the follow line and a question
-17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 4.6 of 255, measured on the moving cut
+17. Strobes: PASS: FLOW: strobes 0; largest brightness step between two frames 6.1 of 255, measured on the moving cut

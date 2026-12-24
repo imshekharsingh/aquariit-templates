@@ -4,11 +4,12 @@ S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-burst'
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
 cream=mat('cream',(.95,.93,.87),.5); pale=mat('pale',(.70,.86,.80),.5); deep=mat('deep',(.004,.045,.04),.35,coat=.4); honey=mat('honey',(1.,.56,.14),.4,coat=.3); counter=mat('counter',(.22,.52,.47),.75,sheen=.2); wool=mat('wool',(.85,.14,.07),.8,sheen=.4); milk=mat('milk',(.95,.92,.87),.14,coat=1.); grey=mat('grey',(.55,.56,.60),.8,sheen=.4); pink=mat('pink',(.95,.45,.42),.5)
 # --- when things happen (s), from the word times of the voice take
-B=dict(up=[-.25,3.45,11.75],down=[2.0,8.4,99],code=9.95,frame=10.75)
+B=dict(up=[-.25,3.45,11.75],down=[2.0,8.4,99],more=[6.45,7.6],code=9.95,frame=10.75)
 CY=-.35; PW,PH,PY=6.6,4.8,CY+1.0; BIG=.42                      # the card's centre, the photo, how much it grows
 def grown(t):
     for a,b in zip(B['up'],B['down']):
-        if a<=t<b+.8: return spring(t,a,9,5) if t<b else 1-spring(t,b,9,6)
+        more=1+.11*sum(spring(t,x,9,5) for x in B['more'] if a<x<=t)      # and a bit more on "the corners", "all of it"
+        if a<=t<b+.8: return more*(spring(t,a,9,5) if t<b else 1-spring(t,b,9,6))
     return 0.
 def clipped(t): return ease(t,B['frame'],B['frame']+.45)
 def photo(X,Y,t):
