@@ -17,6 +17,15 @@ Format (at most 6 lines):
 - Controller and waterproof phone models fixed at full size (smooth seam, round stick seats, closed seal): small cuts hide this, so draw one full-size still per model before a full render.
 - Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
 Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
+## 24 Dec 2026 ~20:45 IST · claude/post-on-the-minute · Uploads get ready early and go up at his time
+- ig-publish.yml now starts 10 min before the approved time, prepares the video and waits; src/worker.js autoReady is asked every 30 s and again in the last claim.
+- Not fit, undo, hold, switch-off, changed files or a later time while it waits: stops as if never started. Tests: scripts/qa/post-once-test.mjs part 4.
+- design/auto-post-log.md has the 24 Dec posts and the first 24 h read.
+## 24 Dec 2026 ~20:05 IST · claude/project-thread-oy02ej · Web reels: new openings go into the app
+- Fri 25 keyboard (92) and ticker trial (96-ticker) swapped 19:28 IST: `r2.yml` promote from `study/<reel>-preview`, old files kept as `study/<reel>-old-open`. A swap (or restoring a backup) always needs a new approval in the app.
+- 93-tabmono: the opening card was 20 px left of centre; centred, cover remade, renders again through the queue. 106 to 113 joined design/render-queue/.
+- Next: toggle, spinner and page jump after 20:45 IST; then the rest by date, each after the coordinator's look.
+
 ## 24 Dec 2026 ~16:15 IST · claude/project-thread-yk8mhd · Render queue
 - Big reel renders start by themselves from 17:45 IST today: one file per reel in design/render-queue/ (README.md there: how to join, limits, how to stop it).
 - .github/workflows/render-queue.yml runs scripts/render-queue.mjs: 16 machines at most, 10 around uploads, no starts 12:30-14:30, failed parts retried once.
@@ -5461,11 +5470,15 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 
 - 24 Dec 2026 ~16:05 IST (second Tech builder): all four new Tech reels say their question from the first frame, laid on in Blender finish: power bank "Is a big power bank worth it?" and 200 MP "Do you need 200 megapixels?" in the subtitle place (the product fills the top), refurbished "Which one is refurbished?" as a small top title. finish.py: a cue may have "size". Subtitles under about 0.8 s were joined or held longer.
 - 24 Dec 2026 ~15:50 IST: the repository is public, so are its run logs and attached files. r2.yml frames, studio-shots.yml and app-probe.yml print pictures and sound LOCKED with a one-time key and attach nothing; frames without a key are refused. Ask with node scripts/private-view.mjs frames "<files>" | shots [reel]. Draft, render and Blender output come next. Old logs were left as they are (client told).
+- 24 Dec 2026 ~15:50 IST: the app's For you row (client 15:26 and 15:30 IST): a closed card holds no action; a tap opens it as a sheet (what it is, details, Instagram and Shorts each with their own Open button, then Done with 5 s Undo). A reel that waits has only "Go to the reel": approving happens on its own page. New ask kind "read" (Mark as read).
 - 24 Dec 2026 ~16:10 IST (second Turns Out builder): egg dent (Tue 29) opens on "Peeling wrecks your egg? Start at this dent." (new voice_run 51567025912; the shell comes back at 2.6 s, so the dent is on screen while it is named; the tip is NC State's). Popcorn (Thu 31) and toast (Sat 2 Jan): the title ends sooner and the missing half of the first sentence is on screen. Next: Nº 12 wobbling table (Sun 3 Jan), Nº 14 zip that splits open (Tue 5 Jan).
 
 - 24 Dec 2026 ~16:00 IST (web new-look trials): the client sent the timetable back for a dark look ("aligns with web channels theme"). All eight scenes (100 to 107) are dark now: README "Paper look" 7 has the colours. Lessons: an all-dark roll can't be seen, so rolling sheets have a warm yellow back; the page must be a step lighter than the desk; glossy sheets reflect the lamp over their words. The timetable renders again tonight at 17:45 IST, then the dropdown.
 - 24 Dec 2026 ~16:00 IST: the client's reference pictures are locked too: node scripts/private-view.mjs refs [ids] | study '<json>'; asks.yml attaches no files; r2.yml frames also reads c/refs/.
+- 24 Dec 2026 ~16:45 IST (second Turns Out builder): two new hidden Turns Out reels, scenes, words, sounds, covers and post text in: Nº 12 wobbling table (Sun 3 Jan, c3-why-table-wobbles, 588 frames, voice_run 51569917114) and Nº 14 zip that splits open (Tue 5 Jan, c3-why-zip-splits, 588 frames, voice_run 51569945827). Both wait for the shared render queue. The egg cover now says "Peeling wrecks your egg?" to match its opening.
 - 24 Dec 2026 18:35 IST: the reworked zoom reel (Tech, tonight 21:30) is up for the client's approval; the crying baby reel has its words and cover, still hidden.
 - 24 Dec 2026 ~18:50 IST: up for the client's approval: manhole (Fri 25, 13:00), dog at the bus stop (Fri 25, 13:00), tree by the gate (Sat 26, 13:00).
 - 24 Dec 2026 ~19:05 IST: re.toggle films are made by toggle-film.yml from scripts/toggle/<piece> (source, lettering, CC0 recordings), compared with the film that was looked at, and kept only in R2 as v/<reel>.mp4.
 - 24 Dec 2026 ~19:20 IST: the first re.toggle piece, "Do not disturb" (tonight 20:30), is up for the client's approval.
+- 24 Dec 2026 ~19:40 IST: re.toggle Winter (Fri), Pause (Sat), Mute (Sun), Record (Mon), Brightness (Tue) Focus (Wed 30), Snooze (Thu 31), Lock (Fri 1 Jan) and Undo (Sat 2 Jan), all 20:30, are up for the client's approval.
+- 24 Dec 2026 ~20:45 IST (new-look web trials): the dropdown trial (showreel-101-menusnap, Sat 26 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry. Its cover picture changed after the finish run: run r2.yml action cover, dst showreel-101-menusnap, once this is on main and before the client approves it. The other eleven new-look trials are in the render queue and stay hidden until each film is looked at.

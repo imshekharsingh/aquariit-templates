@@ -1,0 +1,1 @@
+-crf 16 -preset slow -aq-mode 3 -aq-strength 1.1 -x264-params deblock=-1,-1:psy-rd=1.0,0.15

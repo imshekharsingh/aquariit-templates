@@ -22,3 +22,11 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 | 23 Dec 21:45 | web | trials | Trial dry runs 51375070325 (35-list, 24-r) + 51375075839 (91-btnwiggle, 24): trial_params MANUAL accepted, processed, NOT published. "trials" switched ON (coordinator). | - |
 | 24 Dec 09:35 | story | showreel-story-1-dad-texts | Dry run 51504790254 OK (73 s processing, cover yes, caption 304 chars, nothing published). Story studio switch ON; goes up 24 Dec 20:00 IST only if he approves it. | (to compare after the post) |
 | 24 Dec 13:01 | web | showreel-35-list (trial 24-r) | FIRST STUDIO TRIAL, run 51536488936, posted once, Short KEdCIWKGSRE. The client then shared it to everyone by accident and deleted it; put up again as a trial on his ask ("again"). | (compare the new post only) |
+| 24 Dec 14:01 | web | showreel-91-iconwords-nov | Posted once, Short up too. https://www.instagram.com/reel/DhUx2RCJMUP/ | 921 reach in ~6 h |
+| 24 Dec 14:02 | c3 | showreel-c3-why-escalator-brushes | Posted once, Short up too. https://www.instagram.com/reel/DhUx600ta8a/ | 1,207 reach in ~6 h, 8 shares |
+| 24 Dec 14:24 | web | showreel-35-list (trial 24-r, again) | Posted once, Short up too (none the second time, on purpose). https://www.instagram.com/reel/DhU0avXiijQ/ | 46 reach in ~6 h |
+| 24 Dec 17:03 | story | showreel-story-1-dad-texts | Posted once, Short up too. https://www.instagram.com/reel/DhVGlhMKaEa/ | 1,107 reach in ~3.4 h, 1 follower, 43 likes |
+| 24 Dec 17:31 | web | Pay button (trial 24) | Posted once, Short up too. https://www.instagram.com/reel/DhVJ5cNPI72/ | 148 reach in ~3 h |
+| 24 Dec 20:01 | tech | School play zoom | Posted once, Short up too. https://www.instagram.com/reel/DhVbGL2hXrG/ | (read at 24 h) |
+| 24 Dec 20:32 | toggle | Do not disturb | Posted once, Short up too. https://www.instagram.com/reel/DhVelkEh4ab/ | (read at 24 h) |
+| 24 Dec 20:20 | c3 | showreel-c3-why-plane-window | 24 h read of the first studio post. | 158 reach, skip 50 %, hold 37 %. The other studio uploads reached 900-1,200 in hours, so the upload itself is not the cause; the opening is the likelier one (not proven). |

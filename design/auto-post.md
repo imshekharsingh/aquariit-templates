@@ -44,7 +44,12 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
 ## Timeline of one post
 - His time - 60 min: the Worker's 2-minute cron looks at it. Anything that would stop it (hidden, no video, a trial) = one push
   "won't post by itself: <reason>".
-- His time: the cron claims the post (one ig_publish row per reel = the lock) and starts ig-publish.yml (auto=1) with the GitHub key in the Worker.
+- His time - 10 min (24 Dec 2026): the cron claims the post (one ig_publish row per reel = the lock) and starts ig-publish.yml (auto=1) with the GitHub key in
+  the Worker. The job gets the video ready on Instagram, then waits for his time ("Ready, waiting for his time") and asks the app every 30 s. A free machine
+  and Instagram's processing used to make posts 1 to 6 min late.
+- Nothing is published before his time, and the app is asked again inside the last claim (autoReady in src/worker.js): a Not fit, an undone approval, a hold, a
+  channel switched off, a changed video, cover or caption (even if approved again), or a later time stops it. Then it counts as never started: no failed mark,
+  no push, no try used, no Short; the cron starts it again when it should. Moved to an earlier time: it goes up at the next question.
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
