@@ -38,7 +38,7 @@ for i,n in enumerate(('one','two','three')): sheet(n,8.0,6.0,.5,.12,pic(n,.35,.4
 cod=sheet('code',10.4,3.8,.4,.14,pic('code',.35,.4),deep,deep,code,NF,60,40)
 touch=lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.97,.95,.90),.12,trans=.12,ior=1.3,coat=1.),seg=72,bevel=.03)
 mesh('counter',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[counter],smooth=False)
-# --- things from a holiday
+# --- one thing from a holiday
 def at(o,x,y,z=0,rz=0): o.location=(x,y,TABLE+z); o.rotation_euler=(0,0,rz); return o
 cm=empty('camera_'); at(cm,-5.6,9.4,0,.5); cm.scale=(.8,)*3
 for o in(rbox('body',4.6,1.7,2.9,.5,coral,.12),lathe('ring',[(0,0),(1.15,0),(1.15,.9),(1.0,1.0),(.85,.7),(0,.7)],m=black,seg=96),lathe('glass',[(0,.72),(.5,.68),(.84,.6)],m=mat('lens',(.02,.03,.08),.03,coat=1.),seg=96),lathe('knob',[(0,0),(.38,0),(.38,.35),(.32,.4),(0,.4)],m=steel,seg=48),rbox('band',4.64,1.74,.9,.5,cream,.05)):
@@ -46,19 +46,6 @@ for o in(rbox('body',4.6,1.7,2.9,.5,coral,.12),lathe('ring',[(0,0),(1.15,0),(1.1
     if o.name.startswith(('ring','glass')): o.rotation_euler=(math.pi/2,0,0); o.location=(.2,-.85,1.45)
     if o.name.startswith('knob'): o.location=(1.5,0,2.9)
     if o.name.startswith('band'): o.location=(0,0,1.0)
-def scallop(x,y,s,rz,m):
-    v=[];f=[];n,h=80,24
-    for i in range(h+1):
-        u=i/h
-        for j in range(n+1):
-            a=(j/n-.5)*2.5; r=u*(1.6+.05*math.cos(a*22)); v.append((r*math.sin(a)*s,r*math.cos(a)*s,s*(.62*math.sin(math.pi*min(1,u*.93+.07))**.8*math.cos(a*.9)+.07*u*math.cos(a*22))))
-    for i in range(h):
-        for j in range(n): f.append((i*(n+1)+j,i*(n+1)+j+1,(i+1)*(n+1)+j+1,(i+1)*(n+1)+j))
-    return at(mesh('scallop',v,f,[m],sharp=180),x,y,.03,rz)
-scallop(3.2,-11.4,1.0,-.4,shell); scallop(5.2,-10.0,.6,.7,cream)
-rng=np.random.default_rng(3); stone=[cream,sand,mat('grey',(.42,.42,.50),.6),teal]
-for i in range(7):
-    s=rng.uniform(.18,.42); o=lathe('pebble',[(0,0),(.7*s,.02),(s,.3*s),(.7*s,.58*s),(0,.62*s)],m=stone[i%4],seg=40,sharp=180); at(o,rng.uniform(-6,6),rng.uniform(-12.5,-9.6),0,rng.uniform(0,6)); o.scale.y=rng.uniform(.65,1)
 light()
 cam=camera(60)
 SHOT=[(-3,-1.1,.2,24,42,22,10,.75),(1.7,-1.0,.1,24.5,41,20,9,.7),(4.6,-.8,-.5,27.5,37,16,7,.6),(8.6,-.7,-.6,28.5,35,13,5,.55),(11.0,-.1,-.8,34.5,27,8,3,.5),(18,-.05,-.8,34.8,23,6,2,.45)]
