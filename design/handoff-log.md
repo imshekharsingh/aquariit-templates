@@ -5456,3 +5456,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~18:50 IST: up for the client's approval: manhole (Fri 25, 13:00), dog at the bus stop (Fri 25, 13:00), tree by the gate (Sat 26, 13:00).
 - 24 Dec 2026 ~19:05 IST: re.toggle films are made by toggle-film.yml from scripts/toggle/<piece> (source, lettering, CC0 recordings), compared with the film that was looked at, and kept only in R2 as v/<reel>.mp4.
 - 24 Dec 2026 ~19:20 IST: the first re.toggle piece, "Do not disturb" (tonight 20:30), is up for the client's approval.
+- 24 Dec 2026 ~19:40 IST: re.toggle Winter (Fri), Pause (Sat), Mute (Sun) and Record (Mon), all 20:30, are up for the client's approval.
