@@ -1,6 +1,6 @@
 """Earbuds and the crying baby, told with water.  python3 tank.py <glass|roar|cry> <pct> <spp> <out.png>"""
 from cabin import *; A=sys.argv; TZ=-1.95
-WAT=mat('wat',(.55,.86,.99),.0,trans=1.,ior=1.30,emit=.055,ecol=(.10,.52,.90)); TNK=mat('tnk',(.97,.995,1.),.0,trans=1.,ior=1.10); RIMG=mat('rimg',(.86,.97,1.),.06,coat=1.,emit=.22,ecol=(.80,.95,1.)); 
+WAT=mat('wat',(.55,.86,.99),.0,trans=1.,ior=1.30,emit=.055,ecol=(.10,.52,.90)); TNK=mat('tnk',(.97,.995,1.),.0,trans=1.,ior=1.008); RIMG=mat('rimg',(.86,.97,1.),.06,coat=1.,emit=.22,ecol=(.80,.95,1.)); 
 def clear(m,tint):
     "light passes straight through for shadows, so the tray below stays bright"
     k=N(m); out=m.node_tree.nodes['Material Output']; lp=k.n('ShaderNodeLightPath'); k.l(k.n('ShaderNodeMixShader',{0:k.math('MAXIMUM',lp.outputs['Is Shadow Ray'],lp.outputs['Is Diffuse Ray']),1:k.b.outputs[0],2:k.n('ShaderNodeBsdfTransparent',{'Color':(*tint,1)}).outputs[0]}).outputs[0],out.inputs[0]); return m
@@ -17,7 +17,7 @@ def tank(x0,x1,y0,y1,z0,h,th=.06):
     for P_ in(rr_(x0-th,x1+th,y0-th,y1+th,.05),rr_(x0,x1,y0,y1,.02)): sp=q.splines.new('POLY'); sp.points.add(len(P_)-1); sp.points.foreach_set('co',[v for x,y in P_ for v in(x,y,0,1)]); sp.use_cyclic_u=True
     q.materials.append(TNK); o=link(bpy.data.objects.new('tw',q)); o.location.z=z0+h/2
     for P_,r in((rr_(x0-th*.5,x1+th*.5,y0-th*.5,y1+th*.5,.035),.017),): tube('trim',[(x,y,z0+h) for x,y in P_],r,RIMG,seg=12,cyc=True); tube('trimb',[(x,y,z0+.012) for x,y in P_],.010,RIMG,seg=8,cyc=True)
-    for x,y in((x0-th*.6,y0-th*.6),(x1+th*.6,y0-th*.6),(x0-th*.6,y1+th*.6),(x1+th*.6,y1+th*.6)): tube('tve',[(x,y,z0+.01),(x,y,z0+h)],.013,RIMG,seg=12)
+    for x,y in((x0-th*.6,y0-th*.6),(x1+th*.6,y0-th*.6),(x0-th*.6,y1+th*.6),(x1+th*.6,y1+th*.6)): tube('tve',[(x,y,z0+.01),(x,y,z0+h+.01)],.013,RIMG,seg=12)
 def duck(loc,k=.3,yaw=0,tilt=0):
     r=empty('duck'); r.location=loc; r.scale=(k,)*3; r.rotation_euler=(math.radians(tilt),math.radians(tilt*.5),math.radians(yaw))
     body=U(.22,ell((0,0,.05),(1.25,.92,.62)),ell((-1.05,0,.42),(.42,.50,.28)),ell((.62,0,.95),(.62,.60,.60))); f=U(.05,body,ell((-.15,.86,.18),(.62,.16,.34)),ell((-.15,-.86,.18),(.62,.16,.34)))
