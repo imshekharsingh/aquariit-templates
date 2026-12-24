@@ -7,12 +7,12 @@ import { readFileSync, appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 // the next reel to upload: null with a reason when there is none
-export function nextUp(sh, posted, today, hourIST) {
+export function nextUp(sh, posted, today, hourIST, held = []) {
   const b = (sh && sh.backlog) || {};
   if (!b.on) return { reel: null, why: 'the backlog is switched off' };
   if (b.from && today < b.from) return { reel: null, why: `it starts on ${b.from}` };
   if (hourIST >= 12) return { reel: null, why: 'too late today: the new reels can go up from 13:00 IST' };   // GitHub can start a scheduled run hours late
-  const reel = (b.reels || []).find((r) => !posted[r]);
+  const reel = (b.reels || []).find((r) => !posted[r] && !held.includes(r));
   if (!reel) return { reel: null, why: 'every reel in the queue is up: add more' };
   const w = (sh.reels || {})[reel];
   if (!w || !w.title || !w.description || !w.ok) return { reel: null, why: `${reel} has no title, description or "ok" line in shorts.json`, bad: true };
@@ -30,8 +30,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (let i = 0; i < 5 && !posted; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
     try { const r = await fetch(SITE + '/api/shorts', { headers: { Cookie: cookie, 'X-Requested-With': 'reel' } }); if (r.ok) posted = (await r.json()).posted || null; } catch { /* again */ } }
   if (!posted) die('The app did not say what is uploaded. Nothing was picked.');
+  let held = null;   // the ones he took out in the app (Today, Web old Shorts); a fault is never read as "none"
+  for (let i = 0; i < 5 && !held; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
+    try { const r = await fetch(SITE + '/api/auto', { headers: { Cookie: cookie, 'X-Requested-With': 'reel' } }), j = r.ok ? await r.json() : null; if (j && Array.isArray(j.held)) held = j.held; } catch { /* again */ } }
+  if (!held) die('The app did not say what was taken out. Nothing was picked.');
   const now = new Date(Date.now() + 5.5 * 3600e3), sh = JSON.parse(readFileSync(new URL('../templates/studio/shorts.json', import.meta.url), 'utf8'));
-  const n = nextUp(sh, posted, now.toISOString().slice(0, 10), now.getUTCHours());
+  const n = nextUp(sh, posted, now.toISOString().slice(0, 10), now.getUTCHours(), held);
   if (n.bad) die(n.why);
   console.log(n.reel ? `BACKLOG: ${n.reel} (${n.why})` : `BACKLOG: nothing today, ${n.why}.`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `reel=${n.reel || ''}\n`);

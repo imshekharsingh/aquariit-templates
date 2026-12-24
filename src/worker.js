@@ -1764,7 +1764,7 @@ async function autoApi(request, env) {
     return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
-  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
+  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds] });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
@@ -2001,9 +2001,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;

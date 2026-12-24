@@ -1,0 +1,226 @@
+{
+ "updated": "2026-12-24",
+ "states": [
+  "running",
+  "worked",
+  "didn't work",
+  "too early to say"
+ ],
+ "tests": [
+  {
+   "id": "web-new-look",
+   "channel": "web",
+   "question": "Do the new-look trials hold strangers better than the previous style?",
+   "with": [
+    {
+     "reel": "showreel-99-paytap",
+     "name": "Pay button",
+     "day": "2026-12-24"
+    },
+    {
+     "reel": "showreel-100-timetable",
+     "name": "Timetable",
+     "day": "2026-12-25"
+    },
+    {
+     "reel": "showreel-101-menusnap",
+     "name": "Menu slams open",
+     "day": "2026-12-26"
+    },
+    {
+     "reel": "showreel-103-swipeaway",
+     "name": "Swipe loses the page",
+     "day": "2026-12-27"
+    },
+    {
+     "reel": "showreel-102-shycard",
+     "name": "Card shakes",
+     "day": "2026-12-28"
+    }
+   ],
+   "without": [
+    {
+     "reel": "showreel-96-ticker",
+     "name": "News ticker",
+     "day": "2026-12-25"
+    },
+    {
+     "reel": "showreel-97-toggle",
+     "name": "Switch feels cheap",
+     "day": "2026-12-26"
+    },
+    {
+     "reel": "showreel-91-btnwiggle",
+     "name": "Button jumps",
+     "day": "2026-12-28"
+    }
+   ],
+   "start": "2026-12-24",
+   "answer": "2026-12-30",
+   "measure": "Who leaves in the first 3 seconds, watch time, reach and shares, 2 days after each post",
+   "note": "Only a hint: few reels, and until Sunday the two styles post at different times.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  },
+  {
+   "id": "story-opening-line",
+   "channel": "story",
+   "question": "Does one short line on screen at the start keep more people watching a story?",
+   "with": [
+    {
+     "reel": "showreel-story-3-tree",
+     "name": "The tree",
+     "day": "2026-12-26"
+    },
+    {
+     "reel": "showreel-story-4-neighbour",
+     "name": "The neighbour",
+     "day": "2026-12-27"
+    },
+    {
+     "reel": "showreel-story-6-button",
+     "name": "The wrong button",
+     "day": "2026-12-29"
+    }
+   ],
+   "without": [
+    {
+     "reel": "showreel-story-2-bus-stop",
+     "name": "The dog at the bus stop",
+     "day": "2026-12-25"
+    },
+    {
+     "reel": "showreel-story-5-key",
+     "name": "The spare key",
+     "day": "2026-12-28"
+    }
+   ],
+   "start": "2026-12-25",
+   "answer": "2027-01-01",
+   "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if that is at least 8 points lower and watch time is no worse",
+   "note": "Only a hint: three stories against two.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  },
+  {
+   "id": "web-new-opening",
+   "channel": "web",
+   "question": "Does the calmer opening, with a small question and a big card, stop more people leaving?",
+   "with": [
+    {
+     "reel": "showreel-92-kbcover",
+     "name": "Keyboard covers the button",
+     "day": "2026-12-25"
+    },
+    {
+     "reel": "showreel-93-tabmono",
+     "name": "Timer wiggles",
+     "day": "2026-12-26"
+    },
+    {
+     "reel": "showreel-95-spinwobble",
+     "name": "Spinner wobbles",
+     "day": "2026-12-27"
+    },
+    {
+     "reel": "showreel-96-popjump",
+     "name": "Page jumps sideways",
+     "day": "2026-12-28"
+    },
+    {
+     "reel": "showreel-97-listsort",
+     "name": "List teleports",
+     "day": "2026-12-29"
+    },
+    {
+     "reel": "showreel-106-headshake",
+     "name": "Header shakes",
+     "day": "2026-12-30"
+    },
+    {
+     "reel": "showreel-107-innerradius",
+     "name": "Rounded corners",
+     "day": "2026-12-31"
+    }
+   ],
+   "without": [],
+   "withoutNote": "47 earlier web reels that open with a question",
+   "start": "2026-12-25",
+   "answer": "2027-01-03",
+   "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if the middle reel is at 44% or lower; it was 48%",
+   "note": "Compared with older reels, so topic and season can play a part too.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  },
+  {
+   "id": "turns-out-you-line",
+   "channel": "c3",
+   "question": "Do more people stay when Turns Out opens with something that happens to you?",
+   "with": [
+    {
+     "reel": "showreel-c3-why-egg-dent",
+     "name": "Egg dent",
+     "day": "2026-12-29"
+    },
+    {
+     "reel": "showreel-c3-why-can-dent",
+     "name": "Drink can",
+     "day": "2026-12-30"
+    },
+    {
+     "reel": "showreel-c3-why-jeans-rivets",
+     "name": "Jeans dots",
+     "day": "2027-01-01"
+    }
+   ],
+   "without": [
+    {
+     "reel": "showreel-c3-why-tape-measure",
+     "name": "Tape measure",
+     "day": "2026-12-26"
+    },
+    {
+     "reel": "showreel-c3-why-jar-pop",
+     "name": "Jar pop",
+     "day": "2026-12-27"
+    },
+    {
+     "reel": "showreel-c3-why-popcorn-pops",
+     "name": "Popcorn",
+     "day": "2026-12-31"
+    },
+    {
+     "reel": "showreel-c3-why-toast-falls",
+     "name": "Toast",
+     "day": "2027-01-02"
+    }
+   ],
+   "start": "2026-12-26",
+   "answer": "2027-01-05",
+   "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if that is at least 8 points lower, and 42% or less",
+   "note": "Only a hint: three reels against four, and each has its own topic.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  },
+  {
+   "id": "web-follow-line",
+   "channel": "web",
+   "question": "Do more web viewers follow when every reel asks them to at the end?",
+   "with": [],
+   "withNote": "Every new web reel and trial since 24 December (reposts don't have it)",
+   "without": [],
+   "withoutNote": "Web reels from the week before 23 December",
+   "start": "2026-12-24",
+   "answer": "2027-01-05",
+   "measure": "New followers for every 1,000 people reached. It was 1.2; it worked if it reaches 2",
+   "note": "The new opening and new look started the same week, so a rise can't be credited to the follow line alone.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  }
+ ]
+}

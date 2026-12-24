@@ -292,6 +292,8 @@ jobs:
           VER=$(node scripts/showreel/versions.mjs add versions.json "$NAME" "$GITHUB_RUN_ID") || exit 1
           bash scripts/r2.sh put versions.json "c/versions/$NAME.json" || exit 1
           bash scripts/r2.sh put "out/$NAME.mp4" "v/ver/$NAME-v$VER.mp4" || echo "::warning::the v$VER copy was not kept; the newest still plays"
+          # a swapped film: a small copy of the one before it lasts past the 15-day clean-up, for the Lab's version rows (client 24 Dec 2026)
+          if [ "$VER" -gt 1 ]; then bash scripts/r2.sh lab "v/ver/$NAME-v$((VER-1)).mp4" "$NAME-v$((VER-1))" || echo "::warning::no lasting copy of v$((VER-1))"; fi
           echo "VER=$VER" >> "$GITHUB_ENV"
           # issues are public: the reel's name, version and status only, no media links and no post text (the app has both). Never "ready"
           # before the checks pass: the title is updated by "Checks result" at the end of this job.

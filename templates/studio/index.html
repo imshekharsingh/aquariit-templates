@@ -399,54 +399,13 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .facts small { color: var(--mut); font-size: 11.5px; }
 .vs { background: var(--s1); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--tx2); margin-bottom: 14px; }
 .vs b { color: var(--tx); }
-.lab-h { font: 650 20px/1.15 var(--disp); margin: 4px 0 12px; }
-.lab-ready { margin: 6px 0 22px; }
 .mini.big { width: 150px; }
-.lab-card { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; display: grid; gap: 16px; margin-top: 8px; display: flex; flex-direction: column; gap: 13px; padding: 18px 18px 16px;
   background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c, #888) 30%, transparent), transparent 65%), linear-gradient(180deg, color-mix(in srgb, var(--c, #888) 8%, var(--s1)), var(--s1)); border: 1px solid color-mix(in srgb, var(--c, #888) 22%, transparent);
   transition: transform .42s cubic-bezier(.5,0,.2,1), opacity .35s ease; }
-.lab-card.leaving { transform: translateX(-40%) rotate(-3deg) scale(.94); opacity: 0; }
-.lab-head { display: flex; align-items: center; gap: 12px; }
-.lab-head img { width: 44px; height: 44px; border-radius: 50%; background: var(--s2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #888) 60%, transparent); }
-.lab-head div { display: grid; gap: 3px; }
-.lab-ch { font: 650 16px/1.1 var(--disp); } .lab-step { font: 500 11px/1 var(--mono); color: var(--tx2); text-transform: uppercase; letter-spacing: .08em; }
-.lab-prog { display: flex; gap: 4px; }
-.lab-prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); }
-.lab-prog i.on { background: var(--c, var(--good)); } .lab-prog i.cur { background: var(--tx); }
 .lab-dock { position: fixed; z-index: 25; left: 0; right: 0; bottom: calc(66px + var(--bot)); padding: 14px 20px 12px; background: linear-gradient(transparent, var(--bg) 35%); }
 .lab-dock .btn { max-width: 520px; margin: 0 auto; display: flex; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .screen.has-dock { padding-bottom: 84px; }
-.lab-copy-l { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mut); margin-bottom: -4px; }
-.lab-copy.first { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, #888) 70%, transparent); }
-.lab-card h3 { margin: 2px 0 0; font: 650 27px/1.08 var(--disp); letter-spacing: -.02em; }
-.lab-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.lab-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 16px; color: var(--tx); line-height: 1.4; }
-.lab-steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--mono); background: rgba(255,255,255,.08); color: var(--tx2); }
-.lab-copy { display: flex; align-items: center; gap: 12px; text-align: left; background: rgba(0,0,0,.28); border-radius: 16px; padding: 14px 16px; }
-.lab-copy span { flex: 1; min-width: 0; display: grid; gap: 4px; } .lab-copy small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mut); }
-.lab-copy b { font-size: 16px; font-weight: 600; word-break: break-word; } .lab-copy svg { width: 20px; height: 20px; color: var(--tx2); flex: none; }
-.lab-copy.done svg { color: var(--good); }
-.lab-file { display: grid; gap: 8px; } .lab-file img { width: 100%; border-radius: 14px; }
-.lab-ask { display: grid; gap: 8px; } .lab-ask b { font-size: 15px; } .lab-ask textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--tx); font: inherit; font-size: 16px; padding: 12px 14px; resize: vertical; }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500 !important; font-size: 14px !important; white-space: pre-line; }
-.lab-card .post-top { margin: 0; grid-template-columns: 88px 1fr; } .lab-card .thumb .cover { width: 88px; } .lab-card .save-row { background: rgba(0,0,0,.28); }
-.lab-more { margin: 14px 4px 0; color: var(--mut); font-size: 14px; text-align: center; }
-.lab-reel-body { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: end; }
-.lab-reel-body .cover { width: 132px; }
-.lab-reel h3 { font-size: 24px; }
-.lab-next { margin: 18px 4px 0; display: grid; gap: 8px; }
-.lab-next small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mut); }
-.lab-next p { margin: 0; color: var(--dim); font-size: 15px; padding-left: 14px; border-left: 2px solid var(--s3); }
-.lab-next p.more { border: 0; padding: 0; font-size: 13px; }
-.lab-empty { background: var(--s1); border-radius: 22px; padding: 28px 20px; text-align: center; display: grid; gap: 6px; color: var(--tx2); }
-.lab-empty b { font: 650 22px/1.2 var(--disp); color: var(--tx); }
-.lab-donebtn { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 22px; padding: 14px 16px; background: var(--s1); border-radius: 16px; color: var(--tx2); font-weight: 500; }
-.lab-donebtn svg { width: 16px; height: 16px; } .lab-donebtn svg:first-child { color: var(--good); } .lab-donebtn span { flex: 1; text-align: left; }
-.lab-done { display: grid; gap: 2px; }
-.lab-done em { font-style: normal; color: var(--mut); }
-.lab-undo { color: var(--mut); font-size: 13px; padding: 6px 4px; }
-.lab-done div { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--s2); color: var(--tx2); font-size: 14px; }
-.lab-done svg { width: 16px; height: 16px; color: var(--good); }
 .archive-list { display: grid; gap: 8px; }
 .archive-list a { display: flex; justify-content: space-between; align-items: center; background: var(--s1); border-radius: 14px; padding: 15px 16px; font-weight: 500; }
 .archive-list a small { display: block; color: var(--mut); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
@@ -466,6 +425,13 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   .tabs { top: 0; bottom: 0; right: auto; width: 92px; grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: start; padding: 76px 0 0; border-top: 0; border-right: 1px solid rgba(255,255,255,.06); }
   main[data-s=today] { max-width: 1240px; } .lane .lane-go { justify-self: start; width: auto; min-width: 180px; padding: 0 28px; }
   .days { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; } .lab-dock { left: 92px; }
+}
+.lab-sub { margin: 2px 0 22px; color: var(--tx2); font-size: 16px; } .lab-row { margin: 0 0 30px; } .lab-row h2, .lab-tests h2 { margin: 0 0 3px; font: 650 21px/1.2 var(--disp); letter-spacing: -.01em; } .lab-row h2 span { color: var(--c); } .lab-d { margin: 0 0 12px; color: var(--tx2); }
+.lab-vs { display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; } .lab-vs::-webkit-scrollbar { display: none; } .lab-v { flex: 0 0 112px; text-align: left; align-self: flex-start; } .lab-vs.four { gap: 8px; } .lab-vs.four .lab-v { flex-basis: 82px; }
+.lab-pic { display: grid; place-items: center; text-align: center; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--s2); border: 1px solid var(--line); color: var(--mut); font-size: 13px; } .lab-pic img { width: 100%; height: 100%; object-fit: cover; } .lab-v.now .lab-pic { border: 2.5px solid var(--c); }
+.lab-v b { display: block; margin: 8px 0 1px; font: 650 19px/1.15 var(--disp); } .lab-v b.lab-hi { color: var(--good); } .lab-vs.four small { white-space: nowrap; } .lab-v small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--tx2); } .lab-v small.on { color: var(--c); font-weight: 600; } .lab-l { margin: 14px 0 0; padding: 12px 15px; border-radius: 16px; background: var(--s1); color: var(--tx2); } .lab-l b { color: var(--tx); } .lab-what { margin: 0; font: 650 19px/1.25 var(--disp); }
+.lab-tests h2 { margin-bottom: 12px; } .test { display: grid; gap: 6px; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); } .test > b { font-weight: 600; font-size: 16px; line-height: 1.3; } .test > span:not(.pill) { font-weight: 600; font-size: 14px; } .test .res { color: var(--good); } .test small { color: var(--mut); font-size: 13.5px; }
+.tst { gap: 6px !important; } .tst h3 { margin: 12px 0 0; font: 650 16px/1.3 var(--disp); } .tst p { margin: 0; color: var(--tx2); } .tst .tl { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--s2); color: var(--tx); } .tst .tl span:last-child { color: var(--tx2); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -541,7 +507,8 @@ function load(){
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
     get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
     get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
-    get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; }, function(){ S.ytWords = {}; }),
+    get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; S.old = (j && j.backlog) || {}; }, function(){ S.ytWords = {}; }),
+    get('/studio/lab.json').then(function(j){ S.labRows = (j && j.rows) || []; }, function(){ S.labRows = false; }), get('/studio/tests.json').then(function(j){ S.tests = (j && j.tests) || []; }, function(){ S.tests = false; }),
     labLoad(),
     get('/studio/profiles.json').then(function(j){ S.pf = j || {}; }, function(){ S.pf = { error: true }; }),
     cfgP, profP,
@@ -669,7 +636,6 @@ function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body >
   document.getElementById('date').textContent = SCREEN === 'profiles' ? '' : niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN))); });
   var n = S.caps && !needErr() ? soonCards().filter(function(c){ return !c.note; }).length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
-  var ln = labOpen().length, ld = document.getElementById('lab-dot'); ld.hidden = true; ld.textContent = ''; void ln;   // one thing at a time: a dot, never a count
   ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive, profiles: drawProfiles })[SCREEN](box);
   var i = 0; Array.prototype.forEach.call(box.querySelectorAll('.lineup > *, .lane, .strip > *, .gcard, .lab-card, .cal-day, .wall > button, .tot > div, .archive-list > a, .usage'), function(e){ e.classList.add('rise'); e.style.setProperty('--i', Math.min(i++, 14)); });
   if (y && !box.classList.contains('enter')) window.scrollTo(0, y); }
@@ -677,11 +643,11 @@ function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body >
 // TODAY = the day view (client 23 Dec 2026: "It should be easy for me to look at it and understand where we stand for the day. There shouldn't be any
 // gaps"): one line on what needs him, then each day of the coming week with one row per lane (web main, web trial, Tech, Turns Out, storytelling) and
 // Instagram and YouTube Shorts side by side. An empty row still shows, saying what is missing and who has it. One main button per reel.
-var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web main' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'web-new', ch: 'web', kind: 'trial', look: 'new', name: 'Web new look' }, { id: 'web-repost', ch: 'web', kind: 'trial', look: 'repost', name: 'Web repost' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
+var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web main' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'web-new', ch: 'web', kind: 'trial', look: 'new', name: 'Web new look' }, { id: 'web-repost', ch: 'web', kind: 'trial', look: 'repost', name: 'Web repost' }, { id: 'web-old', ch: 'web', kind: 'short', name: 'Web old Shorts' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
 function lanes(){ return (S.cfg && Array.isArray(S.cfg.lanes) && S.cfg.lanes.length) ? S.cfg.lanes : LANES_DEF; }
 function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st[id].answer ? st[id].answer : null; }
 // the items of one lane on one day
-function laneItems(L, d){ return dayItems(d).filter(function(x){ return rowId(x) === L.id; }); }
+function laneItems(L, d){ if (L.kind === 'short') return oldShorts().filter(function(x){ return x.day === d; }); return dayItems(d).filter(function(x){ return rowId(x) === L.id; }); }
 // Instagram cell: [state word, detail, tone]
 var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], unknown: ['Can\u2019t check right now', 'none'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
@@ -712,6 +678,23 @@ function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[
   w.appendChild(el('b', null, (ST[c.st] || [c.st])[0])); if (c.line) w.appendChild(el('span', null, c.line));
   if (c.link) { var a = el('a', 'cell-link', 'Open'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', function(e){ e.stopPropagation(); }); w.appendChild(a); }
   return w; }
+// OLDER WEB REELS ON SHORTS (shorts.json "backlog", one each morning about 9:07; he approved the list on 24 Dec 2026, so nothing here asks him). The day of each
+// is worked out as the uploader does it (scripts/yt-backlog.mjs): the queue in order, one a day, without the ones already up or taken out
+function oldShorts(){ var b = S.old || {}, held = (S.auto && S.auto.held) || [], up = S.shorts || {}, out = [], t = today(), d = b.from && b.from > t ? b.from : t; if (!b.on) return out;
+  var upToday = false; (b.reels || []).forEach(function(n){ if (up[n]) { var x = { kind: 'short', name: n, ch: 'web', day: istDay(up[n].at) || t, at: '09:07', st: 'posted', short: up[n] }; if (x.day === t) upToday = true; out.push(x); } });
+  if (d === t && (upToday || istNow().getUTCHours() >= 12)) d = addDays(t, 1);
+  (b.reels || []).forEach(function(n){ if (!up[n] && held.indexOf(n) < 0) { out.push({ kind: 'short', name: n, ch: 'web', day: d, at: '09:07', st: 'queued' }); d = addDays(d, 1); } });
+  return out; }
+function oldOut(){ var held = (S.auto && S.auto.held) || [], up = S.shorts || {}; return ((S.old || {}).reels || []).filter(function(n){ return held.indexOf(n) >= 0 && !up[n]; }); }
+function holdOld(n, on, b){ b.disabled = true; return sendJson('/api/auto', { reel: n, hold: on }).then(function(){ return again('/api/auto'); }).then(function(j){ S.auto = j; keepSeen('auto', j); draw(); toast(on ? 'Taken out: it won\u2019t go up' : 'Back in the list'); return true; }, function(){ b.disabled = false; toast('Not saved. Nothing changed, try again.', true); return false; }); }
+function openOld(x){ var body = el('div', 'rv'), foot = el('div', 'sh-foot'), hd = el('div'), nm = el('span', 'pill huge', 'Web old Shorts'), up = x.st === 'posted'; nm.setAttribute('data-ch', 'web'); hd.appendChild(nm); hd.appendChild(el('p', 'rv-place', up ? 'Up since ' + relDay(x.day).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(x.day)) : relDay(x.day) + ', about 9 AM')); hd.appendChild(el('h2', 'rv-title', titleOf(x.name)));
+  body.appendChild(player(x.name)); body.appendChild(el('p', 'sub', up ? 'It\u2019s on YouTube Shorts.' : 'You approved this list on 24 Dec. It goes to YouTube Shorts only.'));
+  if (up && x.short.url) { var a = el('a', 'btn full', 'Open on Shorts'); a.href = x.short.url; a.target = '_blank'; a.rel = 'noopener'; foot.appendChild(a); }
+  else if (!up) { var b = el('button', 'btn full', 'Take it out'); b.type = 'button'; b.setAttribute('data-act', 'out'); b.addEventListener('click', function(){ holdOld(x.name, true, b).then(function(ok){ if (ok) closeSheet(); }); }); foot.appendChild(b); }
+  openSheet(hd, body, foot); }
+function oldRow(L, d, x){ var r = el('div', 'lane done tap'), mid = el('div', 'lane-mid'), th = el('div', 'lane-th'), im = new Image(), top = el('div', 'lane-top'), p = el('span', 'pill big', L.name), l = el('p', 'lane-l' + (x.st === 'posted' ? ' t-good' : '')); r.setAttribute('data-lane', L.id); r.setAttribute('data-day', d); r.setAttribute('data-old', x.name); r.setAttribute('data-shorts', x.st); p.setAttribute('data-ch', L.ch);
+  im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); top.appendChild(p); if (x.st !== 'posted') top.appendChild(el('b', 'lane-at', '9 AM')); mid.appendChild(top); mid.appendChild(el('p', 'lane-t', titleOf(x.name)));
+  l.appendChild(el('span', 'k', 'Shorts')); l.appendChild(el('b', null, x.st === 'posted' ? 'Posted' : 'In the list')); if (x.st === 'posted' && x.short.at) l.appendChild(el('span', null, istTime(x.short.at))); mid.appendChild(l); r.appendChild(th); r.appendChild(mid); r.addEventListener('click', function(){ openOld(x); }); return r; }
 // one row per lane and day. A lane with no reel is one quiet line (the channel and why), so gaps show without taking a card's room.
 // A missing YouTube channel or Instagram account is one quiet line here; the Add buttons live once, in "To set up" at the end of Today.
 function laneRow(L, d, x, next){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
@@ -736,7 +719,7 @@ function setupItems(){ var out = [], yt = (S.cfg && S.cfg.youtube) || {};
   lanes().forEach(function(L){ if (L.instagram) out.push({ id: 'setup-ig-' + L.ch, what: 'Instagram account for ' + L.name, ask: 'Paste the new Instagram account (@handle)' }); });
   Object.keys(yt).forEach(function(k){ var y = ytOf(k); if (y.st !== 'missing' && y.st !== 'connect') return; var L = lanes().filter(function(l){ return l.ch === k && l.kind === 'main'; })[0]; out.push({ id: 'setup-yt-' + k, what: 'YouTube channel for ' + (L ? L.name : chName(k)) + (k === 'web' ? ' (trials too)' : ''), ask: 'Paste the new YouTube channel link', link: y.link }); });
   return out; }
-function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filter(function(x){ return !(x.t && x.t.reel); }) : [], pn = pfTodo().length; if (!items.length && !lab.length && !pn) return;
+function setupBlock(box){ var items = setupItems(), pn = pfTodo().length; if (!items.length && !pn) return;
   var w = el('section', 'setup'); w.appendChild(el('h2', null, 'To set up')); if (items.length) w.appendChild(el('p', 'setup-sub', 'You\u2019re creating these. Paste each one here when it\u2019s ready.'));
   if (pn) { var pr = el('div', 'setup-row'); pr.setAttribute('data-id', 'profiles'); pr.appendChild(el('span', null, 'Channel details: ' + pn + (pn === 1 ? ' thing' : ' things') + ' to check')); var pb = el('button', 'cell-add', 'Open'); pb.type = 'button'; pb.addEventListener('click', function(){ PF = null; go('profiles'); }); pr.appendChild(pb); w.appendChild(pr); }
   items.forEach(function(it){ var row = el('div', 'setup-row'), v = setupOf(it.id); row.setAttribute('data-id', it.id); row.appendChild(el('span', null, it.what));
@@ -744,7 +727,6 @@ function setupBlock(box){ var items = setupItems(), lab = S.lab ? labOpen().filt
     else if (v) row.appendChild(el('small', null, 'Added \u00b7 the studio connects it'));
     else { var ab = el('button', 'cell-add', 'Add'); ab.type = 'button'; ab.addEventListener('click', function(){ var t = prompt(it.ask); if (t && t.trim()) labPost({ id: it.id, answer: t.trim() }, ab, 'Saved: the studio sets it up'); }); row.appendChild(ab); }
     w.appendChild(row); });
-  if (lab.length) { var lr = el('div', 'setup-row'); lr.setAttribute('data-id', 'lab'); lr.appendChild(el('span', null, (lab[0].t && lab[0].t.title ? labFill(lab[0].t.title) : 'A step in the Lab') + (lab.length > 1 ? ' (+' + (lab.length - 1) + ' more)' : ''))); var lb = el('button', 'cell-add', 'Open'); lb.type = 'button'; lb.addEventListener('click', function(){ go('lab'); }); lr.appendChild(lb); w.appendChild(lr); }
   box.appendChild(w); }
 // Stories (23 Dec 2026): finished films of a channel whose account does not exist yet, only to watch: covers in posting order, a tap plays.
 // studio.json stories { line, items: [{ reel, title, video, cover }] }: video = a stored preview (/reels/study/...), else the reel's own; no video = not shown
@@ -871,7 +853,7 @@ function rowBar(box){ var row = rowPick(), all = waiting(), known = !needErr(), 
     if (known && n) { c.appendChild(el('i', null, String(n))); c.setAttribute('aria-label', L.name + ', ' + n + ' to approve'); } c.addEventListener('click', function(){ S.rowX = st.scrollLeft; setRow(L.id); }); st.appendChild(c); });
   bar.appendChild(st); box.appendChild(bar); var on = st.querySelector('[aria-pressed=true]'); st.scrollLeft = S.rowX || 0; st.addEventListener('scroll', function(){ S.rowX = st.scrollLeft; }, { passive: true });
   if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - 20;
-  if (row) { var L = lanes().filter(function(l){ return l.id === row; })[0], n = waiting(row).length, h = el('div', 'rows-on'), x = el('button', 'btn', 'Show all'); h.setAttribute('data-ch', L.ch); var w = el('p'); w.appendChild(el('b', null, 'Only ' + L.name)); w.appendChild(el('span', null, !known ? 'Can\u2019t check right now' : n ? n + ' to approve' : 'Nothing to approve')); h.appendChild(w); x.type = 'button'; x.addEventListener('click', function(){ S.rowX = 0; setRow(''); }); h.appendChild(x); box.appendChild(h); }
+  if (row) { var L = lanes().filter(function(l){ return l.id === row; })[0], n = waiting(row).length, h = el('div', 'rows-on'), x = el('button', 'btn', 'Show all'); h.setAttribute('data-ch', L.ch); var w = el('p'); w.appendChild(el('b', null, 'Only ' + L.name)); w.appendChild(el('span', null, row === 'web-old' ? 'Approved, one each morning' : !known ? 'Can\u2019t check right now' : n ? n + ' to approve' : 'Nothing to approve')); h.appendChild(w); x.type = 'button'; x.addEventListener('click', function(){ S.rowX = 0; setRow(''); }); h.appendChild(x); box.appendChild(h); }
   return row; }
 // the approved reel that goes out next
 function nextUp(){ var now = Date.now() - 6e4, best = null; for (var k = 0; k < 7 && !best; k++) dayItems(addDays(today(), k)).forEach(function(x){ if (x.st !== 'ready' || Date.parse(x.day + 'T' + x.at + ':00+05:30') < now) return; if (!best || x.at < best.at) best = x; }); return best ? rkey(best) : null; }
@@ -885,14 +867,16 @@ function drawToday(box){
     // the lanes in their fixed order, then the ones with nothing, one line each
     var empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
       // none: the lanes with nothing chosen share one line
-    lanes().forEach(function(L){ if (row && L.id !== row) return; var its = laneItems(L, d); if (!its.length) { if (row || L.look === 'repost' || (L.id === 'web-trial' && dayItems(d).some(function(x){ return x.repost; }))) return;   // a repost takes the trial's slot, so neither is a gap
+    lanes().forEach(function(L){ if (row && L.id !== row) return; var its = laneItems(L, d); if (!its.length) { if (row || L.look === 'repost' || L.kind === 'short' || (L.id === 'web-trial' && dayItems(d).some(function(x){ return x.repost; }))) return;   // a repost takes the trial's slot, so neither is a gap
         if (L.soon && igCell(L, null, d).st === 'none') { if (!k) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
+      if (L.kind === 'short') { its.forEach(function(x){ sec.appendChild(oldRow(L, d, x)); }); return; }
       its.forEach(function(x){ sec.appendChild(laneRow(L, d, x, rkey(x) === nextKey)); }); });
     if (row && !sec.querySelector('.lane')) continue;   // one row picked: only the days that have a reel
     empty.forEach(function(e){ sec.appendChild(e); });
     if (none.length) { var nr = el('div', 'lane-none'); nr.appendChild(el('span', 'lane-why', 'Not chosen yet')); none.forEach(function(L){ var np = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); np.setAttribute('data-ch', L.ch); np.setAttribute('data-lane', L.id); np.setAttribute('data-day', d); np.setAttribute('data-ig', 'none'); np.setAttribute('data-shorts', 'none'); nr.appendChild(np); }); sec.appendChild(nr); }
     soon.forEach(function(L){ var sr = el('div', 'lane-soon'), sp = el('span', 'pill', L.name); sp.setAttribute('data-ch', L.ch); sr.setAttribute('data-lane', L.id); sr.setAttribute('data-day', d); sr.setAttribute('data-ig', 'none'); sr.appendChild(sp); sr.appendChild(el('span', 'lane-why', L.soon)); sec.appendChild(sr); });
     days.appendChild(sec); }
+  if (row === 'web-old') oldOut().forEach(function(n){ var r = el('div', 'setup-row'), b = el('button', 'cell-add', 'Put it back'); r.appendChild(el('span', null, titleOf(n) + ' \u00b7 taken out')); b.type = 'button'; b.addEventListener('click', function(){ holdOld(n, false, b); }); r.appendChild(b); box.appendChild(r); });
   if (row) { if (!days.firstChild) days.appendChild(el('p', 'row-none', 'No reels planned here yet.')); return; }
   storiesBlock(box); setupBlock(box);
   var last = recentPosts(8);
@@ -949,61 +933,46 @@ function recentPosts(n){ return allPosts().filter(function(p){ return p.name; })
 function labLoad(){ return Promise.all([get('/lab/lab.json'), get('/api/lab').catch(function(){ return { state: {} }; })]).then(function(a){ S.lab = { file: a[0] || {}, state: (a[1] && a[1].state) || {} };
   var lc = (S.lab.file.channels) || {}, css = ''; Object.keys(lc).forEach(function(k){ if (!CH[k] && /^#[0-9a-f]{3,8}$/i.test(lc[k].color || '')) css += '[data-ch="' + k + '"]{--c:' + lc[k].color + '}'; });
   var st = document.getElementById('lab-css') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'lab-css' })); st.textContent = css; }, function(){ S.lab = S.lab || { file: {}, state: {}, error: true }; }); }
-function labTasks(){ var j = S.lab; return (j && j.file && Array.isArray(j.file.tasks) ? j.file.tasks : []).filter(function(t){ return t && t.id; }).map(function(t){ var st = j.state[t.id]; return { t: t, done: !!(st && st.done_at), at: st && st.done_at, answer: st && st.answer }; }); }
-function labOpen(){ return labTasks().filter(function(x){ return !x.done; }); }
-function labFill(text){ var st = (S.lab && S.lab.state) || {}; return String(text == null ? '' : text).replace(/\{\{([\w-]+)\}\}/g, function(m, id){ return st[id] && st[id].answer ? st[id].answer : '\u2026'; }); }
-function labChName(k){ var lc = (S.lab && S.lab.file && S.lab.file.channels) || {}; return (lc[k] && lc[k].name) || chName(k); }
 function labPost(body, b, ok){ if (b) b.disabled = true; return fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
   .then(function(r){ if (!r.ok) throw 0; toast(ok); return labLoad(); }).then(draw, function(){ if (b) b.disabled = false; toast('Not saved. Tap again in a moment.', true); }); }
-// a copy block that holds a list (one per line, or several usernames/handles in a row) gets one copy button per item, first choice first
-function labSplit(label, txt){ var lines = String(txt).split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean); if (lines.length > 1) return lines;
-  var toks = String(txt).trim().split(/[\s,]+/).filter(Boolean); if (toks.length > 1 && /names|handles|options|choices/i.test(label || '') && toks.every(function(x){ return /^@?[\w.\-]+$/.test(x); })) return toks; return [String(txt)]; }
-function labLogo(k){ var p = prof(k), lc = (S.lab && S.lab.file && S.lab.file.channels || {})[k] || {}; return lc.logo || (p && p.logo) || null; }
+// THE LAB (client 24 Dec 2026 22:31 IST): the versions of an idea side by side, oldest first, so he sees whether each change helped. Rows come from
+// /studio/lab.json (its note says how to add one), "What we're testing" from /studio/tests.json. Only to look: nothing is approved here.
+function labState(r){ var n = r.reel, m = capOf(n), x = null; for (var k = -7; k < AHEAD && !x; k++) x = dayItems(addDays(today(), k)).filter(function(y){ return y.name === n; })[0] || null; return { m: m, x: x, posted: isPosted(n) || !!(x && x.st === 'posted') }; }
+function labShows(r){ if (r.kind === 'look') return true; var s = labState(r); if ((s.m.hidden || !s.m.caption) && !r.compare) return false;   // an unfinished reel shows only when he asked to compare
+  var at = S.ticks[r.reel] || (postOf(r.reel) || {}).posted_at || (s.posted && s.m.postOn); return !(s.posted && at && Date.now() - Date.parse(at) > 5 * DAY); }
+function labSub(r){ if (r.sub) return r.sub; var s = labState(r), x = s.x, w = x ? relDay(x.day) + ', ' + clock(x.at) : ''; return s.posted ? 'Posted' : !x ? 'Being improved' : x.st === 'ready' ? 'Goes up ' + w.replace(/^To/, 'to') : x.st === 'review' ? 'Waiting for your OK, ' + w.replace(/^To/, 'to') : 'Being improved for ' + w.replace(/^To/, 'to'); }
+function labNow(r){ var s = labState(r), x = s.x; return s.posted ? 'Posted' : x && x.st === 'ready' ? 'Approved' : x && x.st === 'review' ? 'In the app now' : 'Being improved'; }
+function labPic(r, v){ return v.file ? '/reels/lab/' + v.file + '.jpg' : coverUrl(v.reel || r.reel); }
 function drawLab(box){
-  if (!S.lab) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
-  var all = labTasks(), open = labOpen(), done = all.filter(function(x){ return x.done; }), st0 = S.lab.state || {}, cur = open.filter(function(x){ return !x.t.after || (st0[x.t.after] && st0[x.t.after].done_at); })[0] || open[0], t = cur && cur.t;
-  var chs = []; all.forEach(function(x){ if (x.t.channel && chs.indexOf(x.t.channel) < 0) chs.push(x.t.channel); }); ORDER.forEach(function(k){ if (CH[k].home === 'lab' && chs.indexOf(k) < 0) chs.push(k); });
-  box.appendChild(el('div', 'kicker', 'Lab \u00b7 ' + chs.map(labChName).join(' \u00b7 ')));
-  // one thing at a time: a finished Lab reel due today or tomorrow comes first (a full card with its Post button), then the current step
-  var rdy = []; for (var dd = 0; dd < 0; dd++) { var day = addDays(today(), dd); rdy = rdy.concat(dayItems(day).filter(function(x){ return CH[x.ch] && CH[x.ch].home === 'lab' && (x.st === 'ready' || x.st === 'review'); })); }
-  if (rdy.length) { var x0 = rdy[0], rc = el('div', 'lab-card lab-reel'); rc.setAttribute('data-ch', x0.ch);
-    var rh = el('div', 'lab-head'), lg0 = labLogo(x0.ch); if (lg0) { var i0 = new Image(); i0.src = lg0; i0.alt = ''; rh.appendChild(i0); } var rn = el('div'); rn.appendChild(el('span', 'lab-ch', labChName(x0.ch))); rn.appendChild(el('span', 'lab-step', (x0.st === 'review' ? 'Waiting for your review \u00b7 ' : 'Approved \u00b7 ') + relDay(x0.day) + ' ' + clock(x0.at))); rh.appendChild(rn); rc.appendChild(rh);
-    var rb = el('div', 'lab-reel-body'), th = el('button', 'thumb'); th.type = 'button'; th.appendChild(cover(x0.name, { ch: x0.ch, eager: true })); var pl = el('span', 'play'); pl.appendChild(svg(I.play)); th.appendChild(pl); th.addEventListener('click', function(){ viewer(x0.name); }); rb.appendChild(th); rb.appendChild(el('h3', null, itemTitle(x0))); rc.appendChild(rb);
-    var pb = el('button', 'btn go big', x0.st === 'review' ? 'Review' : 'Open'); pb.type = 'button'; pb.addEventListener('click', function(){ openReview(x0); }); rc.appendChild(pb); box.appendChild(rc);
-    var mo = []; if (rdy.length > 1) mo.push((rdy.length - 1) + ' more reel' + (rdy.length > 2 ? 's' : '')); if (open.length) mo.push(open.length + ' step' + (open.length === 1 ? '' : 's')); if (mo.length) box.appendChild(el('p', 'lab-more', 'Then ' + mo.join(' and '))); 
-    if (done.length) labDoneRow(box, done); return; }
-  if (S.lab.error) box.appendChild(el('p', 'err', 'The Lab steps could not load right now.'));
-  if (!t) { var e = el('div', 'lab-empty'); e.appendChild(el('b', null, all.length ? 'All ' + all.length + ' steps done' : 'No steps yet')); e.appendChild(el('span', null, all.length ? 'The next one shows here as soon as the studio has it ready.' : 'The studio is lining up the first step.')); box.appendChild(e); }
-  else { var idx = all.map(function(x){ return x.t.id; }).indexOf(t.id), c = el('div', 'lab-card'); c.setAttribute('data-ch', t.channel || '');
-    var hd = el('div', 'lab-head'), lg = labLogo(t.channel); if (lg) { var im = new Image(); im.src = lg; im.alt = ''; hd.appendChild(im); } var mine = all.filter(function(x){ return x.t.channel === t.channel; }), mi = mine.map(function(x){ return x.t.id; }).indexOf(t.id);
-    var hn = el('div'); hn.appendChild(el('span', 'lab-ch', labChName(t.channel))); hn.appendChild(el('span', 'lab-step', (mi + 1) + ' of ' + mine.length)); hd.appendChild(hn); c.appendChild(hd);
-    var pr = el('div', 'lab-prog'); mine.forEach(function(x){ pr.appendChild(el('i', x.done ? 'on' : x.t.id === t.id ? 'cur' : '')); }); c.appendChild(pr);
-    c.appendChild(el('h3', null, labFill(t.title) || 'Next step'));
-    if (Array.isArray(t.steps) && t.steps.length) { var ol = el('ol', 'lab-steps'); t.steps.forEach(function(x, i){ var li = el('li'); li.appendChild(el('span', 'n', String(i + 1))); li.appendChild(el('span', null, labFill(x))); ol.appendChild(li); }); c.appendChild(ol); }
-    if (t.reel) { var rx = { kind: 'main', name: t.reel, ch: t.channel || chOf(t.reel), day: capOf(t.reel).postOn || today(), at: capOf(t.reel).postAt || DEFAULT_AT, st: 'ready' }, top = el('div', 'post-top'), th2 = el('button', 'thumb'); th2.type = 'button'; th2.appendChild(cover(t.reel, { ch: rx.ch, eager: true })); var pl2 = el('span', 'play'); pl2.appendChild(svg(I.play)); th2.appendChild(pl2); th2.addEventListener('click', function(){ viewer(t.reel); });
-      var vu2 = videoUrl(t.reel) || '/reels/' + t.reel + '.mp4', sv2 = el('div', 'saves'), r1 = saveRow(1, 'Video', 'Full quality', function(b){ saveFile(vu2, t.reel + '.mp4', 'video/mp4', b); }), r2 = saveRow(2, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', b); });
-      sv2.appendChild(r1); sv2.appendChild(r2); prepFile(coverUrl(t.reel), t.reel + '-cover.jpg', 'image/jpeg', r2); prepFile(vu2, t.reel + '.mp4', 'video/mp4', r1); sv2.appendChild(openLink(vu2)); top.appendChild(th2); top.appendChild(sv2); c.appendChild(top);
-      var ptx = postText(rx); if (ptx) { var pw = el('button', 'lab-copy'); pw.type = 'button'; var ps = el('span'); ps.appendChild(el('small', null, 'Post text')); ps.appendChild(el('b', 'clamp2', ptx.replace(/\n\s*\n+/g, '\n'))); pw.appendChild(ps); pw.appendChild(svg(I.copy)); pw.addEventListener('click', function(){ copy(ptx, pw); pw.classList.add('done'); }); c.appendChild(pw); }
-      if (t.when) c.querySelector('.lab-step').textContent += ' \u00b7 ' + t.when; }
-    (t.copy || []).forEach(function(cp){ var txt = labFill(cp.text), parts = labSplit(cp.label, txt);
-      if (parts.length > 1) c.appendChild(el('small', 'lab-copy-l', cp.label || 'Text'));
-      parts.forEach(function(one, i){ var w = el('button', 'lab-copy'); w.type = 'button'; var tx = el('span'); tx.appendChild(el('small', null, parts.length > 1 ? (i === 0 ? 'First choice' : 'If taken, choice ' + (i + 1)) : (cp.label || 'Text'))); tx.appendChild(el('b', null, one)); w.appendChild(tx); w.appendChild(svg(I.copy)); if (parts.length > 1 && i === 0) w.classList.add('first'); w.addEventListener('click', function(){ copy(one, w); w.classList.add('done'); }); c.appendChild(w); }); });
-    (t.files || []).forEach(function(f){ var w = el('div', 'lab-file'); if (/\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(f.url || '')) { var im2 = new Image(); im2.src = f.url; im2.alt = f.label || ''; im2.loading = 'lazy'; w.appendChild(im2); }
-      w.appendChild(mkBtn(f.label || 'Save file', 'down', function(b){ saveFile(f.url, f.save || String(f.url).split('/').pop().split('?')[0], /\.mp4/i.test(f.url) ? 'video/mp4' : /\.png/i.test(f.url) ? 'image/png' : 'image/jpeg', b); })); w.lastChild.classList.add('full'); c.appendChild(w); });
-    (t.links || []).forEach(function(l){ var a = el('a', 'btn full'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, l.label || 'Open')); c.appendChild(a); });
-    var ans = null; if (t.ask) { var q = el('label', 'lab-ask'); q.appendChild(el('b', null, labFill(t.ask))); ans = document.createElement('textarea'); ans.rows = 2; ans.placeholder = 'Type your answer'; q.appendChild(ans); c.appendChild(q); }
-    var dn = el('button', 'btn go big', t.reel ? 'I posted it' : 'Done'); dn.type = 'button'; if (ans) { dn.disabled = true; ans.addEventListener('input', function(){ dn.disabled = !ans.value.trim(); }); }
-    dn.addEventListener('click', function(){ var body = { id: t.id }; if (ans) body.answer = ans.value.trim(); dn.disabled = true;
-      if (t.reel) fetch('/api/uploaded/' + encodeURIComponent(t.reel), { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ on: true }) }).then(function(r){ if (r.ok) S.ticks[t.reel] = new Date().toISOString(); }, function(){});
-      fetch('/api/lab', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ if (!r.ok) throw 0;
-        celebrate(); c.classList.add('leaving'); S.lab.state[t.id] = { done_at: new Date().toISOString(), answer: body.answer || null }; setTimeout(function(){ ENTER = 'enter from-r'; draw(); labLoad().then(draw); }, 420); }, function(){ dn.disabled = false; toast('Not saved. Tap again in a moment.', true); }); });
-    var dock = el('div', 'lab-dock'); dock.appendChild(dn); box.appendChild(c); document.body.appendChild(dock); box.classList.add('has-dock');
-    if (open.length > 1) box.appendChild(el('p', 'lab-more', (open.length - 1) + ' more after this')); }
-  if (done.length) labDoneRow(box, done); }
-function labDoneRow(box, done){ var db = el('button', 'lab-donebtn'); db.type = 'button'; db.appendChild(svg(I.check, '2.4')); db.appendChild(el('span', null, done.length + ' done')); db.appendChild(svg(I.chev)); db.addEventListener('click', function(){ openLabDone(); }); box.appendChild(db); }
-function openLabDone(){ var l = el('div', 'lab-done'); labTasks().filter(function(x){ return x.done; }).reverse().forEach(function(x){ var r = el('div'); r.appendChild(svg(I.check, '2.4')); var tt = el('span', null, labFill(x.t.title) || x.t.id); if (x.answer) tt.appendChild(el('em', null, ' \u00b7 ' + x.answer)); r.appendChild(tt);
-    var u = el('button', 'lab-undo', 'Undo'); u.type = 'button'; u.addEventListener('click', function(){ labPost({ id: x.t.id, undo: true }, u, 'Undone').then(function(){ closeSheet(); }); }); r.appendChild(u); l.appendChild(r); });
-  var hd = el('div'); hd.appendChild(el('span', 'pill', 'Lab')); hd.appendChild(el('h2', null, 'Done steps')); openSheet(hd, l); }
+  if (!S.caps || S.labRows === undefined || S.tests === undefined) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
+  box.appendChild(el('p', 'lab-sub', 'How each idea changed, oldest to newest'));
+  if (S.labRows === false) box.appendChild(el('p', 'err', 'The versions could not load right now.'));
+  (S.labRows || []).filter(labShows).forEach(function(r){ var sec = el('section', 'lab-row'), h = el('h2'), row = el('div', 'lab-vs' + (r.versions.length > 2 ? ' four' : '')), nm = el('span', null, chName(r.ch)); sec.setAttribute('data-lab', r.id); nm.setAttribute('data-ch', r.ch); h.appendChild(nm); h.appendChild(document.createTextNode(': ' + r.title)); sec.appendChild(h); sec.appendChild(el('p', 'lab-d', labSub(r)));
+    r.versions.forEach(function(v, i){ var last = i === r.versions.length - 1, b = el('button', 'lab-v' + (last ? ' now' : '')), im = new Image(), pic = el('span', 'lab-pic'); b.type = 'button'; b.setAttribute('data-ch', r.ch); im.alt = ''; im.loading = 'lazy'; im.src = labPic(r, v); im.addEventListener('error', function(){ im.remove(); pic.textContent = 'No picture kept'; }); pic.appendChild(im); b.appendChild(pic);
+      if (r.kind === 'look') { b.appendChild(el('b', v.v === r.best ? 'lab-hi' : '', v.reach == null ? 'New' : v.reach.toLocaleString('en-IN'))); b.appendChild(el('small', null, v.v + ', ' + v.when)); }
+      else { b.appendChild(el('b', null, v.v)); if (last) b.appendChild(el('small', 'on', labNow(r))); b.appendChild(el('small', null, v.what)); }
+      b.addEventListener('click', function(){ openVersion(r, v, last); }); row.appendChild(b); });
+    sec.appendChild(row); if (r.learned) { var ln = el('p', 'lab-l'); if (r.best) ln.appendChild(el('b', null, 'Best so far: ' + r.best + '. ')); ln.appendChild(document.createTextNode(r.learned)); sec.appendChild(ln); }
+    box.appendChild(sec); row.scrollLeft = row.scrollWidth; });
+  drawTests(box); }
+// one version: its film if we still have it, else its picture; what it was; its Instagram post
+function openVersion(r, v, last){ var body = el('div', 'rv'), hd = el('div'), nm = el('span', 'pill huge', chName(r.ch) + ' ' + v.v), n = v.reel || r.reel, src = v.file ? '/reels/lab/' + v.file + '.mp4' : videoUrl(n), w = el('div', 'player'), foot = null; nm.setAttribute('data-ch', r.ch); hd.appendChild(nm); hd.appendChild(el('p', 'rv-place', r.kind === 'look' ? 'The look, ' + (v.span || v.when) : r.title.charAt(0).toUpperCase() + r.title.slice(1) + (last ? ' \u00b7 the current one' : '')));
+  function pic(){ w.textContent = ''; var im = new Image(); im.alt = ''; im.src = labPic(r, v); w.appendChild(im); }
+  if (src) { var vd = document.createElement('video'); vd.controls = true; vd.playsInline = true; vd.preload = 'none'; vd.poster = labPic(r, v); vd.src = src; vd.addEventListener('error', pic); w.appendChild(vd); } else pic(); body.appendChild(w);
+  if (v.what) body.appendChild(el('p', 'lab-what', v.what)); if (r.kind === 'look') { body.appendChild(el('p', 'sub', v.reach == null ? 'No numbers yet: this version is new.' : 'A typical reel in this look reached ' + v.reach.toLocaleString('en-IN') + ' people. Shown here: ' + titleOf(v.reel) )); if (r.detail) body.appendChild(el('p', 'sub', r.detail)); }
+  var po = postOf(n); if (!v.file && po && po.permalink) { foot = el('div', 'sh-foot'); var a = el('a', 'btn full', 'Open on Instagram'); a.href = po.permalink; a.target = '_blank'; a.rel = 'noopener'; foot.appendChild(a); }
+  openSheet(hd, body, foot); }
+// WHAT WE'RE TESTING: running tests by answer day, then the read ones. The note always shows (it says when a result is only a hint).
+var T_ST = { running: 'Running', worked: 'Worked', "didn't work": 'Didn\u2019t work', 'too early to say': 'Too early to say' };
+function testDay(q){ var c = capOf(q.reel), t = ((S.trial && S.trial.queue) || []).concat((S.trial && S.trial.reposts) || []).filter(function(y){ return y.reel === q.reel; })[0]; return (t && t.day) || c.postOn || q.day; }
+function drawTests(box){ var sec = el('section', 'lab-tests'); sec.appendChild(el('h2', null, 'What we\u2019re testing')); if (S.tests === false) { sec.appendChild(el('p', 'err', 'The tests could not load right now.')); box.appendChild(sec); return; } if (!(S.tests || []).length) return;
+  S.tests.slice().sort(function(a, b){ return (a.state !== 'running') - (b.state !== 'running') || (a.answer < b.answer ? -1 : 1); }).forEach(function(t){ var b = el('button', 'test'), p = el('span', 'pill', chName(t.channel)), on = t.state === 'running'; b.type = 'button'; b.setAttribute('data-test', t.id); p.setAttribute('data-ch', t.channel); b.appendChild(p); b.appendChild(el('b', null, t.question));
+    b.appendChild(el('span', on ? '' : 'res', on ? 'Answer on ' + niceDay(t.answer) : T_ST[t.state] + (t.result ? ': ' + t.result : ''))); if (t.note) b.appendChild(el('small', null, t.note)); b.addEventListener('click', function(){ openTest(t); }); sec.appendChild(b); });
+  box.appendChild(sec); }
+function openTest(t){ var hd = el('div'), p = el('span', 'pill huge', chName(t.channel)), body = el('div', 'rv tst'); p.setAttribute('data-ch', t.channel); hd.appendChild(p); hd.appendChild(el('p', 'rv-place', t.state === 'running' ? 'Started ' + niceDay(t.start) + ' \u00b7 answer on ' + niceDay(t.answer) : T_ST[t.state])); hd.appendChild(el('h2', 'rv-title', t.question));
+  if (t.result) { body.appendChild(el('h3', null, 'Result')); body.appendChild(el('p', null, t.result)); } if (t.change) { body.appendChild(el('h3', null, 'What we change')); body.appendChild(el('p', null, t.change)); }
+  [['With it', t['with'], t.withNote], ['Without it', t.without, t.withoutNote]].forEach(function(g){ body.appendChild(el('h3', null, g[0])); if (!(g[1] || []).length) { body.appendChild(el('p', null, g[2] || 'None')); return; } g[1].forEach(function(q){ var l = el('p', 'tl'); l.appendChild(el('span', null, q.name)); l.appendChild(el('span', null, niceDay(testDay(q)))); body.appendChild(l); }); });
+  body.appendChild(el('h3', null, 'What we read')); body.appendChild(el('p', null, t.measure)); if (t.note) { body.appendChild(el('h3', null, 'Keep in mind')); body.appendChild(el('p', null, t.note)); } openSheet(hd, body); }
 
 // CALENDAR: the week, one row per day; each channel's slots in posting order (perDay per channel, from studio.json), empty slots dashed
 function cadence(c, d){ if (c.pausedUntil && d < c.pausedUntil) return false; if (c.home === 'lab' && !c.cadence) return false; var k = c.cadence; if (!k || k === 'daily') return true; return k.indexOf(WD[dow(d)]) >= 0; }
