@@ -2,7 +2,7 @@
 
 IDEA: Why is the bottom of a can pushed in? "You paid for a full can. So why the dent?" The fizz pushes hard on every side; a flat bottom would bulge out and the can would rock. The dent works like a dam and holds the pressure back. Brushed green cans, a clear fizzing drink. End line: "Not to cheat you. It holds the fizz."
 STEP: Made in Blender (24 Dec). The coordinator passed the stills and the motion on 24 Dec; the opening was changed the same afternoon (first line about the viewer, from the channel's own numbers); the full render comes next.
-NEXT: Blender render (scene can_dent, name c3-why-can-dent, 601 frames, 25.05 s, 16 samples, 8 parts), then Blender finish (captions can_dent.captions.json, sound snd_can_dent.py, voice_run 51566124177); the coordinator sees the finished film first, then the client approves it in the app and is asked to listen.
+NEXT: Blender render (scene can_dent, name c3-why-can-dent, 601 frames, 25.05 s, 16 samples, 16 parts), then Blender finish (captions can_dent.captions.json, sound snd_can_dent.py, voice_run 51566124177); the coordinator sees the finished film first, then the client approves it in the app and is asked to listen.
 FILES: scripts/blender/can_dent.py, workbench.py, can_dent.captions.json, snd_can_dent.py; voice pack d9e719ef9898.
 TRIED AND REJECTED: yellow balls for the gas (read as peas); plain plastic-looking cans; a fixed view; black caption boxes over the lid.
 ## CLIENT

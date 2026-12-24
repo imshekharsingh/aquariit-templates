@@ -2,7 +2,7 @@
 
 IDEA: Why do jeans have metal dots? "You stuff your phone in here every day." A phone drops into a front pocket and comes out, the camera goes to the copper rivet on its corner, and the rivet pops off. With only thread the stitches snap one by one and the corner folds over. The rivet goes back on, the same push comes, the corner holds. End line: "Not for show. It saves the corner."
 STEP: Made in Blender (24 Dec). The coordinator passed the stills and the motion on 24 Dec; the opening was changed the same afternoon (first line about the viewer, from the channel's own numbers); the full render comes next.
-NEXT: Blender render (scene jeans_rivets, name c3-why-jeans-rivets, 653 frames, 27.2 s, 16 samples, 8 parts), then Blender finish (captions jeans_rivets.captions.json, sound snd_jeans_rivets.py, voice_run 51566141707); the coordinator sees the finished film first, then the client approves it in the app and is asked to listen.
+NEXT: Blender render (scene jeans_rivets, name c3-why-jeans-rivets, 653 frames, 27.2 s, 16 samples, 16 parts), then Blender finish (captions jeans_rivets.captions.json, sound snd_jeans_rivets.py, voice_run 51566141707); the coordinator sees the finished film first, then the client approves it in the app and is asked to listen.
 FILES: scripts/blender/jeans_rivets.py, workbench.py, jeans_rivets.captions.json, snd_jeans_rivets.py; voice pack d7c8a5ed8b32.
 TRIED AND REJECTED: a back pocket (Levi's covered those rivets in 1937 and dropped them by 1966); a rivet that looked like orange plastic; a wide last shot of the whole jeans.
 ## CLIENT
