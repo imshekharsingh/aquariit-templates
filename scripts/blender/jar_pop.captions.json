@@ -2,6 +2,9 @@
  "series": "c3",
  "ep": 5,
  "plain": true,
+ "shade": true,
+ "close": [[21.0, 23.6]],
+ "end_y": 1440,
  "hook": [["This jar isn’t stuck.", "The air won’t let go."], 0, 2.35],
  "title": [["Why does a", "new jar pop?"], 2.4, 5.6],
  "captions": [
@@ -13,7 +16,7 @@
   [15.0, 17.1, "stuck jars just need\na little air."],
   [17.45, 18.95, "Lift the edge\nwith a spoon,"],
   [18.95, 20.9, "until it pops."],
-  [21.05, 24.9, "Send this to whoever always\ngets handed the jar."]
+  [21.05, 23.58, "Send this to whoever always\ngets handed the jar."]
  ],
  "end": [["Not stuck.", "Just needs air."], null, 23.7]
 }
