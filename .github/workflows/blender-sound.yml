@@ -33,7 +33,7 @@ jobs:
           for f in "$REEL.json" "mix_$REEL.py"; do [ -s "scripts/blender/voiced/$f" ] || { echo "::error::scripts/blender/voiced/$f is not in the repository"; exit 1; }; done
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: 22
