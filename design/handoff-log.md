@@ -14,6 +14,7 @@ Format (at most 6 lines):
 - review/tech/showreel-tech-crying-baby.md started; its film is stored privately after the full render.
 - Blender render: a part may take 4 hours (was 2; slow machines need twice the time), one stopped part no longer stops the others, and keep_from=<run id> renders only the parts that run did not finish.
 - af.py (air fryer or oven?, 686 frames, Sun 3 Jan) and rv.py (stronger robot vacuum?, 674, Tue 5 Jan): scenes, captions, private sound (voiced/air, vac), covers. Small cuts passed on content.
+- Controller and waterproof phone models fixed at full size (smooth seam, round stick seats, closed seal): small cuts hide this, so draw one full-size still per model before a full render.
 - Six hidden rows in captions.json: stick-drift, waterproof-phone, 4k-couch, soundbar-walls, air-fryer, robot-vacuum. Nobody has listened to the mixes yet.
 Next: Blender sound for pad, wet, tv, bar, air, vac, then the full renders in due-date order (controller Sun 27, waterproof Tue 29, 4K Thu 31, soundbar Sat 2 Jan).
 ## 24 Dec 2026 ~18:30 IST · claude/fifth-slot-retoggle · re.toggle (fifth channel) joins the Instagram and Shorts uploaders, both switched off
