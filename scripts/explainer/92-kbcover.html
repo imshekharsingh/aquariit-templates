@@ -3559,7 +3559,7 @@ if (typeof PL !== 'undefined') PL.install();
     PL.use('web', { ground: '#10111d', accent: MINT, text: PAPER });
     // ---- beats, each on a voice word ----
     A.cov = at('cover', 1, 1.2); A.ask = at('button', 1, 2) + .75; A.leave = Math.min(A.ask, at('you', 1, 3.2) - .2);   // the question leaves once it is said; the page opens upward
-    A.close = at('close', 1, 4.1); A.tapb = at('continue', 1, 5.6);
+    A.close = Math.max(at('close', 1, 4.1), A.leave + .66); A.tapb = at('continue', 1, 5.6);
     A.chrome = at('chrome', 1, 6.8); A.reopen = A.chrome - .15; A.shr = at('shrinking', 1, 8.1); A.shr2 = A.shr + .85;
     A.add = at('add', 1, 10.2); A.iw = at('interactive', 1, 10.5); A.rc = at('resizes', 1, 11.5); A.tag = at('tag', 1, 12.6);
     A.fly = Math.min(A.tag - .3, A.rc + .7); A.mint = A.fly + .5; A.fold = A.tag - .1;
@@ -3599,7 +3599,7 @@ if (typeof PL !== 'undefined') PL.install();
     PB.plan([{ kind: 'open', at: 0, d: 1.2, word: 'keyboard' }], { dur: DUR, endCard: 1.4, draw: false });
     window.HOLDS = [[DUR - 1.3, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.reopen - .2, 'why does the keyboard cover your button; you close it to tap'], [A.reopen - .2, A.add - .1, 'the keyboard comes back; the page edge will not move up'], [A.add - .1, DUR, 'the tag goes in; the page shrinks and the button rides above the keyboard']],
-      steps: [[0, A.close + .5], [A.close + .5, A.add - .1], [A.add - .1, DUR, 'loop']],
+      steps: [[0, A.leave + .65], [A.leave + .65, A.tapb + .3], [A.tapb + .3, A.add - .1], [A.add - .1, DUR, 'loop']],
       moves: [[A.leave, A.leave + .6, 'the question leaves, the page opens upward'], [A.close, A.close + .45, 'the keyboard slides down'], [A.shr, A.shr + .5, 'the page edge tries to rise and springs back'], [A.fly, A.fly + .5, 'the tag value flies to the page edge'], [A.rides, A.rides + .55, 'the page shrinks and the button rides up']] };
     ['st:ground', 'card:surface', 'code:surface'].forEach(function(x){ var p = x.split(':'), e = $(p[0]); if (e) e.setAttribute('data-pc', p[1]); });
     if (typeof PX !== 'undefined' && PX.hero) PX.hero($('pg'));
