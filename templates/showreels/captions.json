@@ -8666,7 +8666,46 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Earbuds, a plane and a crying baby"
+  "caption": "Why can earbuds hush a plane but not a crying baby? 👶✈️\n\nA plane's roar is a low, steady hum. The earbud hears it, plays the exact opposite, and the two cancel out.\n\nA cry is higher and keeps changing. By the time the earbud answers, the cry has moved on. So it gets softer, but it doesn't disappear.\n\nBuying a pair for travel?\n1. Look for tests that play voices, not just engine noise. Engines are the easy part, voices are harder.\n2. At home, play a crying baby video and try every ear tip in the box. A snug tip blocks sound before the electronics do anything.\n3. Try each ear on its own. Yours may need two different sizes.\n\nNot sponsored. The earbud is our own model.\nSources: Sonos, Bose, Sennheiser and Apple support pages, read 24 Dec 2026.\n\nSend this to someone who is about to fly.\nWhat sound still gets through your earbuds? Comment one word.",
+  "hashtags": [
+   "#techtips",
+   "#noisecancelling",
+   "#earbuds",
+   "#travel",
+   "#gadgets"
+  ],
+  "format": "xray",
+  "device": "earbuds",
+  "about": "Why earbuds hush a plane's steady roar but only soften a crying baby: the cry keeps changing, so the opposite sound comes too late. What to check before buying a pair for travel.",
+  "keywords": [
+   "why noise cancelling does not block crying",
+   "noise cancelling earbuds for flying",
+   "how noise cancelling works",
+   "best earbuds for travel",
+   "earbuds crying baby plane",
+   "ear tip fit noise cancelling"
+  ],
+  "sources": [
+   {
+    "title": "Sonos: how noise cancelling works",
+    "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work"
+   },
+   {
+    "title": "Bose: how noise cancelling headphones work",
+    "url": "https://www.bose.com/stories/how-do-noise-cancelling-headphones-work"
+   },
+   {
+    "title": "Sennheiser: what affects noise cancelling",
+    "url": "https://support.sennheiser-hearing.com/hc/en-at/articles/34973170917021-What-impacts-ANC-Active-Noise-Cancellation-performance-on-True-Wireless-headphones"
+   },
+   {
+    "title": "Apple: ear tip fit",
+    "url": "https://support.apple.com/en-in/111108"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-crying-baby.jpg"
+  }
  },
  "showreel-99-paytap": {
   "channel": "web",
@@ -8793,9 +8832,9 @@
   "note": "24 Dec 2026: today's Tech reel, made by thread 'Rethink the Tech channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-24",
   "postAt": "21:30",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
-  "caption": "Do you need the phone with the bigger zoom? 🔭\nOnly if you film from far away. And then one word on the box matters more than the number: optical.\n\nDigital zoom crops the picture and stretches what's left. An optical zoom lens bends the light first, so your kid fills the whole sensor.\n\nPhones with a real long zoom, from the makers' own pages:\n📱 Galaxy S26 Ultra: 5x optical (the 100x is digital)\n📱 iPhone 18 Pro: 4x telephoto (8x \"optical-quality\")\n📱 Pixel 11 Pro: 5x optical\n\nUp close, or at the dinner table? Save your money.\n\nNot sponsored. The phone in the video is our own model, and its sensor has far fewer squares than a real one.\nSources: Which?, Samsung, Apple and Google spec pages, read 24 Dec 2026.\n\nSend this to someone choosing a phone before the next school play.\nFront row or back row? Comment one word.",
+  "caption": "Do you need the phone with the bigger zoom? 🔭\nOnly if you film from far away. And then one word on the box matters more than the number: optical.\n\nDigital zoom crops the picture and stretches what's left. An optical zoom lens bends the light first, so your kid fills the whole sensor.\n\nPhones with a real zoom lens, from the makers' own pages:\n📱 Galaxy S26 Ultra: 5x (the 100x is digital)\n📱 iPhone 18 Pro: 4x (the 8x is \"optical-quality\")\n📱 Pixel 11 Pro: 5x\n\nTest yours in a bright room:\n1. At 1x, cover the lenses one by one. The one that turns the picture dark is the main lens.\n2. Zoom in to 5x or more, on something far away.\n3. Cover the main lens again. Dark? It's only cropping. Still there? A zoom lens is doing the work.\nIn dim light even good phones go back to the main lens, so try it somewhere bright.\n\nMostly film up close? Save your money.\n\nNot sponsored. The phone in the video is our own model, and its sensor has far fewer squares than a real one.\nSources: Which?, Samsung, Apple and Google spec pages, Studio Neat, read 24 Dec 2026.\n\nSend this to someone choosing a phone before the next school play.\nFront row or back row? Comment one word.",
   "about": "Why 10x zoom on most phones is just a crop, what a real zoom lens does differently, and which word to look for before paying for a big zoom number.",
   "keywords": [
    "do i need optical zoom",
@@ -8833,18 +8872,27 @@
    {
     "title": "Google Pixel 11 Pro specs",
     "url": "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US"
+   },
+   {
+    "title": "Studio Neat: which lens a phone uses",
+    "url": "https://www.studioneat.com/blogs/main/dual-lens-switching-on-the-iphone-x"
+   },
+   {
+    "title": "Phone camera zoom test",
+    "url": "https://webcam-test.github.io/phone-camera-zoom-test"
    }
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-tech-school-play-zoom.jpg"
   },
   "looked": {
-   "ok": false,
-   "line": "Being reworked",
-   "by": "client 24 Dec 12:08 IST"
+   "ok": true,
+   "line": "Stored frames passed, pictures only",
+   "by": "coordinator 24 Dec 16:56 IST",
+   "at": "2026-12-24T11:26:00Z"
   },
   "style": {
-   "lengthS": 22.3,
+   "lengthS": 31,
    "hookType": "question",
    "look": "dark",
    "hero": "a phone with a zoom lens filming a school play",
@@ -8853,7 +8901,9 @@
   "format": "xray",
   "device": "camera",
   "slotNote": "24 Dec 2026: one-off late slot, the reel is being reworked today after the client's note on the voice",
-  "noReminder": true
+  "noReminder": true,
+  "changed": "Finished version, blur reduced as you asked. Same voice and sound you heard this afternoon.",
+  "askNote": "Play this one with sound. Nobody has listened to the finished film yet."
  },
  "showreel-c3-why-tape-measure": {
   "channel": "c3",
