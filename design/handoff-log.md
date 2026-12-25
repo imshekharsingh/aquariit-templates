@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
+- Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
+- Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
+- Live rows: 93, 109, 97, 107, 108, 110, 112, 113, 119, 120. 111 stays hidden, unused.
 ## 25 Dec 2026 ~09:15 IST · claude/yt-reconnect-words · YouTube sign-in before the comment-reply reconnects
 - web, Tech, One Last Thing and Turns Out reconnect tonight after the last upload, to add youtube.force-ssl (answer comments). Check each with yt-publish.yml mode=check: five PERMISSIONS.
 - The "no lasting key" page no longer tells the client to remove the app from their Google account: that would end every channel's key in that account.
