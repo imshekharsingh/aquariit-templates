@@ -1,8 +1,11 @@
 // Read-only: the account's own Cloudflare usage figures (Workers, D1, R2). Prints one base64 line, which private-view.mjs locks. No writes, no deletes.
-const T = process.env.CLOUDFLARE_API_TOKEN, A = process.env.CLOUDFLARE_ACCOUNT_ID, API = 'https://api.cloudflare.com/client/v4', out = {};
+const T = process.env.CLOUDFLARE_API_TOKEN, API = 'https://api.cloudflare.com/client/v4', out = {};
 const H = { Authorization: 'Bearer ' + T, 'Content-Type': 'application/json' };
 const get = async (p) => { const r = await fetch(API + p, { headers: H }); const j = await r.json().catch(() => ({})); return j.success ? j : { err: r.status, errors: j.errors }; };
 const gql = async (name, q) => { const r = await fetch(API + '/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query: `{viewer{accounts(filter:{accountTag:"${A}"}){${q}}}}` }) }); const j = await r.json().catch(() => ({})); out[name] = j.errors ? { errors: j.errors.map((e) => e.message) } : j.data?.viewer?.accounts?.[0]; };
+// the account id secret is empty in this workflow; like wrangler, take the one account the key can see
+const accts = await get('/accounts'); let A = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() || accts.result?.[0]?.id;
+out.accts = accts.err ? accts : accts.result.map((x) => ({ type: x.type, twoStep: x.settings?.enforce_twofactor, created: x.created_on }));
 const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), D = `filter:{date_geq:"${day(14)}"}`, M = `filter:{date_geq:"${day(0).slice(0, 8)}01"}`;
 await gql('workers', `workersInvocationsAdaptive(limit:1000,${D},orderBy:[date_ASC]){dimensions{date scriptName status}sum{requests errors subrequests}quantiles{cpuTimeP50 cpuTimeP99}}`);
 await gql('workersHour', `workersInvocationsAdaptive(limit:1000,filter:{date_geq:"${day(2)}"},orderBy:[datetimeHour_ASC]){dimensions{datetimeHour scriptName}sum{requests}}`);
