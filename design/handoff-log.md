@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
+- The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
+- The queue redoes only frames 472-593 (`first`), then finishes the film again. Sound, captions and length don't change.
+- Pictures from private-view.mjs look a little greener than the film (their colour matrix); the stored film is right.
 ## 25 Dec 2026 ~07:15 IST · claude/project-thread-rc961b · Golf ball film finished (Turns Out, Mon 28 Dec)
 - The caption "the dents keep that swirl small" is now two single lines, because the air lines passed behind it at 14 s. The stored film already has it (finish run 51702688230). Waiting for the coordinator's look, not in the app yet.
 
