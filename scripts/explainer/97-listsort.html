@@ -21,7 +21,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
 #tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
-#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:668px;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -36,7 +36,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .row .d{position:absolute;left:14px;top:13px;width:12px;height:12px;border-radius:50%}
 .row .n{position:absolute;left:38px;top:9px;font:600 19px/1 var(--u);white-space:nowrap}
 .row{box-sizing:border-box}
-#r0{box-shadow:0 6px 14px rgba(0,0,0,.45)}
+#r0{background:#f0dfbb;color:var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.45)}#r0 .d{background:var(--ink)!important}#r0 .s{color:#5d574d}#n0{background:#f0dfbb;color:var(--ink)}#n0 .d{background:var(--ink)!important}
 .row .s{position:absolute;top:10px;font:500 18px/1 var(--m);color:var(--dim);white-space:nowrap}
 .row .s svg{width:13px;height:13px;margin-right:5px;vertical-align:-1px}
 .row .p{position:absolute;right:16px;top:9px;font:700 19px/1 var(--u);white-space:nowrap}
@@ -59,6 +59,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
 #deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+/* the opening: the list itself fills the screen, the row you watch is the bright one; it folds down into the card */
+#op{left:0;top:0;width:540px;height:960px}
+#opB{position:absolute;background:var(--surface);border-radius:30px;opacity:0}
+.or{position:absolute;border-radius:20px;background:var(--row);overflow:hidden}
+.or.w{background:#f0dfbb;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.or svg{position:absolute;overflow:visible}
+.or .n,.or .p{position:absolute;font-family:var(--u);line-height:1;white-space:nowrap}
+.or .n{font-weight:600}.or .p{font-weight:700;right:0}
+#opG{position:absolute;border:4px dashed var(--red);border-radius:20px;opacity:0}
 #cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
@@ -77,6 +86,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   <div id="ring"></div>
  </div>
 </div>
+<div id="op" class="a" data-ui><div id="opB"></div><div id="opR"></div><div id="opG"></div></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div id="big">0 ms</div><div id="br"></div><div id="bw"></div></div>
   <div id="cd" class="lay"></div>
@@ -98,8 +108,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function align(){ var T = TEXT.split(/\s+/), j = 0;
     WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
   // the list: name, rating, price; Trail shoes (0) is the row you are watching
-  var ITEMS = [['Trail shoes', 4.6, 89, '#f2efe8'], ['Rain jacket', 4.1, 129, '#6f86a6'], ['Wool socks', 4.8, 12, '#8f78a6'], ['Day pack', 4.3, 64, '#6f9a7d'], ['Water bottle', 3.9, 19, '#a6826a']];
-  var BY_PRICE = [2, 4, 3, 0, 1], BY_RATING = [2, 0, 3, 1, 4];      // row ids top to bottom
+  var ITEMS = [['Trail shoes', 4.9, 139, '#f2efe8'], ['Rain jacket', 4.1, 129, '#6f86a6'], ['Wool socks', 4.8, 12, '#8f78a6'], ['Day pack', 4.3, 64, '#6f9a7d'], ['Water bottle', 3.9, 19, '#a6826a']];
+  var BY_PRICE = [2, 4, 3, 1, 0], BY_RATING = [0, 2, 3, 1, 4];      // row ids top to bottom
   var Y0 = 62, STEP = 43, STAR = '<svg viewBox="0 0 12 12"><path d="M6 .6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L6 9 2.7 10.8l.7-3.7L.7 4.5l3.7-.5z" fill="#8d877c"/></svg>';
   (function(){ var h = ''; ITEMS.forEach(function(it, i){ h += '<div class="gh" id="g' + i + '"></div>'; });
     ITEMS.forEach(function(it, i){ h += '<div class="row" id="r' + i + '"><i class="d" style="background:' + it[3] + '"></i><span class="n">' + it[0] + '</span><span class="s" style="left:236px">' + STAR + it[1].toFixed(1) + '</span><span class="p">$' + it[2] + '</span></div>'; });
@@ -107,6 +117,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var h2 = '', m = ''; ITEMS.forEach(function(it, i){ h2 += '<div class="row" id="n' + i + '"><i class="d" style="background:' + it[3] + '"></i><span class="n">' + it[0] + '</span></div>';
       m += '<path id="m' + i + '" d="" fill="none" stroke="#ffb547" stroke-width="4" stroke-linecap="round" opacity="0"/>'; });
     $('rows2').innerHTML = h2; $('mt').innerHTML = m; })();
+  // one flat picture per thing, drawn on a 48 box
+  var PIC = ['<path d="M3 30c0-6 1-12 3-15l9 1c1 6 6 8 12 10l12 4c4 1 6 4 6 8H5c-2 0-2-4-2-8z" fill="#ff5a4a"/><path d="M2 37h44v3a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#121110"/><path d="M19 22l4-4M24 25l4-4M29 27l4-4" stroke="#f2efe8" stroke-width="2.4" stroke-linecap="round"/>',
+    '<path d="M17 6h14l12 7-4 13-5-2v20H14V24l-5 2-4-13z" fill="#6f86a6"/><path d="M17 6c1 6 13 6 14 0l3 4-10 8-10-8z" fill="#55698a"/><path d="M24 18v26" stroke="#24222a" stroke-width="2"/>',
+    '<path d="M16 5h15v20c0 3-1 5-3 7l-9 9c-4 4-12 2-12-4 0-3 2-5 4-7l5-5z" fill="#8f78a6"/><path d="M16 5h15v6H16z" fill="#c9b6dc"/>',
+    '<path d="M17 10a7 7 0 0 1 14 0" fill="none" stroke="#6f9a7d" stroke-width="4"/><rect x="9" y="10" width="30" height="34" rx="9" fill="#6f9a7d"/><rect x="14" y="26" width="20" height="13" rx="4" fill="#4f7560"/><path d="M14 18h20" stroke="#4f7560" stroke-width="3" stroke-linecap="round"/>',
+    '<rect x="18" y="4" width="12" height="8" rx="2" fill="#d9c0b0"/><path d="M15 15a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v25a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z" fill="#a6826a"/><path d="M15 23h18v9H15z" fill="#c9a48b"/>'];
+  $('opR').innerHTML = ITEMS.map(function(it, i){ return '<div class="or' + (i ? '' : ' w') + '" id="o' + i + '"><svg viewBox="0 0 48 48">' + PIC[i] + '</svg><span class="n">' + it[0] + '</span><span class="p">$' + it[2] + '</span></div>'; }).join('');
   var A = {}, PH = [], EV = [];
   function anchors(){
     align();
@@ -121,7 +138,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the list keeps sorting smoothly under the send line']];
     // the sorts: jumps (one frame) until the fix, slides after it; the tap on Price is a jump to price order
     var tj = [], t;
-    for (t = .3; t < A.price - .55; t += 1.15) tj.push(t);
+    for (t = .4; t < A.leave - .1; t += .8) tj.push(t);          // the opening: the bright row is thrown from top to bottom and back
     tj.push(A.price + .05);
     for (t = A.price + 1.2; t < A.calm; t += 1.15) tj.push(t);
     var k = tj.indexOf(A.price + .05); EV = [];
@@ -162,7 +179,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var st = evAt(t), e = st.e, fixedNow = e && e.smooth;
     // a small knock on each jump while it is broken (the card feels it), none once fixed
     var knock = e && !e.smooth && t > A.leave + .6 ? -3 * (1 - P(t, e.t, e.t + .16)) : 0;
-    show($('scr'), 1, (1 - rise) * 131 + drift + knock, 1);
+    show($('scr'), t < A.leave + .4 ? 0 : P(t, A.leave + .4, A.leave + .5), knock, 1);
+    // ---- the opening: five big rows, the whole list; at the end of the question it folds down into the card ----
+    var f = io(P(t, A.leave, A.leave + .5)), opOn = t < A.leave + .5;
+    $('op').style.display = opOn ? 'block' : 'none';
+    if (opOn) {
+      var oh = mix(92, 38, f), os = mix(102, STEP, f), o0 = mix(134, 206 + Y0, f), ox = mix(36, 56, f), ow = mix(468, 428, f), bb = $('opB');
+      bb.style.cssText = 'left:36px;width:468px;top:' + mix(120, 206, f).toFixed(1) + 'px;height:' + mix(534, 286, f).toFixed(1) + 'px;opacity:' + P(f, .3, .9).toFixed(2);
+      ITEMS.forEach(function(it, i){ var o = $('o' + i), sl = slotOf(e ? e.ord : st.prevOrd, i), hit = e && i === 0 ? 1 - out(P(t, e.t, e.t + .2)) : 0;
+        o.style.cssText = 'left:' + ox.toFixed(1) + 'px;width:' + ow.toFixed(1) + 'px;height:' + oh.toFixed(1) + 'px;top:' + (o0 + sl * os).toFixed(1) + 'px;border-radius:' + mix(20, 10, f).toFixed(1) + 'px;z-index:' + (i ? 1 : 2) + ';transform:scale(' + (1 + .035 * hit).toFixed(4) + ')';
+        var pic = o.children[0], ps = mix(58, 20, f), fs = mix(31, 19, f);
+        pic.style.cssText = 'left:' + mix(18, 10, f).toFixed(1) + 'px;top:' + ((oh - ps) / 2).toFixed(1) + 'px;width:' + ps.toFixed(1) + 'px;height:' + ps.toFixed(1) + 'px;opacity:' + (1 - P(f, .6, 1)).toFixed(2);
+        o.children[1].style.cssText = 'left:' + mix(94, 38, f).toFixed(1) + 'px;font-size:' + fs.toFixed(1) + 'px;top:' + ((oh - fs) / 2).toFixed(1) + 'px';
+        o.children[2].style.cssText = 'right:' + mix(24, 16, f).toFixed(1) + 'px;font-size:' + fs.toFixed(1) + 'px;top:' + ((oh - fs) / 2).toFixed(1) + 'px'; });
+      // where it was a moment ago: the place your eye is still on
+      var og = $('opG'); og.style.cssText = 'left:' + (ox - 7) + 'px;width:' + (ow + 14) + 'px;height:' + (oh + 14) + 'px;top:' + (o0 + slotOf(st.prevOrd, 0) * os - 7) + 'px;z-index:3;opacity:' + (e ? (1 - P(t, e.t + .45, e.t + .7)) * (1 - f) : 0).toFixed(2); }
     $('hd').firstElementChild.style.background = t < A.now - .1 ? 'var(--red)' : 'var(--acc)';
     // lean-ins on the rows (the card stays put; the rows narrow as the layer grows, so nothing is sliced at the card's edge)
     var zk = 0, zs = 1;
@@ -209,7 +240,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       var ns = slotOf(e ? e.ord : st.prevOrd, id), nk = win(t, A.give + ns * .2, A.now + .2, .15), np = win(t, A.give + ns * .2, A.give + ns * .2 + .55, .2);
 
       r.style.boxShadow = nk > 0 ? 'inset 0 0 0 ' + (2 * nk).toFixed(1) + 'px rgba(255,181,71,' + nk.toFixed(2) + ')' : (id === 0 ? '0 6px 14px rgba(0,0,0,.45)' : 'none');
-      var nf = win(t, A.give + ns * .2, A.give + ns * .2 + .7, .12); r.style.background = nf > 0 ? 'rgb(' + Math.round(mix(36, 74, nf)) + ',' + Math.round(mix(34, 58, nf)) + ',' + Math.round(mix(42, 34, nf)) + ')' : '';
+      var nf = win(t, A.give + ns * .2, A.give + ns * .2 + .7, .12); r.style.background = nf > 0 && id ? 'rgb(' + Math.round(mix(36, 74, nf)) + ',' + Math.round(mix(34, 58, nf)) + ',' + Math.round(mix(42, 34, nf)) + ')' : '';
       r.querySelector('.s').style.left = (236 * rw / 428).toFixed(1) + 'px';
       // ghosts: where each row was a frame ago (red, fading), only while broken and the card is up
       var g = $('g' + id), go = e && !e.smooth && so !== sn ? (1 - P(t, e.t, e.t + .8)) * (id === 0 ? (t > A.eye - .3 ? 0 : 1) : .45) * rise : 0;
