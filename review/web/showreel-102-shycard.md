@@ -1,8 +1,8 @@
 # Review: showreel-102-shycard (web new-look trial, postOn 2026-12-28 postAt 13:00 IST)
 
 IDEA: A card jumps away from the mouse, falls back onto it and shakes. Fix: put the hover on the slot around it.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (413 frames, 24 fps, 17.2 s), then Blender finish (shycard.captions.json, snd_shycard.py, voice_run 51505698982).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_shycard.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51680164035, finish run 51688073294: 413 frames, 1080x1920, -13.8 LUFS, peak -2.8 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (413 frames, 24 fps, 17.2 s), then Blender finish (shycard.captions.json, snd_shycard.py, voice_run 51505698982).
+NEXT: the client approves it in the app. To change a sound, edit snd_shycard.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/shycard.py, paper.py, ui-shycard.html, snd_shycard.py, snd_paper.py, shycard.captions.json, shycard.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT
