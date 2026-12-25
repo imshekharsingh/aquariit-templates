@@ -38,6 +38,7 @@ const ASSETS = { fetch: async (r) => (/captions\.json$/.test(new URL(r.url).path
 const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB, ASSETS };
 const igCalls = []; let igPosts = []; const realFetch = globalThis.fetch;
 globalThis.fetch = async (u, init) => { const s = String(u);
+  if (/graph\.instagram\.com\/me\/media\?fields=id%2Ccomments_count/.test(s)) return new Response('{"data":[]}');   // the Library's comments read (comments-test.mjs covers it), not the posted watch
   if (s.startsWith('https://graph.instagram.com/')) { const url = new URL(s); igCalls.push({ path: url.pathname, token: url.searchParams.get('access_token'), method: (init && init.method) || 'GET' }); return new Response(JSON.stringify({ data: igPosts }), { headers: { 'Content-Type': 'application/json' } }); }
   if (s.startsWith('https://api.github.com/')) throw new Error('no GitHub call expected');
   return realFetch(u, init); };

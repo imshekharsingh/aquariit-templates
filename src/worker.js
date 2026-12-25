@@ -15,6 +15,9 @@ import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
+import { comments } from './comments.js';
+import { readComments } from './comments-read.js';
+import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick } from './critical.js';
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
@@ -87,6 +90,42 @@ async function authed(request, env) {
   const b = basicOf(request);
   return !!b && (await matchAccount(b.user, b.pass, env)) >= 0;
 }
+
+// Everything that posts, stops a post, or touches the Instagram / YouTube keys needs the main sign-in (25 Dec 2026). Reading stays open to the second one.
+export const mainOnly = (method, p) => p === '/yt/connect' || p === '/yt/callback' || (method !== 'GET' && method !== 'HEAD' && /^\/api\/(post|auto|trial|uploaded|shorts|perf|yt|comments)(\/|$)/.test(p));
+
+// Wrong passwords are slowed per network, never locked (25 Dec 2026): TRY_FREE tries, then one every TRY_GAP_MS until a right one or an hour of quiet.
+// A try is counted before the password is checked, so a burst of parallel tries cannot slip through; a try that is refused does not lengthen the wait.
+// Signed-in devices never come here. If the database is unavailable the same count is kept in this Worker's memory.
+export const TRY_FREE = 10, TRY_GAP_MS = 30e3, TRY_QUIET_MS = 3600e3;
+let tryReady = false; const tryMem = new Map();
+async function tryKey(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'none', v6 = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;   // one home or phone network = one /64
+  return b64u(await crypto.subtle.digest('SHA-256', enc.encode('aquarii-try-v1\n' + v6))).slice(0, 22);   // the address itself is not stored
+}
+function tryMemory(k, now) {
+  if (tryMem.size > 5000) tryMem.clear();
+  const r = tryMem.get(k), n = r && now - r.at < TRY_QUIET_MS ? r.n : 0;
+  if (n >= TRY_FREE && now - r.at < TRY_GAP_MS) return Math.ceil((TRY_GAP_MS - (now - r.at)) / 1e3);
+  tryMem.set(k, { n: n + 1, at: now }); return 0;
+}
+// 0 = go ahead (counted), else the seconds to wait
+async function tryTake(env, k, now = Date.now()) {
+  if (!env.DB) return tryMemory(k, now);
+  try {
+    if (!tryReady) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS sign_try (k TEXT PRIMARY KEY, n INTEGER NOT NULL, at INTEGER NOT NULL)').run(); tryReady = true; }
+    const r = await env.DB.prepare('INSERT INTO sign_try (k, n, at) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN sign_try.at < ?3 THEN 1 ELSE sign_try.n + 1 END, at = ?2 WHERE sign_try.n < ?4 OR sign_try.at <= ?5')
+      .bind(k, now, now - TRY_QUIET_MS, TRY_FREE, now - TRY_GAP_MS).run();
+    if (r && r.meta && r.meta.changes) return 0;
+    const row = await env.DB.prepare('SELECT at FROM sign_try WHERE k = ?1').bind(k).first();
+    return Math.max(1, Math.ceil((TRY_GAP_MS - (now - (row ? row.at : now))) / 1e3));
+  } catch { tryReady = false; return tryMemory(k, now); }
+}
+async function tryClear(env, k, now = Date.now()) {
+  tryMem.delete(k);
+  try { if (env.DB) await env.DB.prepare('DELETE FROM sign_try WHERE k = ?1 OR at < ?2').bind(k, now - TRY_QUIET_MS).run(); } catch { /* it runs out by itself */ }
+}
+const tryWait = (s) => `Too many wrong tries. Wait ${s} second${s === 1 ? '' : 's'}, then try again.`;
 
 // the read-only reel key: constant-time compare, fails closed when the secret is unset or empty
 async function readKeyOk(request, env) {
@@ -1432,8 +1471,60 @@ async function cronLog(env, cron, scheduled, result) {
     else await ins.run();
   } catch { /* logging never breaks a send */ }
 }
+// ---- The red card (25 Dec 2026, src/critical.js): limits and security, first in the app and on the phone, without the database
+const criticalSend = (env) => async (payload) => {
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return 0;
+  let n = 0; for (const r of await phones(env)) { const st = await sendPush({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, payload, env).catch(() => 0); if (st >= 200 && st < 300) n++; } return n;
+};
+// a new item also wakes the studio's app session (the text is public, so it names no details)
+const criticalWake = (env, r) => { const token = wakeToken(env); return r && r.fresh.length && token ? fetch(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+  headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { cmd: 'ref', reel: '', text: 'STUDIO CARD: a new critical item is in the app' } }), signal: AbortSignal.timeout(8000) }).catch(() => null) : null; };
+async function criticalApi(request, env) {
+  if (!env.REELS) return jres({ error: 'no-store' }, 501);
+  try {
+    if (request.method === 'GET') return jres({ items: await criticalList(env) });
+    if (request.method !== 'POST') return jres({ error: 'not-found' }, 404);
+    const b = readItems(await request.json().catch(() => null)); if (!b) return jres({ error: 'bad-request' }, 400);
+    const r = await setCritical(env, b.kind, b.items, criticalSend(env)); await criticalWake(env, r); return jres({ ok: true, items: r.items, fresh: r.fresh.length });
+  } catch { return jres({ error: 'unavailable' }, 503); }
+}
+// a sign-in that is being slowed down: noted after the answer has gone out
+const criticalTries = (env, ctx) => { const p = triesCritical(env, criticalSend(env)).then((r) => criticalWake(env, r)).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(p); };
+
+// ---- Viewers' comments in the Library, with replies the client approves (client, 25 Dec 2026): rules in src/comments.js, reading in src/comments-read.js.
+// It writes to Instagram / YouTube only from POST /api/comments/reply and /delete, which only the client's own sign-in can call.
+async function ytToken(env, ch) {
+  await ytDb(env); const row = await env.DB.prepare('SELECT refresh, channel_id FROM yt_conn WHERE ch = ?1').bind(ch).first(); if (!row) return null;
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }), t = await r.json().catch(() => null);
+  return t && t.access_token && String(t.scope || '').includes('youtube.force-ssl') ? { token: t.access_token, account: row.channel_id } : null;   // a channel connected before 24 Dec has no comments permission yet
+}
+function commentsOf(env) {
+  return comments(env, { channels: YT_CHANNELS, read: readComments,
+    key: async (site, ch) => {
+      if (site === 'yt') return ytToken(env, ch);
+      await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
+      return t && t.token ? { token: t.token, account: ((AUTO_CONFIG.channels || {})[ch] || {}).account } : null; },
+    posts: async (site, ch, token) => {   // every post of the channel with its number of comments now; null = could not read them all
+      const out = [];
+      if (site === 'ig') {
+        let after = null; for (let i = 0; i < 4; i++) { const u = new URL(IG_API + '/me/media'); u.searchParams.set('fields', 'id,comments_count'); u.searchParams.set('limit', '100'); if (after) u.searchParams.set('after', after);
+          const r = await fetch(u, { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(10000) }), j = await r.json().catch(() => null); if (!r.ok || !j || !Array.isArray(j.data)) return null;
+          out.push(...j.data.map((m) => ({ id: String(m.id), count: +m.comments_count || 0 }))); after = j.paging && j.paging.next && j.paging.cursors && j.paging.cursors.after; if (!after) break; }
+        return out; }
+      const ids = ((await env.DB.prepare('SELECT id FROM yt_video WHERE ch = ?1 ORDER BY published DESC LIMIT 200').bind(ch).all()).results || []).map((r) => r.id);
+      for (let i = 0; i < ids.length; i += 50) { const r = await fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics&maxResults=50&id=' + ids.slice(i, i + 50).join(','), { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(10000) }), j = await r.json().catch(() => null);
+        if (!r.ok || !j || !Array.isArray(j.items)) return null; out.push(...j.items.map((v) => ({ id: v.id, count: +(v.statistics || {}).commentCount || 0 }))); }
+      return out; },
+    info: async (posts) => { await perfDb(env);   // only the posts asked for, by key
+      const out = {}, first = (s) => String(s || '').split('\n')[0].slice(0, 120), rows = async (sql, ids) => { const o = []; for (let i = 0; i < ids.length; i += 50) { const l = ids.slice(i, i + 50); o.push(...((await env.DB.prepare(sql + ` (${l.map((_, k) => '?' + (k + 1)).join(', ')})`).bind(...l).all().catch(() => ({}))).results || [])); } return o; };
+      for (const m of await rows('SELECT ig_id, template_id, permalink, caption FROM ig_media WHERE ig_id IN', posts.ig)) out['ig:' + m.ig_id] = { reel: REEL_NAME.test(m.template_id || '') ? m.template_id : null, title: first(m.caption), url: m.permalink };
+      for (const v of await rows('SELECT id, reel, title FROM yt_video WHERE id IN', posts.yt)) out['yt:' + v.id] = { reel: v.reel, title: v.title, url: 'https://youtube.com/shorts/' + v.id };
+      return out; } });
+}
 async function runCron(env, cron, scheduled) { tickNo++;
   let r;
+  // first, because everything below needs the database: is it used up for today?
+  try { await criticalWake(env, await dbBlocked(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next tick */ }
   if (cron === SPARE_CRON) { try { const db = await refDb(env); if (db) await purgeClosedRefs(env, db); } catch { /* the list call purges too */ } }
   try { r = cron === SPARE_CRON ? await sparePush(env) : await notifyTick(env, scheduled || Date.now()); } catch (e) { r = { error: String(e && e.message || e) }; }
   if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
@@ -1443,8 +1534,12 @@ async function runCron(env, cron, scheduled) { tickNo++;
     // last, so it can never delay or stop an upload: are the Instagram and YouTube keys of the next approved reels still good? (24 Dec 2026, src/upload-watch.js)
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
     if (k) r = { access: k, ...r };
+    // viewers' comments (25 Dec 2026): one channel per tick, each about every 30 minutes; the log gets counts only
+    let cm; try { cm = await commentsOf(env).tick(); } catch { cm = { why: 'failed' }; }
+    if (cm) r = { comments: cm, ...r };
     // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
     try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
+    try { await limitsTick(wakeToken(env), POST_REPO, scheduled || Date.now()); } catch { /* the next hour */ }
     // Instagram numbers at 5:45, 12, 6 and 11 PM (src/numbers.js)
     try { const n = await numbersTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (n) r = { numbers: n, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ }
     try { const b = await backlogTick(env.DB, wakeToken(env), POST_REPO, SHORTS_WORDS.backlog, scheduled || Date.now()); if (b) r = { shorts: b, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ } }
@@ -1737,7 +1832,8 @@ export async function accessWatch(env, now = Date.now()) {
   await notifyDb(env);
   return uploadWatch(now, items, { check: await accessKeys(env), send: (key, payload) => sendType(env, db, 'failed', key, payload), store: {
     get: (id) => db.prepare('SELECT state, why, bad, last FROM upload_watch WHERE id = ?1').bind(id).first(),
-    put: (id, r) => db.prepare('INSERT INTO upload_watch (id, state, why, bad, last) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO UPDATE SET state = excluded.state, why = excluded.why, bad = excluded.bad, last = excluded.last').bind(id, r.state, r.why, r.bad, r.last).run() } });
+    put: (id, r) => db.prepare('INSERT INTO upload_watch (id, state, why, bad, last) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO UPDATE SET state = excluded.state, why = excluded.why, bad = excluded.bad, last = excluded.last').bind(id, r.state, r.why, r.bad, r.last).run()
+      .then(async (o) => { const x = items.find((q) => q.id === id); if (env.REELS && x && (r.state === 'ok' || r.bad >= 2)) { try { await keyCritical(env, x, r.state !== 'ok', YT_NAME[x.ch] || x.ch); } catch { /* the phones were told */ } } return o; }) } });
 }
 // POST /api/upload-watch (the primary sign-in): { "mode": "now" } asks about every channel's real keys; { "mode": "test" } sends Instagram and Google a made-up key
 // through the same rules and returns the alert it would send. Neither saves anything or sends a push.
@@ -2617,7 +2713,11 @@ export default {
         let f = null;
         try { f = await request.formData(); } catch { /* fall through */ }
         const next = safeNext(f && f.get('next'));
+        const tk = await tryKey(request), wait = await tryTake(env, tk);
+        if (wait) criticalTries(env, ctx);
+        if (wait) return new Response(loginPage(next, tryWait(wait)), { status: 429, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': String(wait), ...noStore } });
         const who = f ? await matchAccount(f.get('username') || '', f.get('password') || '', env) : -1;
+        if (who >= 0) await tryClear(env, tk);
         if (who >= 0) return go(next, { 'Set-Cookie': `${COOKIE}=${await makeSession(env, who)}; Path=/; Max-Age=${TTL}; HttpOnly; SameSite=Lax${secure}` });
         await new Promise((r) => setTimeout(r, 700)); // slow down guessing
         return html(loginPage(next, 'Wrong username or password.'), 401);
@@ -2631,7 +2731,16 @@ export default {
     if (PUBLIC(p)) return env.ASSETS.fetch(request); // manifest, service worker and icons must load without a session (PWA install)
 
     if (!configured) return new Response('Site is locked: authentication is not configured.', { status: 503, headers: noStore });
+    const basic = basicOf(request);
+    if (basic && !(await validSession(env, cookieOf(request)))) {   // a password sent with the request counts like the sign-in page
+      const tk = await tryKey(request), wait = await tryTake(env, tk);
+      if (wait) criticalTries(env, ctx);
+      if (wait) return new Response(JSON.stringify({ error: 'slow-down', message: tryWait(wait) }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(wait), ...noStore } });
+      if ((await matchAccount(basic.user, basic.pass, env)) >= 0) await tryClear(env, tk);
+    }
     const signedIn = await authed(request, env);
+    if (signedIn && mainOnly(request.method, p) && !(await isPrimary(request, env))) return new Response(JSON.stringify({ error: 'forbidden', message: 'Only the main sign-in can do this.' }), { status: 403, headers: { 'Content-Type': 'application/json', ...noStore } });
+    if (p === '/api/critical') return (request.method === 'GET' ? signedIn : await stageKeyOk(request, env)) ? criticalApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // the red card: read signed in, written with STAGE_KEY only
     if (p === '/api/probe-feedback') return (await stageKeyOk(request, env)) ? probeFeedbackApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only, read-only
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/looks' || p.startsWith('/api/looks/')) {   // look boards and clips (16 Dec 2026): writes STAGE_KEY only; reads signed in or STAGE_KEY (a builder reads the client's pick)
@@ -2645,7 +2754,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
