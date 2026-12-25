@@ -10006,8 +10006,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/refurb.py, artwork in gear/, words in refurb.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is a refurbished phone worth it? 📱\n\nFrom the outside you can't tell. What wears out is the battery.\n\nApple puts in a new battery and gives a one-year warranty, and so does Samsung in the US. Samsung's pages for other countries only promise a tested battery, so check yours. On marketplaces the battery may be used: Back Market, for example, promises at least 80% of its original capacity.\n\nBefore you pay, ask two things: is the battery new, and is there a year's warranty? If the seller can't say, skip it.\n\nWhen it arrives, check the battery while you can still send it back. On an iPhone: Settings > Battery > Battery Health.\n\niPhone 12 or later that has been repaired? Settings > General > About lists the replaced parts, and whether they are genuine.\n\nSources: Apple, Samsung and Back Market pages. Not sponsored. The phones in the video are our own models.\n\nSend this to someone about to pay full price. Would you buy refurbished? Yes or no 👇",
   "about": "How to buy a refurbished phone: the battery is what wears out. Apple, and Samsung in the US, put in a new one with a one-year warranty; elsewhere it can be down to 80%. Ask about the battery and the warranty first.",
@@ -10061,7 +10060,16 @@
    "hero": "two identical phones, one opened up",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "format": "xray",
+  "device": "phone",
+  "looked": {
+   "ok": true,
+   "line": "Two phones you can't tell apart, one battery that explains the difference, and a clear 'worth it' or 'skip it' at the end.",
+   "by": "coordinator (frames, not sound)",
+   "at": "2026-12-25T01:54:00Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it."
  },
  "showreel-c3-why-toast-falls": {
   "channel": "c3",
