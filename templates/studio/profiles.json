@@ -295,7 +295,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 25 Dec, 10:33. Change it if the YouTube handle changes."
+       "note": "Read 25 Dec, 11:02"
       }
      ]
     },
@@ -326,12 +326,11 @@
       {
        "id": "handle",
        "label": "Handle",
-       "text": "@itturns.out",
+       "text": "@itturns.out2019",
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
-       "state": "check",
-       "note": "Still @itturns.out2019 on 25 Dec, 10:33. Try itturns.out; if YouTube refuses it, keep the old one and tap Done.",
-       "read": "2026-12-25T05:03:00Z"
+       "state": "ok",
+       "note": "Kept on 25 Dec: YouTube says itturns.out is taken."
       },
       {
        "id": "description",
@@ -364,7 +363,7 @@
        "id": "music",
        "label": "Your own music playlists",
        "where": "YouTube Studio > Content > Playlists > each one > Visibility: Private",
-       "use": "Seven personal playlists showed on the channel page.",
+       "use": "Optional: seven personal playlists show on the channel page, so it looks like a personal account.",
        "state": "todo",
        "note": "Still public on 25 Dec, 10:33: Loop, Gym Playlist, It’s all Linkin Park, Play out loud!, Back to 90s, K.K. - One favourite, Mix.",
        "read": "2026-12-25T05:03:00Z"
