@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-07T14:00",
+  "since": "2026-12-25T08:05",
+  "inputs": {
+    "scene": "lap",
+    "name": "tech-laptop-lid",
+    "frames": "702",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-laptop-lid",
+    "captions": "lap.captions.json",
+    "sound": "private"
+  }
+}

@@ -1,8 +1,8 @@
 # Review: showreel-103-swipeaway (web new-look trial, postOn 2026-12-27 postAt 17:30 IST)
 
 IDEA: One swipe too many on a row of photos and the whole page slides away, back to the search. Fix: overscroll-behavior-x: contain.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (408 frames, 24 fps, 17.0 s), then Blender finish (swipe.captions.json, snd_swipe.py, voice_run 51505699149).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_swipe.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED 25 Dec (render run 51642831972, finish run 51650396392: 408 frames, 1080x1920, -13.9 LUFS, peak -2.6 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (408 frames, 24 fps, 17.0 s), then Blender finish (swipe.captions.json, snd_swipe.py, voice_run 51505699149).
+NEXT: the client approves it in the app. To change a sound, edit snd_swipe.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/swipe.py, paper.py, ui-swipe.html, snd_swipe.py, snd_paper.py, swipe.captions.json, swipe.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

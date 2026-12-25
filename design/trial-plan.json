@@ -70,6 +70,32 @@
       "first_line": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.",
       "why": "Experiment 12: the paper look (client 24 Dec: one new-look trial a day). A dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "since": "2026-12-24T15:04:00Z"
+    },
+    {
+      "day": "2026-12-27",
+      "reel": "showreel-103-swipeaway",
+      "kind": "experiment",
+      "first_line": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.",
+      "why": "Experiment 13: the paper look (client 24 Dec: one new-look trial a day). One swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "since": "2026-12-24T22:32:00Z"
+    },
+    {
+      "day": "2026-12-28",
+      "reel": "showreel-102-shycard",
+      "kind": "experiment",
+      "first_line": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.",
+      "why": "Experiment 14: the paper look (client 24 Dec: one new-look trial a day). A card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-25T02:08:00Z"
+    },
+    {
+      "day": "2026-12-29",
+      "reel": "showreel-104-eggphoto",
+      "kind": "experiment",
+      "first_line": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.",
+      "why": "Experiment 15: the paper look (client 24 Dec: one new-look trial a day). A growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-25T01:40:00Z"
     }
   ],
   "history": [

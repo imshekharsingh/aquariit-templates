@@ -5,10 +5,10 @@
   {
    "id": "ig-comments-token",
    "sev": "high",
-   "state": "needs-you",
+   "state": "fixing",
    "date": "2026-12-23",
-   "title": "Let the studio read Instagram comments (publish the Meta app)",
-   "note": "24 Dec, replaces the token steps: no new token needed for now. All tokens reach the comments, but Instagram hands back an empty list with no error. The likely cause is that the Meta app is still in Development mode, which hides comments. To check: developers.facebook.com > your app, look at the Development / Live (Publish) status at the top. If it says Development, publish it; it asks for a privacy policy link. Not urgent: do it in a quiet hour, not close to an upload. Then say done; the studio checks uploads still work and reads the comments."
+   "title": "Reading Instagram comments",
+   "note": "25 Dec: the Meta app is published and comments can be read; all five upload keys still work. The read shows counts only for now, because our run logs are public. Comment text waits for a private place in the app."
   },
   {
    "id": "revamp-3",

@@ -18,7 +18,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
 #hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
-#hook{left:35px;top:146px;font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook{left:35px;top:672px;font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
@@ -71,9 +71,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   // the sheet: a line of 13 letters, each 32.4 wide, on a sheet held by a roller
   var N = 13, CW = 32.4, LX = 24, LY = 206, LINES = ['good morning.', 'one by one, x', 'tick tock ok.', 'hello, world.'];
   LINES[1] = 'key after key';
-  $('cv').innerHTML = '<defs><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbd98"/><stop offset="1" stop-color="#b8a67e"/></linearGradient><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5866"/><stop offset=".3" stop-color="#3a3446"/><stop offset="1" stop-color="#17151a"/></linearGradient><clipPath id="rv"><rect id="rvr" x="0" y="150" height="80" width="0"/></clipPath></defs>'
+  $('cv').innerHTML = '<defs><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbd98"/><stop offset="1" stop-color="#b8a67e"/></linearGradient><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5866"/><stop offset=".3" stop-color="#3a3446"/><stop offset="1" stop-color="#17151a"/></linearGradient><clipPath id="rv"><rect id="rvr" x="0" y="150" height="80" width="0"/></clipPath><clipPath id="rst"><rect id="rstr" x="0" y="100" width="600" height="200"/></clipPath></defs>'
     + '<g id="cam"><g id="sh"><path d="M10 20h448v240H10z" fill="url(#pp)"/><text x="26" y="66" font-size="24" fill="#6b5d3f">Dear reader,</text>'
-    + '<g id="tkz"></g><g clip-path="url(#rv)"><text id="ln" y="206" font-size="54" fill="#1c1a1f"></text></g><g id="pop"></g></g>'
+    + '<g id="tkz"></g><g clip-path="url(#rv)"><text id="ln" y="206" font-size="54" fill="#1c1a1f"></text></g><g id="pop"></g><g clip-path="url(#rst)"><text id="gst" y="206" font-size="54" fill="none" stroke="#e2402f" stroke-width=".7" stroke-dasharray="1.9 1.3"></text></g></g>'
     + '<path id="cur" d="M0 154V222" stroke="#e2402f" stroke-width="5" stroke-linecap="round"/>'
     + '<rect x="0" y="248" width="468" height="70" fill="url(#rl)"/><rect x="0" y="246" width="468" height="4" fill="#8d877c"/></g>';
   function word(id, txt, fill){ var h = ''; for (var i = 0; i < txt.length; i++) if (txt[i] !== ' ') h += '<tspan x="' + (LX + i * CW).toFixed(1) + '">' + txt[i] + '</tspan>'; $(id).innerHTML = h; }
@@ -104,8 +104,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   }
   // how many letters are uncovered, and when the last one landed
   function letters(t){
-    if (t < A.leave) return { n: 13.4 * P((t + .55) % 2.6, 0, 2.3), at: -9, line: 0 };
-    if (t < A.tw + .05) return { n: 5.47 * (P(t, A.leave + .3, A.catch_ + .1) * .72 + .28 * out(P(t, A.catch_ + .1, A.half2))), at: -9, line: 0 };
+    if (t < A.leave) return { n: 1.22 + .62 * t / A.leave, at: -9, line: 0 };          // the opening: close up, the edge is always inside a letter
+    if (t < A.leave + .45) return { n: 1.84 * (1 - io(P(t, A.leave, A.leave + .4))), at: -9, line: 0 };
+    if (t < A.tw + .05) return { n: 5.47 * (P(t, A.leave + .5, A.catch_ + .1) * .72 + .28 * out(P(t, A.catch_ + .1, A.half2))), at: -9, line: 0 };
     if (t < A.fix - .05) { var q = { n: 5, at: A.tw + .05, line: 0 }; KEYS.forEach(function(k){ if (!k[2] && k[0] <= t) { q.n = k[1]; q.at = k[0]; } }); return q; }
     var o = { n: 0, at: -9, line: t < A.works ? 1 : 2 + Math.floor((t - A.works) / 2.3) }; KEYS.forEach(function(k){ if (k[2] === o.line && k[0] <= t) { o.n = k[1]; o.at = k[0]; } }); return o; }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
@@ -124,11 +125,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
+    // ---- the opening: the sheet fills the width, so close that one cut letter is the whole picture; then it pulls back into the card ----
+    var op = 1 - io(P(t, A.leave, A.leave + .55)), sw = mix(468, 508, op), sh = mix(306, 500, op), sc = $('scr'), cv = $('cv');
+    show(sc, 1, 0, 1); sc.style.left = mix(36, 16, op).toFixed(1) + 'px'; sc.style.top = mix(240, 138, op).toFixed(1) + 'px'; sc.style.width = cv.style.width = sw.toFixed(1) + 'px'; sc.style.height = cv.style.height = sh.toFixed(1) + 'px';
+    sc.style.borderRadius = mix(28, 24, op).toFixed(1) + 'px'; cv.setAttribute('viewBox', '0 0 ' + sw.toFixed(1) + ' ' + sh.toFixed(1));
     var L = letters(t), bad = t < A.now - .1, soft = t < A.tw + .05, txt = LINES[L.line < 2 ? 0 : 1 + (L.line - 2) % 3], hit = 1 - P(t, L.at, L.at + .16);
     word('ln', txt); var ex = LX + L.n * CW;
     var zk = io(P(t, A.catch_ - .1, A.half2 + .1)) * (1 - io(P(t, A.tw - .15, A.tw + .4))), z = mix(1, 2.5, zk), fx = LX + 5.5 * CW, fy = 188;
     $('cam').setAttribute('transform', 'translate(' + mix(0, 234 - fx * 2.5, zk).toFixed(2) + ' ' + mix(0, 150 - fy * 2.5, zk).toFixed(2) + ') scale(' + z.toFixed(3) + ')');
+    if (op > 0) { var oz = Math.pow(6.8, op), ox = mix(234, LX - 3.4 + sw / 2 / 6.8, Math.min(1, op * 1.6)), oy = mix(153, 193, Math.min(1, op * 1.6));
+      $('cam').setAttribute('transform', 'translate(' + (sw / 2 - ox * oz).toFixed(2) + ' ' + (sh / 2 - oy * oz).toFixed(2) + ') scale(' + oz.toFixed(3) + ')'); }
+    var gi = Math.floor(L.n), gc = LINES[0][gi]; $('gst').textContent = op > 0 && gc ? gc : ''; $('gst').setAttribute('x', (LX + gi * CW).toFixed(1)); $('gst').setAttribute('opacity', (op * op).toFixed(2)); $('rstr').setAttribute('x', ex.toFixed(2));
+    $('cur').setAttribute('stroke-width', mix(5, 1.8, op).toFixed(2));
     $('sh').setAttribute('transform', 'translate(0 ' + (soft ? 0 : 3.5 * hit).toFixed(2) + ')');   // every key gives the sheet a small knock
     $('rvr').setAttribute('width', Math.max(0, soft ? ex : LX + L.n * CW - .5).toFixed(2));
     // the newest letter is struck: it lands a little larger and darker

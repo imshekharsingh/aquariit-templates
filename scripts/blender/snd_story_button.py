@@ -48,6 +48,9 @@ CUES = [
     # tin, thimble and note leave; the coat grows old; the same note, years later
     at(26.45, 'sewing_box', .7, -25, 2.2, fin=.15, lp=5000), at(26.6, 'cloth_push1', .5, -32, rate=.6, lp=2600), at(27.0, 'cloth_push2', .5, -34, rate=.58, lp=2400),
     at(27.45, 'paper_slide2', .42, -22, rate=.62), at(27.8, 'paper_wrap', .6, -23, .4, rate=.85), tap(28.18, 'paper_fold', -21, .85),
+    # a soft live piano (client, 25 Dec): from the card to the last patch, silent while the years run back and he sews; again with the note
+    dict(clip='piano_button1', bed=True, at=4.3, len=12.4, db=-43.5, fin=.1, fout=2.4, hp=70, env=[[4.3, 0], [10, 0], [11, -3], [15, -3], [16.7, -4]]),
+    dict(clip='piano_button2', bed=True, at=24.15, len=8.85, db=-43, fin=.4, fout=1.2, hp=70, env=[[24.1, -4], [27.5, -2], [28.6, 0], [30.6, 0], [31, -4], [33, 0]]),
 ]
 
 if __name__ == '__main__':

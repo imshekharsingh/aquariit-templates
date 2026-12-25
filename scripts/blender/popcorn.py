@@ -105,7 +105,7 @@ PAN = mat('pan', (.25, .37, .25), .32, coat=.5, coat_r=.15); bpy.data.objects.re
 _p = [(-300, 0), (52, 0)] + [(52 + 7 * math.sin(a), 7 - 7 * math.cos(a)) for a in np.linspace(.05, 1.25, 16)]; _p += [(_p[-1][0] + 1.5, _p[-1][1] + 5)]; pw = _p[-1]
 _v = [(x, y, z) for y, z in _p for x in (-600, 600)]; mesh('pan', _v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(_p) - 1)], [PAN], sharp=180).visible_shadow = False
 rbox('rim', 1200, 1.6, 1.0, .45, CREAM, .2).location = (0, pw[0] + .4, pw[1] + .3); mesh('back', [(-900, 160, -200), (900, 160, -200), (900, 160, 700), (-900, 160, 700)], [(0, 1, 2, 3)], [SAGE]).visible_shadow = False
-r = random.Random(12); BED = []; spots = []
+r = random.Random(12); BED = []; spots = []; FAR = 11.
 DUD_AT = Vector((5.2, -3.4, 0))
 for x, y in ((-3.6, 1.0), (3.3, 2.6), (-.2, 3.3), (-4.4, -2.4)): spots.append((x, y))
 tries = 0
@@ -116,6 +116,7 @@ while len(spots) < 120 and tries < 60000:
 for i, (x, y) in enumerate(spots):
     o = link(bpy.data.objects.new('k', WHOLE)); rz = r.uniform(0, 6.28); s = r.uniform(.86, 1.02); o.scale = (s,) * 3; q = Quaternion((0, 0, 1), rz) @ Quaternion((1, 0, 0), math.pi / 2 + r.uniform(-.12, .12)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q; c = q @ Vector((0, 0, H / 2 * s)); o.location = (x - c.x, y - c.y, D * s * 1.02)
     p = link(bpy.data.objects.new('p', VAR[i % 5])); p.rotation_mode = 'QUATERNION'; p.hide_render = True; near = math.hypot(x, y); BED.append(dict(k=o, p=p, x=x, y=y, q=q, z=o.location.z, at=r.random(), s=r.uniform(.82, 1.0), r=r.uniform(0, 6.28), n=near, loc=o.location.copy()))
+for b in [b for b in BED if b['y'] > FAR]: BED.remove(b); [bpy.data.objects.remove(o) for o in (b['k'], b['p'])]      # a handful of kernels, so the pan behind the words stays clear
 # the one that never pops: a fine split in its shell, with lifted lips, lets the steam out
 C0, C1 = 1.10, 2.02          # where the split starts and ends, tip to crown
 def dudmesh():
@@ -158,16 +159,16 @@ for q in (_v, [b for b in _c if b not in _v]):
     for i, b in enumerate(q): b['late'] = 18.15 + 5.25 * (i + .2) / len(q)
 if os.environ.get('BL_DEBUG'): print('LATE', [(round(b['late'], 2), round(b['x'], 1), round(b['y'], 1)) for b in _v])
 def flyer(b, t, t0):
-    "one neighbour: kernel until t0, then it jumps, turns and lands as a flake"
+    "one neighbour: kernel until t0, then it jumps, turns and lands as a flake; low jumps, so nothing white passes behind the words"
     u = t - t0; b['k'].hide_render = u >= 0; b['p'].hide_render = u < 0
     if u < 0: return
-    T = .62; h = 2.4 + 1.6 * b['at'] if t0 > 17.5 else 5.5 + 5 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
+    T = .62; h = 2.4 + 1.6 * b['at'] if t0 > 17.5 else 1.2 + 1.2 * b['at'] if t0 < 3 else .5 if t0 > 16.2 else 3. + 2.2 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
     if u > T: v = (u - T) / .22; z += .9 * max(0, 4 * v * (1 - v)) if v < 1 else 0
     s = b['s'] * (.30 + .70 * min(1, (u / .11)) ** .6); b['p'].scale = (s,) * 3; b['p'].location = (b['x'] + .5 * math.cos(b['r']) * a, b['y'] + .5 * math.sin(b['r']) * a, z); b['p'].rotation_quaternion = Quaternion(Vector((math.cos(b['r']), math.sin(b['r']), .3)).normalized(), (a + .06 * math.sin(min(1, max(0, u - T) / .22) * math.pi)) * 5.2 + b['r']) 
 def grow(u): return u
 def state(t):
     # how far the hero has popped (0 kernel .. 1.2 flake), and its jump
-    if t < T_BACK + .7: q = max(0, (t - T_POP)); pu = 1.2 * (1 - math.exp(-q * 9)); bk = e(t, T_BACK, T_BACK + .55); pu *= 1 - bk; a = min(1, q / .75); jump = 4 * 5.0 * a * (1 - a) * (1 - bk); spin = 5.6 * (1 - (1 - a) ** 1.6) * (1 - bk); rest = e(q, .1, .75) * (1 - bk); on_ = q > 0 and pu > .01
+    if t < T_BACK + .7: q = max(0, (t - T_POP)); pu = 1.2 * (1 - math.exp(-q * 9)); bk = e(t, T_BACK, T_BACK + .55); pu *= 1 - bk; a = min(1, q / .75); jump = 4 * 1.5 * a * (1 - a) * (1 - bk); spin = 5.6 * (1 - (1 - a) ** 1.6) * (1 - bk); rest = e(q, .1, .75) * (1 - bk); on_ = q > 0 and pu > .01
     elif t < T_POP2: pu = 0; jump = spin = rest = 0; on_ = False
     else:       # slow motion: a hard first burst, then the foam creeps out
         q = t - T_POP2; pu = .30 * (1 - math.exp(-q * 14)) + .92 * e(q, .0, 2.5) ** .8; a = min(1, q / 3.1); jump = 3.2 * math.sin(math.pi * min(1, a)) ; spin = .9 * e(q, .1, 3.2); rest = e(q, 1.6, 3.1); on_ = True; pu = min(1.2, pu)
@@ -203,7 +204,7 @@ def state(t):
     VAL['pt'].node.outputs[0].default_value = t; VAL['pa'].node.outputs[0].default_value = 1.25 * e(t, T_DUD - .2, T_DUD + .8) * (.80 + .28 * math.sin(t * 4.1) * math.sin(t * 1.7 + 1)) * (1 - .35 * e(t, 21.5, 23.5)); PUFF.location = leak() + Vector((0, -.05, -.05)); PUFF.rotation_euler = (0, .10, .1); PUFF.hide_render = t < T_DUD - .3
     DUD.rotation_euler = (math.radians(TILT) + .01 * math.sin(t * 40) * e(t, T_DUD, T_DUD + .5) * (1 - e(t, 20, 21)), 0, .30)
 KEYS = [  # t, camera, target, lens, focus, opening, roll
-    (0, (3.4, -16.5, 13.0), (.2, 0, 3.9), 50, (0, -.8, 3.4), .45, -5), (1.1, (3.0, -18.0, 13.6), (.1, 0, 4.6), 47, (0, -1.4, 4.4), .45, -4), (2.6, (2.8, -15.4, 10.2), (.1, 0, 3.4), 55, (0, -1., 3.2), .42, -3),
+    (0, (3.4, -16.5, 13.0), (.2, 0, 5.3), 50, (0, -.8, 3.4), .45, -5), (1.1, (3.0, -18.0, 13.6), (.1, 0, 6.0), 47, (0, -1.4, 4.4), .45, -4), (2.6, (2.8, -15.4, 10.2), (.1, 0, 3.4), 55, (0, -1., 3.2), .42, -3),
     (4.4, (3.4, -14.2, 9.2), (.25, 0, 3.6), 52, (0, 0, 3.2), .36, -4), (6.8, (2.4, -13.0, 8.4), (.25, 0, 3.6), 53, (0, 0, 3.1), .32, -3), (11.0, (-1.6, -12.2, 8.2), (.1, 0, 3.6), 54, (0, -.2, 3.1), .32, 2), (13.4, (-.8, -13.0, 8.4), (.1, 0, 3.9), 53, (0, -1., 3.2), .36, 1),
     (14.6, (.6, -16.4, 9.6), (0, 0, 6.0), 52, (0, -1.8, 6.), .42, -1), (16.4, (2.8, -17.0, 10.6), (.6, 0, 4.4), 50, (0, -2., 4.), .42, -3), (18.0, (7.4, -19.4, 4.4), (5.5, -3.6, 3.7), 52, (5.6, -5.4, 2.), .36, -2), (20.4, (5.0, -18.6, 3.9), (5.4, -3.6, 3.6), 52, (5.6, -5.4, 2.), .36, 0), (22.4, (3.4, -24.4, 4.6), (5.0, -3.6, 3.1), 52, (5.6, -5.4, 2.), .40, 1), (24.0, (2.4, -25.4, 4.8), (4.9, -3.4, 3.1), 52, (5.6, -5.4, 2.), .42, 2)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]

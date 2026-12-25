@@ -11,6 +11,28 @@ Format (at most 6 lines):
 ## 25 Dec 2026 ~07:40 IST · claude/project-thread-rc961b · Teapot and jeans: nothing behind the words
 - teapot.py: from 9.6 s the camera stands further back, so the whole pot stays below the words (before, the lid passed behind them). Not rendered yet; the queue takes it from main.
 - jeans_rivets.captions.json: "the stitches snap / one by one," is two single lines, clear of the phone.
+## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
+- Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
+- Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
+- Live rows: 93, 109, 97, 107, 108, 110, 112, 113, 119, 120. 111 stays hidden, unused.
+## 25 Dec 2026 ~09:15 IST · claude/yt-reconnect-words · YouTube sign-in before the comment-reply reconnects
+- web, Tech, One Last Thing and Turns Out reconnect tonight after the last upload, to add youtube.force-ssl (answer comments). Check each with yt-publish.yml mode=check: five PERMISSIONS.
+- The "no lasting key" page no longer tells the client to remove the app from their Google account: that would end every channel's key in that account.
+
+## 25 Dec 2026 ~09:00 IST · claude/one-older-reel-a-day, claude/yt-watch-notes · Older web reels on YouTube, watch time
+- scripts/yt-backlog.mjs never uploads two older reels on one day, however the run is started (by hand, the app's timer, GitHub's late schedule). First one (19-numbers) is live.
+- Watch time: Google accepts the request for all five channels; the first numbers are due about 27 Dec (YT_WATCH lines in Instagram collect).
+
+## 25 Dec 2026 ~08:10 IST · claude/project-thread-qystso · Laptop reel (Tech, Thu 7 Jan) and stronger Tech openings
+- New: "Shut your laptop down every night, or just close the lid?" scene lap.py, voiced/lap.json + mix_lap.py, lap.captions.json, cover, hidden row, render-queue file (after the robot vacuum). Passed by the coordinator as a small cut.
+- Openings must show the question with the words covered: air fryer now starts with fryer and oven in one picture (af.py), robot vacuum shows both numbers from frame 0 while each robot cleans the same short line of crumbs (rv.py; its private sound must be built again, blender-sound.yml, reel vac).
+- Tech rows need six keywords, a format and a device: filled in for the five waiting reels.
+
+## 25 Dec 2026 ~07:50 IST · claude/youtube-in-audit · YouTube joins the morning numbers
+- Client: "Are we auditing YouTube?" It was only Instagram. "Instagram collect" now runs scripts/yt-numbers.mjs after the audit numbers (read-only): all five channels, every Short since 23 Dec beside the same reel on Instagram at the same age, faults named. How to read it: runbook-daily step 2.
+- Watch time needs the YouTube Analytics API switched on in Google Cloud (done 25 Dec); all five existing sign-ins are accepted, nothing to reconnect.
+- Reconnecting a YouTube channel now saves only when every box was ticked and the new key read the right channel; otherwise the old key stays and uploads carry on.
+- GET /api/yt/videos gives the app every Short of ours with its numbers (tables yt_video, yt_channel), filled by scripts/yt-numbers.mjs after each full collect; for the Library's YouTube side.
 
 ## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
 - The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
@@ -5525,3 +5547,21 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~21:45 IST (Turns Out builder): covers, post texts and hidden entries for golf ball, can, jeans, teapot and tape. The teapot film now opens on the whole pot: the spout alone read as a pipe (coordinator).
 - 24 Dec 2026 ~21:05 IST: the app's 2-minute timer wakes the render queue every 10 minutes (queueTick in src/worker.js), because GitHub's own schedule starts hours late.
 - 24 Dec 2026 ~21:10 IST: re.toggle Airplane mode (Sun 3 Jan, 20:30) is up for the client's approval.
+- 24 Dec 2026 ~21:55 IST: a trial the studio posted keeps its own line when the posted check finds it, so its card no longer says "Posted by hand" (src/worker.js).
+- 24 Dec 2026 ~22:40 IST: Today shows the same row order every day, chips to pick one row, large channel names, and after an answer the sheet names the next reel (templates/studio/index.html rowBar, afterSheet; studio.json lanes gains web-repost). References show their number.
+- 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 07:07 IST (new-look web trials): showreel-104-eggphoto (2026-12-29 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).
+- 25 Dec 2026 ~07:40 IST (new-look web trials): openings checked with the captions covered: the picture alone must show the fault by 1.5 s. The photo reel (106) and the popup reel (116) did not, so both now start from the normal state and break in view, before their full renders.
+- 25 Dec 07:07 IST (new-look web trials): showreel-102-shycard (2026-12-28 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 08:20 IST (Turns Out, egg and popcorn): when a finished film's words cross something moving, move the caption times (Blender finish alone, 3 min); popcorn.py lost its far kernels (FAR) so the words sit on a clear pan.
+- 25 Dec 2026 ~08:35 IST: re.toggle Record filmed again: a real old piano, every note lights the grooves (scripts/toggle/record; client's Not fit 08:09); Brightness as a glass slider (client's Not fit 08:10); Undo as a glass button (scripts/toggle/undo-button), Focus stays as he approved it.
+- 25 Dec 08:20 IST (Turns Out, egg and popcorn): when a finished film's words cross something moving, move the caption times (Blender finish alone, 3 min); popcorn.py lost its far kernels (FAR) and jumps lower, so nothing white passes behind the words.
+- 25 Dec 2026 ~09:10 IST: soft real piano (public-domain recordings, scripts/sound/foley) for five One Last Thing stories: tree, spare key, wrong button, Mum's soup, door frame (client picked the live piano 08:39).
+- 24 Dec 2026 ~23:10 IST: the Lab shows the versions of an idea side by side (rows in templates/studio/lab.json, its note says how to add one; running tests in templates/studio/tests.json; older versions kept small under c/lab/ by the R2 workflow's action lab, and by showreel.yml when a film is swapped). Older web Shorts have their own row on Today with Take it out, which yt-backlog.mjs respects. The GitHub minutes meter is gone (runners are free while the repo is public).
+- 25 Dec 2026 ~08:20 IST: Today can be sorted by channel (default) or by upload time (client, 08:01); the pick stays on the phone, uploaded reels go last, and Next follows it (templates/studio/index.html inOrder, sortBox). The YouTube numbers step runs in all four reads (ig-collect.yml).
+- 25 Dec ~09:05 IST, thread "Read comments on each post": Meta app published, comments readable, five upload keys OK. This repo and its Actions logs are public: the comments read now prints counts only, never text or usernames. /privacy corrected (it said the logs were private). Text storage: open-items 91.
+- 25 Dec 2026 ~09:10 IST: re.toggle's suggested time is 1:30 PM for every piece not yet approved (client, 08:47 IST). The app's timer starts the older web Shorts at 9:07 AM (src/numbers.js backlogTick).
+- 25 Dec 2026 ~08:30 IST: Library by platform (Instagram / YouTube, never added up), one Sort button (totals or per 1,000, period, type), the first-3-seconds share in /api/perf (skip_pct) (client 25 Dec 07:48, 07:50).
+- 25 Dec 2026 ~09:20 IST: "+ Reference" shows only in the Lab (client, 09:16 IST); airplane mode is a phone toggle now (scripts/toggle/airplane-mode), held until its new film is stored.
+- 25 Dec 2026 ~09:55 IST: the tree and the door frame (live piano) and re.toggle's new Airplane mode (Mon 4 Jan) are up for the client's OK.

@@ -46,6 +46,7 @@ r = await call('/api/trial/status', { method: 'POST', body: { day: '2026-12-21',
 // 22 Dec 2026 (client: two winner reposts a week beside the daily trial): the repost is its own row, <day>-r, and never touches the day's trial
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21-r', reel: 'showreel-35-list', first_line: 'Repost words', kind: 'winner' } }); ok('a repost posted by hand gets its own row (<day>-r)', r.s === 200 && r.j.row.day === '2026-12-21-r' && r.j.row.reel === 'showreel-35-list');
 r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21x', reel: 'showreel-35-list' } }); ok('any other day key is refused', r.s === 400);
+sql.exec("UPDATE ig_trial SET line = 'Posted' WHERE day = '2026-12-21-r'"); r = await call('/api/trial/hand', { method: 'POST', body: { day: '2026-12-21-r', media_id: '17900000000000009', posted_at: '2026-12-21T08:31:00Z' } }); ok('a trial the studio posted never turns into "posted by hand" at the posted check', r.s === 200 && r.j.row.line === 'Posted');
 r = await call('/api/trial'); ok('GET /api/trial: both rows of that day, and the plan\'s reposts list', r.s === 200 && ['2026-12-21', '2026-12-21-r'].every((d) => r.j.rows.some((x) => x.day === d)) && Array.isArray(r.j.reposts));
 
 // 24 Dec 2026 (client: one previous-style and one new-look trial a day): each slot holds one trial a day, and a NEW reel in either slot counts as posted once its trial is

@@ -909,7 +909,6 @@
   <div class="dh"><b>Settings</b><button class="ib" id="menu-close" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.2l11.8 11.6M17.9 6.1L6.1 17.9"/></svg></button></div>
   <div class="notify" id="notify" hidden><span>Get a notification when each reel is ready to post on this phone.</span><button class="btn g" id="notify-on" type="button">Turn on notifications</button></div>
   <details class="use" id="nprefs"><summary><span class="r"><span>What to be told about</span><span id="np-n"></span></span></summary><div id="np-box"><p class="mute">Loading…</p></div></details>
-  <details class="use" id="use" hidden><summary><span class="r"><span>GitHub minutes</span><span id="use-n"></span></span><span class="bar" id="use-bar"><i></i></span></summary><div id="use-note"></div><ul id="use-list"></ul></details>
   <button type="button" class="dlink" id="d-reels"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.4" width="13.6" height="17.2" rx="3.2"/><path d="M10.4 9.3l4.6 2.8-4.7 2.6z"/></svg><span>All reels and channel profiles</span></button>
   <a class="dlink" href="/logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.4H6.2c-.8 0-1.4.6-1.4 1.4v12.4c0 .8.6 1.4 1.4 1.4H10"/><path d="M10.4 12.1h9.2M16.4 8.6l3.4 3.5-3.4 3.4"/></svg><span>Sign out</span></a>
 </aside>
@@ -1570,7 +1569,7 @@
   function allReels(){ ch = dueNext(); chSet = true; go('reels'); }   // All reels with no workflow: the channel due next
   document.getElementById('t-all').addEventListener('click', allReels);
   document.getElementById('d-reels').addEventListener('click', function(){ menu(false); allReels(); });
-  // the settings sheet (gear): notifications, GitHub minutes, all reels, sign out
+  // the settings sheet (gear): notifications, all reels, sign out
   var drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim'), menuBtn = document.getElementById('menu-btn');
   function menu(open){ drawer.classList.toggle('open', open); scrim.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
     if (open) document.getElementById('menu-close').focus(); else if (document.activeElement && drawer.contains(document.activeElement)) menuBtn.focus(); }
@@ -3008,23 +3007,6 @@
     lines.forEach(function(x){ box.appendChild(el('b', null, '⚠ ' + x.t)); box.appendChild(el('p', null, x.m)); box.appendChild(el('p', null, x.f));
       if (x.at) box.appendChild(el('small', null, 'Since ' + new Date(x.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · clears itself after the next good run')); });
     box.hidden = false; }).catch(function(){});
-  // the minutes meter: used / allowance this month, the pace to month end, and the biggest workflows
-  // (26 Nov 2026: the owner could not see it; it was hidden on any error. Now it always shows, and says why when the count cannot be read)
-  var useBox = document.getElementById('use'), useMiss = function(why){ document.getElementById('use-n').textContent = 'not counted yet';
-    document.getElementById('use-note').textContent = 'Minutes not counted yet: ' + why + ' The count runs every night at about 02:10.'; useBox.hidden = false; };
-  fetch('/reels/showreel-usage-actions.json', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){
-    if (!r.ok) throw new Error(r.status === 404 ? 'the app has no count saved (error 404).' : 'the app could not read the count (error ' + r.status + ').');
-    return r.json().catch(function(){ throw new Error('the saved count could not be read.'); }); }).then(function(u){
-    if (!u || !u.allowance || typeof u.used !== 'number') return useMiss('the saved count is empty or in an old format.');
-    var pct = Math.round(100 * u.used / u.allowance), bar = document.getElementById('use-bar'), n = u.used.toLocaleString('en-IN'), a = u.allowance.toLocaleString('en-IN');
-    document.getElementById('use-n').textContent = n + ' / ' + a + ' min · ' + pct + '%';
-    bar.firstChild.style.width = Math.min(100, pct) + '%'; bar.className = 'bar' + (u.pace > u.allowance ? ' over' : u.pace > .8 * u.allowance ? ' warn' : '');
-    document.getElementById('use-note').textContent = 'On pace for ' + u.pace.toLocaleString('en-IN') + ' by month end · last 7 days ' + u.last7.toLocaleString('en-IN') +
-      ' · counted ' + new Date(u.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (u.allowance === 2000 ? ' · limit: GitHub Free' : '') + ' · free while the repo is public; the limit counts only if it goes private';
-    var ul = document.getElementById('use-list');
-    (u.workflows || []).slice(0, 5).forEach(function(w){ var li = el('li'); li.appendChild(el('span', null, w.name)); li.appendChild(el('span', null, w.minutes + ' min · ' + w.runs + ' runs')); ul.appendChild(li); });
-    if (Date.now() - new Date(u.at).getTime() > 48 * 3600e3) document.getElementById('use-note').textContent += ' · this count is over 2 days old';
-    useBox.hidden = false; }).catch(function(e){ useMiss((e && e.message) || 'the app could not reach the count.'); });
   // the list never hangs on "Loading…" (owner, 27 Nov 2026: a stuck list on 4G): after 20 s it says so and offers Try again (reloads the page)
   var listTimer = setTimeout(function(){ if (DATA) return; if (stallDecide(location.search) === 'reload') return goFresh('stall', '1'); list.textContent = ''; list.appendChild(el('p', 'empty', 'The list is taking too long (slow network?).'));
     var rb = el('button', 'btn', 'Try again'); rb.type = 'button'; rb.addEventListener('click', function(){ location.reload(); }); list.appendChild(rb); }, 20000);

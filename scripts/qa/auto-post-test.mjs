@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { reviewPass, approvalProblems, configProblems, loadCfg } from '../auto-post-gate.mjs';
-const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, YT_SCOPES, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
+const { autoPostPlan, autoEntries, ytChannelOk, ytPickOk, YT_SCOPES, ytAllGranted, listApprovals, reviewSig, autoPost } = await import('../../src/worker.js');
 const AUTO_YT = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 
@@ -154,6 +154,7 @@ const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re
 ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
   && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
 ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
+ok('YouTube reconnect: a box left unticked saves nothing, so the old key stays', ytAllGranted(YT_SCOPES.split(' ').reverse().join(' ')) && !ytAllGranted(YT_SCOPES.replace(/ \S*force-ssl/, '')) && !ytAllGranted(YT_SCOPES.split(' ').slice(1).join(' ')) && !ytAllGranted(''));
 ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
 const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
 r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
@@ -176,6 +177,8 @@ ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe,
 
 { const { nextUp } = await import('../yt-backlog.mjs'), W = { title: 't', description: 'd', ok: 'o' }, sh = { backlog: { on: true, from: '2026-12-25', reels: ['a', 'b'] }, reels: { a: W, b: W } };
   ok('Shorts backlog: in order, one that is up is passed over, then stops', nextUp(sh, {}, '2026-12-25', 9).reel === 'a' && nextUp(sh, { a: {} }, '2026-12-26', 9).reel === 'b' && !nextUp(sh, { a: {}, b: {} }, '2026-12-27', 9).reel);
+  ok('Shorts backlog: a second start on the same day uploads nothing, the next morning goes on', (() => { const w = { title: 't #Shorts', description: 'd', ok: 'x' }, sh = { backlog: { on: true, from: '2026-12-25', reels: ['a', 'b'] }, reels: { a: w, b: w } }, up = { a: { at: '2026-12-25T03:40:00Z' } }; return nextUp(sh, {}, '2026-12-25', 9).reel === 'a' && nextUp(sh, up, '2026-12-25', 11).reel === null && nextUp(sh, up, '2026-12-26', 9).reel === 'b'; })());
+  ok('Shorts backlog: one taken out in the app is passed over', nextUp(sh, {}, '2026-12-25', 9, ['a']).reel === 'b' && !nextUp(sh, {}, '2026-12-25', 9, ['a', 'b']).reel);
   ok('Shorts backlog: nothing before its first day, after 12:00 IST, when switched off or without words', !nextUp(sh, {}, '2026-12-24', 9).reel && !nextUp(sh, {}, '2026-12-25', 12).reel && !nextUp({ ...sh, backlog: { ...sh.backlog, on: false } }, {}, '2026-12-25', 9).reel && nextUp({ ...sh, reels: {} }, {}, '2026-12-25', 9).bad); }
 
 console.log(bad ? `AUTO POST TEST: FAIL (${bad})` : 'AUTO POST TEST: PASS');

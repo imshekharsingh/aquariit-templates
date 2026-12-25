@@ -9,7 +9,9 @@
 //   --post-check  the light run ~40 min after each posting slot (owner, 7 Nov 2026: "Why did I have to tell you I posted it?"): only the latest 5 posts,
 //                 match + auto-mark at Instagram's time, a first metrics reading, no account insights / audience / token refresh / follower snapshot.
 //                 Prints one POSTED / NOT POSTED line per reel of this channel due today (IST), e.g. "POSTED web: showreel-29-flash at 19:04 IST (marked)".
-//   --midday      the 12:30 IST run (owner, 5 Nov 2026): fresh reel numbers for the day's builds; it keeps the nightly follower snapshot of the day
+//   --all         every post of the account, not only the latest 50 (the morning read)
+//   --if-stale H  stop when the site's last read of this account is younger than H hours (the fallback run)
+//   --midday      the later reads of the day; first the 12:30 IST run (owner, 5 Nov 2026): fresh reel numbers for the day's builds; it keeps the nightly follower snapshot of the day
 //   --slot N      which account (1 = the main one, the default; 2 = the second account, its token in INSTAGRAM_TOKEN_2). Each slot keeps its own refreshed token on the site.
 //   --dry         read from Instagram and print the result, but do not write to the site
 //   --no-refresh  never refresh the token this run;  --refresh  refresh it now (normally: when no stored token exists or it is over 6 days old)
@@ -20,7 +22,7 @@ import { matchPosts, SLOT_CHANNEL, CHANNEL_ACCOUNT, catalogue, istDay, norm } fr
 
 const args = process.argv.slice(2), has = (f) => args.includes(f), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const ENV_TOKEN = process.env.INSTAGRAM_TOKEN || '', IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
-const POST_CHECK = has('--post-check'), MIDDAY = has('--midday') || POST_CHECK, DRY = has('--dry'), LIMIT = Math.max(1, Math.min(100, +opt('--limit', 50))), SLOT = Math.max(1, Math.min(9, +opt('--slot', 1) || 1)), SECRET = SLOT === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT;
+const POST_CHECK = has('--post-check'), ALL = has('--all') && !has('--post-check'), MIDDAY = has('--midday') || POST_CHECK, DRY = has('--dry'), LIMIT = Math.max(1, Math.min(100, +opt('--limit', 50))), SLOT = Math.max(1, Math.min(9, +opt('--slot', 1) || 1)), SECRET = SLOT === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT;
 const out = [], say = (m) => { out.push(m); console.log(m); };
 const summary = (md) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); };
 // a failure is also posted to the site, where the app shows it as a red banner until the next good run (owner, 31 Oct 2026: GitHub issues go unseen)
@@ -93,9 +95,9 @@ if (opt('--media-check')) {
   process.exit(0);
 }
 
-// COMMENTS (23 Dec 2026, client asked "can you read comments on each post?"; read-only): --comments [--limit 10] prints every comment and reply
-// on this account's latest posts, newest post first: "COMMENT <post date> | <caption start> | @user | <time> | <text>". Needs the token's
-// instagram_business_manage_comments permission; without it the line "COMMENTS: NO PERMISSION" says what to add. Nothing is posted, hidden or deleted.
+// COMMENTS (23 Dec 2026, client asked "can you read comments on each post?"; read-only): --comments [--limit 12] prints HOW MANY comments and replies
+// each of this account's latest posts has. This repository and its Actions logs are PUBLIC (25 Dec 2026): never print a comment's text or a username here.
+// The text belongs in the site's private database only. Nothing is posted, hidden or deleted.
 if (has('--comments')) {
   const n = Math.max(1, Math.min(150, +opt('--limit', 12) || 12));
   const ml = await ig('/me/media', { fields: 'id,caption,timestamp,comments_count,permalink', limit: String(Math.min(n, 50)) });
@@ -111,23 +113,30 @@ if (has('--comments')) {
     const head = `${String(m.timestamp || '').slice(0, 10)} | ${one(m.caption).slice(0, 48)}`;
     say(`POST ${head} | ${m.comments_count ?? '?'} comments | ${m.permalink || ''}`);
     // asked even at 0: the count can leave out comments Instagram filtered or restricted (23 Dec, client saw comments on the Nº wiggle reel)
-    const c = await ig(`/${m.id}/comments`, { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp}', limit: '50' });
+    const c = await ig(`/${m.id}/comments`, { fields: 'id,username,replies{id,username}', limit: '50' });
     if (!c.ok) { denied = errText(c.error); say(`COMMENTS: could not read: ${denied}`); break; }
-    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none (${JSON.stringify(c.json).slice(0, 160)}); an empty list with no error usually means the Meta app is still in Development mode (unpublished), not a missing permission, which gives an error`);
-    for (const x of c.json.data || []) {
-      total++; say(`COMMENT ${head} | @${x.username || '?'} | ${x.timestamp || ''} | ${x.like_count ?? 0} likes | ${one(x.text)}`);
-      for (const r of (x.replies && x.replies.data) || []) { total++; say(`  REPLY @${r.username || '?'} | ${r.timestamp || ''} | ${one(r.text)}`); }
-    }
+    if (m.comments_count && !(c.json.data || []).length) say(`COMMENTS HIDDEN: Instagram counts ${m.comments_count} but returned none; an empty list with no error usually means the Meta app is still in Development mode (unpublished), not a missing permission, which gives an error`);
+    // Instagram also lists replies as top-level comments: count each once
+    const ids = new Set(); let ours = 0;
+    for (const x of (c.json.data || []).flatMap((q) => [q, ...((q.replies && q.replies.data) || [])])) { if (ids.has(x.id)) continue; ids.add(x.id); if (x.username === A.username) ours++; }
+    if (ids.size) { total += ids.size; say(`COMMENTS ON ${head} | ${ids.size} readable, ${ours} ours`); }
   }
   if (denied) say(`COMMENTS: NO PERMISSION @${A.username}: the token needs instagram_business_manage_comments (Meta app -> Instagram -> API setup with Instagram Login -> add the permission, generate a new token, update ${SECRET}).`);
-  else say(`COMMENTS @${A.username}: ${total} read from the latest ${(ml.json.data || []).length} posts`);
+  else say(`COMMENTS @${A.username}: ${total} readable on the latest ${(ml.json.data || []).length} posts`);
   process.exit(0);
 }
 
-// 2. recent media
-const list = await ig('/me/media', { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', limit: String(POST_CHECK ? 5 : LIMIT) });
+// a late scheduled run is only the fallback for a number read that never came (src/numbers.js starts them): with a fresh one stored there is nothing to do
+if (has('--if-stale') && cookie) { const j = await fetch(SITE + '/api/perf?days=7&account=' + encodeURIComponent(A.username), { headers: { Cookie: cookie } }).then((r) => r.json()).catch(() => null), h = j && j.read_at ? (Date.now() - Date.parse(j.read_at)) / 36e5 : 1e9;
+  if (h < +opt('--if-stale', 7)) { say(`Numbers of @${A.username} were read ${h.toFixed(1)} h ago: nothing to do.`); process.exit(0); } }
+
+// 2. recent media (--all: every post, page by page; Instagram gives 50 at a time)
+const FIELDS = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', list = await ig('/me/media', { fields: FIELDS, limit: String(POST_CHECK ? 5 : Math.min(LIMIT, 50)) });
 if (!list.ok) await die(`Could not list posts: ${errText(list.error)}`);
 const items = (list.json.data || []).filter((m) => m && m.id);
+for (let pg = list, k = 0; ALL && k < 7 && pg.json.paging && pg.json.paging.next && pg.json.paging.cursors; k++) {
+  pg = await ig('/me/media', { fields: FIELDS, limit: '50', after: pg.json.paging.cursors.after }); if (!pg.ok) { say('\u26a0 Older posts not read: ' + errText(pg.error).slice(0, 120)); break; }
+  for (const m of pg.json.data || []) if (m && m.id && !items.some((x) => x.id === m.id)) items.push(m); }
 say(`Posts read: ${items.length}`);
 
 // 3. per-post insights. Metric names differ by media type and API version, so the first post is probed metric by metric and the supported set is reused.
@@ -331,7 +340,7 @@ say(`Token: ${tokenNote}`);
 
 // 6. send everything to the site
 const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // IST day
-const body = { day, at: new Date().toISOString(), snapshot: !MIDDAY, audience, insights, slot: SLOT, account: { username: A.username, followers: A.followers_count, follows: A.follows_count, media_count: A.media_count }, media };
+const body = { day, at: new Date().toISOString(), snapshot: !MIDDAY, post_check: POST_CHECK, audience, insights, slot: SLOT, account: { username: A.username, followers: A.followers_count, follows: A.follows_count, media_count: A.media_count }, media };
 if (DRY) { say(`Dry run: would send ${media.length} posts for ${day}. Nothing written.`); summary('### Instagram collector (dry run)\n\n```\n' + out.join('\n') + '\n```'); process.exit(0); }
 if (!U || !P || !cookie) await die('BASIC_AUTH_USER / BASIC_AUTH_PASS are not set or not accepted, so the results cannot be saved to the site.');
 const post = await fetch(SITE + '/api/perf/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie }, body: JSON.stringify(body) });

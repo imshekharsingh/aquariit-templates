@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-07T14:00",
+  "since": "2026-12-25T09:55",
+  "order": 38,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/92-kbcover.json",
+    "seconds": "20",
+    "parts": "3",
+    "finish": "no"
+  }
+}

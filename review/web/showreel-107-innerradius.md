@@ -37,7 +37,7 @@ SCRIPT: Why do your rounded corners look off? The card and the photo have the sa
 10. Facts: PASS: geometry checked, MDN border-radius
 11. Post data: PASS: captions.json showreel-107-innerradius, channel web, postOn 2026-12-31 14:00, hidden true until the finish render; series Nº 89
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered with the new opening as a preview (run 51625355476), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-107-innerradius.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end
