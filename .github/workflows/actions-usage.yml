@@ -23,5 +23,4 @@ jobs:
           VIEW_KEY: ${{ inputs.key }}
         run: |
           set -o pipefail; node scripts/private-view.mjs need
-          node scripts/cf-limits.mjs; node scripts/cf-limits.mjs week; node scripts/app-copy.mjs make copy.bin
-          echo "COPY copy.bin $(base64 -w0 copy.bin)" | node scripts/private-view.mjs lock
+          node scripts/cf-usage-probe.mjs | node scripts/private-view.mjs lock
