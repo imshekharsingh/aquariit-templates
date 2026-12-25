@@ -11318,8 +11318,7 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-27",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does your game move when nobody's touching the controller? 🎮\n\nIt's called stick drift. Inside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\nDrift or no drift? Comment one word.",
   "about": "What stick drift is, how to check your controller in a minute, and what to look for on the box of the next one.",
@@ -11328,7 +11327,8 @@
    "controller drift test",
    "hall effect controller",
    "tmr sticks",
-   "how to check controller drift"
+   "how to check controller drift",
+   "controller moves by itself"
   ],
   "hashtags": [
    "#gaming",
@@ -11355,7 +11355,16 @@
    "look": "dark",
    "hero": "a game controller on a desk",
    "payoff": "check"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:04:00Z"
+  },
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "device": "home",
+  "format": "xray"
  },
  "showreel-tech-waterproof-phone": {
   "channel": "tech",
