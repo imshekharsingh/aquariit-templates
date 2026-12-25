@@ -153,6 +153,7 @@ main { position: relative; }
 .nc-x { flex: 1; min-width: 0; display: grid; gap: 4px; justify-items: start; } .nc-x b { font-weight: 600; font-size: 15px; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .nc-t { flex: none; text-align: right; max-width: 96px; } .nc-t small { display: block; color: var(--mut); font-size: 12px; } .nc-t strong { font: 650 18px/1.25 var(--disp); white-space: nowrap; } .nc-t em { display: block; font-style: normal; color: var(--tx2); font-size: 12px; }
 .nc.now small, .nc.now strong, .nc-t small.bad { color: #ff7a5e; } .nc.today strong { color: var(--c3); } .nc.saved { cursor: default; } .nc.saved .nc-t strong { font-size: 15px; } .nc.gone { opacity: 0; }
+.crit-c { background: #5c1710; border-color: #a8321f; } .crit-c .pill { color: #ffb8a8; } .crit-c .pill::before { background: #ff7a5e; } .crit-c .nc-ic { background: #a8321f; color: #fff; } .crit-c > svg { color: #fff; } .crit section { background: var(--s1); border-radius: var(--r); padding: 14px; margin-bottom: 10px; } .crit h3 { margin: 0 0 6px; font-size: 17px; } .crit section p { margin: 0 0 6px; } .crit .crit-do { font-weight: 600; } .crit small { color: var(--tx2); font-size: 14px; }
 .nc-s { font-size: 13px; color: var(--tx2); display: flex; align-items: center; gap: 5px; white-space: nowrap; } .nc-s svg { width: 14px; height: 14px; color: var(--good); flex: none; } .nc-s.bad { color: #ff7a5e; } .oc { padding-block: 6px; } .oc .nc-x { gap: 3px; } .oc .nc-x > b { line-height: 1.22; } .oc > svg { width: 16px; height: 16px; color: var(--mut); flex: none; }
 /* the open card (client 24 Dec 2026): what it is, the details, what to check, then the one closing action, set apart in the foot */
 .oc-top { display: flex; gap: 14px; align-items: center; } .oc-top img { width: 72px; height: 128px; border-radius: 12px; object-fit: cover; background: var(--s3); flex: none; } .oc-d { margin: 0; display: grid; gap: 10px; } .oc-d dt { color: var(--mut); font-size: 12.5px; } .oc-d dd { margin: 1px 0 0; font-size: 15px; line-height: 1.35; } .oc-d dd.now { color: #ff7a5e; }
@@ -256,6 +257,16 @@ main { position: relative; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0 0; color: var(--mut); font-size: 12px; }
 .legend i { display: inline-block; width: 14px; height: 20px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
 
+/* viewers' comments in the Library */
+.cm-chip[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.cm { padding: 14px; background: var(--s1); border-radius: var(--r); margin-bottom: 10px; }
+.cm-top { display: flex; gap: 12px; } .cm-top .cover { width: 46px; border-radius: 8px; } .cm-top > div { flex: 1; min-width: 0; }
+.cm-who { color: var(--c, var(--tx2)); font-size: 14px; font-weight: 600; } .cm-of { color: var(--tx2); font-size: 14px; border-left: 2px solid var(--line); padding-left: 8px; margin: 6px 0; }
+.cm-t { font-size: 17px; line-height: 1.4; margin: 2px 0 4px; overflow-wrap: anywhere; white-space: pre-line; } .cm-m { color: var(--tx2); font-size: 14px; }
+.cm-r { background: var(--s3); border-radius: 14px; padding: 12px; margin-top: 12px; } .cm-r small { display: block; font-size: 14px; color: var(--tx2); margin-bottom: 2px; } .cm-r p { margin: 0; font-size: 16px; overflow-wrap: anywhere; white-space: pre-line; }
+.cm-r textarea { width: 100%; border: 0; outline: 0; background: none; color: var(--tx); font: inherit; font-size: 16px; padding: 0; resize: vertical; }
+.cm-b { display: flex; gap: 8px; margin-top: 12px; } .cm-b .btn { flex: 1; padding: 0 10px; } .cm-b .btn.go { flex: 1.5; width: auto; }
+.cm-ok { color: var(--good); font-weight: 600; font-size: 14px; } .cm-bad { color: #ff8a73; font-size: 14px; margin: 10px 0 0; } .cm-lk { height: 44px; padding: 0 12px 0 0; color: var(--tx2); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 /* library */
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 16px; padding: 0 20px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -508,7 +519,7 @@ function load(){
     get('/api/showreels').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }),
     get('/api/uploaded').then(function(j){ S.ticks = (j && j.ids) || {}; }),
     get('/api/trial').then(function(j){ S.trial = j; }),
-    reviewLoad(), asksLoad(), outLoad(),
+    reviewLoad(), asksLoad(), outLoad(), critLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
     get('/api/yt/videos').then(function(j){ S.ytv = j; keepSeen('ytv', j); }, function(){ S.ytv = S.ytv || lastSeen('ytv') || false; }),
     get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
@@ -553,6 +564,8 @@ function reviewLoad(){ return again('/api/review').then(function(j){ S.review = 
 // a read that fails once is tried once more before the app says it can't check
 function again(u){ return get(u).catch(function(e){ if (e && e.message === 'signin') throw e; return new Promise(function(ok){ setTimeout(ok, 600); }).then(function(){ return get(u); }); }); }
 // what went up today and yesterday, per platform, and what he ticked off (/api/out)
+// limits and security (client 25 Dec 2026): from the private store, so it also loads when the database does not answer; a failed read keeps the last card
+function critLoad(){ return get('/api/critical').then(function(j){ S.crit = (j && j.items) || []; }, function(){}); }
 function outLoad(){ return again('/api/out').then(function(j){ S.out = (j && j.items) || []; S.outErr = null; S.outAt = Date.now(); }, function(e){ S.outErr = String((e && e.message) || e); }); }
 // asks that are not reels (pick a voice, a yes or no, a step to do): /api/asks, added and cleared with the "Owner answers" workflow, no deploy (scripts/asks.mjs)
 function asksLoad(){ return again('/api/asks').then(function(j){ S.asks = (j && j.asks) || []; S.asksErr = null; S.asksAt = Date.now(); }, function(e){ S.asksErr = String((e && e.message) || e); }); }
@@ -770,7 +783,13 @@ function outKind(o){ if (!o.trial) return chLabel(o); var k = o.key.slice(6); re
 // EVERY CARD IN THE ROW IS CLOSED AND HOLDS NO ACTION (client 24 Dec 2026 15:30 IST: "in the minified view, there shouldn't be any action, so that no accidents
 // happen"): a tap opens it as a sheet, a swipe moves the row. A reel is approved on its own page only, one button further ("Go to the reel").
 function outCards(){ return S.outErr ? [] : (S.out || []).filter(function(o){ return !o.seen || S.ticked[o.key]; }).map(function(o){ var x = { ch: o.ch, kind: o.trial ? 'trial' : 'main' }; var p = pill(x); p.textContent = outKind(o); return { key: 'out:' + o.key, out: o, title: titleOf(o.reel, o.first), pill: p, img: coverUrl(o.reel) }; }); }
-function rowCards(){ var o = outCards(), bad = function(c){ return c.out.bad; }; return o.filter(bad).concat(needErr() ? [] : soonCards(), o.filter(function(c){ return !bad(c); }), needErr() ? [] : laterCard()); }
+function rowCards(){ var o = outCards(), bad = function(c){ return c.out.bad; }; return critCard().concat(o.filter(bad), needErr() ? [] : soonCards(), o.filter(function(c){ return !bad(c); }), needErr() ? [] : laterCard()); }
+// THE RED CARD, always first (client 25 Dec 2026: limits and security "as the critical item. And with most priority"): one card for all of them, no action on it, leaves by itself
+function critCard(){ var l = S.crit || []; if (!l.length) return []; var p = el('span', 'pill', 'Critical'); return [{ key: 'crit', crit: l, pill: p, title: l.length > 1 ? l.length + ' things need attention' : l[0].title }]; }
+function openCrit(){ var hd = el('div'), body = el('div', 'rv crit'), l = S.crit || []; hd.appendChild(el('h2', null, l.length > 1 ? 'Needs attention' : 'Critical'));
+  l.forEach(function(x){ var d = el('section'); d.appendChild(el('h3', null, x.title)); [x.text, x.then].forEach(function(t){ if (t) d.appendChild(el('p', null, t)); }); d.appendChild(el('p', 'crit-do', x.act || 'You don\u2019t need to do anything. The studio is on it.')); d.appendChild(el('small', null, 'Since ' + when(x.at))); body.appendChild(d); });
+  body.appendChild(el('p', 'oc-end', 'This card leaves by itself once it\u2019s solved.')); openSheet(hd, body, el('div')); }
+function critEl(c){ var w = el('button', 'nc oc crit-c'), ic = el('span', 'nc-ic'), mid = el('span', 'nc-x'); w.type = 'button'; w.setAttribute('data-key', c.key); ic.appendChild(svg('<path d="M12 4.5v9.5"/><path d="M12 19.2v.1"/>', '2.8')); w.appendChild(ic); mid.appendChild(c.pill); mid.appendChild(el('b', null, c.title)); w.appendChild(mid); w.appendChild(svg(I.right)); w.addEventListener('click', openCrit); return w; }
 function isUp(p){ return !!p && (p.st === 'up' || p.st === 'before'); }
 function when(iso){ var d = istDay(iso); return (d === today() ? '' : relDay(d) + ', ') + istTime(iso); }
 function outState(o){ var n = isUp(o.ig) ? 'Instagram' : 'Shorts', last = [o.ig, o.yt].filter(function(p){ return p && p.st === 'up' && p.at; }).map(function(p){ return p.at; }).sort().pop();
@@ -808,7 +827,7 @@ function needRow(box){ if (needErr()) { box.appendChild(el('p', 'need-err', 'Cou
   if (S.outErr) box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what went out.'));
   var cs = rowCards(); if (!cs.length) return; var sec = el('section', 'need'), h = el('div', 'need-h'), n = el('span'), row = el('div', 'need-row'), dots = el('div', 'need-dots'); sec.setAttribute('aria-label', 'For you');
   h.appendChild(el('h2', null, 'For you')); h.appendChild(n); var bs = [-1, 1].map(function(d){ var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', d < 0 ? 'Previous' : 'Next'); b.appendChild(svg(d < 0 ? '<path d="M15 5l-7 7 7 7"/>' : I.right)); b.addEventListener('click', function(){ to(at() + d, true); }); h.appendChild(b); return b; });
-  cs.forEach(function(c){ if (c.out) { row.appendChild(outEl(c)); dots.appendChild(el('i')); return; } var b = el('button', 'nc'), w = c.later ? {} : dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'); b.type = 'button'; b.setAttribute('data-key', c.key);
+  cs.forEach(function(c){ if (c.crit) { row.appendChild(critEl(c)); dots.appendChild(el('i')); return; } if (c.out) { row.appendChild(outEl(c)); dots.appendChild(el('i')); return; } var b = el('button', 'nc'), w = c.later ? {} : dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'); b.type = 'button'; b.setAttribute('data-key', c.key);
     if (c.img) { var im = new Image(); im.alt = ''; im.src = c.img; im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im); }
     else { var ic = el('span', 'nc-ic'); if (((c.ask || {}).options || []).some(function(o){ return o.audio; })) for (var k = 0; k < 5; k++) ic.appendChild(el('i')); else ic.appendChild(svg(c.ask && c.ask.kind === 'done' ? I.check : I.right)); b.appendChild(ic); }
     mid.appendChild(c.pill); mid.appendChild(el('b', null, c.title)); b.appendChild(mid);
@@ -852,8 +871,8 @@ function readAt(){ return S.reviewAt && S.asksAt ? Math.min(S.reviewAt, S.asksAt
 function stampTxt(){ var t = readAt(); return S.checking && Date.now() - t > 9e4 ? 'Checking\u2026' : needErr() ? (t ? 'Last checked ' + istTime(new Date(t).toISOString()) : 'Not checked') : t ? 'Updated ' + istTime(new Date(t).toISOString()) : ''; }
 function stamp(){ var u = document.getElementById('upd'); if (u) u.textContent = stampTxt(); }
 // what Today shows of the two reads; the page is redrawn only when this changes, so nothing moves under his finger
-function needSig(){ return JSON.stringify([S.review, S.asks, S.out, S.outErr ? 1 : 0, needErr() ? 1 : 0, today(), needCards().map(function(c){ var w = dueTxt(c); return [c.key, w.cls, w.small]; })]); }
-function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy()) load(); if (S.caps && !typing() && !playing() && needSig() !== was) draw(); stamp(); }); }
+function needSig(){ return JSON.stringify([S.crit, S.review, S.asks, S.out, S.outErr ? 1 : 0, needErr() ? 1 : 0, today(), needCards().map(function(c){ var w = dueTxt(c); return [c.key, w.cls, w.small]; })]); }
+function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad(), critLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy()) load(); if (S.caps && !typing() && !playing() && needSig() !== was) draw(); stamp(); }); }
 // ONE ROW AT A TIME (client 24 Dec 2026 22:20 IST: "select web main, web trial ... if I want to approve one particular segment"): the chips over the days, each
 // with how many wait. The pick is kept on this phone; while one is on, a line says so with the way back, and Next stays inside it.
 function rowPick(){ var v = null; try { v = localStorage.getItem('today-row'); } catch (e) {} return lanes().some(function(l){ return l.id === v; }) ? v : ''; }
@@ -1017,6 +1036,67 @@ function drawCalendar(box){
     box.appendChild(row); }
   if (WEEK === 0 && box.classList.contains('enter')) { var td = box.querySelector('.cal-day.today'); if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
 
+// COMMENTS: what viewers wrote, with our reply; nothing goes out without his tap (server and rules: src/comments.js)
+// CM.ui[key]: edit (box open), text (his words), left (the 5 s before it is sent), busy, sure (second tap to delete)
+// CM.v: which lists are loaded, a page at a time and only when he opens them (the database has a daily read limit)
+var CM = { on: false, items: [], reads: [], v: {}, ui: {} }, CM_SITE = { ig: 'Instagram', yt: 'YouTube' };
+function cmKey(c){ return c.site + ':' + c.id; }
+function cmUi(c){ return CM.ui[cmKey(c)] || (CM.ui[cmKey(c)] = {}); }
+function cmMerge(d, fresh){ var k = {}; d.items.forEach(function(c){ k[cmKey(c)] = 1; }); CM.items = CM.items.filter(function(c){ return !k[cmKey(c)] && !(fresh && fresh(c)); }).concat(d.items).sort(function(a, b){ return a.at < b.at ? 1 : -1; }); CM.reads = d.reads || CM.reads; }
+function cmLoad(site, ch, before){ if (site === 'all') return Promise.all([cmLoad('ig', ch, before), cmLoad('yt', ch, before)]); var v = CM.v[site + ':' + ch] || (CM.v[site + ':' + ch] = {}); if (v.busy) return v.busy;
+  return v.busy = get('/api/comments?site=' + site + '&ch=' + ch + (before && v.more ? '&before=' + encodeURIComponent(v.more) : '')).then(function(d){ v.busy = 0; v.ok = 1; v.err = 0; v.more = d.more; cmMerge(d, before ? null : function(c){ return c.site === site && (ch === 'all' || c.ch === ch); }); }, function(){ v.busy = 0; v.err = 1; }); }
+function cmV(site, ch){ return (site === 'all' ? ['ig', 'yt'] : [site]).map(function(s){ return CM.v[s + ':' + ch] || {}; }); }
+function cmOf(site, ch){ return CM.items.filter(function(c){ return (site === 'all' || c.site === site) && (!ch || ch === 'all' || c.ch === ch); }); }
+function cmChip(site, ch){ var vs = cmV(site, ch), n = vs.every(function(v){ return v.ok; }) ? cmOf(site, ch).length + (vs.some(function(v){ return v.more; }) ? '+' : '') : '', b = el('button', 'btn cm-chip', 'Comments' + (n ? ' \u00b7 ' + n : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(CM.on)); b.addEventListener('click', function(){ CM.on = !CM.on; ENTER = 'enter'; draw(); if (CM.on) cmLoad(site, ch).then(draw); }); return b; }
+function cmRe(c){ Array.prototype.forEach.call(document.querySelectorAll('.cm'), function(x){ if (x.getAttribute('data-k') === cmKey(c)) x.replaceWith(cmCard(c, x.classList.contains('in-post'), x.classList.contains('both'))); }); }
+// a fresh read replaces the list while a card is open: both copies get the change
+function cmSet(c, x){ [c].concat(cmOf(c.site).filter(function(y){ return y.id === c.id && y !== c; })).forEach(function(y){ Object.keys(x).forEach(function(k){ y[k] = x[k]; }); }); cmRe(c); }
+function cmPending(){ return Object.keys(CM.ui).some(function(k){ return CM.ui[k].left || CM.ui[k].busy; }); }
+// Post reply: 5 seconds with Undo first. Leaving the app in those seconds sends nothing: the reply stays ready
+function cmPost(c, text){ var u = cmUi(c); if (u.left || u.busy) return; u.text = text; u.edit = false; u.why = null; u.left = 5;
+  u.t = setInterval(function(){ u.left--; if (u.left > 0) { cmRe(c); return; } clearInterval(u.t); u.left = 0; u.busy = true; cmRe(c);
+    sendJson('/api/comments/reply', { site: c.site, id: c.id, text: text, seen: c.text }).then(function(j){ u.busy = false; delete u.text; cmSet(c, { state: 'replied', reply: j.reply, draft: text, why: null }); toast('Reply posted'); },
+      function(e){ u.busy = false; u.why = (e && e.message) || 'No answer. Look at the post before you try again.'; cmRe(c); toast('Not confirmed', true); }); }, 1000); cmRe(c); }
+function cmUndo(c){ var u = cmUi(c); clearInterval(u.t); u.left = 0; cmRe(c); }
+document.addEventListener('visibilitychange', function(){ if (document.hidden) CM.items.forEach(function(c){ if (cmUi(c).left) cmUndo(c); }); });
+function cmSkip(c, undo){ var was = c.state; cmSet(c, { state: undo ? 'ready' : 'skipped' }); sendJson('/api/comments/skip', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Skipped', false, 5000, function(){ cmSkip(c, true); }); }, function(e){ cmSet(c, { state: was }); toast((e && e.message) || 'Not saved. Try again.', true); }); }
+function cmDel(c){ var u = cmUi(c); if (!u.sure) { u.sure = 1; setTimeout(function(){ if (u.sure) { u.sure = 0; cmRe(c); } }, 5000); cmRe(c); return; }
+  u.sure = 0; u.busy = true; cmRe(c); sendJson('/api/comments/delete', { site: c.site, id: c.reply.id }).then(function(){ u.busy = false; cmSet(c, { state: 'deleted', reply: null }); toast('Reply deleted'); }, function(e){ u.busy = false; u.why = (e && e.message) || 'Not deleted. Try again.'; cmRe(c); }); }
+function cmBtn(t, cls, fn){ var b = el('button', 'btn' + (cls ? ' ' + cls : ''), t); b.type = 'button'; b.addEventListener('click', fn); return b; }
+function cmCard(c, inPost, both){ var u = cmUi(c), d = el('div', 'cm' + (inPost ? ' in-post' : '')); d.setAttribute('data-k', cmKey(c)); d.setAttribute('data-ch', c.ch); if (both) d.classList.add('both');
+  var top = el('div', 'cm-top'), w = el('div'); if (!inPost) { var cv = c.reel ? cover(c.reel, { ch: c.ch }) : cover(null, { ch: c.ch, ph: '' }), cb = el('button'); cb.type = 'button'; cb.setAttribute('aria-label', 'Open the reel'); cb.appendChild(cv); cb.addEventListener('click', function(){ cmOpen(c); }); top.appendChild(cb); w.appendChild(el('div', 'cm-who', chName(c.ch) + (both ? ' on ' + CM_SITE[c.site] : '') + (c.title ? ' \u00b7 ' + (c.title.length > 44 ? c.title.slice(0, 42).trim() + '\u2026' : c.title) : ''))); }
+  else if (both) w.appendChild(el('div', 'cm-m', 'On ' + CM_SITE[c.site]));
+  if (c.of) w.appendChild(el('div', 'cm-of', 'Answering: ' + (c.of.length > 60 ? c.of.slice(0, 58) + '\u2026' : c.of)));
+  w.appendChild(el('div', 'cm-t', c.text)); w.appendChild(el('div', 'cm-m', relDay(istDay(c.at)) + (c.likes ? ' \u00b7 ' + fmt(c.likes) + (c.likes === 1 ? ' like' : ' likes') : ''))); top.appendChild(w); d.appendChild(top);
+  var words = u.text != null ? u.text : c.draft || '', box = function(label, text){ var r = el('div', 'cm-r'); r.appendChild(el('small', null, label)); r.appendChild(el('p', null, text)); d.appendChild(r); }, bs = el('div', 'cm-b');
+  if (c.state === 'replied') { if (c.reply) { box('You replied, ' + relDay(istDay(c.reply.at)), c.reply.text); var del = el('button', 'cm-lk', u.busy ? 'Deleting\u2026' : u.sure ? 'Tap again to delete this reply' : 'Delete reply'); del.type = 'button'; del.disabled = !!u.busy; if (u.sure) del.style.color = '#ff8a73'; del.addEventListener('click', function(){ cmDel(c); }); d.appendChild(del); } }
+  else if (u.left) { box('Posting in ' + u.left + ' s', words); bs.appendChild(cmBtn('Undo', '', function(){ cmUndo(c); })); d.appendChild(bs); }
+  else if (u.busy || c.state === 'sending') box('Posting\u2026', words);
+  else if (u.edit) { var r = el('div', 'cm-r'), ta = document.createElement('textarea'); ta.rows = 4; ta.maxLength = 1000; ta.value = ta.defaultValue = words; ta.setAttribute('aria-label', 'Our reply'); r.appendChild(el('small', null, 'Our reply')); r.appendChild(ta); d.appendChild(r); ta.addEventListener('input', function(){ u.text = ta.value; });
+    bs.appendChild(cmBtn('Post reply', 'go', function(){ var t = ta.value.trim(); if (t) cmPost(c, t); else ta.focus(); })); bs.appendChild(cmBtn('Cancel', '', function(){ u.edit = false; delete u.text; cmRe(c); })); d.appendChild(bs); }
+  else if (c.state === 'skipped') { d.appendChild(el('div', 'cm-m', 'Skipped')); bs.appendChild(cmBtn('Write a reply', '', function(){ u.edit = true; cmRe(c); })); d.appendChild(bs); }
+  else if (c.state !== 'emoji') { if (c.state === 'deleted') d.appendChild(el('div', 'cm-m', 'You deleted our reply.'));
+    if (words && c.state !== 'deleted') { box('Our reply', words); bs.appendChild(cmBtn(c.state === 'failed' || c.state === 'unclear' || u.why ? 'Try again' : 'Post reply', 'go', function(){ cmPost(c, words); })); bs.appendChild(cmBtn('Edit', '', function(){ u.edit = true; cmRe(c); })); bs.appendChild(cmBtn('Skip', '', function(){ cmSkip(c); })); }
+    else bs.appendChild(cmBtn('Write a reply', '', function(){ u.edit = true; cmRe(c); })); d.appendChild(bs); }
+  if ((u.why || c.why) && !u.busy && !u.left && c.state !== 'replied' || (u.why && c.state === 'replied' && !u.busy)) d.appendChild(el('p', 'cm-bad', u.why || c.why));
+  return d; }
+function cmOpen(c){ var p = c.site === 'ig' ? allPosts().filter(function(x){ return String(x.m.ig_id) === c.post; })[0] : ytPosts().filter(function(x){ return x.yt.id === c.post; })[0]; if (p) openPostDetail(p); else if (c.url) window.open(c.url, '_blank', 'noopener'); }
+var CM_READY = { ready: 1, failed: 1, unclear: 1, sending: 1 };
+function cmSort(l){ var a = [], b = [], z = []; l.forEach(function(c){ (c.state === 'replied' ? z : CM_READY[c.state] && c.draft ? a : b).push(c); }); a.sort(function(x, y){ return y.likes - x.likes || (x.at < y.at ? 1 : -1); }); return [['Reply ready', a], ['Other comments', b], ['Replied', z]]; }
+// the whole list, in place of the wall of covers: site = 'ig' | 'yt', ch = a channel or 'all'
+function cmList(box, site, ch){
+  var vs = cmV(site, ch); if (!vs.every(function(v){ return v.ok; })) { if (vs.some(function(v){ return v.err; })) box.appendChild(el('p', 'err', 'Comments could not load right now.')); else { var sk = el('div', 'skel'); sk.style.height = '300px'; box.appendChild(sk); if (!vs.some(function(v){ return v.busy; })) cmLoad(site, ch).then(draw); } return; }
+  var l = cmOf(site, ch), off = CM.reads.filter(function(r){ return (site === 'all' || r.site === site) && r.why === 'not-connected' && (ch === 'all' || r.ch === ch); });
+  ['ig', 'yt'].forEach(function(s){ var o = off.filter(function(r){ return r.site === s; }); if (o.length) box.appendChild(el('p', 'sub', CM_SITE[s] + ' comments are not connected yet for ' + o.map(function(r){ return chName(r.ch); }).join(', ') + '.')); });
+  cmSort(l).forEach(function(g){ if (!g[1].length) return; secH(box, g[0] + ' \u00b7 ' + g[1].length); g[1].forEach(function(c){ box.appendChild(cmCard(c, false, site === 'all')); }); });
+  if (vs.some(function(v){ return v.more; })) { var mo = cmBtn('Show older comments', 'full', function(){ mo.disabled = true; cmLoad(site, ch, true).then(draw); }); box.appendChild(mo); }
+  if (!l.length && !off.length) box.appendChild(el('div', 'allset', 'No comments here yet.'));
+  var t = CM.reads.filter(function(r){ return (site === 'all' || r.site === site) && r.ok; }).map(function(r){ return r.ok; }).sort()[0]; if (t) box.appendChild(el('p', 'asof', 'Comments read at ' + istTime(t) + ' or later.')); }
+// one post's comments, for its sheet; a post without any adds nothing
+function cmInPost(body, ig, yt, n){ var w = el('div'); body.appendChild(w); if (!n) return;   // n = how many the platforms count: none = nothing to ask for
+  cmPostDraw(w, ig, yt); get('/api/comments?ig=' + encodeURIComponent(ig || '') + '&yt=' + encodeURIComponent(yt || '')).then(function(d){ if (cmPending()) return; cmMerge(d); w.textContent = ''; cmPostDraw(w, ig, yt); }, function(){ if (!w.firstChild) w.appendChild(el('p', 'err', 'Its comments could not load right now.')); }); }
+function cmPostDraw(body, ig, yt){ var l = cmOf('all').filter(function(c){ return c.post === String((c.site === 'ig' ? ig : yt) || ''); }), both = !!(ig && yt); if (!l.length) return; secH(body, l.length === 1 ? '1 comment' : l.length + ' comments'); cmSort(l).forEach(function(g){ g[1].forEach(function(c){ body.appendChild(cmCard(c, true, both)); }); }); }
+
 // when the numbers were last read, and the next read (src/numbers.js: 6 AM, 12, 6 and 11 PM). Several channels: the oldest of their reads
 function readTxt(ch){ var l = ORDER.filter(function(k){ return (ch === k || !CH[ch]) && S.perf[k] && S.perf[k].read_at; }).map(function(k){ return S.perf[k].read_at; }).sort(); return l.length ? 'Instagram numbers read ' + (istDay(l[0]) === today() ? 'today' : relDay(istDay(l[0])).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(l[0])))) + ' at ' + istTime(l[0]) + '. Next read: ' + nextRead() + '.' : 'Next Instagram read: ' + nextRead() + '.'; }
 function nextRead(){ var h = istNow().getUTCHours(); return h < 6 ? 'about 6 AM' : h < 12 ? 'about 12 PM' : h < 18 ? 'about 6 PM' : h < 23 ? 'about 11 PM' : 'about 6 AM tomorrow'; }
@@ -1054,8 +1134,9 @@ function drawLibrary(box){
   if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
   var chips = el('div', 'chips'); [['all', 'All']].concat(ORDER.map(function(k){ return [k, chName(k)]; })).forEach(function(o){ var b = el('button', 'chip', o[1]); b.setAttribute('data-lib', o[0]); b.setAttribute('aria-pressed', String(LIB.ch === o[0])); if (o[0] !== 'all') { var dd = el('span', 'pill'); dd.setAttribute('data-ch', o[0]); dd.style.gap = '0'; b.prepend(dd); }
     b.addEventListener('click', function(){ LIB.ch = o[0]; ENTER = 'enter'; draw(); }); chips.appendChild(b); }); box.appendChild(chips);
-  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = [(extra ? '' : 'Sort: ') + libWords(), LIB.days ? LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1] : ''].filter(Boolean).join(' \u00b7 '); sb.addEventListener('click', openSort); bar.appendChild(sb);
+  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = [(extra ? '' : 'Sort: ') + libWords(), LIB.days ? LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1] : ''].filter(Boolean).join(' \u00b7 '); sb.addEventListener('click', openSort); bar.appendChild(sb); bar.appendChild(cmChip(LIB.on, LIB.ch));
   bar.appendChild(el('span', null, posts.length + (posts.length === 1 ? ' post' : ' posts'))); box.appendChild(bar);
+  if (CM.on) { bar.lastChild.remove(); var bk = el('button', 'btn', 'Back to posts'); bk.type = 'button'; bk.addEventListener('click', function(){ CM.on = false; ENTER = 'enter'; draw(); }); sb.replaceWith(bk); cmList(box, LIB.on, LIB.ch); return; }
   var k = libSort()[0], wall = el('div', k === 'new' ? 'wall' : 'wall sorted'); box.appendChild(wall);
   posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
     badge(c, k === 'new' ? 'play' : null, k === 'new' && p.m.views == null ? 'new' : libTxt(p)); if (k !== 'new') { var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
@@ -1112,7 +1193,7 @@ function pfCh(){ var j = S.pf || {}, a = (j.channels || []).slice(); if ((j.othe
 function pfOf(c, id){ var p = (c.platforms || [])[0] || {}, m = (p.items || []).filter(function(i){ return i.id === id; })[0] || {}; return m.text || m.file || ''; }
 function pfLogo(c){ var p = prof(c.key); return (p && p.logo) || pfOf(c, 'logo'); }   // the light copy; the full-size file loads only where it is saved from
 function pfKey(x){ var it = x.it, t = String(it.text || it.file || ''), h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return 'profile-' + x.id + '-' + h.toString(36); }
-function pfDone(x){ var st = (S.lab && S.lab.state) || {}; return !!st[pfKey(x)]; }
+function pfDone(x){ var st = ((S.lab && S.lab.state) || {})[pfKey(x)]; return !!st && !(x.it.read && Date.parse(st.done_at || '') < Date.parse(x.it.read)); }   // it.read = the profile was read again after his Done and still differs: open again
 function pfItems(c){ var out = []; (c.platforms || []).forEach(function(p){ (p.items || []).forEach(function(it){ out.push({ it: it, p: p, id: c.key + '-' + p.key + '-' + it.id }); }); }); return out; }
 function pfOpen(c){ return pfItems(c).filter(function(x){ return x.it.state !== 'ok' && !pfDone(x); }); }
 function pfTodo(){ if (!S.pf || !S.lab || S.lab.error) return []; return pfCh().reduce(function(a, c){ return a.concat(pfOpen(c)); }, []); }
@@ -1356,7 +1437,8 @@ function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind:
   var ot = !p.name ? null : p.yt ? postOf(p.name) : (ytPosts().filter(function(y){ return y.name === p.name; })[0] || {}).m, ol = ot && ot.permalink ? el('a', 'other') : null;
   if (ol) { ol.href = ot.permalink; ol.target = '_blank'; ol.rel = 'noopener'; ol.appendChild(el('b', null, p.yt ? 'On Instagram' : 'On YouTube')); ol.appendChild(el('span', null, (ot.views == null ? 'no numbers yet' : fmt(ot.views) + ' views') + ' \u00b7 ' + niceDay(istDay(ot.posted_at)))); ol.appendChild(svg(I.ext)); body.appendChild(ol); }
   if (p.name && capOf(p.name).caption) { var t = postText({ name: p.name, kind: 'main' }); row.appendChild(mkBtn('Copy post text', 'copy', function(b){ copy(t, b); })); row.lastChild.classList.add('full'); }
-  body.appendChild(row);
+  body.appendChild(row); var igp = p.yt ? p.name && allPosts().filter(function(y){ return y.name === p.name; })[0] : p, ytp = p.yt ? p : p.name && ytPosts().filter(function(y){ return y.name === p.name; })[0];
+  cmInPost(body, igp ? igp.m.ig_id : null, ytp ? ytp.yt.id : null, (igp && +igp.m.comments || 0) + (ytp && +ytp.m.comments || 0));
   openSheet(head(x, p.name ? titleOf(p.name) : p.title || firstLine(m.caption) || 'Post'), body); }
 
 // ---------- boot ----------
@@ -1383,7 +1465,7 @@ ENTER = 'enter'; paint(); load();
 var OWN = (document.currentScript && document.currentScript.textContent) || '';
 function typing(){ return Array.prototype.some.call(document.querySelectorAll('#main input, #main textarea'), function(i){ return !/^(checkbox|radio|file)$/.test(i.type) && i.value !== i.defaultValue; }); }
 function playing(){ return Array.prototype.some.call(document.querySelectorAll('video, audio'), function(v){ return !v.paused && !v.ended; }); }
-function busy(){ return sheet.classList.contains('on') || !!document.querySelector('.viewer') || playing() || typing(); }
+function busy(){ return cmPending() || sheet.classList.contains('on') || !!document.querySelector('.viewer') || playing() || typing(); }
 // -> true when the page is reloading. The quiet check reloads at most once in 10 min, so a stale copy in between can never make it loop.
 function fresh(asked){ if (!OWN || document.hidden) return Promise.resolve(false); return fetch(location.pathname, { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.ok && !r.redirected ? r.text() : ''; })
   .then(function(t){ if (t.indexOf('window.__studio') < 0 || t.indexOf(OWN) >= 0 || busy()) return false;

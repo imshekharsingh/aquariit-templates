@@ -55,7 +55,7 @@ const AUTO_WEB = process.argv.includes('--web-auto');
 let FAIL_REF = false, WOKE = true, refs = [
   { id: 52, created: '2026-12-23T10:00:00Z', channel: 'web', url: 'https://www.instagram.com/reel/abc/', note: null, state: 'new', reply: 'Being studied', stills: [] },
   { id: 49, created: '2026-12-20T05:00:00Z', channel: 'c3', file: { type: 'video/mp4', name: 'clip.mp4', size: 9e6 }, note: 'Love how the camera moves', state: 'studied', reply: 'The object stays in place and only the part being explained changes. We now use that in every fix scene.', stills: [] }];
-let FAIL_REVIEW = false, FAIL_READ = false, FAIL_ASKS = false, FAIL_OUT = false, asks = [], out = [];
+let FAIL_REVIEW = false, FAIL_READ = false, FAIL_ASKS = false, FAIL_OUT = false, asks = [], out = [], crit = [];
 const ctx = await b.newContext({ viewport: MAC ? { width: 1440, height: 900 } : { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? (MAC ? 1 : 2) : 1, isMobile: !MAC, hasTouch: !MAC, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 390, height: 844 } } } : {}) });
 await ctx.addInitScript(`{ const D = Date, base = ${NOW}, t0 = D.now(); class F extends D { constructor(...a){ super(...(a.length ? a : [base + (D.now() - t0)])); } static now(){ return base + (D.now() - t0); } } globalThis.Date = F; }
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }); navigator.canShare = () => false;`);
@@ -76,6 +76,7 @@ await page.route('**/*', async (route) => {
   if (FAIL_READ && m === 'GET' && (p === '/api/review' || p === '/api/auto')) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/out' && m === 'GET') return FAIL_READ ? json({ error: 'db-unavailable' }, 503) : json({ items: out });
   if (p === '/api/out') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (FAIL_OUT) return json({ error: 'db-unavailable' }, 503); out.forEach((o) => { if (o.key === bd.key) o.seen = bd.seen; }); return json({ ok: true }); }
+  if (p === '/api/critical') return json({ items: crit });
   if (p === '/api/asks') return FAIL_READ || FAIL_ASKS ? json({ error: 'db-unavailable' }, 503) : json({ asks });
   if (/^\/api\/asks\/.*\/answer$/.test(p)) { calls.push(m + ' ' + p + ' ' + route.request().postData()); if (FAIL_ASKS) return json({ error: 'db-unavailable' }, 503); asks = asks.filter((a) => a.id !== p.split('/')[3]); return json({ ok: true, stored: true }); }
   if (p === '/api/review' && m === 'GET') return json({ reviews, stats: { web: { reviewed: 3, firstTime: 2 } } });
@@ -93,7 +94,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/yt') return json({ setUp: true, channels: { web: { connected: false }, c3: { connected: true, channel: 'Turns Out', url: 'https://youtube.com/@x' } } });
   if (p === '/studio/shorts.json') return json({ reels: {}, backlog: { on: true, from: '2020-01-01', reels: ['showreel-19-numbers', 'showreel-18-overscroll'] } });
   if (p === '/api/lab' && m === 'GET') return json({ state: labState });
-  if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: new Date(NOW).toISOString(), answer: bd.answer || null }; return json({ ok: true }); }
+  if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: '2027-01-01T00:00:00.000Z', answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/api/yt/videos') return json({ readAt: '2026-12-23T12:00:00Z', channels: {}, videos: [
     { id: 'aaaaaaaaaa1', ch: 'web', reel: 'showreel-87-autofill', title: 'Autofill #Shorts', publishedAt: '2026-12-23T09:00:00Z', url: 'https://youtube.com/shorts/aaaaaaaaaa1', views: 50, likes: 9, comments: 0, watchSeconds: null },
     { id: 'aaaaaaaaaa2', ch: 'web', reel: 'showreel-86-jumptop', title: 'Jump #Shorts', publishedAt: '2026-12-22T09:00:00Z', url: 'https://youtube.com/shorts/aaaaaaaaaa2', views: 400, likes: 4, comments: 1, watchSeconds: null },
@@ -340,6 +341,13 @@ await page.setInputFiles('.ref input[type=file]', { name: 'shot.png', mimeType: 
   ok(calls.filter((c) => /\/api\/refs\/77\/part\?n=[123]/.test(c)).length === 3 && calls.some((c) => /\/77\/complete/.test(c)), 'Reference: a 130 MB clip goes up in 3 parts'); fs.unlinkSync(big); }
 await page.click('.ref-lk:has-text("Remove")'); await page.click('.ref-lk:has-text("Tap again")'); await page.waitForTimeout(400); ok(!/Waiting to be studied/.test(await page.textContent('.ref-list')), 'Reference: remove takes two taps'); await page.click('#sh-x'); await page.waitForTimeout(400);
 // The store can't be read: nothing asks for an OK, nothing offers Post; a phone that has seen the state before keeps showing it
+// the red card (25 Dec 2026): first of all, also while the database does not answer; no button on it; gone when the list is empty
+{ crit = [{ kind: 'limit', id: 'limit-rows-read', level: 70, title: 'The app\u2019s daily reading limit: 72% used', text: '3.60 of 5 million. It starts again at 5:30 AM.', then: 'If it runs out, the app can\u2019t load and approved uploads wait.', act: '', at: new Date(NOW).toISOString() }]; FAIL_READ = true;
+  const again = async () => { await page.goto('http://studio.test/studio/'); await page.waitForTimeout(900); }; await again();
+  ok(await page.$eval('.need-row', (r) => r.firstChild.getAttribute('data-key') === 'crit') && !!(await page.$('.need-err')), 'Critical: the red card shows first even when nothing else can be read');
+  FAIL_READ = false; await again(); ok(await page.$eval('.need-row', (r) => r.firstChild.getAttribute('data-key') === 'crit'), 'Critical: before everything else in the row'); await shot('critical-row');
+  await page.click('.crit-c'); await page.waitForTimeout(400); const tx = await page.textContent('#sheet'); ok(/uploads wait/.test(tx) && /don\u2019t need to do anything/.test(tx) && !(await page.$('#sheet [data-act]')), 'Critical: says what happens and whether he has to do anything, and cannot be ticked away'); await shot('critical-sheet');
+  crit = []; await again(); ok(!(await page.$('.crit-c')), 'Critical: gone by itself when the list is empty'); }
 FAIL_READ = true;
 const readLanes = () => page.evaluate(() => [...document.querySelectorAll('.lane')].map((e) => e.textContent).join(' | '));
 await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500); { const t = await readLanes(); ok(/Approved/.test(t) && /Couldn.t check what needs you/.test(await page.textContent('main')), 'Store down, seen before: the last known approvals stay, with the red line'); } ok(!(await page.$('.need')) && /^(Last|Not) checked/.test(await page.textContent('#upd')), 'Store down: no old cards, and no "Updated"'); await shot('needs-down');

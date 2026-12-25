@@ -1,0 +1,71 @@
+name: Upkeep
+
+# Daily upkeep (client yes, 25 Dec 2026). Three small jobs that stay quiet unless something needs a look:
+#   limits  every 3 hours: Cloudflare's own usage figures; from 70% of a free limit the app shows it as the first card on Today, and it goes away by itself (scripts/cf-limits.mjs)
+#   copy    once a day: the app's data, locked, kept outside Cloudflare in the DRAFT release "app-data" (only people with write access see a draft):
+#           the last 30 days and the first of each month (scripts/app-copy.mjs; the key that opens it is in the project files, app-copy/)
+#   clear   once a day, only after that day's copy worked: test and older versions of reels, 3 days after upload, unless a reel still uses them
+#           (scripts/store-cleanup.mjs). Finished films, covers, kept winners, references and look boards are never touched
+# By hand: Actions -> Upkeep -> job (list = what would be cleared, changes nothing; week = the lines for the Monday report)
+run-name: "Upkeep ${{ inputs.job || 'timer' }}"
+on:
+  schedule:
+    - cron: '50 1,4,7,10,13,16,19,22 * * *'
+    - cron: '25 20 * * *'   # 01:55 IST
+  workflow_dispatch:
+    inputs:
+      job: { type: choice, options: [limits, week, list, copy, copy-and-clear], default: limits }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upkeep
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  limits:
+    if: github.event.schedule == '50 1,4,7,10,13,16,19,22 * * *' || inputs.job == 'limits' || inputs.job == 'week'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/cf-limits.mjs ${{ inputs.job == 'week' && 'week' || '' }}
+        env:
+          STAGE_KEY: ${{ secrets.STAGE_KEY }}
+  daily:
+    if: github.event.schedule == '25 20 * * *' || inputs.job == 'list' || inputs.job == 'copy' || inputs.job == 'copy-and-clear'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: inputs.job == 'list'
+        run: node scripts/store-cleanup.mjs list
+      - name: Copy the app's data
+        if: inputs.job != 'list'
+        run: |
+          f=app-data-$(TZ=Asia/Kolkata date +%F).bin; node scripts/app-copy.mjs make "$f"
+          id=$(gh api "repos/$REPO/releases?per_page=100" -q '.[] | select(.draft and .name == "app-data") | .id' | head -1)
+          [ -n "$id" ] || id=$(gh api "repos/$REPO/releases" -f tag_name=app-data -f name=app-data -f body='Locked daily copies of the app data. Keep this a draft.' -F draft=true -q .id)
+          assets() { gh api "repos/$REPO/releases/$id/assets?per_page=100" -q '.[] | [.id, .name, .size] | @tsv'; }
+          old=$(assets | awk -v f="$f" '$2 == f {print $1}'); [ -z "$old" ] || gh api -X DELETE "repos/$REPO/releases/assets/$old"
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' --data-binary @"$f" "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=$f" >/dev/null
+          new=$(assets | awk -v f="$f" '$2 == f {print $1}'); gh api -H 'Accept: application/octet-stream' "repos/$REPO/releases/assets/$new" > back.bin; cmp "$f" back.bin
+          assets | grep -E $'\tapp-data-[0-9-]+\\.bin\t' | sort -k2 -r | awk 'NR > 30 && $2 !~ /-01\.bin$/ {print $1}' | while read -r a; do gh api -X DELETE "repos/$REPO/releases/assets/$a"; done
+          echo "COPY kept and read back: $(assets | wc -l) copies"
+      - name: Clear old test versions
+        if: github.event_name == 'schedule' || inputs.job == 'copy-and-clear'
+        run: node scripts/store-cleanup.mjs clear

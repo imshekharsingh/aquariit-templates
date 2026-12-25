@@ -62,27 +62,26 @@ WATCHED: OK (web Fri 25 thread, 24 Dec): the whole local draft at phone size, on
 - the keyboard is the real part (PP.keyboard, K14); no drawn hands, taps are dots (client 16 Dec).
 - text measured as drawn stays 36 px+ at 1080 (K12 type classes).
 
-LOCAL DRAFT: PASS f0b411f3 voice a6bd78bf5e61 (showreel-92-kbcover; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:29Z, 269 s)
-UI CLEAN: PASS (showreel-92-kbcover; 2026-12-24T10:26Z)
-SCRIPT CLEAR: PASS (showreel-92-kbcover; 2026-12-24T10:26Z)
-HERO IDLE: PASS (showreel-92-kbcover; 2026-12-24T10:27Z)
-HERO ACTS: PASS (showreel-92-kbcover; 2026-12-24T10:27Z)
+LOCAL DRAFT: PASS 255c38c3 voice a6bd78bf5e61 (showreel-92-kbcover; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-25T04:26Z, 168 s)
+UI CLEAN: PASS (showreel-92-kbcover; 2026-12-25T04:24Z)
+SCRIPT CLEAR: PASS (showreel-92-kbcover; 2026-12-25T04:24Z)
+HERO IDLE: PASS (showreel-92-kbcover; 2026-12-25T04:25Z)
+HERO ACTS: PASS (showreel-92-kbcover; 2026-12-25T04:25Z)
 
 ## CRITIC + BAR, draft 826e4fac on 9077cb36 (craft thread, 23 Dec 2026 ~02:05 IST)
 Watched draft d651df45 (20 frames + 2 / 12.2 / 15.4 s / last) and the fix strip 13.0-16.0 s. The form acts on every line (typing, the bar hidden under the keyboard, the close-and-tap detour, "hidden again", the page shrinks to the keyboard's top edge, the button rides above). Fixed on my notes: the title squash on the flip (now a 0.18 s in-place swap), the mint dashed edge crossing the keys (now stops on the keyboard's top edge), "Delivery address" half cut under the URL bar (fades out). Keep frame without teacher marks is right.
 BAR: HOLDS vs 82-signpad + ref-49 (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-92-kbcover.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, local draft 826e4fac on 9077cb36)
 
-## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 112 px at 1080 wide, 2.2x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.35
-- LAB ticks: 0.10 high-band ticks a second against 3.16 picture actions a second; 39 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -18 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+## LAB lines (2026-12-25, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 108 px at 1080 wide, 2.3x the median word (48 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.9 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.34
+- LAB ticks: 0.10 high-band ticks a second against 2.80 picture actions a second; 42 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -7 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.9 dB, mostly the voice)
 - LAB effects against voice: +0.0 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -13 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 235 deg, saturation 41 %))
-- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -18 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 FAIL: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS f0b411f3 (showreel-92-kbcover, 94 s)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 20 %))
+- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -7 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

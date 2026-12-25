@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});const F=w=>fs.readFileSync(`/tmp/w/node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2`).toString('base64');
+const st=`<style>${[400,500].map(w=>`@font-face{font-family:I;font-weight:${w};src:url(data:font/woff2;base64,${F(w)})}`).join('')}body{margin:0;background:#000;color:#fff;font-family:I}div{position:absolute;text-align:center}</style>`;
+await p.setContent(st+`<div style="left:0;width:1080px;top:1392px;font-size:58px;font-weight:500;letter-spacing:-1.8px">Focus</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'ta.png'});
+for(const [n,w] of [['tb','Searching'],['tc','Locked']]){await p.setContent(st+`<div style="left:0;width:1080px;top:1478px;font-size:36px;font-weight:400">${w}</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:n+'.png'});}await b.close()})()
+
