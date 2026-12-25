@@ -36,7 +36,7 @@ SCRIPT: Why is your flip card backwards? The front should be here, but you're re
 10. Facts: PASS: MDN backface-visibility, tested in Chromium
 11. Post data: PASS: captions.json showreel-108-flipback, channel web, postOn 2027-01-01 14:00, hidden true until the finish render; series Nº 90
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered with the new opening as a preview (run 51627019811), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-108-flipback.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end

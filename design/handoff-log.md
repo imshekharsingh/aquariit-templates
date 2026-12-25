@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
+- Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
+- Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
+- Live rows: 93, 109, 97, 107, 108, 110, 112. 113, 119 and 120 stay hidden until their films are looked at.
+
 ## 25 Dec 2026 ~08:10 IST · claude/project-thread-qystso · Laptop reel (Tech, Thu 7 Jan) and stronger Tech openings
 - New: "Shut your laptop down every night, or just close the lid?" scene lap.py, voiced/lap.json + mix_lap.py, lap.captions.json, cover, hidden row, render-queue file (after the robot vacuum). Passed by the coordinator as a small cut.
 - Openings must show the question with the words covered: air fryer now starts with fryer and oven in one picture (af.py), robot vacuum shows both numbers from frame 0 while each robot cleans the same short line of crumbs (rv.py; its private sound must be built again, blender-sound.yml, reel vac).
