@@ -1,7 +1,7 @@
 {
   "workflow": "showreel.yml",
-  "posts": "2027-01-02T14:00",
-  "since": "2026-12-24T19:45",
+  "posts": "2026-12-26T14:00",
+  "since": "2026-12-25T07:20",
   "machines": 3,
   "minutes": 20,
   "inputs": {
@@ -9,5 +9,6 @@
     "seconds": "24.6",
     "parts": "3",
     "finish": "no"
-  }
+  },
+  "order": 2
 }
