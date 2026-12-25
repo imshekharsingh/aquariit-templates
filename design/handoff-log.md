@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:15 IST · claude/project-thread-rc961b · Golf ball film finished (Turns Out, Mon 28 Dec)
+- The caption "the dents keep that swirl small" is now two single lines, because the air lines passed behind it at 14 s. The stored film already has it (finish run 51702688230). Waiting for the coordinator's look, not in the app yet.
+
 ## 25 Dec 2026 ~06:50 IST · claude/project-thread-bauu45 · One Last Thing: 3D stories as loud as the others, Shorts words
 - scripts/showreel/foley.py master(): lifts quiet events by level (at most 6 dB), then one gain to -14 LUFS, true peak under -1.8. Spare key -14.1, half pencil -14.1, soup -14.6, button -15.2 (its taps would be squashed at -14).
 - The spare key's Blender finish has to be run again for the new sound. Button, soup and pencil pick it up by themselves.
