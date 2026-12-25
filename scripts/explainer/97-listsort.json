@@ -7,7 +7,7 @@
  "fps": 60,
  "grain": 4,
  "vignette": true,
- "cover": 2.6,
+ "cover": 2.3,
  "voice": {
   "text": "Why does your list teleport when you sort? You tap Price, and every row just jumps. Your eye loses the one you were watching. Here's the fix: wrap the sort in a view transition, and give each row its own name. Now every row slides to its new place. Works on tables, leaderboards and to-do lists.",
   "voice": "af_heart",

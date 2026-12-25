@@ -12007,5 +12007,46 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-tape-splits.jpg"
   }
+ },
+ "showreel-119-picknudge": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Cards jump when you pick one? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nUse an outline instead:\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nTomorrow: the gap underneath your photo\n\nHow do you mark a picked card: border, outline or shadow? 👇",
+  "aiLabel": false,
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css outline vs border",
+   "border causes layout shift",
+   "selected card css",
+   "card jumps on select",
+   "css layout shift",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "two sets of popcorn sizes: the same pick shoves one set and leaves the other still",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-119-picknudge.jpg"
+  }
  }
 }

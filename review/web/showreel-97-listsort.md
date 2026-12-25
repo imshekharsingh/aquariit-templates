@@ -56,27 +56,26 @@ STILLS CHECK: APPROVED (builder, 23 Dec): stills 0.4-23.5 s opened at 540x960: q
 PREMIUM: animation 8/10 (jumps with ghosts, the lost eye ring, the OLD / NEW split with name lines, staggered slides), cleanliness 8/10 (one card, one deck, one accent), premium 8/10 (the November winners' type and colour)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS 577757e6 voice 97072551d81c (showreel-97-listsort; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:39Z, 218 s)
-UI CLEAN: PASS (showreel-97-listsort; 2026-12-24T10:37Z)
-SCRIPT CLEAR: PASS (showreel-97-listsort; 2026-12-24T10:37Z)
-HERO IDLE: PASS (showreel-97-listsort; 2026-12-24T10:37Z)
-HERO ACTS: PASS (showreel-97-listsort; 2026-12-24T10:37Z)
+LOCAL DRAFT: PASS a7cca28a voice 97072551d81c (showreel-97-listsort; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-25T02:05Z, 161 s)
+UI CLEAN: PASS (showreel-97-listsort; 2026-12-25T02:03Z)
+SCRIPT CLEAR: PASS (showreel-97-listsort; 2026-12-25T02:03Z)
+HERO IDLE: PASS (showreel-97-listsort; 2026-12-25T02:03Z)
+HERO ACTS: PASS (showreel-97-listsort; 2026-12-25T02:03Z)
 
 ## CRITIC + BAR, November look, local draft 2e2d4355 on 4403c1a (craft thread, 23 Dec 2026 ~12:55 IST)
 Round 1 (f761c320) BELOW on all 31 local1 frames + full size 0, 5, 13.6, 18, 22 s: no question at frame 0, OLD / NEW split at ~6 px, two names stacked at the 18 s re-sort with an empty deck, stray ticks outside the card. Round 2 checked at full size 0, 13.6, 18, 18.3, 22 s: the whole question stands at frame 0 and lights word by word, OLD / NEW fills the card at row size with thick amber joins, the crossing row passes on top with a shadow (the stationary row under it shows for ~0.2 s, reads as cards passing at normal speed), the Tables pill keeps the deck filled, the ticks are gone. Look by eye vs web-19-numbers: flat ground, one amber accent, red only on the jump. Sorts are correct (price 12-129, rating 4.8-3.9). The list changes on every voice line.
 BAR: HOLDS vs web-19-numbers + web-82-signpad (reviewer: craft thread "Make every reel element look premium", not the builder, 2026-12-23): picture Y, hierarchy Y, finish Y, start Y, end Y, acts Y; sheet review/web/showreel-97-listsort.bar.jpg
 CRITIC: READY (craft thread, 2026-12-23, November look local draft 2e2d4355 on 4403c1a)
 
-## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 104 px at 1080 wide, 2.7x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.29
-- LAB ticks: 0.08 high-band ticks a second against 4.53 picture actions a second; 26 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.8 dB, mostly the voice)
+## LAB lines (2026-12-25, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 74 px at 1080 wide, 2.2x the median word (34 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.28
+- LAB ticks: 0.08 high-band ticks a second against 3.56 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -14 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -12.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +6.8 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -12 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 260 deg, saturation 18 %))
-- OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 280 deg, saturation 12 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -14 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 FAIL: 0.08 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS 577757e6 (showreel-97-listsort, 56 s)
