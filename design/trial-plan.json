@@ -78,6 +78,15 @@
       "first_line": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.",
       "why": "Experiment 13: the paper look (client 24 Dec: one new-look trial a day). One swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "since": "2026-12-24T22:32:00Z"
+    },
+    {
+      "day": "2026-12-29",
+      "reel": "showreel-104-eggphoto",
+      "kind": "experiment",
+      "first_line": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.",
+      "why": "Experiment 15: the paper look (client 24 Dec: one new-look trial a day). A growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-25T01:40:00Z"
     }
   ],
   "history": [

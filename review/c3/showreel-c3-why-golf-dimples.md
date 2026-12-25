@@ -18,9 +18,9 @@ Items 3, 4, 6, 7, 11 and 17 were checked on the finished film.
 
 8. Sound: PASS: club hits, the balls landing, soft taps as the dimples press in, air moving; one sound for each action; VOICE CLEAR PASS (effects 13.9 dB+ under the voice); -13.7 LUFS, peak -3.0 dB. Measured, not listened to by a person yet
 10. Facts: PASS: Scientific American (Veilleux and Simonds): dimples delay the point where the air lets go, the wake gets smaller and so does the drag; a smooth ball travels about half as far (so the dimpled one flies about twice as far)
-3. Safe zone: PASS: words stay in one place near the top, clear of Instagram's buttons
-4. Overlap: PASS: no words on top of each other; the caption at 12.1-15.3 s was put on one line because the air lines passed behind it for half a second. In the first half second a thin club shaft swings behind the end of the first line; the words stay readable
+3. Safe zone: PASS: SAFE ZONE: ok by eye; words stay in one place near the top, clear of Instagram's buttons
+4. Overlap: PASS: OVERLAP: none; no words on top of each other; the caption at 12.1-15.3 s was put on one line because the air lines passed behind it for half a second. In the first half second a thin club shaft swings behind the end of the first line; the words stay readable
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
-7. Voice: PASS: one voice, pauses as planned; measured, not listened to by a person yet
+7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
 11. Post data: PASS: title, caption, cover and time (28 Dec, 13:00 IST) are in captions.json
-17. Strobes: PASS: no flashes; the large steps between frames are the three cuts and the title change
+17. Strobes: PASS: FLOW: strobes 0 by eye; no flashes; the large steps between frames are the three cuts and the title change

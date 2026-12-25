@@ -9466,7 +9466,7 @@
   "engine": "blender",
   "postOn": "2026-12-29",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\n\nSeen an egg in a real app? Name it 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
@@ -9507,7 +9507,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.6
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on frames",
+   "by": "coordinator 25 Dec 07:07 IST",
+   "at": "2026-12-25T01:37:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-105-menugap": {
   "channel": "web",
@@ -11818,8 +11825,7 @@
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/golf_dimples.py, words in golf_dimples.captions.json, sound by snd_golf_dimples.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Same hit. The dented ball flies about twice as far. ⛳\n\nA flying ball drags a pocket of swirling air behind it, and that pocket pulls it back. The dimples help the air hug the ball for longer, so the pocket is smaller and the ball keeps going.\n\nSource: Scientific American.\n\nDid you know, or did you think they were decoration? 👇",
   "keywords": [
@@ -11856,7 +11862,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-golf-dimples.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Stills through the whole film passed; judged on pictures, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:41:00Z"
+  },
+  "askNote": "Please play it with the sound on. Nobody has listened to it yet."
  },
  "showreel-c3-why-can-dent": {
   "channel": "c3",
