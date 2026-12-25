@@ -1,87 +1,11 @@
-// Live look at the new studio app (/studio/, client 23 Dec 2026 redesign): signs in, opens every screen at iPhone size with the real reels and
-// numbers, saves screenshots to probe-studio/ and prints what each screen shows (rows, tiles, page errors). Never prints a secret.
-// Run on GitHub: Studio shots workflow (needs BASIC_AUTH_USER / BASIC_AUTH_PASS).
+// one look: which reels had numbers only from the nearest post (old rule), and what the new rule says
 import { chromium, devices } from 'playwright';
-import { mkdirSync } from 'node:fs';
-const B = process.env.BASE || 'https://templates.aquariit.com', U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
-if (!U || !P) { console.log('STUDIO SHOTS: no sign-in secrets'); process.exit(1); }
-mkdirSync('probe-studio', { recursive: true });
-const b = await chromium.launch(), ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = [];
-page.on('pageerror', (e) => errs.push(e.message));
-page.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).origin === B) errs.push(r.status() + ' ' + new URL(r.url()).pathname); });
-await page.goto(B + '/login?next=/studio/');
-await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
-await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
-if (!/\/studio\//.test(page.url())) await page.goto(B + '/studio/');
-await page.waitForTimeout(9000);
-// how long Today takes to show fresh data (client 24 Dec 2026: "optimal enough to show anything that's latest"): opened, and come back to; medians of 3
-{ const med = (l) => l.sort((a, c) => a - c)[l.length >> 1], open = [], back = [], calls = {};
-  const isFresh = () => { const w = window.__studio, S = w && w.S; return !!(S && S.caps && S.trial && S.reviewSeen && !S.reviewErr && document.querySelector('.lane')); };
-  for (let k = 0; k < 3; k++) { await page.goto('about:blank'); await page.goto(B + '/studio/', { waitUntil: 'commit' }); await page.waitForFunction(isFresh, null, { polling: 20, timeout: 30000 }); open.push(await page.evaluate(() => Math.round(performance.now()))); await page.waitForTimeout(4000);
-    (await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\/api\/|captions\.json|studio\.json/.test(r.name)).map((r) => [new URL(r.name).pathname, Math.round(r.duration), Math.round(r.transferSize / 1024)]))).forEach(([p, d, kb]) => { (calls[p] = calls[p] || { d: [], kb }).d.push(d); });
-    back.push(await page.evaluate(async () => { const S = window.__studio.S, old = S.review, t = performance.now(); document.dispatchEvent(new Event('visibilitychange')); while (S.review === old && performance.now() - t < 20000) await new Promise((r) => setTimeout(r, 10)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); })); await page.waitForTimeout(3000); }
-  console.log(`FRESH opened ${med(open)} ms, come back to ${med(back)} ms`); console.log('FRESH reads: ' + Object.entries(calls).map(([p, c]) => `${p} ${med(c.d)} ms ${c.kb} KB`).join(' | ')); }
-const txt = async (sel) => page.$$eval(sel, (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 140)));
-for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
-  await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500);
-  await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
-  // the artifact store is not reachable from every session: each screen also goes to the log as a JPEG (read-only look, nothing tapped that writes)
-  console.log(`SHOT ${s} ` + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64'));
-  console.log(`SCREEN ${s}:`, (await txt('main .nc, main .need-err, main #upd, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
-}
-await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
-// the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
-const rvb = await page.$('.nc[data-key^="showreel-"], .nc[data-key^="trial:"], .needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(600); const go = await page.$('#sheet [data-act=reel]'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
-// a card of a reel that went out, opened (24 Dec 2026): both links and Done are only looked at, never pressed
-const outc = await page.$('.nc[data-key^="out:"]'); if (outc) { await outc.click(); await page.waitForTimeout(900); console.log('SHOT out-open ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('OUT CARD:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('OUT CARD: none');
-// one row picked (24 Dec 2026), then every row again: the pick is kept on this browser only
-const rc = await page.$('.row-c[data-row=toggle]'); if (rc) { console.log('ROWS:', (await txt('.row-c')).join(' | ')); await rc.click(); await page.waitForTimeout(1200); console.log('SHOT rows ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('ONE ROW:', (await txt('.rows-on, .lane')).join(' | ').slice(0, 700)); await page.click('.row-c[data-row=all]'); await page.waitForTimeout(600); }
-// one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
-const openName = process.env.OPEN_REEL || '';
-if (openName) {
-  let hit = null;
-  for (const r of await page.$$('.lane[data-day]')) if ((await r.innerHTML()).includes(openName + '-cover')) { hit = r; break; }
-  if (!hit) console.log('OPEN REEL ' + openName + ': no row in the next 7 days');
-  else {
-    console.log('OPEN REEL ' + openName + ' (' + await hit.getAttribute('data-day') + ', ' + await hit.getAttribute('data-lane') + '):', (await hit.textContent()).trim());
-    await hit.click(); await page.waitForTimeout(4000);
-    const has = async (s) => !!(await page.$('#sheet.on ' + s));
-    const time = await page.$eval('#sheet.on input[type=time]', (i) => i.value).catch(() => 'none');
-    const vid = await page.$eval('#sheet.on video', (v) => v.videoWidth + 'x' + v.videoHeight + ', ' + v.duration + ' s').catch(() => 'none');
-    console.log('OPEN REEL SHEET: Approve', await has('[data-act=approve]'), '| Not fit', await has('[data-act=notfit]'), '| time', time, '| video', vid, '| notes', (await txt('#sheet.on .rv-note')).join(' / ') || 'none');
-    console.log('SHOT open-reel ' + (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64'));
-    await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(500);
-  }
-}
-const post = await page.$('.lane .lane-go');
-if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
-await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
-// the comments screen, read only: opens it, taps nothing in it. The log gets a count; the words are only in the locked picture
-await page.goto(B + '/studio/#library'); await page.waitForTimeout(4000); const cc = await page.$('.cm-chip'); if (cc) { await cc.click(); await page.waitForTimeout(3500); console.log('COMMENTS shown:', await page.$$eval('.cm', (l) => l.length)); console.log('SHOT comments ' + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64')); } else console.log('COMMENTS: no button');
-await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
-try { const sv = await page.evaluate(async () => { const S = window.__studio.S, n = Object.keys(S.reels).find((k) => S.reels[k].video && S.reels[k].cover); if (!n) return 'no reel with video';
-  const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin' }); const b = await r.blob(); return r.status + ' ' + b.type + ' ' + Math.round(b.size / 1024) + ' KB'; };
-  return n + ' | video ' + await g(S.reels[n].video) + ' | cover ' + await g(S.reels[n].cover); }); console.log('SAVE FILES (what Save video / Save cover fetch):', sv); } catch (e) { console.log('SAVE FILES ERROR', e.message); }
-// the switch (studio.json live: true): / is the new app, also after the service worker takes over and on a reload; a notification link opens the Post sheet
-await page.goto(B + '/'); await page.waitForTimeout(6000);
-const isNew = async () => page.evaluate(() => !!document.querySelector('.tab[data-s=lab]') && !document.getElementById('fb-text'));
-console.log('HOME PAGE is the new app:', await isNew(), '| service worker:', await page.evaluate(async () => { try { const r = await navigator.serviceWorker.getRegistration(); return r ? (r.active ? 'active' : 'installing') + (navigator.serviceWorker.controller ? ', controls the page' : '') : 'none'; } catch (e) { return 'error ' + e.message; } }));
-await page.reload(); await page.waitForTimeout(6000); console.log('HOME PAGE after reload (through the service worker):', await isNew(), '| controlled:', await page.evaluate(() => !!navigator.serviceWorker.controller));
-const want = await page.evaluate(() => { const S = window.__studio; const d = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); try { return (S.dayItems(d) || []).filter((x) => x.st === 'ready').map((x) => x.name); } catch (e) { return []; } });
-console.log('TODAY READY:', want.join(', ') || 'none');
-if (want[0]) { await page.goto(B + '/#reel=' + want[0]); await page.waitForTimeout(7000);
-  console.log('NOTIFICATION LINK /#reel=' + want[0] + ':', (await txt('#sheet.on #sh-head')).join(' | ').slice(0, 200) || 'NO SHEET OPEN');
-  console.log('SHOT reel-link ' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')); }
-const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
-console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
-// Mac size: Today on a laptop screen
-{ const mc = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: await ctx.storageState() }), mp = await mc.newPage(); await mp.goto(B + '/'); await mp.waitForTimeout(9000);
-  // covers load as they come into view: scroll through once so the full-page picture has them, then name any that is really missing
-  await mp.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 400)); } }); await mp.waitForTimeout(4000);
-  console.log('COVERS IN LAST POSTS:', await mp.evaluate(() => [...document.querySelectorAll('.strip .cover')].map((c) => { const i = c.querySelector('img'); return !i ? 'MISSING' : i.complete && i.naturalWidth ? 'ok' : 'not loaded ' + i.src.split('/').pop(); }).join(', ')));
-  // Stories (watch only): each one's cover loads and its video opens (first bytes only)
-  for (const st of await mp.evaluate(async () => { const c = (await (await fetch('/studio/studio.json', { cache: 'no-store' })).json()).stories || {}; return Promise.all((c.items || []).filter((x) => x.video).map(async (x) => { const v = await fetch(x.video, { headers: { Range: 'bytes=0-999' } }), k = await fetch(x.cover), len = await new Promise((r) => { const m = document.createElement('video'); m.preload = 'metadata'; m.onloadedmetadata = () => r(m.duration); m.onerror = () => r(0); setTimeout(() => r(0), 20000); m.src = x.video; }); return { t: x.title, video: v.status, range: v.headers.get('content-range'), cover: k.status, seconds: len, shown: !!document.querySelector('[data-story="' + x.reel + '"]') }; })); })) console.log('STORY:', JSON.stringify(st));
-  await mp.evaluate(() => window.scrollTo(0, 0)); await mp.waitForTimeout(500);
-  console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64')); await mc.close(); }
-console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
-await b.close();
+const B = 'https://templates.aquariit.com', U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
+const b = await chromium.launch(), page = await (await b.newContext({ ...devices['iPhone 13'] })).newPage();
+await page.goto(B + '/login?next=/studio/'); await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
+await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]); if (!/\/studio\//.test(page.url())) await page.goto(B + '/studio/'); await page.waitForTimeout(12000);
+const l = await page.evaluate(() => { const { S, allPosts } = window.__studio, fl = (c) => { let t = String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '').replace(/\s+#\S+/g, '').trim(); const m = /^(.{12,}?[?!.])(\s|$)/.exec(t); return (m ? m[1] : t).toLowerCase(); };
+  const lines = {}; Object.keys(S.caps).forEach((n) => { if (S.caps[n].caption) lines[fl(S.caps[n].caption)] = n; });
+  const all = allPosts(); return { reads: Object.fromEntries(Object.entries(S.perf).map(([k, v]) => [k, v.read_at])), yt: S.ytv && S.ytv.channels, posts: all.length, named: all.filter((p) => p.name).length, guess: all.filter((p) => p.name && p.m.template_id !== p.name).map((p) => { const own = fl((S.caps[p.name] || {}).caption), l = fl(p.m.caption), g = Math.round((Date.parse(p.m.posted_at) - Date.parse(S.ticks[p.name])) / 6e4);
+    return [p.ch, p.name, p.trial ? 'TRIAL' : '', p.m.views + ' views', g + ' min from mark', own === l ? 'SAME WORDS' : lines[l] ? 'WORDS OF ' + lines[l] : 'other words: ' + l.slice(0, 50)].join(' | '); }), untagged: all.filter((p) => !p.name).slice(0, 8).map((p) => [p.ch, p.m.posted_at, p.trial, fl(p.m.caption).slice(0, 50)].join(' | ')) }; });
+console.log('READS', JSON.stringify(l.reads)); console.log('YT', JSON.stringify(l.yt)); console.log('POSTS', l.posts, 'NAMED', l.named); l.guess.forEach((x) => console.log('GUESS', x)); l.untagged.forEach((x) => console.log('UNTAGGED', x)); await b.close();
