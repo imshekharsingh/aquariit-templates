@@ -1827,7 +1827,7 @@ async function ytConnect(request, env, p, url) {
   let tok = null;
   try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: id, client_secret: sec, redirect_uri: redirect, grant_type: 'authorization_code' }) }); tok = await r.json().catch(() => null); } catch { /* below */ }
   if (!tok || !tok.access_token) return ytPage('Not connected', 'Google would not finish the sign-in (' + String((tok && tok.error) || 'no answer').slice(0, 60) + '). Nothing was saved. Try the link again.');
-  if (!tok.refresh_token) return ytPage('Not connected', 'Google gave no lasting key. Remove "Studio uploads" at myaccount.google.com/permissions, then open the connect link again.');
+  if (!tok.refresh_token) return ytPage('Not connected', 'Google gave no lasting key. Nothing was changed: uploads carry on as before. Open the link again and tick every box. Do not remove "Studio uploads" from your Google account: that stops the uploads.');
   const granted = String(tok.scope || '');
   if (!ytAllGranted(granted)) return ytPage('Not connected', 'Not every box was ticked. Nothing was changed: uploads carry on as before. Open the link again and tick every box.');
   let ch = null;
