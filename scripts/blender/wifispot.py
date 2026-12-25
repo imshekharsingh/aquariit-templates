@@ -54,7 +54,7 @@ def small(x,y,z,rz,k=.42,lean_=.35):
 def s_hook():
     dim(); L,C,W,TV,K=house(); R=router(); R.location=CORNER; P=small(7.4,7.4,FZ+2.,-.1)
     def f(t):
-        C.default_value=4.2*t; g=1-e(t,*T['back']); x=2*e(t,*SH['hook']); p=np.array((-7+x,-59,67))*(1-g)+np.array((1.+x,-24,29))*g; q=np.array((.6,-.6,1.))*(1-g)+np.array((6.6,5.2,2.2))*g; shoot(tuple(p),tuple(q),60,tuple(np.array((0,0,2))*(1-g)+np.array((7.4,7.4,4))*g),.6,-3); return [cam_()],[C]
+        C.default_value=4.2*t; g=1-e(t,*T['back']); x=2*e(t,*SH['hook']); p=np.array((-7+x,-59,67))*(1-g)+np.array((1.+x,-24,29))*g; q=np.array((.6,-.6,1.))*(1-g)+np.array((7.7,5.2,2.2))*g; shoot(tuple(p),tuple(q),60,tuple(np.array((0,0,2))*(1-g)+np.array((7.4,7.4,4))*g),.6,-3); return [cam_()],[C]
     return f
 def s_walls():
     "right up to one wall: bright on the router's side, dim behind it"

@@ -191,7 +191,8 @@ def state(t):
         for i in range(2):
             q=25.3+.8*i
             if q<t<q+.5: d-=1.5*math.sin((t-q)/.5*math.pi)
-        pl=.3*e(d,0,8)+.8*sw(23.47)+.6*sum(sw(25.8+.8*i) for i in range(2)); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
+        d-=1.2*e(t,26.95,27.25)-.8*e(t,27.25,27.5)-.4*e(t,27.5,END+.3)      # a last small tug, then it sinks back until the film ends
+        pl=.3*e(d,0,8)+.8*sw(23.47)+.6*sum(sw(25.8+.8*i) for i in range(2))+.3*sw(27.5); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
     return n
 # camera: position, aim, lens, focus, softness, roll
 CK={0:[(0,(15.5,32,-2.5),(11.4,0,-5.4),46,(12,.8,-6.),.34,-3),(1.6,(12.5,32.5,-2.8),(11.4,0,-6.0),46,(12,.8,-7.),.34,-1),(2.35,(12.,31.,-3.2),(11.8,0,-6.5),46,(12,.8,-7.),.34,0),(3.25,(17.2,14.,-8.1),(14.0,0,-9.5),48,(16.,.2,-8.4),.28,-2),(5.7,(17.8,12.8,-8.),(14.2,0,-9.6),49,(16.,.2,-8.4),.24,-4)],

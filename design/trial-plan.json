@@ -96,6 +96,15 @@
       "why": "Experiment 15: the paper look (client 24 Dec: one new-look trial a day). A growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-25T01:40:00Z"
+    },
+    {
+      "day": "2026-12-30",
+      "reel": "showreel-105-menugap",
+      "kind": "experiment",
+      "first_line": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.",
+      "why": "Experiment 16: the paper look (client 24 Dec: one new-look trial a day). The mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-25T05:16:00Z"
     }
   ],
   "history": [
@@ -239,6 +248,22 @@
       "kind": "experiment",
       "first_line": "Photos flash white as they load? 📷",
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
+    },
+    {
+      "day": "2026-12-31",
+      "at": "12:00",
+      "reel": "showreel-46-tabwiggle",
+      "kind": "winner",
+      "first_line": "You tap one tab and all the others shuffle sideways. Why? 👆",
+      "why": "Repost 1 of week 1: 24 Nov reel, 3,692 views / 2,504 reach. Same family as our best reel ever (numbers wiggle): something moves when it shouldn't. Not on Sun 3 Jan: 119-picknudge (cards jump when you pick one) is the main reel a day later"
+    },
+    {
+      "day": "2027-01-03",
+      "at": "12:00",
+      "reel": "showreel-23-sideways",
+      "kind": "winner",
+      "first_line": "One long link, and the whole page slides sideways under your thumb. Seen it? 📱",
+      "why": "Repost 2 of week 1: 4 Nov reel, 3,545 views / 2,559 reach; a fault people feel on their own phone. 15-transform reached slightly more (2,704) but its topic (animation stutter) is a developer's, so it is the spare"
     }
   ]
 }

@@ -7640,10 +7640,10 @@
    "wordsPerS": 2.4
   },
   "looked": {
-   "ok": false,
-   "line": "Getting its new number, Nº 96, for Thu 7 Jan.",
-   "by": "coordinator 24 Dec 17:52 IST (frames)",
-   "at": "2026-12-24T12:22:00Z"
+   "ok": true,
+   "line": "Same film you approved; only the number changed, from 83 to 96, for its new day, Thu 7 Jan.",
+   "by": "coordinator 25 Dec 10:52 IST (frames)",
+   "at": "2026-12-25T05:22:52Z"
   },
   "changed": "Moved from 25 Dec to Thu 7 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day."
  },
@@ -9542,7 +9542,7 @@
   "engine": "blender",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\nMenus that open on hover: keep or ban? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
@@ -9587,7 +9587,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.7
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and new cover passed on frames",
+   "by": "coordinator 25 Dec 10:46 IST",
+   "at": "2026-12-25T05:16:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-106-photoburst": {
   "channel": "web",
@@ -11873,6 +11880,66 @@
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
+ "showreel-story-15-gate": {
+  "channel": "story",
+  "title": "The gate for two",
+  "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-07",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Some gates need two.\nSo they kept their friend's place.\n\nSend this to the friend you used to play with.\n\nFollow for more stories like this one.\nWho would you wait eleven years for? Tell us in the comments.",
+  "concept": "One Last Thing Nº 15: in a small game the gates open only for two players. One friend drops out in front of a gate and stands there asleep, and the other looks after them for eleven years: a scarf, a roof, a lantern. Then Player 2 joins again.",
+  "hashtags": [
+   "#shortstory",
+   "#friends",
+   "#pixelart",
+   "#gaming",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "pixel art",
+   "old friends",
+   "online friends",
+   "gaming friends",
+   "waiting for a friend"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-15-gate.jpg"
+  },
+  "askNote": "Please play this one with sound. It has a soft live piano under real recorded sounds, and nobody at the studio has listened to it: we could only check it on meters."
+ },
+ "showreel-story-16-fridge": {
+  "channel": "story",
+  "title": "Do not touch",
+  "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours.\n\nFollow for more stories like this one.\nWhat is the best note you ever saw on a work fridge? Tell us in the comments.",
+  "concept": "One Last Thing Nº 16: somebody eats Sam's lunch from the office fridge every day and leaves a note about the taste, and Sam cannot help improving it. On Friday there is a pie with the same words in the thief's handwriting.",
+  "hashtags": [
+   "#shortstory",
+   "#officelife",
+   "#funny",
+   "#lunch",
+   "#animation"
+  ],
+  "keywords": [
+   "animated short",
+   "office humour",
+   "office fridge",
+   "lunch thief",
+   "sticky notes",
+   "work friends"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-16-fridge.jpg"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and nobody at the studio has listened to them: we could only check them on meters."
+ },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
   "title": "Airplane mode",
@@ -12368,5 +12435,89 @@
    "at": "2026-12-25T05:12:00Z"
   },
   "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-toggle-12-one-day": {
+  "channel": "toggle",
+  "title": "One day",
+  "note": "25 Dec 2026: made by thread 'Run re.toggle (ongoing)', the longer Sunday piece. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "One day, one turn of the hand. Wait for the lighthouse.\n\nA day and night dial, with real sea sounds and a ticking clock.\n\nWhich hour would you stop at?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 12: The sun is the handle of a big ring over the sea. Drag it through dusk and it sinks, comes back as the moon, and the lighthouse switches on. One more push brings the morning.",
+  "about": "The sun is the handle of a big ring over the sea. Drag it through dusk and it sinks, comes back as the moon, and the lighthouse switches on. One more push brings the morning.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#lighthouse",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "day to night",
+   "lighthouse at night",
+   "ocean sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 13.4,
+   "hero": "glass ring dial with the sun, then the moon, as its handle",
+   "look": "orange and violet dusk, deep blue night, one warm lamp"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-12-one-day.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One push of the ring turns dusk into night, and the lighthouse switches on",
+   "by": "app thread (frames, not sound)",
+   "at": "2026-12-25T06:45:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-121-tenjump": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). A bike computer reads speeds around 10: each time the number gains a digit, the unit beside it jumps; with room kept for the longest number it stays.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontend",
+   "#csstips"
+  ],
+  "keywords": [
+   "css min-width",
+   "ch unit css",
+   "tabular-nums",
+   "number layout shift",
+   "text-align right",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a bike speed crossing ten; its unit is pushed over a line, then stays",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-121-tenjump.jpg"
+  }
  }
 }
