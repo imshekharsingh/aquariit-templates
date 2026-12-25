@@ -23,7 +23,7 @@ HIT = [dict(kind='rec', hit=True, **c) for c in (
     dict(clip='tap1', at=16.20, g=.05), *rivet(17.06, .16, .96),                               # the post comes through, the cap goes on
     *push(18.80, .16), *push(20.66, .25, 2, .95),                                              # pushed hard again: it holds
     *push(22.07, .2, 2, .9),                                                                   # the phone
-    *push(24.40, .14), *push(25.20, .3, 2, 1.05))]                   # two tugs it shrugs off
+    *push(24.40, .14), *push(25.20, .3, 2, 1.05), *push(26.10, .16))]                   # two tugs it shrugs off, and a last small one
 CUES = HIT
 
 

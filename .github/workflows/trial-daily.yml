@@ -11,12 +11,12 @@ run-name: "Trial reel · ${{ inputs.mode || 'post' }} ${{ inputs.reel }}"
 on:
   schedule:
     # NO automatic posting (client, 19 Dec 2026 13:12 IST: "I don't think I ever gave that kind of permission"): the client posts every trial himself
-    # from the app. The only schedule is the 09:30 IST prepare (videos + covers of today's and the next 5 days' trials and reposts back in the store: the client approves days ahead, 24 Dec 2026).
+    # from the app. The only schedule is the 09:30 IST prepare (videos + covers of today's and the next 10 days' trials and reposts back in the store: the client approves days ahead, 24 Dec 2026).
     - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: "list (candidates only), prepare (videos of today and the next 5 days back in the store), check (token check; posts nothing). post = posts to Instagram: ONLY on the client's own explicit go for that one post"
+        description: "list (candidates only), prepare (videos of today and the next 10 days back in the store), check (token check; posts nothing). post = posts to Instagram: ONLY on the client's own explicit go for that one post"
         default: list
         type: string
       reel:
@@ -61,19 +61,22 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           npm ci --silent; mkdir -p out/trial
-          node scripts/trial-pick.mjs --ahead 5 | grep '^AHEAD ' | while read -r _ REEL IGID DAY; do
+          # the list is read once (one read of the app's numbers per run) and used for the videos and the covers. 10 days: next week's reposts can be approved early (25 Dec 2026)
+          node scripts/trial-pick.mjs --ahead 10 > out/trial/ahead.log || { cat out/trial/ahead.log; exit 1; }
+          grep '^AHEAD ' out/trial/ahead.log > out/trial/ahead.txt || { echo "Nothing lined up."; exit 0; }
+          while read -r _ REEL IGID DAY <&3; do
             if bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/have.mp4" >/dev/null 2>&1 && [ -s out/trial/have.mp4 ]; then echo "VIDEO: $REEL already in the store"; continue; fi
             if bash scripts/keep-winners.sh restore "$REEL"; then continue; fi
             if [ "$IGID" != "-" ] && INSTAGRAM_TOKEN="$T1" node scripts/study-reels.mjs --slot 1 --id "$IGID" --save "out/trial/$REEL.mp4" && [ -s "out/trial/$REEL.mp4" ]; then
               bash scripts/r2.sh put "out/trial/$REEL.mp4" "v/$REEL.mp4" >/dev/null && echo "VIDEO: restored $REEL (id $IGID)"; else echo "::warning::could not fetch $REEL back"; continue; fi
-          done
+          done 3< out/trial/ahead.txt
           # a cover for every lined-up trial, like any finished reel (client 19 Dec 2026: "I should be able to download the cover ... don't treat trial reel as any different"):
           # the reel's saved cover if it has one, else the frame at 1.0 s of the video
-          node scripts/trial-pick.mjs --ahead 5 | grep '^AHEAD ' | while read -r _ REEL _ _; do
+          while read -r _ REEL _ _ <&3; do
             if bash scripts/r2.sh get "c/$REEL-cover.jpg" "out/trial/c.jpg" >/dev/null 2>&1 && [ -s out/trial/c.jpg ]; then echo "COVER: $REEL has one"; continue; fi
             bash scripts/r2.sh get "v/$REEL.mp4" "out/trial/v.mp4" >/dev/null 2>&1 || continue
             ffmpeg -v error -y -ss 1.0 -i out/trial/v.mp4 -frames:v 1 -q:v 2 "out/trial/$REEL-cover.jpg" && bash scripts/r2.sh put "out/trial/$REEL-cover.jpg" "c/$REEL-cover.jpg" >/dev/null && echo "COVER: made $REEL (frame at 1.0 s)"
-          done
+          done 3< out/trial/ahead.txt
       - name: Token check
         if: env.MODE == 'check'
         env:

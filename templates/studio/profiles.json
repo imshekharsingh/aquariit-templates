@@ -1,6 +1,6 @@
 {
  "_doc": "Every channel profile item, for the app page and for sessions: exact text or file, where it goes, what it is for. state: ok = in place, check = differed or was missing when last read, he may have changed it since, todo = still to do. Content owner: thread \"Match channel branding across Instagram and YouTube\". Public repo: no keys or passwords.",
- "asOf": "25 Dec, 10:33",
+ "asOf": "25 Dec, 11:47",
  "channels": [
   {
    "key": "web",
@@ -266,9 +266,8 @@
        "text": "Turns Out",
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
-       "state": "todo",
-       "note": "Still \"Turns Out • Design Tips\" on 25 Dec, 10:33.",
-       "read": "2026-12-25T05:03:00Z"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:03"
       },
       {
        "id": "handle",
@@ -295,7 +294,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 25 Dec, 10:33. Change it if the YouTube handle changes."
+       "note": "Read 25 Dec, 11:02"
       }
      ]
     },
@@ -326,12 +325,11 @@
       {
        "id": "handle",
        "label": "Handle",
-       "text": "@itturns.out",
+       "text": "@itturns.out2019",
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
-       "state": "check",
-       "note": "Still @itturns.out2019 on 25 Dec, 10:33. Try itturns.out; if YouTube refuses it, keep the old one and tap Done.",
-       "read": "2026-12-25T05:03:00Z"
+       "state": "ok",
+       "note": "Kept on 25 Dec: YouTube says itturns.out is taken."
       },
       {
        "id": "description",
@@ -362,12 +360,11 @@
       },
       {
        "id": "music",
-       "label": "Your own music playlists",
+       "label": "Your own playlists",
        "where": "YouTube Studio > Content > Playlists > each one > Visibility: Private",
-       "use": "Seven personal playlists showed on the channel page.",
-       "state": "todo",
-       "note": "Still public on 25 Dec, 10:33: Loop, Gym Playlist, It’s all Linkin Park, Play out loud!, Back to 90s, K.K. - One favourite, Mix.",
-       "read": "2026-12-25T05:03:00Z"
+       "use": "Keep them private, so the channel page shows only our videos.",
+       "state": "ok",
+       "note": "All 30 are private, read 25 Dec, 11:47"
       }
      ]
     }
@@ -508,8 +505,8 @@
        "file": "/channels/retoggle-logo-1080.png",
        "where": "Instagram app > your profile > Edit profile > Edit picture",
        "use": "The round picture beside every post and comment.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "name",
@@ -517,8 +514,8 @@
        "text": "re.toggle",
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "handle",
@@ -535,8 +532,8 @@
        "text": "Everyday controls, made beautiful.\nOne touch, and everything changes.\nReal sounds, so turn yours on.",
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "link",
@@ -544,8 +541,8 @@
        "text": "https://www.youtube.com/@re.toggle",
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       }
      ]
     },
@@ -561,8 +558,8 @@
        "file": "/channels/retoggle-logo-1080.png",
        "where": "YouTube Studio > Customization > Profile > Picture",
        "use": "The round picture beside every Short.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "banner",
@@ -570,8 +567,8 @@
        "file": "/channels/retoggle-banner.png",
        "where": "YouTube Studio > Customization > Profile > Banner image",
        "use": "The wide picture at the top of the channel page.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "name",
@@ -579,8 +576,8 @@
        "text": "re.toggle",
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "handle",
@@ -597,8 +594,8 @@
        "text": "Everyday controls, made beautiful. One touch, and everything changes. Every sound is a real recording, so turn yours on.",
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "Tells a new visitor what they get if they subscribe.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "link",
@@ -606,8 +603,8 @@
        "text": "https://www.instagram.com/re.toggle/",
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       },
       {
        "id": "playlist",
@@ -615,8 +612,8 @@
        "text": "re.toggle",
        "where": "YouTube Studio > Content > Playlists",
        "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
-       "state": "todo",
-       "note": "New channel, 24 Dec"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:40"
       }
      ]
     }

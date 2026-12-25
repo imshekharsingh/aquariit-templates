@@ -18,7 +18,7 @@ def s_hook():
     def f(t):
         q=e(t,*T['turn']); o=(1-min(1,t/T['open']))**3; H.location=(0,0,.42+.5*math.sin(math.pi*q)); H.rotation_euler=(0,0,math.radians(-16+4*t-52*o)+math.pi*q)
         W.location=(-15+30*e(t,.5,2.3),-14,15)      # a small light runs across the lenses while the number is said
-        shoot((-3+1.8*e(t,*SH['hook']),-35,13.5),(0,0,7.6),60,(0,-1,8),.45,-3); return [cam_(),H,W],[]
+        shoot((-3+1.8*e(t,*SH['hook']),-35,13.5),(0,0,7.6),54,(0,-1,8),.45,-3); return [cam_(),H,W],[]
     return f
 # ---- the sensor as a tray of cups: 8 x 8 little ones, or 2 x 2 big ones
 N_,CP,CH=8,1.5,.95; XY=lambda i,j:((i-3.5)*CP,(j-3.5)*CP)
@@ -62,7 +62,7 @@ def s_day():
     scene(); light(k=1.15,p=4.2); trayset(); C=[(i,j) for i in range(8) for j in range(8)]; D=drops(64); a,b=T['pour']; od=np.random.default_rng(3).permutation(64); at=[a+(b-a)*k/64 for k in od]
     def f(t):
         for o,(i,j),u in zip(D,C,at): h=home_(i,j); o.location=(h[0],h[1],h[2]+drop(t,u,15,.5,.42))
-        c=e(t,*T['crop']); shoot((3.5-2.5*e(t,*SH['day'])+1.5*c,-24+9*c,23.5-9*c),(1.6*c,.2-1.1*c,.6),58,(1.6*c,-1+1.2*c,.9),.40,-5); return [cam_()]+D,[]
+        c=e(t,*T['crop']); shoot((3.5-2.5*e(t,*SH['day'])+1.5*c,-24+9*c,23.5-9*c),(1.6*c,.2-2.6*c,.6),58,(1.6*c,-1+1.2*c,.9),.40,-5); return [cam_()]+D,[]
     return f
 def flat():
     "phone face down, its back up"
@@ -89,9 +89,9 @@ def s_send():
     scene(); light(k=1.1); H=twoface(); foot(0,0)
     def f(t):
         q=e(t,*T['back']); H.location=(0,0,.42+.5*math.sin(math.pi*q)); H.rotation_euler=(0,0,math.radians(6-3*(t-SH['send'][0]))+math.pi*q)
-        shoot((2.5-1.8*e(t,*SH['send']),-36,14),(0,0,7.6),60,(0,-1,8),.45,3); return [cam_(),H],[]
+        shoot((2.5-1.8*e(t,*SH['send']),-36,14),(0,0,7.6),56,(0,-1,8),.45,3); return [cam_(),H],[]
     return f
-pb.UP.update(hook=.09,tray=.09,join=.09,day=.09,send=.09,shop=.09)
+pb.UP.update(hook=.12,tray=.09,join=.09,day=.09,send=.115,shop=.09)
 pb.SH=SH; pb.T=T; rf.SH=SH; rf.T=T
 for n_ in SH: setattr(pb,'s_'+n_,globals()['s_'+n_])
 if __name__=='__main__':
