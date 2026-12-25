@@ -5,6 +5,7 @@
 import { sendPush, PUSH_HOST } from './push.js';
 import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
+import { numbersTick, backlogTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
@@ -12,6 +13,7 @@ import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
 import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
 import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
+import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
@@ -163,13 +165,22 @@ async function perfDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_media_runs (ig_id TEXT NOT NULL, at TEXT NOT NULL, views INTEGER, reach INTEGER, saves INTEGER, shares INTEGER, watch_avg_ms INTEGER, follows INTEGER, profile_visits INTEGER, profile_activity INTEGER, extra TEXT, PRIMARY KEY (ig_id, at))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_audience (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, breakdown TEXT NOT NULL, k TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric, breakdown, k))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_insights_day (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric))'),
-  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}));   // already there after the first run
+    env.DB.prepare(READS_SQL),
+  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
+    // 25 Dec 2026: the database may read 5 million rows a day, and a scan counts every row it passes. Test: scripts/qa/perf-reads-test.mjs
+    .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)')]));
     perfReady = true; }
   return env.DB;
 }
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const nInt = (v) => (v == null || v === '' || !Number.isFinite(+v) ? null : Math.max(0, Math.min(2e9, Math.round(+v))));
 const nStr = (v, n) => (typeof v === 'string' ? v.slice(0, n) : null);
+// per post its newest reading only (2 looks: the newest can be a post check without the rate), never every reading it ever had
+export const SKIP_SQL = `SELECT m.ig_id, COALESCE((SELECT CASE WHEN extra LIKE '%reels_skip_rate%' THEN extra END FROM ig_media_runs WHERE ig_id = m.ig_id ORDER BY at DESC LIMIT 1),
+  (SELECT CASE WHEN extra LIKE '%reels_skip_rate%' THEN extra END FROM ig_media_runs WHERE ig_id = m.ig_id ORDER BY at DESC LIMIT 1 OFFSET 1)) AS extra FROM ig_media m WHERE m.username = ?1`;
+// CROSS JOIN keeps the order: this account's posts first, then each post's own rows by key
+export const RUNS_SQL = 'SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media m CROSS JOIN ig_media_runs r ON r.ig_id = m.ig_id AND r.at >= ?2 WHERE m.username = ?1 ORDER BY r.at';
+export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day >= ?2 WHERE m.username = ?1 ORDER BY x.day';
 async function perfApi(request, env, p, url) {
   let db;
   try { db = await perfDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -220,13 +231,16 @@ async function perfApi(request, env, p, url) {
       x.views, x.reach, x.likes, x.comments, x.saves, x.shares, x.watch_avg_ms, x.watch_total_ms
       FROM ig_media m LEFT JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = m.ig_id)
       WHERE ${who ? 'm.username = ?1' : '(m.username IS NULL OR m.username = (SELECT username FROM ig_account ORDER BY day DESC LIMIT 1))'}
-      ORDER BY m.posted_at DESC LIMIT 200`).bind(...(who ? [who] : [])).all();
-    const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first();
-    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null };
+      ORDER BY m.posted_at DESC LIMIT 400`).bind(...(who ? [who] : [])).all();
+    const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first(), rd = who ? await db.prepare('SELECT at FROM ig_reads WHERE username = ?1').bind(who).first() : null;
+    // the share that left in the first 3 seconds, from each post's latest reading that has it (the Library's "Fewest left early", client 25 Dec 2026)
+    if (who) { const sk = {}; for (const r of ((await db.prepare(SKIP_SQL).bind(who).all()).results || [])) { try { const v = JSON.parse(r.extra).reels_skip_rate; if (typeof v === 'number') sk[r.ig_id] = Math.round((v <= 1 ? v * 100 : v) * 10) / 10; } catch { /* cut short */ } }
+      for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null; }
+    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null };
     if (who && url.searchParams.get('extra') === '1') { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
-      const runs = await db.prepare('SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media_runs r JOIN ig_media m ON m.ig_id = r.ig_id WHERE m.username = ?1 AND r.at >= ?2 ORDER BY r.at').bind(who, since).all();
-      const daily = await db.prepare('SELECT x.ig_id, x.day, x.reach FROM ig_metrics x JOIN ig_media m ON m.ig_id = x.ig_id WHERE m.username = ?1 AND x.day >= ?2 ORDER BY x.day').bind(who, since.slice(0, 10)).all();
+      const runs = await db.prepare(RUNS_SQL).bind(who, since).all();
+      const daily = await db.prepare(DAILY_SQL).bind(who, since.slice(0, 10)).all();
       const aday = await db.prepare('SELECT MAX(day) AS d FROM ig_audience WHERE username = ?1').bind(who).first();
       const aud = aday && aday.d ? await db.prepare('SELECT metric, breakdown, k, value FROM ig_audience WHERE username = ?1 AND day = ?2').bind(who, aday.d).all() : { results: [] };
       const ins = await db.prepare('SELECT day, metric, value FROM ig_insights_day WHERE username = ?1 AND day >= ?2 ORDER BY day').bind(who, since.slice(0, 10)).all();
@@ -249,7 +263,7 @@ async function perfApi(request, env, p, url) {
       .bind(day, nStr(a.username, 60), nInt(a.followers), nInt(a.follows), nInt(a.media_count)));
     if (uname && snap) st.push(db.prepare('INSERT INTO ig_accounts (day, username, followers, follows, media_count) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(day, username) DO UPDATE SET followers = excluded.followers, follows = excluded.follows, media_count = excluded.media_count')
       .bind(day, uname, nInt(a.followers), nInt(a.follows), nInt(a.media_count)));
-    const list = Array.isArray(b.media) ? b.media.slice(0, 200) : [];
+    const list = Array.isArray(b.media) ? b.media.slice(0, 400) : [];
     for (const m of list) {
       if (!m || typeof m.ig_id !== 'string' || !/^\d{5,30}$/.test(m.ig_id)) continue;
       const tid = typeof m.template_id === 'string' && ID_RE.test(m.template_id) ? m.template_id : null;
@@ -270,6 +284,7 @@ async function perfApi(request, env, p, url) {
       for (const r of (Array.isArray(b.insights) ? b.insights.slice(0, 200) : [])) if (r && okS(r.metric) && typeof r.day === 'string' && DAY_RE.test(r.day))
         st.push(db.prepare('INSERT OR REPLACE INTO ig_insights_day (day, username, metric, value) VALUES (?1, ?2, ?3, ?4)').bind(r.day, uname, r.metric, nInt(r.value)));
     }
+    if (uname && b.post_check !== true && list.length) st.push(db.prepare('INSERT INTO ig_reads (username, at, posts) VALUES (?1, ?2, ?3) ON CONFLICT(username) DO UPDATE SET at = excluded.at, posts = excluded.posts').bind(uname, at, list.length));
     for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
     return jres({ ok: true, day, statements: st.length });
   }
@@ -1301,7 +1316,7 @@ async function captionsOf(env) {
 }
 // reels not marked uploaded, due between `from` and `to` (ms), oldest first; sample (6 Nov 2026, temporary): "sample": true entries are never due
 async function dueReels(env, db, from, to) {
-  const caps = await captionsOf(env), up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
+  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
   return Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && /^\d{4}-\d{2}-\d{2}$/.test(m.postOn || '') && !up.has(n))
     .map(([n, m]) => ({ name: n, m, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`) }))
     .filter((x) => x.due >= from && x.due <= to).sort((a, b) => a.due - b.due);
@@ -1368,9 +1383,9 @@ async function digestPayload(env, db, caps, day, ready) {
 async function notifyTick(env, now = Date.now()) {
   const db = await notifyDb(env);
   if (!db) return { sent: 0 };
-  const caps = await captionsOf(env), up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
+  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
-  for (const r of ((await db.prepare('SELECT id, at FROM reel_uploaded').all().catch(() => ({}))).results || [])) upAt[r.id] = Date.parse(r.at);
+  for (const r of await upRows(db)) upAt[r.id] = Date.parse(r.at);
   const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
   const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
@@ -1417,7 +1432,7 @@ async function cronLog(env, cron, scheduled, result) {
     else await ins.run();
   } catch { /* logging never breaks a send */ }
 }
-async function runCron(env, cron, scheduled) {
+async function runCron(env, cron, scheduled) { tickNo++;
   let r;
   if (cron === SPARE_CRON) { try { const db = await refDb(env); if (db) await purgeClosedRefs(env, db); } catch { /* the list call purges too */ } }
   try { r = cron === SPARE_CRON ? await sparePush(env) : await notifyTick(env, scheduled || Date.now()); } catch (e) { r = { error: String(e && e.message || e) }; }
@@ -1429,7 +1444,10 @@ async function runCron(env, cron, scheduled) {
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
     if (k) r = { access: k, ...r };
     // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
-    try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ } }
+    try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
+    // Instagram numbers at 5:45, 12, 6 and 11 PM (src/numbers.js)
+    try { const n = await numbersTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (n) r = { numbers: n, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ }
+    try { const b = await backlogTick(env.DB, wakeToken(env), POST_REPO, SHORTS_WORDS.backlog, scheduled || Date.now()); if (b) r = { shorts: b, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ } }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
 }
 // ---- Posted watch (client, 19 Dec 2026: "It had been posted for a while now, is no one checking on this?"; Skydive sat posted 3.5 h unnoticed).
@@ -1456,7 +1474,7 @@ async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };
   const day = istParts(now).day, caps = await captionsOf(env);
-  const up = new Set(((await db.prepare('SELECT id FROM reel_uploaded').all().catch(() => ({}))).results || []).map((r) => r.id));
+  const up = new Set((await upRows(db)).map((r) => r.id));
   const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day && q.reel && q.first_line);
   const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);   // the second trial (<day>-r): a winner repost, or from 24 Dec a new reel in the previous style
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
@@ -1759,7 +1777,7 @@ async function autoApi(request, env) {
     return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
-  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels });
+  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds] });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
@@ -1924,6 +1942,10 @@ async function testPayload(env, db) {
 const ID_RE = /^(\d{4}-\d{2}-\d{2}(-\d{4})?|showreel-[a-z0-9-]{1,60})$/;   // old template dates and showreels (the import is also how a Claude run marks reels the owner says are posted)
 const jsonHeaders = { 'Content-Type': 'application/json', ...noStore };
 const jres = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: jsonHeaders });
+// the posted marks for the timer's reminders and post watch: one read serves a whole tick (it was read 5 times every 2 minutes). The uploader's own guards read fresh.
+let upSeen = { at: 0, rows: [], tick: 0 }, tickNo = 0;
+async function upRows(db) { const now = Date.now(); if (tickNo && upSeen.tick === tickNo && now - upSeen.at < 45e3) return upSeen.rows;
+  try { const rows = (await db.prepare('SELECT id, at FROM reel_uploaded').all()).results || []; upSeen = { at: now, rows, tick: tickNo }; return rows; } catch { return []; } }
 let tableReady = false;
 async function uploadedDb(env) {
   if (!env.DB) return null;
@@ -2022,9 +2044,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;

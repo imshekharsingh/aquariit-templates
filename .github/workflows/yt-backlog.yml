@@ -4,7 +4,7 @@ name: YouTube backlog
 # upload web reels to its YT Shorts channel"). The queue and its on/off switch: templates/studio/shorts.json "backlog" (scripts/yt-backlog.mjs).
 on:
   schedule:
-    - cron: '37 3 * * *'   # 09:07 IST; GitHub may start it up to a few hours late, and after 12:00 IST it skips the day
+    - cron: '37 3 * * *'   # 09:07 IST, only the fallback: the app's timer starts it at 9:07 (src/numbers.js backlogTick); GitHub may start it up to a few hours late, and after 12:00 IST it skips the day
   workflow_dispatch:
     inputs:
       dry:

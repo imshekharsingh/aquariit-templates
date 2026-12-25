@@ -1,0 +1,93 @@
+{
+ "note": "The Lab (client 24 Dec 2026 22:31 IST: 'one place where we can keep more than one version ... smaller cards placed next to each other'). rows, top to bottom: kind 'look' = how a channel's look changed: versions oldest first, each with v, reel (a posted reel that shows it: its cover and Instagram post), when (its last day, short: one line on a phone), span (the full dates), reach (median, or null while new) and what; plus learned and detail. kind 'reel' = one reel being improved: versions oldest first with v and what (a few words); an older one has file = <reel>-v<N>, its small private copy made with the R2 workflow (action lab, src = the stored MP4, dst = <reel>-v<N>); the last one has no file and is the reel itself. Only versions worth comparing, only finished reels: an unfinished one needs \"compare\": true. A reel row leaves by itself 5 days after the reel posted. Checked by scripts/qa/lab-rows-test.mjs. Never put a picture or film in the repo.",
+ "rows": [
+  {
+   "id": "web-look",
+   "kind": "look",
+   "ch": "web",
+   "title": "the look",
+   "sub": "Typical reach of a reel in each version",
+   "best": "V2",
+   "learned": "Reach fell in V3 and V4, so V5 goes back to the November look.",
+   "detail": "Typical reach is the middle reel of each period. The topics changed too, so the look is only part of the reason.",
+   "versions": [
+    {
+     "v": "V1",
+     "reel": "showreel-19-numbers",
+     "when": "9 Nov",
+     "span": "to 9 Nov",
+     "reach": 1414,
+     "what": "The first look"
+    },
+    {
+     "v": "V2",
+     "reel": "showreel-36-tabs",
+     "when": "23 Nov",
+     "span": "10 to 23 Nov",
+     "reach": 1556,
+     "what": "One fault shown large, in one place"
+    },
+    {
+     "v": "V3",
+     "reel": "showreel-50-popover",
+     "when": "8 Dec",
+     "span": "24 Nov to 8 Dec",
+     "reach": 1054,
+     "what": "Before and after side by side"
+    },
+    {
+     "v": "V4",
+     "reel": "showreel-81-pullrefresh",
+     "when": "22 Dec",
+     "span": "9 to 22 Dec",
+     "reach": 610,
+     "what": "Brighter colours, a long title first"
+    },
+    {
+     "v": "V5",
+     "reel": "showreel-92-kbcover",
+     "when": "new",
+     "span": "from 25 Dec",
+     "reach": null,
+     "what": "The November look again, with a small question and a big card"
+    }
+   ]
+  },
+  {
+   "id": "web-headshake",
+   "kind": "reel",
+   "ch": "web",
+   "reel": "showreel-106-headshake",
+   "title": "header shakes",
+   "versions": [
+    {
+     "v": "V1",
+     "file": "showreel-106-headshake-v1",
+     "what": "Big title, small card"
+    },
+    {
+     "v": "V2",
+     "what": "Small title, big card"
+    }
+   ]
+  },
+  {
+   "id": "web-kbcover",
+   "kind": "reel",
+   "ch": "web",
+   "reel": "showreel-92-kbcover",
+   "title": "keyboard covers button",
+   "versions": [
+    {
+     "v": "V1",
+     "file": "showreel-92-kbcover-v1",
+     "what": "Form cut off"
+    },
+    {
+     "v": "V2",
+     "what": "Whole form visible"
+    }
+   ]
+  }
+ ]
+}

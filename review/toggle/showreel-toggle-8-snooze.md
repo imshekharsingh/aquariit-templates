@@ -1,4 +1,4 @@
-# Review: showreel-toggle-8-snooze (toggle, postOn 2026-12-31 postAt 20:30 IST)
+# Review: showreel-toggle-8-snooze (toggle, postOn 2026-12-31 postAt 13:30 IST)
 
 IDEA: An alarm clock on a stone sill at dawn. Press the orange bar and the sun itself goes back behind the mountain.
 

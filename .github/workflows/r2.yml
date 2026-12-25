@@ -14,13 +14,14 @@ run-name: "R2 ${{ inputs.action }} ${{ inputs.key }}"   # the public key names t
 #   grade: post the studio grade of a draft to the app (src = draft n, dst = reel name, cover = the draft-grade.mjs arguments after the n, e.g. --score 36/50 --gut 7/10 --verdict "..." --weak "a|b"); sessions cannot reach the app (13 Dec 2026)
 #   frames: a small contact sheet (one frame a second) of an MP4 already in R2, printed in the log LOCKED (ask with node scripts/private-view.mjs frames "<files>"), to compare a stored
 #          render with a local file: sessions cannot download run artifacts (23 Dec 2026). Read only; src = the R2 key
+#   lab: a small lasting copy of an older version for the app's Lab (src = the R2 key of its MP4, dst = <reel>-v<N>, cover = seconds of its picture, default 3)
 #   faststart: reels in the app whose full MP4 has its moov atom after mdat get it moved first (-c copy, no re-encode)
 on:
   workflow_dispatch:
     inputs:
       action:
         type: choice
-        options: [check, copy, move, site, faststart, promote, cover, ear, grade, frames]
+        options: [check, copy, move, site, faststart, promote, cover, ear, grade, frames, lab]
         default: check
       src:
         description: promote only, name without .mp4 (e.g. study/showreel-x-r3-preview); ear only, the R2 key of the MP4 (e.g. drafts/showreel-x-d2.mp4)
@@ -99,6 +100,18 @@ jobs:
             for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }
           fi
           bash scripts/r2.sh cover "$C_NAME" "$C_JSON"
+      - name: Lab
+        if: inputs.action == 'lab'
+        timeout-minutes: 15
+        env:
+          L_KEY: ${{ inputs.src }}
+          L_NAME: ${{ inputs.dst }}
+          L_AT: ${{ inputs.cover }}
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }
+          fi
+          bash scripts/r2.sh lab "$L_KEY" "$L_NAME" "${L_AT:-3}"
       - name: Ear
         # studio-ear on an MP4 already in R2 (a draft in the app or a final), report in this log only; nothing is written back (open-items 48, 12 Dec 2026)
         if: inputs.action == 'ear'
