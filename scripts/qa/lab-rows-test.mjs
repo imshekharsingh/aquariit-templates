@@ -25,7 +25,7 @@ export function labFaults(lab, tests, caps, channels) {
     });
   }
   for (const t of tests.tests || []) {
-    if (!t.id || !t.question || !t.answer || !t.measure || !channels.has(t.channel)) bad(t.id || '(test)', 'needs id, channel, question, answer and measure');
+    if (!t.id || !t.question || !t.answer || !t.measure || (t.channel !== 'all' && !channels.has(t.channel))) bad(t.id || '(test)', 'needs id, channel, question, answer and measure');
     if (!['running', 'worked', "didn't work", 'too early to say'].includes(t.state)) bad(t.id, `state "${t.state}" is not one the app knows`);
   }
   return out;
