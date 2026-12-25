@@ -1,13 +1,15 @@
 {
   "workflow": "showreel.yml",
   "posts": "2027-01-04T14:00",
-  "since": "2026-12-24T19:45",
+  "since": "2026-12-25T07:45",
+  "order": 37,
   "machines": 3,
   "minutes": 20,
   "inputs": {
-    "config": "scripts/explainer/111-ringstart.json",
-    "seconds": "23.0",
+    "config": "scripts/explainer/119-picknudge.json",
+    "seconds": "24.9",
     "parts": "3",
     "finish": "no"
-  }
+  },
+  "ready": false
 }
