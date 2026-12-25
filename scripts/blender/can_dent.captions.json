@@ -44,12 +44,12 @@
   [
    15.1,
    16.9,
-   "the dent works like a dam,"
+   "the dent works\nlike a dam,"
   ],
   [
    16.9,
    18.85,
-   "and holds the pressure back."
+   "and holds\nthe pressure back."
   ],
   [
    19.45,
@@ -60,7 +60,12 @@
  "close": [
   [
    5.3,
-   22.86
+   9.2,
+   1425
+  ],
+  [
+   9.2,
+   19.125
   ]
  ],
  "end": [
@@ -68,10 +73,10 @@
    "Not to cheat you.",
    "It holds the fizz."
   ],
-  null,
+  "top",
   22.85
  ],
  "size": 1.2,
  "shade": 0.7,
- "end_y": 1470
+ "close_y": 1400
 }

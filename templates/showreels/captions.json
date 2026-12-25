@@ -7555,7 +7555,7 @@
   "postOn": "2026-12-28",
   "postAt": "12:00",
   "hidden": false,
-  "caption": "Button jumps when you tap it? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "Button changes size when its text changes? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.\n\nA button is as wide as its text. Shorter text, narrower button, and everything next to it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nAll the labels share one cell, so the button is always as wide as its widest label. Hidden labels still take up their room (visibility: hidden keeps them in the layout), and only the current one shows.\n\nThe widest label sets the width.\n\nSource: MDN, grid-area and visibility.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "You tap Add to cart on your phone; the label turns Adding…, then Added, and each label resizes the button, so the quantity buttons beside it slide away from your thumb. Fix: stack every label in one grid cell (MDN grid-area 1 / 1; visibility: hidden keeps the hidden ones in the layout), so the button is always as wide as its widest label. Web TRIAL for Thu 24 Dec 20:00 IST (experiment: length 13-15 s, second test after 83-email); posted by the client as an Instagram Trial.",
   "concept": "House look web-ink-vermilion, ~14 s: a shop page card; every tap changes the button's label and width and shoves the stepper ('Jumped 5×'), a tap misses the plus where it was; a mint cell opens to the widest label, the code card lands, 'grid' and '1 / 1' fly to the cell, the button locks (mint); labels change and nothing moves, the tap lands on the plus; keep frame 'The widest label sets the width.' with the send line.",
@@ -7569,18 +7569,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
-   "#ux",
+   "#cssgrid",
+   "#uidesign",
    "#frontend",
-   "#uidesign"
+   "#webdev"
   ],
   "keywords": [
-   "button jumps when tapped",
-   "button changes width",
+   "button changes size",
+   "css layout shift",
+   "css grid stack elements",
    "add to cart button",
-   "layout shift",
-   "css grid stack",
-   "grid-area",
+   "button loading state css",
    "web design"
   ],
   "palette": "black",
@@ -7605,7 +7604,7 @@
   "channel": "web",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "caption": "Keyboard covers your Continue button? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Phone keyboard covers the button on your website? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
   "concept": "Hero acts on every line (F29) inside the in-place grammar, house look web-ink-vermilion, ~20 s: opens on the question 'Why does the keyboard cover your button?' over the checkout; the keyboard covers Continue; you close it to tap; it comes back; the page edge tries to rise and is pulled back; the viewport tag card drops in, 'resizes-content' flies to the page edge; the page shrinks in place and the button rides above the keyboard; formula 'Let the keyboard resize the page.' + send pill.",
@@ -7614,18 +7613,17 @@
   },
   "hashtags": [
    "#html",
-   "#webdev",
-   "#frontend",
    "#webdesign",
-   "#android"
+   "#android",
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
-   "keyboard covers button",
-   "keyboard hides input on android",
-   "interactive-widget",
-   "resizes-content",
+   "keyboard covers button android",
+   "keyboard covers input",
    "viewport meta tag",
-   "position fixed keyboard",
+   "interactive-widget",
+   "mobile web design",
    "web design"
   ],
   "style": {
@@ -7884,7 +7882,7 @@
   "postAt": "20:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Why can earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nIf a friend's buying one, send them this.\nBuy or skip? Comment one word.",
+  "caption": "Why can noise cancelling earbuds erase a plane's roar, but not a crying baby? 🎧\nBuy noise cancelling if you fly or commute a lot; skip it if it's voices you want gone.\n\nA mic on the outside hears the noise, and the earbud plays the opposite sound to cancel it (Apple calls it anti-noise). A steady roar is easy to cancel; a sudden, high cry is harder, so more of it gets through. AirPods Pro 3 ($249) cancel up to 2x the noise of AirPods Pro 2, Apple says.\n\nSources: Apple Support (Active Noise Cancellation), Apple Newsroom (Sept 2025), Sonos (how noise cancelling works), read 23 Dec 2026. Not sponsored, not tested by us. The earbuds in the video are our own drawings.\n\nIf a friend's buying one, send them this.\nBuy or skip? Comment one word.",
   "about": "Why noise cancelling erases steady low noise (a plane's roar) but lets more of sudden high sounds (a crying baby) through, and who should pay for it: AirPods Pro 3 at $249, up to 2x the cancelling of Pro 2 (Apple).",
   "concept": "our own drawing of the AirPods Pro 3 bud (Pro 3 · $249 tag) beside the old Pro 2 bud, noise rings on both; a sound card shows the roar on the outside mic from frame 0; the bud turns to its mic, the opposite sound cancels the roar to a flat line (MOSTLY GONE) while a baby's cry spikes through (STILL THERE); Pro 3 vs Pro 2 (up to 2x, Apple's test); a two-row verdict and one DEPENDS stamp on the earbuds; NEXT over the dimmed scene.",
   "cover": {
@@ -8091,7 +8089,7 @@
   "postOn": "2026-12-27",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen CSS rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Loading spinner wobbles instead of spinning in place? 🌀 The arc is turning around the wrong middle.\n\nWhen a CSS animation rotates a shape inside an SVG, it turns it around the SVG's own box (the whole drawing), not the shape's middle. If the arc isn't drawn dead centre, it swings off its ring like a loose wheel.\n\nTell it to turn around itself:\n.spinner {\n  transform-box: fill-box;\n  transform-origin: center;\n}\n\nfill-box makes the shape's own box the reference, so center means the arc's middle. It spins in place.\n\nWorks on spinners, gears and fan icons.\n\nSource: MDN, transform-box.\n\nSend this to whoever built your checkout.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "A checkout's loading spinner wobbles: the arc swings off its ring because CSS turns an SVG shape around the SVG's box, not its own middle. Fix: transform-box: fill-box with transform-origin: center (MDN transform-box). Main web reel for Sun 27 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a checkout card sits under the question at frame 0, its spinner arc already swinging; the question leaves, the card rises; the drawing's box and both middles show, the rule types in, the box shrinks onto the arc and it spins in place; the order completes.",
@@ -8100,19 +8098,18 @@
   },
   "hashtags": [
    "#css",
+   "#cssanimation",
    "#svg",
-   "#webdev",
    "#frontend",
-   "#uidesign"
+   "#webdev"
   ],
   "keywords": [
-   "loading spinner wobbles",
-   "svg rotate wrong center",
-   "transform-box fill-box",
+   "css loading spinner",
+   "loading spinner animation",
+   "svg rotate around center",
    "transform-origin svg",
-   "css spinner animation",
-   "web design",
-   "css"
+   "transform-box fill-box",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -8139,7 +8136,7 @@
   "postOn": "2026-12-29",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
@@ -8148,19 +8145,18 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#javascript",
+   "#cssanimation",
    "#frontend",
-   "#uidesign",
-   "#javascript"
+   "#webdev"
   ],
   "keywords": [
-   "list jumps when sorting",
-   "animate list reorder css",
-   "view transition list sort",
-   "view-transition-name match-element",
+   "animate list reorder",
+   "css view transitions",
+   "sort list animation",
    "startViewTransition",
-   "web design",
-   "css"
+   "view-transition-name",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -8187,7 +8183,7 @@
   "postOn": "2026-12-28",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Page jumps sideways when a popup opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nSeen your page jump? yes or never 👇",
+  "caption": "Page jumps when a popup or modal opens? ↔️ It's the scrollbar leaving.\n\nMost popups lock scrolling (overflow: hidden). On a desktop browser with a classic scrollbar, the scrollbar then disappears and gives its strip of width back. The page gets wider, and everything centred slides right. Close the popup and it slides back.\n\nKeep the strip reserved:\nhtml {\n  scrollbar-gutter: stable;\n}\n\nThe gutter stays even while scrolling is locked, so nothing moves. Phones (and Macs set to hide scrollbars) use overlay scrollbars, which take no space, so they never had this jump.\n\nWorks on popups, menus and cookie banners.\n\nSource: MDN, scrollbar-gutter.\n\nSend this to whoever built your site.\n\nFollow for a one-line fix every day.\nSeen your page jump? yes or never 👇",
   "aiLabel": false,
   "about": "A shop page jumps sideways when its popup opens: scroll lock hides the classic scrollbar and the page gets wider. Fix: html { scrollbar-gutter: stable } (MDN scrollbar-gutter). Main web reel for Mon 28 Dec 20:00 IST.",
   "concept": "Main web reel Mon 28 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop page (desktop browser, classic scrollbar) sits under the question \"Why does your page jump on every popup?\" at frame 0, jumping right each time its popup opens; the question leaves and the card rises; the scroll locks, the scrollbar slides out, its strip shows, the page slides 12 px; the rule types in a deck; the strip stays reserved (amber) and popups, a menu and a cookie banner open with nothing moving.",
@@ -8196,19 +8192,18 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#csstips",
    "#frontend",
-   "#uidesign",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
-   "page jumps when popup opens",
-   "scrollbar gutter stable",
-   "modal layout shift",
-   "scrollbar disappears overflow hidden",
-   "css scroll lock",
-   "web design",
-   "css"
+   "page jumps when modal opens",
+   "scrollbar-gutter stable",
+   "css scrollbar layout shift",
+   "overflow hidden page jump",
+   "modal css",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -8437,7 +8432,7 @@
   "postOn": "2026-12-26",
   "postAt": "12:00",
   "hidden": false,
-  "caption": "Switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nSnappy or springy: which do you like? 👇",
+  "caption": "Toggle switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.\n\nGive it a short slide instead: transition: translate .3s linear(0, 1.15 60%, 1). The linear() easing runs past the end by 15 %, then settles back, like a spring.\n\nSend this to whoever designs your app's settings.\n\nFollow for a one-line fix every day.\nSnappy or springy: which do you like? 👇",
   "aiLabel": false,
   "about": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
   "concept": "Trial exp 6 (result first, then rewind): the fixed springy switch, a rewind, then the knob that teleports; fix transition with linear() overshoot.",
@@ -8446,18 +8441,17 @@
   },
   "hashtags": [
    "#css",
+   "#uianimation",
    "#uidesign",
-   "#microinteractions",
-   "#webdev",
-   "#frontend"
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
+   "css toggle switch",
    "toggle switch animation",
-   "css spring easing",
-   "linear() easing",
-   "switch feels cheap",
-   "micro interaction",
-   "css transition",
+   "css spring animation",
+   "css linear() easing",
+   "button animation css",
    "ui design"
   ],
   "palette": "black",
@@ -8485,7 +8479,7 @@
   "postOn": "2026-12-29",
   "postAt": "12:00",
   "hidden": false,
-  "caption": "Photos flash white as they load? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nBlurry preview or a solid colour: which do you use? 👇",
+  "caption": "Images flash white while loading? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.\n\nGive the image its shape before it arrives (aspect-ratio: 2 / 1, or the photo's real ratio) and a background in the photo's own colour. The box is already the right size and tone, so there is no flash and no jump. The soft fade in the video is an optional extra: a short opacity transition once the photo has loaded.\n\nSend this to whoever built your feed.\n\nFollow for a one-line fix every day.\nBlurry preview or a solid colour: which do you use? 👇",
   "aiLabel": false,
   "about": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
   "concept": "Trial exp 7 (sound: voice + soft UI clicks, no music bed): photos flash a pale blank as they load on a dark page; fix aspect-ratio + background in the photo's own colour.",
@@ -8494,18 +8488,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
    "#darkmode",
-   "#uxdesign",
-   "#frontend"
+   "#webdesign",
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
    "images flash white loading",
+   "css image placeholder",
    "aspect-ratio css",
-   "image placeholder colour",
-   "lazy loading images",
-   "dark mode images",
-   "css tips",
+   "image loading css",
+   "dark mode web design",
    "web design"
   ],
   "palette": "black",
@@ -8931,22 +8924,21 @@
   "postAt": "17:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Your tape measure's tip isn't broken. It's loose on purpose. 📏\n\nPush the tape against a wall and the metal tip counts as part of the length. Hook it over a board and it doesn't. So the tip slides by its own thickness, and both answers come out right.\n\nHammer it tight and one of them will be wrong.\n\nSources: Stanley (via IFLScience), Pro Tool Reviews and This Old House.\n\nFollow for more whys like this one.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
+  "caption": "Why is the end of a tape measure loose? It's on purpose. 📏\n\nPush the tape against a wall and the metal hook on the end counts as part of the length. Hook it over a board and it doesn't. So the hook slides by its own thickness, and both answers come out right.\n\nHammer it tight and one of them will be wrong.\n\nSources: Stanley (via IFLScience), Pro Tool Reviews and This Old House.\n\nFollow for more whys like this one.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
   "keywords": [
-   "why is the tape measure tip loose",
-   "tape measure hook moves",
-   "loose tape measure end",
-   "tape measure tip",
-   "how a tape measure works",
-   "why is it like that",
-   "everyday design"
+   "why is the end of a tape measure loose",
+   "tape measure hook",
+   "how to use a tape measure",
+   "tape measure tricks",
+   "diy tips",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#tapemeasure",
    "#diy",
-   "#didyouknow"
+   "#howthingswork",
+   "#didyouknow",
+   "#woodworking"
   ],
   "sources": [
    {
@@ -8991,21 +8983,20 @@
   "postAt": "17:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does a new jar pop? 🍓\n\nJam goes in hot, with steam on top. As the jar cools, the steam turns back into water and leaves almost nothing under the lid. The air outside keeps pressing down, with about 20 kilos on a jam jar lid. The pop is air rushing back in.\n\nStuck jar? Slip a spoon under the edge of the lid and lean on it gently until you hear the pop. Then it twists off.\n\nIf a new jar's button is already up and it doesn't pop, the seal was broken, so don't eat it.\n\nSources: USDA Food Safety and Inspection Service and Tasting Table. The 20 kilos is our own sum for a 6 cm lid.\n\nFollow for the reason behind everyday things.\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "caption": "Why does a jar pop when you open it? 🍓\n\nJam goes in hot, with steam on top. As the jar cools, the steam turns back into water and leaves almost nothing under the lid. The air outside keeps pressing down, with about 20 kilos on a jam jar lid. The pop is air rushing back in.\n\nStuck jar? Slip a spoon under the edge of the lid and lean on it gently until you hear the pop. Then it twists off.\n\nIf a new jar's button is already up and it doesn't pop, the seal was broken, so don't eat it.\n\nSources: USDA Food Safety and Inspection Service and Tasting Table. The 20 kilos is our own sum for a 6 cm lid.\n\nFollow for the reason behind everyday things.\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
    "why does a jar pop when you open it",
    "how to open a stuck jar",
-   "jar lid button",
-   "vacuum seal jar",
-   "open jar with spoon",
-   "why is it like that",
-   "everyday science"
+   "jar lid pop",
+   "how to open a tight jar",
+   "kitchen hacks",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#kitchenhacks",
+   "#howthingswork",
    "#didyouknow",
+   "#foodscience",
    "#everydayscience"
   ],
   "sources": [
@@ -9082,22 +9073,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "They planted one tree together. Then he left.\n\nSend this to someone you should call today.\n\nFollow for short stories about ordinary people.\nWho did you think of?",
+  "caption": "They planted one tree together. Then he left.\n\nA short animated story about a parent, a child and a tree.\n\nSend this to someone you should call today.\n\nFollow for short stories about ordinary people.\nWho did you think of?",
   "concept": "One Last Thing Nº 3: a parent and a child plant one tree; the child leaves, and every spring without him is planted beside it.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
-   "#wordless",
    "#family",
    "#animation",
-   "#storytelling"
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
-   "life story",
-   "parents",
+   "animated short film",
+   "short animated story",
+   "emotional short film",
+   "family story",
    "coming home",
-   "trees"
+   "sad animation"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-3-tree.jpg"
@@ -9118,22 +9109,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Every night she played, he banged on the floor.\nThen one night, she stopped.\n\nSend this to someone who should hear \"don't stop\".\n\nFollow for another small story.\nWhich story next: two brothers, or two strangers?",
+  "caption": "Every night she played, he banged on the floor.\nThen one night, she stopped.\n\nA short animated story about two neighbours and a cello.\n\nSend this to someone who should hear \"don't stop\".\n\nFollow for another small story.\nWhich story next: two brothers, or two strangers?",
   "concept": "One Last Thing Nº 4: a woman's cello playing is met by banging from the floor above every evening until she gives up; then we see the room upstairs, and what the stick was doing.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
    "#cello",
-   "#wordless",
    "#animation",
-   "#storytelling"
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
+   "emotional short film",
+   "neighbours story",
    "cello",
-   "neighbours",
-   "loneliness",
-   "kindness"
+   "kindness story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-4-neighbour.jpg"
@@ -9155,22 +9146,21 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Peeling wrecks your egg? Start at this dent. 🥚\n\nWhy is there a dent? An egg is laid warm and full. As it cools, the inside shrinks a little, and air slips in through tiny holes in the shell. It gathers at the wide end. When you boil the egg, the white sets around that pocket of air, and that's the dent.\n\nIt's also the best place to start peeling: crack the wide end first.\n\nOlder eggs have a bigger pocket, because more air gets in over time.\n\nSources: USDA Food Safety and Inspection Service and NC State Extension.\n\nFollow for more whys like this one.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
+  "caption": "Peeling wrecks your egg? Start at this dent. 🥚\n\nWhy does a boiled egg have a dent? An egg is laid warm and full. As it cools, the inside shrinks a little, and air slips in through tiny holes in the shell. It gathers at the wide end. When you boil the egg, the white sets around that pocket of air, and that's the dent.\n\nIt's also the best place to start peeling: crack the wide end first.\n\nOlder eggs have a bigger pocket, because more air gets in over time.\n\nSources: USDA Food Safety and Inspection Service and NC State Extension.\n\nFollow for more whys like this one.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
   "keywords": [
-   "why does a boiled egg have a dent",
    "how to peel a boiled egg",
-   "egg air pocket",
+   "why does a boiled egg have a dent",
    "easy peel eggs",
-   "boiled egg flat end",
-   "why is it like that",
-   "everyday science"
+   "egg air pocket",
+   "boiled egg tips",
+   "kitchen hacks"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#boiledeggs",
+   "#kitchenhacks",
+   "#howthingswork",
    "#didyouknow",
-   "#kitchentips"
+   "#foodscience"
   ],
   "sources": [
    {
@@ -9217,18 +9207,17 @@
   "keywords": [
    "why does popcorn pop",
    "how popcorn works",
-   "why some popcorn doesn't pop",
-   "unpopped kernels",
    "popcorn slow motion",
-   "why is it like that",
-   "everyday science"
+   "unpopped popcorn kernels",
+   "food science",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#popcorn",
+   "#foodscience",
+   "#howthingswork",
    "#didyouknow",
-   "#foodscience"
+   "#science"
   ],
   "sources": [
    {
@@ -9315,7 +9304,7 @@
   "postOn": "2026-12-26",
   "postAt": "17:30",
   "hidden": false,
-  "caption": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nA browser can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
+  "caption": "Why does your dropdown menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.\n\nCSS can't animate to height: auto by default, because it isn't a number it can count towards. A grid row can grow from 0fr to 1fr, so the menu rolls out to exactly the height it needs and everything below moves along with it. The box inside needs overflow: hidden, or its text sticks out while the menu is closed.\n\n.menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }\n.menu.open { grid-template-rows: 1fr; }\n.menu > div { overflow: hidden; min-height: 0; }\n\nSend this to whoever built the menu that made you jump.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
   "concept": "New-look trial (bending paper, dark desk): a dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along.",
@@ -9324,18 +9313,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#cssanimation",
+   "#webdesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
+   "css dropdown animation",
    "animate height auto css",
-   "dropdown animation css",
-   "grid-template-rows 0fr 1fr",
-   "accordion transition css",
    "smooth dropdown menu",
-   "css tips",
+   "accordion animation css",
+   "grid-template-rows transition",
    "web design"
   ],
   "sources": [
@@ -9374,7 +9362,7 @@
   "postOn": "2026-12-27",
   "postAt": "17:30",
   "hidden": false,
-  "caption": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
+  "caption": "Swiping photos takes you back a page? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.\n\nWhen a row of photos has nothing left to scroll, the browser can take the same swipe as \"go back\". In browsers that do this, one line keeps the swipe inside the row, so the photos stop at the end and the page stays.\n\n.photos { overflow-x: auto; overscroll-behavior-x: contain; }\n\nThe iPhone's own swipe from the edge of the screen still goes back, and it should.\n\nSend this to whoever built the gallery that threw you out.\n\nFollow for a one-line fix every day.\nHas a photo swipe ever thrown you off a page? Yes or no 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
   "concept": "New-look trial (bending paper, dark desk): one swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays.",
@@ -9383,18 +9371,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
-   "#frontend",
+   "#webdesign",
    "#uxdesign",
-   "#csstips"
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
-   "overscroll-behavior-x contain",
    "swipe goes back a page",
-   "photo carousel css",
-   "disable swipe back navigation",
+   "disable swipe back css",
+   "overscroll-behavior css",
+   "image carousel css",
    "horizontal scroll css",
-   "css tips",
    "web design"
   ],
   "sources": [
@@ -9433,7 +9420,7 @@
   "postOn": "2026-12-28",
   "postAt": "13:00",
   "hidden": false,
-  "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Why does your card flicker on hover? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
   "concept": "New-look trial (bending paper, dark desk): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
@@ -9442,18 +9429,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#cssanimation",
+   "#uidesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "css hover flicker",
-   "card shakes on hover",
-   "hover translate flicker",
+   "css hover effect flicker",
    "card hover effect css",
-   "hover wrapper css",
-   "css tips",
+   "hover animation shaking",
+   "css hover glitch",
+   "translate on hover css",
    "web design"
   ],
   "sources": [
@@ -9488,7 +9474,7 @@
   "postOn": "2026-12-29",
   "postAt": "13:00",
   "hidden": false,
-  "caption": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flex row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "caption": "Why is your round profile photo squashed? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.\n\nIn a flexbox row everything is allowed to shrink by default, so a long message takes its space from the photo beside it. Tell the photo not to shrink and the words wrap onto a second line instead.\n\n.avatar { width: 64px; height: 64px; flex-shrink: 0; }\n\nTry it with the longest message you can find, not with \"Hi\".\n\nSend this to whoever built the chat with the squashed faces.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
   "concept": "New-look trial (bending paper, dark desk): a growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line.",
@@ -9497,18 +9483,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#flexbox",
+   "#webdesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
+   "image squished flexbox",
    "flex-shrink 0",
-   "avatar squished css",
-   "image squashed flexbox",
-   "flexbox shrink image",
-   "round avatar css",
-   "css tips",
+   "round profile picture css",
+   "css avatar",
+   "css flexbox",
    "web design"
   ],
   "sources": [
@@ -9543,7 +9528,7 @@
   "postOn": "2026-12-30",
   "postAt": "13:00",
   "hidden": false,
-  "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\nMenus that open on hover: keep or ban? 👇",
+  "caption": "Why does your dropdown menu close before you reach it? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\nMenus that open on hover: keep or ban? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
   "concept": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
@@ -9552,18 +9537,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
-   "#frontend",
    "#uxdesign",
-   "#csstips"
+   "#webdesign",
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
-   "dropdown closes on hover",
-   "hover menu gap css",
-   "css dropdown hover gap",
-   "menu closes when moving mouse",
-   "before pseudo element bridge",
-   "css tips",
+   "dropdown menu closes on hover",
+   "css dropdown menu",
+   "hover menu gap",
+   "navigation menu css",
+   "css before pseudo element",
    "web design"
   ],
   "sources": [
@@ -9602,7 +9586,7 @@
   "postOn": "2026-12-31",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why does your photo burst out of its card? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "Image spills out of its card on hover? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
   "concept": "New-look trial (bending paper, dark desk): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
@@ -9611,18 +9595,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#cssanimation",
+   "#uidesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "overflow clip css",
    "image zoom on hover css",
-   "image hover scale overflow",
+   "css hover effect",
    "card image zoom",
-   "overflow hidden border radius",
-   "css tips",
+   "overflow clip css",
+   "css card design",
    "web design"
   ],
   "sources": [
@@ -9650,7 +9633,7 @@
   "postOn": "2027-01-01",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why don't your buttons line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flex column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
+  "caption": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flexbox column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
   "concept": "New-look trial (bending paper, dark desk): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
@@ -9659,18 +9642,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#flexbox",
+   "#webdesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "margin-top auto",
    "align buttons in cards css",
-   "buttons not aligned cards",
-   "flexbox push button to bottom",
+   "flexbox push to bottom",
+   "margin-top auto",
    "pricing cards css",
-   "css tips",
+   "css card layout",
    "web design"
   ],
   "sources": [
@@ -9697,25 +9679,24 @@
   "postOn": "2026-12-30",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Sticky header shaking when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "Sticky header flickers when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Wed 30 Dec.",
   "concept": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#csstips",
    "#frontend",
-   "#uidesign",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
-   "sticky header shaking",
    "sticky header flickers on scroll",
-   "shrinking header css",
-   "header jumps when scrolling",
-   "scroll anchoring",
-   "web design",
-   "css"
+   "css sticky header",
+   "shrinking header on scroll",
+   "position sticky css",
+   "header animation on scroll",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -9745,25 +9726,24 @@
   "postOn": "2026-12-31",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
+  "caption": "Nested rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
   "aiLabel": false,
   "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Thu 31 Dec.",
   "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
   "hashtags": [
    "#css",
-   "#webdev",
    "#uidesign",
+   "#webdesign",
    "#frontend",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
    "nested border radius",
+   "border radius css",
+   "rounded corners ui design",
    "inner border radius",
-   "rounded corners look wrong",
-   "border-radius calc",
    "css card design",
-   "web design",
-   "css"
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -9793,25 +9773,24 @@
   "postOn": "2027-01-01",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "caption": "CSS flip card shows its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
   "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
   "hashtags": [
    "#css",
-   "#webdev",
+   "#cssanimation",
+   "#webdesign",
    "#frontend",
-   "#uidesign",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
-   "flip card backwards text",
-   "backface-visibility",
    "css flip card",
-   "css 3d card",
-   "mirrored text css",
-   "web design",
-   "css"
+   "backface-visibility",
+   "3d card flip css",
+   "flip card animation",
+   "css 3d transform",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -9841,25 +9820,24 @@
   "postOn": "2026-12-26",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
+  "caption": "Shadow on a PNG comes out as a square? 💡 You add a shadow or glow to a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A glow on a cut-out picture shows up as a square, because box-shadow only knows the element's box. Fix: filter: drop-shadow(), which reads the transparent pixels. Main web reel for Sat 2 Jan.",
   "concept": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#csstips",
    "#frontend",
-   "#uidesign",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
-   "drop-shadow vs box-shadow",
-   "css drop-shadow",
-   "png shadow square",
+   "png drop shadow css",
+   "box-shadow vs drop-shadow",
    "css glow effect",
-   "svg shadow",
-   "web design",
-   "css"
+   "shadow on transparent png",
+   "svg shadow css",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -9889,25 +9867,24 @@
   "postOn": "2027-01-03",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
+  "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
   "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#csstips",
    "#frontend",
-   "#uidesign",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
    "z-index not working",
-   "stacking context",
-   "z-index 9999",
-   "dropdown behind card",
+   "css z-index",
+   "stacking context css",
+   "dropdown behind element",
    "sticky header z-index",
-   "web design",
-   "css"
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -9978,25 +9955,24 @@
   "postOn": "2027-01-05",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "A thin strip under your photo that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
   "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
   "hashtags": [
    "#css",
-   "#webdev",
    "#html",
+   "#webdesign",
    "#frontend",
-   "#uidesign"
+   "#webdev"
   ],
   "keywords": [
    "gap under image css",
-   "space below image",
+   "white space under image",
+   "remove space below image",
    "img display block",
-   "inline image baseline",
-   "white space under photo",
-   "web design",
-   "css"
+   "html image gap",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -10026,25 +10002,24 @@
   "postOn": "2027-01-06",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "CSS typing effect slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(13), one step per character. Main web reel for Wed 6 Jan.",
   "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). A sheet in a typewriter: the CSS typing effect slides its edge through every letter; real keys strike one letter at a time; steps(13) makes the CSS do the same.",
   "hashtags": [
    "#css",
-   "#webdev",
    "#cssanimation",
+   "#webdesign",
    "#frontend",
-   "#webdesign"
+   "#webdev"
   ],
   "keywords": [
    "css typing effect",
-   "css typewriter animation",
+   "typewriter animation css",
+   "css text animation",
    "steps() css",
-   "animation timing function",
-   "monospace ch unit",
-   "web design",
-   "css"
+   "css keyframes",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -10154,19 +10129,18 @@
   "caption": "Why does toast land butter side down? 🍞\n\nIt isn't bad luck. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor.\n\nThe fix sounds wrong: when it starts to slip, push it off fast. It has less time to tip, so it usually lands butter side up.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nFollow for the reason behind everyday things.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
   "keywords": [
    "why does toast land butter side down",
-   "buttered toast phenomenon",
-   "toast physics",
    "murphy's law toast",
-   "falling toast slow motion",
-   "why is it like that",
-   "everyday science"
+   "falling toast physics",
+   "buttered toast",
+   "everyday physics",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#toast",
+   "#physics",
+   "#howthingswork",
    "#didyouknow",
-   "#everydayscience"
+   "#science"
   ],
   "sources": [
    {
@@ -10208,10 +10182,10 @@
   "keywords": [
    "is a mechanical keyboard worth it",
    "mechanical vs membrane keyboard",
-   "how mechanical keyboard switches work",
-   "hot swappable keyboard",
-   "silent mechanical switches",
-   "best keyboard for typing"
+   "best keyboard switches",
+   "red vs blue vs brown switches",
+   "silent mechanical keyboard",
+   "hot swappable keyboard"
   ],
   "hashtags": [
    "#mechanicalkeyboard",
@@ -10266,23 +10240,23 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "A 200 megapixel phone, so why are its photos 12? 📸\n\nThe sensor really has 200 million pixels, but each one is tiny and catches very little light. So sixteen of them work together as one bigger pixel: brighter, cleaner photos at about 12 megapixels. Samsung's Galaxy Ultra phones shoot 12 MP by default.\n\nThe full 200 is worth switching on in bright daylight, when you want to crop in or print big. The files are much larger too.\n\nBuying? Take the same indoor photo in the shop at 12 and at 200, then zoom in. If you can't see a difference, don't pay extra for it.\n\nSources: Samsung Semiconductor, SamMobile. Not sponsored. The phone in the video is our own model.\n\nSend this to someone who buys phones by the megapixel.\n\nFollow for the check to do before you pay.\nWhat does yours shoot at? 👇",
+  "caption": "Do you need a 200 megapixel camera phone? Its photos come out at 12. 📸\n\nThe sensor really has 200 million pixels, but each one is tiny and catches very little light. So sixteen of them work together as one bigger pixel (it's called pixel binning): brighter, cleaner photos at about 12 megapixels. Samsung's Galaxy Ultra phones shoot 12 MP by default.\n\nThe full 200 is worth switching on in bright daylight, when you want to crop in or print big. The files are much larger too.\n\nBuying? Take the same indoor photo in the shop at 12 and at 200, then zoom in. If you can't see a difference, don't pay extra for it.\n\nSources: Samsung Semiconductor, SamMobile. Not sponsored. The phone in the video is our own model.\n\nSend this to someone who buys phones by the megapixel.\n\nFollow for the check to do before you pay.\nWhat does yours shoot at? 👇",
   "about": "Why a 200 megapixel phone usually saves 12 megapixel photos: sixteen tiny pixels work as one to catch more light. The full 200 is for bright daylight, cropping and big prints, so the number alone isn't worth paying for.",
   "concept": "A phone marked 200 turns round and its photo says 12. Its sensor is a tray of little cups that catch drops of light; the walls between sixteen cups sink and the drops roll together into one big cup. Then two phones zoom into the same indoor photo.",
   "keywords": [
-   "do you need 200 megapixels",
    "200mp camera phone",
-   "why are 200mp photos 12mp",
+   "200mp vs 50mp vs 12mp",
+   "do megapixels matter",
    "pixel binning explained",
-   "is more megapixels better",
-   "best camera phone"
+   "best camera phone",
+   "samsung 200mp camera"
   ],
   "hashtags": [
-   "#smartphonecamera",
    "#200mp",
-   "#techtips",
+   "#smartphone",
    "#phonephotography",
-   "#howitworks"
+   "#buyingguide",
+   "#techtips"
   ],
   "sources": [
    {
@@ -10318,33 +10292,33 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
-  "caption": "One key. One hook. Every time she came home, something new hung on it.\n\nSend this to someone who never has to knock.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
+  "caption": "This key kept getting heavier. Every time she came home, something new hung on it.\n\nA short animated story about a daughter and a spare key.\n\nSend this to someone with a spare key to your place.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
   "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
    "#family",
-   "#home",
-   "#wordless",
-   "#storytelling"
+   "#animation",
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
+   "emotional short film",
+   "family story",
    "coming home",
-   "mother and daughter",
-   "spare key",
-   "family"
+   "spare key"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-5-key.jpg"
   },
   "looked": {
-   "ok": false,
-   "line": "A new opening is being made; waits for a look at the new film",
-   "by": "coordinator 25 Dec 9:25 AM IST",
-   "at": "2026-12-25T03:55:00Z"
+   "ok": true,
+   "line": "New opening: the key leaves sooner, and the first line is on screen from the start",
+   "by": "coordinator",
+   "at": "2026-12-25T09:19:23Z"
   },
   "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
  },
@@ -10356,22 +10330,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "For years, he wore a coat with the wrong button.\nHe could have changed it any day.\n\nSend this to someone who keeps the small things.\n\nFollow for short stories about ordinary people.\nWhat small thing do you keep?",
+  "caption": "For years, he wore a coat with the wrong button.\nHe could have changed it any day.\n\nA short animated story about a coat with one red button.\n\nSend this to someone who keeps the small things.\n\nFollow for short stories about ordinary people.\nWhat small thing do you keep?",
   "concept": "One Last Thing Nº 6: a good dark coat with one bright red toy button. Snow, a wedding, a patch, and a matching button offered for free; then we go back to the evening it was sewn on.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
    "#dad",
-   "#family",
-   "#wordless",
-   "#storytelling"
+   "#animation",
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
+   "emotional short film",
    "father and child",
-   "coat",
-   "button",
-   "family"
+   "dad story",
+   "family story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-6-button.jpg"
@@ -10392,22 +10366,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nSend this to your mum.\n\nFollow for short stories about ordinary people.\nDid you have a door frame like this?",
+  "caption": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nA short animated story about a mother and son, and New Year's Day.\n\nSend this to your mum.\n\nFollow for short stories about ordinary people.\nDid you have a door frame like this?",
   "concept": "One Last Thing Nº 9: a mother marks her son's height on the door post every New Year's Day until he is taller than she is; then the pencil changes hands.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
-   "#mum",
+   "#motherandson",
    "#newyear",
-   "#animation",
-   "#storytelling"
+   "#animation"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
    "mother and son",
+   "emotional short film",
    "growing up",
-   "new year",
-   "family"
+   "new year story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-9-door-frame.jpg"
@@ -10428,22 +10402,22 @@
   "postAt": "13:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group.\n\nFollow for more stories like this one.\nWill you make it to midnight?",
+  "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nA short animated story for New Year's Eve.\n\nSend this to the family group.\n\nFollow for more stories like this one.\nWill you make it to midnight?",
   "concept": "One Last Thing Nº 8: every New Year's Eve the family moves the clock so Grandpa can have his midnight at nine. At the real midnight, he writes in the group.",
   "hashtags": [
    "#newyearseve",
+   "#animatedshort",
    "#grandpa",
    "#family",
-   "#shortstory",
-   "#storytelling"
+   "#shortstory"
   ],
   "keywords": [
    "new year's eve",
-   "chat story",
-   "grandpa",
-   "family group chat",
-   "animated short",
-   "family"
+   "animated short film",
+   "short animated story",
+   "grandpa story",
+   "family story",
+   "new year story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
@@ -10464,22 +10438,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten.\n\nFollow for another small story.\nWho asks you?",
+  "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nA short animated story about a mother and son.\n\nSend this to whoever always asks if you've eaten.\n\nFollow for another small story.\nWho asks you?",
   "concept": "One Last Thing Nº 10: every evening at eight a mother texts one word, and her son's answers shrink to a thumb, then nothing. The camera steps back to her table, where her own dinner is waiting under its lid.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
-   "#mum",
-   "#family",
+   "#motherandson",
    "#animation",
-   "#storytelling"
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
    "mother and son",
-   "text messages",
-   "family",
-   "have you eaten"
+   "emotional short film",
+   "have you eaten",
+   "family story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-10-eaten.jpg"
@@ -10501,22 +10475,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nSend this to the best cook you know.\n\nFollow for another small story.\nWhich story next: a funny one, or two old friends?",
+  "caption": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nA short animated story about a mum's recipe.\n\nSend this to the best cook you know.\n\nFollow for another small story.\nWhich story next: a funny one, or two old friends?",
   "concept": "One Last Thing Nº 7: he cooks from his mother's recipe card again and again and it is never right. He spills soup on the card, picks it up, and finds what she wrote on the back.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
    "#mum",
-   "#soup",
-   "#family",
-   "#storytelling"
+   "#animation",
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
+   "animated short film",
+   "short animated story",
+   "emotional short film",
    "mum's recipe",
-   "soup",
-   "family",
-   "phone home"
+   "mother story",
+   "family story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-7-soup.jpg"
@@ -10532,23 +10506,23 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Slow laptop? Check what's inside before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nSend this to someone about to buy a new laptop.\n\nFollow for the check to do before you pay.\nHDD or SSD, what does yours say? 👇",
+  "caption": "Slow laptop? An SSD upgrade may be all it needs. Check before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nSend this to someone about to buy a new laptop.\n\nFollow for the check to do before you pay.\nHDD or SSD, what does yours say? 👇",
   "about": "New laptop or new drive: an old laptop with a hard drive starts slowly because an arm has to wait for a spinning disk. Check Task Manager > Performance > Disk; if it says HDD, an SSD may be all it needs.",
   "concept": "A laptop is stuck on its loading ring. A hard drive with its lid off shows an arm waiting for orange spots to come round. Two laptops start together, one ready at 16 seconds, one at 47. Then the check in Task Manager and the drive swapped.",
   "keywords": [
+   "how to make an old laptop faster",
    "slow laptop fix",
-   "new laptop or ssd upgrade",
-   "hdd vs ssd laptop",
-   "how to check if you have an ssd",
+   "hdd vs ssd",
+   "ssd upgrade laptop",
    "replace hard drive with ssd",
-   "make old laptop faster"
+   "is my drive hdd or ssd"
   ],
   "hashtags": [
    "#laptop",
    "#ssd",
-   "#techtips",
-   "#windows11",
-   "#savemoney"
+   "#windows",
+   "#buyingguide",
+   "#techtips"
   ],
   "sources": [
    {
@@ -10592,23 +10566,23 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Bad Wi-Fi in one room? You may not need a new router. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV.\n\nFollow for more straight gadget answers.\nWhich gadget should we check next? Tell us in the comments 👇",
+  "caption": "Best place for your Wi-Fi router? Move it before you buy a new one. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV.\n\nFollow for more straight gadget answers.\nWhich gadget should we check next? Tell us in the comments 👇",
   "about": "New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.",
   "concept": "A small open house where Wi-Fi is light on the floor. It is bright in the corner and dim behind each wall. The router moves to the middle, the light runs out to the bed and the phone's number climbs. Then two speed tests, and the router comes out from behind the TV.",
   "keywords": [
+   "where to put wifi router",
    "best place for wifi router",
-   "bad wifi in one room",
-   "do i need a new router",
-   "how to improve wifi signal",
-   "wifi speed test",
-   "router placement"
+   "how to boost wifi signal",
+   "slow wifi fix",
+   "wifi dead zone",
+   "mesh wifi"
   ],
   "hashtags": [
    "#wifi",
    "#router",
-   "#techtips",
    "#homewifi",
-   "#internet"
+   "#internet",
+   "#techtips"
   ],
   "sources": [
    {
@@ -10648,7 +10622,7 @@
   "postOn": "2027-01-02",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Where does your logo go at night? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.\n\nThe logo is still there, black on black. Its colour was typed in by hand, so it never hears that the page has changed. Let it take the text colour instead and it turns light with everything else.\n\n.logo svg { fill: currentColor; }\n\nThis needs the logo as inline SVG. An SVG inside an <img> can't see the colour of the page around it.\n\nSend this to whoever forgot the logo after sunset.\n\nFollow for a one-line fix every day.\nDark mode or light mode? 👇",
+  "caption": "Logo disappears in dark mode? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.\n\nThe logo is still there, black on black. Its colour was typed in by hand, so it never hears that the page has changed. Let it take the text colour instead and it turns light with everything else.\n\n.logo svg { fill: currentColor; }\n\nThis needs the logo as inline SVG. An SVG inside an <img> can't see the colour of the page around it.\n\nSend this to whoever forgot the logo after sunset.\n\nFollow for a one-line fix every day.\nDark mode or light mode? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): the light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white.",
   "concept": "New-look trial (bending paper, dark desk): the light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white.",
@@ -10657,18 +10631,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#darkmode",
+   "#svg",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "currentcolor css",
-   "logo dark mode svg",
-   "svg fill currentcolor",
-   "dark mode logo invisible",
-   "inline svg css",
-   "css tips",
+   "logo disappears in dark mode",
+   "svg dark mode",
+   "css currentcolor",
+   "change svg color css",
+   "dark mode css",
    "web design"
   ],
   "sources": [
@@ -10696,7 +10669,7 @@
   "postOn": "2027-01-03",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why does your chat open on last Monday? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.\n\nA box that scrolls starts at its top, and in a chat the top is the oldest message. Turn the column around and it starts at the bottom, on the newest one.\n\n.chat { display: flex; flex-direction: column-reverse; overflow-y: auto; }\n\nPut the newest message first in the HTML, because the column now runs upwards. A screen reader then reads the newest first too, so check that it still makes sense.\n\nSend this to someone who answers last week's messages.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.\n\nA box that scrolls starts at its top, and in a chat the top is the oldest message. Turn the column around and it starts at the bottom, on the newest one.\n\n.chat { display: flex; flex-direction: column-reverse; overflow-y: auto; }\n\nPut the newest message first in the HTML, because the column now runs upwards. A screen reader then reads the newest first too, so check that it still makes sense.\n\nSend this to someone who answers last week's messages.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message.",
   "concept": "New-look trial (bending paper, dark desk): a chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message.",
@@ -10705,18 +10678,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#flexbox",
+   "#uidesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
    "chat scroll to bottom css",
-   "flex-direction column-reverse",
-   "scroll starts at bottom",
    "chat ui css",
-   "overflow auto bottom",
-   "css tips",
+   "flex-direction column-reverse",
+   "start scroll at bottom",
+   "css flexbox",
    "web design"
   ],
   "sources": [
@@ -10744,7 +10716,7 @@
   "postOn": "2027-01-04",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why can't you close this popup? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
+  "caption": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
   "concept": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
@@ -10753,18 +10725,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
-   "#frontend",
+   "#webdesign",
    "#uxdesign",
-   "#csstips"
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
-   "popup too tall mobile",
-   "modal close button off screen",
+   "popup too tall on mobile",
+   "css modal mobile",
    "max-height dvh",
-   "modal overflow auto css",
-   "popup css mobile",
-   "css tips",
+   "100vh vs 100dvh",
+   "responsive popup css",
    "web design"
   ],
   "sources": [
@@ -10796,7 +10767,7 @@
   "postOn": "2027-01-05",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why does your text grow when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "Website text gets bigger when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were.",
   "concept": "New-look trial (bending paper, dark desk): a phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were.",
@@ -10805,18 +10776,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#responsivedesign",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "text-size-adjust",
-   "iphone landscape text bigger",
-   "webkit-text-size-adjust 100%",
-   "font size changes on rotate",
-   "mobile text inflation",
-   "css tips",
+   "text-size-adjust css",
+   "text bigger in landscape iphone",
+   "responsive text css",
+   "mobile font size css",
+   "responsive web design",
    "web design"
   ],
   "sources": [
@@ -10848,7 +10818,7 @@
   "postOn": "2027-01-06",
   "postAt": "13:00",
   "hidden": true,
-  "caption": "Why did your price tear in half? 💶 The number stays on one line and the euro sign lands on the next.\n\nWhen a line runs out of room, a browser may break it at any space, and there is one between the number and the sign. Tell the price it can't be broken and it moves to the next line whole.\n\n.price { white-space: nowrap; }\n\nIt works for phone numbers, dates and names too. Only use it on short things: a long line that can't break pushes the page sideways.\n\nSend this to whoever wrote the price list.\n\nFollow for a one-line fix every day.\nEuro sign before or after the number? 👇",
+  "caption": "Why does your price break onto two lines? 💶 The number stays on one line and the euro sign lands on the next.\n\nWhen a line runs out of room, a browser may break it at any space, and there is one between the number and the sign. Tell the price it can't be broken and it moves to the next line whole.\n\n.price { white-space: nowrap; }\n\nIt works for phone numbers, dates and names too. Only use it on short things: a long line that can't break pushes the page sideways.\n\nSend this to whoever wrote the price list.\n\nFollow for a one-line fix every day.\nEuro sign before or after the number? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line.",
   "concept": "New-look trial (bending paper, dark desk): a neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line.",
@@ -10857,18 +10827,17 @@
   },
   "hashtags": [
    "#css",
-   "#webdev",
+   "#webdesign",
+   "#typography",
    "#frontend",
-   "#uxdesign",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
-   "white-space nowrap",
-   "price breaks onto two lines",
    "prevent line break css",
-   "currency line break",
+   "white-space nowrap",
+   "price on two lines",
+   "text wrap css",
    "responsive text css",
-   "css tips",
    "web design"
   ],
   "sources": [
@@ -10981,26 +10950,26 @@
   "title": "Pause",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Press pause, and the rain waits for you.\n\nNext: a zip, or a radio dial?\n\nSound on. Follow for the next one.",
+  "caption": "Press pause, and the rain waits for you.\n\nA glass pause button and real rain sounds.\n\nNext: a zip, or a radio dial?\n\nSound on. Follow for the next one.",
   "concept": "re.toggle No 3: Rain falls behind a glass player button. One press, and every drop stops in mid-air; press again and it falls.",
   "about": "Rain falls behind a glass player button. One press, and every drop stops in mid-air; press again and it falls.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
-   "#rain",
-   "#minimalism"
+   "#rainsounds",
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "pause button",
+   "satisfying animation",
+   "ui animation",
    "rain sounds",
+   "pause button",
    "ui design",
-   "satisfying",
-   "slow motion",
-   "glass button"
+   "relaxing video"
   ],
   "style": {
    "lengthS": 8.0,
@@ -11024,26 +10993,26 @@
   "title": "Mute",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-27",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Nine strings, one slider, then nothing.\n\nWhich switch should we make next?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "caption": "Nine strings, one slider, then nothing.\n\nA volume slider and the real sound of a harp.\n\nWhich switch should we make next?\n\nSound on. Follow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 4: Nine harp strings glow and ring. A steel volume slider stills them one by one until the room is dark and silent, then wakes them again.",
   "about": "Nine harp strings glow and ring. A steel volume slider stills them one by one until the room is dark and silent, then wakes them again.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#harp",
-   "#minimalism"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "mute",
+   "satisfying animation",
+   "ui animation",
    "volume slider",
-   "harp strings",
+   "harp sounds",
    "ui design",
-   "satisfying",
-   "silence"
+   "relaxing video"
   ],
   "style": {
    "lengthS": 7.4,
@@ -11070,23 +11039,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Drop the needle and watch the light play.\n\nNext: an oil lamp, or a sundial?\n\nSound on. Follow for the next one.",
+  "caption": "Drop the needle and watch the light play.\n\nA record player button with a real old piano.\n\nNext: an oil lamp, or a sundial?\n\nSound on. Follow for the next one.",
   "concept": "re.toggle No 5: One press lands the needle on a black record. A short piano phrase plays, and every note runs out through the grooves as a ring of violet light and into the room. A second press slows it all to a stop.",
   "about": "One press lands the needle on a black record. A short piano phrase plays, and every note runs out through the grooves as a ring of violet light and into the room. A second press slows it all to a stop.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#vinyl",
-   "#minimalism"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "vinyl",
+   "satisfying animation",
+   "ui animation",
    "record player",
-   "needle drop",
-   "ui design",
-   "satisfying",
-   "piano"
+   "vinyl record",
+   "piano music",
+   "ui design"
   ],
   "style": {
    "lengthS": 6.8,
@@ -11113,23 +11082,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Slide the morning in.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
+  "caption": "Slide the morning in.\n\nA glass brightness slider and real birdsong.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 6: A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
   "about": "A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
-   "#morninglight",
-   "#minimalism"
+   "#birdsong",
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "brightness",
-   "slider",
-   "sunlight",
-   "ui design",
-   "satisfying",
-   "morning light"
+   "satisfying animation",
+   "ui animation",
+   "brightness slider",
+   "birdsong",
+   "morning light",
+   "ui design"
   ],
   "style": {
    "lengthS": 6.0,
@@ -11153,26 +11122,26 @@
   "title": "Focus",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Turn the ring until the city makes sense.\n\nNext: a zip, or a sundial?\n\nFollow for the next one.",
+  "caption": "Turn the ring until the city makes sense.\n\nA camera lens, a night city and real rain sounds.\n\nNext: a zip, or a sundial?\n\nFollow for the next one.",
   "concept": "re.toggle No 7: A camera lens looks at blurred city lights. One turn of the ring brings a rainy street and an umbrella into sharp focus, and the rain is heard clearly with it.",
   "about": "A camera lens looks at blurred city lights. One turn of the ring brings a rainy street and an umbrella into sharp focus, and the rain is heard clearly with it.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
-   "#photography",
-   "#minimalism"
+   "#cameralens",
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "focus",
+   "satisfying animation",
+   "ui animation",
    "camera lens",
    "rain sounds",
-   "city lights",
-   "ui design",
-   "satisfying"
+   "city at night",
+   "ui design"
   ],
   "style": {
    "lengthS": 7.0,
@@ -11199,23 +11168,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "The last alarm of 2026. Go on, five more minutes.\n\nHow many times did you press snooze this morning? Be honest.\n\nFollow for more everyday controls, made beautiful.",
+  "caption": "The last alarm of 2026. Go on, five more minutes.\n\nA snooze button for the sunrise.\n\nHow many times did you press snooze this morning? Be honest.\n\nFollow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 8: An alarm clock on a stone sill at dawn. Press the orange bar and the sun itself goes back behind the mountain.",
   "about": "An alarm clock on a stone sill at dawn. Press the orange bar and the sun itself goes back behind the mountain.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
-   "#alarmclock",
-   "#fivemoreminutes"
+   "#snooze",
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "snooze",
+   "satisfying animation",
+   "ui animation",
+   "snooze button",
    "alarm clock",
-   "satisfying",
-   "ui design",
    "sunrise",
-   "five more minutes"
+   "ui design"
   ],
   "style": {
    "lengthS": 7.4,
@@ -11242,23 +11211,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Whatever last year was, it's outside now.\n\nWhat are you locking out of 2027? One word is enough.\n\nFollow for the next one.",
+  "caption": "Whatever last year was, it's outside now.\n\nEight brass bolts and one very satisfying lock.\n\nWhat are you locking out of 2027? One word is enough.\n\nFollow for the next one.",
   "concept": "re.toggle No 9: A brass turn in a blue door. Eight bolts slide home one after another, each one puts out its stretch of cold light, and the room warms up.",
   "about": "A brass turn in a blue door. Eight bolts slide home one after another, each one puts out its stretch of cold light, and the room warms up.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#lock",
-   "#newyear"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "lock",
-   "door bolts",
-   "satisfying",
-   "ui design",
-   "brass",
-   "new year"
+   "satisfying animation",
+   "ui animation",
+   "satisfying lock sound",
+   "door lock",
+   "storm sounds",
+   "ui design"
   ],
   "style": {
    "lengthS": 6.8,
@@ -11285,23 +11254,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "If only everything went back this easily.\n\nWhich switch should we make next?\n\nFollow for more everyday controls, made beautiful.",
+  "caption": "If only everything went back this easily.\n\nAn undo button for ink in water.\n\nWhich switch should we make next?\n\nFollow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 10: Crimson ink is already spilled in dark water. One press on a glass undo button, and the whole cloud runs back down into the glass.",
   "about": "Crimson ink is already spilled in dark water. One press on a glass undo button, and the whole cloud runs back down into the glass.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#inkinwater",
-   "#minimalism"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "undo",
+   "satisfying animation",
    "ink in water",
-   "satisfying",
-   "ui design",
-   "reverse",
-   "undo button"
+   "undo button",
+   "ui animation",
+   "reverse video",
+   "ui design"
   ],
   "style": {
    "lengthS": 7.0,
@@ -11330,22 +11299,21 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Table wobbling? Put the napkin down and turn it. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
+  "caption": "How to fix a wobbly table: no napkin, just turn the table. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
-   "why does my table wobble",
    "how to fix a wobbly table",
-   "wobbly table trick",
+   "wobbly table",
+   "table wobbles",
    "wobbly table maths",
-   "turn the table",
-   "why is it like that",
-   "everyday science"
+   "life hacks",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
-   "#lifehack",
+   "#lifehacks",
+   "#maths",
+   "#howthingswork",
    "#didyouknow",
-   "#everydayscience"
+   "#science"
   ],
   "sources": [
    {
@@ -11381,21 +11349,20 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Zipped it up, and it split open again? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
+  "caption": "Zipper splits open after you zip it up? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
   "keywords": [
    "how to fix a zipper that splits",
+   "broken zipper fix",
    "zipper splits open",
-   "zipper won't stay closed",
-   "fix a broken zip",
-   "zip repair pliers",
-   "why is it like that",
-   "how zippers work"
+   "zip won't stay closed",
+   "zip repair",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#zipper",
-   "#repair",
+   "#sewing",
+   "#lifehacks",
+   "#howthingswork",
    "#didyouknow"
   ],
   "sources": [
@@ -11435,22 +11402,22 @@
   "postAt": "17:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does your game move when nobody's touching the controller? 🎮\n\nIt's called stick drift. Inside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\n\nFollow for more straight gadget answers.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
+  "caption": "Controller moving on its own? It's called stick drift. 🎮\n\nInside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\n\nFollow for more straight gadget answers.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
   "about": "What stick drift is, how to check your controller in a minute, and what to look for on the box of the next one.",
   "keywords": [
    "stick drift",
-   "controller drift test",
+   "how to test stick drift",
+   "how to fix stick drift",
    "hall effect controller",
-   "tmr sticks",
-   "how to check controller drift",
-   "controller moves by itself"
+   "controller moving by itself",
+   "tmr joystick"
   ],
   "hashtags": [
+   "#stickdrift",
    "#gaming",
    "#controller",
-   "#stickdrift",
    "#gadgets",
-   "#techin20sec"
+   "#techtips"
   ],
   "sources": [
    {
@@ -11490,22 +11457,22 @@
   "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Is your phone really waterproof? 🌧️\nIt survived one swim. That doesn't mean it survives the next one.\n\nPhones keep water out with thin rubber seals. Drops, heat and age wear them down, and nothing on the screen tells you when that happens. So most warranties don't cover water damage.\n\nCheck yours:\n1. Turn the screen off and hold it under a bright light.\n2. Look along the edge, all the way round.\n3. See a gap, or a screen that's lifting? Keep it away from water, switch it off and have it checked. A lifting screen can also mean a swollen battery.\n\nNo gap doesn't prove it's still water resistant. It only means you didn't find a problem.\n\nBuying used? Treat it like it isn't waterproof, whatever the listing says.\n\nNot sponsored. The phone is our own model.\nSources: Apple, Samsung and iFixit support pages, read 24 Dec 2026.\n\nSend this to someone who films underwater.\n\nFollow for a gadget question before you buy it.\nRaincoat or submarine? Comment one word.",
+  "caption": "Is your phone really waterproof? 🌧️\nIt survived one swim. That doesn't mean it survives the next one.\n\nWater resistant isn't waterproof. Phones keep water out with thin rubber seals. Drops, heat and age wear them down, and nothing on the screen tells you when that happens. So most warranties don't cover water damage.\n\nCheck yours:\n1. Turn the screen off and hold it under a bright light.\n2. Look along the edge, all the way round.\n3. See a gap, or a screen that's lifting? Keep it away from water, switch it off and have it checked. A lifting screen can also mean a swollen battery.\n\nNo gap doesn't prove it's still water resistant. It only means you didn't find a problem.\n\nBuying used? Treat it like it isn't waterproof, whatever the listing says.\n\nNot sponsored. The phone is our own model.\nSources: Apple, Samsung and iFixit support pages, read 24 Dec 2026.\n\nSend this to someone who films underwater.\n\nFollow for a gadget question before you buy it.\nRaincoat or submarine? Comment one word.",
   "about": "Why a water resistant phone stops being one, and a check for a lifting screen you can do at home.",
   "keywords": [
    "is my phone waterproof",
-   "water resistant phone",
-   "ip68 meaning",
-   "phone water damage warranty",
-   "phone screen lifting",
-   "can i shower with my phone"
+   "water resistant vs waterproof",
+   "ip68 phone",
+   "phone water damage",
+   "iphone water resistance",
+   "used phone check"
   ],
   "hashtags": [
    "#smartphone",
-   "#waterproofphone",
-   "#techtips",
+   "#iphone",
    "#gadgets",
-   "#techin20sec"
+   "#techtips",
+   "#buyingguide"
   ],
   "sources": [
    {
@@ -11558,18 +11525,18 @@
   "about": "How far you sit decides whether you can see 4K, and how to measure it before you buy.",
   "keywords": [
    "is 4k worth it",
-   "4k tv distance",
-   "tv size for distance",
    "4k vs 1080p",
-   "tv buying guide",
-   "how far to sit from tv"
+   "tv viewing distance",
+   "what size tv should i buy",
+   "55 inch tv distance",
+   "tv buying guide"
   ],
   "hashtags": [
-   "#4KTV",
-   "#TVBuyingGuide",
-   "#TechTips",
-   "#HomeTheater",
-   "#TechIn20Sec"
+   "#4ktv",
+   "#hometheater",
+   "#tv",
+   "#buyingguide",
+   "#techtips"
   ],
   "sources": [
    {
@@ -11603,22 +11570,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Can one soundbar sound like speakers behind you? It can, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
+  "caption": "Is a Dolby Atmos soundbar worth it? It can sound like speakers behind you, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
   "about": "How a soundbar bounces sound off walls and ceiling, and how to check your room before you buy one.",
   "keywords": [
    "is a soundbar worth it",
    "dolby atmos soundbar",
-   "soundbar for open room",
    "soundbar vs surround sound",
-   "soundbar ceiling height",
-   "how do soundbars bounce sound"
+   "soundbar buying guide",
+   "best soundbar for open room",
+   "soundbar placement"
   ],
   "hashtags": [
-   "#Soundbar",
-   "#DolbyAtmos",
-   "#HomeTheater",
-   "#TechTips",
-   "#TechIn20Sec"
+   "#soundbar",
+   "#dolbyatmos",
+   "#hometheater",
+   "#buyingguide",
+   "#techtips"
   ],
   "sources": [
    {
@@ -11648,22 +11615,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Thinking of an air fryer? Check your oven first. 🍟\n\nAn air fryer is a small oven with a strong fan. If your oven has a fan setting, you can get close to the same crisp:\n1. Look for the fan symbol on the dial or in the menu.\n2. Put the food on a wire rack over a tray, so the air gets underneath.\n3. One layer only. A pile steams.\n\nCooking for one or two? The air fryer still wins on time and energy. In one Which? test, a portion of chips took 23 minutes and 0.29 kWh in an air fryer, against 33 minutes and 0.86 kWh in an oven.\n\nCooking for a family, or several dishes at once? The oven does it in one go.\n\nNot sponsored. The air fryer and the oven are our own models.\nSources: Which?, CHOICE and Breville, read 24 Dec 2026.\n\nSend this to someone with no counter space left.\n\nFollow for more straight gadget answers.\nWhat are you thinking of buying? It could be our next reel 👇",
+  "caption": "Air fryer vs oven: is an air fryer worth it? Check your oven first. 🍟\n\nAn air fryer is a small oven with a strong fan. If your oven has a fan setting, you can get close to the same crisp:\n1. Look for the fan symbol on the dial or in the menu.\n2. Put the food on a wire rack over a tray, so the air gets underneath.\n3. One layer only. A pile steams.\n\nCooking for one or two? The air fryer still wins on time and energy. In one Which? test, a portion of chips took 23 minutes and 0.29 kWh in an air fryer, against 33 minutes and 0.86 kWh in an oven.\n\nCooking for a family, or several dishes at once? The oven does it in one go.\n\nNot sponsored. The air fryer and the oven are our own models.\nSources: Which?, CHOICE and Breville, read 24 Dec 2026.\n\nSend this to someone with no counter space left.\n\nFollow for more straight gadget answers.\nWhat are you thinking of buying? It could be our next reel 👇",
   "about": "What an air fryer really is, how to get close to it with an oven fan and a wire rack, and who should still buy one.",
   "keywords": [
-   "is an air fryer worth it",
    "air fryer vs oven",
-   "oven fan symbol",
-   "crispy fries in oven",
-   "air fryer energy use",
-   "do i need an air fryer"
+   "is an air fryer worth it",
+   "air fryer vs convection oven",
+   "oven fan setting",
+   "crispy fries in the oven",
+   "air fryer energy use"
   ],
   "hashtags": [
    "#airfryer",
-   "#kitchentech",
+   "#kitchengadgets",
    "#oven",
    "#buyingguide",
-   "#techin20sec"
+   "#kitchenhacks"
   ],
   "sources": [
    {
@@ -11705,22 +11672,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Is a stronger robot vacuum worth it? 🧦\n\n20,000 pascals sounds better than 8,000. But the number only says how hard it pulls, not how much dirt comes out.\n\nIn one PCMag carpet test with sand, a vacuum with 8,000 Pa picked up about 46%, and one with 20,000 Pa about 21%. That's one pair in one test, not a rule. The brush, the airflow and the wheels matter too.\n\nBefore you pay more:\n1. Mostly hard floors? You can skip the big number.\n2. Thick carpet or pets? Look for a test on carpet, not only the number on the box.\n3. Look at the brush. It has to lift the dirt before the suction can take it.\n\nNot sponsored. The robots are our own models.\nSources: PCMag, TechRadar and eufy, read 24 Dec 2026.\n\nSend this to someone whose robot eats socks.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: night mode, or the heartbeat reading on a watch? 👇",
+  "caption": "Is a stronger robot vacuum worth it? 🧦\n\n20,000 pascals (Pa) of suction sounds better than 8,000. But the number only says how hard it pulls, not how much dirt comes out.\n\nIn one PCMag carpet test with sand, a vacuum with 8,000 Pa picked up about 46%, and one with 20,000 Pa about 21%. That's one pair in one test, not a rule. The brush, the airflow and the wheels matter too.\n\nBefore you pay more:\n1. Mostly hard floors? You can skip the big number.\n2. Thick carpet or pets? Look for a test on carpet, not only the number on the box.\n3. Look at the brush. It has to lift the dirt before the suction can take it.\n\nNot sponsored. The robots are our own models.\nSources: PCMag, TechRadar and eufy, read 24 Dec 2026.\n\nSend this to someone whose robot eats socks.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: night mode, or the heartbeat reading on a watch? 👇",
   "about": "What the pascal number on a robot vacuum says, what it leaves out, and how to choose by your floor.",
   "keywords": [
-   "robot vacuum suction pa",
+   "robot vacuum suction power",
+   "robot vacuum pa explained",
    "is a robot vacuum worth it",
    "best robot vacuum for carpet",
-   "8000 pa vs 20000 pa",
-   "robot vacuum hard floor",
-   "robot vacuum buying guide"
+   "robot vacuum buying guide",
+   "robot vacuum for pet hair"
   ],
   "hashtags": [
    "#robotvacuum",
    "#smarthome",
-   "#buyingguide",
    "#cleaningtips",
-   "#techin20sec"
+   "#buyingguide",
+   "#gadgets"
   ],
   "sources": [
    {
@@ -11756,22 +11723,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
+  "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nA short animated story about kindness in the snow.\n\nSend this to someone who notices.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
   "concept": "One Last Thing Nº 11: a red glove is lost in the snow and stood on a park post. A boy with bare hands looks after it for three mornings and leaves it, because it isn't his. The girl who lost it comes back and finds his handprints in the frost.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
    "#kindness",
-   "#winter",
-   "#wordless",
-   "#storytelling"
+   "#animation",
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
-   "lost glove",
-   "kindness",
-   "snow",
-   "children"
+   "animated short film",
+   "short animated story",
+   "kindness story",
+   "winter story",
+   "emotional short film",
+   "lost glove"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-11-red-glove.jpg"
@@ -11792,22 +11759,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home.\n\nFollow for another small story.\nWhich story next: a funny one, or two brothers?",
+  "caption": "My first night living alone.\nMum said she was in bed.\n\nA short animated story about moving out, and a mum.\n\nSend this to whoever checks you got home.\n\nFollow for another small story.\nWhich story next: a funny one, or two brothers?",
   "concept": "One Last Thing Nº 13: on my first night living alone Mum texts that she is in bed. At midnight I look for her on the map: her house is empty, and her dot is parked across the road.",
   "hashtags": [
+   "#animatedshort",
    "#shortstory",
-   "#firsthome",
    "#mum",
-   "#animation",
-   "#storytelling"
+   "#movingout",
+   "#animation"
   ],
   "keywords": [
-   "animated short",
-   "chat story",
+   "animated short film",
+   "short animated story",
+   "moving out for the first time",
    "first night alone",
-   "moving out",
-   "mum",
-   "family"
+   "mother story",
+   "emotional short film"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-13-first-night.jpg"
@@ -11829,22 +11796,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "He broke his only pencil in half.\nShe still has her half.\n\nSend this to the one who shared.\n\nFollow for short stories about ordinary people.\nWhen did you guess the ending?",
+  "caption": "He broke his only pencil in half.\nShe still has her half.\n\nA short animated love story that starts at school.\n\nSend this to the one who shared.\n\nFollow for short stories about ordinary people.\nWhen did you guess the ending?",
   "concept": "One Last Thing Nº 12: she forgets her pencil on the day of the spelling test, and he breaks his and gives her the half with the point. She writes with it for years, until a box arrives with the other half in it.",
   "hashtags": [
-   "#shortstory",
+   "#animatedshort",
    "#lovestory",
-   "#school",
-   "#wordless",
-   "#storytelling"
+   "#shortstory",
+   "#animation",
+   "#shortfilm"
   ],
   "keywords": [
-   "wordless story",
-   "animated short",
-   "half a pencil",
-   "school friends",
-   "love story",
-   "proposal"
+   "animated short film",
+   "animated love story",
+   "short animated story",
+   "school love story",
+   "emotional short film",
+   "romantic short film"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-12-pencil.jpg"
@@ -11858,22 +11825,22 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more.\n\nFollow for more stories like this one.\nWhat should the next story be about? Tell us in the comments.",
+  "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nA short animated story about a cat and an old man.\n\nSend this to someone who should visit more.\n\nFollow for more stories like this one.\nWhat should the next story be about? Tell us in the comments.",
   "concept": "One Last Thing Nº 14: a cat eats at an old man's back door every evening, so he ties a note to its collar. The answers come home the same way, and then the cat brings his family.",
   "hashtags": [
-   "#shortstory",
+   "#animatedshort",
    "#cat",
-   "#neighbours",
+   "#shortstory",
    "#animation",
-   "#storytelling"
+   "#shortfilm"
   ],
   "keywords": [
-   "animated short",
+   "animated short film",
+   "short animated story",
    "cat story",
-   "note on a cat's collar",
-   "neighbours",
-   "lonely old man",
-   "family"
+   "emotional short film",
+   "cat animation",
+   "loneliness story"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-14-cat.jpg"
@@ -11954,23 +11921,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "It's Monday. One switch, and nobody can reach you.\n\nWhere would you be flying right now?\n\nFollow for more everyday controls, made beautiful.",
+  "caption": "It's Monday. One switch, and nobody can reach you.\n\nAn airplane mode switch, above the clouds.\n\nWhere would you be flying right now?\n\nFollow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 11: A phone's airplane mode toggle over a city at night. Slide it on and the city drops away until there is only moonlit cloud.",
   "about": "A phone's airplane mode toggle over a city at night. Slide it on and the city drops away until there is only moonlit cloud.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#airplanemode",
-   "#abovetheclouds"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
+   "satisfying animation",
+   "ui animation",
    "airplane mode",
    "above the clouds",
-   "satisfying",
-   "ui design",
-   "toggle",
-   "city at night"
+   "city at night",
+   "ui design"
   ],
   "style": {
    "lengthS": 7.2,
@@ -11998,22 +11965,21 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Same hit. The dented ball flies about twice as far. ⛳\n\nA flying ball drags a pocket of swirling air behind it, and that pocket pulls it back. The dimples help the air hug the ball for longer, so the pocket is smaller and the ball keeps going.\n\nSource: Scientific American.\n\nFollow for the next everyday why.\nDid you know, or did you think they were decoration? 👇",
+  "caption": "Why do golf balls have dimples? Same hit, and the dented ball flies about twice as far. ⛳\n\nA flying ball drags a pocket of swirling air behind it, and that pocket pulls it back. The dimples help the air hug the ball for longer, so the pocket is smaller and the ball keeps going.\n\nSource: Scientific American.\n\nFollow for the next everyday why.\nDid you know, or did you think they were decoration? 👇",
   "keywords": [
    "why do golf balls have dimples",
    "golf ball dimples",
-   "smooth golf ball",
-   "golf ball drag",
+   "golf ball science",
    "how golf balls fly",
-   "why is it like that",
-   "everyday science"
+   "golf facts",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#golf",
-   "#science",
-   "#didyouknow"
+   "#golfball",
+   "#howthingswork",
+   "#didyouknow",
+   "#science"
   ],
   "sources": [
    {
@@ -12049,25 +12015,23 @@
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/can_dent.py, words in can_dent.captions.json, sound by snd_can_dent.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "You paid for a full can. So why the dent? 🥤\n\nThe fizz pushes hard on every side. A flat bottom would bulge out, and the can would rock on the table. The dent works like a dam: its curve holds the pressure back.\n\nSources: The Christian Science Monitor and US patent application 2005/0109787.\n\nFollow for the reason behind everyday things.\nDid you think it was a trick? Yes or no 👇",
+  "caption": "You paid for a full can. So why is the bottom curved in? 🥤\n\nThe fizz pushes hard on every side. A flat bottom would bulge out, and the can would rock on the table. The dent works like a dam: its curve holds the pressure back.\n\nSources: The Christian Science Monitor and US patent application 2005/0109787.\n\nFollow for the reason behind everyday things.\nDid you think it was a trick? Yes or no 👇",
   "keywords": [
-   "why is the bottom of a can curved",
-   "why are soda cans dented at the bottom",
-   "bottom of a drink can",
-   "can dome",
-   "how drink cans work",
-   "why is it like that",
-   "everyday design"
+   "why is the bottom of a soda can curved",
+   "soda can bottom",
+   "why do cans have a dent",
+   "how soda cans are made",
+   "everyday engineering",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#sodacan",
+   "#howthingswork",
+   "#didyouknow",
    "#engineering",
-   "#didyouknow"
+   "#science"
   ],
   "sources": [
    {
@@ -12091,7 +12055,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-can-dent.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The cut-open can shows exactly why a flat bottom bulges and a curved one holds.",
+   "by": "coordinator (picture and cover, not sound)",
+   "at": "2026-12-25T08:49:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-jeans-rivets": {
   "channel": "c3",
@@ -12103,22 +12074,21 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "You stuff your phone in there every day. So why the little metal dots? 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The dot is a rivet: it clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nFollow for more whys like this one.\nWhat's the heaviest thing in your pockets? One word 👇",
+  "caption": "Why do jeans have little metal rivets? You stuff your phone in there every day. 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The dot is a rivet: it clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nFollow for more whys like this one.\nWhat's the heaviest thing in your pockets? One word 👇",
   "keywords": [
-   "why do jeans have metal dots",
+   "why do jeans have rivets",
+   "metal buttons on jeans",
    "jeans rivets",
-   "what are the studs on jeans for",
-   "denim rivets",
-   "metal buttons on jeans pockets",
-   "why is it like that",
-   "everyday design"
+   "levis history",
+   "denim facts",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#jeans",
    "#denim",
-   "#didyouknow"
+   "#howthingswork",
+   "#didyouknow",
+   "#fashionhistory"
   ],
   "sources": [
    {
@@ -12154,22 +12124,21 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "You poured the tea, and it ran down the pot. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. Pour a bit faster and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nFollow for more whys like this one.\nDoes your teapot dribble? Yes or no 👇",
+  "caption": "Why does a teapot dribble? You poured the tea, and it ran down the pot. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. Pour a bit faster and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nFollow for more whys like this one.\nDoes your teapot dribble? Yes or no 👇",
   "keywords": [
-   "why does my teapot drip",
-   "teapot dribble",
-   "how to pour tea without spilling",
+   "why does a teapot dribble",
+   "teapot drips when pouring",
    "teapot effect",
-   "tea dripping down the spout",
-   "why is it like that",
-   "everyday science"
+   "how to pour tea without spilling",
+   "tea tips",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#tea",
-   "#science",
-   "#didyouknow"
+   "#howthingswork",
+   "#didyouknow",
+   "#physics",
+   "#science"
   ],
   "sources": [
    {
@@ -12205,22 +12174,21 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "You peel the tape, and it tears to a point. 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet.\n\nGo slow: the fold is softer and the glue grips less. It won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
+  "caption": "Why does tape tear to a point when you peel it? 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet.\n\nGo slow: the fold is softer and the glue grips less. It won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
    "why does tape tear to a point",
-   "tape splitting when peeling",
-   "how to peel tape without tearing",
-   "clear tape tears",
-   "packing tape rips",
-   "why is it like that",
-   "everyday science"
+   "how to peel tape",
+   "tape keeps ripping",
+   "packing tape tears",
+   "everyday physics",
+   "how things work"
   ],
   "hashtags": [
-   "#turnsout",
-   "#whyisitlikethat",
    "#tape",
-   "#science",
-   "#didyouknow"
+   "#lifehacks",
+   "#howthingswork",
+   "#didyouknow",
+   "#physics"
   ],
   "sources": [
    {
@@ -12255,25 +12223,24 @@
   "postOn": "2027-01-04",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Cards jump when you pick one? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nUse an outline instead:\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Mon 4 Jan.",
   "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
   "hashtags": [
    "#css",
-   "#webdev",
-   "#frontend",
    "#uidesign",
-   "#csstips"
+   "#webdesign",
+   "#frontend",
+   "#webdev"
   ],
   "keywords": [
    "css outline vs border",
-   "border causes layout shift",
-   "selected card css",
-   "card jumps on select",
    "css layout shift",
-   "web design",
-   "css"
+   "selected card css",
+   "border makes element jump",
+   "css card design",
+   "web design"
   ],
   "palette": "black",
   "style": {
@@ -12308,22 +12275,22 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": false,
-  "caption": "Shut your laptop down every night, or just close the lid? 💻\n\nYou don't have to shut it down every night. Closing the lid normally puts it to sleep: it uses much less power, and everything you had open is waiting when you come back.\n\nThe simple version:\n1. Back tomorrow? Close the lid.\n2. Away for days? Shut it down. On Windows, Hibernate works too: it saves your open work and uses less power than sleep.\n3. Update waiting? Restart when it asks.\n\nCheck yours on Windows: open Control Panel, System and Security, Power Options, \"Choose what the power buttons do\", and look at \"When I close the lid\". On a Mac, closing the display puts it to sleep.\n\nRunning low while it sleeps? Windows saves your work and turns the laptop off.\n\nSources: Microsoft and Apple support pages, read 25 Dec 2026. Not sponsored. The laptop in the video is our own model.\n\nSend this to someone with forty open tabs.\n\nFollow for more straight gadget answers.\nShut down or close the lid, which one are you? 👇",
+  "caption": "Should you shut down your laptop every night, or just close the lid? 💻\n\nYou don't have to shut it down every night. Closing the lid normally puts it to sleep: it uses much less power, and everything you had open is waiting when you come back.\n\nThe simple version:\n1. Back tomorrow? Close the lid.\n2. Away for days? Shut it down. On Windows, Hibernate works too: it saves your open work and uses less power than sleep.\n3. Update waiting? Restart when it asks.\n\nCheck yours on Windows: open Control Panel, System and Security, Power Options, \"Choose what the power buttons do\", and look at \"When I close the lid\". On a Mac, closing the display puts it to sleep.\n\nRunning low while it sleeps? Windows saves your work and turns the laptop off.\n\nSources: Microsoft and Apple support pages, read 25 Dec 2026. Not sponsored. The laptop in the video is our own model.\n\nSend this to someone with forty open tabs.\n\nFollow for more straight gadget answers.\nShut down or close the lid, which one are you? 👇",
   "about": "What closing the lid does to a laptop, when to shut it down instead, and the Windows setting to check.",
   "keywords": [
-   "shut down laptop every night",
+   "should you shut down your laptop every night",
    "sleep vs shut down",
+   "hibernate vs sleep",
    "close laptop lid",
-   "does sleep mode use battery",
-   "what closing the lid does windows",
-   "hibernate vs sleep"
+   "laptop battery drain in sleep",
+   "windows tips"
   ],
   "hashtags": [
    "#laptop",
-   "#windowstips",
+   "#windows",
    "#macbook",
-   "#techtips",
-   "#techin20sec"
+   "#howthingswork",
+   "#techtips"
   ],
   "sources": [
    {
@@ -12356,25 +12323,24 @@
   "postOn": "2027-01-02",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
+  "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
   "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Sat 2 Jan.",
   "concept": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
   "hashtags": [
    "#css",
-   "#webdev",
+   "#cssanimation",
    "#uxdesign",
    "#frontend",
-   "#csstips"
+   "#webdev"
   ],
   "keywords": [
    "css progress bar",
-   "loading bar animation",
+   "progress bar animation",
+   "loading bar animation css",
    "perceived performance",
-   "striped progress bar css",
-   "ease-out animation",
-   "web design",
-   "css"
+   "striped progress bar",
+   "ux design"
   ],
   "palette": "black",
   "style": {
@@ -12407,23 +12373,23 @@
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "It was watching you long before you tapped.\n\nWhat should be hiding in the next one?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "caption": "It was watching you long before you tapped.\n\nA tap to focus, and a lion's eyes in the dark.\n\nWhat should be hiding in the next one?\n\nSound on. Follow for more everyday controls, made beautiful.",
   "concept": "re.toggle No 13: Something pale and blurred in the dark. One tap on a glass square and two amber eyes come sharp; then the sharpness runs out to the edges and it's a lion.",
   "about": "Something pale and blurred in the dark. One tap on a glass square and two amber eyes come sharp; then the sharpness runs out to the edges and it's a lion.",
   "hashtags": [
-   "#uidesign",
+   "#uianimation",
    "#satisfying",
-   "#motiondesign",
    "#lion",
-   "#wildlife"
+   "#uidesign",
+   "#motiondesign"
   ],
   "keywords": [
-   "lion",
-   "amber eyes",
-   "night",
+   "satisfying animation",
+   "ui animation",
+   "lion eyes in the dark",
+   "lion at night",
    "tap to focus",
-   "ui design",
-   "satisfying"
+   "ui design"
   ],
   "style": {
    "lengthS": 6.8,

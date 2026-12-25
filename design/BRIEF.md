@@ -60,3 +60,5 @@ If you watch your reel at phone size and don't feel all three, it isn't done, wh
 6. **Write one line in the review file:** `WATCHED: OK (<who>, <date>): <what you checked>`. Tech and Turns Out reels need it before they can post themselves. Web never posts itself.
 
 Unchanged: the money caps, safety and copyright (design/safety.md), the post slots and the posting plan (design/posting-plan.md), the follow fix (design/follow-fix.md), the release check (nothing in progress shows in the app), and Hold.
+
+**Caption, search phrases, hashtags and the Shorts title:** design/post-words.md, one page, written when the reel's captions.json entry is made.

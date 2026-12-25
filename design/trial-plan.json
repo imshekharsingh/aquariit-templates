@@ -67,7 +67,7 @@
       "day": "2026-12-26",
       "reel": "showreel-101-menusnap",
       "kind": "experiment",
-      "first_line": "Why does your menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.",
+      "first_line": "Why does your dropdown menu slam open? 🍦 One tap and the whole list is there in a single frame, and the button jumps out of the way.",
       "why": "Experiment 12: the paper look (client 24 Dec: one new-look trial a day). A dropdown claps open in one frame and kicks the button away; as a grid row that grows from 0fr to 1fr it rolls out and moves the button along. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "since": "2026-12-24T15:04:00Z"
     },
@@ -75,7 +75,7 @@
       "day": "2026-12-27",
       "reel": "showreel-103-swipeaway",
       "kind": "experiment",
-      "first_line": "Where did your page go? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.",
+      "first_line": "Swiping photos takes you back a page? 📸 You swipe back to the first photo, swipe once more, and the whole page leaves.",
       "why": "Experiment 13: the paper look (client 24 Dec: one new-look trial a day). One swipe too many on a photo row drags the whole page away, back to the search; with the swipe contained the photos stop and the page stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "since": "2026-12-24T22:32:00Z"
     },
@@ -83,7 +83,7 @@
       "day": "2026-12-28",
       "reel": "showreel-102-shycard",
       "kind": "experiment",
-      "first_line": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.",
+      "first_line": "Why does your card flicker on hover? 🏺 It jumps up, loses the mouse, drops, and jumps again.",
       "why": "Experiment 14: the paper look (client 24 Dec: one new-look trial a day). A card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-25T02:08:00Z"
@@ -92,7 +92,7 @@
       "day": "2026-12-29",
       "reel": "showreel-104-eggphoto",
       "kind": "experiment",
-      "first_line": "Why does your photo turn into an egg? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.",
+      "first_line": "Why is your round profile photo squashed? 🥚 The name gets longer, the message gets longer, and the round picture is squeezed thin.",
       "why": "Experiment 15: the paper look (client 24 Dec: one new-look trial a day). A growing message squeezes the round photo beside it into an egg; with flex-shrink: 0 the photo holds and the words take a second line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-25T01:40:00Z"
@@ -101,7 +101,7 @@
       "day": "2026-12-30",
       "reel": "showreel-105-menugap",
       "kind": "experiment",
-      "first_line": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.",
+      "first_line": "Why does your dropdown menu close before you reach it? 🫖 You point at the button, move down to the list, and it is gone.",
       "why": "Experiment 16: the paper look (client 24 Dec: one new-look trial a day). The mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-25T05:16:00Z"
@@ -222,7 +222,7 @@
       "at": "12:00",
       "reel": "showreel-97-toggle",
       "kind": "experiment",
-      "first_line": "Switch feels cheap when you tap it? 🎚️",
+      "first_line": "Toggle switch feels cheap when you tap it? 🎚️ The knob jumps straight to the other side: no travel, no give, so it feels broken.",
       "why": "Experiment 6: result first, then rewind (K15) in the November look on a new topic (springy toggle, web study's Fri 8 Jan slot); judge skip < 50 % and reach > 1,140 against 96-ticker"
     },
     {
@@ -238,7 +238,7 @@
       "at": "12:00",
       "reel": "showreel-91-btnwiggle",
       "kind": "experiment",
-      "first_line": "Button jumps when you tap it? 🛒",
+      "first_line": "Button changes size when its text changes? 🛒 You tap Add to cart, it turns \"Adding…\", then \"Added\", and every new label resizes the button, so the quantity buttons beside it slide away from your thumb.",
       "why": "Experiment 1b: length 13-15 s again (second test after 83-email, 13 s, 2,261 reach); read against 89-readjump (~23 s). Moved from Thu 24 to Mon 28 Dec (client 24 Dec: the new look starts today)"
     },
     {
@@ -246,7 +246,7 @@
       "at": "12:00",
       "reel": "showreel-98-photoflash",
       "kind": "experiment",
-      "first_line": "Photos flash white as they load? 📷",
+      "first_line": "Images flash white while loading? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.",
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
     },
     {

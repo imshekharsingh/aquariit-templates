@@ -634,9 +634,9 @@ function waiting(row){ var out = []; for (var k = 0; k < AHEAD; k++) dayItems(ad
 function postText(x){ var m = capOf(x.name), c = String(m.caption || '').trim(); if (!c) return '';
   if (x.kind === 'trial' && x.first) c = [x.first].concat(c.split('\n').slice(1)).join('\n');
   if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
-function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title) return { title: w.title, desc: w.description || '' }; var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
+function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title && w.description) return { title: w.title, desc: w.description }; var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
   var body = lines.slice(1).join('\n').replace(/(^|\s)#\S+/g, '').replace(/\n{3,}/g, '\n\n').trim(), mm = /^([\s\S]{40,420}?[.?!])(\s|$)/.exec(body); if (body.length > 420) body = mm ? mm[1] : body.slice(0, 419).replace(/\s+\S*$/, '') + '\u2026';
-  var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
+  var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: (w && w.title) || title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
 function itemTitle(x){ return titleOf(x.name, x.kind === 'trial' ? x.first : null); }
 function chName(k){ return (CH[k] && CH[k].name) || k; }
 function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' repost' : x.look ? ' new look' : ' trial') : chName(x.ch) + (x.ch === trialCh() ? ' main' : ''); }
