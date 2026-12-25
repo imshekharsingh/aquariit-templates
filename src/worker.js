@@ -225,6 +225,9 @@ async function perfApi(request, env, p, url) {
       WHERE ${who ? 'm.username = ?1' : '(m.username IS NULL OR m.username = (SELECT username FROM ig_account ORDER BY day DESC LIMIT 1))'}
       ORDER BY m.posted_at DESC LIMIT 400`).bind(...(who ? [who] : [])).all();
     const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first(), rd = who ? await db.prepare('SELECT at FROM ig_reads WHERE username = ?1').bind(who).first() : null;
+    // the share that left in the first 3 seconds, from each post's latest reading that has it (the Library's "Fewest left early", client 25 Dec 2026)
+    if (who) { const sk = {}; for (const r of ((await db.prepare("SELECT r.ig_id, MAX(r.at) AS at, r.extra FROM ig_media_runs r JOIN ig_media m ON m.ig_id = r.ig_id WHERE m.username = ?1 AND r.extra LIKE '%reels_skip_rate%' GROUP BY r.ig_id").bind(who).all()).results || [])) { try { const v = JSON.parse(r.extra).reels_skip_rate; if (typeof v === 'number') sk[r.ig_id] = Math.round((v <= 1 ? v * 100 : v) * 10) / 10; } catch { /* cut short */ } }
+      for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null; }
     const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null };
     if (who && url.searchParams.get('extra') === '1') { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
