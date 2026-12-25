@@ -1769,10 +1769,10 @@ async function autoApi(request, env) {
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
 // says which channel is connected where. Uploads: scripts/yt-publish.mjs.
-// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once;
-// uploads work without them, so a missing one is said on the page, not refused.
-const YT_EXTRA = ['youtube.force-ssl', 'yt-analytics.readonly'];
-export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', ...YT_EXTRA].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once.
+// Every box must be ticked: otherwise nothing is saved and the key already in the app keeps working (reconnecting web, Tech, Turns Out and One Last Thing, 25 Dec).
+export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+export const ytAllGranted = (granted) => { const g = String(granted || '').split(/\s+/); return YT_SCOPES.split(' ').every((s) => g.includes(s)); };
 const YT_STATE_MS = 15 * 60e3;
 export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
@@ -1829,7 +1829,7 @@ async function ytConnect(request, env, p, url) {
   if (!tok || !tok.access_token) return ytPage('Not connected', 'Google would not finish the sign-in (' + String((tok && tok.error) || 'no answer').slice(0, 60) + '). Nothing was saved. Try the link again.');
   if (!tok.refresh_token) return ytPage('Not connected', 'Google gave no lasting key. Remove "Studio uploads" at myaccount.google.com/permissions, then open the connect link again.');
   const granted = String(tok.scope || '');
-  if (!granted.includes('youtube.upload')) return ytPage('Not connected', 'The upload permission was not ticked. Open the link again and allow it.');
+  if (!ytAllGranted(granted)) return ytPage('Not connected', 'Not every box was ticked. Nothing was changed: uploads carry on as before. Open the link again and tick every box.');
   let ch = null;
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
   if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
@@ -1839,7 +1839,7 @@ async function ytConnect(request, env, p, url) {
   if (!ok.ok) return ytPage('Not connected', ok.why);
   await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
     .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
-  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. ${YT_EXTRA.every((s) => granted.includes(s)) ? 'You can close this page.' : 'Uploads work, but not every box was ticked, so comments or detailed numbers are missing. To add them, open the connect link again and tick every box.'}`);
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
   r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
 }
 async function ytApi(request, env, p, url) {
