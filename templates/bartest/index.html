@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bar test</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+/* A phone test for the reel idea "Why does the page jump when this bar hides?" (25 Dec 2026). Photo A is 100dvh tall, photo B 100svh.
+   The page measures how far each photo's button moves inside its photo while the browser's own bar hides and comes back.
+   Static: nothing is stored or sent. Remove it once the idea is decided (design/open-items.md). */
+*{box-sizing:border-box;margin:0}
+body{background:#121110;color:#f2efe8;font:600 17px/1.4 system-ui,sans-serif}
+#photo{position:relative;background:linear-gradient(#232a4d,#8a5a6a 60%,#e79a5e 82%,#211f35 82%)}
+.a #photo{height:100dvh}
+.b #photo{height:100svh}
+#name{position:absolute;left:20px;top:210px;font-size:30px}
+#go{position:absolute;left:20px;bottom:90px;padding:18px 28px;border:0;border-radius:32px;background:#ffb547;color:#17130b;font:700 20px/1 system-ui,sans-serif}
+#rest{padding:28px 20px 60vh}
+#rest p{margin-bottom:22px}
+#rest hr{border:0;height:70px;margin-bottom:22px;border-radius:14px;background:#24222a}
+#box{position:fixed;left:10px;right:10px;top:10px;padding:12px 14px;border-radius:16px;background:#1c1a1f;border:1px solid #4a4454;font-variant-numeric:tabular-nums}
+#box b{color:#ffb547}
+#pick{display:flex;gap:8px;margin-top:10px}
+#pick button{flex:1;padding:12px 0;border:1px solid #4a4454;border-radius:12px;background:#24222a;color:#f2efe8;font:700 17px/1 system-ui,sans-serif}
+#pick [aria-pressed=true]{background:#ffb547;color:#17130b}
+#warn{color:#ff8a7c}
+.probe{position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body class="a">
+<div class="probe" id="small" style="height:100svh"></div>
+<div class="probe" id="large" style="height:100lvh"></div>
+<div id="photo"><div id="name">Photo A</div><button id="go" type="button">Book a room</button></div>
+<div id="rest">
+  <p>Scroll down slowly until the browser's bar hides, then scroll back to the top. Watch the button.</p>
+  <hr><hr><hr><hr><hr><hr><hr><hr>
+  <p>Now go back to the top.</p>
+</div>
+<div id="box" role="status">
+  <div id="warn" hidden>Open this page in Safari itself, or the test means nothing.</div>
+  <div>A: button moved <b id="ra">not tested</b></div>
+  <div>B: button moved <b id="rb">not tested</b></div>
+  <div id="bar"></div>
+  <div id="pick"><button type="button" data-v="a" aria-pressed="true">Photo A</button><button type="button" data-v="b" aria-pressed="false">Photo B</button></div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var photo = $('photo'), go = $('go'), now = 'a', seen = {}, last = null;
+  // the button's place inside its own photo: scrolling the page does not change it, only the photo's height does
+  function place() { return go.getBoundingClientRect().top - photo.getBoundingClientRect().top; }
+  function restart() { seen[now] = null; last = null; }
+  function show(v) {
+    var s = seen[v];
+    if (!s) return 'not tested';
+    // a phone that never changed its visible height has not hidden its bar yet, so 0 px would prove nothing
+    if (!s.bar) return 'bar not hidden yet';
+    return Math.round(s.max - s.min) + ' px' + (s.step >= 1 ? ' (biggest single jump ' + Math.round(s.step) + ' px)' : '');
+  }
+  function tick() {
+    var p = place(), h = window.innerHeight, s = seen[now];
+    if (!s) s = seen[now] = { min: p, max: p, step: 0, lo: h, hi: h, bar: false };
+    if (last !== null) s.step = Math.max(s.step, Math.abs(p - last));
+    last = p;
+    s.min = Math.min(s.min, p); s.max = Math.max(s.max, p);
+    s.lo = Math.min(s.lo, h); s.hi = Math.max(s.hi, h);
+    if (s.hi - s.lo >= 8) s.bar = true;
+    $('ra').textContent = show('a'); $('rb').textContent = show('b');
+    $('bar').textContent = 'Visible height ' + Math.round(h) + ' px, changed by ' + Math.round(s.hi - s.lo) + ' px. Bar room ' + Math.round($('large').offsetHeight - $('small').offsetHeight) + ' px';
+    requestAnimationFrame(tick);
+  }
+  document.querySelectorAll('#pick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      now = b.dataset.v;
+      document.body.className = now;
+      $('name').textContent = 'Photo ' + now.toUpperCase();
+      document.querySelectorAll('#pick button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      window.scrollTo(0, 0);
+      restart();
+    });
+  });
+  window.addEventListener('orientationchange', restart);   // turning the phone changes every height: start again
+  var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  $('warn').hidden = !(installed || window.self !== window.top);
+  tick();
+})();
+</script>
+</body>
+</html>

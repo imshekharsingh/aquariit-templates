@@ -1,1 +1,4 @@
-[]
+[
+  { "cut": [1.5833, 2.6667] },
+  { "from": 0, "to": 2.5, "lines": ["This key kept", "getting heavier."] }
+]

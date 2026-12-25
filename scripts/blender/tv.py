@@ -71,7 +71,7 @@ def frame(t):
     i=sum(t>=x-1e-6 for x in SHOTS)-1; tl=t-SHOTS[i]; L=SHOTS[min(i+1,len(SHOTS)-1)]-SHOTS[i] or 1; TV.scale=(1,)*3; [setattr(o,'hide_render',False) for o in TV.children]; TP_=i in(2,3); [setattr(o,'hide_render',not TP_) for o in TP.children_recursive]
     CO.location.z=0; [setattr(o,'hide_render',i==1) for o in CO.children]; blend(1.)
     if i==0:
-        k,h=hop(tl,1.70,3.05,3,.20); couch(4.3+3.3*k,h,-3*h/.20); q=e(tl,-.55,1.45); u=e(tl,1.6,3.1); far(mix(mix((.0,0,2.95),(.12,0,2.0),q),(.22,0,1.75),u),mix(-4,-1.5,q),mix(6.5,10.5,q),mix(mix(4.3,6.9,q),8.1,u),(0,0,TZ),.5,30.)
+        k,h=hop(tl,.35,1.75,3,.20); couch(4.3+3.3*k,h,-3*h/.20); q=e(tl,-.55,1.45); u=e(tl,.3,1.9); far(mix(mix((.0,0,2.95),(.12,0,2.0),q),(.22,0,1.75),u),mix(-4,-1.5,q),mix(6.5,10.5,q),mix(mix(4.3,6.9,q),8.1,u),(0,0,TZ),.5,30.)
     elif i==1:      # from one tile to the whole picture, in a single move, then a rest
         k=e(tl,.55,4.55); g=k**2.3; d_=.80*(17.2/.80)**e(tl,.45,4.75); P_=mix((-.65,0,TZ+1.02),(0,0,1.95),(d_-.8)/16.4); shoot(P_+np.array((0,-d_*.985,d_*.17*(d_-.8)/16.4)),P_,50,mix((-.65,0,TZ+1.02),(0,0,TZ),(d_-.8)/16.4),.10+.35*(d_/17.2)); blend(e(tl,3.4,4.7))
     elif i in(2,3):     # one long look: the tape runs out to 3.4 m, the couch settles past it, then the tape goes on to the couch

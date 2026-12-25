@@ -4,6 +4,8 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'showreel'))
 import foley
 
+CUT = [38 / 24, 64 / 24]          # the still second that story_key.captions.json leaves out of the picture; the times below are the master's
+GONE = CUT[1] - CUT[0]
 DUR = 31.5
 
 
@@ -41,6 +43,13 @@ CUES = [
     dict(clip='piano_key', bed=True, at=4.9, len=13.4, db=-41, rate=.9, fin=.08, fout=2.2, hp=70, env=[[4.9, -4], [7, 0], [13, 0], [17, -1], [18, -3]], **{'from': .6}),
     dict(clip='piano_key', bed=True, at=26.75, len=4.2, db=-41, rate=.9, fin=.08, fout=1.3, hp=70, env=[[26.7, -3], [28.8, 0], [31, 3]], **{'from': 2.5}),
 ]
+for c in CUES:                    # everything after the cut moves up with the picture; a bed that plays through it gets shorter
+    if c['at'] >= CUT[1]:
+        c['at'] -= GONE
+    elif c['at'] + c['len'] > CUT[1]:
+        c['len'] -= GONE
+    c.update({'env': [[t - GONE if t >= CUT[1] else t, db] for t, db in c['env']]} if 'env' in c else {})
+DUR -= GONE
 
 if __name__ == '__main__':
     foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1])

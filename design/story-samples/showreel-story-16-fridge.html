@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Do not touch</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gaegu:wght@700&family=Figtree:wght@800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* One Last Thing, "Do not touch" (25 Dec 2026). The office fridge, one week. Somebody eats Sam's lunch every day and leaves a note about the taste, and Sam cannot help improving it.
+   On Friday the note is the same, but the handwriting is the thief's. window.seek(t) is a pure function of t. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#14262b}
+#room{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%;overflow:hidden}
+svg{position:absolute;left:0;top:0;width:540px;height:960px}
+#door{transform-origin:0 50%;backface-visibility:hidden}
+.sam{font-family:'Permanent Marker',cursive;fill:#2b2a33}
+.thief{font-family:'Gaegu',cursive;font-weight:700;fill:#23407c}
+.endl{font:600 112px/1 'Cormorant Garamond',Georgia,serif;fill:#24464a;text-anchor:middle}
+</style>
+</head>
+<body>
+<div id="room"><svg viewBox="0 0 1080 1920" id="in"></svg><svg viewBox="0 0 1080 1920" id="door"></svg></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, sm = function(k){ k = cl(k); return k * k * (3 - 2 * k); }, mix = function(a, b, k){ return a + (b - a) * k; }, f1 = function(v){ return (+v).toFixed(1); };
+  var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var R = function(x, y, w, h, c, r, a){ return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="' + c + '" rx="' + (r || 0) + '" ' + (a || '') + '/>'; }, C = function(x, y, r, c, a){ return '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="' + c + '" ' + (a || '') + '/>'; }, D = function(d, c, a){ return '<path d="' + d + '" fill="' + c + '" ' + (a || '') + '/>'; }, L = function(d, c, w, a){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" ' + (a || '') + '/>'; }, E = function(x, y, a, b, c, o){ return '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(a) + '" ry="' + f1(b) + '" fill="' + c + '" ' + (o || '') + '/>'; }, G = function(s, a){ return '<g ' + a + '>' + s + '</g>'; }, at = function(x, y, s, r){ return 'transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + (r || 0) + ') scale(' + (s || 1) + ')"'; };
+  var lg = function(id, a, b, c){ return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (c ? 1 : 0) + '" y2="' + (c ? 0 : 1) + '"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; };
+  var DEFS = '<defs>' + lg('wall', '#f1f7ef', '#bcd6d3') + lg('red', '#e4543f', '#b73a35') + lg('redin', '#f7d9c4', '#e6b79f') + lg('blue', '#3f7fa6', '#2b5c80') + lg('mint', '#86c6b8', '#4f9c92') + lg('chr', '#fbfdfb', '#93a6a6', 1) + lg('gl', '#ffffff', '#cfe4e0') + lg('milk', '#ffffff', '#e8ece4', 1) + lg('pie', '#eab565', '#c47d35') + lg('dish', '#f6f1e6', '#cfc6b4') +
+    '<radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fffdf0" stop-opacity=".95"/><stop offset=".5" stop-color="#fff8dc" stop-opacity=".3"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>' +
+    '<filter id="b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter><filter id="bs" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
+
+  // ---- the week. One entry = the door opens at a, starts to shut at b. y = Sam's note, p = the thief's note, set = what is on the shelf ----
+  var V = [
+    { a: -0.32, b: 1.9, day: 'MON', set: 'full',  y: ['Sam’s lunch.', 'Do not', 'touch.'] },
+    { a: 3.0, b: 5.3, day: 'MON', set: 'eaten', y: ['Sam’s lunch.', 'Do not', 'touch.'], p: ['Needs', 'salt.'] },
+    { a: 6.2, b: 8.5, day: 'TUE', set: 'full',  salt: 1, y: ['Salt added.', 'Still', 'mine.'] },
+    { a: 9.5, b: 11.7, day: 'TUE', set: 'eaten', salt: 1, y: ['Salt added.', 'Still', 'mine.'], p: ['Better.', 'Cheese?'] },
+    { a: 12.7, b: 15.6, day: 'WED', set: 'eaten', salt: 1, cheese: 2, y: ['Cheese.', 'NOT FOR', 'YOU!'], p: ['Wow.'] },
+    { a: 16.4, b: 19.2, day: 'THU', set: 'two',   salt: 1 },
+    { a: 20.6, b: 23.7, day: 'FRI', set: 'pie',   salt: 1, p: ['Sam\'s lunch.', 'Do not', 'touch.'] },
+    { a: 24.6, b: 99, day: 'FRI', set: 'pie2',  salt: 1, p: ['Sam\'s lunch.', 'Do not', 'touch.'], y: ['Needs', 'salt.'] } ], DUR = 30.4, LINE = 26.8, SH = 1240;
+
+  // ---- things on the shelves ----
+  var shade = function(x, y, a, b, o){ return E(x, y, a, b, '#17383c', 'opacity="' + (o || .3) + '" filter="url(#bs)"'); };
+  function bottle(x, y, k){ var h = 250 * k; return shade(x, y, 96, 16) + D('M' + (x - 82) + ' ' + y + ' V' + (y - 290) + ' C' + (x - 82) + ' ' + (y - 370) + ' ' + (x - 42) + ' ' + (y - 380) + ' ' + (x - 42) + ' ' + (y - 450) + ' H' + (x + 42) + ' C' + (x + 42) + ' ' + (y - 380) + ' ' + (x + 82) + ' ' + (y - 370) + ' ' + (x + 82) + ' ' + (y - 290) + ' V' + y + 'Z', '#eaf5f2', 'opacity=".62"') + R(x - 74, y - h, 148, h - 6, 'url(#milk)', 14) + E(x, y - h, 74, 13, '#ffffff') + R(x - 48, y - 486, 96, 44, '#3f7fa6', 10) + R(x - 60, y - 270, 14, 210, '#ffffff', 7, 'opacity=".75"'); }
+  function jar(x, y){ var s = shade(x, y, 100, 15) + R(x - 88, y - 210, 176, 210, '#a9c27a', 30) + R(x - 88, y - 210, 176, 210, '#e6f3df', 30, 'opacity=".25"'); for (var i = 0; i < 5; i++) s += G(R(-19, -66, 38, 132, i % 2 ? '#5f8b3a' : '#74a048', 19), at(x - 62 + i * 31, y - 92 + (i % 2) * 14, 1, -8 + i * 5)); return s + R(x - 78, y - 244, 156, 46, '#e8b23f', 10) + R(x - 78, y - 214, 156, 10, '#c08c26', 4) + R(x - 70, y - 180, 12, 140, '#ffffff', 6, 'opacity=".6"'); }
+  function eggs(x, y){ var s = shade(x, y, 190, 14); for (var i = 0; i < 4; i++) s += E(x - 126 + i * 84, y - 82, 36, 48, i === 2 ? '#e9c7a2' : '#f6e6cf') + E(x - 136 + i * 84, y - 100, 9, 14, '#ffffff', 'opacity=".6"'); return s + D('M' + (x - 186) + ' ' + (y - 74) + ' q21 26 42 0 q42 40 84 0 q42 40 84 0 q42 40 84 0 q21 26 42 0 l-18 74 h-300z', '#9aa6a0') + D('M' + (x - 180) + ' ' + (y - 30) + ' h360 l-7 30 h-346z', '#7d8a85'); }
+  function lemon(x, y){ return shade(x, y, 60, 10) + E(x, y - 44, 62, 46, '#f2c63c') + E(x + 62, y - 44, 13, 11, '#e2b22c') + E(x - 18, y - 62, 20, 11, '#fbe48c', 'opacity=".8"'); }
+  function greens(x, y){ var s = ''; for (var i = 0; i < 9; i++){ var a = -60 + i * 15; s += G(D('M0 0 C-70 -70 -60 -190 0 -230 C60 -190 70 -70 0 0Z', i % 2 ? '#6fa552' : '#578e45') + L('M0 -10 V-190', '#a7cc86', 5), at(x, y, 1, a)); } return s; }
+  function tomato(x, y, r){ return C(x, y - r, r, '#d9482f') + E(x - r * .35, y - r * 1.45, r * .26, r * .16, '#ffffff', 'opacity=".5"') + D('M' + x + ' ' + (y - r * 1.85) + ' l-26 -8 l16 14 l-18 16 l26 -8 l8 20 l8 -22 l24 4 l-18 -14 l14 -14z', '#4c7f3c'); }
+  function saltpot(x, y){ return shade(x, y, 62, 12) + D('M' + (x - 50) + ' ' + y + ' L' + (x - 38) + ' ' + (y - 150) + ' H' + (x + 38) + ' L' + (x + 50) + ' ' + y + 'Z', '#eef6f4', 'opacity=".85"') + D('M' + (x - 47) + ' ' + (y - 6) + ' L' + (x - 41) + ' ' + (y - 96) + ' H' + (x + 41) + ' L' + (x + 47) + ' ' + (y - 6) + 'Z', '#ffffff') + D('M' + (x - 40) + ' ' + (y - 150) + ' C' + (x - 40) + ' ' + (y - 206) + ' ' + (x + 40) + ' ' + (y - 206) + ' ' + (x + 40) + ' ' + (y - 150) + 'Z', '#9fb0b0') + C(x - 14, y - 176, 4, '#4b5a5c') + C(x + 14, y - 176, 4, '#4b5a5c') + C(x, y - 184, 4, '#4b5a5c'); }
+  function cheese(x, y, k){ return shade(x, y, 90, 12) + D('M' + (x - 96) + ' ' + y + ' V' + (y - 70) + ' L' + (x + (k > 1 ? 10 : 92)) + ' ' + (y - 104) + ' V' + y + 'Z', '#f3c04a') + D('M' + (x - 96) + ' ' + (y - 70) + ' L' + (x + (k > 1 ? 10 : 92)) + ' ' + (y - 104) + ' V' + (y - 88) + ' L' + (x - 96) + ' ' + (y - 54) + 'Z', '#fbdc84') + C(x - 50, y - 26, 13, '#d99e2c') + (k > 1 ? '' : C(x + 40, y - 46, 16, '#d99e2c')) + C(x - 4, y - 54, 9, '#d99e2c'); }
+  // the lunch box: open = the lid is up and only crumbs are left
+  function boxy(x, y, w, h, open, col, c2, c3){ var s = shade(x, y, w * .54, 22, .42), x0 = x - w / 2, lh = h * .3;
+    if (open){ s += G(R(-w / 2 + 10, -h * .62, w - 20, h * .66, c2, 40) + R(-w / 2 + 38, -h * .56, w - 76, h * .56, 'url(#redin)', 26), at(x, y - h * .74, 1, 0)) + R(x0 + 16, y - h * .82, w - 32, 70, '#5e2422', 18) + R(x0 + 34, y - h * .80, w - 68, 60, '#f1cfb8', 12);
+      for (var i = 0; i < 9; i++) s += C(x0 + 90 + rnd(i + 3) * (w - 180), y - h * .74 + rnd(i) * 14, 5 + rnd(i + 9) * 6, i % 2 ? '#b9793a' : '#d99c55'); }
+    s += R(x0, y - h * .72, w, h * .72, col, 44) + R(x0, y - 60, w, 60, c3, 30, 'opacity=".35"') + R(x0 + 30, y - h * .66, w - 60, 12, '#ffffff', 6, 'opacity=".28"');
+    if (!open) s += R(x0 - 8, y - h, w + 16, lh + 14, c2, 40) + R(x0 + 24, y - h + 18, w - 48, 14, '#ffffff', 7, 'opacity=".4"') + R(x0 - 8, y - h + lh - 2, w + 16, 14, '#5e2422', 6, 'opacity=".35"') + L('M' + (x - 110) + ' ' + (y - h + 4) + ' C' + (x - 110) + ' ' + (y - h - 74) + ' ' + (x + 110) + ' ' + (y - h - 74) + ' ' + (x + 110) + ' ' + (y - h + 4), '#f3e7d3', 26);
+    [x0 + w * .1, x0 + w * .9 - 54].forEach(function(q){ s += R(q, y - h * .8 + (open ? 34 : 0), 54, 100, 'url(#chr)', 10); }); return s; }
+  function pie(x, y, cut){ var s = shade(x, y, 430, 24, .42) + D('M' + (x - 400) + ' ' + (y - 150) + ' H' + (x + 400) + ' L' + (x + 340) + ' ' + y + ' H' + (x - 340) + 'Z', '#f1e9da') + D('M' + (x - 372) + ' ' + (y - 80) + ' H' + (x + 372) + ' L' + (x + 360) + ' ' + (y - 52) + ' H' + (x - 360) + 'Z', '#c9553a', 'opacity=".8"');
+    s += D('M' + (x - 392) + ' ' + (y - 146) + ' C' + (x - 330) + ' ' + (y - 330) + ' ' + (x - 120) + ' ' + (y - 370) + ' ' + x + ' ' + (y - 370) + ' C' + (x + 120) + ' ' + (y - 370) + ' ' + (x + 330) + ' ' + (y - 330) + ' ' + (x + 392) + ' ' + (y - 146) + 'Z', 'url(#pie)');
+    for (var i = -2; i < 3; i++) s += L('M' + (x + i * 120 - 34) + ' ' + (y - 318 + Math.abs(i) * 30) + ' q34 42 14 96', '#9a5a22', 12, 'opacity=".75"');
+    if (cut) s += D('M' + (x + 130) + ' ' + (y - 146) + ' L' + (x + 176) + ' ' + (y - 362) + ' C' + (x + 290) + ' ' + (y - 330) + ' ' + (x + 360) + ' ' + (y - 240) + ' ' + (x + 392) + ' ' + (y - 146) + 'Z', '#7b3f1c') + D('M' + (x + 130) + ' ' + (y - 146) + ' L' + (x + 160) + ' ' + (y - 290) + ' L' + (x + 372) + ' ' + (y - 188) + ' L' + (x + 392) + ' ' + (y - 146) + 'Z', '#5b2712') + C(x + 220, y - 186, 20, '#e08a35') + C(x + 292, y - 176, 16, '#7fa34d') + C(x + 184, y - 220, 14, '#f0cf7a');
+    for (i = -9; i <= 9; i++) if (!cut || i < 3) s += E(x + i * 43, y - 150, 27, 22, i % 2 ? '#d99648' : '#e3a657'); else s += E(x + i * 43, y - 144, 26, 12, '#cdb893');
+    return s; }
+  // a sticky note. k: 0 = in the air, 1 = stuck
+  function note(x, y, w, h, rot, lines, who, k){ if (k <= 0) return ''; var c = who === 'sam' ? ['#ffdf6b', '#f3c93f'] : ['#ffc4cf', '#f2a3b4'], z = 1 + .28 * (1 - sm(k)), fs = who === 'sam' ? [88, 88, 88] : [126, 126, 126], s = R(-w / 2 + 12, 22, w - 16, h - 6, '#17383c', 6, 'opacity=".32" filter="url(#bs)"') + D('M' + -w / 2 + ' 0 H' + w / 2 + ' V' + (h - 46) + ' Q' + (w / 2 - 8) + ' ' + (h - 10) + ' ' + (w / 2 - 54) + ' ' + h + ' H' + -w / 2 + 'Z', c[0]) + D('M' + w / 2 + ' ' + (h - 46) + ' Q' + (w / 2 - 40) + ' ' + (h - 44) + ' ' + (w / 2 - 54) + ' ' + h + ' Q' + (w / 2 - 8) + ' ' + (h - 10) + ' ' + w / 2 + ' ' + (h - 46) + 'Z', c[1]) + R(-w / 2, 0, w, 50, c[1], 0, 'opacity=".45"');
+    var f = lines.f || fs[0], lh = f * (who === 'sam' ? 1.12 : .92), y0 = (h - lh * (lines.length - 1)) / 2 + f * (who === 'sam' ? .38 : .3) + 8;
+    lines.forEach(function(q, i){ s += '<text class="' + who + '" x="0" y="' + f1(y0 + i * lh) + '" font-size="' + f + '" text-anchor="middle">' + q + '</text>'; });
+    return G(s, at(x, y - 60 * (1 - sm(k)), z.toFixed(3), rot) + ' opacity="' + cl(k * 4).toFixed(2) + '"'); }
+
+  function inside(v, t){ var lit = P(t, v.a + .02, v.a + .1), i, s = DEFS;
+    s += R(0, 0, 1080, 1920, 'url(#wall)'); for (i = 0; i < 5; i++) s += R(60 + i * 205, 0, 140, SH, '#ffffff', 60, 'opacity=".16"');
+    s += R(0, 0, 46, 1920, '#a9c6c4') + R(1034, 0, 46, 1920, '#a9c6c4') + R(46, 0, 8, 1920, '#ffffff', 0, 'opacity=".6"') + R(1026, 0, 8, 1920, '#8fb0af');
+    // the shelf above, with quiet things on it (the closing line goes in the clear wall under it)
+    s += E(540, 0, 720, 900, 'url(#lamp)');
+    // milk goes down through the week
+    var w = { MON: .95, TUE: .8, WED: .6, THU: .42, FRI: .2 }[v.day];
+    // main shelf
+    if (v.set === 'full' || v.set === 'eaten'){ s += bottle(196, SH - 6, w) + jar(918, SH - 6); }
+    else if (v.set === 'two') s += bottle(150, SH - 6, w);
+    s += R(0, SH - 12, 1080, 30, '#e9f5f3', 6) + R(0, SH + 14, 1080, 16, '#86a8a8') + R(0, SH + 30, 1080, 60, '#17383c', 0, 'opacity=".16" filter="url(#bs)"');
+    s += G('', ''); // things stand on the shelf's front edge
+    var by = SH + 2;
+    if (v.set === 'full' || v.set === 'eaten') s += boxy(540, by, 700, 400, v.set === 'eaten', 'url(#red)', '#d14a39', '#7d2526');
+    if (v.set === 'two') s += boxy(300, by, 440, 430, 0, 'url(#red)', '#d14a39', '#7d2526') + boxy(780, by, 440, 430, 0, 'url(#blue)', '#397399', '#1c3f5c');
+    if (v.set === 'pie' || v.set === 'pie2') s += pie(540, by, v.set === 'pie2');
+    if (v.salt) s += v.set === 'two' ? '' : saltpot(v.set[0] === 'p' ? 1000 : 966, by + 4);
+    if (v.cheese) s += cheese(128, by + 4, v.cheese);
+    // below: a drawer of green things
+    s += eggs(300, 1590) + lemon(620, 1590) + lemon(770, 1590) + tomato(930, 1592, 56);
+    s += R(0, 1588, 1080, 26, '#e9f5f3', 6) + R(0, 1612, 1080, 14, '#86a8a8') + greens(300, 1900) + greens(560, 1930) + tomato(790, 1850, 78) + tomato(930, 1870, 70) + R(30, 1650, 1020, 300, '#dff0ee', 26, 'opacity=".5"') + R(30, 1650, 1020, 12, '#ffffff', 6, 'opacity=".9"') + R(430, 1690, 220, 30, '#ffffff', 15, 'opacity=".85"');
+    // the notes
+    var yk = v.yn ? P(t, v.yn, v.yn + .22) : 1, big = { f: 76 };
+    var ln = function(a, f){ var b = a.slice(); b.f = f; return b; };
+    if (v.set === 'two') s += note(296, by - 372, 420, 300, -3, ln(['Mine.'], 138), 'sam', 1) + note(784, by - 372, 420, 300, 3, ln(['Yours.'], 122), 'sam', 1);
+    else if (v.set[0] === 'p'){ s += note(v.y ? 330 : 540, by - (v.y ? 820 : 780), v.y ? 580 : 700, v.y ? 390 : 450, v.y ? -4 : -2, ln(v.p, v.y ? 100 : 122), 'thief', 1); if (v.y) s += note(800, by - 620, 430, 340, 5, ln(v.y, 112), 'sam', P(t, v.a - .1, v.a)); }
+    else { s += note(v.p ? 290 : 540, by - (v.p ? 470 : 520), v.p ? 500 : 640, v.p ? 400 : 480, (v.p ? -4 : -2) + (v.a < 0 ? 5 * Math.exp(-2.2 * t) * Math.sin(9 * t + 1) : 0), ln(v.y, v.p ? 74 : 98), 'sam', yk); if (v.p) s += note(752, by - 800, 520, v.p.length > 1 ? 400 : 320, 4, ln(v.p, v.p.length > 1 ? 144 : 200), 'thief', 1); }
+    if (t > LINE) s += '<text class="endl" x="540" y="330" opacity="' + sm(P(t, LINE, LINE + .5)).toFixed(3) + '">Some thieves cook.</text>';
+    // the lamp inside comes on with the door; a breath of cold air rolls out
+    var dark = .9 * (1 - lit); if (dark > .01) s += R(0, 0, 1080, 1920, '#0c1c20', 0, 'opacity="' + dark.toFixed(3) + '"');
+    var m = t - v.a; if (m < 2.2) for (i = 0; i < 6; i++) s += E(120 + i * 170 + 40 * Math.sin(i + m), SH + 60 + m * 150 + 40 * (i % 2), 200, 60, '#ffffff', 'opacity="' + (.34 * sm(P(m, .1, .5)) * (1 - P(m, .7, 2.2))).toFixed(3) + '" filter="url(#b)"');
+    return s; }
+
+  var LET = { M: '#e4543f', O: '#f2c63c', N: '#3f7fa6', T: '#e4543f', U: '#f2c63c', E: '#3f7fa6', W: '#e4543f', D: '#3f7fa6', H: '#f2c63c', F: '#e4543f', R: '#f2c63c', I: '#3f7fa6' };
+  function door(day){ var s = DEFS + R(0, 0, 1080, 1920, 'url(#mint)') + R(40, 40, 1000, 1840, '#ffffff', 90, 'opacity=".07"') + R(64, 90, 22, 1740, '#ffffff', 11, 'opacity=".28"') + R(1046, 0, 34, 1920, '#2f6f69', 0, 'opacity=".45"');
+    s += R(902, 760, 74, 470, '#1d4a48', 37, 'opacity=".35" filter="url(#b)"') + R(888, 740, 70, 470, 'url(#chr)', 35) + R(902, 770, 12, 410, '#ffffff', 6, 'opacity=".9"');
+    day.split('').forEach(function(q, i){ var x = 235 + i * 220, r = [-7, 4, -3][i], y = 640 + [0, 18, -8][i]; s += G('<text x="8" y="12" font-size="290" font-family="Figtree,Arial,sans-serif" font-weight="800" text-anchor="middle" fill="#1d4a48" opacity=".35">' + q + '</text><text x="0" y="0" font-size="290" font-family="Figtree,Arial,sans-serif" font-weight="800" text-anchor="middle" fill="' + LET[q] + '">' + q + '</text>', at(x, y + 100, 1, r)); });
+    return s; }
+
+  var lastDay = '';
+  function seek(t){ t = Math.max(0, Math.min(DUR, t)); var i = 0; while (i < V.length - 1 && t >= V[i].b + .32) i++; var v = V[i], op = sm(P(t, v.a, v.a + .42)) * (1 - Math.pow(P(t, v.b, v.b + .3), 1.6));
+    $('in').innerHTML = inside(v, t); if (lastDay !== v.day){ $('door').innerHTML = door(v.day); lastDay = v.day; }
+    $('door').style.visibility = op > .985 ? 'hidden' : 'visible'; $('door').style.transform = 'rotateY(' + (-100 * op).toFixed(2) + 'deg)';
+    var push = 1 + .025 * P(t, Math.max(0, v.a), Math.min(v.b, DUR)); $('in').style.transformOrigin = '50% 55%'; if (v.set === 'two') push *= 1.07; $('in').style.transform = 'scale(' + push.toFixed(4) + ')'; }
+  // ---- the sound: real recordings only. The room and the fridge's own quiet hum, the door, one sound for every note ----
+  function sound(){ var Q = [{ clip: 'room', bed: true, at: 0, len: DUR, db: -53, lp: 900, fin: .1, fout: .6 }], n = 0, seen = {};
+    var one = function(c, at, db, len, o){ var q = { clip: c, at: +at.toFixed(3), from: 0, len: len, db: db }; for (var k in o || {}) q[k] = o[k]; var m = seen[c] = (seen[c] || 0) + 1; q.rate = +((q.rate || 1) * (1 + .03 * (m % 3 - 1))).toFixed(3); Q.push(q); };
+    V.forEach(function(v, i){ var a = v.a, last = i === V.length - 1;
+      if (a >= 0){ one('cloth_push1', a, -21, .3, { rate: .8, lp: 2600, pan: .5, fout: .15 }); one(i % 2 ? 'metal_tap' : 'tap2', a + .02, -24, .18, { rate: .8, lp: 4000, pan: .5 }); one('cup_down', a + .16, -27, .22, { rate: 1.5 + .05 * (i % 3), lp: 6500, pan: -.4 }); }   // the seal lets go, the bottles answer
+      if (v.set === 'two') { one('metal_tap', a + .5, -23, .2, { rate: .95, lp: 5000, pan: .3 }); }
+      if (v.yn) { one('paper_slide1', v.yn - .05, -21, .22, { lp: 7000 }); one('tap1', v.yn + .16, -15, .2, { rate: .9, lp: 4500 }); }
+      if (i === 0) { one('cup_down', .04, -25, .22, { rate: 1.5, lp: 6500, pan: -.4 }); one('paper_slide1', .18, -26, .22, { lp: 6000 }); }   // the door has just been pulled open
+      if (v.p && v.set === 'eaten') for (var j = 0; j < 4; j++) one(j % 2 ? 'spoon_stir' : 'spoon_mug', V[i - 1].b + .46 + j * .17, -22 + j % 2, .2, { from: .1 * j, rate: 1 + .05 * j, lp: 1500, pan: -.1, fout: .08 });   // behind the closed door, somebody is eating
+      if (v.set === 'pie2') for (j = 0; j < 3; j++) one(j % 2 ? 'spoon_stir' : 'spoon_mug', V[i - 1].b + .46 + j * .2, -22, .2, { from: .1 * j + .05, rate: 1.06 + .05 * j, lp: 1500, pan: -.1, fout: .08 });
+      if (!last){ one('door_in', v.b + .1, -30, .2, { rate: 1.1, lp: 2000, pan: .2 }); one('thud', v.b + .27, -15, .5, { rate: 1.05, lp: 1900, pan: .1, fout: .2 }); one('cup_down', v.b + .33, -26, .25, { rate: 1.42 + .04 * (i % 3), lp: 6000, pan: -.4 }); } });
+    return Q.sort(function(a, b){ return a.at - b.at; }); }
+  window.seek = window.render = seek; window.DURATION = DUR; window.COVER = 4.8; window.HOLDS = [[LINE + 1, DUR]]; window.setVoice = function(){}; window.VISITS = V; window.CUES = { dur: DUR, foley: sound() };
+  Promise.all([document.fonts.load("40px 'Permanent Marker'"), document.fonts.load("800 40px 'Figtree'"), document.fonts.load("700 40px 'Gaegu'"), document.fonts.load("600 84px 'Cormorant Garamond'")]).then(function(){ return document.fonts.ready; }).then(function(){ seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
