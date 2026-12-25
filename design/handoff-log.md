@@ -17,6 +17,7 @@ Format (at most 6 lines):
 - Client: "Are we auditing YouTube?" It was only Instagram. "Instagram collect" now runs scripts/yt-numbers.mjs after the audit numbers (read-only): all five channels, every Short since 23 Dec beside the same reel on Instagram at the same age, faults named. How to read it: runbook-daily step 2.
 - Watch time needs yt-analytics.readonly in the channel's sign-in (only re.toggle so far) and the YouTube Analytics API switched on in Google Cloud.
 - Reconnecting a YouTube channel now saves only when every box was ticked and the new key read the right channel; otherwise the old key stays and uploads carry on.
+- GET /api/yt/videos gives the app every Short of ours with its numbers (tables yt_video, yt_channel), filled by scripts/yt-numbers.mjs after each full collect; for the Library's YouTube side.
 
 ## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
 - The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
@@ -5536,3 +5537,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 25 Dec 07:07 IST (new-look web trials): showreel-104-eggphoto (2026-12-29 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).
+- 25 Dec 2026 ~07:40 IST (new-look web trials): openings checked with the captions covered: the picture alone must show the fault by 1.5 s. The photo reel (106) and the popup reel (116) did not, so both now start from the normal state and break in view, before their full renders.
+- 25 Dec 07:07 IST (new-look web trials): showreel-102-shycard (2026-12-28 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.

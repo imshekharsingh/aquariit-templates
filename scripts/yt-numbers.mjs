@@ -4,6 +4,7 @@
 //   YT <ch> <reel>: age | views, likes, comments | the same reel's Instagram views when IT was that old | anything wrong (not public, not processed, blocked)
 //   YT_WATCH <ch>: watch time and the share still there at 3 s, only for a channel whose sign-in gave yt-analytics.readonly and with YouTube's Analytics API
 //   switched on in Google Cloud (YouTube fills these 2-3 days late); otherwise one line saying which of the two is missing.
+//   Then it hands each channel's list to the app (POST /api/yt/videos), which the Library shows. A channel that could not be read in full is not sent.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE, YT_FROM (default 2026-12-23, the first studio Shorts)
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -48,11 +49,11 @@ async function main() {
     const acc = await site('/api/yt/access?ch=' + ch, { method: 'POST' }); if (!acc.access_token) { console.log(`AUDIT_YT ${ch}: not read (${String(acc.message || acc.error).slice(0, 120)})`); continue; }
     const get = async (url) => { const r = await fetch(url, { headers: { Authorization: 'Bearer ' + acc.access_token } }); return { ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) }; };
     const c = await get(`${API}/channels?part=statistics,contentDetails&mine=true`), me = c.ok && (c.j.items || [])[0]; if (!me) { console.log(`AUDIT_YT ${ch}: not read (YouTube answered ${c.status})`); continue; }
-    const ids = []; let page = '';
-    for (let i = 0; i < 4; i++) { const l = await get(`${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${me.contentDetails.relatedPlaylists.uploads}${page && '&pageToken=' + page}`), it = l.j.items || [];
+    const ids = []; let page = '', whole = true;
+    for (let i = 0; i < 40; i++) { const l = await get(`${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${me.contentDetails.relatedPlaylists.uploads}${page && '&pageToken=' + page}`), it = l.j.items || []; if (!l.ok && l.status !== 404) whole = false;   // 404 = nothing uploaded yet
       ids.push(...it.filter((x) => (x.contentDetails.videoPublishedAt || '9') >= FROM).map((x) => x.contentDetails.videoId)); page = l.j.nextPageToken; if (!page || !it.length || (it.at(-1).contentDetails.videoPublishedAt || '9') < FROM) break; }
     const vids = [];
-    for (let i = 0; i < ids.length; i += 50) { const v = await get(`${API}/videos?part=snippet,statistics,status,contentDetails,processingDetails&id=${ids.slice(i, i + 50).join(',')}`);
+    for (let i = 0; i < ids.length; i += 50) { const v = await get(`${API}/videos?part=snippet,statistics,status,contentDetails,processingDetails&id=${ids.slice(i, i + 50).join(',')}`); if (!v.ok) whole = false;
       for (const x of v.j.items || []) vids.push({ id: x.id, title: x.snippet.title, tags: x.snippet.tags, born: Date.parse(x.snippet.publishedAt), st: x.statistics || {}, status: x.status, processing: (x.processingDetails || {}).processingStatus,
         region: (x.contentDetails || {}).regionRestriction, ageLimit: ((x.contentDetails || {}).contentRating || {}).ytRating === 'ytAgeRestricted', seconds: isoSeconds(x.contentDetails.duration) }); }
     const ig = await site(`/api/perf?days=60&extra=1&account=${encodeURIComponent((cfg.channels[ch] || {}).account || '')}`);
@@ -62,13 +63,19 @@ async function main() {
       + (pairs.length ? `; same ${pairs.length} reels at the same age: YouTube ${med(pairs.map((r) => r.n))}, Instagram ${med(pairs.map((r) => r.x.views))}` : ''));
     for (const r of rows) console.log(`YT ${ch} ${r.reel || '"' + r.title.slice(0, 60) + '"'}: ${ageOf(r.h)} old | ${r.n ?? '?'} views, ${r.st.likeCount ?? '?'} likes, ${r.st.commentCount ?? '?'} comments | `
       + (r.x ? `Instagram at ${ageOf(r.x.h)}: ${r.x.views} views` : 'no Instagram reading at that age') + ` | ${r.id}${faultOf(r) ? ' | WRONG: ' + faultOf(r) : ''}`);
+    const watch = new Map(), num = (x) => (x == null ? null : +x), send = async () => {
+      if (!whole) { console.log(`YT_SAVE ${ch}: not sent, YouTube did not answer everything`); return; }
+      const r = await fetch(SITE + '/api/yt/videos', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ ch, subscribers: me.statistics.hiddenSubscriberCount ? null : num(me.statistics.subscriberCount), from: FROM + 'T00:00:00Z',
+        videos: rows.map((r) => ({ id: r.id, reel: r.reel, title: r.title, publishedAt: new Date(r.born).toISOString(), views: r.n, likes: num(r.st.likeCount), comments: num(r.st.commentCount), seconds: r.seconds, status: r.status.privacyStatus, fault: faultOf(r), ...(watch.get(r.id) || {}) })) }) });
+      console.log(`YT_SAVE ${ch}: ${r.ok ? rows.length + ' Shorts in the app' : 'the app answered ' + r.status}`); };
     const q = (o) => get(`${AN}?${new URLSearchParams({ ids: 'channel==MINE', startDate: FROM, endDate: today, ...o })}`);
     const w = await q({ metrics: 'engagedViews,views,averageViewDuration,averageViewPercentage,subscribersGained', dimensions: 'video', sort: '-views', maxResults: '50' });
-    if (!w.ok) { const why = JSON.stringify(w.j.error || {}); console.log(`YT_WATCH ${ch}: ${/accessNotConfigured|SERVICE_DISABLED|has not been used/.test(why) ? 'YouTube Analytics API is switched off in Google Cloud' : /insufficient|SCOPE/i.test(why) ? 'the sign-in has no analytics permission' : `not read (${w.status} ${String((w.j.error || {}).message || '').slice(0, 120)})`}`); continue; }
+    if (!w.ok) { const why = JSON.stringify(w.j.error || {}); console.log(`YT_WATCH ${ch}: ${/accessNotConfigured|SERVICE_DISABLED|has not been used/.test(why) ? 'YouTube Analytics API is switched off in Google Cloud' : /insufficient|SCOPE/i.test(why) ? 'the sign-in has no analytics permission' : `not read (${w.status} ${String((w.j.error || {}).message || '').slice(0, 120)})`}`); await send(); continue; }
     if (!(w.j.rows || []).length) console.log(`YT_WATCH ${ch}: allowed, no numbers yet (YouTube fills them 2-3 days late)`);
-    for (const [id, eng, views, sec, share, subs] of w.j.rows || []) { const r = rows.find((x) => x.id === id); if (!r) continue;
+    for (const [id, eng, views, sec, share, subs] of w.j.rows || []) { const r = rows.find((x) => x.id === id); if (!r) continue; watch.set(id, { watchSeconds: sec, watchPct: share });
       const k = await q({ metrics: 'audienceWatchRatio', dimensions: 'elapsedVideoTimeRatio', filters: 'video==' + id });
       console.log(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`); }
+    await send();
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

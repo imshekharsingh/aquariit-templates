@@ -80,6 +80,15 @@
       "since": "2026-12-24T22:32:00Z"
     },
     {
+      "day": "2026-12-28",
+      "reel": "showreel-102-shycard",
+      "kind": "experiment",
+      "first_line": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.",
+      "why": "Experiment 14: the paper look (client 24 Dec: one new-look trial a day). A card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-25T02:08:00Z"
+    },
+    {
       "day": "2026-12-29",
       "reel": "showreel-104-eggphoto",
       "kind": "experiment",
