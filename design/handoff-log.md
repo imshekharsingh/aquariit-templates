@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:40 IST · claude/project-thread-rc961b · Teapot and jeans: nothing behind the words
+- teapot.py: from 9.6 s the camera stands further back, so the whole pot stays below the words (before, the lid passed behind them). Not rendered yet; the queue takes it from main.
+- jeans_rivets.captions.json: "the stitches snap / one by one," is two single lines, clear of the phone.
+
 ## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
 - The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
 - The queue redoes only frames 472-593 (`first`), then finishes the film again. Sound, captions and length don't change.
