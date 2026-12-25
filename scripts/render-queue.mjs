@@ -25,8 +25,8 @@ export function check(id, e) {      // -> the problem in words, or ''
   return '';
 }
 export const machines = (e) => e.machines || Math.min(+e.inputs.at_once, +e.inputs.parts);
-// 90 s a 1080p frame is what this week's scenes took on the slower machines (50-95 s, whatever the samples); an entry's own "minutes" wins
-export const minutes = (e) => e.minutes || Math.ceil(e.inputs.frames * 90 / machines(e) / 60 + 10);
+// seconds a 1080p frame on the slower machines: up to 90 for web, Turns Out and story, 160 for Tech's detailed gadgets (refurb and power bank, 25 Dec 2026); an entry's own "minutes" wins
+export const minutes = (e) => e.minutes || Math.ceil(e.inputs.frames * (/^tech-/.test(e.inputs.name) ? 160 : 90) / machines(e) / 60 + 10);
 
 export function isRunOf(e, run) {
   if (Date.parse(run.created_at) < parseIst(e.since)) return false;
