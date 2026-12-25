@@ -18,8 +18,7 @@
   "from": 1.45,
   "to": 3.45,
   "lines": [
-   "{o:20,000} pascals",
-   "of suction."
+   "{o:20,000 pascals} of suction."
   ],
   "y": 222
  },
