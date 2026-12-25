@@ -207,7 +207,8 @@ async function perfDb(env) {
     env.DB.prepare(READS_SQL),
   ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
     // 25 Dec 2026: the database may read 5 million rows a day, and a scan counts every row it passes. Test: scripts/qa/perf-reads-test.mjs
-    .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)')]));
+    .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)'),
+      env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_posted ON ig_media (posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_accounts_user ON ig_accounts (username, day)')]));
     perfReady = true; }
   return env.DB;
 }
@@ -219,6 +220,8 @@ export const SKIP_SQL = `SELECT m.ig_id, COALESCE((SELECT CASE WHEN extra LIKE '
   (SELECT CASE WHEN extra LIKE '%reels_skip_rate%' THEN extra END FROM ig_media_runs WHERE ig_id = m.ig_id ORDER BY at DESC LIMIT 1 OFFSET 1)) AS extra FROM ig_media m WHERE m.username = ?1`;
 // CROSS JOIN keeps the order: this account's posts first, then each post's own rows by key
 export const RUNS_SQL = 'SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media m CROSS JOIN ig_media_runs r ON r.ig_id = m.ig_id AND r.at >= ?2 WHERE m.username = ?1 ORDER BY r.at';
+// every account's name, one index step each (a plain DISTINCT reads every row of every day)
+export const NAMES_SQL = 'WITH RECURSIVE n(username) AS (SELECT MIN(username) FROM ig_accounts UNION ALL SELECT (SELECT MIN(a.username) FROM ig_accounts a WHERE a.username > n.username) FROM n WHERE n.username IS NOT NULL) SELECT username FROM n WHERE username IS NOT NULL';
 export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day >= ?2 WHERE m.username = ?1 ORDER BY x.day';
 async function perfApi(request, env, p, url) {
   let db;
@@ -265,7 +268,7 @@ async function perfApi(request, env, p, url) {
     const who = nStr(url.searchParams.get('account'), 60);
     const acc = who ? await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_accounts WHERE username = ?2 ORDER BY day DESC LIMIT ?1').bind(days, who).all()
       : await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_account ORDER BY day DESC LIMIT ?1').bind(days).all();
-    const names = await db.prepare('SELECT DISTINCT username FROM ig_accounts').all();
+    const names = await db.prepare(NAMES_SQL).all();
     const media = await db.prepare(`SELECT m.ig_id, m.username, m.template_id, m.permalink, m.posted_at, m.caption, m.kind, m.duration_s, x.day AS metrics_day,
       x.views, x.reach, x.likes, x.comments, x.saves, x.shares, x.watch_avg_ms, x.watch_total_ms
       FROM ig_media m LEFT JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = m.ig_id)
@@ -1293,16 +1296,18 @@ export function outItems({ posts = [], trials = [], ticks = [], media = {}, shor
   const last = (x) => Math.max(Date.parse(x.ig.at) || 0, x.yt && x.yt.st === 'up' ? Date.parse(x.yt.at) || 0 : 0);
   return out.sort((a, b) => last(b) - last(a));
 }
-let outReady = false;
+let outReady = false, outIndexed = false;
 async function outApi(request, env) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ items: [] }) : jres({ error: 'forbidden' }, 403);
   if (!env.DB) return jres({ error: 'no-db' }, 501);
   try {
     if (!outReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS out_seen (key TEXT PRIMARY KEY, at TEXT NOT NULL)'); outReady = true; }
     await postDbOf(env); await trialDb(env); await ytDb(env); await notifyDb(env);
+    // the open app asks this every minute: only the last 3 days' rows may be read. Never a reason to fail, and nothing the uploader waits for.
+    if (!outIndexed) { await env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS reel_uploaded_at ON reel_uploaded (at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS notif_log_at ON notif_log (at)')]).catch(() => {}); await perfDb(env).catch(() => {}); outIndexed = true; }
     const all = async (q, ...a) => ((await env.DB.prepare(q).bind(...a).all()).results || []), old = new Date(Date.now() - 3 * DAY_MS).toISOString(), opt = (p) => p.catch((e) => { if (/no such table/i.test(String(e && e.message))) return []; throw e; });
     const [posts, trials, ticks, md, sh, once, al, seen, conn, caps] = await Promise.all([all('SELECT * FROM ig_publish WHERE at > ?1', old), all('SELECT * FROM ig_trial WHERE at > ?1', old), opt(all('SELECT id, at FROM reel_uploaded WHERE at > ?1', old)),
-      opt(all('SELECT template_id, permalink FROM ig_media WHERE posted_at > ?1 AND template_id IS NOT NULL', old)), opt(all('SELECT * FROM shorts_post')), opt(all('SELECT channel, reel, state, url, at FROM yt_once')), opt(all("SELECT key FROM notif_log WHERE key LIKE 'short-guard:%' AND at > ?1", old)),
+      opt(all('SELECT template_id, permalink FROM ig_media WHERE posted_at > ?1 AND template_id IS NOT NULL ORDER BY +rowid', old)), opt(all('SELECT * FROM shorts_post')), opt(all('SELECT channel, reel, state, url, at FROM yt_once')), opt(all("SELECT key FROM notif_log WHERE key LIKE 'short-guard:%' AND at > ?1", old)),
       all('SELECT key FROM out_seen'), all('SELECT ch, channel_id FROM yt_conn'), captionsOf(env)]);
     const items = outItems({ posts, trials, ticks, media: Object.fromEntries(md.map((r) => [r.template_id, r.permalink])), shorts: Object.fromEntries(sh.map((r) => [r.key, r])), once, alerts: al.map((r) => r.key), seen: seen.map((r) => r.key),
       conn: Object.fromEntries(conn.map((r) => [r.ch, r.channel_id])), ytOn: Object.fromEntries(Object.entries((AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.channels) || {}).map(([k, v]) => [k, !!v.on])), chOf: (n) => chOfReel(n, caps[n] || {}) });
