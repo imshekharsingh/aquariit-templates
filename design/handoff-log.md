@@ -11,7 +11,6 @@ Format (at most 6 lines):
 ## 25 Dec 2026 ~08:10 IST · claude/project-thread-qystso · Laptop reel (Tech, Thu 7 Jan) and stronger Tech openings
 - New: "Shut your laptop down every night, or just close the lid?" scene lap.py, voiced/lap.json + mix_lap.py, lap.captions.json, cover, hidden row, render-queue file (after the robot vacuum). Passed by the coordinator as a small cut.
 - Openings must show the question with the words covered: air fryer now starts with fryer and oven in one picture (af.py), robot vacuum shows both numbers from frame 0 while each robot cleans the same short line of crumbs (rv.py; its private sound must be built again, blender-sound.yml, reel vac).
-- tech-robot-vacuum is `ready: false` until its new opening has passed; set it back to true with that change.
 - Tech rows need six keywords, a format and a device: filled in for the five waiting reels.
 
 ## 25 Dec 2026 ~07:50 IST · claude/youtube-in-audit · YouTube joins the morning numbers
