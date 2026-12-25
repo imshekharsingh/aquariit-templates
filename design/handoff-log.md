@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~10:50 IST · claude/shorts-tabwiggle · YouTube words for the tab wiggle repost
+- templates/studio/shorts.json: words for showreel-46-tabwiggle (repost trial Thu 31 Dec); no "ok" line on purpose, so only the client's approval in the app releases it.
+- Older-reels queue: 36-tabs moved up to Mon 28 Dec, so two tab topics are not one day apart on the channel; 15-transform Tue 29, 16-balance Wed 30, 29-flash stays Thu 31.
+
 ## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
 - Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
 - Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
