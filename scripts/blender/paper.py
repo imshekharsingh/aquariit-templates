@@ -71,7 +71,7 @@ def shot(cam,f,keys,side=-1):
 # --- parts every dark reel uses
 def desk(): return mesh('desk',[(-150,-150,TABLE),(150,-150,TABLE),(150,150,TABLE),(-150,150,TABLE)],[(0,1,2,3)],[mat('desk',(.0125,.0135,.030),.55,sheen=.1)],smooth=False)
 
-def finger(): return lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
+def finger(white=False): return lathe('touch',[(0,0),(.66,0),(.80,.10),(.80,.24),(.66,.36),(0,.38)],m=mat('touch',(.97,.95,.90),.12,trans=.12,ior=1.3,coat=1.) if white else mat('touch',(1.,.10,.03),.15,trans=.35,ior=1.3,coat=1.),seg=72,bevel=.03)
 
 def codecard(path,w,h,at,frames,C):
     "the white code card: it flops down from the right at `at`; place() it on every frame"

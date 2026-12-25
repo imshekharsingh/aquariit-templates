@@ -9418,7 +9418,7 @@
   "engine": "blender",
   "postOn": "2026-12-28",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does your card shake when you point at it? 🏺 It jumps up, loses the mouse, drops, and jumps again.\n\nThe hover is on the thing that moves. When the card lifts out from under the pointer it isn't hovered any more, so it falls back, and the loop starts over. Put the hover on a wrapper that never moves, and lift the card inside it.\n\n.slot:hover .card { translate: 0 -20px; }\n\nYou see it at the bottom edge of the card, so test there.\n\nSend this to whoever built the card that won't sit still.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a card jumps away from the mouse, falls back onto it and shakes; with the hover on the slot around it, it lifts once and stays.",
@@ -9459,7 +9459,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.7
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film passed on frames; new cover",
+   "by": "coordinator 25 Dec 07:07 IST",
+   "at": "2026-12-25T01:37:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-104-eggphoto": {
   "channel": "web",
