@@ -69,5 +69,9 @@ async function main(cmd, max) {
   if (cmd === 'list') return;
   let n = 0, b = 0; for (const r of rows.filter((x) => x.go)) { if (max && b + r.size > max * 1e6) break; await c.del(r.key); n++; b += r.size; }
   console.log(`CLEARED ${n} files, ${(b / 1e9).toFixed(2)} GB`);
+  // look again: every file that was meant to stay is still there, the finished films and covers above all
+  const left = new Set((await c.list()).map((f) => f.key)), go = new Set(rows.filter((r) => r.go).map((r) => r.key)), lost = files.filter((f) => !go.has(f.key) && !left.has(f.key)).map((f) => f.key);
+  if (lost.length) throw new Error(`${lost.length} other files are gone since the start (replaced or removed by another job?): ${lost.slice(0, 5).join(', ')}`);
+  console.log(`CHECKED: all ${files.length - go.size} other files are still there, ${[...left].filter((k) => /^v\/showreel-[a-z0-9-]+\.mp4$/.test(k)).length} finished films among them`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv[2], +process.argv[3] || 0).catch((e) => { console.log('::error::' + e.message); process.exit(1); });
