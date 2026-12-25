@@ -36,7 +36,7 @@ SCRIPT: Why is your icon glowing in a square? You put a shadow on the picture, a
 10. Facts: PASS: MDN drop-shadow()
 11. Post data: PASS: captions.json showreel-109-glowbox, channel web, postOn 2027-01-02 14:00, hidden true until the finish render; series Nº 91
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered with the new opening as a preview (run 51705447955), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-109-glowbox.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end
