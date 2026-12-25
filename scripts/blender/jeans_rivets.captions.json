@@ -58,12 +58,12 @@
   [
    16.35,
    17.9,
-   "the dot is a rivet."
+   "the dot\nis a rivet."
   ],
   [
    17.95,
    19.65,
-   "It clamps the cloth together,"
+   "It clamps\nthe cloth together,"
   ],
   [
    19.65,
@@ -88,7 +88,9 @@
   ],
   [
    15.6,
-   22.18
+   22.18,
+   1360,
+   100
   ]
  ],
  "end": [
