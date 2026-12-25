@@ -57,7 +57,7 @@ const queue = (PLAN.queue || []).filter((q) => q && q.day >= DAY);
 // --ahead N: the reels lined up for today and the next N days, one "AHEAD <reel> <ig_id> <first post day>" line each, so the morning run
 // (trial-daily.yml mode=prepare) puts their videos back in the store and the client can watch each one in the app before it goes out
 if (has('--ahead')) {
-  const n = Math.max(0, Math.min(7, +opt('--ahead', '2') || 2)), last = new Date(Date.parse(DAY + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const n = Math.max(0, Math.min(10, +opt('--ahead', '2') || 2)), last = new Date(Date.parse(DAY + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
   // 22 Dec 2026 (client: two winner reposts a week from Thu 24, beside the daily trial): the reposts lined up in the window get their videos too
   const reposts = (PLAN.reposts || []).filter((q) => q && q.reel && q.day >= DAY && q.day <= last);
   for (const q of [...queue.filter((x) => x.day <= last), ...reposts]) { const b = best.get(q.reel); console.log(`AHEAD ${q.reel} ${(b && b.id) || '-'} ${b && b.first ? String(b.first).slice(0, 10) : '-'}`); }

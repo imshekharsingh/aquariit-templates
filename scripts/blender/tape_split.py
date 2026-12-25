@@ -48,29 +48,31 @@ def haze():
     "beyond the table the camera sees the table's own colour, not a grey sky; the light in the room stays the same"
     w=S.world.node_tree; out=next(n for n in w.nodes if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; b=w.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value=(.335,.47,.335,1); b.inputs[1].default_value=1.; lp=w.nodes.new('ShaderNodeLightPath'); mx=w.nodes.new('ShaderNodeMixShader'); w.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); warm=w.nodes.new('ShaderNodeBackground'); warm.inputs[0].default_value=(.95,.86,.66,1); m0=w.nodes.new('ShaderNodeMixShader'); w.links.new(lp.outputs['Is Transmission Ray'],m0.inputs[0]); w.links.new(old,m0.inputs[1]); w.links.new(warm.outputs[0],m0.inputs[2]); w.links.new(m0.outputs[0],mx.inputs[1]);      # what shows through the tea is warm light
     w.links.new(b.outputs[0],mx.inputs[2]); w.links.new(mx.outputs[0],out.inputs[0])
-CUTS=[0,3.4,10.2,18.0,END]
+CUTS=[0,3.4,10.2,13.05,18.0,END]
 def state(t):
-    n=max(i for i in range(4) if t>=CUTS[i])
+    n=max(i for i in range(5) if t>=CUTS[i])
     if n==0: f=-4.2+9.6*e(t,-.6,1.9)+30*max(0,t-1.62)**2; set_tape(f,-4.,4.6,.30,2.72)                      # the tears are already running; the point snaps free
     if n==1: f=-3.4+1.1*e(t,3.6,5.8)+4.6*e(t,6.9,9.6); set_tape(f,-2.0,4.9,1.1-.80*e(t,3.9,5.3),2.62,fold=e(t,4.6,5.4))      # the fold, and the way it shrinks
-    if n==2:
-        u=min(1,max(0,(t-12.1)/4.05)); f=-6.6+15.4*(.72*u+.28*u*u*(3-2*u));      # slowly, one even pull
+    if n==2: f=-5.2+.25*e(t,10.3,11.2)+9.95*e(t,11.4,12.15)+30*max(0,t-12.05)**2; set_tape(f,-4.2,4.6,.30,2.72)      # "you're pulling too fast": one quick rip
+    if n==3:
+        u=min(1,max(0,(t-13.05)/3.1)); f=-3.0+11.8*(.9*u+.1*u*u*(3-2*u));      # slowly, one even pull, already on its way
         f=min(f,Y1-.03) if t<16.14 else Y1+.0001; fr=e(t,16.1,17.0); set_tape(f,99,100,.95,3.02,tail=f-Y0,free=fr,turn=max(0,t-16.6))
-    if n==3: f=-5.6+.5*e(t,18.3,19.3)+10.4*e(t,19.55,20.3)+30*max(0,t-20.2)**2; set_tape(f,-4.6,4.9,.32,2.72)      # and the friend rips it again, beside the whole strip
-    WHOLE.o.hide_render=n!=3; op=math.radians(13)*e(t,16.7,17.75) if n==2 else 0.
+    if n==4: f=-5.6+.5*e(t,18.3,19.3)+10.4*e(t,19.55,20.3)+30*max(0,t-20.2)**2; set_tape(f,-4.6,4.9,.32,2.72)      # and the friend rips it again, beside the whole strip
+    WHOLE.o.hide_render=n!=4; op=math.radians(13)*e(t,16.7,17.75) if n==3 else 0.
     for sg,o in zip((-1,1),FLAP): o.rotation_euler=(0,sg*op,0)
-    GL.location=(-5,24+[5*math.sin(t*.9),4-3*(t-3.4)/2,9-14*e(t,10.2,17.),6*math.sin((t-18)*.8)][n],30); GL.rotation_mode='QUATERNION'; GL.rotation_quaternion=(Vector((0,0,TOP))-GL.location).to_track_quat('-Z','Y')
+    GL.location=(-5,24+[5*math.sin(t*.9),4-3*(t-3.4)/2,5*math.sin((t-10.2)*.9+1.),9-14*e(t,10.2,17.),6*math.sin((t-18)*.8)][n],30); GL.rotation_mode='QUATERNION'; GL.rotation_quaternion=(Vector((0,0,TOP))-GL.location).to_track_quat('-Z','Y')
     return n
 CK={0:[(0,(5.5,-24,27.),(.1,.3,8.2),50,(0,0,8.),.5,-3),(3.4,(4.,-25,26.),(.1,.7,8.2),51,(0,2,8.),.5,-1)],
  1:[(3.4,(-7.,-15.,19.),(.9,1.1,8.4),53,(0,-1.4,8.2),.35,0),(6.6,(-6.,-15,18.6),(.9,1.5,8.4),53,(0,-1,8.2),.35,0),(10.2,(-4.,-15,20.5),(.5,3.2,8.2),53,(0,2.4,8.2),.4,0)],
- 2:[(10.2,(5.5,-24,26.),(.1,-.4,8.4),50,(0,-4,8.),.5,-1),(15.,(3.,-25,27.),(-.2,.5,8.6),48,(0,3,8.),.5,0),(18.,(2.,-26,28.),(-.6,.9,9.),46,(-1,0,9.),.6,1)],
- 3:[(18.,(4.0,-26,28.),(-.9,.6,8.4),47,(-1,0,8.),.5,-1),(END,(2.5,-26,28.),(-1.1,.6,8.4),47,(-1,0,8.),.5,0)]}
+ 2:[(10.2,(5.5,-24,27.),(.1,.3,8.2),50,(0,0,8.),.5,-3),(13.05,(4.4,-24.6,26.4),(.1,.6,8.2),51,(0,1.5,8.),.5,-1)],
+ 3:[(13.05,(4.2,-24.4,26.4),(0.,0.,8.5),49,(0,-1,8.),.5,-1),(15.,(3.,-25,27.),(-.2,.5,8.6),48,(0,3,8.),.5,0),(18.,(2.,-26,28.),(-.6,.9,9.),46,(-1,0,9.),.6,1)],
+ 4:[(18.,(4.0,-26,28.),(-.9,.6,8.4),47,(-1,0,8.),.5,-1),(END,(2.5,-26,28.),(-1.1,.6,8.4),47,(-1,0,8.),.5,0)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[CAM]+FLAP
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f); T=f/FPS_; n=max(i for i in range(4) if T>=CUTS[i]-1e-6)
+    S.frame_set(f); T=f/FPS_; n=max(i for i in range(5) if T>=CUTS[i]-1e-6)
     for d in(-1,1):
         g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
         for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')

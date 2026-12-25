@@ -111,6 +111,8 @@ jobs:
           COMMENTS_LIMIT: ${{ inputs.comments_limit }}
           REFRESH: ${{ inputs.refresh }}
         run: |
+          # 25 Dec 2026: the app's database is near its daily read limit, so no number read before its reset (Sat 26 Dec 05:30 IST). Post checks still run
+          if [ "$MODE" = "fallback" ] && [ "$(date +%s)" -lt "$(date -d 2026-12-26T05:30:00+05:30 +%s)" ]; then echo "SKIPPED: no number read before the database limit resets at 05:30 IST"; exit 0; fi
           case "$MODE" in post) flags="--post-check" ;; numbers) flags="--midday" ;; fallback) flags="--midday --if-stale 7" ;; *) flags="--all" ;; esac
           if [ -n "$MEDIA_CHECK" ]; then node scripts/ig-collect.mjs --media-check "$MEDIA_CHECK" ${MEDIA_AT:+--at "$MEDIA_AT"} 2>&1 | tee collect.log; exit 0; fi
           if [ "$COMMENTS" = "true" ]; then

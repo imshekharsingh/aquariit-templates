@@ -2,7 +2,7 @@
 the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
   {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
 "plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words (0.5 = half of that);
-"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "title_x", "title_y" move the question; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] for one of them).
+"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "title_x", "title_y" move the question; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] or [from, to, y, px to the right] for one of them).
 The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
 import os
 from functools import lru_cache
@@ -43,7 +43,7 @@ class Titles:
             im = shadowed(im, k, *self.deep)
         if kind == 'cap' and self.s.get('plain'):
             z = self.s.get('size', 1); f = font(px(60 * z))
-            for i, s in enumerate(key[1].split('\n')): d.text(((w - d.textlength(s, font=f)) / 2, px((key[2] if key[2:] else 326) + 70 * z * i)), s, font=f, fill=PAPER)
+            for i, s in enumerate(key[1].split('\n')): d.text(((w - d.textlength(s, font=f)) / 2 + px(key[3] if key[3:] else 0), px((key[2] if key[2:] else 326) + 70 * z * i)), s, font=f, fill=PAPER)
             im = shadowed(im, k, *self.deep)
         elif kind == 'cap':
             f = font(px(48)); L = key[1].split('\n'); tw = max(d.textlength(s, font=f) for s in L); y0 = px(330); d.rounded_rectangle([(w - tw) / 2 - px(30), y0, (w + tw) / 2 + px(30), y0 + px(58 * len(L) + 32)], px(18), fill=INK)
@@ -72,10 +72,10 @@ class Titles:
             im = self.layer(key); frame.paste(im, (0, round(dy * self.k)), im.getchannel('A').point(lambda v: int(v * min(1, a))))
         S = self.s; _, a, b = S['hook']; q, c, e = S['title']; r = lambda x: max(0, min(1, x))
         if a <= t < b: put(('hook',), 1 if a == 0 else r((t - a) / .1))
-        low = next((c[2] if c[2:] else S.get('close_y', 1440) for c in S.get('close', []) if c[0] <= t < c[1]), 0)      # a close-up fills the top of the frame: the series line rests and the captions move to the clear space below
+        now = next((c for c in S.get('close', []) if c[0] <= t < c[1]), None); low = (now[2] if now[2:] else S.get('close_y', 1440)) if now else 0; dx = now[3] if now and now[3:] else 0      # a close-up fills the top of the frame: the series line rests and the captions move to the clear space below
         if t >= c and not low: put(('head',), r((t - c) / .15))
         if c <= t < e: put(('title',), min(r((t - c) / .15), r((e - t) / .12)), 26 * (1 - r((t - c) / .3)) ** 2)
         for x, y, s in S['captions']:
-            if x <= t < y: put(('cap', s, low) if low else ('cap', s), .4 + r((t - x) / .1))
+            if x <= t < y: put(('cap', s, low, dx) if low else ('cap', s), .4 + r((t - x) / .1))
         if t >= S['end'][2]: put(('end',), r((t - S['end'][2]) / .2), 50 * (1 - r((t - S['end'][2]) / .35)) ** 2)
         return frame
