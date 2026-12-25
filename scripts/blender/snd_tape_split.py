@@ -16,7 +16,7 @@ CUES = [dict(kind='rec', **c) for c in (
     dict(clip='peel_rip', at=0., g=.10, len=1.85), dict(clip='peel_snap', at=1.88, g=.10, hit=True),        # the tears run, the point snaps free
     dict(clip='peel_slow', at=3.7, g=.07, len=2.2), dict(clip='peel_rip', at=7.0, g=.07, rate=.9),       # the fold, then the tears run inward
     dict(clip='peel_slow', at=12.05, g=.045, len=4.1, rate=.9),                                            # slowly
-    dict(clip='paper_open', at=16.75, g=.14),                                                            # the flaps give a little
+    dict(clip='paper_open', at=16.95, g=.14),                                                            # the flaps give a little
     dict(clip='peel_rip', at=19.5, g=.10, len=.85, rate=1.3), dict(clip='peel_snap', at=20.42, g=.12, hit=True))]      # and the friend rips it
 
 
