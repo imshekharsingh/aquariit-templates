@@ -27,6 +27,10 @@ Stage board (owner, 24 Nov 2026): at every stage change of a reel build (researc
    so its verdict prints by itself at 24 h and 72 h; its review file's item 1 scores the rulebook as "rule N pass|fail". Choose hooks and topics with
    AUDIT_SIGNALS' audience (countries, cities, onlineHoursIST) and its "early" line (a "slow start" is not a verdict until 24 h). Instagram collect also runs
    at about 10:53 IST; the early builds read the nightly numbers.
+   **YouTube too (client, 25 Dec 2026: "Are we auditing YouTube?"):** the same run's next step prints AUDIT_YT (per channel: subscribers, median views, the same
+   reels on Instagram at the same age), one YT line per Short and YT_WATCH (watch time, share still there at 3 s, 2-3 days late). Act on every "WRONG:" that
+   day (tell "Upload every reel to Shorts"). Under 10 Shorts on a channel, or a Short younger than 48 h, is too early for a verdict: never change a reel on it.
+   YouTube counts a view when a Short starts playing, Instagram shows plays: compare the direction, not the exact number. The card gets one YouTube line.
    **What you write (plain words only):** the card is at most 6 lines, dispatched with the "Audit card" workflow (kind audit, id audit-YYYY-MM-DD; format in
    scripts/post-card.mjs: `points` = the lines, no `channels` needed):
    1. One plain line on how the channels did yesterday, in words: "Web did well: 2,700 people saw it, above usual."

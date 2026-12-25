@@ -132,6 +132,13 @@ jobs:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/audit-numbers.mjs
+      - name: YouTube numbers (AUDIT_YT, YT and YT_WATCH lines beside the Instagram ones; client 25 Dec 2026; scripts/yt-numbers.mjs; read-only)
+        if: success() && inputs.comments != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
+        continue-on-error: true
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/yt-numbers.mjs
       - name: Keep the winners (client 19 Dec 2026, scripts/keep-winners.sh) - a reel at 1,500+ views is copied to c/keep/ so it can be a trial reel months later
         if: success() && inputs.comments != true && inputs.dry != true && inputs.state_only != true && !(inputs.post_check == true || (github.event_name == 'schedule' && github.event.schedule != '23 5 * * *' && github.event.schedule != '14 20 * * *'))
         continue-on-error: true
