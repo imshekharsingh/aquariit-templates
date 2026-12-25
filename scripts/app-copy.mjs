@@ -21,7 +21,7 @@ export async function collect(q, at) {
   const all = await q("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\' ORDER BY name"), tables = {}, left = [];
   for (const t of all) {
     if (!COPY.includes(t.name) || NEVER.test(t.name)) { left.push(t.name); continue; }
-    const rows = []; for (let n = 0; ; n += 5000) { const r = await q(`SELECT * FROM "${t.name}" ORDER BY rowid LIMIT 5000 OFFSET ${n}`); rows.push(...r); if (r.length < 5000) break; }
+    const rows = []; for (let last = -1; ; ) { const r = await q(`SELECT rowid AS _row, * FROM "${t.name}" WHERE rowid > ${last} ORDER BY rowid LIMIT 5000`); if (r.length) last = r.at(-1)._row; rows.push(...r.map(({ _row, ...x }) => x)); if (r.length < 5000) break; }   // from the last row on: an OFFSET would read every earlier row again
     if (SECRET.test(JSON.stringify(rows))) throw new Error(`${t.name} holds something that looks like a key: nothing was copied`);
     tables[t.name] = { sql: t.sql, rows, sha: hash(rows) };
   }
