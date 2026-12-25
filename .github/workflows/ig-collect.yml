@@ -54,7 +54,7 @@ on:
         required: false
         default: ''
       profiles:
-        description: Read-only PROFILE lines (name, handle, bio, link of each account; scripts/ig-profiles.mjs), nothing else runs and nothing is saved
+        description: Read-only PROFILE lines (name, handle, bio, link of each account; scripts/profiles-read.mjs), nothing else runs and nothing is saved
         type: boolean
         default: false
       state_only:
@@ -93,7 +93,7 @@ jobs:
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
           INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
-        run: node scripts/ig-profiles.mjs
+        run: node scripts/profiles-read.mjs
       - name: Collect
         if: inputs.state_only != true && inputs.profiles != true
         env:
