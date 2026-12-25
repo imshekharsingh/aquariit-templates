@@ -23,11 +23,13 @@ def put(t0,s,pan=0.):
 room=np.stack([loop('364106',1.25,1.4),loop('364106',1.15,1.5)],1)*.0055
 S=D_['shots']; bell=lambda a,b,f=.5: ev(a,a+f)*(1-ev(b-f,b))
 motor=loop('28013',.6,4.4,.6,120,-4); rug=loop('144873',4.6,4.,.6,150,-2)
-m_=.9*bell(S[0]-.3,S[0]+1.4,.5)+.55*bell(S[2]+1.7,S[3]+.1,.5)+.5*bell(S[3],S[5]+.0,.6)+.8*bell(S[5]+.1,S[5]+1.7,.4)+.45*bell(S[5]+1.5,S[5]+3.1,.7)
+m_=.9*bell(S[0]-.3,S[0]+3.0,.6)+.55*bell(S[2]+1.7,S[3]+.1,.5)+.5*bell(S[3],S[5]+.0,.6)+.8*bell(S[5]+.1,S[5]+1.7,.4)+.45*bell(S[5]+1.5,S[5]+3.1,.7)
 r_=.9*bell(S[2]+1.9,S[3]+.1,.6)+.8*bell(S[3]+5.3,S[5]+.1,.7); fx+=(.012*motor*m_+.016*rug*r_)[:,None]
 def knock(t0,g,p=0,pan=0.): put(t0-.004,g*rec('330523',.008,.24,p,.12,80,up=24),pan)
-put(S[1]+1.5,.060*rec('344553',2.2,2.2,-3,.5,300)); knock(S[0]+1.05,.05,-4); knock(S[0]+4.18,.09,3,.3)
+put(S[1]+1.5,.060*rec('344553',2.2,2.2,-3,.5,300)); knock(S[0]+4.18,.09,3,.3)
 put(S[5]+1.48,.10*rec('403541',.45,.4,-5,.25,90)); knock(S[5]+1.50,.05,-8)
+cb=np.random.default_rng(5)                                                    # the crumbs going in, one light tick at a time
+for k in range(26): put(S[0]+.55+1.75*(k+cb.random()*.8)/26,(.010+.010*cb.random())*rec('330523',.008,.07,9+6*cb.random(),.05,900,up=8),-.4+.8*(k%2))
 hush=1.
 fx*=1.9; mix=room+fx*(d6*hush)[:,None]+vo[:,None]*1.05; mix[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None]
 raw=mix*.7/max(1,np.abs(mix).max()*.7/.97); sf.write('raw.wav',raw,SR)
