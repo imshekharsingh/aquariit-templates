@@ -52,4 +52,4 @@ CUES = [
 
 if __name__ == '__main__':
     foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1])
-    foley.master(sys.argv[1], sys.argv[1] if len(sys.argv) < 3 else sys.argv[2], -18.)
+    foley.master(sys.argv[1], sys.argv[1] if len(sys.argv) < 3 else sys.argv[2], -15.)

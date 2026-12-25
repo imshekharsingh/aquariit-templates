@@ -64,14 +64,22 @@ def main(C, out_path):
     print(f'wrote {out_path}: {dur:.2f} s')
 
 
-def master(src, dst, target=-15.):
-    "for a Blender reel, which has no render step to level it: soft knee on the hits, then one gain to `target` LUFS with peaks under -1.5 dBFS"
-    def loud(f):
-        log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', f + 'ebur128', '-f', 'null', '-'], stderr=subprocess.PIPE, text=True, check=True).stderr
-        return float([r for r in log.splitlines() if r.strip().startswith('I:')][-1].split()[1])
-    fx = 'highpass=f=45,acompressor=threshold=-24dB:ratio=2:attack=3:release=120:knee=6,'; g = 0.
-    end = lambda: fx + f'volume={g:.2f}dB,alimiter=limit=0.7:attack=3:release=80:level=false,'
-    for _ in range(4): g += target - loud(end())
+def ride(x, lift=6., floor=-24.):
+    "lift the quiet events by level, so the hits need not be squashed: the gain follows the 0.4 s loudness slowly, at most `lift` dB, and leaves near-silence alone"
+    h = SR // 100; n = len(x) // h; k = np.hanning(41); q = np.hanning(61)
+    e = 10 * np.log10(np.convolve((x[:n * h] ** 2).mean(1).reshape(n, h).mean(1), k / k.sum(), 'same') + 1e-12); top = np.percentile(e, 95)
+    d = np.clip((top - e) * .6, 0, lift) * np.clip((e - top - floor) / 6, 0, 1); d = np.convolve(np.pad(d, 30, 'edge'), q / q.sum(), 'valid')
+    return x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * h + h / 2, d) / 20)[:, None]
+
+
+def master(src, dst, target=-14., lift=6.):
+    "for a Blender reel, which has no render step to level it: quiet events lifted, then one gain to `target` LUFS with true peaks under -2 dBTP (the limiter works at 192 kHz)"
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-af', 'highpass=f=45', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], stdout=subprocess.PIPE, check=True).stdout
+    y = ride(np.frombuffer(raw, '<f4').reshape(-1, 2).astype(float), lift).astype('<f4').tobytes(); pcm = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-']; g = 0.
+    fx = lambda: f'volume={g:.2f}dB,aresample=192000,alimiter=limit=0.75:attack=4:release=90:level=false,aresample={SR}'
+    for _ in range(5):
+        log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *pcm, '-af', fx() + ',ebur128', '-f', 'null', '-'], input=y, stderr=subprocess.PIPE, check=True).stderr.decode()
+        g += target - float([r for r in log.splitlines() if r.strip().startswith('I:')][-1].split()[1])
     tmp = dst + '.tmp.wav'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', end().rstrip(','), '-ar', str(SR), '-c:a', 'pcm_s16le', tmp], check=True); os.replace(tmp, dst)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *pcm, '-af', fx(), '-ar', str(SR), '-c:a', 'pcm_s16le', tmp], input=y, check=True); os.replace(tmp, dst)
     print(f'levelled to {target} LUFS (gain {g:.1f} dB)')

@@ -44,4 +44,4 @@ CUES = [
 for c in CUES:
     if c['at'] > 2.05: c['at'] = round(c['at'] + REST, 3)
 if __name__ == '__main__':
-    foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -18.)
+    foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -14.)
