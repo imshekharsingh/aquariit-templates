@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
+- The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
+- The queue redoes only frames 472-593 (`first`), then finishes the film again. Sound, captions and length don't change.
+- Pictures from private-view.mjs look a little greener than the film (their colour matrix); the stored film is right.
+
 ## 25 Dec 2026 ~06:50 IST · claude/project-thread-bauu45 · One Last Thing: 3D stories as loud as the others, Shorts words
 - scripts/showreel/foley.py master(): lifts quiet events by level (at most 6 dB), then one gain to -14 LUFS, true peak under -1.8. Spare key -14.1, half pencil -14.1, soup -14.6, button -15.2 (its taps would be squashed at -14).
 - The spare key's Blender finish has to be run again for the new sound. Button, soup and pencil pick it up by themselves.
