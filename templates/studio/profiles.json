@@ -1,6 +1,6 @@
 {
  "_doc": "Every channel profile item, for the app page and for sessions: exact text or file, where it goes, what it is for. state: ok = in place, check = differed or was missing when last read, he may have changed it since, todo = still to do. Content owner: thread \"Match channel branding across Instagram and YouTube\". Public repo: no keys or passwords.",
- "asOf": "25 Dec, 10:33",
+ "asOf": "25 Dec, 11:03",
  "channels": [
   {
    "key": "web",
@@ -266,9 +266,8 @@
        "text": "Turns Out",
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
-       "state": "todo",
-       "note": "Still \"Turns Out • Design Tips\" on 25 Dec, 10:33.",
-       "read": "2026-12-25T05:03:00Z"
+       "state": "ok",
+       "note": "Read 25 Dec, 11:03"
       },
       {
        "id": "handle",
