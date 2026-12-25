@@ -2,7 +2,7 @@
 // read-only on YouTube, Instagram and the app. Prints, for the daily run:
 //   AUDIT_YT <ch>: subscribers, how many studio Shorts and their median views, against the same reels on Instagram
 //   YT <ch> <reel>: age | views, likes, comments | the same reel's Instagram views when IT was that old | anything wrong (not public, not processed, blocked)
-//   YT_WATCH <ch>: watch time and the share still there at 3 s, only for a channel whose sign-in gave yt-analytics.readonly and with YouTube's Analytics API
+//   YT_WATCH <ch>: watch time and the share still there at 3 s, for every channel whose sign-in Google accepts (all five, 25 Dec) and with YouTube's Analytics API
 //   switched on in Google Cloud (YouTube fills these 2-3 days late); otherwise one line saying which of the two is missing.
 //   Then it hands each channel's list to the app (POST /api/yt/videos), which the Library shows. A channel that could not be read in full is not sent.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE, YT_FROM (default 2026-12-23, the first studio Shorts)
