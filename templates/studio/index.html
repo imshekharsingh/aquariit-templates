@@ -433,6 +433,9 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-v b { display: block; margin: 8px 0 1px; font: 650 19px/1.15 var(--disp); } .lab-v b.lab-hi { color: var(--good); } .lab-vs.four small { white-space: nowrap; } .lab-v small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--tx2); } .lab-v small.on { color: var(--c); font-weight: 600; } .lab-l { margin: 14px 0 0; padding: 12px 15px; border-radius: 16px; background: var(--s1); color: var(--tx2); } .lab-l b { color: var(--tx); } .lab-what { margin: 0; font: 650 19px/1.25 var(--disp); }
 .lab-tests h2 { margin-bottom: 12px; } .test { display: grid; gap: 6px; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); } .test > b { font-weight: 600; font-size: 16px; line-height: 1.3; } .test > span:not(.pill) { font-weight: 600; font-size: 14px; } .test .res { color: var(--good); } .test small { color: var(--mut); font-size: 13.5px; }
 .tst { gap: 6px !important; } .tst h3 { margin: 12px 0 0; font: 650 16px/1.3 var(--disp); } .tst p { margin: 0; color: var(--tx2); } .tst .tl { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--s2); color: var(--tx); } .tst .tl span:last-child { color: var(--tx2); white-space: nowrap; }
+.plat { margin: 4px 0 14px; } .plat button { flex: 1; height: 42px; font-size: 16px; } .lib-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; } .lib-bar .btn { height: 44px; padding: 0 16px; font-size: 15px; } .lib-bar span { color: var(--mut); font-size: 13.5px; text-align: right; }
+.srt { gap: 22px !important; } .srt-g h3 { margin: 0 0 10px; font: 650 16px/1.2 var(--disp); } .srt-o { display: flex; flex-wrap: wrap; gap: 8px; } .srt-o .chip { height: 44px; padding: 0 16px; font-size: 15px; background: var(--s2); } .srt-o .chip[aria-pressed=true] { background: var(--tx); }
+.other { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; padding: 13px 15px; border-radius: 16px; background: var(--s1); } .other span { flex: 1; color: var(--tx2); font-size: 14px; } .other svg { width: 18px; height: 18px; color: var(--mut); }
 </style>
 </head>
 <body>
@@ -506,6 +509,7 @@ function load(){
     get('/api/trial').then(function(j){ S.trial = j; }),
     reviewLoad(), asksLoad(), outLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
+    get('/api/yt/videos').then(function(j){ S.ytv = j; keepSeen('ytv', j); }, function(){ S.ytv = S.ytv || lastSeen('ytv') || false; }),
     get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
     get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
     get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; S.old = (j && j.backlog) || {}; }, function(){ S.ytWords = {}; }),
@@ -631,14 +635,14 @@ function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.set
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
 
 // ---------- screens ----------
-var SCREEN = 'today', LIB = { ch: 'all', sort: 'new' }, WEEK = 0;
+var SCREEN = 'today', LIB = { on: 'ig', ch: 'all', sort: 'new', per: false, days: 0, type: 'all' }, WEEK = 0;
 var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Library', growth: 'Growth', archive: 'Archive', profiles: 'Channel details' };
 var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles'], ENTER = 'enter';
 function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
 function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
   m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN];
-  document.getElementById('date').textContent = SCREEN === 'profiles' ? '' : niceDay(today());
+  document.getElementById('date').textContent = SCREEN === 'profiles' || SCREEN === 'library' ? '' : niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN))); });
   var n = S.caps && !needErr() ? soonCards().filter(function(c){ return !c.note; }).length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
   ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive, profiles: drawProfiles })[SCREEN](box);
@@ -931,7 +935,7 @@ function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10),
 function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(function(n){ rev[mt[n].ig_id] = n; });
   var trialIds = {}; ((S.trial && S.trial.rows) || []).forEach(function(r){ if (r.media_id) trialIds[r.media_id] = r; });
   var out = []; ORDER.forEach(function(k){ ((S.perf[k] && S.perf[k].media) || []).forEach(function(m){ if (!m.posted_at) return; var n = rev[m.ig_id] || (m.template_id && S.caps && S.caps[m.template_id] ? m.template_id : null);
-    out.push({ ch: k, m: m, name: n, trial: !!trialIds[m.ig_id], fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
+    var tr = trialIds[m.ig_id], rp = tr && /-r$/.test(tr.day); out.push({ ch: k, m: m, name: n, trial: !!tr, type: !tr ? 'main' : rp && (!tr.kind || tr.kind === 'winner') ? 'repost' : !rp && String(tr.day) >= NEW_LOOK_FROM ? 'look' : 'trial', fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
 // only posts matched to one of our reels: an unmatched one (a re-post, say) has no cover to show; it stays in the Library
 function recentPosts(n){ return allPosts().filter(function(p){ return p.name; }).slice(0, n); }
@@ -1012,21 +1016,46 @@ function drawCalendar(box){
 // when the numbers were last read, and the next read (src/numbers.js: 6 AM, 12, 6 and 11 PM). Several channels: the oldest of their reads
 function readTxt(ch){ var l = ORDER.filter(function(k){ return (ch === k || !CH[ch]) && S.perf[k] && S.perf[k].read_at; }).map(function(k){ return S.perf[k].read_at; }).sort(); return l.length ? 'Instagram numbers read ' + (istDay(l[0]) === today() ? 'today' : relDay(istDay(l[0])).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(l[0])))) + ' at ' + istTime(l[0]) + '. Next read: ' + nextRead() + '.' : 'Next Instagram read: ' + nextRead() + '.'; }
 function nextRead(){ var h = istNow().getUTCHours(); return h < 6 ? 'about 6 AM' : h < 12 ? 'about 12 PM' : h < 18 ? 'about 6 PM' : h < 23 ? 'about 11 PM' : 'about 6 AM tomorrow'; }
-// LIBRARY: every post as a wall of covers with its numbers
+// LIBRARY (client 25 Dec 2026 07:48 + 07:50 IST: "segregation based on the platform", "sorting options like likes, views, shares, saves"): one platform at a time,
+// with that platform's own numbers, dates and links; the two are never added up. One button opens sort, period and type. Each cover shows the number it is sorted by;
+// a reel without that number goes last and says so. New channels come in from studio.json by themselves.
+var SORTS = { ig: [['new', 'Newest'], ['views', 'Views'], ['reach', 'People reached'], ['likes', 'Likes', 1], ['shares', 'Shares', 1], ['saves', 'Saves', 1], ['watch', 'Watch time'], ['left', 'Fewest left in the first 3 seconds']],
+  yt: [['new', 'Newest'], ['views', 'Views'], ['likes', 'Likes', 1], ['comments', 'Comments', 1]] };
+var PERIODS = [[0, 'All time'], [30, 'Last 30 days'], [7, 'Last 7 days']], TYPES = [['all', 'All'], ['main', 'Main reels'], ['trial', 'Trials'], ['look', 'New look'], ['repost', 'Reposts']], FEW = 100;
+function ytPosts(){ return ((S.ytv && S.ytv.videos) || []).filter(function(v){ return v.publishedAt; }).map(function(v){ var n = v.reel && S.caps && S.caps[v.reel] ? v.reel : null, t = String(v.title || '').replace(/\s*#shorts\b/i, '');
+  return { ch: v.ch, yt: v, name: n, title: n ? titleOf(n) : t, type: 'main', m: { posted_at: v.publishedAt, views: v.views, likes: v.likes, comments: v.comments, permalink: v.url, caption: t, watch_avg_ms: v.watchSeconds == null ? null : v.watchSeconds * 1000 } }; }); }
+function libSorts(){ return SORTS[LIB.on].concat(LIB.on === 'yt' && ytPosts().some(function(p){ return p.m.watch_avg_ms != null; }) ? [['watch', 'Watch time']] : []); }
+function libSort(){ return libSorts().filter(function(s){ return s[0] === LIB.sort; })[0] || SORTS.ig[0]; }
+function libRate(){ return !!(LIB.per && libSort()[2]); }
+function libBase(){ return LIB.on === 'yt' ? 'views' : 'reached'; }
+// the number a post is sorted by; null = none yet (or, for a rate, too few people for it to mean anything)
+function libVal(p){ var m = p.m, k = libSort()[0], num = function(v){ return v == null || v === '' ? null : +v; }, v = k === 'new' ? num(m.views) : k === 'watch' ? (m.watch_avg_ms ? +m.watch_avg_ms : null) : k === 'left' ? num(m.skip_pct) : num(m[k]); if (!libRate() || v == null) return v; var b = +(LIB.on === 'yt' ? m.views : m.reach) || 0; return b >= FEW ? v / b * 1000 : null; }
+function libTxt(p){ var v = libVal(p), k = libSort()[0]; return v == null ? (libRate() && p.m[k] != null ? 'too few' : 'no number') : k === 'watch' ? (v / 1000).toFixed(1) + ' s' : k === 'left' ? Math.round(v) + '% left' : libRate() ? (v < 10 ? v.toFixed(1) : String(Math.round(v))) : fmt(v); }
+function libList(){ var now = Date.now(), l = (LIB.on === 'yt' ? ytPosts() : allPosts()).filter(function(p){ return (LIB.ch === 'all' || p.ch === LIB.ch) && (!LIB.days || now - Date.parse(p.m.posted_at) < LIB.days * DAY) && (LIB.on === 'yt' || LIB.type === 'all' || p.type === LIB.type); }), k = libSort()[0];
+  return l.map(function(p){ return [p, libVal(p)]; }).sort(function(a, b){ var t = a[0].m.posted_at < b[0].m.posted_at ? 1 : -1; if (k === 'new') return t; if (a[1] == null || b[1] == null) return (a[1] == null) - (b[1] == null) || t; return (k === 'left' ? a[1] - b[1] : b[1] - a[1]) || t; }).map(function(x){ return x[0]; }); }
+function libWords(){ return libSort()[0] === 'new' ? 'Newest' : libSort()[0] === 'left' ? 'Fewest left early' : libSort()[1] + (libRate() ? ' per 1,000 ' + libBase() : ''); }
+function openSort(){ var body = el('div', 'rv srt'), foot = el('div', 'sh-foot'), done = el('button', 'btn go big'), hd = el('div'); done.type = 'button'; done.setAttribute('data-act', 'show'); done.addEventListener('click', closeSheet); foot.appendChild(done); hd.appendChild(el('h2', null, 'Sort and filter'));
+  function group(name, opts, cur, set){ var g = el('div', 'srt-g'); g.appendChild(el('h3', null, name)); var w = el('div', 'srt-o'); opts.forEach(function(o){ var b = el('button', 'chip', o[1]); b.type = 'button'; b.setAttribute('data-v', String(o[0])); b.setAttribute('aria-pressed', String(o[0] === cur)); b.addEventListener('click', function(){ set(o[0]); fill(); paint(); }); w.appendChild(b); }); g.appendChild(w); body.appendChild(g); }
+  function fill(){ body.textContent = ''; group('Sort by', libSorts(), libSort()[0], function(v){ LIB.sort = v; });
+    if (libSort()[2]) group('Count', [[false, 'In total'], [true, 'Per 1,000 ' + (LIB.on === 'yt' ? 'views' : 'people reached')]], LIB.per, function(v){ LIB.per = v; });
+    group('Posted', PERIODS, LIB.days, function(v){ LIB.days = v; }); if (LIB.on === 'ig') group('Type', TYPES, LIB.type, function(v){ LIB.type = v; });
+    var n = libList().length; done.textContent = n ? 'Show ' + n + (n === 1 ? ' post' : ' posts') : 'No posts match'; }
+  fill(); openSheet(hd, body, foot); }
 function drawLibrary(box){
-  var have = ORDER.some(function(k){ return S.perf[k]; }); if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
-  var posts = allPosts().filter(function(p){ return LIB.ch === 'all' || (LIB.ch === 'trial' ? p.trial : p.ch === LIB.ch && !p.trial); });
-  var chips = el('div', 'chips'); [['all', 'All']].concat(ORDER.map(function(k){ return [k, chName(k)]; }), [['trial', 'Trials']]).forEach(function(o){ var b = el('button', 'chip', o[1]); b.setAttribute('aria-pressed', String(LIB.ch === o[0])); if (o[0] !== 'all' && o[0] !== 'trial') { var dd = el('span', 'pill'); dd.setAttribute('data-ch', o[0]); dd.style.gap = '0'; b.prepend(dd); }
-    b.addEventListener('click', function(){ LIB.ch = o[0]; ENTER = 'enter'; draw(); }); chips.appendChild(b); });
-  var so = el('button', 'chip sort', LIB.sort === 'new' ? 'Newest' : 'Most viewed'); so.addEventListener('click', function(){ LIB.sort = LIB.sort === 'new' ? 'top' : 'new'; draw(); }); chips.appendChild(so); box.appendChild(chips);
-  var wk = posts.filter(function(p){ return Date.now() - Date.parse(p.m.posted_at) < 7 * DAY; });
-  var tot = el('div', 'tot'); [[fmt(wk.reduce(function(s, p){ return s + (+p.m.views || 0); }, 0)), 'views, last 7 days'], [fmt(wk.reduce(function(s, p){ return s + (+p.m.saves || 0) + (+p.m.shares || 0); }, 0)), 'saves + shares'], [String(posts.length), 'posts here']].forEach(function(t){ var d = el('div'); d.appendChild(el('b', null, t[0])); d.appendChild(el('small', null, t[1])); tot.appendChild(d); });
-  box.appendChild(tot);
-  if (LIB.sort === 'top') posts = posts.slice().sort(function(a, b){ return (+b.m.views || 0) - (+a.m.views || 0); });
-  var wall = el('div', 'wall'); box.appendChild(wall); box.appendChild(el('p', 'asof', readTxt(LIB.ch)));
-  posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
-    badge(c, 'play', p.m.views == null ? 'new' : fmt(p.m.views)); var b = el('button'); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
-  if (!posts.length) box.appendChild(el('div', 'allset', 'No posts here yet.')); }
+  var yt = LIB.on === 'yt', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
+  sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Platform'); [['ig', 'Instagram'], ['yt', 'YouTube']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-on', o[0]); b.setAttribute('aria-pressed', String(LIB.on === o[0])); b.addEventListener('click', function(){ if (LIB.on === o[0]) return; LIB.on = o[0]; draw(); }); sw.appendChild(b); }); box.appendChild(sw);
+  if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (!yt && S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
+  if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
+  var chips = el('div', 'chips'); [['all', 'All']].concat(ORDER.map(function(k){ return [k, chName(k)]; })).forEach(function(o){ var b = el('button', 'chip', o[1]); b.setAttribute('data-lib', o[0]); b.setAttribute('aria-pressed', String(LIB.ch === o[0])); if (o[0] !== 'all') { var dd = el('span', 'pill'); dd.setAttribute('data-ch', o[0]); dd.style.gap = '0'; b.prepend(dd); }
+    b.addEventListener('click', function(){ LIB.ch = o[0]; ENTER = 'enter'; draw(); }); chips.appendChild(b); }); box.appendChild(chips);
+  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = 'Sort: ' + libWords(); sb.addEventListener('click', openSort); bar.appendChild(sb);
+  bar.appendChild(el('span', null, posts.length + (posts.length === 1 ? ' post' : ' posts') + (extra ? ', ' + [LIB.days ? 'last ' + LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1].toLowerCase() : ''].filter(Boolean).join(', ') : ''))); box.appendChild(bar);
+  var wall = el('div', 'wall'), k = libSort()[0]; box.appendChild(wall);
+  posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
+    badge(c, k === 'new' || k === 'views' ? 'play' : null, k === 'new' && p.m.views == null ? 'new' : libTxt(p)); var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
+  if (!posts.length) box.appendChild(el('div', 'allset', extra ? 'No posts match this filter.' : 'No posts here yet.'));
+  if (libRate()) box.appendChild(el('p', 'asof', 'Too few: under ' + FEW + (yt ? ' views' : ' people reached') + ', so a rate would mislead.'));
+  box.appendChild(el('p', 'asof', yt ? 'YouTube numbers' + (S.ytv.readAt ? ' read ' + relDay(istDay(S.ytv.readAt)).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(S.ytv.readAt))) + ' at ' + istTime(S.ytv.readAt) : ' not read yet') + '. Shorts since 23 December.' : readTxt(LIB.ch))); }
 
 // GROWTH: one card per channel (followers, trend, one line); everything else one tap deeper
 function gStats(k){ var pf = S.perf[k]; if (!pf) return null; var acc = (pf.account || []).filter(function(a){ return a.followers != null; }), last = acc[acc.length - 1], wk = acc.filter(function(a){ return last && a.day <= addDays(last.day, -7); }).pop();
@@ -1057,7 +1086,7 @@ function openGrowth(k){ var st = gStats(k) || {}, body = el('div'), n = (S.cfg.g
   var nl = el('div', 'notes'); [['w', '+', 'Working', n.working], ['n', '\u2212', 'Not working', n.notWorking], ['c', '\u2192', 'What we change', n.changing]].forEach(function(r){ if (!r[3]) return; var d = el('div', 'note ' + r[0]), i = el('i', null, r[1]), t = el('div'); t.appendChild(el('b', null, r[2])); t.appendChild(document.createTextNode(r[3])); d.appendChild(i); d.appendChild(t); nl.appendChild(d); }); body.appendChild(nl);
   if (st.best) { var rev = {}, mt = matchAll(); Object.keys(mt).forEach(function(nn){ rev[mt[nn].ig_id] = nn; }); var nm = rev[st.best.ig_id] || st.best.template_id, bw = el('button', 'best'), bc = nm ? cover(nm, { ch: k }) : cover(null, { ch: k }); bw.type = 'button'; bw.appendChild(bc);
     var bp = el('p'); bp.appendChild(el('b', null, 'Best this week: ' + fmt(st.best.views) + ' views')); bp.appendChild(document.createTextNode(firstLine(st.best.caption) || '')); bw.appendChild(bp); bw.addEventListener('click', function(){ openPostDetail({ ch: k, m: st.best, name: nm }); }); body.appendChild(bw); }
-  var lb = el('button', 'btn full', 'See every ' + chName(k) + ' post'); lb.type = 'button'; lb.style.marginTop = '16px'; lb.addEventListener('click', function(){ closeSheet(); LIB.ch = k; go('library'); }); body.appendChild(lb);
+  var lb = el('button', 'btn full', 'See every ' + chName(k) + ' post'); lb.type = 'button'; lb.style.marginTop = '16px'; lb.addEventListener('click', function(){ closeSheet(); LIB.ch = k; LIB.on = 'ig'; LIB.type = 'all'; LIB.days = 0; go('library'); }); body.appendChild(lb);
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, chName(k))); openSheet(hd, body); }
 function kpi(box, big, small, delta){ var d = el('div', 'kpi'); d.appendChild(el('b', null, big)); d.appendChild(el('small', null, small)); if (delta) d.appendChild(delta); box.appendChild(d); }
 function diffTxt(n, tail){ return el('span', 'delta ' + (n > 0 ? 'up' : n < 0 ? 'down' : 'flat'), (n > 0 ? '+' : '') + n + tail); }
@@ -1313,13 +1342,16 @@ function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { 
 function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind: p.trial ? 'trial' : 'main' };
   if (p.name) body.appendChild(player(p.name));
   var when = el('p', 'sub'); when.style.textAlign = 'center'; when.textContent = 'Posted ' + relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at); body.appendChild(when);
-  if (p.fresh && m.views == null) body.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
-  var f = el('div', 'facts'); [[m.views, 'views'], [m.reach, 'reached'], [m.likes, 'likes'], [m.saves, 'saves'], [m.shares, 'shares'], [m.watch_avg_ms != null ? (m.watch_avg_ms / 1000).toFixed(1) + 's' : null, 'avg watch']].forEach(function(r){ var d = el('div'); d.appendChild(el('b', null, typeof r[0] === 'string' ? r[0] : fmt(r[0]))); d.appendChild(el('small', null, r[1])); f.appendChild(d); }); body.appendChild(f);
-  var u = usualViews(p.ch); if (u && m.views != null && !p.fresh) { var v = el('div', 'vs'), r = m.views / u; v.appendChild(el('b', null, (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '%')); v.appendChild(document.createTextNode(' vs this channel\u2019s usual (' + fmt(u) + ' views, middle of its last 20 posts)')); body.appendChild(v); }
-  var row = el('div', 'steps'); if (m.permalink) { var a = el('a', 'btn full'); a.href = m.permalink; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, 'Open on Instagram')); row.appendChild(a); }
+  if (!p.yt && p.fresh && m.views == null) body.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
+  var f = el('div', 'facts'); (p.yt ? [[m.views, 'views'], [m.likes, 'likes'], [m.comments, 'comments']] : [[m.views, 'views'], [m.reach, 'reached'], [m.likes, 'likes'], [m.saves, 'saves'], [m.shares, 'shares']]).concat(m.watch_avg_ms ? [[(m.watch_avg_ms / 1000).toFixed(1) + 's', 'avg watch']] : [], m.skip_pct != null ? [[Math.round(m.skip_pct) + '%', 'left in 3 s']] : []).forEach(function(r){ var d = el('div'); d.appendChild(el('b', null, typeof r[0] === 'string' ? r[0] : fmt(r[0]))); d.appendChild(el('small', null, r[1])); f.appendChild(d); }); body.appendChild(f);
+  var u = p.yt ? null : usualViews(p.ch); if (u && m.views != null && !p.fresh) { var v = el('div', 'vs'), r = m.views / u; v.appendChild(el('b', null, (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '%')); v.appendChild(document.createTextNode(' vs this channel\u2019s usual (' + fmt(u) + ' views, middle of its last 20 posts)')); body.appendChild(v); }
+  var row = el('div', 'steps'); if (m.permalink) { var a = el('a', 'btn full'); a.href = m.permalink; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, p.yt ? 'Open on YouTube' : 'Open on Instagram')); row.appendChild(a); }
+  // the same reel on the other platform, named, never added up
+  var ot = !p.name ? null : p.yt ? postOf(p.name) : (ytPosts().filter(function(y){ return y.name === p.name; })[0] || {}).m, ol = ot && ot.permalink ? el('a', 'other') : null;
+  if (ol) { ol.href = ot.permalink; ol.target = '_blank'; ol.rel = 'noopener'; ol.appendChild(el('b', null, p.yt ? 'On Instagram' : 'On YouTube')); ol.appendChild(el('span', null, (ot.views == null ? 'no numbers yet' : fmt(ot.views) + ' views') + ' \u00b7 ' + niceDay(istDay(ot.posted_at)))); ol.appendChild(svg(I.ext)); body.appendChild(ol); }
   if (p.name && capOf(p.name).caption) { var t = postText({ name: p.name, kind: 'main' }); row.appendChild(mkBtn('Copy post text', 'copy', function(b){ copy(t, b); })); row.lastChild.classList.add('full'); }
   body.appendChild(row);
-  openSheet(head(x, p.name ? titleOf(p.name) : firstLine(m.caption) || 'Post'), body); }
+  openSheet(head(x, p.name ? titleOf(p.name) : p.title || firstLine(m.caption) || 'Post'), body); }
 
 // ---------- boot ----------
 Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.addEventListener('click', function(){ go(t.getAttribute('data-s')); }); });
