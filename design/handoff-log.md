@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:50 IST · claude/youtube-in-audit · YouTube joins the morning numbers
+- Client: "Are we auditing YouTube?" It was only Instagram. "Instagram collect" now runs scripts/yt-numbers.mjs after the audit numbers (read-only): all five channels, every Short since 23 Dec beside the same reel on Instagram at the same age, faults named. How to read it: runbook-daily step 2.
+- Watch time needs yt-analytics.readonly in the channel's sign-in (only re.toggle so far) and the YouTube Analytics API switched on in Google Cloud.
+
 ## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
 - The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
 - The queue redoes only frames 472-593 (`first`), then finishes the film again. Sound, captions and length don't change.
