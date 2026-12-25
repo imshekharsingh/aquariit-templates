@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~09:15 IST · claude/yt-reconnect-words · YouTube sign-in before the comment-reply reconnects
+- web, Tech, One Last Thing and Turns Out reconnect tonight after the last upload, to add youtube.force-ssl (answer comments). Check each with yt-publish.yml mode=check: five PERMISSIONS.
+- The "no lasting key" page no longer tells the client to remove the app from their Google account: that would end every channel's key in that account.
+
 ## 25 Dec 2026 ~09:00 IST · claude/one-older-reel-a-day, claude/yt-watch-notes · Older web reels on YouTube, watch time
 - scripts/yt-backlog.mjs never uploads two older reels on one day, however the run is started (by hand, the app's timer, GitHub's late schedule). First one (19-numbers) is live.
 - Watch time: Google accepts the request for all five channels; the first numbers are due about 27 Dec (YT_WATCH lines in Instagram collect).
