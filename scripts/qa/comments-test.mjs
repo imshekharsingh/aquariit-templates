@@ -32,7 +32,7 @@ clock += 31 * 60e3; await app.tick(); await app.tick(); ok('a new comment shows 
 
 const td = (await call('/todo')).j; ok('todo: only comments that need words', td.items.map((x) => x.id).sort().join() === 'c1xxx,c2xxx,c6xxx,y1xxx' && td.items.find((x) => x.id === 'c2xxx').inReplyTo === 'What if 14.1?');
 const box = (l) => ({ box: lock(JSON.stringify(l), td.key).toString('base64') });
-ok('locked drafts are saved', (await call('/drafts', box([{ site: 'ig', id: 'c1xxx', text: 'Good catch.' }, { site: 'ig', id: 'nope1', text: 'x' }]))).j.saved === 1 && (await item('c1xxx')).draft === 'Good catch.');
+ok('locked drafts are saved', (await call('/drafts', box([{ site: 'ig', id: 'c1xxx', text: 'Good catch.', note: 'They ask about 14.1.' }, { site: 'ig', id: 'nope1', text: 'x' }]))).j.saved === 1 && (await item('c1xxx')).draft === 'Good catch.' && (await item('c1xxx')).note === 'They ask about 14.1.');
 ok('a tampered box is refused', (await call('/drafts', { box: Buffer.alloc(90, 7).toString('base64') })).s === 400); ok('saving drafts sent nothing', sent.length === 0);
 
 const W = 'Good catch. Show 14.10.', say = (x = {}) => ({ site: 'ig', id: 'c1xxx', text: W, seen: 'What if 14.1?', ...x });

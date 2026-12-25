@@ -25,6 +25,7 @@ export async function commentsDb(env) {
     'CREATE INDEX IF NOT EXISTS comment_post_ch ON comment_post (site, ch)', 'CREATE INDEX IF NOT EXISTS comment_post_at ON comment_post (site, at)', 'CREATE INDEX IF NOT EXISTS comment_reply_id ON comment_reply (site, reply_id)',
     'CREATE TABLE IF NOT EXISTS comment_key (id INTEGER PRIMARY KEY CHECK (id = 1), jwk TEXT NOT NULL, pub TEXT NOT NULL)',
   ].map((q) => env.DB.prepare(q)));
+  await env.DB.prepare('ALTER TABLE comment_reply ADD COLUMN note TEXT').run().catch(() => {});   // what the viewer means, in plain words; already there after the first run
   READY.add(env.DB); return env.DB;
 }
 const all = async (st) => (await st.all()).results || [];
@@ -79,13 +80,13 @@ export function comments(env, deps) {
   // one page: { site, ch, before } = the newest PAGE viewers' comments (the first page also has every drafted reply that waits, however old);
   // { posts: { ig, yt } } = the comments of one reel. Their answers and the comments they answer are then fetched by key.
   async function list(o = {}) {
-    const db = await commentsDb(env), J = 'SELECT c.*, r.state AS r_state, r.draft, r.why, r.reply_id, r.at AS r_at FROM ', L = ' LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id ', got = new Map(), add = (l) => { for (const x of l) got.set(x.site + ':' + x.id, x); };
+    const db = await commentsDb(env), J = 'SELECT c.*, r.state AS r_state, r.draft, r.note, r.why, r.reply_id, r.at AS r_at FROM ', L = ' LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id ', got = new Map(), add = (l) => { for (const x of l) got.set(x.site + ':' + x.id, x); };
     let more = null;
     if (o.posts) { for (const s of SITES) if (o.posts[s]) add(await all(db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.post = ?2 LIMIT 300').bind(s, o.posts[s]))); }
     else { const s = SITES.includes(o.site) ? o.site : 'ig', to = o.before || '9999', one = o.ch && deps.channels.includes(o.ch) ? o.ch : null;
       const l = await all(one ? db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.ch = ?2 AND c.ours = 0 AND c.at < ?3 ORDER BY c.at DESC LIMIT ' + PAGE).bind(s, one, to) : db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.ours = 0 AND c.at < ?2 ORDER BY c.at DESC LIMIT ' + PAGE).bind(s, to));
       add(l); if (l.length === PAGE) more = l[l.length - 1].at;
-      if (!o.before) add((await all(db.prepare("SELECT c.*, r.state AS r_state, r.draft, r.why, r.reply_id, r.at AS r_at FROM comment_reply r JOIN comment_row c ON c.site = r.site AND c.id = r.id WHERE r.site = ?1 AND r.state = 'ready' LIMIT 50").bind(s))).filter((c) => !one || c.ch === one)); }
+      if (!o.before) add((await all(db.prepare("SELECT c.*, r.state AS r_state, r.draft, r.note, r.why, r.reply_id, r.at AS r_at FROM comment_reply r JOIN comment_row c ON c.site = r.site AND c.id = r.id WHERE r.site = ?1 AND r.state = 'ready' LIMIT 50").bind(s))).filter((c) => !one || c.ch === one)); }
     for (const s of SITES) { const mine = [...got.values()].filter((c) => c.site === s && !c.ours), roots = [...new Set(mine.map(root))], up = [...new Set(mine.map((c) => c.parent).filter((q) => q && !got.has(s + ':' + q)))];
       for (let i = 0; i < roots.length; i += 50) { const q = roots.slice(i, i + 50), marks = q.map((_, k) => '?' + (k + 2)).join(', ');
         if (!o.posts) add(await all(db.prepare(`SELECT * FROM comment_row WHERE site = ?1 AND parent IN (${marks}) AND ours = 1`).bind(s, ...q)));
@@ -94,7 +95,7 @@ export function comments(env, deps) {
       for (const c of mine) { const pa = c.parent && got.get(s + ':' + c.parent); if (pa) c.of = pa.text; }
       for (let i = 0; i < up.length; i += 50) { const q = up.slice(i, i + 50); for (const pa of await all(db.prepare(`SELECT id, text FROM comment_row WHERE site = ?1 AND id IN (${q.map((_, k) => '?' + (k + 2)).join(', ')})`).bind(s, ...q))) for (const c of mine) if (c.parent === pa.id) c.of = pa.text; } }
     const rows = [...got.values()].sort((x, y) => (x.at < y.at ? 1 : -1)), rep = {}, links = { ig: {}, yt: {} };
-    for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
+    for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, note: r.note, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
     const info = deps.info ? await deps.info(Object.fromEntries(SITES.map((s) => [s, [...new Set(rows.filter((r) => r.site === s).map((r) => r.post))]]))) : {}, by = {}; for (const r of rows) (by[r.site + ':' + r.post] ||= []).push(r);
     const items = rows.filter((r) => !r.ours).map((c) => {
       const p = info[c.site + ':' + c.post] || {}, r = rep[c.site + ':' + c.id], mine = ourReply(c, by[c.site + ':' + c.post], links[c.site]);
@@ -103,7 +104,7 @@ export function comments(env, deps) {
       // posted, but the reply is no longer in the last complete read: it was deleted on the platform, so the comment is open again
       if (state === 'posted') { const rd = by[c.site + ':' + c.post]; state = rd.some((x) => x.id === r.reply_id) ? 'replied' : 'deleted'; }
       return { site: c.site, ch: c.ch, id: c.id, post: c.post, parent: c.parent, of: c.of || null, at: c.at, likes: c.likes, text: c.text, reel: p.reel || null, title: p.title || null, url: p.url || null, state,
-        draft: r && r.draft || '', why: r && ['failed', 'unclear'].includes(state) ? r.why : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
+        draft: r && r.draft || '', note: r && r.note || null, why: r && ['failed', 'unclear'].includes(state) ? r.why : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
     });
     const reads = await all(db.prepare('SELECT * FROM comment_read'));
     return { items, more, reads: reads.map((r) => ({ site: r.site, ch: r.ch, ok: r.ok, why: r.why })) };
@@ -198,14 +199,16 @@ export function comments(env, deps) {
   }
   async function todo() {   // what still needs a draft, for a studio session
     const pages = [await list({ site: 'ig' }), await list({ site: 'yt' })], items = pages.flatMap((l) => l.items);
-    return { key: await pub(), items: items.filter((c) => c.state === 'open' || (c.state === 'ready' && !c.draft)).map(({ site, ch, id, at, likes, text, reel, title, of }) => ({ site, ch, id, at, likes, text, reel, title, inReplyTo: of })), reads: pages[0].reads };
+    return { key: await pub(), items: items.filter((c) => c.state === 'open' || (c.state === 'ready' && !c.draft)).map(({ site, ch, id, at, likes, text, reel, title, of }) => ({ site, ch, id, at, likes, text, reel, title, inReplyTo: of })),
+      // our replies as the app holds them; one that Instagram / YouTube has been read after (reads.ok later than at) is really there, in these words
+      sent: items.filter((c) => c.state === 'replied').slice(0, 20).map((c) => ({ site: c.site, ch: c.ch, id: c.id, text: c.text, reply: c.reply })), reads: pages[0].reads };
   }
   async function drafts(b) {
     let list = null; try { list = JSON.parse(await unlock(String(b.box || ''))); } catch { return fail('locked', 'The drafts could not be opened.', 400); }
     if (!Array.isArray(list) || list.length > 200) return fail('bad-request', 'Not a list of drafts.', 400);
     const db = await commentsDb(env); let saved = 0, left = 0;
     for (const d of list) { const text = String(d && d.text || '').trim(), c = d && SITES.includes(d.site) && await get(db, d.site, String(d.id)); if (!c || c.ours || !text || text.length > MAX_REPLY) { left++; continue; }
-      const r = await db.prepare("INSERT INTO comment_reply (site, id, draft, state, at) VALUES (?1, ?2, ?3, 'ready', ?4) ON CONFLICT(site, id) DO UPDATE SET draft = ?3, at = ?4 WHERE state = 'ready'").bind(c.site, c.id, text, iso()).run();   // never over his skip, or a reply that went out
+      const r = await db.prepare("INSERT INTO comment_reply (site, id, draft, state, at, note) VALUES (?1, ?2, ?3, 'ready', ?4, ?5) ON CONFLICT(site, id) DO UPDATE SET draft = ?3, at = ?4, note = ?5 WHERE state = 'ready'").bind(c.site, c.id, text, iso(), String(d.note || '').trim().slice(0, 200) || null).run();   // never over his skip, or a reply that went out
       if (r.meta && r.meta.changes) saved++; else left++; }
     return json({ ok: true, saved, left });
   }
