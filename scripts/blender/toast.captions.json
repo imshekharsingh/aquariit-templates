@@ -19,5 +19,5 @@
   [18.35, 20.7, "so it usually lands\nbutter side up."],
   [20.9, 22.78, "Send this to whoever\nalways drops breakfast."]
  ],
- "end": [["Not bad luck.", "Just half a turn."], null, 22.9]
+ "end": [["Not bad luck.", "Just half a turn."], "top", 22.9]
 }
