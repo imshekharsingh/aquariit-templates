@@ -5562,3 +5562,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~08:30 IST: Library by platform (Instagram / YouTube, never added up), one Sort button (totals or per 1,000, period, type), the first-3-seconds share in /api/perf (skip_pct) (client 25 Dec 07:48, 07:50).
 - 25 Dec 2026 ~09:20 IST: "+ Reference" shows only in the Lab (client, 09:16 IST); airplane mode is a phone toggle now (scripts/toggle/airplane-mode), held until its new film is stored.
 - 25 Dec 2026 ~09:55 IST: the tree and the door frame (live piano) and re.toggle's new Airplane mode (Mon 4 Jan) are up for the client's OK.
+- 25 Dec ~10:35 IST (channel branding thread): scripts/profiles-read.mjs reads every live profile, Instagram (official API) and YouTube (public pages), with no app sign-in or database: ig-collect.yml profiles=true. Turns Out: Instagram name, YouTube handle and seven public music playlists are still open.

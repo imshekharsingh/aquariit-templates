@@ -1,6 +1,6 @@
 {
  "_doc": "Every channel profile item, for the app page and for sessions: exact text or file, where it goes, what it is for. state: ok = in place, check = differed or was missing when last read, he may have changed it since, todo = still to do. Content owner: thread \"Match channel branding across Instagram and YouTube\". Public repo: no keys or passwords.",
- "asOf": "24 Dec, 10:45",
+ "asOf": "25 Dec, 10:33",
  "channels": [
   {
    "key": "web",
@@ -27,7 +27,7 @@
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -36,7 +36,7 @@
        "where": "Instagram app > your profile > Edit profile > Username",
        "use": "The address people tag and search.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "bio",
@@ -45,7 +45,7 @@
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -54,7 +54,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     },
@@ -80,7 +80,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45. Keep it until 5 Jan, when the follow test ends."
+       "note": "Read 25 Dec, 10:33. Keep it until 5 Jan, when the follow test ends."
       },
       {
        "id": "handle",
@@ -89,7 +89,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "description",
@@ -98,7 +98,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -107,7 +107,7 @@
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "playlist",
@@ -116,7 +116,7 @@
        "where": "YouTube Studio > Content > Playlists",
        "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     }
@@ -147,7 +147,7 @@
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -156,7 +156,7 @@
        "where": "Instagram app > your profile > Edit profile > Username",
        "use": "The address people tag and search.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "bio",
@@ -165,7 +165,7 @@
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -174,7 +174,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     },
@@ -200,7 +200,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -209,7 +209,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "description",
@@ -218,7 +218,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -227,7 +227,7 @@
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "playlist",
@@ -236,7 +236,7 @@
        "where": "YouTube Studio > Content > Playlists",
        "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
        "state": "ok",
-       "note": "Shows on the channel after its first Short"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     }
@@ -267,7 +267,7 @@
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
        "state": "todo",
-       "note": "Still \"Turns Out • Design Tips\" at 10:45."
+       "note": "Still \"Turns Out • Design Tips\" on 25 Dec, 10:33."
       },
       {
        "id": "handle",
@@ -276,7 +276,7 @@
        "where": "Instagram app > your profile > Edit profile > Username",
        "use": "The address people tag and search.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "bio",
@@ -285,7 +285,7 @@
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45. Daily until 6 Jan, when the experiment ends; look at this line again then."
+       "note": "Read 25 Dec, 10:33. Daily until 6 Jan, when the experiment ends; look at this line again then."
       },
       {
        "id": "link",
@@ -294,7 +294,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35. Change it if the YouTube handle changes."
+       "note": "Read 25 Dec, 10:33. Change it if the YouTube handle changes."
       }
      ]
     },
@@ -320,7 +320,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -329,7 +329,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "check",
-       "note": "Still @itturns.out2019 at 10:45. Try itturns.out; if YouTube refuses it, keep the old one and tap Done."
+       "note": "Still @itturns.out2019 on 25 Dec, 10:33. Try itturns.out; if YouTube refuses it, keep the old one and tap Done."
       },
       {
        "id": "description",
@@ -338,7 +338,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The Instagram bio without the daily promise, so it stays true after 6 Jan.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -347,7 +347,7 @@
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "playlist",
@@ -356,7 +356,7 @@
        "where": "YouTube Studio > Content > Playlists",
        "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "music",
@@ -364,7 +364,7 @@
        "where": "YouTube Studio > Content > Playlists > each one > Visibility: Private",
        "use": "Seven personal playlists showed on the channel page.",
        "state": "todo",
-       "note": "Still public at 10:45."
+       "note": "Still public on 25 Dec, 10:33: Loop, Gym Playlist, It’s all Linkin Park, Play out loud!, Back to 90s, K.K. - One favourite, Mix."
       }
      ]
     }
@@ -395,7 +395,7 @@
        "where": "Instagram app > your profile > Edit profile > Name",
        "use": "The bold line on the profile. Instagram search reads it.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -404,7 +404,7 @@
        "where": "Instagram app > your profile > Edit profile > Username",
        "use": "The address people tag and search.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "bio",
@@ -413,7 +413,7 @@
        "where": "Instagram app > your profile > Edit profile > Bio",
        "use": "Tells a new visitor what they get if they follow.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -422,7 +422,7 @@
        "where": "Instagram app > your profile > Edit profile > Links > Add external link",
        "use": "Sends Instagram visitors to the Shorts channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 01:35"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     },
@@ -448,7 +448,7 @@
        "where": "YouTube Studio > Customization > Profile > Name",
        "use": "The channel title in YouTube search.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "handle",
@@ -457,7 +457,7 @@
        "where": "YouTube Studio > Customization > Profile > Handle",
        "use": "The address of the channel, shown on every Short.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "description",
@@ -466,7 +466,7 @@
        "where": "YouTube Studio > Customization > Profile > Description",
        "use": "The same words as the Instagram bio, so both feel like one channel.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "link",
@@ -475,7 +475,7 @@
        "where": "YouTube Studio > Customization > Profile > Links > Add link (title: Instagram)",
        "use": "Sends YouTube visitors to Instagram.",
        "state": "ok",
-       "note": "Read 24 Dec, 10:45"
+       "note": "Read 25 Dec, 10:33"
       },
       {
        "id": "playlist",
@@ -484,7 +484,7 @@
        "where": "YouTube Studio > Content > Playlists",
        "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
        "state": "ok",
-       "note": "Checked 24 Dec by the upload job"
+       "note": "Read 25 Dec, 10:33"
       }
      ]
     }
