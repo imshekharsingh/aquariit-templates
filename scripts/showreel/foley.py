@@ -1,4 +1,5 @@
-"""Sound for a wordless story: real recordings only, placed one by one on what the picture shows (client, 24 Dec 2026: "Real objects", no music).
+"""Sound for a wordless story: real recordings only, placed one by one on what the picture shows (client, 24 Dec 2026: "Real objects"),
+and for some stories a soft live piano recording under them (client, 25 Dec: mild music, never a synth); a clip whose name starts with piano_ is that music.
 A scene lists them in window.CUES.foley; sound.py hands the whole mix to this file. Recordings: scripts/sound/foley/<clip>.flac (SOURCE.md there).
 One entry: { clip, at: s on the reel, from: s into the recording, len: s, db: level, and optionally
   bed: true (db is the average level, not the peak; the recording loops with 0.5 s cross-fades when it is shorter than len),
@@ -59,7 +60,7 @@ def main(C, out_path):
     with wave.open(out_path, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').T.copy().tobytes())
     names = sorted({c['clip'] for c in cues})
-    print('REAL OBJECTS: recorded sounds only, no bed, no music')
+    print('REAL OBJECTS: recorded sounds only, ' + ('with a live piano recording' if any(k.startswith('piano_') for k in names) else 'no music'))
     print(f"SOUND SOURCE: recorded CC0 samples (scripts/sound/foley): {len(cues)} placed, {len(names)} recordings: {', '.join(names)}")
     print(f'wrote {out_path}: {dur:.2f} s')
 

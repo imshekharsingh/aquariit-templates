@@ -46,6 +46,9 @@ CUES = [
     at(19.95, 'drawer', .8, -29, .2, rate=.72, lp=1300, fin=.15, pan=.2), at(20.6, 'drawer', .8, -25, .32, rate=.8, lp=1500, fin=.12, pan=-.5), at(21.5, 'cup_down', .3, -20, .42, rate=.9, lp=3200, fin=.004, pan=.3),
     dict(clip='birds', bed=True, at=20.55, len=DUR - 24.2, db=-46, lp=3200, fin=1.5, fout=.5, pan=-.5),
     at(23.45, 'spoon_mug', .5, -27, .7, lp=5000, pan=-.3), at(24.7, 'spoon_mug', .5, -28, 1.75, lp=5000, pan=.35, rate=.95),
+    # a soft live piano, an old kitchen upright (client, 25 Dec): until the spoon falls, then nothing; again when he opens the door
+    dict(clip='piano_soup1', bed=True, at=2.2, len=10.3, db=-42.5, fin=.08, fout=1.6, hp=70, env=[[2.2, -3], [5, 0], [12.5, -1]]),
+    dict(clip='piano_soup2', bed=True, at=19.95, len=6.55, db=-42.5, fin=.08, fout=1.2, hp=70, env=[[19.9, -3], [23, 0], [26.5, 3]]),
 ]
 if __name__ == '__main__':
     foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -14.5)
