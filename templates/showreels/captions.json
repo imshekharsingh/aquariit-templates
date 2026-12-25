@@ -10293,8 +10293,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-01",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nSend this to your mum.",
   "concept": "One Last Thing Nº 9: a mother marks her son's height on the door post every New Year's Day until he is taller than she is; then the pencil changes hands.",
@@ -10315,7 +10314,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-9-door-frame.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-8-midnight": {
   "channel": "story",
@@ -10323,8 +10329,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group.",
   "concept": "One Last Thing Nº 8: every New Year's Eve the family moves the clock so Grandpa can have his midnight at nine. At the real midnight, he writes in the group.",
@@ -10345,7 +10350,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-10-eaten": {
   "channel": "story",
@@ -10353,8 +10365,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten.",
   "concept": "One Last Thing Nº 10: every evening at eight a mother texts one word, and her son's answers shrink to a thumb, then nothing. The camera steps back to her table, where her own dinner is waiting under its lid.",
@@ -10375,7 +10386,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-10-eaten.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-7-soup": {
   "channel": "story",
@@ -11618,8 +11636,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices.",
   "concept": "One Last Thing Nº 11: a red glove is lost in the snow and stood on a park post. A boy with bare hands looks after it for three mornings and leaves it, because it isn't his. The girl who lost it comes back and finds his handprints in the frost.",
@@ -11640,7 +11657,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-11-red-glove.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-13-first-night": {
   "channel": "story",
@@ -11648,8 +11672,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home.",
   "concept": "One Last Thing Nº 13: on my first night living alone Mum texts that she is in bed. At midnight I look for her on the map: her house is empty, and her dot is parked across the road.",
@@ -11670,7 +11693,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-13-first-night.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-12-pencil": {
   "channel": "story",
