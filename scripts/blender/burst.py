@@ -4,7 +4,7 @@ S=start(); UI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui-burst'
 pic=lambda n,*a: tex(f'{UI}/{n}.png',*a); ease=smooth
 C=colours(); cream=mat('cream',(.95,.93,.87),.5); pale=mat('pale',(.70,.86,.80),.5); deep=mat('deep',(.004,.045,.04),.35,coat=.4); honey=mat('honey',(1.,.56,.14),.4,coat=.3); counter=mat('counter',(.22,.52,.47),.75,sheen=.2); wool=mat('wool',(.85,.14,.07),.8,sheen=.4); milk=mat('milk',(.95,.92,.87),.14,coat=1.); grey=mat('grey',(.55,.56,.60),.8,sheen=.4); pink=mat('pink',(.95,.45,.42),.5)
 # --- when things happen (s), from the word times of the voice take
-B=dict(up=[-.25,3.45,11.75],down=[2.0,8.4,99],more=[6.45,7.6],code=9.95,frame=10.75)
+B=dict(up=[.38,3.45,11.75],down=[2.1,8.4,99],more=[1.3,6.45,7.6],code=9.95,frame=10.75)
 CY=-.35; PW,PH,PY=6.6,4.8,CY+1.0; BIG=.42                      # the card's centre, the photo, how much it grows
 def grown(t):
     for a,b in zip(B['up'],B['down']):
@@ -45,6 +45,7 @@ SHOT=[(-3,-1.45,-.1,27.5,39,18,8,.7),(2.8,-1.35,-.1,27.8,38,17,7.5,.65),(7.0,-.8
 for f in range(NF):
     t=f/FPS; shot(cam,f,SHOT); g=grown(t); c=clipped(t)
     away=max(ease(t,b0-.35,b0)*(1-ease(t,a1-.7,a1-.05)) for b0,a1 in((B['down'][0],B['up'][1]),(B['down'][1],B['up'][2])))
+    away=max(away,1-ease(t,-.25,.36))      # the pointer comes in, and the photo jumps out of its card at once
     mouse.location=(1.9+2.0*away,PY-1.0-2.0*away,.62+(1-c)*1.25*max(0,g)*(1-away)+.05); mouse.rotation_euler=(.12,-.10,.04*math.sin(1.7*t))
     fr.location=(0,PY,.10+3.2*(1-c)); fr.rotation_euler=(.35*(1-c),0,0); fr.hide_render=t<B['frame']
     q=ease(t,B['code'],B['code']+.55); cod.location=(9*(1-q),5.85+1.2*(1-q),.42+2.4*(1-q)); cod.rotation_euler=(0,0,-.4*(1-q)); cod.hide_render=t<B['code']
