@@ -37,6 +37,9 @@ const labFile = { channels: { c3: { name: 'Turns Out', color: '#f2be4a' }, tech:
   { id: 'l2', channel: 'tech', title: 'Rename the account to {{l1}}', after: 'l1', steps: ['Edit profile › Name'], copy: [{ label: 'Name', text: '{{l1}}' }, { label: 'Usernames, in order', text: 'isitworth isitworth.tech isitworthit' }], links: [{ label: 'Open Instagram', url: 'https://www.instagram.com/' }] }] };
 labFile.tasks.push({ id: 'l3', channel: 'c3', title: 'Post: hydroplaning', reel: 'showreel-c3-hydroplane', when: 'Today 20:00' });
 const labState = {};
+const labRows = JSON.parse(readFileSync(join(ROOT, 'studio/lab.json'), 'utf8')), testFile = JSON.parse(readFileSync(join(ROOT, 'studio/tests.json'), 'utf8'));
+labRows.rows.push({ id: 'hidden-row', kind: 'reel', ch: 'web', reel: 'showreel-999-unfinished', title: 'unfinished', versions: [{ v: 'V1', file: 'showreel-999-unfinished-v1', what: 'a' }, { v: 'V2', what: 'b' }] });
+const held = [];
 // the client's review (23 Dec 2026): tonight's reels and the ready Turns Out reel are approved; Thursday's trial waits for review
 const reviews = { 'showreel-88-pinchzoom': { state: 'approved', day: TODAY, time: '20:00', valid: true }, 'trial:2026-12-23': { state: 'approved', day: TODAY, time: '20:00', valid: true }, 'showreel-c3-mirror-closer': { state: 'approved', day: TODAY, time: '20:00', valid: true } };
 const calls = [];
@@ -69,6 +72,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/trial') return json(trial);
   if (p === '/api/trial/hand') { calls.push(m + ' ' + p + ' ' + route.request().postData()); trial.rows.push({ day: TODAY, reel: 'showreel-92-textjump', state: 'posted', at: new Date(NOW).toISOString() }); return json({ ok: true }); }
   if (p === '/lab/lab.json') return json(labFile);
+  if (p === '/studio/lab.json') return json(labRows);
   if (FAIL_READ && m === 'GET' && (p === '/api/review' || p === '/api/auto')) return json({ error: 'db-unavailable' }, 503);
   if (p === '/api/out' && m === 'GET') return FAIL_READ ? json({ error: 'db-unavailable' }, 503) : json({ items: out });
   if (p === '/api/out') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (FAIL_OUT) return json({ error: 'db-unavailable' }, 503); out.forEach((o) => { if (o.key === bd.key) o.seen = bd.seen; }); return json({ ok: true }); }
@@ -84,9 +88,10 @@ await page.route('**/*', async (route) => {
     if (/\/delete$/.test(p)) { refs = refs.filter((r) => r.id !== +p.split('/')[3]); return json({ ok: true }); }
     const bd = /json/.test(h) && raw ? JSON.parse(raw) : {}; if (p === '/api/refs') refs.unshift({ id: 78, created: new Date(NOW).toISOString(), channel: bd.channel, url: bd.url, note: bd.note, state: 'new', stills: [] }); return json({ ok: true, id: 78, woke: WOKE }); }
   if (p === '/api/shorts') return json({ posted: {} });
-  if (p === '/api/auto') return json({ release: 'approval', channels: { web: { studio: AUTO_WEB, app: true }, c3: { studio: true, app: true }, tech: { studio: false, app: true } }, reels: [] });
+  if (p === '/api/auto' && m === 'POST') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); held.splice(0, held.length, ...held.filter((x) => x !== bd.reel), ...(bd.hold ? [bd.reel] : [])); return json({ ok: true }); }
+  if (p === '/api/auto') return json({ release: 'approval', channels: { web: { studio: AUTO_WEB, app: true }, c3: { studio: true, app: true }, tech: { studio: false, app: true } }, reels: [], held });
   if (p === '/api/yt') return json({ setUp: true, channels: { web: { connected: false }, c3: { connected: true, channel: 'Turns Out', url: 'https://youtube.com/@x' } } });
-  if (p === '/studio/shorts.json') return json({ reels: {} });
+  if (p === '/studio/shorts.json') return json({ reels: {}, backlog: { on: true, from: '2020-01-01', reels: ['showreel-19-numbers', 'showreel-18-overscroll'] } });
   if (p === '/api/lab' && m === 'GET') return json({ state: labState });
   if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: new Date(NOW).toISOString(), answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/api/perf') return json(perf[u.searchParams.get('account')] || { media: [] });
@@ -168,15 +173,34 @@ if (nextBtn) { await nextBtn.click(); await page.waitForTimeout(450); const t2 =
   await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.startsWith('POST /api/trial/hand')), 'Trial: I posted it posts /api/trial/hand'); }
 await page.click('#sh-x'); await page.waitForTimeout(400);
 ok(await attr('web', 'data-ig') === 'posted' && await attr('web-trial', 'data-ig') === 'posted', 'Today after both posted: both rows say Posted');
-// Lab
+// Today by upload time (client 25 Dec 2026): every day in time order, the uploaded ones last, kept after a reload; back to the fixed rows with one tap
+{ await page.click('.tab[data-s=today]'); await page.waitForTimeout(300);
+  const rows = () => page.$$eval('.dayv', (s) => s.map((x) => [...x.querySelectorAll('.lane[data-reel], .lane[data-old]')].map((e) => ({ at: (e.querySelector('.lane-at') || {}).textContent || '', up: /Posted/.test(e.textContent), id: e.dataset.lane })))), min = (a) => { const m = /(\d+)(?::(\d+))? (AM|PM)/.exec(a); return m ? (m[1] % 12) * 60 + +(m[2] || 0) + (m[3] === 'PM' ? 720 : 0) : 9999; };
+  const was = await rows(); ok(await page.getAttribute('.sort [data-sort=channel]', 'aria-pressed') === 'true', 'Order: by channel until he picks');
+  await page.click('.sort [data-sort=time]'); await page.waitForTimeout(400); const now = await rows();
+  ok(now.every((d) => { const w = d.filter((x) => !x.up).map((x) => min(x.at)), u = d.findIndex((x) => x.up); return w.every((v, i) => !i || w[i - 1] <= v) && (u < 0 || d.slice(u).every((x) => x.up)); }) && now.map((d) => d.length).join() === was.map((d) => d.length).join(), 'Order: by time on every day, the uploaded ones last, no reel lost'); await shot('5d-by-time');
+  await page.reload(); await page.waitForTimeout(1500); ok(await page.getAttribute('.sort [data-sort=time]', 'aria-pressed') === 'true', 'Order: his pick is kept on this phone');
+  await page.click('.sort [data-sort=channel]'); await page.waitForTimeout(400); ok(JSON.stringify(await rows()) === JSON.stringify(was), 'Order: back to the fixed rows'); }
+// Older web reels on Shorts (client 24 Dec 2026): their own row, one a day; one can be taken out and put back, and nothing asks for his OK
+await page.click('.tab[data-s=today]'); await page.waitForTimeout(300); await page.click('.row-c[data-row=web-old]'); await page.waitForTimeout(400);
+{ const old = () => page.$$eval('[data-old]', (x) => x.map((e) => e.dataset.old + ' ' + e.dataset.day)), a = await old(); ok(a.length === 2 && /19-numbers/.test(a[0]) && a[0].slice(-10) < a[1].slice(-10), 'Old Shorts: one a day, in order (' + a.join(', ') + ')');
+  ok(!(await page.$('[data-old] .lane-go')) && /Approved, one each morning/.test(await page.textContent('#main')), 'Old Shorts: approved already, no Approve'); await shot('5c-old-shorts');
+  await page.click('[data-old]'); await page.waitForTimeout(450); await page.click('#sheet [data-act=out]'); await page.waitForTimeout(700); const b = await old(); ok(b.length === 1 && /18-overscroll/.test(b[0]) && b[0].slice(-10) === a[0].slice(-10) && calls.some((c) => /POST \/api\/auto .*"hold":true/.test(c)), 'Old Shorts: taking one out moves the next one up');
+  await page.click('.setup-row .cell-add'); await page.waitForTimeout(600); ok((await old()).length === 2 && !held.length, 'Old Shorts: Put it back'); }
+await page.click('.row-c[data-row=all]'); await page.waitForTimeout(300);
+// Lab (client 24 Dec 2026): the versions of an idea side by side, oldest first, only to look; the running tests at the bottom
 await page.click('.tab[data-s=lab]'); await page.waitForTimeout(300);
-ok(!(await page.$('.lab-reel')), 'Lab: no reel cards (reels live in the day view)');
-ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: after the reel, the first step shows'); ok(await page.$eval('.lab-dock .btn.go', (x) => x.disabled), 'Lab: Done waits for the answer'); await shot('5-lab');
-await page.fill('.lab-card textarea', 'Is It Worth It?'); await page.click('.lab-dock .btn.go'); await page.waitForTimeout(1000);
-await page.click('.lab-dock .btn.go'); await page.waitForTimeout(1000); ok(/Post: hydroplaning/.test(await page.textContent('.lab-card')) && /I posted it/.test(await page.textContent('.lab-dock')) && /Save video/.test(await page.textContent('.lab-card')), 'Lab: a reel task shows the reel, Save video and I posted it'); await shot('5c-lab-post');
-await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800);
-ok(/Rename the account to Is It Worth It\?/.test(await page.textContent('.lab-card')), 'Lab: Done shows the next step with the answer filled in'); ok(/2 of 2/.test(await page.textContent('.lab-step')), 'Lab: counts within the channel (2 of 2)'); ok((await page.$$('.lab-copy')).length === 4 && /First choice/.test(await page.textContent('.lab-card')), 'Lab: one copy button per username, first choice marked'); { const r = await page.$eval('.lab-dock .btn.go', (b) => b.getBoundingClientRect().bottom); ok(r <= 844 - 70, 'Lab: Done visible above the tab bar (' + Math.round(r) + ')'); } ok(calls.some((c) => c.includes('/api/lab') && c.includes('Is It Worth It')), 'Lab: Done posts /api/lab with the answer'); await shot('5b-lab-next', true);
-await page.click('.lab-donebtn'); await page.waitForTimeout(450); await page.click('.lab-undo'); await page.waitForTimeout(800); ok(/Pick the new Tech name/.test(await page.textContent('.lab-card')), 'Lab: Undo brings the step back');
+{ const cards = await page.$$eval('[data-lab=web-look] .lab-v', (x) => x.map((e) => e.textContent + (e.className.includes('now') ? '|now' : ''))), n = labRows.rows[0].versions.length;
+  ok(cards.length === n && /V1/.test(cards[0]) && cards.filter((x) => x.endsWith('|now')).length === 1 && cards[n - 1].endsWith('|now'), 'Lab: the look row runs oldest to newest, only the last is outlined');
+  ok(await page.$$eval('[data-lab=web-look] .lab-v', (x) => new Set(x.map((e) => Math.round(e.getBoundingClientRect().top))).size === 1 && x[0].offsetWidth * 4 < 390), 'Lab: the cards sit side by side, about four across');
+  ok(await page.$$eval('[data-lab=web-look] .lab-v', (x) => new Set(x.map((e) => Math.round(e.querySelector('b').getBoundingClientRect().top))).size === 1 && x.every((e) => { const t = e.querySelector('small'); return t.scrollWidth <= t.clientWidth && t.offsetHeight < 24; })), 'Lab: the numbers line up and each caption fits one line'); }
+ok(/Best so far: V2/.test(await page.textContent('[data-lab=web-look] .lab-l')), 'Lab: the row says the best version and why');
+ok(!(await page.$('[data-lab=hidden-row]')), 'Lab: an unfinished reel has no row');
+ok(!/Approve|Not fit|Done/.test(await page.textContent('#main')) && !(await page.$('#main textarea')), 'Lab: nothing to approve or answer');
+ok(await page.evaluate(() => { const m = document.getElementById('main'), T = m.querySelector('.lab-tests'), R = m.querySelectorAll('.lab-row'); return !!(R[R.length - 1].compareDocumentPosition(T) & 4) && document.documentElement.scrollWidth <= 390; }), 'Lab: the tests come last and the page does not scroll sideways'); await shot('5-lab', true);
+{ const txt = await page.textContent('.lab-tests'); ok((await page.$$('.lab-tests .test')).length === testFile.tests.length && testFile.tests.every((x) => txt.includes(x.question) && (!x.note || txt.includes(x.note))), 'Lab: every test shows, always with its note'); }
+await page.click('[data-lab=web-look] .lab-v'); await page.waitForTimeout(450); ok(/topics changed too/.test(await page.textContent('#sheet')) && /1,414/.test(await page.textContent('#sheet')), 'Lab: a version opens with its reach and the honest reason'); await shot('5b-lab-version'); await page.click('#sh-x'); await page.waitForTimeout(400);
+await page.click('.lab-tests .test'); await page.waitForTimeout(450); ok(/With it/.test(await page.textContent('#sheet')) && /What we read/.test(await page.textContent('#sheet')), 'Lab: a test opens with its two sides and what we read'); await page.click('#sh-x'); await page.waitForTimeout(400);
 // Review (client 23 Dec 2026): Thursday's trial waits for review; nothing to post until approved; send back with a note, then approve with a time
 await page.click('.tab[data-s=calendar]'); await page.waitForTimeout(300);
 ok(/1 reel waits for your review/.test(await page.textContent('.rv-head')) && /Web 2 of 3/.test(await page.textContent('.rv-head')), 'Review: the calendar says what waits and the first-time count');
@@ -250,7 +274,7 @@ FAIL_REVIEW = true; { const rb = await page.$('.cal-reel[data-reel="showreel-91-
   const plan = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', import.meta.url), 'utf8')); trial.queue = plan.queue; trial.reposts = plan.reposts;
   const sel = (id) => `.row-c[data-row="${id}"]`, num = async (id) => ((await page.$(sel(id) + ' i')) ? +(await page.textContent(sel(id) + ' i')) : 0), rows = () => page.$$eval('.lane[data-reel]', (l) => l.map((e) => [e.getAttribute('data-day'), e.getAttribute('data-lane'), e.getAttribute('data-ig')]));
   await page.click('.tab[data-s=today]'); await page.click('#refresh'); await page.waitForTimeout(1300); await page.waitForSelector(sel('all')); const ids = await page.$$eval('.row-c', (l) => l.map((e) => e.getAttribute('data-row')));
-  ok(ids.join() === 'all,web,web-trial,web-new,web-repost,tech,c3,story,toggle', 'Rows: All, then the rows in the fixed order (' + ids.join() + ')');
+  ok(ids.join() === 'all,web,web-trial,web-new,web-repost,web-old,tech,c3,story,toggle', 'Rows: All, then the rows in the fixed order (' + ids.join() + ')');
   { const l = await rows(), bad = l.filter((x, i) => i && l[i - 1][0] === x[0] && ids.indexOf(l[i - 1][1]) > ids.indexOf(x[1])); ok(l.length > 12 && !bad.length, 'Every day has the same order, whatever the upload times (' + JSON.stringify(bad) + ')'); }
   { let sum = 0; for (const id of ids.slice(1)) sum += await num(id); ok(sum === await num('all') && sum > 10, 'Rows: the counts add up to All (' + sum + ')'); }
   await shot('r1-today'); await page.$eval('.rows', (e) => window.scrollTo(0, e.offsetTop - 60)); await shot('r2-rows'); await page.$eval(`.dayv[data-day="${T1}"]`, (e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 130)); await shot('r3-saturday');

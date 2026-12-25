@@ -193,6 +193,15 @@ cover() { # name [json]: see the usage line above
   echo "COVER_OK=yes ($n, $(stat -c%s "$W/cover.jpg") bytes)"
 }
 
+lab() { # key name [seconds]: a small copy (540x960, with sound) and one picture of a stored film, kept for the app's Lab under c/lab/ (c/ is not cleaned up)
+  local key=$1 name=$2 at=${3:-3} W; W=$(mktemp -d)
+  [[ "$key" =~ ^(v|drafts)/[a-z0-9/-]+\.mp4$ && "$name" =~ ^showreel-[a-z0-9-]+-v[0-9]+$ && "$at" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::lab: bad names"; return 1; }
+  get "$key" "$W/in.mp4" || { echo "::error::lab: $key not found"; return 1; }
+  ffmpeg -y -loglevel error -i "$W/in.mp4" -vf scale=540:960 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$W/lab.mp4" || { echo "::error::lab: could not make the copy"; return 1; }
+  ffmpeg -y -loglevel error -ss "$at" -i "$W/in.mp4" -frames:v 1 -vf scale=540:960 -q:v 3 "$W/lab.jpg" && [ -s "$W/lab.jpg" ] || { echo "::error::lab: no picture at $at s"; return 1; }
+  put "$W/lab.mp4" "c/lab/$name.mp4" && put "$W/lab.jpg" "c/lab/$name.jpg" || return 1
+  echo "LAB_OK $key -> c/lab/$name.mp4 ($(stat -c%s "$W/lab.mp4") bytes, picture at $at s)"
+}
 RUNNER_TMP_ERR=$(mktemp)
 cmd=${1:-}; shift || true
 case "$cmd" in
@@ -204,5 +213,6 @@ case "$cmd" in
   faststart) faststart "$@";;
   promote) promote "$@";;
   cover) cover "$@";;
+  lab) lab "$@";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac

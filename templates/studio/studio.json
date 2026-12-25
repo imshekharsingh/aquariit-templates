@@ -96,6 +96,12 @@
       "name": "Web repost"
     },
     {
+      "id": "web-old",
+      "ch": "web",
+      "kind": "short",
+      "name": "Web old Shorts"
+    },
+    {
       "id": "tech",
       "ch": "tech",
       "kind": "main",
