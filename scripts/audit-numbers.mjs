@@ -13,6 +13,8 @@ import { lookTest } from './look-test.mjs';
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
 const fx = process.argv.indexOf('--fixture'), DAY = 864e5, IST = 5.5 * 36e5;
 const CH = JSON.parse(readFileSync(new URL('../templates/channels/channels.json', import.meta.url), 'utf8'));
+// the two channels started 24 Dec 2026 are read too; they have no targets yet, so they raise no alarm, and AUDIT_CHANNELS (the app's audit card) keeps the first three
+const ALL = { ...CH, story: { username: '@onelastthing.stories' }, toggle: { username: '@re.toggle' } };
 const CAPS = JSON.parse(readFileSync(new URL('../templates/showreels/captions.json', import.meta.url), 'utf8'));
 const istDay = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(0, 10);
 const dm = (d) => new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -287,7 +289,7 @@ async function load() {
   const login = await fetch(SITE + '/login', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: u, password: p }) });
   const cookie = (login.headers.getSetCookie?.() || [login.headers.get('set-cookie') || '']).map((c) => c.split(';')[0]).filter(Boolean).join('; ');
   const data = {};
-  for (const [k, c] of Object.entries(CH)) {
+  for (const [k, c] of Object.entries(ALL)) {
     const r = await fetch(`${SITE}/api/perf?days=60&extra=1&account=${encodeURIComponent(String(c.username || '').replace(/^@/, ''))}`, { headers: { Cookie: cookie } });
     if (!r.ok) { console.error(`✗ ${k}: /api/perf answered ${r.status}`); continue; }
     data[k] = await r.json();
@@ -297,8 +299,9 @@ async function load() {
 
 const NOW = process.env.AUDIT_NOW ? Date.parse(process.env.AUDIT_NOW) : Date.now();
 const data = await load(), today = istDay(new Date(NOW).toISOString()), channels = {};
-const drv = {}; for (const k of Object.keys(CH)) if (data[k]) { drv[k] = drivers(data[k]); channels[k] = week(data[k], today).concat(drv[k].bullets); }
-for (const [k, a] of Object.entries(channels)) { console.log(`AUDIT ${k} (${CH[k].username}), 7 days to ${today}:`); a.forEach((l) => console.log('  - ' + l)); }
+const drv = {}; for (const k of Object.keys(ALL)) if (data[k]) { drv[k] = drivers(data[k]); channels[k] = week(data[k], today).concat(drv[k].bullets); }
+for (const [k, a] of Object.entries(channels)) { console.log(`AUDIT ${k} (${ALL[k].username}), 7 days to ${today}:`); a.forEach((l) => console.log('  - ' + l)); }
+for (const k of Object.keys(channels)) if (!CH[k]) delete channels[k];
 console.log('AUDIT_CHANNELS=' + JSON.stringify(channels));
 console.log('AUDIT_REELS (last 7 main reels per channel, then its trials: reach | hold % of the reel | skip % in 3 s | saves and shares per 1,000 reached):');
 for (const [k, v] of Object.entries(drv)) for (const [tag, list] of [['REEL', v.reels], ['TRIAL', v.trials]]) list.forEach((r) => console.log(`${tag} ${k} ${r.day} ${r.reel}: reach ${fmt(r.reach)} | hold ${r.holdPct != null ? r.holdPct + '%' : '–'}${r.watchS != null ? ` (${r.watchS} of ${r.lenS || '?'} s)` : ''} | skip ${r.skipPct != null ? r.skipPct + '%' : '–'} | ${r.savesPer1k} saves, ${r.sharesPer1k} shares per 1,000`));
