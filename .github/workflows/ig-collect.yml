@@ -53,6 +53,10 @@ on:
         description: With comments, how many latest posts per account to read (default 12, at most 150; the 31 Oct number-wiggle original is ~60 back on web)
         required: false
         default: ''
+      profiles:
+        description: Read-only PROFILE lines (name, handle, bio, link of each account; scripts/ig-profiles.mjs), nothing else runs and nothing is saved
+        type: boolean
+        default: false
       state_only:
         description: Only print the posting state (scripts/post-state.mjs), no Instagram read
         type: boolean
@@ -73,16 +77,25 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      MODE: ${{ (github.event.schedule == '23 14 * * *' && 'fallback') || ((github.event_name == 'schedule' || inputs.post_check == true) && 'post') || (inputs.read == 'numbers' && 'numbers') || 'full' }}
+      MODE: ${{ (inputs.profiles == true && 'profiles') || (github.event.schedule == '23 14 * * *' && 'fallback') || ((github.event_name == 'schedule' || inputs.post_check == true) && 'post') || (inputs.read == 'numbers' && 'numbers') || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.profiles == true && github.ref || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Profiles
+        if: inputs.profiles == true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
+          INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
+          INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
+          INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
+        run: node scripts/ig-profiles.mjs
       - name: Collect
-        if: inputs.state_only != true
+        if: inputs.state_only != true && inputs.profiles != true
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_TOKEN_2: ${{ secrets.INSTAGRAM_TOKEN_2 }}
@@ -133,7 +146,7 @@ jobs:
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/audit-numbers.mjs
       - name: YouTube numbers (AUDIT_YT, YT and YT_WATCH lines beside the Instagram ones; client 25 Dec 2026; scripts/yt-numbers.mjs; read-only)
-        if: success() && inputs.comments != true && inputs.state_only != true && env.MODE != 'post'
+        if: success() && inputs.comments != true && inputs.state_only != true && env.MODE != 'post' && env.MODE != 'profiles'
         continue-on-error: true
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
@@ -158,7 +171,7 @@ jobs:
         run: |
           if [ "$STATE_ONLY" = "true" ]; then node scripts/post-state.mjs; else node scripts/post-state.mjs --fresh; fi
       - name: Tell the owner when it fails (one open issue at a time)
-        if: failure()
+        if: failure() && inputs.profiles != true
         run: |
           [ -n "$(gh issue list --repo "$REPO" --state open --search 'Instagram collector failed in:title' --json number -q '.[0].number')" ] && exit 0
           msg=$(grep -E '^✗' collect.log | head -n 1)
