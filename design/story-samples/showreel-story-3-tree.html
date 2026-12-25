@@ -952,7 +952,8 @@ var FIG2 = (function(){
     var eo = sm(P(t, T.endLine, T.endLine + 1.2)); $('endl').style.opacity = eo; $('endl').style.transform = 'translateY(' + ((1 - eo) * 8).toFixed(1) + 'px)';
   }
 
-  // ---------------- sound: real recordings only, no music (client, 24 Dec 2026: "Real objects"; scripts/showreel/foley.py) ----------------
+  // ---------------- sound: real recordings on what the picture shows (client, 24 Dec 2026: "Real objects"; scripts/showreel/foley.py) and a soft
+  // live piano under them (client, 25 Dec: "mild background music ... don't use synth"; he picked this recording) ----------------
   // One sound per visible action on the scene's clock: hands on soil, water, the swing, his steps going away; then crickets, a light switched off and
   // almost nothing at the empty bench. The earth sound of the first planting comes back behind the hedge in 1977 (a fair clue) and at the last one.
   function buildCues(){
@@ -1002,6 +1003,10 @@ var FIG2 = (function(){
     add('cloth2', T.tag - .15, 0, .38, -24, { lp: 2600, rate: .85 });
     pat(T.newSap + .22, 0, -5, { lp: 700, rate: .72 }); pat(T.pats + .25, 1, -16); pat(T.pats + .75, 2, -16);
     step(T.near + .1, -23, { rate: 1.4 }); step(T.near + .34, -23, { rate: 1.4 }); add('cloth1', T.join - .05, 0, .36, -21, { lp: 3000, rate: .85 });
+    // the piano, on the reel's own clock: in as the years start, gone before the window goes dark, silent all winter; back with the running child, down
+    // while the last tag is read; the improvisation's own last chord (53.4 s) comes with the closing line
+    F.push({ clip: 'piano_tree1', bed: true, at: 5.5, from: 0, len: 20.9, db: -42.4, fin: .6, fout: 3.4, hp: 70, env: [[5.5, 1], [9, -1], [17, -2], [26, -4]] });
+    F.push({ clip: 'piano_tree2', bed: true, at: 34.8, from: 0, len: 22.6, db: -41.7, fin: 1.2, fout: 1.2, hp: 70, env: [[34.8, -5], [41, -4], [45.5, -5], [46.8, -8], [49, -8], [52.6, -7], [53.2, -1], [55, -1], [57.4, 5]] });
     window.CUES = { dur: DUR - SKIP, cues: [], foley: F };
   }
 

@@ -1,5 +1,5 @@
 """Sound of the spare key (wordless): real CC0 recordings only, each on something the picture shows (scripts/showreel/foley.py, scripts/sound/foley/SOURCE.md).
-python3 scripts/blender/snd_story_key.py <out.wav>   No voice, no music. The door shuts each time the key leaves; at the end it opens in the dark."""
+python3 scripts/blender/snd_story_key.py <out.wav>   No voice. A soft live piano (client, 25 Dec) from her first visit home until the hook stays empty, and again with the tag. The door shuts each time the key leaves; at the end it opens in the dark."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'showreel'))
 import foley
@@ -37,6 +37,9 @@ CUES = [
     # morning: in the dark the door opens, and the shoe is back
     dict(clip='hinge', at=25.95, len=1.1, db=-31, lp=2600, fin=.1, fout=.3), on(26.55, 'keys1', .22, -26, after=.2, rate=.95),
     dict(clip='birds', bed=True, at=26.6, len=4.9, db=-44, fin=1, fout=1.2, **{'from': 1.0}), on(27.6, 'paper_fold', .3, -30, before=.2, after=.5),
+    # the piano: silent while the hook is empty and through the rain; its last chord rings while the tag is read
+    dict(clip='piano_key', bed=True, at=4.9, len=13.4, db=-41, rate=.9, fin=.08, fout=2.2, hp=70, env=[[4.9, -4], [7, 0], [13, 0], [17, -1], [18, -3]], **{'from': .6}),
+    dict(clip='piano_key', bed=True, at=26.75, len=4.2, db=-41, rate=.9, fin=.08, fout=1.3, hp=70, env=[[26.7, -3], [28.8, 0], [31, 3]], **{'from': 2.5}),
 ]
 
 if __name__ == '__main__':

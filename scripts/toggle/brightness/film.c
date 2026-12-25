@@ -25,60 +25,69 @@ static V tap(float*S,float x,float y){x=x/sc-.5f;y=y/sc-.5f;x=fminf(fmaxf(x,0),w
 static float tm(float x){x=x<0?0:x;x=x<.55f?x:.55f+.45f*(1-expf(-(x-.55f)/.45f));return powf(x,1/2.2f);}
 
 
-#define T 6.8f
-static float OP,BY,BX,SW,TT;static const float RB=90,HL=166,ZC=190,LX=.70f,LY=.52f; // open 0..1, bead place, the sun's slant across the wall
-// sunlight reaching a point of the wall plane: window, slats, ladder tapes and a tree outside that never quite keeps still
-static float sun(float X,float Y,float soft){
-  float u=X-540,q=Y-900,yy=q-u*.34f;                    // slats lie along the slanted line
-  const float P=106;float k=floorf(yy/P),f=yy/P-k;float jit=(hsh((int)k+50,3)-.5f)*.05f;float du=.86f*OP;float ed=soft/P*(1.1f+.5f*(1-OP));float bar_=ss(-ed,ed,f-(.5f-du*.5f)-jit)*(1-ss(-ed,ed,f-(.5f+du*.5f)-jit));bar_*=ss(0,.06f,OP);
-  float lw=.020f+.034f*hsh((int)k+90,7),la=vn(u*.0032f+k*3.7f+40,k*1.3f+2);float xx0=u+q*.10f;float leak=(1-ss(.0f,.30f,OP))*(.10f+.62f*ss(.35f,.75f,la))*expf(-powf((f-.5f-jit)/lw,2))*(1-ss(-60,60,fabsf(xx0-20)-600))*ss(-1040,-900,yy)*(1-ss(760,900,yy));
-  float xx=u+q*.10f;for(int s=-1;s<=1;s+=2)bar_*=1-.55f*(1-ss(4,4+soft*1.3f,fabsf(xx-s*330)));
-  bar_*=(1-ss(-60,60,fabsf(xx-20)-600))*ss(-1040,-900,yy)*(1-ss(760,900,yy));
-  {float cm=expf(-powf(u/430,4))*expf(-powf((yy-434)/138,4));float me=.86f*OP*.985f;bar_=mix(bar_,me,cm*.94f);leak*=1-cm;}float ph=6.28318f*TT/T;float sx=X+16*sinf(ph)+7*sinf(2*ph+1),sy=Y+9*sinf(ph+2);float a=.62f*vn(sx*.0052f+3,sy*.0066f+9)+.38f*vn(sx*.0125f+21,sy*.0150f+2);float leaf=ss(.44f,.74f,a+.0008f*(X*.55f-Y*.42f)+.02f);
-  return (bar_+leak)*(1-.62f*leaf);}
-static float fab(float x,float y){return .5f*vn(x*.9f,y*.9f)+.5f*vn(x*.33f+9,y*.33f);}
-static V wall(float X,float Y){
-  float e=1.5f;float h0=fbm(X*.021f,Y*.021f)*1.1f+.30f*fbm(X*.16f+4,Y*.16f),hx=fbm((X+e)*.021f,Y*.021f)*1.1f+.30f*fbm((X+e)*.16f+4,Y*.16f)-h0,hy=fbm(X*.021f,(Y+e)*.021f)*1.1f+.30f*fbm(X*.16f+4,(Y+e)*.16f)-h0;
-  float g=1-(hx*.8f+hy*.6f)*2.2f;float s=sun(X,Y,13);
-  float dx=X-BX-LX*ZC,dy=Y-BY-LY*ZC;dy-=fminf(fmaxf(dy,-HL),HL);float al=(dx*LX+dy*LY)/.872f,pr=(-dx*LY+dy*LX)/.872f;float sd=sqrtf(al*al/1.45f+pr*pr)-RB;s*=ss(-12,15,sd);
-  {float yt=BY-HL-RB-50;float cx=BX+LX*ZC+(Y-LY*ZC-BY)*-SW;if(Y<yt+LY*ZC+40)s*=1-.80f*(1-ss(1,11,fabsf(X-cx)*.62f))*(1-ss(yt+LY*ZC,yt+LY*ZC+40,Y));}
-  float aoy=Y-BY-18;aoy-=fminf(fmaxf(aoy,-HL),HL);float ao=1-.36f*expf(-powf(sqrtf((X-BX-20)*(X-BX-20)+aoy*aoy)/200,2));
-  V alb=mul(v(.93f,.895f,.845f),.965f+.07f*(fbm(X*.004f+2,Y*.004f)-.5f)*2);
-  float am=mix(.105f,.235f,OP)*ao*(1.10f-.28f*Y/1920)*(1+.4f*(g-1));V L=add(mul(mixv(v(.70f,.82f,1.f),v(.95f,.95f,1.f),OP),am),mul(v(1.f,.905f,.735f),.80f*s*g));
-  return v(alb.x*L.x,alb.y*L.y,alb.z*L.z);}
-static V PAL,HOT;
-static V scene(float X,float Y){V c=wall(X,Y);
-  // cotton cord
-  {float yt=BY-HL-RB-46,cx=BX+(Y-BY)*-SW,d=X-cx,hw=10.5f;if(Y<yt+4&&fabsf(d)<hw+1){float u=d/hw,z=sqrtf(fmaxf(1-u*u,0));float tw=.5f+.5f*sinf(Y*.25f+u*2.2f);float s=sun(X+LX*ZC,Y+LY*ZC,9);V a=mul(v(.94f,.90f,.83f),(.55f+.45f*tw)*(.45f+.55f*cl(z*.8f-u*.45f)));V L=add(mul(v(.8f,.9f,1.f),mix(.13f,.26f,OP)),mul(v(1.f,.9f,.73f),.85f*s));c=mixv(c,v(a.x*L.x,a.y*L.y,a.z*L.z),1-ss(hw-.8f,hw+.8f,fabsf(d)));}}
-  // brass collar
-  {float x=X-BX-(Y-BY)*-SW,y=Y-(BY-HL-RB-20),d=bar(x,y,28,33,8);if(d<1){float u=x/28;float s=sun(X+LX*ZC,Y+LY*ZC,9);float m=.10f+.75f*powf(cl(1-fabsf(u+.38f)*1.5f),3)+.20f*powf(cl(1-fabsf(u-.62f)*3),2);float gr=1-.5f*expf(-powf((y+4)/2.4f,2))-.5f*expf(-powf((y-14)/2.4f,2));c=mixv(c,mul(v(.98f,.70f,.34f),m*gr*(mix(.20f,.42f,OP)+.75f*s)),1-ss(-.8f,.8f,d));}}
-  // lacquered pull
-  {float x=X-BX-(Y-BY)*-SW,y=Y-BY,cy=fminf(fmaxf(y,-HL),HL),r=sqrtf(x*x+(y-cy)*(y-cy));if(r<RB+1.5f){float ux=x/RB,uy=(y-cy)/RB,z=sqrtf(fmaxf(1-ux*ux-uy*uy,0));float hz=ZC+z*RB;float s=sun(X+LX*hz,Y+LY*hz,7);V Ld=norm(v(-LX,-LY*.8f,.95f));float nl=cl(ux*Ld.x+uy*Ld.y+z*Ld.z);
-    float am=mix(.115f,.25f,OP)*(.46f+.40f*z-.16f*uy-.12f*ux);V base=v(.78f,.070f,.032f);V k=v(base.x*(am+1.0f*s*nl),base.y*(am+1.0f*s*nl),base.z*(am+1.0f*s*nl));
-    k=add(k,mul(v(.66f,.13f,.06f),(.03f+.16f*OP)*powf(1-z,2.f)*cl(.5f+ux)));
-    float fr=.030f+.45f*powf(1-z,4.5f);k=add(k,mul(mixv(v(.55f,.70f,1.f),v(.97f,.95f,.92f),OP),fr*mix(.14f,.42f,OP)));
-    // the blind mirrored in the lacquer: a tall soft strip, cut by its slats as they open
-    float mx=(ux+.50f)/.115f,my=y/(HL+16);float in=(1-ss(.55f,1.25f,fabsf(mx)))*(1-ss(.80f,1.02f,fabsf(my)));float br=1;for(int e=-1;e<=1;e++)br*=1-.72f*expf(-powf((my-e*.50f+ux*.10f+.02f)/.034f,2));k=add(k,mul(v(1.f,.96f,.90f),in*mix(.05f,.78f,OP)*mix(1,br,ss(.35f,.9f,OP))*(1-.35f*(my*.5f+.5f))));
-    k=add(k,mul(v(1.f,.9f,.8f),.10f*OP*expf(-powf((ux-.70f)/.075f,2))*(1-ss(.86f,1.f,fabsf(my)))));
-    // one turned groove near the foot
-    float gd=y-HL*.62f;k=mul(k,1-.62f*expf(-powf(gd/3.6f,2)));k=add(k,mul(v(1.f,.75f,.6f),.20f*expf(-powf((gd-6.f)/2.2f,2))*(nl*s+.15f)));
-    c=mixv(c,k,1-ss(-.8f,.8f,r-RB));}}
-  return c;}
-static float pl(float t,float t0){ // the hand: down, held for a moment, let go, and the cord springs
-  float d=ss(t0,t0+.55f,t);float u=t-(t0+.80f);if(u<0)return d;return expf(-u*5.2f)*cosf(u*13.f)*(1)+0;}
+
+
+
+
+#define T 6.0f
+static const float CX=540,CY=800,HW=158,HH=450,RD=128;
+static float L,ST_,TT;static float*ST;static unsigned char*DG; // L: how bright, ST_: the glass gives a little at the top
+static float pill(float x,float y,float g){float hh=HH+ST_*.5f,hw=HW-ST_*.10f;return bar(x-CX,y-CY+ST_*.5f,hw-g,hh-g,RD-g);}
+static float sbox(float a,float b,float p,float x){return ss(a-p,a+p,x)-ss(b-p,b+p,x);}
+// one plain window of sun on a pale wall; it opens from below as the level goes up
+static V wall(float X,float Y){float xs=X+.20f*(Y-800),ys=Y-.17f*(X-540);
+  int i=((int)(X*.95f)+610)&1023,j=((int)(Y*.95f)+200)&1023;float tx=ST[j*1024+i];float t2=fbm(X/300,Y/300);
+  float top=1262-L*1130,pn=mix(9,20,cl((1262-ys)/1100));
+  float win=sbox(150,935,pn,xs)*(ss(top-pn*1.4f,top+pn*1.4f,ys)-ss(1262-pn,1262+pn,ys));
+  float mu=1-.97f*sbox(531,555,pn*.55f,xs);mu*=1-.97f*sbox(676,700,pn*.55f,ys);win*=mu;
+  // the slider's own shadow: soft, let through a little by the glass, with a bright line where it gathers the light
+  float sd=pill(X-62,Y-84,0),shw=1-ss(-26,24,sd);float ca=expf(-powf((sd+30)/13,2))*ss(-.2f,.9f,((X-62-CX)*.6f+(Y-84-CY)*.35f)/HW);
+  float sun=win*(1-.90f*shw)+win*shw*ca*.85f;
+  V am=mixv(v(.030f,.040f,.066f),v(.60f,.560f,.505f),powf(L,1.25f));float vg=1.06f-.30f*ss(300,1250,sqrtf((X-620)*(X-620)*1.2f+(Y-760)*(Y-760)));
+  float c0=1-(.26f+.24f*L)*(1-ss(-10,70,pill(X-14,Y-22,0)));am=mul(am,vg*c0);
+  V l=add(am,mul(v(1.02f,.80f,.545f),sun*(1-.45f*L*(1-ss(-6,46,pill(X-16,Y-20,0))))*(.30f+.56f*ss(.05f,.9f,L))));
+  float k=1+(tx-1)*(1.0f+1.6f*sun)+(t2-.5f)*.05f;V a=v(.93f,.905f,.865f);return v(a.x*l.x*k,a.y*l.y*k,a.z*l.z*k);}
+static V blurw(float X,float Y,float r){V o=v(0,0,0);for(int i=0;i<6;i++){float a=i*2.39996f,q=r*sqrtf((i+.5f)/6);o=add(o,wall(X+q*cosf(a),Y+q*sinf(a)));}return mul(o,1/6.f);}
+static float sunicon(float x,float y){float r=sqrtf(x*x+y*y),a=atan2f(y,x);float d=r-19;float s=6.28318f/8;a=a-s*floorf(a/s+.5f);float px=r*cosf(a),py=r*sinf(a);float e=mix(33,45,L);float t=fminf(fmaxf(px,31),e);float ry=sqrtf((px-t)*(px-t)+py*py)-3.7f;return fminf(d,ry);}
+static V scene(float X,float Y){V c=wall(X,Y);float d=pill(X,Y,0);if(d>60)return c;
+  // light from the filled glass falls on the wall next to it
+  if(d>0){float lv=CY+HH-14-L*(2*HH-28+ST_);c=add(c,mul(v(1.f,.70f,.36f),(.05f+.10f*L)*expf(-d/22)*ss(lv-90,lv+60,Y)));}
+  float cov=1-ss(-1,1,d);if(cov<=0)return c;
+  float e=1.5f,gx=(pill(X+e,Y,0)-pill(X-e,Y,0))/(2*e),gy=(pill(X,Y+e,0)-pill(X,Y-e,0))/(2*e);
+  float tt=cl(-d/40),til=powf(1-tt,1.7f)*.96f,nz=sqrtf(1-til*til),nx=gx*til,ny=gy*til;
+  // empty glass: the wall behind, bent and softened
+  float bend=64*til;V g=blurw(X-gx*bend,Y-gy*bend,16);g=mul(g,mix(.80f,.70f,L));g=add(g,v(.010f,.012f,.016f));
+  // the light inside: rises with a rounded edge, warm at the bottom, almost white at the top
+  float in=pill(X,Y,17);float lv=CY+HH-17-(.0f+L)*(2*HH-34+ST_*1.0f);float u=(X-CX)/HW;float men=lv+7*u*u;float f=(1-ss(-1.2f,1.2f,in))*ss(men-1.3f,men+1.3f,Y);
+  float h=cl((CY+HH-Y)/(2*HH));V lt=mixv(v(1.18f,.60f,.20f),v(1.14f,.93f,.66f),ss(0,.55f,h));lt=mul(lt,mix(.50f,1.02f,ss(.1f,.9f,L)));lt=mul(lt,.90f+.10f*nz-.22f*powf(cl(-in/-1.f+1-(-in)/46),2)*0);
+  lt=mul(lt,1-.20f*expf(in/16)*1.f);lt=add(lt,mul(v(1,.9f,.7f),.22f*expf(-fabsf(Y-men)/10)*ss(men-1,men+2,Y)));
+  // under the surface of the light the glass above glows for a short way
+  g=add(g,mul(v(1.f,.70f,.38f),(1-ss(-1.2f,1.2f,in))*(1-ss(men-1,men+1,Y))*(.16f*expf(-(men-Y)/46)+.05f*expf(-(men-Y)/170))*mix(.6f,1.f,L)));
+  g=mixv(g,lt,f);
+  {float ic=sunicon(X-CX,Y-(CY+HH-92));float a=1-ss(-1,1,ic);V ink=mixv(v(.62f,.64f,.70f),v(.30f,.125f,.030f),f);g=mixv(g,ink,a*.92f);}
+  // surface: one long soft window light on the left, a fine bright rim, a dark inner line
+  float fr=powf(1-nz,2.2f);g=add(g,mul(v(.92f,.96f,1.05f),fr*mix(.10f,.34f,L)));
+  float k1=nx*-.52f+ny*-.60f+nz*.60f;g=add(g,mul(v(1,1,1),mix(.55f,.95f,L)*powf(cl(k1),60)));float k2=nx*.60f+ny*.55f+nz*.58f;g=add(g,mul(v(1.f,.86f,.66f),mix(.22f,.70f,L)*powf(cl(k2),44)));
+  float sx=(X-(CX-HW+46))/9.f;float strip=expf(-sx*sx)*ss(CY-HH+70,CY-HH+190,Y)*(1-ss(CY-60,CY+170,Y));g=add(g,mul(v(1,1,1),strip*mix(.045f,.17f,L)));
+  float rim=expf(-powf((d+1.7f)/1.3f,2));g=add(g,mul(v(1,.98f,.95f),rim*(.10f+mix(.35f,.75f,L)*powf(cl(-(gx*.55f+gy*.83f)),2)+.35f*L*powf(cl(gx*.6f+gy*.8f),2))));
+  g=mul(g,1-(.16f+.30f*L)*expf(-powf((d+9)/5,2)));{V tn=v(.80f,.66f,.50f);float q=L*.55f*expf(-powf((d+13)/9,2))*(.35f+.65f*cl(.4f+gx*.7f+gy*.4f));g=v(g.x*mix(1,tn.x,q),g.y*mix(1,tn.y,q),g.z*mix(1,tn.z,q));}
+  return mixv(c,g,cov);}
 int main(int c,char**a){sc=atoi(a[1]);w=W/sc;h=H/sc;int n=c-2;float*ts=malloc(4*400);if(atof(a[2])<0){n=(int)(T*30+.5f);for(int i=0;i<n;i++)ts[i]=i/30.f;}else for(int i=0;i<n;i++)ts[i]=atof(a[2+i]);
-  B=malloc(w*h*12);unsigned char*o=malloc(w*h*3),*tx[1];tx[0]=malloc(W*H);FILE*f=fopen("ta.raw","rb");if(!f||fread(tx[0],1,W*H,f)<1)return 1;
-  HOT=v(1,1,1);PAL=v(1,1,1);int bw=w/4,bh=h/4;float*G=calloc(bw*bh,12),*G2=calloc(bw*bh,12);
-  for(int fi=0;fi<n;fi++){float t=ts[fi];TT=t;OP=ss(.42f,1.55f,t)*(1-ss(4.22f,5.25f,t));float p1=t>=.20f?pl(t,.20f):0,p2=t>=4.0f?pl(t,4.0f):0;BY=700+130*(p1+p2);
-   {float u1=t-1.0f,u2=t-4.8f;SW=0;if(u1>0)SW+=.020f*expf(-u1*1.1f)*sinf(u1*3.6f);if(u2>0)SW+=.020f*expf(-u2*2.4f)*sinf(u2*3.6f);}BX=540+SW*(BY+300)*.8f;
+  B=malloc(w*h*12);unsigned char*o=malloc(w*h*3),*tx[1];tx[0]=malloc(W*H);FILE*f=fopen("ta.raw","rb");if(!f||fread(tx[0],1,W*H,f)<1)return 1;ST=malloc(4<<20);f=fopen("stone.raw","rb");if(!f||fread(ST,4,1<<20,f)<1)return 1;
+  DG=malloc(2000*660);f=fopen("dg.raw","rb");if(!f||fread(DG,1,2000*660,f)<1)return 1;int bw=w/4,bh=h/4;float*G=calloc(bw*bh,12),*G2=calloc(bw*bh,12);
+  for(int fi=0;fi<n;fi++){float t=ts[fi];TT=t;{L=.16f+.84f*((.60f*ss(.26f,1.26f,t)+.40f*ss(1.06f,2.06f,t))*(1-ss(3.30f,4.75f,t)));
+    ST_=22*ss(1.86f,2.05f,t)*(1-ss(2.05f,2.45f,t))-6*sinf(3.1416f*cl((t-2.41f)/.30f));}
+   
    #pragma omp parallel for schedule(dynamic,4)
-   for(int j=0;j<h;j++)for(int i=0;i<w;i++){V q=scene((i+.5f)*sc,(j+.5f)*sc);float*p=B+(j*w+i)*3;p[0]=q.x;p[1]=q.y;p[2]=q.z;}
+   for(int j=0;j<h;j++)for(int i=0;i<w;i++){V q=v(0,0,0);float YY=(j+.5f)*sc;int n4=fabsf(YY-800)<490&&abs(i*sc-540)<185?4:1;static const float OF[9][2]={{.35f,.15f},{.85f,.35f},{.15f,.65f},{.65f,.85f},{.5f,.5f},{.1f,.28f},{.72f,.08f},{.92f,.68f},{.3f,.92f}};float lo=9,hi=0;
+    #define SM(a,b) {V z=scene((i+(a))*sc,(j+(b))*sc);z=v(fminf(z.x,1.4f),fminf(z.y,1.4f),fminf(z.z,1.3f));lo=fminf(lo,z.y);hi=fmaxf(hi,z.y);q=add(q,z);}
+    if(n4==1){SM(.5f,.5f)}else{for(int s=0;s<4;s++)SM(OF[s][0],OF[s][1]);if(hi-lo>.05f){for(int s=4;s<9;s++)SM(OF[s][0],OF[s][1]);n4=9;}}q=mul(q,1.f/n4);float*p=B+(j*w+i)*3;p[0]=q.x;p[1]=q.y;p[2]=q.z;}
    #pragma omp parallel for
    for(int j=0;j<bh;j++)for(int i=0;i<bw;i++)for(int k=0;k<3;k++){float s=0;for(int y=0;y<4;y++)for(int x=0;x<4;x++)s+=fmaxf(B[((j*4+y)*w+i*4+x)*3+k]-.80f,0);G[(j*bw+i)*3+k]=s/16;}
    float sg=22.f/sc*.5f;int R=sg*3;for(int ps=0;ps<2;ps++){float*s=ps?G2:G,*d=ps?G:G2;
     #pragma omp parallel for
     for(int j=0;j<bh;j++)for(int i=0;i<bw;i++){float q[3]={0},ww=0;for(int k=-R;k<=R;k++){int x=ps?i:i+k,y=ps?j+k:j;if(x<0||y<0||x>=bw||y>=bh)continue;float g=expf(-k*k/(2*sg*sg));ww+=g;for(int l=0;l<3;l++)q[l]+=g*s[(y*bw+x)*3+l];}for(int l=0;l<3;l++)d[(j*bw+i)*3+l]=q[l]/ww;}}
    #pragma omp parallel for
-   for(int j=0;j<h;j++)for(int i=0;i<w;i++){float x=(i+.5f)/4-.5f,y=(j+.5f)/4-.5f;x=fminf(fmaxf(x,0),bw-1.01f);y=fminf(fmaxf(y,0),bh-1.01f);int I=x,J=y;x-=I;y-=J;int ti=j*sc*W+i*sc;float al=tx[0][ti]/255.f;for(int k=0;k<3;k++){float*g=G+(J*bw+I)*3+k;float b=mix(mix(g[0],g[3],x),mix(g[bw*3],g[bw*3+3],x),y);float z=tm(B[(j*w+i)*3+k]+.55f*b);z=mix(z,mix((k==0?.97f:k==1?.97f:.98f),(k==0?.15f:k==1?.13f:.12f),ss(.44f,.54f,OP)),al);z+=(hsh(i+k*7+fi*13,j)-.5f)/130;o[(j*w+i)*3+k]=cl(z)*255+.5f;}}
+   for(int j=0;j<h;j++)for(int i=0;i<w;i++){float x=(i+.5f)/4-.5f,y=(j+.5f)/4-.5f;x=fminf(fmaxf(x,0),bw-1.01f);y=fminf(fmaxf(y,0),bh-1.01f);int I=x,J=y;x-=I;y-=J;int ti=j*sc*W+i*sc;float al=tx[0][ti]/255.f;{int X=i*sc-440,Y=j*sc-1470,q=(int)(100*L+.5f);if(X>=0&&X<200&&Y>=0&&Y<60)al=.72f*DG[(q/10*60+Y)*2000+q%10*200+X]/255.f;}float tk=ss(.488f,.492f,L);for(int k=0;k<3;k++){float*g=G+(J*bw+I)*3+k;float b=mix(mix(g[0],g[3],x),mix(g[bw*3],g[bw*3+3],x),y);float z=tm(B[(j*w+i)*3+k]+.34f*b);z=mix(z,mix(.95f,k==0?.17f:k==1?.14f:.12f,tk),al);z+=(hsh(i+k*7+fi*13,j)-.5f)/74*(.6f+.8f*hsh(j+fi*29,i+k));o[(j*w+i)*3+k]=cl(z)*255+.5f;}}
    fwrite(o,1,w*h*3,stdout);}
 }

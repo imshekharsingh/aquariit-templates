@@ -19,5 +19,6 @@ All CC0 1.0 (public domain), from Freesound through FSD50K (licence read in its 
 - neighbour_cello: an original tune played from single recorded notes of the Karoryfer x bigcat cello (Kamila Borowiak; CC0 1.0, github.com/sfzinstruments/karoryfer-bigcat.cello, commit 6fd75fbf); it is the cello in the picture, on a layer of its own
 - cat_whirr 415107 and cat_eat 415060 (steffcaffrey), cat_meow 110010 (tuberatanka), cat_purr 401825 (jochen1988) (Is this your cat?)
 - fireworks_far: the same recording as fireworks, heard from indoors: low-passed at 1.5 kHz and its cracks held down (midnight at nine)
+- Music, played live, nothing synthetic (licence CC0 1.0 read in the metadata of the freesound-laion-640k dataset, 25 Dec 2026): piano_tree1 and piano_tree2 553129 (Sluri6, "Piano jam kerst", an old improvisation recorded on a phone; The tree by the gate), piano_key 509652 (angelafonseca48, "music piano"; the spare key), piano_button1 and piano_button2 467867 (Haiku1996, "Improvisation on piano II", an old Geyer piano; the wrong button), piano_soup1 and piano_soup2 427307 (DeVern, "Old Piano - Somber Chords", an out-of-tune piano recorded with a phone; Mum's soup), piano_door1 and piano_door2 510781 (scruzmusic, "emotional piano (home recording)"; the door frame)
 
 Each number opens at https://freesound.org/s/<number>/.
