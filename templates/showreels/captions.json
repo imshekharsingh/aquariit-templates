@@ -8016,10 +8016,10 @@
  },
  "showreel-93-tabmono": {
   "channel": "web",
-  "postOn": "2026-12-26",
+  "postOn": "2026-12-25",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Why does your timer wiggle? 🔢 Monospace stops it, but it swaps every letter, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your loading spinner wobbles\n\nMonospace or tabular-nums: which would you ship? 👇",
+  "caption": "Why does your timer wiggle? 🔢 Monospace stops it, but it swaps every letter, and your timer starts to look like code.\n\nMost fonts give each digit its own width (a 1 is narrow, a 0 is wide), so a live timer or price jumps sideways on every tick. A monospace font fixes that by making every character the same width: letters, units and labels too.\n\nKeep your own font and even out only the digits:\n.timer { font-variant-numeric: tabular-nums; }\n\nIt switches on the font's tabular figures, so the font needs them (most UI fonts have them). In some fonts the 1 gets a small foot to fill its space. Works in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nSend this to whoever says \"just use monospace\".\n\nFollow for a one-line fix every day.\nTomorrow: why your icon glows in a square\n\nMonospace or tabular-nums: which would you ship? 👇",
   "aiLabel": false,
   "about": "Sequel to Nº 09 (number wiggle) answering its top comment: monospace stops a wiggling timer but swaps every letter on the card so it reads like code; font-variant-numeric: tabular-nums keeps your font and gives only the digits one width.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~24 s: a run-timer card wiggles under the question at frame 0; the question leaves, the card rises; on 'swaps' the card turns monospace (wiggle stops, every word marked red); on 'fix' your font is back and the rule types in the deck; 'tabular-nums' flies into the timer and the digits hold still; a box per digit, all one width; keep frame with the rule and the send line.",
@@ -8056,11 +8056,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The timer is now the biggest thing on screen and the wiggling edge shows from the first frame.",
-   "by": "coordinator 24 Dec 21:23 IST (frames)",
-   "at": "2026-12-24T15:53:00Z"
+   "line": "the timer's edge wiggles from the first frame, and it answers the 'just use monospace' argument clearly.",
+   "by": "coordinator 25 Dec 07:39 IST (frames)",
+   "at": "2026-12-25T02:09:00Z"
   },
-  "askNote": "Smaller title and bigger screen, as you asked. The question is shorter and newly spoken, and nobody has listened to it yet, so please play it with sound."
+  "askNote": "Takes today's 2 PM slot if you approve it by noon. The keyboard reel then moves to a later day. Please play it with sound; nobody has listened to it yet."
  },
  "showreel-sheet-01-trim": {
   "channel": "sheet",
@@ -8131,7 +8131,7 @@
   "postOn": "2026-12-29",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\n\nSlide or snap: which do you want on sort? 👇",
+  "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Tue 29 Dec 20:00 IST.",
   "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
@@ -8168,11 +8168,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The short title leaves room for the whole list, and the jump is easy to follow.",
-   "by": "coordinator 24 Dec 21:23 IST (frames)",
-   "at": "2026-12-24T15:53:00Z"
+   "line": "The big rows swap places from the first moment, so the jump is clear before you read a word, and every row slides smoothly at the end.",
+   "by": "coordinator 25 Dec 08:04 IST (frames)",
+   "at": "2026-12-25T02:34:00Z"
   },
-  "askNote": "Same reel, smaller title and bigger screen, as you asked."
+  "askNote": "New opening: big rows fill the screen and swap places from the first moment. The voice is the same. Please play it with sound."
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -9729,7 +9729,7 @@
   "channel": "web",
   "postOn": "2026-12-31",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
   "aiLabel": false,
   "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Thu 31 Dec.",
@@ -9764,14 +9764,21 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-107-innerradius.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The ball rolling through the fat red corners makes the uneven gap obvious, and the 20 and 28 px prove it.",
+   "by": "coordinator 25 Dec 00:02 IST (frames)",
+   "at": "2026-12-24T18:32:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-108-flipback": {
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
-  "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a backwards card? yes or no 👇",
+  "hidden": false,
+  "caption": "Flip card showing its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
   "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
@@ -9805,14 +9812,21 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-108-flipback.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The mirrored \"Free cup\" stops you at once, and the see-through card explains why it happens.",
+   "by": "coordinator 25 Dec 00:02 IST (frames)",
+   "at": "2026-12-24T18:32:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-109-glowbox": {
   "channel": "web",
-  "postOn": "2027-01-02",
+  "postOn": "2026-12-26",
   "postAt": "14:00",
-  "hidden": true,
-  "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\n\nDid you know there were two shadows in CSS? yes or no 👇",
+  "hidden": false,
+  "caption": "Glow or shadow comes out as a square? 💡 You put it on a cut-out logo, and it lights up the box around it.\n\nbox-shadow only knows the element's box. The see-through parts of your PNG or SVG don't count.\n\nUse the filter instead:\n\n.lamp {\n  filter: drop-shadow(0 0 20px orange);\n}\n\nIt reads the picture's own transparent pixels, so the glow follows every curve and every hole. Works the same for a dark shadow.\n\nFor plain boxes and cards, keep box-shadow: it's lighter to draw and it can grow with a spread value, which drop-shadow can't.\n\nSource: MDN, drop-shadow().\n\nSend this to whoever made your logo.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A glow on a cut-out picture shows up as a square, because box-shadow only knows the element's box. Fix: filter: drop-shadow(), which reads the transparent pixels. Main web reel for Sat 2 Jan.",
   "concept": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). A glowing lamp swings on a wire inside a square glow; the browser paints box-shadow around the box, then drop-shadow around the shape; moon, ring, star and heart prove it.",
@@ -9846,13 +9860,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-109-glowbox.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "a bulb swinging inside a glowing square is strange at once, and the glow hugging the star and ring proves the fix.",
+   "by": "coordinator 25 Dec 07:39 IST (frames)",
+   "at": "2026-12-25T02:09:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-110-menuunder": {
   "channel": "web",
   "postOn": "2027-01-03",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
@@ -9887,7 +9908,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-110-menuunder.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The number climbing to 9999 while the menu stays hidden is funny and clear, and the layers show the reason.",
+   "by": "coordinator 25 Dec 00:02 IST (frames)",
+   "at": "2026-12-24T18:32:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -9934,7 +9962,7 @@
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "A thin strip under your photo that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
@@ -9969,13 +9997,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-112-photogap.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "the red strip under the photo shows the gap from the first frame, and standing the photo next to the letters g and y explains it in one picture.",
+   "by": "coordinator 25 Dec 07:22 IST (frames)",
+   "at": "2026-12-25T01:52:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-113-typecut": {
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(13), one step per character. Main web reel for Wed 6 Jan.",
@@ -10010,7 +10045,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-113-typecut.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "A giant letter gets sliced by the red line right away, and at the end every letter lands whole.",
+   "by": "coordinator 25 Dec 08:45 IST (frames)",
+   "at": "2026-12-25T03:15:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-refurbished": {
   "channel": "tech",
@@ -12131,7 +12173,7 @@
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Cards jump when you pick one? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nUse an outline instead:\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Mon 4 Jan.",
@@ -12166,7 +12208,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-119-picknudge.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Same popcorn twice, one side jumps on every tap and the other stays put, so you see the fault before the words.",
+   "by": "coordinator 25 Dec 08:55 IST (frames)",
+   "at": "2026-12-25T03:25:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-laptop-lid": {
   "channel": "tech",
@@ -12225,7 +12274,7 @@
   "channel": "web",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
   "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Sat 2 Jan.",
@@ -12260,6 +12309,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-120-samewait.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Two bars finish together, yet the striped one feels quicker, and the reel says honestly that it's only a feeling.",
+   "by": "coordinator 25 Dec 08:55 IST (frames)",
+   "at": "2026-12-25T03:25:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  }
 }
