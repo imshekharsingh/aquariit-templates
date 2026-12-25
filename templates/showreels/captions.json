@@ -11361,7 +11361,8 @@
    "water resistant phone",
    "ip68 meaning",
    "phone water damage warranty",
-   "phone screen lifting"
+   "phone screen lifting",
+   "can i shower with my phone"
   ],
   "hashtags": [
    "#smartphone",
@@ -11396,7 +11397,9 @@
    "look": "dark",
    "hero": "a phone and a bowl of water",
    "payoff": "check"
-  }
+  },
+  "format": "xray",
+  "device": "phone"
  },
  "showreel-tech-4k-couch": {
   "channel": "tech",
@@ -11415,7 +11418,8 @@
    "4k tv distance",
    "tv size for distance",
    "4k vs 1080p",
-   "tv buying guide"
+   "tv buying guide",
+   "how far to sit from tv"
   ],
   "hashtags": [
    "#4KTV",
@@ -11442,7 +11446,9 @@
    "look": "dark",
    "hero": "a TV and a couch",
    "payoff": "check"
-  }
+  },
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-tech-soundbar-walls": {
   "channel": "tech",
@@ -11461,7 +11467,8 @@
    "dolby atmos soundbar",
    "soundbar for open room",
    "soundbar vs surround sound",
-   "soundbar ceiling height"
+   "soundbar ceiling height",
+   "how do soundbars bounce sound"
   ],
   "hashtags": [
    "#Soundbar",
@@ -11484,7 +11491,9 @@
    "look": "dark",
    "hero": "a soundbar in a room",
    "payoff": "check"
-  }
+  },
+  "format": "xray",
+  "device": "audio"
  },
  "showreel-tech-air-fryer": {
   "channel": "tech",
@@ -11503,7 +11512,8 @@
    "air fryer vs oven",
    "oven fan symbol",
    "crispy fries in oven",
-   "air fryer energy use"
+   "air fryer energy use",
+   "do i need an air fryer"
   ],
   "hashtags": [
    "#airfryer",
@@ -11538,7 +11548,9 @@
    "look": "dark",
    "hero": "an air fryer and an oven",
    "payoff": "check"
-  }
+  },
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-tech-robot-vacuum": {
   "channel": "tech",
@@ -11557,7 +11569,8 @@
    "is a robot vacuum worth it",
    "best robot vacuum for carpet",
    "8000 pa vs 20000 pa",
-   "robot vacuum hard floor"
+   "robot vacuum hard floor",
+   "robot vacuum buying guide"
   ],
   "hashtags": [
    "#robotvacuum",
@@ -11588,7 +11601,9 @@
    "look": "dark",
    "hero": "two robot vacuums",
    "payoff": "check"
-  }
+  },
+  "format": "quickmyth",
+  "device": "home"
  },
  "showreel-story-11-red-glove": {
   "channel": "story",
